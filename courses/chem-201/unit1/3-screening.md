@@ -93,5 +93,5 @@ zinc :: 4s feels 4.35 and 3d feels 8.85, so 4s leaves first
 ? The outer electron of gallium is one shell further out than that of aluminum. Still, the two have almost the same ionization energy (579 and 578 kJ/mol). Use Slater’s rules to explain it. | the d block in between
 : Al, 3p: 13 − (2 × 0.35 + 8 × 0.85 + 2) = **3.50**. Ga, 4p: 31 − (2 × 0.35 + 18 × 0.85 + 10) = **5.00**. Between the two elements lie the ten elements of the d block. Their ten protons are not fully shielded by the ten 3d electrons. The larger Z_{eff} makes up for the larger distance.
 
-? For iron ([Ar]3d^64s^2), find Z_{eff} for 3d and for 4s. Then write the configurations of {Fe^2+} and {Fe^3+}. | leads to section 4
+? For iron ([Ar]3d^{6}4s^2), find Z_{eff} for 3d and for 4s. Then write the configurations of {Fe^2+} and {Fe^3+}. | leads to section 4
 : 4s: σ = 0.35 + 14 × 0.85 + 10 = 22.25, so Z_{eff} = **3.75**. 3d: σ = 5 × 0.35 + 18 = 19.75, so Z_{eff} = **6.25**. The 4s electrons go first: {Fe^2+} is **[Ar]3d^6** and {Fe^3+} is **[Ar]3d^5**.

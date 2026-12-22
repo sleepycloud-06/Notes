@@ -66,7 +66,7 @@ three planes :: σ_h perpendicular to it, σ_v through it, σ_d through it and b
 
 ## [practice] Check yourself | try first, then open the answer
 ? List all elements of (a) {H2O}, (b) {CO2}, (c) {CHCl3}. | warm-up
-: (a) E, C_2, two σ_v (the plane of the molecule and the plane between the H atoms). (b) E, C_∞, infinitely many C_2 perpendicular to it, infinitely many σ_v, σ_h, i, S_∞. (c) E, C_3, three σ_v.
+: (a) E, C_2, two σ_v (the plane of the molecule and the plane between the H atoms). (b) E, C_{∞}, infinitely many C_2 perpendicular to it, infinitely many σ_v, σ_h, i, S_{∞}. (c) E, C_3, three σ_v.
 
 ? Which of these have an inversion center: {SF6}, {CH4}, {CO2}, {PF5}, benzene, *trans*-{[CoCl2(NH3)4]+}, staggered ethane? | look for the opposite partner
 : **{SF6}, {CO2}, benzene, *trans*-{[CoCl2(NH3)4]+} and staggered ethane.** Every atom has an equal partner on the opposite side. In {CH4} and {PF5} this is not so. (For the complex the H atoms of {NH3} are ignored.)

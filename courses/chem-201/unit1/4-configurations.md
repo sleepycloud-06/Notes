@@ -14,7 +14,7 @@ One place needs an explanation. Why is 4s filled before 3d?
 
 At potassium and calcium the 4s orbital is lower, because it penetrates to the nucleus and 3d does not. But every further proton pulls the compact 3d orbitals more strongly than the wide 4s orbital. From scandium on, 3d lies lower. In the neutral atoms two electrons still stay in 4s, because the 3d orbitals are small and it costs energy to crowd many electrons into them. In an ion that crowding is outweighed, and 4s is empty.
 
-Two exceptions in the first row are worth remembering: chromium is [Ar]3d^54s^1 and copper is [Ar]3d^{10}4s^1. The second and third rows have more of them, for example Pd, which is [Kr]4d^{10}.
+Two exceptions in the first row are worth remembering: chromium is [Ar]3d^{5}4s^1 and copper is [Ar]3d^{10}4s^1. The second and third rows have more of them, for example Pd, which is [Kr]4d^{10}.
 
 ### 讲解: 先填 4s，也先丢 4s
 填充顺序不用死记，按周期表一行一行读就行。
@@ -67,8 +67,8 @@ d^5 有 10 对。第六个电子只能反着放进已有电子的轨道：一点
 锰和铁的第三电离能就是最好的例子：{Mn^2+}（d^5）很难再丢一个，{Fe^2+}（d^6）很容易。
 
 ## Common confusions | why each one is tempting
-- **“{Fe^2+} is [Ar]3d^44s^2.”** The electrons are filled in the order 4s, 3d, so you want to remove them in reverse. But 4s leaves first: [Ar]3d^6.
-- **“d^n counts all valence electrons of the metal.”** Only for the ion. The atom of iron is 3d^64s^2, with eight valence electrons.
+- **“{Fe^2+} is [Ar]3d^{4}4s^2.”** The electrons are filled in the order 4s, 3d, so you want to remove them in reverse. But 4s leaves first: [Ar]3d^6.
+- **“d^n counts all valence electrons of the metal.”** Only for the ion. The atom of iron is 3d^{6}4s^2, with eight valence electrons.
 - **“Half-filled shells are always the most stable, so atoms try to reach them.”** The effect is small. It decides only when other energies nearly balance, as in Cr.
 - **“Hund’s rule says electrons go into separate orbitals.”** That is half of it. The other half is that their spins are parallel.
 
@@ -78,7 +78,7 @@ d^5 有 10 对。第六个电子只能反着放进已有电子的轨道：一点
 
 atoms :: 4s fills first, because it penetrates
 ions :: 4s leaves first, because 3d lies lower from Sc on
-exceptions :: Cr 3d^54s^1, Cu 3d^{10}4s^1
+exceptions :: Cr 3d^{5}4s^1, Cu 3d^{10}4s^1
 
 ### Exchange energy
 <svg xmlns="http://www.w3.org/2000/svg" width="400" height="90" viewBox="0 0 480 108" role="img" aria-label="Two ways to put four electrons into five d orbitals: one in each with parallel spins, or two pairs. The first has six pairs of parallel spins, the second two" font-size="13.5" fill="var(--ink)"><path d="M37 46L63 46" fill="none" stroke="var(--ink)" stroke-width="2.2"/><path d="M50 54.4V34.4M50 34.4l-3.2 6M50 34.4l3.2 6" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round"/><path d="M71 46L97 46" fill="none" stroke="var(--ink)" stroke-width="2.2"/><path d="M84 54.4V34.4M84 34.4l-3.2 6M84 34.4l3.2 6" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round"/><path d="M105 46L131 46" fill="none" stroke="var(--ink)" stroke-width="2.2"/><path d="M118 54.4V34.4M118 34.4l-3.2 6M118 34.4l3.2 6" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round"/><path d="M139 46L165 46" fill="none" stroke="var(--ink)" stroke-width="2.2"/><path d="M152 54.4V34.4M152 34.4l-3.2 6M152 34.4l3.2 6" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round"/><path d="M173 46L199 46" fill="none" stroke="var(--ink)" stroke-width="2.2"/><text x="118" y="80" text-anchor="middle">4 parallel spins</text><text x="118" y="98" text-anchor="middle" font-size="12.5" fill="var(--move)">6 exchange pairs</text><path d="M279 46L305 46" fill="none" stroke="var(--ink)" stroke-width="2.2"/><path d="M287.4 54.4V34.4M287.4 34.4l-3.2 6M287.4 34.4l3.2 6" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round"/><path d="M296.6 34.4V54.4M296.6 54.4l-3.2 -6M296.6 54.4l3.2 -6" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round"/><path d="M313 46L339 46" fill="none" stroke="var(--ink)" stroke-width="2.2"/><path d="M321.4 54.4V34.4M321.4 34.4l-3.2 6M321.4 34.4l3.2 6" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round"/><path d="M330.6 34.4V54.4M330.6 54.4l-3.2 -6M330.6 54.4l3.2 -6" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round"/><path d="M347 46L373 46" fill="none" stroke="var(--ink)" stroke-width="2.2"/><path d="M381 46L407 46" fill="none" stroke="var(--ink)" stroke-width="2.2"/><path d="M415 46L441 46" fill="none" stroke="var(--ink)" stroke-width="2.2"/><text x="360" y="80" text-anchor="middle">2 up, 2 down</text><text x="360" y="98" text-anchor="middle" font-size="12.5" fill="var(--muted)">2 exchange pairs</text></svg>
@@ -93,7 +93,7 @@ check :: {Fe^3+} 8 − 3 = d^5 · {Co^3+} 9 − 3 = d^6 · {Pt^2+} 10 − 2 = d^
 
 ## [practice] Check yourself | try first, then open the answer
 ? Write the configurations of Cr, {Cr^3+}, Cu, {Cu+} and {Cu^2+}. | atoms and ions
-: Cr [Ar]3d^54s^1; {Cr^3+} [Ar]3d^3; Cu [Ar]3d^{10}4s^1; {Cu+} [Ar]3d^{10}; {Cu^2+} [Ar]3d^9.
+: Cr [Ar]3d^{5}4s^1; {Cr^3+} [Ar]3d^3; Cu [Ar]3d^{10}4s^1; {Cu+} [Ar]3d^{10}; {Cu^2+} [Ar]3d^9.
 
 ? How many d electrons do {Ru^3+}, {Pt^4+}, {Mo^6+} and {Rh+} have? | group minus oxidation state
 : 8 − 3 = **d^5**; 10 − 4 = **d^6**; 6 − 6 = **d^0**; 9 − 1 = **d^8**.

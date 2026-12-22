@@ -172,6 +172,13 @@ window.CATALOG = {
       "seal": "晶",
       "notes": [
         {
+          "file": "self-check.html",
+          "title": "Self-Check: Which Units Do I Need?",
+          "covers": "A self-check over the whole course: 36 questions on all twelve units, each with a link to the section that explains it, and the main rules of the course on five cards.",
+          "topics": ["self-check", "review of all units", "configurations", "molecular orbitals", "point groups", "unit cells", "acids", "Latimer diagram", "Wade's rules", "isomers", "ligand field", "spectra", "reaction mechanisms", "18-electron rule", "自测", "总复习", "查漏补缺"],
+          "updated": "2026-12-22"
+        },
+        {
           "file": "unit1-atoms.html",
           "title": "Unit 1: Atoms and Periodic Trends",
           "covers": "Weller chapters 1 and 9: orbitals and nodes, radial functions and penetration, effective nuclear charge and Slater's rules, electron configurations of atoms and ions, radii, ionization energy, electron affinity and electronegativity.",
