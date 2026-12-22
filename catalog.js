@@ -247,6 +247,13 @@ window.CATALOG = {
           "covers": "Weller chapter 23: labile and inert complexes, associative, dissociative and interchange mechanisms, substitution at square-planar and octahedral complexes, the trans effect, base hydrolysis, and electron transfer.",
           "topics": ["labile", "inert", "substitution mechanism", "associative", "dissociative", "interchange", "rate law", "square planar", "trans effect", "trans influence", "cisplatin", "base hydrolysis", "inner sphere", "outer sphere", "Marcus theory", "反应机理", "配体取代", "反位效应", "电子转移"],
           "updated": "2026-12-22"
+        },
+        {
+          "file": "unit12-organometallics.html",
+          "title": "Unit 12: Organometallic Chemistry",
+          "covers": "Weller chapter 24, with parts of chapter 31: counting to 18 electrons, metal carbonyls and back-bonding, alkenes, hydrogen, phosphines, carbenes and Cp, metal–metal bonds, the basic reaction steps, and catalytic cycles.",
+          "topics": ["18-electron rule", "L and X ligands", "hapticity", "metal carbonyls", "back-bonding", "infrared of CO", "ferrocene", "carbenes", "metal–metal bonds", "quadruple bond", "oxidative addition", "reductive elimination", "migratory insertion", "β-hydride elimination", "σ-bond metathesis", "Wilkinson catalyst", "Monsanto process", "cross-coupling", "有机金属", "十八电子规则", "反馈键", "催化循环"],
+          "updated": "2026-12-22"
         }
       ]
     }
