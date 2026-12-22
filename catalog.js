@@ -240,6 +240,13 @@ window.CATALOG = {
           "covers": "Weller chapter 22, second part: color and absorption, selection rules, term symbols, Tanabe–Sugano diagrams, the parameters Δ and B, charge transfer, and light emission.",
           "topics": ["color of complexes", "complementary colors", "selection rules", "Laporte rule", "spin rule", "term symbols", "Hund's rules", "Orgel diagram", "Tanabe–Sugano diagram", "Racah parameter", "nephelauxetic effect", "charge transfer", "LMCT", "MLCT", "luminescence", "ruby", "光谱", "颜色", "谱项", "选律", "电荷转移"],
           "updated": "2026-12-22"
+        },
+        {
+          "file": "unit11-reactions.html",
+          "title": "Unit 11: Reactions of Complexes",
+          "covers": "Weller chapter 23: labile and inert complexes, associative, dissociative and interchange mechanisms, substitution at square-planar and octahedral complexes, the trans effect, base hydrolysis, and electron transfer.",
+          "topics": ["labile", "inert", "substitution mechanism", "associative", "dissociative", "interchange", "rate law", "square planar", "trans effect", "trans influence", "cisplatin", "base hydrolysis", "inner sphere", "outer sphere", "Marcus theory", "反应机理", "配体取代", "反位效应", "电子转移"],
+          "updated": "2026-12-22"
         }
       ]
     }
