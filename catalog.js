@@ -21,6 +21,71 @@
 window.CATALOG = {
   "courses": [
     {
+      "id": "chem-220",
+      "name": "Organic Chemistry I",
+      "code": "Chem 220",
+      "term": "Fall 2026",
+      "seal": "化",
+      "notes": [
+        {
+          "file": "ch1-bonding.html",
+          "title": "Bonding and Molecular Structure",
+          "covers": "Solomons chapter 1: the octet rule, Lewis structures and formal charge, bond-line formulas, isomers, resonance, orbitals and hybridization, and the shapes of molecules.",
+          "topics": ["octet rule", "polar bonds", "Lewis structures", "formal charge", "bond-line formulas", "isomers", "degrees of unsaturation", "resonance", "hybridization", "VSEPR", "共振", "杂化轨道"],
+          "updated": "2026-12-22"
+        },
+        {
+          "file": "ch2-functional-groups.html",
+          "title": "Functional Groups, Forces and IR",
+          "covers": "Solomons chapter 2: polar molecules, the functional groups, the forces between molecules, boiling points and solubility, and reading an infrared spectrum.",
+          "topics": ["dipole moment", "functional groups", "hydrogen bonds", "boiling points", "solubility", "IR spectroscopy", "carbonyl", "官能团", "红外光谱"],
+          "updated": "2026-12-22"
+        },
+        {
+          "file": "ch3-acids.html",
+          "title": "Acids and Bases",
+          "covers": "Solomons chapter 3: curved arrows, Brønsted and Lewis acids, pKa, predicting equilibria, what makes an acid strong, energy and rate, and the role of the solvent.",
+          "topics": ["curved arrows", "Brønsted acids", "Lewis acids", "pKa", "acid strength", "ARIO", "induction", "equilibrium", "leveling effect", "酸碱", "弯箭头"],
+          "updated": "2026-12-22"
+        },
+        {
+          "file": "ch4-shapes.html",
+          "title": "Names and Shapes of Alkanes",
+          "covers": "Solomons chapter 4: naming molecules, Newman projections, ring strain, the chair and its substituents, fused rings, and making alkanes.",
+          "topics": ["IUPAC names", "conformations", "Newman projections", "ring strain", "cyclohexane chair", "ring flip", "axial and equatorial", "decalin", "hydrogenation", "命名", "构象", "椅式"],
+          "updated": "2026-12-22"
+        },
+        {
+          "file": "ch5-stereochemistry.html",
+          "title": "Stereochemistry",
+          "covers": "Solomons chapter 5: chirality, R and S names, optical activity, racemates, diastereomers and meso compounds, and stereochemistry in rings.",
+          "topics": ["chirality", "chiral centers", "enantiomers", "R and S", "optical activity", "enantiomeric excess", "racemates", "diastereomers", "meso compounds", "手性", "立体化学"],
+          "updated": "2026-12-22"
+        },
+        {
+          "file": "ch6-substitution.html",
+          "title": "Nucleophilic Substitution",
+          "covers": "Solomons chapter 6: alkyl halides, nucleophiles and leaving groups, the SN2 and SN1 mechanisms, what decides the speed, and choosing between the two.",
+          "topics": ["SN1", "SN2", "alkyl halides", "nucleophiles", "leaving groups", "inversion", "carbocations", "hyperconjugation", "solvent effects", "亲核取代"],
+          "updated": "2026-12-22"
+        },
+        {
+          "file": "ch7-elimination.html",
+          "title": "Alkenes and Alkynes, Making Them",
+          "covers": "Solomons chapter 7: E and Z names, alkene stability, E2 and E1, substitution against elimination, dehydration and rearrangements, alkynes, hydrogenation, and a first look at synthesis.",
+          "topics": ["E and Z", "E1", "E2", "Zaitsev's rule", "elimination", "dehydration", "carbocation rearrangements", "alkynide ions", "Lindlar's catalyst", "hydrogenation", "消除反应", "烯烃"],
+          "updated": "2026-12-22"
+        },
+        {
+          "file": "ch8-additions.html",
+          "title": "Additions to Alkenes and Alkynes",
+          "covers": "Solomons chapter 8: adding HX and water, oxymercuration, hydroboration, halogens and halohydrins, oxidation and ozone, the same reactions on alkynes, and planning a synthesis.",
+          "topics": ["Markovnikov's rule", "hydration", "oxymercuration", "hydroboration", "bromination", "halohydrins", "diols", "ozonolysis", "tautomers", "synthesis planning", "加成反应", "炔烃"],
+          "updated": "2026-12-22"
+        }
+      ]
+    },
+    {
       "id": "phys-142",
       "name": "Honors Electricity and Magnetism",
       "code": "Phys 142",
