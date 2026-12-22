@@ -1,0 +1,122 @@
+<!doctype html>
+<!-- TEMPLATE. Copy this file to courses/<course-id>/<note-name>.html, replace all of the sample content,
+     and remove data-template from <body>. The paths are already right for a note in a course folder.
+     AGENTS.md says what goes in each part. Leave out any part the topic does not need. -->
+<html lang="en" data-color="blue">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Note template</title>
+<style>:root{--ink:#1b2230;--muted:#5a6475;--surface:#ffffff;--arrow:#c2255c}</style>
+<link rel="stylesheet" href="../../assets/note.css">
+<script src="../../assets/note.js" defer></script>
+</head>
+<body data-template>
+<main>
+
+<header class="hero">
+  <p class="kicker">Course name · Final review</p>
+  <h1>Note template</h1>
+  <p class="lead">One or two sentences: what this note covers and what the reader can do after it. The sample topic here is first-order decay.</p>
+  <p class="src">Made from: lecture slides 1–4, textbook chapter 14, the 2025 final.</p>
+</header>
+
+<!-- Optional. Groups sections in a long review. -->
+<div class="partdiv" id="part1"><p class="pk">Part 1 · Chapter 14</p><h2>First-order decay</h2></div>
+
+<!-- One section per topic, numbered straight through the note: s1, s2, s3 … -->
+<section id="s1">
+<div class="sechead"><span class="part">1</span><div><h2>Rate and half-life</h2><p class="sub">Textbook 14.4 · on every exam</p></div></div>
+<div class="cards">
+
+<article class="rcard" id="s1-c1">
+  <div class="rhead"><h3>How the amount falls</h3><span class="sec-tag">Slides 2, p. 5</span></div>
+  <!-- Only codes from the reader's own past papers. No past papers: leave this row out. -->
+  <div class="seenrow">On past exams: <span class="seen"><i>F25 2d</i><i>E2-25 4a</i></span></div>
+  <div class="prose">
+    <p>In a first-order process the rate depends on how much is left. As the amount falls, the rate falls with it, so every <strong>half-life</strong> removes half of what remains.</p>
+  </div>
+  <p class="eq">\( \ln\dfrac{N}{N_0} = -kt \qquad t_{1/2} = \dfrac{0.693}{k} \)</p>
+  <figure class="fig">
+    <div class="rows">
+      <svg xmlns="http://www.w3.org/2000/svg" width="380" height="196" viewBox="0 0 380 196" role="img" aria-label="Amount left against time: 100, 50, 25, 12.5 and 6.25 percent after 0 to 4 half-lives" font-family="sans-serif" font-size="12">
+        <path d="M44,18 V150 H350" fill="none" stroke="var(--ink)" stroke-width="1.5"/>
+        <path d="M44,90 H116 V150 M44,120 H188 V150" fill="none" stroke="var(--muted)" stroke-dasharray="3 4"/>
+        <path d="M44,30 C68,57.7 92,76.1 116,90 C140,103.9 164,113.1 188,120 C212,126.9 236,131.5 260,135 C284,138.5 308,140.8 332,142.5" fill="none" stroke="var(--pen)" stroke-width="2.5"/>
+        <g fill="var(--muted)" text-anchor="end"><text x="38" y="34">100%</text><text x="38" y="94">50%</text><text x="38" y="124">25%</text></g>
+        <g fill="var(--muted)" text-anchor="middle"><text x="116" y="167">1</text><text x="188" y="167">2</text><text x="260" y="167">3</text><text x="332" y="167">4</text><text x="197" y="188">half-lives</text></g>
+      </svg>
+    </div>
+    <figcaption>Each half-life removes half of what is left, so the curve flattens but never reaches zero.</figcaption>
+  </figure>
+  <div class="callout"><p class="callout-k">Key idea</p><p>Equal times remove equal fractions, not equal amounts.</p></div>
+  <ul class="traps">
+    <li>Two half-lives do not finish the job. A quarter is still left.</li>
+    <li>Only a first-order half-life is constant. In a second-order process it grows as the amount falls.</li>
+  </ul>
+  <div class="ex">
+    <div class="ex-head"><span class="ex-n">Worked example</span><h3>How old is a sample with 25% of its carbon-14 left?</h3><span class="ref">like F25 2d</span></div>
+    <div class="ex-body">
+      <p>25% is ½ × ½, so two half-lives have passed. The half-life of carbon-14 is 5,730 years.</p>
+      <p>Age = 2 × 5,730 = <strong>11,460 years</strong>.</p>
+    </div>
+  </div>
+  <details><summary>Why is the half-life constant?</summary><p>Put N = ½N<sub>0</sub> into the equation. N<sub>0</sub> cancels and leaves only k, so the starting amount does not matter.</p></details>
+</article>
+
+<!-- The few lines worth copying by hand. Keep it short. -->
+<article class="rcard copy" id="s1-c2">
+  <div class="rhead"><h3>Notes to copy</h3></div>
+  <div class="callout notes"><p class="callout-k">Write these down</p>
+    <ul>
+      <li>First order: rate = kN.</li>
+      <li>After n half-lives, (½)<sup>n</sup> is left.</li>
+      <li>Large k means a short half-life.</li>
+    </ul>
+  </div>
+</article>
+
+</div>
+</section>
+
+<section id="s2">
+<div class="sechead"><span class="part">2</span><div><h2>Choosing the equation</h2><p class="sub">Textbook 14.4</p></div></div>
+<div class="cards">
+
+<article class="rcard" id="s2-c1">
+  <div class="rhead"><h3>What to use when</h3></div>
+  <div class="copybox copy"><div class="tablewrap"><table>
+    <thead><tr><th>You need</th><th>You know</th><th>Use</th></tr></thead>
+    <tbody>
+      <tr><th colspan="3" scope="rowgroup">Amount left</th></tr>
+      <tr><td>N after whole half-lives</td><td>n</td><td>halve n times</td></tr>
+      <tr><td>N at any time</td><td>k, t</td><td>\( N = N_0 e^{-kt} \)</td></tr>
+      <tr><th colspan="3" scope="rowgroup">Time and rate</th></tr>
+      <tr><td>Half-life</td><td>k</td><td>\( t_{1/2} = 0.693/k \)</td></tr>
+    </tbody>
+  </table></div></div>
+</article>
+
+<!-- Every question has a full answer. Number them section.question. -->
+<article class="rcard" id="s2-c2">
+  <div class="rhead"><h3>Practice</h3></div>
+  <div class="practice">
+    <div class="q"><span class="q-n">2.1</span><div class="q-body">
+      <p>A drug has a first-order half-life of 6 h. What percentage is left after 24 h?</p>
+      <div class="qfoot"><button type="button" class="reveal">Show answer</button><span class="src-q">like F24 3</span></div>
+      <div class="ans" hidden><p><strong>6.25%.</strong> 24 h is four half-lives: 100 → 50 → 25 → 12.5 → 6.25.</p></div>
+    </div></div>
+    <div class="q"><span class="q-n">2.2</span><div class="q-body">
+      <p>A first-order reaction is 90% complete in 50 min. Find k and the half-life.</p>
+      <div class="qfoot"><button type="button" class="reveal">Show answer</button></div>
+      <div class="ans" hidden><p>90% complete means 10% is left, so \( k = \dfrac{\ln 10}{50} = 0.0461\ \text{min}^{-1} \).</p><p>Then \( t_{1/2} = 0.693/k \) = <strong>15 min</strong>.</p></div>
+    </div></div>
+  </div>
+</article>
+
+</div>
+</section>
+
+</main>
+</body>
+</html>
