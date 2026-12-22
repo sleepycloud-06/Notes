@@ -119,6 +119,13 @@ window.CATALOG = {
           "covers": "Purcell 10.1–10.11: the dielectric constant, dipoles in a field, induced and permanent dipoles, polarization, bound charge, the displacement D, boundaries, polarized spheres, and energy and forces with dielectrics.",
           "topics": ["dielectric constant", "dipole in a field", "polarizability", "polar molecules", "polarization", "bound charge", "displacement D", "dielectric sphere", "electric susceptibility", "电介质", "极化", "束缚电荷"],
           "updated": "2026-12-22"
+        },
+        {
+          "file": "unit5-currents-and-circuits.html",
+          "title": "Unit 5: Currents and Circuits",
+          "covers": "Purcell chapter 4: current density, charge conservation, Ohm's law and why it works, resistors in series and parallel, batteries and power, Kirchhoff's rules, Thévenin's theorem, and RC circuits.",
+          "topics": ["current density", "continuity equation", "Ohm's law", "resistivity", "drift velocity", "series and parallel", "electromotive force", "internal resistance", "Kirchhoff's rules", "Thévenin's theorem", "RC circuit", "电流", "欧姆定律", "基尔霍夫"],
+          "updated": "2026-12-22"
         }
       ]
     }
