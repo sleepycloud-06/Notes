@@ -62,7 +62,7 @@ At your home the electric field has the amplitude 1.0 mV/m. The magnetic field h
 ## One wave, many names | Purcell 9.8; the examples are not from Purcell
 Radio waves, light and X-rays are all the same thing. Only the wavelength is different. A chemist uses almost all of them, because each one reaches a different part of a molecule.
 
-| Wave | What it moves |
+| Wave, \(\lambda\) | What it moves |
 |---|---|
 | Radio, 1 m | charge in antennas; nuclear spins in NMR |
 | Microwaves, 1 cm | whole molecules, which turn |
