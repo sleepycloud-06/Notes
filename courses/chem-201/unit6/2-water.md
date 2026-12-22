@@ -57,8 +57,8 @@ in practice :: about 0.6 V more is needed for a fast reaction
 
 ### Disproportionation
 test :: potential to the right > potential from the left
-{Cu+} :: 0.52 > 0.16: yes
-{Fe^2+} :: −0.44 < 0.77: no
+- **{Cu+}:** 0.52 > 0.16: yes
+- **{Fe^2+}:** −0.44 < 0.77: no
 
 ## [practice] Check yourself | try first, then open the answer
 ? Can {Cr^2+} ({Cr^3+}/{Cr^2+} −0.42 V) live in 1 M acid without air? What does it do in theory? | lower line

@@ -56,10 +56,10 @@ metal lines rise :: a gas is used up, entropy falls
 carbon line falls :: 1 mole of gas gives 2
 
 ### Ways to the metal
-Ag, Au :: heat alone
-Fe, Zn, Sn, Pb, Cu :: carbon
-Al, Mg, Na :: electrolysis
-Ti :: {TiCl4} + Mg
+- **Ag, Au:** heat alone
+- **Fe, Zn, Sn, Pb, Cu:** carbon
+- **Al, Mg, Na:** electrolysis
+- **Ti:** {TiCl4} + Mg
 
 ## [practice] Check yourself | try first, then open the answer
 ? Can aluminum reduce iron oxide at room temperature? What is the reaction called? | lower and upper

@@ -52,9 +52,9 @@ C or D :: turn the molecule over: does it look the same? Then D.
 small letter :: h: horizontal plane; v or d: only vertical planes (v in C groups, d in D groups)
 
 ### Octahedral complexes with two kinds of ligand
-{MA5B} :: C_{4v}
-{MA4B2} :: *trans* D_{4h}, *cis* C_{2v}
-{MA3B3} :: *fac* C_{3v}, *mer* C_{2v}
+- **{MA5B}:** C_{4v}
+- **{MA4B2}:** *trans* D_{4h}, *cis* C_{2v}
+- **{MA3B3}:** *fac* C_{3v}, *mer* C_{2v}
 three chelate rings :: D_3
 
 ## [practice] Check yourself | try first, then open the answer

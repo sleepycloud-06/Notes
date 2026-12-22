@@ -212,6 +212,13 @@ window.CATALOG = {
           "covers": "Weller chapter 6: standard potentials, the Nernst equation, what water allows, disproportionation, Latimer and Frost diagrams, Pourbaix diagrams, the effect of ligands, and the Ellingham diagram.",
           "topics": ["standard potential", "Nernst equation", "stability field of water", "disproportionation", "comproportionation", "Latimer diagram", "Frost diagram", "Pourbaix diagram", "complexation and potential", "Ellingham diagram", "extraction of metals", "氧化还原", "标准电势", "歧化", "能斯特方程"],
           "updated": "2026-12-22"
+        },
+        {
+          "file": "unit7-main-group.html",
+          "title": "Unit 7: Main-Group Chemistry",
+          "covers": "Weller chapters 9 to 19, selected topics: periodic patterns, hydrogen and hydrides, Groups 1 and 2, boron clusters and Wade's rules, carbon and silicates, nitrogen to sulfur, halogens and xenon.",
+          "topics": ["diagonal relationship", "inert pair effect", "hydrides", "hydrogen bond", "alkali metals", "crown ethers", "solvated electrons", "boranes", "Wade's rules", "silicates", "silicones", "Haber process", "Ostwald process", "phosphorus", "sulfuric acid", "interhalogens", "xenon fluorides", "主族元素", "惰性电子对", "硼烷", "硅酸盐"],
+          "updated": "2026-12-22"
         }
       ]
     }
