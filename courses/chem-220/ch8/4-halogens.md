@@ -5,11 +5,12 @@ Shake an alkene with bromine, and the red color vanishes at once. Two bromines h
 
 {Br2} is not polar, but as it comes close to the π electrons, its own electrons are pushed to the far end. The near bromine becomes the electrophile, and the far one leaves as bromide. The near bromine has lone pairs, and it uses one of them to hold on to the second carbon as well. The result is a three-membered ring, the **bromonium ion**:
 
-!draw C=C + BrBr{lp 0:3,1:3} -> C1C[Br+]1{bromonium ion; lp 2:2} + [Br-]{lp 0:4} | 0:0-1>1:0 1:0-1>1:1
+!draw C=C + BrBr{lp 0:3,1:3} -> C1C[Br+]1{bromonium ion; lp 2:2} + [Br-]{lp 0:4} | 0:0-1>1:0 1:0-1>1:1 1:0>0:1~-0.5
+!cap Three arrows at once: the π bond attacks bromine, bromide leaves, and a lone pair of the near bromine reaches back to the second carbon.
 
 Bromide then opens this ring from the back, just as in an S_N2 reaction. The side facing the bridge is blocked. So the two bromines end up on **opposite faces**. This is **anti addition**.
 
-!draw C1CC[C@@H]2[C@H](C1)[Br+]2{lp 6:2} + [Br-]{lp 0:4} -> Br[C@@H]1CCCC[C@H]1Br{trans, racemic} | 1:0>0:3
+!draw C1CC[C@@H]2[C@H](C1)[Br+]2{lp 6:2} + [Br-]{lp 0:4} -> Br[C@@H]1CCCC[C@H]1Br{trans, racemic} | 1:0>0:3 0:3-6>0:6
 
 The first carbon can be attacked as well as the second, so both enantiomers form. Chlorine reacts in the same way. The solvent must be inert, for example {CH2Cl2}.
 
@@ -51,11 +52,12 @@ Count the atoms in the ring that would form. Five and six are fast. If two sizes
 ## Common confusions | why each one is tempting
 - **Drawing *cis* dibromides.** The second bromine cannot come from the side of the bridge.
 - **Putting OH on the less substituted carbon of a halohydrin.** Think of the charge in the bridged ion.
+- **Forgetting the third arrow.** Without the lone pair of bromine there is no bridge, only a free cation.
 - **Letting a bromonium ion rearrange.** The bridge prevents it. (Only when the carbon is unusually good at bearing a charge may the ring open first.)
 
 ## [copy] In your notebook | drawings first, then the why
 ### The bromonium ion (wide)
-!draw C=C + BrBr{lp 0:3,1:3} -> C1C[Br+]1{lp 2:2} + [Br-]{lp 0:4} | 0:0-1>1:0 1:0-1>1:1
+!draw C=C + BrBr{lp 0:3,1:3} -> C1C[Br+]1{lp 2:2} + [Br-]{lp 0:4} | 0:0-1>1:0 1:0-1>1:1 1:0>0:1~-0.5
 !draw CC1C[Br+]1{lp 3:2} + O{lp 0:2} -> CC([OH2+])CBr{lp 2:1} | 1:0>0:1~-0.4 0:1-3>0:3
 side :: always anti; rings give *trans*
 where :: the nucleophile takes the more substituted carbon
