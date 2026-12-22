@@ -233,6 +233,13 @@ window.CATALOG = {
           "covers": "Weller chapters 20 and 22: ligand-field splitting, the spectrochemical series, high and low spin, magnetic moments, tetrahedral and square-planar complexes, the Jahn–Teller effect, the orbital picture with π donors and acceptors, and the effect on radii, enthalpies and spinels.",
           "topics": ["crystal field", "ligand field", "octahedral splitting", "spectrochemical series", "LFSE", "high spin", "low spin", "magnetic moment", "spin crossover", "tetrahedral", "square planar", "Jahn–Teller effect", "π donors", "π acceptors", "hydration enthalpy", "spinels", "晶体场", "配体场", "高自旋", "低自旋", "磁矩", "姜泰勒效应"],
           "updated": "2026-12-22"
+        },
+        {
+          "file": "unit10-spectra.html",
+          "title": "Unit 10: Color and Spectra",
+          "covers": "Weller chapter 22, second part: color and absorption, selection rules, term symbols, Tanabe–Sugano diagrams, the parameters Δ and B, charge transfer, and light emission.",
+          "topics": ["color of complexes", "complementary colors", "selection rules", "Laporte rule", "spin rule", "term symbols", "Hund's rules", "Orgel diagram", "Tanabe–Sugano diagram", "Racah parameter", "nephelauxetic effect", "charge transfer", "LMCT", "MLCT", "luminescence", "ruby", "光谱", "颜色", "谱项", "选律", "电荷转移"],
+          "updated": "2026-12-22"
         }
       ]
     }
