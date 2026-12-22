@@ -19,7 +19,7 @@ main { box-sizing: border-box; width: 100%; max-width: 1152px; min-width: 0; mar
 .shell > main { grid-column: 2; grid-row: 1; }
 p { margin: 0; }
 a { color: var(--move); }
-sub { font-size: .72em; line-height: 0; }
+sub, sup { font-size: .72em; line-height: 0; }
 h2 { margin: 2px 0 0; font: 700 29px/1.2 var(--display); text-wrap: balance; }
 h3 { margin: 10px 0 0; font-size: 17.5px; font-weight: 700; text-wrap: balance; }
 section { display: grid; gap: 18px; min-width: 0; }
@@ -93,6 +93,13 @@ div.prose { display: grid; gap: 12px; }
 .ref { padding: 1px 10px; font-size: 12.5px; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; }
 .ex-body { display: grid; gap: 8px; max-width: 84ch; }
 
+/* ---------- formulas (drawn by KaTeX) ---------- */
+html .katex { font-size: 1.1em; white-space: nowrap; } /* digits and capitals as tall as those of the text around them */
+html .katex-display { margin: 8px 0; }
+.katex .sign { font: calc(1em / 1.1) var(--body); } /* the comma or period after a formula, in the type of the text */
+.rv .katex-base { margin: .1em 0; } /* tall formulas on neighboring lines keep apart */
+.eq.copy:has(.katex) { min-width: 186px; padding-top: 17px; } /* room for the label above a tall or short formula */
+
 /* ---------- figures ---------- */
 .fig { display: grid; gap: 6px; justify-items: center; min-width: 0; margin: 0; padding: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
 .fig figcaption, .lab { font-size: 13px; color: var(--muted); text-align: center; }
@@ -117,6 +124,7 @@ tbody th { font-size: 13.5px; font-weight: 700; color: var(--ink); background: v
 .rtable table { min-width: 1040px; }
 .rtable td:first-child { min-width: 190px; }
 .rtable td:last-child { min-width: 110px; font: 11.5px/1.6 var(--mono); color: var(--muted); }
+table:has(.katex), table:has(.katex) td:first-child { min-width: 0; } /* a table of formulas is only as wide as they are */
 
 /* ---------- 朱批: the one color that means "write this down" ---------- */
 .copy { position: relative; }
@@ -209,6 +217,7 @@ footer { max-width: 80ch; padding-top: 14px; border-top: 2px solid var(--ink); f
 @media (max-width: 900px) { .rv.side { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 760px) { .split { grid-template-columns: 1fr; } .reqlist { columns: 1; } }
 @media (max-width: 640px) { .rv dl { grid-template-columns: 1fr; } .rv dt { white-space: normal; } }
+@media (max-width: 640px) { html .katex.long, html .katex-display > .katex { white-space: normal; } .katex-base { margin: .12em 0; } table:has(.katex) :is(th, td) { padding: 9px 7px; } } /* a phone may break a long formula after = or + */
 @media (prefers-reduced-motion: reduce) { .sidebar, .theme i, .theme i::before { transition: none; } }
 @media print {
   body { background: none; }

@@ -4,24 +4,24 @@
 The Earth's field turns a compass needle, but it does not drag it north. A nail, on the other hand, jumps to a magnet. The difference is that the field of the magnet changes from place to place.
 
 <svg xmlns="http://www.w3.org/2000/svg" width="330" height="206" viewBox="0 0 330 206" role="img" aria-label="A current ring seen from the side in a field whose lines spread upward. The outward part of the field pushes both sides of the ring down, toward the stronger field" font-size="14" fill="var(--ink)"><path d="M91 200L89.6 182.9L86.4 162L81.8 139.2L76.1 116.4L69.1 91.7L60.5 65.1L51 38.5L40 10" fill="none" style="stroke:var(--arrow)" stroke-width="1.4" opacity="0.75"/><path d="M55.9 51.8L61.7 58.2L55.4 60.5Z" fill="var(--arrow)" opacity="0.75"/><path d="M106 200L105.1 182.9L103 162L99.8 139.2L96.1 116.4L91.4 91.7L85.7 65.1L79.4 38.5L72 10" fill="none" style="stroke:var(--arrow)" stroke-width="1.4" opacity="0.75"/><path d="M82.6 51.8L87.7 58.8L81.2 60.4Z" fill="var(--arrow)" opacity="0.75"/><path d="M121 200L119.5 162L116 116.4L110.8 65.1L104 10" fill="none" style="stroke:var(--arrow)" stroke-width="1.4" opacity="0.75"/><path d="M109.3 51.8L113.6 59.3L106.9 60.1Z" fill="var(--arrow)" opacity="0.75"/><path d="M136 200L136 10" fill="none" style="stroke:var(--arrow)" stroke-width="1.4" opacity="0.75"/><path d="M136 51.8L139.4 59.8L132.6 59.8Z" fill="var(--arrow)" opacity="0.75"/><path d="M151 200L152.5 162L156 116.4L161.2 65.1L168 10" fill="none" style="stroke:var(--arrow)" stroke-width="1.4" opacity="0.75"/><path d="M162.7 51.8L165.1 60.1L158.4 59.3Z" fill="var(--arrow)" opacity="0.75"/><path d="M166 200L166.9 182.9L169 162L172.2 139.2L175.9 116.4L180.6 91.7L186.3 65.1L192.6 38.5L200 10" fill="none" style="stroke:var(--arrow)" stroke-width="1.4" opacity="0.75"/><path d="M189.4 51.8L190.8 60.4L184.3 58.8Z" fill="var(--arrow)" opacity="0.75"/><path d="M181 200L182.4 182.9L185.6 162L190.2 139.2L195.9 116.4L202.9 91.7L211.5 65.1L221 38.5L232 10" fill="none" style="stroke:var(--arrow)" stroke-width="1.4" opacity="0.75"/><path d="M216.1 51.8L216.6 60.5L210.3 58.2Z" fill="var(--arrow)" opacity="0.75"/><path d="M78 96L194 96" stroke="var(--kaki)" stroke-width="1.4" stroke-dasharray="4 3"/><path d="M78 106L78 141.2" stroke="var(--plum)" stroke-width="3"/><path d="M78 150L73.4 139L82.6 139Z" fill="var(--plum)"/><path d="M78 96L51.2 96" style="stroke:var(--arrow)" stroke-width="2.2"/><path d="M44 96L53 92.2L53 99.8Z" fill="var(--arrow)"/><path d="M194 106L194 141.2" stroke="var(--plum)" stroke-width="3"/><path d="M194 150L189.4 139L198.6 139Z" fill="var(--plum)"/><path d="M194 96L220.8 96" style="stroke:var(--arrow)" stroke-width="2.2"/><path d="M228 96L219 99.8L219 92.2Z" fill="var(--arrow)"/><circle cx="78" cy="96" r="9" fill="var(--surface)" stroke="var(--kaki)" stroke-width="2"/><circle cx="78" cy="96" r="2.9" fill="var(--kaki)"/><circle cx="194" cy="96" r="9" fill="var(--surface)" stroke="var(--kaki)" stroke-width="2"/><path d="M188.4 90.4L199.6 101.6M199.6 90.4L188.4 101.6" fill="none" stroke="var(--kaki)" stroke-width="2"/><text x="234" y="101" fill="var(--arrow)" font-size="15" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan font-style="italic">B</tspan><tspan dy="0.28em" font-size="75%">r</tspan></text><path d="M136 92L136 56.8" stroke="var(--move2)" stroke-width="3"/><path d="M136 48L140.6 59L131.4 59Z" fill="var(--move2)"/><text x="145" y="58" fill="var(--move2)" font-size="16" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan font-weight="700">m</tspan></text><text x="203" y="146" fill="var(--plum)" font-size="16" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan font-weight="700">F</tspan></text><text x="248" y="178" fill="var(--arrow)" font-size="13">strong field</text><text x="248" y="30" fill="var(--arrow)" font-size="13">weak field</text></svg>
-!cap A ring in a field that spreads upward. Because of the part \(B_r,\) both sides are pushed down.
+!cap A ring in a field that spreads upward. Because of the part \(B_r\), both sides are pushed down.
 
 1. **The lines spread,** so at the wire the field has a part \(B_r\) that points outward.
-2. **This part pushes every piece of the ring down.** Added up around the ring: \(F=2\pi r\,IB_r.\)
-3. **\(B_r\) is not free,** because \({\nabla\cdot\mathbf{B}}=0.\) In a flat cylinder of radius \(r\) and height \(\Delta z,\) what leaves through the side is missing at the top: \(2\pi r\,\Delta z\,B_r=-\pi r^2\,\Delta B_z.\)
-4. **Put it together,** counting up as positive: \(F=\pi r^2I\,\cfrac{dB_z}{dz}=m\,\cfrac{dB_z}{dz}.\)
+2. **This part pushes every piece of the ring down.** Added up around the ring: \(F=2\pi r\,IB_r\).
+3. **\(B_r\) is not free,** because \(\nabla\cdot\mathbf{B}=0\). In a flat cylinder of radius \(r\) and height \(\Delta z\), what leaves through the side is missing at the top: \(2\pi r\,\Delta z\,B_r=-\pi r^2\,\Delta B_z\).
+4. **Put it together,** counting up as positive: \[F=\pi r^2I\,\frac{dB_z}{dz}=m\,\frac{dB_z}{dz}\]
 
-!copy \(F=m\,\cfrac{dB_z}{dz};\) in general \(\mathbf{F}=\nabla({\mathbf{m}\cdot\mathbf{B}})\)
+!copy \(F=m\,\frac{dB_z}{dz}\); in general \(\mathbf{F}=\nabla(\mathbf{m}\cdot\mathbf{B})\)
 
-So a moment *along* the field is pulled toward the stronger field, and a moment *against* the field is pushed toward the weaker one. The energy \(-{\mathbf{m}\cdot\mathbf{B}}\) says the same: a moment along the field has less energy where the field is stronger. What counts is not how strong the field is, but how fast it changes.
+So a moment *along* the field is pulled toward the stronger field, and a moment *against* the field is pushed toward the weaker one. The energy \(-\mathbf{m}\cdot\mathbf{B}\) says the same: a moment along the field has less energy where the field is stronger. What counts is not how strong the field is, but how fast it changes.
 
 ### Worked example: Lifting a small magnet
-A small disk magnet has the moment \(0.14\ \text{A·m}^2\) and a mass of 7.0 g. To hold it in the air, the force must equal its weight: \(m\,\cfrac{dB_z}{dz}=0.069\ \text{N}.\) So the field has to change by 0.49 T per meter, or 5 mT per centimeter. Close to another magnet this is easy to get.
+A small disk magnet has the moment 0.14 A·m^2 and a mass of 7.0 g. To hold it in the air, the force must equal its weight: \[m\,\frac{dB_z}{dz}=0.069\,\mathrm{N}\] So the field has to change by 0.49 T per meter, or 5 mT per centimeter. Close to another magnet this is easy to get.
 
 ### 讲解: 要有梯度，才有净力
-均匀磁场里，圆环各处受的力互相抵消。磁场向上散开时，圆环处的磁场有一个向外的分量 \(B_r\text{，}\)它对环上每一段电流都产生向下的力，这些力同方向，加起来就是净力。
+均匀磁场里，圆环各处受的力互相抵消。磁场向上散开时，圆环处的磁场有一个向外的分量 \(B_r\)，它对环上每一段电流都产生向下的力，这些力同方向，加起来就是净力。
 
-而 \({\nabla\cdot\mathbf{B}}=0\) 把“散开的程度”和“沿轴减弱的快慢”联系起来，结果就是 \(F=m\,dB_z/dz\text{。}\)
+而 \(\nabla\cdot\mathbf{B}=0\) 把“散开的程度”和“沿轴减弱的快慢”联系起来，结果就是 \(F=m\,dB_z/dz\)。
 
 结论要会用文字说：磁矩顺着磁场，被拉向强场区；磁矩逆着磁场，被推向弱场区。
 
@@ -42,7 +42,7 @@ There is one more clue. If you make the coil half as strong, the force on the fi
 Electricity knows no diamagnetism. A charged balloon attracts every neutral thing (Unit 4, section 2), and never pushes it away. So something new must be going on in these atoms. The next section shows what.
 
 ### Worked example: Water that floats
-The push on one kilogram of water is 0.22 N, but its weight is 9.8 N, 45 times as much. The force is proportional to \(B\,\cfrac{dB}{dz},\) which is \(1.8\cdot17=31\ \text{T}^2/\text{m}\) in this coil. To make water float, it would have to be 45 times larger, about \(1400\ \text{T}^2/\text{m}.\)
+The push on one kilogram of water is 0.22 N, but its weight is 9.8 N, 45 times as much. The force is proportional to \(B\,dB/dz\), which is \(1.8\cdot17=31\,\mathrm{T^2/m}\) in this coil. To make water float, it would have to be 45 times larger, about \(1400\,\mathrm{T^2/m}\).
 
 Some coils reach this, for example with 14 T that change by 100 T per meter. In such a coil drops of water float, and once even a living frog did. (The frog is not in Purcell.)
 
@@ -84,25 +84,25 @@ ferromagnetic :: iron, nickel, cobalt; very strong
 
 **思路** 第三种说法：第一个的 N 极对着第二个的 S 极，异极相吸。三种看法必须一致。
 
-? Two small magnets with the moments \(m_1\) and \(m_2\) point along the same axis, at the distance \(z.\) (a) Show that the force between them is \(\cfrac{3\mu_0}{2\pi}\,\cfrac{m_1m_2}{z^4}.\) (b) Find it for two magnets of \(0.14\ \text{A·m}^2\) at a distance of 3.0 cm. | force between two magnets
-: (a) The field of the first is \(B=\cfrac{\mu_0m_1}{2\pi z^3}.\) Its slope has the size \(\cfrac{dB}{dz}=\cfrac{3\mu_0m_1}{2\pi z^4}.\) Times \(m_2\) this is the force.
+? Two small magnets with the moments \(m_1\) and \(m_2\) point along the same axis, at the distance \(z\). (a) Show that the force between them is \[F=\frac{3\mu_0}{2\pi}\,\frac{m_1m_2}{z^4}\] (b) Find it for two magnets of 0.14 A·m^2 at a distance of 3.0 cm. | force between two magnets
+: (a) The field of the first is \[B=\frac{\mu_0m_1}{2\pi z^3}\] Its slope has the size \[\frac{dB}{dz}=\frac{3\mu_0m_1}{2\pi z^4}\] Times \(m_2\) this is the force.
 
-(b) \(F=({6\times10^{-7}})\cfrac{(0.14)^2}{(0.030)^4}=0.015\ \text{N}.\) At half the distance it would be 16 times larger. This is why magnets snap together at the end.
+(b) \(F=({6\times10^{-7}})(0.14)^2/(0.030)^4=0.015\,\mathrm{N}\). At half the distance it would be 16 times larger. This is why magnets snap together at the end.
 
-**思路** 磁场按 \(1/z^3\text{，}\)力是它的导数，所以按 \(1/z^4\text{。}\)靠近时力增长得特别快，这就是磁铁“啪”地吸在一起的原因。
+**思路** 磁场按 \(1/z^3\)，力是它的导数，所以按 \(1/z^4\)。靠近时力增长得特别快，这就是磁铁“啪”地吸在一起的原因。
 
-? One kilogram of liquid oxygen (90 K) is pulled with 75 N where the field is 1.8 T and changes by 17 T/m. (a) What moment does this kilogram have? (b) A molecule of \(\text{O}_2\) has two electron spins that are free to turn, each with a moment of \({9.3\times10^{-24}}\ \text{A·m}^2.\) What fraction of the spins is lined up, on balance? (The molar mass is 32 g.) | Purcell 11.6, liquid oxygen
-: (a) \(m=\cfrac{F}{dB/dz}=\cfrac{75}{17}=4.4\ \text{A·m}^2.\)
+? One kilogram of liquid oxygen (90 K) is pulled with 75 N where the field is 1.8 T and changes by 17 T/m. (a) What moment does this kilogram have? (b) A molecule of \(\mathrm{O}_2\) has two electron spins that are free to turn, each with a moment of 9.3 × 10^-24 A·m^2. What fraction of the spins is lined up, on balance? (The molar mass is 32 g.) | Purcell 11.6, liquid oxygen
+: (a) \(\displaystyle m=\frac{F}{dB/dz}=\frac{75}{17}=4.4\,\mathrm{A{\cdot}m^2}\).
 
-(b) One kilogram holds \({1.9\times10^{25}}\) molecules, with \({3.8\times10^{25}}\) free spins. All together they could give \(350\ \text{A·m}^2.\) So only 1.3% are lined up, on balance. Heat keeps the others in disorder.
+(b) One kilogram holds 1.9 × 10^25 molecules, with 3.8 × 10^25 free spins. All together they could give 350 A·m^2. So only 1.3% are lined up, on balance. Heat keeps the others in disorder.
 
 **思路** 只有百分之一左右的净排列，就已经让液氧能被磁铁吸住。下一节会用 \(mB/kT\) 估算出同样的 1.3%。
 
-? The field \(\mathbf{B}\) points out of the page and grows to the right: \(B=cx.\) A small square loop with the side \(a\) and a counterclockwise current \(I\) lies in the page. Find the force by adding up its four sides, and compare it with \(\nabla({\mathbf{m}\cdot\mathbf{B}}).\) | Purcell 11.4 · harder
+? The field \(\mathbf{B}\) points out of the page and grows to the right: \(B=cx\). A small square loop with the side \(a\) and a counterclockwise current \(I\) lies in the page. Find the force by adding up its four sides, and compare it with \(\nabla(\mathbf{m}\cdot\mathbf{B})\). | Purcell 11.4 · harder
 : **Upper and lower side:** at every \(x\) the two currents run in opposite directions in the same field. Their forces cancel.
 
-**Right side,** at \(x+a{:}\) the current runs up, and up crossed with out of the page gives right. The force is \(Iac(x+a).\) **Left side,** at \(x{:}\) the current runs down, and the force is \(Iacx\) to the left. The rest is \(F=Ia^2c,\) to the right.
+**Right side,** at \(x+a\): the current runs up, and up crossed with out of the page gives right. The force is \(Iac(x+a)\). **Left side,** at \(x\): the current runs down, and the force is \(Iacx\) to the left. The rest is \(F=Ia^2c\), to the right.
 
-**The formula:** \(\mathbf{m}\) points out of the page, with \(m=Ia^2.\) So \({\mathbf{m}\cdot\mathbf{B}}=Ia^2cx,\) and its gradient is \(Ia^2c\) along \(x.\) The same.
+**The formula:** \(\mathbf{m}\) points out of the page, with \(m=Ia^2\). So \(\mathbf{m}\cdot\mathbf{B}=Ia^2cx\), and its gradient is \(Ia^2c\) along \(x\). The same.
 
-**思路** 电偶极子的公式 \((\mathbf{p}\cdot\nabla)\mathbf{E}\) 直接套到这里会得到零，是错的。磁偶极子要用 \(\nabla({\mathbf{m}\cdot\mathbf{B}})\text{。}\)
+**思路** 电偶极子的公式 \((\mathbf{p}\cdot\nabla)\mathbf{E}\) 直接套到这里会得到零，是错的。磁偶极子要用 \(\nabla(\mathbf{m}\cdot\mathbf{B})\)。

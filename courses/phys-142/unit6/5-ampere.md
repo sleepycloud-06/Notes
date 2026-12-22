@@ -3,15 +3,15 @@
 # Ampère's law | Purcell 6.2 · Schey chapter III · walk around a current and add up the field
 
 ## Walk around a current | Purcell 6.2
-Walk once around a long wire, along a circle, and add up the field along your way. Close to the wire the field is strong, but the way is short. Farther out the way is long, but the field is weak. The product is always the same: \(\cfrac{\mu_0I}{2\pi r}\cdot2\pi r=\mu_0I.\)
+Walk once around a long wire, along a circle, and add up the field along your way. Close to the wire the field is strong, but the way is short. Farther out the way is long, but the field is weak. The product is always the same: \[\frac{\mu_0I}{2\pi r}\cdot2\pi r=\mu_0I\]
 
 <svg xmlns="http://www.w3.org/2000/svg" width="344" height="176" viewBox="0 0 344 176" role="img" aria-label="A wire seen from the front with its circular field. Three closed paths: a circle around the wire, a crooked path around the wire, and a path that does not enclose it" font-size="14" fill="var(--ink)"><circle cx="100" cy="88" r="22" fill="none" style="stroke:var(--arrow)" stroke-width="1.1" opacity="0.55"/><path d="M108 67.2L115.5 68.2L112.6 73.2Z" fill="var(--arrow)" opacity="0.55"/><path d="M92 108.8L84.5 107.8L87.4 102.8Z" fill="var(--arrow)" opacity="0.55"/><circle cx="100" cy="88" r="40" fill="none" style="stroke:var(--arrow)" stroke-width="1.1" opacity="0.55"/><path d="M117 51.6L124.5 52.6L121.6 57.7Z" fill="var(--arrow)" opacity="0.55"/><path d="M83 124.4L75.5 123.4L78.4 118.3Z" fill="var(--arrow)" opacity="0.55"/><circle cx="100" cy="88" r="62" fill="none" style="stroke:var(--arrow)" stroke-width="1.1" opacity="0.55"/><path d="M128 32.6L135.5 33.5L132.6 38.6Z" fill="var(--arrow)" opacity="0.55"/><path d="M72 143.4L64.5 142.5L67.4 137.4Z" fill="var(--arrow)" opacity="0.55"/><circle cx="100" cy="88" r="84" fill="none" style="stroke:var(--arrow)" stroke-width="1.1" opacity="0.55"/><path d="M139 13.5L146.5 14.5L143.6 19.5Z" fill="var(--arrow)" opacity="0.55"/><path d="M61 162.5L53.5 161.5L56.4 156.5Z" fill="var(--arrow)" opacity="0.55"/><circle cx="100" cy="88" r="51" fill="none" stroke="var(--move2)" stroke-width="2.6"/><path d="M52.8 67.5L54.6 55.7L62.5 60.5Z" fill="var(--move2)"/><circle cx="100" cy="88" r="9" fill="var(--surface)" stroke="var(--kaki)" stroke-width="2"/><circle cx="100" cy="88" r="2.9" fill="var(--kaki)"/><text x="46" y="134" fill="var(--move2)" text-anchor="middle" font-size="15" font-weight="700" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">1</text><path d="M160.6 75.1A62 62 0 0 0 148.9 49.8L193 15.4A118 118 0 0 1 215.4 63.5Z" fill="none" stroke="var(--move2)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><text x="181.6" y="55" fill="var(--move2)" text-anchor="middle" font-size="15" font-weight="700" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">2</text><text x="230" y="52" font-size="13">1: around the wire,</text><text x="230" y="69" fill="var(--arrow)" font-size="13.5">∮<tspan font-weight="700">B</tspan>·<tspan font-style="italic">d</tspan><tspan font-weight="700">l</tspan> = <tspan font-style="italic">μ</tspan><tspan dy="0.28em" font-size="75%">0</tspan><tspan font-style="italic" dy="-0.21em">I</tspan></text><text x="230" y="108" font-size="13">2: beside it, zero.</text><text x="230" y="125" font-size="13">The two arcs</text><text x="230" y="142" font-size="13">cancel.</text></svg>
 
-What about other paths? Build them from arcs, and from steps toward the wire and away from it. The steps are perpendicular to \(\mathbf{B}\) and count nothing. An arc counts for the *angle* that it covers, no matter how far out it is. So every path that goes once around the wire gives \(\mu_0I.\) A path that does not enclose the wire covers no net angle and gives zero. You know this field already. It is the vortex of Unit 2, section 8.
+What about other paths? Build them from arcs, and from steps toward the wire and away from it. The steps are perpendicular to \(\mathbf{B}\) and count nothing. An arc counts for the *angle* that it covers, no matter how far out it is. So every path that goes once around the wire gives \(\mu_0I\). A path that does not enclose the wire covers no net angle and gives zero. You know this field already. It is the vortex of Unit 2, section 8.
 
 If there are several wires, their fields add, and so do the currents. The sign follows the right hand: curl the fingers along your walk, and the currents along your thumb count as positive.
 
-!copy \(\displaystyle\oint\mathbf{B}\cdot d\mathbf{l}=\mu_0I_{\text{enclosed}}\)
+!copy \(\oint\mathbf{B}\cdot d\mathbf{l}=\mu_0I_{\text{enclosed}}\)
 
 We have shown this only for straight wires. That it holds for every steady current, however the wire bends, is a law of nature, confirmed by experiment. It is called **Ampère's law**.
 
@@ -21,12 +21,12 @@ We have shown this only for straight wires. That it holds for every steady curre
 
 
 
-The walk is counterclockwise, so currents out of the page count as positive. Enclosed are \(+3\ \text{A}\) and \(-5\ \text{A},\) together \(-2\ \text{A}.\) So \(\oint\mathbf{B}\cdot d\mathbf{l}=-2\mu_0=-{2.5\times10^{-6}}\ \text{T·m}.\)
+The walk is counterclockwise, so currents out of the page count as positive. Enclosed are \(+3\,\mathrm{A}\) and −5 A, together −2 A. So \(\oint\mathbf{B}\cdot d\mathbf{l}=-2\mu_0=-{2.5\times10^{-6}}\,\mathrm{T{\cdot}m}\).
 
 The 2 A outside the path do change the field at every point of it. But along the whole path their contributions add up to zero.
 
 ### 讲解: 走一圈，数一数包住了多少电流
-长直导线的磁场和 \(1/r\) 成正比，圆周长和 \(r\) 成正比，乘起来与半径无关，永远是 \(\mu_0I\text{。}\)不是圆的路径可以拆成圆弧和径向小段：径向小段与磁场垂直，不贡献；圆弧的贡献只看它张开的**角度**。绕一圈正好是 \(2\pi\text{，}\)没包住导线的路径转过的净角度是零。
+长直导线的磁场和 \(1/r\) 成正比，圆周长和 \(r\) 成正比，乘起来与半径无关，永远是 \(\mu_0I\)。不是圆的路径可以拆成圆弧和径向小段：径向小段与磁场垂直，不贡献；圆弧的贡献只看它张开的**角度**。绕一圈正好是 \(2\pi\)，没包住导线的路径转过的净角度是零。
 
 这就是第 2 单元旋度那一节里的“涡旋”场。
 
@@ -43,15 +43,15 @@ Ampère's law is always true. But it gives you the field only when symmetry does
 !cap A thick wire, with one loop inside and one outside.
 
 ### Worked example: A thick wire
-A wire of the radius \(R\) carries the current \(I,\) spread evenly over its cross-section. By symmetry \(\mathbf{B}\) runs in circles around the axis, and its size depends only on \(r.\)
+A wire of the radius \(R\) carries the current \(I\), spread evenly over its cross-section. By symmetry \(\mathbf{B}\) runs in circles around the axis, and its size depends only on \(r\).
 
-**Outside:** a circle of radius \(r\) encloses the whole current. \(B\cdot2\pi r=\mu_0I,\) just as for a thin wire.
+**Outside:** a circle of radius \(r\) encloses the whole current. \(B\cdot2\pi r=\mu_0I\), just as for a thin wire.
 
-**Inside:** the circle encloses only the part \(r^2/R^2\) of the current. \(B\cdot2\pi r=\mu_0I\,\cfrac{r^2}{R^2},\) so \(B=\cfrac{\mu_0I}{2\pi R^2}\,r.\) The field starts at zero on the axis and is largest at the surface.
+**Inside:** the circle encloses only the part \(r^2/R^2\) of the current. \[B\cdot2\pi r=\mu_0I\,\frac{r^2}{R^2}\] so \[B=\frac{\mu_0I}{2\pi R^2}\,r\] The field starts at zero on the axis and is largest at the surface.
 
 ---
 
-!copy Thick wire, inside: \(B=\cfrac{\mu_0I}{2\pi R^2}\,r;\) outside: \(\cfrac{\mu_0I}{2\pi r}\)
+!copy Thick wire, inside: \(B=\frac{\mu_0I}{2\pi R^2}\,r\); outside: \(\frac{\mu_0I}{2\pi r}\)
 
 ### 讲解: 和高斯定律是一对
 安培定律永远成立，但只有对称性足够好时才能直接求出磁场：无限长的直导线、长螺线管、环形线圈、大平面电流。步骤也和高斯定律一样：先用对称性判断方向和依赖关系，再选回路，最后数电流。
@@ -61,27 +61,27 @@ A wire of the radius \(R\) carries the current \(I,\) spread evenly over its cro
 ## At every point: curl and divergence | Purcell 6.2 · Schey chapter III
 Ampère's law speaks about whole loops. Stokes' theorem (Unit 2, section 8) turns it into a statement about single points.
 
-1. **The enclosed current** is the flux of \(\mathbf{J}\) through any surface with this edge: \(I=\int\mathbf{J}\cdot d\mathbf{A}.\)
-2. **Stokes' theorem:** \(\oint\mathbf{B}\cdot d\mathbf{l}=\int({\nabla\times\mathbf{B}})\cdot d\mathbf{A}.\)
-3. **The two integrals agree for every surface,** so what stands inside them agrees at every point: \({\nabla\times\mathbf{B}}=\mu_0\mathbf{J}.\)
+1. **The enclosed current** is the flux of \(\mathbf{J}\) through any surface with this edge: \(I=\int\mathbf{J}\cdot d\mathbf{A}\).
+2. **Stokes' theorem:** \(\oint\mathbf{B}\cdot d\mathbf{l}=\int(\nabla\times\mathbf{B})\cdot d\mathbf{A}\).
+3. **The two integrals agree for every surface,** so what stands inside them agrees at every point: \(\nabla\times\mathbf{B}=\mu_0\mathbf{J}\).
 
 <svg xmlns="http://www.w3.org/2000/svg" width="330" height="178" viewBox="0 0 330 178" role="img" aria-label="Left: the electric field of a line of charge points away from it on all sides. Right: the magnetic field of a current runs around it" font-size="14" fill="var(--ink)"><path d="M92 76L135.6 76" stroke="var(--move)" stroke-width="1.7"/><path d="M142 76L134 79.4L134 72.6Z" fill="var(--move)"/><path d="M90.1 83L127.9 104.8" stroke="var(--move)" stroke-width="1.7"/><path d="M133.4 108L124.8 106.9L128.2 101.1Z" fill="var(--move)"/><path d="M85 88.1L106.8 125.9" stroke="var(--move)" stroke-width="1.7"/><path d="M110 131.4L103.1 126.2L108.9 122.8Z" fill="var(--move)"/><path d="M78 90L78 133.6" stroke="var(--move)" stroke-width="1.7"/><path d="M78 140L74.6 132L81.4 132Z" fill="var(--move)"/><path d="M71 88.1L49.2 125.9" stroke="var(--move)" stroke-width="1.7"/><path d="M46 131.4L47.1 122.8L52.9 126.2Z" fill="var(--move)"/><path d="M65.9 83L28.1 104.8" stroke="var(--move)" stroke-width="1.7"/><path d="M22.6 108L27.8 101.1L31.2 106.9Z" fill="var(--move)"/><path d="M64 76L20.4 76" stroke="var(--move)" stroke-width="1.7"/><path d="M14 76L22 72.6L22 79.4Z" fill="var(--move)"/><path d="M65.9 69L28.1 47.2" stroke="var(--move)" stroke-width="1.7"/><path d="M22.6 44L31.2 45.1L27.8 50.9Z" fill="var(--move)"/><path d="M71 63.9L49.2 26.1" stroke="var(--move)" stroke-width="1.7"/><path d="M46 20.6L52.9 25.8L47.1 29.2Z" fill="var(--move)"/><path d="M78 62L78 18.4" stroke="var(--move)" stroke-width="1.7"/><path d="M78 12L81.4 20L74.6 20Z" fill="var(--move)"/><path d="M85 63.9L106.8 26.1" stroke="var(--move)" stroke-width="1.7"/><path d="M110 20.6L108.9 29.2L103.1 25.8Z" fill="var(--move)"/><path d="M90.1 69L127.9 47.2" stroke="var(--move)" stroke-width="1.7"/><path d="M133.4 44L128.2 50.9L124.8 45.1Z" fill="var(--move)"/><circle cx="78" cy="76" r="11" fill="var(--kaki)"/><text x="78" y="80.5" fill="var(--surface)" text-anchor="middle" font-size="13.8" font-weight="700">+</text><circle cx="248" cy="76" r="22" fill="none" style="stroke:var(--arrow)" stroke-width="1.7"/><path d="M260.7 57.6L268.8 60.9L264 65.6Z" fill="var(--arrow)"/><path d="M235.3 94.4L227.2 91.1L232 86.4Z" fill="var(--arrow)"/><circle cx="248" cy="76" r="38" fill="none" style="stroke:var(--arrow)" stroke-width="1.7"/><path d="M272 46.3L280.1 49.6L275.3 54.3Z" fill="var(--arrow)"/><path d="M224 105.7L215.9 102.4L220.7 97.7Z" fill="var(--arrow)"/><circle cx="248" cy="76" r="58" fill="none" style="stroke:var(--arrow)" stroke-width="1.7"/><path d="M286.2 32.2L294.2 35.4L289.5 40.2Z" fill="var(--arrow)"/><path d="M209.8 119.8L201.8 116.6L206.5 111.8Z" fill="var(--arrow)"/><circle cx="248" cy="76" r="9" fill="var(--surface)" stroke="var(--kaki)" stroke-width="2"/><circle cx="248" cy="76" r="2.9" fill="var(--kaki)"/><text x="78" y="156" fill="var(--move)" text-anchor="middle" font-size="13.5"><tspan font-weight="700">E</tspan> spreads</text><text x="78" y="173" text-anchor="middle" font-size="13">∇·<tspan font-weight="700">E</tspan> = <tspan font-style="italic">ρ</tspan>/<tspan font-style="italic">ε</tspan><tspan dy="0.28em" font-size="75%">0</tspan><tspan dy="-0.21em">, ∇×</tspan><tspan font-weight="700">E</tspan> = 0</text><text x="248" y="156" fill="var(--arrow)" text-anchor="middle" font-size="13.5"><tspan font-weight="700">B</tspan> swirls</text><text x="248" y="173" text-anchor="middle" font-size="13">∇·<tspan font-weight="700">B</tspan> = 0, ∇×<tspan font-weight="700">B</tspan> = <tspan font-style="italic">μ</tspan><tspan dy="0.28em" font-size="75%">0</tspan><tspan font-weight="700" dy="-0.21em">J</tspan></text></svg>
 
-And the divergence? The field lines around a straight wire are closed circles. They begin nowhere and end nowhere, so nothing flows out of any small box: \({\nabla\cdot\mathbf{B}}=0.\) This holds for all currents. There are no magnetic charges on which lines of \(\mathbf{B}\) could start. If you cut a magnet in two, you do not get a north pole and a south pole. You get two complete magnets.
+And the divergence? The field lines around a straight wire are closed circles. They begin nowhere and end nowhere, so nothing flows out of any small box: \(\nabla\cdot\mathbf{B}=0\). This holds for all currents. There are no magnetic charges on which lines of \(\mathbf{B}\) could start. If you cut a magnet in two, you do not get a north pole and a south pole. You get two complete magnets.
 
 The two fields are opposites. \(\mathbf{E}\) starts on charges and has no curl. \(\mathbf{B}\) swirls around currents and has no divergence.
 
-!copy \({\nabla\times\mathbf{B}}=\mu_0\mathbf{J}\) and \({\nabla\cdot\mathbf{B}}=0\)
+!copy \(\nabla\times\mathbf{B}=\mu_0\mathbf{J}\) and \(\nabla\cdot\mathbf{B}=0\)
 
 ### Worked example: Can this be a magnetic field?
-**\(\mathbf{B}=(0,\,cx,\,0){:}\)** the divergence is zero, so it is possible. The curl has only a \(z\) component, \(\partial_xB_y=c.\) The field needs a uniform current density \(J=c/\mu_0\) along \(z.\) For \(c=0.1\ \text{T/m}\) this is \({8\times10^{4}}\ \text{A/m}^2.\)
+**\(\mathbf{B}=(0,\,cx,\,0)\):** the divergence is zero, so it is possible. The curl has only a \(z\) component, \(\partial_xB_y=c\). The field needs a uniform current density \(J=c/\mu_0\) along \(z\). For \(c=0.1\,\mathrm{T/m}\) this is 8 × 10^4 A/m^2.
 
-**\(\mathbf{B}=(cx,\,0,\,0){:}\)** the divergence is \(c,\) not zero. No current in the world can make this field.
+**\(\mathbf{B}=(cx,\,0,\,0)\):** the divergence is \(c\), not zero. No current in the world can make this field.
 
 ### 讲解: 一个发散，一个旋转
-用斯托克斯定理把回路积分换成面积分，再比较被积函数，就得到 \({\nabla\times\mathbf{B}}=\mu_0\mathbf{J}\text{：}\)哪里有电流，磁场就在哪里打转。
+用斯托克斯定理把回路积分换成面积分，再比较被积函数，就得到 \(\nabla\times\mathbf{B}=\mu_0\mathbf{J}\)：哪里有电流，磁场就在哪里打转。
 
-\({\nabla\cdot\mathbf{B}}=0\) 的意思是磁感线没有起点也没有终点，不存在“磁荷”。把磁铁切成两半，得到的是两块完整的小磁铁。
+\(\nabla\cdot\mathbf{B}=0\) 的意思是磁感线没有起点也没有终点，不存在“磁荷”。把磁铁切成两半，得到的是两块完整的小磁铁。
 
 把两个场放在一起记：电场从电荷**发散**出来，不打转；磁场绕着电流**打转**，不发散。判断一个给定的场能不能是磁场，先算散度。
 
@@ -89,7 +89,7 @@ The two fields are opposites. \(\mathbf{E}\) starts on charges and has no curl. 
 - **“The loop encloses no current, so \(\mathbf{B}=0\) on it.”** Only the *sum* along the whole loop is zero. The field itself can be strong.
 - **“Currents outside the loop have no effect.”** They do not change the sum. But they do change the field at every point.
 - **“Field lines run from the north pole to the south pole and end there.”** Inside the magnet they run back. All lines of \(\mathbf{B}\) are closed.
-- **“With Ampère's law I can find the field of any wire.”** It is true for any wire. But without symmetry you cannot solve it for \(\mathbf{B}.\) Then use the next section.
+- **“With Ampère's law I can find the field of any wire.”** It is true for any wire. But without symmetry you cannot solve it for \(\mathbf{B}\). Then use the next section.
 
 ## [copy] In your notebook | drawings first, then the why
 ### Ampère's law
@@ -97,7 +97,7 @@ The two fields are opposites. \(\mathbf{E}\) starts on charges and has no curl. 
 
 rule :: \(\oint\mathbf{B}\cdot d\mathbf{l}=\mu_0I_{\text{enclosed}}\)
 sign :: fingers along the walk, thumb = plus
-why :: \(B\propto1/r,\) circumference \(\propto r\)
+why :: \(B\propto1/r\), circumference \(\propto r\)
 
 ### Thick wire
 <svg xmlns="http://www.w3.org/2000/svg" width="303" height="157" viewBox="0 0 344 178" role="img" aria-label="Left: a thick wire seen from the front with one loop inside and one outside. Right: the field against the distance. It grows in proportion to r inside and falls as one over r outside" font-size="14" fill="var(--ink)"><circle cx="76" cy="84" r="44" fill="var(--kaki)" fill-opacity="0.16" stroke="var(--kaki)" stroke-width="1.8"/><circle cx="48" cy="56" r="2.4" fill="var(--kaki)"/><circle cx="76" cy="56" r="2.4" fill="var(--kaki)"/><circle cx="104" cy="56" r="2.4" fill="var(--kaki)"/><circle cx="48" cy="84" r="2.4" fill="var(--kaki)"/><circle cx="76" cy="84" r="2.4" fill="var(--kaki)"/><circle cx="104" cy="84" r="2.4" fill="var(--kaki)"/><circle cx="48" cy="112" r="2.4" fill="var(--kaki)"/><circle cx="76" cy="112" r="2.4" fill="var(--kaki)"/><circle cx="104" cy="112" r="2.4" fill="var(--kaki)"/><circle cx="76" cy="84" r="24" fill="none" stroke="var(--move2)" stroke-width="1.8" stroke-dasharray="5 3"/><circle cx="76" cy="84" r="66" fill="none" stroke="var(--move2)" stroke-width="1.8" stroke-dasharray="5 3"/><path d="M76 84L108.6 113.5" stroke="var(--ink)" stroke-width="1.2"/><text x="98" y="98" font-size="14" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan font-style="italic">R</tspan></text><path d="M184 134L329.6 134" stroke="var(--ink)" stroke-width="1.4"/><path d="M336 134L328 137.4L328 130.6Z" fill="var(--ink)"/><path d="M184 134L184 20.4" stroke="var(--ink)" stroke-width="1.4"/><path d="M184 14L187.4 22L180.6 22Z" fill="var(--ink)"/><path d="M184 134L224 46L228 54L232 60.7L236 66.3L240 71.1L244 75.3L250 80.7L260 87.7L266 91.1L272 94L280 97.3L288 100.2L306 105.1L326 109.2" fill="none" style="stroke:var(--arrow)" stroke-width="2.8"/><path d="M224 134L224 46" stroke="var(--muted)" stroke-width="1.1" stroke-dasharray="4 3"/><text x="224" y="151" text-anchor="middle" font-size="14"><tspan font-style="italic">R</tspan></text><text x="332" y="151" text-anchor="middle" font-size="14"><tspan font-style="italic">r</tspan></text><text x="192" y="22" fill="var(--arrow)" font-size="15"><tspan font-style="italic">B</tspan></text><text x="189" y="62" fill="var(--arrow)" font-size="13.5">∝ <tspan font-style="italic">r</tspan></text><text x="270" y="72" fill="var(--arrow)" font-size="13.5">∝ 1/<tspan font-style="italic">r</tspan></text></svg>
@@ -108,36 +108,36 @@ outside :: \(\mu_0I/2\pi r\)
 ### Two kinds of field
 <svg xmlns="http://www.w3.org/2000/svg" width="290" height="157" viewBox="0 0 330 178" role="img" aria-label="Left: the electric field of a line of charge points away from it on all sides. Right: the magnetic field of a current runs around it" font-size="14" fill="var(--ink)"><path d="M92 76L135.6 76" stroke="var(--move)" stroke-width="1.7"/><path d="M142 76L134 79.4L134 72.6Z" fill="var(--move)"/><path d="M90.1 83L127.9 104.8" stroke="var(--move)" stroke-width="1.7"/><path d="M133.4 108L124.8 106.9L128.2 101.1Z" fill="var(--move)"/><path d="M85 88.1L106.8 125.9" stroke="var(--move)" stroke-width="1.7"/><path d="M110 131.4L103.1 126.2L108.9 122.8Z" fill="var(--move)"/><path d="M78 90L78 133.6" stroke="var(--move)" stroke-width="1.7"/><path d="M78 140L74.6 132L81.4 132Z" fill="var(--move)"/><path d="M71 88.1L49.2 125.9" stroke="var(--move)" stroke-width="1.7"/><path d="M46 131.4L47.1 122.8L52.9 126.2Z" fill="var(--move)"/><path d="M65.9 83L28.1 104.8" stroke="var(--move)" stroke-width="1.7"/><path d="M22.6 108L27.8 101.1L31.2 106.9Z" fill="var(--move)"/><path d="M64 76L20.4 76" stroke="var(--move)" stroke-width="1.7"/><path d="M14 76L22 72.6L22 79.4Z" fill="var(--move)"/><path d="M65.9 69L28.1 47.2" stroke="var(--move)" stroke-width="1.7"/><path d="M22.6 44L31.2 45.1L27.8 50.9Z" fill="var(--move)"/><path d="M71 63.9L49.2 26.1" stroke="var(--move)" stroke-width="1.7"/><path d="M46 20.6L52.9 25.8L47.1 29.2Z" fill="var(--move)"/><path d="M78 62L78 18.4" stroke="var(--move)" stroke-width="1.7"/><path d="M78 12L81.4 20L74.6 20Z" fill="var(--move)"/><path d="M85 63.9L106.8 26.1" stroke="var(--move)" stroke-width="1.7"/><path d="M110 20.6L108.9 29.2L103.1 25.8Z" fill="var(--move)"/><path d="M90.1 69L127.9 47.2" stroke="var(--move)" stroke-width="1.7"/><path d="M133.4 44L128.2 50.9L124.8 45.1Z" fill="var(--move)"/><circle cx="78" cy="76" r="11" fill="var(--kaki)"/><text x="78" y="80.5" fill="var(--surface)" text-anchor="middle" font-size="13.8" font-weight="700">+</text><circle cx="248" cy="76" r="22" fill="none" style="stroke:var(--arrow)" stroke-width="1.7"/><path d="M260.7 57.6L268.8 60.9L264 65.6Z" fill="var(--arrow)"/><path d="M235.3 94.4L227.2 91.1L232 86.4Z" fill="var(--arrow)"/><circle cx="248" cy="76" r="38" fill="none" style="stroke:var(--arrow)" stroke-width="1.7"/><path d="M272 46.3L280.1 49.6L275.3 54.3Z" fill="var(--arrow)"/><path d="M224 105.7L215.9 102.4L220.7 97.7Z" fill="var(--arrow)"/><circle cx="248" cy="76" r="58" fill="none" style="stroke:var(--arrow)" stroke-width="1.7"/><path d="M286.2 32.2L294.2 35.4L289.5 40.2Z" fill="var(--arrow)"/><path d="M209.8 119.8L201.8 116.6L206.5 111.8Z" fill="var(--arrow)"/><circle cx="248" cy="76" r="9" fill="var(--surface)" stroke="var(--kaki)" stroke-width="2"/><circle cx="248" cy="76" r="2.9" fill="var(--kaki)"/><text x="78" y="156" fill="var(--move)" text-anchor="middle" font-size="13.5"><tspan font-weight="700">E</tspan> spreads</text><text x="78" y="173" text-anchor="middle" font-size="13">∇·<tspan font-weight="700">E</tspan> = <tspan font-style="italic">ρ</tspan>/<tspan font-style="italic">ε</tspan><tspan dy="0.28em" font-size="75%">0</tspan><tspan dy="-0.21em">, ∇×</tspan><tspan font-weight="700">E</tspan> = 0</text><text x="248" y="156" fill="var(--arrow)" text-anchor="middle" font-size="13.5"><tspan font-weight="700">B</tspan> swirls</text><text x="248" y="173" text-anchor="middle" font-size="13">∇·<tspan font-weight="700">B</tspan> = 0, ∇×<tspan font-weight="700">B</tspan> = <tspan font-style="italic">μ</tspan><tspan dy="0.28em" font-size="75%">0</tspan><tspan font-weight="700" dy="-0.21em">J</tspan></text></svg>
 
-no magnetic charges :: \({\nabla\cdot\mathbf{B}}=0,\) lines are closed
-currents :: \({\nabla\times\mathbf{B}}=\mu_0\mathbf{J}\)
+no magnetic charges :: \(\nabla\cdot\mathbf{B}=0\), lines are closed
+currents :: \(\nabla\times\mathbf{B}=\mu_0\mathbf{J}\)
 
 ## [practice] Check yourself | try first, then open the answer
 
 ? A straight wire with a radius of 1.0 mm carries 10 A, spread evenly. How strong is the field (a) at its surface, (b) at 0.5 mm from the axis, (c) at 1.0 cm? | a thick wire
-: (a) \(B=\cfrac{({2\times10^{-7}})(10)}{1.0\times10^{-3}}={2.0\times10^{-3}}\ \text{T}.\)
+: (a) \(\displaystyle B=\frac{({2\times10^{-7}})(10)}{1.0\times10^{-3}}={2.0\times10^{-3}}\,\mathrm{T}\).
 
-(b) Inside, the field is proportional to \(r{:}\) half as much, \({1.0\times10^{-3}}\ \text{T}.\)
+(b) Inside, the field is proportional to \(r\): half as much, 1.0 × 10^-3 T.
 
-(c) Ten times as far out as (a), so a tenth: \({2.0\times10^{-4}}\ \text{T}.\)
+(c) Ten times as far out as (a), so a tenth: 2.0 × 10^-4 T.
 
-**思路** 先算表面，再按比例推：里面正比于 \(r\text{，}\)外面反比于 \(r\text{。}\)
+**思路** 先算表面，再按比例推：里面正比于 \(r\)，外面反比于 \(r\)。
 
-? In a coaxial cable the current \(I\) runs out of the page in the inner wire (radius \(a)\) and back in the outer tube, which begins at the radius \(b.\) Find the field between the two, and outside the cable. Why are such cables used for sensitive signals? | two currents
+? In a coaxial cable the current \(I\) runs out of the page in the inner wire (radius \(a\)) and back in the outer tube, which begins at the radius \(b\). Find the field between the two, and outside the cable. Why are such cables used for sensitive signals? | two currents
 
 <svg xmlns="http://www.w3.org/2000/svg" width="210" height="164" viewBox="0 0 210 164" role="img" aria-label="A coaxial cable from the front. The current comes out of the page in the inner wire and goes back in the outer tube" font-size="14" fill="var(--ink)"><circle cx="90" cy="80" r="70" fill="var(--kaki)" fill-opacity="0.22" stroke="var(--ink)" stroke-width="1.4"/><circle cx="90" cy="80" r="56" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.4"/><circle cx="90" cy="80" r="18" fill="var(--kaki)" fill-opacity="0.3" stroke="var(--ink)" stroke-width="1.4"/><circle cx="90" cy="80" r="3.4" fill="var(--kaki)"/><path d="M146.5 96.1L153.3 102.9M153.3 96.1L146.5 102.9" fill="none" stroke="var(--kaki)" stroke-width="1.5"/><path d="M123.6 127.6L130.4 134.4M130.4 127.6L123.6 134.4" fill="none" stroke="var(--kaki)" stroke-width="1.5"/><path d="M86.6 139.6L93.4 146.4M93.4 139.6L86.6 146.4" fill="none" stroke="var(--kaki)" stroke-width="1.5"/><path d="M49.6 127.6L56.4 134.4M56.4 127.6L49.6 134.4" fill="none" stroke="var(--kaki)" stroke-width="1.5"/><path d="M26.7 96.1L33.5 102.9M33.5 96.1L26.7 102.9" fill="none" stroke="var(--kaki)" stroke-width="1.5"/><path d="M26.7 57.1L33.5 63.9M33.5 57.1L26.7 63.9" fill="none" stroke="var(--kaki)" stroke-width="1.5"/><path d="M49.6 25.6L56.4 32.4M56.4 25.6L49.6 32.4" fill="none" stroke="var(--kaki)" stroke-width="1.5"/><path d="M86.6 13.6L93.4 20.4M93.4 13.6L86.6 20.4" fill="none" stroke="var(--kaki)" stroke-width="1.5"/><path d="M123.6 25.6L130.4 32.4M130.4 25.6L123.6 32.4" fill="none" stroke="var(--kaki)" stroke-width="1.5"/><path d="M146.5 57.1L153.3 63.9M153.3 57.1L146.5 63.9" fill="none" stroke="var(--kaki)" stroke-width="1.5"/><path d="M90 80L77.3 92.7" stroke="var(--ink)" stroke-width="1.2"/><text x="68" y="112" text-anchor="middle" font-size="14"><tspan font-style="italic">a</tspan></text><path d="M90 80L129.6 40.4" stroke="var(--ink)" stroke-width="1.2"/><text x="108" y="52" text-anchor="end" font-size="14" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan font-style="italic">b</tspan></text><text x="168" y="40" fill="var(--kaki)" font-size="13">back</text><text x="168" y="86" fill="var(--kaki)" font-size="13">out</text><path d="M164 82L104 82" stroke="var(--muted)" stroke-width="1"/></svg>
 
-: **Between them** a circle encloses only the inner current: \(B=\cfrac{\mu_0I}{2\pi r},\) counterclockwise.
+: **Between them** a circle encloses only the inner current. The field runs counterclockwise, and its size is \[B=\frac{\mu_0I}{2\pi r}\]
 
-**Outside** it encloses \(I-I=0.\) By symmetry \(B\) is the same all around the circle, so \(B=0.\)
+**Outside** it encloses \(I-I=0\). By symmetry \(B\) is the same all around the circle, so \(B=0\).
 
 The cable makes no field around it. In the same way, fields from outside hardly disturb the signal.
 
 **思路** 外面磁场为零用了两步：包住的总电流为零，**并且**对称性保证 \(B\) 在圆上处处相同。缺了对称性，只能说环流为零。
 
 ? Is \(\mathbf{B}=c\,(x,\,y,\,-2z)\) a possible magnetic field in some region? If it is, what current does it need there? | curl and divergence
-: The divergence is \(c(1+1-2)=0,\) so it is possible.
+: The divergence is \(c(1+1-2)=0\), so it is possible.
 
-Every term of the curl is a derivative like \(\partial_yB_z\) or \(\partial_xB_y,\) and all of them are zero. So \(\mathbf{J}=0{:}\) no current flows in this region. The field comes from currents outside, for example from two rings with opposite currents, near the point midway between them.
+Every term of the curl is a derivative like \(\partial_yB_z\) or \(\partial_xB_y\), and all of them are zero. So \(\mathbf{J}=0\): no current flows in this region. The field comes from currents outside, for example from two rings with opposite currents, near the point midway between them.
 
 **思路** 散度为零说明“允许”，旋度为零说明“这里没有电流”。没有电流的地方也可以有磁场。
 
@@ -145,10 +145,10 @@ Every term of the curl is a derivative like \(\partial_yB_z\) or \(\partial_xB_y
 
 <svg xmlns="http://www.w3.org/2000/svg" width="230" height="176" viewBox="0 0 230 176" role="img" aria-label="A round wire with a round hole. The axis of the hole is a distance d from the axis of the wire" font-size="14" fill="var(--ink)"><circle cx="96" cy="88" r="76" fill="var(--kaki)" fill-opacity="0.2" stroke="var(--ink)" stroke-width="1.5"/><circle cx="130" cy="88" r="28" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/><circle cx="40" cy="40" r="2.4" fill="var(--kaki)"/><circle cx="68" cy="40" r="2.4" fill="var(--kaki)"/><circle cx="96" cy="40" r="2.4" fill="var(--kaki)"/><circle cx="40" cy="88" r="2.4" fill="var(--kaki)"/><circle cx="68" cy="88" r="2.4" fill="var(--kaki)"/><circle cx="96" cy="88" r="2.4" fill="var(--kaki)"/><circle cx="40" cy="136" r="2.4" fill="var(--kaki)"/><circle cx="68" cy="136" r="2.4" fill="var(--kaki)"/><circle cx="96" cy="136" r="2.4" fill="var(--kaki)"/><circle cx="130" cy="36" r="2.4" fill="var(--kaki)"/><circle cx="130" cy="140" r="2.4" fill="var(--kaki)"/><circle cx="96" cy="88" r="2.6" fill="var(--ink)"/><circle cx="130" cy="88" r="2.6" fill="var(--ink)"/><path d="M96 88L120.6 88" stroke="var(--move2)" stroke-width="2.2"/><path d="M127 88L119 91.4L119 84.6Z" fill="var(--move2)"/><text x="106" y="80" fill="var(--move2)" text-anchor="middle" font-size="15" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan font-weight="700">d</tspan></text><text x="180" y="26" fill="var(--kaki)" font-size="13.5"><tspan font-weight="700">J</tspan> out</text><path d="M118 108L118 77.6" style="stroke:var(--arrow)" stroke-width="1.6"/><path d="M118 72L120.9 79L115.1 79Z" fill="var(--arrow)"/><path d="M142 108L142 77.6" style="stroke:var(--arrow)" stroke-width="1.6"/><path d="M142 72L144.9 79L139.1 79Z" fill="var(--arrow)"/></svg>
 
-: Inside a full wire \(B=\cfrac{\mu_0I}{2\pi R^2}r=\frac12\mu_0Jr.\) With its direction this is \(\mathbf{B}=\frac12\mu_0\,{\mathbf{J}\times\mathbf{r}},\) where \(\mathbf{r}\) starts at the axis.
+: Inside a full wire \[B=\frac{\mu_0I}{2\pi R^2}r=\frac12\mu_0Jr\] With its direction this is \(\mathbf{B}=\frac12\mu_0\,\mathbf{J}\times\mathbf{r}\), where \(\mathbf{r}\) starts at the axis.
 
-Think of the wire with the hole as a full wire with \(\mathbf{J},\) plus a thinner full wire with \(-\mathbf{J}\) in the place of the hole. For the second one \(\mathbf{r}\) becomes \(\mathbf{r}-\mathbf{d}{:}\) \[\begin{aligned}\mathbf{B}&=\tfrac12\mu_0\mathbf{J}\times\mathbf{r}\\&\quad-\tfrac12\mu_0\mathbf{J}\times(\mathbf{r}-\mathbf{d})\\&=\tfrac12\mu_0\,\mathbf{J}\times\mathbf{d}\end{aligned}\]
+Think of the wire with the hole as a full wire with \(\mathbf{J}\), plus a thinner full wire with \(-\mathbf{J}\) in the place of the hole. For the second one \(\mathbf{r}\) becomes \(\mathbf{r}-\mathbf{d}\): \[\mathbf{B}=\frac12\mu_0\mathbf{J}\times\mathbf{r} -\frac12\mu_0\mathbf{J}\times(\mathbf{r}-\mathbf{d}) =\frac12\mu_0\,\mathbf{J}\times\mathbf{d}\]
 
-The position \(\mathbf{r}\) has dropped out. The field in the hole is uniform, and it is perpendicular to \(\mathbf{d}.\)
+The position \(\mathbf{r}\) has dropped out. The field in the hole is uniform, and it is perpendicular to \(\mathbf{d}\).
 
-**思路** “挖洞 = 叠加一个反向电流”，和第 1 单元里带电圆柱挖洞的做法完全一样。写成向量 \({\mathbf{J}\times\mathbf{r}}\) 以后，两项一减就出来了。
+**思路** “挖洞 = 叠加一个反向电流”，和第 1 单元里带电圆柱挖洞的做法完全一样。写成向量 \(\mathbf{J}\times\mathbf{r}\) 以后，两项一减就出来了。

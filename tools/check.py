@@ -41,6 +41,10 @@ def check_text(text):
             errors.append(f"\\left and \\right do not match in the math {m.group(0)[:50]}")
         if re.findall(r"\\begin\{(\w+\*?)\}", tex) != re.findall(r"\\end\{(\w+\*?)\}", tex)[::-1]:
             errors.append(f"\\begin and \\end do not match in the math {m.group(0)[:50]}")
+        if re.search(r"\\[cd]frac\b", tex):
+            errors.append(f"\\cfrac and \\dfrac do not fit the text; use a slash, or \\frac between \\[ and \\]: {m.group(0)[:50]}")
+        if m.group(1) and re.search(r"(?<!\\)[,.;:，。；：]\s*$", tex):
+            errors.append(f"the comma or period goes after the \\): {m.group(0)[-50:]}")
     rest = TEX.sub(" ", text)
     if re.search(r"\\[()\[\]]", rest):
         errors.append(f"math is not closed: {text[:60]}")

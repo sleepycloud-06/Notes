@@ -3,50 +3,50 @@
 ## Leaving out the bound currents | Purcell 11.10
 Put an iron core into a coil. You know the current in your wire, because an ammeter shows it. You do not know the bound current in the iron. It would be good to have a form of Ampère's law that contains only the first one.
 
-1. **Start with all currents,** free and bound: \({\nabla\times\mathbf{B}}=\mu_0(\mathbf{J}_f+{\nabla\times\mathbf{M}}).\)
-2. **Move \(\mathbf{M}\) to the left side:** \(\nabla\times\Big(\cfrac{\mathbf{B}}{\mu_0}-\mathbf{M}\Big)=\mathbf{J}_f.\)
-3. **Give the bracket a name:** \(\mathbf{H}=\cfrac{\mathbf{B}}{\mu_0}-\mathbf{M}.\) Then \({\nabla\times\mathbf{H}}=\mathbf{J}_f.\)
+1. **Start with all currents,** free and bound: \(\nabla\times\mathbf{B}=\mu_0(\mathbf{J}_f+\nabla\times\mathbf{M})\).
+2. **Move \(\mathbf{M}\) to the left side:** \[\nabla\times\left(\frac{\mathbf{B}}{\mu_0}-\mathbf{M}\right)=\mathbf{J}_f\]
+3. **Give the bracket a name:** \[\mathbf{H}=\frac{\mathbf{B}}{\mu_0}-\mathbf{M}\] Then \(\nabla\times\mathbf{H}=\mathbf{J}_f\).
 
-!copy Definition: \(\mathbf{H}=\cfrac{\mathbf{B}}{\mu_0}-\mathbf{M}\)
+!copy Definition: \(\mathbf{H}=\frac{\mathbf{B}}{\mu_0}-\mathbf{M}\)
 
-!copy \(\displaystyle\oint\mathbf{H}\cdot d\mathbf{l}=I_{\text{free}}\) enclosed
+!copy \(\oint\mathbf{H}\cdot d\mathbf{l}=I_{\text{free}}\) enclosed
 
 You have seen this move before. In Unit 4 the field \(\mathbf{D}\) left out the bound charge in the same way. \(\mathbf{H}\) is the more useful of the two, because in the laboratory free currents are easy to control, while free charges are not.
 
 <svg xmlns="http://www.w3.org/2000/svg" width="344" height="190" viewBox="0 0 344 190" role="img" aria-label="An iron ring with a coil of N turns wound around one side. A circle inside the iron links all N turns" font-size="14" fill="var(--ink)"><circle cx="112" cy="95" r="80" fill="var(--muted)" fill-opacity="0.28" stroke="var(--ink)" stroke-width="1.5"/><circle cx="112" cy="95" r="44" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/><circle cx="112" cy="95" r="62" fill="none" stroke="var(--move2)" stroke-width="2.2"/><path d="M117.8 33.1L128.4 30.7L127 38.9Z" fill="var(--move2)"/><path d="M127.7 155.2L118.6 161.1L117.1 152.8Z" fill="var(--move2)"/><path d="M78.2 75.5L36 57" stroke="var(--kaki)" stroke-width="3"/><path d="M75.4 81.7L30.5 70.8" stroke="var(--kaki)" stroke-width="3"/><path d="M73.6 88.2L27.6 85.3" stroke="var(--kaki)" stroke-width="3"/><path d="M73 95L27.2 100.1" stroke="var(--kaki)" stroke-width="3"/><path d="M73.6 101.8L29.3 114.8" stroke="var(--kaki)" stroke-width="3"/><path d="M75.4 108.3L34 128.8" stroke="var(--kaki)" stroke-width="3"/><path d="M78.2 114.5L41.1 141.8" stroke="var(--kaki)" stroke-width="3"/><path d="M112 95L157.4 52.7" stroke="var(--ink)" stroke-width="1.2"/><text x="132" y="69" text-anchor="middle" font-size="15" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan font-style="italic">r</tspan></text><circle cx="112" cy="95" r="2.4" fill="var(--ink)"/><text x="212" y="54" fill="var(--move2)" font-size="15">∮<tspan font-weight="700">H</tspan>·<tspan font-style="italic">d</tspan><tspan font-weight="700">l</tspan> = <tspan font-style="italic">NI</tspan></text><text x="212" y="82" font-size="13">counts only the coil,</text><text x="212" y="99" font-size="13">not the iron</text><text x="212" y="140" fill="var(--move2)" font-size="14"><tspan font-style="italic">H</tspan> = <tspan font-style="italic">NI</tspan>/2π<tspan font-style="italic">r</tspan></text><text x="212" y="162" fill="var(--arrow)" font-size="14"><tspan font-weight="700">B</tspan> = <tspan font-style="italic">μ</tspan><tspan font-weight="700">H</tspan></text></svg>
 
 ### Worked example: An iron ring
-A ring of iron with the radius 10 cm has 400 turns of wire that carry 0.47 A. A circle inside the iron gives \(H\cdot2\pi r=NI,\) so \(H=\cfrac{(400)(0.47)}{2\pi(0.10)}=300\) A/m. This is true for any material.
+A ring of iron with the radius 10 cm has 400 turns of wire that carry 0.47 A. A circle inside the iron gives \(H\cdot2\pi r=NI\), so \[H=\frac{(400)(0.47)}{2\pi(0.10)}=300\,\mathrm{A/m}\] This is true for any material.
 
-Without iron the field would be \(\mu_0H={3.8\times10^{-4}}\ \text{T}.\) For fairly pure iron, Purcell Figure 11.32 shows a little more than 1 T at this \(H.\) The iron makes the field about 3000 times stronger. Almost all of it comes from the bound currents.
+Without iron the field would be \(\mu_0H={3.8\times10^{-4}}\,\mathrm{T}\). For fairly pure iron, Purcell Figure 11.32 shows a little more than 1 T at this \(H\). The iron makes the field about 3000 times stronger. Almost all of it comes from the bound currents.
 
 ### 讲解: H 只数你通进去的电流
-推导只有一步：把 \({\nabla\times\mathbf{M}}\) 从右边移到左边，右边就只剩自由电流。\(\mathbf{H}\) 的环路积分只数导线里的电流，铁芯怎么反应都不影响它。
+推导只有一步：把 \(\nabla\times\mathbf{M}\) 从右边移到左边，右边就只剩自由电流。\(\mathbf{H}\) 的环路积分只数导线里的电流，铁芯怎么反应都不影响它。
 
-所以固定的做法是：先用自由电流求 \(\mathbf{H}\text{，}\)再根据材料求 \(\mathbf{B}\text{。}\)
+所以固定的做法是：先用自由电流求 \(\mathbf{H}\)，再根据材料求 \(\mathbf{B}\)。
 
-但是真正的磁场是 \(\mathbf{B}\text{，}\)电荷受的力由 \(\mathbf{B}\) 决定。\(\mathbf{H}\) 是计算工具，而且它的散度不一定为零\(\text{（}{\nabla\cdot\mathbf{H}}=-{\nabla\cdot\mathbf{M}}\text{）}\text{，}\)磁铁的两端就像它的“电荷”。
+但是真正的磁场是 \(\mathbf{B}\)，电荷受的力由 \(\mathbf{B}\) 决定。\(\mathbf{H}\) 是计算工具，而且它的散度不一定为零（\(\nabla\cdot\mathbf{H}=-\nabla\cdot\mathbf{M}\)），磁铁的两端就像它的“电荷”。
 
 ## Linear materials | Purcell 11.10
-What decides how large \(\mathbf{M}\) is? For diamagnetic and paramagnetic matter it is proportional to the field: \(\mathbf{M}=\chi_m\mathbf{H}.\) The pure number \(\chi_m\) is the **magnetic susceptibility**.
+What decides how large \(\mathbf{M}\) is? For diamagnetic and paramagnetic matter it is proportional to the field: \(\mathbf{M}=\chi_m\mathbf{H}\). The pure number \(\chi_m\) is the **magnetic susceptibility**.
 
-Put this into the definition of \(\mathbf{H}{:}\) \(\mathbf{B}=\mu_0(\mathbf{H}+\mathbf{M})=\mu_0(1+\chi_m)\mathbf{H}.\) The factor is called the **permeability** \(\mu.\) It plays the part that \(\kappa\epsilon_0\) played in Unit 4.
+Put this into the definition of \(\mathbf{H}\): \(\mathbf{B}=\mu_0(\mathbf{H}+\mathbf{M})=\mu_0(1+\chi_m)\mathbf{H}\). The factor is called the **permeability** \(\mu\). It plays the part that \(\kappa\epsilon_0\) played in Unit 4.
 
 !copy \(\mathbf{M}=\chi_m\mathbf{H}\) and \(\mathbf{B}=\mu\mathbf{H}\) with \(\mu=\mu_0(1+\chi_m)\)
 
-- **Diamagnetic** matter has \(\chi_m\) around \(-10^{-5},\) water for example \(-{0.9\times10^{-5}}.\)
-- **Paramagnetic** matter has \(\chi_m\) from about \(10^{-5}\) to \(10^{-2}.\) It grows when the sample gets colder.
-- **Iron** is not linear. If you still use \(\mu,\) then \(\mu/\mu_0\) is in the thousands, and it changes with the field.
+- **Diamagnetic** matter has \(\chi_m\) around \(-10^{-5}\), water for example −0.9 × 10^-5.
+- **Paramagnetic** matter has \(\chi_m\) from about 10^-5 to 10^-2. It grows when the sample gets colder.
+- **Iron** is not linear. If you still use \(\mu\), then \(\mu/\mu_0\) is in the thousands, and it changes with the field.
 
-Here is a difference from dielectrics. \(\kappa\) is always larger than 1, but \(\mu/\mu_0\) is a tiny bit *smaller* than 1 for most substances. For everything except iron and its relatives you may simply take \(\mu=\mu_0.\)
+Here is a difference from dielectrics. \(\kappa\) is always larger than 1, but \(\mu/\mu_0\) is a tiny bit *smaller* than 1 for most substances. For everything except iron and its relatives you may simply take \(\mu=\mu_0\).
 
 ### Worked example: A coil with three different cores
-A long coil has 2000 turns per meter and carries 0.50 A. So \(H=nI=1000\) A/m, whatever is inside.
+A long coil has 2000 turns per meter and carries 0.50 A. So \(H=nI=1000\,\mathrm{A/m}\), whatever is inside.
 
-**Empty:** \(B=\mu_0H={1.26\times10^{-3}}\ \text{T}.\) **Aluminum** \((\chi_m={2\times10^{-5}}){:}\) more by 2 parts in 100,000, which you will hardly be able to measure. **Iron** with \(\mu/\mu_0=1000{:}\) \(B=1.26\ \text{T}.\)
+**Empty:** \(B=\mu_0H={1.26\times10^{-3}}\,\mathrm{T}\). **Aluminum** (\(\chi_m={2\times10^{-5}}\)): more by 2 parts in 100,000, which you will hardly be able to measure. **Iron** with \(\mu/\mu_0=1000\): \(B=1.26\,\mathrm{T}\).
 
 ### 讲解: 大多数材料可以当成真空
-线性材料里 \(\mathbf{B}=\mu\mathbf{H}\text{，}\)\(\mu\) 的角色相当于电介质里的 \(\kappa\epsilon_0\text{。}\)不同的是，绝大多数材料的 \(\mu\) 和 \(\mu_0\) 只差十万分之一，计算时直接当真空处理。
+线性材料里 \(\mathbf{B}=\mu\mathbf{H}\)，\(\mu\) 的角色相当于电介质里的 \(\kappa\epsilon_0\)。不同的是，绝大多数材料的 \(\mu\) 和 \(\mu_0\) 只差十万分之一，计算时直接当真空处理。
 
 只有铁磁材料例外，\(\mu/\mu_0\) 可以有几千，但它不是常数，还和以前磁化的历史有关（下一节）。
 
@@ -55,9 +55,9 @@ What happens to the field when it enters iron? The two laws tell you, just as in
 
 <svg xmlns="http://www.w3.org/2000/svg" width="330" height="150" viewBox="0 0 330 150" role="img" aria-label="Two thin loops at a boundary between air and iron. A flat box shows that the perpendicular part of B is the same on both sides; a flat rectangle shows that the parallel part of H is the same" font-size="14" fill="var(--ink)"><rect x="8" y="78" width="314" height="64" fill="var(--muted)" fill-opacity="0.24"/><path d="M8 78L322 78" stroke="var(--ink)" stroke-width="1.6"/><text x="18" y="24" font-size="13.5">air</text><text x="18" y="134" font-size="13.5">iron</text><ellipse cx="104" cy="69" rx="26" ry="6" fill="var(--move2)" fill-opacity="0.15" stroke="var(--move2)" stroke-width="1.6"/><path d="M78 69L78 87A26 6 0 0 0 130 87L130 69" fill="none" stroke="var(--move2)" stroke-width="1.6"/><path d="M104 64L104 38" style="stroke:var(--arrow)" stroke-width="2.6"/><path d="M104 30L108.2 40L99.8 40Z" fill="var(--arrow)"/><path d="M104 126L104 100" style="stroke:var(--arrow)" stroke-width="2.6"/><path d="M104 92L108.2 102L99.8 102Z" fill="var(--arrow)"/><text x="98" y="24" fill="var(--arrow)" font-size="13.5"><tspan font-style="italic">B</tspan><tspan dy="0.28em" font-size="75%">⊥</tspan><tspan dy="-0.21em"> the same</tspan></text><rect x="192" y="69" width="68" height="18" fill="none" stroke="var(--move2)" stroke-width="1.8"/><path d="M194 102L252 102" stroke="var(--ink)" stroke-width="2.6"/><path d="M260 102L250 106.2L250 97.8Z" fill="var(--ink)"/><path d="M194 58L252 58" stroke="var(--ink)" stroke-width="2.6"/><path d="M260 58L250 62.2L250 53.8Z" fill="var(--ink)"/><text x="228" y="124" text-anchor="middle" font-size="13.5"><tspan font-style="italic">H</tspan><tspan dy="0.28em" font-size="75%">∥</tspan><tspan dy="-0.21em"> the same</tspan></text></svg>
 
-A flat box across the boundary uses \({\nabla\cdot\mathbf{B}}=0{:}\) the part of \(\mathbf{B}\) *perpendicular* to the surface is the same on both sides. A thin rectangle uses \(\oint\mathbf{H}\cdot d\mathbf{l}=I_{\text{free}}{:}\) without free current on the surface, the part of \(\mathbf{H}\) *along* it is the same.
+A flat box across the boundary uses \(\nabla\cdot\mathbf{B}=0\): the part of \(\mathbf{B}\) *perpendicular* to the surface is the same on both sides. A thin rectangle uses \(\oint\mathbf{H}\cdot d\mathbf{l}=I_{\text{free}}\): without free current on the surface, the part of \(\mathbf{H}\) *along* it is the same.
 
-Now follow a field line from air into iron. Its perpendicular part goes on unchanged. But its parallel part grows by the factor \(\mu/\mu_0,\) because \(\mathbf{B}=\mu\mathbf{H}.\) So in the iron the line runs almost parallel to the surface. Iron collects field lines and leads them, like a pipe leads water. A hollow piece of iron protects its inside:
+Now follow a field line from air into iron. Its perpendicular part goes on unchanged. But its parallel part grows by the factor \(\mu/\mu_0\), because \(\mathbf{B}=\mu\mathbf{H}\). So in the iron the line runs almost parallel to the surface. Iron collects field lines and leads them, like a pipe leads water. A hollow piece of iron protects its inside:
 
 <svg xmlns="http://www.w3.org/2000/svg" width="330" height="186" viewBox="0 0 330 186" role="img" aria-label="An iron tube in a uniform field, seen from the front. The field lines are drawn into the iron and run around the hollow, which is almost free of field" font-size="14" fill="var(--ink)"><circle cx="165" cy="93" r="52.5" fill="var(--muted)" fill-opacity="0.3" stroke="var(--ink)" stroke-width="1.5"/><circle cx="165" cy="93" r="37.5" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/><path d="M0 178.3L29.9 176.2L55.9 173.6L78 170.2L96.9 166.2L112.6 161.5L119.7 158.7L126 155.8L131 153L135.5 149.9L140.1 145.8L143.4 141.5L144.9 141.3L155.2 143.3L164.6 144L174.1 143.4L185.9 141.3L186.6 141.5L189.8 145.7L193.7 149.3L197.8 152.2L203.2 155.4L209.5 158.4L216.6 161.2L232.3 166L251.2 170.1L273.3 173.5L299.3 176.2L330 178.3" fill="none" style="stroke:var(--arrow)" stroke-width="1.3"/><path d="M26 177L19 180L19 174.1Z" fill="var(--arrow)"/><path d="M0 162.4L27.6 160.6L50.4 158.5L70.1 155.7L86.6 152.5L100.8 148.6L112.6 144L117.4 141.6L122.1 138.8L126 136L130 132.5L141 136.8L148.9 139.1L156.7 140.6L164.6 141.1L173.3 140.6L181.1 139.1L189 136.8L200 132.5L204 136L207.9 138.8L212.6 141.6L217.4 144L229.2 148.6L243.4 152.5L259.9 155.7L279.6 158.5L302.4 160.6L330 162.4" fill="none" style="stroke:var(--arrow)" stroke-width="1.3"/><path d="M26 161.2L19 164.2L19 158.3Z" fill="var(--arrow)"/><path d="M0 146.7L24.4 145.4L45.7 143.7L63 141.7L78.8 139.2L92.1 136.2L104 132.5L113.4 128.6L122.1 123.7L122.9 123.8L135.3 130.7L142.6 134L150.4 136.6L158.3 138L163.8 138.4L170.1 138.2L175.6 137.4L181.1 136.1L186.7 134.3L191.8 132.1L207.1 123.8L207.9 123.7L216.6 128.6L226 132.5L237.9 136.2L251.2 139.2L267 141.7L284.3 143.7L305.6 145.4L330 146.7" fill="none" style="stroke:var(--arrow)" stroke-width="1.3"/><path d="M26 145.7L19 148.6L19 142.8Z" fill="var(--arrow)"/><path d="M0 131.2L41.7 129.1L58.3 127.7L73.2 125.9L85.8 123.9L97.7 121.3L107.1 118.6L117.4 114.9L122.1 117.8L134.7 126.4L142.6 130.7L147.3 132.6L152 134.1L156.7 135.1L161.5 135.7L167 135.8L173.3 135.1L179.6 133.7L185.1 131.7L194.1 127.1L212.6 114.9L222.9 118.6L232.3 121.3L244.2 123.9L256.8 125.9L271.7 127.7L288.3 129.1L330 131.2" fill="none" style="stroke:var(--arrow)" stroke-width="1.3"/><path d="M26 130.4L19 133.3L19 127.5Z" fill="var(--arrow)"/><path d="M0 115.8L40.2 114.5L70.1 112.7L93.7 110L104 108.3L114.2 106.1L118.1 108.1L121.3 110.2L134.8 122.1L138.7 125L143.3 127.8L148.1 130L153.6 131.8L159.1 132.9L164.6 133.3L170.1 133L175.6 132L181.1 130.3L186.6 127.8L191.3 125L195.2 122.1L209.5 109.6L212.6 107.6L215.8 106.1L226 108.3L236.3 110L259.9 112.7L289.8 114.5L330 115.8" fill="none" style="stroke:var(--arrow)" stroke-width="1.3"/><path d="M26 115.3L19 118.3L19 112.4Z" fill="var(--arrow)"/><path d="M0 100.6L64.6 99.6L90.6 98.7L112.6 97.3L114.2 97.6L118.9 98.9L122.9 101.3L125.2 103.9L130.7 112L134.1 116.3L138.3 120.6L142.9 124.2L148.1 127.2L153.6 129.3L158.3 130.4L164.6 131L169.7 130.7L176.4 129.3L181.9 127.2L186.7 124.5L190.9 121.4L195.3 117.1L198.8 112.7L204.8 103.9L207.1 101.3L211.1 98.9L215.8 97.6L217.4 97.3L239.4 98.7L265.4 99.6L330 100.6" fill="none" style="stroke:var(--arrow)" stroke-width="1.3"/><path d="M26 100.4L19 103.3L19 97.4Z" fill="var(--arrow)"/><path d="M0 85.3L66.9 86.3L89 87.1L113.4 88.5L118.9 87L122.9 84.5L125.2 81.9L131.2 73.3L134.7 68.9L139.1 64.6L143.3 61.5L148.1 58.8L153.6 56.7L158.3 55.6L164.6 55L169.9 55.3L176.4 56.7L181.9 58.8L186.7 61.5L190.9 64.6L195.3 68.9L198.8 73.3L204.8 81.9L207.1 84.5L211.1 87L216.6 88.5L241 87.1L263.1 86.3L330 85.3" fill="none" style="stroke:var(--arrow)" stroke-width="1.3"/><path d="M26 85.5L19 88.4L19 82.5Z" fill="var(--arrow)"/><path d="M0 70L40.2 71.3L70.1 73.2L93.7 75.9L104 77.6L114.2 79.8L118.1 77.8L121.3 75.7L134.7 63.9L138.6 61L143.3 58.2L148.1 56L153.6 54.1L159.1 53L164.6 52.6L170.1 52.9L175.6 53.9L181.1 55.7L186.6 58.2L191.4 61L195.3 63.9L209.5 76.3L212.6 78.3L215.8 79.8L226 77.6L236.3 75.9L259.9 73.2L289.8 71.3L330 70" fill="none" style="stroke:var(--arrow)" stroke-width="1.3"/><path d="M26 70.5L19 73.5L19 67.6Z" fill="var(--arrow)"/><path d="M0 54.6L41.7 56.8L58.3 58.2L73.2 60L85.8 62L97.7 64.6L107.1 67.3L117.4 71.1L135.8 58.9L144.9 54.3L150.4 52.3L156.7 50.8L163 50.2L168.5 50.3L173.3 50.8L178 51.9L182.7 53.3L187.5 55.3L195.3 59.6L207.9 68.2L212.6 71.1L222.9 67.3L232.3 64.6L244.2 62L256.8 60L271.7 58.2L288.3 56.8L330 54.6" fill="none" style="stroke:var(--arrow)" stroke-width="1.3"/><path d="M26 55.5L19 58.4L19 52.5Z" fill="var(--arrow)"/><path d="M0 39.1L24.4 40.5L45.7 42.2L63.8 44.3L78.8 46.7L92.1 49.7L104 53.3L113.4 57.3L122.1 62.2L122.9 62.1L135.2 55.3L142.6 52L150.4 49.4L158.3 48L163.8 47.6L170.1 47.8L175.6 48.6L181.1 49.8L186.7 51.7L191.8 53.9L207.1 62.1L207.9 62.2L216.6 57.3L226 53.3L237.9 49.7L251.2 46.7L266.2 44.3L284.3 42.2L305.6 40.5L330 39.1" fill="none" style="stroke:var(--arrow)" stroke-width="1.3"/><path d="M26 40.2L19 43.1L19 37.2Z" fill="var(--arrow)"/><path d="M0 23.4L26.8 25.1L49.6 27.3L69.3 30L85.8 33.2L100 37L111.8 41.5L121.3 46.5L126 49.9L130 53.4L130.7 53.4L140 49.6L148.1 47L156.7 45.4L164.6 44.8L173.3 45.4L181.1 46.8L188.2 48.9L199.3 53.4L200 53.4L204 49.9L207.9 47L212.6 44.2L217.4 41.8L229.2 37.3L243.4 33.4L259.9 30.1L279.6 27.4L302.4 25.2L330 23.4" fill="none" style="stroke:var(--arrow)" stroke-width="1.3"/><path d="M26 24.6L19 27.6L19 21.7Z" fill="var(--arrow)"/><path d="M0 7.5L30.7 9.7L56.7 12.4L78.8 15.7L97.7 19.8L113.4 24.6L120.5 27.4L126.8 30.4L131.5 33.1L136.3 36.5L140.4 40.2L143.7 44.5L144.9 44.7L155.2 42.6L164.6 42L174.1 42.5L185.9 44.6L186.3 44.5L189.6 40.2L193 37.1L197.5 33.8L202.4 30.9L208.7 27.8L215.8 24.9L223.7 22.3L232.3 19.8L251.2 15.7L273.3 12.4L299.3 9.7L330 7.5" fill="none" style="stroke:var(--arrow)" stroke-width="1.3"/><path d="M26 8.8L19 11.7L19 5.9Z" fill="var(--arrow)"/><text x="165" y="98" text-anchor="middle" font-size="14"><tspan font-weight="700">B</tspan> ≈ 0</text></svg>
 !cap An iron tube in a uniform field (calculated for a permeability 60 times that of empty space).
@@ -69,9 +69,9 @@ Now follow a field line from air into iron. Its perpendicular part goes on uncha
 
 
 
-An iron ring is \(l=60\ \text{cm}\) long, with \(\mu/\mu_0=3000,\) and has a gap of \(g=1.0\ \text{mm}.\) A coil gives \(NI=1000\ \text{A}.\) How strong is the field in the gap?
+An iron ring is \(l=60\,\mathrm{cm}\) long, with \(\mu/\mu_0=3000\), and has a gap of \(g=1.0\,\mathrm{mm}\). A coil gives \(NI=1000\,\mathrm{A}\). How strong is the field in the gap?
 
-\(B\) is the same in the iron and in the gap. So \(H=B/\mu\) in the iron and \(B/\mu_0\) in the gap. Once around: \(\cfrac{B}{\mu}\,l+\cfrac{B}{\mu_0}\,g=NI,\) and \[\begin{aligned}B&= \frac{\mu_0NI}{l\mu_0/\mu+g}\\ &= \frac{1.26\times10^{-3}}{(0.2+1.0)\times10^{-3}}\\ &= 1.05\ \text{T}\end{aligned}\]
+\(B\) is the same in the iron and in the gap. So \(H=B/\mu\) in the iron and \(B/\mu_0\) in the gap. Once around: \[\frac{B}{\mu}\,l+\frac{B}{\mu_0}\,g=NI\] and \[B=\frac{\mu_0NI}{l\mu_0/\mu+g}=\frac{1.26\times10^{-3}}{(0.2+1.0)\times10^{-3}}=1.05\,\mathrm{T}\]
 
 60 cm of iron count like 0.2 mm of air. The gap of 1 mm needs five times as much current as all the iron.
 
@@ -85,7 +85,7 @@ An iron ring is \(l=60\ \text{cm}\) long, with \(\mu/\mu_0=3000,\) and has a gap
 ## Common confusions | why each one is tempting
 - **“\(\mathbf{H}\) is the field of the free currents.”** Its curl depends only on them. But \(\mathbf{H}\) also has a divergence, wherever \(\mathbf{M}\) begins or ends. A bar magnet has an \(\mathbf{H}\) without any free current.
 - **“Inside a magnet \(\mathbf{H}\) and \(\mathbf{B}\) point the same way.”** In a bar magnet \(\mathbf{B}\) points along \(\mathbf{M}\) and \(\mathbf{H}\) against it (practice 5.2).
-- **“An iron core changes \(\mathbf{H}\) in a long coil.”** \(H=nI\) stays. What changes is \(\mathbf{B}.\)
+- **“An iron core changes \(\mathbf{H}\) in a long coil.”** \(H=nI\) stays. What changes is \(\mathbf{B}\).
 - **“A thin gap in an iron ring hardly matters.”** It can matter more than all the iron together.
 
 ## [copy] In your notebook | drawings first, then the why
@@ -94,8 +94,8 @@ An iron ring is \(l=60\ \text{cm}\) long, with \(\mu/\mu_0=3000,\) and has a gap
 
 definition :: \(\mathbf{H}=\mathbf{B}/\mu_0-\mathbf{M}\)
 law :: \(\oint\mathbf{H}\cdot d\mathbf{l}=I_{\text{free}}\)
-use :: free current gives \(\mathbf{H},\) the material gives \(\mathbf{B}\)
-linear :: \(\mathbf{B}=\mu\mathbf{H},\) \(\mu=\mu_0(1+\chi_m)\)
+use :: free current gives \(\mathbf{H}\), the material gives \(\mathbf{B}\)
+linear :: \(\mathbf{B}=\mu\mathbf{H}\), \(\mu=\mu_0(1+\chi_m)\)
 
 ### Boundary
 <svg xmlns="http://www.w3.org/2000/svg" width="290" height="132" viewBox="0 0 330 150" role="img" aria-label="Two thin loops at a boundary between air and iron. A flat box shows that the perpendicular part of B is the same on both sides; a flat rectangle shows that the parallel part of H is the same" font-size="14" fill="var(--ink)"><rect x="8" y="78" width="314" height="64" fill="var(--muted)" fill-opacity="0.24"/><path d="M8 78L322 78" stroke="var(--ink)" stroke-width="1.6"/><text x="18" y="24" font-size="13.5">air</text><text x="18" y="134" font-size="13.5">iron</text><ellipse cx="104" cy="69" rx="26" ry="6" fill="var(--move2)" fill-opacity="0.15" stroke="var(--move2)" stroke-width="1.6"/><path d="M78 69L78 87A26 6 0 0 0 130 87L130 69" fill="none" stroke="var(--move2)" stroke-width="1.6"/><path d="M104 64L104 38" style="stroke:var(--arrow)" stroke-width="2.6"/><path d="M104 30L108.2 40L99.8 40Z" fill="var(--arrow)"/><path d="M104 126L104 100" style="stroke:var(--arrow)" stroke-width="2.6"/><path d="M104 92L108.2 102L99.8 102Z" fill="var(--arrow)"/><text x="98" y="24" fill="var(--arrow)" font-size="13.5"><tspan font-style="italic">B</tspan><tspan dy="0.28em" font-size="75%">⊥</tspan><tspan dy="-0.21em"> the same</tspan></text><rect x="192" y="69" width="68" height="18" fill="none" stroke="var(--move2)" stroke-width="1.8"/><path d="M194 102L252 102" stroke="var(--ink)" stroke-width="2.6"/><path d="M260 102L250 106.2L250 97.8Z" fill="var(--ink)"/><path d="M194 58L252 58" stroke="var(--ink)" stroke-width="2.6"/><path d="M260 58L250 62.2L250 53.8Z" fill="var(--ink)"/><text x="228" y="124" text-anchor="middle" font-size="13.5"><tspan font-style="italic">H</tspan><tspan dy="0.28em" font-size="75%">∥</tspan><tspan dy="-0.21em"> the same</tspan></text></svg>
@@ -107,38 +107,38 @@ into iron :: the line turns almost parallel to the surface
 <svg xmlns="http://www.w3.org/2000/svg" width="290" height="155" viewBox="0 0 330 176" role="img" aria-label="An iron ring with a small gap of width g. The field lines cross the gap straight and with the same strength of B" font-size="14" fill="var(--ink)"><circle cx="100" cy="88" r="78" fill="var(--muted)" fill-opacity="0.28" stroke="var(--ink)" stroke-width="1.5"/><circle cx="100" cy="88" r="44" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/><rect x="141" y="81" width="43" height="14" fill="var(--surface)"/><path d="M143.6 81L177.6 81" stroke="var(--ink)" stroke-width="1.5"/><path d="M143.6 95L177.6 95" stroke="var(--ink)" stroke-width="1.5"/><path d="M151.6 81.7A52 52 0 1 0 151.6 94.3" fill="none" style="stroke:var(--arrow)" stroke-width="1.4"/><path d="M151.6 81.5L151.6 94.5" style="stroke:var(--arrow)" stroke-width="1.4"/><path d="M100 36L108 32.6L108 39.4Z" fill="var(--arrow)"/><path d="M160.5 80.6A61 61 0 1 0 160.5 95.4" fill="none" style="stroke:var(--arrow)" stroke-width="1.4"/><path d="M160.6 81.5L160.6 94.5" style="stroke:var(--arrow)" stroke-width="1.4"/><path d="M100 27L108 23.6L108 30.4Z" fill="var(--arrow)"/><path d="M169.5 79.5A70 70 0 1 0 169.5 96.5" fill="none" style="stroke:var(--arrow)" stroke-width="1.4"/><path d="M169.6 81.5L169.6 94.5" style="stroke:var(--arrow)" stroke-width="1.4"/><path d="M100 18L108 14.6L108 21.4Z" fill="var(--arrow)"/><path d="M66.2 68.5L25.8 50.9" stroke="var(--kaki)" stroke-width="3"/><path d="M63.4 74.7L20.4 64.3" stroke="var(--kaki)" stroke-width="3"/><path d="M61.6 81.2L17.5 78.5" stroke="var(--kaki)" stroke-width="3"/><path d="M61 88L17.1 93" stroke="var(--kaki)" stroke-width="3"/><path d="M61.6 94.8L19.3 107.3" stroke="var(--kaki)" stroke-width="3"/><path d="M63.4 101.3L23.8 121" stroke="var(--kaki)" stroke-width="3"/><path d="M66.2 107.5L30.7 133.7" stroke="var(--kaki)" stroke-width="3"/><path d="M190 81L190 95M186 81L194 81M186 95L194 95" fill="none" stroke="var(--muted)" stroke-width="1.1"/><text x="198" y="93" fill="var(--muted)" font-size="14">gap <tspan font-style="italic">g</tspan></text><text x="200" y="34" font-size="13">iron: large <tspan font-style="italic">μ</tspan>, small <tspan font-style="italic">H</tspan></text><text x="200" y="146" font-size="13">gap: <tspan font-style="italic">H</tspan> = <tspan font-style="italic">B</tspan>/<tspan font-style="italic">μ</tspan><tspan dy="0.28em" font-size="75%">0</tspan><tspan dy="-0.21em">, large</tspan></text></svg>
 
 same :: \(B\) in iron and gap
-once around :: \(\cfrac{B}{\mu}l+\cfrac{B}{\mu_0}g=NI\)
+once around :: \(\displaystyle \frac{B}{\mu}l+\frac{B}{\mu_0}g=NI\)
 
 ## [practice] Check yourself | try first, then open the answer
 
-? A ring coil has 600 turns, a mean radius of 8.0 cm and a current of 0.25 A. (a) Find \(H.\) (b) Find \(B\) with an empty core and with an iron core of \(\mu/\mu_0=2500.\) (c) How large is \(M\) in the iron? | from \(H\) to \(B\) to \(M\)
-: (a) \(H=\cfrac{NI}{2\pi r}=\cfrac{(600)(0.25)}{2\pi(0.080)}=300\) A/m.
+? A ring coil has 600 turns, a mean radius of 8.0 cm and a current of 0.25 A. (a) Find \(H\). (b) Find \(B\) with an empty core and with an iron core of \(\mu/\mu_0=2500\). (c) How large is \(M\) in the iron? | from \(H\) to \(B\) to \(M\)
+: (a) \(\displaystyle H=\frac{NI}{2\pi r}=\frac{(600)(0.25)}{2\pi(0.080)}=300\,\mathrm{A/m}\).
 
-(b) Empty: \(\mu_0H={3.75\times10^{-4}}\ \text{T}.\) With iron 2500 times as much: 0.94 T.
+(b) Empty: \(\mu_0H={3.75\times10^{-4}}\,\mathrm{T}\). With iron 2500 times as much: 0.94 T.
 
-(c) \(M=\cfrac{B}{\mu_0}-H={7.5\times10^{5}}\) A/m. Compared with this, \(H\) is tiny. In iron nearly all of \(B\) comes from \(M.\)
+(c) \(\displaystyle M=\frac{B}{\mu_0}-H={7.5\times10^{5}}\,\mathrm{A/m}\). Compared with this, \(H\) is tiny. In iron nearly all of \(B\) comes from \(M\).
 
-**思路** 顺序永远是：自由电流 → \(H\) → \(B\) → \(M\text{。}\)
+**思路** 顺序永远是：自由电流 → \(H\) → \(B\) → \(M\)。
 
-? A bar magnet lies there without any current in a wire. Use \(\oint\mathbf{H}\cdot d\mathbf{l}=0\) along a closed field line of \(\mathbf{B}\) to show that inside the magnet \(\mathbf{H}\) points against \(\mathbf{B}.\) | \(\mathbf{H}\) in a magnet
-: Follow a line of \(\mathbf{B}.\) Outside, \(\mathbf{M}=0\) and \(\mathbf{H}=\mathbf{B}/\mu_0\) points along the line, so this part of the sum is positive.
+? A bar magnet lies there without any current in a wire. Use \(\oint\mathbf{H}\cdot d\mathbf{l}=0\) along a closed field line of \(\mathbf{B}\) to show that inside the magnet \(\mathbf{H}\) points against \(\mathbf{B}\). | \(\mathbf{H}\) in a magnet
+: Follow a line of \(\mathbf{B}\). Outside, \(\mathbf{M}=0\) and \(\mathbf{H}=\mathbf{B}/\mu_0\) points along the line, so this part of the sum is positive.
 
-There is no free current, so the whole sum is zero. The part inside the magnet must be negative, and there \(\mathbf{H}\) points against the line, which means against \(\mathbf{B}\) and \(\mathbf{M}.\)
+There is no free current, so the whole sum is zero. The part inside the magnet must be negative, and there \(\mathbf{H}\) points against the line, which means against \(\mathbf{B}\) and \(\mathbf{M}\).
 
 The lines of \(\mathbf{H}\) look exactly like the lines of \(\mathbf{E}\) around the polarized rod in [section 4](#s4).
 
 **思路** \(\mathbf{H}\) 的线从 N 极面出发、到 S 极面结束，磁铁里外都是如此，和极化棒的 \(\mathbf{E}\) 完全一样。
 
-? A long straight wire with the current \(I\) runs through a large tank of a paramagnetic liquid with the susceptibility \(\chi_m.\) Find \(\mathbf{H},\) \(\mathbf{B}\) and the bound current at the inner surface of the liquid, right next to the wire. | like a charge in a dielectric
-: A circle around the wire gives \(H=I/2\pi r,\) as without the liquid. Then \(B=\mu H=\mu_0(1+\chi_m)\cfrac{I}{2\pi r}.\)
+? A long straight wire with the current \(I\) runs through a large tank of a paramagnetic liquid with the susceptibility \(\chi_m\). Find \(\mathbf{H}\), \(\mathbf{B}\) and the bound current at the inner surface of the liquid, right next to the wire. | like a charge in a dielectric
+: A circle around the wire gives \(H=I/2\pi r\), as without the liquid. Then \[B=\mu H=\mu_0(1+\chi_m)\frac{I}{2\pi r}\]
 
-\(M=\chi_mH,\) and at the inner surface (radius \(a)\) the bound current per width is \(M(a)=\chi_m\cfrac{I}{2\pi a}.\) Around the whole wire this is \(\chi_mI,\) in the same direction as \(I.\) So from outside it looks as if the wire carried \((1+\chi_m)I.\)
+\(M=\chi_mH\), and at the inner surface (radius \(a\)) the bound current per width is \[M(a)=\chi_m\frac{I}{2\pi a}\] Around the whole wire this is \(\chi_mI\), in the same direction as \(I\). So from outside it looks as if the wire carried \((1+\chi_m)I\).
 
 **思路** 和第 4 单元里介质中的点电荷对比：那里束缚电荷**削弱**了电荷，这里束缚电流**加强**了电流（顺磁时）。
 
-? Without free currents, \(\mathbf{H}\) and \(\mathbf{B}\) obey the same laws and the same boundary conditions as \(\mathbf{E}\) and \(\mathbf{D}\) without free charge. Use the results for balls from Unit 4, section 6. (a) An iron ball with \(\mu\gg\mu_0\) is in a uniform field \(\mathbf{B}_0.\) How strong is \(\mathbf{B}\) inside? (b) A ball has a frozen, uniform \(\mathbf{M}.\) Find \(\mathbf{B}\) inside. | Purcell 11.8, the magnetized sphere · harder
-: (a) In a dielectric ball \(E=\cfrac{3E_0}{\kappa+2}.\) Exchange the letters: \(H=\cfrac{3H_0}{\mu/\mu_0+2}.\) Then \(B=\mu H=\cfrac{3(\mu/\mu_0)}{\mu/\mu_0+2}\,B_0,\) and for iron this is close to \(3B_0.\) Not thousands, only three. For an iron ball the shape sets the limit, not the material.
+? Without free currents, \(\mathbf{H}\) and \(\mathbf{B}\) obey the same laws and the same boundary conditions as \(\mathbf{E}\) and \(\mathbf{D}\) without free charge. Use the results for balls from Unit 4, section 6. (a) An iron ball with \(\mu\gg\mu_0\) is in a uniform field \(\mathbf{B}_0\). How strong is \(\mathbf{B}\) inside? (b) A ball has a frozen, uniform \(\mathbf{M}\). Find \(\mathbf{B}\) inside. | Purcell 11.8, the magnetized sphere · harder
+: (a) In a dielectric ball \[E=\frac{3E_0}{\kappa+2}\] Exchange the letters: \[H=\frac{3H_0}{\mu/\mu_0+2}\] Then \[B=\mu H=\frac{3(\mu/\mu_0)}{\mu/\mu_0+2}\,B_0\] and for iron this is close to \(3B_0\). Not thousands, only three. For an iron ball the shape sets the limit, not the material.
 
-(b) In a ball with a uniform \(\mathbf{P}\) the field is \(-\mathbf{P}/3\epsilon_0.\) Here \(\mathbf{H}=-\frac13\mathbf{M},\) and so \(\mathbf{B}=\mu_0(\mathbf{H}+\mathbf{M})=\frac23\mu_0\mathbf{M}.\)
+(b) In a ball with a uniform \(\mathbf{P}\) the field is \(-\mathbf{P}/3\epsilon_0\). Here \(\mathbf{H}=-\frac13\mathbf{M}\), and so \(\mathbf{B}=\mu_0(\mathbf{H}+\mathbf{M})=\frac23\mu_0\mathbf{M}\).
 
-**思路** 对应关系：\(\mathbf{E}\leftrightarrow\mathbf{H}\text{，}\)\(\mathbf{D}\leftrightarrow\mathbf{B}\text{，}\)\(\mathbf{P}/\epsilon_0\leftrightarrow\mathbf{M}\text{。}\)方程和边界条件一样，解就一样，不用重新推导。
+**思路** 对应关系：\(\mathbf{E}\leftrightarrow\mathbf{H}\)，\(\mathbf{D}\leftrightarrow\mathbf{B}\)，\(\mathbf{P}/\epsilon_0\leftrightarrow\mathbf{M}\)。方程和边界条件一样，解就一样，不用重新推导。

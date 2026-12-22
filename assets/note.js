@@ -15,11 +15,13 @@
   // ---------- the note's text becomes the page (AGENTS.md explains the format) ----------
   const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   const script = (how, s) => (how === '_' ? `<sub>${s}</sub>` : `<sup>${s.replace('-', '−')}</sup>`);
+  const large = (s) => s.replace(/\\\(/g, '\\(\\displaystyle '); // a formula on its own line has full-size fractions and integrals
+  const whole = (s) => s.replace(/(\d) × (?=\d)/g, '$1\u00a0×\u00a0').replace(/(\d) (?=(?:[kMGcdmμnpf]?(?:[VAWJNCFHTGΩKLMDgms]|Hz|Pa|eV)|°[CF]|Å|k?cal|m?mol|min|h)(?!\w))/g, '$1\u00a0'); // no line ends between a number and its unit
   const formula = (s) => s.replace(/(?<=[A-Za-z)\]])(\d+)/g, '<sub>$1</sub>').replace(/(?<=[A-Za-z0-9)\]>])([+−-])(?=$|[\s,;/)·=–≡])/g, (_, c) => script('^', c))
     .replace(/SN<sub>([12])<\/sub>/g, 'S<sub>N</sub>$1');
   function inline(s) {
     const kept = [], keep = (html) => `\u0001${kept.push(html) - 1}\u0001`; // TeX and code are left alone
-    return esc(s.replace(/\\\(.*?\\\)|\\\[.*?\\\]/g, (m) => keep(esc(m))).replace(/`([^`]+)`/g, (_, c) => keep(`<code>${esc(c)}</code>`)))
+    return whole(esc(s.replace(/\\\(.*?\\\)|\\\[.*?\\\]/g, (m) => keep(esc(m))).replace(/`([^`]+)`/g, (_, c) => keep(`<code>${esc(c)}</code>`))))
       .replace(/&lt;-&gt;/g, '↔').replace(/&lt;=&gt;/g, '⇌').replace(/=&gt;/g, '⇒').replace(/-&gt;/g, '→')
       .replace(/([_^])\{([^}]*)\}/g, (_, how, x) => script(how, x))
       .replace(/\{([^}]+)\}/g, (_, x) => formula(x))
@@ -134,8 +136,8 @@
         lines[i--] = rest; // the rest of the line is read again, as the start of the answer
       } else if (mark === '!draw') place(figure(run((l) => /^\s*!draw /.test(l)).map((l) => l.trim().slice(6)), true));
       else if (line.startsWith('<svg')) place(figure([run((l) => l.trim() && !/^\s*!cap /.test(l)).join('\n')], false));
-      else if (mark === '!eq') place(make('p', 'eq', inline(rest)));
-      else if (mark === '!copy' && rest) place(make('p', 'eq copy', inline(rest)));
+      else if (mark === '!eq') place(make('p', 'eq', inline(large(rest))));
+      else if (mark === '!copy' && rest) place(make('p', 'eq copy', inline(large(rest))));
       else if (mark === '!copy') { i++; const box = make('div', 'copybox copy'); box.append(table(tableRows())); place(box); }
       else if (line.startsWith('|')) place(table(tableRows()));
       else if (line.startsWith('- ')) place(list(run((l) => /^(\s*- |\s{2,}\S)/.test(l)), 'ul'));
@@ -235,6 +237,10 @@
     const copy = document.documentElement.cloneNode(true);
     copy.querySelectorAll('script, link, .sidebar, .idxbtn, .page-theme, .reveal, main > nav').forEach((n) => n.remove());
     copy.querySelectorAll('.ans').forEach((n) => n.removeAttribute('hidden'));
+    copy.querySelectorAll('.katex-html').forEach((drawn) => { // the file comes without KaTeX, so the browser draws the formulas from their MathML
+      drawn.querySelectorAll('.sign').forEach((sign) => (sign.previousSibling ? drawn.after(sign) : drawn.parentNode.prepend(sign)));
+      drawn.remove();
+    });
     copy.removeAttribute('data-theme');
     copy.querySelector('head').append(el('style', { textContent: `${css}\n.shell { display: block; }` }));
     const file = new Blob(['<!doctype html>\n' + copy.outerHTML], { type: 'text/html' });
@@ -339,11 +345,32 @@
     const cdn = 'https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/';
     const load = (src) => new Promise((ok, no) => document.head.append(el('script', { src: cdn + src, onload: ok, onerror: no })));
     document.head.append(el('link', { rel: 'stylesheet', href: cdn + 'katex.min.css' }));
+    const solid = (tex) => { // on a phone, a line of a long formula ends after = or + and not inside brackets or a product
+      let depth = 0;
+      return tex.replace(/\{[^{}]*\}|\\[a-zA-Z]+|\\.|[()[\]=+-]/g, (m) => {
+        depth += /^[([]$/.test(m) - /^[)\]]$/.test(m);
+        return m === '\\cdot' || m === '\\times' || (depth && /^[=+-]$/.test(m)) ? `${m}\\nobreak ` : m;
+      });
+    };
     load('katex.min.js')
       .then(() => load('contrib/auto-render.min.js'))
       .then(() => renderMathInElement(document.body, {
         delimiters: [{ left: '\\[', right: '\\]', display: true }, { left: '\\(', right: '\\)', display: false }],
         throwOnError: false,
+        preProcess: solid,
+      }))
+      .then(() => main.querySelectorAll('span > .katex').forEach((math) => {
+        const parts = math.querySelectorAll('.katex-html > .katex-base');
+        if (!parts.length || math.closest('.katex-display')) return;
+        math.classList.toggle('long', math.querySelector('.katex-html').textContent.length > 15); // only these may break on a phone
+        const move = (from, pattern, put) => { // brackets and punctuation stay on the line of their formula
+          const [sign] = pattern.exec(from?.nodeType === 3 ? from.data : '') ?? [];
+          if (!sign) return;
+          from.data = from.data.replace(pattern, '');
+          put(el('span', { className: 'sign', textContent: sign }));
+        };
+        move(math.parentNode.previousSibling, /[(（“]+$/, (sign) => parts[0].prepend(sign));
+        move(math.parentNode.nextSibling, /^[,.;:!?)，。；：、！？）”]+/, (sign) => parts[parts.length - 1].append(sign));
       }))
       .catch(() => console.warn('KaTeX did not load, so formulas show as TeX.'));
   }

@@ -5,21 +5,21 @@ Some circuits have several batteries, or no group that you could combine. Two ru
 
 <svg xmlns="http://www.w3.org/2000/svg" width="344" height="158" viewBox="0 0 344 158" role="img" aria-label="Left: a node where two currents flow in and two flow out. Right: a loop with a battery and two resistors, and an arrow showing the walk around it" font-size="14" fill="var(--ink)"><path d="M78 68L19.7 48.8" stroke="var(--ink)" stroke-width="1.7"/><path d="M48.9 58.3L38.1 59.1L40.7 51.2Z" fill="var(--kaki)"/><text x="8.5" y="49.7" fill="var(--kaki)" text-anchor="middle" font-size="14"><tspan font-style="italic">I</tspan><tspan dy="0.28em" font-size="75%">1</tspan></text><path d="M78 68L27.2 100.1" stroke="var(--ink)" stroke-width="1.7"/><path d="M52.7 84.3L46.5 93.2L42 86.1Z" fill="var(--kaki)"/><text x="17.4" y="112" fill="var(--kaki)" text-anchor="middle" font-size="14"><tspan font-style="italic">I</tspan><tspan dy="0.28em" font-size="75%">2</tspan></text><path d="M78 68L113.6 22.1" stroke="var(--ink)" stroke-width="1.7"/><path d="M101.7 37L98.9 47.5L92.3 42.3Z" fill="var(--kaki)"/><text x="120.4" y="17.3" fill="var(--kaki)" text-anchor="middle" font-size="14"><tspan font-style="italic">I</tspan><tspan dy="0.28em" font-size="75%">3</tspan></text><path d="M78 68L134.2 91.7" stroke="var(--ink)" stroke-width="1.7"/><path d="M115.2 83.9L104.4 83.9L107.6 76.1Z" fill="var(--kaki)"/><text x="145.1" y="101.7" fill="var(--kaki)" text-anchor="middle" font-size="14"><tspan font-style="italic">I</tspan><tspan dy="0.28em" font-size="75%">4</tspan></text><circle cx="78" cy="68" r="4.5" fill="var(--ink)"/><text x="78" y="150" text-anchor="middle" font-size="13.5">node: in = out</text><path d="M196 112L196 71.5" fill="none" stroke="var(--ink)" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/><path d="M196 64.5L196 24" fill="none" stroke="var(--ink)" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/><path d="M189 71.5L203 71.5" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M182 64.5L210 64.5" fill="none" stroke="var(--ink)" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/><text x="177" y="72.8" text-anchor="end" font-size="14" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan font-style="italic">ℰ</tspan></text><path d="M196 24L243 24L245.8 18L251.5 30L257.2 18L262.8 30L268.5 18L274.2 30L277 24L324 24" fill="none" stroke="var(--ink)" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/><text x="260" y="11" text-anchor="middle" font-size="14" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="75%">1</tspan></text><path d="M324 24L324 51L330 53.8L318 59.5L330 65.2L318 70.8L330 76.5L318 82.2L324 85L324 112" fill="none" stroke="var(--ink)" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/><text x="311" y="72.8" text-anchor="end" font-size="14" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="75%">2</tspan></text><path d="M324 112L196 112" fill="none" stroke="var(--ink)" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/><path d="M240.5 57.9A21 21 0 1 1 237.9 87.5" fill="none" stroke="var(--move2)" stroke-width="1.8"/><path d="M235.3 84.4L244 88.9L238.2 93.8Z" fill="var(--move2)"/><text x="260" y="150" text-anchor="middle" font-size="13.5">loop: ups = downs</text></svg>
 
-**The node rule.** Where wires meet, what flows in flows out, because no charge piles up there. This is \({\nabla\cdot\mathbf{J}}=0\) for a circuit.
+**The node rule.** Where wires meet, what flows in flows out, because no charge piles up there. This is \(\nabla\cdot\mathbf{J}=0\) for a circuit.
 
-**The loop rule.** Walk once around any loop and add up all the steps in the potential. The sum is zero, because you are back at the same height. This is \(\oint\mathbf{E}\cdot d\mathbf{l}=0.\) Together they are called **Kirchhoff's rules**.
+**The loop rule.** Walk once around any loop and add up all the steps in the potential. The sum is zero, because you are back at the same height. This is \(\oint\mathbf{E}\cdot d\mathbf{l}=0\). Together they are called **Kirchhoff's rules**.
 
 What remains is care with signs. First draw an arrow for the current in every branch, and guess its direction. If you guess wrong, the number comes out negative, and that is all. Then walk around the loop:
 
 <svg xmlns="http://www.w3.org/2000/svg" width="340" height="138" viewBox="0 0 340 138" role="img" aria-label="Four cases of walking through an element: through a battery from minus to plus the potential goes up by the emf; through a resistor along the current it goes down by I R" font-size="14" fill="var(--ink)"><path d="M10 34L44.5 34" fill="none" stroke="var(--ink)" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/><path d="M51.5 34L86 34" fill="none" stroke="var(--ink)" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/><path d="M44.5 27L44.5 41" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M51.5 20L51.5 48" fill="none" stroke="var(--ink)" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/><path d="M24 12L64.8 12" stroke="var(--move2)" stroke-width="2.2"/><path d="M72 12L63 15.8L63 8.2Z" fill="var(--move2)"/><text x="96" y="39" font-size="16">+<tspan font-style="italic">ℰ</tspan></text><path d="M258 34L223.5 34" fill="none" stroke="var(--ink)" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/><path d="M216.5 34L182 34" fill="none" stroke="var(--ink)" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/><path d="M223.5 41L223.5 27" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M216.5 48L216.5 20" fill="none" stroke="var(--ink)" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/><path d="M196 12L236.8 12" stroke="var(--move2)" stroke-width="2.2"/><path d="M244 12L235 15.8L235 8.2Z" fill="var(--move2)"/><text x="268" y="39" font-size="16">−<tspan font-style="italic">ℰ</tspan></text><path d="M10 104L31 104L33.8 98L39.5 110L45.2 98L50.8 110L56.5 98L62.2 110L65 104L86 104" fill="none" stroke="var(--ink)" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/><path d="M81 104L71 108.2L71 99.8Z" fill="var(--kaki)"/><text x="76" y="124" fill="var(--kaki)" text-anchor="middle" font-size="13.5"><tspan font-style="italic">I</tspan></text><path d="M24 82L64.8 82" stroke="var(--move2)" stroke-width="2.2"/><path d="M72 82L63 85.8L63 78.2Z" fill="var(--move2)"/><text x="96" y="109" font-size="16">−<tspan font-style="italic">IR</tspan></text><path d="M182 104L203 104L205.8 98L211.5 110L217.2 98L222.8 110L228.5 98L234.2 110L237 104L258 104" fill="none" stroke="var(--ink)" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/><path d="M243 104L253 99.8L253 108.2Z" fill="var(--kaki)"/><text x="248" y="124" fill="var(--kaki)" text-anchor="middle" font-size="13.5"><tspan font-style="italic">I</tspan></text><path d="M196 82L236.8 82" stroke="var(--move2)" stroke-width="2.2"/><path d="M244 82L235 85.8L235 78.2Z" fill="var(--move2)"/><text x="268" y="109" font-size="16">+<tspan font-style="italic">IR</tspan></text></svg>
 !cap The straight arrow above each element is the direction of your walk.
 
-Through a battery from minus to plus you go up by \(\mathcal E.\) Through a resistor *along* the current you go down by \(IR,\) because current runs from high to low potential. The other way around, the signs change.
+Through a battery from minus to plus you go up by \(\mathcal E\). Through a resistor *along* the current you go down by \(IR\), because current runs from high to low potential. The other way around, the signs change.
 
 ### 讲解: 两条规则都是旧知识
 **节点规则**就是电荷守恒：稳恒时节点上不堆积电荷，流进等于流出。**回路规则**就是静电场沿闭合回路积分为零：绕一圈回到原点，电势升降的总和是零。
 
-符号这样定：先给每条支路画一个电流箭头（方向随便猜，猜错了结果是负数，不用重做）；再选一个绕行方向。经过电池从负极到正极，电势**升** \(\mathcal E\text{；}\)顺着电流经过电阻，电势**降** \(IR\text{；}\)反过来走，符号都反过来。
+符号这样定：先给每条支路画一个电流箭头（方向随便猜，猜错了结果是负数，不用重做）；再选一个绕行方向。经过电池从负极到正极，电势**升** \(\mathcal E\)；顺着电流经过电阻，电势**降** \(IR\)；反过来走，符号都反过来。
 
 ## A circuit with two batteries | Purcell 4.10
 Here is the usual way of working, step by step, for a circuit that cannot be combined.
@@ -29,11 +29,11 @@ Here is the usual way of working, step by step, for a circuit that cannot be com
 
 ### Worked example: Find the three currents
 1. **Arrows.** \(I_1\) comes from the left battery and \(I_2\) from the right one. Both flow into the upper node, so \(I_3=I_1+I_2\) flows down.
-2. **Left loop,** starting at the battery: \(12-2I_1-3(I_1+I_2)=0.\)
-3. **Right loop:** \(5-1I_2-3(I_1+I_2)=0.\)
-4. **Solve** \(5I_1+3I_2=12\) and \(3I_1+4I_2=5.\) The result is \(I_1=3\ \text{A}\) and \(I_2=-1\ \text{A},\) so \(I_3=2\ \text{A}.\)
+2. **Left loop,** starting at the battery: \(12-2I_1-3(I_1+I_2)=0\).
+3. **Right loop:** \(5-1I_2-3(I_1+I_2)=0\).
+4. **Solve** \(5I_1+3I_2=12\) and \(3I_1+4I_2=5\). The result is \(I_1=3\,\mathrm{A}\) and \(I_2=-1\,\mathrm{A}\), so \(I_3=2\,\mathrm{A}\).
 5. **Read the sign.** \(I_2\) is negative. So 1 A flows *into* the right battery, and the stronger battery charges the weaker one.
-6. **Check the energy.** The left battery gives \(12\cdot3=36\ \text{W}.\) The resistors use \(18+1+12=31\ \text{W},\) and the right battery takes in \(5\cdot1=5\ \text{W}.\) It fits.
+6. **Check the energy.** The left battery gives \(12\cdot3=36\,\mathrm{W}\). The resistors use \(18+1+12=31\,\mathrm{W}\), and the right battery takes in \(5\cdot1=5\,\mathrm{W}\). It fits.
 
 ### 讲解: 列方程的固定步骤
 先标电流，再用节点规则减少未知数，然后每个“窗格”写一个回路方程。两个窗格就是两个方程、两个未知数。
@@ -44,11 +44,11 @@ Here is the usual way of working, step by step, for a circuit that cannot be com
 All these equations are linear: no product of two currents, no squares. So you can use superposition, as you did for fields in Unit 1. Let one battery work at a time, with every other one replaced by a plain wire (its internal resistance stays in the circuit). Then add up the currents.
 
 ### Worked example: The same circuit once more
-**Only the 12 V battery.** It sees 2 Ω in series with 1 Ω and 3 Ω in parallel (0.75 Ω), so it drives \(12/2.75=4.36\ \text{A}.\) A quarter of this goes through the 3 Ω: 1.09 A.
+**Only the 12 V battery.** It sees 2 Ω in series with 1 Ω and 3 Ω in parallel (0.75 Ω), so it drives \(12/2.75=4.36\,\mathrm{A}\). A quarter of this goes through the 3 Ω: 1.09 A.
 
-**Only the 5 V battery.** It sees 1 Ω in series with 2 Ω and 3 Ω in parallel (1.2 Ω), so it drives \(5/2.2=2.27\ \text{A}.\) Two fifths of this go through the 3 Ω: 0.91 A.
+**Only the 5 V battery.** It sees 1 Ω in series with 2 Ω and 3 Ω in parallel (1.2 Ω), so it drives \(5/2.2=2.27\,\mathrm{A}\). Two fifths of this go through the 3 Ω: 0.91 A.
 
-**Together** the 3 Ω carries \(1.09+0.91=2.00\ \text{A},\) as before.
+**Together** the 3 Ω carries \(1.09+0.91=2.00\,\mathrm{A}\), as before.
 
 ---
 
@@ -64,20 +64,20 @@ Take any network of batteries and resistors, put it into a box, and lead two wir
 
 <svg xmlns="http://www.w3.org/2000/svg" width="336" height="156" viewBox="0 0 336 156" role="img" aria-label="Any network of batteries and resistors with two terminals behaves like one battery in series with one resistor" font-size="14" fill="var(--ink)"><rect x="10" y="16" width="132" height="108" fill="var(--muted)" rx="10" fill-opacity="0.1" stroke="var(--ink)" stroke-width="1.5"/><text x="76" y="62" text-anchor="middle" font-size="13">batteries and</text><text x="76" y="80" text-anchor="middle" font-size="13">resistors</text><path d="M142 42L164 42" fill="none" stroke="var(--ink)" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/><path d="M142 98L164 98" fill="none" stroke="var(--ink)" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/><circle cx="167" cy="42" r="3.4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.6"/><circle cx="167" cy="98" r="3.4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.6"/><text x="190" y="76" text-anchor="middle" font-size="24">=</text><rect x="210" y="16" width="92" height="108" fill="none" rx="10" stroke="var(--move2)" stroke-width="1.6" stroke-dasharray="6 4"/><path d="M236 98L236 73.5" fill="none" stroke="var(--ink)" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/><path d="M236 66.5L236 42" fill="none" stroke="var(--ink)" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/><path d="M229 73.5L243 73.5" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M222 66.5L250 66.5" fill="none" stroke="var(--ink)" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/><text x="255" y="74.8" font-size="14" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan font-style="italic">ℰ</tspan><tspan dy="0.28em" font-size="75%">eq</tspan></text><path d="M236 42L254 42L256.5 36L261.5 48L266.5 36L271.5 48L276.5 36L281.5 48L284 42L302 42" fill="none" stroke="var(--ink)" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/><text x="269" y="29" text-anchor="middle" font-size="14" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="75%">eq</tspan></text><path d="M302 42L322 42" fill="none" stroke="var(--ink)" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/><path d="M236 98L322 98" fill="none" stroke="var(--ink)" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/><circle cx="325" cy="42" r="3.4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.6"/><circle cx="325" cy="98" r="3.4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.6"/><text x="168" y="148" text-anchor="middle" font-size="13">the outside cannot tell them apart</text></svg>
 
-Everything in the box is linear, so the voltage falls along a straight line as the current grows. But a single battery with an internal resistance does exactly the same: \(V=\mathcal E-IR_i.\) So the whole box can be replaced by one emf and one resistor. This is **Thévenin's theorem**.
+Everything in the box is linear, so the voltage falls along a straight line as the current grows. But a single battery with an internal resistance does exactly the same: \(V=\mathcal E-IR_i\). So the whole box can be replaced by one emf and one resistor. This is **Thévenin's theorem**.
 
-How do you find the two numbers? \(\mathcal E_{\text{eq}}\) is the voltage between the *open* terminals. \(R_{\text{eq}}\) is the resistance between them when every battery in the box is replaced by a wire. If that is hard to see, divide instead: \(R_{\text{eq}}=\mathcal E_{\text{eq}}/I_{\text{sc}},\) with the short-circuit current.
+How do you find the two numbers? \(\mathcal E_{\text{eq}}\) is the voltage between the *open* terminals. \(R_{\text{eq}}\) is the resistance between them when every battery in the box is replaced by a wire. If that is hard to see, divide instead: \(R_{\text{eq}}=\mathcal E_{\text{eq}}/I_{\text{sc}}\), with the short-circuit current.
 
 !copy Any two-terminal box: \(V=\mathcal E_{\text{eq}}-IR_{\text{eq}}\)
 
 ### Worked example: The middle branch, seen from its two ends
 Take the 3 Ω out of the two-battery circuit, and treat the rest as the box.
 
-**Open voltage.** Only the outer loop is left. Its current is \((12-5)/(2+1)=2.33\ \text{A}.\) Between the open ends there are \(12-2(2.33)=7.33\ \text{V}.\)
+**Open voltage.** Only the outer loop is left. Its current is \((12-5)/(2+1)=2.33\,\mathrm{A}\). Between the open ends there are \(12-2(2.33)=7.33\,\mathrm{V}\).
 
 **Resistance.** With both batteries replaced by wires, 2 Ω and 1 Ω are parallel: 0.667 Ω.
 
-**Put the 3 Ω back:** \(I=7.33/(3+0.667)=2.00\ \text{A}.\) The same result, and now you can try any other resistor there in one line.
+**Put the 3 Ω back:** \(I=7.33/(3+0.667)=2.00\,\mathrm{A}\). The same result, and now you can try any other resistor there in one line.
 
 ### 讲解: 戴维南：再复杂的盒子也只有两个数
 不管盒子里有多少电池和电阻，从两个端子看进去，电压随电流的变化是一条直线。直线只需要两个数：截距（开路电压）和斜率（等效电阻）。
@@ -120,27 +120,27 @@ superposition :: add currents, never powers
 ## [practice] Check yourself | try first, then open the answer
 
 ? A 9.0 V battery with an internal resistance of 1.0 Ω and a 3.0 V battery with 0.5 Ω are connected against each other, plus to plus, through a 4.5 Ω resistor. (a) Find the current. (b) What is the voltage between the terminals of each battery? | one loop, two batteries
-: (a) Around the loop the two emfs work against each other: \(I=\cfrac{9.0-3.0}{1.0+0.5+4.5}=1.0\ \text{A}.\)
+: (a) Around the loop the two emfs work against each other: \[I=\frac{9.0-3.0}{1.0+0.5+4.5}=1.0\,\mathrm{A}\]
 
-(b) The 9 V battery gives current: \(V=9.0-1.0=8.0\ \text{V}.\) The 3 V battery is being charged: \(V=3.0+0.5=3.5\ \text{V}.\) The difference of 4.5 V is what the resistor needs.
+(b) The 9 V battery gives current: \(V=9.0-1.0=8.0\,\mathrm{V}\). The 3 V battery is being charged: \(V=3.0+0.5=3.5\,\mathrm{V}\). The difference of 4.5 V is what the resistor needs.
 
 **思路** 两个电池“顶着”接，净电动势是差。电流由大的电池决定方向，小的那个在充电，所以它的端电压高于电动势。
 
 ? In the circuit with two batteries, change the numbers: 10 V with 1 Ω on the left, 8 V with 2 Ω on the right, and 4 Ω in the middle. Find the three currents. What is special here? | Kirchhoff's rules
-: Left loop: \(10-I_1-4(I_1+I_2)=0.\) Right loop: \(8-2I_2-4(I_1+I_2)=0.\) So \(5I_1+4I_2=10\) and \(4I_1+6I_2=8.\)
+: Left loop: \(10-I_1-4(I_1+I_2)=0\). Right loop: \(8-2I_2-4(I_1+I_2)=0\). So \(5I_1+4I_2=10\) and \(4I_1+6I_2=8\).
 
-The solution is \(I_1=2\ \text{A},\) \(I_2=0\) and \(I_3=2\ \text{A}.\)
+The solution is \(I_1=2\,\mathrm{A}\), \(I_2=0\) and \(I_3=2\,\mathrm{A}\).
 
-The right battery does nothing. The left one alone already puts \(4\cdot2=8\ \text{V}\) across the middle branch, exactly the emf of the right battery. So nothing drives a current through it.
+The right battery does nothing. The left one alone already puts \(4\cdot2=8\,\mathrm{V}\) across the middle branch, exactly the emf of the right battery. So nothing drives a current through it.
 
 **思路** 解出零不奇怪：右边支路两端的电压正好等于它的电动势，互相抵消，就没有电流。
 
 ? A 12 V battery drives a current through 6.0 Ω and 3.0 Ω in series. Two terminals are connected to the ends of the 3.0 Ω. (a) Replace all this by one emf and one resistor. (b) What current flows through a 2.0 Ω load? (c) Which load takes the most power, and how much? | Thévenin's theorem
-: (a) With open terminals, the 3.0 Ω has a third of the voltage: \(\mathcal E_{\text{eq}}=4.0\ \text{V}.\) With the battery replaced by a wire, 6.0 Ω and 3.0 Ω are parallel: \(R_{\text{eq}}=2.0\ \Omega.\)
+: (a) With open terminals, the 3.0 Ω has a third of the voltage: \(\mathcal E_{\text{eq}}=4.0\,\mathrm{V}\). With the battery replaced by a wire, 6.0 Ω and 3.0 Ω are parallel: \(R_{\text{eq}}=2.0\,\Omega\).
 
-(b) \(I=4.0/(2.0+2.0)=1.0\ \text{A}.\)
+(b) \(I=4.0/(2.0+2.0)=1.0\,\mathrm{A}\).
 
-(c) The load must equal \(R_{\text{eq}},\) so it is again 2.0 Ω. It takes \(I^2R=2.0\ \text{W}.\)
+(c) The load must equal \(R_{\text{eq}}\), so it is again 2.0 Ω. It takes \(I^2R=2.0\,\mathrm{W}\).
 
 **思路** 分压电路加上戴维南，就变成了“一个电池加一个内阻”，第 5 节关于最大功率的结论可以直接用。
 
@@ -150,8 +150,8 @@ The right battery does nothing. The left one alone already puts \(4\cdot2=8\ \te
 
 : Take out the 1.6 Ω and use Thévenin. The left branch divides 10 V between 2 Ω and 3 Ω, so its middle is at 6 V. In the right branch the 3 Ω comes first, and its middle is at 4 V. The open voltage is 2 V.
 
-Replace the battery by a wire. Seen from the gap, there is 2 Ω parallel to 3 Ω on each side, \(1.2+1.2=2.4\ \Omega.\)
+Replace the battery by a wire. Seen from the gap, there is 2 Ω parallel to 3 Ω on each side, \(1.2+1.2=2.4\,\Omega\).
 
-With the resistor back in place, \(I=2/(2.4+1.6)=0.50\ \text{A},\) from left to right.
+With the resistor back in place, \(I=2/(2.4+1.6)=0.50\,\mathrm{A}\), from left to right.
 
 **思路** 用回路方程要解三个未知数，用戴维南几行就够了：先求缺口两端的开路电压，再求等效电阻。电流从电势高的左边流向右边。

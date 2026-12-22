@@ -9,48 +9,48 @@ Carry a metal rod through a magnetic field. The charges in it are carried along,
 !cap The drawing shows a positive charge. In a metal the electrons move instead, and the result is the same.
 
 1. **The push.** A charge \(q\) in the rod feels the force \(qvB\) along the rod. One end becomes positive, the other one negative.
-2. **The push back.** The separated charges make an electric field. They pile up until \(qE=qvB.\)
-3. **The voltage** between the ends is then \(EL=BLv.\)
+2. **The push back.** The separated charges make an electric field. They pile up until \(qE=qvB\).
+3. **The voltage** between the ends is then \(EL=BLv\).
 
 !copy Voltage between the ends: \(BLv\)
 
-Here the rod, its velocity and the field are perpendicular to each other. In other cases only the part of \({\mathbf{v}\times\mathbf{B}}\) along the rod counts.
+Here the rod, its velocity and the field are perpendicular to each other. In other cases only the part of \(\mathbf{v}\times\mathbf{B}\) along the rod counts.
 
-Somebody who travels with the rod sees it at rest and finds no magnetic force on its charges. But in this frame there is an electric field, \(\mathbf{E}'={\mathbf{v}\times\mathbf{B}}\) (Unit 6, section 4). It separates the charges, as in any conductor. Both descriptions give the same voltage.
+Somebody who travels with the rod sees it at rest and finds no magnetic force on its charges. But in this frame there is an electric field, \(\mathbf{E}'=\mathbf{v}\times\mathbf{B}\) (Unit 6, section 4). It separates the charges, as in any conductor. Both descriptions give the same voltage.
 
 ### Worked example: The wings of an airplane
-An airplane with a wingspan of 60 m flies at 250 m/s. The vertical part of the field of the Earth is \({4.0\times10^{-5}}\ \text{T}.\) The voltage between the tips of the wings is \(BLv=({4.0\times10^{-5}})(60)(250)=0.60\ \text{V}.\)
+An airplane with a wingspan of 60 m flies at 250 m/s. The vertical part of the field of the Earth is 4.0 × 10^-5 T. The voltage between the tips of the wings is \(BLv=({4.0\times10^{-5}})(60)(250)=0.60\,\mathrm{V}\).
 
 Could it light a small lamp on board? No. The wires to the lamp fly through the same field and get the same push. The two pushes work against each other around the circuit, and nothing flows. For a current, a part of the circuit has to stay behind.
 
 ### 讲解: 运动的导体就像一节电池
-导体棒带着自己的电荷一起运动，电荷就有了速度，在磁场里受到沿着棒的磁力。正负电荷分开，直到电场力和磁力平衡：\(E=vB\text{，}\)两端的电压是 \(BLv\text{。}\)
+导体棒带着自己的电荷一起运动，电荷就有了速度，在磁场里受到沿着棒的磁力。正负电荷分开，直到电场力和磁力平衡：\(E=vB\)，两端的电压是 \(BLv\)。
 
 这和霍尔效应（第 6 单元第 3 节）是同一回事。区别只是：那里电荷在导体里流动，这里整根导体在动。
 
-跟着棒一起走的人看不到磁力，他看到的是电场 \({\mathbf{v}\times\mathbf{B}}\text{。}\)两种说法，结果一样。
+跟着棒一起走的人看不到磁力，他看到的是电场 \(\mathbf{v}\times\mathbf{B}\)。两种说法，结果一样。
 
 ## Close the circuit | Purcell Problem 7.2
 Now let the rod slide on two rails that stay at rest and are joined by a resistor. The charge no longer piles up. It runs around the loop.
 
 <svg xmlns="http://www.w3.org/2000/svg" width="344" height="184" viewBox="0 0 344 184" role="img" aria-label="A rod is pulled to the right along two rails that are joined by a resistor. The field points into the page. The current runs up through the rod and back through the resistor. The magnetic force on the rod points to the left" font-size="14" fill="var(--ink)"><path d="M82.8 40.8L89.2 47.2M89.2 40.8L82.8 47.2" fill="none" style="stroke:var(--arrow)" stroke-width="1.2"/><path d="M111.8 40.8L118.2 47.2M118.2 40.8L111.8 47.2" fill="none" style="stroke:var(--arrow)" stroke-width="1.2"/><path d="M140.8 40.8L147.2 47.2M147.2 40.8L140.8 47.2" fill="none" style="stroke:var(--arrow)" stroke-width="1.2"/><path d="M169.8 40.8L176.2 47.2M176.2 40.8L169.8 47.2" fill="none" style="stroke:var(--arrow)" stroke-width="1.2"/><path d="M227.8 40.8L234.2 47.2M234.2 40.8L227.8 47.2" fill="none" style="stroke:var(--arrow)" stroke-width="1.2"/><path d="M256.8 40.8L263.2 47.2M263.2 40.8L256.8 47.2" fill="none" style="stroke:var(--arrow)" stroke-width="1.2"/><path d="M285.8 40.8L292.2 47.2M292.2 40.8L285.8 47.2" fill="none" style="stroke:var(--arrow)" stroke-width="1.2"/><path d="M285.8 64.8L292.2 71.2M292.2 64.8L285.8 71.2" fill="none" style="stroke:var(--arrow)" stroke-width="1.2"/><path d="M285.8 88.8L292.2 95.2M292.2 88.8L285.8 95.2" fill="none" style="stroke:var(--arrow)" stroke-width="1.2"/><path d="M82.8 112.8L89.2 119.2M89.2 112.8L82.8 119.2" fill="none" style="stroke:var(--arrow)" stroke-width="1.2"/><path d="M111.8 112.8L118.2 119.2M118.2 112.8L111.8 119.2" fill="none" style="stroke:var(--arrow)" stroke-width="1.2"/><path d="M140.8 112.8L147.2 119.2M147.2 112.8L140.8 119.2" fill="none" style="stroke:var(--arrow)" stroke-width="1.2"/><path d="M169.8 112.8L176.2 119.2M176.2 112.8L169.8 119.2" fill="none" style="stroke:var(--arrow)" stroke-width="1.2"/><path d="M227.8 112.8L234.2 119.2M234.2 112.8L227.8 119.2" fill="none" style="stroke:var(--arrow)" stroke-width="1.2"/><path d="M256.8 112.8L263.2 119.2M263.2 112.8L256.8 119.2" fill="none" style="stroke:var(--arrow)" stroke-width="1.2"/><path d="M285.8 112.8L292.2 119.2M292.2 112.8L285.8 119.2" fill="none" style="stroke:var(--arrow)" stroke-width="1.2"/><path d="M40 28L322 28" fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M40 132L322 132" fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M40 28L40 63L46 65.8L34 71.5L46 77.2L34 82.8L46 88.5L34 94.2L40 97L40 132" fill="none" stroke="var(--ink)" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/><text x="26" y="84.8" text-anchor="end" font-size="14" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan font-style="italic">R</tspan></text><path d="M196 28L196 132" fill="none" stroke="var(--kaki)" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M196 45.5L201.5 58.5L190.5 58.5Z" fill="var(--kaki)"/><text x="206" y="58" fill="var(--kaki)" font-size="16" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan font-style="italic">I</tspan></text><path d="M112 28L124 23L124 33Z" fill="var(--kaki)"/><path d="M124 132L112 137L112 127Z" fill="var(--kaki)"/><path d="M190 80L142.8 80" stroke="var(--plum)" stroke-width="3"/><path d="M134 80L145 75.4L145 84.6Z" fill="var(--plum)"/><text x="126" y="85" fill="var(--plum)" text-anchor="end" font-size="14.5" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan font-style="italic">IBL</tspan></text><path d="M202 80L238 80" stroke="var(--ink)" stroke-width="2.6"/><path d="M246 80L236 84.2L236 75.8Z" fill="var(--ink)"/><text x="252" y="85" font-size="16" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan font-weight="700">v</tspan></text><path d="M334 30L334 130M329 30L339 30M329 130L339 130" fill="none" stroke="var(--muted)" stroke-width="1.1"/><text x="326" y="85" fill="var(--muted)" text-anchor="end" font-size="15" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan font-style="italic">L</tspan></text><path d="M43 150L193 150M43 155L43 145M193 155L193 145" fill="none" stroke="var(--muted)" stroke-width="1.1"/><text x="118" y="168" fill="var(--muted)" text-anchor="middle" font-size="15"><tspan font-style="italic">x</tspan></text><text x="264" y="168" fill="var(--arrow)" text-anchor="middle" font-size="13"><tspan font-weight="700">B</tspan> into the page</text></svg>
 
-The rod acts like a battery. Its emf, the work per charge for one trip around the loop, is \(BLv.\) This is called a **motional emf**.
+The rod acts like a battery. Its emf, the work per charge for one trip around the loop, is \(BLv\). This is called a **motional emf**.
 
-1. **The current** is \(I=\cfrac{BLv}{R}.\)
-2. **The brake.** The rod now carries a current in a field, so it feels the force \(IBL.\) The right-hand rule gives a direction *against* the motion.
-3. **The hand.** To keep the speed, somebody has to pull with the same force: \(F=\cfrac{B^2L^2v}{R}.\)
-4. **The power** of the hand is \(Fv=\cfrac{B^2L^2v^2}{R}.\) This is exactly \(I^2R,\) the heat in the resistor.
+1. **The current** is \[I=\frac{BLv}{R}\]
+2. **The brake.** The rod now carries a current in a field, so it feels the force \(IBL\). The right-hand rule gives a direction *against* the motion.
+3. **The hand.** To keep the speed, somebody has to pull with the same force: \[F=\frac{B^2L^2v}{R}\]
+4. **The power** of the hand is \[Fv=\frac{B^2L^2v^2}{R}\] This is exactly \(I^2R\), the heat in the resistor.
 
-!copy Rod on rails: \(\mathcal E=BLv,\) \(F=\cfrac{B^2L^2v}{R}\)
+!copy Rod on rails: \(\mathcal E=BLv\), \(F=\frac{B^2L^2v}{R}\)
 
 ### Worked example: Pulling the rod
-Take \(B=0.80\ \text{T},\) \(L=0.50\ \text{m},\) \(R=0.60\ \Omega\) and a speed of 3.0 m/s. The emf is \((0.80)(0.50)(3.0)=1.2\ \text{V},\) and the current is 2.0 A.
+Take \(B=0.80\,\mathrm{T}\), \(L=0.50\,\mathrm{m}\), \(R=0.60\,\Omega\) and a speed of 3.0 m/s. The emf is \((0.80)(0.50)(3.0)=1.2\,\mathrm{V}\), and the current is 2.0 A.
 
-The force is \(IBL=(2.0)(0.80)(0.50)=0.80\ \text{N}.\) The hand delivers \((0.80)(3.0)=2.4\ \text{W}.\) The resistor turns \((2.0)^2(0.60)=2.4\ \text{W}\) into heat.
+The force is \(IBL=(2.0)(0.80)(0.50)=0.80\,\mathrm{N}\). The hand delivers \((0.80)(3.0)=2.4\,\mathrm{W}\). The resistor turns \((2.0)^2(0.60)=2.4\,\mathrm{W}\) into heat.
 
 ### 讲解: 机械能变成电能
-滑动的棒相当于一节电动势为 \(BLv\) 的电池。一旦有电流，棒自己就受到力 \(IBL\text{，}\)方向总是和运动**相反**。
+滑动的棒相当于一节电动势为 \(BLv\) 的电池。一旦有电流，棒自己就受到力 \(IBL\)，方向总是和运动**相反**。
 
 想保持匀速，手就必须一直拉。手做的功，一点不差地变成电阻上的热。这就是最简单的发电机。
 
@@ -62,12 +62,12 @@ Here is a puzzle. Magnetic forces never do work (Unit 6, section 1). But the mag
 
 1. **The charge has two velocities:** \(v\) with the rod, and \(u\) along the rod.
 2. **So the force has two parts:** \(qvB\) along the rod, and \(quB\) backward.
-3. **Their powers cancel.** The first part gives \((qvB)u,\) and the second takes \((quB)v.\) Together they do no work, as it must be.
+3. **Their powers cancel.** The first part gives \((qvB)u\), and the second takes \((quB)v\). Together they do no work, as it must be.
 4. **The backward part** would hold the charge back. But the rod pushes the charge on, and the hand pushes the rod. So all of the work comes from the hand.
 
 The magnetic force is like a smooth ramp. A ramp turns a push to the side into motion upward, but it adds no energy of its own.
 
-Turn the whole thing around, and you have a **motor**. A battery drives a current through the rod, and the force \(IBL\) moves it. But a moving rod has an emf as well, and now this emf works against the battery. It is called the **back emf**. The battery needs the extra voltage \(BLv\) to keep up the current. Its extra power \(BLvI\) is exactly the mechanical power \(Fv.\) This is the answer that Unit 6 promised.
+Turn the whole thing around, and you have a **motor**. A battery drives a current through the rod, and the force \(IBL\) moves it. But a moving rod has an emf as well, and now this emf works against the battery. It is called the **back emf**. The battery needs the extra voltage \(BLv\) to keep up the current. Its extra power \(BLvI\) is exactly the mechanical power \(Fv\). This is the answer that Unit 6 promised.
 
 !copy Motor: battery voltage \(=IR\) + back emf
 
@@ -77,9 +77,9 @@ The winding of a small motor has 2.0 Ω. You connect it to 12 V. At first it do
 At full speed the back emf is 10 V. Only 2 V are left for the resistance, and the current is 1.0 A. Of the 12 W from the battery, 2 W become heat, and 10 W do the work. A motor that is blocked keeps drawing 6.0 A, turns 72 W into heat, and burns out.
 
 ### 讲解: 磁力不做功，它只是“转手”
-把电荷的速度分成两份：跟着棒走的 \(v\text{，}\)沿着棒走的 \(u\text{。}\)磁力也分成两份：沿棒的 \(qvB\) 推动电流，向后的 \(quB\) 拖住棒。两份功率一正一负，正好抵消。
+把电荷的速度分成两份：跟着棒走的 \(v\)，沿着棒走的 \(u\)。磁力也分成两份：沿棒的 \(qvB\) 推动电流，向后的 \(quB\) 拖住棒。两份功率一正一负，正好抵消。
 
-所以能量来自拉棒的手。反过来，电动机里能量来自电池：棒一动，就产生**反电动势**，电池要多付出功率 \(BLvI\text{，}\)它正好等于输出的机械功率。
+所以能量来自拉棒的手。反过来，电动机里能量来自电池：棒一动，就产生**反电动势**，电池要多付出功率 \(BLvI\)，它正好等于输出的机械功率。
 
 电动机刚启动或者被卡住时没有反电动势，电流最大，最容易烧坏。
 
@@ -94,7 +94,7 @@ At full speed the back emf is 10 V. Only 2 V are left for the resistance, and 
 <svg xmlns="http://www.w3.org/2000/svg" width="303" height="162" viewBox="0 0 344 184" role="img" aria-label="A rod is pulled to the right along two rails that are joined by a resistor. The field points into the page. The current runs up through the rod and back through the resistor. The magnetic force on the rod points to the left" font-size="14" fill="var(--ink)"><path d="M82.8 40.8L89.2 47.2M89.2 40.8L82.8 47.2" fill="none" style="stroke:var(--arrow)" stroke-width="1.2"/><path d="M111.8 40.8L118.2 47.2M118.2 40.8L111.8 47.2" fill="none" style="stroke:var(--arrow)" stroke-width="1.2"/><path d="M140.8 40.8L147.2 47.2M147.2 40.8L140.8 47.2" fill="none" style="stroke:var(--arrow)" stroke-width="1.2"/><path d="M169.8 40.8L176.2 47.2M176.2 40.8L169.8 47.2" fill="none" style="stroke:var(--arrow)" stroke-width="1.2"/><path d="M227.8 40.8L234.2 47.2M234.2 40.8L227.8 47.2" fill="none" style="stroke:var(--arrow)" stroke-width="1.2"/><path d="M256.8 40.8L263.2 47.2M263.2 40.8L256.8 47.2" fill="none" style="stroke:var(--arrow)" stroke-width="1.2"/><path d="M285.8 40.8L292.2 47.2M292.2 40.8L285.8 47.2" fill="none" style="stroke:var(--arrow)" stroke-width="1.2"/><path d="M285.8 64.8L292.2 71.2M292.2 64.8L285.8 71.2" fill="none" style="stroke:var(--arrow)" stroke-width="1.2"/><path d="M285.8 88.8L292.2 95.2M292.2 88.8L285.8 95.2" fill="none" style="stroke:var(--arrow)" stroke-width="1.2"/><path d="M82.8 112.8L89.2 119.2M89.2 112.8L82.8 119.2" fill="none" style="stroke:var(--arrow)" stroke-width="1.2"/><path d="M111.8 112.8L118.2 119.2M118.2 112.8L111.8 119.2" fill="none" style="stroke:var(--arrow)" stroke-width="1.2"/><path d="M140.8 112.8L147.2 119.2M147.2 112.8L140.8 119.2" fill="none" style="stroke:var(--arrow)" stroke-width="1.2"/><path d="M169.8 112.8L176.2 119.2M176.2 112.8L169.8 119.2" fill="none" style="stroke:var(--arrow)" stroke-width="1.2"/><path d="M227.8 112.8L234.2 119.2M234.2 112.8L227.8 119.2" fill="none" style="stroke:var(--arrow)" stroke-width="1.2"/><path d="M256.8 112.8L263.2 119.2M263.2 112.8L256.8 119.2" fill="none" style="stroke:var(--arrow)" stroke-width="1.2"/><path d="M285.8 112.8L292.2 119.2M292.2 112.8L285.8 119.2" fill="none" style="stroke:var(--arrow)" stroke-width="1.2"/><path d="M40 28L322 28" fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M40 132L322 132" fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M40 28L40 63L46 65.8L34 71.5L46 77.2L34 82.8L46 88.5L34 94.2L40 97L40 132" fill="none" stroke="var(--ink)" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/><text x="26" y="84.8" text-anchor="end" font-size="14" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan font-style="italic">R</tspan></text><path d="M196 28L196 132" fill="none" stroke="var(--kaki)" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M196 45.5L201.5 58.5L190.5 58.5Z" fill="var(--kaki)"/><text x="206" y="58" fill="var(--kaki)" font-size="16" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan font-style="italic">I</tspan></text><path d="M112 28L124 23L124 33Z" fill="var(--kaki)"/><path d="M124 132L112 137L112 127Z" fill="var(--kaki)"/><path d="M190 80L142.8 80" stroke="var(--plum)" stroke-width="3"/><path d="M134 80L145 75.4L145 84.6Z" fill="var(--plum)"/><text x="126" y="85" fill="var(--plum)" text-anchor="end" font-size="14.5" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan font-style="italic">IBL</tspan></text><path d="M202 80L238 80" stroke="var(--ink)" stroke-width="2.6"/><path d="M246 80L236 84.2L236 75.8Z" fill="var(--ink)"/><text x="252" y="85" font-size="16" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan font-weight="700">v</tspan></text><path d="M334 30L334 130M329 30L339 30M329 130L339 130" fill="none" stroke="var(--muted)" stroke-width="1.1"/><text x="326" y="85" fill="var(--muted)" text-anchor="end" font-size="15" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan font-style="italic">L</tspan></text><path d="M43 150L193 150M43 155L43 145M193 155L193 145" fill="none" stroke="var(--muted)" stroke-width="1.1"/><text x="118" y="168" fill="var(--muted)" text-anchor="middle" font-size="15"><tspan font-style="italic">x</tspan></text><text x="264" y="168" fill="var(--arrow)" text-anchor="middle" font-size="13"><tspan font-weight="700">B</tspan> into the page</text></svg>
 
 emf :: \(BLv\)
-force :: \(B^2L^2v/R,\) against the motion
+force :: \(B^2L^2v/R\), against the motion
 power :: the hand pays \(Fv=I^2R\)
 
 ### Who does the work?
@@ -106,8 +106,8 @@ motor :: battery voltage \(=IR\) + back emf
 
 ## [practice] Check yourself | try first, then open the answer
 
-? A car with a vertical antenna of 1.0 m drives east at 30 m/s. The field of the Earth has a horizontal part of \({2.0\times10^{-5}}\ \text{T},\) which points north, and a vertical part of \({4.0\times10^{-5}}\ \text{T},\) which points down. (a) How large is the voltage between the ends of the antenna? (b) Which end is positive? (c) What does the vertical part of the field do? | the direction of v × B
-: (a) Only the horizontal part pushes along the antenna: \(BLv=({2.0\times10^{-5}})(1.0)(30)={6.0\times10^{-4}}\ \text{V},\) or 0.60 mV.
+? A car with a vertical antenna of 1.0 m drives east at 30 m/s. The field of the Earth has a horizontal part of 2.0 × 10^-5 T, which points north, and a vertical part of 4.0 × 10^-5 T, which points down. (a) How large is the voltage between the ends of the antenna? (b) Which end is positive? (c) What does the vertical part of the field do? | the direction of v × B
+: (a) Only the horizontal part pushes along the antenna: \(BLv=({2.0\times10^{-5}})(1.0)(30)={6.0\times10^{-4}}\,\mathrm{V}\), or 0.60 mV.
 
 (b) East crossed with north is up. Positive charge is pushed to the top, so the upper end is positive.
 
@@ -115,27 +115,27 @@ motor :: battery voltage \(=IR\) + back emf
 
 **思路** 先用叉乘定方向，再看它有没有沿着导体的分量。没有沿着导体的分量，就没有两端的电压。
 
-? Sea water flows at 2.0 m/s through a place where the vertical part of the field of the Earth is \({5.0\times10^{-5}}\ \text{T}.\) The conductivity is \(4.0\ (\Omega\text{·m})^{-1}.\) (a) How large is the current density, if the charge can flow back through water that is at rest? (b) You swim along with a closed bottle of sea water. Is there a current in it? | Purcell 7.1, a current in the sea
-: (a) The push per charge is \(vB,\) and it takes the place of \(E\) in Ohm's law: \(J=\sigma vB=(4.0)(2.0)({5.0\times10^{-5}})={4.0\times10^{-4}}\ \text{A/m}^2.\)
+? Sea water flows at 2.0 m/s through a place where the vertical part of the field of the Earth is 5.0 × 10^-5 T. The conductivity is \(4.0\ (\Omega\mathrm{{\cdot}m})^{-1}\). (a) How large is the current density, if the charge can flow back through water that is at rest? (b) You swim along with a closed bottle of sea water. Is there a current in it? | Purcell 7.1, a current in the sea
+: (a) The push per charge is \(vB\), and it takes the place of \(E\) in Ohm's law: \(J=\sigma vB=(4.0)(2.0)({5.0\times10^{-5}})={4.0\times10^{-4}}\,\mathrm{A/m^2}\).
 
-(b) Only for a very short moment. Then the charges have piled up at the walls of the bottle, and their electric field cancels \({\mathbf{v}\times\mathbf{B}}.\)
+(b) Only for a very short moment. Then the charges have piled up at the walls of the bottle, and their electric field cancels \(\mathbf{v}\times\mathbf{B}\).
 
-**思路** 欧姆定律里的“推力”也可以是 \({\mathbf{v}\times\mathbf{B}}\text{。}\)电流能不能持续，要看有没有回路。
+**思路** 欧姆定律里的“推力”也可以是 \(\mathbf{v}\times\mathbf{B}\)。电流能不能持续，要看有没有回路。
 
 ? A rod of 20 g slides down two vertical rails without friction. The rails are 0.50 m apart and are joined by 0.60 Ω. A field of 0.80 T is perpendicular to the plane of the rails. (a) Why does the rod reach a constant speed? (b) How large is it? (c) Where does the energy go? | falling against the brake
 : (a) The brake force grows with the speed. At some speed it is as large as the weight. From then on nothing changes.
 
-(b) \(\cfrac{B^2L^2v}{R}=mg,\) so \[\begin{aligned}v&= \frac{mgR}{B^2L^2}\\ &= \frac{(0.020)(9.8)(0.60)}{(0.80)^2(0.50)^2}\\ &= 0.74\ \text{m/s}\end{aligned}\]
+(b) The force \(B^2L^2v/R\) equals the weight \(mg\), so \[v=\frac{mgR}{B^2L^2}=\frac{(0.020)(9.8)(0.60)}{(0.80)^2(0.50)^2}=0.74\,\mathrm{m/s}\]
 
-(c) The weight delivers the power \(mgv=0.14\ \text{W}.\) All of it becomes heat in the resistor.
+(c) The weight delivers the power \(mgv=0.14\,\mathrm{W}\). All of it becomes heat in the resistor.
 
 **思路** 和空气阻力下的终极速度一样：阻力和速度成正比，等于重力时就不再加速。
 
-? A rod of mass \(m\) lies on horizontal rails with the resistor \(R,\) as in the drawing of this section. It gets one push and starts with the speed \(v_0.\) After that nobody pulls. (a) Find its speed at a later time. (b) How far does it get? (c) Check the energy. | Purcell 7.26, a sliding bar · harder
-: (a) Only the brake acts: \(m\,\cfrac{dv}{dt}=-\cfrac{B^2L^2}{R}\,v.\) This is the equation of a capacitor that discharges. So \(v=v_0e^{-t/\tau}\) with \(\tau=\cfrac{mR}{B^2L^2}.\)
+? A rod of mass \(m\) lies on horizontal rails with the resistor \(R\), as in the drawing of this section. It gets one push and starts with the speed \(v_0\). After that nobody pulls. (a) Find its speed at a later time. (b) How far does it get? (c) Check the energy. | Purcell 7.26, a sliding bar · harder
+: (a) Only the brake acts: \[m\,\frac{dv}{dt}=-\frac{B^2L^2}{R}\,v\] This is the equation of a capacitor that discharges. So \(v=v_0e^{-t/\tau}\) with \[\tau=\frac{mR}{B^2L^2}\]
 
-(b) \(\displaystyle\int_0^\infty v\,dt=v_0\tau=\frac{mRv_0}{B^2L^2}.\) In theory it never quite stops, but it never gets farther than this.
+(b) \(\displaystyle \int_0^\infty v\,dt=v_0\tau=\frac{mRv_0}{B^2L^2}\). In theory it never quite stops, but it never gets farther than this.
 
-(c) The heat is the power \(Fv,\) added up. Since \(\int v^2dt=\frac12v_0^2\tau,\) it is \[\frac{B^2L^2}{R}\cdot\frac{v_0^2\tau}{2}=\frac{mv_0^2}{2}\] All of the kinetic energy becomes heat.
+(c) The heat is the power \(Fv\), added up. Since \(\int v^2\,dt=\frac12v_0^2\tau\), it is \[\frac{B^2L^2}{R}\cdot\frac{v_0^2\tau}{2}=\frac{mv_0^2}{2}\] All of the kinetic energy becomes heat.
 
-**思路** 阻力和速度成正比，所以速度按指数减小。走过的总路程是有限的：\(v_0\tau\text{。}\)
+**思路** 阻力和速度成正比，所以速度按指数减小。走过的总路程是有限的：\(v_0\tau\)。

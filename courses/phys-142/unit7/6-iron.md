@@ -12,9 +12,9 @@ Then why is a nail not a magnet? Because it consists of many small regions, call
 In a field, the domains that point the right way grow at the expense of the others. The boundaries between them move. This needs only a weak field, because the spins were lined up already. When every spin points along the field, nothing more can be gained. The iron is **saturated**.
 
 ### Worked example: How many spins per atom?
-In the experiment of [section 2](#s2), one kilogram of iron was pulled with 4000 N where the field changes by 17 T/m. So it had the moment \(4000/17=235\ \text{A·m}^2.\) With 7800 kg per m³ this is \(M={1.8\times10^{6}}\) A/m, and \(\mu_0M=2.3\ \text{T}.\)
+In the experiment of [section 2](#s2), one kilogram of iron was pulled with 4000 N where the field changes by 17 T/m. So it had the moment \(4000/17=235\,\mathrm{A{\cdot}m^2}\). With 7800 kg per m³ this is \(M={1.8\times10^{6}}\,\mathrm{A/m}\), and \(\mu_0M=2.3\,\mathrm{T}\).
 
-Divide by \({9.3\times10^{-24}}\ \text{A·m}^2{:}\) \({2.0\times10^{29}}\) spins per m³. Iron has \({8.4\times10^{28}}\) atoms per m³. So about two spins of each atom are lined up. That is all an iron atom can offer.
+Divide by 9.3 × 10^-24 A·m^2: 2.0 × 10^29 spins per m³. Iron has 8.4 × 10^28 atoms per m³. So about two spins of each atom are lined up. That is all an iron atom can offer.
 
 ### 讲解: 自发排列、磁畴、饱和
 铁里相邻原子的自旋会自发地互相对齐。这不是因为磁力（磁力太弱了），而是量子力学的效应，本质上和电子之间的静电排斥有关。温度高过居里点（铁是 770 °C），这种秩序突然瓦解，铁就变成普通的顺磁体。
@@ -35,12 +35,12 @@ Pulling the boundaries back and forth costs energy, which becomes heat. In each 
 
 **Soft** iron has a narrow loop. It is easy to magnetize and easy to turn around, and it loses little energy. It is used in transformers and motors. **Hard** materials have a wide loop. They are difficult to magnetize, but they stay magnetized. They make permanent magnets, and they store data on a hard disk.
 
-!copy Heat per volume in each cycle = area of the loop \(=\displaystyle\oint H\,dB\)
+!copy Heat per volume in each cycle = area of the loop \(=\oint H\,dB\)
 
 ### Worked example: Soft against hard
-Take the loop as a rectangle that reaches up to \(B=\pm1.0\ \text{T}\) and out to \(H=\pm H_c.\) Its area is \(4BH_c.\)
+Take the loop as a rectangle that reaches up to \(B=\pm1.0\,\mathrm{T}\) and out to \(H=\pm H_c\). Its area is \(4BH_c\).
 
-For soft iron with \(H_c=50\) A/m this is 200 J per cubic meter and cycle. A small transformer with \({2.0\times10^{-4}}\ \text{m}^3\) of iron, on 60 cycles per second, loses 2.4 W. With hard steel, \(H_c=5000\) A/m, it would be 240 W, and the transformer would burn.
+For soft iron with \(H_c=50\,\mathrm{A/m}\) this is 200 J per cubic meter and cycle. A small transformer with 2.0 × 10^-4 m^3 of iron, on 60 cycles per second, loses 2.4 W. With hard steel, \(H_c=5000\,\mathrm{A/m}\), it would be 240 W, and the transformer would burn.
 
 ### 讲解: 磁滞：铁有记忆
 磁畴的边界会被杂质和晶格缺陷卡住，撤掉外磁场后退不回去，所以留下剩磁。铁的状态不仅取决于现在的磁场，还取决于经历过什么。
@@ -85,23 +85,23 @@ wide :: permanent magnets
 **思路** 三个现象用一句话解释：外界条件决定哪些磁畴占优势。
 
 ? An electromagnet has a closed iron core. With 1.0 A it reaches 1.0 T, with 4.0 A 1.6 T. Somebody wants 3 T and suggests 10 A. Will it work? | saturation
-: No. The iron is almost saturated. Its own part, \(\mu_0M,\) cannot rise above about 2.3 T.
+: No. The iron is almost saturated. Its own part, \(\mu_0M\), cannot rise above about 2.3 T.
 
-From there on only the coil itself adds something, \(\mu_0H,\) as if the iron were not there. In the first step 1 A gave 1 T together with the iron. Without the help of the iron, 1 A gives about a thousandth of a tesla. For 3 T one uses coils without iron, usually superconducting ones.
+From there on only the coil itself adds something, \(\mu_0H\), as if the iron were not there. In the first step 1 A gave 1 T together with the iron. Without the help of the iron, 1 A gives about a thousandth of a tesla. For 3 T one uses coils without iron, usually superconducting ones.
 
 **思路** 铁芯能提供的上限大约是 2 T 多一点。要更强的磁场就只能靠电流本身，这就是医院的核磁共振要用超导线圈的原因。
 
-? Nickel is saturated at \(M={4.9\times10^{5}}\) A/m. It has the density 8900 kg/m³ and the molar mass 58.7 g. How many lined-up spins does each atom contribute? (The value of \(M\) is not from Purcell.) | spins per atom
-: There are \(\cfrac{8900}{0.0587}({6.02\times10^{23}})={9.1\times10^{28}}\) atoms per m³, and \(\cfrac{4.9\times10^5}{9.3\times10^{-24}}={5.3\times10^{28}}\) spins per m³. That is 0.58 per atom.
+? Nickel is saturated at \(M={4.9\times10^{5}}\,\mathrm{A/m}\). It has the density 8900 kg/m³ and the molar mass 58.7 g. How many lined-up spins does each atom contribute? (The value of \(M\) is not from Purcell.) | spins per atom
+: A cubic meter holds \(8900/0.0587\) moles, and that is 9.1 × 10^28 atoms per m³, and \(({4.9\times10^{5}})/({9.3\times10^{-24}})={5.3\times10^{28}}\) spins per m³. That is 0.58 per atom.
 
 It is not a whole number. In a metal the outer electrons belong to the whole crystal and not to single atoms, so an average like 0.6 is possible.
 
 **思路** 和铁的 2 左右、钴的 1.7 左右一样，都不是整数，说明这些电子已经不属于某一个原子了。
 
-? A long iron rod is magnetized along its length to \(M={1.0\times10^{6}}\) A/m, and a flat iron disk is magnetized to the same \(M\) perpendicular to its face. (a) Compare \(\mathbf{H}\) inside the two, in the middle. (b) Which of them loses its magnetization more easily? Use the hysteresis loop. | why bar magnets are long · harder
-: (a) **Long rod:** \(\mathbf{B}=\mu_0\mathbf{M}\) in the middle, so \(\mathbf{H}=\mathbf{B}/\mu_0-\mathbf{M}=0.\) **Flat disk:** the bound current runs around the far edge, \(\mathbf{B}\approx0,\) so \(\mathbf{H}\approx-\mathbf{M}.\)
+? A long iron rod is magnetized along its length to \(M={1.0\times10^{6}}\,\mathrm{A/m}\), and a flat iron disk is magnetized to the same \(M\) perpendicular to its face. (a) Compare \(\mathbf{H}\) inside the two, in the middle. (b) Which of them loses its magnetization more easily? Use the hysteresis loop. | why bar magnets are long · harder
+: (a) **Long rod:** \(\mathbf{B}=\mu_0\mathbf{M}\) in the middle, so \(\mathbf{H}=\mathbf{B}/\mu_0-\mathbf{M}=0\). **Flat disk:** the bound current runs around the far edge, \(\mathbf{B}\approx0\), so \(\mathbf{H}\approx-\mathbf{M}\).
 
-(b) In the disk \(\mathbf{H}\) points against \(\mathbf{M},\) with full strength. This is just the reverse field that pushes the iron back along the loop. The disk demagnetizes itself, unless its material is very hard. In the long rod there is no such field.
+(b) In the disk \(\mathbf{H}\) points against \(\mathbf{M}\), with full strength. This is just the reverse field that pushes the iron back along the loop. The disk demagnetizes itself, unless its material is very hard. In the long rod there is no such field.
 
 This is why old magnets of steel had to be long bars or horseshoes, and why flat magnets appeared only with modern hard materials.
 

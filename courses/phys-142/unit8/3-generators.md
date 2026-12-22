@@ -6,7 +6,7 @@ The easiest way to keep a flux changing is to turn a coil. The field and the are
 <svg xmlns="http://www.w3.org/2000/svg" width="344" height="176" viewBox="0 0 344 176" role="img" aria-label="Left: a coil seen from the end turns in a field that points to the right. Its normal makes the angle omega t with the field. Right: the flux and the emf against time. The emf is largest when the flux passes through zero" font-size="14" fill="var(--ink)"><path d="M6 26L143.6 26" style="stroke:var(--arrow)" stroke-width="1.3" opacity="0.5"/><path d="M150 26L142 29.4L142 22.6Z" fill="var(--arrow)" opacity="0.5"/><path d="M6 58L143.6 58" style="stroke:var(--arrow)" stroke-width="1.3" opacity="0.5"/><path d="M150 58L142 61.4L142 54.6Z" fill="var(--arrow)" opacity="0.5"/><path d="M6 90L143.6 90" style="stroke:var(--arrow)" stroke-width="1.3" opacity="0.5"/><path d="M150 90L142 93.4L142 86.6Z" fill="var(--arrow)" opacity="0.5"/><path d="M6 122L143.6 122" style="stroke:var(--arrow)" stroke-width="1.3" opacity="0.5"/><path d="M150 122L142 125.4L142 118.6Z" fill="var(--arrow)" opacity="0.5"/><path d="M6 150L143.6 150" style="stroke:var(--arrow)" stroke-width="1.3" opacity="0.5"/><path d="M150 150L142 153.4L142 146.6Z" fill="var(--arrow)" opacity="0.5"/><path d="M49.7 53.8L106.3 126.2" stroke="var(--kaki)" stroke-width="3.4"/><circle cx="49.7" cy="53.8" r="8" fill="var(--surface)" stroke="var(--kaki)" stroke-width="2"/><circle cx="49.7" cy="53.8" r="2.6" fill="var(--kaki)"/><circle cx="106.3" cy="126.2" r="8" fill="var(--surface)" stroke="var(--kaki)" stroke-width="2"/><path d="M101.4 121.3L111.3 131.2M111.3 121.3L101.4 131.2" fill="none" stroke="var(--kaki)" stroke-width="2"/><path d="M78 90L108.9 65.9" stroke="var(--move2)" stroke-width="2.8"/><path d="M115.8 60.4L110 70.9L104.3 63.6Z" fill="var(--move2)"/><text x="121.4" y="57.2" fill="var(--move2)" font-size="13" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">normal</text><path d="M104 90A26 26 0 0 0 98.5 74" fill="none" stroke="var(--ink)" stroke-width="1.4"/><text x="110" y="83" font-size="14" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan font-style="italic">ωt</tspan></text><path d="M22.6 58A64 64 0 0 0 14 87.8" fill="none" stroke="var(--ink)" stroke-width="1.8"/><path d="M13.9 90.9L10.5 81.8L18 82.1Z" fill="var(--ink)"/><path d="M184 88L331.6 88" stroke="var(--ink)" stroke-width="1.4"/><path d="M338 88L330 91.4L330 84.6Z" fill="var(--ink)"/><path d="M184 14L184 160" stroke="var(--ink)" stroke-width="1.4"/><path d="M184 44L186 44.2L187.9 45L189.9 46.2L193.8 49.9L197.8 55.3L201.7 62.1L205.6 70.1L219.4 101.6L223.3 110L227.3 117.4L231.2 123.6L235.1 128.2L239.1 131L241 131.8L243 132L245 131.8L246.9 131L248.9 129.8L252.8 126.1L256.8 120.7L260.7 113.9L264.6 105.9L278.4 74.4L284.3 62.1L290.2 52.4L294.1 47.8L296.1 46.2L298.1 45L300 44.2L302 44L304 44.2L305.9 45L309.9 47.8L313.8 52.4L317.7 58.6L321.7 66L325.6 74.4" fill="none" style="stroke:var(--arrow)" stroke-width="2.6"/><path d="M184 88L193.8 57L197.8 46.5L201.7 37.8L205.6 31.4L207.6 29L209.6 27.4L211.5 26.3L213.5 26L215.5 26.3L217.4 27.4L219.4 29L223.3 34.3L227.3 41.9L231.2 51.6L237.1 68.8L250.9 113.2L254.8 124.4L258.7 134.1L262.7 141.7L266.6 147L268.6 148.6L270.5 149.7L272.5 150L274.5 149.7L276.4 148.6L278.4 147L280.4 144.6L284.3 138.2L288.2 129.5L294.1 113.2L307.9 68.8L313.8 51.6L319.7 37.8L323.6 31.4L325.6 29" fill="none" stroke="var(--kaki)" stroke-width="2.6"/><text x="243" y="150" fill="var(--arrow)" text-anchor="middle" font-size="16" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan font-style="italic">Φ</tspan></text><text x="225.5" y="26" fill="var(--kaki)" font-size="17" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan font-style="italic">ℰ</tspan></text><text x="334" y="105" text-anchor="middle" font-size="14"><tspan font-style="italic">t</tspan></text></svg>
 !cap A coil, seen from the end, with its flux and its emf.
 
-When the normal of the coil makes the angle \(\omega t\) with the field, every turn has the flux \(BA\cos\omega t.\) Then Faraday's law gives:
+When the normal of the coil makes the angle \(\omega t\) with the field, every turn has the flux \(BA\cos\omega t\). Then Faraday's law gives:
 
 !copy Generator: \(\mathcal E=NBA\,\omega\sin\omega t\)
 
@@ -15,21 +15,21 @@ The emf changes its direction twice in every turn. This is an **alternating** vo
 Compare the two curves. When the flux is largest, the emf is zero, because at this moment the flux hardly changes. When the flux passes through zero, it changes fastest, and the emf is largest. What counts is the slope.
 
 ### Worked example: A generator for a wall socket
-A coil of 100 turns with an area of \(0.030\ \text{m}^2\) turns 60 times per second in a field of 0.15 T. Then \(\omega=2\pi\cdot60=377\ \text{s}^{-1},\) and the largest emf is \((100)(0.15)(0.030)(377)=170\ \text{V}.\)
+A coil of 100 turns with an area of 0.030 m^2 turns 60 times per second in a field of 0.15 T. Then \(\omega=2\pi\cdot60=377\,\mathrm{s^{-1}}\), and the largest emf is \((100)(0.15)(0.030)(377)=170\,\mathrm{V}\).
 
 This is just the peak of the voltage in an American wall socket. (Unit 9 explains why people call it 120 V.)
 
 ### 讲解: 看斜率，不看高度
-线圈匀速转动，每一匝的磁通量是 \(BA\cos\omega t\text{，}\)求导得到电动势 \(NBA\,\omega\sin\omega t\text{。}\)
+线圈匀速转动，每一匝的磁通量是 \(BA\cos\omega t\)，求导得到电动势 \(NBA\,\omega\sin\omega t\)。
 
 磁通量最大时，曲线是平的，电动势为零；磁通量为零时，曲线最陡，电动势最大。两条曲线错开四分之一圈。
 
-转得越快，电动势不但变化更快，峰值也更大，因为多了一个因子 \(\omega\text{。}\)
+转得越快，电动势不但变化更快，峰值也更大，因为多了一个因子 \(\omega\)。
 
 ## Somebody has to turn it | with Unit 7, section 1
 A generator with nothing connected turns easily. Connect a lamp, and it becomes hard to turn. Why?
 
-Now there is a current in the coil, and this makes the coil a magnetic dipole with the moment \(NIA.\) The field pulls on it with the torque \(NIAB\sin\omega t\) (Unit 7, section 1). By Lenz's law this torque works against the rotation. Torque times \(\omega\) is the power that somebody has to deliver:
+Now there is a current in the coil, and this makes the coil a magnetic dipole with the moment \(NIA\). The field pulls on it with the torque \(NIAB\sin\omega t\) (Unit 7, section 1). By Lenz's law this torque works against the rotation. Torque times \(\omega\) is the power that somebody has to deliver:
 
 !copy \((NIAB\sin\omega t)\,\omega=\mathcal E\,I\)
 
@@ -38,7 +38,7 @@ The right side is the electrical power. So every watt in the lamp comes from the
 The same machine also runs backward. Send a current in, and the torque turns the wheel. An electric car uses its motor as a generator when it brakes, and charges its battery.
 
 ### Worked example: How hard is it to turn?
-Connect 17 Ω to the generator above. The peak current is 10 A, and the peak power is \((170)(10)=1700\ \text{W}.\) At this moment the torque is \(\cfrac{1700}{377}=4.5\ \text{N·m}.\)
+Connect 17 Ω to the generator above. The peak current is 10 A, and the peak power is \((170)(10)=1700\,\mathrm{W}\). At this moment the torque is \(1700/377=4.5\,\mathrm{N{\cdot}m}\).
 
 On average the power is half of this, 850 W, because the average of \(\sin^2\) is one half. That is more than a good cyclist can keep up for long.
 
@@ -61,7 +61,7 @@ Eddy currents always brake the motion. That is Lenz again. The force is proporti
 ### Worked example: A magnet in a copper pipe
 Drop a small strong magnet into a copper pipe of 1.0 m length. It sinks slowly, for example at 0.10 m/s, and needs 10 s. Outside the pipe it falls in 0.45 s.
 
-At a constant speed all the energy from the weight becomes heat in the copper. For a magnet of 15 g this is \(mgv=(0.015)(9.8)(0.10)=15\ \text{mW}.\) Copper is not magnetic. Only the currents hold the magnet back. (The numbers are not from Purcell.)
+At a constant speed all the energy from the weight becomes heat in the copper. For a magnet of 15 g this is \(mgv=(0.015)(9.8)(0.10)=15\,\mathrm{mW}\). Copper is not magnetic. Only the currents hold the magnet back. (The numbers are not from Purcell.)
 
 ### 讲解: 涡流：金属自己找回路
 整块金属里也有感应电流，它自己绕成一圈一圈，叫**涡流**。它总是阻碍相对运动，阻力和速度成正比。
@@ -93,8 +93,8 @@ use them :: brakes, cookers, metal detectors
 
 ## [practice] Check yourself | try first, then open the answer
 
-? A coil of 500 turns with a radius of 20 cm turns 20 times per second in the field of the Earth, \({5.0\times10^{-5}}\ \text{T}.\) (a) How large can the emf become? (b) How must the axis of the rotation stand for this? | Purcell 7.21, the largest emf
-: (a) \(A=\pi(0.20)^2=0.126\ \text{m}^2\) and \(\omega=2\pi\cdot20=126\ \text{s}^{-1}.\) With \(NB=0.025\ \text{T}\) the largest emf is \(NBA\,\omega=(0.025)(0.126)(126),\) or 0.39 V.
+? A coil of 500 turns with a radius of 20 cm turns 20 times per second in the field of the Earth, 5.0 × 10^-5 T. (a) How large can the emf become? (b) How must the axis of the rotation stand for this? | Purcell 7.21, the largest emf
+: (a) \(A=\pi(0.20)^2=0.126\,\mathrm{m^2}\) and \(\omega=2\pi\cdot20=126\,\mathrm{s^{-1}}\). With \(NB=0.025\,\mathrm{T}\) the largest emf is \(NBA\,\omega=(0.025)(0.126)(126)\), or 0.39 V.
 
 (b) Perpendicular to the field. If the coil turns around an axis along the field, its flux never changes.
 
@@ -108,27 +108,27 @@ use them :: brakes, cookers, metal detectors
 
 (b) The magnet gets faster while it falls. On the way out the flux changes faster, and the whole change takes less time.
 
-(c) The area under the curve is \(\int\mathcal E\,dt,\) the total change of the flux. It goes from zero to its largest value and back to zero.
+(c) The area under the curve is \(\int\mathcal E\,dt\), the total change of the flux. It goes from zero to its largest value and back to zero.
 
 **思路** 面积等于磁通量的总变化，进和出的变化一样大，所以面积相等。
 
-? A copper disk with the radius \(a\) turns with the angular speed \(\omega\) in a uniform field \(B\) along its axis. Two brushes touch the axis and the rim. (a) Find the voltage between them. (b) Calculate it for \(a=10\ \text{cm},\) 50 turns per second and 0.50 T. (c) The flux through the disk does not change. Why is there an emf? | Faraday's disk
+? A copper disk with the radius \(a\) turns with the angular speed \(\omega\) in a uniform field \(B\) along its axis. Two brushes touch the axis and the rim. (a) Find the voltage between them. (b) Calculate it for \(a=10\,\mathrm{cm}\), 50 turns per second and 0.50 T. (c) The flux through the disk does not change. Why is there an emf? | Faraday's disk
 
 <svg xmlns="http://www.w3.org/2000/svg" width="300" height="178" viewBox="0 0 300 178" role="img" aria-label="A metal disk turns counterclockwise in a field out of the page. Two brushes touch the axis and the rim. The rim becomes positive" font-size="14" fill="var(--ink)"><circle cx="96" cy="88" r="72" fill="var(--muted)" fill-opacity="0.22" stroke="var(--ink)" stroke-width="1.8"/><circle cx="54" cy="46" r="2.4" fill="var(--arrow)"/><circle cx="82" cy="46" r="2.4" fill="var(--arrow)"/><circle cx="110" cy="46" r="2.4" fill="var(--arrow)"/><circle cx="138" cy="46" r="2.4" fill="var(--arrow)"/><circle cx="54" cy="74" r="2.4" fill="var(--arrow)"/><circle cx="82" cy="74" r="2.4" fill="var(--arrow)"/><circle cx="110" cy="74" r="2.4" fill="var(--arrow)"/><circle cx="138" cy="74" r="2.4" fill="var(--arrow)"/><circle cx="54" cy="102" r="2.4" fill="var(--arrow)"/><circle cx="82" cy="102" r="2.4" fill="var(--arrow)"/><circle cx="110" cy="102" r="2.4" fill="var(--arrow)"/><circle cx="138" cy="102" r="2.4" fill="var(--arrow)"/><circle cx="54" cy="130" r="2.4" fill="var(--arrow)"/><circle cx="82" cy="130" r="2.4" fill="var(--arrow)"/><circle cx="110" cy="130" r="2.4" fill="var(--arrow)"/><circle cx="138" cy="130" r="2.4" fill="var(--arrow)"/><path d="M47.8 19.2A84 84 0 0 0 17.1 59.3" fill="none" stroke="var(--ink)" stroke-width="2.2"/><path d="M15.9 62.6L15.3 51.7L23.2 54.6Z" fill="var(--ink)"/><text x="14" y="26" text-anchor="middle" font-size="16"><tspan font-style="italic">ω</tspan></text><path d="M96 88L168 88" stroke="var(--move2)" stroke-width="1.6" stroke-dasharray="5 4"/><path d="M136 88L136 61.2" stroke="var(--ink)" stroke-width="2.4"/><path d="M136 54L139.8 63L132.2 63Z" fill="var(--ink)"/><text x="129" y="64" text-anchor="end" font-size="15" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan font-weight="700">v</tspan></text><circle cx="136" cy="88" r="4" fill="var(--kaki)"/><path d="M96 100L136 100M96 104L96 96M136 104L136 96" fill="none" stroke="var(--muted)" stroke-width="1.1"/><text x="116" y="116" fill="var(--muted)" text-anchor="middle" font-size="14" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan font-style="italic">r</tspan></text><circle cx="96" cy="88" r="5" fill="var(--ink)"/><path d="M96 88L96 88" fill="none" stroke="var(--ink)" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/><path d="M168 88L236 88" fill="none" stroke="var(--ink)" stroke-width="1.6"/><path d="M96 88L96 168L236 168L236 88" fill="none" stroke="var(--ink)" stroke-width="1.6"/><circle cx="236" cy="128" r="15" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.6"/><text x="236" y="133" text-anchor="middle" font-size="14" font-weight="700">V</text><text x="184" y="80" fill="var(--kaki)" text-anchor="middle" font-size="17" font-weight="700">+</text><text x="184" y="160" fill="var(--arrow)" text-anchor="middle" font-size="17" font-weight="700">−</text><text x="262" y="44" fill="var(--arrow)" text-anchor="middle" font-size="13"><tspan font-weight="700">B</tspan> out of</text><text x="262" y="60" fill="var(--arrow)" text-anchor="middle" font-size="13">the page</text></svg>
 
-: (a) At the distance \(r\) from the axis the metal moves with \(v=\omega r.\) The push per charge is \(\omega rB\) and points outward. Add it up along the radius: \(\displaystyle\int_0^a\omega Br\,dr=\tfrac12B\omega a^2.\)
+: (a) At the distance \(r\) from the axis the metal moves with \(v=\omega r\). The push per charge is \(\omega rB\) and points outward. Add it up along the radius: \[\int_0^a\omega Br\,dr=\frac12B\omega a^2\]
 
-(b) \(\omega=314\ \text{s}^{-1},\) and \(\frac12(0.50)(314)(0.10)^2=0.79\ \text{V}.\)
+(b) \(\omega=314\,\mathrm{s^{-1}}\), and \(\frac12(0.50)(314)(0.10)^2=0.79\,\mathrm{V}\).
 
-(c) The flux rule is about a loop of wire that moves together with its charges. Follow a radius that is painted on the disk. The area between it and the outer wires changes by \(\frac12a^2\omega\) per second. So the flux of *this* loop does change, by \(\frac12B\omega a^2.\)
+(c) The flux rule is about a loop of wire that moves together with its charges. Follow a radius that is painted on the disk. The area between it and the outer wires changes by \(\frac12a^2\omega\) per second. So the flux of *this* loop does change, by \(\frac12B\omega a^2\).
 
-**思路** 从力出发最清楚：每一小段的推力是 \(\omega rB\text{，}\)沿半径积分。用磁通量时，回路要跟着材料一起走。
+**思路** 从力出发最清楚：每一小段的推力是 \(\omega rB\)，沿半径积分。用磁通量时，回路要跟着材料一起走。
 
-? The motor of section 1 has a winding of 2.0 Ω and runs on 12 V. Call the back emf \(\mathcal E_b.\) (a) Write down its mechanical power. (b) For which back emf is it largest, and how large is it? (c) What part of the energy from the battery becomes work in this case, and what part at \(\mathcal E_b=10\ \text{V}?\) | power and efficiency of a motor · harder
-: (a) The current is \(I=\cfrac{12-\mathcal E_b}{2.0},\) and the mechanical power is \(P=\mathcal E_bI=\cfrac{\mathcal E_b(12-\mathcal E_b)}{2.0}.\)
+? The motor of section 1 has a winding of 2.0 Ω and runs on 12 V. Call the back emf \(\mathcal E_b\). (a) Write down its mechanical power. (b) For which back emf is it largest, and how large is it? (c) What part of the energy from the battery becomes work in this case, and what part at \(\mathcal E_b=10\,\mathrm{V}\)? | power and efficiency of a motor · harder
+: (a) The current is \[I=\frac{12-\mathcal E_b}{2.0}\] and the mechanical power is \[P=\mathcal E_bI=\frac{\mathcal E_b(12-\mathcal E_b)}{2.0}\]
 
-(b) The product is largest in the middle, at \(\mathcal E_b=6\ \text{V}.\) Then \(P=18\ \text{W}.\)
+(b) The product is largest in the middle, at \(\mathcal E_b=6\,\mathrm{V}\). Then \(P=18\,\mathrm{W}\).
 
-(c) The battery delivers \(12\,I,\) so the part is \(\mathcal E_b/12.\) At the largest power it is only 50%. At 10 V it is 83%, but the power is then 10 W.
+(c) The battery delivers \(12\,I\), so the part is \(\mathcal E_b/12\). At the largest power it is only 50%. At 10 V it is 83%, but the power is then 10 W.
 
 **思路** 最大功率和最高效率不能同时得到。这和第 5 单元里电池给负载供电时的最大功率是同一道数学题。
