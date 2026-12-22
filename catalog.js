@@ -147,6 +147,13 @@ window.CATALOG = {
           "covers": "Purcell chapter 7: motional emf, Faraday's law and Lenz's law, generators and eddy currents, the induced electric field, mutual inductance and transformers, self-inductance, RL circuits, and the energy of the magnetic field.",
           "topics": ["electromagnetic induction", "motional emf", "Faraday's law", "Lenz's law", "generator", "back emf", "eddy currents", "induced electric field", "mutual inductance", "transformer", "self-inductance", "RL circuit", "magnetic energy", "电磁感应", "楞次定律", "自感", "互感", "变压器"],
           "updated": "2026-12-22"
+        },
+        {
+          "file": "unit9-ac-circuits.html",
+          "title": "Unit 9: Alternating-Current Circuits",
+          "covers": "Purcell chapter 8: LC oscillations, complex numbers, damping and the quality factor, impedance, resonance, networks and filters, and power in alternating-current circuits.",
+          "topics": ["LC circuit", "oscillation", "complex numbers", "phasor", "damping", "quality factor", "impedance", "reactance", "resonance", "RLC circuit", "low-pass filter", "rms value", "power factor", "three-phase power", "交流电路", "阻抗", "共振", "滤波器", "复数"],
+          "updated": "2026-12-22"
         }
       ]
     }

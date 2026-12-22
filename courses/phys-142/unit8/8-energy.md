@@ -111,7 +111,7 @@ no hysteresis :: \(B^2/2\mu,\) and all of it comes back
 
 : (a) The new volume is \(2A\,dx,\) so the energy is \(\cfrac{B^2}{2\mu_0}\,2A\,dx.\)
 
-(b) \(B\) stays the same, so the flux through the winding does not change, and the battery adds nothing. The work \(F\,dx\) pays for all of the new field. So \(F=\cfrac{B^2A}{\mu_0}\) for both poles together, or \(\cfrac{B^2}{2\mu_0}\) for every square meter.
+(b) \(B\) stays the same, so the flux through the winding does not change, and the battery adds nothing. The work \(F\,dx\) pays for all of the new field. So \(F=B^2A/\mu_0\) for both poles together, or \(B^2/2\mu_0\) for every square meter.
 
 (c) \(F=\cfrac{(1.0)^2({1.0\times10^{-3}})}{4\pi\times10^{-7}}=800\ \text{N}.\) This holds about 80 kg.
 
