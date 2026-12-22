@@ -13,7 +13,7 @@ With an *internal* alkyne the two ends are often equally good, and you get a rou
 
 Halogens add twice as well. With one equivalent the two halogens end up *trans*, for the same reason as before:
 
-!draw CC#CC ->{Br2 (1 equiv)} C/C(Br)=C(/Br)C ->{Br2} CC(Br)(Br)C(Br)(Br)C
+!draw CC#CC ->{Br2 (1 equiv)} C/C(Br)=C(\Br)C{Br and Br trans} ->{Br2} CC(Br)(Br)C(Br)(Br)C
 
 ## Adding water: a detour | hydration of alkynes
 Mercury helps water to add to an alkyne, with OH on the more substituted carbon, as you would expect. But the product is not stable. An OH group on a C=C is an **enol**, and it turns into a ketone within moments:

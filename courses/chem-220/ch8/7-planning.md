@@ -48,7 +48,9 @@ You can look up any product of this course here.
 !draw CCCCC(C)=O{2-hexanone}
 **Carbons.** Six from two, so four must be added. **Group.** A methyl ketone comes from a terminal alkyne with mercury and water. That alkyne is 1-hexyne. **Before that.** 1-Hexyne is ethyne plus a butyl group.
 
+!draw CCCCC(C)=O => CCCCC#C => C#C
 !draw C#C ->{1. NaNH2 / 2. CH3CH2CH2CH2Br} C#CCCCC ->{H2O | Hg(OAc)2} CC(=O)CCCC
+!cap Backwards first, then forward with reagents.
 
 ### Worked example: Move a halogen along the chain
 Turn 2-bromo-2-methylbutane into 2-bromo-3-methylbutane. The carbons do not change. Bromine has to move from C2 to its neighbor.
@@ -90,15 +92,16 @@ Li, {NH3} :: *trans* alkene
 ## [practice] Check yourself | try first, then open the answer
 ? 1-Butene to 1-butanol, and 1-butene to 2-butanol. Give reagents.
 : 1-Butanol: 1. {BH3}·THF, 2. {H2O2}, NaOH. 2-Butanol: 1. {Hg(OAc)2}, {H2O}, THF, 2. {NaBH4}.
-? Make pentanal from propyne and any other compound with up to two carbons.
-: Pentanal has five carbons and an aldehyde at the end, so its precursor is 1-pentyne. But alkylating propyne would put the triple bond in the middle. Start from ethyne instead, with a three-carbon halide: with propyne alone it cannot be done in a simple way. Noticing that a given starting material does not fit is part of the skill. From ethyne it works:
+? Make pentanal from ethyne.
+: Five carbons from two, with an aldehyde at the end. An aldehyde comes from a terminal alkyne and borane, so the alkyne is 1-pentyne: ethyne plus a propyl group.
 !draw C#C ->{1. NaNH2 / 2. CH3CH2CH2Br} C#CCCC ->{1. borane / 2. H2O2, NaOH} CCCCC=O
 ? Turn cyclohexanol into *trans*-1,2-dibromocyclohexane.
 : Dehydrate, then add bromine.
 !draw OC1CCCCC1 ->{H2SO4 | heat} C1=CCCCC1 ->{Br2} Br[C@@H]1CCCC[C@H]1Br
 ? From ethyne, make racemic 2,3-pentanediol with the two OH groups added to a *trans* alkene.
 : Build 2-pentyne by alkylating twice, reduce it with Li in {NH3} to the *trans* alkene, and treat that with {OsO4}, then {NaHSO3}.
-!draw C#C ->{1. NaNH2 / 2. CH3I} C#CC ->{1. NaNH2 / 2. CH3CH2Br} CC#CCC ->{Li | NH3} C/C=C/CC ->{1. OsO4 / 2. NaHSO3} CC(O)C(O)CC
+!draw C#C ->{1. NaNH2 / 2. CH3I} C#CC ->{1. NaNH2 / 2. CH3CH2Br} CC#CCC
+!draw CC#CCC ->{Li | NH3} C/C=C/CC ->{1. OsO4 / 2. NaHSO3} CC(O)C(O)CC
 ? Methylenecyclopentane has to become cyclopentanone. Which reaction, and where does the missing carbon go?
 : Cut the double bond: 1. {O3}, 2. {Me2S}. The {=CH2} carbon leaves as formaldehyde.
 !draw C=C1CCCC1 ->{1. O3 / 2. Me2S} O=C1CCCC1 + C=O

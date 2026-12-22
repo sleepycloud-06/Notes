@@ -34,7 +34,9 @@ An alcohol instead of water in step 1 gives an ether here too.
 
 ### Worked example: Which alkene gives 2-pentanol, and by which road?
 !draw CCCC(C)O{2-pentanol}
-OH must land on the more substituted carbon of the double bond. In **1-pentene**, C2 is that carbon. 2-Pentene is a poor choice: both of its carbons carry one group, so OH would go to C2 *and* C3. No rearrangement threatens a straight chain much, but mercury is the safer road, because a hydride shift from C3 costs nothing.
+**The alkene.** OH must land on the more substituted carbon of the double bond. In 1-pentene that is C2, so **1-pentene** works. 2-Pentene is a poor choice: both carbons of its double bond carry one group, so OH would go to C2 *and* C3.
+
+**The road.** With dilute acid the free cation on C2 can turn into one on C3 by a hydride shift. Both are secondary, so nothing stops it, and some 3-pentanol appears. **Mercury** avoids this.
 
 ## Common confusions | why each one is tempting
 - **"Mercury gives the anti-Markovnikov alcohol."** No, that is boron (next section). Mercury gives the same alcohol as acid, without the shifts.
