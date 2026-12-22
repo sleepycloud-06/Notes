@@ -191,6 +191,13 @@ window.CATALOG = {
           "covers": "Weller chapter 3: symmetry operations, finding the point group, polarity and chirality, character tables and reducible representations, infrared and Raman activity, carbonyl bands, and the orbital diagrams of H2O, NH3 and BH3.",
           "topics": ["symmetry operations", "point groups", "decision tree", "polarity", "chirality", "character tables", "reducible representations", "IR and Raman activity", "mutual exclusion", "CO stretching bands", "SALCs", "orbital diagram of water", "对称性", "点群", "特征标表", "红外", "拉曼", "手性"],
           "updated": "2026-12-22"
+        },
+        {
+          "file": "unit4-solids.html",
+          "title": "Unit 4: Simple Solids",
+          "covers": "Weller chapter 4, with the first ideas of chapter 25: unit cells and density, close packing and holes, the common ionic structures, lattice enthalpy, defects, and bands in metals and semiconductors.",
+          "topics": ["unit cell", "density", "close packing", "octahedral and tetrahedral holes", "polymorphism", "rock salt", "cesium chloride", "zinc blende", "fluorite", "rutile", "perovskite", "radius ratio", "lattice enthalpy", "Born–Haber cycle", "Kapustinskii equation", "thermal stability", "Schottky and Frenkel defects", "band theory", "semiconductors", "晶胞", "密堆积", "晶格能", "能带", "缺陷"],
+          "updated": "2026-12-22"
         }
       ]
     }

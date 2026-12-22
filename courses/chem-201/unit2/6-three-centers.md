@@ -86,7 +86,7 @@ nonbonding pair :: sits on the outer atoms, which must be electronegative
 : No. {XeF+} has only two atoms and a normal two-electron bond with bond order **1**. In {XeF2} each link has bond order ½, so the bonds are longer.
 
 ? Why are the axial bonds of {PCl5} (214 pm) longer than the equatorial ones (202 pm)? Use orbitals this time. | two pictures, one fact
-: The three equatorial bonds are normal bonds, made with sp^2-like orbitals. The axial Cl–P–Cl unit uses the one p orbital that is left: a **3c–4e bond** with bond order ½ per link. Weaker bonds are longer. VSEPR gives the same result with the repulsion at 90°.
+: The three equatorial bonds are normal bonds, made with sp^2 orbitals. The axial Cl–P–Cl unit uses the one p orbital that is left: a **3c–4e bond** with bond order ½ per link. Weaker bonds are longer. VSEPR gives the same result with the repulsion at 90°.
 
 ? Water bridges in a different way from hydride. Explain why {OH-} can hold two metal atoms with two full bonds, but {H-} cannot. | harder
 : {OH-} has three lone pairs on oxygen. It can give one pair to each metal, which makes two normal two-center bonds. {H-} has just one pair. If it bridges, this one pair must serve both metals, a 3c–2e bond. So M–H–M bridges are longer and weaker, and they are common only where electrons are missing.

@@ -46,7 +46,7 @@ A second electron is never taken up willingly. Pushing an electron onto {O-} cos
 
 两个例外：N 几乎是零，因为新电子要和已有的 p 电子配对；所以 C 反而比 N 大。F 比 Cl 小，因为 F 的 2p 轨道太小，新电子进去太挤。
 
-第二个电子永远是吸热的：O^- 再得一个电子要花大约 750 kJ/mol，氧化物能存在，靠的是晶格能。
+第二个电子永远是吸热的：{O-} 再得一个电子要花大约 750 kJ/mol，氧化物能存在，靠的是晶格能。
 
 ## Electronegativity | Weller ch. 1 and 9
 In a bond it is not the free atom that counts, but how strongly an atom pulls on the shared electrons. This is its **electronegativity**, χ. It cannot be measured on a single atom, so there are several definitions.
