@@ -198,6 +198,13 @@ window.CATALOG = {
           "covers": "Weller chapter 4, with the first ideas of chapter 25: unit cells and density, close packing and holes, the common ionic structures, lattice enthalpy, defects, and bands in metals and semiconductors.",
           "topics": ["unit cell", "density", "close packing", "octahedral and tetrahedral holes", "polymorphism", "rock salt", "cesium chloride", "zinc blende", "fluorite", "rutile", "perovskite", "radius ratio", "lattice enthalpy", "Born–Haber cycle", "Kapustinskii equation", "thermal stability", "Schottky and Frenkel defects", "band theory", "semiconductors", "晶胞", "密堆积", "晶格能", "能带", "缺陷"],
           "updated": "2026-12-22"
+        },
+        {
+          "file": "unit5-acids-and-bases.html",
+          "title": "Unit 5: Acids and Bases",
+          "covers": "Weller chapter 5: Brønsted acids and leveling, aqua acids and oxoacids, oxides, Lewis acids and bases, hard and soft, and acids in other solvents, up to superacids.",
+          "topics": ["Brønsted acids", "leveling", "aqua acids", "oxoacids", "Pauling's rules", "amphoteric oxides", "Lewis acids", "boron halides", "hard and soft acids and bases", "HSAB", "superacids", "frustrated Lewis pairs", "酸碱", "路易斯酸", "软硬酸碱", "超强酸"],
+          "updated": "2026-12-22"
         }
       ]
     }
