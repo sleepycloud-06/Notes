@@ -154,6 +154,13 @@ window.CATALOG = {
           "covers": "Purcell chapter 8: LC oscillations, complex numbers, damping and the quality factor, impedance, resonance, networks and filters, and power in alternating-current circuits.",
           "topics": ["LC circuit", "oscillation", "complex numbers", "phasor", "damping", "quality factor", "impedance", "reactance", "resonance", "RLC circuit", "low-pass filter", "rms value", "power factor", "three-phase power", "交流电路", "阻抗", "共振", "滤波器", "复数"],
           "updated": "2026-12-22"
+        },
+        {
+          "file": "unit10-maxwell-and-waves.html",
+          "title": "Unit 10: Maxwell's Equations and Electromagnetic Waves",
+          "covers": "Purcell chapter 9 and sections 10.13–10.15: the displacement current, Maxwell's equations, electromagnetic waves and the speed of light, standing waves and polarization, energy and pressure of light, the Poynting vector, and light in matter.",
+          "topics": ["Maxwell's equations", "displacement current", "electromagnetic wave", "speed of light", "electromagnetic spectrum", "standing wave", "polarization", "intensity of light", "radiation pressure", "Poynting vector", "index of refraction", "skin depth", "麦克斯韦方程组", "电磁波", "位移电流", "坡印廷矢量", "偏振", "折射率"],
+          "updated": "2026-12-22"
         }
       ]
     }
