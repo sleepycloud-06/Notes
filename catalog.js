@@ -163,6 +163,22 @@ window.CATALOG = {
           "updated": "2026-12-22"
         }
       ]
+    },
+    {
+      "id": "chem-201",
+      "name": "Inorganic Chemistry",
+      "code": "Chem 201",
+      "term": "Self-study, winter break 2026",
+      "seal": "晶",
+      "notes": [
+        {
+          "file": "unit1-atoms.html",
+          "title": "Unit 1: Atoms and Periodic Trends",
+          "covers": "Weller chapters 1 and 9: orbitals and nodes, radial functions and penetration, effective nuclear charge and Slater's rules, electron configurations of atoms and ions, radii, ionization energy, electron affinity and electronegativity.",
+          "topics": ["quantum numbers", "orbitals", "nodes", "radial distribution function", "penetration", "shielding", "effective nuclear charge", "Slater's rules", "electron configuration", "Hund's rule", "exchange energy", "ionic radius", "lanthanide contraction", "ionization energy", "electron affinity", "electronegativity", "原子轨道", "屏蔽效应", "有效核电荷", "镧系收缩", "电离能"],
+          "updated": "2026-12-22"
+        }
+      ]
     }
   ]
 };
