@@ -8,6 +8,8 @@ If the owner asks for a new background or style instead of a note, go to "Adding
 
 **You may not be the only AI working here.** Read the current version of every shared file, above all `catalog.js`, right before you change it. Add to it, and never replace somebody else's work with an older copy.
 
+**The owner writes in these notes.** Stars, highlights, written notes and renamed titles are kept in the owner's browser and are tied to the words of each paragraph, heading and drawing. So do not reword, split or merge existing text without a reason. A small correction is fine, because the mark follows it.
+
 ## Files
 
 | Path | What it is |
@@ -134,7 +136,7 @@ Always look at the finished drawings, and check the chemistry: wedges, charges, 
 
 ## By subject
 
-- **Chemistry:** draw structures with `!draw`, never by hand. Show mechanisms with curved arrows, one step per line. Name the columns of a reagent table "To make" and "Reagents". Avoid TeX, because Benzene, the owner's chemistry app, cannot read it. (The page's "Save as a file" button makes the file that Benzene imports.)
+- **Chemistry:** draw structures with `!draw`, never by hand. Show mechanisms with curved arrows, one step per line. Name the columns of a reagent table "To make" and "Reagents". Avoid TeX, because Benzene, the owner's chemistry app, cannot read it. ("Save this note as a file", in the settings of a page, makes the file that Benzene imports.)
 - **Math, physics, statistics, economics:** use TeX. Say what every symbol means the first time it appears.
 - **Biology:** show pathways as simple SVG diagrams, and comparisons as tables.
 - **Humanities and social sciences:** use tables for theories, evidence and dates. Practice answers are short model responses.
