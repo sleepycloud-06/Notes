@@ -32,9 +32,9 @@ Bulk spoils a nucleophile. *tert*-Butoxide is a strong base, but too fat to sque
 **Polar aprotic solvents** (acetone, DMSO, DMF, acetonitrile) hold on to the metal cation through their oxygen or nitrogen but have no hydrogen to offer the anion. The nucleophile is left "naked" and highly reactive. An S_N2 reaction can become up to a million times faster.
 
 ### Worked example: The same halide, two solvents
-A pure enantiomer of a secondary iodide reacts with sodium acetate. In DMF the product is about 90% inverted. In acetic acid it is about 70% racemized. What is going on?
+(R)-2-Bromooctane reacts with a nucleophile once in DMSO and once in methanol. In DMSO the product is almost completely inverted. In methanol a good part of it is racemized. What is going on?
 
-DMF is polar aprotic. It takes care of {Na+} and leaves acetate free to attack from behind: mostly **S_N2**, with inversion. Acetic acid is protic. It hangs on to acetate and slows it down, and at the same time it helps iodide to leave. So a flat cation has time to form: mostly **S_N1**, with racemization.
+DMSO is polar aprotic. It takes care of the metal cation and leaves the nucleophile free to attack from behind: **S_N2**, with inversion. Methanol is protic. It hangs on to the nucleophile and slows it down, and at the same time it helps bromide to leave. So in some of the molecules a flat cation has time to form: **S_N1**, with racemization. A secondary carbon allows both.
 
 ## Dial 4: the leaving group | Solomons 6.13
 This one helps both mechanisms, because the bond to the leaving group breaks in the slow step of each. {I−} > {Br−} > {Cl−} >> {F−}. If a reaction is too slow, a better leaving group is the first thing to try.
@@ -72,7 +72,7 @@ bulky :: *tert*-butoxide is a base, not a nucleophile
 : {CH3S−}, because sulfur is below oxygen and larger. {CH3O−}, because the same atom attacks and methoxide is the stronger base.
 ? 1-Bromobutane reacts with sodium azide much faster in DMSO than in methanol. Explain in two sentences.
 : Methanol surrounds the azide ion with hydrogen bonds, which must be broken before it can attack. DMSO holds only {Na+} and leaves azide free.
-? You want to turn a secondary alcohol into a cation in the lab. Which solvent helps most: acetic acid, ethanol or chloroethane?
-: Acetic acid. It is the strongest acid of the three (pK_a 5), so it can protonate the OH and turn it into water, a good leaving group. It is also protic and supports the ions.
+? *tert*-Butyl bromide reacts with water thousands of times faster in a water-rich mixture than in one that is mostly acetone. Which mechanism is this, and why does water help?
+: S_N1. In the slow step a neutral molecule turns into two ions. Water surrounds both, bromide with hydrogen bonds and the cation with its lone pairs, and so it lowers the hill.
 ? How could you push a secondary halide toward S_N2? Name three changes.
 : Use a strong nucleophile that is not a strong base, use a polar aprotic solvent such as acetone, and choose a better leaving group (iodide or tosylate). Keep the temperature low as well. Heat favors elimination, as Chapter 7 shows.

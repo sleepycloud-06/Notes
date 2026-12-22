@@ -76,7 +76,7 @@ why *trans* :: no surface; the groups spread out before the second H arrives
 !draw C#C ->{1. NaNH2 / 2. PrBr} C#CCCC ->{1. NaNH2 / 2. PrBr} CCCC#CCCC ->{Li | NH3} CCC/C=C/CCC
 ? 2-Butyne is treated with {D2} and Lindlar's catalyst. Draw the product with its shape.
 : Both deuterium atoms add to the same side, so they are *cis* to each other, and so are the two {CH3} groups.
-!draw [2H]/C(C)=C(/[2H])C
+!draw [2H]/C(C)=C(\[2H])C
 ? How would you turn 1-butene into 1-butyne? (Optional section 7.13.)
 : Add {Br2}, then eliminate twice.
 !draw CCC=C ->{Br2} CCC(Br)CBr ->{1. NaNH2 (3 equiv) / 2. H2O} CCC#C

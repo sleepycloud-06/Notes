@@ -89,8 +89,8 @@ shortcut :: the biggest group goes equatorial
 ? In its best chair, glucose has every large group equatorial. What does the flipped chair look like, and how much of it is there?
 !draw OC[C@H]1O[C@@H](O)[C@H](O)[C@@H](O)[C@@H]1O{β-glucose}
 : All five groups are axial, three on one side and two on the other, with several of them bumping into each other. There is practically none. This may be why nature chose glucose as its most common sugar.
-? Two chairs have strains of 1.0 and 3.1 kcal/mol. What is the ratio at 25 °C?
-: The difference is 2.1, so 10^{2.1/1.36} = 10^1.54, about **35 : 1**.
+? Two chairs have strains of 0.4 and 1.8 kcal/mol. What is the ratio at 25 °C, and what percentage has the better chair?
+: The difference is 1.4, so 10^{1.4/1.36} = 10^1.03, about **11 : 1**. The better chair makes up 11/12 = 91%.
 ? Draw the better chair of *trans*-1-*tert*-butyl-3-methylcyclohexane. Where is the {CH3}?
 : *Trans*-1,3 always has one group axial. The *tert*-butyl group takes the equatorial place, so the {CH3} is axial.
 !draw chair flip 1u=C(CH3)3 3d=CH3
