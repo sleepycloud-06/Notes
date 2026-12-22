@@ -9,7 +9,7 @@ In norbornane, start at one bridgehead. Three paths lead to the other, over 2, 2
 
 Decalin comes in two forms. The hydrogens at the shared carbons are either on opposite faces (*trans*) or on the same face (*cis*).
 
-!draw C1CC[C@@]2([H])CCCC[C@]2([H])C1{one form} + C1CC[C@]2([H])CCCC[C@]2([H])C1{the other form}
+!draw C1CC[C@@]2([H])CCCC[C@]2([H])C1{trans-decalin} + C1CC[C@]2([H])CCCC[C@]2([H])C1{cis-decalin}
 
 <svg xmlns="http://www.w3.org/2000/svg" width="167" height="136" viewBox="0 0 139 113" role="img" aria-label="trans-Decalin: two chairs side by side that share a bond, with one axial hydrogen up and one down at the shared carbons" font-size="12">
 <path d="M14.0,63.9 L20.3,39.2 L49.7,49.5 L72.9,43.1 L66.6,67.8 L37.2,57.5 Z M66.6,67.8 L72.9,43.1 L102.3,53.4 L125.4,47.0 L119.2,71.7 L89.7,61.4 Z M72.9,43.1 V20 M66.6,67.8 V90.9" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linejoin="round"/>
