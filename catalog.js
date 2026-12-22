@@ -177,6 +177,13 @@ window.CATALOG = {
           "covers": "Weller chapters 1 and 9: orbitals and nodes, radial functions and penetration, effective nuclear charge and Slater's rules, electron configurations of atoms and ions, radii, ionization energy, electron affinity and electronegativity.",
           "topics": ["quantum numbers", "orbitals", "nodes", "radial distribution function", "penetration", "shielding", "effective nuclear charge", "Slater's rules", "electron configuration", "Hund's rule", "exchange energy", "ionic radius", "lanthanide contraction", "ionization energy", "electron affinity", "electronegativity", "原子轨道", "屏蔽效应", "有效核电荷", "镧系收缩", "电离能"],
           "updated": "2026-12-22"
+        },
+        {
+          "file": "unit2-molecular-orbitals.html",
+          "title": "Unit 2: Bonding and Molecular Orbitals",
+          "covers": "Weller chapter 2: Lewis structures and shapes, bonding and antibonding orbitals, the diagrams of N2, O2, HF, CO and other diatomic molecules, bond order, length and strength, the Ketelaar triangle, and bonds over three centers.",
+          "topics": ["Lewis structures", "formal charge", "VSEPR", "molecular orbitals", "bonding and antibonding", "bond order", "s–p mixing", "photoelectron spectrum", "HOMO and LUMO", "carbon monoxide", "bond enthalpy", "Ketelaar triangle", "three-center bonds", "diborane", "xenon difluoride", "分子轨道", "键级", "三中心键", "前线轨道"],
+          "updated": "2026-12-22"
         }
       ]
     }
