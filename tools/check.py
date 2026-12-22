@@ -9,19 +9,21 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 TEMPLATE = ROOT / "courses/_template/note.html"
-COLORS = {"blue", "violet", "teal", "rust", "slate"}
-CLASSES = set("""hero kicker lead src partdiv pk sechead part sub cards rcard copy rhead sec-tag seenrow seen prose eq
-    fig rows figgrid cell lab callout callout-k notes traps ex ex-head ex-n ref ex-body copybox tablewrap
-    practice q q-n q-body qfoot reveal src-q ans""".split())
+CSS = re.sub(r"url\(.*?\)|/\*.*?\*/", "", (ROOT / "assets/note.css").read_text(encoding="utf-8"), flags=re.S)
+CLASSES = set(re.findall(r"\.([A-Za-z][\w-]*)", CSS)) | {"dtable"}   # every class the shared style knows
+CARDS = {"rv": "Review notes", "traps": "Traps", "practice": "Practice"}   # what every section should have
 VOID = set("area base br col embed hr img input link meta source track wbr".split())
 FIXED_COLOR = re.compile(r"(?:fill|stroke|color)\s*[:=]\s*[\"']?\s*(#[0-9a-f]{3,8}|rgb|black|white)", re.I)
-VARS = "<style>:root{--ink:#1b2230;--muted:#5a6475;--surface:#ffffff;--arrow:#c2255c}</style>"
+VARS = "<style>:root{--ink:#1e1d1b;--muted:#6a645a;--surface:#fbf8f1;--line:#d8cdb9;--move:#2f5d50;--arrow:#1f6fae}</style>"
+
+
+HINTS = []
 
 
 class Note(HTMLParser):
     def __init__(self, text):
         super().__init__()
-        self.stack, self.ids, self.errors, self.sections, self.questions = [], [], [], [], []
+        self.stack, self.ids, self.errors, self.sections, self.questions, self.cards = [], [], [], [], [], []
         self.title = self.h1 = ""
         self.html, self.body = {}, {}
         self.feed(text)
@@ -46,13 +48,16 @@ class Note(HTMLParser):
             self.ids.append(attrs["id"])
         if not self.inside("svg") and tag != "svg":
             for name in set(classes) - CLASSES:
-                self.error(f'class "{name}" is not in the house style (see AGENTS.md)')
-        if tag == "section":
+                self.error(f'class "{name}" is not in assets/note.css (see AGENTS.md)')
+        if tag == "section" and "scope" not in classes:
             self.sections.append([attrs.get("id", ""), ""])
+            self.cards.append(set())
+        if self.cards:
+            self.cards[-1] |= {CARDS[c] for c in classes if c in CARDS}
         if tag == "img" or (tag in ("script", "link", "iframe") and "//" in attrs.get("src", attrs.get("href", ""))):
             self.error(f"<{tag}> is not allowed: draw figures as inline SVG and load nothing from other sites")
         if any(FIXED_COLOR.search(f'{k}="{v}"') for k, v in attrs.items()):
-            self.error(f"<{tag}> has a fixed color; use var(--ink), var(--muted), var(--pen), var(--arrow) or var(--surface)")
+            self.error(f"<{tag}> has a fixed color; use var(--ink), var(--move), var(--arrow), var(--muted) or var(--surface)")
         if "q" in classes:
             self.questions.append({"line": self.getpos()[0], "answer": "", "button": False})
         if "reveal" in classes and self.questions:
@@ -106,11 +111,14 @@ def check_note(path, course=None, entry=None):
         if not q["answer"] or not q["button"]:
             errors.append(f"line {q['line']}: question without {'an answer' if not q['answer'] else 'a Show answer button'}")
     if entry:
-        for name, value in (("<title>", note.title), ("<h1>", note.h1)):
-            if entry.get("title", "").lower() not in value.lower():
-                errors.append(f'{name} is "{value.strip()}", but catalog.js calls it "{entry.get("title")}"')
-        if note.html.get("data-color") != course.get("color"):
-            errors.append(f'data-color should be "{course.get("color")}", the color of {course.get("name")}')
+        if " ".join(note.h1.split()).lower() != entry.get("title", "").lower():
+            errors.append(f'<h1> is "{note.h1.strip()}", but catalog.js calls the note "{entry.get("title")}"')
+        if note.html.get("data-seal") != course.get("seal"):
+            errors.append(f'data-seal should be "{course.get("seal")}", the seal of {course.get("name")}')
+    for n, found in enumerate(note.cards, 1):
+        missing = [c for c in CARDS.values() if c not in found]
+        if missing:
+            HINTS.append(f"{path.relative_to(ROOT)}: section {n} has no {' or '.join(missing)}")
     return errors
 
 
@@ -124,13 +132,15 @@ def main():
         courses = json.loads(source.split("window.CATALOG =", 1)[1].strip().rstrip(";"))["courses"]
     except (IndexError, KeyError, ValueError) as e:
         add("catalog.js", [f"cannot be read: {e}"])
-    ids = [c.get("id") for c in courses]
+    ids, seals = [c.get("id") for c in courses], [c.get("seal") for c in courses]
     for c in courses:
         cid, errors = c.get("id", ""), []
         if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", cid) or ids.count(cid) > 1:
             errors.append(f'course id "{cid}" must be unique, in lowercase letters, digits and hyphens')
-        if not c.get("name") or c.get("color") not in COLORS or "term" not in c:
-            errors.append(f'course "{cid}" needs a name, a term ("" is fine) and a color from: {", ".join(sorted(COLORS))}')
+        if not c.get("name") or "code" not in c or "term" not in c:
+            errors.append(f'course "{cid}" needs a name, a code and a term ("" is fine for the last two)')
+        if len(c.get("seal") or "") != 1 or seals.count(c.get("seal")) > 1:
+            errors.append(f'course "{cid}" needs a seal: one character that no other course uses')
         for n in c.get("notes", []):
             path = ROOT / "courses" / cid / n.get("file", "?")
             count += 1
@@ -155,6 +165,8 @@ def main():
             add(path.relative_to(ROOT), ["not listed in catalog.js"])
     for where, errors in problems.items():
         print(where, *(f"  - {e}" for e in errors), sep="\n")
+    if HINTS:
+        print("Worth a look (fine for a cheat sheet):", *(f"  - {h}" for h in HINTS), sep="\n")
     if problems:
         sys.exit(f"\n{sum(map(len, problems.values()))} problem(s) to fix")
     print(f"All good: {count} note(s) in {len(courses)} course(s)")

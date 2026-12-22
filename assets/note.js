@@ -1,81 +1,138 @@
-/* What every note does: contents list, toolbar, answer buttons, math.
+/* What every note does: the index, the part tiles, the copy legend, answer buttons, math.
    Notes load this file and add no scripts of their own. */
 (() => {
   const home = new URL('../index.html', document.currentScript.src).href;
   const main = document.querySelector('main');
+  const hero = main.querySelector('.hero');
   const el = (tag, props = {}, ...kids) => {
     const node = Object.assign(document.createElement(tag), props);
     node.append(...kids);
     return node;
   };
+  const copyOf = (node) => (node ? [...node.cloneNode(true).childNodes] : []);
+  const text = (node) => node?.textContent.trim() ?? '';
 
   // ---------- answers ----------
-  const reveals = [...main.querySelectorAll('.reveal')];
-  const show = (button, open) => {
-    button.closest('.q').querySelector('.ans').hidden = !open;
-    button.setAttribute('aria-expanded', open);
-    button.textContent = open ? 'Hide answer' : 'Show answer';
-  };
-  for (const button of reveals) {
-    show(button, false);
-    button.addEventListener('click', () => show(button, button.getAttribute('aria-expanded') !== 'true'));
+  main.querySelectorAll('.q').forEach((q, n) => {
+    const button = q.querySelector('.reveal');
+    const answer = q.querySelector('.ans');
+    if (!button || !answer) return;
+    answer.id ||= `answer-${n + 1}`;
+    button.setAttribute('aria-controls', answer.id);
+    const show = (open) => {
+      answer.hidden = !open;
+      button.setAttribute('aria-expanded', open);
+      button.textContent = open ? 'Hide answer' : 'Show answer';
+    };
+    show(false);
+    button.addEventListener('click', () => show(answer.hidden));
+  });
+
+  // ---------- parts: number ranges and the tiles under the title ----------
+  const parts = [...main.querySelectorAll(':scope > .partdiv')];
+  const tiles = el('div', { className: 'fmt' });
+  parts.forEach((part, n) => {
+    part.id ||= `part${n + 1}`;
+    const numbers = [];
+    for (let s = part.nextElementSibling; s && !s.matches('.partdiv'); s = s.nextElementSibling) {
+      if (s.matches('section')) numbers.push(text(s.querySelector('.part')));
+    }
+    const range = numbers.length > 1 ? `ections ${numbers[0]}–${numbers.at(-1)}` : `ection ${numbers[0]}`;
+    const [label, ...covers] = text(part.querySelector('.pk')).split(' · ');
+    if (!part.querySelector('.sub')) part.append(el('p', { className: 'sub', textContent: 'S' + range }));
+    tiles.append(el('a', { className: 'tile', href: '#' + part.id },
+      el('span', { className: 'tn', textContent: `${label} · s${range}` }),
+      el('b', {}, ...copyOf(part.querySelector('h2'))),
+      el('span', { textContent: covers.join(' · ') })));
+  });
+  if (parts.length > 1) hero.querySelector('.lead').after(tiles);
+
+  // ---------- legends at the end of the title block ----------
+  if (main.querySelector('svg [class^="bond-"]') && main.querySelector('svg [stroke="var(--arrow)"]')) {
+    const key = (color, label) => {
+      const mark = el('span', { className: 'sw' });
+      mark.style.setProperty('--c', `var(--${color})`);
+      return el('span', {}, mark, label);
+    };
+    hero.append(el('div', { className: 'keyrow' },
+      key('arrow', 'curved arrows (electron pairs)'), key('move', 'structure and labels'), key('copy', 'copy into your notes')));
+  }
+  if (main.querySelector('.copy')) {
+    hero.append(el('p', { className: 'copynote' }, el('i', { textContent: '抄 Copy into notes' }),
+      ' Everything in a vermilion frame is what to write down. Each section has a ', el('b', { textContent: 'Review notes' }),
+      ' card that puts the key drawings next to notes on what they mean and why; formula boxes and key tables are framed the same way, like the 朱批 vermilion annotations that marked what mattered on old documents. The vermilion squares in the index show where they are.'));
   }
 
-  // ---------- toolbar under the title ----------
-  const bar = el('div', { className: 'fmt' }, el('a', { href: home, textContent: 'All notes' }));
-  if (reveals.length) {
-    const all = el('button', { type: 'button', textContent: 'Show all answers' });
-    all.setAttribute('aria-pressed', 'false');
-    all.addEventListener('click', () => {
-      const open = all.getAttribute('aria-pressed') !== 'true';
-      reveals.forEach((button) => show(button, open));
-      all.setAttribute('aria-pressed', open);
-      all.textContent = open ? 'Hide all answers' : 'Show all answers';
-    });
-    bar.append(all);
-  }
-  bar.append(el('button', { type: 'button', textContent: 'Print', onclick: () => print() }));
-  main.querySelector('.hero')?.append(bar);
+  // ---------- index ----------
+  const kicker = text(hero.querySelector('.kicker')).split(' · ');
+  const title = text(hero.querySelector('h1'));
+  const nav = el('nav');
+  const side = el('aside', { className: 'sidebar', id: 'sidebar' },
+    el('div', { className: 'side-head' },
+      el('span', { className: 'seal', textContent: document.documentElement.dataset.seal || '学' }),
+      el('div', {}, el('b', { textContent: title }), el('span', { textContent: kicker.filter((k) => k.toLowerCase() !== title.toLowerCase()).join(' · ') }))),
+    el('a', { className: 'side-home', href: home, textContent: 'All courses' }),
+    el('div', { className: 'side-key' }, el('b', { textContent: 'Vermilion square' }), ' = this card has notes to copy.'), nav);
+  side.setAttribute('aria-label', 'Index');
 
-  // ---------- contents list, from the parts and numbered sections ----------
-  const toc = el('nav', { className: 'sidebar', id: 'contents' });
-  toc.setAttribute('aria-label', 'Contents');
   const links = new Map();
+  const link = (target, props, ...kids) => {
+    const a = el('a', { href: '#' + target.id, ...props }, ...kids);
+    links.set(target, a);
+    return a;
+  };
+  const group = (...kids) => nav.appendChild(el('div', { className: 'tpart' }, ...kids));
+  let list = null;
   for (const block of main.children) {
-    if (block.matches('.partdiv')) {
-      toc.append(el('b', { textContent: block.querySelector('h2').textContent }));
-    } else if (block.matches('section[id]')) {
-      const link = el('a', { href: '#' + block.id },
-        el('span', { textContent: block.querySelector('.part')?.textContent ?? '' }),
-        el('span', { textContent: block.querySelector('h2').textContent }));
-      links.set(block, link);
-      toc.append(link);
+    if (block.matches('.scope')) {
+      block.id ||= 'scope';
+      group(link(block, { className: 'tpart-h' }, 'Start here', el('b', {}, ...copyOf(block.querySelector('h3')))));
+    } else if (block.matches('.partdiv')) {
+      list = el('ol', { className: 'toc' });
+      group(link(block, { className: 'tpart-h' }, text(block.querySelector('.pk')), el('b', {}, ...copyOf(block.querySelector('h2')))), list);
+    } else if (block.matches('section')) {
+      if (!list) group(list = el('ol', { className: 'toc' }));
+      const cards = el('ol');
+      for (const card of block.querySelectorAll('.rcard')) {
+        const item = link(card, {}, el('span', {}, ...copyOf(card.querySelector('h3'))));
+        if (card.matches('.copy') || card.querySelector('.copy')) item.append(el('span', { className: 'cdot', title: 'has notes to copy' }));
+        cards.append(el('li', {}, item));
+      }
+      list.append(el('li', { className: 'sec' },
+        link(block, {}, el('span', { className: 'pnum', textContent: text(block.querySelector('.part')) }), el('span', {}, ...copyOf(block.querySelector('h2')))), cards));
     }
   }
-  if (links.size > 1) {
-    const button = el('button', { type: 'button', className: 'idxbtn', textContent: 'Contents' });
-    const toggle = (open) => {
-      toc.classList.toggle('open', open);
-      button.setAttribute('aria-expanded', open);
-      button.textContent = open ? 'Close' : 'Contents';
-    };
-    toggle(false);
-    button.setAttribute('aria-controls', 'contents');
-    button.addEventListener('click', () => toggle(!toc.classList.contains('open')));
-    toc.addEventListener('click', (e) => e.target.closest('a') && toggle(false));
-    main.addEventListener('click', () => toggle(false));
-    addEventListener('keydown', (e) => e.key === 'Escape' && toggle(false));
-    document.body.prepend(toc, button);
 
-    const seen = new IntersectionObserver((entries) => {
-      for (const { target, isIntersecting } of entries) {
-        if (!isIntersecting) continue;
-        links.forEach((link) => link.removeAttribute('aria-current'));
-        links.get(target).setAttribute('aria-current', 'true');
-      }
-    }, { rootMargin: '-10% 0px -80% 0px' });
-    links.forEach((_, section) => seen.observe(section));
-  }
+  const button = el('button', { type: 'button', className: 'idxbtn', textContent: 'Index' });
+  button.setAttribute('aria-controls', 'sidebar');
+  const toggle = (open) => {
+    side.classList.toggle('open', open);
+    button.setAttribute('aria-expanded', open);
+    button.textContent = open ? 'Close' : 'Index';
+  };
+  toggle(false);
+  button.addEventListener('click', () => toggle(!side.classList.contains('open')));
+  main.addEventListener('click', () => toggle(false));
+  addEventListener('keydown', (e) => e.key === 'Escape' && toggle(false));
+  main.before(side);
+  document.body.prepend(button);
+
+  const activate = (a) => {
+    side.querySelector('.active')?.classList.remove('active');
+    a.classList.add('active');
+    const section = a.closest('.sec');
+    side.querySelectorAll('.cur').forEach((x) => x !== section && x.classList.remove('cur'));
+    section?.classList.add('cur');
+    const r = a.getBoundingClientRect();
+    if (r.top < 60 || r.bottom > innerHeight - 20) side.scrollTop += r.top - innerHeight / 3;
+  };
+  const seen = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) activate(links.get(e.target));
+  }, { rootMargin: '-12% 0px -78% 0px' });
+  links.forEach((a, target) => {
+    seen.observe(target);
+    a.addEventListener('click', () => { activate(a); toggle(false); });
+  });
 
   // ---------- math: TeX between \( \) or \[ \], drawn by KaTeX (needs a connection) ----------
   if (/\\[([]/.test(main.textContent)) {
