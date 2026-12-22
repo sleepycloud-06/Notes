@@ -7,7 +7,7 @@ A name lists the same things as a formula. You need three small word lists.
 
 <svg xmlns="http://www.w3.org/2000/svg" width="422.9" height="228" viewBox="0 0 422.9 228" role="img" aria-label="Table. negative, name, neutral, name; Cl-, Br-, chlorido, bromido, H2O, aqua; CN-, cyanido, NH3, ammine; OH-, hydroxido, CO, carbonyl; O2-, oxido, NO, nitrosyl; H-, hydrido, PPh3, triphenylphosphane; SCN-, thiocyanato, en, ethane-1,2-diamine; C2O42-, oxalato, bpy, 2,2′-bipyridine" font-size="13" fill="var(--ink)"><text x="13" y="20.5" font-size="12" fill="var(--muted)" font-weight="700">negative</text><text x="143.1" y="20.5" text-anchor="middle" font-size="12" fill="var(--muted)" font-weight="700">name</text><text x="242.8" y="20.5" text-anchor="middle" font-size="12" fill="var(--muted)" font-weight="700">neutral</text><text x="348.8" y="20.5" text-anchor="middle" font-size="12" fill="var(--muted)" font-weight="700">name</text><path d="M2 30L420.9 30" fill="none" stroke="var(--ink)" stroke-width="1.4"/><text x="13" y="48.5" font-weight="700">Cl<tspan dy="-4.7" font-size="9.6">−</tspan><tspan dy="4.7">, Br</tspan><tspan dy="-4.7" font-size="9.6">−</tspan></text><text x="143.1" y="48.5" text-anchor="middle">chlorido, bromido</text><text x="242.8" y="48.5" text-anchor="middle">H<tspan dy="3.4" font-size="9.6">2</tspan><tspan dy="-3.4">O</tspan></text><text x="348.8" y="48.5" text-anchor="middle"><tspan font-weight="700">aqua</tspan></text><path d="M2 58L420.9 58" fill="none" stroke="var(--muted)" stroke-width="0.8" opacity="0.45"/><text x="13" y="76.5" font-weight="700">CN<tspan dy="-4.7" font-size="9.6">−</tspan></text><text x="143.1" y="76.5" text-anchor="middle">cyanido</text><text x="242.8" y="76.5" text-anchor="middle">NH<tspan dy="3.4" font-size="9.6">3</tspan></text><text x="348.8" y="76.5" text-anchor="middle"><tspan font-weight="700">ammine</tspan></text><path d="M2 86L420.9 86" fill="none" stroke="var(--muted)" stroke-width="0.8" opacity="0.45"/><text x="13" y="104.5" font-weight="700">OH<tspan dy="-4.7" font-size="9.6">−</tspan></text><text x="143.1" y="104.5" text-anchor="middle">hydroxido</text><text x="242.8" y="104.5" text-anchor="middle">CO</text><text x="348.8" y="104.5" text-anchor="middle"><tspan font-weight="700">carbonyl</tspan></text><path d="M2 114L420.9 114" fill="none" stroke="var(--muted)" stroke-width="0.8" opacity="0.45"/><text x="13" y="132.5" font-weight="700">O<tspan dy="-4.7" font-size="9.6">2−</tspan></text><text x="143.1" y="132.5" text-anchor="middle">oxido</text><text x="242.8" y="132.5" text-anchor="middle">NO</text><text x="348.8" y="132.5" text-anchor="middle"><tspan font-weight="700">nitrosyl</tspan></text><path d="M2 142L420.9 142" fill="none" stroke="var(--muted)" stroke-width="0.8" opacity="0.45"/><text x="13" y="160.5" font-weight="700">H<tspan dy="-4.7" font-size="9.6">−</tspan></text><text x="143.1" y="160.5" text-anchor="middle">hydrido</text><text x="242.8" y="160.5" text-anchor="middle">PPh<tspan dy="3.4" font-size="9.6">3</tspan></text><text x="348.8" y="160.5" text-anchor="middle">triphenylphosphane</text><path d="M2 170L420.9 170" fill="none" stroke="var(--muted)" stroke-width="0.8" opacity="0.45"/><text x="13" y="188.5" font-weight="700">SCN<tspan dy="-4.7" font-size="9.6">−</tspan></text><text x="143.1" y="188.5" text-anchor="middle">thiocyanato</text><text x="242.8" y="188.5" text-anchor="middle">en</text><text x="348.8" y="188.5" text-anchor="middle">ethane-1,2-diamine</text><path d="M2 198L420.9 198" fill="none" stroke="var(--muted)" stroke-width="0.8" opacity="0.45"/><text x="13" y="216.5" font-weight="700">C<tspan dy="3.4" font-size="9.6">2</tspan><tspan dy="-3.4">O</tspan><tspan dy="3.4" font-size="9.6">4</tspan><tspan dy="-8.1" font-size="9.6">2−</tspan></text><text x="143.1" y="216.5" text-anchor="middle">oxalato</text><text x="242.8" y="216.5" text-anchor="middle">bpy</text><text x="348.8" y="216.5" text-anchor="middle">2,2′-bipyridine</text></svg>
 
-**Numbers.** 2 di, 3 tri, 4 tetra, 5 penta, 6 hexa. If the ligand’s name already contains a number or is long, use bis, tris, tetrakis and put the name in parentheses: tris(ethane-1,2-diamine).
+**Numbers.** 2 di, 3 tri, 4 tetra, 5 penta, 6 hexa. If the ligand’s name already contains a number or is long, use bis, tris, tetrakis and put the name in parentheses: tris­(ethane-1,2-diamine).
 
 **Metals in an anion** end in **-ate**, some with their Latin stem: Fe ferrate, Cu cuprate, Ag argentate, Au aurate, Sn stannate, Pb plumbate. The others: cobaltate, nickelate, platinate, chromate, manganate, zincate.
 
@@ -22,13 +22,13 @@ A name lists the same things as a formula. You need three small word lists.
 2. **Ligands:** six {CN-}: hexacyanido.
 3. **Oxidation state:** −3 = x − 6, so x = +3.
 4. **Metal in an anion:** ferrate(III).
-5. **Name:** potassium **hexacyanidoferrate(III)**. (The number of potassium ions is not mentioned; it follows from the charge.)
+5. **Name:** potassium **hexacyanido­ferrate(III)**. (The number of potassium ions is not mentioned; it follows from the charge.)
 
 ### Worked example: {[Co(en)2(OH2)Cl]SO4}
 1. **Outside:** {SO4^2-}. The complex is a cation with charge +2.
 2. **Ligands, alphabetical:** **a**qua, **c**hlorido, **e**thane-1,2-diamine. The prefix bis does not count.
 3. **Oxidation state:** +2 = x − 1, so x = +3.
-4. **Name:** **aquachloridobis(ethane-1,2-diamine)cobalt(III) sulfate**.
+4. **Name:** **aqua­chlorido­bis­(ethane-1,2-diamine)cobalt(III) sulfate**.
 
 ### 讲解: 命名就像读一句话
 顺序固定：先阳离子，后阴离子（和 NaCl 一样）。配离子内部：**配体在前，金属在后**。
@@ -40,7 +40,7 @@ A name lists the same things as a formula. You need three small word lists.
 ## From name to formula | Weller ch. 7
 Go backward. Cut the long word into pieces, starting from the metal.
 
-### Worked example: tetraamminedichloridochromium(III) chloride
+### Worked example: tetraammine­dichlorido­chromium(III) chloride
 1. **Cut:** tetra | ammine | di | chlorido | chromium(III) | chloride.
 2. **Translate:** 4 {NH3}, 2 {Cl-}, {Cr^3+}, and {Cl-} outside.
 3. **Charge inside:** +3 − 2 = +1.
@@ -49,7 +49,7 @@ Go backward. Cut the long word into pieces, starting from the metal.
 
 In a formula the metal comes first, then the ligands, in alphabetical order of their symbols. Older books write anions before neutral ligands. Both are accepted.
 
-### Worked example: sodium tetrachloridopalladate(II)
+### Worked example: sodium tetrachlorido­palladate(II)
 1. **-ate:** the complex is an anion.
 2. **Inside:** {Pd^2+} and 4 {Cl-}: charge +2 − 4 = −2.
 3. **Outside:** two {Na+}.
@@ -61,7 +61,7 @@ In a formula the metal comes first, then the ligands, in alphabetical order of t
 名字以 -ate 结尾 → 方括号带负电 → 外面是阳离子。名字里金属是普通英文名 → 方括号带正电或中性。
 
 ## Extra signs | Weller ch. 7
-- ***cis*, *trans*, *fac*, *mer*, Δ, Λ** stand in front of the name: *cis*-diamminedichloridoplatinum(II).
+- ***cis*, *trans*, *fac*, *mer*, Δ, Λ** stand in front of the name: *cis*-diammine­dichlorido­platinum(II).
 - **κ** names the donor atom if there is a choice: thiocyanato-κ*S* or thiocyanato-κ*N*.
 - **μ** marks a bridge: μ-oxido.
 - **η^n** says how many neighboring atoms touch the metal (Unit 12).
@@ -84,16 +84,16 @@ anion of the complex :: ending -ate: ferrate, cuprate, argentate, aurate
 
 ## [practice] Check yourself | try first, then open the answer
 ? Name these: (a) {[Ni(OH2)6]Cl2}, (b) {[Cr(CO)6]}, (c) {Na3[CoF6]}, (d) {[Cu(NH3)4]SO4}, (e) {[Pt(NH3)4][PtCl4]}. | formula to name
-: (a) **hexaaquanickel(II) chloride**. (b) **hexacarbonylchromium(0)**. (c) **sodium hexafluoridocobaltate(III)**. (d) **tetraamminecopper(II) sulfate**. (e) **tetraammineplatinum(II) tetrachloridoplatinate(II)**: a complex cation with a complex anion.
+: (a) **hexaaquanickel(II) chloride**. (b) **hexacarbonyl­chromium(0)**. (c) **sodium hexafluorido­cobaltate(III)**. (d) **tetraammine­copper(II) sulfate**. (e) **tetraammine­platinum(II) tetrachlorido­platinate(II)**: a complex cation with a complex anion.
 
-? Write the formulas: (a) triaquatrichloridochromium(III), (b) potassium tetracyanidonickelate(II), (c) tris(2,2′-bipyridine)ruthenium(II) chloride, (d) pentaaquathiocyanato-κ*N*-iron(III) ion. | name to formula
+? Write the formulas: (a) triaqua­trichlorido­chromium(III), (b) potassium tetracyanido­nickelate(II), (c) tris­(2,2′-bipyridine)ruthenium(II) chloride, (d) pentaaqua­thiocyanato-κ*N*-iron(III) ion. | name to formula
 : (a) **{[CrCl3(OH2)3]}**, neutral. (b) **{K2[Ni(CN)4]}**. (c) **{[Ru(bpy)3]Cl2}**. (d) **{[Fe(NCS)(OH2)5]^2+}**.
 
-? Find the mistake: (a) dichlorotetraaquachromium(III) chloride, (b) potassium hexacyanoiron(II), (c) hexaaminecobalt(III) chloride. | correcting
-: (a) Alphabet: *aqua* before *chlorido*: tetraaquadichloridochromium(III) chloride. (b) An anion needs *-ate*: potassium hexacyanido**ferrate**(II). (c) Two m: hexa**ammine**cobalt(III) chloride.
+? Find the mistake: (a) dichloro­tetraaqua­chromium(III) chloride, (b) potassium hexacyanoiron(II), (c) hexaamine­cobalt(III) chloride. | correcting
+: (a) Alphabet: *aqua* before *chlorido*: tetraaqua­dichlorido­chromium(III) chloride. (b) An anion needs *-ate*: potassium hexacyanido**ferrate**(II). (c) Two m: hexa**ammine**cobalt(III) chloride.
 
 ? Name {[(NH3)5Co–OH–Co(NH3)5]^5+}. | with a bridge
-: Each Co: total charge +5 with one {OH-} gives two Co with +6 in all, so **+3** each. Name: **μ-hydroxido-bis[pentaamminecobalt(III)]** ion.
+: Each Co: total charge +5 with one {OH-} gives two Co with +6 in all, so **+3** each. Name: **μ-hydroxido-bis­[pentaammine­cobalt(III)]** ion.
 
 ? Give the full name of *trans*-{[RhCl(CO)(PPh3)2]}. | mixed ligands
-: Alphabet: **c**arbonyl, **c**hlorido, **t**riphenylphosphane; *carbonyl* comes before *chlorido*. Rh: 0 = x − 1, so +1. ***trans*-carbonylchloridobis(triphenylphosphane)rhodium(I)**.
+: Alphabet: **c**arbonyl, **c**hlorido, **t**riphenylphosphane; *carbonyl* comes before *chlorido*. Rh: 0 = x − 1, so +1. ***trans*-carbonyl­chlorido­bis­(triphenyl­phosphane)rhodium(I)**.

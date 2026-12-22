@@ -72,7 +72,7 @@ eclipsed ligands :: sign of a δ bond
 : With ten electrons both δ and δ^{∗} are filled, so there is **no net δ bond**. Nothing prefers the eclipsed form.
 
 ? Is there a metal–metal bond in {[Cp2Fe2(CO)4]} (two bridging, two terminal CO)? | with Cp
-: 2 × 8 + 2 × 5 + 4 × 2 = 34. (36 − 34)/2 = **1**. Yes.
+: 2 × 8 + 2 × 5 + 4 × 2 = 34. (36 − 34)/2 = **1**. By this count yes. (Calculations show that much of the holding together is done by the two bridging CO.)
 
 ? Sodium reduces {[Mn2(CO)10]}, chlorine oxidizes it. What forms in each case, and which organic reactions of ethane-like bonds does this remind you of? | harder
 : Na: 2 {[Mn(CO)5]-}, 18 electrons. {Cl2}: 2 {[MnCl(CO)5]}, 18 electrons. In both cases the weak Mn–Mn bond (290 pm, about 150 kJ/mol) is split. {[Mn(CO)5]} behaves like a **halogen atom or a methyl radical**: it takes an electron, or it shares one.

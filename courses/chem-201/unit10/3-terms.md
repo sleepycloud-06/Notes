@@ -53,7 +53,7 @@ For the ground term there is a simple check: ask in how many ways the t_{2g} and
 ### Worked example: {[Ni(OH2)6]^2+}
 1. **d^8:** ground term ^3F, in the octahedron ^3A_{2g} lies lowest (t_{2g}^6 e_g^2, one way).
 2. **Terms with multiplicity 3 above it:** ^3T_{2g} and ^3T_{1g} from F, ^3T_{1g} from P.
-3. **Three bands,** found at 8,500, 13,800 and 25,300 cm^{−1}. The first and third lie at both ends of the visible range, so green passes in the middle.
+3. **Three bands,** found at 8,500, 13,800 and 25,300 cm^{−1}. The first lies in the infrared. The second (725 nm, red) and the third (395 nm, violet) stand at the two ends of the visible range, so green passes in the middle.
 
 ### 讲解: 为什么 d^8 有三个峰
 基谱项 ^3F 在八面体场中分裂成 ^3A_{2g}（最低）、^3T_{2g}、^3T_{1g}；上面还有一个多重度相同的 ^3P，变成另一个 ^3T_{1g}。从 A_{2g} 出发，自旋允许的跃迁正好三个。

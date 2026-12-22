@@ -62,7 +62,7 @@ Slater’s rules treat s and p electrons of a shell as equals. So they cannot te
 - **“The electrons in 4s shield the 3d electrons.”** They are further out most of the time. In Slater’s scheme they count 0.
 - **“Z_{eff} is the charge of the ion.”** The outer electron of a neutral chlorine atom feels +6.1. The ion charge counts electrons from far away; Z_{eff} is what one electron inside the atom feels.
 - **“3d belongs to shell 3, so for a 3d electron the 3s and 3p electrons are in the same group.”** For counting, 3d is a group of its own, and 3s and 3p lie to its left with 1.00 each.
-- **“Down a group Z_{eff} stays the same, so nothing changes.”** Slater’s value even rises a little. But n grows, and the electron is further out. That wins.
+- **“Down a group Z_{eff} stays the same, so nothing changes.”** Slater’s value stays the same or even rises. But n grows, and the electron is further out. That wins.
 
 ## [copy] In your notebook | drawings first, then the why
 ### Shielding

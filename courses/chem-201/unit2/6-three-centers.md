@@ -36,7 +36,7 @@ Molecules such as {B2H6} are called **electron-deficient**. The name means that 
 ## Too many electrons: {XeF2} and {I3-} | Weller ch. 2
 Xenon in {XeF2} seems to have ten electrons around it. The old explanation used d orbitals of xenon. They lie much too high in energy to matter. The three-center picture does without them. The 5p orbital of Xe on the axis and one 2p orbital from each F share four electrons, two bonding and two nonbonding.
 
-The nonbonding pair sits **on the two outer atoms**. So these molecules need electronegative atoms at the ends, which like to carry extra charge. This explains why {XeF2}, {ICl2-} and {PF5} (its axial bonds) exist, but {XeH2} and {PH5} do not.
+The nonbonding pair sits **on the two outer atoms**. So these molecules need electronegative atoms at the ends, which like to carry extra charge. This explains why {XeF2}, {ICl2-} and {PF5} (its axial bonds) exist, but {PH5} does not.
 
 ### Worked example: Bond orders in {I2} and {I3-}
 {I2} has a length of 267 pm. In {I3-} both bonds are 292 pm long. Explain.

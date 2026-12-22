@@ -39,7 +39,7 @@ Each electron in t_{2g} gains 0.4 Δ_o, each electron in e_g costs 0.6 Δ_o. The
 1. **d electrons:** Group 6, oxidation state +3: d^3.
 2. **Place them:** one in each t_{2g} orbital, spins parallel: t_{2g}^3.
 3. **LFSE:** 3 × (−0.4) = −1.2 Δ_o.
-4. **In numbers:** Δ_o = 21,600 cm^{−1}. −1.2 × 21,600 = −25,900 cm^{−1} = **−310 kJ/mol**. That is as much as a weak chemical bond.
+4. **In numbers:** Δ_o = 21,600 cm^{−1}. −1.2 × 21,600 = −25,900 cm^{−1} = **−310 kJ/mol**. That is as much as an ordinary single bond.
 
 ### 讲解: LFSE 怎么算
 数 t_{2g} 里几个电子、e_g 里几个电子，代入公式。d^3 是 −1.2 Δ_o，d^8 也是 −1.2 Δ_o（6 × −0.4 + 2 × 0.6）。d^5 高自旋和 d^{10} 都是 0。

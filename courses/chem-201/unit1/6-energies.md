@@ -24,7 +24,9 @@ Each step is harder than the one before, because the ion is more positive. But b
 同周期从左到右，Z_{eff} 变大，电离能上升；同族从上到下，电子离核更远，电离能下降。
 
 两个例外要会解释：
+
 **Be → B**：B 丢的是 2p 电子，穿透差、能量高，更容易走。
+
 **N → O**：N 的三个 p 电子平行、各占一个轨道；O 的第四个电子只能和别人配对，互相排斥，更容易走。
 
 第三周期的 Mg → Al、P → S 是同样的道理。写答案时要说出是哪个轨道、为什么，只写“半充满稳定”不够。
@@ -132,7 +134,7 @@ Fajans :: small, highly charged cation + large anion = covalent character
 ? Which compound of each pair has more covalent character: (a) {LiI} or {CsI}; (b) {AgF} or {AgI}; (c) {FeCl2} or {FeCl3}? | Fajans
 : (a) **{LiI}**: {Li+} is much smaller and polarizes the iodide. (b) **{AgI}**: iodide is large and easily distorted; it does not even dissolve in water. (c) **{FeCl3}**: {Fe^3+} is smaller and more highly charged. It evaporates as {Fe2Cl6} molecules at about 300 °C, while {FeCl2} melts only near 680 °C.
 
-? Gold has an ionization energy of 890 kJ/mol and an electron affinity of 223 kJ/mol. With cesium (376 kJ/mol) it forms the yellow, transparent solid {CsAu}, which is an insulator. What are the oxidation states? Compare gold with silver (731 and 126 kJ/mol) and suggest a reason for the difference. | harder
+? Gold has an ionization energy of 890 kJ/mol and an electron affinity of 223 kJ/mol. With cesium (376 kJ/mol) it forms the yellow, transparent solid {CsAu}, which does not conduct like a metal. What are the oxidation states? Compare gold with silver (731 and 126 kJ/mol) and suggest a reason for the difference. | harder
 : {Cs+} and **{Au-}**, an anion of a metal. Both values of gold are higher than those of silver: its 6s orbital is held unusually tightly. The 4f electrons shield badly, and the fast-moving 6s electrons are pulled in further by relativity. So gold clings to its electron and likes to take another one, almost like a halogen.
 
 **思路** 判断谁拿走电子，看两个数：Cs 的电离能很低，Au 的电子亲和能很高（接近碘的 295）。金的 6s 轨道因为镧系收缩和相对论效应收得特别紧。

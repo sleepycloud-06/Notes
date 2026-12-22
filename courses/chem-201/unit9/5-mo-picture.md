@@ -39,8 +39,11 @@ Many ligands have more orbitals than the one that points at the metal. If they s
 
 ### 讲解: π 给体、π 受体
 看配体除了 σ 孤对，还有没有侧面的轨道：
+
 **有满的**（卤离子、{OH-}、{O^2-}）→ π 给体 → 把 t_{2g} 顶上去 → Δ_o 变小 → 弱场。
+
 **有空的**（CO、{CN-}、phen、PR_3）→ π 受体 → 把 t_{2g} 拉下来 → Δ_o 变大 → 强场。
+
 **都没有**（{NH3}）→ 中间。
 
 π 给体喜欢高氧化态、d 电子少的金属（{MnO4-}、{TiCl4}）；π 受体喜欢低氧化态、d 电子多的金属（{Ni(CO)4}）。

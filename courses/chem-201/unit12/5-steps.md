@@ -12,8 +12,11 @@ A chess game has thousands of positions but only six kinds of pieces. Organometa
 识别一步反应，只要比较反应前后金属的两个数：
 
 氧化态 +2、电子 +2 → 氧化加成。氧化态 −2、电子 −2 → 还原消除。
+
 氧化态不变、电子 −2，两个配体连在一起 → 迁移插入。
+
 氧化态不变、电子 +2，出现 M–H 和烯烃 → β-氢消除。
+
 两个数都不变，两根 σ 键交换 → σ 键复分解（常见于 d^0）。
 
 ## Oxidative addition and reductive elimination | Weller ch. 24

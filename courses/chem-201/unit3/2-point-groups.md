@@ -61,10 +61,10 @@ three chelate rings :: D_3
 ? Find the point groups of the three difluorobenzenes. | turn it over
 : 1,2- and 1,3-difluorobenzene: one C_2 axis in the plane, two planes through it, **C_{2v}**. 1,4-difluorobenzene: three C_2 axes (through both F, through the ring at right angles to it, and perpendicular to the ring), with σ_h: **D_{2h}**.
 
-? {SF4}, {ClF3}, {BrF5}, {XeF4}, {IF7} (pentagonal bipyramid). | shape first, then symmetry
+? Find the point groups of {SF4}, {ClF3}, {BrF5}, {XeF4} and {IF7} (a pentagonal bipyramid). | shape first, then symmetry
 : {SF4} **C_{2v}**, {ClF3} **C_{2v}**, {BrF5} **C_{4v}**, {XeF4} **D_{4h}**, {IF7} **D_{5h}**.
 
-? Hydrogen sulfate, {HSO4-}, and the thiosulfate ion, {S2O3^2-}. | which atoms are different
+? Do the same for hydrogen sulfate, {HSO4-}, and the thiosulfate ion, {S2O3^2-}. | which atoms are different
 : {S2O3^2-}: one S–S and three S–O bonds, a tetrahedron with one corner exchanged: **C_{3v}**. {HSO4-}: the H atom sticks out to one side and destroys the C_3 axis. Only one mirror plane is left: **C_s**.
 
 ? Ferrocene has two parallel {C5H5} rings. What is the group if the rings are eclipsed, and what if they are staggered? | h or d
