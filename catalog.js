@@ -205,6 +205,13 @@ window.CATALOG = {
           "covers": "Weller chapter 5: Brønsted acids and leveling, aqua acids and oxoacids, oxides, Lewis acids and bases, hard and soft, and acids in other solvents, up to superacids.",
           "topics": ["Brønsted acids", "leveling", "aqua acids", "oxoacids", "Pauling's rules", "amphoteric oxides", "Lewis acids", "boron halides", "hard and soft acids and bases", "HSAB", "superacids", "frustrated Lewis pairs", "酸碱", "路易斯酸", "软硬酸碱", "超强酸"],
           "updated": "2026-12-22"
+        },
+        {
+          "file": "unit6-redox.html",
+          "title": "Unit 6: Oxidation and Reduction",
+          "covers": "Weller chapter 6: standard potentials, the Nernst equation, what water allows, disproportionation, Latimer and Frost diagrams, Pourbaix diagrams, the effect of ligands, and the Ellingham diagram.",
+          "topics": ["standard potential", "Nernst equation", "stability field of water", "disproportionation", "comproportionation", "Latimer diagram", "Frost diagram", "Pourbaix diagram", "complexation and potential", "Ellingham diagram", "extraction of metals", "氧化还原", "标准电势", "歧化", "能斯特方程"],
+          "updated": "2026-12-22"
         }
       ]
     }

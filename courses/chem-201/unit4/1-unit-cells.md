@@ -25,7 +25,7 @@ Count the atoms with care, because atoms at the border belong to several cells a
 ## From the cell to the density | Weller ch. 4
 A unit cell is a tiny piece of the substance with the same density as the whole. Mass divided by volume gives:
 
-!copy ρ = Z × M/(N_A × a^3)
+!copy Density of a cubic crystal: ρ = Z × M/(N_A × a^3)
 
 Here Z is the number of atoms (or formula units) in the cell, M the molar mass and a the edge of the cube. The edge comes from X-ray diffraction. So with a balance and an X-ray tube you can weigh atoms.
 
@@ -65,7 +65,7 @@ shares :: corner 1/8, edge 1/4, face 1/2, inside 1
 touching :: P: a = 2r; I: √3 a = 4r; F: √2 a = 4r
 
 ### Density
-!copy ρ = Z M/(N_A a^3)
+!copy Density from the cell: ρ = Z M/(N_A a^3)
 
 units :: a in cm: 1 pm = 10^{−10} cm
 
