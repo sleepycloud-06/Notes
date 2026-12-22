@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Checks every note and catalog.js. Run it before committing: python3 tools/check.py"""
+"""Checks every note, catalog.js and the styles. Run it before committing: python3 tools/check.py"""
 import json
 import re
 import sys
@@ -14,7 +14,7 @@ CLASSES = set(re.findall(r"\.([A-Za-z][\w-]*)", CSS)) | {"dtable"}   # every cla
 CARDS = {"rv": "Review notes", "traps": "Traps", "practice": "Practice"}   # what every section should have
 VOID = set("area base br col embed hr img input link meta source track wbr".split())
 FIXED_COLOR = re.compile(r"(?:fill|stroke|color)\s*[:=]\s*[\"']?\s*(#[0-9a-f]{3,8}|rgb|black|white)", re.I)
-VARS = "<style>:root{--ink:#121212;--muted:#5f6673;--surface:#ffffff;--line:#ebebeb;--move:#2f5d50;--arrow:#1f6fae}</style>"
+VARS = "<style>@layer benzene{ :root{--ink:#121212;--muted:#5f6673;--surface:#ffffff;--line:#ebebeb;--move:#2f5d50;--arrow:#1f6fae} }</style>"
 
 
 HINTS = []
@@ -122,6 +122,54 @@ def check_note(path, course=None, entry=None):
     return errors
 
 
+# ---------- styles: text on background, and the least contrast that is easy to read (3 is enough for lines and controls) ----------
+READABLE = [(text, back, 4.5) for text, backs in {
+    "ink": "bg surface side tint copy-bg", "muted": "bg surface side copy-bg", "move": "bg surface side tint",
+    "copy": "surface copy-bg", "surface": "move copy"}.items() for back in backs.split()]
+READABLE += [("arrow", "surface", 3), ("off", "bg", 3), ("off", "surface", 3), ("off", "side", 3)]
+
+
+def contrast(a, b):
+    def light(color):
+        color = color.lstrip("#")
+        color = "".join(c * 2 for c in color) if len(color) == 3 else color
+        r, g, b = (((v / 255 + .055) / 1.055) ** 2.4 if v > 10 else v / 255 / 12.92 for v in bytes.fromhex(color[:6]))
+        return .2126 * r + .7152 * g + .0722 * b
+    low, high = sorted((light(a), light(b)))
+    return (high + .05) / (low + .05)
+
+
+def check_styles(add):
+    """Every style in theme.js has a file that sets every color, readable in light and in dark."""
+    listed = re.search(r"const STYLES = \{(.*?)\};", (ROOT / "assets/theme.js").read_text(encoding="utf-8"), re.S)
+    ids = re.findall(r"^\s*['\"]?([a-z0-9-]+)['\"]?\s*:", listed.group(1), re.M) if listed else []
+    if not ids:
+        add("assets/theme.js", ["the list of styles is missing or empty"])
+    page = CSS + (ROOT / "index.html").read_text(encoding="utf-8")
+    needed = set(re.findall(r"var\(--([\w-]+)\)", page)) - set(re.findall(r"--([\w-]+):", CSS)) - {"c"} | {"move2", "plum", "kaki"}   # the last three are for drawings
+    for path in sorted((ROOT / "assets/styles").glob("*.css")):
+        if path.stem not in ids:
+            add(path.relative_to(ROOT), ["not in the list at the top of assets/theme.js"])
+    for sid in ids:
+        path, errors = ROOT / f"assets/styles/{sid}.css", []
+        if not path.is_file():
+            add("assets/theme.js", [f'lists the style "{sid}", but assets/styles/{sid}.css does not exist'])
+            continue
+        css = re.sub(r"/\*.*?\*/", "", path.read_text(encoding="utf-8"), flags=re.S)
+        for mode, start in (("light", r":root"), ("dark", r"\[data-theme=[\"']?dark[\"']?\]")):
+            block = re.search(start + r"\s*\{([^}]*)\}", css)
+            colors = dict(re.findall(r"--([\w-]+):\s*([^;]+);", block.group(1))) if block else {}
+            missing = sorted(needed - set(colors) - ({"page"} if mode == "dark" else set()))
+            if missing:
+                errors.append(f"{mode}: does not set --{', --'.join(missing)}")
+            for text, back, least in READABLE:
+                pair = [colors.get(name, "").strip() for name in (text, back)]
+                if all(re.fullmatch(r"#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})", c) for c in pair) and contrast(*pair) < least:
+                    errors.append(f"{mode}: --{text} on --{back} is hard to see ({contrast(*pair):.1f}, needs {least})")
+        add(path.relative_to(ROOT), errors)
+    return len(ids)
+
+
 def main():
     problems = {}
     add = lambda where, errors: errors and problems.setdefault(str(where), []).extend(errors)
@@ -163,13 +211,14 @@ def main():
             add(path.relative_to(ROOT), ["only notes belong here; keep course materials out of this public repo"])
         elif path not in listed:
             add(path.relative_to(ROOT), ["not listed in catalog.js"])
+    styles = check_styles(add)
     for where, errors in problems.items():
         print(where, *(f"  - {e}" for e in errors), sep="\n")
     if HINTS:
         print("Worth a look (fine for a cheat sheet):", *(f"  - {h}" for h in HINTS), sep="\n")
     if problems:
         sys.exit(f"\n{sum(map(len, problems.values()))} problem(s) to fix")
-    print(f"All good: {count} note(s) in {len(courses)} course(s)")
+    print(f"All good: {count} note(s) in {len(courses)} course(s), {styles} style(s)")
 
 
 if __name__ == "__main__":

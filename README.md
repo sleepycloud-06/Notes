@@ -14,6 +14,12 @@ Change "final review" to whatever is needed, such as an exam 2 review, chapter n
 
 This repo is public, so keep slides, exams and textbook files out of it. Attach them in the chat instead.
 
+## Add or change a style
+
+The background and colors are separate from the notes, and the **Style** menu on every page switches between them. To get a new one, describe it to an AI that can write to this repo:
+
+> Read "Adding a style" in AGENTS.md in the GitHub repo sleepycloud-06/Notes and follow it. Add a style that looks like [description].
+
 ## Turn on the website (once)
 
 Go to **Settings → Pages**. Under **Build and deployment**, choose **Deploy from a branch**, then **main** and **/ (root)**, and save.
@@ -26,5 +32,6 @@ Go to **Settings → Pages**. Under **Build and deployment**, choose **Deploy fr
 | `catalog.js` | The list behind the homepage |
 | `courses/` | One folder per course, plus `_template/note.html`, the page every note starts from |
 | `AGENTS.md` | The instructions the AI follows |
-| `assets/` | The shared design, taken from the Chem 220 final review; a change here restyles every note |
-| `tools/` | `check.py` checks the notes, `structures.py` draws molecules |
+| `assets/styles/` | The styles: one small file each, with the background and colors |
+| `assets/` | The shared layout, taken from the Chem 220 final review |
+| `tools/` | `check.py` checks the notes and styles, `structures.py` draws molecules |

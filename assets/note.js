@@ -1,5 +1,5 @@
 /* What every note does: the index, the part tiles, the copy legend, answer buttons, math.
-   The dark mode switch comes from theme.js. Notes load both files and add no scripts of their own. */
+   The style menu and dark mode switch come from theme.js. Notes load both files and add no scripts of their own. */
 (() => {
   const home = new URL('../index.html', document.currentScript.src).href;
   const main = document.querySelector('main');
@@ -11,7 +11,7 @@
   };
   const copyOf = (node) => (node ? [...node.cloneNode(true).childNodes] : []);
   const text = (node) => node?.textContent.trim() ?? '';
-  const themeSwitch = window.themeSwitch ?? (() => '');
+  const { themeSwitch = () => '', stylePicker = () => '' } = window;
 
   // ---------- answers ----------
   main.querySelectorAll('.q').forEach((q, n) => {
@@ -72,7 +72,7 @@
     el('div', { className: 'side-head' },
       el('span', { className: 'seal', textContent: document.documentElement.dataset.seal || '学' }),
       el('div', {}, el('b', { textContent: title }), el('span', { textContent: kicker.filter((k) => k.toLowerCase() !== title.toLowerCase()).join(' · ') }))),
-    el('div', { className: 'side-tools' }, el('a', { href: home, textContent: 'All courses' }), themeSwitch()),
+    el('div', { className: 'side-tools' }, el('a', { href: home, textContent: 'All courses' }), stylePicker(), themeSwitch()),
     el('div', { className: 'side-key' }, el('b', { textContent: 'Vermilion square' }), ' = this card has notes to copy.'), nav);
   side.setAttribute('aria-label', 'Index');
 

@@ -1,0 +1,36 @@
+/* Style: 知乎. A light gray page with white cards.
+
+   A style is one file like this. It holds the page background and every color, once for light and once for dark,
+   and it never touches the notes. To make a new one, copy this file, change the values, and add the file's name
+   to the list at the top of ../theme.js. "python3 tools/check.py" then finds missing or unreadable colors. */
+:root {
+  /* background */
+  --bg: #f6f6f6;                              /* page color */
+  --page: var(--bg);                          /* page background: that color, or a gradient or pattern on top of it */
+  --surface: #ffffff;                         /* cards */
+  --side: #ffffff;                            /* the index panel of a note */
+  --edge: transparent;                        /* card borders */
+  --shadow: 0 1px 3px rgba(18, 18, 18, .1);   /* card shadows, or none */
+  --line: #ebebeb;                            /* thin lines inside cards */
+  --tint: #e9f2ee;                            /* highlighted boxes and table rows */
+  --off: #888e9a;                             /* the dark mode switch while it is off */
+  /* text */
+  --ink: #121212;                             /* main text, and the lines of drawings */
+  --muted: #5f6673;                           /* secondary text */
+  /* accents */
+  --move: #2f5d50;                            /* seals, numbers, links */
+  --fret: #2f5d50;                            /* 回纹 bands; "transparent" hides them */
+  --arrow: #1f6fae;                           /* curved arrows in drawings */
+  --move2: #8a6d3b; --plum: #7a4f7f; --kaki: #9c5b2b;          /* extra colors for drawings */
+  --copy: #b3342a; --copy-bg: #fdf1ef; --copy-line: #e8b5ae;   /* "Copy into notes" blocks */
+}
+/* "screen" keeps printed pages light */
+@media screen {
+  [data-theme="dark"] {
+    --bg: #121212; --surface: #1a1a1a; --side: #1a1a1a; --edge: transparent; --shadow: 0 1px 3px rgba(0, 0, 0, .4);
+    --line: #2e2e2e; --tint: #1c2925; --off: #777777;
+    --ink: #d3d3d3; --muted: #999999;
+    --move: #8ec5b0; --fret: #5f9c88; --arrow: #74b4ea; --move2: #d5b27a; --plum: #c5a8d3; --kaki: #e2a66d;
+    --copy: #f08a76; --copy-bg: #2c1b18; --copy-line: #7d3a30;
+  }
+}

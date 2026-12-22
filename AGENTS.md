@@ -2,7 +2,9 @@
 
 This repo is a self-study base for several courses. The owner gives you course materials (slides, lecture notes, textbook pages, problem sets, past exams and keys). You turn them into one review page, save it in the course's folder, and list it on the homepage.
 
-The model for every note is the owner's Chem 220 final review. Its look lives in `assets/`, and `courses/_template/note.html` shows its structure. You write content only: `assets/note.js` builds the index, part tiles, legends, answer buttons and math.
+The model for every note is the owner's Chem 220 final review. `courses/_template/note.html` shows its structure. You write content only: `assets/` holds the layout, and its scripts build the index, part tiles, legends, answer buttons and math. The background and colors are separate from the notes. They come from a style that the reader picks on the page, so a note never sets a color of its own.
+
+If the owner asks for a note, follow the steps below. If the owner asks for a new background or style, go to "Adding a style".
 
 ## Files
 
@@ -11,9 +13,11 @@ The model for every note is the owner's Chem 220 final review. Its look lives in
 | `courses/_template/note.html` | The page to copy, with the exact HTML of the parts below |
 | `courses/<course-id>/<note>.html` | The notes |
 | `catalog.js` | The courses and notes the homepage lists. The format is explained at the top of the file. |
-| `tools/check.py` | Checks every note and the catalog (Python, nothing to install) |
+| `assets/styles/<style>.css` | The styles: one file each, with the background and every color for light and dark |
+| `assets/theme.js` | The list of styles, the style menu and the dark mode switch |
+| `tools/check.py` | Checks every note, the catalog and the styles (Python, nothing to install) |
 | `tools/structures.py` | Draws molecules, mechanisms and schemes for chemistry notes (needs RDKit) |
-| `assets/`, `index.html` | Shared design and homepage. Do not change these while adding a note. |
+| `assets/note.css`, `assets/note.js`, `index.html` | Layout, behavior and homepage. Do not change these, or anything in `assets/`, while adding a note. |
 
 ## Steps
 
@@ -91,9 +95,23 @@ Take the HTML from the template, and use only classes that are in `assets/note.c
 
 ## Drawings
 
-Draw figures as inline SVG with `width`, `height`, `viewBox` and an `aria-label`. Use only these colors, so drawings work in dark mode: `var(--ink)` for lines and labels, `var(--move)` for the part to look at, `var(--arrow)` for curved arrows, `var(--muted)` for secondary text, `var(--surface)` for fills, and `var(--move2)`, `var(--plum)` or `var(--kaki)` when more are needed. No image files, and no scripts, fonts or styles of your own.
+Draw figures as inline SVG with `width`, `height`, `viewBox` and an `aria-label`. Use only these colors, so drawings work in every style and in dark mode: `var(--ink)` for lines and labels, `var(--move)` for the part to look at, `var(--arrow)` for curved arrows, `var(--muted)` for secondary text, `var(--surface)` for fills, and `var(--move2)`, `var(--plum)` or `var(--kaki)` when more are needed. No image files, and no scripts, fonts or styles of your own.
+
+## Adding a style
+
+A style changes the background and colors of every page at once. No note, and nothing in `note.css`, has to change.
+
+1. Copy `assets/styles/zhihu.css` to `assets/styles/<id>.css`, with a short lowercase id, and change the values. The comments in that file say what each one does. Set every color for light and for dark. `--page` can hold a gradient or a pattern drawn with CSS.
+2. Add the id and its display name to the list at the top of `assets/theme.js`. The first style in the list is the default, so add new ones at the end unless the owner wants a new default.
+3. Run `python3 tools/check.py`. It finds missing colors and text that is hard to read.
+4. Look at the homepage and at `courses/_template/note.html` in the new style, in light and in dark.
+5. Commit both files together: `Add style: <name>`.
+
+To change an existing style, edit only its file. To remove one, delete its file and its line in the list.
 
 ## Checklist
+
+For a note:
 
 - [ ] `data-template` is gone, and none of the template's sample content is left
 - [ ] `<h1>` matches the title in `catalog.js`, and `data-seal` matches the course
