@@ -8,36 +8,34 @@
     node.append(...kids);
     return node;
   };
-  const copyOf = (node) => (node ? [...node.cloneNode(true).childNodes] : []);
   const text = (node) => node?.textContent.trim() ?? '';
-  const { themeSwitch = () => '', stylePicker = () => '' } = window;
+  const root = home.replace(/index\.html$/, '');
+  const [folder, file] = location.pathname.split('/').slice(-2), here = `${folder}/${file}`;
+  const need = (src) => new Promise((done, no) => document.head.append(el('script', { src: root + src, onload: done, onerror: no })));
+
+  // reader.js holds what this page shares with the homepage; catalog.js knows the course and its other notes
+  document.head.append(el('link', { rel: 'stylesheet', href: root + 'assets/reader.css' }));
+  await Promise.all([need('assets/reader.js'), need('catalog.js').catch(() => {})]);
+  const { inline, title: named, seal } = window.reader;
+  const course = window.CATALOG?.courses.find((c) => c.id === folder);
+  const times = {};
+  /** A heading the reader can rename. The rest of the page finds it by its original text. */
+  const heading = (tag, className, src, key) => {
+    const n = (times[src] = (times[src] ?? 0) + 1); // "Common confusions" stands in every section: each one is renamed by itself
+    return named(el(tag, { className }), key ?? `${here}|${src}${n > 1 ? `|${n}` : ''}`, src);
+  };
+  /** The same heading in another place, such as the index: it changes along. */
+  const twin = (node, tag = 'span') => (node?.dataset.key ? named(el(tag), node.dataset.key, node.dataset.src, false) : el(tag, {}, ...(node ? [...node.cloneNode(true).childNodes] : [])));
 
   // ---------- the note's text becomes the page (AGENTS.md explains the format) ----------
-  const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  const script = (how, s) => (how === '_' ? `<sub>${s}</sub>` : `<sup>${s.replace('-', '−')}</sup>`);
   const large = (s) => s.replace(/\\\(/g, '\\(\\displaystyle '); // a formula on its own line has full-size fractions and integrals
-  const whole = (s) => s.replace(/(\d) × (?=\d)/g, '$1\u00a0×\u00a0').replace(/(\d) (?=(?:[kMGcdmμnpf]?(?:[VAWJNCFHTGΩKLMDgms]|Hz|Pa|eV)|°[CF]|Å|k?cal|m?mol|min|h)(?!\w))/g, '$1\u00a0'); // no line ends between a number and its unit
-  const formula = (s) => s.replace(/(?<=[A-Za-z)\]])(\d+)/g, '<sub>$1</sub>').replace(/(?<=[A-Za-z0-9)\]>])([+−-])(?=$|[\s,;/)·=–≡])/g, (_, c) => script('^', c))
-    .replace(/SN<sub>([12])<\/sub>/g, 'S<sub>N</sub>$1');
-  function inline(s) {
-    const kept = [], keep = (html) => `\u0001${kept.push(html) - 1}\u0001`; // TeX and code are left alone
-    return whole(esc(s.replace(/\\\(.*?\\\)|\\\[.*?\\\]/g, (m) => keep(esc(m))).replace(/`([^`]+)`/g, (_, c) => keep(`<code>${esc(c)}</code>`))))
-      .replace(/&lt;-&gt;/g, '↔').replace(/&lt;=&gt;/g, '⇌').replace(/=&gt;/g, '⇒').replace(/-&gt;/g, '→')
-      .replace(/([_^])\{([^}]*)\}/g, (_, how, x) => script(how, x))
-      .replace(/\{([^}]+)\}/g, (_, x) => formula(x))
-      .replace(/([_^])(\d+[+−-]|[+−-]?\d+|[+−‡°]|[A-Za-z])/g, (_, how, x) => script(how, x))
-      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\*(?=\S)(.+?)\*/g, '<i>$1</i>')
-      .replace(/\[([^\]]+)\]\((#[\w-]+|https?:[^)\s]+)\)/g, '<a href="$2">$1</a>')
-      .replace(/\u0001(\d+)\u0001/g, (_, k) => kept[k]);
-  }
-
   function compose(source) {
     const lines = source.split(/\r?\n/), make = (tag, className = '', html = '') => el(tag, { className, innerHTML: html });
     const cut = (s) => { const k = s.indexOf(' | '); return k < 0 ? [s, ''] : [s.slice(0, k).trim(), s.slice(k + 3).trim()]; };
     const page = [], info = {};
     let i = lines.findIndex((l) => l.trim() === '---') + 1, sections = 0, cards = 0, questions = 0;
     for (; lines[i].trim() !== '---'; i++) { const m = /^(\w+):\s*(.+)$/.exec(lines[i]); if (m) info[m[1]] = m[2]; }
-    page.push(make('header', 'hero', `<p class="kicker">${inline(info.kicker ?? '')}</p><h1>${inline(info.title ?? '')}</h1><p class="lead">${inline(info.lead ?? '')}</p>${info.src ? `<p class="src">${inline(info.src)}</p>` : ''}`));
+    page.push(el('header', { className: 'hero' }, heading('p', 'kicker', info.kicker ?? ''), heading('h1', '', info.title ?? '', `title:${here}`), heading('p', 'lead', info.lead ?? ''), info.src ? make('p', 'src', inline(info.src)) : ''));
 
     let section, shelf, card, kind, block, example, question, answer;
     const place = (node) => {
@@ -88,10 +86,10 @@
       const [, mark, rest = ''] = /^(#{1,3}|===|\?|:|!\w+)(?:\s+(.*))?$/.exec(line) ?? [];
       const [title, note] = cut(rest);
       if (mark === '===') {
-        page.push(make('div', 'partdiv', `<p class="pk">${inline(title)}</p><h2>${inline(note)}</h2>`));
+        page.push(el('div', { className: 'partdiv' }, heading('p', 'pk', title), heading('h2', '', note)));
         section = card = undefined;
       } else if (mark === '#') {
-        section = make('section', '', `<div class="sechead"><span class="part">${++sections}</span><div><h2>${inline(title)}</h2>${note ? `<p class="sub">${inline(note)}</p>` : ''}</div></div>`);
+        section = el('section', {}, el('div', { className: 'sechead' }, el('span', { className: 'part' }, String(++sections)), el('div', {}, heading('h2', '', title), note ? heading('p', 'sub', note) : '')));
         section.id = `s${sections}`;
         section.append(shelf = make('div', 'cards'));
         page.push(section);
@@ -100,25 +98,25 @@
       } else if (mark === '##') {
         kind = /^\[(copy|practice)\]/.exec(title)?.[1] ?? (/^(traps|common (confusions|mistakes))/i.test(title) ? 'traps' : '');
         block = example = question = answer = undefined;
-        const name = inline(title.replace(/^\[\w+\]\s*/, ''));
+        const name = heading('h3', '', title.replace(/^\[\w+\]\s*/, ''));
         if (!section) { // before the first section: the box at the top
           const box = make('section', 'scope');
-          box.append(card = make('div', 'rulesbox', `<h3>${name}</h3>`));
+          box.append(card = el('div', { className: 'rulesbox' }, name));
           page.push(box);
           continue;
         }
-        card = make('article', kind === 'copy' ? 'rcard copy' : 'rcard', `<div class="rhead"><h3>${name}</h3>${note ? `<span class="sec-tag">${inline(note)}</span>` : ''}</div>`);
+        card = el('article', { className: kind === 'copy' ? 'rcard copy' : 'rcard' }, el('div', { className: 'rhead' }, name, note ? heading('span', 'sec-tag', note) : ''));
         card.id = `s${sections}-c${++cards}`;
         shelf.append(card);
         if (kind === 'copy') card.append(make('div', 'rv-grid'));
         if (kind === 'practice') card.append(make('div', 'practice'));
       } else if (mark === '###' && kind === 'copy') {
-        block = make('div', / \(wide\)$/.test(title) ? 'rv wide' : 'rv', `<h4>${inline(title.replace(/ \(wide\)$/, ''))}</h4>`);
+        block = el('div', { className: / \(wide\)$/.test(title) ? 'rv wide' : 'rv' }, heading('h4', '', title.replace(/ \(wide\)$/, '')));
         card.lastChild.append(block);
       } else if (mark === '###') {
         const [, label = 'Example', name] = /^(?:([^:]+):\s+)?(.+)$/.exec(title);
         example = undefined;
-        const box = make('div', 'ex', `<div class="ex-head"><span class="ex-n">${inline(label)}</span><h3>${inline(name)}</h3>${note ? `<span class="ref">${inline(note)}</span>` : ''}</div>`);
+        const box = el('div', { className: 'ex' }, el('div', { className: 'ex-head' }, make('span', 'ex-n', inline(label)), heading('h3', '', name), note ? make('span', 'ref', inline(note)) : ''));
         place(box);
         box.append(example = make('div', 'ex-body'));
       } else if (line === '---') {
@@ -196,7 +194,7 @@
     if (!part.querySelector('.sub')) part.append(el('p', { className: 'sub', textContent: 'S' + range }));
     tiles.append(el('a', { className: 'tile', href: '#' + part.id },
       el('span', { className: 'tn', textContent: `${label} · s${range}` }),
-      el('b', {}, ...copyOf(part.querySelector('h2'))),
+      twin(part.querySelector('h2'), 'b'),
       el('span', { textContent: covers.join(' · ') })));
   });
   if (parts.length > 1) hero.querySelector('.lead').after(tiles);
@@ -217,25 +215,25 @@
   }
 
   // ---------- index ----------
-  const kicker = text(hero.querySelector('.kicker')).split(' · ');
-  const title = text(hero.querySelector('h1'));
   const nav = el('nav');
-  const saver = el('button', { type: 'button', className: 'saver', textContent: 'Save as a file' });
+  const marks = el('div', { className: 'tpart my-marks', hidden: true });
+  const kicker = text(hero.querySelector('.kicker')).split(' · ')[0];
   const side = el('aside', { className: 'sidebar', id: 'sidebar' },
-    el('div', { className: 'side-head' },
-      el('span', { className: 'seal', textContent: document.documentElement.dataset.seal || '学' }),
-      el('div', {}, el('b', { textContent: title }), el('span', { textContent: kicker.filter((k) => k.toLowerCase() !== title.toLowerCase()).join(' · ') }))),
-    el('div', { className: 'side-tools' }, el('a', { href: home, textContent: 'All courses' }), stylePicker(), themeSwitch(), saver),
-    el('div', { className: 'side-key' }, el('b', { textContent: 'Vermilion square' }), ' = this card has notes to copy.'), nav);
+    el('div', { className: 'side-top' },
+      el('a', { className: 'side-head', href: home + (course ? `#${course.id}` : ''), title: 'All courses' },
+        seal(el('span', { className: 'seal' }), folder, course?.seal ?? document.documentElement.dataset.seal ?? '学'),
+        el('div', {}, named(el('b'), `name:${folder}`, course?.name || kicker || 'All courses'), named(el('span'), `sub:${folder}`, [course?.code, course?.term].filter(Boolean).join(' · ') || 'All courses'))),
+      twin(hero.querySelector('h1'), 'span')),
+    el('div', { className: 'side-key' }, el('b', { textContent: 'Vermilion square' }), ' = this card has notes to copy.'), marks, nav);
+  side.querySelector('.side-top').lastChild.className = 'side-note';
   side.setAttribute('aria-label', 'Index');
 
   // the finished page as one file, for reading offline or importing into Benzene
-  saver.style.cssText = 'justify-self:start;padding:2px 0;font:13px/1.35 var(--body);color:var(--move);background:none;border:0;cursor:pointer';
-  saver.addEventListener('click', async () => {
-    const sheets = [...document.querySelectorAll('link[rel="stylesheet"]')].filter((l) => l.href.startsWith(home.replace(/index\.html$/, '')));
+  const saveFile = async () => {
+    const sheets = [...document.querySelectorAll('link[rel="stylesheet"]')].filter((l) => l.href.startsWith(root));
     const css = (await Promise.all(sheets.map((l) => fetch(l.href).then((r) => r.text())))).join('\n').replace(/@import[^\n]*\n/g, '');
     const copy = document.documentElement.cloneNode(true);
-    copy.querySelectorAll('script, link, .sidebar, .idxbtn, .page-theme, .reveal, main > nav').forEach((n) => n.remove());
+    copy.querySelectorAll('script, link, .sidebar, .idxbtn, .gear, .pop, .editbar, .markbar, .reveal, main > nav').forEach((n) => n.remove());
     copy.querySelectorAll('.ans').forEach((n) => n.removeAttribute('hidden'));
     copy.querySelectorAll('.katex-html').forEach((drawn) => { // the file comes without KaTeX, so the browser draws the formulas from their MathML
       drawn.querySelectorAll('.sign').forEach((sign) => (sign.previousSibling ? drawn.after(sign) : drawn.parentNode.prepend(sign)));
@@ -243,9 +241,8 @@
     });
     copy.removeAttribute('data-theme');
     copy.querySelector('head').append(el('style', { textContent: `${css}\n.shell { display: block; }` }));
-    const file = new Blob(['<!doctype html>\n' + copy.outerHTML], { type: 'text/html' });
-    el('a', { href: URL.createObjectURL(file), download: location.pathname.split('/').slice(-2).join('-') }).click();
-  });
+    window.reader.download(`${folder}-${file}`, 'text/html', '<!doctype html>\n' + copy.outerHTML);
+  };
 
   const links = new Map();
   const link = (target, props, ...kids) => {
@@ -258,20 +255,20 @@
   for (const block of main.children) {
     if (block.matches('.scope')) {
       block.id ||= 'scope';
-      group(link(block, { className: 'tpart-h' }, 'Start here', el('b', {}, ...copyOf(block.querySelector('h3')))));
+      group(link(block, { className: 'tpart-h' }, 'Start here', twin(block.querySelector('h3'), 'b')));
     } else if (block.matches('.partdiv')) {
       list = el('ol', { className: 'toc' });
-      group(link(block, { className: 'tpart-h' }, text(block.querySelector('.pk')), el('b', {}, ...copyOf(block.querySelector('h2')))), list);
+      group(link(block, { className: 'tpart-h' }, twin(block.querySelector('.pk')), twin(block.querySelector('h2'), 'b')), list);
     } else if (block.matches('section')) {
       if (!list) group(list = el('ol', { className: 'toc' }));
       const cards = el('ol');
       for (const card of block.querySelectorAll('.rcard')) {
-        const item = link(card, {}, el('span', {}, ...copyOf(card.querySelector('h3'))));
+        const item = link(card, {}, twin(card.querySelector('h3')));
         if (card.matches('.copy') || card.querySelector('.copy')) item.append(el('span', { className: 'cdot', title: 'has notes to copy' }));
         cards.append(el('li', {}, item));
       }
       list.append(el('li', { className: 'sec' },
-        link(block, {}, el('span', { className: 'pnum', textContent: text(block.querySelector('.part')) }), el('span', {}, ...copyOf(block.querySelector('h2')))), cards));
+        link(block, {}, el('span', { className: 'pnum', textContent: text(block.querySelector('.part')) }), twin(block.querySelector('h2'))), cards));
     }
   }
 
@@ -287,7 +284,10 @@
   main.addEventListener('click', () => toggle(false));
   addEventListener('keydown', (e) => e.key === 'Escape' && toggle(false));
   main.before(side);
-  document.body.prepend(button, el('div', { className: 'page-theme' }, themeSwitch())); // small screens hide the index, so the page gets its own
+  side.addEventListener('click', (e) => e.target.closest('a[href^="#"]') && toggle(false));
+  document.body.prepend(button);
+  window.reader.settings(['Save this note as a file', saveFile]);
+  window.reader.annotate(main, here, marks);
 
   const activate = (a) => {
     side.querySelector('.active')?.classList.remove('active');
@@ -303,18 +303,14 @@
   }, { rootMargin: '-12% 0px -78% 0px' });
   links.forEach((a, target) => {
     seen.observe(target);
-    a.addEventListener('click', () => { activate(a); toggle(false); });
+    a.addEventListener('click', () => activate(a));
   });
 
   // ---------- the notes before and after this one in its course ----------
-  const [folder, file] = location.pathname.split('/').slice(-2);
-  const catalog = el('script', { src: home.replace(/index\.html$/, 'catalog.js') });
-  catalog.onload = () => {
-    const notes = window.CATALOG?.courses.find((c) => c.id === folder)?.notes ?? [], at = notes.findIndex((n) => n.file === file);
-    const tile = (note, word) => (note ? el('a', { className: 'tile', href: note.file }, el('span', { className: 'tn', textContent: word }), el('b', { textContent: note.title }), el('span', { textContent: note.covers })) : '');
-    if (at >= 0 && notes.length > 1) main.append(el('nav', { className: 'fmt', ariaLabel: 'More of this course' }, tile(notes[at - 1], 'Before this'), tile(notes[at + 1], 'Next')));
-  };
-  document.head.append(catalog);
+  const notes = course?.notes ?? [], at = notes.findIndex((n) => n.file === file);
+  const tile = (note, word) => (note ? el('a', { className: 'tile', href: note.file }, el('span', { className: 'tn', textContent: word }),
+    named(el('b'), `title:${folder}/${note.file}`, note.title), named(el('span'), `covers:${folder}/${note.file}`, note.covers)) : '');
+  if (at >= 0 && notes.length > 1) main.append(el('nav', { className: 'fmt', ariaLabel: 'More of this course' }, tile(notes[at - 1], 'Before this'), tile(notes[at + 1], 'Next')));
 
   // ---------- drawings, from their descriptions ----------
   const jump = () => location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
@@ -323,8 +319,7 @@
   const spots = [...main.querySelectorAll('[data-draw]')];
   if (!spots.length) done();
   else {
-    const engine = el('script', { src: home.replace(/index\.html$/, 'assets/draw.js') });
-    engine.onload = async () => {
+    need('assets/draw.js').then(async () => {
       const before = scrollY;
       let count = 0;
       for (const spot of spots) {
@@ -336,42 +331,43 @@
       drawFigure.save();
       if (scrollY === before) jump(); // drawings moved the text, so go to the linked place again
       done();
-    };
-    document.head.append(engine);
+    });
   }
 
   // ---------- math: TeX between \( \) or \[ \], drawn by KaTeX (needs a connection) ----------
-  if (/\\[([]/.test(main.textContent)) {
+  const solid = (tex) => { // on a phone, a line of a long formula ends after = or + and not inside brackets or a product
+    let depth = 0;
+    return tex.replace(/\{[^{}]*\}|\\[a-zA-Z]+|\\.|[()[\]=+-]/g, (m) => {
+      depth += /^[([]$/.test(m) - /^[)\]]$/.test(m);
+      return m === '\\cdot' || m === '\\times' || (depth && /^[=+-]$/.test(m)) ? `${m}\\nobreak ` : m;
+    });
+  };
+  const TEX = { delimiters: [{ left: '\\[', right: '\\]', display: true }, { left: '\\(', right: '\\)', display: false }], throwOnError: false, preProcess: solid };
+  const settle = (math) => {
+    const parts = math.querySelectorAll('.katex-html > .katex-base');
+    if (!parts.length || math.closest('.katex-display')) return;
+    math.classList.toggle('long', math.querySelector('.katex-html').textContent.length > 15); // only these may break on a phone
+    const move = (from, pattern, put) => { // brackets and punctuation stay on the line of their formula
+      const [sign] = pattern.exec(from?.nodeType === 3 ? from.data : '') ?? [];
+      if (!sign) return;
+      from.data = from.data.replace(pattern, '');
+      put(el('span', { className: 'sign', textContent: sign }));
+    };
+    move(math.parentNode.previousSibling, /[(（“]+$/, (sign) => parts[0].prepend(sign));
+    move(math.parentNode.nextSibling, /^[,.;:!?)，。；：、！？）”]+/, (sign) => parts[parts.length - 1].append(sign));
+  };
+  let katex;
+  const math = (node) => {
+    if (!/\\[([]/.test(node.textContent)) return;
     const cdn = 'https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/';
     const load = (src) => new Promise((ok, no) => document.head.append(el('script', { src: cdn + src, onload: ok, onerror: no })));
-    document.head.append(el('link', { rel: 'stylesheet', href: cdn + 'katex.min.css' }));
-    const solid = (tex) => { // on a phone, a line of a long formula ends after = or + and not inside brackets or a product
-      let depth = 0;
-      return tex.replace(/\{[^{}]*\}|\\[a-zA-Z]+|\\.|[()[\]=+-]/g, (m) => {
-        depth += /^[([]$/.test(m) - /^[)\]]$/.test(m);
-        return m === '\\cdot' || m === '\\times' || (depth && /^[=+-]$/.test(m)) ? `${m}\\nobreak ` : m;
-      });
-    };
-    load('katex.min.js')
-      .then(() => load('contrib/auto-render.min.js'))
-      .then(() => renderMathInElement(document.body, {
-        delimiters: [{ left: '\\[', right: '\\]', display: true }, { left: '\\(', right: '\\)', display: false }],
-        throwOnError: false,
-        preProcess: solid,
-      }))
-      .then(() => main.querySelectorAll('span > .katex').forEach((math) => {
-        const parts = math.querySelectorAll('.katex-html > .katex-base');
-        if (!parts.length || math.closest('.katex-display')) return;
-        math.classList.toggle('long', math.querySelector('.katex-html').textContent.length > 15); // only these may break on a phone
-        const move = (from, pattern, put) => { // brackets and punctuation stay on the line of their formula
-          const [sign] = pattern.exec(from?.nodeType === 3 ? from.data : '') ?? [];
-          if (!sign) return;
-          from.data = from.data.replace(pattern, '');
-          put(el('span', { className: 'sign', textContent: sign }));
-        };
-        move(math.parentNode.previousSibling, /[(（“]+$/, (sign) => parts[0].prepend(sign));
-        move(math.parentNode.nextSibling, /^[,.;:!?)，。；：、！？）”]+/, (sign) => parts[parts.length - 1].append(sign));
-      }))
+    if (!katex) {
+      document.head.append(el('link', { rel: 'stylesheet', href: cdn + 'katex.min.css' }));
+      katex = load('katex.min.js').then(() => load('contrib/auto-render.min.js'));
+    }
+    katex.then(() => { renderMathInElement(node, TEX); node.querySelectorAll('span > .katex').forEach(settle); })
       .catch(() => console.warn('KaTeX did not load, so formulas show as TeX.'));
-  }
+  };
+  math(document.body);
+  window.reader.math = math; // for titles and notes the reader writes later
 })();

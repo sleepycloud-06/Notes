@@ -7,11 +7,10 @@
 <meta name="description" content="Study notes and exam reviews, by course.">
 <script src="assets/theme.js"></script>
 <link rel="stylesheet" href="assets/note.css">
+<link rel="stylesheet" href="assets/reader.css">
 <style>
   main { gap: 52px; }
   .top { display: grid; grid-template-columns: 1fr minmax(0, 340px); align-items: end; gap: 2px 40px; }
-  .top > :first-child { grid-row: 1 / 3; }
-  .tools { display: flex; align-items: center; gap: 20px; grid-column: 2; justify-self: end; align-self: start; }
   .top p { margin-top: 10px; color: var(--muted); }
   .find { grid-column: 2; font-size: 13px; color: var(--muted); }
   .find input { display: block; box-sizing: border-box; width: 100%; margin-top: 4px; padding: 9px 14px; font: 15.5px/1.6 var(--body); color: var(--ink); background: var(--surface); border: 1px solid var(--off); border-radius: 8px; }
@@ -22,11 +21,10 @@
   .shelf .tile:hover b { color: var(--move); }
   .none { margin: 0; padding: 20px 24px; max-width: 76ch; box-sizing: border-box; }
   footer a { margin-right: 18px; }
+  @media (max-width: 1270px) { main { padding-top: 62px; } } /* room for the settings button */
   @media (max-width: 640px) {
     .top { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-    .top > :first-child { grid-row: auto; }
-    .tools, .find { grid-column: 1; }
-    .tools { justify-self: stretch; justify-content: space-between; }
+    .find { grid-column: 1; }
   }
 </style>
 </head>
@@ -46,6 +44,7 @@
     <a href="https://github.com/sleepycloud-06/Notes">Repo</a>
   </footer>
 </main>
+<script src="assets/reader.js"></script>
 <script src="catalog.js"></script>
 <script>
 (() => {
@@ -63,7 +62,11 @@
   };
   const day = (iso) => new Date(iso + 'T00:00').toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
   const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
-  find.before(el('div', { className: 'tools' }, window.stylePicker?.() ?? '', window.themeSwitch?.() ?? ''));
+  const { title, seal, settings } = window.reader;
+  const count = document.getElementById('count');
+  title(document.querySelector('h1'), 'site:title', 'Notes');
+  title(count, 'site:subtitle', count.textContent);
+  settings();
 
   if (!window.CATALOG) return say('The list of notes did not load', 'catalog.js has a mistake in it. Ask an AI to run tools/check.py and fix it.');
   if (!courses.length) return say('No courses yet', 'Give your course materials to an AI that can write to this repo, and ask it to follow AGENTS.md. It writes the note and adds the course here.');
@@ -74,23 +77,24 @@
     for (const note of course.notes) { // in the order of the catalog, so chapters stay in sequence
       const tile = el('a', { className: 'tile', href: `courses/${course.id}/${note.file}` },
         el('span', { className: 'tn', textContent: day(note.updated) }),
-        el('b', { textContent: note.title }),
-        el('span', { textContent: note.covers }));
+        title(el('b'), `title:${course.id}/${note.file}`, note.title),
+        title(el('span'), `covers:${course.id}/${note.file}`, note.covers));
       const words = [course.name, course.code, course.id, course.term, note.title, note.covers, ...(note.topics ?? [])].join(' ').toLowerCase();
       tiles.push({ tile, words });
       shelf.append(tile);
     }
     none.before(el('section', { className: 'course', id: course.id },
-      el('div', { className: 'sechead' }, el('span', { className: 'seal', textContent: course.seal }),
-        el('div', {}, el('h2', { textContent: course.name }), el('p', { className: 'sub', textContent: [course.code, course.term].filter(Boolean).join(' · ') || plural(course.notes.length, 'note') }))),
+      el('div', { className: 'sechead' }, seal(el('span', { className: 'seal' }), course.id, course.seal),
+        el('div', {}, title(el('h2'), `name:${course.id}`, course.name), title(el('p', { className: 'sub' }), `sub:${course.id}`, [course.code, course.term].filter(Boolean).join(' · ') || plural(course.notes.length, 'note')))),
       shelf));
   }
-  document.getElementById('count').textContent = `${plural(courses.length, 'course')}, ${plural(tiles.length, 'note')}`;
+  title(count, 'site:subtitle', `${plural(courses.length, 'course')}, ${plural(tiles.length, 'note')}`);
+  document.getElementById(location.hash.slice(1))?.scrollIntoView();
 
   find.hidden = false;
   find.querySelector('input').addEventListener('input', (e) => {
     const query = e.target.value.toLowerCase().split(/\s+/).filter(Boolean);
-    for (const { tile, words } of tiles) tile.hidden = !query.every((w) => words.includes(w));
+    for (const { tile, words } of tiles) tile.hidden = !query.every((w) => words.includes(w) || tile.textContent.toLowerCase().includes(w));
     const sections = [...document.querySelectorAll('.course')];
     for (const s of sections) s.hidden = !s.querySelector('.tile:not([hidden])');
     none.hidden = true;
