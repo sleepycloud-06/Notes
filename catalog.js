@@ -126,6 +126,13 @@ window.CATALOG = {
           "covers": "Purcell chapter 4: current density, charge conservation, Ohm's law and why it works, resistors in series and parallel, batteries and power, Kirchhoff's rules, Thévenin's theorem, and RC circuits.",
           "topics": ["current density", "continuity equation", "Ohm's law", "resistivity", "drift velocity", "series and parallel", "electromotive force", "internal resistance", "Kirchhoff's rules", "Thévenin's theorem", "RC circuit", "电流", "欧姆定律", "基尔霍夫"],
           "updated": "2026-12-22"
+        },
+        {
+          "file": "unit6-magnetic-field.html",
+          "title": "Unit 6: The Magnetic Field",
+          "covers": "Purcell chapters 5 and 6: the Lorentz force, circles in a magnetic field, forces on wires, the Hall effect, magnetism as a relativistic effect, Ampère's law, the Biot–Savart law, coils and current sheets, and the vector potential.",
+          "topics": ["Lorentz force", "cross product", "cyclotron frequency", "mass spectrometer", "Hall effect", "relativity", "Ampère's law", "Biot–Savart law", "solenoid", "toroid", "current sheet", "vector potential", "磁场", "安培定律", "洛伦兹力", "螺线管"],
+          "updated": "2026-12-22"
         }
       ]
     }
