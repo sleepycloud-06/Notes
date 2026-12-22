@@ -22,7 +22,7 @@ If the owner asks for a new background or style instead of a note, go to "Adding
 ## Steps
 
 1. Read `catalog.js` and `courses/_template/note.html`. For a second note in a course, also read one of its existing notes and match it.
-2. Read all of the materials before writing. Scanned pages have no text that a program can extract, so look at them as images. If you cannot read a file or page, tell the owner; never guess what it says.
+2. Read all of the materials before writing. Scanned pages have no text that a program can extract, so look at them as images. If you cannot read a file or page, tell the owner; never guess what it says. List which exam and homework problems tested each topic, because the last section of the note is built on them.
 3. Find the course in `catalog.js`, or add it. A new course needs a seal: one character that no other course uses, such as 化 chemistry, 生 biology, 物 physics, 数 math, 统 statistics, 计 computing, 心 psychology, 经 economics, 史 history, 文 literature, 语 languages, 哲 philosophy.
 4. Copy the template to `courses/<course-id>/<note>.html`, with a lowercase name such as `ch3-acids.html`. Set `data-seal` and `<title>`, and replace all of the text.
 5. Add the note to `catalog.js`, where it belongs in the course. When you change a note, update its `updated` date.
@@ -40,9 +40,20 @@ If the owner asks for a new background or style instead of a note, go to "Adding
 4. A `[copy]` card, "In your notebook": what is worth writing down by hand.
 5. A `[practice]` card, "Check yourself": three to six questions, from easy to hard, with answers that explain the reasoning.
 
-Do not write about exams, points or grading in a study note.
+These sections teach. Keep exams, points and grading out of them. The **last section of every study note is "Exam-style problems"** (next heading), whenever the owner has given you exams or homework.
 
-**An exam review** is for the last days before an exam. It is shorter and built around what gets tested. Each section starts with a "What earns the points" card (which past questions tested it, and what the key wanted), then short cards of rules, a `[copy]` card "Review notes", a "Traps" card and `[practice]`. Use exam codes such as `F25 2d` only if they come from the owner's own papers.
+**An exam review** is for the last days before an exam. It is shorter and built around what gets tested. Each section starts with a "What earns the points" card (which past questions tested it, and what the key wanted), then short cards of rules, a `[copy]` card "Review notes", a "Traps" card and `[practice]`.
+
+## Exam-style problems
+
+This section prepares the owner for real exams, so its problems must be strongly connected with the real exams and homework of the course. `courses/chem-220/ch4/6-exam-style.md` is an example.
+
+- **Write new problems, each modelled on a real one.** Keep the type of task, the skills it needs, its length, its difficulty and its traps. Change the molecule, the numbers or the situation, so that knowing the old answer does not help.
+- **Say which problem is the model,** after the ` | `: `like E1-26 4b`. The codes are `E1-26 4b` (Exam 1, 2026, problem 4b), `F25` (final 2025), `PE1-24` (practice exam) and `PS3-26` (problem set). Use only codes from papers you have seen.
+- **Cover what is tested most.** Six to ten problems for a chapter, with more for topics that come back every year.
+- **Start with a `[copy]` card, "What the keys look for"**: what the answer keys reward, and what they take points off for.
+- **Answer in the form the key uses:** the same steps, drawings, tables and labels, with the reasoning.
+- A real exam or homework problem may also be worked through as it is, if it teaches something a new one would not. Mark it with its code without "like".
 
 ## The text format
 
@@ -61,7 +72,7 @@ The note sits inside `<script type="text/note">`. It starts with lines between `
 | `!eq text`, `!copy text` | A formula on its own line; the second is framed for copying |
 | A Markdown table | A table. `\| # Group \|` is a group row. A line `!copy` just before it frames it. |
 | `? question \| source`, then `: answer` | A practice question. Everything up to the next `?` belongs to the answer. |
-| `!draw …`, then `!cap caption` | A drawing (below). Several `!draw` lines make one figure. End each with ` // label` to put them side by side. |
+| `!draw …`, then `!cap caption` | A drawing (below). Several `!draw` lines make one figure. End each with ` // label` to put them side by side (in an answer they stand below each other). |
 
 Inside text: `**bold**`, `*italic*`, `[link](#s2-c1)`, `->` `<->` `<=>` `=>` for arrows, `_` and `^` for sub- and superscripts (`pK_a`, `sp^3`, `t_{1/2}`, `S_N2`), braces for chemical formulas (`{H3O+}`, `{(CH3)3COH}`, `{SO4^2-}`), and TeX between `\(` and `\)` for real math.
 
@@ -110,7 +121,8 @@ Always look at the finished drawings, and check the chemistry: wedges, charges, 
 - **The materials come first.** Use the course's order, notation and conventions. If you add something the materials do not cover, say so.
 - **Get it right.** Work out every answer yourself and check it a second way. Recalculate all numbers, with units.
 - **Write plainly.** Short sentences, everyday words, one idea at a time. Say why, not only what. No filler. Use the language of the materials unless the owner asks for another.
-- **This repo is public.** Never commit the uploaded files. Never copy exam questions, assigned problems, keys, slides, textbook passages or their figures, not even with small changes. Explain in your own words, redraw, and make up your own examples. Leave out names, grades and student numbers.
+- **Exams and homework are welcome as a source.** Build on them as closely as you like (see "Exam-style problems"). For the textbook and slides, explain in your own words and redraw the figures instead of copying them.
+- **Do not commit the uploaded files themselves,** and leave out names, grades and student numbers.
 
 ## By subject
 
@@ -136,5 +148,6 @@ To change an existing style, edit only its file. To remove one, delete its file 
 - [ ] None of the template's sample text is left
 - [ ] The title matches `catalog.js`, `data-seal` matches the course, and `catalog.js` is still valid after the "="
 - [ ] Every section has a `[copy]` card and a `[practice]` card, and every `?` has a `: ` answer
+- [ ] The last section has exam-style problems, each with the code of the real problem it is modelled on
 - [ ] Every brace is closed, and no drawing shows an error on the page
 - [ ] Every number and every structure has been checked

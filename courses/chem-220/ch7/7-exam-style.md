@@ -21,12 +21,14 @@ energy diagram :: forming the *first* cation is the highest hill
 !draw C/C=C(\C)CC{(E)-3-methyl-2-pentene}
 ? 2-Bromo-2-methylpentane is treated with NaOR in ROH. With R = ethyl one alkene dominates, with R = *tert*-butyl the other. Which is which, and why? | like PS5-25 6
 : Ethoxide is small and gives the more stable, trisubstituted alkene. *tert*-Butoxide is too large to reach the {CH2} inside the chain. It takes an H from one of the {CH3} groups at the edge, which leads to the less substituted alkene.
-!draw CC=CC(C)C{not this one}
 !draw CCC=C(C)C{R = ethyl} + CCCC(C)=C{R = tert-butyl}
 ? In this bromide both {CH3} groups are *trans* to Br. Heated with a base in alcohol, it gives 1,3-dimethylcyclohexene. E1 or E2? Prove it with chairs. | like F25 4e
-: E2 needs an axial Br with an axial H on a neighboring carbon. With Br axial (left), both neighbors carry an axial {CH3} on the opposite side instead of an H. After a ring flip (right) Br is equatorial. No chair works, so E2 is impossible: it is **E1**. Heat drives Br off, and the flat cation loses a proton without any rule about geometry.
-!draw chair 1u=Br* 2d=CH3 6d=CH3 // no axial H next to Br
+!draw C[C@H]1CCC[C@@H](C)[C@@H]1Br
+: E2 needs an axial Br with an axial H on a neighboring carbon. Look at both chairs:
+!draw chair 1u=Br* 2d=CH3 6d=CH3 // Br axial, but both neighbors carry an axial {CH3} where the H should be
 !draw chair flip 1u=Br* 2d=CH3 6d=CH3 // Br equatorial
+Neither works, so E2 is impossible: it is **E1**. Heat drives Br off, and the flat cation loses a proton without any rule about geometry.
+!draw CC1CCCC(C)C1Br ->{heat} CC1=CC(C)CCC1
 ? For each cation, decide whether a 1,2-shift will happen. If so, label it, draw the new cation, and say why. (a) {(CH3)3C–CH^+–CH2CH3} (b) a cyclobutane ring attached to {CH^+–CH3} (c) {CH3CH2–CH^+–CH2CH3} | like E2-26 2a
 : (a) A **1,2-methyl shift**: secondary becomes tertiary.
 !draw CC(C)(C)[CH+]CC{2°} -> C[C+](C)C(C)CC{3°} | 0:1-0>0:4
