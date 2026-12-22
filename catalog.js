@@ -219,6 +219,13 @@ window.CATALOG = {
           "covers": "Weller chapters 9 to 19, selected topics: periodic patterns, hydrogen and hydrides, Groups 1 and 2, boron clusters and Wade's rules, carbon and silicates, nitrogen to sulfur, halogens and xenon.",
           "topics": ["diagonal relationship", "inert pair effect", "hydrides", "hydrogen bond", "alkali metals", "crown ethers", "solvated electrons", "boranes", "Wade's rules", "silicates", "silicones", "Haber process", "Ostwald process", "phosphorus", "sulfuric acid", "interhalogens", "xenon fluorides", "主族元素", "惰性电子对", "硼烷", "硅酸盐"],
           "updated": "2026-12-22"
+        },
+        {
+          "file": "unit8-coordination-compounds.html",
+          "title": "Unit 8: Coordination Compounds",
+          "covers": "Weller chapter 7: ligands, oxidation state and d-electron count, naming complexes in both directions, coordination numbers and shapes, isomers, and what makes a complex stable (chelate effect, Irving–Williams series).",
+          "topics": ["ligands", "chelates", "denticity", "oxidation state", "d-electron count", "naming complexes", "coordination number", "geometry", "cis and trans", "fac and mer", "optical isomers", "linkage isomers", "formation constants", "chelate effect", "Irving–Williams series", "配合物", "命名", "配体", "异构体", "螯合效应", "稳定常数"],
+          "updated": "2026-12-22"
         }
       ]
     }
