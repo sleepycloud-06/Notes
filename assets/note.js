@@ -1,6 +1,6 @@
 /* What every note does: text to page, the index, part tiles, legends, answer buttons, drawings, math.
    The style menu and dark mode switch come from theme.js. Notes load both files and add no scripts of their own. */
-(() => {
+(async () => {
   const home = new URL('../index.html', document.currentScript.src).href;
   const main = document.querySelector('main');
   const el = (tag, props = {}, ...kids) => {
@@ -15,7 +15,7 @@
   // ---------- the note's text becomes the page (AGENTS.md explains the format) ----------
   const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   const script = (how, s) => (how === '_' ? `<sub>${s}</sub>` : `<sup>${s.replace('-', '−')}</sup>`);
-  const formula = (s) => s.replace(/(?<=[A-Za-z)\]])(\d+)/g, '<sub>$1</sub>').replace(/(?<=[A-Za-z0-9)\]>])([+−-])(?=$|[\s,;/)·])/g, (_, c) => script('^', c));
+  const formula = (s) => s.replace(/(?<=[A-Za-z)\]])(\d+)/g, '<sub>$1</sub>').replace(/(?<=[A-Za-z0-9)\]>])([+−-])(?=$|[\s,;/)·=–≡])/g, (_, c) => script('^', c));
   function inline(s) {
     const kept = [], keep = (html) => `\u0001${kept.push(html) - 1}\u0001`; // TeX and code are left alone
     return esc(s.replace(/\\\(.*?\\\)|\\\[.*?\\\]/g, (m) => keep(esc(m))).replace(/`([^`]+)`/g, (_, c) => keep(`<code>${esc(c)}</code>`)))
@@ -152,7 +152,15 @@
     return page;
   }
   const written = main.querySelector('script[type="text/note"]');
-  if (written) main.replaceChildren(...compose(written.textContent));
+  if (written) {
+    // a long note keeps each section in a file of its own, listed in data-parts
+    const files = (written.dataset.parts ?? '').split(/\s+/).filter(Boolean);
+    const missing = (name, why) => `# ${name}\n## This section did not load\n${why}`;
+    const parts = await Promise.all(files.map((name) => fetch(name)
+      .then((r) => (r.ok ? r.text() : missing(name, `The file ${name} is missing.`)))
+      .catch(() => missing(name, 'Long notes only work on the website, not when the file is opened directly.'))));
+    main.replaceChildren(...compose([written.textContent, ...parts].join('\n')));
+  }
   const hero = main.querySelector('.hero');
 
   // ---------- answers ----------
