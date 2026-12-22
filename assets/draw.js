@@ -13,10 +13,10 @@
   const plain = (s) => s.replace(/[_^]\{([^}]*)\}/g, '$1').replace(/[_^](?=\S)/g, '').replace(/\*/g, '');
   const wide = (s, size = TEXT) => size * [...plain(s)].reduce((w, c) => w + (/[A-ZΔ]/.test(c) ? 0.68 : /[ .,;:'|!il()[\]]/.test(c) ? 0.3 : /\d/.test(c) ? 0.46 : 0.56), 0);
   const shift = (how, s) => `<tspan baseline-shift="${how}" font-size="72%">${s}</tspan>`;
-  /** H3O+, CH2Cl2, pK_a, 10^6 with real sub- and superscripts. Names such as SN2 and E1 stay as they are. */
+  /** H3O+, CH2Cl2, pK_a, 10^6 with real sub- and superscripts. Names such as SN2, E1 and TS1 stay as they are. */
   const rich = (s, auto = true) => {
     let t = esc(s.replace(/->/g, '→'));
-    if (auto) t = t.replace(/S[N][12]|E[12](?![A-Za-z0-9])|(?<=[A-Za-z)\]])(\d+)|(?<=[A-Za-z0-9)\]])([+−-])(?=$|[\s,;/)])/g, (m, sub, sup) => (sub ? shift('sub', sub) : sup ? shift('super', sup.replace('-', '−')) : m));
+    if (auto) t = t.replace(/S[N][12]|TS\d|E[12](?![A-Za-z0-9])|(?<=[A-Za-z)\]])(\d+)|(?<=[A-Za-z0-9)\]])([+−-])(?=$|[\s,;/)])/g, (m, sub, sup) => (sub ? shift('sub', sub) : sup ? shift('super', sup.replace('-', '−')) : m));
     return t.replace(/([_^])(\{[^}]*\}|[+−-]?\d+|[+−‡°]|\w)/g, (m, how, x) => shift(how === '_' ? 'sub' : 'super', x.replace(/[{}]/g, '').replace('-', '−')));
   };
 
@@ -63,10 +63,12 @@
       const atoms = L.slice(4, 4 + n).map((l) => [l.slice(31, 34).trim(), +l.slice(0, 10), -l.slice(10, 20), 0, 0]);
       const bonds = L.slice(4 + n, 4 + n + m).map((l) => [+l.slice(0, 3) - 1, +l.slice(3, 6) - 1, +l.slice(6, 9), +l.slice(9, 12) || 0]);
       for (const l of L) {
+        if (l.startsWith('M  ISO')) for (let i = 9; i + 8 <= l.length + 1; i += 8) if (+l.slice(i + 4, i + 8) === 2) atoms[+l.slice(i, i + 4) - 1][0] = 'D'; // deuterium
         const k = { 'M  CHG': 3, 'M  RAD': 4 }[l.slice(0, 6)];
         if (k) for (let i = 9; i + 8 <= l.length + 1; i += 8) if (l.slice(i, i + 4).trim()) atoms[+l.slice(i, i + 4) - 1][k] = +l.slice(i + 4, i + 8);
       }
       const size = bonds.length ? bonds.reduce((s, [a, b]) => s + hypot(atoms[a][1] - atoms[b][1], atoms[a][2] - atoms[b][2]), 0) / bonds.length : 1;
+      if (n === 1) atoms[0][1] = atoms[0][2] = 0; // a lone H+ has no layout of its own
       for (const a of atoms) { a[1] = +(a[1] / size).toFixed(3); a[2] = +(a[2] / size).toFixed(3); }
       layouts[smiles] = { atoms, bonds };
       fresh = true;
@@ -111,6 +113,7 @@
   function drawMolecule(sheet, { atoms, bonds }, { ox, oy, start, first = 0, options }) {
     const nodes = atoms.map((a) => ({ el: a[0], x: ox + a[1] * BOND, y: oy + a[2] * BOND, charge: a[3], radical: a[4], near: [], used: 0, raw: a }));
     bonds.forEach(([a, b, order]) => { for (const [p, q] of [[a, b], [b, a]]) { nodes[p].near.push(q); nodes[p].used += order > 3 ? 0 : order; } });
+    bonds.forEach(([a, b, order]) => { if (order > 3) nodes[a].radical = nodes[b].radical = 0; }); // partial bonds leave no single electrons
     nodes.forEach((n, i) => {
       n.dirs = n.near.map((j) => atan2(nodes[j].y - n.y, nodes[j].x - n.x));
       const shown = n.el !== 'C' || options.all || options.show.has(i) || !n.near.length;
@@ -209,6 +212,15 @@
         a[1] = o.flip?.includes('x') ? -p : p; a[2] = o.flip?.includes('y') ? -q : q;
       }
       if (o.flip?.length === 1) for (const b of mol.bonds) b[3] = { 1: 6, 6: 1 }[b[3]] ?? b[3]; // a mirrored drawing swaps wedges and hashes
+      // a stereocenter with all four groups drawn and only a wedge gets the matching hash, so it reads as a tetrahedron
+      const near = (i) => mol.bonds.filter((b) => b[0] === i || b[1] === i);
+      for (const b of [...mol.bonds]) {
+        const all = near(b[0]);
+        if (![1, 6].includes(b[3]) || all.length !== 4 || all.filter((x) => x[3]).length !== 1) continue;
+        const angle = (x) => { const j = x[0] === b[0] ? x[1] : x[0]; return atan2(mol.atoms[j][2] - mol.atoms[b[0]][2], mol.atoms[j][1] - mol.atoms[b[0]][1]); };
+        const [next] = all.filter((x) => x !== b && x[2] === 1).sort((p, q) => apart(angle(p), angle(b)) - apart(angle(q), angle(b)));
+        if (next) { if (next[1] === b[0]) next.splice(0, 2, next[1], next[0]); next[3] = b[3] === 1 ? 6 : 1; }
+      }
       const trial = new Sheet();
       drawMolecule(trial, mol, { ox: 0, oy: 0, start: 0, options: o });
       const [l, r, t, b] = [min(...trial.xs), max(...trial.xs), min(...trial.ys), max(...trial.ys)];
@@ -260,6 +272,7 @@
           sheet.put(`<circle cx="${f(px)}" cy="${f(py)}" fill="var(--surface)" r="4.9" stroke="var(--ink)" stroke-width="0.85"></circle>`, [px - 5, py - 5], [px + 5, py + 5]);
           sheet.line(px - 2.9, py, px + 2.9, py, { w: 1.05 });
           if (n.charge > 0) sheet.line(px, py - 2.9, px, py + 2.9, { w: 1.05 });
+          low = max(low, py + 6);
           taken.push(a);
         }
         if (m.o.tag[i] !== undefined) {
@@ -306,7 +319,7 @@
     const sheet = new Sheet(), [args, caption] = words(text), o = Object.fromEntries(args.map((s) => s.split('=')));
     const [front, back] = [o.front, o.back].map((s) => s?.split(',') ?? fail('front= and back= need three groups each'));
     const turn = +(o.turn ?? 60), hidden = turn % 120 === 0, shown = hidden ? turn + 15 : turn, R = 21, far = 42; // eclipsed groups are drawn a little apart
-    back.forEach((g, k) => { const a = ((-90 + shown + 120 * k) * PI) / 180, l = hidden ? 57 : far; sheet.line(R * cos(a), R * sin(a), l * cos(a), l * sin(a), { w: 1.5 }); around(sheet, l * cos(a), l * sin(a), a, g); });
+    back.forEach((g, k) => { const a = ((-90 + shown + 120 * k) * PI) / 180, over = front[(k + Math.round(turn / 120)) % 3], l = hidden ? (plain(over).length > 2 && abs(cos(a)) > 0.5 ? 72 : 57) : far; sheet.line(R * cos(a), R * sin(a), l * cos(a), l * sin(a), { w: 1.5 }); around(sheet, l * cos(a), l * sin(a), a, g); });
     sheet.put(`<circle cx="0" cy="0" r="${R}" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"></circle>`, [-R, -R], [R, R]);
     front.forEach((g, k) => { const a = ((-90 + 120 * k) * PI) / 180, l = hidden ? 36 : far; sheet.line(0, 0, l * cos(a), l * sin(a), { w: 1.5 }); around(sheet, l * cos(a), l * sin(a), a, g); });
     if (caption) sheet.text(0, max(...sheet.ys) + 15, caption, { size: SMALL, color: 'muted', auto: false });
@@ -350,7 +363,7 @@
       if (!c) points.forEach(([v, label], i) => {
         if (!label) return;
         const peak = v > (points[i - 1]?.[0] ?? -Infinity) && v > (points[i + 1]?.[0] ?? -Infinity) && points.length > 2;
-        label.split('\\').forEach((s, k, l) => sheet.text(X(i), Y(v) + (peak ? -8 - (l.length - 1 - k) * 13 : 16 + k * 13), s, { size: SMALL, auto: false }));
+        label.split('\\').forEach((s, k, l) => sheet.text(X(i), Y(v) + (peak ? -8 - (l.length - 1 - k) * 13 : 16 + k * 13), s, { size: SMALL }));
       });
     });
     for (const [, i, j, label] of spans) {
