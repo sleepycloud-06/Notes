@@ -14,7 +14,7 @@ CLASSES = set(re.findall(r"\.([A-Za-z][\w-]*)", CSS)) | {"dtable"}   # every cla
 CARDS = {"rv": "Review notes", "traps": "Traps", "practice": "Practice"}   # what every section should have
 VOID = set("area base br col embed hr img input link meta source track wbr".split())
 FIXED_COLOR = re.compile(r"(?:fill|stroke|color)\s*[:=]\s*[\"']?\s*(#[0-9a-f]{3,8}|rgb|black|white)", re.I)
-VARS = "<style>:root{--ink:#1e1d1b;--muted:#6a645a;--surface:#fbf8f1;--line:#d8cdb9;--move:#2f5d50;--arrow:#1f6fae}</style>"
+VARS = "<style>:root{--ink:#121212;--muted:#5f6673;--surface:#ffffff;--line:#ebebeb;--move:#2f5d50;--arrow:#1f6fae}</style>"
 
 
 HINTS = []
@@ -95,10 +95,10 @@ def check_note(path, course=None, entry=None):
     errors = note.errors
     if path != TEMPLATE and "data-template" in note.body:
         errors.append("still marked as the template: remove data-template from <body> and replace the sample content")
-    for line in ('<link rel="stylesheet" href="../../assets/note.css">', '<script src="../../assets/note.js" defer></script>', VARS):
+    for line in ('<script src="../../assets/theme.js"></script>', '<link rel="stylesheet" href="../../assets/note.css">', '<script src="../../assets/note.js" defer></script>', VARS):
         if line not in text:
             errors.append(f"missing from <head>: {line}")
-    if text.count("<style") > 1 or text.count("<script") > 1:
+    if text.count("<style") > 1 or text.count("<script") > 2:
         errors.append("has its own <style> or <script>; the shared ones in assets/ are the only ones allowed")
     if not note.html.get("lang"):
         errors.append('<html> needs lang, such as lang="en"')

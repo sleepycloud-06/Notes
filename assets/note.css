@@ -1,22 +1,26 @@
-/* The look of every note and of the homepage, taken from the Chem 220 final review:
-   warm paper, jade ink, seal-stamp numbers, 回纹 fret bands, and vermilion for "copy this".
-   Notes link to this file and add no CSS of their own, so one edit here restyles all of them. */
+/* The look of every note and of the homepage. Structure, jade ink, seal-stamp numbers, 回纹 fret bands and
+   vermilion "copy this" frames come from the Chem 220 final review. The background is in the style of 知乎:
+   a light gray page with white cards. Notes link to this file and add no CSS of their own. */
 @import url("https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,600;0,700;1,400&family=Spectral:wght@600;700&family=IBM+Plex+Mono:wght@500&display=swap");
 :root {
-  --bg: #f4efe3; --surface: #fbf8f1; --side: #ece4d3; --ink: #1e1d1b; --muted: #6a645a; --line: #d8cdb9; --tint: #e2ebe6;
+  --bg: #f6f6f6; --surface: #ffffff; --side: #ffffff; --ink: #121212; --muted: #5f6673; --line: #ebebeb; --tint: #e9f2ee;
   --move: #2f5d50; --move2: #8a6d3b; --arrow: #1f6fae; --plum: #7a4f7f; --kaki: #9c5b2b; --fret: #2f5d50;
-  --copy: #b3342a; --copy-bg: #f7e2da; --copy-line: #d99083;
+  --copy: #b3342a; --copy-bg: #fdf1ef; --copy-line: #e8b5ae; --off: #8a909c;
+  --shadow: 0 1px 3px rgba(18, 18, 18, .1);
   --display: "Spectral", Georgia, "Times New Roman", serif;
   --body: "Public Sans", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
   --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 16 16'%3E%3Cpath d='M0 15.2H16M0 0.8H16M3 15.2V4H13V11.5H6.5V7H10' fill='none' stroke='%23000' stroke-width='1.6'/%3E%3C/svg%3E");
-  color-scheme: light dark;
+  color-scheme: light;
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #141518; --surface: #1c1e22; --side: #101114; --ink: #ece6d8; --muted: #a59e90; --line: #30333a; --tint: #1d2926;
+/* theme.js sets data-theme from the device or the switch. Printing always uses the light colors. */
+@media screen {
+  [data-theme="dark"] {
+    --bg: #121212; --surface: #1a1a1a; --side: #1a1a1a; --ink: #d3d3d3; --muted: #999999; --line: #2e2e2e; --tint: #1c2925;
     --move: #8ec5b0; --move2: #d5b27a; --arrow: #74b4ea; --plum: #c5a8d3; --kaki: #e2a66d; --fret: #5f9c88;
-    --copy: #f08a76; --copy-bg: #3a1f1a; --copy-line: #8e3f33;
+    --copy: #f08a76; --copy-bg: #2c1b18; --copy-line: #7d3a30; --off: #777777;
+    --shadow: 0 1px 3px rgba(0, 0, 0, .4);
+    color-scheme: dark;
   }
 }
 
@@ -51,7 +55,7 @@ pre { margin: 0; padding: 12px 16px; overflow-x: auto; background: var(--bg); bo
 .lead { max-width: 68ch; font-size: 17px; }
 .src { font-size: 13px; color: var(--muted); }
 .fmt { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: 10px; margin: 6px 0 4px; }
-.tile { display: grid; gap: 2px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); text-decoration: none; }
+.tile { display: grid; gap: 2px; padding: 12px 14px; border: 1px solid transparent; border-radius: 12px; background: var(--surface); box-shadow: var(--shadow); color: var(--ink); text-decoration: none; }
 .tile:hover { border-color: var(--move); }
 .tile .tn { font: 12px/1.6 var(--mono); color: var(--move); }
 .tile b { font-size: 15.5px; }
@@ -75,7 +79,7 @@ pre { margin: 0; padding: 12px 16px; overflow-x: auto; background: var(--bg); bo
 .partdiv .sub { margin: 0; }
 .part, .seal { display: grid; flex: none; place-items: center; min-width: 46px; height: 46px; font: 700 26px/1 var(--display); color: var(--surface); background: var(--move); border-radius: 4px; box-shadow: inset 0 0 0 2px var(--move), inset 0 0 0 4px var(--surface); }
 .cards { display: grid; gap: 16px; }
-.rcard { display: grid; gap: 10px; min-width: 0; padding: 16px clamp(14px, 3vw, 22px); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; scroll-margin-top: 14px; }
+.rcard { display: grid; gap: 10px; min-width: 0; padding: 16px clamp(14px, 3vw, 22px); background: var(--surface); border: 1px solid transparent; border-radius: 12px; box-shadow: var(--shadow); scroll-margin-top: 14px; }
 .rcard > *, .rv > *, .q-body > *, .ans > * { min-width: 0; }
 .rhead { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 14px; }
 .rhead h3 { margin: 0; }
@@ -162,6 +166,15 @@ tbody th { font-size: 13.5px; font-weight: 700; color: var(--ink); background: v
 .ans { display: grid; gap: 12px; min-width: 0; padding-top: 10px; border-top: 1px dashed var(--line); }
 footer { max-width: 80ch; padding-top: 14px; border-top: 2px solid var(--ink); font-size: 14px; color: var(--muted); }
 
+/* ---------- dark mode switch (built by theme.js) ---------- */
+.theme { display: inline-flex; align-items: center; gap: 9px; padding: 9px 0; font: 13px/1.6 var(--body); color: var(--muted); background: none; border: 0; cursor: pointer; }
+.theme:hover { color: var(--ink); }
+.theme i { position: relative; width: 36px; height: 20px; background: var(--off); border-radius: 99px; transition: background .15s; }
+.theme i::before { content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; background: var(--surface); border-radius: 50%; transition: transform .15s; }
+.theme[aria-checked="true"] i { background: var(--move); }
+.theme[aria-checked="true"] i::before { transform: translateX(16px); }
+.page-theme { display: none; }
+
 /* ---------- index (built by note.js) ---------- */
 .sidebar { --band: 22px; position: sticky; top: 0; height: 100vh; box-sizing: border-box; padding-bottom: 40px; overflow-y: auto; font-size: 13.5px; line-height: 1.35; background: var(--side); border-right: 1px solid var(--line); scrollbar-width: thin; }
 .sidebar::before { display: block; margin: 12px 14px 0; }
@@ -170,9 +183,10 @@ footer { max-width: 80ch; padding-top: 14px; border-top: 2px solid var(--ink); f
 .side-head b { display: block; font: 700 18px/1.15 var(--display); }
 .side-head div span { font-size: 12.5px; color: var(--muted); }
 .side-head .seal { min-width: 38px; height: 38px; font-size: 20px; box-shadow: inset 0 0 0 2px var(--move), inset 0 0 0 3.5px var(--surface); }
-.sidebar .side-home { display: block; padding: 9px 16px 0; font-size: 13px; color: var(--move); }
-.side-home:hover { text-decoration: underline; }
-.side-key { margin: 12px 16px; padding: 9px 11px; font-size: 12.5px; background: var(--copy-bg); border: 1.5px solid var(--copy-line); border-radius: 8px; }
+.side-tools { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 4px 16px 0; font-size: 13px; }
+.sidebar .side-tools a { color: var(--move); }
+.side-tools a:hover { text-decoration: underline; }
+.side-key { margin: 4px 16px 12px; padding: 9px 11px; font-size: 12.5px; background: var(--copy-bg); border: 1.5px solid var(--copy-line); border-radius: 8px; }
 .side-key b { color: var(--copy); }
 .tpart { padding-bottom: 6px; border-top: 1px solid var(--line); }
 .sidebar .tpart-h { display: block; padding: 12px 16px 2px; font: 600 11.5px/1.35 var(--mono); letter-spacing: .07em; text-transform: uppercase; color: var(--move); }
@@ -197,14 +211,15 @@ footer { max-width: 80ch; padding-top: 14px; border-top: 2px solid var(--ink); f
   .sidebar { position: fixed; z-index: 5; left: 0; width: min(320px, 86vw); padding-top: 52px; visibility: hidden; transform: translateX(-103%); transition: transform .2s, visibility .2s; box-shadow: 0 0 30px rgba(0, 0, 0, .3); }
   .sidebar.open { visibility: visible; transform: none; }
   .idxbtn { display: block; }
+  .page-theme { display: inline-flex; position: absolute; top: 8px; right: 16px; }
 }
 @media (max-width: 900px) { .rv.side { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 760px) { .split { grid-template-columns: 1fr; } .reqlist { columns: 1; } }
 @media (max-width: 640px) { .rv dl { grid-template-columns: 1fr; } .rv dt { white-space: normal; } }
-@media (prefers-reduced-motion: reduce) { .sidebar { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .sidebar, .theme i, .theme i::before { transition: none; } }
 @media print {
   body { background: none; }
   .shell { display: block; }
-  .sidebar, .idxbtn, .reveal { display: none; }
+  .sidebar, .idxbtn, .reveal, .theme { display: none; }
   .rv, .q, .fig, .ex, tr { break-inside: avoid; }
 }
