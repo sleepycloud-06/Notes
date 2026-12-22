@@ -121,7 +121,8 @@
       const h = n.el === 'H' ? 0 : hydrogens(n.raw, n.used);
       const main = n.el, tail = h ? 'H' + (h > 1 ? h : '') : '';
       const wm = wide(main, LABEL), wt = tail ? LABEL * 0.7 + (h > 1 ? 6 : 0) : 0;
-      const side = !tail ? 'right' : [['right', 0], ['left', PI], ['up', -PI / 2], ['down', PI / 2]].map(([s, a], k) => [s, min(free(a, n.dirs), 1.2) - k * 0.05]).sort((p, q) => q[1] - p[1])[0][0];
+      const side = !tail ? 'right' : !n.near.length && !options.facesLeft && /^(O|S|F|Cl|Br|I)$/.test(main) ? 'left' // H2O and HBr, but NH3 and CH4
+        : [['right', 0], ['left', PI], ['up', -PI / 2], ['down', PI / 2]].map(([s, a], k) => [s, min(free(a, n.dirs), 1.2) - k * 0.05]).sort((p, q) => q[1] - p[1])[0][0];
       n.box = { x: 0, y: 0, w: wm, h: 11 };
       n.full = side === 'right' ? { x: wt / 2, y: 0, w: wm + wt, h: 12 } : side === 'left' ? { x: -wt / 2, y: 0, w: wm + wt, h: 12 } : { x: 0, y: side === 'up' ? -6.5 : 6.5, w: max(wm, wt), h: 25 };
       if (tail) n.dirs.push({ right: 0, left: PI, up: -PI / 2, down: PI / 2 }[side]);
@@ -193,6 +194,8 @@
   // ---------- schemes: molecules, "+", arrows, lone pairs, charges, curved arrows ----------
   async function scheme(text) {
     const sheet = new Sheet(), row = [], mols = [], curved = [];
+    // a molecule whose electrons go to something on its left turns its atom that way: OH2 instead of H2O
+    const facesLeft = new Set([...text.matchAll(/(?<=\s)(\d+):[\d-]+>(\d+):/g)].filter((m) => +m[1] > +m[2]).map((m) => +m[1]));
     let x = 0, inArrows = false;
     for (const token of text.match(/[^\s{}]+(?:\{[^{}]*\})?|\{[^{}]*\}/g) ?? []) {
       const [, head, inner = ''] = /^([^{]*)(?:\{(.*)\})?$/.exec(token);
@@ -207,6 +210,7 @@
         continue;
       }
       const o = options(inner), mol = await molecule(head);
+      o.facesLeft = facesLeft.has(mols.length);
       for (const a of mol.atoms) {
         const [p, q] = [a[1] * cos(o.rot) + a[2] * sin(o.rot), -a[1] * sin(o.rot) + a[2] * cos(o.rot)];
         a[1] = o.flip?.includes('x') ? -p : p; a[2] = o.flip?.includes('y') ? -q : q;
@@ -234,9 +238,12 @@
     for (const it of row) {
       if (it.kind === '+') { sheet.text(it.x, 6.5, '+', { size: 18.9 }); continue; }
       const { x, length, above, below } = it, end = x + length;
-      const heads = { '->': [`M${f(end)},0 l-8,-3.4 l2,3.4 l-2,3.4 Z`], '=>': [`M${f(end)},0 l-8,-3.4 l2,3.4 l-2,3.4 Z`], '<->': [`M${f(end)},0 l-8,-3.4 l2,3.4 l-2,3.4 Z`, `M${f(x)},0 l8,-3.4 l-2,3.4 l2,3.4 Z`], '<=>': [`M${f(end)},-2.3 l-8,-4 l1.5,4 Z`, `M${f(x)},2.3 l8,4 l-1.5,-4 Z`] }[it.kind];
-      if (it.kind === '<=>') { sheet.line(x, -2.3, end - 1, -2.3); sheet.line(x + 1, 2.3, end, 2.3); } else sheet.line(x + (it.kind === '<->' ? 4 : 0), 0, end - 4, 0);
-      heads.forEach((d) => sheet.put(`<path d="${d}" fill="var(--ink)"></path>`, [end, 0]));
+      const heads = { '->': [`M${f(end)},0 l-8,-3.4 l2,3.4 l-2,3.4 Z`], '<->': [`M${f(end)},0 l-8,-3.4 l2,3.4 l-2,3.4 Z`, `M${f(x)},0 l8,-3.4 l-2,3.4 l2,3.4 Z`], '<=>': [`M${f(end)},-2.3 l-8,-4 l1.5,4 Z`, `M${f(x)},2.3 l8,4 l-1.5,-4 Z`] }[it.kind];
+      if (it.kind === '=>') { // "can be made from": an open double arrow
+        for (const y of [-2.6, 2.6]) sheet.line(x, y, end - 5, y);
+        sheet.put(`<path d="M${f(end - 9)},-7 L${f(end)},0 L${f(end - 9)},7" fill="none" stroke="var(--ink)" stroke-width="1.25"></path>`, [end, -7], [end, 7]);
+      } else if (it.kind === '<=>') { sheet.line(x, -2.3, end - 1, -2.3); sheet.line(x + 1, 2.3, end, 2.3); } else sheet.line(x + (it.kind === '<->' ? 4 : 0), 0, end - 4, 0);
+      heads?.forEach((d) => sheet.put(`<path d="${d}" fill="var(--ink)"></path>`, [end, 0]));
       [...above].reverse().forEach((s, k) => sheet.text((x + end) / 2, -6 - k * LINE, s));
       below.forEach((s, k) => sheet.text((x + end) / 2, 16.5 + k * LINE, s));
     }
