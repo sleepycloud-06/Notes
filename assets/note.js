@@ -15,11 +15,12 @@
   // ---------- the note's text becomes the page (AGENTS.md explains the format) ----------
   const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   const script = (how, s) => (how === '_' ? `<sub>${s}</sub>` : `<sup>${s.replace('-', '−')}</sup>`);
-  const formula = (s) => s.replace(/(?<=[A-Za-z)\]])(\d+)/g, '<sub>$1</sub>').replace(/(?<=[A-Za-z0-9)\]>])([+−-])(?=$|[\s,;/)·=–≡])/g, (_, c) => script('^', c));
+  const formula = (s) => s.replace(/(?<=[A-Za-z)\]])(\d+)/g, '<sub>$1</sub>').replace(/(?<=[A-Za-z0-9)\]>])([+−-])(?=$|[\s,;/)·=–≡])/g, (_, c) => script('^', c))
+    .replace(/SN<sub>([12])<\/sub>/g, 'S<sub>N</sub>$1');
   function inline(s) {
     const kept = [], keep = (html) => `\u0001${kept.push(html) - 1}\u0001`; // TeX and code are left alone
     return esc(s.replace(/\\\(.*?\\\)|\\\[.*?\\\]/g, (m) => keep(esc(m))).replace(/`([^`]+)`/g, (_, c) => keep(`<code>${esc(c)}</code>`)))
-      .replace(/&lt;-&gt;/g, '↔').replace(/&lt;=&gt;/g, '⇌').replace(/-&gt;/g, '→')
+      .replace(/&lt;-&gt;/g, '↔').replace(/&lt;=&gt;/g, '⇌').replace(/=&gt;/g, '⇒').replace(/-&gt;/g, '→')
       .replace(/([_^])\{([^}]*)\}/g, (_, how, x) => script(how, x))
       .replace(/\{([^}]+)\}/g, (_, x) => formula(x))
       .replace(/([_^])(\d+[+−-]|[+−-]?\d+|[+−‡°]|[A-Za-z])/g, (_, how, x) => script(how, x))
@@ -232,7 +233,7 @@
     const sheets = [...document.querySelectorAll('link[rel="stylesheet"]')].filter((l) => l.href.startsWith(home.replace(/index\.html$/, '')));
     const css = (await Promise.all(sheets.map((l) => fetch(l.href).then((r) => r.text())))).join('\n').replace(/@import[^\n]*\n/g, '');
     const copy = document.documentElement.cloneNode(true);
-    copy.querySelectorAll('script, link, .sidebar, .idxbtn, .page-theme, .reveal').forEach((n) => n.remove());
+    copy.querySelectorAll('script, link, .sidebar, .idxbtn, .page-theme, .reveal, main > nav').forEach((n) => n.remove());
     copy.querySelectorAll('.ans').forEach((n) => n.removeAttribute('hidden'));
     copy.removeAttribute('data-theme');
     copy.querySelector('head').append(el('style', { textContent: `${css}\n.shell { display: block; }` }));
@@ -298,6 +299,16 @@
     seen.observe(target);
     a.addEventListener('click', () => { activate(a); toggle(false); });
   });
+
+  // ---------- the notes before and after this one in its course ----------
+  const [folder, file] = location.pathname.split('/').slice(-2);
+  const catalog = el('script', { src: home.replace(/index\.html$/, 'catalog.js') });
+  catalog.onload = () => {
+    const notes = window.CATALOG?.courses.find((c) => c.id === folder)?.notes ?? [], at = notes.findIndex((n) => n.file === file);
+    const tile = (note, word) => (note ? el('a', { className: 'tile', href: note.file }, el('span', { className: 'tn', textContent: word }), el('b', { textContent: note.title }), el('span', { textContent: note.covers })) : '');
+    if (at >= 0 && notes.length > 1) main.append(el('nav', { className: 'fmt', ariaLabel: 'More of this course' }, tile(notes[at - 1], 'Before this'), tile(notes[at + 1], 'Next')));
+  };
+  document.head.append(catalog);
 
   // ---------- drawings, from their descriptions ----------
   const jump = () => location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
