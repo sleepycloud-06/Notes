@@ -6,23 +6,26 @@ You write plain text. The page's layout, index, answer buttons, colors and drawi
 
 If the owner asks for a new background or style instead of a note, go to "Adding a style".
 
+**You may not be the only AI working here.** Read the current version of every shared file, above all `catalog.js`, right before you change it. Add to it, and never replace somebody else's work with an older copy.
+
 ## Files
 
 | Path | What it is |
 |---|---|
 | `courses/_template/note.html` | The page to copy. It shows every feature once. |
 | `courses/<course-id>/<note>.html` | The notes |
-| `catalog.js` | The courses and notes the homepage lists. The format is explained at the top of the file. |
+| `courses/<course-id>/<folder>/*.md` | The sections of a long note, one file each (see "Long notes") |
+| `catalog.js` | The courses and notes the homepage lists, in this order. The format is explained at the top of the file. |
 | `tools/check.py` | Checks every note, the catalog and the styles (Python; also checks structures if RDKit is installed) |
 | `assets/`, `index.html` | The site itself. Do not change these while adding a note. |
 
 ## Steps
 
 1. Read `catalog.js` and `courses/_template/note.html`. For a second note in a course, also read one of its existing notes and match it.
-2. Read all of the materials before writing. If you cannot read a file or page, tell the owner; never guess what it says.
+2. Read all of the materials before writing. Scanned pages have no text that a program can extract, so look at them as images. If you cannot read a file or page, tell the owner; never guess what it says.
 3. Find the course in `catalog.js`, or add it. A new course needs a seal: one character that no other course uses, such as 化 chemistry, 生 biology, 物 physics, 数 math, 统 statistics, 计 computing, 心 psychology, 经 economics, 史 history, 文 literature, 语 languages, 哲 philosophy.
 4. Copy the template to `courses/<course-id>/<note>.html`, with a lowercase name such as `ch3-acids.html`. Set `data-seal` and `<title>`, and replace all of the text.
-5. Add the note to `catalog.js`. When you change a note, update its `updated` date.
+5. Add the note to `catalog.js`, where it belongs in the course. When you change a note, update its `updated` date.
 6. Run `python3 tools/check.py` and look at the page. If you cannot run code, use the checklist at the end.
 7. Commit the note and `catalog.js` together: `Add <course>: <title>`.
 8. Tell the owner what the note covers, what you left out, and anything in the materials that looked wrong or unclear.
@@ -60,7 +63,15 @@ The note sits inside `<script type="text/note">`. It starts with lines between `
 | `? question \| source`, then `: answer` | A practice question. Everything up to the next `?` belongs to the answer. |
 | `!draw …`, then `!cap caption` | A drawing (below). Several `!draw` lines make one figure. End each with ` // label` to put them side by side. |
 
-Inside text: `**bold**`, `*italic*`, `[link](#s2-c1)`, `->` `<->` `<=>` for arrows, `_` and `^` for sub- and superscripts (`pK_a`, `sp^3`, `t_{1/2}`), braces for chemical formulas (`{H3O+}`, `{(CH3)3COH}`, `{SO4^2-}`), and TeX between `\(` and `\)` for real math.
+Inside text: `**bold**`, `*italic*`, `[link](#s2-c1)`, `->` `<->` `<=>` `=>` for arrows, `_` and `^` for sub- and superscripts (`pK_a`, `sp^3`, `t_{1/2}`, `S_N2`), braces for chemical formulas (`{H3O+}`, `{(CH3)3COH}`, `{SO4^2-}`), and TeX between `\(` and `\)` for real math.
+
+**Long notes.** Keep each section in a file of its own, so that a small correction does not mean sending the whole note again. List the files in the page, in order, and leave only the lines between `---` and the "Before you start" box in the page itself:
+
+```html
+<script type="text/note" data-parts="ch3/1-arrows.md ch3/2-pka.md">
+```
+
+Each file starts with its `# Title` (or with `===` if a part begins there). `courses/chem-220/ch3-acids.html` is an example. The links to the previous and next note at the bottom of a page come from the order in `catalog.js`.
 
 ## Drawings
 
@@ -71,8 +82,8 @@ Inside text: `**bold**`, `*italic*`, `[link](#s2-c1)`, `->` `<->` `<=>` for arro
 ```
 
 - In braces after a molecule, separated by `;`: a caption, `lp 1:3` (atom 1 has 3 lone pairs), `tag 2:β` (a small label), `mark 2` (highlight an atom), `new 1-4` (highlight a bond), `show 0` (write out a carbon), `all` (write out every atom), `flip x`, `flip y`, `rot 30`, `ts` (transition state brackets).
-- Atoms count from 0 in the order of the SMILES. A written `[H]` counts too, so an arrow can point at it. Charges are drawn from the SMILES. `~` is a partial bond.
-- Arrows: `->`, `<->` (resonance), `<=>`. In braces: `{above | below}`, with ` / ` for a new line.
+- Atoms count from 0 in the order of the SMILES. A written `[H]` counts too, so an arrow can point at it. Charges are drawn from the SMILES. `[2H]` is deuterium. `~` is a partial bond.
+- Arrows: `->`, `<->` (resonance), `<=>` (equilibrium), `=>` ("can be made from"). In braces: `{above | below}`, with ` / ` for a new line.
 - After ` | ` come curved arrows, as `structure:atom>structure:atom`. `0:0-1>1:0` goes from the bond between atoms 0 and 1 of the first structure to atom 0 of the second. End with `~-0.4` to bend it the other way.
 
 **Other drawings:**
@@ -80,7 +91,7 @@ Inside text: `**bold**`, `*italic*`, `[link](#s2-c1)`, `->` `<->` `<=>` for arro
 ```
 !draw newman front=CH3,H,H back=CH3,H,H turn=180 {anti}
 !draw chair 1u=CH3 3d=OH num
-!draw energy 0:R–Br 22:TS1 12:R^+ 16:TS2 -7:R–OH 0>1:E_a {SN1}
+!draw energy 0:R–Br 22:TS1 12:R^+ 16:TS2 -7:R–OH 0>1:E_a {S_N1}
 !draw ir 3300 broad strong O–H; 1715 strong C=O {a carboxylic acid}
 ```
 
@@ -92,14 +103,14 @@ Inside text: `**bold**`, `*italic*`, `[link](#s2-c1)`, `->` `<->` `<=>` for arro
 
 For anything else, write an inline `<svg>` with `width`, `height`, `viewBox` and an `aria-label`. Use only `var(--ink)` for lines, `var(--move)` for the part to look at, `var(--arrow)`, `var(--muted)`, `var(--surface)`, `var(--move2)`, `var(--plum)` and `var(--kaki)`, so that it works in every style and in dark mode.
 
-Always look at the finished drawings, and check the chemistry: wedges, charges, and where each arrow starts and ends.
+Always look at the finished drawings, and check the chemistry: wedges, charges, and where each arrow starts and ends. If you can run RDKit, let it work out R and S, E and Z, and *cis* and *trans* instead of trusting your eye.
 
 ## Rules for the content
 
 - **The materials come first.** Use the course's order, notation and conventions. If you add something the materials do not cover, say so.
 - **Get it right.** Work out every answer yourself and check it a second way. Recalculate all numbers, with units.
 - **Write plainly.** Short sentences, everyday words, one idea at a time. Say why, not only what. No filler. Use the language of the materials unless the owner asks for another.
-- **This repo is public.** Never commit the uploaded files. Never copy exam questions, keys, slides, textbook passages or their figures; explain in your own words and redraw. Leave out names, grades and student numbers.
+- **This repo is public.** Never commit the uploaded files. Never copy exam questions, assigned problems, keys, slides, textbook passages or their figures, not even with small changes. Explain in your own words, redraw, and make up your own examples. Leave out names, grades and student numbers.
 
 ## By subject
 

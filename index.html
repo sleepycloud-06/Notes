@@ -71,7 +71,7 @@
   const tiles = [];
   for (const course of courses) {
     const shelf = el('div', { className: 'shelf' });
-    for (const note of [...course.notes].sort((a, b) => b.updated.localeCompare(a.updated))) {
+    for (const note of course.notes) { // in the order of the catalog, so chapters stay in sequence
       const tile = el('a', { className: 'tile', href: `courses/${course.id}/${note.file}` },
         el('span', { className: 'tn', textContent: day(note.updated) }),
         el('b', { textContent: note.title }),
