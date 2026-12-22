@@ -226,6 +226,13 @@ window.CATALOG = {
           "covers": "Weller chapter 7: ligands, oxidation state and d-electron count, naming complexes in both directions, coordination numbers and shapes, isomers, and what makes a complex stable (chelate effect, Irving–Williams series).",
           "topics": ["ligands", "chelates", "denticity", "oxidation state", "d-electron count", "naming complexes", "coordination number", "geometry", "cis and trans", "fac and mer", "optical isomers", "linkage isomers", "formation constants", "chelate effect", "Irving–Williams series", "配合物", "命名", "配体", "异构体", "螯合效应", "稳定常数"],
           "updated": "2026-12-22"
+        },
+        {
+          "file": "unit9-d-electrons.html",
+          "title": "Unit 9: d Electrons in Complexes",
+          "covers": "Weller chapters 20 and 22: ligand-field splitting, the spectrochemical series, high and low spin, magnetic moments, tetrahedral and square-planar complexes, the Jahn–Teller effect, the orbital picture with π donors and acceptors, and the effect on radii, enthalpies and spinels.",
+          "topics": ["crystal field", "ligand field", "octahedral splitting", "spectrochemical series", "LFSE", "high spin", "low spin", "magnetic moment", "spin crossover", "tetrahedral", "square planar", "Jahn–Teller effect", "π donors", "π acceptors", "hydration enthalpy", "spinels", "晶体场", "配体场", "高自旋", "低自旋", "磁矩", "姜泰勒效应"],
+          "updated": "2026-12-22"
         }
       ]
     }
