@@ -1,125 +1,309 @@
 #!/usr/bin/env python3
-"""Checks every note, catalog.js and the styles. Run it before committing: python3 tools/check.py"""
+"""Checks every note, catalog.js and the styles. Run it before committing: python3 tools/check.py
+Notes are read the way assets/note.js reads them. With RDKit installed (pip install rdkit), structures are checked too."""
 import json
 import re
 import sys
+import xml.etree.ElementTree as ET
 from datetime import date
 from html.parser import HTMLParser
 from pathlib import Path
 
+try:
+    from rdkit import Chem, RDLogger
+    RDLogger.DisableLog("rdApp.*")
+except ImportError:
+    Chem = None
+
 ROOT = Path(__file__).resolve().parent.parent
 TEMPLATE = ROOT / "courses/_template/note.html"
 CSS = re.sub(r"url\(.*?\)|/\*.*?\*/", "", (ROOT / "assets/note.css").read_text(encoding="utf-8"), flags=re.S)
-CLASSES = set(re.findall(r"\.([A-Za-z][\w-]*)", CSS)) | {"dtable"}   # every class the shared style knows
-CARDS = {"rv": "Review notes", "traps": "Traps", "practice": "Practice"}   # what every section should have
-VOID = set("area base br col embed hr img input link meta source track wbr".split())
+CLASSES = set(re.findall(r"\.([A-Za-z][\w-]*)", CSS))   # every class the shared style knows
+HEAD = ('<script src="../../assets/theme.js"></script>', '<link rel="stylesheet" href="../../assets/note.css">',
+        '<script src="../../assets/note.js" defer></script>')
+COLORS = "ink muted move arrow surface move2 plum kaki".split()   # the colors a drawing may use
 FIXED_COLOR = re.compile(r"(?:fill|stroke|color)\s*[:=]\s*[\"']?\s*(#[0-9a-f]{3,8}|rgb|black|white)", re.I)
-VARS = "<style>@layer benzene{ :root{--ink:#121212;--muted:#5f6673;--surface:#ffffff;--line:#ebebeb;--move:#2f5d50;--arrow:#1f6fae} }</style>"
-
-
+VOID = set("area base br col embed hr img input link meta source track wbr".split())
+SPECIAL = re.compile(r"(#{1,3} |=== |---$|\? |: |!\w|- |\d+\. |\||<|\S.* :: )")   # lines that end a paragraph
+TEX = re.compile(r"\\\((.*?)\\\)|\\\[(.*?)\\\]")
 HINTS = []
 
 
-class Note(HTMLParser):
+# ---------- one line of text ----------
+def check_text(text):
+    """Math, formulas and bold that are not closed."""
+    errors, text = [], re.sub(r"`[^`]+`", "", text)
+    for m in TEX.finditer(text):
+        tex = re.sub(r"\\[{}\\]", "", m.group(1) or m.group(2) or "")
+        if tex.count("{") != tex.count("}"):
+            errors.append(f"a brace is not closed in the math {m.group(0)[:50]}")
+        if len(re.findall(r"\\left\b", tex)) != len(re.findall(r"\\right\b", tex)):
+            errors.append(f"\\left and \\right do not match in the math {m.group(0)[:50]}")
+        if re.findall(r"\\begin\{(\w+\*?)\}", tex) != re.findall(r"\\end\{(\w+\*?)\}", tex)[::-1]:
+            errors.append(f"\\begin and \\end do not match in the math {m.group(0)[:50]}")
+    rest = TEX.sub(" ", text)
+    if re.search(r"\\[()\[\]]", rest):
+        errors.append(f"math is not closed: {text[:60]}")
+    elif re.search(r"\$[^$]*\\[a-z]+[^$]*\$", rest):
+        errors.append(f"math needs \\( and \\) instead of dollar signs: {text[:60]}")
+    elif rest.count("{") != rest.count("}"):
+        errors.append(f"a brace is not closed: {text[:60]}")
+    if len(re.findall(r"\*\*", rest)) % 2:
+        errors.append(f"bold is not closed: {text[:60]}")
+    return errors
+
+
+# ---------- drawings ----------
+def check_drawing(text):
+    """What assets/draw.js could not draw, or None."""
+    text = re.sub(r"\s//\s.*$", "", text).strip()
+    if text.count("{") != text.count("}"):
+        return "a brace is not closed"
+    kind, words = text.split()[0] if text else "", re.sub(r"\{[^}]*\}\s*$", "", text).split()[1:]
+    if kind == "newman":
+        options = dict(w.partition("=")[::2] for w in words)
+        if any(len(options.get(side, "").split(",")) != 3 for side in ("front", "back")):
+            return "front= and back= need three groups each"
+    elif kind == "chair":
+        wrong = [w for w in words if not re.fullmatch(r"[1-6][ud]=.+|flip|num|H", w)]
+        return f"cannot read {wrong[0]}" if wrong else None
+    elif kind == "energy":
+        wrong = [w for w in words if not re.fullmatch(r"\d>\d:.+|-?[\d.]+(:.+)?|/", w)]
+        points = " ".join(words).split(" / ")[0].split()
+        spans = [int(n) for w in words for n in re.findall(r"^(\d)>(\d):", w) for n in n]
+        if wrong or max(spans, default=0) >= len([w for w in points if ">" not in w.split(":")[0]]):
+            return f"cannot read {wrong[0]}" if wrong else "a height difference points past the end of the curve"
+    elif kind == "ir":
+        wrong = [b for b in re.sub(r"\{[^}]*\}\s*$", "", text[2:]).split(";") if not re.match(r"\s*\d+(\s|$)", b)]
+        return f"cannot read the band {wrong[0].strip()}" if wrong else None
+    elif kind == "orbital":
+        if not words or words[0] not in "s p sp3 sp2 sp sigma pi ethene ethyne cation".split():
+            return f"there is no orbital picture called {' '.join(words[:1])}"
+    else:
+        return check_scheme(text)
+
+
+def check_scheme(text):
+    """Molecules and reactions: can the SMILES be read, and do the curved arrows point at atoms that exist?"""
+    sizes, curved = [], None
+    for token in re.findall(r"[^\s{}]+(?:\{[^{}]*\})?|\{[^{}]*\}", text):
+        head, _, inner = token.partition("{")
+        if head == "|":
+            curved = []
+        elif curved is not None:
+            curved.append(head)
+        elif head not in ("+", "->", "<->", "<=>", "=>"):
+            size = None
+            if Chem:
+                params = Chem.SmilesParserParams()
+                params.removeHs = False
+                mol = Chem.MolFromSmiles(head, params)
+                if mol is None:
+                    return f"cannot read the structure {head}"
+                size = mol.GetNumAtoms()
+                for words in re.findall(r"(?:^|;)\s*(?:lp|tag|mark|show|new)\s+([^;]+)", inner.rstrip("}")):
+                    atoms = [int(n) for w in words.split(",") for n in re.findall(r"\d+", w.split(":")[0])]
+                    if max(atoms, default=0) >= size:
+                        return f"{head} has no atom {max(atoms)}"
+            sizes.append(size)
+    if not sizes:
+        return "there is no structure in it"
+    for arrow in curved or []:
+        ends = re.fullmatch(r"(\d+):(\d+)(?:-(\d+))?>(\d+):(\d+)(?:-(\d+))?(?:~-?[\d.]+)?", arrow)
+        if not ends:
+            return f"cannot read the curved arrow {arrow}"
+        n = [int(x) if x else None for x in ends.groups()]
+        for mol, *atoms in (n[:3], n[3:]):
+            if mol >= len(sizes):
+                return f"the curved arrow {arrow} needs a structure number {mol}"
+            if sizes[mol] and max(a or 0 for a in atoms) >= sizes[mol]:
+                return f"the curved arrow {arrow} points at an atom that structure {mol} does not have"
+
+
+class Markup(HTMLParser):
+    """HTML written straight into a note: drawings and figure grids."""
     def __init__(self, text):
         super().__init__()
-        self.stack, self.ids, self.errors, self.sections, self.questions, self.cards = [], [], [], [], [], []
-        self.title = self.h1 = ""
-        self.html, self.body = {}, {}
+        self.stack, self.errors = [], []
         self.feed(text)
         self.close()
         if self.stack:
-            self.errors.append(f"<{self.stack[-1][0]}> is never closed")
-
-    def error(self, message):
-        self.errors.append(f"line {self.getpos()[0]}: {message}")
-
-    def inside(self, name):
-        return any(tag == name or name in classes for tag, classes in self.stack)
+            self.errors.append(f"<{self.stack[-1]}> is never closed")
 
     def handle_starttag(self, tag, attrs, closed=False):
         attrs = {k: v or "" for k, v in attrs}
-        classes = attrs.get("class", "").split()
-        if tag in ("html", "body"):
-            setattr(self, tag, attrs)
-        if attrs.get("id"):
-            if attrs["id"] in self.ids:
-                self.error(f'id "{attrs["id"]}" is used twice')
-            self.ids.append(attrs["id"])
-        if not self.inside("svg") and tag != "svg":
-            for name in set(classes) - CLASSES:
-                self.error(f'class "{name}" is not in assets/note.css (see AGENTS.md)')
-        if tag == "section" and "scope" not in classes:
-            self.sections.append([attrs.get("id", ""), ""])
-            self.cards.append(set())
-        if self.cards:
-            self.cards[-1] |= {CARDS[c] for c in classes if c in CARDS}
-        if tag == "img" or (tag in ("script", "link", "iframe") and "//" in attrs.get("src", attrs.get("href", ""))):
-            self.error(f"<{tag}> is not allowed: draw figures as inline SVG and load nothing from other sites")
-        if any(FIXED_COLOR.search(f'{k}="{v}"') for k, v in attrs.items()):
-            self.error(f"<{tag}> has a fixed color; use var(--ink), var(--move), var(--arrow), var(--muted) or var(--surface)")
-        if "q" in classes:
-            self.questions.append({"line": self.getpos()[0], "answer": "", "button": False})
-        if "reveal" in classes and self.questions:
-            self.questions[-1]["button"] = True
+        if tag in ("img", "script", "style", "link", "iframe"):
+            self.errors.append(f"<{tag}> is not allowed: draw figures as inline SVG and load nothing from other sites")
+        if tag == "svg" and not all(attrs.get(k) for k in ("width", "height", "viewbox", "aria-label")):
+            self.errors.append("a drawing needs width, height, viewBox and an aria-label")
+        if "svg" not in self.stack and tag != "svg":
+            self.errors += [f'class "{c}" is not in assets/note.css' for c in set(attrs.get("class", "").split()) - CLASSES]
+        styles = " ".join(f'{k}="{v}"' for k, v in attrs.items() if k != "aria-label")
+        unknown = set(re.findall(r"var\(--([\w-]+)\)", styles)) - set(COLORS)
+        if FIXED_COLOR.search(styles) or unknown:
+            self.errors.append(f"<{tag}> has a color that not every style has; use var(--{'), var(--'.join(COLORS)})")
         if tag not in VOID and not closed:
-            self.stack.append((tag, classes))
+            self.stack.append(tag)
 
     def handle_startendtag(self, tag, attrs):
         self.handle_starttag(tag, attrs, closed=True)
 
     def handle_endtag(self, tag):
-        if tag in VOID:
-            return
-        if not self.stack or self.stack[-1][0] != tag:
-            self.error(f"</{tag}> does not match the open <{self.stack[-1][0] if self.stack else 'nothing'}>")
-            while self.stack and any(t == tag for t, _ in self.stack) and self.stack[-1][0] != tag:
-                self.stack.pop()
-        if self.stack and self.stack[-1][0] == tag:
-            self.stack.pop()
-
-    def handle_data(self, data):
-        if self.inside("title") and not self.inside("svg"):
-            self.title += data
-        if self.inside("h1"):
-            self.h1 += data
-        if self.inside("part") and self.sections:
-            self.sections[-1][1] += data.strip()
-        if self.inside("ans") and self.questions:
-            self.questions[-1]["answer"] += data.strip()
+        if tag not in VOID and (not self.stack or self.stack.pop() != tag):
+            self.errors.append(f"</{tag}> does not match the open tag")
 
 
-def check_note(path, course=None, entry=None):
-    text = path.read_text(encoding="utf-8")
-    note = Note(text)
-    errors = note.errors
-    if path != TEMPLATE and "data-template" in note.body:
-        errors.append("still marked as the template: remove data-template from <body> and replace the sample content")
-    for line in ('<script src="../../assets/theme.js"></script>', '<link rel="stylesheet" href="../../assets/note.css">', '<script src="../../assets/note.js" defer></script>', VARS):
-        if line not in text:
-            errors.append(f"missing from <head>: {line}")
-    if text.count("<style") > 1 or text.count("<script") > 2:
-        errors.append("has its own <style> or <script>; the shared ones in assets/ are the only ones allowed")
-    if not note.html.get("lang"):
-        errors.append('<html> needs lang, such as lang="en"')
-    if not note.sections:
-        errors.append("has no sections")
-    for n, (sid, number) in enumerate(note.sections, 1):
-        if sid != f"s{n}" or number != str(n):
-            errors.append(f'section {n} should have id "s{n}" and number {n}, but has "{sid}" and "{number}"')
-    for q in note.questions:
-        if not q["answer"] or not q["button"]:
-            errors.append(f"line {q['line']}: question without {'an answer' if not q['answer'] else 'a Show answer button'}")
+# ---------- a whole note ----------
+def read_note(path, add):
+    """The front matter, and every line of the note with the place it comes from."""
+    page, name = path.read_text(encoding="utf-8"), path.relative_to(ROOT)
+    found = re.search(r'<script type="text/note"([^>]*)>(.*?)</script>', page, re.S)
+    missing = [line for line in HEAD if line not in page]
+    if missing or not found or page.count("<script") != 3 or "<style" in page:
+        add(name, [f"missing from <head>: {line}" for line in missing] or
+            ['the text goes inside one <script type="text/note">, and the page has no other scripts or styles of its own (copy the template)'])
+    if not re.search(r"<html[^>]* lang=", page):
+        add(name, ['<html> needs lang, such as lang="en"'])
+    if not found:
+        return {}, []
+    first = page[:found.start(2)].count("\n") + 1
+    lines = [(name, first + n, line) for n, line in enumerate(found.group(2).split("\n"))]
+    for part in (re.search(r'data-parts="([^"]*)"', found.group(1)) or ["", ""])[1].split():
+        file = path.parent / part
+        if file.is_file() and re.fullmatch(r"[a-z0-9-]+/[a-z0-9-]+\.md", part):
+            PARTS.add(file)
+            lines += [(file.relative_to(ROOT), n, line) for n, line in enumerate(file.read_text(encoding="utf-8").split("\n"), 1)]
+        else:
+            add(name, [f"data-parts lists {part}, " + ("but the file does not exist" if not file.is_file() else "but names look like ch3/1-acids.md")])
+    marks = [n for n, (_, _, line) in enumerate(lines) if line.strip() == "---"][:2]
+    if len(marks) < 2:
+        add(name, ["needs a title, kicker, lead and sources between two lines of ---"])
+        return {}, []
+    info = {m[1]: m[2] for _, _, line in lines[marks[0]:marks[1]] if (m := re.match(r"(\w+):\s*(.+)", line))}
+    info["seal"] = (re.search(r'data-seal="([^"]*)"', page) or ["", ""])[1]
+    add(name, [f"needs a line “{key}: …” at the top" for key in ("title", "kicker", "lead", "sources") if not info.get(key)])
+    add(name, [e for key in ("title", "lead", "src", "sources") for e in check_text(info.get(key, ""))])
+    return info, lines[marks[1] + 1:]
+
+
+PARTS, SAMPLE = set(), set()   # section files that a note uses, and the template's own sentences
+
+
+def check_note(path, add, course=None, entry=None):
+    info, lines = read_note(path, add)
+    if not info:
+        return
+    if path == TEMPLATE:
+        SAMPLE.update(s for _, _, line in lines if len(s := line.strip()) > 40 and not re.match(r"## (\[|Common |Before )", s))
+    ids, links, sections, i = {"scope"}, [], [], 0   # sections: [where, cards, kinds of cards]
+    kind, question, answered, drawn = "", None, True, False
+    copied = 0
+
+    def close():
+        if question and not answered:
+            add(question[0], [f"line {question[1]}: this question has no answer (a line that starts with “: ”)"])
+
+    while i < len(lines):
+        file, number, line = lines[i][0], lines[i][1], lines[i][2].strip()
+        i += 1
+        if not line:
+            drawn = False
+            continue
+        here = lambda *errors: add(file, [f"line {number}: {e}" for e in errors if e])
+        copied += path != TEMPLATE and line in SAMPLE
+        mark, _, rest = line.partition(" ")
+        rest = rest.strip()
+        was_drawn, drawn = drawn, False
+
+        if line.startswith("<"):   # a drawing or a figure grid runs to the next empty line (a caption also ends a drawing)
+            block = [line]
+            while i < len(lines) and lines[i][2].strip() and not (line.startswith("<svg") and lines[i][2].strip().startswith("!cap ")):
+                block.append(lines[i][2])
+                i += 1
+            markup = "\n".join(block)
+            here(*Markup(markup).errors)
+            for svg in re.findall(r"<svg.*?</svg>", markup, re.S):
+                try:
+                    ET.fromstring(svg.replace("&nbsp;", " "))
+                except ET.ParseError as e:
+                    here(f"a drawing cannot be read: {e}")
+            here(*check_text(re.sub(r"<svg.*?</svg>|<[^>]+>", " ", markup, flags=re.S).replace("\n", " ")))
+            drawn = line.startswith("<svg")
+            continue
+        if mark == "!draw":
+            here(f"this drawing does not work: {problem}" if (problem := check_drawing(rest)) else "")
+            drawn = True
+            continue
+        if line.startswith("|") or line == "!copy":   # a table
+            rows = [] if line == "!copy" else [line]
+            while i < len(lines) and lines[i][2].strip().startswith("|"):
+                rows.append(lines[i][2].strip())
+                i += 1
+            cells = [len(re.split(r"(?<!\\)\|", row.strip("|"))) for row in rows if not re.match(r"\|\s*# ", row)]
+            if len(rows) < 3 or not re.fullmatch(r"[\s|:-]+", rows[1]):
+                here("“!copy” on its own line needs a table right below it" if not rows else "a table needs a head, a line |---| and at least one row")
+            elif len(set(cells)) > 1:
+                here("the rows of this table do not have the same number of cells (write \\| for a bar inside a cell)")
+            for row in rows:
+                here(*check_text(row))
+            continue
+
+        # a paragraph or a list item may go on in the next lines
+        while i < len(lines) and lines[i][2].strip() and (re.match(r"\s{2,}(?!- )\S", lines[i][2]) if re.match(r"- |\d+\. ", line) else not SPECIAL.match(line) and not SPECIAL.match(lines[i][2].strip())):
+            line += " " + lines[i][2].strip()
+            i += 1
+        here(*check_text(line))
+        links += [(file, number, target) for target in re.findall(r"\]\(#([\w-]+)\)", line)]
+
+        if mark == "===":
+            close()
+            question = None
+            ids.add(f"part{sum(x.startswith('part') for x in ids) + 1}")
+            here("a part looks like “=== Part 1 · Ch. 1–3 | Title”" if " | " not in rest else "")
+        elif mark == "#":
+            close()
+            question, kind = None, ""
+            sections.append([(file, number), 0, set()])
+            ids.add(f"s{len(sections)}")
+        elif mark == "##":
+            close()
+            question = None
+            kind = (re.match(r"\[(copy|practice)\]", rest) or ["", ""])[1]
+            if sections:
+                sections[-1][1] += 1
+                sections[-1][2].add(kind)
+                ids.add(f"s{len(sections)}-c{sections[-1][1]}")
+        elif mark == "?":
+            close()
+            question, answered = (file, number), False
+            here("a question belongs in a “## [practice] …” card" if kind != "practice" else "")
+        elif mark == ":" and kind == "practice":
+            here("an answer without a question" if not question else "a second answer to the same question" if answered else "")
+            answered = True
+        elif mark == "!cap":
+            here("a caption goes on the line right below a drawing" if not was_drawn else "")
+        elif mark.startswith("!") and mark not in ("!eq", "!copy"):
+            here(f"there is no “{mark}”: use !draw, !cap, !eq or !copy")
+    close()
+
+    name = path.relative_to(ROOT)
+    if not sections:
+        add(name, ["has no sections (a section starts with “# Title”)"])
+    for (file, number), _, kinds in sections:
+        lacks = [word for kind, word in (("copy", "“In your notebook”"), ("practice", "“Check yourself”")) if kind not in kinds]
+        if lacks and path != TEMPLATE:
+            HINTS.append(f"{file}: the section at line {number} has no {' or '.join(lacks)} card")
+    for file, number, target in links:
+        if target not in ids and not target.startswith("answer-"):
+            add(file, [f"line {number}: the link #{target} leads nowhere"])
+    if copied:
+        add(name, [f"{copied} line(s) of the template's sample text are left"])
     if entry:
-        if " ".join(note.h1.split()).lower() != entry.get("title", "").lower():
-            errors.append(f'<h1> is "{note.h1.strip()}", but catalog.js calls the note "{entry.get("title")}"')
-        if note.html.get("data-seal") != course.get("seal"):
-            errors.append(f'data-seal should be "{course.get("seal")}", the seal of {course.get("name")}')
-    for n, found in enumerate(note.cards, 1):
-        missing = [c for c in CARDS.values() if c not in found]
-        if missing:
-            HINTS.append(f"{path.relative_to(ROOT)}: section {n} has no {' or '.join(missing)}")
-    return errors
+        plain = lambda s: re.sub(r"[*{}_^]", "", " ".join(s.split())).lower()
+        if plain(info.get("title", "")) != plain(entry.get("title", "")):
+            add(name, [f'the title is "{info.get("title")}", but catalog.js calls the note "{entry.get("title")}"'])
+        if info["seal"] != course.get("seal"):
+            add(name, [f'data-seal should be "{course.get("seal")}", the seal of {course.get("name")}'])
 
 
 # ---------- styles: text on background, and the least contrast that is easy to read (3 is enough for lines and controls) ----------
@@ -173,7 +357,7 @@ def check_styles(add):
 def main():
     problems = {}
     add = lambda where, errors: errors and problems.setdefault(str(where), []).extend(errors)
-    add("courses/_template/note.html", check_note(TEMPLATE))
+    check_note(TEMPLATE, add)
     listed, courses, count = set(), [], 0
     try:
         source = (ROOT / "catalog.js").read_text(encoding="utf-8")
@@ -200,22 +384,24 @@ def main():
             except ValueError:
                 errors.append(f"{cid}/{n.get('file')}: updated must be a date like 2026-12-21")
             if path.is_file():
-                add(path.relative_to(ROOT), check_note(path, c, n))
+                check_note(path, add, c, n)
             else:
                 errors.append(f"courses/{cid}/{n.get('file')} is listed but does not exist")
         add("catalog.js", errors)
-    for path in sorted((ROOT / "courses").glob("*/*")):
-        if path.parent.name == "_template":
-            continue
-        if path.suffix != ".html":
-            add(path.relative_to(ROOT), ["only notes belong here; keep course materials out of this public repo"])
-        elif path not in listed:
+    for path in sorted((ROOT / "courses").glob("*/*.html")):
+        if path not in listed and path != TEMPLATE:
             add(path.relative_to(ROOT), ["not listed in catalog.js"])
+            check_note(path, add)
+    for path in sorted((ROOT / "courses").glob("**/*")):   # after the notes, which say what section files they use
+        if path.is_file() and path != TEMPLATE and path not in PARTS and not (path.suffix == ".html" and path.parent.parent.name == "courses"):
+            add(path.relative_to(ROOT), ["no note uses this file; keep course materials out of this public repo"])
     styles = check_styles(add)
     for where, errors in problems.items():
         print(where, *(f"  - {e}" for e in errors), sep="\n")
     if HINTS:
         print("Worth a look (fine for a cheat sheet):", *(f"  - {h}" for h in HINTS), sep="\n")
+    if not Chem and any("!draw" in p.read_text(encoding="utf-8") for p in PARTS | listed if p.is_file()):
+        print("Structures were not checked: that needs RDKit (pip install rdkit)")
     if problems:
         sys.exit(f"\n{sum(map(len, problems.values()))} problem(s) to fix")
     print(f"All good: {count} note(s) in {len(courses)} course(s), {styles} style(s)")
