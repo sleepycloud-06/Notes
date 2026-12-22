@@ -1,0 +1,320 @@
+/* What the homepage and every note share: the text markup, the settings button, and everything the reader adds:
+   own titles and icons, stars, highlights and notes.
+   What the reader adds is kept in this browser (localStorage). It never changes the files of the site. */
+window.reader = (() => {
+  const el = (tag, props = {}, ...kids) => { const node = Object.assign(document.createElement(tag), props); node.append(...kids); return node; };
+  const aria = (node, roles) => { for (const [k, v] of Object.entries(roles)) node.setAttribute(k === 'role' ? k : `aria-${k}`, v); return node; };
+  const button = (label, onclick, className = '') => el('button', { type: 'button', className, onclick }, label);
+  const picture = (shape) => el('span', { className: 'ico', innerHTML: `<svg viewBox="0 0 24 24" aria-hidden="true">${shape}</svg>` });
+
+  // ---------- text markup: **bold**, *italic*, S_N2, x^2, {H2O}, arrows, links; TeX and code are left alone ----------
+  const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const script = (how, s) => (how === '_' ? `<sub>${s}</sub>` : `<sup>${s.replace('-', '−')}</sup>`);
+  const whole = (s) => s.replace(/(\d) × (?=\d)/g, '$1\u00a0×\u00a0').replace(/(\d) (?=(?:[kMGcdmμnpf]?(?:[VAWJNCFHTGΩKLMDgms]|Hz|Pa|eV)|°[CF]|Å|k?cal|m?mol|min|h)(?!\w))/g, '$1\u00a0'); // no line ends between a number and its unit
+  const formula = (s) => s.replace(/(?<=[A-Za-z)\]])(\d+)/g, '<sub>$1</sub>').replace(/(?<=[A-Za-z0-9)\]>])([+−-])(?=$|[\s,;/)·=–≡])/g, (_, c) => script('^', c))
+    .replace(/SN<sub>([12])<\/sub>/g, 'S<sub>N</sub>$1');
+  function inline(s) {
+    const kept = [], keep = (html) => `\u0001${kept.push(html) - 1}\u0001`;
+    return whole(esc(s.replace(/\\\(.*?\\\)|\\\[.*?\\\]/g, (m) => keep(esc(m))).replace(/`([^`]+)`/g, (_, c) => keep(`<code>${esc(c)}</code>`))))
+      .replace(/&lt;-&gt;/g, '↔').replace(/&lt;=&gt;/g, '⇌').replace(/=&gt;/g, '⇒').replace(/-&gt;/g, '→')
+      .replace(/([_^])\{([^}]*)\}/g, (_, how, x) => script(how, x))
+      .replace(/\{([^}]+)\}/g, (_, x) => formula(x))
+      .replace(/([_^])(\d+[+−-]|[+−-]?\d+|[+−‡°]|[A-Za-z])/g, (_, how, x) => script(how, x))
+      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\*(?=\S)(.+?)\*/g, '<i>$1</i>')
+      .replace(/\[([^\]]+)\]\((#[\w-]+|https?:[^)\s]+)\)/g, '<a href="$2">$1</a>')
+      .replace(/\u0001(\d+)\u0001/g, (_, k) => kept[k]);
+  }
+
+  // ---------- storage ----------
+  const KEY = 'notes-mine', INKS = ['yellow', 'green', 'blue', 'pink'];
+  let mine = { titles: {}, icons: {}, marks: {} };
+  const load = () => { try { mine = { titles: {}, icons: {}, marks: {}, ...JSON.parse(localStorage.getItem(KEY) ?? '{}') }; } catch { /* blocked: keep what this page has */ } };
+  const change = (edit) => {
+    load(); // another tab may have written since
+    edit(mine);
+    try { localStorage.setItem(KEY, JSON.stringify(mine)); } catch { alert('This browser did not let the page save your change. It will be gone when you close the page.'); }
+    repaint();
+  };
+  load();
+
+  // ---------- titles and icons ----------
+  const ICONS = {
+    flask: '<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M7.6 15h8.8"/>',
+    benzene: '<path d="M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9z"/><circle cx="12" cy="12" r="4"/>',
+    atom: '<circle cx="12" cy="12" r="1.4"/><ellipse cx="12" cy="12" rx="9.5" ry="3.7"/><ellipse cx="12" cy="12" rx="9.5" ry="3.7" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.5" ry="3.7" transform="rotate(120 12 12)"/>',
+    magnet: '<path d="M6 4v8a6 6 0 0 0 12 0V4h-4v8a2 2 0 0 1-4 0V4zM6 8h4M14 8h4"/>',
+    bolt: '<path d="M13 2L5 13h6l-1 9 8-11h-6z"/>',
+    wave: '<path d="M2 12c2.5-9 5-9 7.5 0s5 9 7.5 0 3-7 5-7"/>',
+    planet: '<circle cx="12" cy="12" r="5"/><path d="M7.5 14.5C4 17 2.5 19 3.3 19.8c1.2 1.1 6-2 10.5-6.2s7.5-8.6 6.4-9.6c-.8-.7-2.9.6-5.4 2.7"/>',
+    dna: '<path d="M7 2c0 7 10 7 10 13v7M17 2c0 7-10 7-10 13v7M8.5 5h7M10 9h4M8 16h8M7.5 20h9"/>',
+    microscope: '<path d="M9 3l4 4-4 5-4-4zM11.5 10a6 6 0 0 1 3 10.5M5 21h14M7 16h6"/>',
+    leaf: '<path d="M5 19C5 9 11 4 20 4c0 9-5 15-15 15zM4 21l9-10"/>',
+    heart: '<path d="M12 20S4 15 4 9a4 4 0 0 1 8-1.5A4 4 0 0 1 20 9c0 6-8 11-8 11z"/>',
+    person: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 4-7 8-7s8 2 8 7"/>',
+    bulb: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c1 1 1 1.5 1 2.5h6c0-1 0-1.5 1-2.5A6 6 0 0 0 12 3z"/>',
+    pi: '<path d="M5 7h14M9 7v11M15 7v9a2 2 0 0 0 3 1.5"/>',
+    sum: '<path d="M17 5H7l6 7-6 7h10"/>',
+    integral: '<path d="M16 5c-3-2-4 1-4 4v6c0 3-1 6-4 4"/>',
+    triangle: '<path d="M4 20L20 4v16zM14 16h2v-2"/>',
+    bell: '<path d="M3 18c5 0 5-12 9-12s4 12 9 12M3 21h18"/>',
+    chart: '<path d="M4 4v16h16M8 16v-4M12 16V8M16 16v-6"/>',
+    code: '<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>',
+    chip: '<rect x="7" y="7" width="10" height="10" rx="1"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/>',
+    book: '<path d="M12 6c-3-2-6-2-8-1v14c2-1 5-1 8 1 3-2 6-2 8-1V5c-2-1-5-1-8 1zM12 6v14"/>',
+    pen: '<path d="M4 20l1-5L16 4l4 4L9 19zM14 6l4 4"/>',
+    globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.5 3 3.5 15 0 18M12 3c-3.5 3-3.5 15 0 18"/>',
+    column: '<path d="M4 9l8-5 8 5zM6 9v8M10 9v8M14 9v8M18 9v8M5 17h14M4 20h16"/>',
+    scales: '<path d="M12 4v16M7 20h10M5 7h14M5 7l-3 7h6zM19 7l-3 7h6z"/>',
+    coin: '<circle cx="12" cy="12" r="9"/><path d="M12 6v12M15 9c-1-1.5-6-1.5-6 .7s6 1.4 6 3.9-5 2.2-6 .6"/>',
+    music: '<circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/><path d="M9 18V5l10-2v13"/>',
+    palette: '<path d="M12 3a9 9 0 1 0 0 18c2 0 2-2 1-3s0-3 2-3h3c2 0 3-1 3-3 0-5-4-9-9-9zM8 9h.01M12 7h.01M16 9h.01M7 13.5h.01"/>',
+    star: '<path d="M12 3l2.7 5.8 6.3.8-4.6 4.3 1.2 6.3L12 17l-5.6 3.2 1.2-6.3L3 9.6l6.3-.8z"/>',
+  };
+  const CHARACTERS = [...'化生物数统计心经史文语哲医药法地天学书艺乐理工机电农政美'];
+
+  const paintTitle = (node) => {
+    const now = mine.titles[node.dataset.key] ?? node.dataset.src;
+    if (node.dataset.now === now) return;
+    node.dataset.now = now;
+    node.innerHTML = inline(now);
+    api.math?.(node);
+  };
+  /** Fills a node with a title the reader can change. The same key anywhere on the site shows the same title. */
+  const title = (node, key, src, edit = true) => {
+    Object.assign(node.dataset, { key, src }, edit ? { edit: '' } : {});
+    paintTitle(node);
+    return node;
+  };
+  const draw = (node, value) => node.replaceChildren(ICONS[value.slice(1)] && value[0] === ':' ? picture(ICONS[value.slice(1)]) : value);
+  const paintIcon = (node) => {
+    const now = mine.icons[node.dataset.icon] ?? node.dataset.src;
+    if (node.dataset.now !== now) draw(node, node.dataset.now = now);
+  };
+  /** The same for the icon of a course. */
+  const seal = (node, course, src) => { Object.assign(node.dataset, { icon: course, src }); paintIcon(node); return node; };
+
+  let paintMarks = () => {};
+  const repaint = () => {
+    document.querySelectorAll('[data-key]').forEach(paintTitle);
+    document.querySelectorAll('[data-icon]').forEach(paintIcon);
+    paintMarks();
+  };
+  const refresh = () => { load(); repaint(); };
+  addEventListener('storage', (e) => (e.key === KEY || e.key === null) && refresh());
+  addEventListener('pageshow', (e) => e.persisted && refresh());
+
+  // ---------- one small window at a time ----------
+  let pop = null;
+  const close = () => { const old = pop; pop = null; old?.remove(); gear.setAttribute('aria-expanded', false); };
+  function open(node, near, label) {
+    close();
+    pop = aria(node, { role: 'dialog', label });
+    node.classList.add('pop');
+    document.body.append(node);
+    const r = near.getBoundingClientRect(), w = node.offsetWidth, h = node.offsetHeight, below = r.bottom + 8;
+    node.style.left = `${Math.max(12, Math.min(r.left, innerWidth - w - 12))}px`;
+    node.style.top = `${below + h <= innerHeight - 12 ? below : Math.max(12, Math.min(r.top - h - 8, innerHeight - h - 12))}px`;
+    node.querySelector('textarea, select, input, button')?.focus({ preventScroll: true });
+  }
+  addEventListener('pointerdown', (e) => { if (pop && !pop.contains(e.target) && !gear.contains(e.target)) { pop.keep?.(); close(); } }, true);
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (pop) close(); else if (document.body.classList.contains('editing')) editing(false); } });
+
+  /** A small text box. Clicking elsewhere saves, Escape does not. */
+  function ask({ near, label, value, rows = 1, hint, save, reset }) {
+    const box = aria(el('textarea', { value, rows }), { label });
+    const node = el('div', {}, el('b', {}, label), box, hint ? el('p', {}, hint) : '', el('div', { className: 'choices' },
+      button('Save', () => { node.keep(); close(); }, 'main'), button('Cancel', () => close()), reset ? button(reset.label, () => { close(); reset.go(); }) : ''));
+    node.keep = () => { if (box.value.trim() !== value.trim()) save(box.value.trim()); };
+    box.addEventListener('keydown', (e) => { if (e.key === 'Enter' && (rows === 1 || e.metaKey || e.ctrlKey)) { e.preventDefault(); node.keep(); close(); } });
+    open(node, near, label);
+    box.select();
+  }
+
+  // ---------- editing titles and icons ----------
+  function editTitle(node) {
+    const { key, src } = node.dataset, put = (text) => change((m) => { if (text && text !== src) m.titles[key] = text; else delete m.titles[key]; });
+    ask({
+      near: node, label: 'Change this title', value: mine.titles[key] ?? src, rows: src.length > 60 ? 4 : 1,
+      hint: /[_^{\\*]/.test(src) ? 'S_N2 lowers the N, x^2 raises the 2, *word* is italic.' : '', save: put,
+      reset: key in mine.titles && { label: 'Use the original', go: () => put('') },
+    });
+  }
+  function editIcon(node) {
+    const { icon: course, src } = node.dataset, now = mine.icons[course] ?? src;
+    const put = (value) => { close(); change((m) => { if (value && value !== src) m.icons[course] = value; else delete m.icons[course]; }); };
+    const choice = (value, name) => { const b = aria(button('', () => put(value), 'seal'), { label: name, pressed: value === now }); b.title = name; draw(b, value); return b; };
+    const own = aria(el('input', { maxLength: 2, value: now[0] === ':' ? '' : now }), { label: 'Your own character' });
+    own.addEventListener('keydown', (e) => e.key === 'Enter' && put(own.value.trim()));
+    open(el('div', { className: 'gallery' },
+      el('b', {}, 'Pictures'), el('div', { className: 'grid' }, ...Object.keys(ICONS).map((name) => choice(`:${name}`, name))),
+      el('b', {}, 'Characters'), el('div', { className: 'grid' }, ...[...new Set([src, ...CHARACTERS])].map((c) => choice(c, c))),
+      el('div', { className: 'choices' }, el('label', {}, 'Your own ', own), button('Use it', () => put(own.value.trim()), 'main'), button('Use the original', () => put('')))), node, 'Choose an icon');
+  }
+  const editbar = el('div', { className: 'editbar', hidden: true }, el('span', {}, 'Click a title, subtitle or icon to change it.'), button('Done', () => editing(false), 'main'));
+  function editing(on) {
+    document.body.classList.toggle('editing', on);
+    editbar.hidden = !on;
+    document.querySelectorAll('[data-edit], [data-icon]').forEach((node) => { if (on) node.tabIndex = 0; else node.removeAttribute('tabindex'); });
+  }
+  const pick = (e) => {
+    if (!document.body.classList.contains('editing')) return;
+    const node = e.target.closest?.('[data-edit], [data-icon]');
+    if (!node && !e.target.closest?.('main a, .sidebar a')) return;
+    e.preventDefault();
+    e.stopPropagation();
+    if (node) (node.dataset.icon ? editIcon : editTitle)(node);
+  };
+  addEventListener('click', pick, true);
+  addEventListener('keydown', (e) => (e.key === 'Enter' || e.key === ' ') && e.target.matches?.('[data-edit], [data-icon]') && pick(e), true);
+
+  // ---------- backup ----------
+  const download = (name, type, content) => el('a', { href: URL.createObjectURL(new Blob([content], { type })), download: name }).click();
+  const backup = () => { load(); download(`my-notes-${new Date().toLocaleDateString('sv')}.json`, 'application/json', JSON.stringify(mine, null, 1)); };
+  async function restore(file) {
+    const words = (all) => Object.fromEntries(Object.entries(all ?? {}).filter(([, v]) => typeof v === 'string'));
+    try {
+      const got = JSON.parse(await file.text()), pages = Object.entries(got.marks ?? {});
+      if (!got.titles && !got.icons && !got.marks) throw new Error();
+      change((m) => {
+        Object.assign(m.titles, words(got.titles));
+        Object.assign(m.icons, words(got.icons));
+        for (const [page, marks] of pages) for (const [id, x] of Object.entries(marks)) {
+          (m.marks[page] ??= {})[id] = { t: String(x.t ?? ''), ...(x.s && { s: 1 }), ...(INKS.includes(x.c) && { c: x.c }), ...(x.n && { n: String(x.n) }) };
+        }
+      });
+      close();
+    } catch { alert('This file is not a backup of your notes.'); }
+  }
+
+  // ---------- the settings button, always in the top left corner ----------
+  const gear = aria(button(picture('<circle cx="12" cy="12" r="3.2"/><path d="M10.1 5L10.3 2.2L13.7 2.2L13.9 5L15.6 5.6L17.7 3.9L20.1 6.3L18.4 8.4L19 10.1L21.8 10.3L21.8 13.7L19 13.9L18.4 15.6L20.1 17.7L17.7 20.1L15.6 18.4L13.9 19L13.7 21.8L10.3 21.8L10.1 19L8.4 18.4L6.3 20.1L3.9 17.7L5.6 15.6L5 13.9L2.2 13.7L2.2 10.3L5 10.1L5.6 8.4L3.9 6.3L6.3 3.9L8.4 5.6z"/>'), () => (pop?.classList.contains('settings') ? close() : panel()), 'gear'), { label: 'Settings', expanded: false });
+  gear.title = 'Settings';
+  let extras = [];
+  function panel() {
+    const file = el('input', { type: 'file', accept: '.json,application/json', hidden: true, onchange: () => file.files[0] && restore(file.files[0]) });
+    open(el('div', { className: 'settings' }, window.stylePicker?.() ?? '', window.themeSwitch?.() ?? '',
+      button('Edit titles and icons', () => { close(); editing(true); }),
+      ...extras.map(([label, go]) => button(label, () => { close(); go(); })),
+      button('Back up my changes', () => { close(); backup(); }), button('Load a backup', () => file.click()), file,
+      el('p', {}, 'Your titles, icons, stars, highlights and notes are kept in this browser only. A backup file moves them to another device.')), gear, 'Settings');
+    gear.setAttribute('aria-expanded', true);
+  }
+  /** Puts the button on the page. A page can add lines of its own: [label, action]. */
+  const settings = (...more) => { extras = more; document.body.prepend(gear); document.body.append(editbar); };
+
+  // ---------- stars, highlights and notes on paragraphs ----------
+  const BLOCKS = '.rcard p, .rcard li, .rcard dd, .rcard figure, .rcard .tablewrap, .rulesbox p, .rulesbox li';
+  const tidy = (s) => s.replace(/\s+/g, ' ').trim();
+  const hash = (s) => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.codePointAt(0), 16777619); return (h >>> 0).toString(36); };
+  /** Lets the reader mark the paragraphs of a page. `list` is the place in the index that shows all marks. */
+  function annotate(main, here, list) {
+    const blocks = new Map(), texts = new Map(), labels = new Map(), owner = new Map(), times = {};
+    for (const node of main.querySelectorAll(BLOCKS)) {
+      const drawn = node.matches('figure') && [...node.querySelectorAll('[data-draw]')].map((d) => d.dataset.draw).join(' ');
+      const words = tidy(drawn || node.textContent || node.querySelector('svg')?.getAttribute('aria-label') || '');
+      if (!words) continue;
+      const h = 'p' + hash(words), id = (times[h] = (times[h] ?? 0) + 1) > 1 ? `${h}-${times[h]}` : h;
+      node.dataset.p = id;
+      node.id ||= id;
+      blocks.set(id, node);
+      texts.set(id, words);
+      const kind = node.matches('figure') ? 'Drawing' : node.matches('.tablewrap') ? 'Table' : '';
+      labels.set(id, kind ? `${kind} in “${tidy(node.closest('.ex, .rv, .rcard').querySelector('h3, h4')?.textContent ?? '')}”` : words);
+    }
+    // if a paragraph was reworded since, its mark moves to the one most like it
+    const bag = (s) => new Set(s.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? []);
+    const nearest = (was) => {
+      const a = bag(was);
+      let best = null, top = 0.5;
+      for (const [id, words] of texts) { const b = bag(words.slice(0, 200)), same = [...a].filter((w) => b.has(w)).length, score = same / (a.size + b.size - same || 1); if (score > top) [best, top] = [id, score]; }
+      return best;
+    };
+    const jump = (node) => {
+      node.closest('.ans[hidden]')?.closest('.q').querySelector('.reveal').click();
+      node.scrollIntoView({ block: 'center' });
+      node.classList.remove('flash'); void node.offsetWidth; node.classList.add('flash');
+    };
+    const update = (id, edit) => change((m) => {
+      const all = (m.marks[here] ??= {}), old = owner.get(id) ?? id, x = { ...all[old], t: texts.get(id).slice(0, 200) };
+      edit(x);
+      delete all[old];
+      if (x.s || x.c || x.n) all[id] = x;
+      if (!Object.keys(all).length) delete m.marks[here];
+    });
+    const get = (id) => mine.marks[here]?.[owner.get(id) ?? id] ?? {};
+    const write = (id) => {
+      const x = get(id), put = (text) => update(id, (m) => { if (text) m.n = text; else delete m.n; });
+      hide();
+      ask({ near: blocks.get(id), label: 'My note', value: x.n ?? '', rows: 4, save: put, reset: x.n && { label: 'Delete', go: () => put('') } });
+    };
+
+    paintMarks = () => {
+      main.querySelectorAll('.my-note').forEach((n) => n.remove());
+      main.querySelectorAll('.starred, [data-ink]').forEach((n) => { n.classList.remove('starred'); delete n.dataset.ink; });
+      owner.clear();
+      const rows = Object.entries(mine.marks[here] ?? {}).map(([id, x]) => {
+        const at = blocks.has(id) ? id : nearest(x.t ?? ''), node = blocks.get(at);
+        if (node) {
+          owner.set(at, id);
+          node.classList.toggle('starred', !!x.s);
+          if (x.c) node.dataset.ink = x.c;
+          if (x.n) {
+            const note = aria(button('', () => write(at), 'my-note'), { label: `My note: ${x.n}. Edit` });
+            note.innerHTML = inline(x.n);
+            if (node.matches('li, dd')) (node.querySelector(':scope > div') ?? node).append(note); else node.after(note);
+            api.math?.(note);
+          }
+        }
+        return { id, x, node, words: node ? labels.get(at) : x.t };
+      }).sort((a, b) => (!a.node || !b.node ? !!b.node - !!a.node : a.node.compareDocumentPosition(b.node) & 4 ? -1 : 1));
+      list.hidden = !rows.length;
+      list.replaceChildren(el('b', { className: 'tpart-h' }, `My marks (${rows.length})`), el('ol', { className: 'toc' }, ...rows.map(({ id, x, node, words }) => {
+        const label = el('span', { innerHTML: inline((x.n || words || '').replace(/\\[([].*?\\[)\]]/g, '…').slice(0, 80)) });
+        const signs = el('span', { className: 'signs' }, x.s ? '★' : '', x.c ? Object.assign(el('i'), { className: `dot ${x.c}` }) : '', x.n ? '✎' : '');
+        if (node) return el('li', {}, el('a', { href: `#${node.id}`, onclick: (e) => { e.preventDefault(); jump(node); } }, signs, label));
+        label.prepend('No longer in the text: ');
+        return el('li', { className: 'lost' }, signs, label, button('Delete', () => change((m) => { delete m.marks[here][id]; })));
+      })));
+      if (current) press();
+    };
+
+    // the little bar next to a paragraph: on a computer when the mouse is over it, on a phone after a tap
+    let current = null, timer = 0, touch = false;
+    const star = aria(button('★', () => update(current, (x) => { if (x.s) delete x.s; else x.s = 1; }), 'star'), { label: 'Star' });
+    const inks = INKS.map((c) => aria(button(el('i', { className: `dot ${c}` }), () => update(current, (x) => { if (x.c === c) delete x.c; else x.c = c; })), { label: `Highlight in ${c}` }));
+    const bar = aria(el('div', { className: 'markbar', hidden: true }, star, ...inks, aria(button('✎', () => write(current)), { label: 'Write a note' })), { role: 'toolbar', label: 'Mark this paragraph' });
+    [star, ...inks].forEach((b) => { b.title = b.getAttribute('aria-label'); });
+    bar.lastChild.title = 'Write a note';
+    const press = () => { const x = get(current); star.setAttribute('aria-pressed', !!x.s); inks.forEach((b, i) => b.setAttribute('aria-pressed', x.c === INKS[i])); };
+    const hide = () => { bar.hidden = true; current = null; };
+    const show = (node) => {
+      clearTimeout(timer);
+      if (pop || document.body.classList.contains('editing')) return;
+      if (current === node.dataset.p && !bar.hidden) return;
+      current = node.dataset.p;
+      press();
+      bar.hidden = false;
+      const r = node.getBoundingClientRect(), w = bar.offsetWidth, h = bar.offsetHeight;
+      const beside = !touch && r.right + 12 + w <= innerWidth - 8, over = r.top - h - 4;
+      bar.style.left = `${beside ? r.right + 24 : Math.max(8, Math.min(r.right, innerWidth - 8) - w)}px`;
+      bar.style.top = `${Math.max(8, beside ? r.top - 4 : over >= 8 ? over : Math.min(r.bottom + 4, innerHeight - h - 8))}px`;
+    };
+    const later = () => { clearTimeout(timer); timer = setTimeout(hide, 450); };
+    addEventListener('pointerdown', (e) => { touch = e.pointerType !== 'mouse'; if (touch && !bar.hidden && !bar.contains(e.target) && !e.target.closest?.('[data-p]')) hide(); }, true);
+    main.addEventListener('pointerover', (e) => { if (e.pointerType !== 'mouse') return; touch = false; const node = e.target.closest('[data-p]'); if (node) show(node); else later(); });
+    main.addEventListener('pointerleave', (e) => e.pointerType === 'mouse' && later());
+    bar.addEventListener('pointerenter', () => clearTimeout(timer));
+    bar.addEventListener('pointerleave', (e) => e.pointerType === 'mouse' && later());
+    main.addEventListener('click', (e) => {
+      if (!touch || e.target.closest('a, button, input, select') || !getSelection().isCollapsed) return;
+      const node = e.target.closest('[data-p]');
+      if (node && node.dataset.p !== current) show(node); else hide();
+    });
+    addEventListener('scroll', hide, { passive: true });
+    document.body.append(bar);
+    paintMarks();
+  }
+
+  const api = { inline, title, seal, settings, annotate, download };
+  return api;
+})();

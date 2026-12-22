@@ -1,0 +1,79 @@
+/* Everything reader.js puts on a page: the settings button and its windows, the editing marks, the icon gallery,
+   stars, highlights and notes. All colors come from the chosen style; the four highlighter inks are see-through,
+   so they work on every background. */
+.ico svg { display: block; width: 1.25em; height: 1.25em; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.seal .ico svg { width: 1.12em; height: 1.12em; }
+
+/* ---------- settings button: always in the top left corner ---------- */
+.gear { position: fixed; z-index: 9; top: 12px; left: 12px; display: grid; place-items: center; width: 38px; height: 38px; padding: 0; font-size: 18px; color: var(--move); background: var(--surface); border: 1px solid var(--line); border-radius: 50%; box-shadow: var(--shadow); cursor: pointer; }
+.gear:hover, .gear[aria-expanded="true"] { border-color: var(--move); }
+
+/* ---------- small windows ---------- */
+.pop { position: fixed; z-index: 20; display: grid; gap: 10px; box-sizing: border-box; width: min(330px, calc(100vw - 24px)); max-height: calc(100vh - 24px); padding: 14px 16px; overflow-y: auto; font: 14px/1.5 var(--body); color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 8px 30px rgba(0, 0, 0, .25); }
+.pop p { margin: 0; font-size: 12.5px; color: var(--muted); }
+.pop button:not(.seal, .theme), .editbar button { padding: 6px 12px; font: 600 13.5px/1.5 var(--body); color: var(--move); background: none; border: 1px solid var(--off); border-radius: 8px; cursor: pointer; }
+.pop button:not(.seal, .theme):hover { background: var(--tint); }
+.pop button.main, .pop button.main:hover, .editbar button { color: var(--surface); background: var(--move); border-color: var(--move); }
+.pop textarea, .pop input:not([type="file"]) { box-sizing: border-box; padding: 8px 10px; font: 15px/1.5 var(--body); color: var(--ink); background: var(--surface); border: 1px solid var(--off); border-radius: 8px; }
+.pop textarea { width: 100%; resize: vertical; }
+.pop input { width: 3.4em; text-align: center; }
+.choices { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.settings .look, .settings .theme { justify-content: space-between; width: 100%; font-size: 14px; color: var(--ink); }
+.settings > button:not(.theme) { text-align: left; }
+
+/* ---------- editing titles and icons ---------- */
+.editing [data-edit], .editing [data-icon] { outline: 1.5px dashed var(--arrow); outline-offset: 3px; border-radius: 3px; cursor: pointer; }
+.editing [data-edit]:hover, .editing [data-icon]:hover { outline-style: solid; }
+.editbar { position: fixed; z-index: 9; bottom: 16px; left: 50%; display: flex; align-items: center; gap: 14px; width: max-content; max-width: calc(100vw - 24px); box-sizing: border-box; padding: 8px 10px 8px 16px; font: 14px/1.4 var(--body); color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 6px 24px rgba(0, 0, 0, .22); transform: translateX(-50%); }
+.gallery { width: min(430px, calc(100vw - 24px)); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(46px, 1fr)); gap: 8px; }
+.grid .seal { width: 46px; padding: 0; border: 0; cursor: pointer; }
+.grid .seal:hover { opacity: .85; }
+.grid .seal[aria-pressed="true"] { outline: 2.5px solid var(--arrow); outline-offset: 2px; }
+
+/* ---------- index of a note: the course name leads back to all courses ---------- */
+.sidebar::before { display: none; }
+.side-top { position: sticky; z-index: 2; top: 0; background: var(--side); border-bottom: 1px solid var(--line); }
+.side-top::before { content: ""; display: block; height: 22px; margin: 20px 14px 0 62px; background: var(--fret); -webkit-mask: var(--wave) 0 0 / 22px 22px repeat-x; mask: var(--wave) 0 0 / 22px 22px repeat-x; }
+.sidebar .side-head { padding: 14px 16px 8px; border: 0; }
+.side-head:hover b { color: var(--move); text-decoration: underline; }
+.side-note { display: block; padding: 0 16px 12px; font-weight: 600; }
+
+/* ---------- stars, highlights and notes ---------- */
+[data-p] { position: relative; }
+.starred::after { content: "★"; position: absolute; top: 0; right: -19px; font: 15px/1.6 var(--body); color: var(--kaki); }
+.starred.eq::after, .tablewrap.starred::after { right: 5px; }
+[data-ink="yellow"], .dot.yellow { --mark: rgba(245, 196, 0, .32); }
+[data-ink="green"], .dot.green { --mark: rgba(60, 180, 90, .26); }
+[data-ink="blue"], .dot.blue { --mark: rgba(40, 140, 235, .24); }
+[data-ink="pink"], .dot.pink { --mark: rgba(235, 80, 145, .24); }
+[data-ink] { background: var(--mark); border-radius: 2px; box-shadow: 0 0 0 4px var(--mark); }
+.dot { display: inline-block; width: 16px; height: 16px; background: linear-gradient(var(--mark), var(--mark)), linear-gradient(var(--mark), var(--mark)), var(--surface); border: 1px solid var(--off); border-radius: 50%; }
+.my-note { display: block; box-sizing: border-box; width: fit-content; max-width: 72ch; margin: 7px 0 3px; padding: 5px 12px; font: 14px/1.5 var(--body); text-align: left; white-space: pre-wrap; color: var(--ink); background: none; border: 0; border-left: 3px solid var(--plum); cursor: pointer; }
+.my-note::before { content: "✎ "; color: var(--plum); }
+.my-note:hover { background: var(--tint); }
+.markbar { position: fixed; z-index: 8; display: flex; gap: 2px; padding: 4px 6px; background: var(--surface); border: 1px solid var(--line); border-radius: 99px; box-shadow: 0 3px 14px rgba(0, 0, 0, .2); }
+.markbar button { display: grid; place-items: center; width: 30px; height: 30px; padding: 0; font: 17px/1 var(--body); color: var(--muted); background: none; border: 0; border-radius: 50%; cursor: pointer; }
+.markbar button:hover { background: var(--tint); }
+.markbar .star[aria-pressed="true"] { color: var(--kaki); }
+.markbar [aria-pressed="true"] .dot { outline: 2px solid var(--ink); outline-offset: 1px; }
+.my-marks { padding-bottom: 12px; }
+.my-marks .toc a, .my-marks .lost { font-weight: 400; }
+.my-marks .signs { display: inline-flex; flex: none; align-items: center; gap: 4px; min-width: 18px; color: var(--kaki); }
+.my-marks .dot { width: 11px; height: 11px; }
+.my-marks .lost { display: grid; gap: 4px; justify-items: start; padding: 5px 8px; color: var(--muted); }
+.my-marks .lost button { padding: 0; font: 13px/1.4 var(--body); color: var(--copy); background: none; border: 0; cursor: pointer; }
+.flash { animation: flash 1.6s; }
+@keyframes flash { 0%, 60% { outline: 3px solid var(--arrow); outline-offset: 6px; } 100% { outline: 3px solid transparent; outline-offset: 6px; } }
+
+/* ---------- small screens, touch, print ---------- */
+@media (max-width: 980px) {
+  .idxbtn { left: 60px; }
+  .sidebar { padding-top: 0; }
+  .side-top { padding-top: 52px; }
+  .side-top::before { margin: 8px 14px 0; }
+  .starred::after { right: -13px; font-size: 12px; }
+}
+@media (pointer: coarse) { .markbar button { width: 40px; height: 40px; } .dot { width: 20px; height: 20px; } }
+@media (prefers-reduced-motion: reduce) { .flash { animation-duration: 1ms; } }
+@media print { .gear, .pop, .editbar, .markbar { display: none; } }
