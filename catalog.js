@@ -140,6 +140,13 @@ window.CATALOG = {
           "covers": "Purcell chapter 11: torque and force on a current loop, the dipole field, diamagnetism, paramagnetism and electron spin, magnetization and bound currents, permanent magnets, the field H, and ferromagnetism.",
           "topics": ["magnetic moment", "torque on a loop", "diamagnetism", "paramagnetism", "ferromagnetism", "electron spin", "magnetization", "bound currents", "field H", "permeability", "hysteresis", "magnetic domains", "磁矩", "磁化", "铁磁", "磁滞"],
           "updated": "2026-12-22"
+        },
+        {
+          "file": "unit8-induction.html",
+          "title": "Unit 8: Electromagnetic Induction",
+          "covers": "Purcell chapter 7: motional emf, Faraday's law and Lenz's law, generators and eddy currents, the induced electric field, mutual inductance and transformers, self-inductance, RL circuits, and the energy of the magnetic field.",
+          "topics": ["electromagnetic induction", "motional emf", "Faraday's law", "Lenz's law", "generator", "back emf", "eddy currents", "induced electric field", "mutual inductance", "transformer", "self-inductance", "RL circuit", "magnetic energy", "电磁感应", "楞次定律", "自感", "互感", "变压器"],
+          "updated": "2026-12-22"
         }
       ]
     }
