@@ -1,28 +1,18 @@
 #!/usr/bin/env python3
 """
-structures.py: chemical structure drawings for the notes, as SVG that follows the page theme.
+Draws molecules, mechanisms and reaction schemes for chemistry notes, in the style of the
+Chem 220 final review: bond-line structures, circled charges, lone pairs as dots, blue curved
+arrows, reagents above the reaction arrow. Colors are CSS variables, so drawings follow dark
+mode, and Benzene's "Import notes" reads them back as editable molecules.
 
-RDKit draws the molecules. This script lays them out as a scheme (molecules, "+" signs,
-reaction arrows with reagents), adds lone pairs, curved electron arrows and captions, and
-writes every color as a CSS variable, so a drawing turns light-on-dark in dark mode:
+Needs RDKit:  pip install rdkit
 
-    var(--ink)    bonds, atom labels, lone pairs, reaction arrows, reagents
-    var(--arrow)  curved electron arrows
-    var(--muted)  captions
+    python3 tools/structures.py "CC(C)Br"            one molecule
+    python3 tools/structures.py scheme.json          a scheme
+    python3 tools/structures.py scheme.json -o fig.svg
 
-Bonds are 30 px long, the same as Benzene, so "Import notes" in Benzene reads these
-drawings back as editable molecules. Print the SVG and paste it into a note's
-<div class="rows"> or <div class="cell">.
+Paste the SVG into <div class="rows"> or <div class="cell"> of a figure. A scheme file:
 
-Needs RDKit:   pip install rdkit
-
-Usage
-    python tools/structures.py "CC(C)Br"                          one molecule
-    python tools/structures.py "CC(C)Br" --caption 2-bromopropane
-    python tools/structures.py scheme.json                        a scheme (below)
-    python tools/structures.py scheme.json -o figure.svg
-
-Scheme file
     {
       "items": [
         {"smiles": "C=CC", "caption": "propene"},
@@ -39,21 +29,21 @@ Scheme file
       ]
     }
 
-    "mol"      counts molecules only (0 is the first molecule in "items").
-    "atom"     an atom's position in its SMILES, from 0. Explicit [H] atoms are kept,
-               so an arrow can point at the H of H-Br.
-    "bond"     the two atoms of a bond. An arrow from a bond starts at its middle.
-    "lp"       lone pairs: {"atom": number of pairs}. An arrow from an atom with lone
-               pairs starts at the pair nearest its target.
-    "above", "below"
-               arrow text; "\\n" starts a new line (one step per line). Digits after a
-               letter or ")" become subscripts (CH2Cl2) and a final + or - becomes a
-               superscript (H3O+). SN1, SN2, E1 and E2 are left alone.
-    "bend"     how far a curved arrow bows, default 0.4; negative bows the other way.
-    "rotate"   on a molecule: turn it by this many degrees (counterclockwise).
-    "flip"     on a molecule: "x" mirrors it left-right, "y" top-bottom.
+Molecules   "smiles"; "caption" (text underneath); "lp" (lone pairs, {"atom": pairs});
+            "mark" ([atoms] whose labels turn green); "rotate" (degrees, counterclockwise);
+            "flip" ("x" left-right, "y" top-bottom). Atoms count from 0 in SMILES order, and a
+            written [H] counts too, so arrows can point at it. Charges come from the SMILES.
+Arrows      "->" reaction, "<->" resonance, "<=>" equilibrium. "above" and "below" take text;
+            "\\n" starts a new line. CH2Cl2 and H3O+ get their sub- and superscripts; write
+            others as pK_a and 10^6.
+Curved      from a bond, or from an atom (its lone pair, if it has one), to an atom or bond.
+            "mol" counts molecules from 0. "bend" sets the bow (default 0.4, negative flips it).
+
+Always look at the finished drawing, and check wedges and arrows against the chemistry. Use
+"flip" and "rotate" to face groups the right way, such as a nucleophile opposite the leaving group.
 """
 import argparse
+import itertools
 import json
 import math
 import re
@@ -64,430 +54,291 @@ try:
     from rdkit.Chem import rdDepictor
     from rdkit.Chem.Draw import rdMolDraw2D
     from rdkit.Geometry import Point2D, Point3D
-except ImportError:  # pragma: no cover
+except ImportError:
     sys.exit("structures.py needs RDKit: pip install rdkit")
 
-BOND = 30.0       # px per bond (Benzene's bond length)
-MARGIN = 10.0     # px of empty space around the drawing
-GAP = 12.0        # px between neighbouring items of a scheme
-PLUS_W = 16.0     # px taken by a "+"
-TEXT = 12.3       # arrow text size
-LINE = 14.5       # arrow text line height
-CAP = 11.5        # caption size
-SUB = 'font-size="72%"'
-
+BOND, GAP, MARGIN = 28.0, 14.0, 6.0   # px: bond length, space between items, space around the drawing
+TEXT, LINE, CAPTION = 12.3, 14.5, 11.5
+PAIR = re.compile(r"(-?\d+(?:\.\d+)?)[ ,]+(-?\d+(?:\.\d+)?)")
+NAMES = re.compile(r"S[NE][12]|E1cB|E[12](?![A-Za-z0-9])")   # not formulas: no subscripts
 rdDepictor.SetPreferCoordGen(True)
-NUM_PAIR = re.compile(r"(-?\d+(?:\.\d+)?)([ ,]+)(-?\d+(?:\.\d+)?)")
 
 
 # ---------- molecules ----------
-def mol_from(item):
+def load(item):
+    """A molecule laid out with bond length 1, with its charges lifted off to be drawn circled."""
     params = Chem.SmilesParserParams()
     params.removeHs = False
     mol = Chem.MolFromSmiles(item["smiles"], params)
     if mol is None:
         sys.exit(f'structures.py: cannot read the SMILES "{item["smiles"]}"')
     rdDepictor.Compute2DCoords(mol)
-    conf = mol.GetConformer()
-    pos = [conf.GetAtomPosition(i) for i in range(mol.GetNumAtoms())]
-    lengths = [(pos[b.GetBeginAtomIdx()] - pos[b.GetEndAtomIdx()]).Length() for b in mol.GetBonds()]
-    scale = 1.0 / (sum(lengths) / len(lengths)) if lengths else 1.0
-    turn = math.radians(float(item.get("rotate", 0)))
-    flip = item.get("flip", "")
-    for i, p in enumerate(pos):
-        x, y = p.x * scale, p.y * scale
+    conf, bonds = mol.GetConformer(), list(mol.GetBonds())
+    at = conf.GetAtomPosition
+    size = sum((at(b.GetBeginAtomIdx()) - at(b.GetEndAtomIdx())).Length() for b in bonds) / len(bonds) if bonds else 1
+    turn, flip = math.radians(item.get("rotate", 0)), item.get("flip", "")
+    for i in range(mol.GetNumAtoms()):
+        x, y = at(i).x / size, at(i).y / size
         x, y = x * math.cos(turn) - y * math.sin(turn), x * math.sin(turn) + y * math.cos(turn)
-        if "x" in flip:
-            x = -x
-        if "y" in flip:
-            y = -y
-        conf.SetAtomPosition(i, Point3D(x, y, 0))
-    return mol
+        conf.SetAtomPosition(i, Point3D(-x if "x" in flip else x, -y if "y" in flip else y, 0))
+    mol = rdMolDraw2D.PrepareMolForDrawing(mol, kekulize=True, addChiralHs=False, wedgeBonds=True, forceCoords=False)
+    charges = {}
+    for a in mol.GetAtoms():
+        if a.GetFormalCharge():
+            charges[a.GetIdx()], hs = a.GetFormalCharge(), a.GetTotalNumHs()
+            a.SetFormalCharge(0)
+            a.SetNoImplicit(True)
+            a.SetNumExplicitHs(hs)
+    return mol, charges
 
 
-def prepared(mol):
-    return rdMolDraw2D.PrepareMolForDrawing(Chem.Mol(mol), kekulize=True, addChiralHs=False, wedgeBonds=True, forceCoords=False)
-
-
-def new_drawer(width, height):
-    d = rdMolDraw2D.MolDraw2DSVG(int(round(width)), int(round(height)))
+def draw(mol, w=4000, h=1600):
+    d = rdMolDraw2D.MolDraw2DSVG(w, h)
     o = d.drawOptions()
     o.useBWAtomPalette()
-    o.clearBackground = False
-    o.fixedBondLength = BOND
-    o.bondLineWidth = 2
-    o.padding = 0.0
-    o.addStereoAnnotation = False
-    return d
-
-
-def path_points(svg):
-    pts = []
-    for d in re.findall(r" d='([^']*)'", svg):
-        pts += [(float(a), float(b)) for a, _, b in NUM_PAIR.findall(d)]
-    return pts
-
-
-def extents(mol):
-    """Left, right, bottom, top of a drawn molecule (labels included), in bond units."""
-    d = new_drawer(1200, 900)
-    d.DrawMolecule(prepared(mol))
+    o.clearBackground = o.prepareMolsBeforeDrawing = False
+    o.fixedBondLength, o.bondLineWidth, o.padding = BOND, 1.5, 0.0
+    d.DrawMolecule(mol)
     d.FinishDrawing()
-    pts = path_points(d.GetDrawingText())
-    o = d.GetDrawCoords(Point2D(0, 0))
-    if not pts:
-        return -0.3, 0.3, -0.3, 0.3
-    xs = [(x - o.x) / BOND for x, _ in pts]
-    ys = [-(y - o.y) / BOND for _, y in pts]
-    return min(xs), max(xs), min(ys), max(ys)
+    svg = d.GetDrawingText()
+    return d, svg[svg.index("<!-- END OF HEADER -->") + 22:svg.rindex("</svg>")].strip()
+
+
+def points(svg):
+    return [(float(x), float(y)) for d in re.findall(r" d='([^']*)'", svg) for x, y in PAIR.findall(d)]
+
+
+def box(pts):
+    xs, ys = zip(*pts)
+    return min(xs), min(ys), max(xs), max(ys)
 
 
 # ---------- text ----------
-MECH = re.compile(r"\b(?:S[NE]Ar|S[NE]i|S[NE][12]|E1cb|E[12])")
-
-
 def esc(s):
     return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 
-def formula_spans(s):
-    """Reagent text with sub/superscripts as SVG tspans (H2O2 -> H<tspan…>2</tspan>O…)."""
-    keep = [(m.start(), m.end()) for m in MECH.finditer(s)]
-    out, i = [], 0
-    while i < len(s):
-        if any(a <= i < b for a, b in keep):
-            out.append(esc(s[i]))
-            i += 1
-            continue
-        m = re.match(r"\d+", s[i:])
-        if m and i > 0 and (s[i - 1].isalpha() or s[i - 1] in ")]"):
-            out.append(f'<tspan baseline-shift="sub" {SUB}>{m.group(0)}</tspan>')
-            i += len(m.group(0))
-            continue
-        if s[i] in "+-−" and i > 0 and (s[i - 1].isalnum() or s[i - 1] in ")]") and (i + 1 == len(s) or s[i + 1] in " ,;/)"):
-            out.append(f'<tspan baseline-shift="super" {SUB}>{"−" if s[i] == "-" else esc(s[i])}</tspan>')
-            i += 1
-            continue
-        out.append(esc(s[i]))
-        i += 1
-    return "".join(out)
+def formula(s, auto=True):
+    """H3O+ -> H<sub>3</sub>O<sup>+</sup> as SVG tspans; _x and ^x (pK_a, 10^6) work everywhere."""
+    names = [m.span() for m in NAMES.finditer(s)]
+    shift = lambda how, t: f'<tspan baseline-shift="{how}" font-size="72%">{t}</tspan>'
+
+    def script(m):
+        if any(a <= m.start() < b for a, b in names):
+            return m.group(0)
+        return shift("sub", m.group(1)) if m.group(1) else shift("super", m.group(2).replace("-", "−"))
+
+    s = re.sub(r"(?<=[A-Za-z)\]])(\d+)|(?<=[A-Za-z0-9)\]])([+−-])(?=$|[\s,;/)])", script, esc(s)) if auto else esc(s)
+    return re.sub(r"([_^])(\{[^}]*\}|[−-]?\d+|\w)", lambda m: shift("sub" if m.group(1) == "_" else "super", m.group(2).strip("{}")), s)
 
 
-def text_width(s, size):
-    """Rough width of sans-serif text in px (subscripts count smaller)."""
-    plain = re.sub(r"(?<=[A-Za-z)\]])\d+", lambda m: "x" * max(1, round(len(m.group(0)) * 0.72)), s)
-    w = 0.0
-    for ch in plain:
-        w += 0.66 if ch.isupper() else 0.32 if ch in " .,;:'|!il()[]" else 0.56
-    return w * size
-
-
-def lines_of(text):
-    return [t for t in str(text or "").split("\n") if t.strip()]
-
-
-# ---------- geometry helpers ----------
-def unit(dx, dy):
-    n = math.hypot(dx, dy) or 1.0
-    return dx / n, dy / n
-
-
-def exit_point(cx, cy, hw, hh, tx, ty):
-    """Where the ray from the box centre toward (tx, ty) leaves the box."""
-    dx, dy = tx - cx, ty - cy
-    if abs(dx) < 1e-9 and abs(dy) < 1e-9:
-        return cx, cy
-    t = min(hw / abs(dx) if dx else math.inf, hh / abs(dy) if dy else math.inf)
-    t = min(t, 1.0)
-    return cx + dx * t, cy + dy * t
-
-
-class Drawing:
-    def __init__(self):
-        self.svg_parts = []  # (kind, data) drawn after the molecules
-        self.points = []     # every overlay point, for the final crop
-
-    def add(self, markup, pts):
-        self.svg_parts.append(markup)
-        self.points += pts
-
-
-def fmt(v):
-    return f"{v:.1f}"
+def width(s, size=TEXT):
+    return size * sum(0.66 if c.isupper() else 0.3 if c in " .,;:'|!il()[]" else 0.4 if c.isdigit() else 0.56 for c in s)
 
 
 # ---------- the scheme ----------
 def scheme(spec):
-    items = spec["items"] if isinstance(spec, dict) else spec
-    curved = spec.get("curved", []) if isinstance(spec, dict) else []
+    out, extra = [], []                    # overlay markup, and points it covers (for the crop)
 
-    # 1. measure every item
-    laid = []
-    for it in items:
-        if isinstance(it, str) and it.strip() == "+":
-            laid.append({"kind": "plus", "w": PLUS_W})
-        elif isinstance(it, dict) and "arrow" in it:
-            above, below = lines_of(it.get("above")), lines_of(it.get("below"))
-            tw = max([text_width(t, TEXT) for t in above + below] + [0.0])
-            length = max(float(it.get("length", 0) or 0), 44.0, tw + 14.0)
-            laid.append({"kind": "arrow", "w": length + 4, "above": above, "below": below, "len": length})
-        elif isinstance(it, dict) and "smiles" in it:
-            mol = mol_from(it)
-            left, right, bottom, top = extents(mol)
-            laid.append({"kind": "mol", "mol": mol, "item": it, "ext": (left, right, bottom, top),
-                         "w": (right - left) * BOND})
+    def text(x, y, s, size=TEXT, color="ink", w=None):
+        w = width(s, size) if w is None else w
+        out.append(f'<text fill="var(--{color})" font-family="sans-serif" font-size="{size}" text-anchor="middle" x="{x:.1f}" y="{y:.1f}">{s if s == "+" else formula(s, color == "ink")}</text>')
+        extra.extend([(x - w / 2, y - size * 0.8), (x + w / 2, y + size * 0.3)])
+
+    def line(x1, y1, x2, y2, w=1.25):
+        out.append(f'<line stroke="var(--ink)" stroke-width="{w}" x1="{x1:.1f}" x2="{x2:.1f}" y1="{y1:.1f}" y2="{y2:.1f}"></line>')
+        extra.extend([(x1, y1), (x2, y2)])
+
+    # measure the items and set them on one line (y = 0)
+    row, mols, x = [], [], 0.0
+    for it in spec["items"]:
+        if it == "+":
+            row.append(("+", None, x + 5))
+            x += 10 + GAP
+        elif "arrow" in it:
+            above, below = ([t for t in str(it.get(k, "")).split("\n") if t.strip()] for k in ("above", "below"))
+            length = max([48.0] + [width(t) + 16 for t in above + below])
+            row.append((it["arrow"], (above, below, length), x))
+            x += length + GAP
         else:
-            sys.exit(f"structures.py: do not know what to draw for {it!r}")
-
-    # 2. place them left to right on one line (y = 0 is the arrow line)
-    x = 0.0
-    for k, it in enumerate(laid):
-        it["x0"] = x
-        it["x1"] = x + it["w"] / BOND
-        x = it["x1"] + GAP / BOND
-    mols = [it for it in laid if it["kind"] == "mol"]
+            mol, charges = load(it)
+            d, svg = draw(mol)
+            o, b = d.GetDrawCoords(Point2D(0, 0)), box(points(svg) or [(2000, 800)])
+            conf, dx, dy = mol.GetConformer(), x - (b[0] - o.x), -((b[1] + b[3]) / 2 - o.y)
+            for i in range(mol.GetNumAtoms()):
+                p = conf.GetAtomPosition(i)
+                conf.SetAtomPosition(i, Point3D(p.x + dx / BOND, p.y - dy / BOND, 0))
+            start = sum(m["mol"].GetNumAtoms() for m in mols)
+            mols.append({"mol": mol, "charges": charges, "item": it, "start": start, "x": x + (b[2] - b[0]) / 2, "bottom": (b[3] - b[1]) / 2})
+            room = 14 if any(q for q in charges) or it.get("lp") else 0
+            x += b[2] - b[0] + GAP + room
     if not mols:
         sys.exit("structures.py: a scheme needs at least one molecule")
+    whole = mols[0]["mol"]
+    for m in mols[1:]:
+        whole = Chem.CombineMols(whole, m["mol"])
+    d, svg = draw(whole)
+    zero = d.GetDrawCoords(Point2D(0, 0))
+    X, Y = (lambda v: zero.x + v), (lambda v: zero.y + v)
+    atom = lambda i: (d.GetDrawCoords(i).x, d.GetDrawCoords(i).y)
 
-    combined, offsets, start = None, [], 0
-    for it in mols:
-        left, right, bottom, top = it["ext"]
-        dx, dy = it["x0"] - left, -(top + bottom) / 2
-        mol = Chem.Mol(it["mol"])
-        conf = mol.GetConformer()
-        for i in range(mol.GetNumAtoms()):
-            p = conf.GetAtomPosition(i)
-            conf.SetAtomPosition(i, Point3D(p.x + dx, p.y + dy, 0))
-        it["top"], it["bottom"] = top + dy, bottom + dy
-        offsets.append(start)
-        start += mol.GetNumAtoms()
-        combined = mol if combined is None else Chem.CombineMols(combined, mol)
+    glyphs = {}                            # atom -> boxes of its letters
+    for i, path in re.findall(r"<path class='atom-(\d+)' d='([^']*)'", svg):
+        glyphs.setdefault(int(i), []).append(box([(float(a), float(b)) for a, b in PAIR.findall(path)]))
 
-    # 3. draw the molecules on a roomy canvas (crop later)
-    width = x * BOND + 400
-    height = max((it["top"] - it["bottom"]) * BOND for it in mols) + 400
-    d = new_drawer(width, height)
-    combined = prepared(combined)
-    d.DrawMolecule(combined)
-    d.FinishDrawing()
-    svg = d.GetDrawingText()
+    def letters(i):
+        """Boxes of the element symbol and of the rest of the label (its H atoms)."""
+        g, (ax, ay) = glyphs.get(i, []), atom(i)
+        g = sorted(g, key=lambda b: math.hypot((b[0] + b[2]) / 2 - ax, (b[1] + b[3]) / 2 - ay))
+        n = len(whole.GetAtomWithIdx(i).GetSymbol())
+        join = lambda bs: box([p for b in bs for p in (b[:2], b[2:])]) if bs else None
+        return join(g[:n]), join(g[n:]), join(g)
 
-    def px(ux, uy):
-        p = d.GetDrawCoords(Point2D(ux, uy))
-        return p.x, p.y
+    def leave(b, angle, by, bare):
+        """The point `by` px outside a label box in some direction (or `bare` px from a plain carbon)."""
+        ux, uy = math.cos(angle), math.sin(angle)
+        if b is None:
+            return bare * ux, bare * uy
+        hw, hh = (b[2] - b[0]) / 2, (b[3] - b[1]) / 2
+        t = min(hw / abs(ux) if abs(ux) > 1e-6 else 1e9, hh / abs(uy) if abs(uy) > 1e-6 else 1e9) + by
+        return t * ux, t * uy
 
-    def atom_px(i):
-        p = d.GetDrawCoords(i)
-        return p.x, p.y
+    apart = lambda a, b: abs((a - b + math.pi) % (2 * math.pi) - math.pi)
 
-    # atom label boxes from RDKit's glyph paths (class='atom-N')
-    glyphs = {}
-    for cls, dstr in re.findall(r"<path class='atom-(\d+)' d='([^']*)'", svg):
-        pts = [(float(a), float(b)) for a, _, b in NUM_PAIR.findall(dstr)]
-        if pts:
-            glyphs.setdefault(int(cls), []).append(pts)
-
-    def label_box(i, symbol_only=False):
-        if i not in glyphs:
-            return None
-        sets = glyphs[i]
-        if symbol_only:
-            tall = max(max(y for _, y in g) - min(y for _, y in g) for g in sets)
-            sets = [g for g in sets if max(y for _, y in g) - min(y for _, y in g) > 0.55 * tall] or sets
-        xs = [x for g in sets for x, _ in g]
-        ys = [y for g in sets for _, y in g]
-        return min(xs), min(ys), max(xs), max(ys)
-
-    out = Drawing()
-
-    # 4. "+" signs and reaction arrows
-    for it in laid:
-        if it["kind"] == "plus":
-            cx, cy = px((it["x0"] + it["x1"]) / 2, 0)
-            out.add(f'<text fill="var(--ink)" font-family="sans-serif" font-size="18.9" text-anchor="middle" '
-                    f'x="{fmt(cx)}" y="{fmt(cy + 6.5)}">+</text>', [(cx - 6, cy - 7), (cx + 6, cy + 7)])
-        elif it["kind"] == "arrow":
-            (x0, y0), (x1, _) = px(it["x0"], 0), px(it["x1"], 0)
-            tip = x1
-            out.add(f'<line stroke="var(--ink)" stroke-width="1.25" x1="{fmt(x0)}" x2="{fmt(tip - 4)}" '
-                    f'y1="{fmt(y0)}" y2="{fmt(y0)}"></line>', [(x0, y0), (tip, y0)])
-            out.add(f'<path d="M{fmt(tip)},{fmt(y0)} l-8,-3.4 l2,3.4 l-2,3.4 Z" fill="var(--ink)"></path>',
-                    [(tip - 8, y0 - 3.4), (tip, y0 + 3.4)])
-            mid = (x0 + tip - 4) / 2
-            for k, t in enumerate(reversed(it["above"])):
-                y = y0 - 6 - k * LINE
-                w = text_width(t, TEXT)
-                out.add(f'<text fill="var(--ink)" font-family="sans-serif" font-size="{TEXT}" text-anchor="middle" '
-                        f'x="{fmt(mid)}" y="{fmt(y)}">{formula_spans(t)}</text>', [(mid - w / 2, y - 10), (mid + w / 2, y + 3)])
-            for k, t in enumerate(it["below"]):
-                y = y0 + 17 + k * LINE
-                w = text_width(t, TEXT)
-                out.add(f'<text fill="var(--ink)" font-family="sans-serif" font-size="{TEXT}" text-anchor="middle" '
-                        f'x="{fmt(mid)}" y="{fmt(y)}">{formula_spans(t)}</text>', [(mid - w / 2, y - 10), (mid + w / 2, y + 3)])
-
-    # 5. captions under molecules
-    for it in mols:
-        cap = str(it["item"].get("caption", "") or "").strip()
-        if not cap:
+    # "+" signs, arrows and captions
+    for kind, data, x in row:
+        x = X(x)
+        if kind == "+":
+            text(x, Y(6.5), "+", 18.9)
             continue
-        cx, _ = px((it["x0"] + it["x1"]) / 2, 0)
-        _, by = px(0, it["bottom"])
-        w = text_width(cap, CAP)
-        out.add(f'<text fill="var(--muted)" font-family="sans-serif" font-size="{CAP}" text-anchor="middle" '
-                f'x="{fmt(cx)}" y="{fmt(by + 16)}">{esc(cap)}</text>', [(cx - w / 2, by + 6), (cx + w / 2, by + 19)])
-
-    # 6. lone pairs
-    pairs = {}  # global atom index -> list of pair midpoints
-    for n, it in enumerate(mols):
-        for key, count in (it["item"].get("lp") or {}).items():
-            a = offsets[n] + int(key)
-            count = max(0, min(4, int(count)))
-            ax, ay = atom_px(a)
-            box = label_box(a, symbol_only=True) or (ax - 4, ay - 4, ax + 4, ay + 4)
-            full = label_box(a) or box
-            cx, cy = (box[0] + box[2]) / 2, (box[1] + box[3]) / 2
-            bonds = []
-            for nb in combined.GetAtomWithIdx(a).GetNeighbors():
-                bx, by = atom_px(nb.GetIdx())
-                bonds.append(math.atan2(by - ay, bx - ax))
-            sides = {"right": 0.0, "bottom": math.pi / 2, "left": math.pi, "top": -math.pi / 2}
-
-            def clearance(angle):
-                if not bonds:
-                    return math.pi
-                return min(abs((angle - b + math.pi) % (2 * math.pi) - math.pi) for b in bonds)
-
-            order = sorted(sides, key=lambda s: -clearance(sides[s]))
-            pref = ["top", "left", "bottom", "right"]
-            chosen = sorted(order[:count], key=pref.index) if count < 4 else pref
-            mids = []
-            for side in chosen:
-                if side == "top":
-                    pts = [(cx - 2.9, box[1] - 3.6), (cx + 2.9, box[1] - 3.6)]
-                elif side == "bottom":
-                    pts = [(cx - 2.9, box[3] + 3.6), (cx + 2.9, box[3] + 3.6)]
-                elif side == "left":
-                    pts = [(box[0] - 3.6, cy - 2.9), (box[0] - 3.6, cy + 2.9)]
-                else:
-                    drop = 5.6 if full[2] - box[2] > 2 else 0  # sit below a charge sign
-                    pts = [(box[2] + 3.6, cy - 2.9 + drop), (box[2] + 3.6, cy + 2.9 + drop)]
-                for (x, y) in pts:
-                    out.add(f'<circle cx="{fmt(x)}" cy="{fmt(y)}" fill="var(--ink)" r="1.5"></circle>', [(x - 2, y - 2), (x + 2, y + 2)])
-                mids.append(((pts[0][0] + pts[1][0]) / 2, (pts[0][1] + pts[1][1]) / 2))
-            pairs[a] = mids
-
-    # 7. curved electron arrows
-    def resolve(ref):
-        n = int(ref["mol"])
-        if "bond" in ref:
-            a, b = (offsets[n] + int(v) for v in ref["bond"])
-            (x1, y1), (x2, y2) = atom_px(a), atom_px(b)
-            return {"kind": "bond", "x": (x1 + x2) / 2, "y": (y1 + y2) / 2}
-        a = offsets[n] + int(ref["atom"])
-        x, y = atom_px(a)
-        return {"kind": "atom", "x": x, "y": y, "atom": a, "box": label_box(a)}
-
-    for arrow in curved:
-        src, dst = resolve(arrow["from"]), resolve(arrow["to"])
-        if src["kind"] == "atom" and src["atom"] in pairs and pairs[src["atom"]]:
-            px0 = min(pairs[src["atom"]], key=lambda m: math.hypot(m[0] - dst["x"], m[1] - dst["y"]))
-            ux, uy = unit(px0[0] - src["x"], px0[1] - src["y"])
-            sx, sy = px0[0] + ux * 2.5, px0[1] + uy * 2.5
+        above, below, length = data
+        end, y = x + length, Y(0)
+        if kind == "<=>":
+            line(x, y - 2.3, end - 1, y - 2.3)
+            line(x + 1, y + 2.3, end, y + 2.3)
+            heads = [f"M{end:.1f},{y - 2.3:.1f} l-8,-4 l1.5,4 Z", f"M{x:.1f},{y + 2.3:.1f} l8,4 l-1.5,-4 Z"]
         else:
-            sx, sy = src["x"], src["y"]
-        tx, ty = dst["x"], dst["y"]
-        chord = math.hypot(tx - sx, ty - sy)
-        nx, ny = unit(-(ty - sy), tx - sx)
-        if abs(ty - sy) > 4 * abs(tx - sx):      # near-vertical: positive bows left
-            if nx > 0:
-                nx, ny = -nx, -ny
-        elif ny > 0:                             # otherwise positive bows up
-            nx, ny = -nx, -ny
-        bend = float(arrow.get("bend", 0.4))
-        bulge = math.copysign(max(abs(bend) * chord, 16.0), bend)
-        qx, qy = (sx + tx) / 2 + nx * bulge, (sy + ty) / 2 + ny * bulge
-        # trim the ends so they do not run into labels or bonds
-        if src["kind"] == "bond":
-            ux, uy = unit(qx - sx, qy - sy)
-            sx, sy = sx + ux * 3, sy + uy * 3
-        elif src["kind"] == "atom" and src["atom"] not in pairs:
-            b = src["box"]
-            if b:
-                sx, sy = exit_point((b[0] + b[2]) / 2, (b[1] + b[3]) / 2, (b[2] - b[0]) / 2 + 3, (b[3] - b[1]) / 2 + 3, qx, qy)
+            line(x + (4 if kind == "<->" else 0), y, end - 4, y)
+            heads = [f"M{end:.1f},{y:.1f} l-8,-3.4 l2,3.4 l-2,3.4 Z"] + ([f"M{x:.1f},{y:.1f} l8,-3.4 l-2,3.4 l2,3.4 Z"] if kind == "<->" else [])
+        out.extend(f'<path d="{h}" fill="var(--ink)"></path>' for h in heads)
+        extra.append((end, y))
+        for k, t in enumerate(reversed(above)):
+            text((x + end) / 2, y - 6 - k * LINE, t)
+        for k, t in enumerate(below):
+            text((x + end) / 2, y + 16.5 + k * LINE, t)
+
+    # lone pairs and circled charges (kept clear of arrows that end on the same atom)
+    pairs, incoming = {}, {}
+    for arrow in spec.get("curved", []):
+        if "atom" in arrow["to"]:
+            src, i = arrow["from"], mols[arrow["to"]["mol"]]["start"] + arrow["to"]["atom"]
+            sx, sy = atom(mols[src["mol"]]["start"] + (src["atom"] if "atom" in src else src["bond"][0]))
+            up = math.copysign(0.8, arrow.get("bend", 0.4))
+            incoming.setdefault(i, []).append(math.atan2(sy - atom(i)[1] - up * abs(sx - atom(i)[0]), sx - atom(i)[0]))
+    for m in mols:
+        lone = {m["start"] + int(k): int(v) for k, v in (m["item"].get("lp") or {}).items()}
+        charged = {m["start"] + k: v for k, v in m["charges"].items()}
+        for i in sorted(set(lone) | set(charged)):
+            ax, ay = atom(i)
+            symbol, rest, _ = letters(i)
+            cx, cy = ((symbol[0] + symbol[2]) / 2, (symbol[1] + symbol[3]) / 2) if symbol else (ax, ay)
+            taken = [math.atan2(atom(n.GetIdx())[1] - ay, atom(n.GetIdx())[0] - ax) for n in whole.GetAtomWithIdx(i).GetNeighbors()]
+            if rest:
+                taken.append(math.atan2((rest[1] + rest[3]) / 2 - cy, (rest[0] + rest[2]) / 2 - cx))
+            ring = [math.radians(a) for a in range(-90, 270, 15)]
+            free = lambda a, others: min([apart(a, b) for b in others] or [math.pi])
+            square = lambda a: 0.02 * (round(math.degrees(a)) % 90 == 0)
+            chosen = max(itertools.combinations(ring, min(4, lone.get(i, 0))), key=lambda c: min(
+                [free(a, taken) for a in c] + [apart(a, b) for a, b in itertools.combinations(c, 2)] or [0]) + sum(map(square, c)))
+            pairs[i] = []
+            for a in chosen:
+                px, py = leave(symbol, a, 4.2, 8)
+                px, py, qx, qy = cx + px, cy + py, -math.sin(a) * 2.95, math.cos(a) * 2.95
+                for s in (1, -1):
+                    out.append(f'<circle cx="{px + s * qx:.1f}" cy="{py + s * qy:.1f}" fill="var(--ink)" r="1.5"></circle>')
+                    extra.append((px + s * qx, py + s * qy))
+                pairs[i].append((px, py))
+            if i in charged:
+                a = max(ring, key=lambda a: min(free(a, taken + list(chosen) + incoming.get(i, [])), 1.2) - 0.12 * apart(a, -0.9))
+                px, py = leave(symbol, a, 9 if chosen else 7.5, 11.8)
+                px, py = cx + px, cy + py
+                out.append(f'<circle cx="{px:.1f}" cy="{py:.1f}" fill="var(--surface)" r="4.9" stroke="var(--ink)" stroke-width="0.85"></circle>')
+                line(px - 2.9, py, px + 2.9, py, 1.05)
+                if charged[i] > 0:
+                    line(px, py - 2.9, px, py + 2.9, 1.05)
+                extra.extend([(px - 5, py - 5), (px + 5, py + 5)])
+        if m["item"].get("caption"):
+            low = max([Y(m["bottom"])] + [p[1] + 4 for i in lone for p in pairs[i]])
+            text(X(m["x"]), low + 16, m["item"]["caption"], CAPTION, "muted")
+
+    # curved arrows
+    for arrow in spec.get("curved", []):
+        ends = []
+        for ref in (arrow["from"], arrow["to"]):
+            s = mols[ref["mol"]]["start"]
+            if "bond" in ref:
+                (x1, y1), (x2, y2) = (atom(s + i) for i in ref["bond"])
+                ends.append(((x1 + x2) / 2, (y1 + y2) / 2, None))
             else:
-                ux, uy = unit(qx - sx, qy - sy)
-                sx, sy = sx + ux * 4, sy + uy * 4
-        sym = label_box(dst["atom"], symbol_only=True) if dst["kind"] == "atom" else None
-        if sym and dst["box"][2] - sym[2] > 2 and sx > sym[2] and qy < sym[1]:
-            # the target carries a charge sign at its upper right: come down on top of the letter
-            cx = (sym[0] + sym[2]) / 2
-            qx, qy = cx + 0.3 * (sx - cx), min(qy, sym[1] - 24)
-            ex, ey = cx, sym[1] - 5
-        elif dst["kind"] == "atom" and dst["box"]:
-            b = dst["box"]
-            ex, ey = exit_point((b[0] + b[2]) / 2, (b[1] + b[3]) / 2, (b[2] - b[0]) / 2 + 4.5, (b[3] - b[1]) / 2 + 4.5, qx, qy)
-        else:
-            ux, uy = unit(qx - tx, qy - ty)
-            ex, ey = tx + ux * 6, ty + uy * 6
-        ux, uy = unit(ex - qx, ey - qy)
-        tipx, tipy = ex + ux * 3, ey + uy * 3
-        bx1, by1 = tipx - ux * 7.5 - uy * 3.4, tipy - uy * 7.5 + ux * 3.4
-        bx2, by2 = tipx - ux * 7.5 + uy * 3.4, tipy - uy * 7.5 - ux * 3.4
-        out.add(f'<path d="M{fmt(sx)},{fmt(sy)} Q{fmt(qx)},{fmt(qy)} {fmt(ex)},{fmt(ey)}" fill="none" '
-                f'stroke="var(--arrow)" stroke-linecap="round" stroke-width="1.35"></path>',
-                [(sx, sy), ((sx + 2 * qx + ex) / 4, (sy + 2 * qy + ey) / 4), (ex, ey)])
-        out.add(f'<path d="M{fmt(tipx)},{fmt(tipy)} L{fmt(bx1)},{fmt(by1)} L{fmt(ex)},{fmt(ey)} '
-                f'L{fmt(bx2)},{fmt(by2)} Z" fill="var(--arrow)"></path>', [(tipx, tipy), (bx1, by1), (bx2, by2)])
+                ends.append((*atom(s + ref["atom"]), s + ref["atom"]))
+        (sx, sy, si), (tx, ty, ti) = ends
+        gap = 3.0
+        if pairs.get(si):
+            ax, ay = sx, sy
+            sx, sy = min(pairs[si], key=lambda p: math.hypot(p[0] - tx, p[1] - ty))
+            n = math.hypot(sx - ax, sy - ay)
+            sx, sy, gap = sx + (sx - ax) / n * 3, sy + (sy - ay) / n * 3, 0
+        chord = math.hypot(tx - sx, ty - sy) or 1
+        nx, ny = (ty - sy) / chord, -(tx - sx) / chord          # a unit normal, turned to point up (or left)
+        if ny > 1e-6 or (abs(ny) <= 1e-6 and nx > 0):
+            nx, ny = -nx, -ny
+        bend = arrow.get("bend", 0.4)
+        bow = math.copysign(max(abs(bend) * chord, 16), bend)
+        qx, qy = (sx + tx) / 2 + nx * bow, (sy + ty) / 2 + ny * bow
+        a = math.atan2(qy - sy, qx - sx)
+        sx, sy = sx + gap * math.cos(a), sy + gap * math.sin(a)
+        full = letters(ti)[2] if ti is not None else None
+        if full:
+            tx, ty = (full[0] + full[2]) / 2, (full[1] + full[3]) / 2
+        px, py = leave(full, math.atan2(qy - ty, qx - tx), 7, 8)
+        ex, ey = tx + px, ty + py
+        a = math.atan2(ey - qy, ex - qx)
+        ux, uy = math.cos(a), math.sin(a)
+        hx, hy = ex + 4 * ux, ey + 4 * uy
+        wing = lambda s: f"{hx - 7.5 * ux - s * 3.4 * uy:.1f},{hy - 7.5 * uy + s * 3.4 * ux:.1f}"
+        out.append(f'<path d="M{sx:.1f},{sy:.1f} Q{qx:.1f},{qy:.1f} {ex:.1f},{ey:.1f}" fill="none" stroke="var(--arrow)" stroke-linecap="round" stroke-width="1.35"></path>')
+        out.append(f'<path d="M{hx:.1f},{hy:.1f} L{wing(1)} L{ex:.1f},{ey:.1f} L{wing(-1)} Z" fill="var(--arrow)"></path>')
+        extra.extend([(hx, hy), ((sx + 2 * qx + ex) / 4, (sy + 2 * qy + ey) / 4)])
 
-    # 8. crop to what was drawn and theme the colors
-    pts = path_points(svg) + out.points
-    minx = math.floor(min(p[0] for p in pts) - MARGIN)
-    miny = math.floor(min(p[1] for p in pts) - MARGIN)
-    w = math.ceil(max(p[0] for p in pts) + MARGIN - minx)
-    h = math.ceil(max(p[1] for p in pts) + MARGIN - miny)
-
-    def shift_d(m):
-        moved = NUM_PAIR.sub(lambda q: f"{float(q.group(1)) - minx:.1f}{q.group(2)}{float(q.group(3)) - miny:.1f}", m.group(1))
-        return f" d='{moved}'"
-
-    body = svg[svg.index("<!-- END OF HEADER -->") + len("<!-- END OF HEADER -->"):svg.rindex("</svg>")]
-    body = re.sub(r" d='([^']*)'", shift_d, body)
-    body = body.replace("#000000", "var(--ink)").replace("#FFFFFF", "var(--surface)")
-    extra = []
-    for part in out.svg_parts:
-        part = re.sub(r'\b(x|x1|x2|cx)="(-?[\d.]+)"', lambda m: f'{m.group(1)}="{float(m.group(2)) - minx:.1f}"', part)
-        part = re.sub(r'\b(y|y1|y2|cy)="(-?[\d.]+)"', lambda m: f'{m.group(1)}="{float(m.group(2)) - miny:.1f}"', part)
-        part = re.sub(r'd="([^"]*)"', lambda m: 'd="' + re.sub(
-            r"([ML])(-?[\d.]+),(-?[\d.]+)|(Q)(-?[\d.]+),(-?[\d.]+) (-?[\d.]+),(-?[\d.]+)",
-            lambda q: (f"{q.group(1)}{float(q.group(2)) - minx:.1f},{float(q.group(3)) - miny:.1f}" if q.group(1) else
-                       f"Q{float(q.group(5)) - minx:.1f},{float(q.group(6)) - miny:.1f} {float(q.group(7)) - minx:.1f},{float(q.group(8)) - miny:.1f}"),
-            m.group(1)) + '"', part)
-        extra.append(part)
-    head = ("<svg version='1.1' baseProfile='full'\n              xmlns='http://www.w3.org/2000/svg'\n"
-            "                      xmlns:rdkit='http://www.rdkit.org/xml'\n"
-            "                      xmlns:xlink='http://www.w3.org/1999/xlink'\n"
-            "                  xml:space='preserve'\n"
-            f"width='{w}px' height='{h}px' viewBox='0 0 {w} {h}'>\n<!-- END OF HEADER -->")
-    return head + body.rstrip() + "\n" + "\n".join(extra) + "\n</svg>"
+    svg = svg.replace("#000000", "var(--ink)")
+    for m in mols:
+        for i in m["item"].get("mark", []):
+            svg = re.sub(rf"(<path class='atom-{m['start'] + i}' d='[^']*' fill=')var\(--ink\)", r"\1var(--move)", svg)
+    x0, y0, x1, y1 = box(points(svg) + extra)
+    x0, y0, w, h = x0 - MARGIN, y0 - MARGIN, x1 - x0 + 2 * MARGIN, y1 - y0 + 2 * MARGIN
+    label = spec.get("label") or " ".join(
+        i if i == "+" else {"->": "gives", "<->": "is in resonance with", "<=>": "is in equilibrium with"}.get(i["arrow"], "gives") if "arrow" in i
+        else i.get("caption") or i["smiles"] for i in spec["items"])
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:rdkit="http://www.rdkit.org/xml" width="{w:.0f}" height="{h:.0f}" '
+            f'viewBox="{x0:.1f} {y0:.1f} {w:.1f} {h:.1f}" role="img" aria-label="{esc(label)}">\n' + svg + "\n" + "\n".join(out) + "\n</svg>")
 
 
-def main(argv=None):
-    ap = argparse.ArgumentParser(description="Draw structures for the notes as theme-aware SVG.")
-    ap.add_argument("source", help="a SMILES string, or a .json scheme file")
-    ap.add_argument("--caption", default="", help="caption under a single molecule")
-    ap.add_argument("-o", "--out", help="write the SVG here instead of printing it")
-    args = ap.parse_args(argv)
+def main():
+    ap = argparse.ArgumentParser(description="Draw structures for the notes.")
+    ap.add_argument("source", help="a SMILES string or a .json scheme file")
+    ap.add_argument("-o", "--out", help="write the SVG to this file instead of printing it")
+    args = ap.parse_args()
     if args.source.endswith(".json"):
         with open(args.source, encoding="utf-8") as f:
             spec = json.load(f)
     else:
-        spec = {"items": [{"smiles": args.source, "caption": args.caption}]}
+        spec = {"items": [{"smiles": args.source}]}
     svg = scheme(spec)
     if args.out:
         with open(args.out, "w", encoding="utf-8") as f:
             f.write(svg + "\n")
     else:
-        sys.stdout.write(svg + "\n")
+        print(svg)
 
 
 if __name__ == "__main__":
