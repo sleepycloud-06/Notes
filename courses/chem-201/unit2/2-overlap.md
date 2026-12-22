@@ -76,7 +76,7 @@ bond order :: (bonding − antibonding)/2
 
 three conditions :: same symmetry, similar energy, good overlap
 no partner :: nonbonding, a lone pair
-σ, π, δ :: 0, 1 or 2 nodal planes through the axis
+nodal planes through the axis :: σ has 0, π has 1, δ has 2
 
 ## [practice] Check yourself | try first, then open the answer
 ? The bond axis is z. Which pairs can overlap: s with p_z; s with p_x; p_x with p_x; p_x with p_y; d_{z²} with s; d_{xz} with p_x; d_{xy} with p_x? Name the type. | symmetry

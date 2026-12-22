@@ -184,6 +184,13 @@ window.CATALOG = {
           "covers": "Weller chapter 2: Lewis structures and shapes, bonding and antibonding orbitals, the diagrams of N2, O2, HF, CO and other diatomic molecules, bond order, length and strength, the Ketelaar triangle, and bonds over three centers.",
           "topics": ["Lewis structures", "formal charge", "VSEPR", "molecular orbitals", "bonding and antibonding", "bond order", "s–p mixing", "photoelectron spectrum", "HOMO and LUMO", "carbon monoxide", "bond enthalpy", "Ketelaar triangle", "three-center bonds", "diborane", "xenon difluoride", "分子轨道", "键级", "三中心键", "前线轨道"],
           "updated": "2026-12-22"
+        },
+        {
+          "file": "unit3-symmetry.html",
+          "title": "Unit 3: Molecular Symmetry",
+          "covers": "Weller chapter 3: symmetry operations, finding the point group, polarity and chirality, character tables and reducible representations, infrared and Raman activity, carbonyl bands, and the orbital diagrams of H2O, NH3 and BH3.",
+          "topics": ["symmetry operations", "point groups", "decision tree", "polarity", "chirality", "character tables", "reducible representations", "IR and Raman activity", "mutual exclusion", "CO stretching bands", "SALCs", "orbital diagram of water", "对称性", "点群", "特征标表", "红外", "拉曼", "手性"],
+          "updated": "2026-12-22"
         }
       ]
     }
