@@ -89,7 +89,7 @@ salt water :: plus and minus ions both add
 
 ## [practice] Check yourself | try first, then open the answer
 
-? It is 5.0 m from the switch to the lamp. The electrons drift at \({3.9\times10^{-4}}\ \text{m/s}.\) How long does an electron need for this way? Why is the lamp on at once? | drift velocity
+? It is 5.0 m from the switch to the lamp. The electrons drift at \({3.9\times10^{-4}}\ \text{m/s}.\) How long does an electron take to get there? Why is the lamp on at once? | drift velocity
 : \(5.0/({3.9\times10^{-4}})={1.3\times10^{4}}\ \text{s},\) about three and a half hours.
 
 The lamp does not wait for electrons from the switch. When the switch closes, a field appears in the whole wire within some billionths of a second, and the electrons that are already in the lamp start to drift.

@@ -76,7 +76,7 @@ Join a good conductor and a poor one, end to end. The current is steady, so the 
 
 The extra field lines have to start somewhere. They start on a thin layer of charge at the joint. Gauss's law gives \(\epsilon_0(E_2-E_1)\) per area. With \(E=\rho J,\) the whole layer holds the charge \(\epsilon_0I(\rho_2-\rho_1).\)
 
-How did it get there? In the first moment the field was the same on both sides. More current arrived at the joint than went on, and charge piled up until the two currents were equal. In the same way a little charge sits on the surface of every wire that carries a current. It steers the field around the bends, so that the current follows the wire.
+How did it get there? At first the field was the same on both sides. More current arrived at the joint than went on, and charge piled up until the two currents were equal. In the same way a little charge sits on the surface of every wire that carries a current. It steers the field around the bends, so that the current follows the wire.
 
 !copy Charge at a joint: \(Q=\epsilon_0I(\rho_2-\rho_1)\)
 

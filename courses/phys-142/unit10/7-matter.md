@@ -90,7 +90,7 @@ light :: only electrons follow: \(\kappa=1.77,\) \(n=1.33\)
 
 **思路** 速度和波长都除以 \(n\text{，}\)频率不变，\(\kappa\) 等于 \(n\) 的平方。
 
-? The space between the wire and the tube of a coaxial cable is filled with plastic, \(\kappa=2.25.\) How fast does a signal travel, and how long does it need for one meter? (Compare Unit 8, practice 6.4.) | signals in a cable
+? The space between the wire and the tube of a coaxial cable is filled with plastic, \(\kappa=2.25.\) How fast does a signal travel, and how long does it take for one meter? (Compare Unit 8, practice 6.4.) | signals in a cable
 : The capacitance per meter is \(\kappa\) times larger, and the inductance stays the same. So \(\cfrac1{\sqrt{L^{\prime}C^{\prime}}}=\cfrac{c}{\sqrt\kappa}={2.0\times10^{8}}\ \text{m/s}.\)
 
 One meter takes 5.0 ns. The signal is a wave in the plastic, and the metal only guides it.

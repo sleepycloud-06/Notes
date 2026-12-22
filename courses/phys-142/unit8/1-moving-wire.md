@@ -72,7 +72,7 @@ Turn the whole thing around, and you have a **motor**. A battery drives a curren
 !copy Motor: battery voltage \(=IR\) + back emf
 
 ### Worked example: A motor that starts
-The winding of a small motor has 2.0 Ω. You connect it to 12 V. In the first moment it does not turn, so there is no back emf, and the current is 6.0 A.
+The winding of a small motor has 2.0 Ω. You connect it to 12 V. At first it does not turn, so there is no back emf, and the current is 6.0 A.
 
 At full speed the back emf is 10 V. Only 2 V are left for the resistance, and the current is 1.0 A. Of the 12 W from the battery, 2 W become heat, and 10 W do the work. A motor that is blocked keeps drawing 6.0 A, turns 72 W into heat, and burns out.
 

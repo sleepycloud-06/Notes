@@ -12,7 +12,7 @@ It does not matter how long the current took to grow. And the energy comes back 
 Compare it with \(\frac12mv^2\) and with \(\frac12CV^2.\) A coil stores energy in a *current*, a capacitor stores it in a *voltage*.
 
 ### Worked example: The spark again
-The coil of [section 7](#s7) had 0.20 H and carried 3.0 A. It held \(\frac12(0.20)(3.0)^2=0.90\ \text{J}.\) This is not much, but it is released within about a millisecond. In the first moment the power is \(I^2R=(3.0)^2(204)=1.8\ \text{kW}.\)
+The coil of [section 7](#s7) had 0.20 H and carried 3.0 A. It held \(\frac12(0.20)(3.0)^2=0.90\ \text{J}.\) This is not much, but it is released within about a millisecond. At the start the power is \(I^2R=(3.0)^2(204)=1.8\ \text{kW}.\)
 
 ### 讲解: 电流里存着能量
 要让电流增大，必须克服线圈的反电动势做功，总共 \(\frac12LI^2\text{。}\)断开以后，这些能量全部还回来，变成电阻上的热或者火花。

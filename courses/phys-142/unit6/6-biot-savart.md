@@ -36,7 +36,7 @@ For a very long wire both angles go to \(90^\circ,\) and the bracket becomes 2. 
 !copy Straight piece: \(B=\cfrac{\mu_0I}{4\pi d}(\sin\theta_1+\sin\theta_2)\)
 
 ### Worked example: The center of a square loop
-A square loop has sides of the length \(s.\) Its center is \(d=s/2\) away from each side and sees both ends of the side under \(45^\circ.\) One side gives \(\cfrac{\mu_0I}{4\pi(s/2)}\cdot2\sin45^\circ=\cfrac{\sqrt2\,\mu_0I}{2\pi s}.\)
+A square loop has sides of the length \(s.\) Its center is \(d=s/2\) away from each side and sees both ends of the side at \(45^\circ.\) One side gives \(\cfrac{\mu_0I}{4\pi(s/2)}\cdot2\sin45^\circ=\cfrac{\sqrt2\,\mu_0I}{2\pi s}.\)
 
 All four sides point the same way, so \(B=\cfrac{2\sqrt2\,\mu_0I}{\pi s}=0.90\,\cfrac{\mu_0I}{s}.\)
 

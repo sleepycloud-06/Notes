@@ -34,7 +34,7 @@ In most molecules every electron has a partner with the opposite spin. The momen
 
 !copy Each electron adds \(\Delta\mathbf{m}=-\cfrac{e^2r^2}{4m_e}\,\mathbf{B}\)
 
-This is **diamagnetism**. All matter has it, because all matter has electrons in orbits. It hardly depends on the temperature. It is small, and it pushes things toward the weaker field. The deeper reason is a general rule of Unit 8: a change always calls up currents that work against it.
+This is **diamagnetism**. All matter has it, because all matter has electrons in orbits. It hardly depends on the temperature. It is small, and it pushes things toward the weaker field. The deeper reason is a general rule of Unit 8: a change always sets up currents that work against it.
 
 ### Worked example: How large is the change?
 Take the hydrogen orbit, with \(r={0.53\times10^{-10}}\ \text{m}\) and \(v={2.2\times10^{6}}\ \text{m/s},\) in 1.8 T. \[\Delta v=\frac{eBr}{2m_e}=8.4\ \text{m/s}\] Compared with \(v\) this is four parts in a million. The effect is as weak as it could be, and still it can lift a frog.

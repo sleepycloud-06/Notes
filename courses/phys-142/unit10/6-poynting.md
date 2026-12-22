@@ -116,6 +116,6 @@ meaning :: the energy travels outside the wire
 
 (b) \(E=\cfrac{Q}{2\pi\epsilon_0lr},\) so \(\cfrac{S}{c^2}=\epsilon_0EB=\cfrac{QB}{2\pi lr}.\) Times \(r,\) and added up over rings of the volume \(2\pi rl\,dr{:}\) \(\displaystyle\int_a^bQB\,r\,dr=\tfrac12QB(b^2-a^2).\)
 
-(c) The dying field makes an electric field in circles. As in Unit 8, practice 4.3, the tubes get the angular momenta \(\frac12QBa^2\) and \(-\frac12QBb^2.\) They begin to turn. Together they have \(\frac12QB(b^2-a^2),\) in the direction in which the energy was running. This is exactly what the field had before. So the fields at rest really did carry it.
+(c) The dying field makes an electric field in circles. As in Unit 8, practice 4.3, the tubes get the angular momenta \(\frac12QBa^2\) and \(-\frac12QBb^2.\) They begin to turn. The second one is larger, so together they have the size \(\frac12QB(b^2-a^2),\) in the direction in which the energy was running. This is exactly what the field had before. So the fields at rest really did carry it.
 
 **思路** 第 8 单元里那个自己转起来的圆环，角动量是从哪里来的？答案在这里：原来就藏在静止的场里。场不只是计算工具，它有能量、动量，还有角动量。

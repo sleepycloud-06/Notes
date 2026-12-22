@@ -114,7 +114,7 @@ once around :: \(\cfrac{B}{\mu}l+\cfrac{B}{\mu_0}g=NI\)
 ? A ring coil has 600 turns, a mean radius of 8.0 cm and a current of 0.25 A. (a) Find \(H.\) (b) Find \(B\) with an empty core and with an iron core of \(\mu/\mu_0=2500.\) (c) How large is \(M\) in the iron? | from \(H\) to \(B\) to \(M\)
 : (a) \(H=\cfrac{NI}{2\pi r}=\cfrac{(600)(0.25)}{2\pi(0.080)}=300\) A/m.
 
-(b) Empty: \(\mu_0H={3.7\times10^{-4}}\ \text{T}.\) With iron 2500 times as much: 0.94 T.
+(b) Empty: \(\mu_0H={3.75\times10^{-4}}\ \text{T}.\) With iron 2500 times as much: 0.94 T.
 
 (c) \(M=\cfrac{B}{\mu_0}-H={7.5\times10^{5}}\) A/m. Compared with this, \(H\) is tiny. In iron nearly all of \(B\) comes from \(M.\)
 
