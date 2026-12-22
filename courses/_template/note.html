@@ -1,168 +1,108 @@
 <!doctype html>
-<!-- TEMPLATE. Copy this file to courses/<course-id>/<note-name>.html, replace all of the sample content, and remove
-     data-template from <body>. The paths are already right for a note in a course folder. AGENTS.md says what goes where.
-     assets/note.js adds the index, part tiles, legends and "Sections 1–7" lines, so do not write those. -->
+<!-- TEMPLATE. Copy this file to courses/<course-id>/<note-name>.html. Change data-seal and <title>, and write the note
+     as plain text inside the script tag. assets/note.js turns the text into the page. AGENTS.md explains everything. -->
 <html lang="en" data-seal="学">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chem 101: Final Review</title>
+<title>Chem 101: Reaction Rates</title>
 <script src="../../assets/theme.js"></script>
-<!-- For Benzene, which cannot see the styles. Every style overrides these. -->
-<style>@layer benzene{ :root{--ink:#121212;--muted:#5f6673;--surface:#ffffff;--line:#ebebeb;--move:#2f5d50;--arrow:#1f6fae} }</style>
 <link rel="stylesheet" href="../../assets/note.css">
 <script src="../../assets/note.js" defer></script>
 </head>
-<body data-template>
-<div class="shell">
-<main>
+<body>
+<div class="shell"><main><script type="text/note">
+---
+title: Reaction Rates
+kicker: Chem 101 · Study note · Chapter 14
+lead: How fast reactions go, what the numbers mean, and how to read the mechanism from them. Start here if rates are new to you; each section builds on the one before.
+src: Built from the lecture slides for weeks 9 and 10, problem set 6 and textbook chapter 14.
+sources: lecture slides (weeks 9–10), problem set 6, and the course textbook, chapter 14.
+---
 
-<header class="hero">
-<p class="kicker">Chem 101 · Final review · Chapter 14</p>
-<h1>Final Review</h1>
-<p class="lead">Everything the final can ask about reaction rates, in the order of the textbook. Each section says how it is tested and what earns the points, explains the ideas, marks what to copy into your notes, and ends with practice you can check one answer at a time.</p>
-<p class="src">Built from your Chem 101 finals (2024 and 2025), problem set 6 and textbook chapter 14. Codes like <b>F25 2d</b> mean final 2025, problem 2d; <b>PS6-25 4</b> is problem set 6, 2025, problem 4.</p>
-</header>
+## Before you start
+- You need moles, concentration and logarithms. Nothing else.
+- **By the end** you can predict how much is left after any time, and tell the order of a reaction from data.
 
-<!-- For an exam review: the format, the points, and what is in and out. -->
-<section class="scope"><div class="rulesbox"><h3>What the final covers</h3>
-<ul>
-<li><b>Chapter 14, about 20 of 100 points:</b> one decay calculation (10), one graph question (6) and one short “why” question (4).</li>
-<li><b>Skipped in class:</b> 14.8, so it is not in this review.</li>
-</ul>
-</div></section>
+=== Part 1 · 14.1–14.4 | First-order reactions
 
-<!-- Parts group the sections of a long review. Leave them out of a short note. -->
-<div class="partdiv" id="part1"><p class="pk">Part 1 · 14.1–14.4</p><h2>First-order reactions</h2></div>
+# First-order decay and half-life | Textbook 14.4 · the simplest rate law
 
-<section id="s1">
-<div class="sechead"><span class="part">1</span><div><h2>First-order decay and half-life</h2><p class="sub">Textbook 14.4 · a 10-point calculation on both finals</p></div></div>
-<div class="cards">
+## What first order means | Textbook 14.4
+Think of a crowd leaving a room where everyone has the same chance of leaving in the next minute. The fuller the room, the more people leave per minute. A **first-order** reaction works the same way: each molecule reacts on its own, so the rate follows the amount left.
 
-<!-- Card 1 is always this one. With no past exams, leave out seenrow and use the tag "what to be able to do". -->
-<article class="rcard" id="s1-c1"><div class="rhead"><h3>What earns the points</h3><span class="sec-tag">how it has been asked</span></div>
-<div class="seenrow">On past exams and sets: <span class="seen"><i>F25 2d</i><i>F24 3</i><i>PS6-25 4</i></span></div>
-<ul class="rules">
-<li><strong>Setup first:</strong> write the equation, then the numbers with units. Most of the points are for the setup.</li>
-<li><strong>What is left, not what is gone:</strong> “90% complete” means 10% remains (F25 2d).</li>
-</ul></article>
-
-<!-- Then one card per idea: a drawing first, then rules that open with a bold phrase. -->
-<article class="rcard" id="s1-c2"><div class="rhead"><h3>What first order means</h3><span class="sec-tag">Textbook 14.4</span></div>
-<figure class="fig"><div class="rows">
-<svg xmlns="http://www.w3.org/2000/svg" width="380" height="192" viewBox="0 0 380 192" role="img" aria-label="Amount left against time: 100, 50, 25, 12.5 and 6.25 percent after 0 to 4 half-lives" font-size="12.5">
-<path d="M44,18 V150 H350" fill="none" stroke="var(--ink)" stroke-width="1.5"/>
-<path d="M44,90 H116 V150 M44,120 H188 V150" fill="none" stroke="var(--muted)" stroke-dasharray="3 4"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="192" viewBox="0 0 380 192" role="img" aria-label="Amount left against time: 100, 50 and 25 percent after 0, 1 and 2 half-lives" font-size="12.5">
+<path d="M44,18 V150 H350" fill="none" stroke="var(--ink)" stroke-width="1.5"/><path d="M44,90 H116 V150 M44,120 H188 V150" fill="none" stroke="var(--muted)" stroke-dasharray="3 4"/>
 <path d="M44,30 C68,57.7 92,76.1 116,90 C140,103.9 164,113.1 188,120 C212,126.9 236,131.5 260,135 C284,138.5 308,140.8 332,142.5" fill="none" stroke="var(--move)" stroke-width="2.2"/>
-<g fill="var(--muted)" text-anchor="end"><text x="38" y="34">100%</text><text x="38" y="94">50%</text><text x="38" y="124">25%</text></g>
-<g fill="var(--muted)" text-anchor="middle"><text x="116" y="167">1</text><text x="188" y="167">2</text><text x="260" y="167">3</text><text x="332" y="167">4</text><text x="197" y="187">half-lives</text></g>
-</svg>
-</div><figcaption>Each half-life removes half of what is left.</figcaption></figure>
-<ul class="rules">
-<li><strong>The rate follows the amount left:</strong> rate = k[A]. As [A] falls, the reaction slows down.</li>
-<li><strong>The half-life is constant,</strong> the same at every point on the curve.</li>
-<li><strong>Equal times remove equal fractions,</strong> not equal amounts.</li>
-</ul>
-<p class="eq copy"><strong>ln([A]/[A]<sub>0</sub>) = −kt</strong> and <strong>t<sub>1/2</sub> = 0.693/k</strong></p>
-<div class="ex"><div class="ex-head"><span class="ex-n">Model answer</span><h3>Why does the half-life not depend on the starting amount?</h3><span class="ref">F24 3b · 4 pts</span></div>
-<div class="ex-body"><p>At the half-life, [A] = ½[A]<sub>0</sub>. In ln([A]/[A]<sub>0</sub>) = −kt the starting amount cancels, which leaves t<sub>1/2</sub> = (ln 2)/k. Only k is left, so the starting amount does not matter.</p></div></div>
-</article>
+<g fill="var(--muted)" text-anchor="end"><text x="38" y="34">100%</text><text x="38" y="94">50%</text><text x="38" y="124">25%</text></g><g fill="var(--muted)" text-anchor="middle"><text x="116" y="167">1</text><text x="188" y="167">2</text><text x="197" y="187">half-lives</text></g></svg>
+!cap Each half-life removes half of what is left, so the curve never reaches zero.
 
-<article class="rcard" id="s1-c3"><div class="rhead"><h3>Solving a decay problem</h3><span class="sec-tag">method</span></div>
-<ol class="steps">
-<li><div><strong>Find the fraction left.</strong> Turn “percent complete” into “percent left”.</div></li>
-<li><div><strong>Count half-lives.</strong> If the number is whole, halve that many times and stop.</div></li>
-<li><div><strong>Otherwise use the log equation,</strong> with k = 0.693/t<sub>1/2</sub>.</div></li>
-<li><div><strong>Check the size.</strong> After more than one half-life, less than 50% can be left.</div></li>
-</ol>
-<div class="ex"><div class="ex-head"><span class="ex-n">Worked example</span><h3>How old is a sample with 25% of its carbon-14 left?</h3><span class="ref">like PS6-25 4</span></div>
-<div class="ex-body"><p>25% is ½ × ½, so two half-lives have passed. Carbon-14 has a half-life of 5,730 years, so the age is 2 × 5,730 = <strong>11,460 years</strong>.</p></div></div>
-</article>
+- **The rate falls as the reactant runs out:** rate = k[A].
+- **The half-life never changes.** Going from 100% to 50% takes as long as going from 2% to 1%.
 
-<!-- The vermilion card: drawings first, then short labelled lines. Add "wide" to an rv that needs the full width. -->
-<article class="rcard copy" id="s1-c4"><div class="rhead"><h3>Review notes</h3><span class="sec-tag">copy these into your notes: drawings first, then the why</span></div>
-<div class="rv-grid">
-<div class="rv"><h4>First-order decay</h4>
-<figure class="fig"><div class="rows">
-<svg xmlns="http://www.w3.org/2000/svg" width="250" height="118" viewBox="0 0 250 118" role="img" aria-label="First-order decay curve with the first two half-lives marked" font-size="12">
-<path d="M30,10 V96 H240" fill="none" stroke="var(--ink)" stroke-width="1.5"/>
-<path d="M30,56 H80 V96 M30,76 H130 V96" fill="none" stroke="var(--muted)" stroke-dasharray="3 4"/>
-<path d="M30,16 C46.7,34.5 63.3,46.8 80,56 C96.7,65.2 113.3,71.4 130,76 C146.7,80.6 163.3,83.7 180,86 C196.7,88.3 213.3,89.8 230,91" fill="none" stroke="var(--move)" stroke-width="2.2"/>
-<g fill="var(--muted)"><text x="4" y="20">[A]</text><text x="80" y="112" text-anchor="middle">1</text><text x="130" y="112" text-anchor="middle">2</text><text x="240" y="112" text-anchor="end">half-lives</text></g>
-</svg></div></figure>
-<dl>
-<dt>rule</dt><dd>rate = k[A]; ln([A]/[A]<sub>0</sub>) = −kt</dd>
-<dt>half-life</dt><dd>0.693/k, always the same</dd>
-<dt>after n</dt><dd>(½)<sup>n</sup> is left</dd>
-<dt>why</dt><dd>Fewer molecules left means fewer react each second.</dd>
-</dl></div>
-<div class="rv"><h4>Decay problem in four moves</h4>
-<ol class="mini"><li>Fraction left (not fraction gone).</li><li>Whole number of half-lives? Halve that many times.</li><li>If not: k = 0.693/t<sub>1/2</sub>, then the log equation.</li><li>Check the size against 50%.</li></ol></div>
-</div></article>
+!copy **ln([A]/[A]_0) = −kt** and **t_{1/2} = 0.693/k**
 
-<article class="rcard" id="s1-c5"><div class="rhead"><h3>Traps</h3><span class="sec-tag">points lost on past keys</span></div>
-<ul class="traps">
-<li>Using the percent that reacted instead of the percent that is left.</li>
-<li>Putting k in s<sup>−1</sup> together with a time in minutes.</li>
-<li>Treating two half-lives as the end of the reaction. A quarter is still there.</li>
-</ul></article>
+### Worked example: How old is a sample with 25% of its carbon-14 left? | Problem set 6
+25% is ½ × ½, so two half-lives have passed. The half-life is 5,730 years, so the age is 2 × 5,730 = **11,460 years**.
 
-<!-- Questions are numbered section.question. Every one has a full worked answer. -->
-<article class="rcard" id="s1-c6"><div class="rhead"><h3>Practice</h3><span class="sec-tag">try first, then reveal the worked answer</span></div>
-<div class="practice">
-<div class="q"><span class="q-n">1.1</span><div class="q-body"><div class="prose"><p>A drug has a first-order half-life of 6 h. What percentage is left after 24 h?</p></div>
-<div class="qfoot"><button type="button" class="reveal">Show answer</button><span class="src-q">like F24 3</span></div>
-<div class="ans" hidden><div class="prose"><p>24 h is four half-lives: 100 → 50 → 25 → 12.5 → <strong>6.25%</strong>.</p></div></div></div></div>
-<div class="q"><span class="q-n">1.2</span><div class="q-body"><div class="prose"><p>A first-order reaction is 90% complete in 50 min. Find k and the half-life.</p></div>
-<div class="qfoot"><button type="button" class="reveal">Show answer</button><span class="src-q">like F25 2d</span></div>
-<div class="ans" hidden><div class="prose"><p>90% complete means 10% is left: \( k = \dfrac{\ln 10}{50\ \text{min}} = 0.0461\ \text{min}^{-1} \).</p><p>Then \( t_{1/2} = 0.693/k \) = <strong>15 min</strong>. Check: 50 min is a little over three half-lives, and three would leave 12.5%.</p></div></div></div></div>
-</div></article>
+## Solving a decay problem | method
+1. **Find the fraction left.** Turn "percent complete" into "percent left".
+2. **Count half-lives.** If the number is whole, halve that many times and stop.
+3. **Otherwise use the log equation,** with k = 0.693/t_{1/2}.
 
-</div></section>
+## Common confusions | why each one is tempting
+- **"Two half-lives finish the reaction."** They leave ½ × ½ = 25%.
+- **"A bigger k means a longer half-life."** It is the reverse: t_{1/2} = 0.693/k.
 
-<div class="partdiv" id="part2"><p class="pk">Part 2 · 14.5</p><h2>Comparing orders</h2></div>
+## [copy] In your notebook | drawings first, then the why
+### First-order decay
+rule :: rate = k[A]; ln([A]/[A]_0) = −kt
+half-life :: 0.693/k, always the same
+why :: Each molecule reacts on its own, so fewer molecules means a slower reaction.
+### Decay problem in three moves
+1. Fraction left, not fraction gone.
+2. Whole number of half-lives? Halve that many times.
+3. If not: k = 0.693/t_{1/2}, then the log equation.
 
-<section id="s2">
-<div class="sechead"><span class="part">2</span><div><h2>Telling the order from data</h2><p class="sub">Textbook 14.5 · the graph question on the 2025 final</p></div></div>
-<div class="cards">
+## [practice] Check yourself | try first, then open the answer
+? A drug has a first-order half-life of 6 h. What percentage is left after 24 h? | warm-up
+: 24 h is four half-lives: 100 -> 50 -> 25 -> 12.5 -> **6.25%**.
+? A first-order reaction is 90% complete in 50 min. Find k and the half-life.
+: 90% complete means 10% is left: \( k = \dfrac{\ln 10}{50\ \text{min}} = 0.0461\ \text{min}^{-1} \).
+Then t_{1/2} = 0.693/k = **15 min**. Check: 50 min is a little over three half-lives, and three would leave 12.5%.
 
-<article class="rcard" id="s2-c1"><div class="rhead"><h3>What earns the points</h3><span class="sec-tag">how it has been asked</span></div>
-<div class="seenrow">On past exams and sets: <span class="seen"><i>F25 5</i></span></div>
-<ul class="rules"><li><strong>Name the straight plot:</strong> the key gives the points for saying which graph is linear, not for the rate law alone (F25 5).</li></ul></article>
+=== Part 2 · 14.5–14.7 | Rates and mechanisms
 
-<article class="rcard" id="s2-c2"><div class="rhead"><h3>The straight-line test</h3><span class="sec-tag">Textbook 14.5</span></div>
-<figure class="fig"><div class="figgrid">
-<div class="cell"><svg xmlns="http://www.w3.org/2000/svg" width="210" height="112" viewBox="0 0 210 112" role="img" aria-label="ln[A] against time is a falling straight line" font-size="12"><path d="M40,8 V90 H200" fill="none" stroke="var(--ink)" stroke-width="1.5"/><path d="M40,20 L190,80" stroke="var(--move)" stroke-width="2.2"/><g fill="var(--muted)"><text x="4" y="20">ln[A]</text><text x="196" y="106">t</text></g></svg><div class="lab"><b>first order</b><br>slope −k</div></div>
-<div class="cell"><svg xmlns="http://www.w3.org/2000/svg" width="210" height="112" viewBox="0 0 210 112" role="img" aria-label="1/[A] against time is a rising straight line" font-size="12"><path d="M40,8 V90 H200" fill="none" stroke="var(--ink)" stroke-width="1.5"/><path d="M40,78 L190,18" stroke="var(--move)" stroke-width="2.2"/><g fill="var(--muted)"><text x="4" y="20">1/[A]</text><text x="196" y="106">t</text></g></svg><div class="lab"><b>second order</b><br>slope +k</div></div>
-</div><figcaption>Plot the data each way. Only the right order gives a straight line.</figcaption></figure>
-<div class="copybox copy"><div class="tablewrap ttable"><table>
-<thead><tr><th>Order</th><th>Rate law</th><th>Straight plot</th><th>Slope</th><th>Half-life</th></tr></thead>
-<tbody>
-<tr><th colspan="5" scope="rowgroup">Half-life stays the same</th></tr>
-<tr><td>First</td><td>k[A]</td><td>ln[A] against t</td><td>−k</td><td>0.693/k</td></tr>
-<tr><th colspan="5" scope="rowgroup">Half-life changes as [A] falls</th></tr>
-<tr><td>Zero</td><td>k</td><td>[A] against t</td><td>−k</td><td>[A]<sub>0</sub>/2k, gets shorter</td></tr>
-<tr><td>Second</td><td>k[A]<sup>2</sup></td><td>1/[A] against t</td><td>+k</td><td>1/(k[A]<sub>0</sub>), gets longer</td></tr>
-</tbody></table></div></div>
-</article>
+# From rate law to mechanism | Textbook 14.6 · why chemists measure rates
 
-<article class="rcard copy" id="s2-c3"><div class="rhead"><h3>Review notes</h3><span class="sec-tag">copy these into your notes: drawings first, then the why</span></div>
-<div class="rv-grid"><div class="rv wide"><h4>Order from data</h4>
-<dl><dt>graph</dt><dd>[A] straight → zero; ln[A] straight → first; 1/[A] straight → second.</dd>
-<dt>half-lives</dt><dd>Same each time → first. Doubling → second. Halving → zero.</dd></dl></div></div></article>
+## The slowest step sets the rate | Textbook 14.6
+When {(CH3)3CBr} reacts with water, doubling the water changes nothing. So water is not in the slow step: the C–Br bond must break first, on its own.
 
-<article class="rcard" id="s2-c4"><div class="rhead"><h3>Traps</h3><span class="sec-tag">points lost on past keys</span></div>
-<ul class="traps"><li>Calling any curved [A] plot second order. First order curves too.</li><li>Giving the second-order slope as −k.</li></ul></article>
+!draw CC(C)(C)Br{lp 4:3} ->{slow} C[C+](C)C{3° carbocation} + [Br-]{lp 0:4} | 0:1-4>0:4
+!draw energy 0:R–Br 22:TS1 13:R^+ 16:TS2 -7:R–OH 0>1:E_a {the first step is the hard one}
+!cap The slow step has the highest barrier, and only the molecules in it appear in the rate law.
 
-<article class="rcard" id="s2-c5"><div class="rhead"><h3>Practice</h3><span class="sec-tag">try first, then reveal the worked answer</span></div>
-<div class="practice"><div class="q"><span class="q-n">2.1</span><div class="q-body"><div class="prose"><p>The first three half-lives of a reaction are 10, 20 and 40 min. What is the order?</p></div>
-<div class="qfoot"><button type="button" class="reveal">Show answer</button><span class="src-q">like F25 5</span></div>
-<div class="ans" hidden><div class="prose"><p><strong>Second order.</strong> For second order t<sub>1/2</sub> = 1/(k[A]<sub>0</sub>). Each half-life starts with half as much A as the one before, so it takes twice as long.</p></div></div></div></div></div></article>
+!draw newman front=CH3,H,H back=CH3,H,H turn=180 // **anti:** groups far apart
+!draw chair 1u=CH3 3u=H 5u=H // **axial:** groups crowded
+!cap Shapes matter too: the same molecule can hold its groups far apart or close together.
 
-</div></section>
+!copy
+| Order | Rate law | Straight plot | Half-life |
+|---|---|---|---|
+| # Half-life stays the same |
+| First | k[A] | ln[A] against t | 0.693/k |
+| # Half-life changes as [A] falls |
+| Zero | k | [A] against t | gets shorter |
+| Second | k[A]^2 | 1/[A] against t | gets longer |
 
-<footer><p>Sources: Chem 101 final exam keys (2024 and 2025), problem set 6 (2025), and the course textbook, chapter 14.</p></footer>
-</main>
-</div>
+## [copy] In your notebook
+### Orders (wide)
+slow step :: Only what reacts in it appears in the rate law.
+graph :: ln[A] straight means first order; 1/[A] straight means second.
+
+## [practice] Check yourself
+? The first three half-lives of a reaction are 10, 20 and 40 min. What is the order?
+: **Second order.** Each half-life starts with half as much A as the one before, and t_{1/2} = 1/(k[A]_0), so it takes twice as long.
+</script></main></div>
 </body>
 </html>

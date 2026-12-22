@@ -1,105 +1,116 @@
 # Instructions for any AI working in this repo
 
-This repo is a self-study base for several courses. The owner gives you course materials (slides, lecture notes, textbook pages, problem sets, past exams and keys). You turn them into one review page, save it in the course's folder, and list it on the homepage.
+This repo is a self-study base for several courses. The owner gives you course materials (slides, lecture notes, textbook pages, problem sets, exams). You turn them into a note, and the website shows it: https://sleepycloud-06.github.io/Notes/
 
-The model for every note is the owner's Chem 220 final review. `courses/_template/note.html` shows its structure. You write content only: `assets/` holds the layout, and its scripts build the index, part tiles, legends, answer buttons and math. The background and colors are separate from the notes. They come from a style that the reader picks on the page, so a note never sets a color of its own.
+You write plain text. The page's layout, index, answer buttons, colors and drawings are made from it by the scripts in `assets/`. A note never sets a color, a font or a style.
 
-If the owner asks for a note, follow the steps below. If the owner asks for a new background or style, go to "Adding a style".
+If the owner asks for a new background or style instead of a note, go to "Adding a style".
 
 ## Files
 
 | Path | What it is |
 |---|---|
-| `courses/_template/note.html` | The page to copy, with the exact HTML of the parts below |
+| `courses/_template/note.html` | The page to copy. It shows every feature once. |
 | `courses/<course-id>/<note>.html` | The notes |
 | `catalog.js` | The courses and notes the homepage lists. The format is explained at the top of the file. |
-| `assets/styles/<style>.css` | The styles: one file each, with the background and every color for light and dark |
-| `assets/theme.js` | The list of styles, the style menu and the dark mode switch |
-| `tools/check.py` | Checks every note, the catalog and the styles (Python, nothing to install) |
-| `tools/structures.py` | Draws molecules, mechanisms and schemes for chemistry notes (needs RDKit) |
-| `assets/note.css`, `assets/note.js`, `index.html` | Layout, behavior and homepage. Do not change these, or anything in `assets/`, while adding a note. |
+| `tools/check.py` | Checks every note, the catalog and the styles (Python; also checks structures if RDKit is installed) |
+| `assets/`, `index.html` | The site itself. Do not change these while adding a note. |
 
 ## Steps
 
-1. Read `catalog.js` and `courses/_template/note.html`.
-2. Read all of the materials before writing. For each topic, list where it is taught, which exam questions tested it, how many points they gave, and what the key wanted. If you cannot read a file or page, tell the owner; never guess what it says.
+1. Read `catalog.js` and `courses/_template/note.html`. For a second note in a course, also read one of its existing notes and match it.
+2. Read all of the materials before writing. If you cannot read a file or page, tell the owner; never guess what it says.
 3. Find the course in `catalog.js`, or add it. A new course needs a seal: one character that no other course uses, such as 化 chemistry, 生 biology, 物 physics, 数 math, 统 statistics, 计 computing, 心 psychology, 经 economics, 史 history, 文 literature, 语 languages, 哲 philosophy.
-4. Plan the sections: one per topic, in the course's order. Give the most space to what exams test most. Every topic in scope gets covered, or you tell the owner what you left out.
-5. Copy the template to `courses/<course-id>/<note>.html` and replace all of its content. Use lowercase file names with hyphens, such as `final-review.html`. Set `data-seal` to the course's seal and remove `data-template` from `<body>`.
-6. Add the note to `catalog.js`. When you change an existing note, update its `updated` date.
-7. Run `python3 tools/check.py` and fix what it reports. If you cannot run code, use the checklist at the end.
-8. Commit the note and `catalog.js` together: `Add <course>: <title>`.
-9. Tell the owner what the note covers, what you left out, and anything in the materials that looked wrong or unclear.
+4. Copy the template to `courses/<course-id>/<note>.html`, with a lowercase name such as `ch3-acids.html`. Set `data-seal` and `<title>`, and replace all of the text.
+5. Add the note to `catalog.js`. When you change a note, update its `updated` date.
+6. Run `python3 tools/check.py` and look at the page. If you cannot run code, use the checklist at the end.
+7. Commit the note and `catalog.js` together: `Add <course>: <title>`.
+8. Tell the owner what the note covers, what you left out, and anything in the materials that looked wrong or unclear.
 
-Ask a question first only if you cannot work out the course or the scope from the materials.
+## Two kinds of notes
 
-## The page
+**A study note** is for learning a subject and coming back to it later. This is the default. It explains everything from the ground up and is longer than a review. One note usually covers one chapter, in four to eight sections. A section has:
 
-- **Title block:** `kicker` is "Course · Type · Scope". `lead` says what the note covers and how it is ordered. `src` lists the materials it was built from and explains the exam codes.
-- **Scope box** (`scope`, `rulesbox`), for exam reviews: the format and points of the exam, what was skipped, and any required list. Put a required list in `<ol class="reqlist">`, each item linking to its card.
-- **Parts** (`partdiv`) group the sections of a long review. Leave them out of a short note.
-- **Sections** are numbered straight through: `s1`, `s2`, `s3` … The `sub` line gives the source and how the topic is tested: "Solomons 7.5–7.8 · ring eliminations on both finals (24 pts in 2025)".
-- **Footer:** the full list of sources.
+1. Two to five cards that each teach one idea: what it is, a drawing, why it is so, and an example. Write in connected paragraphs, and use bullets only for lists of facts. Start from something the reader already knows. Define each term in bold the first time.
+2. `### Worked example:` blocks that show the thinking step by step, not only the result.
+3. A **Common confusions** card: each wrong idea, why it is tempting, and what is true.
+4. A `[copy]` card, "In your notebook": what is worth writing down by hand.
+5. A `[practice]` card, "Check yourself": three to six questions, from easy to hard, with answers that explain the reasoning.
 
-## Every section has the same cards, in this order
+Do not write about exams, points or grading in a study note.
 
-1. **What earns the points.** The exam codes that tested the topic (`seenrow`), then two to four `rules`: what the question asks for and what the key gives points for.
-2. **One card per idea** (one to five cards), tagged with the textbook section, slide or lecture. Start with a drawing, then `rules`. Add what the idea needs:
-   - `steps` for a method
-   - `eq copy` for a formula to memorize
-   - `copybox copy` with a table to memorize; a plain `tablewrap` for any other table
-   - `ex` for a **Model answer** (a "why" question answered in full sentences, the way the key does) or a **Worked example** (a calculation or prediction), with its code and points in `ref`
-3. **Review notes** (`rcard copy`, the vermilion card). This is what the owner copies by hand, so it must stand alone. One `rv` block per idea: a heading, the key drawing again, then a `dl` of short labels and lines ("arrows", "why", "when", "product", "rule"). Use `<ol class="mini">` for a method.
-4. **Traps.** Two to five mistakes, each written as the mistake itself: "Eliminating an equatorial leaving group in a ring."
-5. **Practice.** Two to four questions numbered section.question, easiest first. `src-q` says what each one is modelled on. Every answer explains the reasoning, not only the result.
+**An exam review** is for the last days before an exam. It is shorter and built around what gets tested. Each section starts with a "What earns the points" card (which past questions tested it, and what the key wanted), then short cards of rules, a `[copy]` card "Review notes", a "Traps" card and `[practice]`. Use exam codes such as `F25 2d` only if they come from the owner's own papers.
 
-A chapter or lecture note uses the same cards with fewer sections and more depth. A cheat sheet can be Review notes cards and tables only.
+## The text format
 
-## How it reads
+The note sits inside `<script type="text/note">`. It starts with lines between `---` (title, kicker, lead, src, sources), then:
 
-- Rules open with a bold phrase that carries the point, then explain it: "**Bulky bases** (KOtBu) remove the most accessible H and give more of the less substituted alkene."
-- Say why, not only what. Cite the exam or textbook in parentheses where it helps: "(F25 4e)".
-- Short sentences and everyday words. No filler, no praise, no "it is important to note".
-- Use the language of the materials unless the owner asks for another.
-
-## Parts you can use
-
-Take the HTML from the template, and use only classes that are in `assets/note.css`. Benzene, the owner's chemistry notebook app, reads these names when it imports a note.
-
-| Class | Use it for |
+| Write | To get |
 |---|---|
-| `fig` with `rows` | Drawings stacked in one column, with a `figcaption` |
-| `fig` with `figgrid`, `cell`, `lab` | Drawings side by side, each with a label |
-| `figpair` | Two whole figures side by side |
-| `split` with `facts` | A small drawing on the left, its explanation on the right |
-| `tablewrap dtable`, `ttable`, `rtable` | A small, medium or wide table. In `rtable` the last column is for sources. Group rows use `<th colspan="…" scope="rowgroup">`. |
-| `rv wide` | A Review notes block across the full width |
-| `qfig` | A drawing inside a question or answer |
-| `prose` | Plain paragraphs, at most three in a row |
+| `## Before you start` before the first section | A box at the top |
+| `=== Part 1 · Ch. 1–3 \| Title` | A part that groups sections (long notes only) |
+| `# Title \| source · short remark` | A numbered section |
+| `## Title \| source` | A card. `## [copy] …` is the vermilion card, `## [practice] …` holds questions. |
+| `### Worked example: Title \| source` | An example inside a card; `---` ends it early |
+| `### Heading` in a `[copy]` card | A block of that card; add ` (wide)` for full width |
+| `label :: text` | A labelled line, for `[copy]` cards |
+| `- item`, `1. step` | A list, or numbered steps |
+| `!eq text`, `!copy text` | A formula on its own line; the second is framed for copying |
+| A Markdown table | A table. `\| # Group \|` is a group row. A line `!copy` just before it frames it. |
+| `? question \| source`, then `: answer` | A practice question. Everything up to the next `?` belongs to the answer. |
+| `!draw …`, then `!cap caption` | A drawing (below). Several `!draw` lines make one figure. End each with ` // label` to put them side by side. |
 
-## Rules for the content
-
-- **The materials come first.** Use the course's notation, names and conventions. If you add something the materials do not cover, mark it "(not in your materials)".
-- **Exam codes come only from the owner's own papers.** `F25 2d` is final 2025, problem 2d; `E2-25 4a` is Exam 2 2025; `PS1-26` is problem set 1, 2026; `PE1-24` is a 2024 practice exam. With no past papers, leave out `seenrow`, tag the first card "what to be able to do", and never claim that something is on the exam.
-- **Work out every answer yourself** and check it a second way. Recalculate all numbers, with units.
-- **Write new practice questions** in the style of the exams, marked `like F24 3` when one is modelled on a real question.
-- **This repo is public.** Never commit the uploaded files. Never copy exam questions, keys, slides, textbook passages or their figures into a note; explain in your own words and redraw. Leave out names, grades and student numbers.
-
-## By subject
-
-- **Chemistry:** write formulas with tags, `H<sub>2</sub>O`, `H<sub>3</sub>O<sup>+</sup>`, and use "−" for negative charges. Make structures and mechanisms with `tools/structures.py` (its first lines explain how). Do not draw molecules by hand unless you cannot run code. Name the columns of a reagent table "To make" and "Reagents". Write simple equations with tags too, because Benzene cannot read TeX.
-- **Math, physics, statistics, economics:** write TeX between `\(` and `\)`, or `\[` and `\]` for a display line. Say what every symbol means the first time it appears.
-- **Biology:** show pathways and cycles as simple SVG diagrams, and comparisons as tables.
-- **Programming:** put code in `<pre><code>`, and trace what it does in a worked example.
-- **Humanities and social sciences:** use tables for theories, evidence and dates. Practice questions are short-answer prompts, and each answer is a model response.
+Inside text: `**bold**`, `*italic*`, `[link](#s2-c1)`, `->` `<->` `<=>` for arrows, `_` and `^` for sub- and superscripts (`pK_a`, `sp^3`, `t_{1/2}`), braces for chemical formulas (`{H3O+}`, `{(CH3)3COH}`, `{SO4^2-}`), and TeX between `\(` and `\)` for real math.
 
 ## Drawings
 
-Draw figures as inline SVG with `width`, `height`, `viewBox` and an `aria-label`. Use only these colors, so drawings work in every style and in dark mode: `var(--ink)` for lines and labels, `var(--move)` for the part to look at, `var(--arrow)` for curved arrows, `var(--muted)` for secondary text, `var(--surface)` for fills, and `var(--move2)`, `var(--plum)` or `var(--kaki)` when more are needed. No image files, and no scripts, fonts or styles of your own.
+**Molecules and reactions** are written as SMILES, with details in braces:
+
+```
+!draw C=CC{propene} + [H]Br{lp 1:3} ->{slow} C[CH+]C{2° carbocation} + [Br-]{lp 0:4} | 0:0-1>1:0 1:0-1>1:1
+```
+
+- In braces after a molecule, separated by `;`: a caption, `lp 1:3` (atom 1 has 3 lone pairs), `tag 2:β` (a small label), `mark 2` (highlight an atom), `new 1-4` (highlight a bond), `show 0` (write out a carbon), `all` (write out every atom), `flip x`, `flip y`, `rot 30`, `ts` (transition state brackets).
+- Atoms count from 0 in the order of the SMILES. A written `[H]` counts too, so an arrow can point at it. Charges are drawn from the SMILES. `~` is a partial bond.
+- Arrows: `->`, `<->` (resonance), `<=>`. In braces: `{above | below}`, with ` / ` for a new line.
+- After ` | ` come curved arrows, as `structure:atom>structure:atom`. `0:0-1>1:0` goes from the bond between atoms 0 and 1 of the first structure to atom 0 of the second. End with `~-0.4` to bend it the other way.
+
+**Other drawings:**
+
+```
+!draw newman front=CH3,H,H back=CH3,H,H turn=180 {anti}
+!draw chair 1u=CH3 3d=OH num
+!draw energy 0:R–Br 22:TS1 12:R^+ 16:TS2 -7:R–OH 0>1:E_a {SN1}
+!draw ir 3300 broad strong O–H; 1715 strong C=O {a carboxylic acid}
+```
+
+- `newman`: groups clockwise from the top; `turn` is the angle between the two first groups. `*` after a group highlights it.
+- `chair`: `1u` is up on carbon 1 and `3d` is down on carbon 3, so axial and equatorial come out right by themselves. `flip` draws the other chair, `H` adds all hydrogens, `num` numbers the ring.
+- `energy`: heights and labels from left to right (`~` for a space, `\` for a new line). `0>1:E_a` marks a height difference. `/ 0 12 -7` adds a second, dashed curve.
+- `ir`: position, then broad, sharp, strong, medium or weak, then a label.
+- `orbital` with `s`, `p`, `sp3`, `sp2`, `sp`, `sigma`, `pi`, `ethene`, `ethyne` or `cation`: ready-made orbital pictures.
+
+For anything else, write an inline `<svg>` with `width`, `height`, `viewBox` and an `aria-label`. Use only `var(--ink)` for lines, `var(--move)` for the part to look at, `var(--arrow)`, `var(--muted)`, `var(--surface)`, `var(--move2)`, `var(--plum)` and `var(--kaki)`, so that it works in every style and in dark mode.
+
+Always look at the finished drawings, and check the chemistry: wedges, charges, and where each arrow starts and ends.
+
+## Rules for the content
+
+- **The materials come first.** Use the course's order, notation and conventions. If you add something the materials do not cover, say so.
+- **Get it right.** Work out every answer yourself and check it a second way. Recalculate all numbers, with units.
+- **Write plainly.** Short sentences, everyday words, one idea at a time. Say why, not only what. No filler. Use the language of the materials unless the owner asks for another.
+- **This repo is public.** Never commit the uploaded files. Never copy exam questions, keys, slides, textbook passages or their figures; explain in your own words and redraw. Leave out names, grades and student numbers.
+
+## By subject
+
+- **Chemistry:** draw structures with `!draw`, never by hand. Show mechanisms with curved arrows, one step per line. Name the columns of a reagent table "To make" and "Reagents". Avoid TeX, because Benzene, the owner's chemistry app, cannot read it. (The page's "Save as a file" button makes the file that Benzene imports.)
+- **Math, physics, statistics, economics:** use TeX. Say what every symbol means the first time it appears.
+- **Biology:** show pathways as simple SVG diagrams, and comparisons as tables.
+- **Humanities and social sciences:** use tables for theories, evidence and dates. Practice answers are short model responses.
 
 ## Adding a style
 
-A style changes the background and colors of every page at once. No note, and nothing in `note.css`, has to change.
+A style changes the background and colors of every page at once. No note has to change.
 
 1. Copy `assets/styles/zhihu.css` to `assets/styles/<id>.css`, with a short lowercase id, and change the values. The comments in that file say what each one does. Set every color for light and for dark. `--page` can hold a gradient or a pattern drawn with CSS.
 2. Add the id and its display name to the list at the top of `assets/theme.js`. The first style in the list is the default, so add new ones at the end unless the owner wants a new default.
@@ -109,15 +120,10 @@ A style changes the background and colors of every page at once. No note, and no
 
 To change an existing style, edit only its file. To remove one, delete its file and its line in the list.
 
-## Checklist
+## Checklist for a note
 
-For a note:
-
-- [ ] `data-template` is gone, and none of the template's sample content is left
-- [ ] `<h1>` matches the title in `catalog.js`, and `data-seal` matches the course
-- [ ] Sections are numbered 1, 2, 3 … with ids `s1`, `s2`, `s3` …, cards are `s1-c1`, `s1-c2` …, and no id is used twice
-- [ ] Every section has What earns the points, Review notes, Traps and Practice
-- [ ] Every question has a full answer, and every number has been recalculated
-- [ ] Every exam code and source tag points to the right place
-- [ ] No added `<style>`, `<script>`, new classes, or fixed colors such as `#000`
-- [ ] `catalog.js` is still valid after the "="
+- [ ] None of the template's sample text is left
+- [ ] The title matches `catalog.js`, `data-seal` matches the course, and `catalog.js` is still valid after the "="
+- [ ] Every section has a `[copy]` card and a `[practice]` card, and every `?` has a `: ` answer
+- [ ] Every brace is closed, and no drawing shows an error on the page
+- [ ] Every number and every structure has been checked
