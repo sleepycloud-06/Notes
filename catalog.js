@@ -275,6 +275,13 @@ window.CATALOG = {
           "covers": "Weller chapter 21: lanthanoids and actinoids, buried 4f and wider 5f orbitals, the lanthanoid contraction, oxidation states, separation, compounds and complexes, the uranyl ion, uranium chemistry, nuclear fuel and the heavy actinoids, with problems in exam style.",
           "topics": ["lanthanoids", "lanthanides", "actinoids", "actinides", "rare earths", "4f orbitals", "5f orbitals", "lanthanoid contraction", "europium", "cerium", "ion exchange", "solvent extraction", "neodymium magnets", "uranyl", "Frost diagram", "uranium hexafluoride", "enrichment", "fission", "plutonium", "americium", "镧系元素", "锕系元素", "稀土", "镧系收缩", "铀酰离子", "核燃料"],
           "updated": "2026-12-22"
+        },
+        {
+          "file": "unit20-solid-state.html",
+          "title": "Unit 20: Advanced Solid-State Chemistry",
+          "covers": "Weller chapter 25: making solids, solid solutions, alloys and Zintl phases, shear planes, 3d monoxides, corundum, spinels, rhenium trioxide, perovskites and layered cuprates, glasses, nitrides and fluorides, layered sulfides and intercalation, fullerides, one-dimensional metals and molecular magnets, with problems in exam style.",
+          "topics": ["solid-state synthesis", "chemical vapour transport", "hydrothermal synthesis", "solid solution", "alloy", "Zintl phase", "shear plane", "nonstoichiometry", "monoxides", "hopping", "antiferromagnetism", "corundum", "spinel", "rhenium trioxide", "tungsten bronze", "perovskite", "barium titanate", "ferroelectric", "piezoelectric", "cuprate", "glass", "Zachariasen", "nitride", "oxide-nitride", "intercalation", "Chevrel phase", "fulleride", "KCP", "Peierls", "single-molecule magnet", "固体化学", "钙钛矿", "尖晶石", "玻璃", "插层"],
+          "updated": "2026-12-22"
         }
       ]
     }
