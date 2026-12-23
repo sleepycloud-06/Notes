@@ -182,8 +182,8 @@ window.CATALOG = {
           "file": "unit1-atoms.html",
           "title": "Unit 1: Atoms and Periodic Trends",
           "covers": "Weller chapters 1 and 9: orbitals and nodes, radial functions and penetration, effective nuclear charge and Slater's rules, electron configurations of atoms and ions, radii, ionization energy, electron affinity, electronegativity and enthalpies of atomization, with problems in exam style.",
-          "topics": ["quantum numbers", "orbitals", "nodes", "radial distribution function", "penetration", "shielding", "effective nuclear charge", "Slater's rules", "electron configuration", "Hund's rule", "exchange energy", "ionic radius", "lanthanide contraction", "ionization energy", "electron affinity", "electronegativity", "原子轨道", "屏蔽效应", "有效核电荷", "镧系收缩", "电离能"],
-          "updated": "2026-12-22"
+          "topics": ["quantum numbers", "orbitals", "nodes", "radial distribution function", "penetration", "shielding", "effective nuclear charge", "Slater's rules", "electron configuration", "Hund's rule", "exchange energy", "ionic radius", "lanthanide contraction", "ionization energy", "electron affinity", "electronegativity", "de Broglie wavelength", "uncertainty principle", "wavefunction", "原子轨道", "屏蔽效应", "有效核电荷", "镧系收缩", "电离能"],
+          "updated": "2026-12-23"
         },
         {
           "file": "unit2-molecular-orbitals.html",
@@ -196,8 +196,8 @@ window.CATALOG = {
           "file": "unit3-symmetry.html",
           "title": "Unit 3: Molecular Symmetry",
           "covers": "Weller chapter 3: symmetry operations, finding the point group, polarity and chirality, character tables and reducible representations, infrared and Raman activity, all vibrations by the 3N method, carbonyl bands, projection operators, and the orbital diagrams of H2O, NH3 and BH3, with problems in exam style.",
-          "topics": ["symmetry operations", "point groups", "decision tree", "polarity", "chirality", "character tables", "reducible representations", "IR and Raman activity", "mutual exclusion", "3N method", "projection operator", "CO stretching bands", "SALCs", "orbital diagram of water", "对称性", "点群", "特征标表", "红外", "拉曼", "手性"],
-          "updated": "2026-12-22"
+          "topics": ["symmetry operations", "point groups", "decision tree", "polarity", "chirality", "character tables", "reducible representations", "IR and Raman activity", "mutual exclusion", "3N method", "projection operator", "CO stretching bands", "SALCs", "orbital diagram of water", "vibrations as SALCs", "对称性", "点群", "特征标表", "红外", "拉曼", "手性"],
+          "updated": "2026-12-23"
         },
         {
           "file": "unit4-solids.html",
@@ -210,22 +210,22 @@ window.CATALOG = {
           "file": "unit5-acids-and-bases.html",
           "title": "Unit 5: Acids and Bases",
           "covers": "Weller chapter 5: Brønsted acids, proton affinity, polyprotic acids and leveling, aqua acids and oxoacids, oxides, Lewis acids and bases, hard and soft, E and C parameters, and acids in other solvents, up to superacids, with problems in exam style.",
-          "topics": ["Brønsted acids", "proton affinity", "polyprotic acids", "leveling", "aqua acids", "oxoacids", "Pauling's rules", "amphoteric oxides", "Lewis acids", "boron halides", "hard and soft acids and bases", "HSAB", "Drago–Wayland equation", "superacids", "frustrated Lewis pairs", "酸碱", "路易斯酸", "软硬酸碱", "超强酸"],
-          "updated": "2026-12-22"
+          "topics": ["Brønsted acids", "proton affinity", "polyprotic acids", "leveling", "aqua acids", "oxoacids", "Pauling's rules", "amphoteric oxides", "Lewis acids", "boron halides", "hard and soft acids and bases", "HSAB", "Drago–Wayland equation", "superacids", "frustrated Lewis pairs", "acid catalysis", "solid acids", "silica surface", "酸碱", "路易斯酸", "软硬酸碱", "超强酸"],
+          "updated": "2026-12-23"
         },
         {
           "file": "unit6-redox.html",
           "title": "Unit 6: Oxidation and Reduction",
           "covers": "Weller chapter 6: standard potentials, the Nernst equation, why metals are noble, what water allows, disproportionation, Latimer and Frost diagrams, Pourbaix diagrams, the effect of ligands, and the Ellingham diagram, with problems in exam style.",
-          "topics": ["standard potential", "Nernst equation", "hydration enthalpy", "noble metals", "stability field of water", "disproportionation", "comproportionation", "Latimer diagram", "Frost diagram", "Pourbaix diagram", "complexation and potential", "Ellingham diagram", "extraction of metals", "氧化还原", "标准电势", "歧化", "能斯特方程"],
-          "updated": "2026-12-22"
+          "topics": ["standard potential", "Nernst equation", "hydration enthalpy", "noble metals", "stability field of water", "disproportionation", "comproportionation", "Latimer diagram", "Frost diagram", "Pourbaix diagram", "complexation and potential", "Ellingham diagram", "extraction of metals", "natural waters", "electrocatalyst", "overpotential", "氧化还原", "标准电势", "歧化", "能斯特方程"],
+          "updated": "2026-12-23"
         },
         {
           "file": "unit7-main-group.html",
           "title": "Unit 7: Main-Group Chemistry",
-          "covers": "Weller chapters 9 to 19, selected topics: periodic patterns, hydrogen and hydrides, Groups 1 and 2, boron clusters and Wade's rules, carbon and silicates, nitrogen to sulfur, halogens and xenon, with problems in exam style.",
-          "topics": ["diagonal relationship", "inert pair effect", "alternation effect", "hydrides", "hydrogen bond", "alkali metals", "crown ethers", "solvated electrons", "boranes", "Wade's rules", "silicates", "silicones", "Haber process", "Ostwald process", "phosphorus", "sulfuric acid", "interhalogens", "xenon fluorides", "主族元素", "惰性电子对", "硼烷", "硅酸盐"],
-          "updated": "2026-12-22"
+          "covers": "Weller chapters 9 to 19, selected topics: periodic patterns, hydrogen and hydrides, Groups 1 and 2, boron clusters and Wade's rules, carbon and silicates, nitrogen to sulfur, halogens and xenon, and at the end the trends across the whole table, with problems in exam style.",
+          "topics": ["diagonal relationship", "inert pair effect", "alternation effect", "hydrides", "hydrogen bond", "alkali metals", "crown ethers", "solvated electrons", "boranes", "Wade's rules", "silicates", "silicones", "Haber process", "Ostwald process", "phosphorus", "sulfuric acid", "interhalogens", "xenon fluorides", "periodic trends", "metallic character", "Goldschmidt classification", "amphoteric oxides", "bond enthalpy trends", "主族元素", "周期律", "惰性电子对", "硼烷", "硅酸盐"],
+          "updated": "2026-12-23"
         },
         {
           "file": "unit8-coordination-compounds.html",
@@ -252,15 +252,15 @@ window.CATALOG = {
           "file": "unit11-reactions.html",
           "title": "Unit 11: Reactions of Complexes",
           "covers": "Weller chapter 23: labile and inert complexes, associative, dissociative and interchange mechanisms, substitution at square-planar and octahedral complexes, the trans effect, base hydrolysis, electron transfer, and reactions started by light, with problems in exam style.",
-          "topics": ["labile", "inert", "substitution mechanism", "associative", "dissociative", "interchange", "rate law", "square planar", "trans effect", "trans influence", "nucleophilicity", "cisplatin", "base hydrolysis", "inner sphere", "outer sphere", "Marcus theory", "photochemistry", "quantum yield", "反应机理", "配体取代", "反位效应", "电子转移"],
-          "updated": "2026-12-22"
+          "topics": ["labile", "inert", "substitution mechanism", "associative", "dissociative", "interchange", "rate law", "square planar", "trans effect", "trans influence", "nucleophilicity", "cisplatin", "base hydrolysis", "inner sphere", "outer sphere", "Marcus theory", "photochemistry", "quantum yield", "PtPOP", "反应机理", "配体取代", "反位效应", "电子转移"],
+          "updated": "2026-12-23"
         },
         {
           "file": "unit12-organometallics.html",
           "title": "Unit 12: Organometallic Chemistry",
-          "covers": "Weller chapter 24, with parts of chapter 31: counting to 18 electrons, metal carbonyls and back-bonding, alkenes, hydrogen, phosphines, carbenes, allyl and Cp, metal–metal bonds and clusters, the basic reaction steps, and catalytic cycles, with problems in exam style.",
-          "topics": ["18-electron rule", "L and X ligands", "hapticity", "metal carbonyls", "back-bonding", "infrared of CO", "ferrocene", "allyl", "indenyl effect", "carbenes", "metal–metal bonds", "quadruple bond", "clusters", "isolobal", "oxidative addition", "reductive elimination", "migratory insertion", "β-hydride elimination", "σ-bond metathesis", "cyclometallation", "Wilkinson catalyst", "Monsanto process", "Wacker process", "cross-coupling", "heterogeneous catalysis", "有机金属", "十八电子规则", "反馈键", "催化循环"],
-          "updated": "2026-12-22"
+          "covers": "Weller chapter 24, with parts of chapter 31: counting to 18 electrons, metal carbonyls and back-bonding, alkenes, hydrogen, phosphines, carbenes, allyl and Cp, metal–metal bonds and clusters, the basic reaction steps, catalytic cycles, and dienes, agostic hydrogens, dinitrogen and nitrosyl ligands, with problems in exam style.",
+          "topics": ["18-electron rule", "L and X ligands", "hapticity", "metal carbonyls", "back-bonding", "infrared of CO", "ferrocene", "allyl", "indenyl effect", "carbenes", "metal–metal bonds", "quadruple bond", "clusters", "isolobal", "oxidative addition", "reductive elimination", "migratory insertion", "β-hydride elimination", "σ-bond metathesis", "cyclometallation", "Wilkinson catalyst", "Monsanto process", "Wacker process", "cross-coupling", "heterogeneous catalysis", "cyclooctadiene", "butadiene", "cyclobutadiene", "agostic", "dinitrogen complex", "nitrosyl", "有机金属", "十八电子规则", "反馈键", "催化循环"],
+          "updated": "2026-12-23"
         },
         {
           "file": "unit13-techniques.html",
@@ -287,8 +287,8 @@ window.CATALOG = {
           "file": "unit16-nitrogen-oxygen-groups.html",
           "title": "Unit 16: The Nitrogen and Oxygen Groups",
           "covers": "Weller chapters 16 and 17 in detail: why nitrogen is inert, hydrazine, nitrides and azides, the oxides and acids of nitrogen, forms and compounds of phosphorus, condensed phosphates and phosphazenes, arsenic to bismuth, dioxygen and its spin states, ozone and peroxide, sulfur, selenium and tellurium, metal sulfides, sulfur–nitrogen rings and the oxoanions of sulfur, with problems in exam style.",
-          "topics": ["nitrogen", "ammonia", "hydrazine", "azide", "nitride", "nitric oxide", "nitrogen dioxide", "nitrite", "nitrate", "aqua regia", "phosphorus", "phosphine", "phosphorus pentachloride", "polyphosphate", "phosphazene", "arsenic", "antimony", "bismuth", "dioxygen", "singlet oxygen", "ozone", "hydrogen peroxide", "superoxide", "sulfur", "selenium", "tellurium", "sulfide", "sulfuric acid", "thiosulfate", "dithionite", "peroxodisulfate", "氮", "磷", "砷", "氧", "硫", "臭氧", "过氧化氢", "硝酸"],
-          "updated": "2026-12-22"
+          "topics": ["nitrogen", "ammonia", "hydrazine", "azide", "nitride", "nitric oxide", "nitrogen dioxide", "nitrite", "nitrate", "aqua regia", "phosphorus", "phosphine", "phosphorus pentachloride", "polyphosphate", "phosphazene", "phosphides", "arsenic", "antimony", "bismuth", "dioxygen", "singlet oxygen", "ozone", "hydrogen peroxide", "superoxide", "sulfur", "selenium", "tellurium", "sulfide", "sulfuric acid", "thiosulfate", "dithionite", "peroxodisulfate", "氮", "磷", "砷", "氧", "硫", "臭氧", "过氧化氢", "硝酸"],
+          "updated": "2026-12-23"
         },
         {
           "file": "unit17-halogens-noble-gases.html",
@@ -321,9 +321,9 @@ window.CATALOG = {
         {
           "file": "unit21-life-and-medicine.html",
           "title": "Unit 21: Metals in Life and Medicine",
-          "covers": "Weller chapters 26 and 32: ions across membranes, calcium signals, the ligands of proteins, iron uptake, hemoglobin, cytochromes, iron–sulfur clusters and blue copper, zinc enzymes, cytochrome P450, photosynthesis, vitamin B12, hydrogenase and nitrogenase, and inorganic medicines from cisplatin to MRI, with problems in exam style.",
-          "topics": ["bioinorganic chemistry", "ion channel", "sodium pump", "calmodulin", "siderophore", "transferrin", "ferritin", "myoglobin", "hemoglobin", "cooperativity", "hemocyanin", "cytochrome", "iron–sulfur cluster", "blue copper", "carbonic anhydrase", "carboxypeptidase", "cytochrome P450", "compound I", "cytochrome c oxidase", "oxygen-evolving complex", "cobalamin", "hydrogenase", "nitrogenase", "FeMoco", "molybdenum enzymes", "zinc finger", "cisplatin", "gold drugs", "MRI contrast agent", "technetium", "chelation therapy", "生物无机化学", "血红蛋白", "铁硫簇", "固氮酶", "顺铂"],
-          "updated": "2026-12-22"
+          "covers": "Weller chapters 26 and 32: ions across membranes, calcium signals, the ligands of proteins, iron uptake, hemoglobin, cytochromes, iron–sulfur clusters and blue copper, zinc enzymes, cytochrome P450, photosynthesis, vitamin B12, hydrogenase and nitrogenase, and inorganic medicines from cisplatin to MRI, malaria, antiviral complexes and nanoparticles, with problems in exam style.",
+          "topics": ["bioinorganic chemistry", "ion channel", "sodium pump", "calmodulin", "siderophore", "transferrin", "ferritin", "myoglobin", "hemoglobin", "cooperativity", "hemocyanin", "cytochrome", "iron–sulfur cluster", "blue copper", "carbonic anhydrase", "carboxypeptidase", "cytochrome P450", "compound I", "cytochrome c oxidase", "oxygen-evolving complex", "cobalamin", "hydrogenase", "nitrogenase", "FeMoco", "molybdenum enzymes", "zinc finger", "cisplatin", "gold drugs", "MRI contrast agent", "technetium", "chelation therapy", "malaria", "hemozoin", "ferroquine", "antiviral", "directed evolution", "drug delivery", "生物无机化学", "血红蛋白", "铁硫簇", "固氮酶", "顺铂"],
+          "updated": "2026-12-23"
         },
         {
           "file": "unit22-catalysis-green.html",
@@ -336,8 +336,8 @@ window.CATALOG = {
           "file": "unit23-nano-and-porous.html",
           "title": "Unit 23: Nanomaterials and Porous Frameworks",
           "covers": "Weller chapters 28 and 29 (with 25.16 and 25.17): surface and size, nucleation and growth, gold and silver particles, quantum dots, plasmons, nanotubes, graphene, quantum wells, mesoporous silica and composites, zeolites and clays, metal–organic frameworks, isotherms, gas storage and carbon capture, with problems in exam style.",
-          "topics": ["nanoparticle", "surface-to-volume ratio", "nucleation", "Ostwald ripening", "capping agent", "core–shell", "quantum dot", "quantum confinement", "plasmon", "carbon nanotube", "graphene", "quantum well", "superlattice", "mesoporous silica", "MCM-41", "zeolite", "Löwenstein rule", "structure-directing agent", "ion exchange", "molecular sieve", "clay", "MOF", "MOF-5", "HKUST-1", "ZIF-8", "UiO-66", "COF", "HOF", "isotherm", "working capacity", "carbon capture", "纳米材料", "量子点", "石墨烯", "沸石", "金属有机框架", "吸附"],
-          "updated": "2026-12-22"
+          "topics": ["nanoparticle", "surface-to-volume ratio", "nucleation", "Ostwald ripening", "capping agent", "core–shell", "quantum dot", "quantum confinement", "plasmon", "carbon nanotube", "graphene", "quantum well", "superlattice", "mesoporous silica", "MCM-41", "zeolite", "Löwenstein rule", "structure-directing agent", "ion exchange", "molecular sieve", "clay", "titanosilicate", "ETS-10", "MOF", "MOF-5", "HKUST-1", "ZIF-8", "UiO-66", "COF", "HOF", "isotherm", "working capacity", "carbon capture", "纳米材料", "量子点", "石墨烯", "沸石", "金属有机框架", "吸附"],
+          "updated": "2026-12-23"
         },
         {
           "file": "unit24-energy.html",

@@ -18,11 +18,12 @@ The potential of Co(III)/Co(II) depends on who sits around the ion:
 
 With water around it Co(III) is one of the strongest oxidizing agents, and it sets {O2} free. With ammonia {O2} from the air is enough to *make* Co(III). The stronger the ligand, the larger the gain of low-spin d^6 (t_{2g}^6, −2.4 Δ_o). These complexes are also **inert**, and so Alfred Werner could sort their isomers ([Unit 8](https://sleepycloud-06.github.io/Notes/courses/chem-201/unit8-coordination-compounds.html)).
 
-### Worked example: How much better does ammonia hold {Co^3+}?
-1. **The potential drops** from +1.92 to +0.11 V: by 1.81 V.
+### Worked example: How tightly does phenanthroline hold {Co^3+}?
+For {[Co(phen)3]^2+} log β_3 = 20 has been measured. For the Co(III) complex it is too large to measure.
+1. **The potential drops** from +1.92 to +0.33 V: by 1.59 V.
 2. **Each 0.0592 V is a factor of ten** (one electron).
-3. **Ratio:** 1.81/0.0592 = 30.6. β({Co^3+})/β({Co^2+}) = **4 × 10^30**.
-4. **With β_6({Co^2+}) = 10^5:** β_6({Co^3+}) is about 10^{35}.
+3. **Ratio:** 1.59/0.0592 = 26.9. β({Co^3+})/β({Co^2+}) = **7 × 10^26**.
+4. **So** log β_3 of {[Co(phen)3]^3+} is about 20 + 27 = **47**. A voltmeter measures what no balance can.
 
 ## Rhodium and iridium: made for catalysis | Weller 20.9
 Rare, noble, and at home in two states:

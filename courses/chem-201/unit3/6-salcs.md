@@ -81,6 +81,15 @@ These are the three combinations of the drawing for {BH3} above. In the first on
 
 E 种类要两个组合：第一个直接得到，第二个用 ψ_2、ψ_3 出发的结果相减。
 
+## The same pictures for vibrations | Weller 3.8
+Take the pictures of the outer orbitals and read each sign as a movement: + means that this bond gets longer, − that it gets shorter. The symmetry is the same, so the work is already done.
+
+### Worked example: The four Pt–Cl stretches of {[PtCl4]^2-}
+1. **The four outer orbitals** of a square (D_{4h}) give A_{1g} + B_{1g} + E_u.
+2. **Read them as movements.** A_{1g}: all four bonds breathe together. B_{1g}: two opposite ones get longer, the other two shorter. E_u (a pair): one bond longer, the opposite one shorter.
+3. **Who is seen?** Only E_u moves the center of charge: **infrared**. A_{1g} and B_{1g} are g: **Raman**.
+4. **Result:** one IR band, two Raman bands, and none in both. With a center of inversion it must be so (section 5).
+
 ## Common confusions | why each one is tempting
 - **“SALCs are new orbitals that the H atoms really have.”** They are a way of bookkeeping: the same three orbitals, sorted by symmetry.
 - **“Each bond of {NH3} is one orbital.”** The three N–H bonds are equal, but the bonding orbitals are 1a_1 and a pair 1e, and each covers the whole molecule.
@@ -112,3 +121,6 @@ evidence :: four bands in the photoelectron spectrum
 
 ? Suppose water were linear. Which orbital of the diagram would lose most, and why does the molecule bend? | harder
 : In a linear molecule 2p_z (now perpendicular to the axis) finds no partner, just like 2p_x. Both would be nonbonding lone pairs. When the molecule bends, 2p_z meets the a_1 combination of the H atoms and mixes with 2s. The orbital **2a_1** goes down. It holds two electrons, so bending pays. {BeH2} has no electrons there and stays linear.
+
+? The six outer orbitals of an octahedron give A_{1g} + E_g + T_{1u}. How many M–L stretching bands do you expect for {[PtCl6]^2-} in the IR and in the Raman spectrum? What changes for *trans*-{[PtCl4Br2]^2-}, if you look only at the four Pt–Cl bonds? | signs as movements
+: Octahedron: **1 IR** (T_{1u}) and **2 Raman** (A_{1g}, E_g). The four Pt–Cl bonds of the *trans* complex form a square, D_{4h}: A_{1g} + B_{1g} + E_u, again **1 IR and 2 Raman**, but the threefold T_{1u} is now only a pair.

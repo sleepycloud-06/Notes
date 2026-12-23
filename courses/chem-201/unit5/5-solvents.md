@@ -1,4 +1,4 @@
-# Beyond water | Weller 5.12–5.17 · superacids and other solvents
+# Beyond water | Weller 5.12–5.18 · superacids and other solvents
 
 ## Other solvents, other rules | Weller 5.14–5.15
 Water is only one solvent. Many others split by themselves in the same way, and each has its own strongest acid and strongest base.
@@ -42,6 +42,30 @@ An acid and a base in one flask normally bind each other and are quiet. But if b
 
 Such a pair can split {H2} between them, a reaction that otherwise needs a metal such as platinum. The first example was found in 2006 with a phosphine and a borane of the type {B(C6F5)3}. Today such pairs are used to add hydrogen to organic molecules without any metal.
 
+## Acids and bases as catalysts | Weller 5.16
+A catalyst takes part and comes out again. Acids and bases do this in three ways:
+
+- **Specific acid catalysis.** The solvent carries the proton: {H3O+}. It puts {H+} on the molecule *before* the slow step. So only the pH counts, not which acid made it.
+- **General acid or base catalysis.** The proton moves *during* the slow step. So every acid or base in the solution helps, also a weak one. A buffer of the same pH works faster when it is more concentrated. Enzymes work this way, with their side chains.
+- **Lewis acid catalysis.** {AlCl3} pulls {Cl-} away from RCl. What is left is nearly a carbocation, and it attacks a benzene ring (Friedel–Crafts). At the end {[AlCl4]-} takes the proton: HCl leaves, and {AlCl3} is free again.
+
+### Worked example: Specific or general?
+A hydrolysis is measured at pH 5.0 with 0.05, 0.10 and 0.20 mol/L of acetate buffer. k = 2.1, 3.2 and 5.4 × 10^-4 s^-1.
+1. **The pH is the same** in all three. Specific catalysis would give the same k.
+2. **k grows** by 1.1 for each 0.05 mol/L of buffer: k = 1.0 + 22 c (in 10^-4 s^-1).
+3. **So the buffer takes part:** general catalysis. The rest at c = 0, 1.0 × 10^-4 s^-1, belongs to {H3O+} and water.
+
+## Acids that are solids | Weller 5.18
+A surface can be an acid, too:
+
+<svg xmlns="http://www.w3.org/2000/svg" width="436" height="214" viewBox="0 0 436 214" role="img" aria-label="Three surfaces. On silica an OH group on silicon is a weak acid. In an aluminosilicate the OH group between silicon and aluminum is a strong Bronsted acid. After heating water has left, and an aluminum atom with three neighbors is a Lewis acid" font-size="13.5" fill="var(--ink)"><rect x="10" y="118" width="128" height="22" rx="3" fill="var(--muted)" stroke="none" stroke-width="0" fill-opacity=".22"/><rect x="158" y="118" width="128" height="22" rx="3" fill="var(--muted)" stroke="none" stroke-width="0" fill-opacity=".22"/><rect x="305" y="118" width="122" height="22" rx="3" fill="var(--muted)" stroke="none" stroke-width="0" fill-opacity=".22"/><text x="48" y="108" text-anchor="middle" font-weight="700">Si</text><path d="M48 112L36 126" fill="none" stroke="var(--ink)" stroke-width="1.6"/><path d="M48 112L60 126" fill="none" stroke="var(--ink)" stroke-width="1.6"/><path d="M48 94L48 78" fill="none" stroke="var(--ink)" stroke-width="1.6"/><text x="48" y="72" text-anchor="middle" fill="var(--arrow)" font-weight="700">OH</text><text x="100" y="108" text-anchor="middle" font-weight="700">Si</text><path d="M100 112L88 126" fill="none" stroke="var(--ink)" stroke-width="1.6"/><path d="M100 112L112 126" fill="none" stroke="var(--ink)" stroke-width="1.6"/><path d="M100 94L100 78" fill="none" stroke="var(--ink)" stroke-width="1.6"/><text x="100" y="72" text-anchor="middle" fill="var(--arrow)" font-weight="700">OH</text><path d="M58 104L68 104" fill="none" stroke="var(--ink)" stroke-width="1.6"/><text x="75" y="109" text-anchor="middle">O</text><path d="M82 104L90 104" fill="none" stroke="var(--ink)" stroke-width="1.6"/><text x="190" y="108" text-anchor="middle" font-weight="700">Si</text><text x="254" y="108" text-anchor="middle" fill="var(--kaki)" font-weight="700">Al</text><text x="222" y="84" text-anchor="middle" font-weight="700">O</text><path d="M197 98L214 85" fill="none" stroke="var(--ink)" stroke-width="1.6"/><path d="M230 85L247 98" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-dasharray="4 3"/><path d="M222 70L222 58" fill="none" stroke="var(--ink)" stroke-width="1.6"/><text x="222" y="52" text-anchor="middle" font-size="16" fill="var(--move)" font-weight="700">H</text><path d="M190 112L178 126" fill="none" stroke="var(--ink)" stroke-width="1.6"/><path d="M190 112L202 126" fill="none" stroke="var(--ink)" stroke-width="1.6"/><path d="M254 112L242 126" fill="none" stroke="var(--ink)" stroke-width="1.6"/><path d="M254 112L266 126" fill="none" stroke="var(--ink)" stroke-width="1.6"/><text x="366" y="100" text-anchor="middle" font-size="15" fill="var(--kaki)" font-weight="700">Al</text><path d="M358 104L342 120" fill="none" stroke="var(--ink)" stroke-width="1.6"/><path d="M374 104L390 120" fill="none" stroke="var(--ink)" stroke-width="1.6"/><path d="M366 105L366 121" fill="none" stroke="var(--ink)" stroke-width="1.6"/><path d="M366 86C353.6 78.5 349.6 52.7 366 52C382.4 52.7 378.4 78.5 366 86Z" fill="var(--surface)" stroke="var(--kaki)" stroke-width="1.5" stroke-linejoin="round"/><text x="74" y="162" text-anchor="middle" fill="var(--arrow)" font-weight="700">Si–OH</text><text x="74" y="180" text-anchor="middle" font-size="12.5">weak, like acetic acid</text><text x="222" y="162" text-anchor="middle" fill="var(--move)" font-weight="700">Si–O(H)–Al</text><text x="222" y="180" text-anchor="middle" font-size="12.5">strong Brønsted acid</text><text x="366" y="162" text-anchor="middle" fill="var(--kaki)" font-weight="700">Al with 3 O</text><text x="366" y="180" text-anchor="middle" font-size="12.5">Lewis acid</text><path d="M286 92L311 92" fill="none" stroke="var(--ink)" stroke-width="1.6"/><path d="M318 92L309 95.8L309 88.2Z" fill="var(--ink)"/><text x="302" y="82" text-anchor="middle" font-size="12.5" fill="var(--muted)">heat</text><text x="302" y="110" text-anchor="middle" font-size="12" fill="var(--muted)">−H<tspan dy="3.1" font-size="8.9">2</tspan><tspan dy="-3.1">O</tspan></text><text x="74" y="204" text-anchor="middle" font-size="12.5" fill="var(--muted)">silica</text><text x="294" y="204" text-anchor="middle" font-size="12.5" fill="var(--muted)">aluminosilicate, before and after 500 °C</text></svg>
+
+- **Silica** is covered with Si–OH groups, about as acidic as acetic acid. They also serve as hooks: Si–OH + Cl–Si{R3} -> Si–O–Si{R3} + HCl. In this way glass and chromatography columns get a greasy coat.
+- **Put Al in place of some Si** and each Al brings one negative charge. The {H+} that belongs to it sits on the bridge and is very acidic.
+- **Heat** drives two OH groups out as water and leaves aluminum with three neighbors, a strong Lewis acid.
+
+Zeolites ([Unit 23](https://sleepycloud-06.github.io/Notes/courses/chem-201/unit23-nano-and-porous.html)) and clays are such solids. Industry loves them: one filters them off, nothing corrodes, and there is no waste to neutralize ([Unit 22](https://sleepycloud-06.github.io/Notes/courses/chem-201/unit22-catalysis-green.html)).
+
 ## Common confusions | why each one is tempting
 - **“A superacid is an acid with a pH below 0.”** 10 M HCl has a pH below 0 and is no superacid. A superacid is stronger than pure {H2SO4}.
 - **“{[SbF6]-} is a strong base, because it is an anion.”** Its charge is spread over six F atoms, so it is one of the weakest bases.
@@ -75,3 +99,6 @@ result :: together they split {H2}
 
 ? {B(C6F5)3} is a strong Lewis acid, but {B(C6H5)3} is not strong enough for a frustrated pair with {H2}. Explain, and say why {BF3} would not work either. | harder
 : The fluorine atoms on the rings pull electrons away from boron, so {B(C6F5)3} is much **more acidic** than {B(C6H5)3}. {BF3} is acidic but **small**. It would simply form a bond with the phosphine, and the pair would no longer be frustrated.
+
+? The same clay turns toluene into benzyltoluene, once with benzyl chloride and once with benzyl alcohol. Which kind of acid site does each reaction need, and how could you switch one of them off? | what has to leave?
+: {Cl-} must be pulled away: a **Lewis site** (Al). OH must first become {OH2+} and leave as water: a **Brønsted site**. Heating to 500 °C removes the OH groups: fewer Brønsted sites, more Lewis sites.

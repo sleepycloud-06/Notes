@@ -70,6 +70,22 @@ A cross section shows four lobes. Going out along one lobe, the sign changes onc
 
 节点越多，波弯得越厉害，能量越高。这个规律在分子轨道里照样成立。
 
+## Waves, chances, and a limit | Weller 1.2
+Three ideas stand behind every orbital.
+
+- **Matter has a wavelength** (de Broglie, 1924): λ = h/(m·v). For a football it is absurdly small. For an electron it is about as long as an atom.
+- **Place and momentum cannot both be known exactly** (Heisenberg): Δx·Δp is at least h/4π. So electrons have no paths as planets do. One can only speak of chances.
+- **The wavefunction ψ** solves Schrödinger’s equation. Its square, ψ^2, gives the **probability** of finding the electron at a place. Where ψ changes its sign it is zero. This is a **node**, and there the electron is never found.
+
+Solutions exist only for certain energies, since the wave must fit into the space it has. That is where the fixed levels come from.
+
+### Worked example: Does an electron fit around hydrogen?
+In the oldest picture the electron of hydrogen runs around the nucleus at 2.19 × 10^6 m/s, 52.9 pm away.
+1. **Its wavelength:** λ = 6.63 × 10^-34/(9.11 × 10^-31 × 2.19 × 10^6) = 3.32 × 10^-10 m = **332 pm**.
+2. **The way around:** 2π × 52.9 = **332 pm**. Exactly one wave fits.
+3. **A football** (0.43 kg, 20 m/s): 6.63 × 10^-34/8.6 = 8 × 10^-35 m. Nobody can notice this wave.
+4. **What is wrong with the old picture:** the path. Only the length of the wave and the energy are right.
+
 ## Common confusions | why each one is tempting
 - **“The plus lobe is positively charged.”** The sign belongs to the wave, not to the electron. It only matters when two waves meet.
 - **“An electron has to jump through the node to get from one lobe to the other.”** It is a wave that fills both lobes at once, like a string that swings on both sides of its still point.
@@ -118,3 +134,6 @@ one electron :: E = −13.6 eV × Z^2/n^2
 : The function is zero where z^2 = r^2/3. Since z/r = cos θ, this means cos θ = ±0.577, so **θ = 54.7° and 125.3°**. All directions at a fixed angle from the z axis form a **cone**. So there are two cones, one above and one below, and they separate the ring from the two lobes.
 
 **思路** 角节点不一定是平面。d_{z²} 的两个角节点是两个圆锥面，数目仍然等于 l = 2。
+
+? An electron is known to be inside an atom, so Δx is about 100 pm. How uncertain is its speed? What does this say about its path? | h/4π = 5.27 × 10^-35 J s
+: Δp = 5.27 × 10^-35/10^-10 = 5.3 × 10^-25 kg m/s. Divided by 9.11 × 10^-31 kg: Δv = **5.8 × 10^5 m/s**. That is a good part of the speed itself (about 2 × 10^6 m/s). A **path** has no meaning.

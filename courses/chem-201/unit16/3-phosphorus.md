@@ -51,6 +51,15 @@ Below nitrogen the bonds are made of nearly pure p orbitals, at right angles. Th
 
 **{NF3} is no ligand, {PF3} is a good one.** In {NF3} the F atoms pull on a lone pair that is low already. {PF3} makes up for it: its P–F σ^{∗} orbital is large, low and mainly on P. It takes electrons back from the metal, as CO does: {[Ni(PF3)4]}.
 
+## Phosphides | Weller 16.8
+Heat a metal with red phosphorus, and nearly every ratio is possible, from {M4P} to {MP15}.
+
+- **Much metal** ({Fe3P}, {Ni2P}): hard, high-melting, conducting. Each P atom sits among six to nine metal atoms.
+- **One to one** (AlP, GaP, InP): semiconductors with the structure of ZnS ([Unit 15](https://sleepycloud-06.github.io/Notes/courses/chem-201/unit15-boron-carbon-groups.html)).
+- **Much phosphorus:** chains, layers and cages with P–P bonds, such as {[P7]^3-}. They melt lower and are semiconductors, too.
+
+Salts of the most electropositive metals react with water: {Ca3P2} + 6 {H2O} -> 3 {Ca(OH)2} + 2 {PH3}.
+
 ### 讲解: 画出磷的反应地图
 起点 {P4}。+ {Cl2} → {PCl3}（有孤对电子、三个易离去的 Cl）→ 再加 {Cl2} → {PCl5}。
 

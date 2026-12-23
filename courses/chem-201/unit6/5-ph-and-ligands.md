@@ -1,4 +1,4 @@
-# pH and ligands change the picture | Weller 6.6, 6.10–6.14 · Pourbaix diagrams
+# pH and ligands change the picture | Weller 6.6, 6.10–6.15 · Pourbaix diagrams
 
 ## A map of iron | Weller 6.14
 Potential and pH together decide which form of an element exists. A **Pourbaix diagram** is a map with pH as the horizontal axis and potential as the vertical one. Each area shows the stable form.
@@ -52,6 +52,28 @@ If one form becomes a solid, it is taken out of the solution, and the potential 
 
 !eq 2 {Cu^2+} + 4 {I-} -> 2 CuI + {I2}
 
+## Lakes, bogs and the sea | Weller 6.15
+Two numbers describe a natural water: its pH and its potential.
+
+- **The pH** is set by {CO2} from the air and by carbonate rocks: rain 5.6, lakes 6 to 8, the sea 8.1. Breathing makes {CO2} and lowers it. Photosynthesis uses {CO2} and raises it.
+- **The potential** is set by {O2} and by what rots. In contact with air it is high. In mud it falls to about 0 V.
+
+**With air** iron is Fe(III). But {Fe^3+} exists in solution only below pH 3. Above it iron is solid, brown FeO(OH). So a clear river contains almost none.
+
+**Without air,** in bogs and wet soils (pH 4.5, 0 V), it dissolves as {Fe^2+}. A lake in summer has both at once:
+
+<svg xmlns="http://www.w3.org/2000/svg" width="436" height="256" viewBox="0 0 436 256" role="img" aria-label="A lake in summer. At the top there is oxygen, and iron is solid FeO(OH) that sinks. At the bottom there is none, and organic matter reduces it to dissolved Fe2+, which rises again" font-size="13.5" fill="var(--ink)"><path d="M20 36H416L372 206Q366 222 350 222H86Q70 222 64 206Z" fill="var(--arrow)" stroke="var(--arrow)" stroke-width="1.5" fill-opacity=".08" stroke-linejoin="round"/><path d="M42 122L394 122" fill="none" stroke="var(--muted)" stroke-width="1.4" stroke-dasharray="6 5"/><text x="218" y="22" text-anchor="middle" font-size="13" fill="var(--arrow)" font-weight="700">air: O<tspan dy="3.4" font-size="9.6">2</tspan></text><text x="52" y="62" font-size="12.5" fill="var(--muted)">warm, much O<tspan dy="3.2" font-size="9.2">2</tspan></text><text x="76" y="208" font-size="12.5" fill="var(--muted)">cold, no O<tspan dy="3.2" font-size="9.2">2</tspan></text><rect x="132" y="74" width="100" height="34" rx="6" fill="var(--kaki)" stroke="var(--kaki)" stroke-width="1.4" fill-opacity=".36"/><text x="182" y="96" text-anchor="middle" font-weight="700">FeO(OH)</text><rect x="238" y="150" width="92" height="34" rx="6" fill="var(--move)" stroke="var(--move)" stroke-width="1.4" fill-opacity=".24"/><text x="284" y="172" text-anchor="middle" font-weight="700">Fe<tspan dy="-4.9" font-size="10">2+</tspan></text><path d="M182 110L182 157" fill="none" stroke="var(--kaki)" stroke-width="2"/><path d="M182 164L178.2 155L185.8 155Z" fill="var(--kaki)"/><text x="174" y="144" text-anchor="end" font-size="12.5" fill="var(--kaki)" font-weight="700">sinks</text><path d="M196 176L227 172.7" fill="none" stroke="var(--ink)" stroke-width="1.6"/><path d="M234 172L225.4 176.7L224.7 169.2Z" fill="var(--ink)"/><text x="160" y="186" text-anchor="middle" font-size="12.5">mud + e<tspan dy="-4.5" font-size="9.2">−</tspan></text><path d="M284 148L284 103" fill="none" stroke="var(--move)" stroke-width="2"/><path d="M284 96L287.8 105L280.2 105Z" fill="var(--move)"/><text x="292" y="142" font-size="12.5" fill="var(--move)" font-weight="700">rises</text><path d="M276 90L243 90" fill="none" stroke="var(--ink)" stroke-width="1.6"/><path d="M236 90L245 86.2L245 93.8Z" fill="var(--ink)"/><text x="286" y="88" font-size="12.5">+ O<tspan dy="3.2" font-size="9.2">2</tspan></text><text x="218" y="246" text-anchor="middle" font-size="12.5" fill="var(--muted)">the border moves up and down with the seasons</text></svg>
+!cap The warm water floats on the cold and does not mix with it.
+
+**Manganese** does the same: solid {MnO2} where there is air, dissolved {Mn^2+} where there is none.
+
+### Worked example: Iron in a well
+FeO(OH) + 3 {H+} + {e-} -> {Fe^2+} + 2 {H2O}, E° = +0.97 V (fresh, amorphous solid). How much {Fe^2+} can well water of pH 7.0 hold at (a) 0.00 V, (b) +0.40 V?
+1. **Nernst:** E = 0.97 − 0.0592 × 3 × 7.0 − 0.0592 log [{Fe^2+}] = −0.27 − 0.0592 log [{Fe^2+}].
+2. **(a)** log [{Fe^2+}] = −0.273/0.0592 = −4.6: **2.4 × 10^-5 mol/L**, 1.4 mg/L. One can taste it.
+3. **(b)** log [{Fe^2+}] = −0.67/0.0592 = −11.3: nothing.
+4. **So** clear water from the well turns brown when it stands in the air.
+
 ## Common confusions | why each one is tempting
 - **“A strongly binding ligand always lowers the potential.”** It depends on which state it binds *better*.
 - **“The map shows how fast iron rusts.”** It shows only what is stable.
@@ -85,3 +107,6 @@ size of the shift :: 0.0592 V for each power of ten
 
 ? Blood contains iron that switches between +2 and +3 in some proteins (cytochromes). Their potentials range from about −0.1 to +0.4 V, though all contain iron with similar ligands. How can a protein tune this? | harder
 : By the ligands and by the surroundings. A donor such as the S of methionine is soft and favors {Fe^2+}, which raises the potential; a negative or strongly donating ligand favors {Fe^3+} and lowers it. A nonpolar pocket dislikes the extra charge of the {Fe^3+} form and raises the potential as well.
+
+? On a sunny day the algae of a pond raise the pH from 7.0 to 9.0. By how much does the potential of {O2}/{H2O} change, and by how much that of {MnO2}/{Mn^2+} (4 {H+}, 2 {e-})? What happens to dissolved {Mn^2+}? | slope
+: {O2}: −0.059 × 2 = **−0.12 V**. {MnO2}: two {H+} for each electron, **−0.24 V**. So oxidation of {Mn^2+} by {O2} gets easier by 0.12 V: brown-black **{MnO2}** falls out.

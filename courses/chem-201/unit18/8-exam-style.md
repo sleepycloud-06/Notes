@@ -28,12 +28,12 @@ density :: same size, ratio of the masses
 (c) **{MnO4-} > {CrO4^2-} > {ReO4-} > {WO4^2-}**: +1.51, +1.38, about +0.4, −0.1 V.
 
 (d) **{FeO4^2-}** and **{TcO4-}**.
-? Potentials in acid: {ReO4-} +0.51 {ReO2} +0.28 Re, and {MnO4-} +1.69 {MnO2} +0.95 {Mn^3+} +1.54 {Mn^2+} −1.18 Mn. (a) Calculate the points of both Frost diagrams. (b) Which species is the strongest oxidizing agent, which one the most stable? (c) Which species disproportionate? (d) What do {ReO4-} and Re do with each other? | like W20.2
-: (a) Re: 0; {ReO2} 4 × 0.28 = 1.12; {ReO4-} 1.12 + 3 × 0.51 = **2.65**. Mn: 0; {Mn^2+} **−2.36**; {Mn^3+} −0.82; {MnO2} +0.13; {MnO4-} 0.13 + 5.07 = **+5.20**.
+? Potentials in acid: {ReO4-} +0.51 {ReO2} +0.28 Re, and {MnO4-} +1.69 {MnO2} +0.95 {Mn^3+} +1.51 {Mn^2+} −1.18 Mn. (a) Calculate the points of both Frost diagrams. (b) Which species is the strongest oxidizing agent, which one the most stable? (c) Which species disproportionate? (d) What do {ReO4-} and Re do with each other? | like W20.2
+: (a) Re: 0; {ReO2} 4 × 0.28 = 1.12; {ReO4-} 1.12 + 3 × 0.51 = **2.65**. Mn: 0; {Mn^2+} **−2.36**; {Mn^3+} −0.85; {MnO2} +0.10; {MnO4-} 0.10 + 5.07 = **+5.17**.
 
 (b) **{MnO4-}** (steepest line down) and **{Mn^2+}** (lowest point).
 
-(c) {Mn^3+}: 1.54 > 0.95, **yes**. {ReO2}: 0.28 < 0.51, no. {MnO2}: 0.95 < 1.69, no.
+(c) {Mn^3+}: 1.51 > 0.95, **yes**. {ReO2}: 0.28 < 0.51, no. {MnO2}: 0.95 < 1.69, no.
 
 (d) 0.51 > 0.28: they **comproportionate** to {ReO2}, on paper.
 ? Draw these ions and give the point group: (a) permanganate, (b) divanadate {[V2O7]^4-}, (c) the vanadyl ion with four water ligands, (d) {[Mo6O19]^2-}. In (d) say how many signals {^{17}O} NMR gives and with which ratio. | like W20.3

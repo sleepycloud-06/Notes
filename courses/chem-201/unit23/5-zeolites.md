@@ -50,6 +50,14 @@ In many clays the layers carry a small charge, with {Na+} between them. If one e
 
 **Layered double hydroxides** are the opposite: positive layers, {Mg(OH)2} with some {Al^3+}, and exchangeable *anions* between them.
 
+## Octahedra can join in | Weller 29.3
+A zeolite in the strict sense consists of tetrahedra only. But other polyhedra build open frameworks as well:
+
+- **Titanosilicates:** in ETS-10, {Na2TiSi5O13}, chains of {TiO6} octahedra are held together by {SiO4}. Each octahedral Ti(IV) brings **two** negative charges, twice as many as an Al. The ions in the pores are exchanged very easily, and {Cs+} and {Sr^2+} are preferred. So these solids fish radioactive {^{137}Cs} and {^{90}Sr} out of waste water.
+- **Manganese oxides:** tunnels between {MnO6} octahedra, “octahedral molecular sieves”.
+- **Metal phosphates:** VSB-1 has rings of 24 polyhedra around its channels. It contains {Ni^2+}, so it is porous and magnetic at the same time.
+- **Sulfides:** tetrahedra again, {ZnS4} or {GeS4}, but larger and softer.
+
 ### 讲解: 看到沸石化学式先做什么
 一、数 Al：每个 {Al^3+} 代替 {Si^4+} 带来一个负电荷 → 需要一个 + 电荷（{Na+}、½ {Ca^2+}、{H+}）。
 
