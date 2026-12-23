@@ -9,9 +9,9 @@
   const need = (src) => new Promise((done, no) => document.head.append(Object.assign(document.createElement('script'), { src: root + src, onload: done, onerror: no })));
 
   // reader.js holds what this page shares with the homepage; catalog.js knows the course and its other notes
-  document.head.append(Object.assign(document.createElement('link'), { rel: 'stylesheet', href: root + 'assets/reader.css' }));
-  await Promise.all([need('assets/reader.js'), need('catalog.js').catch(() => {})]);
-  const { el, aria, button, picture, inline, title: named, seal, change, watch, hash } = window.reader;
+  for (const sheet of ['reader', 'study']) document.head.append(Object.assign(document.createElement('link'), { rel: 'stylesheet', href: `${root}assets/${sheet}.css` }));
+  await Promise.all([need('assets/reader.js'), need('assets/study.js'), need('catalog.js').catch(() => {})]);
+  const { el, aria, button, picture, inline, title: named, seal, change, watch, hash, due, study } = window.reader;
   const course = window.CATALOG?.courses.find((c) => c.id === folder);
   const times = {};
   const gaps = (html) => html.replace(/ · /g, '<i class="gap"></i>'); // "Chem 220 · Chapter 3" is set with space instead of dots
@@ -171,19 +171,16 @@
     reveal.setAttribute('aria-controls', answer.id);
     const asked = text(q.querySelector('.prose')), id = `q${hash(asked)}`;
     q.id ||= id;
-    const rate = (ok) => button(ok ? 'I had it' : 'Not yet', () => change((m) => {
-      const all = (m.tries[here] ??= {});
-      if (all[id]?.ok === ok) delete all[id]; else all[id] = { t: asked.slice(0, 160), ok };
-      if (!Object.keys(all).length) delete m.tries[here];
-    }));
+    Object.assign(q.dataset, { try: id, asked });
+    const rate = (ok) => button(ok ? 'I had it' : 'Not yet', () => window.reader.rate(here, id, asked, ok));
     const [had, missed] = [rate(1), rate(0)], row = aria(el('div', { className: 'rate', hidden: true }, el('span', {}, 'How did it go?'), had, missed), { role: 'group', label: 'How did it go?' });
     answer.after(row);
     watch((mine) => {
-      const ok = mine.tries[here]?.[id]?.ok;
+      const x = mine.tries[here]?.[id], ok = x?.ok;
       had.setAttribute('aria-pressed', ok === 1);
       missed.setAttribute('aria-pressed', ok === 0);
-      q.classList.toggle('had', ok === 1);
-      q.classList.toggle('missed', ok === 0);
+      q.classList.toggle('had', ok === 1 && !due(x));
+      q.classList.toggle('missed', !!x && due(x));
     });
     const show = (open) => {
       answer.hidden = row.hidden = !open;
@@ -236,10 +233,11 @@
   const ink = (color, label) => { const mark = el('span', { className: 'sw' }); mark.style.setProperty('--c', `var(--${color})`); return el('li', {}, mark, label); };
   const howto = el('details', { className: 'howto' }, el('summary', {}, 'How this page works'), el('ul', {},
     main.querySelector('.copy') ? ink('copy', 'Everything in a vermilion frame is worth writing down by hand, like the 朱批 notes in vermilion ink on old documents. “Notebook” shows only these.') : '',
-    drawn ? ink('arrow', 'Blue curved arrows show where a pair of electrons goes.') : '',
-    ink('move', 'Green in a drawing marks the part to look at.'),
-    el('li', {}, 'Point at a paragraph, or tap it on a phone, to star it, highlight it or write a note next to it.'),
-    el('li', {}, 'Press / to search every note.'),
+    drawn ? ink('arrow', 'Curved arrows in this color show where a pair of electrons goes.') : '',
+    ink('move', 'This color in a drawing marks the part to look at.'),
+    el('li', {}, 'Point at a paragraph, or tap it on a phone, to star it, highlight it or write a note next to it. Select a few words to highlight only those.'),
+    el('li', {}, 'Rate each answer. What went well comes back after 1, 3, 7, 16 and 35 days, and the homepage tells you when.'),
+    el('li', {}, 'Press / to search every note, and ? for all shortcuts.'),
     about ? el('li', { innerHTML: inline(about) }) : ''));
   const progress = () => {
     const node = el('p', { className: 'progress' });
@@ -256,7 +254,7 @@
     const key = doneKey(section), next = sections[i + 1];
     const tick = button('', () => change((m) => {
       const all = (m.done[here] ??= {});
-      if (all[key]) delete all[key]; else all[key] = 1;
+      if (all[key]) delete all[key]; else { all[key] = 1; study(m, 5); }
       if (!Object.keys(all).length) delete m.done[here];
     }), 'tick');
     watch((mine) => {
@@ -289,7 +287,7 @@
     const sheets = [...document.querySelectorAll('link[rel="stylesheet"]')].filter((l) => l.href.startsWith(root));
     const css = (await Promise.all(sheets.map((l) => fetch(l.href).then((r) => r.text())))).join('\n').replace(/@import[^\n]*\n/g, '');
     const copy = document.documentElement.cloneNode(true);
-    copy.querySelectorAll('script, link, dialog, .sidebar, .topbar, .gear, .pop, .editbar, .markbar, .toast, .reveal, .rate, .desk, .sec-end, .howto, main > nav').forEach((n) => n.remove());
+    copy.querySelectorAll('script, link, dialog, .sidebar, .topbar, .gear, .pop, .editbar, .markbar, .toast, .reveal, .rate, .desk, .session, .sec-end, .howto, main > nav').forEach((n) => n.remove());
     copy.querySelectorAll('.my-note, .sec-tag').forEach((n) => n.removeAttribute('style'));
     copy.classList.remove('margins');
     copy.querySelector('main').removeAttribute('data-view');
@@ -352,11 +350,11 @@
   const marking = window.reader.annotate(main, here, marks);
   setView('all');
 
-  // questions that did not work out yet
+  // questions that did not work out yet, or that are due again
   watch((mine) => {
-    const open = Object.entries(mine.tries[here] ?? {}).filter(([, x]) => !x.ok).map(([id, x]) => ({ node: document.getElementById(id), x })).filter(({ node }) => node);
+    const open = Object.entries(mine.tries[here] ?? {}).filter(([, x]) => due(x)).map(([id, x]) => ({ node: document.getElementById(id), x })).filter(({ node }) => node);
     again.hidden = !open.length;
-    again.replaceChildren(el('b', { className: 'tpart-h' }, `To try again (${open.length})`), el('ol', { className: 'toc' }, ...open.map(({ node, x }) =>
+    again.replaceChildren(el('b', { className: 'tpart-h' }, `To review (${open.length})`), el('ol', { className: 'toc' }, ...open.map(({ node, x }) =>
       el('li', {}, el('a', { href: `#${node.id}` }, el('span', { className: 'qn' }, text(node.querySelector('.q-n'))), el('span', { innerHTML: inline(x.t.replace(/\\[([].*?\\[)\]]/g, '…')) }))))));
   });
 
@@ -381,6 +379,8 @@
     e.preventDefault();
     search();
   });
+
+  window.noteStudy({ main, hero, here, root, course, setView, search });
 
   // ---------- where the reader is ----------
   window.reader.place(here, { n: sections.length, at: Date.now() });
@@ -499,7 +499,7 @@
       document.head.append(el('link', { rel: 'stylesheet', href: cdn + 'katex.min.css' }));
       katex = load('katex.min.js').then(() => load('contrib/auto-render.min.js'));
     }
-    katex.then(() => { renderMathInElement(node, TEX); node.querySelectorAll('span > .katex').forEach(settle); })
+    katex.then(() => { renderMathInElement(node, TEX); node.querySelectorAll('span > .katex').forEach(settle); marking.repaint(); })
       .catch(() => console.warn('KaTeX did not load, so formulas show as TeX.'));
   };
   math(document.body);

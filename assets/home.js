@@ -1,17 +1,18 @@
 /* The homepage: every course is a book on a shelf, and the open book shows its contents page.
    Above the shelf stands what the reader was doing: the last note, questions to try again, marks. */
 (() => {
-  const { el, aria, inline, title, seal, settings, watch } = window.reader;
+  const { el, aria, button, inline, title, seal, cover, settings, watch, due, day } = window.reader;
   const courses = window.CATALOG?.courses ?? [];
   const pick = (selector) => document.querySelector(selector);
   const none = pick('.none'), shelf = pick('.shelf'), library = pick('.library'), count = pick('#count');
   const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
-  const say = (head, message) => { none.replaceChildren(el('h2', {}, head), el('p', {}, message)); none.hidden = false; };
+  const tell = (head, message) => { none.replaceChildren(el('h2', {}, head), el('p', {}, message)); none.hidden = false; };
   title(pick('h1'), 'site:title', 'Notes');
   title(count, 'site:subtitle', count.textContent);
-  settings();
-  if (!window.CATALOG) return say('The list of notes did not load', 'catalog.js has a mistake in it. Ask an AI to run tools/check.py and fix it.');
-  if (!courses.length) return say('No courses yet', 'Give your course materials to an AI that can write to this repo, and ask it to follow AGENTS.md. It writes the note and adds the course here.');
+  const say = (words) => { pick('.toast')?.remove(); document.body.append(aria(el('div', { className: 'toast' }, el('span', {}, words), button('Dismiss', (e) => e.target.closest('.toast').remove(), 'plain')), { role: 'status' })); };
+  settings(['Keep all notes for offline reading', () => window.keepOffline('', courses, say)]);
+  if (!window.CATALOG) return tell('The list of notes did not load', 'catalog.js has a mistake in it. Ask an AI to run tools/check.py and fix it.');
+  if (!courses.length) return tell('No courses yet', 'Give your course materials to an AI that can write to this repo, and ask it to follow AGENTS.md. It writes the note and adds the course here.');
 
   // ---------- books and contents pages ----------
   const all = courses.flatMap((course) => course.notes.map((note) => ({ course, note, page: `${course.id}/${note.file}`, href: `courses/${course.id}/${note.file}` })));
@@ -25,9 +26,9 @@
     const notes = all.filter((x) => x.course === course), sub = [course.code, course.term].filter(Boolean).join(' · ') || plural(notes.length, 'note');
     const state = el('span', { className: 'state' });
     watch((mine) => { const n = notes.filter((x) => finished(mine, x)).length; state.textContent = n ? `${n} of ${notes.length} finished` : plural(notes.length, 'note'); });
-    shelf.append(el('a', { className: 'book', href: `#${course.id}` },
+    shelf.append(cover(el('a', { className: 'book', href: `#${course.id}` },
       el('span', { className: 'slip' }, title(el('b'), `name:${course.id}`, course.name), el('span', {}, course.code)),
-      seal(el('span', { className: 'seal' }), course.id, course.seal), state));
+      seal(el('span', { className: 'seal' }), course.id, course.seal), state), course.id));
 
     const rows = notes.map((x) => {
       const progress = el('span', { className: 'progress' });
@@ -69,9 +70,9 @@
   // ---------- pick up where you left off ----------
   const pickup = pick('.pickup');
   const clean = (s) => inline((s ?? '').replace(/\\[([].*?\\[)\]]/g, '…').slice(0, 130));
-  const drawer = (label, groups) => el('details', {}, el('summary', {}, label), el('div', { className: 'drawer' }, ...groups.map(([page, items]) => {
+  const drawer = (label, groups, start) => el('details', {}, el('summary', {}, label), el('div', { className: 'drawer' }, ...groups.map(([page, items]) => {
     const x = byPage.get(page);
-    return el('section', {}, title(el('h3'), `title:${page}`, x.note.title, false), el('ul', {}, ...items.map(([id, html]) => el('li', {}, el('a', { href: `${x.href}#${id}`, innerHTML: html })))));
+    return el('section', {}, el('div', { className: 'drawer-head' }, title(el('h3'), `title:${page}`, x.note.title, false), start ? el('a', { className: 'plain', href: `${x.href}?practice=review` }, 'Practice these') : ''), el('ul', {}, ...items.map(([id, html]) => el('li', {}, el('a', { href: `${x.href}#${id}`, innerHTML: html })))));
   })));
   const kept = new Set(); // drawers stay open when something changes in another tab
   watch((mine) => {
@@ -81,18 +82,32 @@
       const [page, at] = last, x = byPage.get(page);
       parts.push(el('a', { className: 'resume', href: x.href + (at.id ? `#${at.id}` : '') }, el('span', {}, 'Continue reading'), title(el('b'), `title:${page}`, x.note.title, false), at.h ? el('span', { className: 'spot', innerHTML: `at ${clean(at.h)}` }) : ''));
     }
-    const tries = Object.entries(mine.tries).filter(([page]) => byPage.has(page)).map(([page, qs]) => [page, Object.entries(qs).filter(([, q]) => !q.ok).map(([id, q]) => [id, clean(q.t)])]).filter(([, qs]) => qs.length);
-    const marks = Object.entries(mine.marks).filter(([page]) => byPage.has(page)).map(([page, ms]) => [page, Object.entries(ms).map(([id, m]) => [id, `${m.s ? '★ ' : ''}${m.n ? '✎ ' : ''}${clean(m.n || m.t)}`])]);
+    const tries = Object.entries(mine.tries).filter(([page]) => byPage.has(page)).map(([page, qs]) => [page, Object.entries(qs).filter(([, q]) => due(q)).map(([id, q]) => [id, clean(q.t)])]).filter(([, qs]) => qs.length);
+    const marks = Object.entries(mine.marks).filter(([page]) => byPage.has(page)).map(([page, ms]) => [page, Object.entries(ms).map(([id, m]) => [id, `${m.s ? '★ ' : ''}${m.n ? '✎ ' : ''}${clean(m.n || (!m.c && !m.s && m.h?.map((p) => p.q).join(' … ')) || m.t)}`])]);
     const sum = (groups) => groups.reduce((n, [, items]) => n + items.length, 0);
-    for (const [kind, groups, label] of [['tries', tries, `${plural(sum(tries), 'question')} to try again`], ['marks', marks, plural(sum(marks), 'mark')]]) {
+    for (const [kind, groups, label] of [['tries', tries, `${plural(sum(tries), 'question')} to review`], ['marks', marks, plural(sum(marks), 'mark')]]) {
       if (!groups.length) continue;
-      const d = drawer(label, groups);
+      const d = drawer(label, groups, kind === 'tries');
       d.dataset.kind = kind;
       d.open = kept.has(kind);
       parts.push(d);
     }
     pickup.hidden = !parts.length;
     pickup.replaceChildren(...parts);
+  });
+
+  // ---------- the calendar at the end of the shelf: four weeks, darker for days with more work ----------
+  const calendar = pick('.calendar');
+  watch((mine) => {
+    const today = new Date(), first = new Date(today); // four rows, Monday to Sunday, and this week is the last
+    first.setDate(today.getDate() - ((today.getDay() + 6) % 7) - 21);
+    const cells = Array.from({ length: 28 }, (_, i) => { const d = new Date(first); d.setDate(first.getDate() + i); return { d, n: mine.days[day(d)] ?? 0, ahead: d > today }; });
+    const active = cells.filter((c) => c.n).length;
+    calendar.hidden = !active;
+    calendar.replaceChildren(el('b', {}, `${plural(active, 'day')} of study`), el('span', {}, 'in the last four weeks'), aria(el('div', { className: 'days' }, ...cells.map(({ d, n, ahead }) => {
+      const cell = el('i', { className: `${ahead ? 'ahead' : n > 24 ? 'l3' : n > 8 ? 'l2' : n ? 'l1' : ''}${day(d) === day() ? ' today' : ''}`, title: d.toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' }) });
+      return cell;
+    })), { hidden: true }));
   });
 
   // ---------- search ----------

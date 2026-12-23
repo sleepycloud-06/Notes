@@ -3,6 +3,10 @@
 const STYLES = {
   zhihu: '知乎',
   paper: 'Warm paper',
+  qinghua: '青花 Porcelain',
+  shuimo: '水墨 Ink wash',
+  mei: '梅 Plum',
+  graph: 'Graph paper',
 };
 
 /* Pages load this first in <head>, without defer, so they never flash in the wrong colors. Notes know nothing
@@ -14,11 +18,13 @@ const STYLES = {
   const first = Object.keys(STYLES)[0];
   let theme = null; // 'dark', 'light', or null to follow the device
   let style = first;
+  let size = ''; // of the text: 'small', 'large', or normal
 
   const recall = () => {
     try {
       theme = localStorage.getItem('notes-theme');
       style = localStorage.getItem('notes-style');
+      size = localStorage.getItem('notes-size') ?? '';
     } catch { /* storage is blocked: choices last for this page only */ }
     if (!Object.keys(STYLES).includes(style)) style = first;
   };
@@ -38,7 +44,7 @@ const STYLES = {
   const sheets = () => [...document.querySelectorAll('link.style-sheet')];
   const wear = () => {
     root.dataset.style = style;
-    document.querySelectorAll('.look select').forEach((select) => { select.value = style; });
+    document.querySelectorAll('.skin').forEach((button) => button.setAttribute('aria-pressed', button.dataset.skin === style));
     const id = style;
     if (sheets().some((link) => link.href === sheet(id))) return;
     // the old style stays on until the new one has loaded
@@ -57,13 +63,19 @@ const STYLES = {
     wear();
   };
 
+  const fit = () => {
+    root.dataset.size = size;
+    document.querySelectorAll('.sizes button').forEach((button) => button.setAttribute('aria-pressed', button.dataset.size === size));
+  };
+
   recall();
   let worn = style;
   shade();
+  fit();
   document.write(`<link rel="stylesheet" class="style-sheet" href="${sheet(style)}">`); // written, not added, so the page waits for it
   wear();
 
-  const refresh = () => { recall(); shade(); wear(); };
+  const refresh = () => { recall(); shade(); fit(); wear(); };
   system.addEventListener('change', shade);
   addEventListener('storage', refresh); // changed in another tab
   addEventListener('pageshow', refresh); // reached with the Back button, where browsers also refill menus with old values
@@ -85,15 +97,42 @@ const STYLES = {
     });
     return button;
   };
-  /** A menu of the styles (nothing, while there is only one). */
+  /** The styles as small pictures, painted with the colors in their files. */
   window.stylePicker = () => {
-    if (Object.keys(STYLES).length < 2) return '';
-    const label = document.createElement('label');
-    label.className = 'look';
-    const select = Object.assign(document.createElement('select'), { autocomplete: 'off' });
-    for (const [id, name] of Object.entries(STYLES)) select.append(new Option(name, id, false, id === style));
-    select.addEventListener('change', () => pick(select.value));
-    label.append('Style', select);
-    return label;
+    const box = document.createElement('div');
+    box.className = 'look';
+    box.setAttribute('role', 'group');
+    box.setAttribute('aria-label', 'Style');
+    for (const [id, name] of Object.entries(STYLES)) {
+      const button = Object.assign(document.createElement('button'), { type: 'button', className: 'skin', onclick: () => pick(id) });
+      button.dataset.skin = id;
+      button.setAttribute('aria-pressed', id === style);
+      button.append(document.createElement('i'), name);
+      box.append(button);
+      fetch(sheet(id)).then((r) => r.text()).then((css) => {
+        for (const color of ['page', 'bg', 'surface', 'move', 'copy']) button.style.setProperty(`--s-${color}`, new RegExp(`--${color}:\\s*([^;]+);`).exec(css)?.[1].replace('var(--bg)', 'var(--s-bg)') ?? '');
+      }).catch(() => { /* the name is enough */ });
+    }
+    return box;
   };
+  /** Smaller or larger text in the notes. */
+  window.textSize = () => {
+    const box = document.createElement('div');
+    box.className = 'sizes';
+    box.setAttribute('role', 'group');
+    box.setAttribute('aria-label', 'Text size');
+    box.append('Text size');
+    for (const [id, name] of [['small', 'Small'], ['', 'Normal'], ['large', 'Large']]) {
+      const button = Object.assign(document.createElement('button'), { type: 'button', textContent: 'A', title: name, onclick: () => { size = id; keep('notes-size', id); fit(); } });
+      button.dataset.size = id;
+      button.setAttribute('aria-label', name);
+      button.setAttribute('aria-pressed', id === size);
+      box.append(button);
+    }
+    return box;
+  };
+
+  // ---------- an icon for the tab and the home screen; reading without a connection (sw.js keeps what has been opened) ----------
+  for (const [rel, name] of [['icon', 'icon.svg'], ['manifest', 'manifest.webmanifest']]) document.head.append(Object.assign(document.createElement('link'), { rel, href: new URL(`../${name}`, file) }));
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) addEventListener('load', () => navigator.serviceWorker.register(new URL('../sw.js', file)).catch(() => { /* the site works without it */ }));
 })();
