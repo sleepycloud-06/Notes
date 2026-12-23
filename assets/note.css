@@ -85,7 +85,8 @@ button:disabled { color: var(--muted); background: none; border-color: var(--lin
 .hero h1 { order: -1; }
 .hero h1 { margin: 0; font: var(--head-w) var(--t-page)/1.12 var(--head); letter-spacing: var(--track); text-wrap: balance; }
 .lead { max-width: 34em; font-size: 20px; line-height: 1.55; }
-.desk { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 12px; }
+.desk { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 12px; }
+.desk a { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; }
 .views { display: flex; padding: 3px; background: var(--tint); border-radius: var(--r-m); }
 .sidebar .views { margin: 0 16px 12px; background: color-mix(in srgb, var(--ink) 7%, var(--side)); background: light-dark(color-mix(in srgb, var(--ink) 7%, var(--side)), color-mix(in srgb, var(--black) 30%, var(--side))); }
 .views button { flex: 1; white-space: nowrap; }
@@ -143,10 +144,31 @@ button:disabled { color: var(--muted); background: none; border-color: var(--lin
 .tick[aria-pressed="true"] { color: var(--on); background: var(--fill); border-color: var(--fill); }
 .tick[aria-pressed="true"]::before { content: "✓"; font: 700 13px/11px var(--body); text-align: center; color: var(--fill); background: var(--on); border-color: var(--on); }
 
+/* ---------- what a card has to do with other courses: it hangs from the card on a thread (note.js) ---------- */
+.ties { position: relative; max-width: var(--measure); padding-right: 44px; font-size: max(15px, var(--t-text) - 2px); line-height: 1.5; }
+.tied { position: relative; display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 12px; padding-top: 14px; }
+.tied::before { content: ""; position: absolute; top: 0; bottom: 0; left: 13px; border-left: 2px solid var(--off); }
+.tied:nth-last-child(2)::before { bottom: auto; height: 20px; } /* the last one: down to its picture */
+.tied .seal { --size: 28px; position: relative; }
+.tied a { font-weight: 600; text-decoration: none; }
+.tied a:hover { text-decoration: underline; }
+.tied small { display: flex; flex-wrap: wrap; gap: 0 14px; font-size: var(--t-small); color: var(--muted); }
+.tied p { margin-top: 3px; }
+.tied .mine { color: var(--plum); white-space: pre-line; }
+.tied button { min-height: 32px; padding: 0; font: 600 var(--t-small)/1.4 var(--body); color: var(--muted); background: none; border: 0; cursor: pointer; }
+.tied button:hover { color: var(--accent); }
+.tied.own::before { border-color: var(--plum); }
+.tied:not([data-book]) { --accent: var(--plum); } /* it leads to a point of the reader */
+.bead { position: relative; justify-self: center; width: 14px; height: 14px; margin-top: 6px; background: var(--plum); border-radius: 2px; transform: rotate(45deg); }
+.to-map { position: absolute; top: 10px; right: 0; display: grid; place-items: center; width: 36px; height: 36px; font-size: 16px; color: var(--muted); border-radius: var(--r); }
+.to-map:hover { color: var(--accent); background: var(--tint); }
+@media (max-width: 640px) { .tied small span + span { display: none; } } /* the picture says which course it is */
+@media (pointer: coarse) { .to-map { top: 6px; width: 44px; height: 44px; } }
+
 /* ---------- views: only what is worth writing down, or only the practice ---------- */
 main:is([data-view="copy"], [data-view="practice"]) { gap: 56px; }
 main:is([data-view="copy"], [data-view="practice"]) .hero > :is(.lead, .fmt, .howto, .desk) { display: none; }
-main:is([data-view="copy"], [data-view="practice"]) :is(.scope, .sec-end, .partdiv) { display: none; }
+main:is([data-view="copy"], [data-view="practice"]) :is(.scope, .ties, .sec-end, .partdiv) { display: none; }
 main[data-view="copy"] .rcard:not(.copy, :has(.copy)), main[data-view="copy"] > section:not(:has(.copy)) { display: none; }
 main[data-view="copy"] .rcard:not(.copy) > :not(.rhead, .copy, :has(.copy)) { display: none; }
 main[data-view="copy"] .ex-body > :not(.copy, :has(.copy)) { display: none; }
@@ -380,7 +402,7 @@ mark { padding: 0 1px; color: inherit; background: color-mix(in srgb, #f5c400 38
 
 @media (max-width: 980px) {
   html { --bar: calc(60px + env(safe-area-inset-bottom)); scroll-padding-top: 72px; scroll-padding-bottom: var(--bar); }
-  .rcard, .q { scroll-margin-top: 72px; }
+  .rcard, .q { scroll-margin-top: 8px; } /* the bar is counted above */
   .shell { grid-template-columns: minmax(0, 1fr); }
   [data-plate] .shell > .frieze { grid-column: 1; height: 190px; margin-top: 56px; }
   [data-plate] .shell > .frieze ~ main { padding-top: 276px; }
@@ -423,6 +445,7 @@ mark { padding: 0 1px; color: inherit; background: color-mix(in srgb, #f5c400 38
   .q-n { display: flex; align-items: baseline; gap: 12px; }
   .rv dl { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .rv dd { margin-bottom: 8px; }
+  .desk > * { flex: 1 1 auto; justify-content: center; }
   .sec-end > * { flex: 1 1 100%; justify-content: center; }
   .sec-end a { margin: 0; min-height: 48px; box-sizing: border-box; padding: 8px 16px; text-align: center; color: var(--on); text-decoration: none; background: var(--fill); border-radius: var(--r); }
   .turn { grid-template-columns: minmax(0, 1fr); gap: 24px; }

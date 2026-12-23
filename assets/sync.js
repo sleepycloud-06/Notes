@@ -8,7 +8,7 @@
 window.notesSync = (() => {
   const { el, aria, button, toast, hash, take, clean, both, date, clock, close, gear } = window.reader;
   const ROOT = new URL('../', document.currentScript.src).href, API = 'https://api.github.com', NAME = 'notes-sync', FILE = 'notes.json';
-  const FORMAT = 1; // raise it when the file holds something new: a page that was loaded before then stops, and asks to be loaded again
+  const FORMAT = 2; // raise it when the file holds something new: a page that was loaded before then stops, and asks to be loaded again
 
   // ---------- what this browser remembers ----------
   // key, repo, me (this device); sha: the version of the file both had last, with its devices, my turn in it, and the base;
@@ -32,6 +32,8 @@ window.notesSync = (() => {
     return here === undefined ? there : there === undefined ? here : clash(here, there);
   };
   const later = (a, b) => (b.at > a.at ? b : a);
+  /** A connection or a point of the map: the newer one, with what was written on both sides. */
+  const newer = (a, b) => { const [old, young] = (a.u ?? 0) < (b.u ?? 0) ? [a, b] : [b, a], n = both(old.n, young.n); return { ...young, ...(n && { n }) }; };
   /** A mark: its star, color, note and highlighted words are separate things, so each device may have changed another one. */
   const words = (p) => hash(`${p.k} ${p.q}`), ink = (x, id) => x.h?.find((p) => words(p) === id)?.c;
   const mark = (was = {}, a = {}, b = {}) => {
@@ -42,7 +44,7 @@ window.notesSync = (() => {
     return s || c || n || h.length ? { t: young.t ?? old.t, ...(young.u && { u: young.u }), ...(s && { s }), ...(c && { c }), ...(n && { n }), ...(h.length && { h }) } : undefined;
   };
   const markPrint = (x) => ({ s: print(x.s), c: print(x.c), n: print(x.n), ...(x.h && { h: Object.fromEntries(x.h.map((p) => [words(p), print(p.c)])) }) });
-  const PARTS = { titles: 1, icons: 1, covers: 1, places: 1, days: 1, done: 2, tries: 2, marks: 2 }; // and how deep the things lie in them
+  const PARTS = { titles: 1, icons: 1, covers: 1, places: 1, days: 1, done: 2, tries: 2, marks: 2, links: 1, points: 1 }; // and how deep the things lie in them
   /** Goes through the same part of several versions at once. What is empty is left out. */
   const walk = (deep, all, leaf) => {
     const out = {};
@@ -55,7 +57,7 @@ window.notesSync = (() => {
   const digest = (m) => Object.fromEntries(Object.entries(PARTS).map(([part, deep]) => [part, walk(deep, [m[part]], part === 'marks' ? markPrint : print)]));
   /** Without a base, which is so the first time, everything of both sides stays. Titles, icons and colors then come from the other devices. */
   const merge = (base, here, there) => {
-    const CLASH = { tries: later, places: later, days: Math.max }, first = (a, b) => (base ? a : b);
+    const CLASH = { tries: later, places: later, days: Math.max, links: newer, points: newer }, first = (a, b) => (base ? a : b);
     return sorted(Object.fromEntries(Object.entries(PARTS).map(([part, deep]) => [part, walk(deep, [base?.[part], here[part], there[part]], part === 'marks' ? mark : (was, a, b) => pick(was, a, b, CLASH[part] ?? first))])));
   };
   /** Nobody deletes nearly everything between two rounds. If it is gone, this browser has lost it, and then nothing counts as deleted. */

@@ -5,7 +5,7 @@
 window.keepOffline = async (root, courses, tell) => {
   if (!('caches' in window)) return tell(say('This browser cannot keep pages for offline reading.'));
   const cache = await caches.open('notes-1'), text = (url) => fetch(url).then((r) => (r.ok ? r.text() : ''));
-  const list = ['', 'index.html', 'study.html', 'catalog.js', 'outline.js', 'icon.svg', 'manifest.webmanifest', ...['theme', 'note', 'reader', 'home', 'search', 'study', 'draw', 'build', 'shell', 'study-page', 'tools', 'data', 'zh', 'sync'].map((f) => `assets/${f}.js`), ...['note', 'reader', 'home', 'study', 'tools'].map((f) => `assets/${f}.css`)].map((f) => root + f);
+  const list = ['', 'index.html', 'study.html', 'map.html', 'catalog.js', 'outline.js', 'points.js', 'links.js', 'icon.svg', 'manifest.webmanifest', ...['theme', 'note', 'reader', 'home', 'search', 'study', 'draw', 'build', 'shell', 'study-page', 'tools', 'data', 'zh', 'sync', 'connect', 'looks', 'why', 'map'].map((f) => `assets/${f}.js`), ...['note', 'reader', 'home', 'study', 'tools', 'map'].map((f) => `assets/${f}.css`)].map((f) => root + f);
   const styles = window.styleFiles();
   list.push(...styles.all);
   list.push(...performance.getEntriesByType('resource').map((r) => r.name).filter((u) => /jsdelivr|googleapis|gstatic/.test(u))); // fonts, formulas, structures
@@ -153,7 +153,7 @@ window.noteStudy = ({ main, hero, here, root, course, build, setView, search }) 
   if (all.length) {
     const go = button(say('Practice'), () => chooser(go), 'main practise');
     watch(() => { const n = sets()[0][1].length; go.textContent = n ? say('Practice one by one ({n} to review)', { n }) : say('Practice one by one'); });
-    hero.querySelector('.desk').append(go);
+    hero.querySelector('.desk').prepend(go);
     main.querySelectorAll('section').forEach((section) => { // the questions of one section, right where it ends
       const own = all.filter((q) => section.contains(q));
       if (own.length) section.querySelector('.sec-end > .tick')?.after(button(say('Practice these {n}', { n: own.length }), () => start(own), 'plain'));

@@ -18,9 +18,10 @@ If the owner asks for a new style instead of a note, go to "Adding a style".
 | `courses/<course-id>/<note>.html` | The notes |
 | `courses/<course-id>/<folder>/*.md` | The sections of a long note, one file each (see "Long notes") |
 | `catalog.js` | The courses and notes the homepage lists, in this order. The format is explained at the top of the file. |
-| `outline.js` | The section titles of every note, for the progress squares on the homepage. `tools/check.py` writes it. Never edit it by hand. |
-| `tools/check.py` | Checks every note, the catalog, the styles and the Chinese words of the site, and updates `outline.js` (Python; also checks structures if RDKit is installed) |
-| `assets/`, `index.html`, `study.html` | The site itself. Do not change these while adding a note. |
+| `links.js` | What belongs together in different courses, and why (see "The knowledge map") |
+| `outline.js`, `points.js` | The sections of every note for the progress squares on the homepage, and its cards for the knowledge map. `tools/check.py` writes both. Never edit them by hand. |
+| `tools/check.py` | Checks every note, the catalog, the connections, the styles and the Chinese words of the site, and updates `outline.js` and `points.js` (Python; also checks structures if RDKit is installed) |
+| `assets/`, `index.html`, `study.html`, `map.html` | The site itself. Do not change these while adding a note. |
 
 ## Steps
 
@@ -29,9 +30,10 @@ If the owner asks for a new style instead of a note, go to "Adding a style".
 3. Find the course in `catalog.js`, or add it. A new course needs a seal: one character that no other course uses, such as 化 chemistry, 生 biology, 物 physics, 数 math, 统 statistics, 计 computing, 心 psychology, 经 economics, 史 history, 文 literature, 语 languages, 哲 philosophy. The site shows these as small pictures (`PICTURES` in `assets/reader.js`); any other character stands as it is. Give the course a Chinese name as well (`"zh"`), for when the site is in Chinese.
 4. Copy the template to `courses/<course-id>/<note>.html`, with a lowercase name such as `ch3-acids.html`. Set `data-seal` and `<title>`, and replace all of the text.
 5. Add the note to `catalog.js`, where it belongs in the course. When you change a note, update its `updated` date.
-6. Run `python3 tools/check.py` and look at the page. If you cannot run code, use the checklist at the end.
-7. Commit the note, `catalog.js` and `outline.js` together: `Add <course>: <title>`. If you cannot run code, leave `outline.js` as it is; the site still works, and the next check brings it up to date.
-8. Tell the owner what the note covers, what you left out, and anything in the materials that looked wrong or unclear.
+6. Connect the note with the other courses in `links.js` (see "The knowledge map").
+7. Run `python3 tools/check.py` and look at the page. If you cannot run code, use the checklist at the end.
+8. Commit the note, `catalog.js`, `links.js`, `outline.js` and `points.js` together: `Add <course>: <title>`. If you cannot run code, leave `outline.js` and `points.js` as they are; the site still works, and the next check brings them up to date.
+9. Tell the owner what the note covers, what you left out, and anything in the materials that looked wrong or unclear.
 
 ## Two kinds of notes
 
@@ -145,6 +147,30 @@ Always look at the finished drawings, and check the chemistry: wedges, charges, 
 - **Biology:** show pathways as simple SVG diagrams, and comparisons as tables.
 - **Humanities and social sciences:** use tables for theories, evidence and dates. Practice answers are short model responses.
 
+## The knowledge map
+
+`map.html` shows all notes with their sections, and which points belong together. The owner chooses a point and reads what it is connected with, and why. Connections between courses also stand at the end of the card, in both notes. They come from three places:
+
+- **Between two courses:** you write them in `links.js`, each with its reason.
+- **Inside a course:** they come from the text. Wherever a note links to a card of another note, or says "Unit 4" or "Chapter 7, section 4", `tools/check.py` finds it and takes the sentence as the reason. So when you build on something, name the place, in a sentence that says what comes from there.
+- **The owner's own:** they are kept with the marks and never stand in this repo.
+
+To connect a new note, go through its cards and ask of each one: does the owner know this from another course, or need it in one? Read the other card as well. Then add an entry like this after the last one in `links.js`:
+
+```
+  { "from": "chem-221/ch14-aromaticity.html | Hückel’s rule: aromatic, antiaromatic, neither | Why antiaromatic molecules deform",
+    "to": "chem-201/unit9-d-electrons.html | Other shapes, other splittings | The Jahn–Teller effect",
+    "why": "If equal orbitals are filled unevenly, the molecule changes its shape until they are no longer equal. So cyclobutadiene becomes a rectangle, and {Cu^2+} stretches its octahedron." }
+```
+
+- **The two ends** are `note | section | card`, with the titles exactly as they stand in the notes, without the source. They are in different courses. Choose the card that says it, not a whole section, and never an exam-style problem or a card that every section has.
+- **The reason** says in one to three short sentences what one of them does for the other: the same equation, the cause behind a rule, the way to measure something. "Both are about acids" is no reason. Keep it under 200 characters. It can use everything of "Inside text"; in TeX, write each backslash twice.
+- **It is read from both sides.** So it has to be true and clear on either of them. Do not write "here", "there", "later" or "as you will see"; name the thing instead.
+- **Connect only what helps.** A chapter has about 10 to 20 good ones, a very long one up to 30. If the reason needs a long explanation, leave it out.
+- If you change the title of a section or a card, change it in `links.js` as well. `tools/check.py` names every end that does not exist.
+
+If you change the map itself: `assets/connect.js` knows what is connected, for the map and for the notes. `map.js` says where everything stands, `looks.js` draws it in each style, and `why.js` fills the panel beside it.
+
 ## Adding a style
 
 The owner switches styles in the settings of any page. A style changes the letters, the colors, the background and the picture at the top of every page at once. No note has to change.
@@ -154,10 +180,10 @@ The owner switches styles in the settings of any page. A style changes the lette
 1. Copy `assets/styles/clear.css` to `assets/styles/<id>.css`, with a short lowercase id, and write that id in every `[data-style="…"]`. The comments say what each color does. Set every color for light and for dark. Every rule starts with `[data-style="<id>"]`, because the settings show all styles side by side.
 2. Set what else should differ from Clear: letters, corners, sizes. The names are at the top of `assets/note.css`, and `assets/styles/atlas.css` is an example. Load fonts with `@import` from Google Fonts, and end each list of fonts with Chinese ones. Drawings keep their own letters, because `draw.js` knows how wide those are.
 3. Draw a picture, if the style wants one: a function in `PICTURES` in `assets/plates.js` that returns SVG in the colors `--p0` to `--p6`. It is 1200 wide and 400 high, or 240 high in a low band, where it goes on to the left as far as `x0`. Titles stand on the left half, so keep that quiet. Every course gets its own version.
-4. Add the id, the name and the picture to the list at the top of `assets/theme.js`, and the Chinese name to `assets/zh.js`. The first style is the default, so add new ones at the end unless the owner wants a new default.
-5. Raise the number after `?v=` everywhere in `index.html` and `study.html`, so that browsers load the new files.
+4. Add the id, the name and the picture to the list at the top of `assets/theme.js`, and the Chinese name to `assets/zh.js`. The first style is the default, so add new ones at the end unless the owner wants a new default. The knowledge map takes the colors of the style by itself. If it should also have shapes of its own, give it brushes in `assets/looks.js`, under the name of the picture.
+5. Raise the number after `?v=` everywhere in `index.html`, `study.html` and `map.html`, so that browsers load the new files.
 6. Run `python3 tools/check.py`. It finds missing colors and text that is hard to read.
-7. Look at the homepage, the page of a course, `study.html#exam`, `courses/_template/note.html` and the settings, in light and in dark, on a wide screen and on a phone.
+7. Look at the homepage, the page of a course, `study.html#exam`, `map.html`, `courses/_template/note.html` and the settings, in light and in dark, on a wide screen and on a phone.
 8. Commit all of it together: `Add style: <name>`.
 
 The file of a style loads before those of the pages, so a rule that should win over one of theirs needs one more bracket: `[data-style="dusk"][data-plate] .cover`, not `[data-style="dusk"] .cover`.
@@ -176,7 +202,7 @@ The owner can switch the site between English and Chinese in the settings. This 
 
 ## What the owner adds, and sync
 
-Everything the owner adds is one object, `mine` in `assets/reader.js`: titles, icons, colors, marks, finished sections, answers, places and days. The browser keeps it. With sync, it also stands in `notes.json` in a private repository of the owner, `notes-sync`, and `assets/sync.js` joins what the devices changed. None of it goes into this repo, which is public.
+Everything the owner adds is one object, `mine` in `assets/reader.js`: titles, icons, colors, marks, connections and points of the knowledge map, finished sections, answers, places and days. The browser keeps it. With sync, it also stands in `notes.json` in a private repository of the owner, `notes-sync`, and `assets/sync.js` joins what the devices changed. None of it goes into this repo, which is public.
 
 Write to `mine` only through `change()`. If you change what it holds:
 
@@ -189,6 +215,7 @@ Style, dark mode, text size and language belong to each device and are not synce
 ## Checklist for a note
 
 - [ ] None of the template's sample text is left
+- [ ] The note is connected with other courses in `links.js`, and every reason is true from both sides
 - [ ] The title matches `catalog.js`, `data-seal` matches the course, and `catalog.js` is still valid after the "="
 - [ ] Every section has a `[copy]` card and a `[practice]` card, and every `?` has a `: ` answer
 - [ ] The last section has exam-style problems, each with the code of the real problem it is modelled on
