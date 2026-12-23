@@ -1,0 +1,49 @@
+/* Hallmark · scope: app, restyle · theme: custom · idea: "any shape can be cut from waves, so the sea is a pile of paper waves under a low sun" · vibe: "warm evening, cut paper, soft letters" · display: Caprasimo · body: Hanken Grotesk · signature: the sun over sheets of sea, each one a sum of three waves · posture: committed */
+@import url("https://fonts.googleapis.com/css2?family=Caprasimo&family=Hanken+Grotesk:ital,wght@0,400;0,600;0,700;1,400&display=swap");
+/* Style: Dusk. Apricot sky, coral and plum water. By night the sun is a moon. */
+[data-style="dusk"] {
+  --body: "Hanken Grotesk", system-ui, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --head: "Caprasimo", "Cooper Black", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif; --head-w: 400; --track: -.012em; --track-2: -.006em;
+  --r-s: 6px; --r: 12px; --r-m: 16px; --r-l: 20px; --r-cell: 99px; --r-seal: 34%;
+  --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 10' width='48' height='10'%3E%3Cpath d='M0 5.0q6.0 -3.5 12.0 0t12.0 0 12.0 0 12.0 0' fill='none' stroke='%23000' stroke-width='2.6'/%3E%3C/svg%3E");
+  --bg: #fff7f4; --page: var(--bg); --surface: #ffffff; --side: #ffe9e1; --line: #f3d2c9; --tint: #ffeee8; --off: #a0747f;
+  --ink: #37162f; --muted: #714d66;
+  --c1: #87245d; --c2: #3d4796; --c3: #0f6570; --c4: #8f4a0b; --c5: #55661d; --c6: #6b3c93; --c7: #654d5d;
+  --move: #1c6c4a; --arrow: #1c68b8; --move2: #7d6414; --plum: #7d4390; --kaki: #97501b;
+  --copy: #bb3018; --copy-bg: #fff3ee; --copy-line: #f3c0b1;
+  --art: #ffe3d3; --p1: #ffb37a; --p2: #f7a48b; --p3: #7a2f5e; --p4: #fff4ec;
+}
+@media screen {
+  [data-theme="dark"][data-style="dusk"], [data-theme="dark"] [data-style="dusk"],
+  [data-style="dusk"] :is(.menu, .sidebar, .topbar, .tabs) {
+    color-scheme: dark;
+    --bg: #201330; --surface: #2d1c40; --side: #1a0f28; --line: #4d355e; --tint: #38254b; --off: #a187b0;
+    --ink: #fdeee7; --muted: #d6bacb;
+    --c1: #ffa6bf; --c2: #bcc0ff; --c3: #8adada; --c4: #ffc484; --c5: #d2dc90; --c6: #dcb5f7; --c7: #d9c7d3;
+    --move: #8fdcb0; --arrow: #8fc3ff; --move2: #ecd07f; --plum: #e2b4f2; --kaki: #f6b98c;
+    --copy: #ffa08c; --copy-bg: #38203a; --copy-line: #87475a;
+    --foot: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 150' preserveAspectRatio='xMidYMax slice'%3E%3Cpath fill='%23221430' d='M0 150V35.6L0 35.6L6 34.3L12 33.9L18 34.2L24 35.2L30 36.7L36 38.4L42 40.1L48 41.5L54 42.5L60 43.2L66 43.5L72 43.5L78 43.5L84 43.7L90 44.1L96 45L102 46.3L108 48L114 49.8L120 51.7L126 53.2L132 54.3L138 54.6L144 54.1L150 52.6L156 50.4L162 47.6L168 44.5L174 41.3L180 38.4L186 36.1L192 34.6L198 33.9L204 34L210 34.9L216 36.3L222 38L228 39.7L234 41.2L240 42.3L246 43.1L252 43.4L258 43.5L264 43.5L270 43.6L276 44L282 44.7L288 45.9L294 47.5L300 49.3V150z'/%3E%3Cpath fill='%232b193b' d='M0 150V59.7L0 59.7L6 61.4L12 63.5L18 65.9L24 68.1L30 70L36 71.5L42 72.4L48 72.9L54 72.9L60 72.8L66 72.7L72 72.8L78 73.2L84 73.9L90 74.9L96 76.1L102 77.3L108 78.2L114 78.6L120 78.3L126 77.3L132 75.6L138 73.1L144 70.2L150 67.1L156 64.1L162 61.5L168 59.6L174 58.6L180 58.5L186 59.3L192 60.9L198 63L204 65.3L210 67.6L216 69.6L222 71.2L228 72.2L234 72.8L240 73L246 72.9L252 72.7L258 72.7L264 73L270 73.7L276 74.6L282 75.8L288 77L294 78L300 78.5V150z'/%3E%3Cpath fill='%23351f47' d='M0 150V85.6L0 85.6L6 86.7L12 88.3L18 90.2L24 92.1L30 93.9L36 95.2L42 96.1L48 96.6L54 96.8L60 96.8L66 96.8L72 97.1L78 97.7L84 98.7L90 100L96 101.6L102 103.2L108 104.7L114 105.6L120 106L126 105.5L132 104.1L138 102L144 99.3L150 96.2L156 93L162 90L168 87.7L174 86L180 85.3L186 85.4L192 86.3L198 87.8L204 89.7L210 91.7L216 93.5L222 94.9L228 96L234 96.5L240 96.8L246 96.8L252 96.8L258 97L264 97.5L270 98.4L276 99.6L282 101.2L288 102.8L294 104.3L300 105.4V150z'/%3E%3C/svg%3E");
+  }
+  [data-theme="dark"][data-style="dusk"], [data-theme="dark"] [data-style="dusk"] { --art: #3a1f4a; --p1: #ffd9a0; --p2: #8a4a78; --p3: #1f1238; --p4: #6a4681; }
+  [data-theme="light"][data-style="dusk"] :is(.menu, .sidebar, .topbar, .tabs) { --side: #4c1f47; --surface: #5f2d58; --tint: #653260; --line: #74426e; --muted: #e6c8d6; --off: #bb95b3; --foot: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 150' preserveAspectRatio='xMidYMax slice'%3E%3Cpath fill='%235f2a55' d='M0 150V35.6L0 35.6L6 34.3L12 33.9L18 34.2L24 35.2L30 36.7L36 38.4L42 40.1L48 41.5L54 42.5L60 43.2L66 43.5L72 43.5L78 43.5L84 43.7L90 44.1L96 45L102 46.3L108 48L114 49.8L120 51.7L126 53.2L132 54.3L138 54.6L144 54.1L150 52.6L156 50.4L162 47.6L168 44.5L174 41.3L180 38.4L186 36.1L192 34.6L198 33.9L204 34L210 34.9L216 36.3L222 38L228 39.7L234 41.2L240 42.3L246 43.1L252 43.4L258 43.5L264 43.5L270 43.6L276 44L282 44.7L288 45.9L294 47.5L300 49.3V150z'/%3E%3Cpath fill='%236d3059' d='M0 150V59.7L0 59.7L6 61.4L12 63.5L18 65.9L24 68.1L30 70L36 71.5L42 72.4L48 72.9L54 72.9L60 72.8L66 72.7L72 72.8L78 73.2L84 73.9L90 74.9L96 76.1L102 77.3L108 78.2L114 78.6L120 78.3L126 77.3L132 75.6L138 73.1L144 70.2L150 67.1L156 64.1L162 61.5L168 59.6L174 58.6L180 58.5L186 59.3L192 60.9L198 63L204 65.3L210 67.6L216 69.6L222 71.2L228 72.2L234 72.8L240 73L246 72.9L252 72.7L258 72.7L264 73L270 73.7L276 74.6L282 75.8L288 77L294 78L300 78.5V150z'/%3E%3Cpath fill='%237f3a60' d='M0 150V85.6L0 85.6L6 86.7L12 88.3L18 90.2L24 92.1L30 93.9L36 95.2L42 96.1L48 96.6L54 96.8L60 96.8L66 96.8L72 97.1L78 97.7L84 98.7L90 100L96 101.6L102 103.2L108 104.7L114 105.6L120 106L126 105.5L132 104.1L138 102L144 99.3L150 96.2L156 93L162 90L168 87.7L174 86L180 85.3L186 85.4L192 86.3L198 87.8L204 89.7L210 91.7L216 93.5L222 94.9L228 96L234 96.5L240 96.8L246 96.8L252 96.8L258 97L264 97.5L270 98.4L276 99.6L282 101.2L288 102.8L294 104.3L300 105.4V150z'/%3E%3C/svg%3E"); }
+}
+[data-style="dusk"] .sheet { filter: drop-shadow(0 -2px 4px rgba(60, 10, 40, .26)); }
+[data-style="dusk"] :is(.menu, .side-list) { background: var(--foot) 50% 100% / 100% 150px no-repeat var(--side); }
+[data-style="dusk"] .side-list { background-attachment: local; }
+/* a sun, with the haze around it */
+[data-style="dusk"] .part { margin: 5px; border-radius: 50%; box-shadow: 0 0 0 5px color-mix(in srgb, var(--fill) 20%, transparent), 0 0 0 10px color-mix(in srgb, var(--fill) 10%, transparent); }
+[data-style="dusk"] .sechead { gap: 20px; }
+/* the sea goes from edge to edge, so the words stay in the sky */
+[data-style="dusk"] .cover::before { display: none; }
+@media (min-width: 1241px) {
+  [data-style="dusk"][data-plate] .cover { min-height: clamp(340px, 24vw, 440px); padding-bottom: clamp(132px, 10vw, 172px); }
+  [data-style="dusk"][data-plate] .cover.low { min-height: clamp(180px, 13vw, 240px); padding-bottom: clamp(108px, 8.5vw, 150px); }
+  [data-style="dusk"][data-plate] .cover.low.slim { min-height: 0; padding-block: 40px 88px; }
+}
+[data-style="dusk"] .pnum { border-radius: 50%; }
+[data-style="dusk"] .cells > * { height: 10px; }
+[data-style="dusk"] .partdiv { border-top: 0; padding-top: 52px; }
+[data-style="dusk"] .partdiv::before { content: ""; position: absolute; left: 0; right: 0; height: 10px; margin-top: -46px; background: var(--accent); opacity: .7; -webkit-mask: var(--wave) 0 0 / 48px 10px repeat-x; mask: var(--wave) 0 0 / 48px 10px repeat-x; }
+[data-style="dusk"] .partdiv { position: relative; }
+[data-style="dusk"] :is(.menu-row[aria-current], .toc a.active) { color: var(--ink); }
+[data-theme="light"][data-style="dusk"] :is(.menu, .sidebar) { border-right: 0; }

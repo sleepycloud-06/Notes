@@ -46,7 +46,7 @@ window.reader = (() => {
 
   // ---------- storage ----------
   const KEY = 'notes-mine', INKS = ['yellow', 'green', 'blue', 'pink'];
-  const empty = () => ({ titles: {}, icons: {}, covers: {}, marks: {}, done: {}, tries: {}, places: {}, days: {}, desk: {} });
+  const empty = () => ({ titles: {}, icons: {}, covers: {}, marks: {}, done: {}, tries: {}, places: {}, days: {} });
   let mine = empty();
   const load = () => { try { mine = { ...empty(), ...JSON.parse(localStorage.getItem(KEY) ?? '{}') }; } catch { /* blocked: keep what this page has */ } };
   let asked = false;
@@ -81,11 +81,14 @@ window.reader = (() => {
   const due = (x) => !x.ok || (x.at > 0 && Date.now() >= next(x));
 
   // ---------- titles and icons ----------
-  const ICONS = {
+  const ICONS = { // .tone is an area in a paler shade of the color of the lines
+    benzene: '<path class="tone" d="M12 2.4l8.4 4.8v9.6L12 21.6l-8.4-4.8V7.2z"/><path d="M12 2.4l8.4 4.8v9.6L12 21.6l-8.4-4.8V7.2z"/><path d="M12.2 6.3l4.7 2.7M16.9 15l-4.7 2.7M7 9.3v5.4"/>',
+    crystal: '<path class="tone" d="M12 2L9.6 14.6L20.6 12.4zM9.6 14.6L12 22L3.4 11.6z"/><path d="M12 2l8.6 10.4L12 22L3.4 11.6zM3.4 11.6l6.2 3l11-2.2M12 2L9.6 14.6L12 22"/>',
+    magnet: '<path class="tone" d="M4 3.4h5v8.8a3 3 0 0 0 6 0V3.4h5v8.8a8 8 0 0 1-16 0z"/><path d="M4 3.4h5v8.8a3 3 0 0 0 6 0V3.4h5v8.8a8 8 0 0 1-16 0z"/><path fill="currentColor" d="M4 3.4h5v4.2H4zM15 3.4h5v4.2h-5z"/>',
+    integral: '<path stroke-width="3" d="M17.2 5.6c-.4-2.6-4.3-3.2-5.1.8l-2.2 11.2c-.8 4-4.7 3.4-5.1.8"/>',
+    computer: '<path class="tone" d="M2.8 3.6h18.4v13H2.8z"/><path d="M4.2 3.6h15.6a1.4 1.4 0 0 1 1.4 1.4v10.2a1.4 1.4 0 0 1-1.4 1.4H4.2a1.4 1.4 0 0 1-1.4-1.4V5a1.4 1.4 0 0 1 1.4-1.4zM8 20.6h8M12 16.6v4"/><path d="M12 6l3.5 2v4.1L12 14.1l-3.5-2V8z"/>',
     flask: '<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M7.6 15h8.8"/>',
-    benzene: '<path d="M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9z"/><circle cx="12" cy="12" r="4"/>',
     atom: '<circle cx="12" cy="12" r="1.4"/><ellipse cx="12" cy="12" rx="9.5" ry="3.7"/><ellipse cx="12" cy="12" rx="9.5" ry="3.7" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.5" ry="3.7" transform="rotate(120 12 12)"/>',
-    magnet: '<path d="M6 4v8a6 6 0 0 0 12 0V4h-4v8a2 2 0 0 1-4 0V4zM6 8h4M14 8h4"/>',
     bolt: '<path d="M13 2L5 13h6l-1 9 8-11h-6z"/>',
     wave: '<path d="M2 12c2.5-9 5-9 7.5 0s5 9 7.5 0 3-7 5-7"/>',
     planet: '<circle cx="12" cy="12" r="5"/><path d="M7.5 14.5C4 17 2.5 19 3.3 19.8c1.2 1.1 6-2 10.5-6.2s7.5-8.6 6.4-9.6c-.8-.7-2.9.6-5.4 2.7"/>',
@@ -97,7 +100,6 @@ window.reader = (() => {
     bulb: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c1 1 1 1.5 1 2.5h6c0-1 0-1.5 1-2.5A6 6 0 0 0 12 3z"/>',
     pi: '<path d="M5 7h14M9 7v11M15 7v9a2 2 0 0 0 3 1.5"/>',
     sum: '<path d="M17 5H7l6 7-6 7h10"/>',
-    integral: '<path d="M16 5c-3-2-4 1-4 4v6c0 3-1 6-4 4"/>',
     triangle: '<path d="M4 20L20 4v16zM14 16h2v-2"/>',
     bell: '<path d="M3 18c5 0 5-12 9-12s4 12 9 12M3 21h18"/>',
     chart: '<path d="M4 4v16h16M8 16v-4M12 16V8M16 16v-6"/>',
@@ -113,6 +115,9 @@ window.reader = (() => {
     palette: '<path d="M12 3a9 9 0 1 0 0 18c2 0 2-2 1-3s0-3 2-3h3c2 0 3-1 3-3 0-5-4-9-9-9zM8 9h.01M12 7h.01M16 9h.01M7 13.5h.01"/>',
     star: '<path d="M12 3l2.7 5.8 6.3.8-4.6 4.3 1.2 6.3L12 17l-5.6 3.2 1.2-6.3L3 9.6l6.3-.8z"/>',
   };
+  /** The picture for the character of a course. A picture is easier to see than a character; a course without one keeps its character. */
+  const PICTURES = { 化: 'benzene', 晶: 'crystal', 物: 'magnet', 数: 'integral', 计: 'computer', 生: 'dna', 统: 'bell', 心: 'heart', 经: 'coin', 史: 'column', 文: 'book', 语: 'globe', 哲: 'bulb', 医: 'heart', 药: 'flask', 法: 'scales', 地: 'globe', 天: 'planet', 学: 'book', 书: 'book', 艺: 'palette', 美: 'palette', 乐: 'music', 理: 'atom', 工: 'chip', 机: 'chip', 电: 'bolt', 农: 'leaf', 政: 'column' };
+  const basic = (src) => (PICTURES[src] ? `:${PICTURES[src]}` : src);
   const COVERS = ['c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'c7']; // the colors a course can have, in every style
   const OLDER = { move: 'c1', arrow: 'c3', plum: 'c6', kaki: 'c4', move2: 'c4', copy: 'c2', ink: 'c7' }; // names from before
   const own = (course) => COVERS[Math.max(0, window.CATALOG?.courses.findIndex((c) => c.id === course) ?? 0) % COVERS.length];
@@ -136,12 +141,14 @@ window.reader = (() => {
   };
   const draw = (node, value) => node.replaceChildren(ICONS[value.slice(1)] && value[0] === ':' ? picture(ICONS[value.slice(1)]) : value);
   const paintIcon = (node) => {
-    const now = mine.icons[node.dataset.icon] ?? node.dataset.src;
+    const now = mine.icons[node.dataset.icon] ?? basic(node.dataset.src);
     if (node.dataset.now !== now) draw(node, node.dataset.now = now);
   };
   /** The same for the icon of a course. */
   const seal = (node, course, src) => { Object.assign(node.dataset, { icon: course, src }); paintIcon(node); return node; };
-  const paintCover = (node) => node.style.setProperty('--hue', `var(--${colorOf(node.dataset.book)})`);
+  /** Gives a node one of the seven colors: for words and lines, for full areas, and for what stands on them. */
+  const tint = (node, c) => { node.style.setProperty('--hue', `var(--${c})`); node.style.setProperty('--hue-fill', `var(--${c}-fill, var(--${c}))`); node.style.setProperty('--hue-on', `var(--${c}-on, var(--surface))`); return node; };
+  const paintCover = (node) => tint(node, colorOf(node.dataset.book));
   /** And for its color. */
   const cover = (node, course) => { node.dataset.book = course; paintCover(node); return node; };
 
@@ -198,12 +205,12 @@ window.reader = (() => {
     });
   }
   function editIcon(node) {
-    const { icon: course, src } = node.dataset, now = mine.icons[course] ?? src;
-    const put = (value) => { close(); change((m) => { if (value && value !== src) m.icons[course] = value; else delete m.icons[course]; }); };
+    const { icon: course, src } = node.dataset, first = basic(src), now = mine.icons[course] ?? first;
+    const put = (value) => { close(); change((m) => { if (value && value !== first) m.icons[course] = value; else delete m.icons[course]; }); };
     const choice = (value, name) => { const b = aria(button('', () => put(value), 'seal'), { label: name, pressed: value === now }); b.title = name; draw(b, value); return b; };
     const typed = aria(el('input', { maxLength: 2, value: now[0] === ':' ? '' : now }), { label: 'Your own character' });
     typed.addEventListener('keydown', (e) => e.key === 'Enter' && put(typed.value.trim()));
-    const colors = COVERS.map((c) => { const b = aria(button('', () => { close(); change((m) => { if (c === own(course)) delete m.covers[course]; else m.covers[course] = c; }); }, 'cloth'), { label: `Color ${COVERS.indexOf(c) + 1}`, pressed: colorOf(course) === c }); b.style.setProperty('--hue', `var(--${c})`); return b; });
+    const colors = COVERS.map((c) => { const b = aria(button('', () => { close(); change((m) => { if (c === own(course)) delete m.covers[course]; else m.covers[course] = c; }); }, 'cloth'), { label: `Color ${COVERS.indexOf(c) + 1}`, pressed: colorOf(course) === c }); return tint(b, c); });
     open(el('div', { className: 'gallery' },
       el('b', {}, 'Color of the course'), el('div', { className: 'choices' }, ...colors),
       el('b', {}, 'Pictures'), el('div', { className: 'grid' }, ...Object.keys(ICONS).map((name) => choice(`:${name}`, name))),
@@ -256,22 +263,6 @@ window.reader = (() => {
         }
         for (const [page, keys] of Object.entries(got.done ?? {})) for (const key of Object.keys(keys)) (m.done[page] ??= {})[key] = 1;
         for (const [page, all] of Object.entries(got.tries ?? {})) for (const [id, x] of Object.entries(all)) if ((x.at ?? 0) >= (m.tries[page]?.[id]?.at ?? 0)) (m.tries[page] ??= {})[id] = { t: String(x.t ?? ''), ok: x.ok ? 1 : 0, n: +x.n || 0, at: +x.at || 0, ...(+x.s && { s: +x.s }) };
-        const theirs = got.desk;
-        if (theirs && typeof theirs === 'object') { // the desk of the homepage: tasks, exams, the quick note, minutes of focus
-          const own = (m.desk = { ...m.desk }), rows = (part, fit) => { // the newer of two rows with the same id
-            const all = new Map((own[part] ?? []).map((x) => [x.id, x]));
-            for (const x of Array.isArray(theirs[part]) ? theirs[part] : []) if (typeof x?.id === 'string' && (+x.u || 0) > (all.get(x.id)?.u ?? 0)) all.set(x.id, { id: x.id, u: +x.u, ...fit(x) });
-            own[part] = [...all.values()];
-          };
-          rows('todo', (x) => ({ t: String(x.t ?? ''), ok: x.ok ? 1 : 0 }));
-          rows('exams', (x) => ({ c: String(x.c ?? ''), n: String(x.n ?? ''), d: /^\d{4}-\d\d-\d\d$/.test(x.d) ? x.d : '1970-01-01' }));
-          const words = String(theirs.note ?? '');
-          if (words && !own.note?.includes(words)) own.note = own.note ? `${own.note}\n\nFrom the backup: ${words}` : words;
-          own.focus = { ...own.focus };
-          for (const [d, n] of Object.entries(theirs.focus ?? {})) if (/^\d{4}-\d\d-\d\d$/.test(d)) own.focus[d] = Math.max(own.focus[d] ?? 0, +n || 0);
-          if (!own.goal && +theirs.goal > 0) own.goal = +theirs.goal;
-          if (!own.hide && Array.isArray(theirs.hide)) own.hide = theirs.hide.filter((x) => typeof x === 'string');
-        }
         for (const [page, x] of Object.entries(got.places ?? {})) if ((x.at ?? 0) > (m.places[page]?.at ?? 0)) m.places[page] = { id: String(x.id ?? ''), h: String(x.h ?? ''), n: +x.n || 0, at: +x.at || 0 };
       });
       close();
@@ -299,7 +290,7 @@ window.reader = (() => {
   };
   function panel() {
     const file = el('input', { type: 'file', accept: '.json,application/json', hidden: true, onchange: () => file.files[0] && restore(file.files[0]) });
-    open(el('div', { className: 'settings' }, window.themeSwitch?.() ?? '', window.textSize?.() ?? '', chinese(), window.stylePicker?.() ?? '',
+    open(el('div', { className: 'settings' }, el('b', {}, 'Style'), window.stylePicker?.() ?? '', window.themeSwitch?.() ?? '', window.textSize?.() ?? '', chinese(),
       button('Edit titles and icons', () => { close(); editing(true); }),
       ...extras.map(([label, go]) => button(label, () => { close(); go(); })),
       button('Back up my changes', () => { close(); backup(); }), button('Load a backup', () => file.click()), file,
@@ -572,6 +563,6 @@ window.reader = (() => {
       find: (card, words) => [...blocks.values()].filter((node) => card.contains(node)).map((node) => ({ node, n: words.filter((w) => node.textContent.toLowerCase().includes(w)).length })).reduce((a, b) => (b.n > a.n ? b : a), { node: null, n: 0 }).node };
   }
 
-  const api = { KATEX, RDKIT, toast, trim, el, aria, button, picture, inline, title, seal, cover, settings, annotate, download, change, place, watch, saved, backup, folded, gear, hash, close, popup: open, rate, due, next, day, study, get mine() { return mine; } };
+  const api = { KATEX, RDKIT, toast, trim, el, aria, button, picture, inline, title, seal, cover, tint, settings, annotate, download, change, place, watch, saved, backup, folded, gear, hash, close, popup: open, rate, due, next, day, study, get mine() { return mine; } };
   return api;
 })();

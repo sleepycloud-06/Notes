@@ -327,12 +327,22 @@ def contrast(a, b):
     return (high + .05) / (low + .05)
 
 
+def blend(a, b, part):
+    """What color-mix(in srgb, a part%, b) gives."""
+    pair = [bytes.fromhex(c.lstrip("#")) for c in (a, b)]
+    return "#" + "".join(f"{round(x * part + y * (1 - part)):02x}" for x, y in zip(*pair))
+
+
 def check_styles(add):
     """Every style in theme.js has a file that sets every color, readable in light and in dark."""
     listed = re.search(r"const STYLES = \{(.*?)\};", (ROOT / "assets/theme.js").read_text(encoding="utf-8"), re.S)
     ids = re.findall(r"^\s*['\"]?([a-z0-9-]+)['\"]?\s*:", listed.group(1), re.M) if listed else []
     if not ids:
         add("assets/theme.js", ["the list of styles is missing or empty"])
+    drawn = set(re.findall(r"^    (\w+)\(r\b", (ROOT / "assets/plates.js").read_text(encoding="utf-8"), re.M))
+    unknown = set(re.findall(r"\[[^\[\]]*,\s*'([\w-]+)'\]", listed.group(1))) - drawn if listed else set()
+    if unknown:
+        add("assets/theme.js", [f"names a picture that plates.js does not draw: {', '.join(sorted(unknown))}"])
     page = CSS + (ROOT / "index.html").read_text(encoding="utf-8")
     needed = set(re.findall(r"var\(--([\w-]+)\)", page)) - set(re.findall(r"--([\w-]+):", CSS)) - {"c", "hue", "fig", "bar"} | {"move2", "plum", "kaki"}   # the last three are for drawings
     for path in sorted((ROOT / "assets/styles").glob("*.css")):
@@ -343,17 +353,29 @@ def check_styles(add):
         if not path.is_file():
             add("assets/theme.js", [f'lists the style "{sid}", but assets/styles/{sid}.css does not exist'])
             continue
-        css = re.sub(r"/\*.*?\*/", "", path.read_text(encoding="utf-8"), flags=re.S)
-        for mode, start in (("light", r":root"), ("dark", r"\[data-theme=[\"']?dark[\"']?\]")):
+        css, me = re.sub(r"/\*.*?\*/", "", path.read_text(encoding="utf-8"), flags=re.S), rf'\[data-style="{sid}"\]'
+        rules = re.sub(r"@import[^\n]*", "", css)
+        for selector in re.findall(r"(?:^|[{}])\s*([^{}@]+?)\s*\{", rules):   # the settings show all styles at once, so none may speak for the others
+            if any(f'[data-style="{sid}"]' not in part for part in re.sub(r"\([^()]*(?:\([^()]*\)[^()]*)*\)", "", selector).split(",")):
+                errors.append(f'the rule "{" ".join(selector.split())[:60]}" does not start with [data-style="{sid}"]')
+        for mode, start in (("light", me), ("dark", rf'\[data-theme="dark"\]{me}[^{{}}]*?')):
             block = re.search(start + r"\s*\{([^}]*)\}", css)
-            colors = dict(re.findall(r"--([\w-]+):\s*([^;]+);", block.group(1))) if block else {}
+            colors = {name: value.strip() for name, value in re.findall(r"--([\w-]+):\s*([^;]+);", block.group(1))} if block else {}
             missing = sorted(needed - set(colors) - ({"page"} if mode == "dark" else set()))
             if missing:
                 errors.append(f"{mode}: does not set --{', --'.join(missing)}")
-            for text, back, least in READABLE:
-                pair = [colors.get(name, "").strip() for name in (text, back)]
-                if all(re.fullmatch(r"#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})", c) for c in pair) and contrast(*pair) < least:
-                    errors.append(f"{mode}: --{text} on --{back} is hard to see ({contrast(*pair):.1f}, needs {least})")
+            solid = lambda name: colors.get(name, "") if re.fullmatch(r"#[0-9a-fA-F]{6}", colors.get(name, "")) else None
+            pairs = [(f"--{text}", solid(text), f"--{back}", solid(back), least) for text, back, least in READABLE if not (text == "surface" and f"{back}-fill" in colors)]
+            share = colors.get("pale-mix") or share if mode == "dark" else colors.get("pale-mix") or re.search(r"--pale-mix:\s*([\d.]+%)", CSS).group(1)
+            for n in range(1, 8):
+                fill = solid(f"c{n}-fill") or solid(f"c{n}")
+                if f"c{n}-fill" in colors:
+                    pairs.append((f"--c{n}-on", solid(f"c{n}-on"), f"--c{n}-fill", fill, 4.5))
+                if fill and solid("surface"):
+                    pairs.append((f"--c{n}", solid(f"c{n}"), "a chosen row in that color", blend(fill, solid("surface"), float(share.rstrip("%")) / 100 * .8), 4.5))
+            for text, a, back, b, least in pairs:
+                if a and b and contrast(a, b) < least:
+                    errors.append(f"{mode}: {text} on {back} is hard to see ({contrast(a, b):.1f}, needs {least})")
         add(path.relative_to(ROOT), errors)
     return len(ids)
 

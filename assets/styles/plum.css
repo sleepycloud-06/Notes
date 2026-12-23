@@ -1,0 +1,35 @@
+/* Hallmark · scope: app, restyle · theme: custom · idea: "a branch that splits and splits again and flowers on its youngest wood" · vibe: "winter plum, rose on white" · display: Shippori Mincho · body: Figtree · signature: a plum branch that grows by a rule, different for every course · posture: committed */
+@import url("https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@700&text=%20%21%22%23%24%25%26%27%28%29%2A%2B%2C-.%2F0123456789%3A%3B%3C%3D%3E%3F%40ABCDEFGHIJKLMNOPQRSTUVWXYZ%5B%5C%5D%5E_%60abcdefghijklmnopqrstuvwxyz%7B%7C%7D~%E2%80%99%E2%80%98%E2%80%9C%E2%80%9D%E2%80%93%E2%80%94%E2%80%A6%C2%B7%E2%80%A2%C3%A9%CE%94%CE%B1%CE%B2%CE%B3%CE%B4%CE%B5%CE%B8%CE%BB%CE%BC%CE%BD%CF%80%CF%81%CF%83%CF%86%CF%88%CF%89%CE%A9%CE%A3%C2%BD%C2%BC%C2%BE%C2%B2%C2%B3%E2%82%82&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,600;0,700;1,400&display=swap");
+/* Style: 梅 Plum. Carmine and rose flowers, dark wood, and much empty paper. */
+[data-style="plum"] {
+  --body: "Figtree", system-ui, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --head: "Shippori Mincho", Georgia, "Songti SC", "Noto Serif SC", "SimSun", serif; --track: -.01em; --track-2: 0;
+  --r-s: 6px; --r: 10px; --r-m: 14px; --r-l: 18px; --r-cell: 99px; --r-seal: 32%;
+  --blossom: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='11' r='9.4'/%3E%3Ccircle cx='29.1' cy='17.6' r='9.4'/%3E%3Ccircle cx='25.6' cy='28.4' r='9.4'/%3E%3Ccircle cx='14.4' cy='28.4' r='9.4'/%3E%3Ccircle cx='10.9' cy='17.6' r='9.4'/%3E%3Ccircle cx='20' cy='20.6' r='8'/%3E%3C/svg%3E");
+  --bg: #fdf8f9; --page: var(--bg); --surface: #ffffff; --side: #f8eaee; --line: #edd4db; --tint: #f9edf0; --off: #98737f;
+  --ink: #2d2025; --muted: #6a4f58;
+  --c1: #ad2449; --c2: #6b3979; --c3: #355693; --c4: #8c4b16; --c5: #26654f; --c6: #7e4a2c; --c7: #5d5157;
+  --move: #1f6f4e; --arrow: #1d68b4; --move2: #7d6416; --plum: #7a4489; --kaki: #944f1f;
+  --copy: #b93a14; --copy-bg: #fff4ee; --copy-line: #f0c4b1;
+  --art: #fbeff2; --p1: #c02a4e; --p2: #e98aa3; --p3: #33272b; --p4: #f7d57a;
+}
+@media screen {
+  [data-theme="dark"][data-style="plum"], [data-theme="dark"] [data-style="plum"] {
+    --bg: #1e1318; --surface: #2a1c22; --side: #190f13; --line: #4a343d; --tint: #36242c; --off: #a18290;
+    --ink: #f5e8ec; --muted: #cbafb8;
+    --c1: #ff9bb1; --c2: #dcaee8; --c3: #a9c1f4; --c4: #edb780; --c5: #93d3bb; --c6: #e9ab91; --c7: #d0c3c8;
+    --move: #86d5ab; --arrow: #88bdf0; --move2: #dcc073; --plum: #dbade9; --kaki: #ecae82;
+    --copy: #ff9f7c; --copy-bg: #33201c; --copy-line: #7d4a38;
+    --art: #251620; --p1: #ff7f9e; --p2: #ffc3d1; --p3: #8a6a74; --p4: #7a2a3f;
+  }
+}
+/* the number of a section stands in a flower */
+[data-style="plum"] .part { --size: 50px; margin: -6px 0 0 -4px; font-size: 21px; border-radius: 0; -webkit-mask: var(--blossom) 50% / contain no-repeat; mask: var(--blossom) 50% / contain no-repeat; }
+[data-style="plum"] .inside .part { --size: 40px; margin: 0; font-size: 17px; }
+[data-style="plum"] .pnum { border-radius: 50%; }
+[data-style="plum"] .cells > * { height: 10px; }
+[data-style="plum"] .continue .cells i { width: 14px; height: 14px; }
+[data-style="plum"] .partdiv { border-top: 0; background: linear-gradient(var(--line) 0 0) 34px 12px / 100% 1.5px no-repeat; }
+[data-style="plum"] .partdiv::before { content: ""; width: 26px; height: 26px; margin: -40px 0 14px; background: var(--fill); -webkit-mask: var(--blossom) 50% / contain no-repeat; mask: var(--blossom) 50% / contain no-repeat; }
+[data-style="plum"] :is(.menu, .sidebar) { border-right: 0; }

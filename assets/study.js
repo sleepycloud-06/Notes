@@ -5,9 +5,9 @@
 window.keepOffline = async (root, courses, say) => {
   if (!('caches' in window)) return say('This browser cannot keep pages for offline reading.');
   const cache = await caches.open('notes-1'), text = (url) => fetch(url).then((r) => (r.ok ? r.text() : ''));
-  const list = ['', 'index.html', 'study.html', 'catalog.js', 'outline.js', 'icon.svg', 'manifest.webmanifest', ...['theme', 'note', 'reader', 'home', 'search', 'study', 'draw', 'build', 'shell', 'study-page', 'desk', 'tools', 'data'].map((f) => `assets/${f}.js`), ...['note', 'reader', 'home', 'study', 'tools'].map((f) => `assets/${f}.css`)].map((f) => root + f);
-  document.querySelectorAll('.skin').forEach((b) => list.push(`${root}assets/styles/${b.dataset.skin}.css`));
-  list.push(...[...document.querySelectorAll('link.style-sheet')].map((l) => l.href));
+  const list = ['', 'index.html', 'study.html', 'catalog.js', 'outline.js', 'icon.svg', 'manifest.webmanifest', ...['theme', 'note', 'reader', 'home', 'search', 'study', 'draw', 'build', 'shell', 'study-page', 'tools', 'data'].map((f) => `assets/${f}.js`), ...['note', 'reader', 'home', 'study', 'tools'].map((f) => `assets/${f}.css`)].map((f) => root + f);
+  const styles = window.styleFiles();
+  list.push(...styles.all);
   list.push(...performance.getEntriesByType('resource').map((r) => r.name).filter((u) => /jsdelivr|googleapis|gstatic/.test(u))); // fonts, formulas, structures
   say('Collecting the pages…');
   for (const course of courses) {
@@ -17,10 +17,11 @@ window.keepOffline = async (root, courses, say) => {
     }
   }
   // what draws formulas and structures comes from other addresses, and a page only asks for it when it needs it
-  const outside = async (sheet) => { try { const css = await text(sheet); return [sheet, ...[...css.matchAll(/url\(["']?([^"')]+?\.woff2)["']?\)/g)].map((m) => new URL(m[1], sheet).href)]; } catch { return [sheet]; } };
-  const fonts = /@import url\("([^"]+)"\)/.exec(await text(`${root}assets/note.css`))?.[1];
+  const outside = async (sheet) => { try { const css = await text(sheet); return [sheet, ...[...css.matchAll(/url\(["']?([^"')]+)["']?\)\s*format\(["']?woff2/g)].map((m) => new URL(m[1], sheet).href)]; } catch { return [sheet]; } };
+  const fonts = []; // of the pages, and of the style that is worn; the other styles have a font of the device to fall back on
+  for (const sheet of [`${root}assets/note.css`, styles.worn]) for (const [, url] of (await text(sheet)).matchAll(/@import url\("([^"]+)"\)/g)) fonts.push(...await outside(url));
   const { KATEX, RDKIT } = window.reader;
-  list.push(`${KATEX}katex.min.js`, `${KATEX}contrib/auto-render.min.js`, ...await outside(`${KATEX}katex.min.css`), ...(fonts ? await outside(fonts) : []), `${RDKIT}RDKit_minimal.js`, `${RDKIT}RDKit_minimal.wasm`);
+  list.push(`${KATEX}katex.min.js`, `${KATEX}contrib/auto-render.min.js`, ...await outside(`${KATEX}katex.min.css`), ...fonts, `${RDKIT}RDKit_minimal.js`, `${RDKIT}RDKit_minimal.wasm`);
   let done = 0, failed = 0;
   const queue = [...new Set(list)], total = queue.length;
   const work = async () => { for (let url; (url = queue.shift());) { await cache.add(url).catch(() => { failed++; }); if (++done % 5 === 0) say(`Saving ${done} of ${total} files…`); } };

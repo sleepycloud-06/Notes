@@ -1,12 +1,12 @@
 /* The homepage. Without an address part it shows where reading stopped, what to review, and how far every course is.
    With one, such as #chem-201, it shows the contents of that course. */
 (() => {
-  const { el, aria, inline, title, seal, cover, settings, watch, due, hash, toast } = window.reader;
-  const { build, waiting, icon } = window.shell;
+  const { el, aria, button, inline, title, seal, cover, tint, settings, watch, due, hash, toast } = window.reader;
+  const { build, waiting, icon, tools, root } = window.shell;
   const courses = window.CATALOG?.courses ?? [], main = document.querySelector('main');
   const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
   const setCurrent = build(main);
-  const formulas = window.noteBuild(window.shell.root).math;
+  const maker = window.noteBuild(root), formulas = maker.math;
   window.reader.math = (node) => formulas(node); // in titles
   settings(['Keep all notes for offline reading', () => window.keepOffline('', courses, (words) => toast(words, [], true))]);
   const foot = el('footer', {}, el('a', { href: 'courses/_template/note.html' }, 'Note template'), el('a', { href: 'https://github.com/sleepycloud-06/Notes/blob/main/AGENTS.md' }, 'Instructions for AI'), el('a', { href: 'https://github.com/sleepycloud-06/Notes' }, 'Repo'));
@@ -46,19 +46,21 @@
   });
 
   // ---------- home ----------
-  const go = el('section', { className: 'continue' }), start = el('h1');
+  const go = el('section', { className: 'continue' }), start = el('h1'), picture = window.plate(courses[0]?.id);
+  const front = el('div', { className: 'cover art' }, picture, el('div', { className: 'label' }, el('header', { className: 'top' }, start, title(el('p', { className: 'sub' }), 'site:subtitle', `${plural(courses.length, 'course')}, ${plural(all.length, 'note')}`)), go));
   const jobs = el('div', { className: 'jobs' });
-  const home = el('div', { className: 'view' }, el('header', { className: 'top' }, start, title(el('p', { className: 'sub' }), 'site:subtitle', `${plural(courses.length, 'course')}, ${plural(all.length, 'note')}`)), go, jobs);
   const job = (name, head, words, href, act) => el('a', { className: 'job', href }, icon(name), el('span', {}, el('b', {}, head), el('span', {}, words)), el('span', { className: 'act' }, act));
   watch((mine) => {
     const last = newest(mine);
     start.textContent = last ? 'Continue where you stopped' : 'Where do you want to start?';
     go.hidden = !last;
+    front.classList.toggle('low', !last);
     if (last) {
       const [page, at] = last, x = byPage.get(page), s = state(mine, x), done = s.finished;
       const mates = all.filter((o) => o.course === x.course), i = mates.indexOf(x), next = done ? [...mates.slice(i + 1), ...mates.slice(0, i)].find((o) => !state(mine, o).finished) : null; // a finished note leads to the next one that is not
       const y = next ?? x, now = next ? state(mine, next) : s, spot = next ? now.here && now.seen : done ? null : at, whole = done && !next, part = now.sections[now.here - 1];
-      cover(go, y.course.id);
+      cover(front, y.course.id);
+      picture.show(y.course.id);
       go.replaceChildren(
         el('div', { className: 'what' }, title(el('h2'), `title:${y.page}`, y.note.title, false),
           el('p', {}, title(el('span', { className: 'of' }), `name:${y.course.id}`, y.course.name, false), whole ? 'You finished every note of this course' : next && !spot ? 'Next, after the note you finished' : part ? el('span', { innerHTML: `Section ${now.here} of ${now.sections.length}: ${inline(part.name)}` }) : el('span', { innerHTML: inline(at.h ?? '') }))),
@@ -73,10 +75,33 @@
       job('exam', 'Practice for an exam', 'Mixed questions, against the clock', 'study.html#exam', 'Set up'));
   });
 
-  const desk = window.makeDesk({ courses, all, byPage, state, newest, short });
-  jobs.before(desk.tools);
+  // ---------- tools ----------
+  const mix = (list) => { const a = [...list]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  let room;
+  /** Five questions, first those that are due, then new ones, from up to three of the notes the reader has opened. */
+  const quick = async () => {
+    const { places, tries } = window.reader.mine, begun = all.filter((x) => places[x.page]?.at || tries[x.page]), waits = (x) => Object.values(tries[x.page] ?? {}).filter(due).length;
+    const notes = mix(begun.length ? begun : all).sort((a, b) => waits(b) - waits(a)).slice(0, 3);
+    const boxes = await Promise.all(notes.map((x) => maker.whole(x.page, x.href)));
+    const questions = boxes.flatMap((box) => [...box.querySelectorAll('.q')]).filter((q) => q.querySelector('.ans')), tried = (q) => window.reader.mine.tries[q.dataset.page]?.[q.dataset.try];
+    const rank = (q) => (tried(q) ? (due(tried(q)) ? 0 : 2) : 1);
+    room ??= window.practiceRoom({ root, build: maker });
+    room.start(mix(questions).sort((a, b) => rank(a) - rank(b)).slice(0, 5), { mixed: true });
+  };
+  const TOOLS = [['bolt', 'Quick five', 'Mixed questions', quick], ['timer', 'Focus timer', 'With breaks', async (b) => (await tools()).timer(b)], ['table', 'Periodic table', 'And its trends', async () => (await tools()).table()],
+    ['scales', 'Molar mass', 'From a formula', async () => (await tools()).mass()], ['constant', 'Constants', 'And conversions', async () => (await tools()).constants()]];
+  const toolbox = aria(el('div', { className: 'toolbox' }, ...TOOLS.map(([name, label, words, open], i) => {
+    const b = tint(button('', async () => {
+      if (b.getAttribute('aria-busy') === 'true') return;
+      b.setAttribute('aria-busy', true);
+      try { await open(b); } catch { toast('That did not load. Check your connection and try again.'); } finally { b.removeAttribute('aria-busy'); }
+    }, 'tool'), `c${i + 1}`);
+    b.append(icon(name), el('span', {}, el('b', {}, label), el('small', {}, words)));
+    return b;
+  })), { role: 'group', label: 'Tools' });
+
   const books = el('div', { className: 'books' });
-  home.append(desk.cards, el('h2', { className: 'books-head' }, 'Courses'), books);
+  const home = el('div', { className: 'view' }, front, toolbox, jobs, el('h2', { className: 'books-head' }, 'Courses'), books);
   for (const course of courses) {
     const notes = all.filter((x) => x.course === course), sum = el('span', { className: 'sum' }), chart = aria(el('div', { className: 'chart' }), { role: 'group', label: `Sections of ${course.name}. Use the arrow keys` });
     chart.addEventListener('keydown', (e) => { // one stop for the whole chart; the arrows move inside it
@@ -114,8 +139,9 @@
     });
     const sub = [course.code, course.term].filter(Boolean).join(' · ') || plural(notes.length, 'note');
     views.set(course.id, cover(el('div', { className: 'view' },
-      el('header', { className: 'top' }, el('div', { className: 'name' }, seal(el('span', { className: 'seal' }), course.id, course.seal), title(el('h1'), `name:${course.id}`, course.name)), title(el('p', { className: 'sub' }), `sub:${course.id}`, sub, true, (html) => html.replace(/ · /g, '<i class="gap"></i>'))),
-      el('div', { className: 'choices' }, el('a', { className: 'plain', href: `study.html#keys/${course.id}` }, 'All key points'), el('a', { className: 'plain', href: `study.html#exam/${course.id}` }, 'Exam practice')),
+      cover(el('div', { className: 'cover low art' }, window.plate(course.id), el('div', { className: 'label' },
+        el('header', { className: 'top' }, el('div', { className: 'name' }, seal(el('span', { className: 'seal' }), course.id, course.seal), title(el('h1'), `name:${course.id}`, course.name)), title(el('p', { className: 'sub' }), `sub:${course.id}`, sub, true, (html) => html.replace(/ · /g, '<i class="gap"></i>'))),
+        el('div', { className: 'choices' }, el('a', { className: 'plain', href: `study.html#keys/${course.id}` }, 'All key points'), el('a', { className: 'plain', href: `study.html#exam/${course.id}` }, 'Exam practice')))), course.id),
       el('ol', { className: 'contents' }, ...rows)), course.id));
   }
   main.replaceChildren(...views.values(), foot);

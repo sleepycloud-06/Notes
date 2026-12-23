@@ -24,10 +24,11 @@
     b.textContent = 'Loading…';
     try { return await work(); } catch { toast('Some notes did not load. Check your connection and try again.'); return null; } finally { b.disabled = false; b.textContent = was; }
   };
-  const top = (words, sub) => el('header', { className: 'top' }, el('h1', {}, words), sub ? el('p', { className: 'sub' }, sub) : '');
   const latest = (course) => Object.entries(window.reader.mine.places).filter(([page, x]) => byPage.has(page) && x.at && (!course || byPage.get(page).course === course)).sort(([, a], [, b]) => b.at - a.at)[0]?.[0];
   /** Which course: the one in the address, else the one read last. */
   const chosen = (id) => courses.find((c) => c.id === id) ?? byPage.get(latest())?.course ?? courses[0];
+  /** The title of a page. In a style with pictures it stands on the one of the course. */
+  const top = (words, sub, course = chosen()) => el('div', { className: 'cover low slim art' }, window.plate(course?.id), el('div', { className: 'label' }, el('header', { className: 'top' }, el('h1', {}, words), sub ? el('p', { className: 'sub' }, sub) : '')));
   const choice = (place, course) => aria(el('nav', { className: 'picks' }, ...courses.map((c) => {
     const a = cover(el('a', { href: `#${place}/${c.id}` }, seal(el('span', { className: 'seal' }), c.id, c.seal), title(el('span'), `name:${c.id}`, c.name, false)), c.id);
     if (c === course) a.setAttribute('aria-current', 'true');

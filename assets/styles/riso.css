@@ -1,0 +1,40 @@
+/* Hallmark · scope: app, restyle · theme: custom · idea: "two waves meet the way two inks do: where both are, something new appears" · vibe: "two-ink zine, loud and flat" · display: Rethink Sans · body: Literata · signature: interference of two sources, printed in pink over blue · posture: full palette from two inks */
+@import url("https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@800&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;0,7..72,700;1,7..72,400&display=swap");
+/* Style: Two inks. Every color is fluorescent pink, blue, a screen of one of them, or both on top of each other. */
+[data-style="riso"] {
+  --body: "Literata", Georgia, "Songti SC", "Noto Serif SC", "SimSun", serif;
+  --head: "Rethink Sans", "Helvetica Neue", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif; --head-w: 800; --sub: var(--head); --sub-w: 800; --track: -.035em; --track-2: -.025em;
+  --r-s: 0; --r: 0; --r-m: 0; --r-l: 0; --r-cell: 0;
+  --soft-mix: 15%; --pale-mix: 27%;
+  --bg: #f8f9fb; --page: var(--bg); --surface: #ffffff; --side: #e8ecfb; --line: #cfd5ee; --tint: #ebeefa; --off: #747cab;
+  --ink: #181b45; --muted: #4b5080;
+  --c1: #b0175f; --c1-fill: #ff5ba6; --c1-on: #181b45;
+  --c2: #2443c4; --c2-fill: #2b4bd0; --c2-on: #ffffff;
+  --c3: #6227a3; --c3-fill: #6a35b5; --c3-on: #ffffff;
+  --c4: #3450ac; --c4-fill: #9db0f6; --c4-on: #181b45;
+  --c5: #9c2f6c; --c5-fill: #ffb0d3; --c5-on: #181b45;
+  --c6: #262b74; --c6-fill: #262b74; --c6-on: #ffffff;
+  --c7: #50568a; --c7-fill: #c0c6e6; --c7-on: #181b45;
+  --move: #196f4c; --arrow: #2557d8; --move2: #7d6312; --plum: #7f3f97; --kaki: #994e18;
+  --copy: #c22a18; --copy-bg: #fff3f1; --copy-line: #f3bdb5;
+  --art: #ffffff; --p1: #ff4fa0; --p2: #2b4bd0;
+}
+@media screen {
+  [data-theme="dark"][data-style="riso"], [data-theme="dark"] [data-style="riso"] {
+    --bg: #12163a; --surface: #1b2150; --side: #0f1333; --line: #353e80; --tint: #232a62; --off: #818bc8;
+    --ink: #eef0ff; --muted: #b6bce6;
+    --c1: #ff9ccb; --c1-fill: #ff68ad; --c1-on: #12163a; --c2: #a3bbff; --c2-fill: #7f9eff; --c2-on: #12163a; --c3: #d6b4ff; --c3-fill: #c9a0ff; --c3-on: #12163a;
+    --c4: #c0ccff; --c4-fill: #b4c3ff; --c4-on: #12163a; --c5: #ffc4df; --c5-fill: #ffb9d8; --c5-on: #12163a; --c6: #b6bef9; --c6-fill: #98a3f2; --c6-on: #12163a; --c7: #c6cbea; --c7-fill: #b9bfe2; --c7-on: #12163a;
+    --move: #7fdcae; --arrow: #85b4ff; --move2: #e4c972; --plum: #dfb0f2; --kaki: #f3b184;
+    --copy: #ff9f8f; --copy-bg: #2e1d41; --copy-line: #82435f;
+    --art: #12173a; --p1: #ff5fa8; --p2: #4f86ff;
+  }
+}
+[data-style="riso"] .ink { mix-blend-mode: multiply; }
+[data-theme="dark"][data-style="riso"] .ink, [data-theme="dark"] [data-style="riso"] .ink { mix-blend-mode: screen; }
+[data-style="riso"] :is(.hero h1, .top h1, .continue h2) { line-height: 1.04; }
+[data-style="riso"] .hero h1 { text-shadow: 3px 2px 0 color-mix(in srgb, var(--p1) 60%, transparent); } /* the second ink, a little out of place */
+[data-style="riso"] .part { border-radius: 50%; }
+[data-style="riso"] .partdiv { border-top: 0; background: radial-gradient(circle, var(--fill) 3.1px, transparent 3.6px) 0 0 / 10px 10px repeat-x, radial-gradient(circle, var(--fill) 1.9px, transparent 2.4px) 5px 10px / 10px 10px repeat-x; padding-top: 48px; } /* a halftone screen */
+[data-style="riso"] .main { font-family: var(--head); font-weight: 800; }
+[data-style="riso"] .rulesbox { background: var(--pale); }

@@ -130,10 +130,10 @@
 
   // the finished page as one file, for reading offline or importing into Benzene
   const saveFile = async () => {
-    const sheets = [...document.querySelectorAll('link[rel="stylesheet"]')].filter((l) => l.href.startsWith(root));
-    const css = (await Promise.all(sheets.map((l) => fetch(l.href).then((r) => r.text())))).join('\n').replace(/@import[^\n]*\n/g, '');
+    const sheets = [`${root}assets/styles/clear.css`, ...[...document.querySelectorAll('link[rel="stylesheet"]:not(.style-sheet)')].map((l) => l.href).filter((url) => url.startsWith(root))]; // always in Clear: a file has no fonts and no pictures
+    const css = (await Promise.all(sheets.map((url) => fetch(url).then((r) => r.text())))).join('\n').replace(/@import[^\n]*\n/g, '');
     const copy = document.documentElement.cloneNode(true);
-    copy.querySelectorAll('script, link, dialog, .sidebar, .topbar, .tabs, .fold, .skip, .gear, .pop, .editbar, .markbar, .toast, .reveal, .rate, .desk, .session, .sec-end, .howto, main > nav').forEach((n) => n.remove());
+    copy.querySelectorAll('script, link, dialog, .sidebar, .topbar, .tabs, .fold, .skip, .gear, .pop, .editbar, .markbar, .toast, .reveal, .rate, .desk, .session, .sec-end, .howto, .frieze, main > nav').forEach((n) => n.remove());
     copy.querySelectorAll('.my-note, .sec-tag').forEach((n) => n.removeAttribute('style'));
     copy.classList.remove('margins', 'paged');
     copy.querySelectorAll('.zh.shut').forEach((n) => n.classList.remove('shut'));
@@ -143,7 +143,8 @@
       drawn.querySelectorAll('.sign').forEach((sign) => (sign.previousSibling ? drawn.after(sign) : drawn.parentNode.prepend(sign)));
       drawn.remove();
     });
-    copy.removeAttribute('data-theme');
+    for (const look of ['data-theme', 'data-plate']) copy.removeAttribute(look);
+    copy.dataset.style = 'clear';
     copy.querySelector('head').append(el('style', { textContent: `${css}\n.shell { display: block; }` }));
     window.reader.download(`${folder}-${file}`, 'text/html', '<!doctype html>\n' + copy.outerHTML);
   };
@@ -199,7 +200,8 @@
   };
   toggle(false);
   main.addEventListener('click', () => toggle(false));
-  main.before(side);
+  main.before(cover(el('div', { className: 'frieze art' }, window.plate?.(folder) ?? ''), folder), side);
+  for (const node of [side, topbar, tabs]) cover(node, folder); // a style may give them other colors than the page
   side.addEventListener('click', (e) => e.target.closest('a[href^="#"]') && toggle(false));
   document.body.prepend(window.shell.skip(main), topbar);
   document.body.append(tabs);

@@ -1,0 +1,56 @@
+/* Hallmark · scope: app, restyle · theme: custom · idea: "the page of a planner that someone keeps for a course, with a drawing, tape and stickers" · vibe: "stationery, pastel, handwritten" · display: Mali · body: Zen Maru Gothic · signature: a taped sheet of graph paper with a drawing from the course, among stickers · posture: full palette */
+@import url("https://fonts.googleapis.com/css2?family=Mali:wght@600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&text=%20%21%22%23%24%25%26%27%28%29%2A%2B%2C-.%2F0123456789%3A%3B%3C%3D%3E%3F%40ABCDEFGHIJKLMNOPQRSTUVWXYZ%5B%5C%5D%5E_%60abcdefghijklmnopqrstuvwxyz%7B%7C%7D~%E2%80%99%E2%80%98%E2%80%9C%E2%80%9D%E2%80%93%E2%80%94%E2%80%A6%C2%B7%E2%80%A2%C3%A9%CE%94%CE%B1%CE%B2%CE%B3%CE%B4%CE%B5%CE%B8%CE%BB%CE%BC%CE%BD%CF%80%CF%81%CF%83%CF%86%CF%88%CF%89%CE%A9%CE%A3%C2%BD%C2%BC%C2%BE%C2%B2%C2%B3%E2%82%82&display=swap");
+/* Style: Planner 手帐. Dotted paper, pastel tape and stickers. By night it is a book with black pages. */
+[data-style="planner"] {
+  --body: "Zen Maru Gothic", system-ui, "Yuanti SC", "YouYuan", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --head: "Mali", system-ui, "Yuanti SC", "YouYuan", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif; --head-w: 600; --track: -.02em; --track-2: -.015em;
+  --r-s: 6px; --r: 10px; --r-m: 14px; --r-l: 18px; --r-cell: 5px; --r-seal: 32%;
+  --soft-mix: 24%; --pale-mix: 42%;
+  --bg: #fcfbff; --page: radial-gradient(circle, #dcd7ec 1.1px, transparent 1.5px) 0 0 / 22px 22px, var(--bg); --surface: #ffffff; --side: #f2effb; --line: #ddd7ee; --tint: #f1eefa; --off: #857fa3;
+  --ink: #38344d; --muted: #5f5a79;
+  --c1: #a72f56; --c1-fill: #f7a3b4; --c1-on: #461a2a;
+  --c2: #2b6650; --c2-fill: #a9d8c0; --c2-on: #173e2f;
+  --c3: #5247ae; --c3-fill: #b9b3ee; --c3-on: #282264;
+  --c4: #7c5000; --c4-fill: #ffd977; --c4-on: #4c3300;
+  --c5: #1a6186; --c5-fill: #a5d3f0; --c5-on: #0f3a54;
+  --c6: #8c3b87; --c6-fill: #ebb9e7; --c6-on: #521e4f;
+  --c7: #575468; --c7-fill: #cfccda; --c7-on: #312e44;
+  --move: #1f7150; --arrow: #2b6bc4; --move2: #7d6312; --plum: #7f4694; --kaki: #97511c;
+  --copy: #c23040; --copy-bg: #fff5f4; --copy-line: #f5c5c6;
+  --art: radial-gradient(circle, #d6d0ea 1.1px, transparent 1.5px) 0 0 / 22px 22px, #f5f2fd; --p0: #ffffff; --p1: #f7a3b4; --p2: #a9d8c0; --p3: #b9b3ee; --p4: #f58ba0; --p5: #ffd977; --p6: #4a4560;
+  --card: 0 1px 2px rgba(70, 60, 110, .16), 0 6px 16px rgba(70, 60, 110, .09);
+}
+@media screen {
+  [data-theme="dark"][data-style="planner"], [data-theme="dark"] [data-style="planner"] {
+    --soft-mix: 14%; --pale-mix: 27%;
+    --bg: #1f1d27; --page: radial-gradient(circle, #38344a 1.1px, transparent 1.5px) 0 0 / 22px 22px, var(--bg); --surface: #2b2835; --side: #1a1821; --line: #453f56; --tint: #353142; --off: #918ba9;
+    --ink: #f2effa; --muted: #beb8d3;
+    --c1: #ffa9bc; --c1-fill: #f491a6; --c1-on: #33111d; --c2: #a3dcc1; --c2-fill: #8fcfb0; --c2-on: #0f2e21; --c3: #c5bfff; --c3-fill: #aea6f5; --c3-on: #1c1748;
+    --c4: #ffdc85; --c4-fill: #ffd15c; --c4-on: #3a2800; --c5: #a6d8f6; --c5-fill: #8bc8ee; --c5-on: #0b2c40; --c6: #f0bdec; --c6-fill: #e3a3de; --c6-on: #3a1338; --c7: #d3cfe0; --c7-fill: #bbb6cc; --c7-on: #232033;
+    --move: #93dcb3; --arrow: #92c0ff; --move2: #ecd07f; --plum: #e2b3f0; --kaki: #f3b78c;
+    --copy: #ff9ea3; --copy-bg: #37242c; --copy-line: #80495a;
+    --art: radial-gradient(circle, #3b374e 1.1px, transparent 1.5px) 0 0 / 22px 22px, #26232f; --p0: #f4f1fa; --p1: #f2899f; --p2: #8fcfb0; --p3: #a59df0; --p4: #ef6f88; --p5: #ffd15c; --p6: #2f2b40;
+    --card: 0 1px 2px rgba(0, 0, 0, .5), 0 6px 16px rgba(0, 0, 0, .3);
+  }
+}
+[data-style="planner"] .cover::before { display: none; }
+[data-style="planner"] .die { filter: drop-shadow(0 1.5px 2px rgba(50, 40, 80, .3)); }
+[data-style="planner"] .tape { opacity: .9; }
+[data-style="planner"] .plate text { font-family: var(--head); }
+[data-style="planner"] :is(.menu, .sidebar, .topbar, .tabs) { border-color: transparent; }
+/* a sticker: a white edge and a small shadow */
+[data-style="planner"] :is(.seal, .part, .tool .ico) { border: 2.5px solid var(--p0); box-shadow: var(--card); }
+[data-style="planner"] .part { --size: 46px; border-radius: 50%; font-size: 21px; transform: rotate(-5deg); }
+[data-style="planner"] .tool .ico { color: var(--on); background: var(--fill); }
+[data-style="planner"] :is(.books, .contents) .cells .on { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--on) 26%, transparent); }
+/* a marker drawn under the titles of sections */
+[data-style="planner"] .sechead h2 { width: fit-content; padding-inline: 4px; margin-left: -4px; background: linear-gradient(transparent 66%, color-mix(in srgb, var(--fill) 52%, transparent) 66% 92%, transparent 92%); }
+/* tape at the top of a box */
+[data-style="planner"] :is(.rulesbox, .rcard.copy, .copybox) { position: relative; box-shadow: var(--card); }
+[data-style="planner"] .rulesbox { background: var(--surface); }
+[data-style="planner"] .rulesbox::before { content: ""; position: absolute; top: -13px; left: 26px; width: 116px; height: 26px; background: repeating-linear-gradient(112deg, var(--fill) 0 9px, color-mix(in srgb, var(--fill) 52%, var(--p0)) 9px 14px); opacity: .9; transform: rotate(-3deg); }
+[data-style="planner"] .copy::before { border-radius: 2px; transform: rotate(-1.5deg); }
+[data-style="planner"] .ex { background: color-mix(in srgb, #ffd977 20%, var(--surface)); box-shadow: var(--card); border-radius: 4px 4px 22px 4px; } /* a sticky note */
+[data-style="planner"] .partdiv { border-top: 2px dashed var(--off); }
+[data-style="planner"] .menu-row[aria-current] { color: var(--ink); }

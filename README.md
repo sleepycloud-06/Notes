@@ -14,9 +14,11 @@ For the days before an exam, ask for an "exam review" instead. That is a shorter
 
 This repo is public, so keep slides, exams and textbook files out of it. Attach them in the chat instead.
 
-## Add or change a style
+## Switch or add a style
 
-The background and colors are separate from the notes, and they follow the device between light and dark. With more than one style, the settings of every page show a menu to switch. To get a new one, describe it to an AI that can write to this repo:
+Open **Settings** on any page and choose one of the ten styles. The browser remembers it. Every style has a light and a dark side, and follows the device unless you set dark mode yourself.
+
+Styles are separate from the notes, so a new one never changes a note. To get one, describe it to an AI that can write to this repo:
 
 > Read "Adding a style" in AGENTS.md in the GitHub repo sleepycloud-06/Notes and follow it. Add a style that looks like [description].
 
@@ -24,13 +26,13 @@ The background and colors are separate from the notes, and they follow the devic
 
 | Path | What it is |
 |---|---|
-| `index.html` | Homepage: where you stopped, what to review, tools, your tasks and exams, and how far each course is |
+| `index.html` | Homepage: where you stopped, tools, what to review, and how far each course is |
 | `study.html` | Key points, review, exam practice and marks across all notes |
 | `catalog.js` | The list behind the homepage |
 | `outline.js` | The sections of every note, written by `tools/check.py` |
 | `courses/` | One folder per course, plus `_template/note.html`, the page every note starts from |
 | `labs/` | Programs that belong to a course, to download and run (so far for Computational Chemistry) |
 | `AGENTS.md` | The instructions the AI follows |
-| `assets/styles/` | The styles: one small file each, with the background and colors |
+| `assets/styles/` | The styles: one small file each, with letters, colors and background. Their pictures are drawn by `assets/plates.js`. |
 | `assets/` | The site itself: layout, index, and the scripts that draw structures from text |
 | `tools/check.py` | Checks the notes, the catalog and the styles, and updates `outline.js` |

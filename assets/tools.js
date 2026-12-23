@@ -1,7 +1,7 @@
 /* The tools of the homepage: a focus timer, a periodic table, molar masses and constants. shell.js loads this file when a tool
    is opened, and on any page while the timer is running. What the tools look up stands in data.js. */
 window.tools = (() => {
-  const { el, aria, button, inline, popup, close, toast, change, study, day } = window.reader;
+  const { el, aria, button, inline, popup, close, toast, day } = window.reader;
   const { icon, root } = window.shell;
   document.head.append(el('link', { rel: 'stylesheet', href: `${root}assets/tools.css` }));
 
@@ -37,11 +37,13 @@ window.tools = (() => {
   document.body.append(pill);
   let beat = 0, sound = null;
   const title = document.title;
-  /** Minutes of focus count for the day, also when the timer is stopped early. */
+  /** The minutes of focus of today, also when the timer was stopped early. */
+  const TODAY = 'notes-focus';
+  const focused = () => { try { const x = JSON.parse(localStorage.getItem(TODAY)); return x?.day === day() ? +x.minutes || 0 : 0; } catch { return 0; } };
   const credit = (s, ms) => {
     const minutes = Math.floor(ms / 60000);
     if (s.kind !== 'focus' || minutes < 1) return;
-    change((m) => { const desk = (m.desk ??= {}), focus = (desk.focus ??= {}); focus[day()] = (focus[day()] ?? 0) + minutes; study(m, Math.ceil(minutes / 5)); });
+    try { localStorage.setItem(TODAY, JSON.stringify({ day: day(), minutes: focused() + minutes })); } catch { /* not counted */ }
   };
   const chime = () => {
     try {
@@ -88,7 +90,7 @@ window.tools = (() => {
     popup(el('form', { className: 'timer-pick', onsubmit: (e) => { e.preventDefault(); go(Math.min(180, Math.max(1, Math.round(+own.value) || 25))); } }, el('b', {}, 'Focus for how long?'),
       el('div', { className: 'choices' }, ...[15, 25, 50].map((n) => button(`${n} min`, () => go(n)))),
       el('label', {}, 'Or ', own, ' minutes ', el('button', { type: 'submit', className: 'main' }, 'Start')),
-      el('p', {}, 'The timer stays with you when you open a note, and the minutes count for today.')), near, 'Focus timer');
+      el('p', {}, `The timer stays with you when you open a note.${focused() ? ` Today so far: ${focused()} minute${focused() === 1 ? '' : 's'} of focus.` : ''}`)), near, 'Focus timer');
   };
 
   // ---------- periodic table ----------

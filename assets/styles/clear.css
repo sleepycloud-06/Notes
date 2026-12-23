@@ -1,9 +1,10 @@
 /* Style: Clear. A white page, a pale side menu, and one strong color for each course.
 
-   A style holds the page background and every color, once for light and once for dark, and it never touches the notes.
-   To make another one, copy this file, change the values, and add the file's name to the list at the top of ../theme.js.
-   "python3 tools/check.py" then finds missing or unreadable colors. */
-:root {
+   A style holds the page background and every color, once for light and once for dark, and it never touches the notes. It can also
+   set the letters, the corners and a picture; see "What a style can set besides its colors" at the top of ../note.css and
+   "Adding a style" in AGENTS.md. Every rule of a style starts with [data-style="its-name"], because the settings show all styles
+   side by side. "python3 tools/check.py" finds missing or unreadable colors. */
+[data-style="clear"] {
   /* background */
   --bg: #ffffff;                              /* page color */
   --page: var(--bg);                          /* page background: that color, or a gradient or pattern on top of it */
@@ -21,11 +22,11 @@
   --move: #1f7a54;                            /* the part to look at */
   --arrow: #1c69b0;                           /* curved arrows */
   --move2: #86691f; --plum: #7d4a8a; --kaki: #9c5422;
-  --copy: #b8321f; --copy-bg: #fdf3f0; --copy-line: #eec1b8;   /* "Write this down" blocks */
+  --copy: #b8321f; --copy-bg: #fdf3f0; --copy-line: #eec1b8;   /* "Write this down" blocks: keep them red */
 }
-/* "screen" keeps printed pages light */
+/* "screen" keeps printed pages light. The second selector is for the small pictures in the settings. */
 @media screen {
-  [data-theme="dark"] {
+  [data-theme="dark"][data-style="clear"], [data-theme="dark"] [data-style="clear"] {
     --bg: #14181b; --surface: #1b2024; --side: #181d20; --line: #2f373c; --tint: #232a2f; --off: #7c8790;
     --ink: #dfe5e8; --muted: #a2adb5;
     --c1: #6cc79d; --c2: #ee94c0; --c3: #8fb6f5; --c4: #eda769; --c5: #6cc5cd; --c6: #bfa3f0; --c7: #b4c0c8;
@@ -33,3 +34,5 @@
     --copy: #f39480; --copy-bg: #2b1f1d; --copy-line: #74433a;
   }
 }
+/* its picture in the settings: the colors of the courses, as squares of progress */
+[data-style="clear"] > .skin-pic { background: repeating-linear-gradient(90deg, transparent 0 12px, var(--side) 12px 15px), linear-gradient(var(--side) 14px, transparent 14px 24px, var(--side) 24px 28px, transparent 28px 38px, var(--side) 38px 42px, transparent 42px 52px, var(--side) 52px), linear-gradient(90deg, var(--c1) 0 30px, var(--c2) 30px 60px, var(--c3) 60px 75px, var(--c4) 75px 90px, var(--c5) 90px); }

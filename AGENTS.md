@@ -2,9 +2,9 @@
 
 This repo is a self-study base for several courses. The owner gives you course materials (slides, lecture notes, textbook pages, problem sets, exams). You turn them into a note, and the website shows it: https://sleepycloud-06.github.io/Notes/
 
-You write plain text. The page's layout, index, answer buttons, colors and drawings are made from it by the scripts in `assets/`. A note never sets a color, a font or a style.
+You write plain text. The page's layout, index, answer buttons, colors, pictures and drawings are made from it by the scripts in `assets/`. A note never sets a color, a font or a style.
 
-If the owner asks for a new background or style instead of a note, go to "Adding a style".
+If the owner asks for a new style instead of a note, go to "Adding a style".
 
 **You may not be the only AI working here.** Read the current version of every shared file, above all `catalog.js`, right before you change it. Add to it, and never replace somebody else's work with an older copy.
 
@@ -26,7 +26,7 @@ If the owner asks for a new background or style instead of a note, go to "Adding
 
 1. Read `catalog.js` and `courses/_template/note.html`. For a second note in a course, also read one of its existing notes and match it.
 2. Read all of the materials before writing. Scanned pages have no text that a program can extract, so look at them as images. If you cannot read a file or page, tell the owner; never guess what it says. List which exam and homework problems tested each topic, because the last section of the note is built on them.
-3. Find the course in `catalog.js`, or add it. A new course needs a seal: one character that no other course uses, such as 化 chemistry, 生 biology, 物 physics, 数 math, 统 statistics, 计 computing, 心 psychology, 经 economics, 史 history, 文 literature, 语 languages, 哲 philosophy.
+3. Find the course in `catalog.js`, or add it. A new course needs a seal: one character that no other course uses, such as 化 chemistry, 生 biology, 物 physics, 数 math, 统 statistics, 计 computing, 心 psychology, 经 economics, 史 history, 文 literature, 语 languages, 哲 philosophy. The site shows these as small pictures (`PICTURES` in `assets/reader.js`); any other character stands as it is.
 4. Copy the template to `courses/<course-id>/<note>.html`, with a lowercase name such as `ch3-acids.html`. Set `data-seal` and `<title>`, and replace all of the text.
 5. Add the note to `catalog.js`, where it belongs in the course. When you change a note, update its `updated` date.
 6. Run `python3 tools/check.py` and look at the page. If you cannot run code, use the checklist at the end.
@@ -144,15 +144,22 @@ Always look at the finished drawings, and check the chemistry: wedges, charges, 
 
 ## Adding a style
 
-A style changes the background and colors of every page at once. No note has to change.
+The owner switches styles in the settings of any page. A style changes the letters, the colors, the background and the picture at the top of every page at once. No note has to change.
 
-1. Copy `assets/styles/clear.css` to `assets/styles/<id>.css`, with a short lowercase id, and change the values. The comments in that file say what each one does. Set every color for light and for dark. `--page` can hold a gradient or a pattern drawn with CSS.
-2. Add the id and its display name to the list at the top of `assets/theme.js`. The first style in the list is the default, so add new ones at the end unless the owner wants a new default.
-3. Run `python3 tools/check.py`. It finds missing colors and text that is hard to read.
-4. Look at the homepage and at `courses/_template/note.html` in the new style, in light and in dark.
-5. Commit both files together: `Add style: <name>`.
+**A style is more than new colors.** Start from one idea that belongs to what is studied here, as the others do: Atlas shows the energy of a reaction as a survey map, Star chart shows an orbital as a cloud of stars, Cyanotype is a photograph made with iron salts. Let that idea decide the letters, the colors, how sections are numbered, and the picture. Look at the styles that exist, and make something that none of them is. The idea belongs in the titles, the menu and the picture. The text itself stays calm, because it is read for hours.
 
-To change an existing style, edit only its file. To remove one, delete its file and its line in the list.
+1. Copy `assets/styles/clear.css` to `assets/styles/<id>.css`, with a short lowercase id, and write that id in every `[data-style="…"]`. The comments say what each color does. Set every color for light and for dark. Every rule starts with `[data-style="<id>"]`, because the settings show all styles side by side.
+2. Set what else should differ from Clear: letters, corners, sizes. The names are at the top of `assets/note.css`, and `assets/styles/atlas.css` is an example. Load fonts with `@import` from Google Fonts, and end each list of fonts with Chinese ones. Drawings keep their own letters, because `draw.js` knows how wide those are.
+3. Draw a picture, if the style wants one: a function in `PICTURES` in `assets/plates.js` that returns SVG in the colors `--p0` to `--p6`. It is 1200 wide and 400 high, or 240 high in a low band, where it goes on to the left as far as `x0`. Titles stand on the left half, so keep that quiet. Every course gets its own version.
+4. Add the id, the name and the picture to the list at the top of `assets/theme.js`. The first style is the default, so add new ones at the end unless the owner wants a new default.
+5. Raise the number after `?v=` everywhere in `index.html` and `study.html`, so that browsers load the new files.
+6. Run `python3 tools/check.py`. It finds missing colors and text that is hard to read.
+7. Look at the homepage, the page of a course, `study.html#exam`, `courses/_template/note.html` and the settings, in light and in dark, on a wide screen and on a phone.
+8. Commit all of it together: `Add style: <name>`.
+
+The file of a style loads before those of the pages, so a rule that should win over one of theirs needs one more bracket: `[data-style="dusk"][data-plate] .cover`, not `[data-style="dusk"] .cover`.
+
+To change an existing style, edit only its file. To remove one, delete its file and its line in the list, and its picture if no other style uses it.
 
 ## Checklist for a note
 
