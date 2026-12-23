@@ -237,5 +237,20 @@ window.noteBuild = (root) => {
     const [, parts = '', own = ''] = /<script type="text\/note"(?: data-parts="([^"]*)")?[^>]*>([\s\S]*?)<\/script>/.exec(await get(`${root}courses/${page}`)) ?? [];
     return [own, ...await Promise.all(parts.split(/\s+/).filter(Boolean).map((name) => get(base + name)))].join('\n');
   };
-  return { compose, answers, draw, sizes, math, load };
+  /** A whole note, built but not shown: its key points and questions are taken from here. */
+  const ready = new Map();
+  const whole = (page, href) => {
+    if (!ready.has(page)) {
+      ready.set(page, load(page).then((text) => {
+        const box = el('div', {}, ...compose(text, page).page);
+        answers(box, page);
+        box.querySelectorAll('a[href^="#"]').forEach((a) => { a.href = href + a.getAttribute('href'); });
+        box.querySelectorAll('section, .rcard').forEach((n) => { n.dataset.spot = n.id; n.removeAttribute('id'); }); // the same ids stand in every note
+        return box;
+      }));
+      ready.get(page).catch(() => ready.delete(page)); // the next click tries again
+    }
+    return ready.get(page);
+  };
+  return { compose, answers, draw, sizes, math, load, whole };
 };

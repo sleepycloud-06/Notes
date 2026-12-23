@@ -24,7 +24,7 @@ The background and colors are separate from the notes, and they follow the devic
 
 | Path | What it is |
 |---|---|
-| `index.html` | Homepage: where you stopped, what to review, and how far each course is |
+| `index.html` | Homepage: where you stopped, what to review, tools, your tasks and exams, and how far each course is |
 | `study.html` | Key points, review, exam practice and marks across all notes |
 | `catalog.js` | The list behind the homepage |
 | `outline.js` | The sections of every note, written by `tools/check.py` |

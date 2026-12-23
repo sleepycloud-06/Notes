@@ -14,6 +14,28 @@ window.shell = (() => {
     read: '<path d="M12 6c-3-2-6-2-8-1v14c2-1 5-1 8 1 3-2 6-2 8-1V5c-2-1-5-1-8 1zM12 6v14"/>',
     back: '<path d="M14.5 5l-7 7 7 7"/>',
     save: '<path d="M12 4v11M7.5 11l4.5 4.5 4.5-4.5M4 20h16"/>',
+    // for the tools and cards of the homepage
+    bolt: '<path d="M13 2L5 13h6l-1 9 8-11h-6z"/>',
+    timer: '<circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.6 1.8M9.5 2.8h5M12 2.8V6"/>',
+    table: '<path d="M3 5v14h18V5h-4.5v4.5h-9V5zM3 9.5h18M3 14.2h18M7.5 9.5V19M12 9.5V19M16.5 9.5V19"/>',
+    scales: '<path d="M12 4v16M7 20h10M5 7h14M5 7l-3 7h6zM19 7l-3 7h6z"/>',
+    constant: '<path d="M8.5 3.5V20M8.5 14c0-5 8-5 8 0v6M5 7.5l8-2.5"/>',
+    dice: '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8.5 8.5h.01M15.5 8.5h.01M12 12h.01M8.5 15.5h.01M15.5 15.5h.01" stroke-width="2.6"/>',
+    target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+    todo: '<path d="M3.5 6.5L5.5 8.5L9 5M3.5 15.5l2 2L9 14M12.5 7H21M12.5 16H21"/>',
+    calendar: '<path d="M4 6h16v14H4zM4 10.5h16M8.5 3.5V7M15.5 3.5V7M8 14.5h.01M12 14.5h.01M16 14.5h.01"/>',
+    bulb: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c1 1 1 1.5 1 2.5h6c0-1 0-1.5 1-2.5A6 6 0 0 0 12 3z"/>',
+    history: '<path d="M4.2 9A8.3 8.3 0 1 1 3.8 13M4 4v5h5M12 8v4.5l3 2"/>',
+    note: '<path d="M5 4h14v10l-5.5 6H5zM13.5 20v-6H19M8.5 8.5h7"/>',
+    sliders: '<path d="M4 7h8M17 7h3M4 17h3M12 17h8"/><circle cx="14.5" cy="7" r="2.5"/><circle cx="9.5" cy="17" r="2.5"/>',
+    flame: '<path d="M12 21a6 6 0 0 1-6-6c0-3 2-4.5 2.8-6.5.7 1.2 1.2 2 2.2 2.5C11.5 8 11 5.5 13.5 3c.5 4 4.5 6.5 4.5 12a6 6 0 0 1-6 6z"/>',
+    check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+    plus: '<path d="M12 5v14M5 12h14"/>',
+    close: '<path d="M6 6l12 12M18 6L6 18"/>',
+    next: '<path d="M4 7h3c5 0 5 10 10 10h3M4 17h3c1.8 0 3-1.3 4-3M13 10c1-1.7 2.2-3 4-3h3M17.5 4.5L20 7l-2.5 2.5M17.5 14.5L20 17l-2.5 2.5"/>',
+    pause: '<path d="M8.5 6v12M15.5 6v12" stroke-width="2.6"/>',
+    play: '<path d="M8 5l11 7-11 7z"/>',
+    stop: '<rect x="6.5" y="6.5" width="11" height="11" rx="1"/>',
   };
   const icon = (name) => picture(ICONS[name]);
   const PLACES = [['home', 'Home', 'index.html'], ['keys', 'Key points', 'study.html#keys'], ['review', 'Review', 'study.html#review'], ['exam', 'Exam practice', 'study.html#exam'], ['marks', 'My marks', 'study.html#marks']];
@@ -77,5 +99,10 @@ window.shell = (() => {
     /** Marks where the reader is. */
     return (...places) => document.querySelectorAll('[data-place]').forEach((a) => (places.includes(a.dataset.place) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
   }
-  return { build, skip, search, seek, seat, icon, waiting, small, root };
+  // ---------- the timer, the periodic table and the other tools: loaded when one is opened, or while the timer runs ----------
+  let kit;
+  const tools = () => (kit ??= new Promise((ok, no) => document.head.append(el('script', { src: `${root}assets/tools.js`, onload: () => ok(window.tools), onerror: () => { kit = null; no(new Error('tools.js')); } }))));
+  const api = { build, skip, search, seek, seat, icon, waiting, small, root, tools };
+  setTimeout(() => { try { if (localStorage.getItem('notes-timer')) tools().catch(() => {}); } catch { /* no storage, no timer */ } }); // once window.shell is there
+  return api;
 })();

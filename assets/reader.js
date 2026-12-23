@@ -46,7 +46,7 @@ window.reader = (() => {
 
   // ---------- storage ----------
   const KEY = 'notes-mine', INKS = ['yellow', 'green', 'blue', 'pink'];
-  const empty = () => ({ titles: {}, icons: {}, covers: {}, marks: {}, done: {}, tries: {}, places: {}, days: {} });
+  const empty = () => ({ titles: {}, icons: {}, covers: {}, marks: {}, done: {}, tries: {}, places: {}, days: {}, desk: {} });
   let mine = empty();
   const load = () => { try { mine = { ...empty(), ...JSON.parse(localStorage.getItem(KEY) ?? '{}') }; } catch { /* blocked: keep what this page has */ } };
   let asked = false;
@@ -256,6 +256,22 @@ window.reader = (() => {
         }
         for (const [page, keys] of Object.entries(got.done ?? {})) for (const key of Object.keys(keys)) (m.done[page] ??= {})[key] = 1;
         for (const [page, all] of Object.entries(got.tries ?? {})) for (const [id, x] of Object.entries(all)) if ((x.at ?? 0) >= (m.tries[page]?.[id]?.at ?? 0)) (m.tries[page] ??= {})[id] = { t: String(x.t ?? ''), ok: x.ok ? 1 : 0, n: +x.n || 0, at: +x.at || 0, ...(+x.s && { s: +x.s }) };
+        const theirs = got.desk;
+        if (theirs && typeof theirs === 'object') { // the desk of the homepage: tasks, exams, the quick note, minutes of focus
+          const own = (m.desk = { ...m.desk }), rows = (part, fit) => { // the newer of two rows with the same id
+            const all = new Map((own[part] ?? []).map((x) => [x.id, x]));
+            for (const x of Array.isArray(theirs[part]) ? theirs[part] : []) if (typeof x?.id === 'string' && (+x.u || 0) > (all.get(x.id)?.u ?? 0)) all.set(x.id, { id: x.id, u: +x.u, ...fit(x) });
+            own[part] = [...all.values()];
+          };
+          rows('todo', (x) => ({ t: String(x.t ?? ''), ok: x.ok ? 1 : 0 }));
+          rows('exams', (x) => ({ c: String(x.c ?? ''), n: String(x.n ?? ''), d: /^\d{4}-\d\d-\d\d$/.test(x.d) ? x.d : '1970-01-01' }));
+          const words = String(theirs.note ?? '');
+          if (words && !own.note?.includes(words)) own.note = own.note ? `${own.note}\n\nFrom the backup: ${words}` : words;
+          own.focus = { ...own.focus };
+          for (const [d, n] of Object.entries(theirs.focus ?? {})) if (/^\d{4}-\d\d-\d\d$/.test(d)) own.focus[d] = Math.max(own.focus[d] ?? 0, +n || 0);
+          if (!own.goal && +theirs.goal > 0) own.goal = +theirs.goal;
+          if (!own.hide && Array.isArray(theirs.hide)) own.hide = theirs.hide.filter((x) => typeof x === 'string');
+        }
         for (const [page, x] of Object.entries(got.places ?? {})) if ((x.at ?? 0) > (m.places[page]?.at ?? 0)) m.places[page] = { id: String(x.id ?? ''), h: String(x.h ?? ''), n: +x.n || 0, at: +x.at || 0 };
       });
       close();

@@ -16,21 +16,7 @@
   const name = (x, tag = 'span') => title(el(tag), `title:${x.page}`, x.note.title, false);
   const { start } = window.practiceRoom({ root, build });
 
-  /** A whole note, built but not shown: its key points and questions are taken from here. */
-  const ready = new Map();
-  const get = (x) => {
-    if (!ready.has(x.page)) {
-      ready.set(x.page, build.load(x.page).then((text) => {
-        const box = el('div', {}, ...build.compose(text, x.page).page);
-        build.answers(box, x.page);
-        box.querySelectorAll('a[href^="#"]').forEach((a) => { a.href = x.href + a.getAttribute('href'); });
-        box.querySelectorAll('section, .rcard').forEach((n) => { n.dataset.spot = n.id; n.removeAttribute('id'); }); // the same ids stand in every note
-        return box;
-      }));
-      ready.get(x.page).catch(() => ready.delete(x.page)); // the next click tries again
-    }
-    return ready.get(x.page);
-  };
+  const get = (x) => build.whole(x.page, x.href);
   /** While notes load, the button says so. */
   const busy = async (b, work) => {
     const was = b.textContent;
