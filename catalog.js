@@ -428,6 +428,7 @@ window.CATALOG = {
     {
       "id": "comp-chem",
       "name": "Computational Chemistry and DFT",
+      "zh": "计算化学与密度泛函理论",
       "code": "Comp Chem",
       "term": "Self-study, winter 2026–27",
       "seal": "计",

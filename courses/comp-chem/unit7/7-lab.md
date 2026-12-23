@@ -68,6 +68,7 @@ The heats of hydrogenation give 1.0 kcal/mol for \(H\), and the calculation 1.12
 ## In ORCA | the same work in one job, not run for these notes
 <pre>! r2SCAN-3c TightOpt Freq
 * xyzfile 0 1 butane_anti.xyz</pre>
+
 At the end of the output you find a block with the title `GIBBS FREE ENERGY`. It lists the electronic energy, the thermal and entropy terms, the final \(G\), and `G-E(el)` for the recipe of section 6. First look at `VIBRATIONAL FREQUENCIES`, and make sure that no number is negative.
 
 ## Things to try | change one thing, predict first

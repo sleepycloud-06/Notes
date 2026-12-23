@@ -71,6 +71,7 @@ The interaction energy was corrected with ghost atoms (Unit 4), because the numb
 Ar 0.0 0.0 0.0
 Ar 0.0 0.0 3.76
 *</pre>
+
 The output lists the dispersion energy on a line of its own, `Dispersion correction`. For heavier systems, compare this line for the reactants and the product. The difference tells you how much of your reaction energy is dispersion.
 
 ## Things to try | change one thing, predict first

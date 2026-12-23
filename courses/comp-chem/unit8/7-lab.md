@@ -67,6 +67,7 @@ H    1.070   0.000   0.000
 H   -0.535   0.927   0.000
 H   -0.535  -0.927   0.000
 *</pre>
+
 In the output, look at `VIBRATIONAL FREQUENCIES`: the first value that is not zero must be the only negative one. Then open the file in Avogadro and animate it.
 
 ## Things to try | change one thing, predict first

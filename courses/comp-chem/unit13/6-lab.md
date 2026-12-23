@@ -63,6 +63,7 @@ Si 0.00 0.00 0.00
 Si 0.25 0.25 0.25
 K_POINTS automatic
 6 6 6 0 0 0</pre>
+
 Here `celldm(1)` is the lattice constant in bohr and `ecutwfc` the cutoff in rydberg (1 Ry = 13.6 eV, so 40 Ry = 544 eV).
 
 ## Things to try | change one thing, predict first

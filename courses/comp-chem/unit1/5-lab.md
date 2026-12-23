@@ -89,6 +89,6 @@ dipole :: 2.07 D (measured 1.86): the basis set lacks diffuse functions
 ? Zero-point energy is half the sum of all vibrations. Check the 13.49 kcal/mol of the output from the three wavenumbers.
 : (1623 + 3852 + 3960)/2 = 4718 cm^-1. Divided by 219,475 this is 0.02150 Eh, times 627.51 gives **13.49 kcal/mol**. Even at absolute zero, water holds this much energy in its vibrations.
 ? Why would it be wrong to say “PBE0 is bad for dipole moments” after this lab?
-: You changed only one thing at a time in your head, but the recipe has several parts. The error came from the basis set. With diffuse functions the same functional gives 1.86 D (Lab 4). To blame the functional, you must first make sure that the basis set is large enough.
+: The recipe has several parts, and the lab did not test them one by one. The error came from the basis set. With diffuse functions the same functional gives 1.86 D (Lab 4). To blame the functional, you must first make sure that the basis set is large enough.
 
 **思路** 这是全课反复出现的逻辑：误差有好几个来源（结构、基组、泛函、比较对象）。先把别的来源排除，才能怪泛函。
