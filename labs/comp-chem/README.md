@@ -29,6 +29,8 @@ python lab01_water.py
 | `lab07_butene.py` | cis- and trans-2-butene | 20 min |
 | `lab08_sn2.py` | SN2 reaction: complex, transition state, functionals | 35 min |
 | `lab08_ccsdt.py` | the same barrier with coupled cluster | 20 min |
+| `lab09_benchmark.py` | a small benchmark of your own | 25 min |
+| `lab09_reference.py` | the reference values for it (already done) | 2 h |
 | `lab13_silicon.py` | silicon: convergence, lattice constant, bands (environment solids) | 10 min |
 | `lab15_argon.py` | molecular dynamics of liquid argon | 1 min |
 | `lab15_methods.py` | force field, xTB and DFT for one torsion | 5 min |
