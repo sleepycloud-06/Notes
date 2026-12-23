@@ -561,6 +561,13 @@ window.CATALOG = {
           "covers": "Solomons chapter 9, second half: the molecular ion, isotopes and exact mass, fragmentation and the McLafferty rearrangement, GC/MS and electrospray, and combining IR, NMR and mass spectra into one structure.",
           "topics": ["mass spectrometry", "molecular ion", "base peak", "nitrogen rule", "isotope patterns", "high-resolution mass", "fragmentation", "alpha cleavage", "McLafferty rearrangement", "tropylium ion", "GC/MS", "electrospray", "structure elucidation", "Mosher ester", "enantiomeric excess", "质谱", "结构解析", "分子离子峰"],
           "updated": "2026-12-23"
+        },
+        {
+          "file": "ch10-radicals.html",
+          "title": "Radical Reactions",
+          "covers": "Solomons chapter 10: homolysis and half arrows, bond dissociation energies, radical halogenation and its selectivity, allylic and benzylic bromination, anti-Markovnikov addition of HBr, polymers, oxygen and antioxidants. Honors: tin hydride chemistry, cyclizations and radical clocks.",
+          "topics": ["radicals", "homolysis", "bond dissociation energy", "chain reaction", "initiation", "propagation", "radical halogenation", "selectivity", "Hammond postulate", "NBS", "allylic bromination", "benzylic bromination", "anti-Markovnikov", "peroxides", "polymerization", "tributyltin hydride", "Barton–McCombie", "radical clock", "autoxidation", "antioxidants", "自由基", "链反应", "键解离能"],
+          "updated": "2026-12-23"
         }
       ]
     }

@@ -59,7 +59,7 @@ mass :: M minus the lost piece
 !draw COC(=O)CCC(=O)OC{A} + CCOC(=O)C(=O)OCC{B}
 ? A compound shows 196 and 198 (small, 1 : 1) and a single base peak at 117. Proton: 7.4–7.2 (5H), 6.64 (d, 15.6 Hz, 1H), 6.39 (dt, 15.6, 7.8 Hz, 1H), 4.16 (d, 7.8 Hz, 2H). Find the structure. Why is 117 so strong? | like S9.40
 : One Br. 196 − 79 = 117 = {C9H9}. Phenyl, a *trans* CH=CH (15.6 Hz), and a {CH2} at 4.16 next to Br and to the C=C: **(*E*)-3-bromo-1-phenylpropene**, cinnamyl bromide. The loss of Br leaves a cation that is allylic *and* benzylic. It no longer contains Br, so it is a single peak.
-!draw BrC/C=C/c1ccccc1 ->{− Br^•} [CH2+]/C=C/c1ccccc1{117}
+!draw BrC/C=C/c1ccccc1 ->{− Br•} [CH2+]/C=C/c1ccccc1{117}
 ? {C5H8O}, two degrees of unsaturation, but no signal of an alkene H and no alkene carbon. IR: 1700 cm^−1. Carbon: 208.5 (C), 30.0 ({CH3}), 21.0 (CH), 10.7 ({CH2}). Proton: 2.24 (s, 3H), 1.92 (m, 1H), 1.01 (m, 2H), 0.87 (m, 2H). | Honors
 : C=O uses one degree, so the other one is a ring. Four lines for five carbons: two {CH2} are the same. The very small shifts of the {CH2} groups (10.7 and near 1 ppm) are typical of a three-membered ring: **cyclopropyl methyl ketone**. The two H on each {CH2} are *cis* or *trans* to the acetyl group, so they are diastereotopic and give two signals.
 !draw CC(=O)C1CC1
