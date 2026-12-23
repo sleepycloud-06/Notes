@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en" data-seal="计">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comp Chem, Unit 6: Functionals, a Field Guide</title>
+<script src="../../assets/theme.js"></script>
+<link rel="stylesheet" href="../../assets/note.css">
+<script src="../../assets/note.js" defer></script>
+</head>
+<body>
+<div class="shell"><main><script type="text/note" data-parts="unit6/1-ladder.md unit6/2-names.md unit6/3-self.md unit6/4-dispersion.md unit6/5-static.md unit6/6-choice.md unit6/7-lab.md">
+---
+title: Unit 6: Functionals, a Field Guide
+kicker: Comp Chem · Study note · Unit 6
+lead: There are hundreds of functionals, and beginners ask which one is best. A better question is: which errors does each family make, and which of them matter for my molecule? This unit explains the ladder from LDA to double hybrids, the logic behind the names, the three classic failures of DFT, and what large tests say about the common choices.
+src: The blocks marked 讲解 explain each idea once more in Chinese. The lab uses `lab06_one_electron.py` and `lab06_dispersion.py`.
+sources: J. P. Perdew, K. Burke and M. Ernzerhof, *Phys. Rev. Lett.* 1996, 77, 3865; A. J. Cohen, P. Mori-Sánchez and W. Yang, *Science* 2008, 321, 792; L. Goerigk et al., *Phys. Chem. Chem. Phys.* 2017, 19, 32184 (GMTKN55); E. Semidalas and J. M. L. Martin, *J. Chem. Theory Comput.* 2020, 16, 4238; M. A. Iron and T. Janes, *J. Phys. Chem. A* 2019, 123, 3761 (MOBH35); S. Ehlert et al., *J. Chem. Phys.* 2021, 154, 061101 (r2SCAN-D4); M. Bursch, J.-M. Mewes, A. Hansen and S. Grimme, *Angew. Chem. Int. Ed.* 2022, 61, e202205735. The error averages in section 6 are from these papers and from G. Santra and J. M. L. Martin, arXiv:1905.06172. All other numbers were calculated for these notes.
+---
+
+## Before you start
+- **You need** the exchange–correlation energy, its hole and LDA from [Unit 5](https://sleepycloud-06.github.io/Notes/courses/comp-chem/unit5-dft.html#s4).
+- **By the end** you can place any functional on the ladder by its name, predict in which direction it will be wrong for a given problem, and defend your choice with published tests.
+- **The idea in one line:** there is no best functional, but there are only a few kinds of errors. Learn the errors, and the choice becomes simple.
+- **Three errors to remember:** electrons that repel themselves, missing dispersion, and near-degenerate orbitals. Sections 3 to 5 take one each.
+</script></main></div>
+</body>
+</html>

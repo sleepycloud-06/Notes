@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en" data-seal="计">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comp Chem, Unit 5: Density Functional Theory, the Idea</title>
+<script src="../../assets/theme.js"></script>
+<link rel="stylesheet" href="../../assets/note.css">
+<script src="../../assets/note.js" defer></script>
+</head>
+<body>
+<div class="shell"><main><script type="text/note" data-parts="unit5/1-density.md unit5/2-kohn-sham.md unit5/3-potential.md unit5/4-hole-lda.md unit5/5-orbitals.md unit5/6-grid.md unit5/7-lab.md">
+---
+title: Unit 5: Density Functional Theory, the Idea
+kicker: Comp Chem · Study note · Unit 5
+lead: The wavefunction of a molecule depends on the positions of all its electrons. The density depends on three coordinates. This unit shows why the density is nevertheless enough, how Kohn and Sham turned this insight into a method that works, what the one unknown piece is, and what the orbitals of a DFT calculation mean. At the end you write a DFT program yourself.
+src: The blocks marked 讲解 explain each idea once more in Chinese. The lab uses `lab05_helium.py` and `lab05_kohn_sham.py`. The Hartree potential connects to Poisson's equation in the notes on [electricity](https://sleepycloud-06.github.io/Notes/courses/phys-142/unit2-potential-and-curl.html#s7).
+sources: P. Hohenberg and W. Kohn, *Phys. Rev.* 1964, 136, B864; W. Kohn and L. J. Sham, *Phys. Rev.* 1965, 140, A1133; W. Koch and M. C. Holthausen, *A Chemist's Guide to Density Functional Theory*, 2nd ed.; the correlation energy of the uniform gas in the form of J. P. Perdew and A. Zunger, *Phys. Rev. B* 1981, 23, 5048; A. N. Bootsma and S. E. Wheeler, *Popular Integration Grids Can Result in Large Errors in DFT-Computed Free Energies*, ChemRxiv 2019. All numbers were calculated for these notes.
+---
+
+## Before you start
+- **You need** the self-consistent loop of [Unit 3](https://sleepycloud-06.github.io/Notes/courses/comp-chem/unit3-hartree-fock.html#s2) and the meaning of Coulomb, exchange and correlation.
+- **By the end** you can explain in plain words why DFT works, write down the Kohn–Sham equations and name every term, say what is exact in DFT and what is approximated, and read Kohn–Sham orbital energies with the right caution.
+- **The idea in one line:** replace the real electrons by independent ones with the same density, and put everything you do not know into one small term, the exchange–correlation functional.
+- **Take your time here.** Sections 1, 2 and 5 answer the questions that people keep asking about DFT for years. Section 3 is the mathematics behind section 2; read it once slowly, or come back to it later.
+</script></main></div>
+</body>
+</html>

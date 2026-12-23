@@ -20,11 +20,13 @@ python lab01_water.py
 | `lab04_convergence.py` | basis sets: energy, dipole moment, electron affinity | 1 min |
 | `lab04_bsse.py` | water dimer with and without counterpoise correction | 5 min |
 | `lab05_helium.py` | your own DFT program for the helium atom | seconds |
+| `lab05_kohn_sham.py` | your own DFT program for molecules | seconds |
 | `lab06_one_electron.py` | self-interaction error in H2+ | 2 min |
 | `lab06_dispersion.py` | two argon atoms and dispersion | 3 min |
 | `lab07_formaldehyde.py` | infrared spectrum of formaldehyde | 2 min |
 | `lab07_thermo.py` | entropy and free energy, formula by formula | 2 min |
 | `lab07_butane.py` | conformers of butane | 40 min |
+| `lab07_butene.py` | cis- and trans-2-butene | 40 min |
 
 - `expected/` holds what each program printed when the notes were written (PySCF 2.15.1, Linux, two cores). Times in the table are for such a small machine; a recent Mac is faster. The last digits may differ.
 - `orca/` holds inputs for the same calculations in ORCA. They were checked against the ORCA manual, but not run, because ORCA needs a personal registration.

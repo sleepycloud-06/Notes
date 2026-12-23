@@ -461,6 +461,20 @@ window.CATALOG = {
           "covers": "Why Gaussians, how to read names such as def2-TZVPD, polarization and diffuse functions, convergence and extrapolation, borrowed functions and the counterpoise correction, core potentials, density fitting and 3c methods.",
           "topics": ["Gaussian functions", "contraction", "STO-3G", "def2-TZVP", "cc-pVTZ", "6-31G", "polarization functions", "diffuse functions", "basis set limit", "extrapolation", "BSSE", "counterpoise correction", "ghost atoms", "effective core potential", "density fitting", "r2SCAN-3c", "基组", "弥散函数", "基组叠加误差"],
           "updated": "2026-12-23"
+        },
+        {
+          "file": "unit5-dft.html",
+          "title": "Unit 5: Density Functional Theory, the Idea",
+          "covers": "Why the density is enough, the Kohn–Sham trick, functional derivatives and potentials, the exchange–correlation hole and LDA, what Kohn–Sham orbitals and gaps mean, integration grids, and a DFT program of your own.",
+          "topics": ["density functional theory", "electron density", "Hohenberg–Kohn theorem", "Kohn–Sham equations", "exchange–correlation", "functional derivative", "Hartree potential", "exchange–correlation hole", "uniform electron gas", "LDA", "HOMO energy", "HOMO–LUMO gap", "ΔSCF", "integration grid", "密度泛函理论", "交换相关", "交换相关洞", "轨道能隙"],
+          "updated": "2026-12-23"
+        },
+        {
+          "file": "unit6-functionals.html",
+          "title": "Unit 6: Functionals, a Field Guide",
+          "covers": "Jacob's ladder from LDA to double hybrids, decoding names, the two versions of B3LYP, self-interaction and delocalization, range separation, dispersion and D3/D4, static correlation, benchmarks, and how to choose a functional.",
+          "topics": ["Jacob's ladder", "GGA", "meta-GGA", "hybrid functional", "double hybrid", "PBE", "B3LYP", "PBE0", "r2SCAN", "ωB97M-V", "self-interaction error", "delocalization error", "range separation", "dispersion", "D3 and D4", "static correlation", "broken symmetry", "GMTKN55", "MOBH35", "泛函选择", "自相互作用误差", "色散校正", "静态相关"],
+          "updated": "2026-12-23"
         }
       ]
     }
