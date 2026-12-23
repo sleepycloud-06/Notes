@@ -14,8 +14,8 @@ html {
   --black: #000; /* shadows and what lies behind a window */
   color-scheme: light;
 }
-/* the color of the course: on the page of a note for everything, elsewhere on whatever carries data-book */
-html, [data-book] {
+/* the color of the course: on the page of a note for everything, elsewhere on whatever carries data-book; each tool of the homepage has one too */
+html, [data-book], .tool {
   --accent: var(--hue, var(--c3));
   --press: color-mix(in srgb, var(--accent) 84%, var(--ink));
   --soft: color-mix(in srgb, var(--accent) 9%, var(--surface));

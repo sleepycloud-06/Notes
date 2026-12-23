@@ -1,0 +1,89 @@
+/* The tools of the homepage (tools.js): the timer that floats on every page while it runs, and the windows. */
+.timer { position: fixed; z-index: 7; right: 24px; bottom: 24px; display: flex; align-items: center; gap: 8px; padding: 6px 8px 6px 14px; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 99px; box-shadow: var(--lift); }
+.timer > .ico { font-size: 15px; color: var(--accent); }
+.timer-kind { font-size: var(--t-small); color: var(--muted); }
+.timer-time { min-width: 3.1em; font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.timer button { display: grid; place-items: center; width: 34px; height: 34px; padding: 0; font-size: 15px; color: var(--ink); background: var(--tint); border: 0; border-radius: 50%; cursor: pointer; }
+.timer button:hover { color: var(--surface); background: var(--accent); }
+.timer.nudge { animation: nudge .5s; }
+@keyframes nudge { 30% { transform: translateY(-10px); } 60% { transform: translateY(3px); } }
+body:has(.timer:not([hidden])) .toast { bottom: 84px; }
+.pop.timer-pick input { width: 4.4em; }
+.timer-pick label { display: flex; align-items: center; gap: 8px; }
+.timer-pick label .main { margin-left: auto; }
+
+.kit { box-sizing: border-box; width: min(720px, calc(100% - 24px)); max-width: none; max-height: calc(100dvh - 32px); padding: 14px 20px 22px; overflow-y: auto; color: var(--ink); background: var(--surface); border: 0; border-radius: 10px; box-shadow: var(--lift); }
+.kit[open] { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; align-content: start; }
+.kit::backdrop { background: color-mix(in srgb, var(--black) 42%, transparent); }
+.kit-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.kit-head h2 { font-size: 24px; }
+.kit-head .plain { border-color: transparent; }
+.kit-tip { font-size: var(--t-small); color: var(--muted); }
+
+/* ---------- periodic table: s, p, d and f block have a color each, or one color shows how large a value is ---------- */
+.kit:has(.pt) { width: min(1060px, calc(100% - 24px)); }
+.pt-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; }
+.pt-bar .views button { padding-inline: 11px; font-size: var(--t-small); }
+.pt-scale { display: flex; align-items: center; gap: 8px; font-size: var(--t-small); color: var(--muted); }
+.pt-scale i { width: 90px; height: 10px; background: linear-gradient(90deg, color-mix(in srgb, var(--c3) 6%, var(--surface)), color-mix(in srgb, var(--c3) 68%, var(--surface))); border-radius: 2px; }
+.pt-scale span { padding: 1px 8px; color: var(--ink); background: var(--of); border-radius: 3px; }
+.s { --of: color-mix(in srgb, var(--c2) 18%, var(--surface)); } .p { --of: color-mix(in srgb, var(--c1) 20%, var(--surface)); } .d { --of: color-mix(in srgb, var(--c3) 17%, var(--surface)); } .f { --of: color-mix(in srgb, var(--c4) 20%, var(--surface)); }
+.pt-scroll { overflow-x: auto; overscroll-behavior-x: contain; margin: 0 -4px; padding: 4px; }
+.pt { display: grid; grid-template-columns: repeat(18, minmax(50px, 1fr)); grid-template-rows: repeat(7, auto) 10px repeat(2, auto); gap: 3px; min-width: 950px; }
+.pt-el { display: grid; gap: 0; justify-items: center; padding: 3px 1px 4px; font: 12px/1.25 var(--body); color: var(--ink); background: var(--of); border: 0; border-radius: 3px; cursor: pointer; }
+.pt:not([data-color="block"]) .pt-el { background: color-mix(in srgb, var(--c3) var(--much), var(--surface)); box-shadow: inset 0 0 0 1px var(--line); }
+.pt-el b { font-size: 17px; line-height: 1.15; }
+.pt-z { justify-self: start; padding-left: 4px; font-size: 11px; opacity: .8; }
+.pt-v { font-size: 11.5px; font-variant-numeric: tabular-nums; }
+.pt-el:hover, .pt-el[aria-pressed="true"] { outline: 2px solid var(--ink); outline-offset: 0; }
+.pt-about { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 18px; align-items: start; }
+.pt-big { display: grid; justify-items: center; min-width: 84px; padding: 6px 8px 10px; background: var(--of); border-radius: 6px; }
+.pt-big span { font-size: var(--t-small); }
+.pt-big b { font-size: 38px; line-height: 1.1; }
+.pt-about h3 { display: flex; align-items: baseline; gap: 10px; }
+.pt-about h3 span { font-size: 20px; font-weight: 400; }
+.pt-about dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 20px; margin: 8px 0 0; line-height: 1.4; }
+.pt-about dt { font-size: 14px; color: var(--muted); }
+.pt-about dd { margin: 0; font-weight: 600; }
+
+/* ---------- molar mass ---------- */
+.kit:has(.mass-out) { width: min(520px, calc(100% - 24px)); }
+.kit input { box-sizing: border-box; min-height: 48px; padding: 8px 12px; font: 18px/1.4 var(--body); color: var(--ink); background: var(--surface); border: 1px solid var(--off); border-radius: 6px; }
+.kit > input { width: 100%; }
+.mass-out { display: grid; gap: 12px; }
+.mass-is { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; font-size: 20px; }
+.mass-is b { font-size: 26px; font-variant-numeric: tabular-nums; }
+.mass-no { color: var(--copy); }
+.mass-out table { min-width: 0; }
+.mass-out :is(td, th) { padding: 6px 8px; }
+.mass-out tbody th { width: 40px; font: 700 17px/1.4 var(--body); color: var(--ink); border-bottom: 1px solid var(--line); }
+.mass-out tr:last-child th { border-bottom: 0; }
+.mass-out td:first-of-type { min-width: 0; font-weight: 400; }
+.mass-out td:last-child { width: 64px; text-align: right; }
+.mass-bar { width: 34%; }
+.mass-bar i { display: block; height: 10px; margin-top: 7px; background: var(--accent); border-radius: 2px; }
+.mass-swap { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.mass-swap label { display: flex; align-items: center; gap: 8px; }
+.mass-swap input { width: 130px; min-height: 44px; }
+
+/* ---------- constants ---------- */
+.consts { display: grid; gap: 22px; }
+.consts section { gap: 0; }
+.consts h3 { padding-bottom: 6px; font-size: 18px; border-bottom: 1px solid var(--line); }
+.const { position: relative; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 20px; padding: 8px 6px; font: var(--t-ui)/1.4 var(--body); color: var(--ink); text-align: left; background: none; border: 0; border-bottom: 1px solid var(--line); cursor: pointer; }
+.const:hover { background: var(--tint); }
+.const-s { margin-left: 8px; color: var(--muted); }
+.const-v { font-weight: 600; font-variant-numeric: tabular-nums; }
+.copied { position: absolute; }
+.copied:not(:empty) { right: 4px; top: 50%; padding: 3px 10px; font-size: var(--t-small); color: var(--surface); background: var(--accent); border-radius: 4px; transform: translateY(-50%); }
+
+@media (max-width: 980px) { .timer { right: 12px; bottom: calc(var(--bar) + 12px); } .timer button { width: 44px; height: 44px; } body:has(.timer:not([hidden])) .toast { bottom: calc(var(--bar) + 82px); } }
+@media (max-width: 640px) {
+  .kit { padding: 10px 14px 18px; }
+  .mass-swap input { width: 108px; }
+  .pt-about { gap: 14px; }
+  .pt-about dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pt-bar .views { overflow-x: auto; max-width: 100%; box-sizing: border-box; }
+}
+@media (prefers-reduced-motion: reduce) { .timer.nudge { animation: none; } }
+@media print { .timer, .kit { display: none; } }

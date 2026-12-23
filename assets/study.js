@@ -5,7 +5,7 @@
 window.keepOffline = async (root, courses, say) => {
   if (!('caches' in window)) return say('This browser cannot keep pages for offline reading.');
   const cache = await caches.open('notes-1'), text = (url) => fetch(url).then((r) => (r.ok ? r.text() : ''));
-  const list = ['', 'index.html', 'study.html', 'catalog.js', 'outline.js', 'icon.svg', 'manifest.webmanifest', ...['theme', 'note', 'reader', 'home', 'search', 'study', 'draw', 'build', 'shell', 'study-page'].map((f) => `assets/${f}.js`), ...['note', 'reader', 'home', 'study'].map((f) => `assets/${f}.css`)].map((f) => root + f);
+  const list = ['', 'index.html', 'study.html', 'catalog.js', 'outline.js', 'icon.svg', 'manifest.webmanifest', ...['theme', 'note', 'reader', 'home', 'search', 'study', 'draw', 'build', 'shell', 'study-page', 'desk', 'tools', 'data'].map((f) => `assets/${f}.js`), ...['note', 'reader', 'home', 'study', 'tools'].map((f) => `assets/${f}.css`)].map((f) => root + f);
   document.querySelectorAll('.skin').forEach((b) => list.push(`${root}assets/styles/${b.dataset.skin}.css`));
   list.push(...[...document.querySelectorAll('link.style-sheet')].map((l) => l.href));
   list.push(...performance.getEntriesByType('resource').map((r) => r.name).filter((u) => /jsdelivr|googleapis|gstatic/.test(u))); // fonts, formulas, structures

@@ -1,11 +1,13 @@
 /* The homepage. Without an address part it shows where reading stopped, what to review, and how far every course is.
    With one, such as #chem-201, it shows the contents of that course. */
 (() => {
-  const { el, aria, inline, title, seal, cover, settings, watch, due, day, hash, toast } = window.reader;
+  const { el, aria, inline, title, seal, cover, settings, watch, due, hash, toast } = window.reader;
   const { build, waiting, icon } = window.shell;
   const courses = window.CATALOG?.courses ?? [], main = document.querySelector('main');
   const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
   const setCurrent = build(main);
+  const formulas = window.noteBuild(window.shell.root).math;
+  window.reader.math = (node) => formulas(node); // in titles
   settings(['Keep all notes for offline reading', () => window.keepOffline('', courses, (words) => toast(words, [], true))]);
   const foot = el('footer', {}, el('a', { href: 'courses/_template/note.html' }, 'Note template'), el('a', { href: 'https://github.com/sleepycloud-06/Notes/blob/main/AGENTS.md' }, 'Instructions for AI'), el('a', { href: 'https://github.com/sleepycloud-06/Notes' }, 'Repo'));
   const tell = (head, message) => { setCurrent('home'); main.replaceChildren(el('div', { className: 'none' }, el('h1', {}, head), el('p', {}, message)), foot); };
@@ -71,8 +73,10 @@
       job('exam', 'Practice for an exam', 'Mixed questions, against the clock', 'study.html#exam', 'Set up'));
   });
 
+  const desk = window.makeDesk({ courses, all, byPage, state, newest, short });
+  jobs.before(desk.tools);
   const books = el('div', { className: 'books' });
-  home.append(books);
+  home.append(desk.cards, el('h2', { className: 'books-head' }, 'Courses'), books);
   for (const course of courses) {
     const notes = all.filter((x) => x.course === course), sum = el('span', { className: 'sum' }), chart = aria(el('div', { className: 'chart' }), { role: 'group', label: `Sections of ${course.name}. Use the arrow keys` });
     chart.addEventListener('keydown', (e) => { // one stop for the whole chart; the arrows move inside it
@@ -95,18 +99,6 @@
   }
   home.append(aria(el('p', { className: 'legend' }, 'Each square is a section:', el('span', {}, el('i'), 'not done'), el('span', {}, el('i', { className: 'on' }), 'done'), el('span', {}, el('i', { className: 'due' }), 'has a question to review'), el('span', {}, el('i', { className: 'here' }), 'you stopped here')), { hidden: true }));
 
-  // four weeks of study, darker for days with more work
-  const calendar = el('section', { className: 'calendar' });
-  watch((mine) => {
-    const today = new Date(), first = new Date(today);
-    first.setDate(today.getDate() - 27);
-    const days = Array.from({ length: 28 }, (_, i) => { const d = new Date(first); d.setDate(first.getDate() + i); return { d, n: mine.days[day(d)] ?? 0 }; });
-    const active = days.filter((c) => c.n).length;
-    calendar.hidden = !active;
-    calendar.replaceChildren(el('p', {}, el('b', {}, `${plural(active, 'day')} of study`), ' in the last four weeks'), aria(el('div', { className: 'days' }, ...days.map(({ d, n }) => el('i', { className: n > 24 ? 'l3' : n > 8 ? 'l2' : n ? 'l1' : '', title: d.toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' }) }))), { hidden: true }));
-  });
-  home.append(calendar);
-
   // ---------- one course ----------
   const views = new Map([['', home]]);
   for (const course of courses) {
@@ -127,6 +119,7 @@
       el('ol', { className: 'contents' }, ...rows)), course.id));
   }
   main.replaceChildren(...views.values(), foot);
+  formulas(document.body);
   let shown = null;
   const open = () => {
     const wanted = decodeURIComponent(location.hash.slice(1)), id = views.has(wanted) ? wanted : '';
