@@ -25,6 +25,7 @@ git clone https://github.com/sleepycloud-06/Notes
 cd Notes/labs/comp-chem
 conda activate cc
 python lab01_water.py</pre>
+
 The program needs less than a minute. Section 5 of [Unit 1](https://sleepycloud-06.github.io/Notes/courses/comp-chem/unit1-first-calculation.html#s5) explains what it prints.
 
 ### 讲解: 终端最重要的一件事
