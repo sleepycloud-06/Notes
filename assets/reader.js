@@ -336,6 +336,7 @@ window.reader = (() => {
     };
     const update = (id, edit) => change((m) => {
       const all = (m.marks[here] ??= {}), old = owner.get(id) ?? id, x = { ...all[old], t: trim(texts.get(id), 200), u: Date.now() };
+      fresh = blocks.get(id);
       edit(x);
       delete all[old];
       if (x.s || x.c || x.n || x.h?.length) all[id] = x;
@@ -412,23 +413,42 @@ window.reader = (() => {
       hide();
     };
 
-    // on a wide screen the page has a margin: textbook sections and the reader's notes stand in it, next to what they belong to
-    const roomy = matchMedia('(min-width: 1340px)');
-    const beside = new Map();
-    let waiting = 0;
+    // On a wide screen the reader's notes stand beside the text, next to what they belong to. Only a section that has some gives
+    // them room. The handle at the edge folds them: then they stand below their paragraphs, as on a small screen.
+    const roomy = matchMedia('(min-width: 1340px)'), MARGIN = 'notes-margin';
+    const beside = new Map(); // a note, and the paragraph it belongs to
+    let waiting = 0, shut = false, fresh = null; // `fresh` is the paragraph that was marked last
+    try { shut = localStorage.getItem(MARGIN) === 'fold'; } catch { /* open */ }
+    const handle = button('My notes', () => { shut = !shut; try { localStorage.setItem(MARGIN, shut ? 'fold' : 'open'); } catch { /* for this page only */ } arrange(); }, 'drawer');
+    handle.append(picture('<path d="M9 5l7 7-7 7"/>'));
+    document.body.append(handle);
+    /** Does something that changes the height of the text, and keeps what the reader looks at in its place. */
+    const steady = (work) => {
+      const top = (n) => n.getBoundingClientRect().top, seen = (n) => n?.offsetParent && top(n) >= 0 && top(n) < innerHeight, busy = document.activeElement;
+      const node = [fresh, main.contains(busy) && busy, ...beside.values()].find(seen) ?? [...blocks.values()].find((n) => seen(n) && top(n) > innerHeight * 0.2), was = node && top(node);
+      fresh = null;
+      work();
+      if (node && Math.abs(top(node) - was) > 1) scrollBy({ top: top(node) - was, behavior: 'instant' });
+    };
     const arrange = () => {
       waiting = 0;
-      document.documentElement.classList.toggle('margins', roomy.matches);
-      const items = [...main.querySelectorAll('.sec-tag, .my-note')];
-      if (!roomy.matches) { items.forEach((n) => { n.style.top = n.style.left = ''; }); return; }
-      const edge = main.querySelector('.cards')?.getBoundingClientRect().right + 28;
-      const spots = items.filter((n) => n.offsetParent).map((n) => ({ n, y: (beside.get(n) ?? n.parentNode).getBoundingClientRect().top, h: n.offsetHeight, host: n.offsetParent.getBoundingClientRect() }));
-      let low = -Infinity;
-      for (const { n, y, h, host } of spots.sort((a, b) => a.y - b.y)) {
-        const top = Math.max(y, low);
-        n.style.top = `${top - host.top}px`;
-        n.style.left = `${edge - host.left}px`;
-        low = top + h + 12;
+      const rooms = new Map(); // a section, and its notes that can be seen
+      if (roomy.matches && !shut) for (const [n, node] of beside) if (n.offsetParent) { const s = n.closest('main > section'); rooms.set(s, [...(rooms.get(s) ?? []), { n, node }]); }
+      handle.hidden = !roomy.matches || !beside.size;
+      aria(handle, { expanded: !shut }).title = shut ? 'Show my notes beside the text' : 'Fold: my notes go below their paragraphs';
+      const turned = [...main.querySelectorAll(':scope > section')].filter((s) => s.matches('.noted') !== rooms.has(s));
+      if (turned.length) steady(() => turned.forEach((s) => { s.classList.toggle('noted'); s.style.paddingBottom = ''; }));
+      for (const [section, notes] of rooms) {
+        const box = section.getBoundingClientRect(), edge = box.right - 228;
+        let low = -Infinity;
+        for (const { n, y, h, host } of notes.map(({ n, node }) => ({ n, y: node.getBoundingClientRect().top, h: n.offsetHeight, host: n.offsetParent.getBoundingClientRect() })).sort((a, b) => a.y - b.y)) {
+          const top = Math.max(y, low);
+          n.style.top = `${top - host.top}px`;
+          n.style.left = `${edge - host.left}px`;
+          low = top + h + 12;
+        }
+        const spare = low - 40 - (box.bottom - (parseFloat(section.style.paddingBottom) || 0)); // a long last note must not reach the next section
+        section.style.paddingBottom = spare > 0 ? `${Math.ceil(spare)}px` : '';
       }
     };
     const tidyUp = () => { waiting ||= requestAnimationFrame(arrange); };
@@ -488,6 +508,7 @@ window.reader = (() => {
       current = words[0].id;
       press();
       bar.hidden = false;
+      bar.classList.remove('upright');
       const w = bar.offsetWidth, h = bar.offsetHeight, over = r.top - h - (touch ? 56 : 8); // a phone puts its own menu directly above
       bar.style.left = `${Math.max(8, Math.min(r.left + r.width / 2 - w / 2, innerWidth - w - 8))}px`;
       bar.style.top = `${touch ? Math.min(r.bottom + 28, innerHeight - h - 8) : over >= 8 ? over : r.bottom + 8}px`;
@@ -501,7 +522,8 @@ window.reader = (() => {
         if (words.length) showWords(words, getSelection().getRangeAt(0).getBoundingClientRect()); else if (picked.length && !clicked && getSelection().isCollapsed) hide();
       }, 180);
     });
-    const show = (node) => {
+    /** `keys`: called from the keyboard, where the arrows expect the buttons side by side. */
+    const show = (node, keys = false) => {
       clearTimeout(timer);
       main.querySelectorAll('.aimed').forEach((n) => n.classList.remove('aimed'));
       if (pop || document.body.classList.contains('editing')) return;
@@ -509,10 +531,12 @@ window.reader = (() => {
       current = node.dataset.p;
       press();
       bar.hidden = false;
-      const r = node.getBoundingClientRect(), w = bar.offsetWidth, h = bar.offsetHeight;
-      const right = !touch && r.right + 12 + w <= innerWidth - 8, over = r.top - h - 4;
-      bar.style.left = `${right ? r.right + 24 : Math.max(8, Math.min(r.right, innerWidth - 8) - w)}px`;
-      bar.style.top = `${Math.max(8, right ? r.top - 4 : over >= 8 ? over : Math.min(r.bottom + 4, innerHeight - h - 8))}px`;
+      const r = node.getBoundingClientRect(), section = node.closest('section'), edge = section.getBoundingClientRect().right;
+      const slim = !touch && !keys && !section.matches('.noted') && document.documentElement.clientWidth - edge >= 46; // upright, in the narrow strip beside the text
+      bar.classList.toggle('upright', slim);
+      const w = bar.offsetWidth, h = bar.offsetHeight, right = !touch && r.right + 12 + w <= innerWidth - 8, over = r.top - h - 4;
+      bar.style.left = `${slim ? edge + 3 : right ? r.right + 24 : Math.max(8, Math.min(r.right, innerWidth - 8) - w)}px`;
+      bar.style.top = `${Math.max(8, slim ? Math.min(r.top - 4, innerHeight - h - 8) : right ? r.top - 4 : over >= 8 ? over : Math.min(r.bottom + 4, innerHeight - h - 8))}px`;
     };
     const later = () => { clearTimeout(timer); if (!picked.length) timer = setTimeout(hide, 450); };
     addEventListener('pointerdown', (e) => { if (clicked && picked.length && !bar.contains(e.target) && !main.contains(e.target)) hide(); touch = e.pointerType !== 'mouse'; if (touch && !bar.hidden && !bar.contains(e.target) && !e.target.closest?.('[data-p]')) hide(); }, true);
@@ -544,14 +568,14 @@ window.reader = (() => {
         e.preventDefault();
         if (step) return stops[(at + step + stops.length) % stops.length].focus();
         const all = [...blocks.values()].filter((n) => n.offsetParent), node = all[all.findIndex((n) => n.dataset.p === current) + move];
-        if (node) { const x = at; node.scrollIntoView({ block: 'center' }); setTimeout(() => { show(node); stops[x].focus({ preventScroll: true }); node.classList.add('aimed'); }, 60); }
+        if (node) { const x = at; node.scrollIntoView({ block: 'center' }); setTimeout(() => { show(node, true); stops[x].focus({ preventScroll: true }); node.classList.add('aimed'); }, 60); }
         return;
       }
       if (e.key !== 'm' || e.metaKey || e.ctrlKey || e.altKey || pop || e.target.closest?.('input, textarea, select, dialog')) return;
       const middle = innerHeight * 0.4, near = [...blocks.values()].filter((n) => n.offsetParent).map((n) => ({ n, d: Math.abs(n.getBoundingClientRect().top - middle) })).reduce((a, b) => (b.d < a.d ? b : a), { d: Infinity }).n;
       if (!near) return;
       e.preventDefault();
-      show(near);
+      show(near, true);
       star.focus({ preventScroll: true });
       near.classList.add('aimed');
     });

@@ -69,8 +69,14 @@ li.starred::after { left: -42px; }
 .my-note { display: block; box-sizing: border-box; width: fit-content; max-width: 72ch; margin: 7px 0 3px; padding: 5px 12px; font: var(--t-ui)/1.5 var(--body); text-align: left; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--plum); background: none; border: 0; border-radius: var(--r-s); cursor: pointer; }
 .my-note::before { content: "✎ "; }
 .my-note:hover { background: var(--tint); }
-.margins .my-note { position: absolute; z-index: 1; width: 220px; margin: 0; padding: 4px 8px; } /* 批注, next to its paragraph */
+@media screen { .noted .my-note { position: absolute; z-index: 1; width: 220px; margin: 0; padding: 4px 8px; } } /* 批注, next to its paragraph */
+/* the handle at the edge of the screen: it folds these notes, so that the text has the whole width */
+.drawer { position: fixed; z-index: 4; top: 50%; right: 0; display: flex; align-items: center; gap: 8px; padding: 12px 6px; writing-mode: vertical-rl; font: 600 var(--t-small)/1.4 var(--body); color: var(--plum); background: var(--surface); border: 1px solid var(--line); border-right: 0; border-radius: var(--r) 0 0 var(--r); transform: translateY(-50%); cursor: pointer; }
+.drawer:hover { background: var(--tint); border-color: var(--off); }
+.drawer .ico { font-size: 14px; }
+.drawer[aria-expanded="false"] .ico { transform: scaleX(-1); }
 .markbar { position: fixed; z-index: 8; display: flex; gap: 2px; padding: 4px 6px; background: var(--surface); border-radius: var(--r-m); box-shadow: var(--lift); }
+.markbar.upright { flex-direction: column; padding: 4px 3px; }
 .markbar button { display: grid; place-items: center; width: 34px; height: 34px; padding: 0; font: 18px/1 var(--body); color: var(--muted); background: none; border: 0; border-radius: var(--r); cursor: pointer; }
 .markbar button:hover { background: var(--tint); }
 .markbar .star[aria-pressed="true"] { color: var(--kaki); }
@@ -94,4 +100,4 @@ li.starred::after { left: -42px; }
 @media (pointer: coarse) { .markbar button { width: 44px; height: 44px; } .pop button:not(.seal, .theme, .cloth, .skin) { min-height: 44px; } .dot { width: 20px; height: 20px; } }
 @media (prefers-reduced-motion: reduce) { .aimed { outline: 2px solid var(--arrow); outline-offset: 6px; border-radius: 2px; }
 .flash { animation-duration: 1ms; } }
-@media print { .pop, .editbar, .markbar { display: none; } }
+@media print { .pop, .editbar, .markbar, .drawer { display: none; } }

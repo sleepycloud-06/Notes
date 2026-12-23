@@ -46,7 +46,10 @@ button, input, a { touch-action: manipulation; }
 .shell { display: grid; grid-template-columns: 296px minmax(0, 1fr); min-height: 100vh; min-height: 100dvh; }
 main { box-sizing: border-box; width: 100%; max-width: 820px; min-width: 0; margin: 0 auto; padding: 56px var(--pad) 96px; display: grid; gap: 88px; align-content: start; }
 .shell > main { grid-column: 2; grid-row: 1; }
-.margins .shell > main { max-width: 1070px; padding-right: calc(var(--pad) + 256px); } /* room for textbook sections and your own notes */
+/* A note fills the screen, up to a width where the eye still finds the next line. */
+.sidebar ~ main { --measure: 100%; max-width: calc(1104px + 2 * var(--pad)); }
+.sidebar ~ main .lead { max-width: none; }
+.noted { padding-right: 256px; } /* a section with notes of the reader, which stand beside its text (reader.js) */
 p { margin: 0; text-wrap: pretty; }
 a { color: var(--accent); text-underline-offset: .18em; }
 sub, sup { font-size: .72em; line-height: 0; }
@@ -131,7 +134,6 @@ button:disabled { color: var(--muted); background: none; border-color: var(--lin
 .rcard > *, .rv > *, .q-body > *, .ans > *, .ex > *, .ex-body > * { min-width: 0; }
 .rhead { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; }
 .sec-tag { font-size: var(--t-small); color: var(--muted); }
-.margins .sec-tag { position: absolute; width: 212px; padding-top: 5px; line-height: 1.4; }
 .sec-end { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding-top: 20px; border-top: 1px solid var(--line); }
 .sec-end a { display: flex; flex-wrap: wrap; gap: 0 .3em; align-items: center; min-height: 44px; margin-left: auto; }
 .sec-end a { font-weight: 600; }
@@ -418,8 +420,7 @@ mark { padding: 0 1px; color: inherit; background: color-mix(in srgb, #f5c400 38
 @media print {
   body { background: none; }
   .shell { display: block; }
-  .margins .shell > main { padding-right: 0; }
-  .margins .sec-tag { position: static; }
+  .noted { padding: 0 !important; }
   .skip, .sidebar, .menu, .tabs, .topbar, .reveal, .rate, .theme, .look, .desk, .howto, .sec-end, .toast, .turn, .frieze { display: none !important; }
   [data-plate] .shell > .frieze ~ main { padding-top: 0; }
   .paged main > * { display: grid !important; }

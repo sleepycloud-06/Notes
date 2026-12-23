@@ -82,6 +82,7 @@
     drawn ? ink('arrow', 'Curved arrows in this color show where a pair of electrons goes.') : '',
     ink('move', 'This color in a drawing marks the part to look at.'),
     el('li', {}, 'Point at a paragraph, or tap it on a phone, to star it, highlight it or write a note next to it. Select a few words to highlight only those.'),
+    el('li', {}, 'On a wide screen your notes stand beside the text. The handle at the right edge folds them, and then they stand below their paragraphs.'),
     el('li', {}, 'Rate each answer. What went well comes back after 1, 3, 7, 16 and 35 days, and the homepage tells you when.'),
     el('li', {}, 'Press / to search every note, and ? for all shortcuts.'),
     about ? el('li', { innerHTML: inline(about) }) : ''));
@@ -133,9 +134,9 @@
     const sheets = [`${root}assets/styles/clear.css`, ...[...document.querySelectorAll('link[rel="stylesheet"]:not(.style-sheet)')].map((l) => l.href).filter((url) => url.startsWith(root))]; // always in Clear: a file has no fonts and no pictures
     const css = (await Promise.all(sheets.map((url) => fetch(url).then((r) => r.text())))).join('\n').replace(/@import[^\n]*\n/g, '');
     const copy = document.documentElement.cloneNode(true);
-    copy.querySelectorAll('script, link, dialog, .sidebar, .topbar, .tabs, .fold, .skip, .gear, .pop, .editbar, .markbar, .toast, .reveal, .rate, .desk, .session, .sec-end, .howto, .frieze, main > nav').forEach((n) => n.remove());
-    copy.querySelectorAll('.my-note, .sec-tag').forEach((n) => n.removeAttribute('style'));
-    copy.classList.remove('margins', 'paged');
+    copy.querySelectorAll('script, link, dialog, .sidebar, .topbar, .tabs, .fold, .skip, .gear, .pop, .editbar, .markbar, .drawer, .toast, .reveal, .rate, .desk, .session, .sec-end, .howto, .frieze, main > nav').forEach((n) => n.remove());
+    copy.querySelectorAll('.my-note, .noted').forEach((n) => { n.removeAttribute('style'); n.classList.remove('noted'); });
+    copy.classList.remove('paged');
     copy.querySelectorAll('.zh.shut').forEach((n) => n.classList.remove('shut'));
     copy.querySelector('main').removeAttribute('data-view');
     copy.querySelectorAll('.ans').forEach((n) => n.removeAttribute('hidden'));
