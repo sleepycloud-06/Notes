@@ -481,6 +481,20 @@ window.CATALOG = {
           "covers": "Jacob's ladder from LDA to double hybrids, decoding names, the two versions of B3LYP, self-interaction and delocalization, range separation, dispersion and D3/D4, static correlation, benchmarks, and how to choose a functional.",
           "topics": ["Jacob's ladder", "GGA", "meta-GGA", "hybrid functional", "double hybrid", "PBE", "B3LYP", "PBE0", "r2SCAN", "ωB97M-V", "self-interaction error", "delocalization error", "range separation", "dispersion", "D3 and D4", "static correlation", "broken symmetry", "GMTKN55", "MOBH35", "泛函选择", "自相互作用误差", "色散校正", "静态相关"],
           "updated": "2026-12-23"
+        },
+        {
+          "file": "unit7-structures-energies.html",
+          "title": "Unit 7: Structures, Vibrations and Free Energies",
+          "covers": "Geometry optimization, normal modes and imaginary vibrations, infrared spectra and scale factors, zero-point energy, enthalpy, entropy and free energy, soft vibrations, conformers, isodesmic reactions and ring strain.",
+          "topics": ["geometry optimization", "gradient", "Hessian", "normal modes", "imaginary frequency", "scale factor", "zero-point energy", "entropy", "free energy", "standard state", "quasi-RRHO", "conformers", "Boltzmann distribution", "CREST", "isodesmic reaction", "ring strain", "几何优化", "虚频", "自由能", "构象"],
+          "updated": "2026-12-23"
+        },
+        {
+          "file": "unit8-reactions.html",
+          "title": "Unit 8: Reactions and Transition States",
+          "covers": "The Eyring equation, tunneling, three ways to find a transition state (guess, scan, NEB), three tests to prove it, the SN2 reaction in the gas phase with eight functionals, selectivity, Curtin–Hammett, and the energetic span of catalytic cycles.",
+          "topics": ["transition state", "Eyring equation", "reaction barrier", "tunneling", "relaxed scan", "nudged elastic band", "IRC", "SN2 reaction", "selectivity", "Curtin–Hammett", "enantiomeric excess", "catalytic cycle", "energetic span", "过渡态", "能垒", "催化循环"],
+          "updated": "2026-12-23"
         }
       ]
     }

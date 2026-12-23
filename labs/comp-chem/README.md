@@ -25,8 +25,10 @@ python lab01_water.py
 | `lab06_dispersion.py` | two argon atoms and dispersion | 3 min |
 | `lab07_formaldehyde.py` | infrared spectrum of formaldehyde | 2 min |
 | `lab07_thermo.py` | entropy and free energy, formula by formula | 2 min |
-| `lab07_butane.py` | conformers of butane | 40 min |
-| `lab07_butene.py` | cis- and trans-2-butene | 40 min |
+| `lab07_butane.py` | conformers of butane | 20 min |
+| `lab07_butene.py` | cis- and trans-2-butene | 20 min |
+| `lab08_sn2.py` | SN2 reaction: complex, transition state, functionals | 35 min |
+| `lab08_ccsdt.py` | the same barrier with coupled cluster | 20 min |
 
 - `expected/` holds what each program printed when the notes were written (PySCF 2.15.1, Linux, two cores). Times in the table are for such a small machine; a recent Mac is faster. The last digits may differ.
 - `orca/` holds inputs for the same calculations in ORCA. They were checked against the ORCA manual, but not run, because ORCA needs a personal registration.

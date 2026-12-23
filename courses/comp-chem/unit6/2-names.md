@@ -59,7 +59,7 @@ This is also the reason why the labs of this course use PBE0. It is the same eve
 ## How to write a method down | the sentence every paper needs
 A method is complete when somebody else can repeat it. For example:
 
-> Geometries and vibrations: r2SCAN-3c. Energies: ωB97M-V/def2-TZVPP. ORCA 6, default grid.
+“Geometries and vibrations: r2SCAN-3c. Energies: ωB97M-V/def2-TZVPP. ORCA 7, default grid.”
 
 The usual short form is `ωB97M-V/def2-TZVPP//r2SCAN-3c`. What stands before the double slash was used for the energy, and what stands behind it for the geometry.
 
