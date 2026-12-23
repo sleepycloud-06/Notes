@@ -568,6 +568,20 @@ window.CATALOG = {
           "covers": "Solomons chapter 10: homolysis and half arrows, bond dissociation energies, radical halogenation and its selectivity, allylic and benzylic bromination, anti-Markovnikov addition of HBr, polymers, oxygen and antioxidants. Honors: tin hydride chemistry, cyclizations and radical clocks.",
           "topics": ["radicals", "homolysis", "bond dissociation energy", "chain reaction", "initiation", "propagation", "radical halogenation", "selectivity", "Hammond postulate", "NBS", "allylic bromination", "benzylic bromination", "anti-Markovnikov", "peroxides", "polymerization", "tributyltin hydride", "Barton–McCombie", "radical clock", "autoxidation", "antioxidants", "自由基", "链反应", "键解离能"],
           "updated": "2026-12-23"
+        },
+        {
+          "file": "ch11-alcohols.html",
+          "title": "Alcohols, Ethers and Epoxides",
+          "covers": "Solomons chapter 11: alcohols as acids and as substrates, halides from HX, PBr3 and SOCl2, tosylates and mesylates, POCl3, the Williamson synthesis, silyl ethers, ether cleavage, making and opening epoxides, crown ethers. Honors: Mitsunobu, Sharpless epoxidation, trans-diaxial opening, neighboring groups, pinacol rearrangement.",
+          "topics": ["alcohols", "ethers", "epoxides", "alkoxides", "PBr3", "SOCl2", "tosylate", "mesylate", "triflate", "POCl3", "Williamson ether synthesis", "silyl ethers", "protecting groups", "peracids", "Sharpless epoxidation", "epoxide opening", "anti dihydroxylation", "crown ethers", "Mitsunobu", "neighboring group participation", "pinacol rearrangement", "thiols", "醇", "醚", "环氧化物", "保护基"],
+          "updated": "2026-12-23"
+        },
+        {
+          "file": "ch12-carbonyls.html",
+          "title": "Alcohols from Carbonyl Compounds",
+          "covers": "Solomons chapter 12: the carbonyl group, reduction with NaBH4 and LiAlH4, oxidation of alcohols (Swern, chromic acid, PCC), organolithium and Grignard reagents, planning an alcohol synthesis, protecting groups. Honors: Felkin–Anh and chelation, enantioselective reduction, cuprates, cerium, Weinreb amides.",
+          "topics": ["carbonyl group", "oxidation level", "NaBH4", "LiAlH4", "DIBAL", "Swern oxidation", "chromic acid", "PCC", "Dess–Martin", "Grignard reagents", "organolithium", "retrosynthesis", "disconnection", "Bürgi–Dunitz angle", "Felkin–Anh model", "chelation control", "CBS reduction", "organocuprates", "Weinreb amide", "羰基", "格氏试剂", "氧化还原", "逆合成分析"],
+          "updated": "2026-12-23"
         }
       ]
     }
