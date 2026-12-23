@@ -261,6 +261,13 @@ window.CATALOG = {
           "covers": "Weller chapter 24, with parts of chapter 31: counting to 18 electrons, metal carbonyls and back-bonding, alkenes, hydrogen, phosphines, carbenes, allyl and Cp, metal–metal bonds and clusters, the basic reaction steps, and catalytic cycles, with problems in exam style.",
           "topics": ["18-electron rule", "L and X ligands", "hapticity", "metal carbonyls", "back-bonding", "infrared of CO", "ferrocene", "allyl", "indenyl effect", "carbenes", "metal–metal bonds", "quadruple bond", "clusters", "isolobal", "oxidative addition", "reductive elimination", "migratory insertion", "β-hydride elimination", "σ-bond metathesis", "cyclometallation", "Wilkinson catalyst", "Monsanto process", "Wacker process", "cross-coupling", "heterogeneous catalysis", "有机金属", "十八电子规则", "反馈键", "催化循环"],
           "updated": "2026-12-22"
+        },
+        {
+          "file": "unit13-techniques.html",
+          "title": "Unit 13: Physical Techniques",
+          "covers": "Weller chapter 8: X-ray and neutron diffraction, UV–visible, infrared and Raman spectroscopy, NMR, EPR and Mössbauer spectroscopy, photoelectron and X-ray absorption spectroscopy, mass spectrometry, elemental and thermal analysis, magnetometry, cyclic voltammetry and microscopy, with problems in exam style.",
+          "topics": ["powder diffraction", "single-crystal diffraction", "Bragg equation", "neutron diffraction", "UV–vis", "isosbestic point", "infrared", "Raman", "mutual exclusion", "NMR", "coupling", "satellites", "fluxional", "EPR", "hyperfine", "Mössbauer", "photoelectron spectroscopy", "XPS", "XANES", "EXAFS", "XRF", "mass spectrometry", "isotope pattern", "TGA", "DSC", "SQUID", "cyclic voltammetry", "SEM", "TEM", "STM", "AFM", "表征方法", "衍射", "核磁共振", "穆斯堡尔谱", "循环伏安"],
+          "updated": "2026-12-22"
         }
       ]
     }
