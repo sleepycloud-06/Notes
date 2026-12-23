@@ -1,6 +1,6 @@
-# Bands | Weller ch. 4 and 25 · electrons that belong to the whole crystal
+# Bands | Weller 2.11, 25.6 · electrons that belong to the whole crystal
 
-## From levels to bands | Weller ch. 4
+## From levels to bands | Weller 2.11(a)
 In Unit 2 two orbitals made two molecular orbitals, one lower and one higher. Now take a long row of atoms. Three atoms give three orbitals, eight give eight. The lowest is bonding between all neighbors, the highest antibonding between all neighbors, and the rest lies in between.
 
 <svg xmlns="http://www.w3.org/2000/svg" width="436" height="236" viewBox="0 0 436 236" role="img" aria-label="From two atoms with two levels to a crystal: with more and more atoms the levels crowd into a band" font-size="13.5" fill="var(--ink)"><path d="M24 108L72 108" fill="none" stroke="var(--move)" stroke-width="2"/><text x="48" y="198" text-anchor="middle" font-size="13">1 atom</text><path d="M108 134L156 134" fill="none" stroke="var(--move)" stroke-width="2"/><path d="M108 82L156 82" fill="none" stroke="var(--muted)" stroke-width="2"/><text x="132" y="198" text-anchor="middle" font-size="13">2</text><path d="M192 154L240 154" fill="none" stroke="var(--move)" stroke-width="2"/><path d="M192 131L240 131" fill="none" stroke="var(--move)" stroke-width="2"/><path d="M192 85L240 85" fill="none" stroke="var(--muted)" stroke-width="2"/><path d="M192 62L240 62" fill="none" stroke="var(--muted)" stroke-width="2"/><text x="216" y="198" text-anchor="middle" font-size="13">4</text><path d="M276 166L324 166" fill="none" stroke="var(--move)" stroke-width="2"/><path d="M276 160.3L324 160.3" fill="none" stroke="var(--move)" stroke-width="2"/><path d="M276 144.2L324 144.2" fill="none" stroke="var(--move)" stroke-width="2"/><path d="M276 120.9L324 120.9" fill="none" stroke="var(--move)" stroke-width="2"/><path d="M276 95.1L324 95.1" fill="none" stroke="var(--muted)" stroke-width="2"/><path d="M276 71.8L324 71.8" fill="none" stroke="var(--muted)" stroke-width="2"/><path d="M276 55.7L324 55.7" fill="none" stroke="var(--muted)" stroke-width="2"/><path d="M276 50L324 50" fill="none" stroke="var(--muted)" stroke-width="2"/><text x="300" y="198" text-anchor="middle" font-size="13">8</text><rect x="360" y="42" width="48" height="132" rx="2" fill="var(--move)" stroke="var(--move)" stroke-width="1.4" fill-opacity=".25"/><rect x="360" y="108" width="48" height="66" rx="2" fill="var(--move)" stroke="none" stroke-width="0" fill-opacity=".6"/><text x="384" y="198" text-anchor="middle" font-size="13">very many</text><text x="384" y="34" text-anchor="middle" font-size="13" fill="var(--move)" font-weight="700">a band</text><text x="218" y="224" text-anchor="middle" font-size="12" fill="var(--muted)">green: filled, if each atom brings one electron</text></svg>
@@ -30,10 +30,10 @@ An electron can carry current only if it can change its motion a little, and for
 
 满带不导电，因为每个能级都有人，谁也动不了。
 
-## Metal or semiconductor? Heat it | Weller ch. 4
+## Metal or semiconductor? Heat it | Weller 2.11(b), (e)
 There is a simple test. In a **metal** the conductivity *falls* when it gets hotter. The number of moving electrons stays the same, but the atoms vibrate more and get in the way. In a **semiconductor** the conductivity *rises*, because more and more electrons jump over the gap.
 
-## The size of the gap | Weller ch. 4
+## The size of the gap | Weller 2.11(d), 25.6
 Down Group 14 the bonds become longer and weaker. Bonding and antibonding levels come closer, and the gap shrinks: diamond 5.5, silicon 1.1, germanium 0.7 eV, gray tin less than 0.1 eV. Lead is a metal.
 
 A difference in electronegativity makes the gap larger, because the filled band then belongs to the anion and the empty one to the cation. Compare compounds with the same number of electrons: Ge 0.7, GaAs 1.4, ZnSe 2.7 eV.
@@ -57,7 +57,7 @@ E（eV）= 1240 / λ（nm）。CdS 2.42 eV → 512 nm，蓝光和紫光被吸收
 
 带隙的大小：同族往下变小（C > Si > Ge > Sn）；电负性差越大越大（Ge < GaAs < ZnSe）。
 
-## Doping | Weller ch. 25
+## Doping | Weller 25.6
 Pure silicon conducts badly. One foreign atom in a million changes that.
 
 - **n-type:** a phosphorus atom has five valence electrons and takes the place of a silicon atom, which has four. The fifth electron is held only weakly. Its level lies just below the empty band, so it goes up at room temperature. The current is carried by *negative* electrons.

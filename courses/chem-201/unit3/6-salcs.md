@@ -1,6 +1,6 @@
-# Building orbitals with symmetry | Weller ch. 3 · water, borane, ammonia
+# Building orbitals with symmetry | Weller 3.6–3.11 · water, borane, ammonia
 
-## Orbitals for more than two atoms | Weller ch. 3
+## Orbitals for more than two atoms | Weller 3.6–3.7
 In Unit 2 two atoms met, and it was easy to see which orbitals combine. In water a central atom meets *two* hydrogen atoms at once. The trick is to treat the outer atoms as one team.
 
 1. Find the point group and put the main axis along z.
@@ -26,10 +26,10 @@ Fill in the eight electrons. The two electrons of 1b_1 are a lone pair in a 2p o
 
 水：两个 H 1s 给出 a_1（同号）和 b_2（反号）。a_1 配 O 的 2s 和 2p_z，b_2 配 2p_y，剩下的 2p_x（b_1）没有对象，是纯粹的孤对，也是 HOMO。
 
-## Are the two lone pairs of water equal? | Weller ch. 3
+## Are the two lone pairs of water equal? | Weller 3.11(c)
 Many drawings show two equal lone pairs, like rabbit ears. The orbital diagram says something else: one lone pair is a pure 2p orbital and lies high, the other has a lot of 2s in it and lies lower. The photoelectron spectrum decides. It shows four bands for the valence electrons of water, at about 12.6, 14.7, 18.5 and 32 eV. Four different energies fit the orbitals 1b_1, 2a_1, 1b_2 and 1a_1. Two equal lone pairs and two equal bonds would give fewer.
 
-## Borane and ammonia | Weller ch. 3
+## Borane and ammonia | Weller 3.6–3.7
 {BH3} is flat (D_{3h}), {NH3} is a pyramid (C_{3v}). In both, three H 1s orbitals meet a central atom.
 
 <svg xmlns="http://www.w3.org/2000/svg" width="440" height="208" viewBox="0 0 440 208" role="img" aria-label="Combinations of the three hydrogen 1s orbitals of BH3: one with all signs equal, A1 prime, and two of symmetry E prime, which fit the boron orbitals 2s, 2px and 2py" font-size="13.5" fill="var(--ink)"><path d="M66 70L66 34" fill="none" stroke="var(--muted)" stroke-width="1.3"/><path d="M66 70L97.2 88" fill="none" stroke="var(--muted)" stroke-width="1.3"/><path d="M66 70L34.8 88" fill="none" stroke="var(--muted)" stroke-width="1.3"/><circle cx="66" cy="34" r="11" fill="var(--move)" stroke="var(--move)" stroke-width="1.5" fill-opacity="0.72"/><circle cx="97.2" cy="88" r="11" fill="var(--move)" stroke="var(--move)" stroke-width="1.5" fill-opacity="0.72"/><circle cx="34.8" cy="88" r="11" fill="var(--move)" stroke="var(--move)" stroke-width="1.5" fill-opacity="0.72"/><circle cx="66" cy="70" r="13" fill="var(--move)" stroke="var(--move)" stroke-width="1.5" fill-opacity="0.72"/><path d="M180 70L180 34" fill="none" stroke="var(--muted)" stroke-width="1.3"/><path d="M180 70L211.2 88" fill="none" stroke="var(--muted)" stroke-width="1.3"/><path d="M180 70L148.8 88" fill="none" stroke="var(--muted)" stroke-width="1.3"/><circle cx="180" cy="34" r="13" fill="var(--move)" stroke="var(--move)" stroke-width="1.5" fill-opacity="0.72"/><circle cx="211.2" cy="88" r="8" fill="var(--surface)" stroke="var(--move)" stroke-width="1.5"/><circle cx="148.8" cy="88" r="8" fill="var(--surface)" stroke="var(--move)" stroke-width="1.5"/><path d="M180 70C189.3 75.3 192.3 93.5 180 94C167.7 93.5 170.7 75.3 180 70Z" fill="var(--surface)" stroke="var(--move)" stroke-width="1.5" stroke-linejoin="round"/><path d="M180 70C170.7 64.7 167.7 46.5 180 46C192.3 46.5 189.3 64.7 180 70Z" fill="var(--move)" stroke="var(--move)" stroke-width="1.5" fill-opacity="0.72" stroke-linejoin="round"/><path d="M284 70L284 34" fill="none" stroke="var(--muted)" stroke-width="1.3"/><path d="M284 70L315.2 88" fill="none" stroke="var(--muted)" stroke-width="1.3"/><path d="M284 70L252.8 88" fill="none" stroke="var(--muted)" stroke-width="1.3"/><circle cx="284" cy="34" r="2.6" fill="var(--ink)" stroke="none" stroke-width="0"/><circle cx="315.2" cy="88" r="12" fill="var(--move)" stroke="var(--move)" stroke-width="1.5" fill-opacity="0.72"/><circle cx="252.8" cy="88" r="12" fill="var(--surface)" stroke="var(--move)" stroke-width="1.5"/><path d="M284 70C278.7 79.3 260.5 82.3 260 70C260.5 57.7 278.7 60.7 284 70Z" fill="var(--surface)" stroke="var(--move)" stroke-width="1.5" stroke-linejoin="round"/><path d="M284 70C289.3 60.7 307.5 57.7 308 70C307.5 82.3 289.3 79.3 284 70Z" fill="var(--move)" stroke="var(--move)" stroke-width="1.5" fill-opacity="0.72" stroke-linejoin="round"/><path d="M386 70L386 40" fill="none" stroke="var(--muted)" stroke-width="1.3"/><path d="M386 70L412 85" fill="none" stroke="var(--muted)" stroke-width="1.3"/><path d="M386 70L360 85" fill="none" stroke="var(--muted)" stroke-width="1.3"/><circle cx="386" cy="70" r="11" fill="var(--move)" stroke="var(--move)" stroke-width="1.5" fill-opacity="0.72"/><text x="66" y="138" text-anchor="middle" font-weight="700">a<tspan dy="3.5" font-size="10">1</tspan><tspan dy="-3.5">′</tspan></text><text x="66" y="156" text-anchor="middle" font-size="12" fill="var(--muted)">with 2s</text><text x="232" y="138" text-anchor="middle" font-weight="700">e′</text><text x="232" y="156" text-anchor="middle" font-size="12" fill="var(--muted)">with 2p<tspan dy="3.1" font-size="8.9">y</tspan><tspan dy="-3.1"> and 2p</tspan><tspan dy="3.1" font-size="8.9">x</tspan></text><path d="M150 122L314 122" fill="none" stroke="var(--muted)" stroke-width="1"/><text x="386" y="138" text-anchor="middle" font-weight="700">a<tspan dy="3.5" font-size="10">2</tspan><tspan dy="-3.5">″</tspan></text><text x="386" y="156" text-anchor="middle" font-size="12" fill="var(--muted)">2p<tspan dy="3.1" font-size="8.9">z</tspan><tspan dy="-3.1"> has</tspan></text><text x="386" y="171" text-anchor="middle" font-size="12" fill="var(--muted)">no partner</text></svg>
@@ -51,6 +51,35 @@ Many drawings show two equal lone pairs, like rabbit ears. The orbital diagram s
 平面形时，中心原子的 2p_z 找不到对象，是非键的。{BH3} 里它是空的，弯不弯都没好处，所以保持平面，让键之间离得最远。
 
 {NH3} 多两个电子，必须放进这个轨道。分子一弯，2p_z 就能和 H 的 a_1 组合以及 2s 混合，能量下降。为了这两个电子，NH_3 选择锥形。
+
+## What does a combination look like? | Weller 3.10
+Reduction tells you *which* species occur. For the drawing you also need the signs and sizes. In small molecules you can guess them. When you cannot, the **projection operator** finds them. The name sounds hard, but the recipe has three steps.
+
+1. Take **one** of the outer orbitals, say ψ_1.
+2. Write down where **each single operation** sends it.
+3. Multiply each result by the character of the species you want, and add everything.
+
+### Worked example: The three H orbitals of {NH3}, C_{3v}
+Here the three planes and the two turns must be written one by one.
+
+<svg xmlns="http://www.w3.org/2000/svg" width="314.6" height="116" viewBox="0 0 314.6 116" role="img" aria-label="Table. operation, E, C3, C32, σ, σ′, σ″; ψ1 goes to, ψ1, ψ2, ψ3, ψ1, ψ3, ψ2; A1, 1, 1, 1, 1, 1, 1; E, 2, −1, −1, 0, 0, 0" font-size="13" fill="var(--ink)"><text x="13" y="20.5" font-size="12" fill="var(--muted)" font-weight="700">operation</text><text x="109.2" y="20.5" text-anchor="middle" font-size="12" fill="var(--muted)" font-weight="700">E</text><text x="145.1" y="20.5" text-anchor="middle" font-size="12" fill="var(--muted)" font-weight="700">C<tspan dy="3.1" font-size="8.9">3</tspan></text><text x="184.4" y="20.5" text-anchor="middle" font-size="12" fill="var(--muted)" font-weight="700">C<tspan dy="3.1" font-size="8.9">3</tspan><tspan dy="-7.4" font-size="8.9">2</tspan></text><text x="223" y="20.5" text-anchor="middle" font-size="12" fill="var(--muted)" font-weight="700">σ</text><text x="258.6" y="20.5" text-anchor="middle" font-size="12" fill="var(--muted)" font-weight="700">σ′</text><text x="294.6" y="20.5" text-anchor="middle" font-size="12" fill="var(--muted)" font-weight="700">σ″</text><path d="M2 30L312.6 30" fill="none" stroke="var(--ink)" stroke-width="1.4"/><text x="13" y="48.5" font-weight="700">ψ<tspan dy="3.4" font-size="9.6">1</tspan><tspan dy="-3.4"> goes to</tspan></text><text x="109.2" y="48.5" text-anchor="middle">ψ<tspan dy="3.4" font-size="9.6">1</tspan></text><text x="145.1" y="48.5" text-anchor="middle">ψ<tspan dy="3.4" font-size="9.6">2</tspan></text><text x="184.4" y="48.5" text-anchor="middle">ψ<tspan dy="3.4" font-size="9.6">3</tspan></text><text x="223" y="48.5" text-anchor="middle">ψ<tspan dy="3.4" font-size="9.6">1</tspan></text><text x="258.6" y="48.5" text-anchor="middle">ψ<tspan dy="3.4" font-size="9.6">3</tspan></text><text x="294.6" y="48.5" text-anchor="middle">ψ<tspan dy="3.4" font-size="9.6">2</tspan></text><path d="M2 58L312.6 58" fill="none" stroke="var(--muted)" stroke-width="0.8" opacity="0.45"/><text x="13" y="76.5" font-weight="700">A<tspan dy="3.4" font-size="9.6">1</tspan></text><text x="109.2" y="76.5" text-anchor="middle">1</text><text x="145.1" y="76.5" text-anchor="middle">1</text><text x="184.4" y="76.5" text-anchor="middle">1</text><text x="223" y="76.5" text-anchor="middle">1</text><text x="258.6" y="76.5" text-anchor="middle">1</text><text x="294.6" y="76.5" text-anchor="middle">1</text><path d="M2 86L312.6 86" fill="none" stroke="var(--muted)" stroke-width="0.8" opacity="0.45"/><text x="13" y="104.5" font-weight="700">E</text><text x="109.2" y="104.5" text-anchor="middle">2</text><text x="145.1" y="104.5" text-anchor="middle">−1</text><text x="184.4" y="104.5" text-anchor="middle">−1</text><text x="223" y="104.5" text-anchor="middle">0</text><text x="258.6" y="104.5" text-anchor="middle">0</text><text x="294.6" y="104.5" text-anchor="middle">0</text></svg>
+
+1. **A_1:** add with all signs plus: 2ψ_1 + 2ψ_2 + 2ψ_3. So it is **ψ_1 + ψ_2 + ψ_3**, all in phase.
+2. **E:** **2ψ_1 − ψ_2 − ψ_3**.
+3. **The partner:** an E species needs two combinations. Start from ψ_2 and from ψ_3 in the same way, and subtract the two results. This gives **ψ_2 − ψ_3**.
+
+These are the three combinations of the drawing for {BH3} above. In the first one of the pair, one lobe is large and two are small; in the second, one hydrogen atom takes no part.
+
+### 讲解: 投影算符三步走
+约化只告诉你有哪些种类，不告诉你图怎么画。投影算符负责“画图”：
+
+一、挑一个外围轨道 ψ_1；
+
+二、写出**每一个**操作（不是每一类）把它送到哪里；
+
+三、乘上目标种类的特征标，全部加起来。
+
+E 种类要两个组合：第一个直接得到，第二个用 ψ_2、ψ_3 出发的结果相减。
 
 ## Common confusions | why each one is tempting
 - **“SALCs are new orbitals that the H atoms really have.”** They are a way of bookkeeping: the same three orbitals, sorted by symmetry.

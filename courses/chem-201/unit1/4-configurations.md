@@ -1,6 +1,6 @@
-# Filling the orbitals | Weller ch. 1 · configurations of atoms and ions
+# Filling the orbitals | Weller 1.5 · configurations of atoms and ions
 
-## The order of filling | Weller ch. 1
+## The order of filling | Weller 1.5
 A **configuration** is a list of the occupied orbitals with the number of electrons in each. Three rules give it. Electrons go into the lowest free orbital (the *Aufbau* rule). An orbital holds at most two, with opposite spins (the Pauli principle). And electrons spread out over orbitals of equal energy, with parallel spins, before they pair up (Hund’s rule).
 
 You do not have to learn the order of the orbitals by heart. The periodic table shows it: read it like a text, row by row. Each block tells you which subshell is being filled.
@@ -23,7 +23,7 @@ Two exceptions in the first row are worth remembering: chromium is [Ar]3d^{5}4s^
 
 例外记两个就够：Cr 是 3d^5 4s^1，Cu 是 3d^{10} 4s^1。
 
-## Ions of the d block | Weller ch. 1
+## Ions of the d block | Weller 1.5(a)
 This is the most useful rule of the whole unit. When a d-block atom becomes a cation, the s electrons leave first. All electrons that remain in the valence shell are d electrons. So you only have to count.
 
 !copy d electrons of an ion = group number − oxidation state
@@ -40,7 +40,7 @@ d 区金属变成阳离子，先丢 s 电子，剩下的价电子全在 d 轨道
 
 表里的未成对电子数是自由离子的情况。放进配合物以后，配体可能迫使电子配对，这是第 9 单元的内容。
 
-## Why parallel spins are favored | Weller ch. 1
+## Why parallel spins are favored | Weller 1.5(a)
 <svg xmlns="http://www.w3.org/2000/svg" width="480" height="108" viewBox="0 0 480 108" role="img" aria-label="Two ways to put four electrons into five d orbitals: one in each with parallel spins, or two pairs. The first has six pairs of parallel spins, the second two" font-size="13.5" fill="var(--ink)"><path d="M37 46L63 46" fill="none" stroke="var(--ink)" stroke-width="2.2"/><path d="M50 54.4V34.4M50 34.4l-3.2 6M50 34.4l3.2 6" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round"/><path d="M71 46L97 46" fill="none" stroke="var(--ink)" stroke-width="2.2"/><path d="M84 54.4V34.4M84 34.4l-3.2 6M84 34.4l3.2 6" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round"/><path d="M105 46L131 46" fill="none" stroke="var(--ink)" stroke-width="2.2"/><path d="M118 54.4V34.4M118 34.4l-3.2 6M118 34.4l3.2 6" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round"/><path d="M139 46L165 46" fill="none" stroke="var(--ink)" stroke-width="2.2"/><path d="M152 54.4V34.4M152 34.4l-3.2 6M152 34.4l3.2 6" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round"/><path d="M173 46L199 46" fill="none" stroke="var(--ink)" stroke-width="2.2"/><text x="118" y="80" text-anchor="middle">4 parallel spins</text><text x="118" y="98" text-anchor="middle" font-size="12.5" fill="var(--move)">6 exchange pairs</text><path d="M279 46L305 46" fill="none" stroke="var(--ink)" stroke-width="2.2"/><path d="M287.4 54.4V34.4M287.4 34.4l-3.2 6M287.4 34.4l3.2 6" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round"/><path d="M296.6 34.4V54.4M296.6 54.4l-3.2 -6M296.6 54.4l3.2 -6" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round"/><path d="M313 46L339 46" fill="none" stroke="var(--ink)" stroke-width="2.2"/><path d="M321.4 54.4V34.4M321.4 34.4l-3.2 6M321.4 34.4l3.2 6" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round"/><path d="M330.6 34.4V54.4M330.6 54.4l-3.2 -6M330.6 54.4l3.2 -6" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round"/><path d="M347 46L373 46" fill="none" stroke="var(--ink)" stroke-width="2.2"/><path d="M381 46L407 46" fill="none" stroke="var(--ink)" stroke-width="2.2"/><path d="M415 46L441 46" fill="none" stroke="var(--ink)" stroke-width="2.2"/><text x="360" y="80" text-anchor="middle">2 up, 2 down</text><text x="360" y="98" text-anchor="middle" font-size="12.5" fill="var(--muted)">2 exchange pairs</text></svg>
 !cap Two ways to place four d electrons. The left one is lower.
 

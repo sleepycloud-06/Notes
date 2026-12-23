@@ -1,6 +1,6 @@
-# The charge an electron feels | Weller ch. 1 · shielding and Slater’s rules
+# The charge an electron feels | Weller 1.4 · shielding and Slater’s rules
 
-## Shielding | Weller ch. 1
+## Shielding | Weller 1.4
 <svg xmlns="http://www.w3.org/2000/svg" width="430" height="168" viewBox="0 0 430 168" role="img" aria-label="A sodium atom: the nucleus with charge plus 11, a cloud of ten core electrons, and the outer electron, which feels a charge of about plus 2.2" font-size="13.5" fill="var(--ink)"><circle cx="130" cy="84" r="58" fill="var(--arrow)" stroke="var(--arrow)" stroke-width="1.2" fill-opacity="0.13"/><circle cx="130" cy="84" r="30" fill="var(--arrow)" stroke="var(--arrow)" stroke-width="1.2" fill-opacity="0.16"/><circle cx="130" cy="84" r="12" fill="var(--kaki)" stroke="none" stroke-width="0"/><text x="130" y="88.5" text-anchor="middle" font-size="11" fill="var(--surface)" font-weight="700">+11</text><text x="130" y="160" text-anchor="middle" font-size="12.5" fill="var(--arrow)">10 core electrons</text><circle cx="300" cy="84" r="8" fill="var(--move)" stroke="none" stroke-width="0"/><text x="300" y="88.5" text-anchor="middle" font-size="13" fill="var(--surface)" font-weight="700">−</text><path d="M288 84L213 84" fill="none" stroke="var(--move)" stroke-width="2"/><path d="M206 84L215 80.2L215 87.8Z" fill="var(--move)"/><text x="246" y="74" text-anchor="middle" font-size="12.5" fill="var(--move)">pull</text><text x="314" y="80">3s electron</text><text x="314" y="97">feels about +2.2</text></svg>
 !cap The outer electron of sodium is pulled by 11 protons and pushed away by 10 core electrons.
 
@@ -21,7 +21,7 @@ Now walk along a row of the periodic table. Each step adds one proton and one el
 
 同一周期往右走一格，多一个质子、多一个同层电子。质子的作用全算，电子只抵消大约三分之一，所以 Z_{eff} 每格增加约 0.65。原子变小、电离能变大、电负性变大，都是这一个原因。
 
-## Slater’s rules | Weller ch. 1
+## Slater’s rules | Weller 1.4
 J. C. Slater found a recipe that gives a good estimate of σ in a minute.
 
 1. **Write the configuration in groups:** (1s) (2s, 2p) (3s, 3p) (3d) (4s, 4p) (4d) (4f) (5s, 5p) … Note that s and p stay together, and that d and f stand alone.

@@ -181,29 +181,29 @@ window.CATALOG = {
         {
           "file": "unit1-atoms.html",
           "title": "Unit 1: Atoms and Periodic Trends",
-          "covers": "Weller chapters 1 and 9: orbitals and nodes, radial functions and penetration, effective nuclear charge and Slater's rules, electron configurations of atoms and ions, radii, ionization energy, electron affinity and electronegativity.",
+          "covers": "Weller chapters 1 and 9: orbitals and nodes, radial functions and penetration, effective nuclear charge and Slater's rules, electron configurations of atoms and ions, radii, ionization energy, electron affinity, electronegativity and enthalpies of atomization, with problems in exam style.",
           "topics": ["quantum numbers", "orbitals", "nodes", "radial distribution function", "penetration", "shielding", "effective nuclear charge", "Slater's rules", "electron configuration", "Hund's rule", "exchange energy", "ionic radius", "lanthanide contraction", "ionization energy", "electron affinity", "electronegativity", "原子轨道", "屏蔽效应", "有效核电荷", "镧系收缩", "电离能"],
           "updated": "2026-12-22"
         },
         {
           "file": "unit2-molecular-orbitals.html",
           "title": "Unit 2: Bonding and Molecular Orbitals",
-          "covers": "Weller chapter 2: Lewis structures and shapes, bonding and antibonding orbitals, the diagrams of N2, O2, HF, CO and other diatomic molecules, bond order, length and strength, the Ketelaar triangle, and bonds over three centers.",
-          "topics": ["Lewis structures", "formal charge", "VSEPR", "molecular orbitals", "bonding and antibonding", "bond order", "s–p mixing", "photoelectron spectrum", "HOMO and LUMO", "carbon monoxide", "bond enthalpy", "Ketelaar triangle", "three-center bonds", "diborane", "xenon difluoride", "分子轨道", "键级", "三中心键", "前线轨道"],
+          "covers": "Weller chapter 2: Lewis structures and shapes, hybrid orbitals, bonding and antibonding orbitals, the diagrams of N2, O2, HF, CO and other diatomic molecules, bond order, length and strength, the Ketelaar triangle, and bonds over three centers, with problems in exam style.",
+          "topics": ["Lewis structures", "formal charge", "VSEPR", "valence bond theory", "hybridization", "molecular orbitals", "bonding and antibonding", "bond order", "s–p mixing", "photoelectron spectrum", "HOMO and LUMO", "carbon monoxide", "bond enthalpy", "Ketelaar triangle", "three-center bonds", "diborane", "xenon difluoride", "分子轨道", "键级", "三中心键", "前线轨道"],
           "updated": "2026-12-22"
         },
         {
           "file": "unit3-symmetry.html",
           "title": "Unit 3: Molecular Symmetry",
-          "covers": "Weller chapter 3: symmetry operations, finding the point group, polarity and chirality, character tables and reducible representations, infrared and Raman activity, carbonyl bands, and the orbital diagrams of H2O, NH3 and BH3.",
-          "topics": ["symmetry operations", "point groups", "decision tree", "polarity", "chirality", "character tables", "reducible representations", "IR and Raman activity", "mutual exclusion", "CO stretching bands", "SALCs", "orbital diagram of water", "对称性", "点群", "特征标表", "红外", "拉曼", "手性"],
+          "covers": "Weller chapter 3: symmetry operations, finding the point group, polarity and chirality, character tables and reducible representations, infrared and Raman activity, all vibrations by the 3N method, carbonyl bands, projection operators, and the orbital diagrams of H2O, NH3 and BH3, with problems in exam style.",
+          "topics": ["symmetry operations", "point groups", "decision tree", "polarity", "chirality", "character tables", "reducible representations", "IR and Raman activity", "mutual exclusion", "3N method", "projection operator", "CO stretching bands", "SALCs", "orbital diagram of water", "对称性", "点群", "特征标表", "红外", "拉曼", "手性"],
           "updated": "2026-12-22"
         },
         {
           "file": "unit4-solids.html",
           "title": "Unit 4: Simple Solids",
-          "covers": "Weller chapter 4, with the first ideas of chapter 25: unit cells and density, close packing and holes, the common ionic structures, lattice enthalpy, defects, and bands in metals and semiconductors.",
-          "topics": ["unit cell", "density", "close packing", "octahedral and tetrahedral holes", "polymorphism", "rock salt", "cesium chloride", "zinc blende", "fluorite", "rutile", "perovskite", "radius ratio", "lattice enthalpy", "Born–Haber cycle", "Kapustinskii equation", "thermal stability", "Schottky and Frenkel defects", "band theory", "semiconductors", "晶胞", "密堆积", "晶格能", "能带", "缺陷"],
+          "covers": "Weller chapter 4, with the first ideas of chapter 25: unit cells, projections and density, close packing and holes, the common ionic structures, lattice enthalpy, defects, and bands in metals and semiconductors, with problems in exam style.",
+          "topics": ["unit cell", "density", "projection", "fractional coordinates", "structure map", "close packing", "octahedral and tetrahedral holes", "polymorphism", "rock salt", "cesium chloride", "zinc blende", "fluorite", "rutile", "perovskite", "radius ratio", "lattice enthalpy", "Born–Haber cycle", "Kapustinskii equation", "thermal stability", "Schottky and Frenkel defects", "band theory", "semiconductors", "晶胞", "密堆积", "晶格能", "能带", "缺陷"],
           "updated": "2026-12-22"
         },
         {

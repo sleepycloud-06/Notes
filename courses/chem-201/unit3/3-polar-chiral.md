@@ -1,6 +1,6 @@
-# Polar? Chiral? | Weller ch. 3 · two answers for free
+# Polar? Chiral? | Weller 3.3–3.4 · two answers for free
 
-## When is a molecule polar? | Weller ch. 3
+## When is a molecule polar? | Weller 3.3
 The dipole moment is an arrow, from the positive to the negative side in chemists' drawings. Every symmetry operation leaves the molecule as it was. So it must leave its dipole as it was too. If an operation would turn the arrow into another direction, there can be no arrow.
 
 This decides everything.
@@ -23,7 +23,7 @@ So a single measurement can tell two isomers apart. Only the *cis* isomer has a 
 
 剩下能有极性的只有 C_1、C_s、C_n、C_{nv}。口诀：**D 群、有 i、有 σ_h，都没有极性**（C_s 除外，它只有一个镜面，箭头可以躺在镜面里）。
 
-## When is a molecule chiral? | Weller ch. 3
+## When is a molecule chiral? | Weller 3.4
 A molecule is **chiral** if it cannot be placed on top of its mirror image, like your two hands. In organic chemistry you look for a carbon atom with four different groups. For metal complexes this is not enough. The general rule is:
 
 !copy A molecule is chiral if it has **no improper rotation S_n**. Since S_1 = σ and S_2 = i, this means: no mirror plane, no inversion center, no S_4.

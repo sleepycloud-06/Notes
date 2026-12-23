@@ -1,6 +1,6 @@
-# Unit cells | Weller ch. 4 · the smallest piece of the pattern
+# Unit cells | Weller 4.1, 4.7 · the smallest piece of the pattern
 
-## The box that repeats | Weller ch. 4
+## The box that repeats | Weller 4.1(a)
 A wallpaper has a pattern that repeats. To describe the whole wall, you only need one tile and the instruction “put it next to itself again and again”. For a crystal this tile is a small box, the **unit cell**.
 
 The simplest boxes are cubes. There are three kinds, which differ in where else the same atom sits.
@@ -22,7 +22,7 @@ Count the atoms with care, because atoms at the border belong to several cells a
 
 简单立方 1 个，体心立方 2 个，面心立方 4 个。这三个数后面每道题都要用，背下来。
 
-## From the cell to the density | Weller ch. 4
+## From the cell to the density | Weller 4.1
 A unit cell is a tiny piece of the substance with the same density as the whole. Mass divided by volume gives:
 
 !copy Density of a cubic crystal: ρ = Z × M/(N_A × a^3)
@@ -42,7 +42,7 @@ A metal crystallizes face-centered cubic with a = 408.6 pm. Its density is 10.5 
 
 M = ρ × N_A × a^3 / Z。Z 由晶胞类型决定，写错 Z，答案就差 2 倍或 4 倍。
 
-## Atoms that touch | Weller ch. 4
+## Atoms that touch | Weller 4.1, 4.7
 If you know where the atoms touch, you can get the radius from the edge.
 
 - **Primitive:** along the edge. a = 2r.
@@ -50,6 +50,30 @@ If you know where the atoms touch, you can get the radius from the edge.
 - **Face-centered:** along the diagonal of a face, length √2 a. √2 a = 4r.
 
 For copper, a = 361.5 pm and the cell is face-centered. r = √2 × 361.5/4 = **128 pm**. For tungsten, a = 316.5 pm and the cell is body-centered. r = √3 × 316.5/4 = **137 pm**.
+
+These two radii are not quite comparable. An atom with fewer neighbors sits a little closer to each of them, so it looks smaller. Before you compare metals with different packings, correct all radii to 12 neighbors.
+
+<svg xmlns="http://www.w3.org/2000/svg" width="291.1" height="60" viewBox="0 0 291.1 60" role="img" aria-label="Table. neighbors, 12, 8, 6, 4; relative radius, 1, 0.97, 0.96, 0.88" font-size="13" fill="var(--ink)"><text x="13" y="20.5" font-size="12" fill="var(--muted)" font-weight="700">neighbors</text><text x="140.8" y="20.5" text-anchor="middle" font-size="12" fill="var(--muted)" font-weight="700">12</text><text x="179.5" y="20.5" text-anchor="middle" font-size="12" fill="var(--muted)" font-weight="700">8</text><text x="223.4" y="20.5" text-anchor="middle" font-size="12" fill="var(--muted)" font-weight="700">6</text><text x="267.2" y="20.5" text-anchor="middle" font-size="12" fill="var(--muted)" font-weight="700">4</text><path d="M2 30L289.1 30" fill="none" stroke="var(--ink)" stroke-width="1.4"/><text x="13" y="48.5" font-weight="700">relative radius</text><text x="140.8" y="48.5" text-anchor="middle">1</text><text x="179.5" y="48.5" text-anchor="middle">0.97</text><text x="223.4" y="48.5" text-anchor="middle">0.96</text><text x="267.2" y="48.5" text-anchor="middle">0.88</text></svg>
+!cap Goldschmidt’s correction. Tungsten with 12 neighbors would have 137/0.97 = 141 pm.
+
+## Seen from above: projections | Weller 4.1(b)
+A crystal is hard to draw in three dimensions. There is a simpler way. Look at the cell from above, draw the atoms flat on a square, and write the **height** beside each one as a fraction of the edge: 0 is the floor, ½ the middle, 1 the roof. An atom on the floor comes back on the roof, because there the next box begins. So both are written: (0,1).
+
+<svg xmlns="http://www.w3.org/2000/svg" width="456" height="188" viewBox="0 0 456 188" role="img" aria-label="Three unit cells seen from above. Cesium chloride: anions at the corners at heights 0 and 1, the cation in the center at one half. Face-centered metal: atoms at the corners and in the center at 0 and 1, and in the middle of the edges at one half. Zinc blende: sulfur like the face-centered metal, zinc at one quarter and three quarters" font-size="13.5" fill="var(--ink)"><rect x="24" y="26" width="100" height="100" rx="0" fill="none" stroke="var(--muted)" stroke-width="1.3"/><circle cx="24" cy="126" r="8" fill="var(--move)" stroke="var(--move)" stroke-width="1.4" fill-opacity="0.55"/><circle cx="124" cy="126" r="8" fill="var(--move)" stroke="var(--move)" stroke-width="1.4" fill-opacity="0.55"/><circle cx="24" cy="26" r="8" fill="var(--move)" stroke="var(--move)" stroke-width="1.4" fill-opacity="0.55"/><circle cx="124" cy="26" r="8" fill="var(--move)" stroke="var(--move)" stroke-width="1.4" fill-opacity="0.55"/><text x="134" y="21" font-size="11.5" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">(0,1)</text><circle cx="74" cy="76" r="6" fill="var(--arrow)" stroke="var(--arrow)" stroke-width="1.4" fill-opacity="0.55"/><text x="82" y="73" font-size="11.5" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">½</text><rect x="172" y="26" width="100" height="100" rx="0" fill="none" stroke="var(--muted)" stroke-width="1.3"/><circle cx="172" cy="126" r="8" fill="var(--move)" stroke="var(--move)" stroke-width="1.4" fill-opacity="0.55"/><circle cx="272" cy="126" r="8" fill="var(--move)" stroke="var(--move)" stroke-width="1.4" fill-opacity="0.55"/><circle cx="172" cy="26" r="8" fill="var(--move)" stroke="var(--move)" stroke-width="1.4" fill-opacity="0.55"/><circle cx="272" cy="26" r="8" fill="var(--move)" stroke="var(--move)" stroke-width="1.4" fill-opacity="0.55"/><text x="282" y="21" font-size="11.5" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">(0,1)</text><circle cx="222" cy="76" r="8" fill="var(--move)" stroke="var(--move)" stroke-width="1.4" fill-opacity="0.55"/><text x="232" y="71" font-size="11.5" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">(0,1)</text><circle cx="222" cy="126" r="8" fill="var(--move)" stroke="var(--move)" stroke-width="1.4" fill-opacity="0.55"/><text x="232" y="121" font-size="11.5" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">½</text><circle cx="222" cy="26" r="8" fill="var(--move)" stroke="var(--move)" stroke-width="1.4" fill-opacity="0.55"/><text x="232" y="21" font-size="11.5" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">½</text><circle cx="172" cy="76" r="8" fill="var(--move)" stroke="var(--move)" stroke-width="1.4" fill-opacity="0.55"/><text x="182" y="71" font-size="11.5" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">½</text><circle cx="272" cy="76" r="8" fill="var(--move)" stroke="var(--move)" stroke-width="1.4" fill-opacity="0.55"/><text x="282" y="71" font-size="11.5" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">½</text><rect x="320" y="26" width="100" height="100" rx="0" fill="none" stroke="var(--muted)" stroke-width="1.3"/><circle cx="320" cy="126" r="8" fill="var(--move)" stroke="var(--move)" stroke-width="1.4" fill-opacity="0.55"/><circle cx="420" cy="126" r="8" fill="var(--move)" stroke="var(--move)" stroke-width="1.4" fill-opacity="0.55"/><circle cx="320" cy="26" r="8" fill="var(--move)" stroke="var(--move)" stroke-width="1.4" fill-opacity="0.55"/><circle cx="420" cy="26" r="8" fill="var(--move)" stroke="var(--move)" stroke-width="1.4" fill-opacity="0.55"/><text x="430" y="21" font-size="11.5" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">(0,1)</text><circle cx="370" cy="76" r="8" fill="var(--move)" stroke="var(--move)" stroke-width="1.4" fill-opacity="0.55"/><text x="380" y="71" font-size="11.5" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">(0,1)</text><circle cx="370" cy="126" r="8" fill="var(--move)" stroke="var(--move)" stroke-width="1.4" fill-opacity="0.55"/><text x="380" y="121" font-size="11.5" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">½</text><circle cx="370" cy="26" r="8" fill="var(--move)" stroke="var(--move)" stroke-width="1.4" fill-opacity="0.55"/><text x="380" y="21" font-size="11.5" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">½</text><circle cx="320" cy="76" r="8" fill="var(--move)" stroke="var(--move)" stroke-width="1.4" fill-opacity="0.55"/><text x="330" y="71" font-size="11.5" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">½</text><circle cx="420" cy="76" r="8" fill="var(--move)" stroke="var(--move)" stroke-width="1.4" fill-opacity="0.55"/><text x="430" y="71" font-size="11.5" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">½</text><circle cx="345" cy="101" r="5.5" fill="var(--arrow)" stroke="var(--arrow)" stroke-width="1.4" fill-opacity="0.55"/><text x="352.5" y="98.5" font-size="11.5" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">¼</text><circle cx="395" cy="51" r="5.5" fill="var(--arrow)" stroke="var(--arrow)" stroke-width="1.4" fill-opacity="0.55"/><text x="402.5" y="48.5" font-size="11.5" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">¼</text><circle cx="395" cy="101" r="5.5" fill="var(--arrow)" stroke="var(--arrow)" stroke-width="1.4" fill-opacity="0.55"/><text x="402.5" y="98.5" font-size="11.5" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">¾</text><circle cx="345" cy="51" r="5.5" fill="var(--arrow)" stroke="var(--arrow)" stroke-width="1.4" fill-opacity="0.55"/><text x="352.5" y="48.5" font-size="11.5" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">¾</text><text x="74" y="160" text-anchor="middle" font-size="13" font-weight="700">CsCl</text><text x="222" y="160" text-anchor="middle" font-size="13" font-weight="700">face-centered metal</text><text x="370" y="160" text-anchor="middle" font-size="13" font-weight="700">zinc blende, ZnS</text><text x="228" y="180" text-anchor="middle" font-size="11.5" fill="var(--muted)">numbers: height above the floor, as a fraction of the edge</text></svg>
+!cap Green: anions or metal atoms. Blue: cations. For the corners the height is written only once.
+
+The place of an atom is given by three such fractions, its **fractional coordinates** (x, y, z). The center of the cell is (½, ½, ½), the middle of the floor (½, ½, 0).
+
+### Worked example: Read the projection of zinc blende
+1. **Sulfur (green).** Corners: 8 × 1/8 = 1. Middle of floor and roof: 2 × 1/2 = 1. The four at height ½ lie in the side faces: 4 × 1/2 = 2. Together **4**.
+2. **Zinc (blue).** All four lie inside the cell: **4**.
+3. **Formula:** {Zn4S4}, so ZnS, with four formula units per cell.
+4. **Neighbors of the zinc atom at (¼, ¼, ¼):** sulfur at (0, 0, 0), (½, ½, 0), (½, 0, ½) and (0, ½, ½). Four neighbors, a tetrahedron.
+
+### 讲解: 投影图怎么读
+从正上方往下看，把所有原子画在一个正方形里，旁边写上**高度**（占棱长的几分之几）。0 是地板，1 是天花板，½ 在中间。地板和天花板上的原子总是成对出现，写成 (0,1)。
+
+数原子的规则不变：四个角上的 (0,1) 合起来是 1 个；边的中点、高度 ½ 的是侧面的面心，算 1/2；在正方形里面、高度又不是 0 或 1 的，完全属于这个晶胞，算 1。
 
 ## Common confusions | why each one is tempting
 - **“The unit cell has eight atoms, because I see eight corners.”** Each corner atom belongs to eight cells. One cell owns one atom in total.

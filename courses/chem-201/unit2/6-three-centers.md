@@ -1,6 +1,6 @@
-# Bonds over three atoms | Weller ch. 2 · when there are too few or too many electrons
+# Bonds over three atoms | Weller 3.11 · when there are too few or too many electrons
 
-## Three orbitals in a row | Weller ch. 2
+## Three orbitals in a row | Weller 3.11(b)
 A Lewis structure draws a bond as a line between two atoms. Some molecules do not fit. {B2H6} has too few electrons for its bonds, {XeF2} seems to have too many. Molecular orbitals have no problem with either, because an orbital may cover more than two atoms.
 
 Put three atoms in a row, each with one orbital on the axis. Three atomic orbitals give three molecular orbitals.
@@ -23,7 +23,7 @@ Lewis 结构规定一根键只能连两个原子。分子轨道没有这个限�
 
 两种情况都是一对成键电子管两段键，每段键级约 ½，所以比普通单键长、弱。
 
-## Too few electrons: diborane | Weller ch. 2
+## Too few electrons: diborane | Weller 3.11(e)
 {BH3} has only six electrons around boron. It is not stable alone. Two of them join to **diborane**, {B2H6}. Count the electrons: 2 × 3 + 6 × 1 = 12, so six pairs. A structure like that of ethane would need seven pairs. There is one pair too few.
 
 <svg xmlns="http://www.w3.org/2000/svg" width="430" height="190" viewBox="0 0 430 190" role="img" aria-label="Diborane: two boron atoms, each with two terminal hydrogen atoms, joined by two bridging hydrogen atoms above and below. Right: one of the bridges, an orbital that covers B, H and B" font-size="13.5" fill="var(--ink)"><path d="M69.8 88.3L42.9 72.4L40 79Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="0.6" stroke-linejoin="round"/><path d="M65.3 96.6L66.1 98.3M61.1 98L62.3 100.5M56.9 99.4L58.4 102.7M52.7 100.8L54.5 104.9M48.4 102.2L50.7 107.1M44.2 103.6L46.8 109.4M40 105L42.9 111.6" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><text x="31" y="114" text-anchor="middle">H</text><text x="31" y="78" text-anchor="middle">H</text><text x="78" y="97" text-anchor="middle" font-weight="700">B</text><path d="M166.2 88.3L196 79L193.1 72.4Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="0.6" stroke-linejoin="round"/><path d="M169.9 98.3L170.7 96.6M173.7 100.5L174.9 98M177.6 102.7L179.1 99.4M181.5 104.9L183.3 100.8M185.3 107.1L187.6 102.2M189.2 109.4L191.8 103.6M193.1 111.6L196 105" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><text x="205" y="114" text-anchor="middle">H</text><text x="205" y="78" text-anchor="middle">H</text><text x="158" y="97" text-anchor="middle" font-weight="700">B</text><path d="M86 81.9L112 52" fill="none" stroke="var(--move)" stroke-width="2"/><path d="M150 81.9L124 52" fill="none" stroke="var(--move)" stroke-width="2"/><text x="118" y="51" text-anchor="middle" fill="var(--move)" font-weight="700">H</text><path d="M86 102.1L112 132" fill="none" stroke="var(--move)" stroke-width="2"/><path d="M150 102.1L124 132" fill="none" stroke="var(--move)" stroke-width="2"/><text x="118" y="143" text-anchor="middle" fill="var(--move)" font-weight="700">H</text><path d="M292 118C284 60 330 34 348 34C366 34 412 60 404 118C400 140 372 126 348 84C324 126 296 140 292 118Z" fill="var(--move)" stroke="var(--move)" stroke-width="1.6" fill-opacity="0.35" stroke-linejoin="round"/><text x="304" y="116" text-anchor="middle" font-weight="700">B</text><text x="392" y="116" text-anchor="middle" font-weight="700">B</text><text x="348" y="58" text-anchor="middle" font-weight="700">H</text><text x="348" y="162" text-anchor="middle" font-size="12" fill="var(--muted)">two electrons</text><text x="348" y="177" text-anchor="middle" font-size="12" fill="var(--muted)">hold three atoms</text><text x="118" y="178" text-anchor="middle" font-size="12" fill="var(--muted)">B–H: 119 pm, bridge 133 pm</text></svg>
@@ -33,7 +33,7 @@ Nature’s answer is two bridges. Eight electrons make the four normal B–H bon
 
 Molecules such as {B2H6} are called **electron-deficient**. The name means that there are fewer pairs than lines in the drawing. It does not mean that they are unstable; there are many of them, for example {Al2(CH3)6}.
 
-## Too many electrons: {XeF2} and {I3-} | Weller ch. 2
+## Too many electrons: {XeF2} and {I3-} | Weller 3.11(b)
 Xenon in {XeF2} seems to have ten electrons around it. The old explanation used d orbitals of xenon. They lie much too high in energy to matter. The three-center picture does without them. The 5p orbital of Xe on the axis and one 2p orbital from each F share four electrons, two bonding and two nonbonding.
 
 The nonbonding pair sits **on the two outer atoms**. So these molecules need electronegative atoms at the ends, which like to carry extra charge. This explains why {XeF2}, {ICl2-} and {PF5} (its axial bonds) exist, but {PH5} does not.
