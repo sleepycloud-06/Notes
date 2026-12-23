@@ -11,6 +11,11 @@ window.shell = (() => {
     exam: '<path d="M6 3h12v18H6zM9.5 8h5M9.5 12h5M9.5 16h2.5"/>',
     marks: '<path d="M4 20l1-5L16 4l4 4L9 19zM14 6l4 4"/>',
     find: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/>',
+    map: '<circle cx="12" cy="11.5" r="2.7"/><circle cx="4.6" cy="6" r="1.9"/><circle cx="19.2" cy="5.4" r="1.9"/><circle cx="5.4" cy="19" r="1.9"/><circle cx="18.6" cy="18.4" r="1.9"/><path d="M6.2 7.2l3.6 2.6M17.7 6.6l-3.5 3M6.8 17.7l3.3-4M17 17.3l-3-3.7"/>',
+    link: '<path d="M10 14a4 4 0 0 0 5.7 0l3.6-3.6a4 4 0 0 0-5.7-5.7l-1.2 1.2M14 10a4 4 0 0 0-5.7 0l-3.6 3.6a4 4 0 0 0 5.7 5.7l1.2-1.2"/>',
+    plus: '<path d="M12 5v14M5 12h14"/>',
+    minus: '<path d="M5 12h14"/>',
+    whole: '<path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/>',
     list: '<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>',
     read: '<path d="M12 6c-3-2-6-2-8-1v14c2-1 5-1 8 1 3-2 6-2 8-1V5c-2-1-5-1-8 1zM12 6v14"/>',
     back: '<path d="M14.5 5l-7 7 7 7"/>',
@@ -26,7 +31,7 @@ window.shell = (() => {
     stop: '<rect x="6.5" y="6.5" width="11" height="11" rx="1"/>',
   };
   const icon = (name) => picture(ICONS[name]);
-  const PLACES = [['home', say('Home'), 'index.html'], ['keys', say('Key points'), 'study.html#keys'], ['review', say('Review'), 'study.html#review'], ['exam', say('Exam practice'), 'study.html#exam'], ['marks', say('My marks'), 'study.html#marks']];
+  const PLACES = [['home', say('Home'), 'index.html'], ['keys', say('Key points'), 'study.html#keys'], ['review', say('Review'), 'study.html#review'], ['exam', say('Exam practice'), 'study.html#exam'], ['map', say('Knowledge map'), 'map.html'], ['marks', say('My marks'), 'study.html#marks']];
   /** How many questions wait to be asked again, on the pages of the catalog. */
   const waiting = (mine) => {
     const known = new Set((window.CATALOG?.courses ?? []).flatMap((c) => c.notes.map((n) => `${c.id}/${n.file}`)));
@@ -39,10 +44,12 @@ window.shell = (() => {
   const results = el('div', { className: 'results' });
   const finder = aria(el('dialog', { className: 'finder' }, el('div', { className: 'find' }, icon('find'), field, button(say('Close'), () => finder.close(), 'plain')), results), { label: say('Search every note') });
   let engine;
-  async function search(first = '') {
+  /** `first`: the course whose notes come first. `words`: what to look for. */
+  async function search(first = '', words = '') {
     window.reader.close();
     if (!finder.isConnected) document.body.append(finder);
     finder.showModal();
+    if (words) field.value = words;
     field.select();
     engine ??= new Promise((ok, no) => document.head.append(Object.assign(document.createElement('script'), { src: `${root}assets/search.js`, onload: ok, onerror: no })))
       .then(() => window.noteSearch({ input: field, out: results, root, first: typeof first === 'string' ? first : '' }));
@@ -80,7 +87,7 @@ window.shell = (() => {
     const menu = aria(el('nav', { className: 'menu' }, el('a', { className: 'brand', href: `${root}index.html` }, title(el('span'), 'site:title', say('Notes'))), seek(), ...rows, el('h2', {}, say('Courses')), ...books, end), { label: say('Main menu') });
     const now = el('a', { className: 'now', href: `${root}index.html` }, title(el('span'), 'site:title', say('Notes'), false));
     const bar = el('div', { className: 'topbar' }, now, aria(button(icon('find'), () => search(), 'lens'), { label: say('Search every note') }));
-    const tabs = aria(el('nav', { className: 'tabs' }, ...PLACES.map(([id, label, href]) => { const a = el('a', { className: 'tab', href: root + href }, icon(id), { exam: say('Exam'), marks: say('Marks') }[id] ?? label, id === 'review' ? counter() : ''); a.dataset.place = id; return a; })), { label: say('Main menu') });
+    const tabs = aria(el('nav', { className: 'tabs' }, ...PLACES.filter(([id]) => id !== 'map').map(([id, label, href]) => { const a = el('a', { className: 'tab', href: root + href }, icon(id), { exam: say('Exam'), marks: say('Marks') }[id] ?? label, id === 'review' ? counter() : ''); a.dataset.place = id; return a; })), { label: say('Main menu') });
     main.before(menu);
     document.body.prepend(skip(main), bar);
     document.body.append(tabs);

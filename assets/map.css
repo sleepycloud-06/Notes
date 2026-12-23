@@ -1,0 +1,129 @@
+/* The page of the knowledge map. map.js draws on the canvas with the colors of the style; the names on it are ordinary text. */
+main.atlas { grid-template: 100% / minmax(0, 1fr) clamp(330px, 26vw, 420px); gap: 0; max-width: none; height: 100vh; height: 100dvh; padding: 0; }
+.shell:has(> .atlas) { height: 100vh; height: 100dvh; overflow: hidden; }
+.sky { min-width: 0; outline-offset: -2px; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; cursor: grab; }
+.sky.moving { cursor: grabbing; }
+.sky.chosen { cursor: default; }
+.sky[data-over]:not([data-over=""], .moving) { cursor: pointer; }
+.sky canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.tags { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.tags > * { position: absolute; top: 0; left: 0; }
+
+/* names: --halo is the color behind them (map.js), which keeps the lines away from the letters */
+.land, .name, .spoke, .core { text-shadow: 0 0 2px var(--halo), 0 0 3px var(--halo), 0 0 5px var(--halo), 0 0 7px var(--halo); }
+.land { display: flex; align-items: center; gap: 8px; box-sizing: border-box; width: max-content; max-width: 13.2em; padding: 4px 6px; font: var(--head-w) var(--name, 17px)/1.15 var(--head); letter-spacing: var(--track-2); text-align: left; color: var(--ink); background: none; border: 0; border-radius: var(--r); pointer-events: auto; cursor: pointer; transition: opacity .2s; }
+.land .seal { --size: calc(var(--name, 17px) * 1.55); }
+.land > span:last-child { text-wrap: balance; }
+.land:hover { color: var(--accent); }
+.land.aside { opacity: .55; }
+.name { width: 132px; margin-left: -66px; font: 600 13px/1.22 var(--body); text-align: center; text-wrap: balance; color: var(--ink); transition: opacity .2s; animation: rise .25s; }
+.name.aside { opacity: .4; }
+.name.own { color: var(--plum); }
+@keyframes rise { from { opacity: 0; } }
+.hint { position: absolute; z-index: 2; top: 0; left: 0; display: grid; gap: 1px; box-sizing: border-box; width: max-content; max-width: 270px; padding: 7px 12px 8px; font-size: 15px; line-height: 1.3; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); box-shadow: 0 4px 14px color-mix(in srgb, var(--black) 16%, transparent); pointer-events: none; }
+.hint small { font-size: 13.5px; color: var(--muted); }
+.hint small:empty { display: none; }
+
+/* around a chosen point */
+.around { position: absolute; inset: 0; }
+.around > * { position: absolute; }
+.spoke { display: grid; gap: 1px; box-sizing: border-box; min-height: 44px; align-content: center; padding: 3px 6px; font: 15px/1.22 var(--body); text-align: left; color: var(--ink); background: none; border: 0; border-radius: var(--r); transform: translateY(-50%); pointer-events: auto; cursor: pointer; }
+.spoke.left { text-align: right; }
+.spoke b { display: -webkit-box; overflow: hidden; font-weight: 600; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow-wrap: break-word; }
+.spoke small { overflow: hidden; font-size: 13.5px; color: var(--muted); text-overflow: ellipsis; white-space: nowrap; }
+.spoke:hover b, .spoke:focus-visible b { color: var(--accent); }
+.spoke.more { min-height: 32px; white-space: nowrap; font-weight: 600; color: var(--accent); }
+.core { font: var(--head-w) 19px/1.2 var(--head); text-align: center; text-wrap: balance; transform: translateX(-50%); }
+.core b { font-weight: inherit; }
+.core.before { text-align: right; transform: translateY(-50%); }
+.core.behind { text-align: left; transform: translateY(-50%); }
+.zoom { position: absolute; right: 16px; bottom: 16px; display: grid; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-m); cursor: default; }
+.zoom button { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; font-size: 15px; color: var(--ink); background: none; border: 0; border-radius: var(--r-m); cursor: pointer; }
+.zoom button:hover { background: var(--tint); }
+.chosen .zoom button:not(:last-child) { display: none; }
+
+/* the panel */
+.why { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 0; min-width: 0; background: var(--bg); border-left: 1px solid var(--line); }
+.why > .find { margin: 20px 20px 0; }
+.why > .find input { min-height: 44px; }
+.grip { display: none; }
+.pages { display: grid; gap: 16px; align-content: start; padding: 22px 20px 40px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.pages h1 { margin: 0; font: var(--head-w) 27px/1.16 var(--head); letter-spacing: var(--track-2); text-wrap: balance; }
+.pages h2 { margin: 0; font: var(--sub-w) 17px/1.3 var(--sub); letter-spacing: 0; }
+.pages section, .pages details[open] { display: grid; gap: 4px; }
+.pages > section, .pages > details { margin-top: 12px; }
+.pages > section > h2 { margin-bottom: 4px; }
+.pages .quiet { font-size: var(--t-small); line-height: 1.45; color: var(--muted); }
+.pages .choices { display: flex; flex-wrap: wrap; gap: 8px; }
+.pages a:is(.main, .plain) { display: inline-flex; align-items: center; text-decoration: none; }
+.pages .n { margin-left: auto; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.pages summary { display: flex; align-items: center; gap: 8px; min-height: 40px; cursor: pointer; }
+.crumbs { margin-bottom: -8px; font-size: var(--t-small); line-height: 1.5; }
+.crumbs a { text-decoration: none; }
+.crumbs a:hover { text-decoration: underline; }
+.crumbs a + a::before { content: "› "; color: var(--muted); }
+
+/* the distances between the courses */
+.roads { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 38px)) minmax(76px, 1fr); grid-auto-rows: minmax(38px, auto); gap: 3px; }
+.roads > button:not(.book) { padding: 0; font: 600 14px/1 var(--body); color: var(--ink); background: color-mix(in srgb, var(--fill) calc(5% + var(--w) * 38%), var(--bg)); border: 0; border-radius: var(--r-s); cursor: pointer; font-variant-numeric: tabular-nums; }
+.roads > button:not(.book):hover { outline: 2px solid var(--accent); outline-offset: -1px; }
+.roads .book { font-size: 14px; }
+.roads > button:disabled { background: var(--tint); cursor: default; }
+.book { display: flex; align-items: center; gap: 10px; min-width: 0; min-height: 38px; padding: 0; font: 600 15px/1.2 var(--body); text-align: left; color: var(--ink); background: none; border: 0; border-radius: var(--r); cursor: pointer; }
+.book .seal { --size: 38px; }
+button.book:hover > span:not(.seal, .n) { color: var(--accent); }
+div.book { cursor: default; }
+.pages section > .book { padding: 4px 8px 4px 6px; margin-inline: -6px; }
+.pages section > .book:hover { background: var(--tint); }
+.pages section > .book .seal { --size: 32px; }
+.pages h1 .book { gap: 12px; min-height: 48px; font: inherit; }
+.pages h1 .book .seal { --size: 44px; }
+.pages h1 .book + .book { margin-top: 6px; }
+
+/* which lines are on the map */
+.wire { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 40px; padding: 0; font: var(--t-ui)/1.3 var(--body); text-align: left; color: var(--ink); background: none; border: 0; cursor: pointer; }
+.wire small { margin-left: auto; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.sample { flex: none; width: 38px; height: 0; border-top: 2px solid var(--c3); }
+.abroad .sample { height: 2px; border: 0; background: linear-gradient(90deg, var(--c1), var(--c3), var(--c5)); }
+.own .sample { border-top: 3px solid var(--plum); }
+.knob { position: relative; flex: none; width: 40px; height: 22px; background: var(--off); border-radius: 99px; transition: background-color .15s; }
+.knob::before { content: ""; position: absolute; top: 2px; left: 2px; width: 18px; height: 18px; background: var(--surface); border-radius: 50%; transition: transform .15s; }
+.wire[aria-checked="true"] .knob { background: var(--fill); }
+.wire[aria-checked="true"] .knob::before { background: var(--on); transform: translateX(18px); }
+
+/* connections */
+.pages .spot { margin-inline: -6px; width: calc(100% + 12px); padding-inline: 6px 8px; }
+.tie { position: relative; display: grid; gap: 0; padding: 6px 0 12px; }
+.tie + .tie { border-top: 1px solid var(--line); }
+.tie > p { padding-left: 34px; font-size: 16px; line-height: 1.5; }
+.tie > p + p { margin-top: 6px; }
+.pages .mine { font-size: 16px; line-height: 1.5; color: var(--plum); white-space: pre-line; }
+.tie > .plain { justify-self: start; min-height: 34px; margin: 2px 0 0 22px; padding: 3px 12px; font-size: 15px; border-color: transparent; }
+[data-of="point"] .two > .spot:first-child small, .group > .tie small, [data-of="course"] .spot small, .parts .spot small { display: none; } /* the note is known already */
+.tie.two > .spot:first-child::after { content: ""; position: absolute; top: calc(50% + 5px); left: 17px; height: calc(100% - 10px); border-left: 2px solid var(--off); } /* from one end to the other */
+.group { padding: 2px 0 6px; }
+.group > .tie { margin-left: 34px; padding-block: 2px 8px; }
+.lit { background: var(--tint); border-radius: var(--r); }
+
+/* on a phone the panel lies over the lower half of the map (HALF in map.js), and can be pulled up */
+@media (max-width: 980px) {
+  .shell > main.atlas { position: relative; display: block; height: calc(100vh - 56px - var(--bar)); height: calc(100dvh - 56px - var(--bar)); margin-top: 56px; padding: 0; overflow: hidden; }
+  .sky { position: absolute; inset: 0; }
+  .why { position: absolute; inset: auto 0 0; grid-template-rows: auto auto minmax(0, 1fr); height: 41%; border: 1px solid var(--line); border-width: 1px 0 0; border-radius: 14px 14px 0 0; box-shadow: 0 -6px 22px color-mix(in srgb, var(--black) 12%, transparent); transition: height .25s; }
+  .why.tall { height: calc(100% - 8px); }
+  .why.pulled { transition: none; }
+  .grip { display: grid; place-items: center; height: 24px; padding: 0; background: none; border: 0; cursor: grab; touch-action: none; }
+  .grip::before { content: ""; width: 44px; height: 5px; background: var(--off); border-radius: 3px; }
+  .why > .find { margin: 0 16px; }
+  .pages { padding: 14px 16px 28px; gap: 14px; }
+  .pages h1 { font-size: 23px; }
+  .zoom { inset: 8px auto auto 8px; }
+  .zoom button:not(:last-child) { display: none; } /* two fingers do it */
+  .zoom button { width: 44px; height: 44px; }
+  .land { max-width: 132px; gap: 5px; padding: 3px 4px; font-size: 12.5px; }
+  .land .seal { --size: 22px; }
+  .land.brief > span:last-child { display: none; }
+  .name { width: 96px; margin-left: -48px; font-size: 11.5px; }
+  .spoke { font-size: 14.5px; }
+}
+@media (prefers-reduced-motion: reduce) { .why, .land, .name { transition: none; animation: none; } }

@@ -1,6 +1,6 @@
 /* What the homepage and every note share: the text markup, the settings button, and everything the reader adds:
-   own titles, icons and book covers, stars, highlights and notes, finished sections, the review of questions, the
-   days of study, and the place where reading stopped.
+   own titles, icons and book covers, stars, highlights and notes, connections and points of the map, finished sections,
+   the review of questions, the days of study, and the place where reading stopped.
    What the reader adds is kept in this browser (localStorage), and sync.js can keep it the same on other devices. It never
    changes the files of the site. */
 window.reader = (() => {
@@ -47,7 +47,7 @@ window.reader = (() => {
 
   // ---------- storage ----------
   const KEY = 'notes-mine', INKS = ['yellow', 'green', 'blue', 'pink'];
-  const empty = () => ({ titles: {}, icons: {}, covers: {}, marks: {}, done: {}, tries: {}, places: {}, days: {} });
+  const empty = () => ({ titles: {}, icons: {}, covers: {}, marks: {}, done: {}, tries: {}, places: {}, days: {}, links: {}, points: {} });
   let mine = empty();
   const load = () => { try { mine = { ...empty(), ...JSON.parse(localStorage.getItem(KEY) ?? '{}') }; } catch { /* blocked: keep what this page has */ } };
   const store = () => localStorage.setItem(KEY, JSON.stringify(mine));
@@ -85,6 +85,8 @@ window.reader = (() => {
     for (const [page, keys] of all(got.done)) for (const [key] of all(keys)) put('done', page, key, 1);
     for (const [page, tries] of all(got.tries)) for (const [id, x] of all(tries)) put('tries', page, id, { t: String(x?.t ?? ''), ok: x?.ok ? 1 : 0, n: +x?.n || 0, at: +x?.at || 0, ...(+x?.s && { s: +x.s }) });
     for (const [page, x] of all(got.places)) if (+x?.at) m.places[page] = { id: String(x.id ?? ''), h: String(x.h ?? ''), n: +x.n || 0, at: +x.at };
+    for (const [ends, x] of all(got.links)) if (/^\S+ \S+$/.test(ends) && x?.t?.length === 2) m.links[ends] = { t: [...x.t].map(String), ...(x.n && { n: String(x.n) }), ...(+x.u && { u: +x.u }) }; // see connect.js
+    for (const [id, x] of all(got.points)) if (/^\w+$/.test(id) && typeof x?.t === 'string') m.points[id] = { t: x.t, ...(x.n && { n: String(x.n) }), ...(+x.u && { u: +x.u }) };
     return m;
   };
   /** Two versions of a note the reader wrote: both stay, unless one holds the other. */
@@ -308,6 +310,7 @@ window.reader = (() => {
         for (const part of ['titles', 'icons', 'covers']) m[part] = { ...got[part], ...m[part] };
         for (const [d, n] of Object.entries(got.days)) m.days[d] = Math.max(m.days[d] ?? 0, n);
         for (const [page, marks] of Object.entries(got.marks)) for (const [id, x] of Object.entries(marks)) { const all = (m.marks[page] ??= {}); all[id] = join(all[id], x); }
+        for (const part of ['links', 'points']) for (const [id, x] of Object.entries(got[part])) m[part][id] = join(m[part][id], x);
         for (const [page, keys] of Object.entries(got.done)) m.done[page] = { ...m.done[page], ...keys };
         for (const [page, all] of Object.entries(got.tries)) for (const [id, x] of Object.entries(all)) if (x.at >= (m.tries[page]?.[id]?.at ?? 0)) (m.tries[page] ??= {})[id] = x;
         for (const [page, x] of Object.entries(got.places)) if (x.at > (m.places[page]?.at ?? 0)) m.places[page] = x;
@@ -665,6 +668,6 @@ window.reader = (() => {
       find: (card, words) => [...blocks.values()].filter((node) => card.contains(node)).map((node) => ({ node, n: words.filter((w) => node.textContent.toLowerCase().includes(w)).length })).reduce((a, b) => (b.n > a.n ? b : a), { node: null, n: 0 }).node };
   }
 
-  const api = { KATEX, RDKIT, toast, trim, el, aria, button, picture, inline, title, seal, cover, tint, settings, annotate, download, change, place, take, clean, both, watch, saved, backup, synced, date, clock, folded, gear, hash, close, popup: open, rate, follow, due, next, day, study, again, get mine() { return mine; } };
+  const api = { KATEX, RDKIT, toast, trim, el, aria, button, picture, inline, title, seal, cover, tint, settings, ask, likest, annotate, download, change, place, take, clean, both, watch, saved, backup, synced, date, clock, folded, gear, hash, close, popup: open, rate, follow, due, next, day, study, again, get mine() { return mine; } };
   return api;
 })();
