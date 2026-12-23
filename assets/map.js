@@ -123,29 +123,49 @@
     calm = Math.min(1, Math.sqrt(240 / (links.filter((x) => x.a.f.k !== x.b.f.k).length || 1)));
     done = new Set(flowers.flatMap((f) => f.petals.filter((p) => mine.done[f.id]?.[p.key]).map((p) => p.id)));
     waits = new Set(flowers.flatMap((f) => { const again = new Set(Object.values(mine.tries[f.id] ?? {}).filter(due).map((q) => q.s)); return f.petals.filter((p) => again.has(web.spots.get(p.id)?.s)).map((p) => p.id); }));
-    sow();
+    if (shape) lay();
   };
   /** What stands for a point on the map: its flower, and its petal if it has one. */
   const spot = (id) => { for (let p = id; p; p = web.up(p)) if (petalOf.has(p)) { const [f, petal] = petalOf.get(p); return { f, petal }; } const f = byId.get(web.isMine(id) ? id : web.pageOf(id)); return f ? { f } : null; };
-  /** The reader's own points stand near the notes they are connected with, where nothing else is, and those without a connection
-      below the map. Each has its name under it, so the free place has to be large enough for both. */
+  /** The reader's own points stand near the notes they are connected with, where nothing else is. If there is no room for the name of
+      one, it stands without it until the map comes closer. Those without a connection fill the free corners around the lands, and then
+      rows below the map. The names of the courses have their places already: see post(). */
   const sow = () => {
     if (!shape || !seeds.length) return;
-    const box = bounds(flowers), k = whole, set = [];
-    let loose = 0;
+    const box = bounds(flowers), k = whole, set = [...taken];
     pen.font = `600 13px ${ink.body[0]}`;
     for (const f of seeds) {
-      const wide = small.matches ? 24 : pen.measureText(web.title(f.id)).width, w = Math.min(NAME, wide) / k + 8, h = (13 + (small.matches ? 0 : Math.min(3, Math.ceil(wide / NAME)) * 16)) / k; // of its name, which a phone does not show on the whole map
+      const wide = pen.measureText(web.title(f.id)).width, named = [Math.min(NAME, wide) / k + 8, (13 + Math.min(3, Math.ceil(wide / NAME)) * 16) / k], bare = [24 / k + 8, 13 / k];
       const mates = links.flatMap((x) => (x.a.f === f ? [x.b.f] : x.b.f === f ? [x.a.f] : [])).filter((o) => o.k >= 0), mid = ['x', 'y'].map((i) => mates.reduce((s, o) => s + o[i], 0) / (mates.length || 1));
-      const free = (x, y) => !flowers.some((o) => Math.hypot(Math.max(x - w / 2 - o.x, 0, o.x - x - w / 2), Math.max(y - 14 - o.y, 0, o.y - y - h)) < o.reach + 3) && !set.some(([u, v, a, b]) => Math.abs(u - x) < (a + w) / 2 && y - 14 < v + b && v - 14 < y + h);
-      let put = [box.x0 + 60 + loose * 170, box.y1 + 34], low = Infinity;
-      if (mates.length) for (let r = 0; r < 700; r += 16) for (let i = 0; i < 24; i++) { // near the middle of its notes, and rather inside the map than outside
-        const [x, y] = [mid[0] + Math.cos(i / 24 * TAU) * r, mid[1] + Math.sin(i / 24 * TAU) * r], out = Math.max(0, box.x0 + w / 2 - x, x + w / 2 - box.x1) + Math.max(0, box.y0 + 14 - y, y + h - box.y1);
-        if (r + out * 4 < low && free(x, y)) { low = r + out * 4; put = [x, y]; }
-      } else loose++;
+      const free = (x, y, [w, h]) => !flowers.some((o) => Math.hypot(Math.max(x - w / 2 - o.x, 0, o.x - x - w / 2), Math.max(y - 14 - o.y, 0, o.y - y - h)) < o.reach + 3)
+        && !set.some(([u, v, a, b]) => x + w / 2 > u && x - w / 2 < u + a && y + h > v && y - 14 < v + b);
+      /** The free place nearest to the middle of its notes, and rather inside the map than outside. */
+      const near = ([w, h], most) => {
+        let put = null, low = Infinity;
+        for (let r = 0; r < most; r += 16) for (let i = 0; i < 24; i++) {
+          const [x, y] = [mid[0] + Math.cos(i / 24 * TAU) * r, mid[1] + Math.sin(i / 24 * TAU) * r], out = Math.max(0, box.x0 + w / 2 - x, x + w / 2 - box.x1) + Math.max(0, box.y0 + 14 - y, y + h - box.y1);
+          if (r + out * 4 < low && free(x, y, [w, h])) { low = r + out * 4; put = [x, y]; }
+        }
+        return put;
+      };
+      /** The first free place in a row, from the left. */
+      const along = (y, size, outside) => { for (let x = box.x0 + size[0] / 2; x < Math.max(box.x1 - size[0] / 2, box.x0 + size[0]); x += 12) if (outside(x) && free(x, y, size)) return [x, y]; return null; };
+      /** A free corner beside the lands, from below. */
+      const corner = (size) => {
+        for (let y = box.y1 - size[1], put; y > box.y0 + 14; y -= 12) {
+          const beside = flowers.filter((o) => Math.abs(o.y - y) < 60).map((o) => o.x), left = Math.min(...beside), right = Math.max(...beside);
+          if ((put = along(y, size, (x) => x < left || x > right))) return put;
+        }
+        return null;
+      };
+      let size = named, put = small.matches ? null : mates.length ? near(named, 150) : corner(named);
+      if (!put) { size = bare; put = mates.length ? near(bare, 700) : corner(bare); }
+      for (let y = box.y1 + 34; !put; y += 20) put = along(y, size, () => true);
+      const [w, h] = size;
       [f.x, f.y] = put;
-      set.push([...put, w, h]);
-      f.box = [w, h];
+      f.box = size;
+      f.bare = size === bare;
+      set.push([put[0] - w / 2, put[1] - 14, w, h + 14]);
     }
   };
 
@@ -158,7 +178,7 @@
   /** The height that nothing covers. */
   const free = () => (small.matches ? H * (1 - HALF) : H);
   const frame = (list, [top, side, bottom], most = 3) => { const box = bounds(list), h = free(), k = Math.min((W - 2 * side) / (box.x1 - box.x0), (h - top - bottom) / (box.y1 - box.y0), most); return { x: (box.x0 + box.x1) / 2, y: (box.y0 + box.y1) / 2 + (H / 2 - (top + (h - top - bottom) / 2)) / k, k }; };
-  const home = () => frame([...flowers, ...seeds], small.matches ? [40, 16, 26] : [66, 34, 58], 1.25);
+  const home = (list = [...flowers, ...seeds]) => frame(list, small.matches ? [40, 16, 26] : [66, 34, 58], 1.25);
   const hold = (c) => { const box = bounds(flowers); return { k: clamp(whole * .8, c.k, 5), x: clamp(box.x0, c.x, box.x1), y: clamp(box.y0, c.y, box.y1) }; }; // never away from the map
 
   // ---------- movement: one clock for everything that moves ----------
@@ -388,23 +408,41 @@
 
   // ---------- names on the map: the courses, the reader's own points, and the notes as soon as there is room for them ----------
   const names = new Map(), sizes = new Map();
-  /** Where the name of each course stands: above its land or below it, wherever it covers least. */
-  const post = () => {
+  let taken = []; // where names and buttons stand, in the measure of the map
+  /** Where the name of each course stands: above its land or below it, wherever it covers least. The points of the reader make way for it. */
+  const post = (c) => {
     for (const land of lands) land.tag.classList.add('brief');
-    const c = home(), X = (x) => (x - c.x) * c.k + W / 2, Y = (y) => (y - c.y) * c.k + H / 2, set = seeds.map((f) => [X(f.x) - f.box[0] * c.k / 2, Y(f.y) - 12, f.box[0] * c.k, f.box[1] * c.k + 12]).concat(small.matches ? [[0, 0, 60, 60]] : [[W - 66, H - 146, 60, 140]], look.keep(W, H)), end = free();
+    const X = (x) => (x - c.x) * c.k + W / 2, Y = (y) => (y - c.y) * c.k + H / 2, set = [...(small.matches ? [[0, 0, 60, 60]] : [[W - 66, H - 146, 60, 140]]), ...look.keep(W, H)], end = free();
     for (const land of [...lands].sort((a, b) => a.y - b.y)) {
       const w = land.tag.offsetWidth, h = land.tag.offsetHeight, mid = land.own.reduce((n, f) => n + X(f.x) / land.own.length, 0), half = Math.max(...land.own.map((f) => Math.abs(X(f.x) - mid)));
       let low = Infinity;
       for (const below of [false, true]) for (let dx = -half; dx <= half; dx += 8) {
         const x0 = mid + dx - w / 2, over = land.own.filter((f) => Math.abs(X(f.x) - mid - dx) < w / 2 + (f.reach + SHORE) * c.k), edges = (over.length ? over : land.own).map((f) => Y(f.y) + (below ? 1 : -1) * (f.reach + SHORE) * c.k), y0 = below ? Math.max(...edges) + 2 : Math.min(...edges) - h - 2;
         const gap = (f) => Math.hypot(Math.max(x0 - X(f.x), 0, X(f.x) - x0 - w), Math.max(y0 - Y(f.y), 0, Y(f.y) - y0 - h));
-        const cost = [...flowers, ...seeds].reduce((n, f) => n + 8 * Math.max(0, f.reach * c.k + 4 - gap(f)) + (f.k === land.k ? 0 : 1.2 * Math.max(0, (f.reach + SHORE) * c.k - gap(f))), 0)
+        const cost = flowers.reduce((n, f) => n + 8 * Math.max(0, f.reach * c.k + 4 - gap(f)) + (f.k === land.k ? 0 : 1.2 * Math.max(0, (f.reach + SHORE) * c.k - gap(f))), 0)
           + set.reduce((n, [u, v, a, b]) => n + Math.max(0, Math.min(u + a, x0 + w) - Math.max(u, x0) + 8) * Math.max(0, Math.min(v + b, y0 + h) - Math.max(v, y0) + 4) / 6, 0)
           + 14 * (Math.max(0, 6 - x0) + Math.max(0, x0 + w - W + 6) + Math.max(0, 6 - y0) + Math.max(0, y0 + h - end + 6)) + Math.abs(dx) * .1 + (below ? 9 : 0);
         if (cost < low) { low = cost; land.post = { x: (mid + dx - W / 2) / c.k + c.x, y: ((below ? y0 : y0 + h) - H / 2) / c.k + c.y, below }; land.box = [x0, y0, w, h]; }
       }
       set.push(land.box);
     }
+    taken = set.map(([x, y, w, h]) => [(x - W / 2) / c.k + c.x, (y - H / 2) / c.k + c.y, w / c.k, h / c.k]);
+  };
+  /** Finds a place for all names and all points of the reader. The more there are, the smaller is the whole map, and the more room
+      a name takes on it, so this goes on until both fit together. A map that is seen as a whole stays whole. */
+  const lay = (fresh = false) => {
+    const atHome = fresh || Math.abs((aim ?? cam).k - whole) < .001;
+    let c = home(flowers);
+    for (let i = 0; i < 6; i++) {
+      whole = c.k;
+      post(c);
+      sow();
+      const next = home(), fits = next.k > c.k * .99;
+      c = next;
+      if (fits) break;
+    }
+    whole = c.k;
+    if (atHome) { stop(); cam = c; }
   };
   const move = (node, x, y) => { const to = `translate(${Math.round(x * 2) / 2}px,${Math.round(y * 2) / 2}px)`; if (node.style.transform !== to) node.style.transform = to; };
   const label = (s, on) => {
@@ -431,7 +469,7 @@
           if (set.some(([u, v, a, b]) => Math.abs(u - x) < (a + w) / 2 + 4 && top < v + b && v < top + h) || (!f.no && flowers.some((o) => o !== f && Math.hypot(Math.max(Math.abs(at(o)[0] - x) - w / 2, 0), Math.max(top - at(o)[1], 0, at(o)[1] - top - h)) < o.reach * s))) seen.delete(f.id); else set.push([x, top, w, h]);
         }
       }
-      if (!small.matches || cam.k > whole * 1.5) for (const f of seeds) {
+      for (const f of seeds) if (!f.bare || cam.k > whole * 1.5) {
         name(f, () => el('div', { className: 'name own' }));
         const node = names.get(f.id), words = web.title(f.id); if (node.dataset.now !== words) { node.dataset.now = words; node.innerHTML = inline(words); }
       }
@@ -578,26 +616,21 @@
   const fit = () => {
     const w = sky.clientWidth, h = sky.clientHeight;
     if (!w || !h || (w === W && h === H && dpr === Math.min(2, devicePixelRatio || 1))) return;
-    const fresh = !W, atHome = !fresh && !aim && Math.abs(cam.k - whole) < .001;
+    const fresh = !W;
     dpr = Math.min(2, devicePixelRatio || 1); W = easel.W = w; H = easel.H = h;
     canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
     const ratio = clamp(.6, w / free(), 1.9);
     if (Math.abs(Math.log(ratio / (shape || 1e-9))) > .3) { shape = ratio; arrange(ratio); }
     sky.style.setProperty('--name', `${clamp(13, w * .0225, 17)}px`);
-    whole = Math.min(1.25, frame(flowers, [66, 34, 58]).k);
-    sow();
-    const c = home();
-    whole = c.k;
-    if (fresh || atHome) { stop(); cam = c; }
-    post();
+    lay(fresh);
     if (hub && !hub.closing) settle();
     draw();
   };
   watch((mine) => { dye(); gather(mine); if (hub && !hub.closing && view.point) { if (spot(view.point)) { const t = hub.t; choose(view.point); if (t === 1) { moves = moves.filter((m) => m.name !== 'hub'); hub.t = 1; } } else go(above, true); } pane.show(view, true); redraw(); });
   fit();
   new ResizeObserver(fit).observe(sky);
-  document.fonts.ready.then(() => { dye(); sow(); post(); sizes.clear(); redraw(); });
-  new MutationObserver(() => { dye(); redraw(); document.fonts.ready.then(() => { dye(); sow(); post(); sizes.clear(); redraw(); }); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-style', 'data-theme', 'data-plate', 'data-size'] });
+  document.fonts.ready.then(() => { dye(); lay(); sizes.clear(); redraw(); });
+  new MutationObserver(() => { dye(); redraw(); document.fonts.ready.then(() => { dye(); lay(); sizes.clear(); redraw(); }); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-style', 'data-theme', 'data-plate', 'data-size'] });
   addEventListener('hashchange', show);
   show();
   if (!view.point && !still.matches) { open = 0; animate('open', 1100, (t) => { open = t; }, null, late); }
