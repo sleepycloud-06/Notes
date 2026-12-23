@@ -80,6 +80,25 @@ window.reader = (() => {
   const next = (x) => (x.ok && x.at ? new Date(new Date(x.at).setHours(0, 0, 0, 0)).setDate(new Date(x.at).getDate() + WAITS[(x.n || 1) - 1]) : 0);
   const due = (x) => !x.ok || (x.at > 0 && Date.now() >= next(x));
 
+  // ---------- a text that was corrected keeps what the reader added to it ----------
+  const bag = (s) => new Set(s.replace(/\\[A-Za-z]+|\\[()[\]]|[{}_^]/g, '').toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? []); // its words, however a formula was written
+  /** The one of `texts` (id → words) that is most like `was`, if any is. `length`: how much of a text was kept in `was`. */
+  const likest = (was, texts, length) => {
+    const a = bag(was);
+    let best = null, top = 0.5;
+    for (const [id, words] of texts) { const b = bag(words.slice(0, length)), same = [...a].filter((w) => b.has(w)).length, score = same / (a.size + b.size - same || 1); if (score > top) [best, top] = [id, score]; }
+    return best;
+  };
+  /** Ratings of questions that are no longer in a note go to the question of the same section that is most like them. `asked`: id → { text, section }. */
+  const follow = (page, asked) => {
+    const moves = Object.entries(mine.tries[page] ?? {}).filter(([id]) => !asked.has(id))
+      .map(([id, x]) => [id, likest(x.t, [...asked].filter(([, q]) => !x.s || q.section === x.s).map(([to, q]) => [to, q.text]), 160)]).filter(([, to]) => to);
+    if (moves.length) change((m) => {
+      const all = m.tries[page] ?? {};
+      for (const [id, to] of moves) if (all[id]) { if (!(all[to]?.at > all[id].at)) all[to] = { ...all[id], t: trim(asked.get(to).text, 160) }; delete all[id]; }
+    });
+  };
+
   // ---------- titles and icons ----------
   const ICONS = { // .tone is an area in a paler shade of the color of the lines
     benzene: '<path class="tone" d="M12 2.4l8.4 4.8v9.6L12 21.6l-8.4-4.8V7.2z"/><path d="M12 2.4l8.4 4.8v9.6L12 21.6l-8.4-4.8V7.2z"/><path d="M12.2 6.3l4.7 2.7M16.9 15l-4.7 2.7M7 9.3v5.4"/>',
@@ -319,14 +338,6 @@ window.reader = (() => {
       const kind = node.matches('figure') ? 'Drawing' : node.matches('.tablewrap') ? 'Table' : '';
       labels.set(id, kind ? `${kind} in “${tidy(node.closest('.ex, .rv, .rcard').querySelector('h3, h4')?.textContent ?? '')}”` : words);
     }
-    // if a paragraph was reworded since, its mark moves to the one most like it
-    const bag = (s) => new Set(s.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? []);
-    const nearest = (was) => {
-      const a = bag(was);
-      let best = null, top = 0.5;
-      for (const [id, words] of texts) { const b = bag(words.slice(0, 200)), same = [...a].filter((w) => b.has(w)).length, score = same / (a.size + b.size - same || 1); if (score > top) [best, top] = [id, score]; }
-      return best;
-    };
     const jump = (node) => {
       dispatchEvent(new CustomEvent('show-node', { detail: node }));
       if (!node.offsetParent) dispatchEvent(new Event('show-everything')); // it may be filtered out
@@ -461,7 +472,7 @@ window.reader = (() => {
       main.querySelectorAll('.starred, [data-ink]').forEach((n) => { n.classList.remove('starred'); delete n.dataset.ink; });
       owner.clear();
       const rows = Object.entries(mine.marks[here] ?? {}).map(([id, x]) => {
-        const at = blocks.has(id) ? id : nearest(x.t ?? ''), node = blocks.get(at);
+        const at = blocks.has(id) ? id : likest(x.t ?? '', texts, 200), node = blocks.get(at);
         if (node) {
           owner.set(at, id);
           node.classList.toggle('starred', !!x.s);
@@ -587,6 +598,6 @@ window.reader = (() => {
       find: (card, words) => [...blocks.values()].filter((node) => card.contains(node)).map((node) => ({ node, n: words.filter((w) => node.textContent.toLowerCase().includes(w)).length })).reduce((a, b) => (b.n > a.n ? b : a), { node: null, n: 0 }).node };
   }
 
-  const api = { KATEX, RDKIT, toast, trim, el, aria, button, picture, inline, title, seal, cover, tint, settings, annotate, download, change, place, watch, saved, backup, folded, gear, hash, close, popup: open, rate, due, next, day, study, get mine() { return mine; } };
+  const api = { KATEX, RDKIT, toast, trim, el, aria, button, picture, inline, title, seal, cover, tint, settings, annotate, download, change, place, watch, saved, backup, folded, gear, hash, close, popup: open, rate, follow, due, next, day, study, get mine() { return mine; } };
   return api;
 })();

@@ -46,7 +46,7 @@ Put a resistor and a coil in series. The same current runs through both, and the
 With a capacitor instead of the coil, \[Z=R+\frac{1}{i\omega C}=R-\frac{i}{\omega C}\] This arrow points down. Its angle is negative, so the current is ahead.
 
 ### Worked example: A motor winding on a wall socket
-A winding has 40 Ω and 0.080 H. The voltage has an amplitude of 170 V at 60 Hz. Then \(\omega L=(377)(0.080)=30\,\Omega\), and \(Z=40+30i\) ohms. The length is 50 Ω, and the angle is \(37^\circ\).
+A winding has 40 Ω and 0.080 H. The voltage has an amplitude of 170 V at 60 Hz. Then \(\omega L=(377)(0.080)=30\,\Omega\), and \(Z=40+30i\) ohms. The length is 50 Ω, and the angle is 37°.
 
 So the current has the amplitude \(170/50=3.4\,\mathrm{A}\) and comes 37° after the voltage.
 
@@ -111,7 +111,7 @@ in series :: add them; \(I_0=V_0/|Z|\)
 **思路** 用勾股定理检查：两个电压的平方和等于电源电压的平方。
 
 ? A closed box contains two elements in series. At \(\omega=1000\,\mathrm{s^{-1}}\) and \(V_0=10\,\mathrm{V}\) the current has the amplitude 0.10 A and is 30° *behind* the voltage. What is in the box? | what is in the box?
-: \(|Z|=10/0.10=100\,\Omega\) with the angle \(+30^\circ\). So \(Z=100\cos30^\circ+100\,i\sin30^\circ=87+50i\) ohms.
+: \(|Z|=10/0.10=100\,\Omega\) with the angle +30°. So \(Z=100\cos30^\circ+100\,i\sin30^\circ=87+50i\) ohms.
 
 The real part is a resistor of 87 Ω. The positive imaginary part is a coil with \(\omega L=50\,\Omega\), so \(L=50\,\mathrm{mH}\).
 

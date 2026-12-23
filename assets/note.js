@@ -144,6 +144,7 @@
       drawn.querySelectorAll('.sign').forEach((sign) => (sign.previousSibling ? drawn.after(sign) : drawn.parentNode.prepend(sign)));
       drawn.remove();
     });
+    copy.querySelectorAll('svg .f-c').forEach((n) => { n.textContent = 'ℰ'; });
     for (const look of ['data-theme', 'data-plate']) copy.removeAttribute(look);
     copy.dataset.style = 'clear';
     copy.querySelector('head').append(el('style', { textContent: `${css}\n.shell { display: block; }` }));

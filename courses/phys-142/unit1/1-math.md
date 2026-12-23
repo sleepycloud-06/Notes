@@ -13,7 +13,7 @@ The arrow between them is the **separation vector**, field point minus source po
 Two ways to multiply vectors come up again and again. The **dot product** \(\mathbf{A}\cdot\mathbf{B}=AB\cos\theta=A_xB_x+A_yB_y+A_zB_z\) is a number. With a unit vector it tells you how much of \(\mathbf{A}\) lies along that direction, and this is what flux needs in [section 6](#s6). The **cross product** has the size \(AB\sin\theta\) and a direction given by the right hand. You can forget it until Unit 6.
 
 ### Worked example: Source at (1, 2, 0) m, field point at (4, 6, 0) m
-Subtract component by component, field point minus source point: \((4-1,\ 6-2,\ 0)=(3,4,0)\) m.
+Subtract component by component, field point minus source point: \((4-1,\ 6-2,\ 0)=(3,4,0)\,\mathrm{m}\).
 
 The length is \(\sqrt{3^2+4^2}=5\,\mathrm{m}\). Divide by it: \(\hat{\mathbf{r}}=(0.6,\,0.8,\,0)\). Its length is \(\sqrt{0.36+0.64}=1\), as it should be.
 
@@ -121,8 +121,8 @@ very large :: the infinite line or the infinite sheet
 
 ## [practice] Check yourself | try first, then open the answer
 
-? A charge sits at \((2,0,1)\) m. For the field point \((2,3,5)\) m, find the separation vector, the distance and the unit vector \(\hat{\mathbf{r}}\). | the worked example of this section
-: Field point minus source point: \((2,3,5)-(2,0,1)=(0,3,4)\) m. The distance is \(\sqrt{0+9+16}=5\,\mathrm{m}\).
+? A charge sits at \((2,0,1)\,\mathrm{m}\). For the field point \((2,3,5)\,\mathrm{m}\), find the separation vector, the distance and the unit vector \(\hat{\mathbf{r}}\). | the worked example of this section
+: Field point minus source point: \((2,3,5)-(2,0,1)=(0,3,4)\,\mathrm{m}\). The distance is \(\sqrt{0+9+16}=5\,\mathrm{m}\).
 
 Divide by the length: \(\hat{\mathbf{r}}=(0,\,0.6,\,0.8)\). Check: \(0.6^2+0.8^2=1\).
 

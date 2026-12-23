@@ -123,7 +123,7 @@ length :: \(c=\lambda f\)
 
 ## [practice] Check yourself | try first, then open the answer
 
-? A Wi-Fi signal has the frequency 5.0 GHz, and its electric field has the amplitude 0.30 V/m. Find the wavelength and the amplitude of the magnetic field. | c = λf and E = cB
+? A Wi-Fi signal has the frequency 5.0 GHz, and its electric field has the amplitude 0.30 V/m. Find the wavelength and the amplitude of the magnetic field. | \(c=\lambda f\) and \(E=cB\)
 : \(\displaystyle \lambda=\frac{3.0\times10^8}{5.0\times10^9}=0.060\,\mathrm{m}\), or 6.0 cm.
 
 \(\displaystyle B_0=\frac{0.30}{3.0\times10^8}={1.0\times10^{-9}}\,\mathrm{T}\).

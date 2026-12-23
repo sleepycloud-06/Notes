@@ -8,11 +8,11 @@ Unit 3 said that the field inside a conductor is zero. Now a field is supposed t
 
 Put a piece of copper into a field. Its electrons move until they have piled up so much charge at the ends that the field inside is gone. This takes almost no time. A battery does not let it happen. It takes electrons out at one end of the wire and feeds them in at the other end. Nothing piles up, so the field stays, and the current keeps flowing.
 
-How much current does a field drive? For most materials the answer is as simple as it could be: twice the field gives twice the current density, \(\mathbf{J}=\sigma\mathbf{E}\). The constant \(\sigma\) is the **conductivity** of the material. Its inverse \(\rho=1/\sigma\) is the **resistivity**, in \(\Omega\mathrm{{\cdot}m}\). This is **Ohm's law**. It is not a basic law like Gauss's law. It is a good description of how most materials behave, and [section 3](#s3) explains why.
+How much current does a field drive? For most materials the answer is as simple as it could be: twice the field gives twice the current density, \(\mathbf{J}=\sigma\mathbf{E}\). The constant \(\sigma\) is the **conductivity** of the material. Its inverse \(\rho=1/\sigma\) is the **resistivity**, in Ω·m. This is **Ohm's law**. It is not a basic law like Gauss's law. It is a good description of how most materials behave, and [section 3](#s3) explains why.
 
 !copy \(\mathbf{J}=\sigma\mathbf{E}\), or \(\mathbf{E}=\rho\,\mathbf{J}\) with \(\rho=1/\sigma\)
 
-Some resistivities from Purcell Table 4.1, in \(\Omega\mathrm{{\cdot}m}\):
+Some resistivities from Purcell Table 4.1, in Ω·m:
 
 - **Copper:** 1.56 × 10^-8 at 0 °C and 2.24 × 10^-8 at 100 °C.
 - **Seawater:** about 0.25.

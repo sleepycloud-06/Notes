@@ -29,7 +29,7 @@ The theorem is a license to guess. Every trick is allowed, as long as the result
 !cap A square pipe with one side at \(V_0\) (thick) and the other three grounded, turned four times. The dot is the axis, at the unknown potential \(x\).
 
 ### Worked example: The potential on the axis of a square pipe with one side at \(V_0\)
-1. **Turn the pipe by \(90^\circ\) three times and add the four problems.** The sum has all four sides at \(V_0\).
+1. **Turn the pipe by 90° three times and add the four problems.** The sum has all four sides at \(V_0\).
 2. **\(\phi=V_0\) everywhere** also fits that, so by uniqueness it is the sum.
 3. **On the axis** the four problems give the same value \(x\), by symmetry. So \(4x=V_0\).
 

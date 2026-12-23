@@ -115,7 +115,7 @@ motor :: battery voltage \(=IR\) + back emf
 
 **思路** 先用叉乘定方向，再看它有没有沿着导体的分量。没有沿着导体的分量，就没有两端的电压。
 
-? Sea water flows at 2.0 m/s through a place where the vertical part of the field of the Earth is 5.0 × 10^-5 T. The conductivity is \(4.0\ (\Omega\mathrm{{\cdot}m})^{-1}\). (a) How large is the current density, if the charge can flow back through water that is at rest? (b) You swim along with a closed bottle of sea water. Is there a current in it? | Purcell 7.1, a current in the sea
+? Sea water flows at 2.0 m/s through a place where the vertical part of the field of the Earth is 5.0 × 10^-5 T. The conductivity is 4.0 (Ω·m)^-1. (a) How large is the current density, if the charge can flow back through water that is at rest? (b) You swim along with a closed bottle of sea water. Is there a current in it? | Purcell 7.1, a current in the sea
 : (a) The push per charge is \(vB\), and it takes the place of \(E\) in Ohm's law: \(J=\sigma vB=(4.0)(2.0)({5.0\times10^{-5}})={4.0\times10^{-4}}\,\mathrm{A/m^2}\).
 
 (b) Only for a very short moment. Then the charges have piled up at the walls of the bottle, and their electric field cancels \(\mathbf{v}\times\mathbf{B}\).

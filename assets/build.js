@@ -16,6 +16,8 @@ window.noteBuild = (root) => {
     const lines = source.split(/\r?\n/), make = (tag, className = '', html = '') => el(tag, { className, innerHTML: html });
     const cut = (s) => { const k = s.indexOf(' | '); return k < 0 ? [s, ''] : [s.slice(0, k).trim(), s.slice(k + 3).trim()]; };
     const page = [], info = {};
+    const count = (tex) => source.split(new RegExp(`\\\\${tex}(?![a-z])`)).length;
+    const greek = /\\[([]/.test(source) && (count('varphi') > count('phi') ? 'φ' : 'ϕ') + (count('varepsilon') > count('epsilon') ? 'ε' : 'ϵ'); // the forms this note writes in its formulas
     let i = lines.findIndex((l) => l.trim() === '---') + 1, sections = 0, cards = 0, questions = 0;
     for (; lines[i].trim() !== '---'; i++) { const m = /^(\w+):\s*(.+)$/.exec(lines[i]); if (m) info[m[1]] = m[2]; }
     page.push(el('header', { className: 'hero' }, heading('p', 'kicker', info.kicker ?? ''), heading('h1', '', info.title ?? '', `title:${here}`), heading('p', 'lead', info.lead ?? '')));
@@ -57,6 +59,7 @@ window.noteBuild = (root) => {
       rows.forEach((r, k) => {
         const cell = inner.appendChild(make('div', grid ? 'cell' : question ? 'row' : ''));
         const spot = cell.appendChild(make('div', 'draw', drawn ? '' : r));
+        if (!drawn && greek) spot.querySelectorAll('svg').forEach((svg) => { svg.dataset.greek = greek; });
         if (drawn) { spot.dataset.draw = r.replace(/\s\/\/\s.*$/, ''); spot.style.cssText = 'max-width:100%;min-height:40px'; }
         if (labels[k]) cell.append(make('div', 'lab', inline(labels[k])));
       });
@@ -147,7 +150,12 @@ window.noteBuild = (root) => {
     return { page, about, title: info.title ?? '' };
   }
   // ---------- answers ----------
-  const answers = (main, here) => main.querySelectorAll('.q').forEach((q, n) => {
+  const answers = (main, here) => {
+    const asks = new Map(); // the questions of this note
+    main.querySelectorAll('.q').forEach((q, n) => answerOf(q, n, here, asks));
+    window.reader.follow(here, asks);
+  };
+  const answerOf = (q, n, here, asks) => {
     const reveal = q.querySelector('.reveal');
     const answer = q.querySelector('.ans');
     if (!reveal || !answer) return;
@@ -157,6 +165,7 @@ window.noteBuild = (root) => {
     const asked = text(q.querySelector('.prose')), id = `q${hash(asked)}`;
     q.id ||= id;
     Object.assign(q.dataset, { try: id, asked, section: parseInt(text(q.querySelector('.q-n')), 10) || 0 });
+    asks.set(id, { text: asked, section: +q.dataset.section });
     const rate = (ok) => button(ok ? 'I had it' : 'Not yet', () => window.reader.rate(here, id, asked, ok, false, +q.dataset.section));
     const [had, missed] = [rate(1), rate(0)], row = aria(el('div', { className: 'rate', hidden: true }, el('span', {}, 'How did it go?'), missed, had), { role: 'group', label: 'How did it go?' });
     answer.after(row);
@@ -174,7 +183,7 @@ window.noteBuild = (root) => {
     };
     show(false);
     reveal.addEventListener('click', () => show(answer.hidden));
-  });
+  };
 
   // ---------- drawings, from their descriptions ----------
   let drawer;
@@ -196,6 +205,67 @@ window.noteBuild = (root) => {
   }
   /** On a phone a wide drawing scrolls sideways instead of shrinking until its labels cannot be read. */
   const sizes = (node) => node.querySelectorAll('.fig svg[width], .qfig svg[width]').forEach((svg) => { svg.style.minWidth = `min(${Math.round(svg.getAttribute('width') * 0.84)}px, var(--fig, 0px))`; });
+
+  // ---------- the labels in a drawing, in the letters of the formulas ----------
+  // A drawing writes variables in italics and vectors in bold. In a note with formulas they get the same letters as there, and so do the
+  // numbers and signs that belong to them. The words of a label stay as they are.
+  const FUNCTION = /^(?:sin|cos|tan|cot|ln|log|exp|sinh|cosh|tanh|arctan)$/, ALONE = '∇∂∮∫∑√∝ℰ⋯≠⊥∥', RAISED = '⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺', LEVEL = '0123456789−+';
+  const LEAN = { V: 0.22, Y: 0.22, '∮': 0.19, '∫': 0.19, F: 0.14, P: 0.14, T: 0.14, W: 0.14, M: 0.11, N: 0.11, U: 0.11, f: 0.11, J: 0.1, ℰ: 0.09, H: 0.08, I: 0.08, X: 0.08, C: 0.07, K: 0.07, Z: 0.07, E: 0.06, S: 0.06, B: 0.05 }; // how far a slanted letter reaches over the next one
+  const relabel = (text, size, greek) => {
+    const parts = [...text.childNodes];
+    if (parts.some((n) => n.childElementCount || (n.nodeType === 1 && (n.hasAttribute('x') || n.hasAttribute('dx'))))) return;
+    const chars = [], slanted = text.getAttribute('font-style') === 'italic' && text.textContent.length < 3; // every character: how it is written, how large, and how far below the line
+    let low = 0;
+    for (const n of parts) {
+      const get = (name) => (n.nodeType === 1 && n.getAttribute(name)) || '', [, scale = '', percent] = /^([\d.]+)(%?)$/.exec(get('font-size')) ?? [], own = !scale ? 1 : percent ? scale / 100 : scale / size;
+      low += parseFloat(get('dy') || 0) * (get('dy').endsWith('em') ? own * size : 1);
+      const kind = get('font-style') === 'italic' || slanted ? 'i' : get('font-weight') === '700' ? 'b' : '';
+      for (const word of n.textContent.match(/[A-Za-z]+|[^A-Za-z]/gu) ?? []) for (const c of word) chars.push({ c, kind, own, low, word });
+    }
+    // M: only a formula has it. m: belongs to a formula that stands next to it. w: a word, or its punctuation
+    const code = chars.map(({ c, kind, own, word }) => (kind || ALONE.includes(c) ? (c === ' ' ? 's' : 'M') : c === ' ' ? 's' : '(),'.includes(c) ? c
+      : own < 1 || FUNCTION.test(word) || /[\d.=+−±×·/|[\]<>≈≡≤≥≪≫½¼′°%→←↔∞⊙⊗\u0391-\u03f5⁰¹²³⁴-⁻]/.test(c) ? 'm' : 'w')).join('');
+    const spans = [...code.matchAll(/(?:[Mm]|\((?:[Mms,]|\([Mms,]*\))*\))(?:s*(?:[Mm]|\((?:[Mms,]|\([Mms,]*\))*\)))*/g)].filter((m) => m[0].includes('M'));
+    if (!spans.length) return;
+    spans.forEach((m) => { for (let k = m.index; k < m.index + m[0].length; k++) chars[k].math = true; });
+    const out = []; // { t, f: the font, own, low, dx }
+    chars.forEach(({ c, kind, own, low: at, word, math: yes }, k) => {
+      if (!yes) return out.push({ t: c, kind, own, low: at });
+      if (c === ' ' && own < 1 && !(chars[k - 1]?.own < 1)) return; // a space that kept an exponent away from a slanted letter
+      const em = 1.1 * size * (own < 1 ? 0.7 : 1), lean = kind !== 'b' && LEAN[c] && !(chars[k + 1]?.low > at) ? { then: LEAN[c] * em } : {};
+      const put = (t, f, more = lean) => out.push({ t, f, own: em / size, low: at, ...more }), small = (t, f, up) => put(t, f, { own: (0.7 * em) / size, low: at - up * em });
+      const up = RAISED.indexOf(c);
+      if (up >= 0) small(LEVEL[up], 'r', 0.363);
+      else if (c === '′') small(c, 'r', 0.363);
+      else if (c === '½' || c === '¼') { small('1', 'r', 0.32); put('/', 'r'); small(c === '½' ? '2' : '4', 'r', -0.1); }
+      else if (c === '≠') { put('=', 'r'); put('/', 'r', { dx: -0.639 * em, then: 0.139 * em }); }
+      else if (c === 'ℰ') put('E', 'c');
+      else if ('∮∫∑'.includes(c)) put(c, 's');
+      else if (/[α-ωϕϵ]/.test(c)) put(/[φϕ]/.test(c) ? greek[0] : /[εϵ]/.test(c) ? greek[1] : c, 'i');
+      else if (kind === 'b') put(c, 'b');
+      else if (/[A-Za-z]/.test(c)) put(c, kind === 'i' || (own < 1 && word.length === 1) ? 'i' : 'r');
+      else put(c === '·' ? '⋅' : c, 'r');
+    });
+    let last = 0, dx = 0, box, was = '';
+    text.textContent = '';
+    for (const { t, f, kind, own, low: at, dx: left = 0, then = 0 } of out) {
+      const same = `${f ?? `-${kind}`} ${own.toFixed(3)} ${at.toFixed(2)}`;
+      if (same !== was || left || dx) {
+        box = document.createElementNS('http://www.w3.org/2000/svg', 'tspan');
+        if (f) box.setAttribute('class', `f-${f}`); else if (kind) box.setAttribute(kind === 'i' ? 'font-style' : 'font-weight', kind === 'i' ? 'italic' : '700');
+        if (own !== 1) box.setAttribute('font-size', +(own * size).toFixed(2));
+        if (Math.abs(at - last) > 0.01) box.setAttribute('dy', +(at - last).toFixed(2));
+        if (left + dx) box.setAttribute('dx', +(left + dx).toFixed(2));
+        text.append(box);
+      }
+      box.textContent += t;
+      [last, dx, was] = [at, then, left ? '' : same];
+    }
+  };
+  const relabelAll = (node) => node.querySelectorAll('svg[data-greek]:not([data-set])').forEach((svg) => {
+    svg.dataset.set = 'yes';
+    svg.querySelectorAll('text').forEach((text) => relabel(text, parseFloat(text.closest('[font-size]')?.getAttribute('font-size') ?? 16), svg.dataset.greek));
+  });
 
   // ---------- math: TeX between \( \) or \[ \], drawn by KaTeX (needs a connection) ----------
   const solid = (tex) => { // on a phone, a line of a long formula ends after = or + and not inside brackets or a product
@@ -221,14 +291,14 @@ window.noteBuild = (root) => {
   };
   let katex;
   const math = (node, after = () => {}) => {
-    if (!/\\[([]/.test(node.textContent)) return;
+    if (!/\\[([]/.test(node.textContent) && !node.querySelector('svg[data-greek]:not([data-set])')) return;
     const cdn = window.reader.KATEX;
     const load = (src) => new Promise((ok, no) => document.head.append(el('script', { src: cdn + src, onload: ok, onerror: no })));
     if (!katex) {
       document.head.append(el('link', { rel: 'stylesheet', href: cdn + 'katex.min.css' }));
       katex = load('katex.min.js').then(() => load('contrib/auto-render.min.js'));
     }
-    katex.then(() => { renderMathInElement(node, TEX); node.querySelectorAll('span > .katex').forEach(settle); after(); })
+    katex.then(() => { renderMathInElement(node, TEX); node.querySelectorAll('span > .katex').forEach(settle); relabelAll(node); after(); })
       .catch(() => console.warn('KaTeX did not load, so formulas show as TeX.'));
   };
   // ---------- the text of a whole note, from its page and its section files ----------

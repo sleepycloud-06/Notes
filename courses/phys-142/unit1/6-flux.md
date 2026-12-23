@@ -14,7 +14,7 @@ A **closed** surface is one that has an inside, such as a sphere or a box. Its n
 
 !copy \(\Phi=\int_S\mathbf{E}\cdot d\mathbf{A}\); uniform field, flat patch: \(\Phi=EA\cos\theta\)
 
-### Worked example: \(E=300\,\mathrm{N/C}\) through a 0.20 m × 0.10 m patch whose normal is \(60^\circ\) from \(\mathbf{E}\)
+### Worked example: \(E=300\,\mathrm{N/C}\) through a 0.20 m × 0.10 m patch whose normal is 60° from \(\mathbf{E}\)
 The field is uniform and the patch is flat, so \(\Phi=EA\cos\theta\). The area is \(0.20\times0.10=0.020\,\mathrm{m^2}\), and the angle is already measured from the normal. So \(\Phi=(300)(0.020)\cos60^\circ=3.0\,\mathrm{N{\cdot}m^2/C}\).
 
 A patch that faces the field squarely would catch twice as much.
@@ -80,7 +80,7 @@ why :: area grows as \(r^2\), field falls as \(1/r^2\)
 
 ## [practice] Check yourself | try first, then open the answer
 
-? A uniform field of 500 N/C points along \(+x\). Find the flux through (a) a 0.20 m × 0.20 m square lying in the \(yz\) plane; (b) the same square turned until its normal makes \(40^\circ\) with \(x\); (c) a closed cube of side 0.20 m. | the flat patch
+? A uniform field of 500 N/C points along \(+x\). Find the flux through (a) a 0.20 m × 0.20 m square lying in the \(yz\) plane; (b) the same square turned until its normal makes 40° with \(x\); (c) a closed cube of side 0.20 m. | the flat patch
 : (a) The normal is along \(\mathbf{E}\): \(\Phi=(500)(0.040)=20\,\mathrm{N{\cdot}m^2/C}\).
 
 (b) \(\Phi=20\cos40^\circ=15\,\mathrm{N{\cdot}m^2/C}\).

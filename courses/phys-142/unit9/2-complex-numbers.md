@@ -12,9 +12,9 @@ With this number the line becomes a plane. \(z=a+bi\) is the arrow that goes \(a
 You add complex numbers part by part, like vectors. For products there is a beautiful rule: **multiply the lengths and add the angles.** To divide, divide the lengths and subtract the angles.
 
 ### Worked example: Try the rule
-\(z=3+4i\) has the length 5 and the angle \(53^\circ\). Multiply it by \(2i\): \((3+4i)\cdot2i=6i+8i^2=-8+6i\). This has the length 10 and the angle \(143^\circ\). So it became twice as long and turned by 90°.
+\(z=3+4i\) has the length 5 and the angle 53°. Multiply it by \(2i\): \((3+4i)\cdot2i=6i+8i^2=-8+6i\). This has the length 10 and the angle 143°. So it became twice as long and turned by 90°.
 
-Now divide. Multiply the top and the bottom by \(3-4i\): \[\frac{1}{3+4i}=\frac{3-4i}{(3+4i)(3-4i)}=\frac{3-4i}{25}=0.12-0.16i\] Its length is \(\frac15\) and its angle \(-53^\circ\), as the rule says.
+Now divide. Multiply the top and the bottom by \(3-4i\): \[\frac{1}{3+4i}=\frac{3-4i}{(3+4i)(3-4i)}=\frac{3-4i}{25}=0.12-0.16i\] Its length is \(\frac15\) and its angle −53°, as the rule says.
 
 ### 讲解: 复数就是平面上的箭头
 乘以 \(-1\) 是转 180°，那么乘以 \(i\) 就定义为转 90°。转两次等于转 180°，所以 \(i^2=-1\)。这样理解，\(i\) 一点也不“虚”。
@@ -60,7 +60,7 @@ One warning. Adding, derivatives and multiplying by fixed numbers are allowed. B
 
 
 
-What is \(3\cos\omega t+4\sin\omega t\)? A sine is a cosine that comes 90° later, so its arrow points down: \(-4i\). The sum is \(3-4i\), with the length 5 and the angle \(-53^\circ\).
+What is \(3\cos\omega t+4\sin\omega t\)? A sine is a cosine that comes 90° later, so its arrow points down: \(-4i\). The sum is \(3-4i\), with the length 5 and the angle −53°.
 
 So the result is \(5\cos(\omega t-53^\circ)\). The amplitudes 3 and 4 add up to 5, and not to 7, because the peaks do not come at the same time.
 
@@ -97,18 +97,18 @@ not allowed :: a product of two turning arrows
 ## [practice] Check yourself | try first, then open the answer
 
 ? Find the length and the angle of (a) \(1+i\), (b) \(-2i\), (c) \(-3\). (d) Write \(2e^{i\pi/3}\) in the form \(a+bi\). | reading arrows
-: (a) \(\sqrt2\) and \(45^\circ\).
+: (a) \(\sqrt2\) and 45°.
 
-(b) 2 and \(-90^\circ\). The arrow points down.
+(b) 2 and −90°. The arrow points down.
 
-(c) 3 and \(180^\circ\). A length is never negative.
+(c) 3 and 180°. A length is never negative.
 
 (d) \(2\cos60^\circ+2i\sin60^\circ=1+1.73i\).
 
 **思路** 先在平面上画出箭头，长度和角度一看便知。
 
 ? Calculate \(10/(3-4i)\) in two ways: (a) with lengths and angles, (b) by multiplying the top and the bottom by \(3+4i\). | dividing
-: (a) \(3-4i\) has the length 5 and the angle \(-53^\circ\). So the result has the length 2 and the angle \(+53^\circ\). This is \(2(0.60+0.80i)=1.2+1.6i\).
+: (a) \(3-4i\) has the length 5 and the angle −53°. So the result has the length 2 and the angle +53°. This is \(2(0.60+0.80i)=1.2+1.6i\).
 
 (b) \(\displaystyle \frac{10(3+4i)}{25}=1.2+1.6i\).
 

@@ -36,12 +36,12 @@ The vector in this formula is the **current density** \(\mathbf{J}=nq\mathbf{u}\
 
 In real matter the carriers fly about in all directions. Then \(\mathbf{u}\) is their *average* velocity, because the random parts cancel. If there are several kinds of carriers, add up what each kind contributes.
 
-!copy \(\mathbf{J}=\sum_k n_kq_k\mathbf{u}_k\), in \(\mathrm{A/m^2}\)
+!copy \(\mathbf{J}=\sum_k n_kq_k\mathbf{u}_k\), in A/m^2
 
 !copy Through a surface: \(I=\int_S\mathbf{J}\cdot d\mathbf{A}\)
 
 ### Worked example: Ions in salt water
-In a salt solution there are 3.0 × 10^26 sodium ions and as many chloride ions per cubic meter. That is half a mole per liter. In a field the \(\mathrm{Na}^+\) drift to the right at 5 μm/s and the \(\mathrm{Cl}^-\) to the left at 8 μm/s.
+In a salt solution there are 3.0 × 10^26 sodium ions and as many chloride ions per cubic meter. That is half a mole per liter. In a field the {Na+} drift to the right at 5 μm/s and the {Cl-} to the left at 8 μm/s.
 
 Both kinds give a current to the right. For chloride two minus signs meet: \((-e)(-u)=+eu\). So \(J=ne(u_++u_-)\). Each kind has the charge density \(ne={4.8\times10^{7}}\,\mathrm{C/m^3}\), and the two speeds add up to 13 μm/s. The product is \(J=620\,\mathrm{A/m^2}\).
 
@@ -113,7 +113,7 @@ why :: charge inside changes only by what flows through the surface
 
 The electrons give 1280 A/m^2. They move north, but they are negative, so their current points south.
 
-The two are at right angles: \(J=\sqrt{960^2+1280^2}=1600\,\mathrm{A/m^2}\). The angle is \(\tan^{-1}(1280/960)=53^\circ\), so \(\mathbf{J}\) points \(53^\circ\) south of east.
+The two are at right angles: \(J=\sqrt{960^2+1280^2}=1600\,\mathrm{A/m^2}\). The angle is \(\tan^{-1}(1280/960)=53^\circ\), so \(\mathbf{J}\) points 53° south of east.
 
 **思路** 先给每一种粒子单独写 \(nq\mathbf{u}\)，电子的 \(q\) 带负号，方向就反过来，然后按向量相加。
 

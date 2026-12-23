@@ -42,7 +42,7 @@ There is one more clue. If you make the coil half as strong, the force on the fi
 Electricity knows no diamagnetism. A charged balloon attracts every neutral thing (Unit 4, section 2), and never pushes it away. So something new must be going on in these atoms. The next section shows what.
 
 ### Worked example: Water that floats
-The push on one kilogram of water is 0.22 N, but its weight is 9.8 N, 45 times as much. The force is proportional to \(B\,dB/dz\), which is \(1.8\cdot17=31\,\mathrm{T^2/m}\) in this coil. To make water float, it would have to be 45 times larger, about \(1400\,\mathrm{T^2/m}\).
+The push on one kilogram of water is 0.22 N, but its weight is 9.8 N, 45 times as much. The force is proportional to \(B\,dB/dz\), which is \(1.8\cdot17=31\,\mathrm{T^2/m}\) in this coil. To make water float, it would have to be 45 times larger, about 1400 T^2/m.
 
 Some coils reach this, for example with 14 T that change by 100 T per meter. In such a coil drops of water float, and once even a living frog did. (The frog is not in Purcell.)
 
@@ -91,7 +91,7 @@ ferromagnetic :: iron, nickel, cobalt; very strong
 
 **思路** 磁场按 \(1/z^3\)，力是它的导数，所以按 \(1/z^4\)。靠近时力增长得特别快，这就是磁铁“啪”地吸在一起的原因。
 
-? One kilogram of liquid oxygen (90 K) is pulled with 75 N where the field is 1.8 T and changes by 17 T/m. (a) What moment does this kilogram have? (b) A molecule of \(\mathrm{O}_2\) has two electron spins that are free to turn, each with a moment of 9.3 × 10^-24 A·m^2. What fraction of the spins is lined up, on balance? (The molar mass is 32 g.) | Purcell 11.6, liquid oxygen
+? One kilogram of liquid oxygen (90 K) is pulled with 75 N where the field is 1.8 T and changes by 17 T/m. (a) What moment does this kilogram have? (b) A molecule of {O2} has two electron spins that are free to turn, each with a moment of 9.3 × 10^-24 A·m^2. What fraction of the spins is lined up, on balance? (The molar mass is 32 g.) | Purcell 11.6, liquid oxygen
 : (a) \(\displaystyle m=\frac{F}{dB/dz}=\frac{75}{17}=4.4\,\mathrm{A{\cdot}m^2}\).
 
 (b) One kilogram holds 1.9 × 10^25 molecules, with 3.8 × 10^25 free spins. All together they could give 350 A·m^2. So only 1.3% are lined up, on balance. Heat keeps the others in disorder.

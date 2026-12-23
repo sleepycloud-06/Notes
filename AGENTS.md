@@ -84,7 +84,7 @@ Inside text: `**bold**`, `*italic*`, `[link](#s2-c1)`, `->` `<->` `<=>` `=>` for
 - In a sentence, use only small formulas, and write fractions with a slash: `\(kq/r^2\)`, `\(\frac12 mv^2\)`.
 - A formula with a tall fraction, or with limits on a sum or an integral, goes between `\[` and `\]`. It gets a line of its own there, also in the middle of a paragraph. In `!eq` and `!copy` lines, `\(…\)` has the full size by itself. After a short label, such as "(a)" or in a `label ::` line, begin with `\(\displaystyle`.
 - Never use `\cfrac` or `\dfrac`: next to small integrals and exponents they look too big. Let brackets grow with `\left(` and `\right)`.
-- Units are upright, after a thin space: `\(E=3.0\,\mathrm{V/m}\)`. A value that stands without a formula is plain text: `4 × 10^-14 J/m^3`.
+- Units are upright, after a thin space: `\(E=3.0\,\mathrm{V/m}\)`. A value that stands without a formula is plain text: `4 × 10^-14 J/m^3`, `30°`. So are ions and molecules: `{Na+}`, `{O2}`.
 - Commas and periods go after the `\)`.
 
 **Long notes.** Keep each section in a file of its own, so that a small correction does not mean sending the whole note again. List the files in the page, in order, and leave only the lines between `---` and the "Before you start" box in the page itself:
@@ -123,7 +123,7 @@ Each file starts with its `# Title` (or with `===` if a part begins there). `cou
 - `ir`: position, then broad, sharp, strong, medium or weak, then a label.
 - `orbital` with `s`, `p`, `sp3`, `sp2`, `sp`, `sigma`, `pi`, `ethene`, `ethyne` or `cation`: ready-made orbital pictures.
 
-For anything else, write an inline `<svg>` with `width`, `height`, `viewBox` and an `aria-label`. Use only `var(--ink)` for lines, `var(--move)` for the part to look at, `var(--arrow)`, `var(--muted)`, `var(--surface)`, `var(--move2)`, `var(--plum)` and `var(--kaki)`, so that it works in every style and in dark mode.
+For anything else, write an inline `<svg>` with `width`, `height`, `viewBox` and an `aria-label`. Use only `var(--ink)` for lines, `var(--move)` for the part to look at, `var(--arrow)`, `var(--muted)`, `var(--surface)`, `var(--move2)`, `var(--plum)` and `var(--kaki)`, so that it works in every style and in dark mode. In its labels, write a variable in italics (`<tspan font-style="italic">E</tspan>`), a vector in bold (`font-weight="700"`), and numbers, units and words upright. In a note with TeX, the site then shows these labels in the letters of the formulas, about a tenth wider than they are written.
 
 Always look at the finished drawings, and check the chemistry: wedges, charges, and where each arrow starts and ends. If you can run RDKit, let it work out R and S, E and Z, and *cis* and *trans* instead of trusting your eye.
 

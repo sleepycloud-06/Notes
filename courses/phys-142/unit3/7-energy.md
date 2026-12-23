@@ -109,7 +109,7 @@ The power is \[P=\frac{200}{5.0\times10^{-3}}={4.0\times10^{4}}\,\mathrm{W}\] or
 ? The same capacitor (88.5 pF at a gap of 1.0 mm) now stays connected to its 12 V battery while the gap is widened to 2.0 mm. Find the change of its energy, the energy that goes back into the battery, and the work you do. | the same move with a battery
 : **Capacitor:** \(C\) falls to 44.3 pF, so \(U\) falls from 6.4 nJ to 3.2 nJ: \(\Delta U=-3.2\,\mathrm{nJ}\).
 
-**Battery:** the charge \(V|\Delta C|=0.53\,\mathrm{nC}\) flows back at 12 V, which is \(+6.4\,\mathrm{nJ}\).
+**Battery:** the charge \(V|\Delta C|=0.53\,\mathrm{nC}\) flows back at 12 V, which is +6.4 nJ.
 
 **You:** \(W=\Delta U+6.4\,\mathrm{nJ}=+3.2\,\mathrm{nJ}\). Check with the force \(F=\epsilon_0AV^2/(2s^2)\): \[W=\int_{s_0}^{2s_0}F\,ds=\frac{\epsilon_0AV^2}{2}\left(\frac{1}{s_0}-\frac{1}{2s_0}\right)=3.2\,\mathrm{nJ}\]
 

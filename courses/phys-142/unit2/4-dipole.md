@@ -54,7 +54,7 @@ The table shows a pattern. A dipole has no net charge, and this costs one power 
 表里的规律可以这样记：正负电荷每“抵消”一次，剩下的场就多衰减一阶。离得足够远时，总电荷不为零的物体看起来像点电荷；总电荷为零就看偶极矩，再为零才看四极矩。
 
 ## Common confusions | why each one is tempting
-- **“\(\theta\) is measured from the equator.”** Latitude on a globe is. Here \(\theta\) starts at \(\mathbf{p}\), so the axis is at \(0^\circ\) and the equator at \(90^\circ\).
+- **“\(\theta\) is measured from the equator.”** Latitude on a globe is. Here \(\theta\) starts at \(\mathbf{p}\), so the axis is at 0° and the equator at 90°.
 - **“On the equator \(\phi=0\), so there is no field.”** The whole plane is at zero potential, but \(\phi\) changes as you cross it. The field there is \(kp/r^3\).
 - **“The formulas hold right up to the charges.”** They came from \(r\gg l\). Near the charges, add the two point charges instead.
 - **“\(E_\theta=-\partial\phi/\partial\theta\).”** A step \(d\theta\) is \(r\,d\theta\) long, so there is a \(1/r\) in front.

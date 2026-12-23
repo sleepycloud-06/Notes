@@ -78,7 +78,7 @@ inside :: \(\mathbf{B}\) along \(\mathbf{m}\) (for charges: against \(\mathbf{p}
 
 ## [practice] Check yourself | try first, then open the answer
 
-? A flat round coil has 50 turns, a radius of 3.0 cm and a current of 2.0 A. It is in a field of 0.10 T. (a) Find its magnetic moment. (b) How large is the torque when \(\mathbf{m}\) makes an angle of \(30^\circ\) with the field? (c) How much work does it take to turn the coil from along the field to against it? | torque and energy
+? A flat round coil has 50 turns, a radius of 3.0 cm and a current of 2.0 A. It is in a field of 0.10 T. (a) Find its magnetic moment. (b) How large is the torque when \(\mathbf{m}\) makes an angle of 30° with the field? (c) How much work does it take to turn the coil from along the field to against it? | torque and energy
 : (a) \(m=NI\pi r^2=(50)(2.0)\pi(0.030)^2=0.28\,\mathrm{A{\cdot}m^2}\).
 
 (b) \(N=mB\sin30^\circ=0.014\,\mathrm{N{\cdot}m}\).

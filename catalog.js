@@ -97,70 +97,70 @@ window.CATALOG = {
           "title": "Unit 1: Charges, Fields and Gauss's Law",
           "covers": "Purcell chapter 1: Coulomb's law, the energy of charges, the electric field, dipoles, rods, rings and disks, flux, Gauss's law, and the energy in the field.",
           "topics": ["Coulomb's law", "superposition", "electric field", "field lines", "dipole", "flux", "Gauss's law", "field energy", "库仑定律", "电场", "高斯定律"],
-          "updated": "2026-12-22"
+          "updated": "2026-12-23"
         },
         {
           "file": "unit2-potential-and-curl.html",
           "title": "Unit 2: Potential, Divergence and Curl",
           "covers": "Purcell chapter 2: line integrals, the potential, the gradient, the potential and energy of charged bodies, the dipole, divergence, Gauss's theorem, Poisson's and Laplace's equations, curl and Stokes' theorem.",
           "topics": ["potential", "equipotentials", "gradient", "divergence", "curl", "Gauss's theorem", "Stokes' theorem", "Poisson's equation", "Laplace's equation", "Earnshaw's theorem", "电势", "梯度", "散度", "旋度"],
-          "updated": "2026-12-22"
+          "updated": "2026-12-23"
         },
         {
           "file": "unit3-conductors-and-capacitors.html",
           "title": "Unit 3: Conductors and Capacitors",
           "covers": "Purcell chapter 3: conductors at rest, cavities, shielding, grounding, the uniqueness theorem, image charges, capacitance, series and parallel, and the energy and forces in capacitors.",
           "topics": ["conductors", "surface charge", "shielding", "grounding", "uniqueness theorem", "image charges", "capacitance", "capacitors in series", "capacitors in parallel", "stored energy", "导体", "镜像电荷", "电容"],
-          "updated": "2026-12-22"
+          "updated": "2026-12-23"
         },
         {
           "file": "unit4-dielectrics.html",
           "title": "Unit 4: Dielectrics and Polarization",
           "covers": "Purcell 10.1–10.11: the dielectric constant, dipoles in a field, induced and permanent dipoles, polarization, bound charge, the displacement D, boundaries, polarized spheres, and energy and forces with dielectrics.",
           "topics": ["dielectric constant", "dipole in a field", "polarizability", "polar molecules", "polarization", "bound charge", "displacement D", "dielectric sphere", "electric susceptibility", "电介质", "极化", "束缚电荷"],
-          "updated": "2026-12-22"
+          "updated": "2026-12-23"
         },
         {
           "file": "unit5-currents-and-circuits.html",
           "title": "Unit 5: Currents and Circuits",
           "covers": "Purcell chapter 4: current density, charge conservation, Ohm's law and why it works, resistors in series and parallel, batteries and power, Kirchhoff's rules, Thévenin's theorem, and RC circuits.",
           "topics": ["current density", "continuity equation", "Ohm's law", "resistivity", "drift velocity", "series and parallel", "electromotive force", "internal resistance", "Kirchhoff's rules", "Thévenin's theorem", "RC circuit", "电流", "欧姆定律", "基尔霍夫"],
-          "updated": "2026-12-22"
+          "updated": "2026-12-23"
         },
         {
           "file": "unit6-magnetic-field.html",
           "title": "Unit 6: The Magnetic Field",
           "covers": "Purcell chapters 5 and 6: the Lorentz force, circles in a magnetic field, forces on wires, the Hall effect, magnetism as a relativistic effect, Ampère's law, the Biot–Savart law, coils and current sheets, and the vector potential.",
           "topics": ["Lorentz force", "cross product", "cyclotron frequency", "mass spectrometer", "Hall effect", "relativity", "Ampère's law", "Biot–Savart law", "solenoid", "toroid", "current sheet", "vector potential", "磁场", "安培定律", "洛伦兹力", "螺线管"],
-          "updated": "2026-12-22"
+          "updated": "2026-12-23"
         },
         {
           "file": "unit7-magnetism-in-matter.html",
           "title": "Unit 7: Magnetic Dipoles and Magnetic Materials",
           "covers": "Purcell chapter 11: torque and force on a current loop, the dipole field, diamagnetism, paramagnetism and electron spin, magnetization and bound currents, permanent magnets, the field H, and ferromagnetism.",
           "topics": ["magnetic moment", "torque on a loop", "diamagnetism", "paramagnetism", "ferromagnetism", "electron spin", "magnetization", "bound currents", "field H", "permeability", "hysteresis", "magnetic domains", "磁矩", "磁化", "铁磁", "磁滞"],
-          "updated": "2026-12-22"
+          "updated": "2026-12-23"
         },
         {
           "file": "unit8-induction.html",
           "title": "Unit 8: Electromagnetic Induction",
           "covers": "Purcell chapter 7: motional emf, Faraday's law and Lenz's law, generators and eddy currents, the induced electric field, mutual inductance and transformers, self-inductance, RL circuits, and the energy of the magnetic field.",
           "topics": ["electromagnetic induction", "motional emf", "Faraday's law", "Lenz's law", "generator", "back emf", "eddy currents", "induced electric field", "mutual inductance", "transformer", "self-inductance", "RL circuit", "magnetic energy", "电磁感应", "楞次定律", "自感", "互感", "变压器"],
-          "updated": "2026-12-22"
+          "updated": "2026-12-23"
         },
         {
           "file": "unit9-ac-circuits.html",
           "title": "Unit 9: Alternating-Current Circuits",
           "covers": "Purcell chapter 8: LC oscillations, complex numbers, damping and the quality factor, impedance, resonance, networks and filters, and power in alternating-current circuits.",
           "topics": ["LC circuit", "oscillation", "complex numbers", "phasor", "damping", "quality factor", "impedance", "reactance", "resonance", "RLC circuit", "low-pass filter", "rms value", "power factor", "three-phase power", "交流电路", "阻抗", "共振", "滤波器", "复数"],
-          "updated": "2026-12-22"
+          "updated": "2026-12-23"
         },
         {
           "file": "unit10-maxwell-and-waves.html",
           "title": "Unit 10: Maxwell's Equations and Electromagnetic Waves",
           "covers": "Purcell chapter 9 and sections 10.13–10.15: the displacement current, Maxwell's equations, electromagnetic waves and the speed of light, standing waves and polarization, energy and pressure of light, the Poynting vector, and light in matter.",
           "topics": ["Maxwell's equations", "displacement current", "electromagnetic wave", "speed of light", "electromagnetic spectrum", "standing wave", "polarization", "intensity of light", "radiation pressure", "Poynting vector", "index of refraction", "skin depth", "麦克斯韦方程组", "电磁波", "位移电流", "坡印廷矢量", "偏振", "折射率"],
-          "updated": "2026-12-22"
+          "updated": "2026-12-23"
         }
       ]
     },

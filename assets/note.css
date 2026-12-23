@@ -177,9 +177,16 @@ div.prose { display: grid; gap: 12px; }
 .ex-body { display: grid; gap: 12px; max-width: var(--measure); }
 
 /* ---------- formulas (drawn by KaTeX) ---------- */
-html .katex { font-size: 1.1em; white-space: nowrap; } /* digits and capitals as tall as those of the text around them */
+html .katex { font-size: 1.1em; font-weight: inherit; font-synthesis: none; white-space: nowrap; } /* digits and capitals as tall as those of the text around them, and as bold */
 html .katex-display { margin: 8px 0; }
-.katex .sign { font: calc(1em / 1.1) var(--body); } /* the comma or period after a formula, in the type of the text */
+.katex .sign { font: calc(1em / 1.1) var(--body); font-weight: inherit; } /* the comma or period after a formula, in the type of the text */
+:is(h1, h2, h3) .katex .sign { font-family: var(--head); }
+/* the letters of the formulas in the labels of a drawing (build.js) */
+svg [class^="f-"] { font-family: KaTeX_Main, "STIX Two Math", "Cambria Math", "Times New Roman", serif; font-style: normal; }
+svg .f-i { font-family: KaTeX_Math, "STIX Two Math", "Cambria Math", "Times New Roman", serif; font-style: italic; }
+svg .f-b { font-weight: 700; }
+svg .f-c { font-family: KaTeX_Caligraphic, serif; }
+svg .f-s { font-family: KaTeX_Size1, "STIX Two Math", "Cambria Math", serif; }
 .rv .katex-base { margin: .1em 0; } /* tall formulas on neighboring lines keep apart */
 .eq.copy:has(.katex) { min-width: 186px; padding-top: 17px; } /* room for the label above a tall or short formula */
 
