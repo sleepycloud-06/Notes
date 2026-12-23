@@ -39,11 +39,11 @@ The computing is rarely the slow part. Looking at the results and deciding what 
 ## Working on a cluster | a queue instead of a start button
 A university cluster is shared. You log in, prepare the job, and put it into a queue. A typical script for the common system SLURM:
 
-<pre>#!/bin/bash
-#SBATCH --job-name=ts1
-#SBATCH --ntasks=8
-#SBATCH --mem=32G
-#SBATCH --time=12:00:00
+<pre>&#35;!/bin/bash
+&#35;SBATCH --job-name=ts1
+&#35;SBATCH --ntasks=8
+&#35;SBATCH --mem=32G
+&#35;SBATCH --time=12:00:00
 cd $SLURM_SUBMIT_DIR
 module load orca
 $(which orca) ts1.inp &gt; ts1.out</pre>

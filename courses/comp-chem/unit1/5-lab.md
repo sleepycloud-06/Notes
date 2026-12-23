@@ -13,13 +13,13 @@ The heart of the script is short. The function `dft_method` holds the recipe, an
 first = dft_method(guess, functional="pbe0", dispersion="d4").run()
 print(f"guess        E = {first.e_tot:.6f} Eh   r = {distance(guess, 0, 1):.4f} A   angle = {angle(guess, 1, 0, 2):.1f} deg")
 <!-- -->
-# 2. Let the atoms move downhill until the forces vanish
+&#35; 2. Let the atoms move downhill until the forces vanish
 water = relax(dft_method(guess))
 mf = dft_method(water).run()
 print(f"optimized    E = {mf.e_tot:.6f} Eh   r = {distance(water, 0, 1):.4f} A   angle = {angle(water, 1, 0, 2):.1f} deg")
 print(f"the guess was {(first.e_tot - mf.e_tot) * KCAL:.2f} kcal/mol too high")
 <!-- -->
-# 3. The second derivatives of the energy give the vibrations
+&#35; 3. The second derivatives of the energy give the vibrations
 waves, _ = vibrations(mf)
 print("vibrations  ", "  ".join(f"{w:.0f}" for w in waves), "cm-1")
 print(f"zero-point energy  {waves.sum() / 2 / CM * KCAL:.2f} kcal/mol")</pre>
