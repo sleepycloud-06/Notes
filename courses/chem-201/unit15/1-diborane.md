@@ -42,7 +42,7 @@ Diborane is a Lewis acid that has joined with itself. A better base opens the br
 
 ---
 
-If the acid *and* the base are so bulky that they cannot meet, a [frustrated pair](https://sleepycloud-06.github.io/Notes/courses/chem-201/unit5-acids-bases.html) is left, which can even open {H2}.
+If the acid *and* the base are so bulky that they cannot meet, a [frustrated pair](https://sleepycloud-06.github.io/Notes/courses/chem-201/unit5-acids-and-bases.html) is left, which can even open {H2}.
 
 ## Tetrahydridoborate | Weller 14.6(d)
 {B2H6} + 2 LiH -> 2 {LiBH4}. The ion {[BH4]-} has the same electrons as {CH4} and {[NH4]+}. Only the charge of the nucleus changes, and with it the character of H:

@@ -12,7 +12,7 @@ What does open it: lithium at room temperature, burning magnesium, a discharge o
 **A metal can hold {N2}, too.** In 1965 {[Ru(NH3)5(N2)]^2+} was the first example. {N2} binds with one end, like CO. If the metal is rich in electrons, it pushes them into π^{∗} of {N2}, and the N–N bond becomes longer (110 pm in the free molecule, 112 in the Ru complex, up to 140 in others). Then even {H+} can attack. Enzymes work like this ([Unit 21](https://sleepycloud-06.github.io/Notes/courses/chem-201/unit21-life-and-medicine.html)).
 
 ## Ammonia | Weller 16.10(a)
-180 million tons a year, four fifths of it for fertilizer. The iron catalyst and its mechanism are in [Unit 22](https://sleepycloud-06.github.io/Notes/courses/chem-201/unit22-catalysis-green.html), the solvent in [Unit 5](https://sleepycloud-06.github.io/Notes/courses/chem-201/unit5-acids-bases.html). Here one more reaction, because it shows how a catalyst chooses:
+180 million tons a year, four fifths of it for fertilizer. The iron catalyst and its mechanism are in [Unit 22](https://sleepycloud-06.github.io/Notes/courses/chem-201/unit22-catalysis-green.html), the solvent in [Unit 5](https://sleepycloud-06.github.io/Notes/courses/chem-201/unit5-acids-and-bases.html). Here one more reaction, because it shows how a catalyst chooses:
 
 !eq 4 {NH3} + 3 {O2} -> 2 {N2} + 6 {H2O} (a flame: the most stable products)
 !eq 4 {NH3} + 5 {O2} -> 4 NO + 6 {H2O} (Pt with Rh, 900 °C, a thousandth of a second)

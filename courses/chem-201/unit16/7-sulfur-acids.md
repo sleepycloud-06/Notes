@@ -94,4 +94,4 @@ no weak place :: quiet
 : It **reduces** or adds to the dyes. Oxygen from the air takes the electrons back.
 
 ? Why is {Te(OH)6} a weak acid and {H2SO4} a strong one, although both have the central atom in the state +6? | harder
-: Count the O atoms **without H**: {O2S(OH)2} has two, {Te(OH)6} none. Pauling’s rule: pK_a = 8 − 5p = **−2** and **8** ([Unit 5](https://sleepycloud-06.github.io/Notes/courses/chem-201/unit5-acids-bases.html)). Te is large, takes six neighbors, and forms only weak π bonds to O.
+: Count the O atoms **without H**: {O2S(OH)2} has two, {Te(OH)6} none. Pauling’s rule: pK_a = 8 − 5p = **−2** and **8** ([Unit 5](https://sleepycloud-06.github.io/Notes/courses/chem-201/unit5-acids-and-bases.html)). Te is large, takes six neighbors, and forms only weak π bonds to O.

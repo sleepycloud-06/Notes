@@ -8,7 +8,7 @@
 
 Phosphorus always wants four neighbors and one strong P=O bond. If there are not enough O atoms, it takes H. Two rules follow:
 
-- **Only O–H is acidic.** {H3PO3} loses two protons, {H3PO2} one ([Unit 5](https://sleepycloud-06.github.io/Notes/courses/chem-201/unit5-acids-bases.html)).
+- **Only O–H is acidic.** {H3PO3} loses two protons, {H3PO2} one ([Unit 5](https://sleepycloud-06.github.io/Notes/courses/chem-201/unit5-acids-and-bases.html)).
 - **P–H makes it a reducing agent.** {H2PO2-} coats plastic with nickel without any current: {Ni^2+} + 2 {H2PO2-} + 2 {H2O} -> Ni + 2 {H2PO3-} + {H2} + 2 {H+}.
 
 {H3PO4} itself is no oxidant at all (−0.28 V), quite unlike {HNO3}.

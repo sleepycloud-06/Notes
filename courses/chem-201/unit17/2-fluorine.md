@@ -24,7 +24,7 @@ Some groups of atoms behave like a halogen atom:
 
 They form insoluble silver salts (AgCN, AgSCN), dimers, hydrogen compounds, and mixed ones such as ClCN. With base the dimers disproportionate as {Cl2} does. {(SCN)2} lies between {Br2} and {I2}: it oxidizes {I-} but not {Br-}.
 
-**Where the comparison ends:** the ions are rods, not balls. {SCN-} can bind with its soft S or its hard N ([Unit 8](https://sleepycloud-06.github.io/Notes/courses/chem-201/unit8-coordination.html)).
+**Where the comparison ends:** the ions are rods, not balls. {SCN-} can bind with its soft S or its hard N ([Unit 8](https://sleepycloud-06.github.io/Notes/courses/chem-201/unit8-coordination-compounds.html)).
 
 ## Fluorocarbons | Weller 18.16
 The C–F bond is the strongest single bond carbon makes (about 485 kJ/mol).
