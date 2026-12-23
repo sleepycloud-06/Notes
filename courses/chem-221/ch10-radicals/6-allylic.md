@@ -60,7 +60,8 @@ An alkane has no handle. This reaction puts one on, and it is a good one: a benz
 
 ### Worked example: From propylbenzene to 1-phenylpropyne
 !draw CCCc1ccccc1 ->{NBS | light} CCC(Br)c1ccccc1 ->{NaOEt | heat} C/C=C/c1ccccc1
-!draw C/C=C/c1ccccc1 ->{Br2} CC(Br)C(Br)c1ccccc1 ->{NaNH2 (excess) | heat} CC#Cc1ccccc1
+!draw C/C=C/c1ccccc1 ->{Br2} CC(Br)C(Br)c1ccccc1
+!draw CC(Br)C(Br)c1ccccc1 ->{NaNH2 (excess) | heat} CC#Cc1ccccc1
 First a leaving group where there was none. Then elimination, addition of bromine and a double elimination, all known from Chem 220.
 
 ## Common confusions | why each one is tempting
@@ -100,7 +101,8 @@ NBS, water :: halohydrin
 !draw C1CC=CC1 ->{NBS | light} BrC1CCC=C1 ->{t-BuOK | heat} C1C=CC=C1
 ? Tetralin (1,2,3,4-tetrahydronaphthalene) is heated with plenty of NBS and light, and HBr is given off without any base. The product is naphthalene. Explain.
 : The benzylic bromide forms first. In the hot mixture it loses HBr, because the new C=C is conjugated with the ring. Now the next {CH2} is allylic *and* benzylic. It is brominated as well and loses HBr. The second loss makes a second aromatic ring, which pays for everything.
-!draw C1CCc2ccccc2C1 ->{NBS | light} BrC1CCCc2ccccc12 ->{− HBr} C1=Cc2ccccc2CC1 ->{NBS, then − HBr} c1ccc2ccccc2c1
+!draw C1CCc2ccccc2C1 ->{NBS | light} BrC1CCCc2ccccc12 ->{− HBr} C1=Cc2ccccc2CC1
+!draw C1=Cc2ccccc2CC1 ->{NBS, then − HBr} c1ccc2ccccc2c1
 ? You start from pure (*R*)-3-methylcyclohexene and use NBS. The weakest hydrogen is the one on C3. Which products form, and are they optically active? | Honors
 : Taking the H on C3 makes a radical that is allylic and tertiary. Its center is flat, so the only chiral center is lost. The two ends give 3-bromo-3-methylcyclohexene and 3-bromo-1-methylcyclohexene. Both are chiral but **racemic**, so not active.
 !draw C[C@@H]1CCCC=C1 ->{NBS | light} CC1(Br)CCCC=C1 + CC1=CC(Br)CCC1

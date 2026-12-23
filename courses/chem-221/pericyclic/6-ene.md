@@ -8,7 +8,8 @@ Take a Diels–Alder reaction and replace one C=C of the diene by a **C–H bond
 - Six electrons, all on one face: allowed with heat.
 - A C–H bond is stronger than a π bond, so it needs more heat than a Diels–Alder reaction (200 °C and more), or a **Lewis acid** such as {(CH3)2AlCl} with an aldehyde.
 - Inside one molecule it is easy. Menthol is made in this way, thousands of tons per year: citronellal closes to a ring with {ZnBr2}, and all three big groups go to equatorial places. Hydrogenation then finishes it.
-!draw C[C@@H](CC=O)CCC=C(C)C{(R)-citronellal} ->{ZnBr2} C[C@@H]1CC[C@@H](C(C)=C)[C@H](O)C1{isopulegol} ->{H2, Ni} C[C@@H]1CC[C@@H](C(C)C)[C@H](O)C1{(−)-menthol}
+!draw C[C@@H](CC=O)CCC=C(C)C{(R)-citronellal} ->{ZnBr2} C[C@@H]1CC[C@@H](C(C)=C)[C@H](O)C1{isopulegol}
+!draw C[C@@H]1CC[C@@H](C(C)=C)[C@H](O)C1 ->{H2, Ni} C[C@@H]1CC[C@@H](C(C)C)[C@H](O)C1{(−)-menthol}
 - **Singlet oxygen** is a very good enophile. It turns alkenes into allylic hydroperoxides, one reason why oils go bad in light.
 
 ## Losing a small molecule through a ring

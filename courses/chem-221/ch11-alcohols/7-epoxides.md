@@ -5,7 +5,7 @@ An **epoxide** (oxirane) is a three-membered ring with one oxygen. The usual way
 
 Everything happens in one step. The peracid lies above the double bond, its own H held by a hydrogen bond. Four arrows go round:
 
-!draw C/C=C\\C{rot 90; cis-2-butene} + CC1=O~[H]OO1{a peroxy acid; flip x} -> C[C@H]1O[C@H]1C{cis} + CC(=O)O | 0:1-2>1:4 1:4-5>1:1-5 1:1-2>1:3 1:3-4>0:2
+!draw C/C=C\C{rot 90; cis-2-butene} + CC1=O~[H]OO1{a peroxy acid; flip x} -> C[C@H]1O[C@H]1C{cis} + CC(=O)O | 0:1-2>1:4 1:4-5>1:1-5 1:1-2>1:3 1:3-4>0:2
 
 The π electrons attack the outer oxygen. The weak O–O bond breaks and becomes the new C=O. The old C=O takes the hydrogen. And the electrons of the O–H bond close the ring.
 
@@ -68,7 +68,7 @@ Two more facts make this reaction so useful. Only double bonds *next to a CHOH* 
 
 ## [copy] In your notebook
 ### Peracid (wide)
-!draw C/C=C\\C{rot 90} + CC1=O~[H]OO1{flip x} -> C[C@H]1O[C@H]1C{cis stays cis} + CC(=O)O | 0:1-2>1:4 1:4-5>1:1-5 1:1-2>1:3 1:3-4>0:2
+!draw C/C=C\C{rot 90} + CC1=O~[H]OO1{flip x} -> C[C@H]1O[C@H]1C{cis stays cis} + CC(=O)O | 0:1-2>1:4 1:4-5>1:1-5 1:1-2>1:3 1:3-4>0:2
 one step :: stereospecific, racemic
 rate :: the more alkyl groups on C=C, the faster
 ### Halohydrin (wide)

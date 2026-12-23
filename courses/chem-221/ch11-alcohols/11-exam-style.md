@@ -30,7 +30,8 @@ OH in the way? :: protect it, or make the alkoxide on purpose
 !draw C[C@]1(O)CCC[C@@H]1SC{c} + C[C@]1(Br)CCC[C@@H]1O{d}
 ? Propose syntheses: (a) *trans*-2-(methylthio)cyclopentanol from cyclopentanol (b) 1-methoxyhexane and 2-methoxyhexane from 1-hexene (c) (*R*)-2-butanethiol from (*R*)-2-butanol. | like S11.37 and S11.40
 : (a) Two neighboring carbons must be functionalized, so go through the alkene and the epoxide.
-!draw OC1CCCC1 ->{POCl3 | pyridine} C1CC=CC1 ->{mCPBA} C1C[C@H]2O[C@H]2C1 ->{CH3SNa} O[C@H]1CCC[C@@H]1SC
+!draw OC1CCCC1 ->{POCl3 | pyridine} C1CC=CC1 ->{mCPBA} C1C[C@H]2O[C@H]2C1
+!draw C1C[C@H]2O[C@H]2C1 ->{CH3SNa} O[C@H]1CCC[C@@H]1SC
 (b) 1-Methoxy: {BH3}·THF, then {H2O2}/NaOH gives 1-hexanol, then NaH and {CH3I}. 2-Methoxy: {Hg(O2CCF3)2} in {CH3OH}, then {NaBH4}.
 (c) Retention needs two inversions: {PBr3} gives (*S*)-2-bromobutane, then {HS−} (from thiourea, then NaOH) gives (*R*)-2-butanethiol.
 !draw CC[C@@H](C)O{(R)} ->{PBr3} CC[C@H](C)Br{(S)} ->{1. (H2N)2C=S / 2. NaOH} CC[C@@H](C)S{(R)}
@@ -46,7 +47,8 @@ For the other one use {Br2} and water, then NaOH: now bromine takes the convex f
 !draw CCS[C@H]1CCCC[C@@H]1O ->{SOCl2} CC[S+]1C2CCCCC12 ->{Cl^−} CCS[C@H]1CCCC[C@@H]1Cl{trans, racemic}
 ? Mephenesin, a muscle relaxant, is made in two steps from 2-methylphenol and epichlorohydrin, {ClCH2}–CH–{CH2} with an epoxide on the last two carbons. Step 1 is NaOH, step 2 is {H3O+}. Give both structures and say why step 1 gives an epoxide again. | like S11.43
 : The phenoxide opens the epoxide at its {CH2}. The alkoxide that forms sits next to {CH2Cl} and closes a new epoxide by pushing out chloride. Then acid and water open this epoxide to the diol.
-!draw Cc1ccccc1O + ClCC1CO1 ->{NaOH} Cc1ccccc1OCC1CO1 ->{H3O^+} Cc1ccccc1OCC(O)CO
+!draw Cc1ccccc1O + ClCC1CO1 ->{NaOH} Cc1ccccc1OCC1CO1
+!draw Cc1ccccc1OCC1CO1 ->{H3O^+} Cc1ccccc1OCC(O)CO
 ? (*E*)-2-Hexen-1-ol is treated with (a) mCPBA (b) *t*-BuOOH, {Ti(O^iPr)4} and L-(+)-tartrate (c) {OsO4}, then {NaHSO3}. How many stereoisomers form in each case, and does the product rotate light? | Honors
 : (a) **Two**, a racemate: the epoxide is *trans*, (2*S*,3*S*) and (2*R*,3*R*) in equal amounts. No rotation. (b) **One** (ee above 95%): (2*S*,3*S*). It rotates light. (c) **Two**, a racemate: *syn* addition from both faces. No rotation.
 !draw CCC[C@@H]1O[C@H]1CO{b: (2S,3S)}

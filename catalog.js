@@ -504,6 +504,13 @@ window.CATALOG = {
           "updated": "2026-12-23"
         },
         {
+          "file": "unit10-solvents.html",
+          "title": "Unit 10: Molecules Together and in Solution",
+          "covers": "Electrostatics, repulsion, induction and dispersion, hydrogen bonds and stacking, continuum solvent models and Born's formula, explicit solvent molecules, acid constants by proton exchange, and electrode potentials.",
+          "topics": ["intermolecular forces", "SAPT", "hydrogen bond", "pi stacking", "S22", "solvent model", "PCM", "SMD", "Born equation", "explicit solvent", "pKa", "redox potential", "thermodynamic cycle", "溶剂化", "分子间作用力", "氢键"],
+          "updated": "2026-12-23"
+        },
+        {
           "file": "unit13-solids.html",
           "title": "Unit 13: Crystals and Bands",
           "covers": "From molecular orbitals to bands, Bloch's theorem, k-points, plane-wave cutoff and PAW, lattice constants and bulk modulus, band structures and the gap problem, smearing, and DFT+U.",
@@ -602,6 +609,13 @@ window.CATALOG = {
           "title": "Aromatic Compounds",
           "covers": "Solomons chapter 14: benzene, names, stability, molecular orbitals, Hückel's rule, annulenes, ring current and NMR, aromatic ions, fused rings, fullerenes, heterocycles, aromatic compounds in biochemistry and their spectra. Honors: Hückel energies of rings, antiaromaticity, Möbius and excited-state rules, Clar sextets, tautomers of heterocycles.",
           "topics": ["aromaticity", "benzene", "Hückel's rule", "polygon-and-circle method", "Frost circle", "antiaromatic", "annulenes", "ring current", "cyclopentadienyl anion", "tropylium", "naphthalene", "azulene", "fullerene", "pyridine", "pyrrole", "imidazole", "Clar sextet", "芳香性", "休克尔规则", "反芳香性", "杂环", "环电流"],
+          "updated": "2026-12-23"
+        },
+        {
+          "file": "ch15-aromatics.html",
+          "title": "Reactions of Aromatic Compounds",
+          "covers": "Solomons chapter 15: electrophilic aromatic substitution (halogenation, nitration, sulfonation, Friedel–Crafts), directing and activating effects, side chains, synthesis planning, SNAr, benzyne, Birch reduction. Honors: isotope effect, partial rate factors, Hammett equation, naphthalene and heteroaromatic rings, directed lithiation.",
+          "topics": ["electrophilic aromatic substitution", "arenium ion", "nitration", "sulfonation", "Friedel–Crafts", "Clemmensen", "Wolff–Kishner", "directing effects", "ortho-para directors", "meta directors", "blocking groups", "SNAr", "Meisenheimer", "benzyne", "Birch reduction", "Hammett equation", "naphthalene", "pyridine", "亲电芳香取代", "傅–克反应", "定位效应", "苯炔"],
           "updated": "2026-12-23"
         }
       ]

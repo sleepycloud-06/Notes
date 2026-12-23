@@ -21,11 +21,13 @@ And remember that the alcohol is often not the end. A ketone is an oxidized alco
 
 ### Worked example: 1-Phenyl-2-butanone from bromobenzene and alcohols with at most four carbons
 **Backwards:** the ketone comes from 1-phenyl-2-butanol. Cut between C2 and the ethyl group: ethyl-MgBr + phenylacetaldehyde. The aldehyde comes from 2-phenylethanol, and that one from {C6H5MgBr} + oxirane.
-!draw CCC(=O)Cc1ccccc1 => CCC(O)Cc1ccccc1 => O=CCc1ccccc1
+!draw CCC(=O)Cc1ccccc1 => CCC(O)Cc1ccccc1
+!draw CCC(O)Cc1ccccc1 => O=CCc1ccccc1
 !draw O=CCc1ccccc1 => OCCc1ccccc1 => Brc1ccccc1
 **Forwards:**
 !draw Brc1ccccc1 ->{1. Mg, Et2O / 2. oxirane / 3. H3O^+} OCCc1ccccc1 ->{PCC | CH2Cl2} O=CCc1ccccc1
-!draw O=CCc1ccccc1 ->{1. EtMgBr / 2. H3O^+} CCC(O)Cc1ccccc1 ->{PCC | CH2Cl2} CCC(=O)Cc1ccccc1
+!draw O=CCc1ccccc1 ->{1. EtMgBr / 2. H3O^+} CCC(O)Cc1ccccc1
+!draw CCC(O)Cc1ccccc1 ->{PCC | CH2Cl2} CCC(=O)Cc1ccccc1
 The ethyl bromide comes from ethanol with {PBr3}. Say so: every carbon must have a source.
 
 ## Forbidden neighbors | Solomons 12.8B
@@ -91,7 +93,8 @@ helmet for OH :: TBSCl on, {Bu4NF} off
 : Methane, and the starting ketone after workup: the first equivalent took the proton of the OH. Either use **at least two equivalents**, or protect the OH as a TBS ether first and remove it at the end.
 ? Make 2,5-dimethyl-3-hexanone from alcohols with at most four carbons.
 : Ketone, so write the alcohol: 2,5-dimethyl-3-hexanol. Cut it into isobutyl–MgBr and 2-methylpropanal. Both come from *isobutyl alcohol*: with {PBr3}, then Mg; and with PCC. Add, then {H3O+}, then PCC.
-!draw CC(C)C(=O)CC(C)C => CC(C)C(O)CC(C)C => CC(C)C=O + Br[Mg]CC(C)C
+!draw CC(C)C(=O)CC(C)C => CC(C)C(O)CC(C)C
+!draw CC(C)C(O)CC(C)C => CC(C)C=O + Br[Mg]CC(C)C
 ? Make (*Z*)-2-methyl-3-penten-2-ol from propyne and acetone.
 : 1. {NaNH2}. 2. Acetone. 3. Dilute {NH4Cl} (weak acid, so that the tertiary allylic alcohol does not lose water). Then {H2} with Lindlar’s catalyst, which adds both H to the same side.
 !draw CC#C ->{1. NaNH2 / 2. acetone / 3. NH4Cl, H2O} CC#CC(C)(C)O ->{H2 | Lindlar} C/C=C\C(C)(C)O

@@ -33,7 +33,8 @@ With {LiAlH4} always write *two* steps: **1. {LiAlH4}, {Et2O}. 2. {H3O+}** (or {
 {NaBH4} sees the aldehyde and leaves the ester. {LiAlH4} reduces both.
 
 ## Why an ester takes two hydrides | Solomons 12.3A
-!draw COC(C)=O{lp 4:2} ->{AlH4^−} COC(C)([H])[O-]{lp 5:3} ->{− CH3O^−} CC=O{lp 2:2} ->{AlH4^−} CC[O-]{lp 2:3} ->{H3O^+} CCO
+!draw COC(C)=O{lp 4:2} ->{AlH4^−} COC(C)([H])[O-]{lp 5:3} ->{− CH3O^−} CC=O{lp 2:2}
+!draw CC=O{lp 2:2} ->{AlH4^−} CC[O-]{lp 2:3} ->{H3O^+} CCO
 
 The first hydride makes a tetrahedral ion. It has something the ion of a ketone does not have: a **leaving group**, {CH3O−}. The oxygen pushes its electrons back down, the C=O comes back, and an *aldehyde* is born. An aldehyde is more reactive than the ester it came from, so it is reduced at once. You cannot stop at the aldehyde with {LiAlH4}. Keep this pattern in mind. The same happens with Grignard reagents in section 6.
 
