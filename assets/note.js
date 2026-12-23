@@ -10,12 +10,12 @@
 
   // reader.js holds what this page shares with the homepage; catalog.js knows the course and its other notes
   for (const sheet of ['reader', 'study']) document.head.append(Object.assign(document.createElement('link'), { rel: 'stylesheet', href: `${root}assets/${sheet}.css` }));
-  await Promise.all([need('assets/reader.js'), need('assets/study.js'), need('catalog.js').catch(() => {})]);
+  await Promise.all([need('assets/reader.js'), need('assets/study.js'), need('assets/connect.js'), ...['catalog.js', 'links.js'].map((list) => need(list).catch(() => {}))]);
   await Promise.all([need('assets/build.js'), need('assets/shell.js')]);
   const { el, aria, button, inline, title: named, seal, cover, change, watch, hash, due, study, trim } = window.reader;
   const { search: find, seek, seat, icon, small } = window.shell;
   cover(document.documentElement, folder); // the whole page wears the color of its course
-  const course = window.CATALOG?.courses.find((c) => c.id === folder);
+  const course = window.CATALOG?.courses.find((c) => c.id === folder), listed = !!course?.notes.some((note) => note.file === file); // only what the catalog has is on the map
   /** The same heading in another place, such as the index: it changes along. */
   const twin = (node, tag = 'span') => (node?.dataset.key ? named(el(tag), node.dataset.key, node.dataset.src, false, node.show) : el(tag, {}, ...(node ? [...node.cloneNode(true).childNodes] : [])));
 
@@ -95,7 +95,7 @@
     });
     return node;
   };
-  hero.append(el('div', { className: 'desk' }), howto);
+  hero.append(el('div', { className: 'desk' }, listed ? el('a', { className: 'plain', href: `${root}map.html#${here}` }, icon('map'), say('On the map')) : ''), howto);
 
   // ---------- the end of a section: tick it off, go on ----------
   sections.forEach((section, i) => {
@@ -135,7 +135,7 @@
     const sheets = [`${root}assets/styles/clear.css`, ...[...document.querySelectorAll('link[rel="stylesheet"]:not(.style-sheet)')].map((l) => l.href).filter((url) => url.startsWith(root))]; // always in Clear: a file has no fonts and no pictures
     const css = (await Promise.all(sheets.map((url) => fetch(url).then((r) => r.text())))).join('\n').replace(/@import[^\n]*\n/g, '');
     const copy = document.documentElement.cloneNode(true);
-    copy.querySelectorAll('script, link, dialog, .sidebar, .topbar, .tabs, .fold, .skip, .gear, .pop, .editbar, .markbar, .drawer, .toast, .reveal, .rate, .desk, .session, .sec-end, .howto, .frieze, main > nav').forEach((n) => n.remove());
+    copy.querySelectorAll('script, link, dialog, .sidebar, .topbar, .tabs, .fold, .skip, .gear, .pop, .editbar, .markbar, .drawer, .toast, .reveal, .rate, .desk, .session, .sec-end, .ties, .howto, .frieze, main > nav').forEach((n) => n.remove());
     copy.querySelectorAll('.my-note, .noted').forEach((n) => { n.removeAttribute('style'); n.classList.remove('noted'); });
     copy.classList.remove('paged');
     copy.querySelectorAll('.zh.shut').forEach((n) => n.classList.remove('shut'));
@@ -210,7 +210,39 @@
   document.body.append(tabs);
   seat(corner, topbar);
   window.reader.settings([say('Save this note as a file'), saveFile]);
-  const marking = window.reader.annotate(main, here, marks);
+
+  // ---------- what a card has to do with other courses, and what the reader connected it with: it hangs from the card on a thread ----------
+  const src = (node, tag) => node.querySelector(tag)?.dataset.src ?? '', cardsOf = (section) => [...section.querySelectorAll('.rcard')];
+  const web = window.connect(root, { [here]: sections.map((section) => [src(section, 'h2'), 0, cardsOf(section).map((card) => src(card, 'h3'))]) });
+  /** The card or section that a point of this note stands for. */
+  const standing = (id) => { const { s, c } = web.spots.get(id) ?? {}; return s ? document.getElementById(c ? `s${s}-c${c}` : `s${s}`) : null; };
+  const connect = (node) => {
+    const section = node.closest('main > section:not(.scope)'), card = node.closest('.rcard'), titles = [section && src(section, 'h2'), card && src(card, 'h3')].filter(Boolean);
+    web.tie(titles.map((_, i) => web.address([here, ...titles.slice(0, titles.length - i)].join(' | '))).concat(here));
+  };
+  const marking = window.reader.annotate(main, here, marks, listed && [icon('link'), say('Connect with another point'), connect]);
+  const tied = (x) => {
+    const own = web.isMine(x.there), course = web.courseOf(x.there), page = web.pageOf(x.there), name = own ? '' : web.courseName(course);
+    const bead = own ? aria(el('span', { className: 'bead' }), { hidden: true }) : aria(seal(el('span', { className: 'seal', title: name }), course.id, course.seal), { role: 'img', label: name });
+    const where = own ? [say('My own point')] : page === here ? [say('In this note')] : [...(page === x.there ? [] : [el('span', { innerHTML: inline(web.noteName(page)) })]), ...(course.id === folder ? [] : [aria(el('span', {}, name), { hidden: true })])];
+    const row = el('div', { className: x.own ? 'tied own' : 'tied' }, bead, el('div', {}, el('a', { href: web.href(x.there), innerHTML: inline(web.title(x.there)) }), el('small', {}, ...where),
+      x.why ? el('p', { innerHTML: inline(x.why) }) : '', x.n ? el('p', { className: 'mine' }, x.n) : '', x.own ? button(say('Change'), () => web.tie(x.here, x.there, x.own)) : ''));
+    return own ? row : cover(row, course.id); // it wears the color of the course it leads to
+  };
+  if (listed) watch(() => {
+    main.querySelectorAll('.ties').forEach((node) => node.remove());
+    const groups = new Map(), rank = (x) => (x.own ? 0 : 100) + web.courses.indexOf(web.courseOf(x.there));
+    for (const x of web.list().values()) if (x.own || x.kind === 'written') x.ends.forEach((id, i) => {
+      const there = x.ends[1 - i];
+      if (web.pageOf(id) === here && (web.isMine(there) || web.courseOf(there))) groups.set(id, [...(groups.get(id) ?? []), { ...x, here: id, there }]);
+    });
+    for (const [id, list] of groups) {
+      const node = standing(id), way = aria(el('a', { className: 'to-map', href: web.chart(id), title: say('On the map') }, icon('map')), { label: say('On the map') });
+      const box = aria(el('div', { className: 'ties' }, ...list.sort((a, b) => rank(a) - rank(b)).map(tied), way), { role: 'group', label: say('Related points') });
+      if (node) (node.matches('section') ? node.querySelector('.sec-end').before(box) : node.append(box)); else if (id === here) hero.querySelector('.desk').after(box);
+      window.reader.math?.(box);
+    }
+  });
   let view = new URLSearchParams(location.search).get('view') ?? '';
   try { if (!view && document.referrer.includes(`/courses/${folder}/`)) view = sessionStorage.getItem('notes-view') ?? ''; } catch { /* in full */ }
   const { again: before } = window.reader; // the page was just built in the other language
@@ -306,7 +338,12 @@
   if (at >= 0 && notes.length > 1) main.append(aria(el('nav', { className: 'turn' }, turn(notes[at - 1], say('Before this'), 'prev'), turn(notes[at + 1], say('Next'), 'next')), { label: say('More of this course') }));
 
   // ---------- drawings, from their descriptions ----------
-  const goal = () => (location.hash.length > 1 ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null);
+  /** The map and other notes call a card by its titles, as `#~…`: that finds it also after others were added before it. */
+  const goal = () => {
+    const name = decodeURIComponent(location.hash.slice(1)), node = name[0] === '~' && standing(web.now(here + name));
+    if (node) history.replaceState(null, '', `#${node.id}`);
+    return node || (name ? document.getElementById(name) : null);
+  };
   // a page still grows while fonts, drawings and formulas arrive: the wanted line is held in place until the reader moves
   let hold = null;
   const stay = (go) => { hold = go; go(); };

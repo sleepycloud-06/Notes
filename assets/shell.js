@@ -77,8 +77,8 @@ window.shell = (() => {
     const books = courses.map((c) => { const a = cover(el('a', { className: 'menu-row', href: `${root}index.html#${c.id}` }, seal(el('span', { className: 'seal' }), c.id, c.seal), title(el('span'), `name:${c.id}`, c.name)), c.id); a.dataset.place = c.id; return a; });
     const keep = el('button', { type: 'button', className: 'menu-row', onclick: () => { backup(); window.reader.toast(say('Your backup was saved to your downloads.')); remind(); } }, icon('save'), el('span'));
     const remind = () => { // only when there is something to lose, and no other device has it
-      const { marks, tries, done } = window.reader.mine, last = saved(), days = Math.floor((Date.now() - last) / 864e5);
-      keep.hidden = synced() || Object.keys(marks).length + Object.keys(tries).length + Object.keys(done).length === 0 || (last && days < 14);
+      const { marks, tries, done, links, points } = window.reader.mine, last = saved(), days = Math.floor((Date.now() - last) / 864e5);
+      keep.hidden = synced() || ![marks, tries, done, links, points].some((part) => Object.keys(part).length) || (last && days < 14);
       keep.lastChild.textContent = last ? say('Back up: last time {days} days ago', { days }) : say('Back up your marks');
     };
     watch(remind);

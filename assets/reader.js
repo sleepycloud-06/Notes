@@ -305,7 +305,7 @@ window.reader = (() => {
       if (!Object.keys(empty()).some((part) => read[part])) throw new Error();
       const got = clean(read);
       load();
-      const before = JSON.stringify(mine), size = () => Object.values(mine.marks).reduce((n, m) => n + Object.keys(m).length, 0), had = size();
+      const before = JSON.stringify(mine), size = () => [Object.values(mine.marks).reduce((n, m) => n + Object.keys(m).length, 0), Object.keys(mine.links).length, Object.keys(mine.points).length], had = size();
       change((m) => {
         for (const part of ['titles', 'icons', 'covers']) m[part] = { ...got[part], ...m[part] };
         for (const [d, n] of Object.entries(got.days)) m.days[d] = Math.max(m.days[d] ?? 0, n);
@@ -316,8 +316,8 @@ window.reader = (() => {
         for (const [page, x] of Object.entries(got.places)) if (x.at > (m.places[page]?.at ?? 0)) m.places[page] = x;
       });
       close();
-      const more = size() - had;
-      toast(more ? say('Backup loaded. {marks} added, and nothing you had was removed.', { marks: plural(more, 'mark') }) : say('Backup loaded. No new marks were in it, and nothing you had was removed.'), [[say('Undo'), () => change((m) => { for (const part of Object.keys(m)) delete m[part]; Object.assign(m, JSON.parse(before)); }, 'undo')]], true);
+      const [marks, links, points] = size().map((n, i) => n - had[i]), more = [marks && plural(marks, 'mark'), links && plural(links, 'connection'), points && plural(points, 'point')].filter(Boolean).join(say(', '));
+      toast(more ? say('Backup loaded. {marks} added, and nothing you had was removed.', { marks: more }) : say('Backup loaded. Nothing new was in it, and nothing you had was removed.'), [[say('Undo'), () => change((m) => { for (const part of Object.keys(m)) delete m[part]; Object.assign(m, JSON.parse(before)); }, 'undo')]], true);
     } catch { alert(say('This file is not a backup of your notes.')); }
   }
 
@@ -389,8 +389,9 @@ window.reader = (() => {
   const BLOCKS = '.rcard p, .rcard li, .rcard dd, .rcard figure, .rcard .tablewrap, .rulesbox p, .rulesbox li';
   const tidy = (s) => s.replace(/\s+/g, ' ').trim();
   const hash = (s) => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.codePointAt(0), 16777619); return (h >>> 0).toString(36); };
-  /** Lets the reader mark the paragraphs of a page. `list` is the place in the index that shows all marks. */
-  function annotate(main, here, list) {
+  /** Lets the reader mark the paragraphs of a page. `list` is the place in the index that shows all marks. `more` is one more thing
+      to do with a paragraph: [picture, words, action]. */
+  function annotate(main, here, list, more = null) {
     const blocks = new Map(), texts = new Map(), labels = new Map(), owner = new Map(), times = {};
     for (const node of main.querySelectorAll(BLOCKS)) {
       const drawn = node.matches('figure') && [...node.querySelectorAll('[data-draw]')].map((d) => d.dataset.draw).join(' ');
@@ -572,12 +573,13 @@ window.reader = (() => {
 
     // the little bar next to a paragraph: on a computer when the mouse is over it, on a phone after a tap
     let current = null, timer = 0, touch = false, picked = []; // `picked` are selected words
-    const star = aria(button('★', () => update(current, (x) => { if (x.s) delete x.s; else x.s = 1; }), 'star'), { label: say('Star') });
+    const star = aria(button('★', () => update(current, (x) => { if (x.s) delete x.s; else x.s = 1; }), 'star whole'), { label: say('Star') });
     const COLORS = { yellow: say('Highlight in yellow'), green: say('Highlight in green'), blue: say('Highlight in blue'), pink: say('Highlight in pink') };
     const inks = INKS.map((c) => aria(button(el('i', { className: `dot ${c}` }), () => (picked.length ? inkWords(c) : update(current, (x) => { if (x.c === c) delete x.c; else x.c = c; }))), { label: COLORS[c] }));
-    const bar = aria(el('div', { className: 'markbar', hidden: true }, star, ...inks, aria(button('✎', () => write(current)), { label: say('Write a note') })), { role: 'toolbar', label: say('Mark this paragraph') });
-    [star, ...inks].forEach((b) => { b.title = b.getAttribute('aria-label'); });
-    bar.lastChild.title = say('Write a note');
+    const pen = aria(button('✎', () => write(current), 'whole'), { label: say('Write a note') });
+    const extra = more ? [aria(button(more[0], () => { const node = blocks.get(current); hide(); more[2](node); }, 'whole'), { label: more[1] })] : [];
+    const bar = aria(el('div', { className: 'markbar', hidden: true }, star, ...inks, pen, ...extra), { role: 'toolbar', label: say('Mark this paragraph') });
+    for (const b of bar.children) b.title = b.getAttribute('aria-label');
     const press = () => { const x = get(current); star.setAttribute('aria-pressed', !!x.s); const c = picked.length ? mine.marks[here]?.[owner.get(picked[0].id) ?? picked[0].id]?.h?.find((p) => p.q === picked[0].q && p.k === picked[0].k)?.c : x.c; inks.forEach((b, i) => b.setAttribute('aria-pressed', c === INKS[i])); bar.classList.toggle('words', picked.length > 0); };
     const hide = () => { main.querySelectorAll('.aimed').forEach((n) => n.classList.remove('aimed')); bar.hidden = true; current = null; picked = []; };
     /** The bar for selected words stands right above them. */

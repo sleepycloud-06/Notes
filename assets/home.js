@@ -88,9 +88,9 @@
     room.start(mix(questions).sort((a, b) => rank(a) - rank(b)).slice(0, 5), { mixed: true });
   };
   const TOOLS = [['bolt', say('Quick five'), say('Mixed questions'), quick], ['timer', say('Focus timer'), say('With breaks'), async (b) => (await tools()).timer(b)], ['table', say('Periodic table'), say('And its trends'), async () => (await tools()).table()],
-    ['scales', say('Molar mass'), say('From a formula'), async () => (await tools()).mass()], ['constant', say('Constants'), say('And conversions'), async () => (await tools()).constants()]];
+    ['scales', say('Molar mass'), say('From a formula'), async () => (await tools()).mass()], ['constant', say('Constants'), say('And conversions'), async () => (await tools()).constants()], ['map', say('Knowledge map'), say('How it all connects'), 'map.html']];
   const toolbox = aria(el('div', { className: 'toolbox' }, ...TOOLS.map(([name, label, words, open], i) => {
-    const b = tint(button('', async () => {
+    const b = tint(typeof open === 'string' ? el('a', { className: 'tool', href: open }) : button('', async () => {
       if (b.getAttribute('aria-busy') === 'true') return;
       b.setAttribute('aria-busy', true);
       try { await open(b); } catch { toast(say('That did not load. Check your connection and try again.')); } finally { b.removeAttribute('aria-busy'); }
@@ -140,7 +140,7 @@
     views.set(course.id, cover(el('div', { className: 'view' },
       cover(el('div', { className: 'cover low art' }, window.plate(course.id), el('div', { className: 'label' },
         el('header', { className: 'top' }, el('div', { className: 'name' }, seal(el('span', { className: 'seal' }), course.id, course.seal), title(el('h1'), `name:${course.id}`, course.name)), title(el('p', { className: 'sub' }), `sub:${course.id}`, sub, true, (html) => html.replace(/ · /g, '<i class="gap"></i>'))),
-        el('div', { className: 'choices' }, el('a', { className: 'plain', href: `study.html#keys/${course.id}` }, say('All key points')), el('a', { className: 'plain', href: `study.html#exam/${course.id}` }, say('Exam practice'))))), course.id),
+        el('div', { className: 'choices' }, el('a', { className: 'plain', href: `study.html#keys/${course.id}` }, say('All key points')), el('a', { className: 'plain', href: `study.html#exam/${course.id}` }, say('Exam practice')), el('a', { className: 'plain', href: `map.html#${course.id}` }, say('On the map'))))), course.id),
       el('ol', { className: 'contents' }, ...rows)), course.id));
   }
   main.replaceChildren(...views.values(), foot);
