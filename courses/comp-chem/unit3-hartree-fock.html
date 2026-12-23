@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en" data-seal="计">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comp Chem, Unit 3: Hartree–Fock and What It Misses</title>
+<script src="../../assets/theme.js"></script>
+<link rel="stylesheet" href="../../assets/note.css">
+<script src="../../assets/note.js" defer></script>
+</head>
+<body>
+<div class="shell"><main><script type="text/note" data-parts="unit3/1-energy.md unit3/2-scf.md unit3/3-h2.md unit3/4-orbitals.md unit3/5-open-shells.md unit3/6-correlation.md unit3/7-lab.md">
+---
+title: Unit 3: Hartree–Fock and What It Misses
+kicker: Comp Chem · Study note · Unit 3
+lead: Let every electron move in the average field of all the others, and repeat until the field and the electrons agree. This idea gives 99% of the energy and a picture of orbitals that chemists use every day. The missing 1% is as large as a chemical bond, and the rest of the course is about getting it back.
+src: The blocks marked 讲解 explain each idea once more in Chinese. In section 7 you write your own Hartree–Fock program with `lab03_scf.py`. The orbital diagrams connect to the notes on [molecular orbitals](https://sleepycloud-06.github.io/Notes/courses/chem-201/unit2-molecular-orbitals.html).
+sources: the structure of the theory follows the usual textbooks (A. Szabo and N. Ostlund, *Modern Quantum Chemistry*; F. Jensen, *Introduction to Computational Chemistry*). Measured ionization energies of water are from photoelectron spectroscopy; bond energies of {N2} and {F2} are from the NIST database CCCBDB with the zero-point energy taken out. All calculated numbers were computed for these notes with PySCF 2.15.
+---
+
+## Before you start
+- **You need** [Unit 2](https://sleepycloud-06.github.io/Notes/courses/comp-chem/unit2-quantum-mechanics.html), above all the variational principle, the matrix equation \(\mathbf{Hc}=E\mathbf{Sc}\) and the Slater determinant.
+- **By the end** you can write down the energy of any determinant, follow a self-consistent field by hand for {H2}, read orbital energies critically, and say when a single determinant is not enough.
+- **The idea in one line:** the best single determinant, found by letting each electron feel the average of the others, again and again.
+- **Why learn it if this is a DFT course?** A DFT program runs the same loop with the same matrices. Only one term is different. Everything you learn here you use again in Unit 5.
+</script></main></div>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en" data-seal="计">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comp Chem, Unit 4: Basis Sets</title>
+<script src="../../assets/theme.js"></script>
+<link rel="stylesheet" href="../../assets/note.css">
+<script src="../../assets/note.js" defer></script>
+</head>
+<body>
+<div class="shell"><main><script type="text/note" data-parts="unit4/1-gaussians.md unit4/2-names.md unit4/3-convergence.md unit4/4-bsse.md unit4/5-heavy.md unit4/6-lab.md">
+---
+title: Unit 4: Basis Sets
+kicker: Comp Chem · Study note · Unit 4
+lead: Orbitals have to be drawn with something. The set of functions that a program uses for this decides how good the drawing can be and how long it takes. This unit explains why Gaussians are used, how to read names such as def2-TZVPD, how fast results converge, and which mistakes come from a set that is too small or lacks the right functions.
+src: The blocks marked 讲解 explain each idea once more in Chinese. The numbers come from `lab04_convergence.py` and `lab04_bsse.py` in [labs/comp-chem](https://github.com/sleepycloud-06/Notes/tree/main/labs/comp-chem).
+sources: the def2 basis sets are by F. Weigend and R. Ahlrichs, *Phys. Chem. Chem. Phys.* 2005, 7, 3297; the cc-pVXZ sets by T. H. Dunning, *J. Chem. Phys.* 1989, 90, 1007; the counterpoise correction by S. F. Boys and F. Bernardi, *Mol. Phys.* 1970, 19, 553. All numbers were calculated for these notes with PySCF 2.15.
+---
+
+## Before you start
+- **You need** the idea of a basis from [Unit 2, section 2](https://sleepycloud-06.github.io/Notes/courses/comp-chem/unit2-quantum-mechanics.html#s2), and the variational principle.
+- **By the end** you can read any basis set name, choose a set for a given task, notice when diffuse functions are missing, and correct an interaction energy for borrowed functions.
+- **The idea in one line:** a basis set is a box of building blocks; more blocks give a better picture, but the right kind of block matters more than the number.
+- **If you want only the recipe:** read section 2 and the notebook card of section 3.
+</script></main></div>
+</body>
+</html>

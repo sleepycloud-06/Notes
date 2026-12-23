@@ -447,6 +447,20 @@ window.CATALOG = {
           "covers": "Waves in a box, operators and matrices, vibrations and zero-point energy, the hydrogen atom, atomic units, the variational principle, the Born–Oppenheimer approximation, Slater determinants and exchange.",
           "topics": ["Schrödinger equation", "wavefunction", "particle in a box", "eigenvalues", "basis set", "harmonic oscillator", "zero-point energy", "Morse potential", "hydrogen atom", "atomic units", "variational principle", "Born–Oppenheimer", "Pauli principle", "Slater determinant", "exchange", "薛定谔方程", "变分原理", "零点能"],
           "updated": "2026-12-23"
+        },
+        {
+          "file": "unit3-hartree-fock.html",
+          "title": "Unit 3: Hartree–Fock and What It Misses",
+          "covers": "The energy of a determinant, Coulomb and exchange, the self-consistent field, H2 by hand, orbital energies and ionization, open shells and broken bonds, correlation, and the ladder from MP2 to CCSD(T).",
+          "topics": ["Hartree–Fock", "SCF", "Fock matrix", "density matrix", "Coulomb integral", "exchange integral", "DIIS", "Koopmans' theorem", "HOMO and LUMO", "UHF", "spin contamination", "correlation energy", "MP2", "CCSD(T)", "static correlation", "自洽场", "电子相关"],
+          "updated": "2026-12-23"
+        },
+        {
+          "file": "unit4-basis-sets.html",
+          "title": "Unit 4: Basis Sets",
+          "covers": "Why Gaussians, how to read names such as def2-TZVPD, polarization and diffuse functions, convergence and extrapolation, borrowed functions and the counterpoise correction, core potentials, density fitting and 3c methods.",
+          "topics": ["Gaussian functions", "contraction", "STO-3G", "def2-TZVP", "cc-pVTZ", "6-31G", "polarization functions", "diffuse functions", "basis set limit", "extrapolation", "BSSE", "counterpoise correction", "ghost atoms", "effective core potential", "density fitting", "r2SCAN-3c", "基组", "弥散函数", "基组叠加误差"],
+          "updated": "2026-12-23"
         }
       ]
     }
