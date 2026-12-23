@@ -84,6 +84,41 @@ window.CATALOG = {
           "covers": "Solomons chapter 8: adding HX and water, oxymercuration, hydroboration, halogens and halohydrins, oxidation and ozone, the same reactions on alkynes, and planning a synthesis.",
           "topics": ["Markovnikov's rule", "hydration", "oxymercuration", "hydroboration", "bromination", "halohydrins", "diols", "ozonolysis", "tautomers", "synthesis planning", "加成反应", "炔烃"],
           "updated": "2026-12-22"
+        },
+        {
+          "file": "honors-1-orbitals.html",
+          "title": "Honors 1: Orbitals That React",
+          "covers": "Honors supplement to Chapters 1, 3 and 6: molecular orbitals, bonding and antibonding, HOMO and LUMO, the orbital picture of SN2, E2 and additions, hyperconjugation, the gauche effect, hard and soft acids and bases, nucleophiles with two ends.",
+          "topics": ["molecular orbitals", "antibonding orbital", "HOMO", "LUMO", "frontier orbitals", "stereoelectronic effects", "hyperconjugation", "gauche effect", "anomeric effect", "HSAB", "ambident nucleophiles", "分子轨道", "前线轨道", "软硬酸碱", "荣誉补充"],
+          "updated": "2026-12-23"
+        },
+        {
+          "file": "honors-2-energy.html",
+          "title": "Honors 2: Energy, Rates and Evidence",
+          "covers": "Honors supplement to Chapters 3, 6 and 7: rate laws and the slow step, steady state and the common-ion effect, the Eyring equation and half-lives, enthalpy and entropy of activation, the Hammond postulate, kinetic and thermodynamic control, the Curtin–Hammett principle, isotope effects and other evidence for mechanisms.",
+          "topics": ["rate law", "rate-determining step", "steady state", "common-ion effect", "Eyring equation", "activation energy", "half-life", "activation entropy", "Hammond postulate", "kinetic control", "thermodynamic control", "Curtin–Hammett principle", "kinetic isotope effect", "reaction mechanism evidence", "反应动力学", "过渡态", "动力学控制", "同位素效应", "荣誉补充"],
+          "updated": "2026-12-23"
+        },
+        {
+          "file": "honors-3-shapes.html",
+          "title": "Honors 3: Shapes and Stereochemistry in Depth",
+          "covers": "Honors supplement to Chapters 4 and 5: allylic strain, half-chairs, twist-boats, medium rings and Bredt's rule, A values, prochirality with pro-R, pro-S, Re and Si, chirality of an axis, sulfoxides and amines, Fischer projections, resolution, kinetic resolution and asymmetric synthesis.",
+          "topics": ["allylic strain", "syn-pentane interaction", "half-chair", "twist-boat", "A values", "medium rings", "Bredt's rule", "topicity", "prochirality", "pro-R and pro-S", "Re and Si faces", "atropisomers", "axial chirality", "Fischer projection", "D and L", "resolution of enantiomers", "kinetic resolution", "enantiomeric excess", "构象分析", "烯丙基张力", "前手性", "轴手性", "费歇尔投影式", "拆分", "荣誉补充"],
+          "updated": "2026-12-23"
+        },
+        {
+          "file": "honors-4-substitution.html",
+          "title": "Honors 4: Substitution and Elimination in Depth",
+          "covers": "Honors supplement to Chapters 6 and 7: ion pairs and the border between SN1 and SN2, SN2 prime, neighboring group participation by carboxylate, acetate, aryl and alkene, phenonium ions, the 2-norbornyl cation, the scale from E1 to E1cB, leaving groups and Zaitsev or Hofmann products, stereospecific eliminations and dehalogenation.",
+          "topics": ["ion pairs", "borderline SN1 SN2", "SN2 prime", "neighboring group participation", "anchimeric assistance", "phenonium ion", "nonclassical ion", "norbornyl cation", "E1cB", "variable transition state", "Hofmann product", "stereospecific elimination", "dehalogenation", "离子对", "邻基参与", "非经典碳正离子", "消除反应", "荣誉补充"],
+          "updated": "2026-12-23"
+        },
+        {
+          "file": "honors-5-additions.html",
+          "title": "Honors 5: Additions, Selective and Asymmetric",
+          "covers": "Honors supplement to Chapter 8: which of two double bonds reacts first, directed reactions, iodolactonization, carbenes and Simmons–Smith cyclopropanation, cations that build rings, asymmetric hydroboration and the many products from boranes, Sharpless dihydroxylation, asymmetric hydrogenation, a first look at the Wacker oxidation and olefin metathesis.",
+          "topics": ["chemoselectivity", "directed epoxidation", "9-BBN", "iodolactonization", "halocyclization", "carbenes", "dichlorocarbene", "Simmons–Smith", "cyclopropanes", "polyene cyclization", "asymmetric hydroboration", "Sharpless dihydroxylation", "AD-mix", "asymmetric hydrogenation", "Wacker oxidation", "olefin metathesis", "Grubbs", "加成反应", "选择性", "卡宾", "环丙烷化", "不对称催化", "烯烃复分解", "荣誉补充"],
+          "updated": "2026-12-23"
         }
       ]
     },

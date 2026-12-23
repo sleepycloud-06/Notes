@@ -68,7 +68,7 @@ An epoxide with an OH group on the next carbon can open itself. In base the alko
 
 !draw OC[C@@H]1O[C@H]1C{(2S,3S)} ->{NaOH | H2O} C[C@H](O)[C@H]1CO1{center C2 inverted}
 
-Both epoxides are present in equilibrium. If you now add a strong nucleophile such as {C6H5S−}, only *one* product forms: the thiolate attacks the {CH2} of the second epoxide, the least crowded carbon of all. The first epoxide is used up as well, because it keeps turning into the second. The product does not tell you which epoxide was there in excess. It tells you which one reacts faster. (This is the Curtin–Hammett principle, see the honors supplement of Chem 220.)
+Both epoxides are present in equilibrium. If you now add a strong nucleophile such as {C6H5S−}, only *one* product forms: the thiolate attacks the {CH2} of the second epoxide, the least crowded carbon of all. The first epoxide is used up as well, because it keeps turning into the second. The product does not tell you which epoxide was there in excess. It tells you which one reacts faster. (This is the Curtin–Hammett principle, see [Honors 2](https://sleepycloud-06.github.io/Notes/courses/chem-220/honors-2-energy.html#s4).)
 
 ## Epoxides in life and in glue | Solomons 11.15A, 11.16
 - **Polyethers.** Ethylene oxide with a little {HO−} opens again and again, each time by the alkoxide of the last opening. The chain is poly(ethylene glycol), **PEG**, found in creams, laxatives and the shells of mRNA vaccines.
