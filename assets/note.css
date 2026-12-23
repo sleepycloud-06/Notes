@@ -430,7 +430,7 @@ mark { padding: 0 1px; color: inherit; background: color-mix(in srgb, #f5c400 38
 /* a phone shows one section of a note at a time */
 .paged main[data-view="all"] > .hero.past { display: none; }
 .paged main[data-view="all"] > :is(section, .partdiv, footer, .turn):not(.shown) { display: none; }
-@media (max-width: 640px) { html .katex-display { overflow: auto hidden; margin-block: 4px; padding-block: 4px; } html .katex.long { white-space: normal; } .katex-base { margin: .12em 0; } table:has(.katex) :is(th, td) { padding: 9px 7px; } } /* a phone may also break a long formula in a sentence */
+@media (max-width: 640px) { html .katex-display { overflow: auto hidden; margin-block: 4px; padding-block: 4px; } html .katex.long { white-space: normal; } .eq.copy .katex:has(.mtable) { display: block; overflow: auto hidden; } .katex-base { margin: .12em 0; } table:has(.katex) :is(th, td) { padding: 9px 7px; } } /* a phone may also break a long formula in a sentence. Fixed lines cannot break, so they scroll inside their frame */
 @media (max-width: 345px) { html .katex { font-size: .95em; } .katex .sign { font-size: calc(1em / .95); } } /* the smallest phones: long products do not break */
 @media (pointer: coarse) { .howto summary { padding-block: 10px; } }
 @media (prefers-reduced-motion: reduce) { .sidebar, .theme i, .theme i::before { transition: none; } }

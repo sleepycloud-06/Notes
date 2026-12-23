@@ -83,6 +83,7 @@ Inside text: `**bold**`, `*italic*`, `[link](#s2-c1)`, `->` `<->` `<=>` `=>` for
 
 - In a sentence, use only small formulas, and write fractions with a slash: `\(kq/r^2\)`, `\(\frac12 mv^2\)`.
 - A formula with a tall fraction, or with limits on a sum or an integral, goes between `\[` and `\]`. It gets a line of its own there, also in the middle of a paragraph. In `!eq` and `!copy` lines, `\(…\)` has the full size by itself. After a short label, such as "(a)" or in a `label ::` line, begin with `\(\displaystyle`.
+- A formula that is too wide breaks by itself after = or +, but never inside `aligned` or a matrix. A phone has room for about 30 characters, so give `aligned` one term or one step per line.
 - Never use `\cfrac` or `\dfrac`: next to small integrals and exponents they look too big. Let brackets grow with `\left(` and `\right)`.
 - Units are upright, after a thin space: `\(E=3.0\,\mathrm{V/m}\)`. A value that stands without a formula is plain text: `4 × 10^-14 J/m^3`, `30°`. So are ions and molecules: `{Na+}`, `{O2}`.
 - Commas and periods go after the `\)`.
