@@ -102,7 +102,9 @@ html[data-size="large"] { --read: 18px; }
 .pages .mine { font-size: 16px; line-height: 1.5; color: var(--plum); white-space: pre-line; }
 .tie > .plain { justify-self: start; min-height: 34px; margin: 2px 0 0 22px; padding: 3px 12px; font-size: 15px; border-color: transparent; }
 [data-of="point"] .two > .spot:first-child small, .group > .tie small, [data-of="course"] .spot small, .parts .spot small { display: none; } /* the note is known already */
-.tie.two > .spot:first-child::after { content: ""; position: absolute; top: calc(50% + 5px); left: 17px; height: calc(100% - 10px); border-left: 2px solid var(--off); } /* from one end to the other */
+.tie.two > .spot { isolation: isolate; }
+.tie.two > .spot::after { content: ""; position: absolute; z-index: -1; top: 0; bottom: 50%; left: 17px; border-left: 2px solid var(--off); } /* from one end to the other, behind the dots: each has half of the way */
+.tie.two > .spot:first-child::after { top: 50%; bottom: 0; }
 .group { padding: 2px 0 6px; }
 .group > .tie { margin-left: 34px; padding-block: 2px 8px; }
 .lit { background: var(--tint); border-radius: var(--r); }
