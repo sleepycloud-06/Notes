@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en" data-seal="计">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comp Chem, Unit 14: Surfaces, Catalysts and Porous Solids</title>
+<script src="../../assets/theme.js"></script>
+<link rel="stylesheet" href="../../assets/note.css">
+<script src="../../assets/note.js" defer></script>
+</head>
+<body>
+<div class="shell"><main><script type="text/note" data-parts="unit14/1-slabs.md unit14/2-adsorption.md unit14/3-volcano.md unit14/4-che.md unit14/5-pores.md unit14/6-lab.md">
+---
+title: Unit 14: Surfaces, Catalysts and Porous Solids
+kicker: Comp Chem · Study note · Unit 14
+lead: Most chemistry of industry happens on surfaces, and a growing part of it at electrodes and in the pores of crystals. This unit shows how to build a surface in a computer, how to calculate the strength of adsorption, why the best catalyst binds neither too weakly nor too strongly, how to include the voltage of an electrode, and how gases fill a porous solid.
+src: The blocks marked 讲解 explain each idea once more in Chinese. The lab uses `lab14_hydrogen.py` and the environment “solids”.
+sources: B. Hammer and J. K. Nørskov, *Adv. Catal.* 2000, 45, 71 (d band model); J. K. Nørskov et al., *J. Electrochem. Soc.* 2005, 152, J23 (hydrogen evolution) with the measured currents as collected again by T. T. Yang et al., *Catal. Sci. Technol.* 2021, 11, 6832; J. K. Nørskov et al., *J. Phys. Chem. B* 2004, 108, 17886 (computational hydrogen electrode); J. Rossmeisl, A. Logadottir and J. K. Nørskov, *Chem. Phys.* 2005, 319, 178, and I. C. Man et al., *ChemCatChem* 2011, 3, 1159 (scaling relations). The adsorption energies were calculated for these notes with GPAW and PBE.
+---
+
+## Before you start
+- **You need** crystals, k-points and lattice constants from [Unit 13](https://sleepycloud-06.github.io/Notes/courses/comp-chem/unit13-solids.html), and free energies from Unit 7.
+- **By the end** you can set up a slab, define and correct an adsorption energy, explain a volcano plot, draw a free energy diagram for an electrode reaction at any voltage, and turn a binding energy in a pore into an amount of gas.
+- **The idea in one line:** find the one binding energy that controls the reaction, and calculate it for many materials.
+</script></main></div>
+</body>
+</html>

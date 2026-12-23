@@ -428,7 +428,6 @@ window.CATALOG = {
     {
       "id": "comp-chem",
       "name": "Computational Chemistry and DFT",
-      "zh": "计算化学与密度泛函理论",
       "code": "Comp Chem",
       "term": "Self-study, winter 2026–27",
       "seal": "计",
@@ -508,6 +507,13 @@ window.CATALOG = {
           "title": "Unit 13: Crystals and Bands",
           "covers": "From molecular orbitals to bands, Bloch's theorem, k-points, plane-wave cutoff and PAW, lattice constants and bulk modulus, band structures and the gap problem, smearing, and DFT+U.",
           "topics": ["band structure", "Bloch theorem", "Brillouin zone", "k-points", "plane waves", "cutoff energy", "PAW", "lattice constant", "bulk modulus", "band gap", "HSE06", "density of states", "DFT+U", "silicon", "能带", "晶格常数", "带隙"],
+          "updated": "2026-12-23"
+        },
+        {
+          "file": "unit14-surfaces.html",
+          "title": "Unit 14: Surfaces, Catalysts and Porous Solids",
+          "covers": "Slab models and surface energy, adsorption energies, the d band model, scaling relations and volcano plots, the computational hydrogen electrode, and gas adsorption in porous crystals with Langmuir and GCMC.",
+          "topics": ["slab model", "surface energy", "adsorption energy", "d-band center", "scaling relations", "volcano plot", "Sabatier principle", "hydrogen evolution", "oxygen evolution", "computational hydrogen electrode", "MOF", "CO2 capture", "Langmuir isotherm", "GCMC", "表面吸附", "火山图", "多孔材料"],
           "updated": "2026-12-23"
         },
         {

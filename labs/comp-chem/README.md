@@ -32,6 +32,7 @@ python lab01_water.py
 | `lab09_benchmark.py` | a small benchmark of your own | 25 min |
 | `lab09_reference.py` | the reference values for it (already done) | 2 h |
 | `lab13_silicon.py` | silicon: convergence, lattice constant, bands (environment solids) | 10 min |
+| `lab14_hydrogen.py` | hydrogen on metal surfaces (environment solids) | 25 min |
 | `lab15_argon.py` | molecular dynamics of liquid argon | 1 min |
 | `lab15_methods.py` | force field, xTB and DFT for one torsion | 5 min |
 

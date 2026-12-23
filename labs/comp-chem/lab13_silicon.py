@@ -1,5 +1,7 @@
 """Lab 13: crystalline silicon with plane waves. How many k-points, which cutoff, which lattice constant, and the band gap.
 Needs the environment "solids".    Run:  python lab13_silicon.py   (about 10 minutes)"""
+import os
+os.environ["OMP_NUM_THREADS"] = "1"              # GPAW is much faster with one thread; set this before the other imports
 import numpy as np
 from ase.build import bulk
 from ase.eos import EquationOfState
