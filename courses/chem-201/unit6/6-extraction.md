@@ -1,6 +1,6 @@
-# Getting metals out of their ores | Weller ch. 6 · the Ellingham diagram
+# Getting metals out of their ores | Weller 6.17–6.19 · the Ellingham diagram
 
-## Which reducing agent is strong enough? | Weller ch. 6
+## Which reducing agent is strong enough? | Weller 6.17(a)
 Most metals are found as oxides, or as sulfides that are first burned to oxides. To get the metal, something else must take the oxygen away. Carbon is the cheapest candidate. When does it work?
 
 Compare the free energies. Write every oxidation for the *same* amount of oxygen, one mole of {O2}, and plot ΔG° against temperature. This is an **Ellingham diagram**.
@@ -17,7 +17,7 @@ Why? Take the reaction of the lower line forward and the reaction of the upper l
 
 碳的线往下走，所以温度够高时，几乎能还原所有氧化物。交点就是最低温度。
 
-## Why the lines go up, and one goes down | Weller ch. 6
+## Why the lines go up, and one goes down | Weller 6.17(a)
 The slope of a line is −ΔS°, because ΔG° = ΔH° − TΔS°.
 
 - **Metal + {O2} -> solid oxide:** a gas disappears. Entropy falls, so the line **rises**. The slopes are nearly the same, because in every case one mole of gas is lost.
@@ -30,7 +30,7 @@ This is the gift of carbon. If you heat enough, its line sooner or later passes 
 2. **Crossing:** −544 + 0.138 T = −221 − 0.179 T, so 0.317 T = 323 and T = **1019 K**, about 750 °C.
 3. **Above this temperature** the carbon line is lower: 2 FeO + 2 C -> 2 Fe + 2 CO has a negative ΔG°. The blast furnace is much hotter, up to 2000 °C at the bottom.
 
-## Three groups of metals | Weller ch. 6
+## Three groups of metals | Weller 6.17(b)–6.19
 - **Gold, silver, platinum:** their oxides fall apart when heated. The silver line reaches zero near 200 °C, and above that the oxide gives the metal and {O2} by itself.
 - **Iron, zinc, tin, lead, copper:** carbon works.
 - **Aluminum, magnesium, calcium:** the lines lie so low that carbon would need more than 2000 °C. These metals are made by **electrolysis**. For aluminum, {Al2O3} is dissolved in molten cryolite, {Na3AlF6}, at about 950 °C, and electrons do the work.

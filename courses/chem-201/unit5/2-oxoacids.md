@@ -1,6 +1,6 @@
-# Aqua ions, oxoacids and oxides | Weller ch. 5 · who pulls on the O–H bond
+# Aqua ions, oxoacids and oxides | Weller 5.2–5.5 · who pulls on the O–H bond
 
-## Metal ions are acids | Weller ch. 5
+## Metal ions are acids | Weller 5.2
 A solution of iron(III) chloride is sour enough to attack metal. No {H+} was put in. Where does it come from? The {Fe^3+} ion is surrounded by six water molecules. Its charge pulls electrons from their O–H bonds, and one of them loses a proton:
 
 !eq {[Fe(OH2)6]^3+} + {H2O} <=> {[Fe(OH)(OH2)5]^2+} + {H3O+}
@@ -19,7 +19,7 @@ Many ions of the d block and p block are more acidic than expected ({Hg^2+}, {Cu
 
 d 区和 p 区的离子（如 {Hg^2+}、{Cu^2+}）比预测的更酸，因为 M–O 键有共价成分。
 
-## Pauling’s rules for oxoacids | Weller ch. 5
+## Pauling’s rules for oxoacids | Weller 5.3
 Most acids of the nonmetals have the form {O_pE(OH)_q}: a central atom E with p oxygen atoms without hydrogen, and q OH groups. Only the first number counts for the strength. Each =O pulls electrons away from the O–H bond and also shares the negative charge that is left behind.
 
 !copy 1. pK_a ≈ **8 − 5p**, where p is the number of O atoms *without* H. 2. Each further proton is harder to remove: pK_a goes up by about **5**.
@@ -40,7 +40,7 @@ Most acids of the nonmetals have the form {O_pE(OH)_q}: a central atom E with p 
 
 陷阱：看化学式数错 p。亚磷酸 {H3PO3} 有一个 P–H 键，所以 p = 1，是二元酸。碳酸也特别：测到的 6.4 比预测的 3 弱得多，因为溶液里大部分是 {CO2}，真正的 {H2CO3} 很少，它自己的 pK_a 约 3.6。
 
-## Oxides | Weller ch. 5
+## Oxides | Weller 5.4–5.5
 Add water to an oxide, and you see its character. {SO3} gives sulfuric acid, so it is an **acidic oxide**. CaO gives {Ca(OH)2}, a **basic oxide**. An **amphoteric oxide** reacts with acids *and* with bases:
 
 !eq {Al2O3} + 6 {H3O+} + 3 {H2O} -> 2 {[Al(OH2)6]^3+}: as a base

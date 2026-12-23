@@ -1,6 +1,6 @@
-# Potentials | Weller ch. 6 · who takes the electrons
+# Potentials | Weller 6.1–6.6 · who takes the electrons
 
-## Half-reactions | Weller ch. 6
+## Half-reactions | Weller 6.1
 In a redox reaction electrons go from one substance to another. It helps to write the two halves separately, both as reductions:
 
 !eq {Fe^3+} + {e-} -> {Fe^2+} · E° = +0.77 V
@@ -22,7 +22,7 @@ E° 越高，越想得电子。两个电对放在一起，**高电势的那一�
 
 注意：每个半反应都写成还原的方向再查表。减的时候不要改符号，直接“高减低”。
 
-## Potential and free energy | Weller ch. 6
+## Potential and free energy | Weller 6.2, 6.4
 The potential is free energy for each electron:
 
 !copy Free energy and potential: ΔG° = −n F E°
@@ -39,7 +39,7 @@ This is why there is no salt {FeI3} in water. Bromine has +1.09 V, so {Fe^3+} do
 
 !copy Do not multiply E° when you multiply a half-reaction. A potential is energy *per electron*.
 
-## When conditions are not standard | Weller ch. 6
+## When conditions are not standard | Weller 6.5–6.6
 E° is valid for concentrations of 1 mol/L and gases at 1 bar. For anything else use the **Nernst equation**:
 
 !copy E = E° − (0.0592 V/n) × log Q
@@ -61,6 +61,26 @@ If a half-reaction has m protons and n electrons, the slope is −0.0592 × m/n 
 所以 {MnO4-}、{Cr2O7^2-} 这类含氧的氧化剂在**酸性**里更强，因为它们的半反应要消耗很多 H^{+}。
 
 ΔG 可以相加，E 不能直接相加。这一点在 Latimer 图里最重要。
+
+## What makes a metal noble? | Weller 6.3
+A potential hides three steps. To bring a metal into solution, the solid must be broken into atoms, the atoms must be ionized, and the ions are then welcomed by water. The same three steps exist for hydrogen. If the sum for the metal is *smaller* than the sum for hydrogen, the metal goes into solution and hydrogen gas is set free.
+
+<svg xmlns="http://www.w3.org/2000/svg" width="344.7" height="172" viewBox="0 0 344.7 172" role="img" aria-label="Table. kJ/mol, Na, H, Ag; to single atoms, 109, 218, 284; ionization, 502, 1312, 735; hydration of the ion, −406, −1085, −468; sum, 205, 445, 551; E°, −2.71 V, 0, +0.80 V" font-size="13" fill="var(--ink)"><text x="13" y="20.5" font-size="12" fill="var(--muted)" font-weight="700">kJ/mol</text><text x="190.8" y="20.5" text-anchor="middle" font-size="12" fill="var(--muted)" font-weight="700">Na</text><text x="250.5" y="20.5" text-anchor="middle" font-size="12" fill="var(--muted)" font-weight="700">H</text><text x="310.2" y="20.5" text-anchor="middle" font-size="12" fill="var(--muted)" font-weight="700">Ag</text><path d="M2 30L342.7 30" fill="none" stroke="var(--ink)" stroke-width="1.4"/><text x="13" y="48.5" font-weight="700">to single atoms</text><text x="190.8" y="48.5" text-anchor="middle">109</text><text x="250.5" y="48.5" text-anchor="middle">218</text><text x="310.2" y="48.5" text-anchor="middle">284</text><path d="M2 58L342.7 58" fill="none" stroke="var(--muted)" stroke-width="0.8" opacity="0.45"/><text x="13" y="76.5" font-weight="700">ionization</text><text x="190.8" y="76.5" text-anchor="middle">502</text><text x="250.5" y="76.5" text-anchor="middle">1312</text><text x="310.2" y="76.5" text-anchor="middle">735</text><path d="M2 86L342.7 86" fill="none" stroke="var(--muted)" stroke-width="0.8" opacity="0.45"/><text x="13" y="104.5" font-weight="700">hydration of the ion</text><text x="190.8" y="104.5" text-anchor="middle">−406</text><text x="250.5" y="104.5" text-anchor="middle">−1085</text><text x="310.2" y="104.5" text-anchor="middle">−468</text><path d="M2 114L342.7 114" fill="none" stroke="var(--muted)" stroke-width="0.8" opacity="0.45"/><text x="13" y="132.5" font-weight="700"><tspan font-weight="700">sum</tspan></text><text x="190.8" y="132.5" text-anchor="middle"><tspan font-weight="700">205</tspan></text><text x="250.5" y="132.5" text-anchor="middle"><tspan font-weight="700">445</tspan></text><text x="310.2" y="132.5" text-anchor="middle"><tspan font-weight="700">551</tspan></text><path d="M2 142L342.7 142" fill="none" stroke="var(--muted)" stroke-width="0.8" opacity="0.45"/><text x="13" y="160.5" font-weight="700">E°</text><text x="190.8" y="160.5" text-anchor="middle">−2.71 V</text><text x="250.5" y="160.5" text-anchor="middle">0</text><text x="310.2" y="160.5" text-anchor="middle">+0.80 V</text></svg>
+
+{Na+} and {Ag+} have a similar size and similar hydration. The difference lies in the metal: silver atoms hold together strongly in the solid and hold their electron tightly. So most noble metals are noble because of strong metallic bonds and high ionization energies.
+
+**From {M^2+} to {M^3+}** no solid has to be broken. Here the third ionization energy decides:
+
+<svg xmlns="http://www.w3.org/2000/svg" width="441.7" height="88" viewBox="0 0 441.7 88" role="img" aria-label="Table. V, Cr, Mn, Fe, Co; third ionization energy, 2828, 2987, 3247, 2957, 3232; E°(M3+/M2+), −0.26, −0.42, +1.51, +0.77, +1.92" font-size="13" fill="var(--ink)"><text x="13" y="20.5" font-size="12" fill="var(--muted)" font-weight="700"></text><text x="203.9" y="20.5" text-anchor="middle" font-size="12" fill="var(--muted)" font-weight="700">V</text><text x="256.3" y="20.5" text-anchor="middle" font-size="12" fill="var(--muted)" font-weight="700">Cr</text><text x="308.7" y="20.5" text-anchor="middle" font-size="12" fill="var(--muted)" font-weight="700">Mn</text><text x="361.1" y="20.5" text-anchor="middle" font-size="12" fill="var(--muted)" font-weight="700">Fe</text><text x="413.5" y="20.5" text-anchor="middle" font-size="12" fill="var(--muted)" font-weight="700">Co</text><path d="M2 30L439.7 30" fill="none" stroke="var(--ink)" stroke-width="1.4"/><text x="13" y="48.5" font-weight="700">third ionization energy</text><text x="203.9" y="48.5" text-anchor="middle">2828</text><text x="256.3" y="48.5" text-anchor="middle">2987</text><text x="308.7" y="48.5" text-anchor="middle">3247</text><text x="361.1" y="48.5" text-anchor="middle">2957</text><text x="413.5" y="48.5" text-anchor="middle">3232</text><path d="M2 58L439.7 58" fill="none" stroke="var(--muted)" stroke-width="0.8" opacity="0.45"/><text x="13" y="76.5" font-weight="700">E°(M<tspan dy="-4.7" font-size="9.6">3+</tspan><tspan dy="4.7">/M</tspan><tspan dy="-4.7" font-size="9.6">2+</tspan><tspan dy="4.7">)</tspan></text><text x="203.9" y="76.5" text-anchor="middle">−0.26</text><text x="256.3" y="76.5" text-anchor="middle">−0.42</text><text x="308.7" y="76.5" text-anchor="middle">+1.51</text><text x="361.1" y="76.5" text-anchor="middle">+0.77</text><text x="413.5" y="76.5" text-anchor="middle">+1.92</text></svg>
+
+{Mn^2+} has a half-filled shell, 3d^5, and gives up its electron badly. So {Mn^3+} is a strong oxidizing agent. {Fe^2+}, 3d^6, loses an electron from its only pair more easily. Chromium lies lower than its ionization energy suggests, because {Cr^3+} gains so much ligand-field energy in water (Unit 9).
+
+### 讲解: 电势是三项之和
+金属进入溶液要经过三步：固体拆成原子（原子化焓）、原子电离（电离能）、离子水合（放热）。和氢的三步之和（445）比：比它小的金属是活泼金属，比它大的是贵金属。
+
+Na 和 Ag 的离子大小差不多，水合热也差不多。银之所以“贵”，是因为金属键强、电离能高。
+
+{M^3+}/{M^2+} 不涉及固体，主要看**第三电离能**：{Mn^2+} 是半满的 3d^5，很难再失去电子，所以 {Mn^3+} 是强氧化剂。
 
 ## Common confusions | why each one is tempting
 - **“A positive E° of the reaction means a fast reaction.”** It says only that the reaction *can* run. Permanganate should oxidize water, but in the bottle it does so very slowly.

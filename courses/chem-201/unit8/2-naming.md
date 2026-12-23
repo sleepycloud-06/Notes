@@ -1,6 +1,6 @@
-# Naming, step by step | Weller ch. 7 · from formula to name and back
+# Naming, step by step | Weller 7.2 · from formula to name and back
 
-## The words | Weller ch. 7
+## The words | Weller 7.2
 A name lists the same things as a formula. You need three small word lists.
 
 **Ligands.** Negative ligands end in **-ido** (or -o in older books). Neutral ones keep their name, with four exceptions.
@@ -11,7 +11,7 @@ A name lists the same things as a formula. You need three small word lists.
 
 **Metals in an anion** end in **-ate**, some with their Latin stem: Fe ferrate, Cu cuprate, Ag argentate, Au aurate, Sn stannate, Pb plumbate. The others: cobaltate, nickelate, platinate, chromate, manganate, zincate.
 
-## From formula to name | Weller ch. 7
+## From formula to name | Weller 7.2
 <svg xmlns="http://www.w3.org/2000/svg" width="440" height="196" viewBox="0 0 440 196" role="img" aria-label="How a name is built: ligands in alphabetical order with prefixes, then the metal with its oxidation state, then the anion outside" font-size="13.5" fill="var(--ink)"><text x="220" y="34" text-anchor="middle" font-size="19" font-weight="700">[CoCl(NH<tspan dy="4.9" font-size="14.1">3</tspan><tspan dy="-4.9">)</tspan><tspan dy="4.9" font-size="14.1">5</tspan><tspan dy="-4.9">]Cl</tspan><tspan dy="4.9" font-size="14.1">2</tspan></text><text x="220" y="92" text-anchor="middle" font-size="18" font-weight="700" xml:space="preserve"><tspan fill="var(--arrow)">penta</tspan><tspan fill="var(--move)">ammine</tspan><tspan fill="var(--move)">chlorido</tspan><tspan fill="var(--ink)">cobalt</tspan><tspan fill="var(--kaki)">(III)</tspan><tspan fill="var(--plum)"> chloride</tspan></text><path d="M72 100L40 128" fill="none" stroke="var(--arrow)" stroke-width="1.2"/><text x="40" y="144" text-anchor="middle" font-size="12.5" fill="var(--arrow)">how</text><text x="40" y="160" text-anchor="middle" font-size="12.5" fill="var(--arrow)">many</text><path d="M166 100L126 128" fill="none" stroke="var(--move)" stroke-width="1.2"/><text x="126" y="144" text-anchor="middle" font-size="12.5" fill="var(--move)">ligands,</text><text x="126" y="160" text-anchor="middle" font-size="12.5" fill="var(--move)">alphabetical</text><path d="M262 100L230 128" fill="none" stroke="var(--ink)" stroke-width="1.2"/><text x="230" y="144" text-anchor="middle" font-size="12.5">metal</text><path d="M303 100L296 128" fill="none" stroke="var(--kaki)" stroke-width="1.2"/><text x="296" y="144" text-anchor="middle" font-size="12.5" fill="var(--kaki)">oxidation</text><text x="296" y="160" text-anchor="middle" font-size="12.5" fill="var(--kaki)">state</text><path d="M357 100L388 128" fill="none" stroke="var(--plum)" stroke-width="1.2"/><text x="388" y="144" text-anchor="middle" font-size="12.5" fill="var(--plum)">anion</text><text x="388" y="160" text-anchor="middle" font-size="12.5" fill="var(--plum)">outside</text><text x="220" y="186" text-anchor="middle" font-size="12" fill="var(--muted)">read the name from left to right</text></svg>
 !cap The five parts of a name.
 
@@ -37,7 +37,7 @@ A name lists the same things as a formula. You need three small word lists.
 
 注意两个 m：ammine 是配体 {NH3}，amine 是有机胺。
 
-## From name to formula | Weller ch. 7
+## From name to formula | Weller 7.2
 Go backward. Cut the long word into pieces, starting from the metal.
 
 ### Worked example: tetraammine­dichlorido­chromium(III) chloride
@@ -60,7 +60,7 @@ In a formula the metal comes first, then the ligands, in alphabetical order of t
 
 名字以 -ate 结尾 → 方括号带负电 → 外面是阳离子。名字里金属是普通英文名 → 方括号带正电或中性。
 
-## Extra signs | Weller ch. 7
+## Extra signs | Weller 7.2
 - ***cis*, *trans*, *fac*, *mer*, Δ, Λ** stand in front of the name: *cis*-diammine­dichlorido­platinum(II).
 - **κ** names the donor atom if there is a choice: thiocyanato-κ*S* or thiocyanato-κ*N*.
 - **μ** marks a bridge: μ-oxido.

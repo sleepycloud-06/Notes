@@ -209,29 +209,29 @@ window.CATALOG = {
         {
           "file": "unit5-acids-and-bases.html",
           "title": "Unit 5: Acids and Bases",
-          "covers": "Weller chapter 5: Brønsted acids and leveling, aqua acids and oxoacids, oxides, Lewis acids and bases, hard and soft, and acids in other solvents, up to superacids.",
-          "topics": ["Brønsted acids", "leveling", "aqua acids", "oxoacids", "Pauling's rules", "amphoteric oxides", "Lewis acids", "boron halides", "hard and soft acids and bases", "HSAB", "superacids", "frustrated Lewis pairs", "酸碱", "路易斯酸", "软硬酸碱", "超强酸"],
+          "covers": "Weller chapter 5: Brønsted acids, proton affinity, polyprotic acids and leveling, aqua acids and oxoacids, oxides, Lewis acids and bases, hard and soft, E and C parameters, and acids in other solvents, up to superacids, with problems in exam style.",
+          "topics": ["Brønsted acids", "proton affinity", "polyprotic acids", "leveling", "aqua acids", "oxoacids", "Pauling's rules", "amphoteric oxides", "Lewis acids", "boron halides", "hard and soft acids and bases", "HSAB", "Drago–Wayland equation", "superacids", "frustrated Lewis pairs", "酸碱", "路易斯酸", "软硬酸碱", "超强酸"],
           "updated": "2026-12-22"
         },
         {
           "file": "unit6-redox.html",
           "title": "Unit 6: Oxidation and Reduction",
-          "covers": "Weller chapter 6: standard potentials, the Nernst equation, what water allows, disproportionation, Latimer and Frost diagrams, Pourbaix diagrams, the effect of ligands, and the Ellingham diagram.",
-          "topics": ["standard potential", "Nernst equation", "stability field of water", "disproportionation", "comproportionation", "Latimer diagram", "Frost diagram", "Pourbaix diagram", "complexation and potential", "Ellingham diagram", "extraction of metals", "氧化还原", "标准电势", "歧化", "能斯特方程"],
+          "covers": "Weller chapter 6: standard potentials, the Nernst equation, why metals are noble, what water allows, disproportionation, Latimer and Frost diagrams, Pourbaix diagrams, the effect of ligands, and the Ellingham diagram, with problems in exam style.",
+          "topics": ["standard potential", "Nernst equation", "hydration enthalpy", "noble metals", "stability field of water", "disproportionation", "comproportionation", "Latimer diagram", "Frost diagram", "Pourbaix diagram", "complexation and potential", "Ellingham diagram", "extraction of metals", "氧化还原", "标准电势", "歧化", "能斯特方程"],
           "updated": "2026-12-22"
         },
         {
           "file": "unit7-main-group.html",
           "title": "Unit 7: Main-Group Chemistry",
-          "covers": "Weller chapters 9 to 19, selected topics: periodic patterns, hydrogen and hydrides, Groups 1 and 2, boron clusters and Wade's rules, carbon and silicates, nitrogen to sulfur, halogens and xenon.",
-          "topics": ["diagonal relationship", "inert pair effect", "hydrides", "hydrogen bond", "alkali metals", "crown ethers", "solvated electrons", "boranes", "Wade's rules", "silicates", "silicones", "Haber process", "Ostwald process", "phosphorus", "sulfuric acid", "interhalogens", "xenon fluorides", "主族元素", "惰性电子对", "硼烷", "硅酸盐"],
+          "covers": "Weller chapters 9 to 19, selected topics: periodic patterns, hydrogen and hydrides, Groups 1 and 2, boron clusters and Wade's rules, carbon and silicates, nitrogen to sulfur, halogens and xenon, with problems in exam style.",
+          "topics": ["diagonal relationship", "inert pair effect", "alternation effect", "hydrides", "hydrogen bond", "alkali metals", "crown ethers", "solvated electrons", "boranes", "Wade's rules", "silicates", "silicones", "Haber process", "Ostwald process", "phosphorus", "sulfuric acid", "interhalogens", "xenon fluorides", "主族元素", "惰性电子对", "硼烷", "硅酸盐"],
           "updated": "2026-12-22"
         },
         {
           "file": "unit8-coordination-compounds.html",
           "title": "Unit 8: Coordination Compounds",
-          "covers": "Weller chapter 7: ligands, oxidation state and d-electron count, naming complexes in both directions, coordination numbers and shapes, isomers, and what makes a complex stable (chelate effect, Irving–Williams series).",
-          "topics": ["ligands", "chelates", "denticity", "oxidation state", "d-electron count", "naming complexes", "coordination number", "geometry", "cis and trans", "fac and mer", "optical isomers", "linkage isomers", "formation constants", "chelate effect", "Irving–Williams series", "配合物", "命名", "配体", "异构体", "螯合效应", "稳定常数"],
+          "covers": "Weller chapter 7: ligands, oxidation state and d-electron count, naming complexes in both directions, coordination numbers and shapes, isomers (with Δ and Λ), and what makes a complex stable (chelate effect, Irving–Williams series), with problems in exam style.",
+          "topics": ["ligands", "chelates", "denticity", "oxidation state", "d-electron count", "naming complexes", "coordination number", "geometry", "cis and trans", "fac and mer", "optical isomers", "Δ and Λ", "bite angle", "linkage isomers", "formation constants", "chelate effect", "Irving–Williams series", "配合物", "命名", "配体", "异构体", "螯合效应", "稳定常数"],
           "updated": "2026-12-22"
         },
         {

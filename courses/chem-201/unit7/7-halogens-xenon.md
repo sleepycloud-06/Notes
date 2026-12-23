@@ -1,6 +1,6 @@
-# Halogens and xenon | Weller ch. 18–19 · the greedy and the noble
+# Halogens and xenon | Weller 18.1–18.13, 19.5–19.7 · the greedy and the noble
 
-## The halogens | Weller ch. 18
+## The halogens | Weller 18.1–18.6
 Every halogen atom lacks one electron. So the elements are oxidizing agents, and their strength falls down the group.
 
 <svg xmlns="http://www.w3.org/2000/svg" width="430.5" height="148" viewBox="0 0 430.5 148" role="img" aria-label="Table. F2, Cl2, Br2, I2; at 25 °C, pale yellow gas, green gas, red liquid, black solid; E° / V, +2.87, +1.36, +1.09, +0.54; bond / kJ mol−1, 159, 242, 193, 151" font-size="13" fill="var(--ink)"><text x="13" y="20.5" font-size="12" fill="var(--muted)" font-weight="700"></text><text x="131.3" y="20.5" text-anchor="middle" font-size="12" fill="var(--muted)" font-weight="700">F<tspan dy="3.1" font-size="8.9">2</tspan></text><text x="218.8" y="20.5" text-anchor="middle" font-size="12" fill="var(--muted)" font-weight="700">Cl<tspan dy="3.1" font-size="8.9">2</tspan></text><text x="300.6" y="20.5" text-anchor="middle" font-size="12" fill="var(--muted)" font-weight="700">Br<tspan dy="3.1" font-size="8.9">2</tspan></text><text x="384.7" y="20.5" text-anchor="middle" font-size="12" fill="var(--muted)" font-weight="700">I<tspan dy="3.1" font-size="8.9">2</tspan></text><path d="M2 30L428.5 30" fill="none" stroke="var(--ink)" stroke-width="1.4"/><text x="13" y="56.5" font-weight="700">at 25 °C</text><text x="131.3" y="48.5" text-anchor="middle">pale yellow</text><text x="131.3" y="64.5" text-anchor="middle">gas</text><text x="218.8" y="56.5" text-anchor="middle">green gas</text><text x="300.6" y="56.5" text-anchor="middle">red liquid</text><text x="384.7" y="56.5" text-anchor="middle">black solid</text><path d="M2 74L428.5 74" fill="none" stroke="var(--muted)" stroke-width="0.8" opacity="0.45"/><text x="13" y="92.5" font-weight="700">E° / V</text><text x="131.3" y="92.5" text-anchor="middle">+2.87</text><text x="218.8" y="92.5" text-anchor="middle">+1.36</text><text x="300.6" y="92.5" text-anchor="middle">+1.09</text><text x="384.7" y="92.5" text-anchor="middle">+0.54</text><path d="M2 102L428.5 102" fill="none" stroke="var(--muted)" stroke-width="0.8" opacity="0.45"/><text x="13" y="120.5" font-weight="700">bond / kJ</text><text x="13" y="136.5" font-weight="700">mol<tspan dy="-4.7" font-size="9.6">−1</tspan></text><text x="131.3" y="128.5" text-anchor="middle">159</text><text x="218.8" y="128.5" text-anchor="middle">242</text><text x="300.6" y="128.5" text-anchor="middle">193</text><text x="384.7" y="128.5" text-anchor="middle">151</text></svg>
@@ -18,14 +18,14 @@ Two facts about **fluorine** explain its extreme behavior. The F–F bond is wea
 
 键能的反常：F–F（159）比 Cl–Cl（242）弱。
 
-## Halogens with each other | Weller ch. 18
+## Halogens with each other | Weller 18.10
 **Interhalogens** have the formula {XY_n}, with n = 1, 3, 5 or 7. The larger, less electronegative atom X sits in the middle: {ClF3}, {BrF5}, {IF7}. The number n is always odd, because each halogen atom brings an odd number of electrons and radicals are avoided. Their shapes come from VSEPR.
 
 They are violent fluorinating agents, and Lewis acids and bases at the same time: {ClF3} + {SbF5} -> {[ClF2]+} {[SbF6]-}, and {ClF3} + CsF -> {Cs+} {[ClF4]-}.
 
 **Oxoacids** of chlorine run from HClO to {HClO4}. Acid strength grows with the number of oxygen atoms (Pauling’s rule), and the speed as an oxidizing agent falls. Perchlorates look harmless in cold solution but explode when they are dry and meet organic matter.
 
-## Xenon, no longer noble | Weller ch. 19
+## Xenon, no longer noble | Weller 19.5–19.7
 In 1962 Neil Bartlett saw that {PtF6} takes an electron from {O2} and gives the salt {[O2]+} {[PtF6]-}. He looked up the ionization energies: {O2} 1165 kJ/mol, Xe 1170 kJ/mol. If oxygen can do it, xenon should do it as well. It did. The first compound of a noble gas was born.
 
 Xenon combines directly only with fluorine:
