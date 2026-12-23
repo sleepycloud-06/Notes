@@ -289,6 +289,19 @@ window.noteBuild = (root) => {
     move(math.parentNode.previousSibling, /[(（“]+$/, (sign) => parts[0].prepend(sign));
     move(math.parentNode.nextSibling, /^[,.;:!?)，。；：、！？）”]+/, (sign) => parts[parts.length - 1].append(sign));
   };
+  /** Where a formula is wider than its column. In a notebook card the labels then go above their lines, as on a phone. A formula on a
+      line of its own breaks after = or +, and its lines keep apart. */
+  const wide = (node) => {
+    const box = (x) => x.getBoundingClientRect();
+    if (node.matches('dl')) return [...node.querySelectorAll('dd .katex')].some((x) => box(x).right > box(x.closest('dd')).right + 1);
+    const parts = node.querySelectorAll('.katex-html > .katex-base');
+    return parts.length > 1 && box(parts[parts.length - 1]).top > box(parts[0]).bottom - 2;
+  };
+  const fit = new ResizeObserver((all) => requestAnimationFrame(() => {
+    const nodes = all.map((x) => x.target);
+    nodes.forEach((node) => node.classList.remove('tight'));
+    nodes.filter(wide).forEach((node) => node.classList.add('tight'));
+  }));
   let katex;
   const math = (node, after = () => {}) => {
     if (!/\\[([]/.test(node.textContent) && !node.querySelector('svg[data-greek]:not([data-set])')) return;
@@ -298,7 +311,7 @@ window.noteBuild = (root) => {
       document.head.append(el('link', { rel: 'stylesheet', href: cdn + 'katex.min.css' }));
       katex = load('katex.min.js').then(() => load('contrib/auto-render.min.js'));
     }
-    katex.then(() => { renderMathInElement(node, TEX); node.querySelectorAll('span > .katex').forEach(settle); relabelAll(node); after(); })
+    katex.then(() => { renderMathInElement(node, TEX); node.querySelectorAll('span > .katex').forEach(settle); relabelAll(node); node.querySelectorAll('.rv dl:has(.katex), .katex-display').forEach((x) => fit.observe(x)); after(); })
       .catch(() => console.warn('KaTeX did not load, so formulas show as TeX.'));
   };
   // ---------- the text of a whole note, from its page and its section files ----------

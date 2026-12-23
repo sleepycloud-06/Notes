@@ -180,6 +180,8 @@ div.prose { display: grid; gap: 12px; }
 /* ---------- formulas (drawn by KaTeX) ---------- */
 html .katex { font-size: 1.1em; font-weight: inherit; font-synthesis: none; white-space: nowrap; } /* digits and capitals as tall as those of the text around them, and as bold */
 html .katex-display { margin: 8px 0; }
+html .katex-display > .katex { white-space: normal; text-wrap: balance; } /* one that is wider than the column breaks after = or + */
+.katex-display.tight .katex-base { margin: .12em 0; } /* then its lines keep apart (build.js) */
 .katex .sign { font: calc(1em / 1.1) var(--body); font-weight: inherit; } /* the comma or period after a formula, in the type of the text */
 :is(h1, h2, h3) .katex .sign { font-family: var(--head); }
 /* the letters of the formulas in the labels of a drawing (build.js) */
@@ -239,6 +241,9 @@ table:has(.katex), table:has(.katex) td:first-child { min-width: 0; } /* a table
 .rv dl { display: grid; grid-template-columns: fit-content(34%) minmax(0, 1fr); gap: 8px 16px; align-items: baseline; margin: 0; font-size: 16px; line-height: 1.5; }
 .rv dt { font-weight: 600; color: var(--copy); }
 .rv dd { margin: 0; }
+.rv dl.tight { grid-template-columns: minmax(0, 1fr); gap: 2px; } /* a formula is wider than the column, so the labels stand above their lines (build.js) */
+.tight dd { margin-bottom: 8px; }
+.tight .katex.long { display: inline-block; max-width: 100%; white-space: normal; } /* moves to the next line as a whole, and breaks only if that is too short as well */
 .rv ol.mini { display: grid; gap: 6px; margin: 0; padding-left: 22px; font-size: 16px; line-height: 1.5; }
 .rv :is(.rules, p) { font-size: 16px; }
 
@@ -425,7 +430,8 @@ mark { padding: 0 1px; color: inherit; background: color-mix(in srgb, #f5c400 38
 /* a phone shows one section of a note at a time */
 .paged main[data-view="all"] > .hero.past { display: none; }
 .paged main[data-view="all"] > :is(section, .partdiv, footer, .turn):not(.shown) { display: none; }
-@media (max-width: 640px) { html .katex-display { overflow: auto hidden; margin-block: 4px; padding-block: 4px; } html .katex.long, html .katex-display > .katex { white-space: normal; } .katex-base { margin: .12em 0; } table:has(.katex) :is(th, td) { padding: 9px 7px; } } /* a phone may break a long formula after = or + */
+@media (max-width: 640px) { html .katex-display { overflow: auto hidden; margin-block: 4px; padding-block: 4px; } html .katex.long { white-space: normal; } .katex-base { margin: .12em 0; } table:has(.katex) :is(th, td) { padding: 9px 7px; } } /* a phone may also break a long formula in a sentence */
+@media (max-width: 345px) { html .katex { font-size: .95em; } .katex .sign { font-size: calc(1em / .95); } } /* the smallest phones: long products do not break */
 @media (pointer: coarse) { .howto summary { padding-block: 10px; } }
 @media (prefers-reduced-motion: reduce) { .sidebar, .theme i, .theme i::before { transition: none; } }
 @media print {
