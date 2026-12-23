@@ -268,6 +268,13 @@ window.CATALOG = {
           "covers": "Weller chapter 8: X-ray and neutron diffraction, UV–visible, infrared and Raman spectroscopy, NMR, EPR and Mössbauer spectroscopy, photoelectron and X-ray absorption spectroscopy, mass spectrometry, elemental and thermal analysis, magnetometry, cyclic voltammetry and microscopy, with problems in exam style.",
           "topics": ["powder diffraction", "single-crystal diffraction", "Bragg equation", "neutron diffraction", "UV–vis", "isosbestic point", "infrared", "Raman", "mutual exclusion", "NMR", "coupling", "satellites", "fluxional", "EPR", "hyperfine", "Mössbauer", "photoelectron spectroscopy", "XPS", "XANES", "EXAFS", "XRF", "mass spectrometry", "isotope pattern", "TGA", "DSC", "SQUID", "cyclic voltammetry", "SEM", "TEM", "STM", "AFM", "表征方法", "衍射", "核磁共振", "穆斯堡尔谱", "循环伏安"],
           "updated": "2026-12-22"
+        },
+        {
+          "file": "unit19-f-block.html",
+          "title": "Unit 19: The f Block",
+          "covers": "Weller chapter 21: lanthanoids and actinoids, buried 4f and wider 5f orbitals, the lanthanoid contraction, oxidation states, separation, compounds and complexes, the uranyl ion, uranium chemistry, nuclear fuel and the heavy actinoids, with problems in exam style.",
+          "topics": ["lanthanoids", "lanthanides", "actinoids", "actinides", "rare earths", "4f orbitals", "5f orbitals", "lanthanoid contraction", "europium", "cerium", "ion exchange", "solvent extraction", "neodymium magnets", "uranyl", "Frost diagram", "uranium hexafluoride", "enrichment", "fission", "plutonium", "americium", "镧系元素", "锕系元素", "稀土", "镧系收缩", "铀酰离子", "核燃料"],
+          "updated": "2026-12-22"
         }
       ]
     }
