@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en" data-seal="计">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comp Chem, Unit 15: Molecules in Motion</title>
+<script src="../../assets/theme.js"></script>
+<link rel="stylesheet" href="../../assets/note.css">
+<script src="../../assets/note.js" defer></script>
+</head>
+<body>
+<div class="shell"><main><script type="text/note" data-parts="unit15/1-force-fields.md unit15/2-md.md unit15/3-measuring.md unit15/4-free-energy.md unit15/5-ml.md unit15/6-qmmm.md unit15/7-lab.md">
+---
+title: Unit 15: Molecules in Motion
+kicker: Comp Chem · Study note · Unit 15
+lead: So far the nuclei stood still at the bottom of a valley. A liquid has no single valley, a protein has millions of them, and a gas in a porous crystal moves all the time. This unit treats many atoms at a finite temperature: with force fields, with molecular dynamics, with machine-learned potentials, and with quantum chemistry only where it is needed.
+src: The blocks marked 讲解 explain each idea once more in Chinese. The lab uses `lab15_argon.py` and `lab15_methods.py`. Kinetic theory and heat are in the notes on physics.
+sources: A. Rahman, *Phys. Rev.* 1964, 136, A405 (liquid argon); D. Frenkel and B. Smit, *Understanding Molecular Simulation*, 3rd ed.; C. Bannwarth, S. Ehlert and S. Grimme, *J. Chem. Theory Comput.* 2019, 15, 1652 (GFN2-xTB); D. S. Levine et al., arXiv:2505.08762 (OMol25); A. Laio and M. Parrinello, *PNAS* 2002, 99, 12562 (metadynamics). The numbers for argon and butane were calculated for these notes.
+---
+
+## Before you start
+- **You need** the energy surface (Unit 1), Boltzmann's law and free energy (Unit 7), and Newton's second law.
+- **By the end** you can say what a force field contains and what it cannot do, explain how a simulation works and what it measures, judge whether it ran long enough, and choose between a force field, a machine-learned potential, xTB and DFT.
+- **The idea in one line:** a static calculation asks “how deep is this valley?”, a simulation asks “where do the molecules spend their time?”.
+</script></main></div>
+</body>
+</html>

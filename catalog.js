@@ -489,6 +489,34 @@ window.CATALOG = {
           "covers": "The Eyring equation, tunneling, three ways to find a transition state (guess, scan, NEB), three tests to prove it, the SN2 reaction in the gas phase with eight functionals, selectivity, Curtin–Hammett, and the energetic span of catalytic cycles.",
           "topics": ["transition state", "Eyring equation", "reaction barrier", "tunneling", "relaxed scan", "nudged elastic band", "IRC", "SN2 reaction", "selectivity", "Curtin–Hammett", "enantiomeric excess", "catalytic cycle", "energetic span", "过渡态", "能垒", "催化循环"],
           "updated": "2026-12-23"
+        },
+        {
+          "file": "unit13-solids.html",
+          "title": "Unit 13: Crystals and Bands",
+          "covers": "From molecular orbitals to bands, Bloch's theorem, k-points, plane-wave cutoff and PAW, lattice constants and bulk modulus, band structures and the gap problem, smearing, and DFT+U.",
+          "topics": ["band structure", "Bloch theorem", "Brillouin zone", "k-points", "plane waves", "cutoff energy", "PAW", "lattice constant", "bulk modulus", "band gap", "HSE06", "density of states", "DFT+U", "silicon", "能带", "晶格常数", "带隙"],
+          "updated": "2026-12-23"
+        },
+        {
+          "file": "unit15-dynamics.html",
+          "title": "Unit 15: Molecules in Motion",
+          "covers": "Force fields, molecular dynamics with velocity Verlet, periodic boxes and thermostats, pair distribution function and diffusion, free energy methods, machine-learned potentials, and QM/MM.",
+          "topics": ["force field", "Lennard-Jones", "molecular dynamics", "velocity Verlet", "periodic boundary conditions", "thermostat", "radial distribution function", "diffusion", "umbrella sampling", "metadynamics", "machine-learned potential", "OMol25", "QM/MM", "分子动力学", "力场", "机器学习势"],
+          "updated": "2026-12-23"
+        },
+        {
+          "file": "unit16-your-own-study.html",
+          "title": "Unit 16: Your Own Study",
+          "covers": "Turning a question into a calculation, cutting a model to size, planning computer time and using a cluster, reading computational papers critically, presenting results, and six projects for a laptop.",
+          "topics": ["research question", "model system", "cluster model", "computational cost", "SLURM", "reading papers", "energy profile", "projects", "研究选题", "读文献"],
+          "updated": "2026-12-23"
+        },
+        {
+          "file": "reference.html",
+          "title": "Reference: Formulas, Keywords, Choices and Words",
+          "covers": "Units and formulas, ORCA and PySCF keywords, which method for what, typical errors, an English–Chinese word list, and books, papers, tools and databases.",
+          "topics": ["formulas", "ORCA keywords", "PySCF", "unit conversion", "choice of method", "typical errors", "English–Chinese", "reading list", "速查表", "术语对照"],
+          "updated": "2026-12-23"
         }
       ]
     }
