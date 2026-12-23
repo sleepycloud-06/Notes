@@ -284,6 +284,13 @@ window.CATALOG = {
           "updated": "2026-12-22"
         },
         {
+          "file": "unit16-nitrogen-oxygen-groups.html",
+          "title": "Unit 16: The Nitrogen and Oxygen Groups",
+          "covers": "Weller chapters 16 and 17 in detail: why nitrogen is inert, hydrazine, nitrides and azides, the oxides and acids of nitrogen, forms and compounds of phosphorus, condensed phosphates and phosphazenes, arsenic to bismuth, dioxygen and its spin states, ozone and peroxide, sulfur, selenium and tellurium, metal sulfides, sulfur–nitrogen rings and the oxoanions of sulfur, with problems in exam style.",
+          "topics": ["nitrogen", "ammonia", "hydrazine", "azide", "nitride", "nitric oxide", "nitrogen dioxide", "nitrite", "nitrate", "aqua regia", "phosphorus", "phosphine", "phosphorus pentachloride", "polyphosphate", "phosphazene", "arsenic", "antimony", "bismuth", "dioxygen", "singlet oxygen", "ozone", "hydrogen peroxide", "superoxide", "sulfur", "selenium", "tellurium", "sulfide", "sulfuric acid", "thiosulfate", "dithionite", "peroxodisulfate", "氮", "磷", "砷", "氧", "硫", "臭氧", "过氧化氢", "硝酸"],
+          "updated": "2026-12-22"
+        },
+        {
           "file": "unit19-f-block.html",
           "title": "Unit 19: The f Block",
           "covers": "Weller chapter 21: lanthanoids and actinoids, buried 4f and wider 5f orbitals, the lanthanoid contraction, oxidation states, separation, compounds and complexes, the uranyl ion, uranium chemistry, nuclear fuel and the heavy actinoids, with problems in exam style.",
