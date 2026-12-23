@@ -5,6 +5,7 @@
 window.reader = (() => {
   const el = (tag, props = {}, ...kids) => { const node = Object.assign(document.createElement(tag), props); node.append(...kids); return node; };
   const aria = (node, roles) => { for (const [k, v] of Object.entries(roles)) node.setAttribute(k === 'role' ? k : `aria-${k}`, v); return node; };
+  const KATEX = 'https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/', RDKIT = 'https://cdn.jsdelivr.net/npm/@rdkit/rdkit@2026.9.3/dist/'; // formulas and structures
   const button = (label, onclick, className = '') => el('button', { type: 'button', className, onclick }, label);
   const picture = (shape) => el('span', { className: 'ico', innerHTML: `<svg viewBox="0 0 24 24" aria-hidden="true">${shape}</svg>` });
 
@@ -25,6 +26,23 @@ window.reader = (() => {
       .replace(/\[([^\]]+)\]\((#[\w-]+|https?:[^)\s]+)\)/g, '<a href="$2">$1</a>')
       .replace(/\u0001(\d+)\u0001/g, (_, k) => kept[k]);
   }
+
+  /** Shortens a text without cutting a formula in two. */
+  const trim = (s, n) => {
+    if (s.length <= n) return s;
+    let end = n;
+    for (const m of s.matchAll(/\\\(.*?\\\)|\\\[.*?\\\]/g)) if (m.index < n && m.index + m[0].length > n) end = m.index < 12 ? m.index + m[0].length : m.index;
+    return s.slice(0, end).trimEnd() + (end < s.length ? '…' : '');
+  };
+  /** A short message at the bottom, with buttons: [label, action]. It leaves by itself unless it asks something. */
+  const toast = (words, actions = [], stay = false) => {
+    document.querySelector('.toast')?.remove();
+    const node = aria(el('div', { className: 'toast' }, el('span', {}, words), el('div', { className: 'choices' },
+      ...actions.map(([label, go]) => button(label, () => { node.remove(); go(); }, 'main')), button('Dismiss', () => node.remove(), 'plain'))), { role: 'status' });
+    document.body.append(node);
+    if (!stay) setTimeout(() => node.matches(':hover, :focus-within') || node.remove(), 12000);
+    return node;
+  };
 
   // ---------- storage ----------
   const KEY = 'notes-mine', INKS = ['yellow', 'green', 'blue', 'pink'];
@@ -48,7 +66,7 @@ window.reader = (() => {
   const day = (time = Date.now()) => new Date(time).toLocaleDateString('sv'); // 2026-12-23, in local time
   /** Counts a day as a day of study. */
   const study = (m, points) => { m.days[day()] = (m.days[day()] ?? 0) + points || 1; };
-  const rate = (page, id, text, ok, sure = false) => change((m) => {
+  const rate = (page, id, text, ok, sure = false, section = 0) => change((m) => {
     const all = (m.tries[page] ??= {}), was = all[id];
     if (!sure && was?.ok === ok && was.at && day(was.at) === day()) { // the same button again takes it back
       delete all[id];
@@ -56,7 +74,7 @@ window.reader = (() => {
       return;
     }
     const again = was?.at && day(was.at) === day() ? was.n ?? 0 : (was?.n ?? 0) + 1; // practicing twice on one day is one step
-    all[id] = { t: text.slice(0, 160), ok, n: ok ? Math.max(1, Math.min(again, WAITS.length)) : 0, at: Date.now() };
+    all[id] = { t: trim(text, 160), ok, n: ok ? Math.max(1, Math.min(again, WAITS.length)) : 0, at: Date.now(), ...(section && { s: section }) };
     study(m, 1);
   });
   const next = (x) => (x.ok && x.at ? new Date(new Date(x.at).setHours(0, 0, 0, 0)).setDate(new Date(x.at).getDate() + WAITS[(x.n || 1) - 1]) : 0);
@@ -95,7 +113,10 @@ window.reader = (() => {
     palette: '<path d="M12 3a9 9 0 1 0 0 18c2 0 2-2 1-3s0-3 2-3h3c2 0 3-1 3-3 0-5-4-9-9-9zM8 9h.01M12 7h.01M16 9h.01M7 13.5h.01"/>',
     star: '<path d="M12 3l2.7 5.8 6.3.8-4.6 4.3 1.2 6.3L12 17l-5.6 3.2 1.2-6.3L3 9.6l6.3-.8z"/>',
   };
-  const COVERS = ['move', 'arrow', 'plum', 'kaki', 'move2', 'copy', 'ink']; // the colors a book can have, in every style
+  const COVERS = ['c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'c7']; // the colors a course can have, in every style
+  const OLDER = { move: 'c1', arrow: 'c3', plum: 'c6', kaki: 'c4', move2: 'c4', copy: 'c2', ink: 'c7' }; // names from before
+  const own = (course) => COVERS[Math.max(0, window.CATALOG?.courses.findIndex((c) => c.id === course) ?? 0) % COVERS.length];
+  const colorOf = (course) => { const c = mine.covers[course]; return COVERS.includes(c) ? c : OLDER[c] ?? own(course); };
   const CHARACTERS = [...'化生物数统计心经史文语哲医药法地天学书艺乐理工机电农政美'];
 
   const paintTitle = (node) => {
@@ -120,8 +141,8 @@ window.reader = (() => {
   };
   /** The same for the icon of a course. */
   const seal = (node, course, src) => { Object.assign(node.dataset, { icon: course, src }); paintIcon(node); return node; };
-  const paintCover = (node) => { const c = mine.covers[node.dataset.book]; if (COVERS.includes(c)) node.style.setProperty('--hue', `var(--${c})`); else node.style.removeProperty('--hue'); };
-  /** And for the color of its book. */
+  const paintCover = (node) => node.style.setProperty('--hue', `var(--${colorOf(node.dataset.book)})`);
+  /** And for its color. */
   const cover = (node, course) => { node.dataset.book = course; paintCover(node); return node; };
 
   const painters = []; // what else a page redraws when something changes, here or in another tab
@@ -138,9 +159,11 @@ window.reader = (() => {
 
   // ---------- one small window at a time ----------
   let pop = null;
-  const close = () => { const old = pop; pop = null; old?.remove(); gear.setAttribute('aria-expanded', false); };
+  const close = () => { const old = pop, inside = old?.contains(document.activeElement); pop = null; old?.remove(); gear.setAttribute('aria-expanded', false); if (inside && opener?.isConnected) opener.focus({ preventScroll: true }); };
+  let opener = null; // what had the focus before the window opened
   function open(node, near, label) {
     close();
+    opener = document.activeElement;
     pop = aria(node, { role: 'dialog', label });
     node.classList.add('pop');
     document.body.append(node);
@@ -152,12 +175,14 @@ window.reader = (() => {
   addEventListener('pointerdown', (e) => { if (pop && !pop.contains(e.target) && !gear.contains(e.target)) { pop.keep?.(); close(); } }, true);
   addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (pop) close(); else if (document.body.classList.contains('editing')) editing(false); } });
 
-  /** A small text box. Clicking elsewhere saves, Escape does not. */
-  function ask({ near, label, value, rows = 1, hint, save, reset }) {
-    const box = aria(el('textarea', { value, rows }), { label });
+  /** A small text box. Clicking elsewhere saves. Escape does not, but what was written is there again next time. */
+  const drafts = new Map(); // what was written but not saved, until the page is closed
+  function ask({ near, label, value, rows = 1, hint, save, reset, draft }) {
+    const box = aria(el('textarea', { value: drafts.get(draft) ?? value, rows }), { label });
     const node = el('div', {}, el('b', {}, label), box, hint ? el('p', {}, hint) : '', el('div', { className: 'choices' },
-      button('Save', () => { node.keep(); close(); }, 'main'), button('Cancel', () => close()), reset ? button(reset.label, () => { close(); reset.go(); }) : ''));
-    node.keep = () => { if (box.value.trim() !== value.trim()) save(box.value.trim()); };
+      button('Save', () => { node.keep(); close(); }, 'main'), button('Cancel', () => { drafts.delete(draft); close(); }), reset ? button(reset.label, () => { close(); reset.go(); }) : ''));
+    node.keep = () => { drafts.delete(draft); if (box.value.trim() !== value.trim()) save(box.value.trim()); };
+    if (draft) box.addEventListener('input', () => drafts.set(draft, box.value));
     box.addEventListener('keydown', (e) => { if (e.key === 'Enter' && (rows === 1 || e.metaKey || e.ctrlKey)) { e.preventDefault(); node.keep(); close(); } });
     open(node, near, label);
     box.select();
@@ -176,14 +201,14 @@ window.reader = (() => {
     const { icon: course, src } = node.dataset, now = mine.icons[course] ?? src;
     const put = (value) => { close(); change((m) => { if (value && value !== src) m.icons[course] = value; else delete m.icons[course]; }); };
     const choice = (value, name) => { const b = aria(button('', () => put(value), 'seal'), { label: name, pressed: value === now }); b.title = name; draw(b, value); return b; };
-    const own = aria(el('input', { maxLength: 2, value: now[0] === ':' ? '' : now }), { label: 'Your own character' });
-    own.addEventListener('keydown', (e) => e.key === 'Enter' && put(own.value.trim()));
-    const colors = COVERS.map((c) => { const b = aria(button('', () => { close(); change((m) => { if (c === 'move') delete m.covers[course]; else m.covers[course] = c; }); }, 'cloth'), { label: `Cover ${COVERS.indexOf(c) + 1}`, pressed: (mine.covers[course] ?? 'move') === c }); b.style.setProperty('--hue', `var(--${c})`); return b; });
+    const typed = aria(el('input', { maxLength: 2, value: now[0] === ':' ? '' : now }), { label: 'Your own character' });
+    typed.addEventListener('keydown', (e) => e.key === 'Enter' && put(typed.value.trim()));
+    const colors = COVERS.map((c) => { const b = aria(button('', () => { close(); change((m) => { if (c === own(course)) delete m.covers[course]; else m.covers[course] = c; }); }, 'cloth'), { label: `Color ${COVERS.indexOf(c) + 1}`, pressed: colorOf(course) === c }); b.style.setProperty('--hue', `var(--${c})`); return b; });
     open(el('div', { className: 'gallery' },
-      el('b', {}, 'Book cover'), el('div', { className: 'choices' }, ...colors),
+      el('b', {}, 'Color of the course'), el('div', { className: 'choices' }, ...colors),
       el('b', {}, 'Pictures'), el('div', { className: 'grid' }, ...Object.keys(ICONS).map((name) => choice(`:${name}`, name))),
       el('b', {}, 'Characters'), el('div', { className: 'grid' }, ...[...new Set([src, ...CHARACTERS])].map((c) => choice(c, c))),
-      el('div', { className: 'choices' }, el('label', {}, 'Your own ', own), button('Use it', () => put(own.value.trim()), 'main'), button('Use the original', () => put('')))), node, 'Choose an icon');
+      el('div', { className: 'choices' }, el('label', {}, 'Your own ', typed), button('Use it', () => put(typed.value.trim()), 'main'), button('Use the original', () => put('')))), node, 'Choose an icon');
   }
   const editbar = el('div', { className: 'editbar', hidden: true }, el('span', {}, 'Click a title, subtitle or icon to change it.'), button('Done', () => editing(false), 'main'));
   function editing(on) {
@@ -194,7 +219,7 @@ window.reader = (() => {
   const pick = (e) => {
     if (!document.body.classList.contains('editing')) return;
     const node = e.target.closest?.('[data-edit], [data-icon]');
-    if (!node && !e.target.closest?.('main a, .sidebar a')) return;
+    if (!node && !e.target.closest?.('main a, .sidebar a, .menu a')) return;
     e.preventDefault();
     e.stopPropagation();
     if (node) (node.dataset.icon ? editIcon : editTitle)(node);
@@ -204,43 +229,69 @@ window.reader = (() => {
 
   // ---------- backup ----------
   const download = (name, type, content) => el('a', { href: URL.createObjectURL(new Blob([content], { type })), download: name }).click();
-  const backup = () => { load(); download(`my-notes-${new Date().toLocaleDateString('sv')}.json`, 'application/json', JSON.stringify(mine, null, 1)); };
+  const SAVED = 'notes-backup'; // when the last backup was made
+  const saved = () => { try { return +localStorage.getItem(SAVED) || 0; } catch { return 0; } };
+  const backup = () => { load(); try { localStorage.setItem(SAVED, Date.now()); } catch { /* only the reminder is lost */ } download(`my-notes-${new Date().toLocaleDateString('sv')}.json`, 'application/json', JSON.stringify(mine, null, 1)); };
+  /** Adds what a file has. Where both have something, the newer one stays; if nobody knows which is newer, what is here stays
+      and a different written note is added below it. So a backup never takes anything away. */
+  const join = (now, got) => {
+    if (!now) return got;
+    if (now.u && got.u) return got.u > now.u ? got : now;
+    const words = [...(now.h ?? []), ...(got.h ?? []).filter((p) => !(now.h ?? []).some((q) => q.q === p.q && q.k === p.k))];
+    return { ...got, ...now, ...(got.n && now.n && got.n !== now.n && !now.n.includes(got.n) && { n: `${now.n}\n\nFrom the backup: ${got.n}` }), ...(words.length && { h: words }) };
+  };
   async function restore(file) {
     const words = (all) => Object.fromEntries(Object.entries(all ?? {}).filter(([, v]) => typeof v === 'string'));
     try {
       const got = JSON.parse(await file.text()), pages = Object.entries(got.marks ?? {});
       if (!Object.keys(empty()).some((part) => got[part])) throw new Error();
+      load();
+      const before = JSON.stringify(mine), size = () => Object.values(mine.marks).reduce((n, m) => n + Object.keys(m).length, 0), had = size();
       change((m) => {
-        Object.assign(m.titles, words(got.titles));
-        Object.assign(m.icons, words(got.icons));
-        Object.assign(m.covers, words(got.covers));
+        for (const part of ['titles', 'icons', 'covers']) m[part] = { ...words(got[part]), ...m[part] };
         for (const [d, n] of Object.entries(got.days ?? {})) if (/^\d{4}-\d\d-\d\d$/.test(d)) m.days[d] = Math.max(m.days[d] ?? 0, +n || 0);
         for (const [page, marks] of pages) for (const [id, x] of Object.entries(marks)) {
-          (m.marks[page] ??= {})[id] = { t: String(x.t ?? ''), ...(x.s && { s: 1 }), ...(INKS.includes(x.c) && { c: x.c }), ...(x.n && { n: String(x.n) }), ...(Array.isArray(x.h) && { h: x.h.filter((p) => typeof p.q === 'string' && INKS.includes(p.c)).map((p) => ({ q: p.q, k: +p.k || 0, c: p.c })) }) };
+          const all = (m.marks[page] ??= {});
+          all[id] = join(all[id], { t: String(x.t ?? ''), ...(+x.u && { u: +x.u }), ...(x.s && { s: 1 }), ...(INKS.includes(x.c) && { c: x.c }), ...(x.n && { n: String(x.n) }), ...(Array.isArray(x.h) && { h: x.h.filter((p) => typeof p.q === 'string' && INKS.includes(p.c)).map((p) => ({ q: p.q, k: +p.k || 0, c: p.c })) }) });
         }
         for (const [page, keys] of Object.entries(got.done ?? {})) for (const key of Object.keys(keys)) (m.done[page] ??= {})[key] = 1;
-        for (const [page, all] of Object.entries(got.tries ?? {})) for (const [id, x] of Object.entries(all)) if ((x.at ?? 0) >= (m.tries[page]?.[id]?.at ?? 0)) (m.tries[page] ??= {})[id] = { t: String(x.t ?? ''), ok: x.ok ? 1 : 0, n: +x.n || 0, at: +x.at || 0 };
+        for (const [page, all] of Object.entries(got.tries ?? {})) for (const [id, x] of Object.entries(all)) if ((x.at ?? 0) >= (m.tries[page]?.[id]?.at ?? 0)) (m.tries[page] ??= {})[id] = { t: String(x.t ?? ''), ok: x.ok ? 1 : 0, n: +x.n || 0, at: +x.at || 0, ...(+x.s && { s: +x.s }) };
         for (const [page, x] of Object.entries(got.places ?? {})) if ((x.at ?? 0) > (m.places[page]?.at ?? 0)) m.places[page] = { id: String(x.id ?? ''), h: String(x.h ?? ''), n: +x.n || 0, at: +x.at || 0 };
       });
       close();
+      const more = size() - had;
+      toast(`Backup loaded. ${more ? `${more} mark${more === 1 ? ' was' : 's were'} added` : 'No new marks were in it'}, and nothing you had was removed.`, [['Undo', () => change((m) => { for (const part of Object.keys(m)) delete m[part]; Object.assign(m, JSON.parse(before)); })]], true);
     } catch { alert('This file is not a backup of your notes.'); }
   }
 
-  // ---------- the settings button, always in the top left corner ----------
+  // ---------- settings ----------
   const gear = aria(button(picture('<circle cx="12" cy="12" r="3.2"/><path d="M10.1 5L10.3 2.2L13.7 2.2L13.9 5L15.6 5.6L17.7 3.9L20.1 6.3L18.4 8.4L19 10.1L21.8 10.3L21.8 13.7L19 13.9L18.4 15.6L20.1 17.7L17.7 20.1L15.6 18.4L13.9 19L13.7 21.8L10.3 21.8L10.1 19L8.4 18.4L6.3 20.1L3.9 17.7L5.6 15.6L5 13.9L2.2 13.7L2.2 10.3L5 10.1L5.6 8.4L3.9 6.3L6.3 3.9L8.4 5.6z"/>'), () => (pop?.classList.contains('settings') ? close() : panel()), 'gear'), { label: 'Settings', expanded: false });
   gear.title = 'Settings';
+  gear.append(el('span', {}, 'Settings'));
   const extras = [];
+  /** The Chinese explanations in the notes: open, or folded to one line. */
+  const folded = () => { try { return localStorage.getItem('notes-zh') === 'fold'; } catch { return false; } };
+  const chinese = () => {
+    const node = aria(button('Open the 讲解 blocks', () => {
+      const fold = !folded();
+      try { localStorage.setItem('notes-zh', fold ? 'fold' : 'open'); } catch { /* for this page only */ }
+      node.setAttribute('aria-checked', !fold);
+      dispatchEvent(new CustomEvent('zh', { detail: fold }));
+    }, 'theme'), { role: 'switch', checked: !folded() });
+    node.append(el('i'));
+    return node;
+  };
   function panel() {
     const file = el('input', { type: 'file', accept: '.json,application/json', hidden: true, onchange: () => file.files[0] && restore(file.files[0]) });
-    open(el('div', { className: 'settings' }, window.stylePicker?.() ?? '', window.themeSwitch?.() ?? '', window.textSize?.() ?? '',
+    open(el('div', { className: 'settings' }, window.themeSwitch?.() ?? '', window.textSize?.() ?? '', chinese(), window.stylePicker?.() ?? '',
       button('Edit titles and icons', () => { close(); editing(true); }),
       ...extras.map(([label, go]) => button(label, () => { close(); go(); })),
       button('Back up my changes', () => { close(); backup(); }), button('Load a backup', () => file.click()), file,
-      el('p', {}, 'Your titles, icons, marks and progress are kept in this browser only. A backup file moves them to another device.')), gear, 'Settings');
+      el('p', {}, `Your marks and progress are kept in this browser only. A backup file keeps them safe and moves them to another device. ${saved() ? `Last backup: ${new Date(saved()).toLocaleDateString(undefined, { day: 'numeric', month: 'long' })}.` : 'You have not made a backup yet.'}`)), gear, 'Settings');
     gear.setAttribute('aria-expanded', true);
   }
-  /** Puts the button on the page. A page can add lines of its own, now or later: [label, action]. */
-  const settings = (...more) => { extras.push(...more); if (gear.isConnected) return; document.body.prepend(gear); document.body.append(editbar); };
+  /** What a page adds to the settings: [label, action]. shell.js puts the button itself where it belongs. */
+  const settings = (...more) => { extras.push(...more); if (editbar.isConnected) return; document.body.append(editbar); };
 
   // ---------- stars, highlights and notes on paragraphs ----------
   const BLOCKS = '.rcard p, .rcard li, .rcard dd, .rcard figure, .rcard .tablewrap, .rulesbox p, .rulesbox li';
@@ -270,13 +321,14 @@ window.reader = (() => {
       return best;
     };
     const jump = (node) => {
+      dispatchEvent(new CustomEvent('show-node', { detail: node }));
       if (!node.offsetParent) dispatchEvent(new Event('show-everything')); // it may be filtered out
       node.closest('.ans[hidden]')?.closest('.q').querySelector('.reveal').click();
       node.scrollIntoView({ block: 'center' });
       node.classList.remove('flash'); void node.offsetWidth; node.classList.add('flash');
     };
     const update = (id, edit) => change((m) => {
-      const all = (m.marks[here] ??= {}), old = owner.get(id) ?? id, x = { ...all[old], t: texts.get(id).slice(0, 200) };
+      const all = (m.marks[here] ??= {}), old = owner.get(id) ?? id, x = { ...all[old], t: trim(texts.get(id), 200), u: Date.now() };
       edit(x);
       delete all[old];
       if (x.s || x.c || x.n || x.h?.length) all[id] = x;
@@ -286,7 +338,7 @@ window.reader = (() => {
     const write = (id) => {
       const x = get(id), put = (text) => update(id, (m) => { if (text) m.n = text; else delete m.n; });
       hide();
-      ask({ near: blocks.get(id), label: 'My note', value: x.n ?? '', rows: 4, save: put, reset: x.n && { label: 'Delete', go: () => put('') } });
+      ask({ near: blocks.get(id), label: 'My note', value: x.n ?? '', rows: 4, draft: `${here}#${id}`, save: put, reset: x.n && { label: 'Delete', go: () => { put(''); toast('Your note was deleted.', [['Undo', () => put(x.n)]]); } } });
     };
 
     // Highlighted words are painted with the browser's own highlights, so the text itself stays untouched. They are kept as the
@@ -398,13 +450,14 @@ window.reader = (() => {
         return { id, x, node, words: node ? labels.get(at) : x.t };
       }).sort((a, b) => (!a.node || !b.node ? !!b.node - !!a.node : a.node.compareDocumentPosition(b.node) & 4 ? -1 : 1));
       list.hidden = !rows.length;
-      list.replaceChildren(el('b', { className: 'tpart-h' }, `My marks (${rows.length})`), el('ol', { className: 'toc' }, ...rows.map(({ id, x, node, words }) => {
-        const label = el('span', { innerHTML: inline((x.n || (!x.c && !x.s && x.h?.map((p) => p.q).join(' … ')) || words || '').replace(/\\[([].*?\\[)\]]/g, '…').slice(0, 80)) });
+      list.replaceChildren(el('summary', {}, `My marks (${rows.length})`), el('ol', { className: 'toc' }, ...rows.map(({ id, x, node, words }) => {
+        const label = el('span', { innerHTML: inline(trim(x.n || (!x.c && !x.s && x.h?.map((p) => p.q).join(' … ')) || words || '', 80)) });
         const signs = el('span', { className: 'signs' }, x.s ? '★' : '', ...[...new Set([x.c, ...(x.h ?? []).map((p) => p.c)])].filter(Boolean).map((c) => el('i', { className: `dot ${c}` })), x.n ? '✎' : '');
         if (node) return el('li', {}, el('a', { href: `#${node.id}`, onclick: (e) => { e.preventDefault(); jump(node); } }, signs, label));
         label.prepend('No longer in the text: ');
         return el('li', { className: 'lost' }, signs, label, button('Delete', () => change((m) => { delete m.marks[here][id]; })));
       })));
+      api.math?.(list);
       paintPhrases();
       if (current) press();
       tidyUp();
@@ -418,7 +471,7 @@ window.reader = (() => {
     [star, ...inks].forEach((b) => { b.title = b.getAttribute('aria-label'); });
     bar.lastChild.title = 'Write a note';
     const press = () => { const x = get(current); star.setAttribute('aria-pressed', !!x.s); const c = picked.length ? mine.marks[here]?.[owner.get(picked[0].id) ?? picked[0].id]?.h?.find((p) => p.q === picked[0].q && p.k === picked[0].k)?.c : x.c; inks.forEach((b, i) => b.setAttribute('aria-pressed', c === INKS[i])); bar.classList.toggle('words', picked.length > 0); };
-    const hide = () => { bar.hidden = true; current = null; picked = []; };
+    const hide = () => { main.querySelectorAll('.aimed').forEach((n) => n.classList.remove('aimed')); bar.hidden = true; current = null; picked = []; };
     /** The bar for selected words stands right above them. */
     let clicked = false; // the bar was called by a click on highlighted words, not by a selection
     const showWords = (words, r, click = false) => {
@@ -443,6 +496,7 @@ window.reader = (() => {
     });
     const show = (node) => {
       clearTimeout(timer);
+      main.querySelectorAll('.aimed').forEach((n) => n.classList.remove('aimed'));
       if (pop || document.body.classList.contains('editing')) return;
       if (picked.length || (current === node.dataset.p && !bar.hidden)) return;
       current = node.dataset.p;
@@ -475,6 +529,25 @@ window.reader = (() => {
     bar.addEventListener('pointerdown', (e) => e.preventDefault()); // the selection stays
     bar.addEventListener('mousedown', (e) => e.preventDefault());
     document.body.append(bar);
+    addEventListener('keydown', (e) => { // m: the bar for the paragraph nearest to the middle, then the arrow keys
+      if (!bar.hidden && bar.contains(document.activeElement)) {
+        const stops = [...bar.children], at = stops.indexOf(document.activeElement), step = { ArrowRight: 1, ArrowLeft: -1 }[e.key], move = { ArrowDown: 1, ArrowUp: -1 }[e.key];
+        if (e.key === 'Escape') { hide(); return; }
+        if (!step && !move) return;
+        e.preventDefault();
+        if (step) return stops[(at + step + stops.length) % stops.length].focus();
+        const all = [...blocks.values()].filter((n) => n.offsetParent), node = all[all.findIndex((n) => n.dataset.p === current) + move];
+        if (node) { const x = at; node.scrollIntoView({ block: 'center' }); setTimeout(() => { show(node); stops[x].focus({ preventScroll: true }); node.classList.add('aimed'); }, 60); }
+        return;
+      }
+      if (e.key !== 'm' || e.metaKey || e.ctrlKey || e.altKey || pop || e.target.closest?.('input, textarea, select, dialog')) return;
+      const middle = innerHeight * 0.4, near = [...blocks.values()].filter((n) => n.offsetParent).map((n) => ({ n, d: Math.abs(n.getBoundingClientRect().top - middle) })).reduce((a, b) => (b.d < a.d ? b : a), { d: Infinity }).n;
+      if (!near) return;
+      e.preventDefault();
+      show(near);
+      star.focus({ preventScroll: true });
+      near.classList.add('aimed');
+    });
     watch(paintMarks);
     return {
       jump,
@@ -483,6 +556,6 @@ window.reader = (() => {
       find: (card, words) => [...blocks.values()].filter((node) => card.contains(node)).map((node) => ({ node, n: words.filter((w) => node.textContent.toLowerCase().includes(w)).length })).reduce((a, b) => (b.n > a.n ? b : a), { node: null, n: 0 }).node };
   }
 
-  const api = { el, aria, button, picture, inline, title, seal, cover, settings, annotate, download, change, place, watch, hash, close, popup: open, rate, due, next, day, study, get mine() { return mine; } };
+  const api = { KATEX, RDKIT, toast, trim, el, aria, button, picture, inline, title, seal, cover, settings, annotate, download, change, place, watch, saved, backup, folded, gear, hash, close, popup: open, rate, due, next, day, study, get mine() { return mine; } };
   return api;
 })();
