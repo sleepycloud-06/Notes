@@ -596,6 +596,13 @@ window.CATALOG = {
           "covers": "Honors note for Solomons Special Topic D: electrocyclic reactions, cycloadditions, sigmatropic shifts (Cope, Claisen), ene reactions, the Woodward–Hoffmann rules from frontier orbitals, aromatic transition states and correlation diagrams, with vitamin D, ozonolysis and thymine dimers as examples.",
           "topics": ["pericyclic reactions", "Woodward–Hoffmann rules", "conrotatory", "disrotatory", "electrocyclic", "Nazarov cyclization", "[2+2] cycloaddition", "1", "3-dipolar cycloaddition", "click chemistry", "sigmatropic rearrangement", "Cope", "Claisen", "ene reaction", "orbital symmetry", "vitamin D", "周环反应", "分子轨道对称守恒", "电环化", "σ迁移", "克莱森重排"],
           "updated": "2026-12-23"
+        },
+        {
+          "file": "ch14-aromaticity.html",
+          "title": "Aromatic Compounds",
+          "covers": "Solomons chapter 14: benzene, names, stability, molecular orbitals, Hückel's rule, annulenes, ring current and NMR, aromatic ions, fused rings, fullerenes, heterocycles, aromatic compounds in biochemistry and their spectra. Honors: Hückel energies of rings, antiaromaticity, Möbius and excited-state rules, Clar sextets, tautomers of heterocycles.",
+          "topics": ["aromaticity", "benzene", "Hückel's rule", "polygon-and-circle method", "Frost circle", "antiaromatic", "annulenes", "ring current", "cyclopentadienyl anion", "tropylium", "naphthalene", "azulene", "fullerene", "pyridine", "pyrrole", "imidazole", "Clar sextet", "芳香性", "休克尔规则", "反芳香性", "杂环", "环电流"],
+          "updated": "2026-12-23"
         }
       ]
     }
