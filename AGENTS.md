@@ -166,7 +166,7 @@ To connect a new note, go through its cards and ask of each one: does the owner 
 - **The two ends** are `note | section | card`, with the titles exactly as they stand in the notes, without the source. They are in different courses. Choose the card that says it, not a whole section, and never an exam-style problem or a card that every section has.
 - **The reason** says in one to three short sentences what one of them does for the other: the same equation, the cause behind a rule, the way to measure something. "Both are about acids" is no reason. Keep it under 200 characters. It can use everything of "Inside text"; in TeX, write each backslash twice.
 - **It is read from both sides.** So it has to be true and clear on either of them. Do not write "here", "there", "later" or "as you will see"; name the thing instead.
-- **Connect only what helps.** A chapter has about 10 to 20 good ones. If the reason needs a long explanation, leave it out.
+- **Connect only what helps.** A chapter has about 10 to 20 good ones, a very long one up to 30. If the reason needs a long explanation, leave it out.
 - If you change the title of a section or a card, change it in `links.js` as well. `tools/check.py` names every end that does not exist.
 
 If you change the map itself: `assets/connect.js` knows what is connected, for the map and for the notes. `map.js` says where everything stands, `looks.js` draws it in each style, and `why.js` fills the panel beside it.
