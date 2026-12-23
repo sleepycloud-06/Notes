@@ -1,0 +1,107 @@
+# Groups 11 and 12: copper to mercury | Weller 20.11–20.12 · coins, colors, and a poison
+
+## Three coin metals, three habits | Weller 20.11(b), (d)
+All three have the configuration d^{10}s^1. One would expect +1 everywhere. But:
+
+<svg xmlns="http://www.w3.org/2000/svg" width="448.7" height="148" viewBox="0 0 448.7 148" role="img" aria-label="Table. Cu, Ag, Au; states, +2, +1, +1, +3, +1; shape, stretched octahedron, linear and others, square, linear; why, Cu2+ small: water pays, second electron too deep, 5d lies high" font-size="13" fill="var(--ink)"><text x="13" y="20.5" font-size="12" fill="var(--muted)" font-weight="700"></text><text x="138.3" y="20.5" text-anchor="middle" font-size="12" fill="var(--muted)" font-weight="700">Cu</text><text x="272.3" y="20.5" text-anchor="middle" font-size="12" fill="var(--muted)" font-weight="700">Ag</text><text x="392.1" y="20.5" text-anchor="middle" font-size="12" fill="var(--muted)" font-weight="700">Au</text><path d="M2 30L446.7 30" fill="none" stroke="var(--ink)" stroke-width="1.4"/><text x="13" y="48.5" font-weight="700">states</text><text x="138.3" y="48.5" text-anchor="middle"><tspan font-weight="700">+2</tspan>, +1</text><text x="272.3" y="48.5" text-anchor="middle"><tspan font-weight="700">+1</tspan></text><text x="392.1" y="48.5" text-anchor="middle"><tspan font-weight="700">+3</tspan>, +1</text><path d="M2 58L446.7 58" fill="none" stroke="var(--muted)" stroke-width="0.8" opacity="0.45"/><text x="13" y="84.5" font-weight="700">shape</text><text x="138.3" y="76.5" text-anchor="middle">stretched</text><text x="138.3" y="92.5" text-anchor="middle">octahedron</text><text x="272.3" y="84.5" text-anchor="middle">linear and others</text><text x="392.1" y="84.5" text-anchor="middle">square, linear</text><path d="M2 102L446.7 102" fill="none" stroke="var(--muted)" stroke-width="0.8" opacity="0.45"/><text x="13" y="128.5" font-weight="700">why</text><text x="138.3" y="120.5" text-anchor="middle">Cu<tspan dy="-4.7" font-size="9.6">2+</tspan><tspan dy="4.7"> small: water</tspan></text><text x="138.3" y="136.5" text-anchor="middle">pays</text><text x="272.3" y="120.5" text-anchor="middle">second electron</text><text x="272.3" y="136.5" text-anchor="middle">too deep</text><text x="392.1" y="128.5" text-anchor="middle">5d lies high</text></svg>
+
+- **Copper(I)** falls apart in water: 2 {Cu+} -> {Cu^2+} + Cu. It survives in solids ({Cu2O} red, CuI white) and with soft ligands ([Unit 6](https://sleepycloud-06.github.io/Notes/courses/chem-201/unit6-redox.html)).
+- **Copper(II)** is d^9: Jahn–Teller, four short bonds and two long ones. The hydrate is light blue, with four {NH3} deep blue. CuO is brown-black.
+- **Silver(I)** has no favorite shape. AgCl, AgBr and AgI darken in light, the base of photography. {Ag+} kills bacteria.
+- **Gold(III)** is d^8, always square planar: {[AuCl4]-}. **Gold(I)** is linear.
+
+**Silver** conducts heat and electricity better than any other metal, **gold** can be beaten thinner than any other: one gram covers a square meter.
+
+### Worked example: How air dissolves gold
+Gold does not react with {O2}. In a solution of cyanide it does. Why?
+1. **Without a ligand:** {Au+}/Au +1.83 V, {O2} in base +0.40 V. Not possible.
+2. **With {CN-}:** {[Au(CN)2]-}/Au **−0.60 V**. Now {O2} is 1.00 V stronger.
+3. **Equation:** 4 Au + 8 {CN-} + {O2} + 2 {H2O} -> 4 {[Au(CN)2]-} + 4 {OH-}.
+4. **How tight is the grip?** (1.83 + 0.60)/0.0592 = 41: β_2 is about **10^{41}**.
+5. **Back to gold:** zinc dust. This is how most gold is mined, and why gold mines can poison rivers.
+
+## Zinc and cadmium: no opinion | Weller 20.12(b)–(d)
+d^{10}: no LFSE, no color, no unpaired electrons. The shape follows from size and number of ligands alone. {[Zn(OH2)6]^2+}, {[ZnCl4]^2-}, {[Cd(NH3)4]^2+} and {[Cd(NH3)6]^2+} all exist.
+
+- **Zinc is amphoteric:** ZnO dissolves in acid as {Zn^2+} and in base as {[Zn(OH)4]^2-}.
+- **It protects iron:** with −0.76 V it dissolves first, even if the layer has a scratch.
+- **Enzymes love it** because it changes its neighbors so easily and never changes its charge ([Unit 21](https://sleepycloud-06.github.io/Notes/courses/chem-201/unit21-life-and-medicine.html)).
+- **Cadmium** is larger and softer. It pushes zinc out of proteins and holds on to their sulfur. The body cannot get rid of it.
+
+## From white to black: the chalcogenides | Weller Box 20.4
+<svg xmlns="http://www.w3.org/2000/svg" width="436" height="268" viewBox="0 0 436 268" role="img" aria-label="Band gaps of the compounds of zinc, cadmium and mercury with oxygen, sulfur, selenium and tellurium. Visible light has 1.8 to 3.1 electronvolts. Zinc sulfide lies above and is white, cadmium sulfide is yellow, cadmium selenide red, mercury telluride has almost no gap" font-size="13.5" fill="var(--ink)"><rect x="56" y="76.3" width="366" height="62.5" rx="0" fill="var(--kaki)" stroke="none" stroke-width="0" fill-opacity=".12"/><text x="418" y="90.3" text-anchor="end" font-size="12" fill="var(--kaki)">visible light</text><path d="M56 24V222H422" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linejoin="round"/><path d="M96 222L96 227" fill="none" stroke="var(--ink)" stroke-width="1.2"/><text x="96" y="240" text-anchor="middle" font-size="12" fill="var(--muted)">O</text><path d="M188 222L188 227" fill="none" stroke="var(--ink)" stroke-width="1.2"/><text x="188" y="240" text-anchor="middle" font-size="12" fill="var(--muted)">S</text><path d="M280 222L280 227" fill="none" stroke="var(--ink)" stroke-width="1.2"/><text x="280" y="240" text-anchor="middle" font-size="12" fill="var(--muted)">Se</text><path d="M372 222L372 227" fill="none" stroke="var(--ink)" stroke-width="1.2"/><text x="372" y="240" text-anchor="middle" font-size="12" fill="var(--muted)">Te</text><path d="M51 222L56 222" fill="none" stroke="var(--ink)" stroke-width="1.2"/><text x="48" y="226" text-anchor="end" font-size="12" fill="var(--muted)">0</text><path d="M51 175L56 175" fill="none" stroke="var(--ink)" stroke-width="1.2"/><text x="48" y="179" text-anchor="end" font-size="12" fill="var(--muted)">1</text><path d="M51 128L56 128" fill="none" stroke="var(--ink)" stroke-width="1.2"/><text x="48" y="132" text-anchor="end" font-size="12" fill="var(--muted)">2</text><path d="M51 81L56 81" fill="none" stroke="var(--ink)" stroke-width="1.2"/><text x="48" y="85" text-anchor="end" font-size="12" fill="var(--muted)">3</text><path d="M51 34L56 34" fill="none" stroke="var(--ink)" stroke-width="1.2"/><text x="48" y="38" text-anchor="end" font-size="12" fill="var(--muted)">4</text><text x="26" y="16" font-size="12.5" fill="var(--muted)">band gap / eV</text><path d="M96 63.6L188 55.6L280 95.1L372 116.2" fill="none" stroke="var(--arrow)" stroke-width="2" stroke-linejoin="round"/><circle cx="96" cy="63.6" r="4" fill="var(--arrow)" stroke="none" stroke-width="0"/><circle cx="188" cy="55.6" r="4" fill="var(--arrow)" stroke="none" stroke-width="0"/><circle cx="280" cy="95.1" r="4" fill="var(--arrow)" stroke="none" stroke-width="0"/><circle cx="372" cy="116.2" r="4" fill="var(--arrow)" stroke="none" stroke-width="0"/><text x="382" y="121.2" fill="var(--arrow)" font-weight="700">Zn</text><path d="M96 110.6L188 108.3L280 135.5L372 152" fill="none" stroke="var(--kaki)" stroke-width="2" stroke-linejoin="round"/><circle cx="96" cy="110.6" r="4" fill="var(--kaki)" stroke="none" stroke-width="0"/><circle cx="188" cy="108.3" r="4" fill="var(--kaki)" stroke="none" stroke-width="0"/><circle cx="280" cy="135.5" r="4" fill="var(--kaki)" stroke="none" stroke-width="0"/><circle cx="372" cy="152" r="4" fill="var(--kaki)" stroke="none" stroke-width="0"/><text x="382" y="157" fill="var(--kaki)" font-weight="700">Cd</text><path d="M96 121L188 123.3L280 184.4L372 217.3" fill="none" stroke="var(--plum)" stroke-width="2" stroke-linejoin="round"/><circle cx="96" cy="121" r="4" fill="var(--plum)" stroke="none" stroke-width="0"/><circle cx="188" cy="123.3" r="4" fill="var(--plum)" stroke="none" stroke-width="0"/><circle cx="280" cy="184.4" r="4" fill="var(--plum)" stroke="none" stroke-width="0"/><circle cx="372" cy="217.3" r="4" fill="var(--plum)" stroke="none" stroke-width="0"/><text x="382" y="210.3" fill="var(--plum)" font-weight="700">Hg</text><text x="196" y="49.6" font-size="12.5" fill="var(--arrow)" font-weight="700">ZnS white</text><text x="96" y="53.6" text-anchor="middle" font-size="12.5" fill="var(--arrow)" font-weight="700">ZnO white</text><text x="196" y="102.3" font-size="12.5" fill="var(--kaki)" font-weight="700">CdS yellow</text><text x="288" y="130.5" font-size="12.5" fill="var(--kaki)" font-weight="700">CdSe red</text><text x="182" y="142.3" text-anchor="end" font-size="12.5" fill="var(--plum)" font-weight="700">HgS red</text><text x="272" y="200.4" text-anchor="end" font-size="12.5" fill="var(--plum)" font-weight="700">HgSe black</text><text x="236" y="262" text-anchor="middle" font-size="12.5" fill="var(--muted)">down the group and to heavier partners: a smaller gap</text></svg>
+!cap The shaded band is visible light. A solid absorbs all light with more energy than its gap.
+
+The valence band belongs to O, S, Se, Te, the conduction band to the metal.
+
+- **To heavier partners** (O to Te) the valence band rises: smaller gap.
+- **From Zn to Hg** the conduction band sinks: smaller gap.
+
+So **ZnO and ZnS are white**, and ZnO in sun cream stops only UV light. **CdS** swallows blue and is yellow. **CdSe** lets only red come back. **CdTe** is black and makes solar cells. Mixtures of CdTe and HgTe have so small a gap that they see the heat of a body in the dark.
+
+White ZnO turns yellow in the oven and white again when it cools: it loses a little oxygen.
+
+## Mercury holds hands | Weller 20.12(b), (d)
+Mercury(I) is never {Hg+}. It is **{[Hg2]^2+}**: two atoms with one bond from their two 6s electrons, for example linear Cl–Hg–Hg–Cl.
+
+!eq {[Hg2]^2+} <=> Hg + {Hg^2+}, K = 0.011
+
+The equilibrium lies on the left, but not far. Whoever grabs {Hg^2+} pulls it to the right: {S^2-}, {CN-}, {OH-}. With ammonia white {Hg2Cl2} turns black from fine mercury.
+
+**HgO** falls apart on heating: 2 HgO -> 2 Hg + {O2}. In this way Joseph Priestley made oxygen in 1774.
+
+## Why mercury is a poison | Weller Box 20.3
+<svg xmlns="http://www.w3.org/2000/svg" width="436" height="226" viewBox="0 0 436 226" role="img" aria-label="The way of mercury. Coal fires and gold mines send mercury vapor into the air. It is oxidized to Hg2+ and falls with the rain. Bacteria in the mud turn it into methylmercury, which collects in fish and at last in people" font-size="13.5" fill="var(--ink)"><rect x="12" y="151" width="108" height="42" rx="6" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.5" fill-opacity=".08"/><text x="66" y="170" text-anchor="middle" font-weight="700">coal, gold</text><text x="66" y="185" text-anchor="middle" font-size="12">fire</text><rect x="12" y="27" width="108" height="42" rx="6" fill="var(--plum)" stroke="var(--plum)" stroke-width="1.5" fill-opacity=".14"/><text x="66" y="46" text-anchor="middle" font-weight="700">Hg</text><text x="66" y="61" text-anchor="middle" font-size="12">vapor, in the air</text><rect x="172" y="27" width="108" height="42" rx="6" fill="var(--kaki)" stroke="var(--kaki)" stroke-width="1.5" fill-opacity=".14"/><text x="226" y="46" text-anchor="middle" font-weight="700">Hg<tspan dy="-4.9" font-size="10">2+</tspan></text><text x="226" y="61" text-anchor="middle" font-size="12">rain</text><rect x="172" y="151" width="108" height="42" rx="6" fill="var(--arrow)" stroke="var(--arrow)" stroke-width="1.5" fill-opacity=".18"/><text x="226" y="170" text-anchor="middle" font-weight="700">CH<tspan dy="3.5" font-size="10">3</tspan><tspan dy="-3.5">Hg</tspan><tspan dy="-4.9" font-size="10">+</tspan></text><text x="226" y="185" text-anchor="middle" font-size="12">mud, bacteria</text><rect x="330" y="151" width="96" height="42" rx="6" fill="var(--move)" stroke="var(--move)" stroke-width="1.5" fill-opacity=".18"/><text x="378" y="170" text-anchor="middle" font-weight="700">fish</text><text x="378" y="185" text-anchor="middle" font-size="12">× 100,000</text><rect x="330" y="27" width="96" height="42" rx="6" fill="var(--kaki)" stroke="var(--kaki)" stroke-width="1.5" fill-opacity=".32"/><text x="378" y="46" text-anchor="middle" font-weight="700">people</text><text x="378" y="61" text-anchor="middle" font-size="12">brain, nerves</text><path d="M66 149L66 79" fill="none" stroke="var(--ink)" stroke-width="1.8"/><path d="M66 72L69.8 81L62.2 81Z" fill="var(--ink)"/><path d="M122 48L162 48" fill="none" stroke="var(--ink)" stroke-width="1.8"/><path d="M169 48L160 51.8L160 44.2Z" fill="var(--ink)"/><text x="146" y="40" text-anchor="middle" font-size="12.5">O<tspan dy="3.2" font-size="9.2">3</tspan></text><path d="M226 71L226 141" fill="none" stroke="var(--ink)" stroke-width="1.8"/><path d="M226 148L222.2 139L229.8 139Z" fill="var(--ink)"/><text x="234" y="114" font-size="12.5">+ CH<tspan dy="3.2" font-size="9.2">3</tspan></text><path d="M282 172L320 172" fill="none" stroke="var(--ink)" stroke-width="1.8"/><path d="M327 172L318 175.8L318 168.2Z" fill="var(--ink)"/><path d="M378 149L378 79" fill="none" stroke="var(--ink)" stroke-width="1.8"/><path d="M378 72L381.8 81L374.2 81Z" fill="var(--ink)"/><text x="218" y="216" text-anchor="middle" font-size="12.5" fill="var(--muted)">the small neutral CH<tspan dy="3.2" font-size="9.2">3</tspan><tspan dy="-3.2">HgCl passes through every membrane</tspan></text></svg>
+
+- **The liquid metal**, once swallowed, passes through. **The vapor** goes from the lung to the brain. There it is oxidized to {Hg^2+}, which holds on to the S atoms of proteins.
+- **{CH3Hg+} is the worst.** In the stomach it becomes {CH3HgCl}: small, neutral, soluble in fat. It passes every membrane, also the one that protects an unborn child.
+- **It collects on the way up.** Water, plankton, small fish, large fish: each step stores what the step before has eaten. In Minamata, Japan, thousands were poisoned after 1950 by fish from a bay into which a factory had led its waste.
+
+### 讲解: 汞(I) 与歧化
+{[Hg2]^2+} 有一根 Hg–Hg 键（两个 6s 电子），所以抗磁。
+
+E°：{[Hg2]^2+}/Hg +0.796，{Hg^2+}/{[Hg2]^2+} +0.911 → 差 −0.115 V → K = 10^{−1.94} = 0.011，本身**不**歧化。
+
+加入能抓住 {Hg^2+} 的东西（{S^2-}、{CN-}、{OH-}、{NH3}）→ 平衡右移，歧化完全。
+
+对比：{Cu+} 本身就歧化（K 约 10^6），要用 {I-}、{CN-} 抓住 {Cu+} 才能稳定。
+
+硫族化合物的颜色：O→Te、Zn→Hg，带隙变小。带隙 > 3.1 eV 白色；2.4 eV 黄；1.8 eV 红；< 1.7 eV 黑。
+
+## Common confusions | why each one is tempting
+- **“{Hg2Cl2} contains {Hg+} with one unpaired electron.”** It is diamagnetic. The electrons are paired in the Hg–Hg bond.
+- **“Swallowing the mercury of a thermometer is what makes it dangerous.”** The vapor of what stays in the carpet is worse.
+- **“CdS is yellow, so it has d–d bands.”** {Cd^2+} is d^{10}. The color comes from the band gap.
+
+## [copy] In your notebook | drawings first, then the why
+### Band gaps (wide)
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="245.9" viewBox="0 0 436 268" role="img" aria-label="Band gaps of the compounds of zinc, cadmium and mercury with oxygen, sulfur, selenium and tellurium. Visible light has 1.8 to 3.1 electronvolts. Zinc sulfide lies above and is white, cadmium sulfide is yellow, cadmium selenide red, mercury telluride has almost no gap" font-size="13.5" fill="var(--ink)"><rect x="56" y="76.3" width="366" height="62.5" rx="0" fill="var(--kaki)" stroke="none" stroke-width="0" fill-opacity=".12"/><text x="418" y="90.3" text-anchor="end" font-size="12" fill="var(--kaki)">visible light</text><path d="M56 24V222H422" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linejoin="round"/><path d="M96 222L96 227" fill="none" stroke="var(--ink)" stroke-width="1.2"/><text x="96" y="240" text-anchor="middle" font-size="12" fill="var(--muted)">O</text><path d="M188 222L188 227" fill="none" stroke="var(--ink)" stroke-width="1.2"/><text x="188" y="240" text-anchor="middle" font-size="12" fill="var(--muted)">S</text><path d="M280 222L280 227" fill="none" stroke="var(--ink)" stroke-width="1.2"/><text x="280" y="240" text-anchor="middle" font-size="12" fill="var(--muted)">Se</text><path d="M372 222L372 227" fill="none" stroke="var(--ink)" stroke-width="1.2"/><text x="372" y="240" text-anchor="middle" font-size="12" fill="var(--muted)">Te</text><path d="M51 222L56 222" fill="none" stroke="var(--ink)" stroke-width="1.2"/><text x="48" y="226" text-anchor="end" font-size="12" fill="var(--muted)">0</text><path d="M51 175L56 175" fill="none" stroke="var(--ink)" stroke-width="1.2"/><text x="48" y="179" text-anchor="end" font-size="12" fill="var(--muted)">1</text><path d="M51 128L56 128" fill="none" stroke="var(--ink)" stroke-width="1.2"/><text x="48" y="132" text-anchor="end" font-size="12" fill="var(--muted)">2</text><path d="M51 81L56 81" fill="none" stroke="var(--ink)" stroke-width="1.2"/><text x="48" y="85" text-anchor="end" font-size="12" fill="var(--muted)">3</text><path d="M51 34L56 34" fill="none" stroke="var(--ink)" stroke-width="1.2"/><text x="48" y="38" text-anchor="end" font-size="12" fill="var(--muted)">4</text><text x="26" y="16" font-size="12.5" fill="var(--muted)">band gap / eV</text><path d="M96 63.6L188 55.6L280 95.1L372 116.2" fill="none" stroke="var(--arrow)" stroke-width="2" stroke-linejoin="round"/><circle cx="96" cy="63.6" r="4" fill="var(--arrow)" stroke="none" stroke-width="0"/><circle cx="188" cy="55.6" r="4" fill="var(--arrow)" stroke="none" stroke-width="0"/><circle cx="280" cy="95.1" r="4" fill="var(--arrow)" stroke="none" stroke-width="0"/><circle cx="372" cy="116.2" r="4" fill="var(--arrow)" stroke="none" stroke-width="0"/><text x="382" y="121.2" fill="var(--arrow)" font-weight="700">Zn</text><path d="M96 110.6L188 108.3L280 135.5L372 152" fill="none" stroke="var(--kaki)" stroke-width="2" stroke-linejoin="round"/><circle cx="96" cy="110.6" r="4" fill="var(--kaki)" stroke="none" stroke-width="0"/><circle cx="188" cy="108.3" r="4" fill="var(--kaki)" stroke="none" stroke-width="0"/><circle cx="280" cy="135.5" r="4" fill="var(--kaki)" stroke="none" stroke-width="0"/><circle cx="372" cy="152" r="4" fill="var(--kaki)" stroke="none" stroke-width="0"/><text x="382" y="157" fill="var(--kaki)" font-weight="700">Cd</text><path d="M96 121L188 123.3L280 184.4L372 217.3" fill="none" stroke="var(--plum)" stroke-width="2" stroke-linejoin="round"/><circle cx="96" cy="121" r="4" fill="var(--plum)" stroke="none" stroke-width="0"/><circle cx="188" cy="123.3" r="4" fill="var(--plum)" stroke="none" stroke-width="0"/><circle cx="280" cy="184.4" r="4" fill="var(--plum)" stroke="none" stroke-width="0"/><circle cx="372" cy="217.3" r="4" fill="var(--plum)" stroke="none" stroke-width="0"/><text x="382" y="210.3" fill="var(--plum)" font-weight="700">Hg</text><text x="196" y="49.6" font-size="12.5" fill="var(--arrow)" font-weight="700">ZnS white</text><text x="96" y="53.6" text-anchor="middle" font-size="12.5" fill="var(--arrow)" font-weight="700">ZnO white</text><text x="196" y="102.3" font-size="12.5" fill="var(--kaki)" font-weight="700">CdS yellow</text><text x="288" y="130.5" font-size="12.5" fill="var(--kaki)" font-weight="700">CdSe red</text><text x="182" y="142.3" text-anchor="end" font-size="12.5" fill="var(--plum)" font-weight="700">HgS red</text><text x="272" y="200.4" text-anchor="end" font-size="12.5" fill="var(--plum)" font-weight="700">HgSe black</text><text x="236" y="262" text-anchor="middle" font-size="12.5" fill="var(--muted)">down the group and to heavier partners: a smaller gap</text></svg>
+
+### Coin metals
+Cu :: +2, Jahn–Teller
+Ag :: +1
+Au :: +3 square, +1 linear
+
+### Mercury
+{[Hg2]^2+} :: one Hg–Hg bond, K = 0.011
+{CH3HgCl} :: neutral, passes membranes
+
+## [practice] Check yourself | try first, then open the answer
+? Predict the color: {CdS_{0.5}Se_{0.5}}, ZnTe (2.25 eV), PbS (0.4 eV), GaN (3.4 eV). | gap
+: Between yellow and red: **orange**. ZnTe absorbs green, blue and violet: **red-orange**. PbS: **black**. GaN: **colorless**.
+
+? How do you separate (a) {Zn^2+} from {Mg^2+}, (b) {Ag+} from {Cu^2+}, (c) AgCl from {Hg2Cl2}, with simple reagents? | think of the special property
+: (a) Much **NaOH**: {[Zn(OH)4]^2-} dissolves, {Mg(OH)2} stays. (b) **HCl**: only AgCl falls out. (c) **{NH3}**: AgCl dissolves as {[Ag(NH3)2]+}, {Hg2Cl2} turns black.
+
+? AgCl dissolves in ammonia, AgI does not, and both dissolve in cyanide. Show it with numbers. {Ag+}/Ag +0.80, {[Ag(NH3)2]+}/Ag +0.37, {[Ag(CN)2]-}/Ag −0.31 V; K_{sp} 1.8 × 10^-10 and 8.5 × 10^-17. | first β_2
+: {NH3}: 0.43/0.0592 = 7.3, β_2 = 2 × 10^7. {CN-}: 1.11/0.0592 = 18.8, β_2 = 6 × 10^18. K = K_{sp}·β_2:
+
+- AgCl with {NH3}: 3 × 10^-3, **yes** if the ammonia is concentrated.
+- AgI with {NH3}: 2 × 10^-9, **no**.
+- AgI with {CN-}: 500, **yes**.
+
+? How much mercury does a person take in with 200 g of tuna that contains 0.4 ppm? The advised limit is about 0.1 µg per kg and day. Compare for 60 kg and one meal a week. | ppm = mg/kg
+: 0.2 kg × 0.4 mg/kg = **80 µg**. Limit: 0.1 × 60 × 7 = **42 µg** a week. Too much for every week.
+
+? {Hg2Cl2} was swallowed as a medicine for two hundred years without killing everybody. {HgCl2} is a deadly poison. Use solubility and structure. | harder
+: {Hg2Cl2} is a covalent, **insoluble** solid (K_{sp} about 10^{−18}), so little gets into the blood. {HgCl2} consists of small neutral **molecules** Cl–Hg–Cl that dissolve in water and in fat, and so {Hg^2+} reaches the S atoms of proteins everywhere.

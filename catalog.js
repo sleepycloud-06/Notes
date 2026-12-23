@@ -298,6 +298,13 @@ window.CATALOG = {
           "updated": "2026-12-23"
         },
         {
+          "file": "unit18-d-block-elements.html",
+          "title": "Unit 18: The d-Block Elements",
+          "covers": "Weller chapter 20, all thirty metals of the d block: ores and recovery, trends in size, melting point and oxidation state, relativity, the oxo wall, then group by group from scandium to mercury, polyoxometallates, the many states of manganese and iron, cobalt and its ligands, coinage metals, mercury in nature, organometallic chemistry across the block and the 6d elements, with problems in exam style.",
+          "topics": ["d block", "transition metals", "ores", "melting point", "relativistic effects", "oxo wall", "titanium", "zirconium", "hafnium", "vanadium", "vanadyl", "chromium", "dichromate", "molybdenum", "tungsten", "polyoxometallate", "Keggin", "manganese", "permanganate", "technetium", "rhenium", "iron", "rust", "ruthenium", "osmium tetroxide", "cobalt", "nickel", "Mond process", "palladium", "platinum", "copper", "silver", "gold", "zinc", "cadmium", "mercury", "methylmercury", "cadmium yellow", "seaborgium", "d区元素", "过渡金属", "钒", "铬", "锰", "铁", "多金属氧酸盐", "汞"],
+          "updated": "2026-12-23"
+        },
+        {
           "file": "unit19-f-block.html",
           "title": "Unit 19: The f Block",
           "covers": "Weller chapter 21: lanthanoids and actinoids, buried 4f and wider 5f orbitals, the lanthanoid contraction, oxidation states, separation, compounds and complexes, the uranyl ion, uranium chemistry, nuclear fuel and the heavy actinoids, with problems in exam style.",
