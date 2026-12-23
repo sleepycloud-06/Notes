@@ -270,6 +270,13 @@ window.CATALOG = {
           "updated": "2026-12-22"
         },
         {
+          "file": "unit14-hydrogen-s-block.html",
+          "title": "Unit 14: Hydrogen and the s Block",
+          "covers": "Weller chapters 11 to 13 in detail: isotopes, the making of hydrogen, homolytic and heterolytic splitting, stability of hydrides, hydrido and dihydrogen complexes, extraction and compounds of the alkali metals, liquid ammonia, Zintl ions, organolithium compounds, beryllium, hardness and cement, solubility rules, Grignard reagents and low oxidation states, with problems in exam style.",
+          "topics": ["hydrogen", "deuterium", "tritium", "isotope effect", "zero-point energy", "steam reforming", "green hydrogen", "hydride", "dihydrogen complex", "alkali metals", "lithium", "Downs cell", "chloralkali", "Solvay process", "superoxide", "ozonide", "liquid ammonia", "Zintl ions", "crown ether", "cryptand", "organolithium", "alkaline earth metals", "beryllium", "hard water", "lime", "cement", "gypsum", "Grignard reagent", "Schlenk equilibrium", "氢", "碱金属", "碱土金属", "同位素效应", "格氏试剂"],
+          "updated": "2026-12-22"
+        },
+        {
           "file": "unit19-f-block.html",
           "title": "Unit 19: The f Block",
           "covers": "Weller chapter 21: lanthanoids and actinoids, buried 4f and wider 5f orbitals, the lanthanoid contraction, oxidation states, separation, compounds and complexes, the uranyl ion, uranium chemistry, nuclear fuel and the heavy actinoids, with problems in exam style.",
