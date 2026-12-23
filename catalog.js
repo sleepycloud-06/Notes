@@ -553,6 +553,13 @@ window.CATALOG = {
           "updated": "2026-12-23"
         },
         {
+          "file": "unit12-metals.html",
+          "title": "Unit 12: Transition Metals",
+          "covers": "High spin and low spin, how exact exchange shifts spin states, broken symmetry and magnetic coupling, relativistic effects and core potentials, CO vibrations as a probe, and a protocol for a new complex.",
+          "topics": ["spin states", "high spin and low spin", "spin crossover", "exact exchange", "broken symmetry", "magnetic coupling", "relativity", "effective core potential", "spin–orbit coupling", "back-donation", "carbonyl complexes", "自旋态", "对称性破缺", "相对论效应"],
+          "updated": "2026-12-23"
+        },
+        {
           "file": "unit13-solids.html",
           "title": "Unit 13: Crystals and Bands",
           "covers": "From molecular orbitals to bands, Bloch's theorem, k-points, plane-wave cutoff and PAW, lattice constants and bulk modulus, band structures and the gap problem, smearing, and DFT+U.",

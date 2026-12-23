@@ -67,7 +67,7 @@ In the first output look for `ABSORPTION SPECTRUM VIA TRANSITION ELECTRIC DIPOLE
 
 ## Things to try | change one thing, predict first
 1. In program 1, print all states of butadiene with their strengths, not only the strongest. How many dark states lie below the bright one?
-2. Turn one end of butadiene by 90° out of the plane. In which direction does the excitation move, and why?
+2. Turn one end of butadiene by 90° out of the plane: write `90.0` instead of `180.0` in the function `chain`, and `mol = molecule(chain(n), basis="def2-svp")` without `relax`, which would turn it back. In which direction does the excitation move, and why?
 3. In program 2, add your own molecule with a known spectrum, for example ethyl acetate, `CCOC(C)=O`. Use the straight line of the program to correct your numbers.
 
 ## [copy] In your notebook | the record of this lab

@@ -43,6 +43,8 @@ python lab13_silicon.py
 | `lab10_solvent.py` | ions, acids and the SN2 reaction in water | 5 min |
 | `lab11_polyenes.py` | colors of conjugated chains | 1 h |
 | `lab11_nmr.py` | NMR shifts of carbon | 15 min |
+| `lab12_spin_states.py` | spin states of an iron complex | 30 min |
+| `lab12_carbonyls.py` | CO stretches of metal carbonyls | 25 min |
 | `lab13_silicon.py` | silicon: convergence, lattice constant, bands (environment solids) | 10 min |
 | `lab14_hydrogen.py` | hydrogen on metal surfaces (environment solids) | 25 min |
 | `lab15_argon.py` | molecular dynamics of liquid argon | 1 min |
