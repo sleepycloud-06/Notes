@@ -1,0 +1,37 @@
+/* Hallmark · scope: app, restyle · theme: custom · idea: "an orbital is a cloud of places where an electron might be, so it is shown as a field of stars" · vibe: "observatory at night, fine white lines" · display: Marcellus · body: Albert Sans · signature: hydrogen orbitals, one dot for each place · posture: committed */
+@import url("https://fonts.googleapis.com/css2?family=Marcellus&family=Albert+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap");
+/* Style: Star chart. The menu and the pictures are night in both modes; the page is a clear white or a dark sky. */
+[data-style="stars"] {
+  --body: "Albert Sans", system-ui, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --head: "Marcellus", "Optima", "Songti SC", "Noto Serif SC", "SimSun", serif; --head-w: 400; --track: -.012em; --track-2: 0;
+  --r-s: 4px; --r: 8px; --r-m: 12px; --r-l: 14px; --r-cell: 99px; --r-seal: 50%;
+  --bg: #f6f8fd; --page: var(--bg); --surface: #ffffff; --side: #e9eef9; --line: #d3dbec; --tint: #e9eef9; --off: #7583a6;
+  --ink: #141b33; --muted: #4f5a79;
+  --c1: #17686a; --c2: #97306f; --c3: #2a4fb6; --c4: #8d4c0f; --c5: #0a6684; --c6: #5b43b1; --c7: #4a5777;
+  --move: #17704f; --arrow: #1c69c0; --move2: #7c6516; --plum: #7b4691; --kaki: #97501c;
+  --copy: #b5321f; --copy-bg: #fdf3f1; --copy-line: #edc2ba;
+}
+@media screen {
+  [data-theme="dark"][data-style="stars"], [data-theme="dark"] [data-style="stars"], [data-style="stars"] > .skin-pic,
+  [data-style="stars"] :is(.menu, .sidebar, .topbar, .tabs, .art) {
+    color-scheme: dark;
+    --bg: #0c1230; --surface: #161e44; --side: #0a0f29; --line: #2c3766; --tint: #1b2550; --off: #7c89ba;
+    --ink: #e8edfc; --muted: #abb6da;
+    --c1: #7fdccb; --c2: #f5a3d1; --c3: #93c3ff; --c4: #ffc58a; --c5: #7fd3ee; --c6: #c3b4ff; --c7: #bcc8e8;
+    --move: #7fdcae; --arrow: #86bfff; --move2: #e6c875; --plum: #d5aaee; --kaki: #f0b083;
+    --copy: #ff9d90; --copy-bg: #2b1a38; --copy-line: #7b4059;
+    --art: #0a1030; --p1: #8fc1ff; --p2: #ffffff; --p3: #ffc58a; --p4: #8fa0c8; --p5: #dfe8ff; --p6: #8fb0ff30;
+  }
+  [data-theme="dark"][data-style="stars"] { --page: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520' fill='%23cfdcff'%3E%3Ccircle cx='235.6' cy='290.6' r='0.9' opacity='0.3'/%3E%3Ccircle cx='441.8' cy='101.2' r='1.2' opacity='0.3'/%3E%3Ccircle cx='318.3' cy='99.3' r='0.9' opacity='0.2'/%3E%3Ccircle cx='50.4' cy='418.5' r='0.6' opacity='0.3'/%3E%3Ccircle cx='206.8' cy='235.9' r='1.2' opacity='0.4'/%3E%3Ccircle cx='323' cy='429.8' r='0.6' opacity='0.1'/%3E%3Ccircle cx='101.4' cy='127.9' r='0.6' opacity='0.4'/%3E%3Ccircle cx='171.1' cy='306.6' r='0.6' opacity='0.3'/%3E%3Ccircle cx='331.8' cy='259.9' r='0.6' opacity='0.3'/%3E%3Ccircle cx='146.4' cy='514.8' r='0.6' opacity='0.4'/%3E%3Ccircle cx='165.4' cy='121.6' r='0.7' opacity='0.1'/%3E%3Ccircle cx='292.3' cy='59.3' r='0.6' opacity='0.4'/%3E%3Ccircle cx='201.9' cy='494.5' r='0.6' opacity='0.2'/%3E%3Ccircle cx='478.6' cy='30.8' r='0.9' opacity='0.5'/%3E%3Ccircle cx='207.5' cy='41.4' r='0.6' opacity='0.4'/%3E%3Ccircle cx='142.1' cy='48.6' r='0.7' opacity='0.1'/%3E%3Ccircle cx='213.9' cy='476.5' r='0.6' opacity='0.2'/%3E%3Ccircle cx='55.7' cy='34.7' r='0.9' opacity='0.2'/%3E%3Ccircle cx='290.4' cy='233.1' r='0.6' opacity='0.5'/%3E%3Ccircle cx='398' cy='218.6' r='0.9' opacity='0.1'/%3E%3Ccircle cx='219.4' cy='113' r='0.7' opacity='0.4'/%3E%3Ccircle cx='503.1' cy='307.5' r='0.6' opacity='0.2'/%3E%3Ccircle cx='205.9' cy='441.4' r='1.2' opacity='0.1'/%3E%3Ccircle cx='510.5' cy='113.2' r='0.7' opacity='0.1'/%3E%3Ccircle cx='316.5' cy='429.1' r='0.9' opacity='0.1'/%3E%3Ccircle cx='50.1' cy='302.4' r='0.6' opacity='0.1'/%3E%3Ccircle cx='192.8' cy='322.5' r='0.6' opacity='0.5'/%3E%3Ccircle cx='251.7' cy='298.2' r='0.9' opacity='0.2'/%3E%3Ccircle cx='82.9' cy='469.1' r='1.2' opacity='0.2'/%3E%3Ccircle cx='101.2' cy='382.6' r='1.2' opacity='0.2'/%3E%3Ccircle cx='490.5' cy='455.7' r='1.2' opacity='0.1'/%3E%3Ccircle cx='28.3' cy='59.8' r='1.2' opacity='0.5'/%3E%3Ccircle cx='126.1' cy='364.7' r='0.7' opacity='0.3'/%3E%3Ccircle cx='467.3' cy='255.4' r='1.2' opacity='0.2'/%3E%3Ccircle cx='372.8' cy='39.2' r='0.6' opacity='0.3'/%3E%3Ccircle cx='338.6' cy='319.3' r='0.6' opacity='0.2'/%3E%3Ccircle cx='473.7' cy='108.4' r='0.6' opacity='0.1'/%3E%3Ccircle cx='214.7' cy='131.5' r='0.6' opacity='0.2'/%3E%3Ccircle cx='192.8' cy='297' r='0.6' opacity='0.1'/%3E%3Ccircle cx='74.9' cy='234.6' r='0.7' opacity='0.4'/%3E%3Ccircle cx='357.9' cy='303.2' r='0.6' opacity='0.3'/%3E%3Ccircle cx='476.9' cy='247.1' r='0.7' opacity='0.4'/%3E%3Ccircle cx='496.9' cy='14.9' r='0.6' opacity='0.3'/%3E%3Ccircle cx='378' cy='167.3' r='0.6' opacity='0.1'/%3E%3Ccircle cx='283.6' cy='381.3' r='0.6' opacity='0.4'/%3E%3Ccircle cx='472.5' cy='184.1' r='0.9' opacity='0.5'/%3E%3C/svg%3E"), var(--bg); }
+}
+/* a number is a planet on its orbit */
+[data-style="stars"] .part { position: relative; color: var(--accent); background: none; border: 1.5px solid; border-radius: 50%; }
+[data-style="stars"] .part::after { content: ""; position: absolute; top: 1px; right: 1px; width: 9px; height: 9px; background: var(--fill); border-radius: 50%; box-shadow: 0 0 0 3px var(--bg); }
+[data-style="stars"] .pnum { border-radius: 50%; }
+[data-style="stars"] .seal .ico svg { width: calc(var(--size) * .6); height: calc(var(--size) * .6); }
+[data-style="stars"] .cells > * { height: 9px; }
+[data-style="stars"] .continue .cells i { width: 22px; height: 10px; }
+/* a divided arc, as on the rim of an instrument */
+[data-style="stars"] .partdiv { border-top: 0; background: repeating-linear-gradient(90deg, var(--off) 0 1px, transparent 1px 12px) 0 0 / 100% 6px no-repeat, repeating-linear-gradient(90deg, var(--ink) 0 1.5px, transparent 1.5px 60px) 0 0 / 100% 12px no-repeat; }
+[data-style="stars"] :is(.hero h1, .top h1, .continue h2) { text-wrap: balance; }
+[data-theme="light"][data-style="stars"] :is(.menu, .sidebar) { border-right: 0; }

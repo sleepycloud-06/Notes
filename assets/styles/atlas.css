@@ -1,0 +1,43 @@
+/* Hallmark · scope: app, restyle · theme: custom · idea: "a reaction is a journey over a landscape of energy, so the page is a survey map" · vibe: "sheet map, sage land, lake blue" · display: Besley · body: Libre Franklin · signature: the energy surface of Müller and Brown, drawn as a map · posture: committed */
+@import url("https://fonts.googleapis.com/css2?family=Besley:wght@700&family=Libre+Franklin:ital,wght@0,400;0,600;0,700;1,400&display=swap");
+/* Style: Atlas. The menu is water, the page is land. */
+[data-style="atlas"] {
+  --body: "Libre Franklin", system-ui, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --head: "Besley", Georgia, "Songti SC", "Noto Serif SC", "SimSun", serif; --track: -.02em; --track-2: -.012em;
+  --r-s: 2px; --r: 3px; --r-m: 4px; --r-l: 5px; --r-cell: 1px;
+  --bg: #f4f7ed; --page: var(--bg); --surface: #fcfdf8; --side: #e4eedd; --line: #cbd6bd; --tint: #e6eddb; --off: #76846c;
+  --ink: #1f2d27; --muted: #4c5b4e;
+  --c1: #2b6839; --c2: #9c2c58; --c3: #1b6187; --c4: #855012; --c5: #0d6863; --c6: #644e8d; --c7: #4a584f;
+  --move: #226b3c; --arrow: #1a66ad; --move2: #7b6417; --plum: #774783; --kaki: #914f1a;
+  --copy: #b13424; --copy-bg: #fbf2ec; --copy-line: #e5bfb2;
+  --art: #eef3e6; --p1: #9a7650; --p2: #bfe0ec; --p3: #2f7fa3; --p4: #c4302b; --p5: #ffffff; --p6: #1d5f80;
+}
+[data-theme="light"][data-style="atlas"] :is(.menu, .sidebar, .topbar, .tabs) { --side: #dceaf0; --line: #b4d0db; --tint: #cbdfe8; --off: #64879a; --surface: #f3f9fb; --muted: #42606e; }
+@media screen {
+  [data-theme="dark"][data-style="atlas"], [data-theme="dark"] [data-style="atlas"] {
+    --bg: #121e1d; --surface: #1a2928; --side: #16232a; --line: #2f4342; --tint: #203231; --off: #73908a;
+    --ink: #dde9df; --muted: #a2b7ac;
+    --c1: #86cf92; --c2: #f09bb8; --c3: #7fc8ea; --c4: #e3b374; --c5: #72cfc3; --c6: #c3b2f2; --c7: #b6c7bd;
+    --move: #7ed3a0; --arrow: #7db7ec; --move2: #d9bd6a; --plum: #cfa5de; --kaki: #e5aa79;
+    --copy: #f59a84; --copy-bg: #2b2421; --copy-line: #70493e;
+    --art: #152625; --p1: #7fa08a; --p2: #0f3646; --p3: #5fb7d6; --p4: #ff8f6b; --p5: #10201f; --p6: #9fdcf0; --p-relief: .4;
+  }
+}
+/* the frame of a map sheet: a line, and the divided border that carries the degrees */
+[data-style="atlas"] :is(.cover, .frieze)::after { content: ""; position: absolute; z-index: 1; inset: auto 0 0; height: 9px; background: repeating-linear-gradient(90deg, var(--ink) 0 38px, var(--surface) 38px 76px); border-block: 1.5px solid var(--ink); pointer-events: none; }
+[data-style="atlas"] .plate text { font: 600 15px var(--head); paint-order: stroke; stroke-width: 4px; }
+[data-style="atlas"] .plate text[font-style] { font-style: italic; }
+[data-style="atlas"] .cover::before { display: none; }
+[data-style="atlas"] .label { box-sizing: border-box; align-self: center; gap: 26px; padding: 26px 28px 28px; background: var(--surface); border: 1.5px solid var(--ink); box-shadow: 0 0 0 4px var(--surface), 0 0 0 5px var(--ink); }
+[data-style="atlas"] .partdiv { border-top: 0; }
+[data-style="atlas"] .partdiv::before { content: ""; width: 240px; height: 7px; margin-bottom: 14px; background: repeating-linear-gradient(90deg, var(--ink) 0 40px, var(--surface) 40px 80px); border: 1.5px solid var(--ink); box-sizing: border-box; } /* a scale bar */
+[data-style="atlas"] :is(.rcard, .lead) a:not(.sec-end a) { text-decoration: underline 1.5px dashed; } /* a trail */
+[data-style="atlas"] :is(.rulesbox, .ex) { border: 1px solid var(--line); }
+[data-style="atlas"] .tool { background: var(--surface); }
+@media (min-width: 1241px) { [data-style="atlas"][data-plate] .cover.slim { padding-block: 32px 40px; } [data-style="atlas"] .slim .label { padding-block: 20px 22px; } }
+@media (max-width: 1240px) {
+  [data-style="atlas"] .cover > .plate { border-bottom: 1.5px solid var(--ink); }
+  [data-style="atlas"] .cover { background: var(--surface); }
+  [data-style="atlas"] .label { padding: 0; background: none; border: 0; box-shadow: none; }
+}
+@media (max-width: 760px) { [data-style="atlas"] .plate text { font-size: 23px; } }

@@ -103,14 +103,14 @@ The lamp does not wait for electrons from the switch. When the switch closes, a 
 
 **思路** 漂移速度只由电场和 \(\tau\) 决定，和导线粗细无关。粗导线电流大，是因为并排走的电子多了。
 
-? Pure water at 18 °C has the conductivity \({4.0\times10^{-6}}\ (\Omega\mathrm{{\cdot}m})^{-1}\) and about 6 × 10^19 ions of each sign per m³. (a) In a field of 100 V/m, how fast do the \(\mathrm{H}^+\) and \(\mathrm{OH}^-\) ions drift, added together? (b) Table salt is dissolved, 0.10 mol per liter. Estimate the new conductivity. | ions as carriers
+? Pure water at 18 °C has the conductivity 4.0 × 10^-6 (Ω·m)^-1 and about 6 × 10^19 ions of each sign per m³. (a) In a field of 100 V/m, how fast do the {H+} and {OH-} ions drift, added together? (b) Table salt is dissolved, 0.10 mol per liter. Estimate the new conductivity. | ions as carriers
 : (a) \(J=\sigma E={4.0\times10^{-4}}\,\mathrm{A/m^2}\), and \(J=ne(u_++u_-)\). With \(ne=9.6\,\mathrm{C/m^3}\) this gives \(u_++u_-={4.2\times10^{-5}}\,\mathrm{m/s}\), or 42 μm/s.
 
-(b) 0.10 mol per liter is 6 × 10^25 ions of each sign per m³, a million times more. If they were as mobile as before, \(\sigma\) would be about \(4\ (\Omega\mathrm{{\cdot}m})^{-1}\).
+(b) 0.10 mol per liter is 6 × 10^25 ions of each sign per m³, a million times more. If they were as mobile as before, \(\sigma\) would be about 4 (Ω·m)^-1.
 
-The measured value is about 1, because \(\mathrm{Na}^+\) and \(\mathrm{Cl}^-\) are slower than \(\mathrm{H}^+\) and \(\mathrm{OH}^-\). (This last number is not in Purcell.) The order of magnitude is right.
+The measured value is about 1, because {Na+} and {Cl-} are slower than {H+} and {OH-}. (This last number is not in Purcell.) The order of magnitude is right.
 
-**思路** 电导率大约和离子浓度成正比，所以可以用电导率来测浓度。\(\mathrm{H}^+\) 和 \(\mathrm{OH}^-\) 特别快，因为质子可以沿着氢键一个接一个地“传递”。
+**思路** 电导率大约和离子浓度成正比，所以可以用电导率来测浓度。{H+} 和 {OH-} 特别快，因为质子可以沿着氢键一个接一个地“传递”。
 
 ? The chance that a carrier collides in the next short time \(dt\) is \(dt/\tau\), whatever happened before. Show that the average time since its last collision is \(\tau\). | Purcell 4.23 · harder
 : Let \(p(t)\) be the chance that there was no collision during the last time \(t\). In each further \(dt\) it shrinks by the fraction \(dt/\tau\), so \(dp/dt=-p/\tau\) and \(p=e^{-t/\tau}\).

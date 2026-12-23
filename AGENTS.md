@@ -2,13 +2,13 @@
 
 This repo is a self-study base for several courses. The owner gives you course materials (slides, lecture notes, textbook pages, problem sets, exams). You turn them into a note, and the website shows it: https://sleepycloud-06.github.io/Notes/
 
-You write plain text. The page's layout, index, answer buttons, colors and drawings are made from it by the scripts in `assets/`. A note never sets a color, a font or a style.
+You write plain text. The page's layout, index, answer buttons, colors, pictures and drawings are made from it by the scripts in `assets/`. A note never sets a color, a font or a style.
 
-If the owner asks for a new background or style instead of a note, go to "Adding a style".
+If the owner asks for a new style instead of a note, go to "Adding a style".
 
 **You may not be the only AI working here.** Read the current version of every shared file, above all `catalog.js`, right before you change it. Add to it, and never replace somebody else's work with an older copy.
 
-**The owner writes in these notes.** Stars, highlights, written notes and renamed titles are kept in the owner's browser and are tied to the words of each paragraph, heading and drawing. So do not reword, split or merge existing text without a reason. A small correction is fine, because the mark follows it.
+**The owner writes in these notes.** Stars, highlights, written notes and renamed titles are kept in the owner's browsers, never in this repo, and are tied to the words of each paragraph, heading and drawing. So do not reword, split or merge existing text without a reason. A small correction is fine, because the mark follows it.
 
 ## Files
 
@@ -19,14 +19,14 @@ If the owner asks for a new background or style instead of a note, go to "Adding
 | `courses/<course-id>/<folder>/*.md` | The sections of a long note, one file each (see "Long notes") |
 | `catalog.js` | The courses and notes the homepage lists, in this order. The format is explained at the top of the file. |
 | `outline.js` | The section titles of every note, for the progress squares on the homepage. `tools/check.py` writes it. Never edit it by hand. |
-| `tools/check.py` | Checks every note, the catalog and the styles, and updates `outline.js` (Python; also checks structures if RDKit is installed) |
+| `tools/check.py` | Checks every note, the catalog, the styles and the Chinese words of the site, and updates `outline.js` (Python; also checks structures if RDKit is installed) |
 | `assets/`, `index.html`, `study.html` | The site itself. Do not change these while adding a note. |
 
 ## Steps
 
 1. Read `catalog.js` and `courses/_template/note.html`. For a second note in a course, also read one of its existing notes and match it.
 2. Read all of the materials before writing. Scanned pages have no text that a program can extract, so look at them as images. If you cannot read a file or page, tell the owner; never guess what it says. List which exam and homework problems tested each topic, because the last section of the note is built on them.
-3. Find the course in `catalog.js`, or add it. A new course needs a seal: one character that no other course uses, such as 化 chemistry, 生 biology, 物 physics, 数 math, 统 statistics, 计 computing, 心 psychology, 经 economics, 史 history, 文 literature, 语 languages, 哲 philosophy.
+3. Find the course in `catalog.js`, or add it. A new course needs a seal: one character that no other course uses, such as 化 chemistry, 生 biology, 物 physics, 数 math, 统 statistics, 计 computing, 心 psychology, 经 economics, 史 history, 文 literature, 语 languages, 哲 philosophy. The site shows these as small pictures (`PICTURES` in `assets/reader.js`); any other character stands as it is. Give the course a Chinese name as well (`"zh"`), for when the site is in Chinese.
 4. Copy the template to `courses/<course-id>/<note>.html`, with a lowercase name such as `ch3-acids.html`. Set `data-seal` and `<title>`, and replace all of the text.
 5. Add the note to `catalog.js`, where it belongs in the course. When you change a note, update its `updated` date.
 6. Run `python3 tools/check.py` and look at the page. If you cannot run code, use the checklist at the end.
@@ -83,8 +83,9 @@ Inside text: `**bold**`, `*italic*`, `[link](#s2-c1)`, `->` `<->` `<=>` `=>` for
 
 - In a sentence, use only small formulas, and write fractions with a slash: `\(kq/r^2\)`, `\(\frac12 mv^2\)`.
 - A formula with a tall fraction, or with limits on a sum or an integral, goes between `\[` and `\]`. It gets a line of its own there, also in the middle of a paragraph. In `!eq` and `!copy` lines, `\(…\)` has the full size by itself. After a short label, such as "(a)" or in a `label ::` line, begin with `\(\displaystyle`.
+- A formula that is too wide breaks by itself after = or +, but never inside `aligned` or a matrix. A phone has room for about 30 characters, so give `aligned` one term or one step per line.
 - Never use `\cfrac` or `\dfrac`: next to small integrals and exponents they look too big. Let brackets grow with `\left(` and `\right)`.
-- Units are upright, after a thin space: `\(E=3.0\,\mathrm{V/m}\)`. A value that stands without a formula is plain text: `4 × 10^-14 J/m^3`.
+- Units are upright, after a thin space: `\(E=3.0\,\mathrm{V/m}\)`. A value that stands without a formula is plain text: `4 × 10^-14 J/m^3`, `30°`. So are ions and molecules: `{Na+}`, `{O2}`.
 - Commas and periods go after the `\)`.
 
 **Long notes.** Keep each section in a file of its own, so that a small correction does not mean sending the whole note again. List the files in the page, in order, and leave only the lines between `---` and the "Before you start" box in the page itself:
@@ -123,7 +124,7 @@ Each file starts with its `# Title` (or with `===` if a part begins there). `cou
 - `ir`: position, then broad, sharp, strong, medium or weak, then a label.
 - `orbital` with `s`, `p`, `sp3`, `sp2`, `sp`, `sigma`, `pi`, `ethene`, `ethyne` or `cation`: ready-made orbital pictures.
 
-For anything else, write an inline `<svg>` with `width`, `height`, `viewBox` and an `aria-label`. Use only `var(--ink)` for lines, `var(--move)` for the part to look at, `var(--arrow)`, `var(--muted)`, `var(--surface)`, `var(--move2)`, `var(--plum)` and `var(--kaki)`, so that it works in every style and in dark mode.
+For anything else, write an inline `<svg>` with `width`, `height`, `viewBox` and an `aria-label`. Use only `var(--ink)` for lines, `var(--move)` for the part to look at, `var(--arrow)`, `var(--muted)`, `var(--surface)`, `var(--move2)`, `var(--plum)` and `var(--kaki)`, so that it works in every style and in dark mode. In its labels, write a variable in italics (`<tspan font-style="italic">E</tspan>`), a vector in bold (`font-weight="700"`), and numbers, units and words upright. In a note with TeX, the site then shows these labels in the letters of the formulas, about a tenth wider than they are written.
 
 Always look at the finished drawings, and check the chemistry: wedges, charges, and where each arrow starts and ends. If you can run RDKit, let it work out R and S, E and Z, and *cis* and *trans* instead of trusting your eye.
 
@@ -144,15 +145,43 @@ Always look at the finished drawings, and check the chemistry: wedges, charges, 
 
 ## Adding a style
 
-A style changes the background and colors of every page at once. No note has to change.
+The owner switches styles in the settings of any page. A style changes the letters, the colors, the background and the picture at the top of every page at once. No note has to change.
 
-1. Copy `assets/styles/clear.css` to `assets/styles/<id>.css`, with a short lowercase id, and change the values. The comments in that file say what each one does. Set every color for light and for dark. `--page` can hold a gradient or a pattern drawn with CSS.
-2. Add the id and its display name to the list at the top of `assets/theme.js`. The first style in the list is the default, so add new ones at the end unless the owner wants a new default.
-3. Run `python3 tools/check.py`. It finds missing colors and text that is hard to read.
-4. Look at the homepage and at `courses/_template/note.html` in the new style, in light and in dark.
-5. Commit both files together: `Add style: <name>`.
+**A style is more than new colors.** Start from one idea that belongs to what is studied here, as the others do: Atlas shows the energy of a reaction as a survey map, Star chart shows an orbital as a cloud of stars, Cyanotype is a photograph made with iron salts. Let that idea decide the letters, the colors, how sections are numbered, and the picture. Look at the styles that exist, and make something that none of them is. The idea belongs in the titles, the menu and the picture. The text itself stays calm, because it is read for hours.
 
-To change an existing style, edit only its file. To remove one, delete its file and its line in the list.
+1. Copy `assets/styles/clear.css` to `assets/styles/<id>.css`, with a short lowercase id, and write that id in every `[data-style="…"]`. The comments say what each color does. Set every color for light and for dark. Every rule starts with `[data-style="<id>"]`, because the settings show all styles side by side.
+2. Set what else should differ from Clear: letters, corners, sizes. The names are at the top of `assets/note.css`, and `assets/styles/atlas.css` is an example. Load fonts with `@import` from Google Fonts, and end each list of fonts with Chinese ones. Drawings keep their own letters, because `draw.js` knows how wide those are.
+3. Draw a picture, if the style wants one: a function in `PICTURES` in `assets/plates.js` that returns SVG in the colors `--p0` to `--p6`. It is 1200 wide and 400 high, or 240 high in a low band, where it goes on to the left as far as `x0`. Titles stand on the left half, so keep that quiet. Every course gets its own version.
+4. Add the id, the name and the picture to the list at the top of `assets/theme.js`, and the Chinese name to `assets/zh.js`. The first style is the default, so add new ones at the end unless the owner wants a new default.
+5. Raise the number after `?v=` everywhere in `index.html` and `study.html`, so that browsers load the new files.
+6. Run `python3 tools/check.py`. It finds missing colors and text that is hard to read.
+7. Look at the homepage, the page of a course, `study.html#exam`, `courses/_template/note.html` and the settings, in light and in dark, on a wide screen and on a phone.
+8. Commit all of it together: `Add style: <name>`.
+
+The file of a style loads before those of the pages, so a rule that should win over one of theirs needs one more bracket: `[data-style="dusk"][data-plate] .cover`, not `[data-style="dusk"] .cover`.
+
+Chinese titles use the fonts at the end of the list. If the letters of the style are fat but come in one weight only, Chinese titles look thin beside them; the first lines of `dusk.css` show what to do then.
+
+To change an existing style, edit only its file. To remove one, delete its file and its line in the list, and its picture if no other style uses it.
+
+## English and Chinese
+
+The owner can switch the site between English and Chinese in the settings. This changes its menus, buttons and messages. The text of a note stays in the language it was written in.
+
+- The headings that all notes share have a Chinese name, such as "Check yourself", "In your notebook", "Common confusions", "Exam-style problems" and "Worked example". Write them exactly like this, as the template does. Otherwise they stay English.
+- If you change the site itself, write every word that it says as `say('English words')`, with `{names}` for what is filled in, and `plural(n, 'question')` for a number of things. Add the Chinese to `assets/zh.js`. `tools/check.py` finds what is missing.
+
+## What the owner adds, and sync
+
+Everything the owner adds is one object, `mine` in `assets/reader.js`: titles, icons, colors, marks, finished sections, answers, places and days. The browser keeps it. With sync, it also stands in `notes.json` in a private repository of the owner, `notes-sync`, and `assets/sync.js` joins what the devices changed. None of it goes into this repo, which is public.
+
+Write to `mine` only through `change()`. If you change what it holds:
+
+1. Let `clean()` in `assets/reader.js` accept the new form. It checks what comes from a backup or from another device, and leaves out whatever it does not know.
+2. Add a new part to `empty()` in the same file and to `PARTS` in `assets/sync.js`, and let `merge()` there say what is right when two devices changed the same thing.
+3. Raise `FORMAT` in `assets/sync.js`. A page that was loaded before then stops syncing and asks to be loaded again, so it cannot damage the new data.
+
+Style, dark mode, text size and language belong to each device and are not synced. The key stays in the owner's browsers: never ask for it, and never write it down.
 
 ## Checklist for a note
 

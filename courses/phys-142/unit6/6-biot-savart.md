@@ -12,7 +12,7 @@ This is the **Biot–Savart law**. Compare it with Coulomb's law. The constant \
 Two reminders. \(\hat{\mathbf{r}}\) points from the piece to the place where you want the field. And the law is meant for whole circuits, because a single piece of a steady current cannot exist alone. [Section 8](#s8) shows where the law comes from.
 
 ### Worked example: One centimeter of wire
-A piece of 1.0 cm carries 10 A. At a distance of 1.0 m to the side it adds \[dB=(10^{-7})\frac{(10)(0.010)}{1.0^2}={1.0\times10^{-8}}\,\mathrm{T}\] At \(30^\circ\) to the wire, at the same distance, it is half of this, because \(\sin30^\circ=\frac12\).
+A piece of 1.0 cm carries 10 A. At a distance of 1.0 m to the side it adds \[dB=(10^{-7})\frac{(10)(0.010)}{1.0^2}={1.0\times10^{-8}}\,\mathrm{T}\] At 30° to the wire, at the same distance, it is half of this, because \(\sin30^\circ=\frac12\).
 
 ### 讲解: 磁场版的库仑定律
 和库仑定律对照着记：常数从 \(1/4\pi\epsilon_0\) 变成 \(\mu_0/4\pi\)，电荷 \(dq\) 变成电流元 \(I\,d\mathbf{l}\)，都是平方反比。唯一的新东西是叉积：电流元的磁场不是朝外，而是**绕着**它，正前方和正后方为零。
@@ -31,19 +31,19 @@ A first test: a very long straight wire must give back the result of [section 4]
 3. **Use the angle** as the variable: \(z=d\tan\theta\) and \(r=d/\cos\theta\). Then \[\frac{dz\cos\theta}{r^2}=\frac{\cos\theta\,d\theta}{d}\]
 4. **Add up** from one end to the other: \[B=\frac{\mu_0I}{4\pi d}\,(\sin\theta_1+\sin\theta_2)\]
 
-For a very long wire both angles go to \(90^\circ\), and the bracket becomes 2. This gives \(B=\mu_0I/2\pi d\), as it should.
+For a very long wire both angles go to 90°, and the bracket becomes 2. This gives \(B=\mu_0I/2\pi d\), as it should.
 
 !copy Straight piece: \(B=\frac{\mu_0I}{4\pi d}(\sin\theta_1+\sin\theta_2)\)
 
 ### Worked example: The center of a square loop
-A square loop has sides of the length \(s\). Its center is \(d=s/2\) away from each side and sees both ends of the side at \(45^\circ\). One side gives \[\frac{\mu_0I}{4\pi(s/2)}\cdot2\sin45^\circ=\frac{\sqrt2\,\mu_0I}{2\pi s}\]
+A square loop has sides of the length \(s\). Its center is \(d=s/2\) away from each side and sees both ends of the side at 45°. One side gives \[\frac{\mu_0I}{4\pi(s/2)}\cdot2\sin45^\circ=\frac{\sqrt2\,\mu_0I}{2\pi s}\]
 
 All four sides point the same way, so \[B=\frac{2\sqrt2\,\mu_0I}{\pi s}=0.90\,\frac{\mu_0I}{s}\]
 
 ### 讲解: 有限长直导线：用两端的角度
 关键的技巧是用角度 \(\theta\) 代替 \(z\)，\(1/r^2\) 和 \(dz\) 里的东西正好约掉，只剩 \(\cos\theta\,d\theta\)。这和第 1 单元里带电细棒的积分是同一招。
 
-结果只和两端的张角有关。导线无限长时两个角都是 \(90^\circ\)，回到 \(\mu_0I/2\pi d\)。由直线段拼成的形状（方形、矩形、折线），都可以一段一段用这个公式再相加，注意每一段的方向。
+结果只和两端的张角有关。导线无限长时两个角都是 90°，回到 \(\mu_0I/2\pi d\)。由直线段拼成的形状（方形、矩形、折线），都可以一段一段用这个公式再相加，注意每一段的方向。
 
 ## A ring, on its axis | Purcell 6.5
 A ring of wire is the simplest closed circuit. On its axis the sum is easy.

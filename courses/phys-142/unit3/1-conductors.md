@@ -133,6 +133,6 @@ At the surface of a sphere \(E=V/R\): \(E_1={1.8\times10^{5}}\,\mathrm{V/m}\) an
 
 **Totals.** \(q_1+q_2=Q_A\) and \(q_1-q_2=Q_B\), so \[q_1=q_4=\frac{Q_A+Q_B}{2}\] \[q_2=-q_3=\frac{Q_A-Q_B}{2}\]
 
-With the numbers: \(+2\,\mathrm{nC}\) on each outer face, \(+4\,\mathrm{nC}\) and −4 nC on the inner faces of A and B.
+With the numbers: +2 nC on each outer face, +4 nC and −4 nC on the inner faces of A and B.
 
 **思路** 普通的电容器就是 \(Q_A=Q\)、\(Q_B=-Q\) 的特例：外侧两个面不带电，电荷全在相对的内侧。

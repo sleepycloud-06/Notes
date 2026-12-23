@@ -21,7 +21,7 @@ We have shown this only for straight wires. That it holds for every steady curre
 
 
 
-The walk is counterclockwise, so currents out of the page count as positive. Enclosed are \(+3\,\mathrm{A}\) and −5 A, together −2 A. So \(\oint\mathbf{B}\cdot d\mathbf{l}=-2\mu_0=-{2.5\times10^{-6}}\,\mathrm{T{\cdot}m}\).
+The walk is counterclockwise, so currents out of the page count as positive. Enclosed are +3 A and −5 A, together −2 A. So \(\oint\mathbf{B}\cdot d\mathbf{l}=-2\mu_0=-{2.5\times10^{-6}}\,\mathrm{T{\cdot}m}\).
 
 The 2 A outside the path do change the field at every point of it. But along the whole path their contributions add up to zero.
 

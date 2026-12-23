@@ -64,7 +64,7 @@ Both fall as \(1/r^3\), one power faster than the field of a point charge. That 
 !copy Far from a dipole \(E=\frac{2kp}{r^3}\) on the axis, along \(\mathbf{p}\), and \(E=\frac{kp}{r^3}\) on the bisector, against \(\mathbf{p}\)
 
 ### 讲解: 为什么是 1/r³
-**电偶极子**就是一对等量异号、靠得很近的电荷。它的强弱用**偶极矩** \(\mathbf{p}=q\mathbf{l}\) 描述，方向规定为从负电荷指向正电荷。化学里的极性分子（比如水）就是电偶极子，常用单位德拜（1 D \(={3.34\times10^{-30}}\) C·m）。
+**电偶极子**就是一对等量异号、靠得很近的电荷。它的强弱用**偶极矩** \(\mathbf{p}=q\mathbf{l}\) 描述，方向规定为从负电荷指向正电荷。化学里的极性分子（比如水）就是电偶极子，常用单位德拜（\(1\,\mathrm{D}={3.34\times10^{-30}}\,\mathrm{C{\cdot}m}\)）。
 
 为什么是 \(1/r^3\)？离得远时，两个电荷到场点的距离几乎一样，场几乎完全抵消。剩下的差别正比于 \(l/r\)，所以在点电荷的 \(1/r^2\) 之外又多乘了一个 \(1/r\)。
 
@@ -103,7 +103,7 @@ axis :: \(2kp/r^3\), along \(\mathbf{p}\)
 bisector :: \(kp/r^3\), against \(\mathbf{p}\)
 why :: the two fields nearly cancel, so one more power of \(1/r\)
 
-### Where is E = 0?
+### Where is \(\mathbf{E}=0\)?
 same signs :: between the charges, nearer the smaller one
 opposite :: outside, on the side of the smaller one
 how :: directions first, then set the two sizes equal

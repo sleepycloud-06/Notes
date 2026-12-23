@@ -4,21 +4,13 @@
 .timer-kind { font-size: var(--t-small); color: var(--muted); }
 .timer-time { min-width: 3.1em; font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; }
 .timer button { display: grid; place-items: center; width: 34px; height: 34px; padding: 0; font-size: 15px; color: var(--ink); background: var(--tint); border: 0; border-radius: 50%; cursor: pointer; }
-.timer button:hover { color: var(--surface); background: var(--accent); }
+.timer button:hover { color: var(--on); background: var(--fill); }
 .timer.nudge { animation: nudge .5s; }
 @keyframes nudge { 30% { transform: translateY(-10px); } 60% { transform: translateY(3px); } }
 body:has(.timer:not([hidden])) .toast { bottom: 84px; }
 .pop.timer-pick input { width: 4.4em; }
 .timer-pick label { display: flex; align-items: center; gap: 8px; }
 .timer-pick label .main { margin-left: auto; }
-
-.kit { box-sizing: border-box; width: min(720px, calc(100% - 24px)); max-width: none; max-height: calc(100dvh - 32px); padding: 14px 20px 22px; overflow-y: auto; color: var(--ink); background: var(--surface); border: 0; border-radius: 10px; box-shadow: var(--lift); }
-.kit[open] { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; align-content: start; }
-.kit::backdrop { background: color-mix(in srgb, var(--black) 42%, transparent); }
-.kit-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.kit-head h2 { font-size: 24px; }
-.kit-head .plain { border-color: transparent; }
-.kit-tip { font-size: var(--t-small); color: var(--muted); }
 
 /* ---------- periodic table: s, p, d and f block have a color each, or one color shows how large a value is ---------- */
 .kit:has(.pt) { width: min(1060px, calc(100% - 24px)); }
@@ -37,18 +29,17 @@ body:has(.timer:not([hidden])) .toast { bottom: 84px; }
 .pt-v { font-size: 11.5px; font-variant-numeric: tabular-nums; }
 .pt-el:hover, .pt-el[aria-pressed="true"] { outline: 2px solid var(--ink); outline-offset: 0; }
 .pt-about { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 18px; align-items: start; }
-.pt-big { display: grid; justify-items: center; min-width: 84px; padding: 6px 8px 10px; background: var(--of); border-radius: 6px; }
+.pt-big { display: grid; justify-items: center; min-width: 84px; padding: 6px 8px 10px; background: var(--of); border-radius: var(--r); }
 .pt-big span { font-size: var(--t-small); }
 .pt-big b { font-size: 38px; line-height: 1.1; }
 .pt-about h3 { display: flex; align-items: baseline; gap: 10px; }
-.pt-about h3 span { font-size: 20px; font-weight: 400; }
+.pt-about h3 small { font-size: 20px; font-weight: 400; }
 .pt-about dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 20px; margin: 8px 0 0; line-height: 1.4; }
 .pt-about dt { font-size: 14px; color: var(--muted); }
 .pt-about dd { margin: 0; font-weight: 600; }
 
 /* ---------- molar mass ---------- */
 .kit:has(.mass-out) { width: min(520px, calc(100% - 24px)); }
-.kit input { box-sizing: border-box; min-height: 48px; padding: 8px 12px; font: 18px/1.4 var(--body); color: var(--ink); background: var(--surface); border: 1px solid var(--off); border-radius: 6px; }
 .kit > input { width: 100%; }
 .mass-out { display: grid; gap: 12px; }
 .mass-is { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; font-size: 20px; }
@@ -61,7 +52,7 @@ body:has(.timer:not([hidden])) .toast { bottom: 84px; }
 .mass-out td:first-of-type { min-width: 0; font-weight: 400; }
 .mass-out td:last-child { width: 64px; text-align: right; }
 .mass-bar { width: 34%; }
-.mass-bar i { display: block; height: 10px; margin-top: 7px; background: var(--accent); border-radius: 2px; }
+.mass-bar i { display: block; height: 10px; margin-top: 7px; background: var(--fill); border-radius: var(--r-cell); }
 .mass-swap { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .mass-swap label { display: flex; align-items: center; gap: 8px; }
 .mass-swap input { width: 130px; min-height: 44px; }
@@ -75,11 +66,10 @@ body:has(.timer:not([hidden])) .toast { bottom: 84px; }
 .const-s { margin-left: 8px; color: var(--muted); }
 .const-v { font-weight: 600; font-variant-numeric: tabular-nums; }
 .copied { position: absolute; }
-.copied:not(:empty) { right: 4px; top: 50%; padding: 3px 10px; font-size: var(--t-small); color: var(--surface); background: var(--accent); border-radius: 4px; transform: translateY(-50%); }
+.copied:not(:empty) { right: 4px; top: 50%; padding: 3px 10px; font-size: var(--t-small); color: var(--on); background: var(--fill); border-radius: var(--r-s); transform: translateY(-50%); }
 
 @media (max-width: 980px) { .timer { right: 12px; bottom: calc(var(--bar) + 12px); } .timer button { width: 44px; height: 44px; } body:has(.timer:not([hidden])) .toast { bottom: calc(var(--bar) + 82px); } }
 @media (max-width: 640px) {
-  .kit { padding: 10px 14px 18px; }
   .mass-swap input { width: 108px; }
   .pt-about { gap: 14px; }
   .pt-about dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }

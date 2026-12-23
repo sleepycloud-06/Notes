@@ -33,7 +33,7 @@ Now put a charge \(q\) into the cavity, without touching the wall. The metal ans
 !copy Wall \(-q\); outer surface \(Q+q\). Outside a sphere \(E=\frac{k(Q+q)}{r^2}\), wherever \(q\) sits
 
 ### Worked example: A neutral metal shell with 2.0 nC at its center
-The shell has the inner radius 5.0 cm and the outer radius 6.0 cm. Its wall carries −2.0 nC, and \(+2.0\,\mathrm{nC}\) is left for the outer surface.
+The shell has the inner radius 5.0 cm and the outer radius 6.0 cm. Its wall carries −2.0 nC, and +2.0 nC is left for the outer surface.
 
 At 3.0 cm from the center, in the cavity, a Gaussian sphere encloses only the point charge: \(E=kq/r^2={2.0\times10^{4}}\,\mathrm{N/C}\). At 5.5 cm you are in the metal, so \(E=0\). At 10 cm the sphere encloses all three charges, 2.0 nC in total: \(E={1.8\times10^{3}}\,\mathrm{N/C}\), the same as without the shell.
 

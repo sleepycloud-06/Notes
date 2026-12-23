@@ -14,23 +14,44 @@ For the days before an exam, ask for an "exam review" instead. That is a shorter
 
 This repo is public, so keep slides, exams and textbook files out of it. Attach them in the chat instead.
 
-## Add or change a style
+## Switch or add a style
 
-The background and colors are separate from the notes, and they follow the device between light and dark. With more than one style, the settings of every page show a menu to switch. To get a new one, describe it to an AI that can write to this repo:
+Open **Settings** on any page and choose one of the ten styles. The browser remembers it. Every style has a light and a dark side, and follows the device unless you set dark mode yourself.
+
+Styles are separate from the notes, so a new one never changes a note. To get one, describe it to an AI that can write to this repo:
 
 > Read "Adding a style" in AGENTS.md in the GitHub repo sleepycloud-06/Notes and follow it. Add a style that looks like [description].
+
+## Chinese or English
+
+Open **Settings** on any page and choose **English** or **中文**. This changes the menus, buttons and messages, and the headings that all notes share. The text of a note stays in the language it was written in.
+
+## The same marks and notes on every device
+
+Stars, highlights, notes of your own, new titles, finished sections and answered questions are kept in the browser. With sync, they are the same on all your devices. You set it up once:
+
+1. Open **Settings** on any page and choose **Set up sync**. It leads you through three steps: make a private repository called `notes-sync`, make a key that opens only this repository, and paste the key.
+2. To add your phone, choose **Connect another device** and point its camera at the code. For another computer, copy the link and open it there.
+
+After that it works by itself. What you change goes out after a few seconds, and when you open a page or come back to it, it shows what you changed elsewhere. Without a connection, everything waits in the browser. If two devices wrote different notes on the same paragraph, both notes stay.
+
+- The code, the link and the key open your marks and notes, so show them only to your own devices. To lock out a lost phone, delete the key on GitHub (Settings → Developer settings → Personal access tokens) and enter a new one on the devices you still have.
+- Every earlier version is in the history of `notes-sync`.
+- Style, dark mode, text size and language are chosen on each device.
 
 ## What is in here
 
 | Path | What it is |
 |---|---|
-| `index.html` | Homepage: where you stopped, what to review, tools, your tasks and exams, and how far each course is |
+| `index.html` | Homepage: where you stopped, tools, what to review, and how far each course is |
 | `study.html` | Key points, review, exam practice and marks across all notes |
 | `catalog.js` | The list behind the homepage |
 | `outline.js` | The sections of every note, written by `tools/check.py` |
 | `courses/` | One folder per course, plus `_template/note.html`, the page every note starts from |
 | `labs/` | Programs that belong to a course, to download and run (so far for Computational Chemistry) |
 | `AGENTS.md` | The instructions the AI follows |
-| `assets/styles/` | The styles: one small file each, with the background and colors |
+| `assets/styles/` | The styles: one small file each, with letters, colors and background. Their pictures are drawn by `assets/plates.js`. |
+| `assets/zh.js` | The menus, buttons and messages in Chinese |
+| `assets/sync.js` | Keeps marks, notes and progress the same on all devices |
 | `assets/` | The site itself: layout, index, and the scripts that draw structures from text |
-| `tools/check.py` | Checks the notes, the catalog and the styles, and updates `outline.js` |
+| `tools/check.py` | Checks the notes, the catalog, the styles and the Chinese words, and updates `outline.js` |

@@ -102,7 +102,7 @@ voltage :: \(QV_0\) on the capacitor and on the coil
 
 (b) \(|Z|=31\,\Omega\), and the current is 32 mA. At resonance it was 100 mA.
 
-(c) The angle of \(Z\) is \(-71^\circ\). The current is 71° ahead. The capacitor is stronger here.
+(c) The angle of \(Z\) is −71°. The current is 71° ahead. The capacitor is stronger here.
 
 **思路** 虚部为负，电容占上风，电流超前。先看符号，再算大小。
 

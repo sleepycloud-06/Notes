@@ -92,8 +92,8 @@ spherical :: \(\displaystyle E_\theta=-\frac1r\,\frac{\partial\phi}{\partial\the
 
 ## [practice] Check yourself | try first, then open the answer
 
-? The potential in a region is \(\phi=(3.0\,\mathrm{V/m^2})\,xy-(2.0\,\mathrm{V/m})\,z\). Find \(\mathbf{E}\) and its size at \((1,2,0)\) m. Which way is an electron pushed there? | one component at a time
-: \(\mathbf{E}=-\nabla\phi=(-3y,\ -3x,\ +2)\) V/m. At \((1,2,0)\) this is \((-6,\ -3,\ 2)\) V/m, and its size is \(\sqrt{36+9+4}=7\,\mathrm{V/m}\).
+? The potential in a region is \(\phi=(3.0\,\mathrm{V/m^2})\,xy-(2.0\,\mathrm{V/m})\,z\). Find \(\mathbf{E}\) and its size at \((1,2,0)\,\mathrm{m}\). Which way is an electron pushed there? | one component at a time
+: \(\mathbf{E}=-\nabla\phi=(-3y,\ -3x,\ +2)\,\mathrm{V/m}\). At \((1,2,0)\) this is \((-6,\ -3,\ 2)\,\mathrm{V/m}\), and its size is \(\sqrt{36+9+4}=7\,\mathrm{V/m}\).
 
 An electron is pushed against \(\mathbf{E}\), along \((6,\ 3,\ -2)/7\).
 

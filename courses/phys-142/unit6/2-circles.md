@@ -31,7 +31,7 @@ What if the velocity is not perpendicular to the field? Split it in two. The par
 Charged particles from the sun therefore cannot fall straight down onto the Earth. They wind around the lines of the Earth's field and follow them toward the poles. There they hit the air and make it glow. This is the aurora. (It is not in Purcell.)
 
 ### Worked example: An electron in the Earth's field
-An electron flies at 1.0 × 10^7 m/s, at \(45^\circ\) to a field of 5.0 × 10^-5 T. Each part of its velocity is 7.1 × 10^6 m/s.
+An electron flies at 1.0 × 10^7 m/s, at 45° to a field of 5.0 × 10^-5 T. Each part of its velocity is 7.1 × 10^6 m/s.
 
 The circle has the radius \(mv_\perp/eB=0.80\,\mathrm{m}\). One turn takes 7.1 × 10^-7 s, and in this time the electron moves forward by 5.1 m.
 
@@ -55,7 +55,7 @@ Now send these particles, all with the same speed, into a second field without a
 !cap A dot marks a field that comes out of the page.
 
 ### Worked example: The two kinds of chlorine
-Chlorine has two isotopes with the masses 35 u and 37 u, where \(1\,\mathrm{u}={1.66\times10^{-27}}\,\mathrm{kg}\). Both fly as \(\mathrm{Cl}^+\) ions at 1.0 × 10^5 m/s into a field of 0.50 T.
+Chlorine has two isotopes with the masses 35 u and 37 u, where \(1\,\mathrm{u}={1.66\times10^{-27}}\,\mathrm{kg}\). Both fly as {Cl+} ions at 1.0 × 10^5 m/s into a field of 0.50 T.
 
 For the lighter one \(r=mv/eB=7.3\,\mathrm{cm}\). The heavier one has 37/35 of this, 7.7 cm. After half a circle, one diameter away from the entrance, the two arrive 0.83 cm apart. This is easy to see.
 

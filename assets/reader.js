@@ -1,7 +1,8 @@
 /* What the homepage and every note share: the text markup, the settings button, and everything the reader adds:
    own titles, icons and book covers, stars, highlights and notes, finished sections, the review of questions, the
    days of study, and the place where reading stopped.
-   What the reader adds is kept in this browser (localStorage). It never changes the files of the site. */
+   What the reader adds is kept in this browser (localStorage), and sync.js can keep it the same on other devices. It never
+   changes the files of the site. */
 window.reader = (() => {
   const el = (tag, props = {}, ...kids) => { const node = Object.assign(document.createElement(tag), props); node.append(...kids); return node; };
   const aria = (node, roles) => { for (const [k, v] of Object.entries(roles)) node.setAttribute(k === 'role' ? k : `aria-${k}`, v); return node; };
@@ -38,7 +39,7 @@ window.reader = (() => {
   const toast = (words, actions = [], stay = false) => {
     document.querySelector('.toast')?.remove();
     const node = aria(el('div', { className: 'toast' }, el('span', {}, words), el('div', { className: 'choices' },
-      ...actions.map(([label, go]) => button(label, () => { node.remove(); go(); }, 'main')), button('Dismiss', () => node.remove(), 'plain'))), { role: 'status' });
+      ...actions.map(([label, go]) => button(label, () => { node.remove(); go(); }, 'main')), button(say('Dismiss'), () => node.remove(), 'plain'))), { role: 'status' });
     document.body.append(node);
     if (!stay) setTimeout(() => node.matches(':hover, :focus-within') || node.remove(), 12000);
     return node;
@@ -46,19 +47,48 @@ window.reader = (() => {
 
   // ---------- storage ----------
   const KEY = 'notes-mine', INKS = ['yellow', 'green', 'blue', 'pink'];
-  const empty = () => ({ titles: {}, icons: {}, covers: {}, marks: {}, done: {}, tries: {}, places: {}, days: {}, desk: {} });
+  const empty = () => ({ titles: {}, icons: {}, covers: {}, marks: {}, done: {}, tries: {}, places: {}, days: {} });
   let mine = empty();
   const load = () => { try { mine = { ...empty(), ...JSON.parse(localStorage.getItem(KEY) ?? '{}') }; } catch { /* blocked: keep what this page has */ } };
+  const store = () => localStorage.setItem(KEY, JSON.stringify(mine));
+  const tell = (what) => dispatchEvent(new CustomEvent('mine', { detail: what })); // sync.js wants to know
   let asked = false;
-  const change = (edit) => {
+  const change = (edit, what = 'change') => {
     load(); // another tab may have written since
     edit(mine);
     if (!asked) { asked = true; navigator.storage?.persist?.().catch(() => {}); } // asks the browser not to clean this up by itself
-    try { localStorage.setItem(KEY, JSON.stringify(mine)); } catch { alert('This browser did not let the page save your change. It will be gone when you close the page.'); }
+    try { store(); } catch { alert(say('This browser did not let the page save your change. It will be gone when you close the page.')); }
     repaint();
+    tell(what);
   };
   /** Remembers where the reader is. It happens while scrolling, so nothing is redrawn and a full storage is no reason to interrupt. */
-  const place = (page, at) => { load(); mine.places[page] = { ...mine.places[page], ...at }; if (at.id) study(mine, 0); try { localStorage.setItem(KEY, JSON.stringify(mine)); } catch { /* not worth a message */ } };
+  const place = (page, at) => { load(); mine.places[page] = { ...mine.places[page], ...at }; if (at.id) study(mine, 0); try { store(); } catch { /* not worth a message */ } if (at.id) tell('place'); };
+  /** What comes from another device. `join` is given what is here, and whether this browser has lost it. It returns what is new, or nothing. */
+  const take = (join) => {
+    load();
+    const news = join(mine, localStorage.getItem(KEY) === null);
+    if (!news) return;
+    Object.assign(mine, news);
+    store(); // if there is no room, sync.js has to know
+    repaint();
+    dispatchEvent(new Event('synced'));
+  };
+  /** What a backup or another device sends, in the form it has here. Whatever else it holds is left out. */
+  const clean = (got) => {
+    const m = empty(), all = (x) => Object.entries(x && typeof x === 'object' ? x : {}), put = (part, page, id, x) => { (m[part][page] ??= {})[id] = x; };
+    for (const part of ['titles', 'icons', 'covers']) for (const [key, words] of all(got[part])) if (typeof words === 'string') m[part][key] = words;
+    for (const [d, n] of all(got.days)) if (/^\d{4}-\d\d-\d\d$/.test(d)) m.days[d] = +n || 0;
+    for (const [page, marks] of all(got.marks)) for (const [id, x] of all(marks)) {
+      const h = (Array.isArray(x?.h) ? x.h : []).filter((p) => typeof p?.q === 'string' && INKS.includes(p.c)).map((p) => ({ q: p.q, k: +p.k || 0, c: p.c }));
+      put('marks', page, id, { t: String(x?.t ?? ''), ...(+x?.u && { u: +x.u }), ...(x?.s && { s: 1 }), ...(INKS.includes(x?.c) && { c: x.c }), ...(x?.n && { n: String(x.n) }), ...(h.length && { h }) });
+    }
+    for (const [page, keys] of all(got.done)) for (const [key] of all(keys)) put('done', page, key, 1);
+    for (const [page, tries] of all(got.tries)) for (const [id, x] of all(tries)) put('tries', page, id, { t: String(x?.t ?? ''), ok: x?.ok ? 1 : 0, n: +x?.n || 0, at: +x?.at || 0, ...(+x?.s && { s: +x.s }) });
+    for (const [page, x] of all(got.places)) if (+x?.at) m.places[page] = { id: String(x.id ?? ''), h: String(x.h ?? ''), n: +x.n || 0, at: +x.at };
+    return m;
+  };
+  /** Two versions of a note the reader wrote: both stay, unless one holds the other. */
+  const both = (a, b) => (!b || a?.includes(b) ? a : !a || b.includes(a) ? b : `${a}\n\n${b}`);
   load();
 
   // ---------- review: a question that went well comes back after 1, 3, 7, 16 and 35 days, one that did not comes back at once ----------
@@ -80,12 +110,34 @@ window.reader = (() => {
   const next = (x) => (x.ok && x.at ? new Date(new Date(x.at).setHours(0, 0, 0, 0)).setDate(new Date(x.at).getDate() + WAITS[(x.n || 1) - 1]) : 0);
   const due = (x) => !x.ok || (x.at > 0 && Date.now() >= next(x));
 
+  // ---------- a text that was corrected keeps what the reader added to it ----------
+  const bag = (s) => new Set(s.replace(/\\[A-Za-z]+|\\[()[\]]|[{}_^]/g, '').toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? []); // its words, however a formula was written
+  /** The one of `texts` (id → words) that is most like `was`, if any is. `length`: how much of a text was kept in `was`. */
+  const likest = (was, texts, length) => {
+    const a = bag(was);
+    let best = null, top = 0.5;
+    for (const [id, words] of texts) { const b = bag(words.slice(0, length)), same = [...a].filter((w) => b.has(w)).length, score = same / (a.size + b.size - same || 1); if (score > top) [best, top] = [id, score]; }
+    return best;
+  };
+  /** Ratings of questions that are no longer in a note go to the question of the same section that is most like them. `asked`: id → { text, section }. */
+  const follow = (page, asked) => {
+    const moves = Object.entries(mine.tries[page] ?? {}).filter(([id]) => !asked.has(id))
+      .map(([id, x]) => [id, likest(x.t, [...asked].filter(([, q]) => !x.s || q.section === x.s).map(([to, q]) => [to, q.text]), 160)]).filter(([, to]) => to);
+    if (moves.length) change((m) => {
+      const all = m.tries[page] ?? {};
+      for (const [id, to] of moves) if (all[id]) { if (!(all[to]?.at > all[id].at)) all[to] = { ...all[id], t: trim(asked.get(to).text, 160) }; delete all[id]; }
+    });
+  };
+
   // ---------- titles and icons ----------
-  const ICONS = {
+  const ICONS = { // .tone is an area in a paler shade of the color of the lines
+    benzene: '<path class="tone" d="M12 2.4l8.4 4.8v9.6L12 21.6l-8.4-4.8V7.2z"/><path d="M12 2.4l8.4 4.8v9.6L12 21.6l-8.4-4.8V7.2z"/><path d="M12.2 6.3l4.7 2.7M16.9 15l-4.7 2.7M7 9.3v5.4"/>',
+    crystal: '<path class="tone" d="M12 2L9.6 14.6L20.6 12.4zM9.6 14.6L12 22L3.4 11.6z"/><path d="M12 2l8.6 10.4L12 22L3.4 11.6zM3.4 11.6l6.2 3l11-2.2M12 2L9.6 14.6L12 22"/>',
+    magnet: '<path class="tone" d="M4 3.4h5v8.8a3 3 0 0 0 6 0V3.4h5v8.8a8 8 0 0 1-16 0z"/><path d="M4 3.4h5v8.8a3 3 0 0 0 6 0V3.4h5v8.8a8 8 0 0 1-16 0z"/><path fill="currentColor" d="M4 3.4h5v4.2H4zM15 3.4h5v4.2h-5z"/>',
+    integral: '<path stroke-width="3" d="M17.2 5.6c-.4-2.6-4.3-3.2-5.1.8l-2.2 11.2c-.8 4-4.7 3.4-5.1.8"/>',
+    computer: '<path class="tone" d="M2.8 3.6h18.4v13H2.8z"/><path d="M4.2 3.6h15.6a1.4 1.4 0 0 1 1.4 1.4v10.2a1.4 1.4 0 0 1-1.4 1.4H4.2a1.4 1.4 0 0 1-1.4-1.4V5a1.4 1.4 0 0 1 1.4-1.4zM8 20.6h8M12 16.6v4"/><path d="M12 6l3.5 2v4.1L12 14.1l-3.5-2V8z"/>',
     flask: '<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M7.6 15h8.8"/>',
-    benzene: '<path d="M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9z"/><circle cx="12" cy="12" r="4"/>',
     atom: '<circle cx="12" cy="12" r="1.4"/><ellipse cx="12" cy="12" rx="9.5" ry="3.7"/><ellipse cx="12" cy="12" rx="9.5" ry="3.7" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.5" ry="3.7" transform="rotate(120 12 12)"/>',
-    magnet: '<path d="M6 4v8a6 6 0 0 0 12 0V4h-4v8a2 2 0 0 1-4 0V4zM6 8h4M14 8h4"/>',
     bolt: '<path d="M13 2L5 13h6l-1 9 8-11h-6z"/>',
     wave: '<path d="M2 12c2.5-9 5-9 7.5 0s5 9 7.5 0 3-7 5-7"/>',
     planet: '<circle cx="12" cy="12" r="5"/><path d="M7.5 14.5C4 17 2.5 19 3.3 19.8c1.2 1.1 6-2 10.5-6.2s7.5-8.6 6.4-9.6c-.8-.7-2.9.6-5.4 2.7"/>',
@@ -97,7 +149,6 @@ window.reader = (() => {
     bulb: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c1 1 1 1.5 1 2.5h6c0-1 0-1.5 1-2.5A6 6 0 0 0 12 3z"/>',
     pi: '<path d="M5 7h14M9 7v11M15 7v9a2 2 0 0 0 3 1.5"/>',
     sum: '<path d="M17 5H7l6 7-6 7h10"/>',
-    integral: '<path d="M16 5c-3-2-4 1-4 4v6c0 3-1 6-4 4"/>',
     triangle: '<path d="M4 20L20 4v16zM14 16h2v-2"/>',
     bell: '<path d="M3 18c5 0 5-12 9-12s4 12 9 12M3 21h18"/>',
     chart: '<path d="M4 4v16h16M8 16v-4M12 16V8M16 16v-6"/>',
@@ -113,6 +164,9 @@ window.reader = (() => {
     palette: '<path d="M12 3a9 9 0 1 0 0 18c2 0 2-2 1-3s0-3 2-3h3c2 0 3-1 3-3 0-5-4-9-9-9zM8 9h.01M12 7h.01M16 9h.01M7 13.5h.01"/>',
     star: '<path d="M12 3l2.7 5.8 6.3.8-4.6 4.3 1.2 6.3L12 17l-5.6 3.2 1.2-6.3L3 9.6l6.3-.8z"/>',
   };
+  /** The picture for the character of a course. A picture is easier to see than a character; a course without one keeps its character. */
+  const PICTURES = { 化: 'benzene', 晶: 'crystal', 物: 'magnet', 数: 'integral', 计: 'computer', 生: 'dna', 统: 'bell', 心: 'heart', 经: 'coin', 史: 'column', 文: 'book', 语: 'globe', 哲: 'bulb', 医: 'heart', 药: 'flask', 法: 'scales', 地: 'globe', 天: 'planet', 学: 'book', 书: 'book', 艺: 'palette', 美: 'palette', 乐: 'music', 理: 'atom', 工: 'chip', 机: 'chip', 电: 'bolt', 农: 'leaf', 政: 'column' };
+  const basic = (src) => (PICTURES[src] ? `:${PICTURES[src]}` : src);
   const COVERS = ['c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'c7']; // the colors a course can have, in every style
   const OLDER = { move: 'c1', arrow: 'c3', plum: 'c6', kaki: 'c4', move2: 'c4', copy: 'c2', ink: 'c7' }; // names from before
   const own = (course) => COVERS[Math.max(0, window.CATALOG?.courses.findIndex((c) => c.id === course) ?? 0) % COVERS.length];
@@ -120,7 +174,7 @@ window.reader = (() => {
   const CHARACTERS = [...'化生物数统计心经史文语哲医药法地天学书艺乐理工机电农政美'];
 
   const paintTitle = (node) => {
-    const now = mine.titles[node.dataset.key] ?? node.dataset.src;
+    const now = mine.titles[node.dataset.key] ?? sayTitle(node.dataset.src);
     if (node.dataset.now === now) return;
     node.dataset.now = now;
     node.innerHTML = node.show ? node.show(inline(now)) : inline(now);
@@ -136,12 +190,14 @@ window.reader = (() => {
   };
   const draw = (node, value) => node.replaceChildren(ICONS[value.slice(1)] && value[0] === ':' ? picture(ICONS[value.slice(1)]) : value);
   const paintIcon = (node) => {
-    const now = mine.icons[node.dataset.icon] ?? node.dataset.src;
+    const now = mine.icons[node.dataset.icon] ?? basic(node.dataset.src);
     if (node.dataset.now !== now) draw(node, node.dataset.now = now);
   };
   /** The same for the icon of a course. */
   const seal = (node, course, src) => { Object.assign(node.dataset, { icon: course, src }); paintIcon(node); return node; };
-  const paintCover = (node) => node.style.setProperty('--hue', `var(--${colorOf(node.dataset.book)})`);
+  /** Gives a node one of the seven colors: for words and lines, for full areas, and for what stands on them. */
+  const tint = (node, c) => { node.style.setProperty('--hue', `var(--${c})`); node.style.setProperty('--hue-fill', `var(--${c}-fill, var(--${c}))`); node.style.setProperty('--hue-on', `var(--${c}-on, var(--surface))`); return node; };
+  const paintCover = (node) => tint(node, colorOf(node.dataset.book));
   /** And for its color. */
   const cover = (node, course) => { node.dataset.book = course; paintCover(node); return node; };
 
@@ -180,7 +236,7 @@ window.reader = (() => {
   function ask({ near, label, value, rows = 1, hint, save, reset, draft }) {
     const box = aria(el('textarea', { value: drafts.get(draft) ?? value, rows }), { label });
     const node = el('div', {}, el('b', {}, label), box, hint ? el('p', {}, hint) : '', el('div', { className: 'choices' },
-      button('Save', () => { node.keep(); close(); }, 'main'), button('Cancel', () => { drafts.delete(draft); close(); }), reset ? button(reset.label, () => { close(); reset.go(); }) : ''));
+      button(say('Save'), () => { node.keep(); close(); }, 'main'), button(say('Cancel'), () => { drafts.delete(draft); close(); }), reset ? button(reset.label, () => { close(); reset.go(); }) : ''));
     node.keep = () => { drafts.delete(draft); if (box.value.trim() !== value.trim()) save(box.value.trim()); };
     if (draft) box.addEventListener('input', () => drafts.set(draft, box.value));
     box.addEventListener('keydown', (e) => { if (e.key === 'Enter' && (rows === 1 || e.metaKey || e.ctrlKey)) { e.preventDefault(); node.keep(); close(); } });
@@ -190,27 +246,27 @@ window.reader = (() => {
 
   // ---------- editing titles and icons ----------
   function editTitle(node) {
-    const { key, src } = node.dataset, put = (text) => change((m) => { if (text && text !== src) m.titles[key] = text; else delete m.titles[key]; });
+    const { key, src } = node.dataset, put = (text) => change((m) => { if (text && text !== src && text !== sayTitle(src)) m.titles[key] = text; else delete m.titles[key]; });
     ask({
-      near: node, label: 'Change this title', value: mine.titles[key] ?? src, rows: src.length > 60 ? 4 : 1,
-      hint: /[_^{\\*]/.test(src) ? 'S_N2 lowers the N, x^2 raises the 2, *word* is italic.' : '', save: put,
-      reset: key in mine.titles && { label: 'Use the original', go: () => put('') },
+      near: node, label: say('Change this title'), value: mine.titles[key] ?? sayTitle(src), rows: src.length > 60 ? 4 : 1,
+      hint: /[_^{\\*]/.test(src) ? say('S_N2 lowers the N, x^2 raises the 2, *word* is italic.') : '', save: put,
+      reset: key in mine.titles && { label: say('Use the original'), go: () => put('') },
     });
   }
   function editIcon(node) {
-    const { icon: course, src } = node.dataset, now = mine.icons[course] ?? src;
-    const put = (value) => { close(); change((m) => { if (value && value !== src) m.icons[course] = value; else delete m.icons[course]; }); };
+    const { icon: course, src } = node.dataset, first = basic(src), now = mine.icons[course] ?? first;
+    const put = (value) => { close(); change((m) => { if (value && value !== first) m.icons[course] = value; else delete m.icons[course]; }); };
     const choice = (value, name) => { const b = aria(button('', () => put(value), 'seal'), { label: name, pressed: value === now }); b.title = name; draw(b, value); return b; };
-    const typed = aria(el('input', { maxLength: 2, value: now[0] === ':' ? '' : now }), { label: 'Your own character' });
+    const typed = aria(el('input', { maxLength: 2, value: now[0] === ':' ? '' : now }), { label: say('Your own character') });
     typed.addEventListener('keydown', (e) => e.key === 'Enter' && put(typed.value.trim()));
-    const colors = COVERS.map((c) => { const b = aria(button('', () => { close(); change((m) => { if (c === own(course)) delete m.covers[course]; else m.covers[course] = c; }); }, 'cloth'), { label: `Color ${COVERS.indexOf(c) + 1}`, pressed: colorOf(course) === c }); b.style.setProperty('--hue', `var(--${c})`); return b; });
+    const colors = COVERS.map((c) => { const b = aria(button('', () => { close(); change((m) => { if (c === own(course)) delete m.covers[course]; else m.covers[course] = c; }); }, 'cloth'), { label: say('Color {n}', { n: COVERS.indexOf(c) + 1 }), pressed: colorOf(course) === c }); return tint(b, c); });
     open(el('div', { className: 'gallery' },
-      el('b', {}, 'Color of the course'), el('div', { className: 'choices' }, ...colors),
-      el('b', {}, 'Pictures'), el('div', { className: 'grid' }, ...Object.keys(ICONS).map((name) => choice(`:${name}`, name))),
-      el('b', {}, 'Characters'), el('div', { className: 'grid' }, ...[...new Set([src, ...CHARACTERS])].map((c) => choice(c, c))),
-      el('div', { className: 'choices' }, el('label', {}, 'Your own ', typed), button('Use it', () => put(typed.value.trim()), 'main'), button('Use the original', () => put('')))), node, 'Choose an icon');
+      el('b', {}, say('Color of the course')), el('div', { className: 'choices' }, ...colors),
+      el('b', {}, say('Pictures')), el('div', { className: 'grid' }, ...Object.keys(ICONS).map((name) => choice(`:${name}`, say(name)))),
+      el('b', {}, say('Characters')), el('div', { className: 'grid' }, ...[...new Set([src, ...CHARACTERS])].map((c) => choice(c, c))),
+      el('div', { className: 'choices' }, el('label', {}, say('Your own'), ' ', typed), button(say('Use it'), () => put(typed.value.trim()), 'main'), button(say('Use the original'), () => put('')))), node, say('Choose an icon'));
   }
-  const editbar = el('div', { className: 'editbar', hidden: true }, el('span', {}, 'Click a title, subtitle or icon to change it.'), button('Done', () => editing(false), 'main'));
+  const editbar = el('div', { className: 'editbar', hidden: true }, el('span', {}, say('Click a title, subtitle or icon to change it.')), button(say('Done'), () => editing(false), 'main'));
   function editing(on) {
     document.body.classList.toggle('editing', on);
     editbar.hidden = !on;
@@ -238,57 +294,38 @@ window.reader = (() => {
     if (!now) return got;
     if (now.u && got.u) return got.u > now.u ? got : now;
     const words = [...(now.h ?? []), ...(got.h ?? []).filter((p) => !(now.h ?? []).some((q) => q.q === p.q && q.k === p.k))];
-    return { ...got, ...now, ...(got.n && now.n && got.n !== now.n && !now.n.includes(got.n) && { n: `${now.n}\n\nFrom the backup: ${got.n}` }), ...(words.length && { h: words }) };
+    return { ...got, ...now, ...(got.n && now.n && got.n !== now.n && !now.n.includes(got.n) && { n: `${now.n}\n\n${say('From the backup:')}${say(' ')}${got.n}` }), ...(words.length && { h: words }) };
   };
   async function restore(file) {
-    const words = (all) => Object.fromEntries(Object.entries(all ?? {}).filter(([, v]) => typeof v === 'string'));
     try {
-      const got = JSON.parse(await file.text()), pages = Object.entries(got.marks ?? {});
-      if (!Object.keys(empty()).some((part) => got[part])) throw new Error();
+      const read = JSON.parse(await file.text());
+      if (!Object.keys(empty()).some((part) => read[part])) throw new Error();
+      const got = clean(read);
       load();
       const before = JSON.stringify(mine), size = () => Object.values(mine.marks).reduce((n, m) => n + Object.keys(m).length, 0), had = size();
       change((m) => {
-        for (const part of ['titles', 'icons', 'covers']) m[part] = { ...words(got[part]), ...m[part] };
-        for (const [d, n] of Object.entries(got.days ?? {})) if (/^\d{4}-\d\d-\d\d$/.test(d)) m.days[d] = Math.max(m.days[d] ?? 0, +n || 0);
-        for (const [page, marks] of pages) for (const [id, x] of Object.entries(marks)) {
-          const all = (m.marks[page] ??= {});
-          all[id] = join(all[id], { t: String(x.t ?? ''), ...(+x.u && { u: +x.u }), ...(x.s && { s: 1 }), ...(INKS.includes(x.c) && { c: x.c }), ...(x.n && { n: String(x.n) }), ...(Array.isArray(x.h) && { h: x.h.filter((p) => typeof p.q === 'string' && INKS.includes(p.c)).map((p) => ({ q: p.q, k: +p.k || 0, c: p.c })) }) });
-        }
-        for (const [page, keys] of Object.entries(got.done ?? {})) for (const key of Object.keys(keys)) (m.done[page] ??= {})[key] = 1;
-        for (const [page, all] of Object.entries(got.tries ?? {})) for (const [id, x] of Object.entries(all)) if ((x.at ?? 0) >= (m.tries[page]?.[id]?.at ?? 0)) (m.tries[page] ??= {})[id] = { t: String(x.t ?? ''), ok: x.ok ? 1 : 0, n: +x.n || 0, at: +x.at || 0, ...(+x.s && { s: +x.s }) };
-        const theirs = got.desk;
-        if (theirs && typeof theirs === 'object') { // the desk of the homepage: tasks, exams, the quick note, minutes of focus
-          const own = (m.desk = { ...m.desk }), rows = (part, fit) => { // the newer of two rows with the same id
-            const all = new Map((own[part] ?? []).map((x) => [x.id, x]));
-            for (const x of Array.isArray(theirs[part]) ? theirs[part] : []) if (typeof x?.id === 'string' && (+x.u || 0) > (all.get(x.id)?.u ?? 0)) all.set(x.id, { id: x.id, u: +x.u, ...fit(x) });
-            own[part] = [...all.values()];
-          };
-          rows('todo', (x) => ({ t: String(x.t ?? ''), ok: x.ok ? 1 : 0 }));
-          rows('exams', (x) => ({ c: String(x.c ?? ''), n: String(x.n ?? ''), d: /^\d{4}-\d\d-\d\d$/.test(x.d) ? x.d : '1970-01-01' }));
-          const words = String(theirs.note ?? '');
-          if (words && !own.note?.includes(words)) own.note = own.note ? `${own.note}\n\nFrom the backup: ${words}` : words;
-          own.focus = { ...own.focus };
-          for (const [d, n] of Object.entries(theirs.focus ?? {})) if (/^\d{4}-\d\d-\d\d$/.test(d)) own.focus[d] = Math.max(own.focus[d] ?? 0, +n || 0);
-          if (!own.goal && +theirs.goal > 0) own.goal = +theirs.goal;
-          if (!own.hide && Array.isArray(theirs.hide)) own.hide = theirs.hide.filter((x) => typeof x === 'string');
-        }
-        for (const [page, x] of Object.entries(got.places ?? {})) if ((x.at ?? 0) > (m.places[page]?.at ?? 0)) m.places[page] = { id: String(x.id ?? ''), h: String(x.h ?? ''), n: +x.n || 0, at: +x.at || 0 };
+        for (const part of ['titles', 'icons', 'covers']) m[part] = { ...got[part], ...m[part] };
+        for (const [d, n] of Object.entries(got.days)) m.days[d] = Math.max(m.days[d] ?? 0, n);
+        for (const [page, marks] of Object.entries(got.marks)) for (const [id, x] of Object.entries(marks)) { const all = (m.marks[page] ??= {}); all[id] = join(all[id], x); }
+        for (const [page, keys] of Object.entries(got.done)) m.done[page] = { ...m.done[page], ...keys };
+        for (const [page, all] of Object.entries(got.tries)) for (const [id, x] of Object.entries(all)) if (x.at >= (m.tries[page]?.[id]?.at ?? 0)) (m.tries[page] ??= {})[id] = x;
+        for (const [page, x] of Object.entries(got.places)) if (x.at > (m.places[page]?.at ?? 0)) m.places[page] = x;
       });
       close();
       const more = size() - had;
-      toast(`Backup loaded. ${more ? `${more} mark${more === 1 ? ' was' : 's were'} added` : 'No new marks were in it'}, and nothing you had was removed.`, [['Undo', () => change((m) => { for (const part of Object.keys(m)) delete m[part]; Object.assign(m, JSON.parse(before)); })]], true);
-    } catch { alert('This file is not a backup of your notes.'); }
+      toast(more ? say('Backup loaded. {marks} added, and nothing you had was removed.', { marks: plural(more, 'mark') }) : say('Backup loaded. No new marks were in it, and nothing you had was removed.'), [[say('Undo'), () => change((m) => { for (const part of Object.keys(m)) delete m[part]; Object.assign(m, JSON.parse(before)); }, 'undo')]], true);
+    } catch { alert(say('This file is not a backup of your notes.')); }
   }
 
   // ---------- settings ----------
-  const gear = aria(button(picture('<circle cx="12" cy="12" r="3.2"/><path d="M10.1 5L10.3 2.2L13.7 2.2L13.9 5L15.6 5.6L17.7 3.9L20.1 6.3L18.4 8.4L19 10.1L21.8 10.3L21.8 13.7L19 13.9L18.4 15.6L20.1 17.7L17.7 20.1L15.6 18.4L13.9 19L13.7 21.8L10.3 21.8L10.1 19L8.4 18.4L6.3 20.1L3.9 17.7L5.6 15.6L5 13.9L2.2 13.7L2.2 10.3L5 10.1L5.6 8.4L3.9 6.3L6.3 3.9L8.4 5.6z"/>'), () => (pop?.classList.contains('settings') ? close() : panel()), 'gear'), { label: 'Settings', expanded: false });
-  gear.title = 'Settings';
-  gear.append(el('span', {}, 'Settings'));
+  const gear = aria(button(picture('<circle cx="12" cy="12" r="3.2"/><path d="M10.1 5L10.3 2.2L13.7 2.2L13.9 5L15.6 5.6L17.7 3.9L20.1 6.3L18.4 8.4L19 10.1L21.8 10.3L21.8 13.7L19 13.9L18.4 15.6L20.1 17.7L17.7 20.1L15.6 18.4L13.9 19L13.7 21.8L10.3 21.8L10.1 19L8.4 18.4L6.3 20.1L3.9 17.7L5.6 15.6L5 13.9L2.2 13.7L2.2 10.3L5 10.1L5.6 8.4L3.9 6.3L6.3 3.9L8.4 5.6z"/>'), () => (pop?.classList.contains('settings') ? close() : panel()), 'gear'), { label: say('Settings'), expanded: false });
+  gear.title = say('Settings');
+  gear.append(el('span', {}, say('Settings')));
   const extras = [];
   /** The Chinese explanations in the notes: open, or folded to one line. */
   const folded = () => { try { return localStorage.getItem('notes-zh') === 'fold'; } catch { return false; } };
   const chinese = () => {
-    const node = aria(button('Open the 讲解 blocks', () => {
+    const node = aria(button(say('Open the 讲解 blocks'), () => {
       const fold = !folded();
       try { localStorage.setItem('notes-zh', fold ? 'fold' : 'open'); } catch { /* for this page only */ }
       node.setAttribute('aria-checked', !fold);
@@ -299,13 +336,48 @@ window.reader = (() => {
   };
   function panel() {
     const file = el('input', { type: 'file', accept: '.json,application/json', hidden: true, onchange: () => file.files[0] && restore(file.files[0]) });
-    open(el('div', { className: 'settings' }, window.themeSwitch?.() ?? '', window.textSize?.() ?? '', chinese(), window.stylePicker?.() ?? '',
-      button('Edit titles and icons', () => { close(); editing(true); }),
+    open(el('div', { className: 'settings' }, el('b', {}, say('Style')), window.stylePicker?.() ?? '', window.themeSwitch?.() ?? '', window.textSize?.() ?? '', window.languageSwitch?.(leave) ?? '', chinese(),
+      button(say('Edit titles and icons'), () => { close(); editing(true); }),
       ...extras.map(([label, go]) => button(label, () => { close(); go(); })),
-      button('Back up my changes', () => { close(); backup(); }), button('Load a backup', () => file.click()), file,
-      el('p', {}, `Your marks and progress are kept in this browser only. A backup file keeps them safe and moves them to another device. ${saved() ? `Last backup: ${new Date(saved()).toLocaleDateString(undefined, { day: 'numeric', month: 'long' })}.` : 'You have not made a backup yet.'}`)), gear, 'Settings');
+      el('b', {}, say('Your marks, notes and progress')), syncing(),
+      button(say('Back up my changes'), () => { close(); backup(); }), button(say('Load a backup'), () => file.click()), file,
+      el('p', {}, saved() ? say('Last backup: {day}.', { day: date(saved()) }) : say('You have not made a backup yet.'))), gear, say('Settings'));
     gear.setAttribute('aria-expanded', true);
   }
+  /** A day, such as December 23 or 12月23日, and a time of the day. */
+  const date = (time) => new Date(time).toLocaleDateString(document.documentElement.lang, { day: 'numeric', month: 'long' });
+  const clock = (time) => new Date(time).toLocaleTimeString(document.documentElement.lang, { hour: 'numeric', minute: '2-digit' });
+
+  // ---------- the same on every device: sync.js does the work. It only loads when that is set up, or about to be ----------
+  const SELF = document.currentScript.src, SYNC = 'notes-sync', SYNCED = 'notes-synced';
+  let machine;
+  const sync = () => (machine ??= new Promise((ok, no) => document.head.append(el('script', { src: SELF.replace('reader.js', 'sync.js'), onload: () => ok(window.notesSync), onerror: () => { machine = null; no(new Error('sync.js')); } }))));
+  const linked = () => { try { return !!JSON.parse(localStorage.getItem(SYNC))?.key; } catch { return false; } };
+  /** Whether the other devices have what is here, so that a backup can wait. */
+  const synced = () => { try { return linked() && Date.now() - localStorage.getItem(SYNCED) < 7 * 864e5; } catch { return false; } };
+  const failed = () => toast(say('That did not load. Check your connection and try again.'));
+  const syncing = () => {
+    const box = el('div', { className: 'sync' }, el('p', {}, linked() ? say('Syncing…') : say('They are kept in this browser only. With sync, they are the same on all your devices.')));
+    if (linked()) sync().then((s) => s.show(box)).catch(() => { box.textContent = say('That did not load. Check your connection and try again.'); }); else box.append(el('div', { className: 'choices' }, button(say('Set up sync'), () => { close(); sync().then((s) => s.setup()).catch(failed); }, 'main')));
+    return box;
+  };
+  /** A link from another device ends in #sync= and the key. The key leaves the address at once. */
+  const invited = () => {
+    if (!location.hash.startsWith('#sync=')) return;
+    const words = location.hash;
+    history.replaceState(null, '', location.pathname + location.search);
+    sync().then((s) => s.invite(words)).catch(failed);
+  };
+  invited();
+  addEventListener('hashchange', invited);
+  if (linked()) sync().catch(() => { /* what is new here waits for the next page */ });
+
+  // ---------- another language: the page is built again, and comes back where it was, with the settings open ----------
+  const STAY = 'notes-stay';
+  let again = null; // what the page remembered before it was built again
+  try { again = JSON.parse(sessionStorage.getItem(STAY)); sessionStorage.removeItem(STAY); if (again?.page !== location.pathname) again = null; } catch { /* starts at the top */ }
+  const leave = () => { try { sessionStorage.setItem(STAY, JSON.stringify({ page: location.pathname, ...api.spot?.() })); } catch { /* as above */ } };
+  if (again) { const show = () => { if (!gear.isConnected) return setTimeout(show, 50); panel(); pop.querySelector('.languages [aria-pressed="true"]')?.focus(); }; setTimeout(show); }
   /** What a page adds to the settings: [label, action]. shell.js puts the button itself where it belongs. */
   const settings = (...more) => { extras.push(...more); if (editbar.isConnected) return; document.body.append(editbar); };
 
@@ -325,17 +397,9 @@ window.reader = (() => {
       node.id ||= id;
       blocks.set(id, node);
       texts.set(id, words);
-      const kind = node.matches('figure') ? 'Drawing' : node.matches('.tablewrap') ? 'Table' : '';
-      labels.set(id, kind ? `${kind} in “${tidy(node.closest('.ex, .rv, .rcard').querySelector('h3, h4')?.textContent ?? '')}”` : words);
+      const title = () => tidy(node.closest('.ex, .rv, .rcard').querySelector('h3, h4')?.textContent ?? '');
+      labels.set(id, node.matches('figure') ? say('Drawing in “{title}”', { title: title() }) : node.matches('.tablewrap') ? say('Table in “{title}”', { title: title() }) : words);
     }
-    // if a paragraph was reworded since, its mark moves to the one most like it
-    const bag = (s) => new Set(s.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? []);
-    const nearest = (was) => {
-      const a = bag(was);
-      let best = null, top = 0.5;
-      for (const [id, words] of texts) { const b = bag(words.slice(0, 200)), same = [...a].filter((w) => b.has(w)).length, score = same / (a.size + b.size - same || 1); if (score > top) [best, top] = [id, score]; }
-      return best;
-    };
     const jump = (node) => {
       dispatchEvent(new CustomEvent('show-node', { detail: node }));
       if (!node.offsetParent) dispatchEvent(new Event('show-everything')); // it may be filtered out
@@ -345,6 +409,7 @@ window.reader = (() => {
     };
     const update = (id, edit) => change((m) => {
       const all = (m.marks[here] ??= {}), old = owner.get(id) ?? id, x = { ...all[old], t: trim(texts.get(id), 200), u: Date.now() };
+      fresh = blocks.get(id);
       edit(x);
       delete all[old];
       if (x.s || x.c || x.n || x.h?.length) all[id] = x;
@@ -352,9 +417,12 @@ window.reader = (() => {
     });
     const get = (id) => mine.marks[here]?.[owner.get(id) ?? id] ?? {};
     const write = (id) => {
-      const x = get(id), put = (text) => update(id, (m) => { if (text) m.n = text; else delete m.n; });
+      const x = get(id), put = (text) => update(id, (m) => { // it may have changed on another device while the box was open
+        const n = (m.n ?? '') === (x.n ?? '') ? text : both(m.n, text);
+        if (n) m.n = n; else delete m.n;
+      });
       hide();
-      ask({ near: blocks.get(id), label: 'My note', value: x.n ?? '', rows: 4, draft: `${here}#${id}`, save: put, reset: x.n && { label: 'Delete', go: () => { put(''); toast('Your note was deleted.', [['Undo', () => put(x.n)]]); } } });
+      ask({ near: blocks.get(id), label: say('My note'), value: x.n ?? '', rows: 4, draft: `${here}#${id}`, save: put, reset: x.n && { label: say('Delete'), go: () => { put(''); toast(say('Your note was deleted.'), [[say('Undo'), () => put(x.n)]]); } } });
     };
 
     // Highlighted words are painted with the browser's own highlights, so the text itself stays untouched. They are kept as the
@@ -421,23 +489,42 @@ window.reader = (() => {
       hide();
     };
 
-    // on a wide screen the page has a margin: textbook sections and the reader's notes stand in it, next to what they belong to
-    const roomy = matchMedia('(min-width: 1340px)');
-    const beside = new Map();
-    let waiting = 0;
+    // On a wide screen the reader's notes stand beside the text, next to what they belong to. Only a section that has some gives
+    // them room. The handle at the edge folds them: then they stand below their paragraphs, as on a small screen.
+    const roomy = matchMedia('(min-width: 1340px)'), MARGIN = 'notes-margin';
+    const beside = new Map(); // a note, and the paragraph it belongs to
+    let waiting = 0, shut = false, fresh = null; // `fresh` is the paragraph that was marked last
+    try { shut = localStorage.getItem(MARGIN) === 'fold'; } catch { /* open */ }
+    const handle = button(say('My notes'), () => { shut = !shut; try { localStorage.setItem(MARGIN, shut ? 'fold' : 'open'); } catch { /* for this page only */ } arrange(); }, 'drawer');
+    handle.append(picture('<path d="M9 5l7 7-7 7"/>'));
+    document.body.append(handle);
+    /** Does something that changes the height of the text, and keeps what the reader looks at in its place. */
+    const steady = (work) => {
+      const top = (n) => n.getBoundingClientRect().top, seen = (n) => n?.offsetParent && top(n) >= 0 && top(n) < innerHeight, busy = document.activeElement;
+      const node = [fresh, main.contains(busy) && busy, ...beside.values()].find(seen) ?? [...blocks.values()].find((n) => seen(n) && top(n) > innerHeight * 0.2), was = node && top(node);
+      fresh = null;
+      work();
+      if (node && Math.abs(top(node) - was) > 1) scrollBy({ top: top(node) - was, behavior: 'instant' });
+    };
     const arrange = () => {
       waiting = 0;
-      document.documentElement.classList.toggle('margins', roomy.matches);
-      const items = [...main.querySelectorAll('.sec-tag, .my-note')];
-      if (!roomy.matches) { items.forEach((n) => { n.style.top = n.style.left = ''; }); return; }
-      const edge = main.querySelector('.cards')?.getBoundingClientRect().right + 28;
-      const spots = items.filter((n) => n.offsetParent).map((n) => ({ n, y: (beside.get(n) ?? n.parentNode).getBoundingClientRect().top, h: n.offsetHeight, host: n.offsetParent.getBoundingClientRect() }));
-      let low = -Infinity;
-      for (const { n, y, h, host } of spots.sort((a, b) => a.y - b.y)) {
-        const top = Math.max(y, low);
-        n.style.top = `${top - host.top}px`;
-        n.style.left = `${edge - host.left}px`;
-        low = top + h + 12;
+      const rooms = new Map(); // a section, and its notes that can be seen
+      if (roomy.matches && !shut) for (const [n, node] of beside) if (n.offsetParent) { const s = n.closest('main > section'); rooms.set(s, [...(rooms.get(s) ?? []), { n, node }]); }
+      handle.hidden = !roomy.matches || !beside.size;
+      aria(handle, { expanded: !shut }).title = shut ? say('Show my notes beside the text') : say('Fold: my notes go below their paragraphs');
+      const turned = [...main.querySelectorAll(':scope > section')].filter((s) => s.matches('.noted') !== rooms.has(s));
+      if (turned.length) steady(() => turned.forEach((s) => { s.classList.toggle('noted'); s.style.paddingBottom = ''; }));
+      for (const [section, notes] of rooms) {
+        const box = section.getBoundingClientRect(), edge = box.right - 228;
+        let low = -Infinity;
+        for (const { n, y, h, host } of notes.map(({ n, node }) => ({ n, y: node.getBoundingClientRect().top, h: n.offsetHeight, host: n.offsetParent.getBoundingClientRect() })).sort((a, b) => a.y - b.y)) {
+          const top = Math.max(y, low);
+          n.style.top = `${top - host.top}px`;
+          n.style.left = `${edge - host.left}px`;
+          low = top + h + 12;
+        }
+        const spare = low - 40 - (box.bottom - (parseFloat(section.style.paddingBottom) || 0)); // a long last note must not reach the next section
+        section.style.paddingBottom = spare > 0 ? `${Math.ceil(spare)}px` : '';
       }
     };
     const tidyUp = () => { waiting ||= requestAnimationFrame(arrange); };
@@ -450,13 +537,13 @@ window.reader = (() => {
       main.querySelectorAll('.starred, [data-ink]').forEach((n) => { n.classList.remove('starred'); delete n.dataset.ink; });
       owner.clear();
       const rows = Object.entries(mine.marks[here] ?? {}).map(([id, x]) => {
-        const at = blocks.has(id) ? id : nearest(x.t ?? ''), node = blocks.get(at);
+        const at = blocks.has(id) ? id : likest(x.t ?? '', texts, 200), node = blocks.get(at);
         if (node) {
           owner.set(at, id);
           node.classList.toggle('starred', !!x.s);
           if (x.c) node.dataset.ink = x.c;
           if (x.n) {
-            const note = aria(button('', () => write(at), 'my-note'), { label: `My note: ${x.n}. Edit` });
+            const note = aria(button('', () => write(at), 'my-note'), { label: say('My note: {note}. Edit', { note: x.n }) });
             note.innerHTML = inline(x.n);
             if (node.matches('li, dd')) (node.querySelector(':scope > div') ?? node).append(note); else node.after(note);
             beside.set(note, node);
@@ -466,12 +553,12 @@ window.reader = (() => {
         return { id, x, node, words: node ? labels.get(at) : x.t };
       }).sort((a, b) => (!a.node || !b.node ? !!b.node - !!a.node : a.node.compareDocumentPosition(b.node) & 4 ? -1 : 1));
       list.hidden = !rows.length;
-      list.replaceChildren(el('summary', {}, `My marks (${rows.length})`), el('ol', { className: 'toc' }, ...rows.map(({ id, x, node, words }) => {
+      list.replaceChildren(el('summary', {}, say('My marks ({n})', { n: rows.length })), el('ol', { className: 'toc' }, ...rows.map(({ id, x, node, words }) => {
         const label = el('span', { innerHTML: inline(trim(x.n || (!x.c && !x.s && x.h?.map((p) => p.q).join(' … ')) || words || '', 80)) });
         const signs = el('span', { className: 'signs' }, x.s ? '★' : '', ...[...new Set([x.c, ...(x.h ?? []).map((p) => p.c)])].filter(Boolean).map((c) => el('i', { className: `dot ${c}` })), x.n ? '✎' : '');
         if (node) return el('li', {}, el('a', { href: `#${node.id}`, onclick: (e) => { e.preventDefault(); jump(node); } }, signs, label));
-        label.prepend('No longer in the text: ');
-        return el('li', { className: 'lost' }, signs, label, button('Delete', () => change((m) => { delete m.marks[here][id]; })));
+        label.prepend(say('No longer in the text:'), say(' '));
+        return el('li', { className: 'lost' }, signs, label, button(say('Delete'), () => change((m) => { delete m.marks[here][id]; })));
       })));
       api.math?.(list);
       paintPhrases();
@@ -481,11 +568,12 @@ window.reader = (() => {
 
     // the little bar next to a paragraph: on a computer when the mouse is over it, on a phone after a tap
     let current = null, timer = 0, touch = false, picked = []; // `picked` are selected words
-    const star = aria(button('★', () => update(current, (x) => { if (x.s) delete x.s; else x.s = 1; }), 'star'), { label: 'Star' });
-    const inks = INKS.map((c) => aria(button(el('i', { className: `dot ${c}` }), () => (picked.length ? inkWords(c) : update(current, (x) => { if (x.c === c) delete x.c; else x.c = c; }))), { label: `Highlight in ${c}` }));
-    const bar = aria(el('div', { className: 'markbar', hidden: true }, star, ...inks, aria(button('✎', () => write(current)), { label: 'Write a note' })), { role: 'toolbar', label: 'Mark this paragraph' });
+    const star = aria(button('★', () => update(current, (x) => { if (x.s) delete x.s; else x.s = 1; }), 'star'), { label: say('Star') });
+    const COLORS = { yellow: say('Highlight in yellow'), green: say('Highlight in green'), blue: say('Highlight in blue'), pink: say('Highlight in pink') };
+    const inks = INKS.map((c) => aria(button(el('i', { className: `dot ${c}` }), () => (picked.length ? inkWords(c) : update(current, (x) => { if (x.c === c) delete x.c; else x.c = c; }))), { label: COLORS[c] }));
+    const bar = aria(el('div', { className: 'markbar', hidden: true }, star, ...inks, aria(button('✎', () => write(current)), { label: say('Write a note') })), { role: 'toolbar', label: say('Mark this paragraph') });
     [star, ...inks].forEach((b) => { b.title = b.getAttribute('aria-label'); });
-    bar.lastChild.title = 'Write a note';
+    bar.lastChild.title = say('Write a note');
     const press = () => { const x = get(current); star.setAttribute('aria-pressed', !!x.s); const c = picked.length ? mine.marks[here]?.[owner.get(picked[0].id) ?? picked[0].id]?.h?.find((p) => p.q === picked[0].q && p.k === picked[0].k)?.c : x.c; inks.forEach((b, i) => b.setAttribute('aria-pressed', c === INKS[i])); bar.classList.toggle('words', picked.length > 0); };
     const hide = () => { main.querySelectorAll('.aimed').forEach((n) => n.classList.remove('aimed')); bar.hidden = true; current = null; picked = []; };
     /** The bar for selected words stands right above them. */
@@ -497,6 +585,7 @@ window.reader = (() => {
       current = words[0].id;
       press();
       bar.hidden = false;
+      bar.classList.remove('upright');
       const w = bar.offsetWidth, h = bar.offsetHeight, over = r.top - h - (touch ? 56 : 8); // a phone puts its own menu directly above
       bar.style.left = `${Math.max(8, Math.min(r.left + r.width / 2 - w / 2, innerWidth - w - 8))}px`;
       bar.style.top = `${touch ? Math.min(r.bottom + 28, innerHeight - h - 8) : over >= 8 ? over : r.bottom + 8}px`;
@@ -510,7 +599,8 @@ window.reader = (() => {
         if (words.length) showWords(words, getSelection().getRangeAt(0).getBoundingClientRect()); else if (picked.length && !clicked && getSelection().isCollapsed) hide();
       }, 180);
     });
-    const show = (node) => {
+    /** `keys`: called from the keyboard, where the arrows expect the buttons side by side. */
+    const show = (node, keys = false) => {
       clearTimeout(timer);
       main.querySelectorAll('.aimed').forEach((n) => n.classList.remove('aimed'));
       if (pop || document.body.classList.contains('editing')) return;
@@ -518,10 +608,12 @@ window.reader = (() => {
       current = node.dataset.p;
       press();
       bar.hidden = false;
-      const r = node.getBoundingClientRect(), w = bar.offsetWidth, h = bar.offsetHeight;
-      const right = !touch && r.right + 12 + w <= innerWidth - 8, over = r.top - h - 4;
-      bar.style.left = `${right ? r.right + 24 : Math.max(8, Math.min(r.right, innerWidth - 8) - w)}px`;
-      bar.style.top = `${Math.max(8, right ? r.top - 4 : over >= 8 ? over : Math.min(r.bottom + 4, innerHeight - h - 8))}px`;
+      const r = node.getBoundingClientRect(), section = node.closest('section'), edge = section.getBoundingClientRect().right;
+      const slim = !touch && !keys && !section.matches('.noted') && document.documentElement.clientWidth - edge >= 46; // upright, in the narrow strip beside the text
+      bar.classList.toggle('upright', slim);
+      const w = bar.offsetWidth, h = bar.offsetHeight, right = !touch && r.right + 12 + w <= innerWidth - 8, over = r.top - h - 4;
+      bar.style.left = `${slim ? edge + 3 : right ? r.right + 24 : Math.max(8, Math.min(r.right, innerWidth - 8) - w)}px`;
+      bar.style.top = `${Math.max(8, slim ? Math.min(r.top - 4, innerHeight - h - 8) : right ? r.top - 4 : over >= 8 ? over : Math.min(r.bottom + 4, innerHeight - h - 8))}px`;
     };
     const later = () => { clearTimeout(timer); if (!picked.length) timer = setTimeout(hide, 450); };
     addEventListener('pointerdown', (e) => { if (clicked && picked.length && !bar.contains(e.target) && !main.contains(e.target)) hide(); touch = e.pointerType !== 'mouse'; if (touch && !bar.hidden && !bar.contains(e.target) && !e.target.closest?.('[data-p]')) hide(); }, true);
@@ -553,14 +645,14 @@ window.reader = (() => {
         e.preventDefault();
         if (step) return stops[(at + step + stops.length) % stops.length].focus();
         const all = [...blocks.values()].filter((n) => n.offsetParent), node = all[all.findIndex((n) => n.dataset.p === current) + move];
-        if (node) { const x = at; node.scrollIntoView({ block: 'center' }); setTimeout(() => { show(node); stops[x].focus({ preventScroll: true }); node.classList.add('aimed'); }, 60); }
+        if (node) { const x = at; node.scrollIntoView({ block: 'center' }); setTimeout(() => { show(node, true); stops[x].focus({ preventScroll: true }); node.classList.add('aimed'); }, 60); }
         return;
       }
       if (e.key !== 'm' || e.metaKey || e.ctrlKey || e.altKey || pop || e.target.closest?.('input, textarea, select, dialog')) return;
       const middle = innerHeight * 0.4, near = [...blocks.values()].filter((n) => n.offsetParent).map((n) => ({ n, d: Math.abs(n.getBoundingClientRect().top - middle) })).reduce((a, b) => (b.d < a.d ? b : a), { d: Infinity }).n;
       if (!near) return;
       e.preventDefault();
-      show(near);
+      show(near, true);
       star.focus({ preventScroll: true });
       near.classList.add('aimed');
     });
@@ -572,6 +664,6 @@ window.reader = (() => {
       find: (card, words) => [...blocks.values()].filter((node) => card.contains(node)).map((node) => ({ node, n: words.filter((w) => node.textContent.toLowerCase().includes(w)).length })).reduce((a, b) => (b.n > a.n ? b : a), { node: null, n: 0 }).node };
   }
 
-  const api = { KATEX, RDKIT, toast, trim, el, aria, button, picture, inline, title, seal, cover, settings, annotate, download, change, place, watch, saved, backup, folded, gear, hash, close, popup: open, rate, due, next, day, study, get mine() { return mine; } };
+  const api = { KATEX, RDKIT, toast, trim, el, aria, button, picture, inline, title, seal, cover, tint, settings, annotate, download, change, place, take, clean, both, watch, saved, backup, synced, date, clock, folded, gear, hash, close, popup: open, rate, follow, due, next, day, study, again, get mine() { return mine; } };
   return api;
 })();

@@ -42,7 +42,7 @@ On paper one of the three directions always stands up from the page. For this th
 !copy \((\mathbf{v}\times\mathbf{B})_z=v_xB_y-v_yB_x\); for the others move every letter along \(x\to y\to z\to x\)
 
 ### Worked example: A proton in a field along \(z\)
-A proton has \(\mathbf{v}=(2,3,0)\times10^5\,\mathrm{m/s}\), and \(\mathbf{B}=(0,0,0.5)\) T. Go through the components: \[\begin{aligned}(\mathbf{v}\times\mathbf{B})_x&=v_yB_z-v_zB_y={1.5\times10^{5}}\\ (\mathbf{v}\times\mathbf{B})_y&=v_zB_x-v_xB_z=-{1.0\times10^{5}}\end{aligned}\] and the \(z\) component is zero.
+A proton has \(\mathbf{v}=(2,3,0)\times10^5\,\mathrm{m/s}\), and \(\mathbf{B}=(0,0,0.5)\,\mathrm{T}\). Go through the components: \[\begin{aligned}(\mathbf{v}\times\mathbf{B})_x&=v_yB_z-v_zB_y={1.5\times10^{5}}\\ (\mathbf{v}\times\mathbf{B})_y&=v_zB_x-v_xB_z=-{1.0\times10^{5}}\end{aligned}\] and the \(z\) component is zero.
 
 Times 1.60 × 10^-19 C, the force is \(\mathbf{F}=(2.4,-1.6,0)\times10^{-14}\,\mathrm{N}\). Check that it is perpendicular to \(\mathbf{v}\): \(2.4\cdot2-1.6\cdot3=0\).
 

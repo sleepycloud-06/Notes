@@ -105,7 +105,7 @@ invariant :: the same at any speed
 
 ## [practice] Check yourself | try first, then open the answer
 
-? Charges of \(+3.0\,\mathrm{nC}\) and −5.0 nC are 2.0 cm apart. Find the force on each. What does it become if the distance is doubled? | Coulomb's law with numbers
+? Charges of +3.0 nC and −5.0 nC are 2.0 cm apart. Find the force on each. What does it become if the distance is doubled? | Coulomb's law with numbers
 : \(F=k|q_1q_2|/r^2\) with \(|q_1q_2|={1.5\times10^{-17}}\,\mathrm{C^2}\) and \(r^2={4.0\times10^{-4}}\,\mathrm{m^2}\), so \(F={3.4\times10^{-4}}\,\mathrm{N}\). The signs are opposite, so each charge is pulled toward the other, with the same size of force on both.
 
 Twice the distance gives one quarter of the force: 8.4 × 10^-5 N.
@@ -113,7 +113,7 @@ Twice the distance gives one quarter of the force: 8.4 × 10^-5 N.
 ? A charge \(q\) sits at the origin, \(2q\) at \((a,0)\) and \(-q\) at \((0,a)\), with \(q>0\). Find the net force on the charge at the origin: components, size and direction. | superposition without symmetry
 : The charge \(2q\) repels \(q\) and pushes it away from \((a,0)\), toward \(-x\): \[\mathbf{F}_1=-\frac{2kq^2}{a^2}\,\hat{\mathbf{x}}\] The charge \(-q\) attracts it toward \((0,a)\), toward \(+y\): \[\mathbf{F}_2=+\frac{kq^2}{a^2}\,\hat{\mathbf{y}}\]
 
-Add the two: \[\mathbf{F}=\frac{kq^2}{a^2}\,(-2,\,1)\] Its size is \(\sqrt5\,kq^2/a^2=2.24\,kq^2/a^2\). It points up and to the left, at \(153^\circ\) from the \(+x\) axis.
+Add the two: \[\mathbf{F}=\frac{kq^2}{a^2}\,(-2,\,1)\] Its size is \(\sqrt5\,kq^2/a^2=2.24\,kq^2/a^2\). It points up and to the left, at 153° from the \(+x\) axis.
 
 **思路** 先用正负号定每个力的方向（推开还是拉近），再写大小，最后按分量相加。不要一上来就套向量公式算 \(\hat{\mathbf{r}}\)，容易把方向弄反。
 

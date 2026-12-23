@@ -34,7 +34,7 @@ Put this into the definition of \(\mathbf{H}\): \(\mathbf{B}=\mu_0(\mathbf{H}+\m
 
 !copy \(\mathbf{M}=\chi_m\mathbf{H}\) and \(\mathbf{B}=\mu\mathbf{H}\) with \(\mu=\mu_0(1+\chi_m)\)
 
-- **Diamagnetic** matter has \(\chi_m\) around \(-10^{-5}\), water for example −0.9 × 10^-5.
+- **Diamagnetic** matter has \(\chi_m\) around −10^-5, water for example −0.9 × 10^-5.
 - **Paramagnetic** matter has \(\chi_m\) from about 10^-5 to 10^-2. It grows when the sample gets colder.
 - **Iron** is not linear. If you still use \(\mu\), then \(\mu/\mu_0\) is in the thousands, and it changes with the field.
 

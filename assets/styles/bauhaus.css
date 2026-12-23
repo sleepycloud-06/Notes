@@ -1,0 +1,50 @@
+/* Hallmark · scope: app, restyle · theme: custom · idea: "a chemist's rings are a square, a pentagon and a hexagon, and the colors of the elements are the primaries" · vibe: "Dessau 1925, flat, black, primary" · display: League Spartan · body: Chivo · signature: a molecule set from basic shapes, another one for every course · posture: full palette */
+@import url("https://fonts.googleapis.com/css2?family=League+Spartan:wght@700&family=Chivo:ital,wght@0,400;0,600;0,700;1,400&display=swap");
+/* Style: Bauhaus. Black menu, white page, blue, yellow and red areas, no round corners except whole circles. */
+[data-style="bauhaus"] {
+  --body: "Chivo", "Helvetica Neue", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --head: "League Spartan", "Futura", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif; --track: -.04em; --track-2: -.03em;
+  --r-s: 0; --r: 0; --r-m: 0; --r-l: 0; --r-cell: 0;
+  --soft-mix: 14%; --pale-mix: 26%;
+  --bg: #fdfdfc; --page: var(--bg); --surface: #ffffff; --side: #eeedea; --line: #cbcac5; --tint: #efeeeb; --off: #7a797c;
+  --ink: #17171a; --muted: #55545a;
+  --c1: #1c49b8; --c1-fill: #1f50c8; --c1-on: #ffffff;
+  --c2: #735300; --c2-fill: #f4bd1a; --c2-on: #17171a;
+  --c3: #17171a; --c3-fill: #17171a; --c3-on: #ffffff;
+  --c4: #1a653d; --c4-fill: #1d7044; --c4-on: #ffffff;
+  --c5: #97400a; --c5-fill: #f08a3c; --c5-on: #17171a;
+  --c6: #63399a; --c6-fill: #6a3fa0; --c6-on: #ffffff;
+  --c7: #535258; --c7-fill: #5b5a60; --c7-on: #ffffff;
+  --move: #1b6d45; --arrow: #1f5fd0; --move2: #7b6000; --plum: #7a4090; --kaki: #97501a;
+  --copy: #c3271e; --copy-bg: #fdf2f0; --copy-line: #efbdb8;
+  --art: #e6e2d8; --p1: #d8322a; --p2: #f4bd1a; --p3: #1f50c8; --p4: #17171a;
+}
+@media screen {
+  [data-theme="dark"][data-style="bauhaus"], [data-theme="dark"] [data-style="bauhaus"],
+  [data-style="bauhaus"] :is(.menu, .sidebar, .topbar, .tabs) {
+    color-scheme: dark;
+    --bg: #18181a; --surface: #232326; --side: #101012; --line: #434347; --tint: #2d2d31; --off: #8d8c92;
+    --ink: #f4f0e7; --muted: #bab7b0;
+    --c1: #a3bcff; --c1-fill: #6e95ff; --c1-on: #101012; --c2: #ffd34d; --c2-fill: #ffcf33; --c2-on: #101012; --c3: #f4f0e7; --c3-fill: #f4f0e7; --c3-on: #101012;
+    --c4: #86d5a6; --c4-fill: #5fc48a; --c4-on: #101012; --c5: #ffb27a; --c5-fill: #ff9c55; --c5-on: #101012; --c6: #d3aef0; --c6-fill: #c08fea; --c6-on: #101012; --c7: #c4c1ba; --c7-fill: #b2afa8; --c7-on: #101012;
+    --move: #7fd6a4; --arrow: #8fb4ff; --move2: #e6c860; --plum: #dbaaec; --kaki: #f2ac7e;
+    --copy: #ff9186; --copy-bg: #2f2121; --copy-line: #7d4542;
+  }
+  [data-theme="dark"][data-style="bauhaus"], [data-theme="dark"] [data-style="bauhaus"] { --art: #26262a; --p1: #e2483c; --p2: #ffcf33; --p3: #4b7cf0; --p4: #f3ecdc; }
+}
+[data-style="bauhaus"] .cover::before { display: none; }
+/* square, circle, triangle, each in the color that Kandinsky asked for */
+[data-style="bauhaus"] .part { --size: 44px; padding-top: .12em; font-size: 24px; color: #ffffff; background: var(--p1); }
+[data-style="bauhaus"] main > section:nth-of-type(3n+2) .part { background: var(--p3); border-radius: 50%; }
+[data-style="bauhaus"] main > section:nth-of-type(3n) .part { padding-top: .72em; font-size: 20px; color: #17171a; background: var(--p2); clip-path: polygon(50% 0, 104% 100%, -4% 100%); }
+[data-style="bauhaus"] .partdiv { border-top: 10px solid var(--ink); }
+[data-style="bauhaus"] :is(.hero h1, .top h1, .continue h2) { line-height: .98; }
+[data-style="bauhaus"] :is(h1, h2, h3, .brand, .side-note, .turn b) { padding-top: .1em; } /* this face sits high on its line */
+[data-style="bauhaus"] .rulesbox { background: none; border: 3px solid var(--ink); }
+[data-style="bauhaus"] .jobs { border-block: 3px solid var(--ink); }
+[data-style="bauhaus"] .contents { border-top: 3px solid var(--ink); }
+[data-style="bauhaus"] .seal .ico svg { stroke-linecap: square; stroke-linejoin: miter; }
+[data-style="bauhaus"] .menu-row[aria-current] { color: var(--on); background: var(--fill); }
+[data-style="bauhaus"] .menu-row[aria-current] > .ico { color: inherit; }
+[data-style="bauhaus"] .menu-row[aria-current] .seal { box-shadow: 0 0 0 1.5px var(--on); }
+[data-theme="light"][data-style="bauhaus"] :is(.menu, .sidebar) { border-right: 0; }

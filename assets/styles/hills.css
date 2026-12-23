@@ -1,0 +1,40 @@
+/* Hallmark · scope: app, restyle · theme: custom · idea: "blue-green landscapes were painted with ground minerals, malachite and azurite, so this is a style made of two copper carbonates" · vibe: "Song court scroll, mist and mineral" · display: Alegreya · body: Rosario · signature: ridge behind ridge, signed with the seal of the course · posture: committed */
+@import url("https://fonts.googleapis.com/css2?family=Alegreya:wght@800&family=Rosario:ital,wght@0,400;0,500;0,700;1,400&display=swap");
+/* Asap brings only the ten digits: the 5 of Rosario leans like an italic */
+@import url("https://fonts.googleapis.com/css2?family=Asap:ital,wght@0,400;0,500;0,700;1,400&text=0123456789&display=swap");
+/* Style: 青绿 Hills. Malachite and azurite by day, gold lines on indigo by night. */
+[data-style="hills"] {
+  --body: "Asap", "Rosario", "Optima", system-ui, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --head: "Alegreya", Georgia, "Kaiti SC", "STKaiti", "KaiTi", "Songti SC", serif; --head-w: 800; --track: -.012em; --track-2: -.006em;
+  --r-s: 3px; --r: 4px; --r-m: 5px; --r-l: 6px; --r-cell: 1px;
+  --bg: #f2f7f3; --page: var(--bg); --surface: #fcfefc; --side: #e0ede6; --line: #c2d6cb; --tint: #e4efe8; --off: #6b8478;
+  --ink: #19302b; --muted: #435a52;
+  --c1: #196550; --c2: #97304c; --c3: #1d5688; --c4: #7d4e0e; --c5: #0d616d; --c6: #5d4b8a; --c7: #465651;
+  --move: #1b6a48; --arrow: #1a66ad; --move2: #796214; --plum: #774783; --kaki: #8f4d1a;
+  --copy: #b0331d; --copy-bg: #fbf2ed; --copy-line: #e6beae;
+  --art: #e9dcb8; --p1: #2e8b74; --p2: #2a6391; --p3: #b98a4e; --p4: #1c3a3c; --p5: #cf4a2c; --p6: #e9dcb8;
+  --foot: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 150' preserveAspectRatio='xMidYMax slice'%3E%3Cpath fill='%23cfe3d8' d='M0 150V47.6L0 47.6L5 56L10 65.3L15 72.1L20 68.4L25 61.5L30 52.6L35 45.4L40 45.1L45 51.2L50 54.9L55 45.6L60 38.7L65 37.3L70 47.6L75 54.1L80 58.5L85 63.7L90 69.9L95 75.3L100 79L105 81.9L110 84.9L115 88L120 90.4L125 91.9L130 92.8L135 92.9L140 91.7L145 90.1L150 87.4L155 83.2L160 77.6L165 72L170 66.8L175 60.8L180 52.7L185 49.8L190 58.9L195 68.1L200 74.6L205 78.5L210 81.8L215 85.3L220 83.2L225 80.8L230 77.4L235 73.1L240 69.3L245 66.7L250 63.7L255 58L260 54L265 56.7L270 62.3L275 68.2L280 72.6L285 76L290 79.8L295 83.8L300 87.1V150z'/%3E%3Cpath fill='%23bcd8ca' d='M0 150V88.5L0 88.5L5 82.9L10 80.7L15 87.7L20 93L25 95.1L30 96.9L35 100.4L40 104.8L45 108.5L50 110.9L55 111.6L60 110.2L65 109.5L70 108.7L75 106.3L80 102.3L85 98.7L90 99.7L95 102.4L100 104.1L105 105.5L110 102.3L115 100.4L120 99.3L125 96.8L130 91.6L135 85.9L140 82.4L145 85L150 86.7L155 77.6L160 74.6L165 81.2L170 90L175 96.8L180 101L185 104.4L190 106.8L195 104L200 99.6L205 91.6L210 80.9L215 72L220 71.5L225 80.5L230 87.4L235 93.2L240 91L245 91L250 94.4L255 96.3L260 96.8L265 98.5L270 101.9L275 105.4L280 107.8L285 109.6L290 111.7L295 114.3L300 116.4V150z'/%3E%3C/svg%3E");
+}
+@media screen {
+  [data-theme="dark"][data-style="hills"], [data-theme="dark"] [data-style="hills"] {
+    --bg: #0e1b2c; --surface: #15283c; --side: #0b1624; --line: #2a4560; --tint: #1a334c; --off: #7690a6;
+    --ink: #ece7d5; --muted: #b9bca8;
+    --c1: #82d3b3; --c2: #f3a6ae; --c3: #90c4f1; --c4: #e8c373; --c5: #80d2d3; --c6: #c8b9f0; --c7: #c6cabd;
+    --move: #82d3b3; --arrow: #87bdf2; --move2: #e2c876; --plum: #d8aee6; --kaki: #ecb184;
+    --copy: #f8a08a; --copy-bg: #2a2530; --copy-line: #734a49;
+    --art: #0f1a33; --p1: #1d4a5c; --p2: #1b3a66; --p3: #c9a14a; --p4: #e7c878; --p5: #e7c878; --p6: #0f1a33;
+    --foot: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 150' preserveAspectRatio='xMidYMax slice'%3E%3Cpath fill='%23122b3c' d='M0 150V47.6L0 47.6L5 56L10 65.3L15 72.1L20 68.4L25 61.5L30 52.6L35 45.4L40 45.1L45 51.2L50 54.9L55 45.6L60 38.7L65 37.3L70 47.6L75 54.1L80 58.5L85 63.7L90 69.9L95 75.3L100 79L105 81.9L110 84.9L115 88L120 90.4L125 91.9L130 92.8L135 92.9L140 91.7L145 90.1L150 87.4L155 83.2L160 77.6L165 72L170 66.8L175 60.8L180 52.7L185 49.8L190 58.9L195 68.1L200 74.6L205 78.5L210 81.8L215 85.3L220 83.2L225 80.8L230 77.4L235 73.1L240 69.3L245 66.7L250 63.7L255 58L260 54L265 56.7L270 62.3L275 68.2L280 72.6L285 76L290 79.8L295 83.8L300 87.1V150z'/%3E%3Cpath fill='%23173546' d='M0 150V88.5L0 88.5L5 82.9L10 80.7L15 87.7L20 93L25 95.1L30 96.9L35 100.4L40 104.8L45 108.5L50 110.9L55 111.6L60 110.2L65 109.5L70 108.7L75 106.3L80 102.3L85 98.7L90 99.7L95 102.4L100 104.1L105 105.5L110 102.3L115 100.4L120 99.3L125 96.8L130 91.6L135 85.9L140 82.4L145 85L150 86.7L155 77.6L160 74.6L165 81.2L170 90L175 96.8L180 101L185 104.4L190 106.8L195 104L200 99.6L205 91.6L210 80.9L215 72L220 71.5L225 80.5L230 87.4L235 93.2L240 91L245 91L250 94.4L255 96.3L260 96.8L265 98.5L270 101.9L275 105.4L280 107.8L285 109.6L290 111.7L295 114.3L300 116.4V150z'/%3E%3C/svg%3E");
+  }
+  [data-theme="dark"][data-style="hills"] :is(h1, h2, .brand) { color: #edd28f; }
+}
+/* digits as tall as capitals, in titles too; on everything, because each font rule sets it back */
+[data-style="hills"][data-style] body * { font-variant-numeric: lining-nums; }
+[data-style="hills"][data-style] .num { font-variant-numeric: lining-nums tabular-nums; }
+[data-style="hills"] :is(b, strong, th, .main, .plain) { font-weight: 700; }
+[data-style="hills"] :is(.menu, .side-list) { background: var(--foot) 50% 100% / 100% 150px no-repeat var(--side); background-attachment: local; }
+[data-style="hills"] .menu { background-attachment: scroll; }
+/* the frame inside the edge of a seal */
+[data-style="hills"] :is(.part, .seal) { box-shadow: inset 0 0 0 2px var(--fill), inset 0 0 0 3px color-mix(in srgb, var(--on) 62%, transparent); }
+[data-style="hills"] .stamp text { font: 700 34px "Kaiti SC", "STKaiti", "KaiTi", "Songti SC", serif; }
+[data-style="hills"] .partdiv { border-top: 1px solid var(--accent); box-shadow: 0 -4px 0 -1px var(--bg), 0 -4px 0 0 var(--accent); }
+[data-style="hills"] .rulesbox { background: var(--soft); border: 1px solid var(--accent); outline: 1px solid var(--accent); outline-offset: 3px; }

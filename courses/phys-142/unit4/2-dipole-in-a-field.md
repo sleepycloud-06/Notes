@@ -98,13 +98,13 @@ The total charge is zero, so moving the origin changes nothing.
 **思路** 这就是水分子那种“弯”的形状，只是正负号反过来了。
 
 ? A water molecule (\(p={6.1\times10^{-30}}\,\mathrm{C{\cdot}m}\)) sits in a field of 1.0 × 10^6 V/m. Find the largest possible torque on it and the work to turn it from along \(\mathbf{E}\) to against \(\mathbf{E}\). Compare that work with \(kT\) at 300 K. | torque and energy, with numbers
-: The torque is largest at \(90^\circ\): \(pE={6.1\times10^{-24}}\,\mathrm{N{\cdot}m}\).
+: The torque is largest at 90°: \(pE={6.1\times10^{-24}}\,\mathrm{N{\cdot}m}\).
 
 The work is the change of \(U=-pE\cos\theta\): \(pE-(-pE)=2pE={1.2\times10^{-23}}\,\mathrm{J}\).
 
 At 300 K, \(kT={4.1\times10^{-21}}\,\mathrm{J}\). The work is about \(1/340\) of that.
 
-**思路** \(-pE\cos\theta\) 从 \(\theta=0\) 到 \(180^\circ\) 的变化是 \(2pE\)。和 \(kT\) 的比较说明，即使在一百万伏每米的强场中，热运动仍然占绝对优势，分子只会稍微偏向电场方向（第 3 节）。
+**思路** \(-pE\cos\theta\) 从 \(\theta=0\) 到 180° 的变化是 \(2pE\)。和 \(kT\) 的比较说明，即使在一百万伏每米的强场中，热运动仍然占绝对优势，分子只会稍微偏向电场方向（第 3 节）。
 
 ? A water molecule (\(p={6.1\times10^{-30}}\,\mathrm{C{\cdot}m}\)) sits 0.27 nm from the center of a sodium ion, \(+e\). Which way does it turn? Estimate the energy that holds it there, in eV and in units of \(kT\) at 300 K. Treat the molecule as a point dipole. | Purcell 10.32, hydration
 : Its negative side, the oxygen, turns toward the ion. Then \(\mathbf{p}\) points away from the ion, along its field, which is the position of lowest energy.

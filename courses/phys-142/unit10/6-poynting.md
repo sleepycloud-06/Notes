@@ -82,7 +82,7 @@ meaning :: the energy travels outside the wire
 
 ## [practice] Check yourself | try first, then open the answer
 
-? In which direction does the energy flow (a) in a sunbeam, (b) between the plates of a capacitor that is being *discharged*, (c) next to a wire with a current? | reading E × B
+? In which direction does the energy flow (a) in a sunbeam, (b) between the plates of a capacitor that is being *discharged*, (c) next to a wire with a current? | reading \(\mathbf{E}\times\mathbf{B}\)
 : (a) Along the beam.
 
 (b) Outward. \(\mathbf{E}\) still points the same way, but it gets smaller, so \(\mathbf{B}\) and also \(\mathbf{S}\) turn around.
