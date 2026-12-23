@@ -582,6 +582,27 @@ window.CATALOG = {
           "covers": "Solomons chapter 12: the carbonyl group, reduction with NaBH4 and LiAlH4, oxidation of alcohols (Swern, chromic acid, PCC), organolithium and Grignard reagents, planning an alcohol synthesis, protecting groups. Honors: Felkin–Anh and chelation, enantioselective reduction, cuprates, cerium, Weinreb amides.",
           "topics": ["carbonyl group", "oxidation level", "NaBH4", "LiAlH4", "DIBAL", "Swern oxidation", "chromic acid", "PCC", "Dess–Martin", "Grignard reagents", "organolithium", "retrosynthesis", "disconnection", "Bürgi–Dunitz angle", "Felkin–Anh model", "chelation control", "CBS reduction", "organocuprates", "Weinreb amide", "羰基", "格氏试剂", "氧化还原", "逆合成分析"],
           "updated": "2026-12-23"
+        },
+        {
+          "file": "ch13-conjugation.html",
+          "title": "Conjugation and the Diels–Alder Reaction",
+          "covers": "Solomons chapter 13: allyl radical and cation, resonance rules, dienes, molecular orbitals of butadiene, UV–Vis, 1,2- and 1,4-addition, kinetic and thermodynamic control, the Diels–Alder reaction. Honors: Hückel for chains, Woodward–Fieser rules, frontier orbitals, regiochemistry, hetero- and intramolecular Diels–Alder reactions.",
+          "topics": ["conjugation", "allyl system", "resonance structures", "HOMO and LUMO", "butadiene molecular orbitals", "Hückel", "UV–Vis", "Beer–Lambert", "Woodward–Fieser", "1", "2- and 1", "4-addition", "kinetic control", "thermodynamic control", "Diels–Alder", "endo rule", "dienophile", "regiochemistry", "共轭", "分子轨道", "紫外可见光谱", "动力学控制", "狄尔斯–阿尔德反应"],
+          "updated": "2026-12-23"
+        },
+        {
+          "file": "pericyclic.html",
+          "title": "Pericyclic Reactions",
+          "covers": "Honors note for Solomons Special Topic D: electrocyclic reactions, cycloadditions, sigmatropic shifts (Cope, Claisen), ene reactions, the Woodward–Hoffmann rules from frontier orbitals, aromatic transition states and correlation diagrams, with vitamin D, ozonolysis and thymine dimers as examples.",
+          "topics": ["pericyclic reactions", "Woodward–Hoffmann rules", "conrotatory", "disrotatory", "electrocyclic", "Nazarov cyclization", "[2+2] cycloaddition", "1", "3-dipolar cycloaddition", "click chemistry", "sigmatropic rearrangement", "Cope", "Claisen", "ene reaction", "orbital symmetry", "vitamin D", "周环反应", "分子轨道对称守恒", "电环化", "σ迁移", "克莱森重排"],
+          "updated": "2026-12-23"
+        },
+        {
+          "file": "ch14-aromaticity.html",
+          "title": "Aromatic Compounds",
+          "covers": "Solomons chapter 14: benzene, names, stability, molecular orbitals, Hückel's rule, annulenes, ring current and NMR, aromatic ions, fused rings, fullerenes, heterocycles, aromatic compounds in biochemistry and their spectra. Honors: Hückel energies of rings, antiaromaticity, Möbius and excited-state rules, Clar sextets, tautomers of heterocycles.",
+          "topics": ["aromaticity", "benzene", "Hückel's rule", "polygon-and-circle method", "Frost circle", "antiaromatic", "annulenes", "ring current", "cyclopentadienyl anion", "tropylium", "naphthalene", "azulene", "fullerene", "pyridine", "pyrrole", "imidazole", "Clar sextet", "芳香性", "休克尔规则", "反芳香性", "杂环", "环电流"],
+          "updated": "2026-12-23"
         }
       ]
     }
