@@ -63,14 +63,14 @@ split odd formulas :: +1 and +3, or +2 and +4
 (c) p = 8600/(1.9 × 10^-6) = **4.5 × 10^9 Pa**, 45,000 bar.
 
 (d) La is +3 and {C2^2-} takes two. The third electron goes partly into the **π^{∗} orbitals** of {C2^2-}, which weakens the bond. {LaC2} also conducts.
-? (a) {Si(CH3)3Cl}, {CH3SiCl3} and {(CH3)2SiCl2} react with water. Give the products. (b) {(CH3)3SiCl} reacts in seconds, {(CH3)3CCl} by another path. Compare. (c) Calculate ΔH for {CCl4}(g) + 2 {H2O}(g) → {CO2}(g) + 4 HCl(g) from C–Cl 322, O–H 463, C=O in {CO2} 805, H–Cl 431 kJ/mol. Why does it not happen? (d) How can {^{29}Si} NMR tell the chain {[Si3O10]^8-} from the ring {[Si3O9]^6-}? | like W15.9, W15.17, W15.19
+? (a) {Si(CH3)3Cl}, {CH3SiCl3} and {(CH3)2SiCl2} react with water. Give the products. (b) {(CH3)3SiCl} reacts in seconds, {(CH3)3CCl} by another path. Compare. (c) Calculate ΔH for {CCl4}(g) + 2 {H2O}(g) → {CO2}(g) + 4 HCl(g) from C–Cl 322, O–H 463, C=O in {CO2} 805, H–Cl 431 kJ/mol. Why does it not happen? (d) How many {^{29}Si} NMR signals do you expect for the chain {[Si4O13]^10-} and for the ring {[Si4O12]^8-}? | like W15.9, W15.17, W15.19
 : (a) {(CH3)3Si–O–Si(CH3)3}. A **network**. **Chains and rings** {[(CH3)2SiO]_n}.
 
 (b) Si: attack of water, **five neighbors**, {Cl-} leaves. C: {Cl-} leaves first (S_N1), or HCl is eliminated.
 
 (c) Broken: 4 × 322 + 4 × 463 = 3140. Made: 2 × 805 + 4 × 431 = 3334. ΔH = **−194 kJ/mol**. Carbon has no free place for water: a high **barrier**.
 
-(d) Chain: two kinds of Si, end and middle, **2 : 1**. Ring: all equal, **one signal**.
+(d) Chain: two ends and two middle atoms, **two signals, 1 : 1**. Ring: all equal, **one signal**.
 ? Give the kind of silicate and the charge balance for (a) {ZrSiO4}, (b) {Ca2MgSi2O7}, (c) {LiAlSi2O6} (Al outside the tetrahedra), (d) {KMg3(AlSi3O10)(OH)2}, (e) {NaAlSi3O8}. (f) Which of them splits into leaves, and why is it not as soft as talc? | like W15.18, W15.20, W15.22
 : Count O for each tetrahedral atom (Si + Al in the framework).
 

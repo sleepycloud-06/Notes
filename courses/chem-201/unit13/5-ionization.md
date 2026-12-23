@@ -89,8 +89,8 @@ XRF, EDX :: measures X-rays that come out; elements and amounts
 ? The iron edge of an enzyme lies 3 eV higher after oxidation with {O2}. What has happened? Could one see the same with a crystal structure? | edge
 : The iron was **oxidized** (for example from Fe(II) to Fe(III)). A crystal structure shows only the slightly shorter bonds. X-ray absorption shows the state directly and needs no crystal.
 
-? A cobalt(II) solution turns from pink to blue when much HCl is added. What happens to the pre-edge peak and to the EXAFS waves? | shape
-: Pink {[Co(OH2)6]^2+} (octahedron) becomes blue {[CoCl4]^2-} (**tetrahedron**). The pre-edge peak gets **stronger**. EXAFS now finds four Cl at 228 pm instead of six O at 208 pm.
+? Rutile, {TiO2}, shows only weak peaks before the titanium edge. A silica with 1 % of Ti in it shows a strong one. What surrounds Ti in this solid, and what would EXAFS add? | shape
+: Four O atoms in a **tetrahedron**: Ti sits in the places of Si. Without an inversion center the d orbitals mix with p orbitals, and the jump from 1s is allowed. EXAFS counts **four** O atoms at about 180 pm, in rutile six at 196 pm.
 
 ? Which pattern do you expect at the top of the mass spectrum of a compound with one Br, and what if it carries a charge of 2+? | half steps
 : Two peaks of **nearly equal** height, 2 units apart. With charge 2+ they are **1 unit** apart, because m/z is measured.

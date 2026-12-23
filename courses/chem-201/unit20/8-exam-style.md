@@ -19,14 +19,14 @@ edges shared :: denser, often after loss of oxygen
 layers :: intercalation, lubricant
 
 ## [practice] Problems
-? Plan the synthesis of (a) {MgCr2O4}, (b) {LaFeO3}, (c) {Ta3N5}, (d) {KCuF3}, (e) crystals of {MoS2}. | like W25.17, W25.18
-: (a) Heat MgO (or {MgCO3}) with {Cr2O3} at 1100 °C in air; grind and repeat.
+? Plan the synthesis of (a) {ZnFe2O4}, (b) {SrTiO3}, (c) GaN, (d) {KNiF3}, (e) crystals of {TaS2}. | like W25.17, W25.18
+: (a) Heat ZnO with {Fe2O3} at 1000 °C in air; grind and repeat. Milder: let both hydroxides fall out together, dry, heat at 600 °C.
 
-(b) Heat {La2O3} with {Fe2O3} at 1200 °C in air. Milder: dissolve both nitrates with citric acid, dry to a gel, burn it, heat at 800 °C.
+(b) Heat {SrCO3} with {TiO2} at 1200 °C in air. {CO2} leaves; the carbonate is easier to weigh than SrO, which takes up water.
 
-(c) Heat {Ta2O5} in a stream of **ammonia** at 700 to 850 °C. The gas carries the water away.
+(c) Heat {Ga2O3} in a stream of **ammonia** at about 1000 °C: {Ga2O3} + 2 {NH3} -> 2 GaN + 3 {H2O}. The gas carries the water away.
 
-(d) Mix solutions of {CuBr2} (or {CuCl2}) and an excess of **KF**: {KCuF3} falls out. Or heat KF with {CuF2} in a sealed tube.
+(d) Mix solutions of a nickel salt and an excess of **KF**: {KNiF3} falls out. Or heat KF with {NiF2} in a sealed tube. In open air water would turn fluoride into oxide.
 
 (e) From the elements in a sealed tube, then **chemical vapour transport** with iodine from the hot to the cooler end.
 ? (a) Which defects do you expect in {Li2O}, in AgBr and in NiO heated in oxygen? (b) Calculate the share of {Mn^3+} in {Mn_{0.96}O}. (c) A crystal {WO_{2.9}}: how would you find out whether it has single vacancies or shear planes? | like W25.1, W25.5, W25.7, W25.9
@@ -43,14 +43,14 @@ layers :: intercalation, lubricant
 (c) **Zintl phase**. {Si-} has five valence electrons, like P: **{[Si4]^4-} tetrahedra**.
 
 (d) **Zintl phase**. {Al-} has four, like C: a **diamond lattice** of Al with {Li+} in the holes (as in NaTl).
-? (a) Which of TiO, {TiO2}, NiO and {ReO3} conduct like a metal? Use the d electrons and the size of the orbitals. (b) Why does the conductivity of NiO rise on heating, and why does {Li2O} raise it? (c) How does the Néel temperature change from MnO to NiO, and why? | like W25.6, W25.14, W25.22
+? (a) Which of TiO, {TiO2}, NiO and {ReO3} conduct like a metal? Use the d electrons and the size of the orbitals. (b) On heating the conductivity of NiO rises, that of TiO falls. Explain. (c) How does the Néel temperature change from MnO to NiO, and why? | like W25.6, W25.14, W25.22
 : (a) **TiO** (d^2, large t_{2g} orbitals that overlap) and **{ReO3}** (5d^1, overlap through O in a straight line). {TiO2} is d^0: an empty band. NiO is d^8, but its orbitals are too small.
 
-(b) Charge moves by **hopping**, and each hop needs thermal energy. {Li+} on a place of {Ni^2+} creates **{Ni^3+}**, more holes that can hop.
+(b) In NiO charge moves by **hopping**, and each hop needs thermal energy. TiO has free electrons in a band from the start. In the hot solid the atoms vibrate more and **scatter** them.
 
 (c) It **rises** (122 to 523 K). The ions get smaller, metal and oxygen overlap better, and superexchange gets stronger.
-? (a) Draw the unit cell of {ReO3} in words. Is there room for {Na+}, and where? (b) What is the average state of W in {Na_{0.6}WO3}, and why does it conduct? (c) What structure results with one Na for each W? (d) Why is {Na_xWO3} colored, while {WO3} is nearly white? | like W25.19
-: (a) Re at the eight **corners**, O in the middle of the twelve **edges**. The **center** is empty and has twelve O neighbors: a good place for a large ion.
+? (a) {WO3} is built like {ReO3}, with W–O = 189 pm. Calculate the edge of the cubic cell and the radius of the hole in its center ({O^2-} 140 pm). Which ion fits: {Na+} (139 pm with 12 neighbors) or {Cs+} (188)? (b) What is the average state of W in {Na_{0.6}WO3}, and why does it conduct? (c) What structure results with one Na for each W? (d) Why is {Na_xWO3} colored, while {WO3} is nearly white? | like W25.19
+: (a) W sits at the corners, O in the middle of the twelve edges: a = 2 × 189 = **378 pm**. From the center to an O atom it is a/√2 = 267 pm, so the hole has a radius of 267 − 140 = **127 pm**. **{Na+}** fits if the cell stretches a little. {Cs+} is far too large and leads to other structures with wider channels.
 
 (b) 6 − 0.6 = **+5.4**. The 0.6 electrons per W are in the t_{2g} band, which is partly filled.
 
@@ -71,19 +71,19 @@ A sulfide: **{ZnCr2S4}** or {CuCr2S4}. (Fluorides need lower charges: {Li2NiF4}.
 (b) Above 120 °C titanium sits in the center. The cubic cell has an **inversion center**, and pressure can no longer separate the charges.
 
 (c) {I-} is large, so the cage needs a **large** A ion: {Cs+} and {CH3NH3+}. {Na+} is much too small.
-? (a) State Zachariasen’s rules and use them for {GeO2}, {La2O3}, {BeF2} and BeO. (b) What does {Na2O} do in window glass? (c) Order the band gaps of {Ta2O5}, TaON and {Ta3N5}, and give the colors. (d) A fluoride glass lets infrared light pass that is absorbed by silica. Name a reason. | like W25.24–25.26
-: (a) Small cation with three or four neighbors, polyhedra that share only corners. **{GeO2} and {BeF2}: yes.** {La2O3}: large ion with many neighbors, no. BeO: four neighbors, but each O belongs to four tetrahedra. There is no freedom for the angles: **no**.
+? (a) State Zachariasen’s rules and use them for {As2O3}, {GeS2}, MgO and {AlF3}. (b) What does {Na2O} do in window glass? (c) Order the band gaps of {Ta2O5}, TaON and {Ta3N5}, and give the colors. (d) A fluoride glass lets infrared light pass that is absorbed by silica. Name a reason. | like W25.24–25.26
+: (a) Small cation with three or four neighbors, polyhedra that share only corners. **{As2O3}** (pyramids) and **{GeS2}** (tetrahedra, with S in the role of O): yes. MgO and {AlF3}: six neighbors, **no**. Alone they crystallize.
 
 (b) It **cuts Si–O–Si bridges**. The glass softens at a lower temperature.
 
 (c) **{Ta2O5} > TaON > {Ta3N5}**: white, yellow, red. The 2p electrons of N lie higher than those of O.
 
 (d) Heavier atoms and weaker bonds: the vibrations lie at **lower frequency**, so absorption starts only further in the infrared. (Also, there are fewer OH groups.)
-? (a) {KC8} and {C8Br} both conduct better than graphite. Explain. (b) How many {M+} fit into the holes of close-packed {C60}? Which band filling do {K3C60} and {K6C60} have? (c) What holds the {Mo6S8} units of a Chevrel phase together? (d) {K2[Pt(CN)4]·3H2O} does not conduct. What must be done to it? | like W25.12, W25.27, W25.34
+? (a) {KC8} and {C8Br} both conduct better than graphite. Explain. (b) How many {M+} fit into the holes of close-packed {C60}? Which band filling do {K3C60} and {K6C60} have? (c) Count the electrons that Mo keeps in {Mo6S8} and in {PbMo6S8}. How many would be needed for a pair on each edge of the {Mo6} octahedron? (d) {K2[Pt(CN)4]·3H2O} does not conduct. What must be done to it? | like W25.12, W25.27, W25.34
 : (a) The upper and lower band of graphite just touch. **K gives** electrons to the upper band, **Br takes** electrons from the lower one. Both ways create mobile charges.
 
 (b) One octahedral and two tetrahedral holes: **three**. {K3C60}: 3 of 6 electrons, half full, a metal. {K6C60}: full, an insulator (body-centered packing).
 
-(c) Each S atom of one cube gives a lone pair to a Mo atom of the **next cube**, whose empty d_{z²} orbital points out of the face.
+(c) {Mo6S8}: 6 × 6 − 8 × 2 = **20**. Lead gives two more: **22**. Twelve edges need **24**. So the highest band is nearly, but not quite, full: {PbMo6S8} is a metal, and a superconductor when cold.
 
 (d) **Oxidize it partly**, for example with bromine. Then the d_{z²} band is no longer full.

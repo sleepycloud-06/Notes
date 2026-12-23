@@ -174,9 +174,9 @@ window.CATALOG = {
         {
           "file": "self-check.html",
           "title": "Self-Check: Which Units Do I Need?",
-          "covers": "A self-check over the whole course: 36 questions on all twelve units, each with a link to the section that explains it, and the main rules of the course on five cards.",
-          "topics": ["self-check", "review of all units", "configurations", "molecular orbitals", "point groups", "unit cells", "acids", "Latimer diagram", "Wade's rules", "isomers", "ligand field", "spectra", "reaction mechanisms", "18-electron rule", "自测", "总复习", "查漏补缺"],
-          "updated": "2026-12-22"
+          "covers": "A self-check over the whole course: 65 questions on all 24 units, each with a link to the section that explains it, and the main rules of the course on eight cards.",
+          "topics": ["self-check", "review of all units", "configurations", "molecular orbitals", "point groups", "unit cells", "acids", "Latimer diagram", "Wade's rules", "isomers", "ligand field", "spectra", "reaction mechanisms", "18-electron rule", "choosing a method", "main groups", "d block", "lanthanoids", "spinel", "enzymes", "catalysis", "MOF and HOF", "band gaps", "batteries", "自测", "总复习", "查漏补缺"],
+          "updated": "2026-12-23"
         },
         {
           "file": "unit1-atoms.html",
@@ -190,7 +190,7 @@ window.CATALOG = {
           "title": "Unit 2: Bonding and Molecular Orbitals",
           "covers": "Weller chapter 2: Lewis structures and shapes, hybrid orbitals, bonding and antibonding orbitals, the diagrams of N2, O2, HF, CO and other diatomic molecules, bond order, length and strength, the Ketelaar triangle, and bonds over three centers, with problems in exam style.",
           "topics": ["Lewis structures", "formal charge", "VSEPR", "valence bond theory", "hybridization", "molecular orbitals", "bonding and antibonding", "bond order", "s–p mixing", "photoelectron spectrum", "HOMO and LUMO", "carbon monoxide", "bond enthalpy", "Ketelaar triangle", "three-center bonds", "diborane", "xenon difluoride", "分子轨道", "键级", "三中心键", "前线轨道"],
-          "updated": "2026-12-22"
+          "updated": "2026-12-23"
         },
         {
           "file": "unit3-symmetry.html",
@@ -204,7 +204,7 @@ window.CATALOG = {
           "title": "Unit 4: Simple Solids",
           "covers": "Weller chapter 4, with the first ideas of chapter 25: unit cells, projections and density, close packing and holes, the common ionic structures, lattice enthalpy, defects, and bands in metals and semiconductors, with problems in exam style.",
           "topics": ["unit cell", "density", "projection", "fractional coordinates", "structure map", "close packing", "octahedral and tetrahedral holes", "polymorphism", "rock salt", "cesium chloride", "zinc blende", "fluorite", "rutile", "perovskite", "radius ratio", "lattice enthalpy", "Born–Haber cycle", "Kapustinskii equation", "thermal stability", "Schottky and Frenkel defects", "band theory", "semiconductors", "晶胞", "密堆积", "晶格能", "能带", "缺陷"],
-          "updated": "2026-12-22"
+          "updated": "2026-12-23"
         },
         {
           "file": "unit5-acids-and-bases.html",
@@ -232,21 +232,21 @@ window.CATALOG = {
           "title": "Unit 8: Coordination Compounds",
           "covers": "Weller chapter 7: ligands, oxidation state and d-electron count, naming complexes in both directions, coordination numbers and shapes, isomers (with Δ and Λ), and what makes a complex stable (chelate effect, Irving–Williams series), with problems in exam style.",
           "topics": ["ligands", "chelates", "denticity", "oxidation state", "d-electron count", "naming complexes", "coordination number", "geometry", "cis and trans", "fac and mer", "optical isomers", "Δ and Λ", "bite angle", "linkage isomers", "formation constants", "chelate effect", "Irving–Williams series", "配合物", "命名", "配体", "异构体", "螯合效应", "稳定常数"],
-          "updated": "2026-12-22"
+          "updated": "2026-12-23"
         },
         {
           "file": "unit9-d-electrons.html",
           "title": "Unit 9: d Electrons in Complexes",
           "covers": "Weller sections 7.16 and 7.17, with parts of chapters 20, 22 and 25: ligand-field splitting, the spectrochemical series, high and low spin, magnetic moments and magnetic order, tetrahedral and square-planar complexes, the Jahn–Teller effect, the orbital picture with π donors and acceptors, and the effect on radii, enthalpies and spinels, with problems in exam style.",
           "topics": ["crystal field", "ligand field", "octahedral splitting", "spectrochemical series", "LFSE", "high spin", "low spin", "magnetic moment", "ferromagnetism", "antiferromagnetism", "superexchange", "spin crossover", "tetrahedral", "square planar", "Jahn–Teller effect", "π donors", "π acceptors", "hydration enthalpy", "spinels", "晶体场", "配体场", "高自旋", "低自旋", "磁矩", "姜泰勒效应"],
-          "updated": "2026-12-22"
+          "updated": "2026-12-23"
         },
         {
           "file": "unit10-spectra.html",
           "title": "Unit 10: Color and Spectra",
           "covers": "Weller chapter 22, second part: color and absorption, selection rules, term symbols, Tanabe–Sugano diagrams, the parameters Δ and B, charge transfer, light emission, and the sharp lines of the lanthanides, with problems in exam style.",
           "topics": ["color of complexes", "complementary colors", "selection rules", "Laporte rule", "spin rule", "term symbols", "Hund's rules", "Orgel diagram", "Tanabe–Sugano diagram", "Racah parameter", "nephelauxetic effect", "charge transfer", "LMCT", "MLCT", "luminescence", "lanthanides", "Hund's third rule", "ruby", "光谱", "颜色", "谱项", "选律", "电荷转移"],
-          "updated": "2026-12-22"
+          "updated": "2026-12-23"
         },
         {
           "file": "unit11-reactions.html",
@@ -267,21 +267,21 @@ window.CATALOG = {
           "title": "Unit 13: Physical Techniques",
           "covers": "Weller chapter 8: X-ray and neutron diffraction, UV–visible, infrared and Raman spectroscopy, NMR, EPR and Mössbauer spectroscopy, photoelectron and X-ray absorption spectroscopy, mass spectrometry, elemental and thermal analysis, magnetometry, cyclic voltammetry and microscopy, with problems in exam style.",
           "topics": ["powder diffraction", "single-crystal diffraction", "Bragg equation", "neutron diffraction", "UV–vis", "isosbestic point", "infrared", "Raman", "mutual exclusion", "NMR", "coupling", "satellites", "fluxional", "EPR", "hyperfine", "Mössbauer", "photoelectron spectroscopy", "XPS", "XANES", "EXAFS", "XRF", "mass spectrometry", "isotope pattern", "TGA", "DSC", "SQUID", "cyclic voltammetry", "SEM", "TEM", "STM", "AFM", "表征方法", "衍射", "核磁共振", "穆斯堡尔谱", "循环伏安"],
-          "updated": "2026-12-22"
+          "updated": "2026-12-23"
         },
         {
           "file": "unit14-hydrogen-s-block.html",
           "title": "Unit 14: Hydrogen and the s Block",
           "covers": "Weller chapters 11 to 13 in detail: isotopes, the making of hydrogen, homolytic and heterolytic splitting, stability of hydrides, hydrido and dihydrogen complexes, extraction and compounds of the alkali metals, liquid ammonia, Zintl ions, organolithium compounds, beryllium, hardness and cement, solubility rules, Grignard reagents and low oxidation states, with problems in exam style.",
           "topics": ["hydrogen", "deuterium", "tritium", "isotope effect", "zero-point energy", "steam reforming", "green hydrogen", "hydride", "dihydrogen complex", "alkali metals", "lithium", "Downs cell", "chloralkali", "Solvay process", "superoxide", "ozonide", "liquid ammonia", "Zintl ions", "crown ether", "cryptand", "organolithium", "alkaline earth metals", "beryllium", "hard water", "lime", "cement", "gypsum", "Grignard reagent", "Schlenk equilibrium", "氢", "碱金属", "碱土金属", "同位素效应", "格氏试剂"],
-          "updated": "2026-12-22"
+          "updated": "2026-12-23"
         },
         {
           "file": "unit15-boron-carbon-groups.html",
           "title": "Unit 15: The Boron and Carbon Groups",
           "covers": "Weller chapters 14 and 15 in detail: diborane and its cleavage, tetrahydridoborate, boron halides, borates, boron–nitrogen compounds, borides, the reason behind Wade's rules, carboranes, aluminum to thallium, forms and compounds of carbon, pure silicon, silanes, clays, glass, silicones, and tin, lead and heavy double bonds, with problems in exam style.",
           "topics": ["boron", "diborane", "borohydride", "hydroboration", "boron trihalide", "borate", "borazine", "boron nitride", "boride", "Wade's rules", "carborane", "dicarbollide", "aluminum", "gallium", "indium", "thallium", "inert pair", "diamond", "graphite", "intercalation", "fullerene", "carbide", "cyanide", "silicon", "silane", "hydrosilylation", "clay", "mica", "glass", "silicone", "tin", "lead", "stannylene", "硼", "铝", "碳", "硅", "锡", "铅", "硅酸盐", "硼烷"],
-          "updated": "2026-12-22"
+          "updated": "2026-12-23"
         },
         {
           "file": "unit16-nitrogen-oxygen-groups.html",
@@ -309,14 +309,14 @@ window.CATALOG = {
           "title": "Unit 19: The f Block",
           "covers": "Weller chapter 21: lanthanoids and actinoids, buried 4f and wider 5f orbitals, the lanthanoid contraction, oxidation states, separation, compounds and complexes, the uranyl ion, uranium chemistry, nuclear fuel and the heavy actinoids, with problems in exam style.",
           "topics": ["lanthanoids", "lanthanides", "actinoids", "actinides", "rare earths", "4f orbitals", "5f orbitals", "lanthanoid contraction", "europium", "cerium", "ion exchange", "solvent extraction", "neodymium magnets", "uranyl", "Frost diagram", "uranium hexafluoride", "enrichment", "fission", "plutonium", "americium", "镧系元素", "锕系元素", "稀土", "镧系收缩", "铀酰离子", "核燃料"],
-          "updated": "2026-12-22"
+          "updated": "2026-12-23"
         },
         {
           "file": "unit20-solid-state.html",
           "title": "Unit 20: Advanced Solid-State Chemistry",
           "covers": "Weller chapter 25: making solids, solid solutions, alloys and Zintl phases, shear planes, 3d monoxides, corundum, spinels, rhenium trioxide, perovskites and layered cuprates, glasses, nitrides and fluorides, layered sulfides and intercalation, fullerides, one-dimensional metals and molecular magnets, with problems in exam style.",
           "topics": ["solid-state synthesis", "chemical vapour transport", "hydrothermal synthesis", "solid solution", "alloy", "Zintl phase", "shear plane", "nonstoichiometry", "monoxides", "hopping", "antiferromagnetism", "corundum", "spinel", "rhenium trioxide", "tungsten bronze", "perovskite", "barium titanate", "ferroelectric", "piezoelectric", "cuprate", "glass", "Zachariasen", "nitride", "oxide-nitride", "intercalation", "Chevrel phase", "fulleride", "KCP", "Peierls", "single-molecule magnet", "固体化学", "钙钛矿", "尖晶石", "玻璃", "插层"],
-          "updated": "2026-12-22"
+          "updated": "2026-12-23"
         },
         {
           "file": "unit21-life-and-medicine.html",
@@ -330,7 +330,7 @@ window.CATALOG = {
           "title": "Unit 22: Catalysis and Green Chemistry",
           "covers": "Weller chapters 27 and 31: the twelve principles, E-factor and atom economy, hazard and risk, alkene metathesis, asymmetric hydrogenation, hydroformylation, Wacker and Sharpless oxidation, palladium couplings, carbonylation, solid catalysts, ammonia, sulfuric acid and Fischer–Tropsch, the catalytic converter, zeolites and polymerization, with problems in exam style.",
           "topics": ["green chemistry", "E-factor", "atom economy", "hazard", "risk", "supercritical CO2", "ionic liquid", "catalyst", "turnover frequency", "metathesis", "Grubbs", "hydrogenation", "enantiomeric excess", "hydroformylation", "Wacker process", "Sharpless epoxidation", "Heck", "Suzuki", "Monsanto process", "Cativa", "heterogeneous catalysis", "chemisorption", "volcano plot", "Haber–Bosch", "contact process", "Fischer–Tropsch", "catalytic converter", "zeolite", "shape selectivity", "Ziegler–Natta", "metallocene", "tacticity", "绿色化学", "催化", "原子经济性", "沸石", "聚合"],
-          "updated": "2026-12-22"
+          "updated": "2026-12-23"
         },
         {
           "file": "unit23-nano-and-porous.html",
@@ -344,7 +344,7 @@ window.CATALOG = {
           "title": "Unit 24: Energy Materials",
           "covers": "Weller chapter 30 (with 25.7, 25.8 and 25.15): pigments, transparent conductors, phosphors and LEDs, solar cells, photocatalytic water splitting, thermoelectrics, ion conductors and fuel cells, permanent magnets, magnetoresistance, superconductors, lithium and sodium batteries, and hydrogen storage, with problems in exam style.",
           "topics": ["pigment", "band gap", "charge transfer", "phosphor", "LED", "indium tin oxide", "solar cell", "p–n junction", "direct band gap", "perovskite solar cell", "photocatalyst", "water splitting", "Z-scheme", "thermoelectric", "ion conductor", "YSZ", "solid oxide fuel cell", "ferrite", "permanent magnet", "Nd2Fe14B", "magnetoresistance", "double exchange", "superconductor", "YBCO", "Meissner effect", "lithium-ion battery", "LiCoO2", "LiFePO4", "sodium-ion battery", "hydrogen storage", "MgH2", "NaAlH4", "能源材料", "太阳能电池", "超导体", "锂离子电池", "储氢"],
-          "updated": "2026-12-22"
+          "updated": "2026-12-23"
         }
       ]
     }

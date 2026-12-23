@@ -82,8 +82,8 @@ BN :: gap 6 eV
 ? Why does growth of graphene on nickel give several layers, on copper only one? | solubility
 : **Carbon dissolves in nickel** when it is hot. On cooling it comes out as many layers. In copper it does not dissolve.
 
-? Which other solids could be split into single layers? Name three and say what holds the layers together. | layers
-: {MoS2}, {TaS2}, BN, black phosphorus, clays, {CrCl3}. Between the layers there are only **van der Waals forces** (in clays also cations).
+? Which of these can be peeled into single layers with a piece of tape: {MoS2}, {CaF2}, {CrI3}, NaCl? What decides? | layers
+: **{MoS2} and {CrI3}**: strong bonds only within the layers, weak **van der Waals forces** between two sheets of S or I atoms. In {CaF2} and NaCl the forces are equally strong in all directions.
 
 ? The gap of a GaAs well grows from 1.42 to 1.55 eV when it is 6 nm thick. Estimate the value for 3 nm with the simple box, and say why the real one is smaller. | harder
 : Shift 0.13 eV × (6/3)² = 0.52: **1.94 eV**. But the walls are only about 0.4 eV high. The electron **leaks into the walls**, and the gap can never exceed that of the wall material (1.8 eV).

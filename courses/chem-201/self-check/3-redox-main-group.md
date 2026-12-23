@@ -26,6 +26,11 @@ Go to: [silicates](https://sleepycloud-06.github.io/Notes/courses/chem-201/unit7
 
 Go to: [inert pair](https://sleepycloud-06.github.io/Notes/courses/chem-201/unit7-main-group.html#s1), [xenon](https://sleepycloud-06.github.io/Notes/courses/chem-201/unit7-main-group.html#s7)
 
+? What happens down a group to (a) the metal–carbon bond from Ni to Pt, (b) the E–H bond from {CH4} to {PbH4}, (c) the character of the oxides from {B2O3} to {Tl2O}? | Unit 7, section 8
+: (a) It gets **stronger**: 5d orbitals reach the partner better. (b) It gets **weaker**: the orbitals of heavy p elements are large and diffuse. (c) From **acidic** ({B2O3}) over amphoteric ({Al2O3}) to **basic** ({Tl2O}), because the elements become metals.
+
+Go to: [trends](https://sleepycloud-06.github.io/Notes/courses/chem-201/unit7-main-group.html#s8)
+
 ## [copy] In your notebook | the rules behind these questions
 ### Redox
 Nernst :: E = E° − (0.0592/n) log Q

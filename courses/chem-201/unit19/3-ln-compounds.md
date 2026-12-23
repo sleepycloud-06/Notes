@@ -63,8 +63,8 @@ hydride and iodide of a 2+ ion :: salt if 4f^7 or 4f^{14}, otherwise a metal
 organometallic :: ionic, {C5H5-} and alkyl, no 18-electron rule
 
 ## [practice] Check yourself | try first, then open the answer
-? Why do lanthanoids form no stable carbonyls? | back-bonding
-: CO is a poor donor. It needs **back-bonding** from filled d orbitals. {Ln^3+} has empty 5d orbitals, and the 4f electrons lie too deep.
+? CO touches a {Yb^2+} ion. Where do you expect its stretch: near 2140 cm^{−1}, as in the free gas, or near 1950? | back-bonding
+: Near **2140**. The 4f electrons lie too deep to go into the π^{∗} orbital of CO. Without **back-bonding** the C–O bond stays as it is, and the bond to the metal is so weak that no stable carbonyl can be isolated.
 
 ? Order the stability of the edta complexes of {La^3+}, {Gd^3+} and {Lu^3+}, and give the reason. | size
 : **La < Gd < Lu.** The charge is the same, the ion gets smaller, and the attraction grows.

@@ -43,7 +43,7 @@ shape :: steric number, then the lone pairs
 - 2 K + 2 {NH3} -> 2 {KNH2} + {H2}, **D = {KNH2}**.
 
 (b) **E = {CaCO3}, F = CaO, G = {Ca(OH)2}.** First {Ca(OH)2 + CO2 -> CaCO3 + H2O}: the carbonate is insoluble. With more {CO2} it dissolves as hydrogencarbonate: {CaCO3 + CO2 + H2O -> Ca^2+ + 2HCO3-}. The same reactions make caves and limescale.
-? Classify each cluster as *closo*, *nido* or *arachno* and describe its shape: (a) {B6H10}; (b) {[B11H14]-}; (c) {C2B4H6}; (d) {[Sn9]^4-} (each Sn keeps one lone pair and brings 2 electrons, like BH). (e) Which is more stable toward heat, {B6H10} or {B6H12}? | like W14.19–14.22, W16.30
+? Classify each cluster as *closo*, *nido* or *arachno* and describe its shape: (a) {B6H10}; (b) {[B11H14]-}; (c) {C2B4H6}; (d) {[Sn9]^4-} (each Sn keeps one lone pair and brings 2 electrons, like BH). (e) Which is more stable toward heat, {B5H9} or {B5H11}? | like W14.19–14.22, W16.30
 : (a) 6 × 2 + 4 = 16 electrons, **8 pairs**. n = 6, so n + 2: ***nido***. The parent has 7 corners (pentagonal bipyramid); one is missing: a **pentagonal pyramid**.
 
 (b) 11 × 2 + 3 + 1 = 26, **13 pairs**. n = 11, n + 2: ***nido***, an **icosahedron without one corner**.
@@ -52,11 +52,11 @@ shape :: steric number, then the lone pairs
 
 (d) 9 × 2 + 4 = 22, **11 pairs**. n = 9, n + 2: ***nido***, a 10-corner cage without one corner.
 
-(e) **{B6H10}** (*nido*). {B6H12} has 9 pairs and is *arachno*. More open cages with more loose hydrogen atoms decompose more easily.
-? (a) One mole of a borane reacts with water and gives 4 mol {B(OH)3} and 11 mol {H2}. Find its formula and its type. (b) {BF3} reacts with CsF, but {BBr3} does not react with CsBr. Explain. (c) Why is {B(OH)3} an acid, although it has no O without H and keeps its own protons? | like W14.23, W14.28
+(e) **{B5H9}** (7 pairs, *nido*). {B5H11} has 8 pairs and is *arachno*. More open cages with more loose hydrogen atoms decompose more easily.
+? (a) One mole of a borane reacts with water and gives 4 mol {B(OH)3} and 11 mol {H2}. Find its formula and its type. (b) {NaBH4} and {BF3} give {B2H6} in ether. Write the equation. Which anion is left over, and why this one? (c) Why is {B(OH)3} an acid, although it has no O without H and keeps its own protons? | like W14.23, W14.28
 : (a) 4 B atoms. {B4H_x} + 12 {H2O} -> 4 {B(OH)3} + 11 {H2}. Count H: x + 24 = 12 + 22, so x = 10: **{B4H10}**. 4 × 2 + 6 = 14 electrons, 7 pairs, n + 3: ***arachno***.
 
-(b) {F-} is small and binds boron strongly: {[BF4]-}, and CsF loses little lattice enthalpy because {[BF4]-} fits the large {Cs+}. Four large Br atoms are crowded around the small boron atom, and the B–Br bond is weak. (Bases that are not so large do bind {BBr3}, even better than {BF3}.)
+(b) 3 {NaBH4} + 4 {BF3} -> 2 {B2H6} + 3 {Na[BF4]}. **{[BF4]-}** is left over: {F-} is a hard base and binds to the hard acid {BF3} far more strongly than {H-} binds to {BH3}. The {BH3} that is set free pairs up.
 
 (c) It is a **Lewis acid**: it takes {OH-} from water into its empty orbital. {B(OH)3} + 2 {H2O} <=> {[B(OH)4]-} + {H3O+}.
 ? Find the silicate type of each mineral from its formula: (a) {Ca2MgSi2O7}; (b) {Ca2Mg5Si8O22(OH)2}; (c) {KAl2(AlSi3O10)(OH)2} (one Al in the tetrahedra); (d) {NaAlSi3O8} (Al in the tetrahedra). (e) Which one splits into thin sheets, and which into fibers? | like W15.18–15.20

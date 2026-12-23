@@ -80,8 +80,8 @@ soft :: cysteine, methionine: {Cu+}, {Zn^2+}, {Hg^2+}
 ? A metal site in a protein has (a) four cysteines, (b) seven O atoms from carboxylates and C=O groups, (c) three histidines and one water. Suggest a metal for each. | hard and soft
 : (a) **{Zn^2+}** in a structural site, or Fe in an electron carrier. (b) **{Ca^2+}**: hard, many neighbors. (c) **{Zn^2+}** in an enzyme, with a free place for the substrate ({Cu^2+} is also possible).
 
-? What would a channel for {Na+} have to look like? And one for {Cl-}? | size and charge
-: {Na+}: a **smaller** cage with fewer O atoms, six for example, or one that lets it keep part of its water. {Cl-}: groups with a **positive end**, such as N–H groups of the chain.
+? A channel lets {K+} pass (138 pm) and stops {Na+} (102 pm). What will it do with {Rb+} (152) and with {Tl+} (150)? | size and charge
+: Both have the charge +1 and nearly the size of {K+}, so they **pass**. This is one reason why {Tl+} is so poisonous: every door for {K+} is open to it, and inside it binds to sulfur.
 
 ? {Li+} is the smallest alkali ion. Why does it move most slowly in water? | water
 : It has the highest charge density and drags the **largest shell of water** with it.

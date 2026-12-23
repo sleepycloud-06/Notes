@@ -83,5 +83,5 @@ olivine :: {LiFePO4}: safe, cheap
 ? Why does nobody use water as the electrolyte for these cells? | window
 : Water is split above **1.23 V**, and {LiC6} would reduce it at once.
 
-? {Li(Ni_{0.8}Co_{0.15}Al_{0.05})O2} gives 190 mAh/g, {LiCoO2} 140. Give two advantages and one risk. | harder
-: More **capacity**, because more Li can be taken out before the layers break. Less **cobalt**, so cheaper. {Al^3+} takes no part in redox but holds the layers. Risk: {Ni^4+} is a strong oxidizing agent and can set **{O2} free** when hot.
+? What is the average state of Ni in {Li(Ni_{0.8}Mn_{0.1}Co_{0.1})O2} (Mn +4, Co +3)? Which ions give the electrons on charging, and what is the danger of so much nickel? | harder
+: 0.8 x + 0.4 + 0.3 = 3, so x = **2.875**: mostly +3, some +2. On charging Ni goes to **+4**, at the end also Co. Mn stays +4 and holds the layers together. {Ni^4+} is a strong oxidizing agent: in a hot, full cell it can set **{O2} free**, and the electrolyte burns.

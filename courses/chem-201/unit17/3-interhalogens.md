@@ -83,8 +83,8 @@ Iodine hardly dissolves in water. In a solution of KI it dissolves easily and be
 ? Predict products and shapes: (a) {ClF} + {AsF5} (2 : 1), (b) {IF5} + CsF, (c) {ICl} + {Cl-}. | acid, base
 : (a) {[Cl2F]+} {[AsF6]-}, a bent cation. (b) {Cs+} {[IF6]-}, distorted octahedron. (c) **{[ICl2]-}**, linear.
 
-? Does {BrF3} become an acid or a base when one adds (a) {SnF4}, (b) KF, (c) {SF6}? | solvent
-: (a) **Acid**: {[SnF6]^2-} + 2 {[BrF2]+}. (b) **Base**. (c) Neither: {SF6} neither takes nor gives {F-}.
+? Liquid {BrF3} dissolves {AuF3}, {BaF2} and {NbF5}. Which of these solutions are acids, which one is a base? | solvent
+: {AuF3} and {NbF5} take {F-} and leave {[BrF2]+}: **acids**, with {[AuF4]-} and {[NbF6]-}. {BaF2} gives {F-} away and makes 2 {[BrF4]-}: a **base**.
 
 ? How many {^{19}F} signals do you expect for {BrF5} in the cold, and with which splitting? | square pyramid
 : Two, **4 : 1**: the four basal F a doublet, the axial F a quintet.

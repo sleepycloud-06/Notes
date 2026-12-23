@@ -109,8 +109,8 @@ the question at every step :: which ligand stands opposite to the strongest tran
 ? Predict the product: (a) {[PtCl3(NH3)]-} + {NH3}; (b) {[PtCl3(C2H4)]-} + {NH3}; (c) *cis*-{[PtCl2(PR3)2]} + 1 {Cl-} (exchange). Which place reacts? | opposite to whom
 : (a) A Cl opposite to Cl leaves: ***cis*-{[PtCl2(NH3)2]}**. (b) Ethene is a strong *trans* director: the Cl opposite to it leaves, giving ***trans*-{[PtCl2(C2H4)(NH3)]}**. (c) Each Cl stands opposite to {PR3}, a strong director: the **Cl** ligands are the ones that exchange quickly.
 
-? Plan a synthesis of *cis*- and *trans*-{[PtCl2(NH3)(NO2)]-} from {[PtCl4]^2-}, {NH3} and {NO2-}. ({NO2-} > {Cl-} > {NH3}.) | the order of the steps
-: ***cis*** ({NH3} next to {NO2-}): first {NH3}, then {NO2-}. After {NH3} is in, a Cl opposite to Cl leaves, next to {NH3}: *cis*. ***trans***: first {NO2-}, then {NH3}. {NO2-} is the strongest director, so the Cl **opposite** to it leaves, and {NH3} goes there.
+? Thiourea, {S=C(NH2)2} (tu), binds through S and has a strong *trans* effect. What do *cis*- and *trans*-{[PtCl2(NH3)2]} give with an excess of it? | a test for the two isomers
+: Both lose their two Cl. ***cis*:** now each {NH3} stands opposite a tu and leaves, too: {[Pt(tu)4]^2+}. ***trans*:** the two {NH3} stand opposite **each other**, and nothing drives them out: *trans*-{[Pt(NH3)2(tu)2]^2+}. This is **Kurnakov’s test**, still used for cisplatin.
 
 ? The rate of {[PtCl(dien)]+} + {Br-} is measured at several {Br-} concentrations. k_{obs} is a straight line with intercept 1.0 × 10^{−5} s^{−1} and slope 5 × 10^{−3} L mol^{−1} s^{−1}. What do the two numbers mean? What is k_{obs} at 0.010 M? | two terms
 : Intercept: **k_1**, the solvent path. Slope: **k_2**, the direct attack. k_{obs} = 1.0 × 10^{−5} + 5 × 10^{−3} × 0.010 = **6 × 10^{−5} s^{−1}**.

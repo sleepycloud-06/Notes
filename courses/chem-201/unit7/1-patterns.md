@@ -64,8 +64,8 @@ diagonal :: Li–Mg, Be–Al, B–Si
 inert pair :: Tl +1, Pb +2, Bi +3
 
 ## [practice] Check yourself | try first, then open the answer
-? Why does {SF6} exist but {OF6} not, and {SiF6^2-} but not {CF6^2-}? | size
-: Oxygen and carbon are **too small** for six fluorine neighbors. The fluorine atoms would touch each other before the bonds are short enough.
+? Carbon forms {CO3^2-}, silicon {SiO4^4-}. Nitrogen forms {NO3-}, phosphorus {PO4^3-}. What is the common reason? | size, π bonds
+: C and N are **small**: three O atoms fit well, and their 2p orbitals make good **π bonds** with them. Si and P are larger. Four O atoms fit, and four strong σ bonds bring more than π bonds with 3p orbitals, which overlap badly sideways.
 
 ? Which is the stronger oxidizing agent: (a) {SnO2} or {PbO2}; (b) {Tl^3+} or {In^3+}; (c) {Na3PO4} or {NaBiO3}? | inert pair
 : (a) **{PbO2}**, (b) **{Tl^3+}**, (c) **{NaBiO3}**. The heaviest element of each group wants to be two units lower.

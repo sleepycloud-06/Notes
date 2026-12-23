@@ -75,8 +75,8 @@ bare Al :: Lewis acid
 corner atoms :: few neighbors, active
 
 ## [practice] Check yourself | try first, then open the answer
-? Platinum in a car’s converter sits as grains on a ceramic, not as foil. Give two reasons. | area
-: Grains of a few nanometers have **half of their atoms outside**, so little platinum is needed. The ceramic **keeps them apart** at 800 °C, where a foil or loose powder would sinter.
+? Two converters hold 2.0 g of platinum each, one as grains of 3 nm, the other as grains of 15 nm. By how much do their surfaces differ? Why can the better one lose its lead with the years? | area
+: The surface per gram goes as 1/D: the small grains have **5 times** more. At 800 °C grains move on the ceramic and **grow together**, and the smallest ones do it first.
 
 ? CO on a surface shows two IR bands, at 2070 and 1850 cm^-1. Assign them. | like complexes
 : 2070: CO **upright on one atom**. 1850: CO **bridging** two, with more back-donation.

@@ -41,6 +41,11 @@ Go to: [carbonyl­s](https://sleepycloud-06.github.io/Notes/courses/chem-201/uni
 
 Go to: [basic steps](https://sleepycloud-06.github.io/Notes/courses/chem-201/unit12-organometallics.html#s5), [cycles](https://sleepycloud-06.github.io/Notes/courses/chem-201/unit12-organometallics.html#s6)
 
+? Count the electrons of {[Fe(CO)2(NO)2]} with straight NO ligands. Which simple carbonyl has the same number? What does the metal gain when one NO bends? | Unit 12, section 7
+: 8 + 2 × 2 + 2 × 3 = **18**, as in {[Ni(CO)4]}. A bent NO gives only **one** electron instead of three. The metal is left with 16 and has **room for another ligand**.
+
+Go to: [NO as a ligand](https://sleepycloud-06.github.io/Notes/courses/chem-201/unit12-organometallics.html#s7)
+
 ## [copy] In your notebook | the rules behind these questions
 ### Reactions
 inert :: t_{2g}^3, low-spin t_{2g}^6, 4d and 5d metals

@@ -105,5 +105,5 @@ one line although the atoms differ :: the molecule is fluxional; cool it
 ? A solution of {PF5} shows one doublet in the ^{19}F spectrum at every temperature that can be reached. Does this prove that all five F atoms are equal? | shutter speed
 : No. The molecule is a trigonal bipyramid with two kinds of F, but they change places **faster than NMR can see**, even when it is cold. The doublet comes from the coupling to P. That it stays shows that the P–F bonds do not break.
 
-? {P4S3} gives a doublet and a quartet with the areas 3 : 1 in the ^{31}P spectrum. What does the cage look like? | harder
-: Three equal P atoms and one different one. The three are split by the one (doublet), the one by the three (**quartet**). So one P sits at the **top**, joined over three S atoms to a **triangle of three P**.
+? The ^{11}B spectrum of {B5H9} shows two doublets with the areas 4 : 1. What does the cage look like, and where do the doublets come from? | harder
+: Four equal B atoms and one different one: a **square pyramid** with one B at the top. Each B carries one H of its own (I = ½), which splits its line into **two**. The bridging H atoms couple so weakly that the lines only get broader.

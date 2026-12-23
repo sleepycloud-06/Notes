@@ -9,7 +9,7 @@ The frequency is usually fixed (9.4 GHz), and the field is changed. For historic
 
 - **g near 2.00:** an organic radical. The electron is hardly bound to its orbit.
 - **g different from 2:** a metal. Spin–orbit coupling shifts it. {Cu^2+} has values from 2.05 to 2.4.
-- **g depends on direction.** In a frozen solution a round complex shows one value, a stretched one two (g_∥ along the axis, g_⊥ around it), a complex with low symmetry three.
+- **g depends on direction.** In a frozen solution a round complex shows one value, a stretched one two (one along the axis, one around it), a complex with low symmetry three.
 
 Complexes with one, three or five unpaired electrons are usually easy ({Ti^3+}, {VO^2+}, {Cr^3+}, high-spin {Fe^3+}, {Cu^2+}). With two or four unpaired electrons one often sees nothing. Metal complexes are mostly measured frozen in liquid nitrogen, because their spins relax too fast when they are warm.
 

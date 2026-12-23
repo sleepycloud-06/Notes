@@ -93,11 +93,11 @@ P :: 2 × 490 < 6 × 201
 ? How would you make {(CH3O)3PO} from {P4}? | two ways
 : {P4} → {PCl5} → {POCl3} + 3 {CH3OH} (with a base). Or {PCl3} → {P(OCH3)3}, then {O2} or {H2O2}.
 
-? {^{31}P} NMR: how do you tell {PF3} from {POF3}? | shift, coupling
-: Both are **quartets** (three F). {POF3} lies about 130 ppm further upfield, and J(PF) is smaller (1070 against 1410 Hz).
+? How many lines has the {^{31}P} NMR signal of {PF2Cl}, of {POCl3} and of phosphorous acid, {H3PO3}? | neighbors with a spin
+: {PF2Cl}: two F, a **triplet**. {POCl3}: **one line**, coupling to Cl is not seen. {H3PO3}: a **doublet**. One H sits directly on P, as in {HPO(OH)2}; the two OH protons are exchanged too fast to split anything.
 
-? Why does {PCl5} exist, {NCl5} not, and {AsCl5} only in the cold? | size, alternation
-: N is too **small** for five Cl. As holds its 4s pair tightly because of the 3d electrons that **shield badly**.
+? Solid {PCl5} consists of {[PCl4]+} and {[PCl6]-}, solid {PBr5} of {[PBr4]+} and {Br-}. Why is there no {[PBr6]-}? And why has nobody made {AsBr5}? | size, alternation
+: Six large Br atoms do **not fit** around the small P atom. As(V) is a stronger oxidizing agent than P(V) (**alternation effect**): even {AsCl5} falls apart in the cold, and {Br-} is oxidized more easily than {Cl-}.
 
 ? The angles in {PF3} (97.8°), {PCl3} (100.3°) and {PBr3} (101°) grow. In {NF3} it is 102° and in {NH3} 107.8°. Explain both observations. | harder
 : Electronegative F pulls the bonding pairs outward, so they need **less room** near the central atom: smaller angles with F. With Br the pairs stay closer to P, and the large atoms push each other. The same makes {NF3} narrower than {NH3}.

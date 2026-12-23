@@ -80,8 +80,8 @@ broad X-ray lines :: small grains
 ? The line of a gold sample at 2θ = 38° has a width of 1.7° with λ = 154 pm. Estimate the grain size. | Scherrer
 : β = 1.7 × π/180 = 0.0297. D = 0.9 × 0.154/(0.0297 × cos 19°) = **4.9 nm**.
 
-? Homogeneous or heterogeneous nucleation: which one do you want for a thin film, and which for a powder? | where seeds form
-: Film: **heterogeneous**, the seeds must form on the surface. Powder: **homogeneous**, in the middle of the gas or solution.
+? Gold seeds of 5 nm are to grow to 20 nm in a solution of {[AuCl4]-}. Would you add much {NaBH4}, or little by little the weaker ascorbic acid? How much gold does a seed take up? | no new seeds
+: **Ascorbic acid, slowly.** The concentration of free gold atoms must stay below the threshold for new seeds, so that gold settles only on the old ones. Strong {NaBH4} makes many new small grains at once. In the end each grain has (20/5)³ = **64 times** the gold of its seed.
 
 ? How could one make Fe@Au grains, and why does nobody try Au@Na in water? | harder
 : Reduce {Fe^2+} in an inverse micelle, then add {[AuCl4]-} and reductant **slowly**: gold grows on iron (and protects it from air). Sodium would react with water at once, and its atoms are much larger than those of gold, so it would not grow on it in order.

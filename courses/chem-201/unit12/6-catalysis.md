@@ -111,8 +111,8 @@ Design a cycle for 3 {C2H2} -> benzene with the fragment CpCo, starting from {[C
 ? Which gas pressure in the Monsanto process speeds up the reaction, CO or none? The slow step is the oxidative addition of {CH3I}. | rate-determining step
 : **None.** CO enters after the slow step, so the rate = k [Rh][{CH3I}] does not depend on the CO pressure.
 
-? Wilkinson’s catalyst is slowed down by extra {PPh3}. Why? And why does ethene poison it? | the active species
-: The active species forms by **losing** {PPh3}; extra phosphine pushes this equilibrium back. Ethene binds strongly to {RhCl(PPh3)2} and forms a stable complex that no longer adds {H2}: a **trap**.
+? Vaska’s complex, {[IrCl(CO)(PPh3)2]}, takes up {H2} at once. Yet it is a poor catalyst for the hydrogenation of alkenes. Count electrons and explain. | the free place
+: With {H2} it goes from 16 to **18 electrons**. No place is left for the alkene. A ligand would have to leave, and the bonds of a 5d metal are strong. In Wilkinson’s cycle a bulky phosphine has left **before** {H2} comes, so one place is still open afterward.
 
 ? Write the steps of hydroformylation of ethene with {[RhH(CO)(PPh3)2]} as the active species. Name each step and the product. | build a cycle
 : 1. Ethene **binds** (18). 2. **Insertion** into Rh–H: Rh–{C2H5} (16). 3. CO **binds** (18). 4. **Migratory insertion**: Rh–C(O){C2H5} (16). 5. **Oxidative addition** of {H2}: Rh(III) (18). 6. **Reductive elimination** of **propanal**, {C2H5CHO}, back to the start (16).

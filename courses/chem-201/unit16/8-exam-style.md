@@ -60,10 +60,10 @@ smell of eggs :: {H2S}
 (b) **One** end point, all OH strong.
 
 (c) 0.604 mmol, half of it {I2}: 0.302 mmol, **6.04 mL**.
-? Account for the following. (a) {NH3} 107.8°, {PH3} 93.6°. (b) {PF3} is a ligand like CO, {NF3} is not. (c) {AsCl5} is unstable, {PCl5} and {SbCl5} are not. (d) {Bi2O5} loses {O2} at room temperature. (e) {SbF5} is a viscous liquid, {PF5} a gas. | like W16.12–16.16, W16.21
+? Account for the following. (a) {NH3} 107.8°, {PH3} 93.6°. (b) {N(CH3)3} is the stronger base toward {H+}, {P(CH3)3} the better ligand for {Pt^2+}. (c) {AsCl5} is unstable, {PCl5} and {SbCl5} are not. (d) {Bi2O5} loses {O2} at room temperature. (e) {SbF5} is a viscous liquid, {PF5} a gas. | like W16.12–16.16, W16.21
 : (a) N: sp^3, small, pairs repel strongly. P: bonds from **p orbitals**, the lone pair is an s pair.
 
-(b) P–F σ^{∗} is **low and large on P** and accepts electrons. N–F σ^{∗} is not, and the lone pair of {NF3} is held tightly.
+(b) {H+} is **hard** and prefers the small, hard N. {Pt^2+} is **soft** and fits the large, soft P. The σ^{∗} orbitals of the phosphine also take some electrons back.
 
 (c) **Alternation**: the 4s pair of As is held by a nucleus badly shielded by 3d.
 

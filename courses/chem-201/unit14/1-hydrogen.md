@@ -91,5 +91,5 @@ CO + {H2O} :: {CO2} + {H2}, cooler
 ? How much {CaH2} does one need for 100 L of {H2} at 25 °C and 1 bar? | 2 {H2} per {CaH2}
 : 100/24.8 = 4.03 mol of {H2}, 2.02 mol of {CaH2}: **85 g**.
 
-? Which of these gives mostly HD: (a) {H2} + {D2} over platinum, (b) {D2O} + NaH, (c) electrolysis of a 1 : 1 mixture of {H2O} and {D2O}? | harder
-: **(b)**: {H-} takes {D+}: only HD can form. (a) gives {H2} : HD : {D2} = 1 : 2 : 1. (c) gives mainly {H2}, because H is discharged faster.
+? Does an ice cube of {D2O} float in ordinary water? Ordinary ice has 0.917 g/cm³. Assume that both ices have the same distances between the molecules. | harder
+: The mass of a molecule rises from 18.02 to 20.03, the volume stays: 0.917 × 20.03/18.02 = **1.02 g/cm³**. It **sinks**. The chemistry is almost the same, the mass is not.

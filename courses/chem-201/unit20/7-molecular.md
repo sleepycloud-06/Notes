@@ -57,8 +57,8 @@ partly oxidized :: band not full, conducts along the chain
 Peierls :: pairs form on cooling, a gap opens
 
 ## [practice] Check yourself | try first, then open the answer
-? Which holes are filled in {Na2C60}, and does it conduct? | holes and band
-: The two **tetrahedral** holes. {C60^2-} has two electrons in the threefold band. One would expect a metal. In fact the molecule distorts, the electrons pair, and it is a semiconductor.
+? {Ba3C60} contains as many metal ions as {K3C60}. Does it conduct equally well? | holes and band
+: No. {Ba^2+} gives **two** electrons, so {C60} has the charge 6−, and its threefold band is **full**, as in {K6C60}. The number of electrons counts, not the number of ions.
 
 ? What is the average state of platinum in {K2[Pt(CN)4]Br_{0.3}·3H2O}? | charge
 : 2 + x − 4 − 0.3 = 0: **+2.3**.

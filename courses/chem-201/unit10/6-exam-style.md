@@ -38,14 +38,14 @@ MLCT :: metal in a low oxidation state, ligand with empty π^{∗}
 (e) **LMCT.** W(VI) is d^0. {S^2-} gives electrons more easily than {O^2-}, so the band lies in the visible range ({[WO4]^2-} is colorless).
 
 (f) **None in the visible range.** {Zn^2+} is d^{10} and holds its electrons too tightly for MLCT.
-? Match ε = 0.03, 5, 80, 600 and 14,000 with {[Ru(bpy)3]^2+}, {[Ni(OH2)6]^2+}, {[Mn(OH2)6]^2+}, {[CoBr4]^2-} and *cis*-{[CoCl2(en)2]+}. Then explain why a green bottle, colored by {Fe^3+}, looks almost colorless when you look through one wall. | like W22.7, W22.12
+? Match ε = 0.03, 5, 80, 600 and 14,000 with {[Ru(bpy)3]^2+}, {[Ni(OH2)6]^2+}, {[Mn(OH2)6]^2+}, {[CoBr4]^2-} and *cis*-{[CoCl2(en)2]+}. Then calculate the path length at which 0.10 M {[Mn(OH2)6]^2+} reaches an absorbance of 0.10, and the same for 1.0 × 10^{−5} M {[Ru(bpy)3]^2+}. | like W22.7, W22.12
 : - **0.03: {[Mn(OH2)6]^2+}**, high-spin d^5: spin and Laporte rule are both broken.
 - **5: {[Ni(OH2)6]^2+}**, spin-allowed, Laporte-forbidden, with an inversion center.
 - **80: *cis*-{[CoCl2(en)2]+}**, spin-allowed, but without an inversion center.
 - **600: {[CoBr4]^2-}**, tetrahedral.
 - **14,000: {[Ru(bpy)3]^2+}**, MLCT, fully allowed.
 
-{Fe^3+} in glass is high-spin d^5, like {Mn^2+}: ε is tiny. By the **Beer–Lambert law** A = ε c l, a visible color needs a long path l. Looking along the wall or into the end of the bottle gives this path.
+**Beer–Lambert law**, A = ε c l. Manganese: l = 0.10/(0.03 × 0.10) = **33 cm**. Ruthenium: l = 0.10/(14,000 × 1.0 × 10^{−5}) = **0.7 cm**, although this solution is ten thousand times more dilute. A color that is forbidden twice shows only over a long way. That is why the {Mn^2+} in a normal flask looks colorless.
 ? (a) Write the term symbols for (L, S) = (3, 3/2), (0, 5/2), (2, 1/2) and (4, 0). (b) For d^2 the terms lie above ^3F by 15 B (^3P) and 5 B + 2 C (^1D). In {Ti^2+} they lie at 10,800 and 8,930 cm^{−1}. Find B and C. (c) What is unusual about the order, compared with Hund’s rules? | like W22.1–22.4
 : (a) **^4F, ^6S, ^2D, ^1G.** (Upper left: 2S + 1.)
 

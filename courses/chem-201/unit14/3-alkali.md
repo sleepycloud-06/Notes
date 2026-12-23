@@ -84,8 +84,8 @@ Cs :: Ca
 ? Which is the least soluble: {Cs2[PtCl6]}, {Na2[PtCl6]}, {Li2[PtCl6]}? | large with large
 : **{Cs2[PtCl6]}**. A large anion meets a large cation.
 
-? Francium has the largest cation of the group. With which anion would you precipitate a trace of it? | size
-: With a large one: {ClO4-}, {[PtCl6]^2-} or {[B(C6H5)4]-}, together with {Cs+} as a **carrier**.
+? Sea water near a damaged reactor contains traces of {^{137}Cs+} and very much {Na+}. With which kind of anion would you catch the cesium? | size
+: With a **large** one: {[B(C6H5)4]-}, or the big cage of Prussian blue. A large anion fits a large cation. The small {Na+} prefers its water and stays in solution.
 
 ? Compare the products when {LiNO3}, {NaNO3} and {Mg(NO3)2} are heated. | diagonal
 : {LiNO3} and {Mg(NO3)2}: **oxide**, {NO2} and {O2}. {NaNO3}: {NaNO2} and {O2}.

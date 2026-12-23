@@ -33,24 +33,24 @@ Ask two questions first: is it a 4f or a 5f element, and how many f electrons do
 : 1. **Cerium:** oxidize it in weakly basic solution. {Ce^4+} is small and highly charged, and {CeO2} (or its hydroxide) falls out.
 2. **Europium:** add zinc. E = −0.35 + 0.76 = +0.41 V, so {Eu^2+} forms. With sulfate **{EuSO4}** falls out, like {SrSO4}.
 3. **La and Lu:** put them on an ion exchanger and wash with a chelating acid. {Lu^3+} is smaller, binds the ligand better, and comes out **first**.
-? (a) {[Nd(C5H5)3]} gives away its rings to {FeCl2} at once, {[U(C5H5)3Cl]} keeps them. Explain. (b) Why is no stable carbonyl of a lanthanoid known? (c) {Am^3+} and {Eu^3+} have nearly the same radius. Which kind of ligand separates them, and which ion does it bind more strongly? | like W21.4, W21.9, W21.13
+? (a) {[Nd(C5H5)3]} gives away its rings to {FeCl2} at once, {[U(C5H5)3Cl]} keeps them. Explain. (b) {[Nd(C5H5)3]} binds one {NH3} or one THF, but no CO. Why? (c) {Am^3+} and {Eu^3+} have nearly the same radius. Which kind of ligand separates them, and which ion does it bind more strongly? | like W21.4, W21.9, W21.13
 : (a) In the Nd compound the bonds are **ionic**: the rings are free anions and go wherever a better partner is ({[Fe(C5H5)2]} forms). In the uranium compound 5f and 6d orbitals give the bonds a **covalent** part, and they are less labile.
 
-(b) CO needs back-bonding. The 5d orbitals of {Ln^3+} are empty, and the 4f orbitals do not reach the ligand.
+(b) The metal is a **hard Lewis acid** with a free place. {NH3} and THF are good σ donors with N and O. CO is a poor one and needs back-bonding. For that {Nd^3+} has nothing to offer: 5d is empty, and 4f lies too deep.
 
 (c) A **softer** ligand with N or S donors. It binds **{Am^3+}** more strongly, because the 5f orbitals reach out a little and allow some covalence.
-? (a) Which orbitals of uranium make the bonds in {UO2^2+}? Give the bond order of each U–O bond. (b) Why is {[MoO2]^2+} (d^0) bent, and {[OsO2]^2+} (d^2) linear? (c) {U^6+} is much larger than {Os^6+} (73 against 54 pm). Yet the bonds are almost equally long (178 and 174 pm). What does this show? | like W21.8, W21.17
+? (a) Which orbitals of uranium make the bonds in {UO2^2+}? Give the bond order of each U–O bond. (b) Why is {[MoO2]^2+} (d^0) bent, and {[OsO2]^2+} (d^2) linear? (c) The U=O bonds are 176 pm long in {[UO2(OH2)5]^2+}, but 182 pm in {[UO2(OH)4]^2-}. Explain. | like W21.8, W21.17
 : (a) **6d** for the combinations of the O orbitals with g symmetry, **5f** (with some 6p) for those with u symmetry. One σ and two π bonds to each side: **bond order 3**.
 
 (b) In a d^0 ion both O atoms want the same d orbitals for their π bonds. At 90° they share them better. In d^2 the two electrons sit in the d orbital that lies between the other ligands. It does not matter for the O atoms, and the linear shape is best.
 
-(c) The bonds are not a question of ionic radii. In uranyl they are unusually short: strong **covalent triple bonds** with help of the 5f orbitals.
-? (a) {UF4} melts above 1000 °C, {UF6} sublimes at 57 °C. Explain. (b) Calculate E° for the disproportionation of {UO2+} and of {PuO2+}. (An(VI)/An(V): U +0.17, Pu +1.02. An(V)/An(IV): U +0.38, Pu +1.04 V.) What follows for the solutions? (c) Plutonium is dissolved in dilute HCl. Which ion forms? What happens with HF? (E°({Pu^3+}/Pu) = −2.00, {Pu^4+}/{Pu^3+} +1.01 V.) | like W21.6, W21.7
-: (a) {UF4} is an **ionic lattice** with eight F around each U. In {UF6} six F atoms cover the small {U^6+}. Single **molecules** form, with weak forces between them.
+(c) {OH-} is a much stronger donor than water. It gives electrons to the same 6d and 5f orbitals that hold the two O atoms. Less is left for the U=O bonds: they get **weaker and longer**. Their length is a matter of covalent bonding, not of the radius of {U^6+}.
+? (a) {UCl4} melts at 590 °C, {UCl6} at 178 °C. Explain. (b) Calculate E° for the disproportionation of {UO2+} and of {PuO2+}. (An(VI)/An(V): U +0.17, Pu +1.02. An(V)/An(IV): U +0.38, Pu +1.04 V.) What follows for the solutions? (c) Uranium is dissolved in dilute HCl without air. Which ion forms in the end, and what does HF do to it? What happens when air is let in? (E°({U^3+}/U) = −1.66, {U^4+}/{U^3+} −0.52 V.) | like W21.6, W21.7
+: (a) In {UCl4} each U has eight Cl neighbors, and every Cl is shared: a **three-dimensional lattice**. In {UCl6} six Cl atoms cover the small {U^6+}. Single **molecules** form, with weak forces between them.
 
 (b) U: 0.38 − 0.17 = **+0.21 V**, it disproportionates. Pu: 1.04 − 1.02 = **+0.02 V**, almost in balance. So Pu(IV), Pu(V) and Pu(VI) are found side by side.
 
-(c) {H+} oxidizes Pu to **{Pu^3+}**, but not further (0 − 1.01 < 0). With HF insoluble **{PuF3}** falls out, as the lanthanoids do.
+(c) {H+} oxidizes U to {U^3+} and then, because −0.52 V is below 0, to green **{U^4+}**. HF precipitates **{UF4}**. With {O2} the solution turns yellow: **{UO2^2+}** (+0.28 V for {UO2^2+}/{U^4+}, far below oxygen).
 ? (a) Compare {Eu^2+} with {Mn^2+} and {Gd^3+} with {Fe^3+}. What do they share? (b) The f–f lines of {Eu^3+} lie at the same place in every complex, the bands of {Am^3+} move with the ligand. Why? (c) Calculate the moment of {Gd^3+}. Would the same formula do for {Nd^3+} (4f^3)? | like W21.12, W21.15
 : (a) Each has a **half-filled shell**: 4f^7 or 3d^5. All spins are parallel, L = 0, the ion is round. In both rows the first ion is a stable 2+ state, and the second is the most stable 3+ ion.
 
@@ -63,9 +63,9 @@ Ask two questions first: is it a 4f or a 5f element, and how many f electrons do
 (b) It is **volatile** (57 °C), and fluorine has only **one isotope**, so the mass depends on uranium alone.
 
 (c) The factor is 1.0043. ln 2/ln 1.0043 = **about 160**.
-? (a) How would you make neptunocene from {NpCl4}? Give the oxidation state and the number of 5f electrons. (b) Predict the structure of BkN from the radii (96 and 146 pm). (c) {NoCl2} is more stable than {NoCl3}. Why? | like W21.14, W21.16, W21.18
-: (a) {NpCl4} + 2 {K2C8H8} -> {[Np(C8H8)2]} + 4 KCl, in THF without air. **Np(IV)**, 5f^3.
+? (a) How would you make thorocene, {[Th(C8H8)2]}, from {ThCl4}? Give the oxidation state and the number of 5f electrons. How does a magnet tell it from uranocene? (b) Predict the structure of AmN from the radii (98 and 146 pm). (c) {NoCl2} is more stable than {NoCl3}. Why? | like W21.14, W21.16, W21.18
+: (a) {ThCl4} + 2 {K2C8H8} -> {[Th(C8H8)2]} + 4 KCl, in THF without air. **Th(IV)**, 5f^0: all electrons are paired. Uranocene is 5f^2, **paramagnetic**, and is pulled into the field.
 
-(b) 96/146 = 0.66, between 0.414 and 0.732: six neighbors, the **rock-salt** structure.
+(b) 98/146 = 0.67, between 0.414 and 0.732: six neighbors, the **rock-salt** structure.
 
 (c) {No^2+} has the full shell **5f^{14}**, like {Yb^2+} in the row above. At the end of the actinoids this state is even favored.

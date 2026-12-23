@@ -97,7 +97,7 @@ third row :: strong σ bonds: {P4}, {S8}, {SiO2}
 ? Where in the Ketelaar triangle do you find {AlBr3}, CsAu and {Al}? Electronegativities: Al 1.61, Br 2.96, Cs 0.79, Au 2.54. | two numbers
 : {AlBr3}: average 2.29, difference 1.35. **Between covalent and ionic**; it consists of {Al2Br6} molecules. CsAu: average 1.67, difference **1.75**. Surprisingly high up: CsAu is not an alloy but a salt with {Cs+} and {Au-}. Al: average 1.61, difference 0: **metallic**.
 
-? Oxygen forms {O2} and not {O8} rings, sulfur forms {S8} rings and not {S2} gas (at room temperature). Show it with these values: O=O 498, O–O 146, S=S 425, S–S 264 kJ/mol. | harder
-: Compare per 8 atoms. {O2}: 4 × 498 = 1992; {O8}: 8 × 146 = 1168. **{O2} wins** by 824 kJ/mol. {S2}: 4 × 425 = 1700; {S8}: 8 × 264 = 2112. **{S8} wins** by 412 kJ/mol. The weak O–O single bond and the good π overlap of small atoms make the difference.
+? Estimate the enthalpy of 2 {H2O2} -> 2 {H2O} + {O2} in the gas (O–O 146, O=O 498 kJ/mol). Why do you not need the O–H bonds? Why does a bottle of {H2O2} keep for months all the same? | harder
+: The four O–H bonds are the same on both sides. Broken: 2 × 146 = 292. Made: 498. ΔH = **−206 kJ** (measured: −211). It is downhill, but breaking the first O–O bond is a **high barrier**. {MnO2} or an enzyme opens an easier way.
 
-**思路** 比较时一定要取相同数目的原子，然后数一共有多少根键。
+**思路** 两边相同的键不用算，只数断开的键和新生成的键。

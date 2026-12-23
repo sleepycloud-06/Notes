@@ -60,14 +60,14 @@ surface atoms :: fewer neighbors, higher energy
 ? Classify: (a) soot, (b) a film of 20 nm on a chip, (c) a needle of ZnO, 50 nm thick and 3 μm long, (d) a zeolite crystal of 5 μm. | count directions
 : (a) **0D**. (b) **2D**. (c) **1D**. (d) Not a nanomaterial by its outer size. Its pores are nano, so it belongs to the **3D** materials with a nano structure.
 
-? How much larger is the surface per gram of 10 nm grains than of 1000 nm grains? | 6/ρD
-: **100 times.**
+? How much larger is the surface per gram of 20 nm grains than of 5 μm grains? | 6/ρD
+: 5000/20 = **250 times.**
 
 ? Why does the melting point fall in small grains? | neighbors
 : The atoms at the surface have **fewer bonds** to break. The more of them, the less heat is needed per atom.
 
-? Name one example of a top-down and one of a bottom-up way to nanoparticles. | two directions
-: Top-down: grinding in a **ball mill**, or etching patterns in silicon. Bottom-up: reducing a **gold salt in solution**.
+? A factory needs ten tons of {Al2O3} grains of roughly 200 nm, a laboratory a few milligrams of CdSe grains of exactly 4.0 nm. Top-down or bottom-up? | two directions
+: Factory: **top-down**, in a mill. This is cheap, and a wide spread of sizes does no harm. Laboratory: **bottom-up**, from ions in solution. Only there can one stop the growth at the wanted size.
 
 ? A cube of 10 × 10 × 10 atoms: what share of the atoms lies at the surface, and what share has only three neighbors (simple cubic)? | harder
 : Inside: 8³ = 512, so 488 of 1000 = **49 %** at the surface. Only the **8 corners**, 0.8 %, have three neighbors.

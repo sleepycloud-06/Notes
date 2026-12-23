@@ -47,14 +47,16 @@ sum of Fe + sum of S = core charge
 (b) The electron is spread over all atoms. A second one would be **repelled**, and its potential would lie far away from the range of the partners.
 
 (c) Bad for speed: large changes mean a large **λ**. But it can be useful as a **gate**: hard O and N ligands stabilize Fe(III), two electrons can be handled, and the electron flows in only one direction.
-? {N2} is reduced step by step in a complex. (a) Write the six intermediates between M–{N2} and 2 {NH3} if H atoms ({H+} + {e-}) add first to the outer N atom. (b) At which step does the first {NH3} leave? (c) Nitrogenase needs 8 electrons. Where do the other two go? (d) Suggest an experiment that shows whether hydrazine is on the way. | like W26.6
-: (a) M–N=NH, M=N–{NH2}, then with the third {H+} + {e-} M≡N + {NH3}. Then M=NH, M–{NH2}, M–{NH3}, which sets free the second {NH3}.
+? {N2} is reduced step by step in a complex, always by {H+} + {e-}. (a) Two orders are possible: all H atoms go to the outer N atom first, or to both N atoms in turn. Write the intermediates of both ways. (b) At which step does the first {NH3} leave in each? (c) Nitrogenase needs 8 electrons. Where do the other two go? (d) Suggest an experiment that tells the two ways apart. | like W26.6
+: (a) **Outer N first:** M–N=NH, M=N–{NH2}, M≡N (+ {NH3}), M=NH, M–{NH2}, M–{NH3}.
 
-(b) At the **third** step: the N–N bond breaks, and a nitride M≡N is left.
+**In turn:** M–N=NH, M–NH=NH, M–NH–{NH2}, M–{NH2}–{NH2}, M–{NH2} (+ {NH3}), M–{NH3}.
+
+(b) At the **third** step in the first way: the N–N bond breaks, and a nitride M≡N is left. At the **fifth** in the second.
 
 (c) Into **{H2}**, which leaves when {N2} binds.
 
-(d) Stop the reaction with acid or base after a short time and look for **{N2H4}**. Or offer {N2H4} (or {HN=NH}) as a substrate and see whether it is reduced. (If H atoms go to both N atoms in turn, hydrazine is expected.)
+(d) Stop the reaction with acid or base after a short time and look for **{N2H4}**. Only the second way passes through bound hydrazine. Or offer {N2H4} as a substrate and see whether it is reduced.
 ? Vitamin B12 enzymes remove Cl from poisons such as {ClCH=CCl2}. (a) Give d electrons and geometry of Co(I). (b) Propose two ways in which Co(I) can attack R–Cl. (c) What must happen to Co afterward, and what is the role of a tyrosine nearby? (d) Laboratory catalysts activate C–H with metals in low states, enzymes with high states. Why can enzymes not copy the laboratory? | like W26.11, W26.12
 : (a) d^8, **square planar**, a lone pair in d_{z²}.
 
@@ -63,19 +65,19 @@ sum of Fe + sum of S = core charge
 (c) Co(II) or Co(III) must be **reduced** to Co(I) again, by an Fe–S cluster. Tyrosine gives a proton (and if needed an H atom) to R, so R–H is formed.
 
 (d) Low states with a free place would react at once with **{H2O} and {O2}**, which are everywhere in a cell. Fe(IV)=O can be made *from* {O2}, lives in water, and takes H atoms.
-? (a) Au(III) complexes are tested as cancer drugs. Compare them with Pt(II): d electrons, geometry, speed, redox. (b) What is likely to happen to Au(III) in a cell full of thiols? (c) Bismuth salts work in the acid of the stomach. Which properties of Bi(III) are used? (d) Why does a drug for the stomach not harm the rest of the body? | like W32.1, W32.6
-: (a) Both **d^8 and square planar**, so they look alike. Au(III) has a higher charge, is more acidic and exchanges **faster**. And it is a strong **oxidizing agent**.
+? (a) Pt(IV) complexes such as {[PtCl2(NH3)2(O2CR)2]}, with the two carboxylates opposite each other, have been tested as tablets. Cisplatin must be injected. Compare oxidation state, d electrons, shape and speed. What must happen in the tumor? (b) Au(III) has as many d electrons and the same shape as Pt(II). What is likely to happen to it in a cell full of thiols? (c) {Li2CO3}, {BaSO4} and a bismuth salt are all swallowed. Which of the metals gets into the blood, and why? (d) What does {Bi^3+} do at the wall of the stomach? | like W32.1, W32.6
+: (a) Pt(IV) is **d^6, octahedral, low spin**: very inert, so it survives the acid of the stomach. Pt(II) is d^8, square planar, and exchanges its {Cl-} within hours. In the tumor Pt(IV) must be **reduced** by two electrons. It loses the two axial carboxylates, and cisplatin is set free.
 
-(b) It is **reduced to Au(I)**, linear, d^{10}, which binds to sulfur. So the target is probably a thiol enzyme and not DNA. Ligands such as porphyrin or C-donors are needed to protect Au(III).
+(b) It is a strong oxidizing agent and is **reduced to Au(I)**, linear, d^{10}, which binds to sulfur. So the target is probably a thiol enzyme and not DNA. Ligands such as porphyrin or C-donors are needed to protect Au(III).
 
-(c) It is large and highly charged and **hydrolyzes even in acid** to clusters with Bi–O–Bi. These are insoluble and form a layer. It is not reduced, and it binds to enzymes with thiol groups.
+(c) **Lithium.** The carbonate dissolves in the acid, and {Li+} stays dissolved. {BaSO4} is insoluble even in acid. Bismuth **hydrolyzes even in acid** to insoluble solids with Bi–O–Bi.
 
-(d) It is nearly **insoluble** and hardly gets into the blood.
-? (a) List the properties of {Gd^3+} that make it good for MRI, and those that make it toxic. (b) {[Gd(dtpa)(OH2)]^2-} and {[Gd(dota)(OH2)]-} have similar stability constants. DOTA is safer. Explain. (c) {[H3B–CO2]^2-} sets CO free in neutral water, but is stable in base. Write a mechanism. (d) A sample of ^{99}Mo has 100 GBq on Monday. How much is left after 5 days (half-life 66 h)? | like W32.2, W32.5, W32.7
-: (a) Good: **f^7**, seven unpaired electrons, slow electron relaxation, fast water exchange, nine places. Toxic: size of **{Ca^2+}** with a higher charge, binds to phosphate and proteins and blocks calcium channels.
+(d) The solid covers the wound like a skin. And {Bi^3+} binds to the thiol groups of bacterial enzymes.
+? (a) {Dy^3+} has a larger magnetic moment than {Gd^3+} (10.6 against 7.9 μ_B). Why is {Gd^3+} all the same the better ion for MRI, and why must it never be free in the body? (b) {[Gd(dtpa)(OH2)]^2-} and {[Gd(dota)(OH2)]-} have similar stability constants. DOTA is safer. Explain. (c) {Na2[H3B–CO2]} (104 g/mol) is stable in base and gives off CO in neutral water. Write the steps, and calculate the volume of CO from 10 mg at 37 °C and 1 bar. (d) A sample of ^{99}Mo has 100 GBq on Monday. How much is left after 5 days (half-life 66 h)? | like W32.2, W32.5, W32.7
+: (a) {Gd^3+} is **f^7**, a half-filled shell without orbital momentum. Its spins turn over slowly enough to act on the protons of water. In {Dy^3+} they flip far too fast. Free {Gd^3+} has the size of **{Ca^2+}** and a higher charge: it blocks calcium channels and falls out with phosphate.
 
 (b) **Kinetics:** the open chain of DTPA can be peeled off arm by arm, for example by {Zn^2+}. The rigid ring of DOTA must open all at once (macrocyclic effect). It is inert.
 
-(c) {H+} goes to the carboxylate: {[H3B–CO2H]-}. Then {OH-} leaves: **{H3B–CO}**. This weak adduct loses **CO**. {BH3} reacts with water: {B(OH)3} + 3 {H2}. In base the first step does not take place.
+(c) {H+} goes to the carboxylate: {[H3B–CO2H]-}. Then {OH-} leaves: **{H3B–CO}**. This weak adduct loses **CO**. {BH3} reacts with water: {B(OH)3} + 3 {H2}. In base the first step does not take place. 10 mg are 0.096 mmol: × 25.8 L/mol = **2.5 mL** of CO.
 
 (d) 120 h/66 h = 1.82 half-lives: 100 × 2^{−1.82} = **28 GBq**.

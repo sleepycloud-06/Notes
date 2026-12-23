@@ -64,11 +64,11 @@ two equations :: number of metal atoms, and charge
 ? {Ti_{0.9}O} and TiO both conduct like metals, over a wide range of composition. Why is TiO so tolerant to empty places? | electrons in a band
 : The electrons are in a **band** that belongs to the whole crystal. It can give or take electrons without a fixed ion that must change its state.
 
-? A green powder of NiO turns black when it is heated with {Li2O} in oxygen, and it conducts much better. Explain. | charge
-: {Li+} takes the places of {Ni^2+}. For each {Li+} one {Ni^2+} becomes **{Ni^3+}**, a hole that can hop. Transitions between {Ni^2+} and {Ni^3+} make it black.
+? One heats NiO and MgO with a little {Li2O} in oxygen. NiO turns from green to black and conducts, MgO stays white. Explain the difference. | charge
+: In both {Li+} takes the place of a 2+ ion. {Ni^2+} can make up for the missing charge: it becomes **{Ni^3+}**, a hole that can hop from ion to ion. {Mg^2+} has **no electron to give**. A few {O^2-} places stay empty instead, and nothing moves.
 
-? Which should conduct like a metal, VO or CoO? How would you prove it with two measurements? | d orbitals
-: **VO**: early in the row, large orbitals. Measure the resistance at two temperatures. In a metal it *rises* on heating.
+? FeO, CoO and NiO have partly filled d shells. In the simple band picture they are metals. What does this picture leave out? | two electrons on one ion
+: The **repulsion** of electrons on the same ion. The 3d orbitals of these ions are small, and their band is narrow. A step such as 2 {Ni^2+} -> {Ni+} + {Ni^3+} costs more than the band brings, so each electron stays at its own ion.
 
 ? Below 122 K neutron diffraction of MnO shows extra lines that X-rays do not show. What do they mean? | spin
 : Neutrons feel the **spins**. When they point up and down in turn, the magnetic unit cell is twice as long as the chemical one. X-rays see only the electrons, not their spins.

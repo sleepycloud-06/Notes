@@ -97,8 +97,8 @@ much Si :: oil, acid, stable
 ? Write the formula of a neutral framework like that of silica in which all Si is replaced by B and P. | isoelectronic
 : **{BPO4}**: {B^3+} and {P^5+} together replace two {Si^4+}.
 
-? Why is OH on silica gel only a weak acid, but Si–OH–Al a very strong one? | bridge
-: In Si–OH the O atom belongs to one Si. In the zeolite the O atom **bridges** to {Al^3+}, a Lewis acid, which draws electrons from the O–H bond. The charge left behind is spread over the framework.
+? A zeolite can be made with Si/Al = 3 or 30. Which one has more acid sites in the H form? In which one is a single site the stronger acid? | how many, how strong
+: More sites: **Si/Al = 3**, every fourth T atom is Al. Stronger sites: **Si/Al = 30**. The charge that stays behind when {H+} leaves spreads better over a framework with few other charges nearby.
 
 ? A zeolite takes up 0.20 g of water per gram. Pores hold it as a liquid. What share of the volume is free, if the framework has a density of 1.5 g/cm³ (dry crystal)? | harder
 : 1 g fills 1/1.5 = 0.67 cm³. The water needs 0.20 cm³: **30 %** of the crystal is empty.

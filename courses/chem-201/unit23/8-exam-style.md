@@ -28,22 +28,22 @@ class I (weak) and class II (covalent)
 (c) Only the 20 nm sphere (below 100 nm).
 
 (d) A **new property**. {Fe3O4} below about 20 nm is superparamagnetic: each grain is one magnet that turns freely, so without a field the powder is not magnetic. Large crystals are permanent magnets.
-? (a) Describe the three stages of the synthesis of Ag grains from {AgNO3} and {NaBH4}. (b) Why must nucleation and growth be separated? (c) What does polyvinylpyrrolidone in the flask do? (d) After two weeks without it the average size has doubled, and the number of grains has fallen. What happened? By which factor did the number fall? | like W28.2–28.4
-: (a) Reactants dissolve and mix; Ag atoms collect until many **nuclei** form at once; the nuclei **grow** until the silver is used up.
+? (a) {NaBH4} is poured into a solution of {AgNO3} all at once. Which three stages follow, and why do the grains get nearly equal sizes? (b) What goes wrong when it is dropped in over an hour? (c) What does polyvinylpyrrolidone in the flask do? (d) After two weeks without it the average size has doubled, and the number of grains has fallen. What happened? By which factor did the number fall? | like W28.2–28.4
+: (a) Ag atoms form and collect in the solution. Above a threshold many **nuclei** appear in one burst. The concentration falls below the threshold, and from then on the nuclei only **grow**, all for the same time.
 
-(b) Otherwise young and old grains exist side by side: a **broad distribution**.
+(b) The threshold is crossed **again and again**. New nuclei form while old ones grow: a **broad distribution**.
 
 (c) Its C=O groups bind to silver. It is a **stabilizer**: keeps grains apart, slows growth.
 
 (d) **Ostwald ripening**: small grains dissolved, large ones grew. The mass is the same, the volume of each grain 2³ = 8 times larger: **8 times fewer** grains.
-? (a) Draw a CdS@ZnS particle in words and say what the shell does. (b) Describe a way from solution. (c) Which gives a narrower size distribution, solution or flame, and why? (d) Why are the lumps from a flame “hard”? | like W28.5, W28.6
+? (a) Draw a CdS@ZnS particle in words and say what the shell does. (b) Describe a way from solution. (c) Two {TiO2} powders, one from a flame, one from solution with a stabilizer, show grains of 20 nm in the electron microscope. In water light scattering finds 22 nm for one and 250 nm for the other. Which is which? (d) Why does ultrasound not help? | like W28.5, W28.6
 : (a) A sphere of CdS, covered by a few layers of ZnS (larger gap). The shell **closes unfinished bonds** and locks electron and hole in.
 
 (b) Make CdS from {Cd^2+} and {S^2-} with a stabilizer. Then add {Zn^2+} and {S^2-} **slowly**, below the threshold for new nuclei.
 
-(c) **Solution**: stabilizers, and separate nucleation and growth. In a flame everything happens at once.
+(c) 22 nm: from **solution**. The stabilizer keeps the grains apart. 250 nm: from the **flame**. Light scattering sees whole lumps.
 
-(d) At high temperature the grains **grow together** at the contact points through M–O–M bonds. Weak lumps are held only by van der Waals forces.
+(d) In the hot flame the grains have **grown together** at the contact points through Ti–O–Ti bonds: hard lumps. Ultrasound separates only soft lumps, which van der Waals forces hold.
 ? Dots of InP (gap of the large crystal 1.34 eV) emit at 530 and 620 nm. (a) Calculate both gaps. (b) Which dots are larger? (c) Compare the levels with those of the large crystal. (d) Both are lit with 450 nm. What do you see? (e) Why does a gold sol of the same sizes not behave like this? | like W28.8
 : (a) 1240/530 = **2.34 eV**, 1240/620 = **2.00 eV**.
 
@@ -54,24 +54,21 @@ class I (weak) and class II (covalent)
 (d) 450 nm is 2.76 eV, above both gaps: **green and red** at the same time.
 
 (e) Gold has no gap. Its color comes from the **swinging of all free electrons**, which hardly depends on size.
-? (a) Say what arrives at the surface in PVD and in CVD of TiN. (b) Which is better for coating the inside of a long tube? (c) Homogeneous or heterogeneous nucleation: what does one want here, and how is the other avoided? (d) Copper foil in {CH4} at 1000 °C gives one layer of graphene. Which of the two methods is it, and why does it stop? | like W28.7, W28.9
+? (a) Say what arrives at the surface in PVD and in CVD of TiN. (b) Which is better for coating the inside of a long tube? (c) At a higher pressure a fine dust falls on the coating. What has happened, and what do you change? (d) Copper foil in {CH4} at 1000 °C gives one layer of graphene. Which of the two methods is it, and why does it stop? | like W28.7, W28.9
 : (a) PVD: **atoms and ions** of Ti and N, or clusters, very reactive, short-lived. CVD: **stable molecules**, {TiCl4} and {NH3}, that react only on the hot surface.
 
 (b) **CVD**: molecules diffuse around corners. In PVD the atoms fly in straight lines.
 
-(c) **Heterogeneous**, on the wall. One keeps the concentration in the gas low and heats only the wall.
+(c) **Homogeneous nucleation**: grains have formed in the gas. Lower the concentration in the gas and heat only the wall, so that nuclei form there (heterogeneous).
 
 (d) CVD. {CH4} is split only by **bare copper**, and carbon does not dissolve in copper. A full layer covers it.
-? Compare carbon black, graphite and graphene in a list: size, stacking, conductivity, use. Which other solids could be split into single layers? Name one that is an insulator, one that is a semiconductor, one that is a metal. What is special about borophene? | like W28.10–28.12
-: Carbon in three forms:
-- **Carbon black:** round grains, 10–100 nm, small disordered pieces of layers; conducts moderately; tires, ink.
-- **Graphite:** large crystals, layers in the order AB; conducts well along the layers; electrodes, lubricant.
-- **Graphene:** one layer; the best conductor in its plane; films, sensors.
+? (a) Carbon black, graphite or graphene: which do you take for car tires, for the electrode of a steel furnace, for a clear electrode? Name the property that decides. (b) Which other solids can be split into single layers? Name an insulator, a semiconductor and a metal. (c) Why can boron not simply copy the honeycomb of graphene? | like W28.10–28.12
+: (a) Tires: **carbon black**, round grains of 10–100 nm with a large surface that binds to rubber. Furnace: **graphite**, large crystals that conduct well along the layers and do not melt. Clear electrode: **graphene**, one layer that conducts very well in its plane and takes only 2.3 % of the light.
 
-**BN** (insulator), **{MoS2}** (semiconductor), **{TaS2}** or {NbSe2} (metals).
+(b) **BN** (insulator), **{MoS2}** (semiconductor), **{TaS2}** or {NbSe2} (metals).
 
-Boron has one electron less than carbon. A plain honeycomb would be short of electrons, so **extra B atoms** sit in some hexagons. Several patterns exist. It is a metal, and different along its two directions.
-? A zeolite has the formula {Na_{4}[(AlO2)4(SiO2)92]}. (a) Si/Al? (b) How many acid sites per gram after exchange with {H+}? (c) Which element could replace Si without a change of charge, and which gives an acid: Ge, Ga, P? (d) Give the formula of a framework from Al, P and some Si, with {H+}, in which 10 % of P is replaced. (e) Why is silica gel no strong acid? | like W29.1–29.3
+(c) Boron has one electron less than carbon. A plain honeycomb would be short of electrons, so **extra B atoms** sit in some hexagons: **borophene**. Several patterns exist. It is a metal, and different along its two directions.
+? A zeolite has the formula {Na_{4}[(AlO2)4(SiO2)92]}. (a) Si/Al? (b) How many acid sites per gram after exchange with {H+}? (c) Which element could replace Si without a change of charge, and which gives an acid: Ge, Ga, P? (d) Give the formula of a framework from Al, P and some Si, with {H+}, in which 10 % of P is replaced. (e) The H form is heated to 600 °C and loses water. What becomes of the acid sites? | like W29.1–29.3
 : (a) **23**.
 
 (b) {H4Al4Si92O192}: 4 × 1.0 + 4 × 27.0 + 92 × 28.1 + 192 × 16.0 = 5769 g/mol. 4/5769 = **0.69 mmol/g**.
@@ -80,7 +77,7 @@ Boron has one electron less than carbon. A plain honeycomb would be short of ele
 
 (d) {H_{0.1}AlP_{0.9}Si_{0.1}O4}.
 
-(e) There is no {Al^3+} beside the OH group that draws electrons away. The {O-} left behind sits on **one** Si and is not stabilized.
+(e) Two Si–OH–Al sites give one {H2O}. An Al atom with only three O neighbors is left: a **Lewis acid** in place of two Brønsted acids.
 ? (a) A framework has nodes {Cr3O^7+} and linkers BDC^{2−}, with three linkers per node. Which charge is left, and what balances it? (b) Which MOF is more stable in moist air, with {Zn4O^6+} or with {Zr6O4(OH)4^{12+}} nodes? Two reasons. (c) Suggest two ways to put an amine into the pores. (d) When is it better to add the group after the synthesis? | like W29.4–29.6
 : (a) +7 − 6 = **+1** per node: a small anion such as {F-} or {OH-} on one Cr atom.
 

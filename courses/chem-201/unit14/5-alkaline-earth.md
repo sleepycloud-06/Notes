@@ -73,11 +73,11 @@ CaO + {H2O} :: {Ca(OH)2}, hot
 {Ca(OH)2} + {CO2} :: {CaCO3}, mortar
 
 ## [practice] Check yourself | try first, then open the answer
-? {MgCl2} in water gives pH 5 to 6, {BaCl2} 7. Explain. | charge density
-: {[Mg(OH2)6]^2+} is a **weak acid** (pK_a 11.4), because {Mg^2+} is small. {Ba^2+} is large and does not act on its water.
+? Which solution is more acidic at the same concentration, {BeCl2} or {CaCl2}? Write the reaction behind it. | charge density
+: **{BeCl2}**: {[Be(OH2)4]^2+} + {H2O} <=> {[Be(OH)(OH2)3]+} + {H3O+}, pK_a 5.4. {Be^2+} is tiny (27 pm) and pulls hard on the electrons of its water molecules. {Ca^2+} (100 pm) hardly does, pK_a 12.8.
 
-? Predict the structures of BeTe and BaTe ({Te^2-} 221 pm). | radius ratio
-: BeTe: 27/221 = 0.12, covalent: **zinc blende** (4). BaTe: 135/221 = 0.61: **NaCl** (6).
+? Predict the structures of BeS and SrS ({S^2-} 184 pm). | radius ratio
+: BeS: 27/184 = 0.15. This is even too small for four neighbors, but the bonds are largely covalent (sp^3): **zinc blende** (4). SrS: 118/184 = 0.64: **NaCl** (6).
 
 ? How much {CO2} is set free for 1.0 t of CaO? | molar masses
 : 44/56 = **0.79 t**, without the fuel.

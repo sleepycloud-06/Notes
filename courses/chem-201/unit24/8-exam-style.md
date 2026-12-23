@@ -24,16 +24,16 @@ hydrogen :: % of mass and temperature of release
 (b) By **x**: more Se, smaller gap, redder.
 
 (c) Its color comes from an **allowed** band-gap transition, so it is strong. That of {Ni^2+} is d–d, weak. And CdS **does not dissolve** and stands heat. (But Cd is toxic.)
-? (a) Sketch the bands of {SnO2} with some F in words, and explain why it is clear and conducts. (b) Which of these would also work: {TiO2} with Nb, {Fe2O3} with Sn, ZnO with Ga? (c) What happens if one adds far too much dopant? | like W30.2
-: (a) Full valence band (O 2p), gap 3.6 eV, empty wide conduction band (Sn 5s). {F-} for {O^2-} brings **one extra electron**, which goes into the conduction band. The gap absorbs only UV. The few electrons carry current.
+? (a) Sketch the bands of {In2O3} with some Sn in words, and explain why it is clear and conducts. (b) Which of these would also work: {TiO2} with Nb, {Fe2O3} with Sn, ZnO with Ga? (c) What happens if one adds far too much dopant? | like W30.2
+: (a) Full valence band (O 2p), a gap above 3 eV, an empty wide conduction band (In 5s). {Sn^4+} for {In^3+} brings **one extra electron**, which goes into the conduction band. The gap absorbs only UV. The few electrons carry current.
 
 (b) {TiO2}:Nb and ZnO:Ga: yes (large gap, one extra electron). {Fe2O3}: no, its gap is 2.1 eV, it is **colored**.
 
 (c) Many electrons reflect like a **metal**, first in the infrared, then in the visible. And the dopant no longer dissolves.
-? (a) Explain the difference between a direct and an indirect gap with a sketch in words. (b) CdTe cells have 3 μm of absorber, Si cells 150 μm. Why? (c) Why do both reach about 20 %? (d) Name two reasons to look at {Cu2ZnSnS4} although it reaches only half of that. (e) Which structural feature does amorphous silicon lack? | like W30.4–30.6
-: (a) Direct: the lowest point of the conduction band has the **same momentum** as the highest point of the valence band. Indirect: it is shifted, and a **vibration** must supply the difference.
+? (a) CdTe cells have 3 μm of absorber, Si cells 150 μm. Explain with the kind of gap. (b) Which of the two would you rather take for a light-emitting diode? (c) Why do both reach about 20 %? (d) Name two reasons to look at {Cu2ZnSnS4} although it reaches only half of that. (e) Which structural feature does amorphous silicon lack? | like W30.4–30.6
+: (a) CdTe has a **direct** gap: the lowest point of the conduction band has the same momentum as the highest point of the valence band, and light is absorbed strongly. In Si (**indirect**) the two are shifted. A **vibration** must supply the difference, so light needs a long way.
 
-(b) CdTe is direct and absorbs strongly. Si is indirect and needs a long way.
+(b) **CdTe.** Electron and hole meet and send out a photon without help (near 860 nm, in the infrared). In Si they lose their energy mostly as heat before a vibration comes along.
 
 (c) Their gaps, 1.45 and 1.12 eV, both lie near the **optimum**.
 
@@ -46,8 +46,8 @@ hydrogen :: % of mass and temperature of release
 (b) {BiVO4}: its VB lies below 1.23 V: **{O2}**. Its CB is too low for {H2}. Its electrons fill the **holes of silicon** (+0.4 V). Silicon lifts its own electrons to −0.7 V: **{H2}**.
 
 (c) {BiVO4} (gap 2.4) uses light up to 517 nm, Si (1.1) up to 1100 nm. {BiVO4} comes **first** and lets the red light pass.
-? (a) Which two conductivities should a thermoelectric have? (b) Why are PbTe and {Bi2Te3} better than Si at 100 °C? (c) Write both electrode reactions of a solid oxide fuel cell that burns CO. (d) What goes wrong if the electrolyte also conducts electrons? (e) Why is {La_{0.8}Sr_{0.2}CoO_{3−y}} a better cathode than platinum? | like W30.8, W30.9
-: (a) High **electrical**, low **thermal** conductivity.
+? (a) A solid has S = 200 μV/K, σ = 1.0 × 10^5 S/m and κ = 1.5 W/(m·K). Calculate zT at 400 K. Which two of the numbers would you change, and how? (b) Why are PbTe and {Bi2Te3} better than Si at 100 °C? (c) Write both electrode reactions of a solid oxide fuel cell that burns CO. (d) What goes wrong if the electrolyte also conducts electrons? (e) Why is {La_{0.8}Sr_{0.2}CoO_{3−y}} a better cathode than platinum? | like W30.8, W30.9
+: (a) zT = S²σT/κ = (2.0 × 10^{−4})² × 1.0 × 10^5 × 400/1.5 = **1.1**. Raise the **electrical**, lower the **thermal** conductivity.
 
 (b) Heavy atoms and weak bonds: slow vibrations, heat travels badly. Silicon is light and stiff and conducts heat like a metal.
 
@@ -56,8 +56,8 @@ hydrogen :: % of mass and temperature of release
 (d) Electrons go through the inside: a **short circuit**, no voltage outside.
 
 (e) It conducts **electrons and {O^2-}**. {O2} is reduced on the whole surface. On platinum it works only at the line where gas, metal and electrolyte meet.
-? (a) Compare {SmCo5} and {Nd2Fe14B}: strength, Curie temperature, corrosion, price. (b) What does each element in {Nd2Fe14B} do? (c) Would you use {CoFe2O4} (hard) or {(Mn,Zn)Fe2O4} (soft) for a transformer at 100 kHz? Why an oxide and not iron? | like W30.10, W30.11
-: (a) Nd–Fe–B is **stronger** and cheaper. {SmCo5} keeps its magnetism up to **720 °C** (against 315) and does not rust.
+? (a) {SmCo5} or {Nd2Fe14B}: which one goes into the motor of an electric car, which one into a pump that runs at 350 °C? (b) What does each element in {Nd2Fe14B} do? (c) Would you use {CoFe2O4} (hard) or {(Mn,Zn)Fe2O4} (soft) for a transformer at 100 kHz? Why an oxide and not iron? | like W30.10, W30.11
+: (a) Car: **{Nd2Fe14B}**, stronger and cheaper; it needs a coat against rust. Pump: **{SmCo5}**, which keeps its magnetism up to 720 °C. Nd–Fe–B has lost it at 315 °C.
 
 (b) **Fe**: many spins, strong coupling. **Nd**: ties them to one axis. **B**: makes the structure stable.
 
@@ -76,11 +76,11 @@ hydrogen :: % of mass and temperature of release
 (c) It decomposes, but {H2} **cannot be put back**: the first step even gives off heat.
 
 (d) 353 × 130 = **46 kJ/mol**.
-? (a) Give the theoretical capacity of {LiNiO2} (97.6 g/mol) and of {Li2FeSiO4} (161.8 g/mol, two electrons). (b) The voltage of {LiFePO4} is 3.4 V, that of {LiFeSO4F} 3.6 to 3.9 V. Explain with the inductive effect. (c) Compare Li–air with {LiCoO2}/graphite: two advantages, two problems. (d) Why is Na chosen for a house battery and Li for a phone? | like W30.15, W30.16
+? (a) Give the theoretical capacity of {LiNiO2} (97.6 g/mol) and of {Li2FeSiO4} (161.8 g/mol, two electrons). (b) The voltage of {LiFePO4} is 3.4 V, that of {LiFeSO4F} 3.6 to 3.9 V. Explain with the inductive effect. (c) A Li–air cell makes {Li2O2} (45.9 g/mol). Calculate the capacity per gram of {Li2O2}. Why can one still not buy such a cell? (d) Why is Na chosen for a house battery and Li for a phone? | like W30.15, W30.16
 : (a) 26,800/97.6 = **275 mAh/g**. 2 × 26,800/161.8 = **331 mAh/g** (if both electrons could be used).
 
 (b) S is more **electronegative** than P, and {F-} is a poor donor. The Fe–O bonds get weaker still, the d level sinks, the voltage rises.
 
-(c) For it: very **light**, {O2} comes from the air, no Co. Against it: {Li2O2} is an insulator and blocks the electrode; **peroxide and superoxide** attack the electrolyte; water and {CO2} of the air must be kept out.
+(c) 2 × 26,800/45.9 = **1168 mAh/g**, eight times {LiCoO2}. But {Li2O2} is an insulator and blocks the electrode; **peroxide and superoxide** attack the electrolyte; water and {CO2} of the air must be kept out.
 
 (d) A house battery may be heavy but must be **cheap**. In a phone each gram and cubic centimeter counts, and Na gives less voltage and is heavier.

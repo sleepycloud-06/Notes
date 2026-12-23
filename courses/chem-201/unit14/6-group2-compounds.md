@@ -86,8 +86,8 @@ sulfates :: less soluble down
 <svg xmlns="http://www.w3.org/2000/svg" width="300" height="115.6" viewBox="0 0 436 168" role="img" aria-label="A Grignard reagent in ether. Magnesium holds the alkyl group, the bromide and two ether molecules. In solution it is in equilibrium with dialkylmagnesium and magnesium bromide" font-size="13.5" fill="var(--ink)"><path d="M86 57L86 28" fill="none" stroke="var(--ink)" stroke-width="1.7"/><text x="86" y="24.4" text-anchor="middle" fill="var(--move)" font-weight="700">R</text><path d="M76 69.6L50.3 79" fill="none" stroke="var(--ink)" stroke-width="1.7"/><text x="47.3" y="86.6" text-anchor="end">Br</text><path d="M90.2 73.9L100.7 101.2L107 97.9Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="0.6" stroke-linejoin="round"/><text x="106.8" y="111.7" fill="var(--arrow)" font-weight="700">OEt<tspan dy="3.5" font-size="10">2</tspan></text><path d="M100 69.9L100.4 68.1M103.8 71.2L104.4 68.5M107.5 72.4L108.3 68.9M111.2 73.7L112.2 69.2M115 74.9L116.1 69.6M118.7 76.2L120 70M122.4 77.4L123.9 70.4" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><text x="126.2" y="80.4" fill="var(--arrow)" font-weight="700">OEt<tspan dy="3.5" font-size="10">2</tspan></text><text x="86" y="70.7" text-anchor="middle" font-weight="700">Mg</text><text x="86" y="146" text-anchor="middle" font-size="13" font-weight="700">RMgBr(OEt<tspan dy="3.4" font-size="9.6">2</tspan><tspan dy="-3.4">)</tspan><tspan dy="3.4" font-size="9.6">2</tspan></text><text x="286" y="58" text-anchor="middle" font-size="14" font-weight="700">2 RMgBr</text><path d="M326 50L349 50" fill="none" stroke="var(--ink)" stroke-width="1.6"/><path d="M356 50L347 53.8L347 46.2Z" fill="var(--ink)"/><path d="M356 58L333 58" fill="none" stroke="var(--ink)" stroke-width="1.6"/><path d="M326 58L335 54.2L335 61.8Z" fill="var(--ink)"/><text x="396" y="48" text-anchor="middle" font-weight="700">R<tspan dy="3.5" font-size="10">2</tspan><tspan dy="-3.5">Mg</tspan></text><text x="396" y="66" text-anchor="middle" font-weight="700">+ MgBr<tspan dy="3.5" font-size="10">2</tspan></text><text x="322" y="100" text-anchor="middle" font-size="12.5" fill="var(--muted)">Schlenk equilibrium:</text><text x="322" y="117" text-anchor="middle" font-size="12.5" fill="var(--muted)">dioxane takes MgBr<tspan dy="3.2" font-size="9.2">2</tspan><tspan dy="-3.2"> out</tspan></text><text x="322" y="134" text-anchor="middle" font-size="12.5" fill="var(--muted)">and leaves R<tspan dy="3.2" font-size="9.2">2</tspan><tspan dy="-3.2">Mg</tspan></text></svg>
 
 ## [practice] Check yourself | try first, then open the answer
-? Which is more soluble: {MgSeO4} or {BaSeO4}? {CaF2} or {BaF2}? | anion size
-: **{MgSeO4}** (large anion). **{BaF2}** (small anion).
+? Which is more soluble: {Mg(IO3)2} or {Ba(IO3)2}? {Ca(OH)2} or {Ba(OH)2}? | anion size
+: **{Mg(IO3)2}** (large anion). **{Ba(OH)2}** (small anion).
 
 ? {Ba^2+} is poisonous. Why may one drink {BaSO4} before an X-ray, but not {BaCO3}? | stomach acid
 : {BaSO4} stays undissolved even in acid (10^-5 mol/L). {BaCO3} **dissolves** in the HCl of the stomach.
@@ -95,8 +95,8 @@ sulfates :: less soluble down
 ? Which salts are used to dry solvents, and why: {CaCl2}, {MgSO4}, NaCl, {CaH2}? | hydrates
 : **{CaCl2}** and **{MgSO4}** form stable hydrates, since the ions are small with two charges. **{CaH2}** reacts with water. NaCl forms no hydrate.
 
-? What do you get from (a) {MgCl2} + 2 {LiC2H5}, (b) Mg + {Hg(C2H5)2}, (c) {CH3MgI} + {D2O}? | exchange
-: (a) {Mg(C2H5)2} + 2 LiCl. (b) {Mg(C2H5)2} + Hg. (c) **{CH3D}** + Mg(OD)I.
+? What do you get from (a) {BeCl2} + 2 {CH3Li}, (b) Zn + {Hg(CH3)2}, (c) {C6H5MgBr} + {CD3OD}? | exchange
+: (a) {Be(CH3)2} + 2 LiCl. (b) {Zn(CH3)2} + Hg: the less noble metal takes the groups. (c) **{C6H5D}** + {Mg(OCD3)Br}.
 
-? Predict the structure in THF of {C2H5MgBr} and of (2,4,6-trimethylphenyl)MgBr. | harder
-: The first: a **tetrahedron** with two THF molecules, with some {Mg(C2H5)2} in equilibrium. The bulky aryl leaves less room: only **one or two** THF, and less exchange, so the monomer is more stable.
+? Why must the flask for a Grignard reaction be dry? Why is ether a good solvent, but neither ethanol nor acetone? | harder
+: Water and ethanol are **acids** for the negative carbon atom: they turn RMgBr into RH. Acetone is **attacked at its C=O**. Ether has no acidic H and no C=O, and its lone pairs bind to Mg and bring the compound into solution.

@@ -44,12 +44,12 @@ poison :: what binds more strongly
 (c) Yes, iron goes round between +2 and +3. **Homogeneous.** (Light only helps the second half.)
 
 (d) No. Sodium is **used up**: it is a reactant.
-? Rates of hydrogenation with {[RhCl(PPh3)3]}, relative to 1-hexene = 1: cyclopentene 1.1, *cis*-2-hexene 0.8, *trans*-2-hexene 0.2, 2,3-dimethyl-2-butene below 0.01. (a) Explain the order. (b) Which step is affected? (c) Extra {PPh3} makes the reaction slower. Why? (d) With {P(C2H5)3} in place of {PPh3} nothing happens. Why? | like W31.5, W31.6
+? Rates of hydrogenation with {[RhCl(PPh3)3]}, relative to 1-hexene = 1: cyclopentene 1.1, *cis*-2-hexene 0.8, *trans*-2-hexene 0.2, 2,3-dimethyl-2-butene below 0.01. (a) Explain the order. (b) Which step is affected? (c) Cyclopentene is treated with {D2} instead of {H2}. Where do the two D atoms sit in the product, and why? (d) With {P(C2H5)3} in place of {PPh3} nothing happens. Why? | like W31.5, W31.6
 : (a) The more **groups on C=C**, the less room beside the bulky phosphines. *trans* reaches further to both sides than *cis*. The ring holds its groups back.
 
 (b) The **binding of the alkene**, and the insertion after it.
 
-(c) A phosphine must **leave** to make a free place. Extra {PPh3} pushes this equilibrium back.
+(c) On two neighboring C atoms, on the **same side** of the ring (*cis*). Both come from the metal, one by insertion, one by reductive elimination, and the metal stays on one face.
 
 (d) {P(C2H5)3} is smaller and a **stronger donor**. It does not leave.
 ? 1-Octene is treated with CO and {H2}. (a) Draw the cycle with {HCo(CO)3} in words and count electrons. (b) Name both aldehydes. (c) IR shows an acyl complex during the reaction. What does this say about the slow step? (d) What changes when {P(C4H9)3} is added? | like W31.7, W31.9
@@ -72,14 +72,14 @@ poison :: what binds more strongly
 (b) Cl comes from the side opposite to Pd, so it ends on the **same face as OH**: overall a syn addition of OH and Cl to the *cis* alkene. With an attack from inside it would be an anti addition. The two products are diastereomers, and NMR can tell them apart.
 
 (c) In ethanal the carbon atoms are **no longer stereocenters**, and the H (D) atoms have moved.
-? (a) 2,2-Dimethylbutane and {D2} on platinum give at first mainly {(CH3)3C–CD2–CD3}. Propose a mechanism. (b) Why do the other three {CH3} groups stay untouched? (c) CO stops the evolution of {H2} at platinum. Explain. (d) Correct: “A catalyst makes ΔG more negative and so raises the yield.” | like W31.14–31.16
+? (a) 2,2-Dimethylbutane and {D2} on platinum give at first mainly {(CH3)3C–CD2–CD3}. Propose a mechanism. (b) Why do the other three {CH3} groups stay untouched? (c) CO stops the evolution of {H2} at platinum as long as it is in the gas. {H2S} stops it for good. Explain. (d) Correct: “With a better catalyst an ammonia plant reaches a higher equilibrium yield at the same temperature and pressure.” | like W31.14–31.16
 : (a) A C–H bond of the **ethyl group** adds to platinum. The neighboring carbon binds, too, and gives up its H (β-H elimination to a bound alkene). D atoms from the surface go in. This is repeated many times **before** the molecule leaves, so all five positions are exchanged at once.
 
 (b) The central carbon has **no H atom**. No C=C can form toward it, so the exchange cannot walk past it.
 
-(c) CO binds more strongly than H and **covers** the platinum atoms.
+(c) Both bind more strongly than H and **cover** the platinum atoms. CO can leave again or be burned off. Sulfur is soft, like platinum, and its bonds are so strong that it stays: a **poison**.
 
-(d) A catalyst does not change ΔG. It lowers ΔG^‡. The equilibrium yield stays the same; it is reached **faster**.
+(d) A catalyst changes neither ΔG nor K. It lowers ΔG^‡, so the same yield is reached **faster**. It helps in another way: the plant can run at a **lower temperature**, where K is larger.
 ? (a) Write the steps of the polymerization of propene on titanium. Where does the chain sit after an odd and after an even number of insertions? (b) Why does {TiCl4} alone not start? (c) Which polymer is stiff at 120 °C: isotactic or atactic? (d) {H+}-ZSM-5 turns toluene into benzene and xylenes. Why is mostly *para*-xylene found? | like W31.8, W31.13
 : (a) Ti–R with a free place; propene binds; R moves to propene; a new free place. The chain **changes sides** with each step: odd on the other place, even on the first.
 

@@ -88,10 +88,10 @@ from CsF :: the other one is the acid
 (d) **1**; **½**; **½**.
 
 (e) Ionization energies: {O2} 1165, **Xe 1170**, Ar 1521 kJ/mol. {PtF6} can take an electron from {O2}, so also from Xe.
-? Explain each fact with one main reason. (a) The air of Jupiter is full of helium, ours is not. (b) {OF6} does not exist, {SF6} does. (c) {(SCN)2} oxidizes KI but not KBr. (d) {CF3I} hardly harms the ozone layer. (e) CuF is unknown as a stable solid. (f) {XeF2} is linear, {OF2} bent. | like W18.6–18.8, W19.1
+? Explain each fact with one main reason. (a) The air of Jupiter is full of helium, ours is not. (b) {ClF7} does not exist, {IF7} does. (c) {(SCN)2} oxidizes KI but not KBr. (d) {CF3I} hardly harms the ozone layer. (e) CuF is unknown as a stable solid. (f) {XeF2} is linear, {OF2} bent. | like W18.6–18.8, W19.1
 : (a) On Earth atoms so **light** escape. Jupiter is heavy and cold and holds them.
 
-(b) O is too **small** for six neighbors and has no positive charge to offer.
+(b) Cl is too **small** for seven neighbors. Only iodine has room for them.
 
 (c) +0.77 V lies **between** +0.54 and +1.09 V.
 

@@ -50,14 +50,14 @@ Why is palladium square? It is a 4d metal, so its splitting is large. It pays to
 - **{[Fe(ox)3]^3-}:** d^5, oxalate is a weak ligand, high spin: **5.9**
 - **{[Ni(NH3)6]^2+}:** d^8, two unpaired, 2.83 by the formula: **3.1** (a little orbital motion is added)
 - **{[IrCl6]^2-}:** Ir(IV), d^5, low spin (5d): one unpaired, **1.8**
-? Which complex of each pair has the larger LFSE? (a) {[V(OH2)6]^2+} (Δ_o 12,400) or {[Ni(OH2)6]^2+} (8,500 cm^{−1}); give both in kJ/mol. (b) {[Fe(OH2)6]^2+} or {[Fe(OH2)6]^3+}; (c) {[Co(NH3)6]^3+} or {[Rh(NH3)6]^3+}; (d) tetrahedral {[FeCl4]^2-} or {[CoCl4]^2-}. (e) Show that a d^6 ion is low spin if Δ_o > P. | like W7.21, W7.26
+? Which complex of each pair has the larger LFSE? (a) {[V(OH2)6]^2+} (Δ_o 12,400) or {[Ni(OH2)6]^2+} (8,500 cm^{−1}); give both in kJ/mol. (b) {[Mn(OH2)6]^2+} or {[Mn(OH2)6]^3+}; (c) {[Co(NH3)6]^3+} or {[Rh(NH3)6]^3+}; (d) tetrahedral {[CoCl4]^2-} or {[NiCl4]^2-}. (e) Show that a d^6 ion is low spin if Δ_o > P. | like W7.21, W7.26
 : (a) Both have −1.2 Δ_o (d^3 and d^8). V: 1.2 × 12,400 = 14,900 cm^{−1} = **178 kJ/mol**. Ni: 10,200 cm^{−1} = **122 kJ/mol**. **Vanadium.**
 
-(b) **{[Fe(OH2)6]^2+}**: d^6 high spin, −0.4 Δ_o. {Fe^3+} is d^5 high spin: 0.
+(b) **{[Mn(OH2)6]^3+}**: d^4 high spin, −0.6 Δ_o. {Mn^2+} is d^5 high spin: 0.
 
 (c) **{[Rh(NH3)6]^3+}**: both are t_{2g}^6, but Δ_o is larger for the 4d metal (34,000 against 22,900).
 
-(d) **{[CoCl4]^2-}**: d^7, e^4 t_2^3, 4 × (−0.6) + 3 × 0.4 = −1.2 Δ_t. Iron, d^6, e^3 t_2^3: −0.6 Δ_t.
+(d) **{[CoCl4]^2-}**: d^7, e^4 t_2^3, 4 × (−0.6) + 3 × 0.4 = −1.2 Δ_t. Nickel, d^8, e^4 t_2^4: −0.8 Δ_t.
 
 (e) High spin: −0.4 Δ_o. Low spin: −2.4 Δ_o + 2P (two more pairs). Low spin is lower if −2.4 Δ_o + 2P < −0.4 Δ_o, so 2P < 2 Δ_o, **P < Δ_o**.
 ? Lattice enthalpies of dichlorides (kJ/mol): Ca 2268, V 2593, Mn 2551, Fe 2641, Co 2706, Ni 2786, Zn 2748. (a) Which three lie on a smooth line, and why? (b) Estimate the LFSE of {NiCl2} and its Δ_o in cm^{−1}. (c) Why does the line rise from Ca to Zn? | like W7.27, W7.28

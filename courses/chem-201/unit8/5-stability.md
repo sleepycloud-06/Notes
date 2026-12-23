@@ -93,8 +93,8 @@ irregular steps :: a change of shape or spin state
 ? Calculate log β_6 for {[Ni(NH3)6]^2+} from the steps in the text, and the constant for the exchange with 3 en, if log β_3 of {[Ni(en)3]^2+} is 18.3. | adding logs
 : 2.8 + 2.2 + 1.7 + 1.2 + 0.8 + 0.0 = **8.7**. Exchange: 18.3 − 8.7 = 9.6, K = **4 × 10^9**.
 
-? {[Cu(NH3)4]^2+} forms easily, but a fifth ammonia hardly binds (log K_5 = −0.5). For {Ni^2+} there is no such break. Suggest a reason. | look ahead
-: {Cu^2+} (d^9) prefers a stretched octahedron: four short bonds in a plane and two long, weak ones. The four strong places are taken after the fourth step (**Jahn–Teller effect**). {Ni^2+} has a regular octahedron with six equal places.
+? Which diamine holds {Cu^2+} best: {H2N–(CH2)2–NH2}, {H2N–(CH2)3–NH2} or {H2N–(CH2)6–NH2}? What will the last one do instead of making a ring? | size of the ring
+: The first, **en**: its ring has five members. The second makes a six-membered ring, a little less stable. The third would need a ring of nine. Its far end meets **another metal ion** first, and chains form.
 
 ? A patient with lead poisoning gets {Na2[Ca(edta)]} and not {Na4(edta)}. Why with calcium? (log K: Ca 10.7, Pb 18.0.) | harder
 : Free edta would take **{Ca^2+}** out of the blood, which is dangerous. The calcium complex cannot take more calcium, but lead binds 10^{7.3} times more strongly and **replaces** calcium: {Pb^2+} + {[Ca(edta)]^2-} -> {[Pb(edta)]^2-} + {Ca^2+}. The lead complex leaves with the urine.

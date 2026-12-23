@@ -55,30 +55,30 @@ X–H to X–D :: ν divided by 1.4
 : A = **{MO2}** (superoxide), B = **{M2CO3}**, C = {M+} and **{e-}(am)**, D = **{MNH2}** + {H2}, E = **{MC8}**. M = **K, Rb or Cs**.
 
 Lithium: burns to white {Li2O} (and {Li3N}), A gives no {O2}. The blue solution and {LiNH2} form as well. With graphite it goes to {LiC6}.
-? (a) Use the Kapustinskii equation in words to say which has the larger lattice enthalpy: LiF or RbF, LiF or LiI. (b) Which of the three is hardly soluble? (c) Why can solid {LiHCO3} not be isolated, but {CsHCO3} can? (d) Which decomposes at the lower temperature: {Li2SO3} or {K2SO3}? | like W12.10–12.13
+? (a) Use the Kapustinskii equation in words to say which has the larger lattice enthalpy: LiF or RbF, LiF or LiI. (b) Which of the three is hardly soluble? (c) On heating {LiNO3} gives {Li2O}, {KNO3} only {KNO2}. Explain. (d) Which turns into the oxide {M2O} more easily: {Li2O2} or {Cs2O2}? | like W12.10–12.13
 : (a) It goes with 1/(r_+ + r_−). LiF (76 + 133) > RbF (152 + 133). LiF > LiI (76 + 220).
 
 (b) **LiF**: both ions small, the strongest lattice.
 
-(c) {Li+} gains much when {HCO3-} turns into the smaller, doubly charged {CO3^2-}. {Cs+} is large and suits the large {HCO3-}.
+(c) The small {Li+} gains much when the large {NO3-} is replaced by the small, doubly charged **{O^2-}**: 4 {LiNO3} → 2 {Li2O} + 4 {NO2} + {O2}. {K+} is large and gains little. The reaction stops at 2 **{KNO2}** + {O2}.
 
-(d) **{Li2SO3}**: → {Li2O} + {SO2}. The small cation wins by the formation of the small {O^2-}.
-? (a) Which salt of each pair is more soluble: {Sr(OH)2} or {Ca(OH)2}; {SrSO4} or {CaSO4}; {MgCO3} or {MgCl2}? Reasons. (b) Radium is to be separated from calcium. Propose a way. (c) {Ba(OH)2} is used to titrate weak acids in air, NaOH is avoided. Why? (d) Why does {MgCl2·6H2O} give no {MgCl2} on heating? | like W13.8, W13.11–13.14
+(d) **{Li2O2}**. The reason is the same: the small cation wins when {O2^2-} turns into the smaller {O^2-}. {Cs+} suits the large anion.
+? (a) Which salt of each pair is more soluble: {Sr(OH)2} or {Ca(OH)2}; {SrSO4} or {CaSO4}; {MgCO3} or {MgCl2}? Reasons. (b) {Be^2+} and {Mg^2+} are in the same solution. Separate them with NaOH. (c) An old bottle of dilute NaOH may have taken up {CO2} from the air. How do you test this with {BaCl2}? (d) Why does {MgCl2·6H2O} give no {MgCl2} on heating? | like W13.8, W13.11–13.14
 : (a) **{Sr(OH)2}** (small anion). **{CaSO4}** (large anion). **{MgCl2}** (anion with one charge).
 
-(b) Add {SO4^2-} or {CrO4^2-}: **{RaSO4}** is even less soluble than {BaSO4}. {Ba^2+} serves as a carrier. Then separate Ra from Ba by many crystallizations of the bromides (M. Curie) or with an ion exchanger.
+(b) With much NaOH **{Mg(OH)2}** stays solid. {Be(OH)2} is **amphoteric** and dissolves as {[Be(OH)4]^2-}. Filter. (Beryllium behaves like aluminum.)
 
-(c) {CO2} of the air makes carbonate. {BaCO3} **falls out** and does not disturb. {Na2CO3} stays dissolved and is titrated, too.
+(c) Carbonate gives white **{BaCO3}**, which dissolves in HCl with bubbles. Pure dilute NaOH stays clear. (With {Ba(OH)2} as the base, carbonate falls out by itself.)
 
 (d) {Mg^2+} makes its water **acidic**: HCl leaves, and Mg(OH)Cl and MgO remain.
-? (a) Identify: metal M dissolves in acid *and* in NaOH and gives {H2}. Its chloride is a chain polymer and dissolves in ether. Its hydroxide dissolves in excess NaOH. (b) Draw the bonding in {(MCl2)_n} and in {(M(CH3)2)_n} in words. (c) Which compound of M is a glass? (d) Which bond type do you expect for {BeBr2}, {MgBr2} and {BaBr2} from electronegativities (Be 1.57, Mg 1.31, Ba 0.89, Br 2.96)? | like W13.1–13.6, W13.17
+? (a) Identify: metal M dissolves in acid *and* in NaOH and gives {H2}. Its chloride is a chain polymer and dissolves in ether. Its hydroxide dissolves in excess NaOH. (b) Draw the bonding in {(MCl2)_n} and in {(M(CH3)2)_n} in words. (c) Which compound of M is a glass? (d) Which bond type do you expect for {BeI2}, {CaI2} and {BaF2} from electronegativities (Be 1.57, Ca 1.00, Ba 0.89, I 2.66, F 3.98)? | like W13.1–13.6, W13.17
 : (a) **Beryllium** (Al would give a layer solid or a dimer).
 
 (b) {BeCl2}: each Cl bridges with **two normal 2-electron bonds**, one of them from its lone pair. {Be(CH3)2}: {CH3} has no lone pair. **One pair holds Be–C–Be** (3c,2e).
 
 (c) **{BeF2}**: small cation, four neighbors, corners shared.
 
-(d) {BeBr2}: Δχ = 1.4, mean 2.3: polar covalent. {MgBr2}: 1.65: at the border, layers. {BaBr2}: 2.07: **ionic**.
+(d) {BeI2}: Δχ = 1.09, mean 2.1: **covalent**. {CaI2}: 1.66, mean 1.8: at the border, layers. {BaF2}: 3.09: **ionic**.
 ? (a) Give the products: Mg + {C6H5Br} in ether; the product + {CO2}, then acid; the product + {SnCl4} (1 : 4). (b) Why does {(CH3)3CLi} form tetramers and {CH3Li} in tmeda smaller units? (c) What does dioxane do to a Grignard solution? (d) NaTl conducts badly and its Tl atoms have four neighbors at 324 pm. Explain with electron counting. | like W12.16, W12.17, W13.18, W13.19
 : (a) {C6H5MgBr}. {C6H5COOH}. {Sn(C6H5)4}.
 

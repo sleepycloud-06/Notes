@@ -95,8 +95,8 @@ with Fe :: {NaNH2} + {H2}
 ? Predict the anion in {CaSi}, {CaSi2} and {NaSn}. | 8 − N
 : CaSi: {Si^2-}, 6 electrons, 2 bonds: **zigzag chains**. {CaSi2}: {Si-}, 5, 3 bonds: puckered **layers** like arsenic. NaSn: {Sn-}: **{Sn4^4-}** tetrahedra.
 
-? How would you make pure cesium ozonide? | oxygen, ammonia
-: Cs in excess {O2} gives **{CsO2}**. This reacts with {O3} to {CsO3}. Extract it with **liquid ammonia** and let it crystallize in the cold. Water would destroy it.
+? A breathing mask holds 500 g of {KO2} (71.1 g/mol): 4 {KO2} + 2 {CO2} -> 2 {K2CO3} + 3 {O2}. How many liters of {O2} does it give at 25 °C and 1 bar, and how much {CO2} does it take up? | moles
+: 500/71.1 = 7.03 mol. {O2}: ¾ of this, 5.27 mol = **131 L** (24.8 L/mol). {CO2}: half of it, 3.52 mol = **87 L**. One solid does both jobs.
 
 ? An unknown metal burns to a white solid. With water it gives a base and a gas with the smell of ammonia. Which alkali metal is it? | nitride
 : **Lithium**: {Li2O} with some {Li3N}, which gives {NH3}.

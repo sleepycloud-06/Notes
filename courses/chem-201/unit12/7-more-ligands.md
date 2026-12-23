@@ -1,4 +1,4 @@
-# Names, dienes, and weak guests | Weller 24.4, 24.8, 24.10–24.11, 24.16–24.17 · the rest of the ligands
+# Names, dienes, and weak guests | Weller 24.4, 24.8, 24.10–24.17 · the rest of the ligands
 
 ## Reading a name | Weller 24.4
 The names follow the rules of [Unit 8](https://sleepycloud-06.github.io/Notes/courses/chem-201/unit8-coordination-compounds.html): first the ligands in alphabetical order, then the metal, then its oxidation number in parentheses. Two Greek letters are added.
@@ -26,7 +26,7 @@ Alkyls (M–{CH3}), aryls (M–{C6H5}), alkenyls (M–CH={CH2}) and alkynyls (M�
 
 {[Ni(cod)2]} can be weighed. With CO it gives {[Ni(CO)4]} only when and where one needs the poisonous gas.
 
-## Two double bonds that work together | Weller 24.11
+## Double bonds that work together | Weller 24.11, 24.14
 <svg xmlns="http://www.w3.org/2000/svg" width="436" height="208" viewBox="0 0 436 208" role="img" aria-label="Butadiene. Free, its outer bonds are short and the inner one is long. On a metal electrons go into the lowest empty orbital, which is bonding in the middle and antibonding outside. The lengths become equal" font-size="13.5" fill="var(--ink)"><path d="M32 84L74 60" fill="none" stroke="var(--ink)" stroke-width="2"/><path d="M38.8 85.9L72.1 66.8" fill="none" stroke="var(--ink)" stroke-width="2"/><path d="M74 60L122 60" fill="none" stroke="var(--ink)" stroke-width="2"/><path d="M122 60L164 84" fill="none" stroke="var(--ink)" stroke-width="2"/><path d="M123.9 66.8L157.2 85.9" fill="none" stroke="var(--ink)" stroke-width="2"/><path d="M266 84L308 60" fill="none" stroke="var(--ink)" stroke-width="2"/><path d="M308 60L356 60" fill="none" stroke="var(--ink)" stroke-width="2"/><path d="M356 60L398 84" fill="none" stroke="var(--ink)" stroke-width="2"/><path d="M272 92L311 69H353L392 92" fill="none" stroke="var(--arrow)" stroke-width="1.8" stroke-dasharray="4 3" stroke-linejoin="round"/><text x="48" y="58" text-anchor="middle" font-size="12.5" fill="var(--kaki)" font-weight="700">134</text><text x="98" y="52" text-anchor="middle" font-size="12.5" fill="var(--kaki)" font-weight="700">147</text><text x="148" y="58" text-anchor="middle" font-size="12.5" fill="var(--kaki)" font-weight="700">134</text><text x="282" y="58" text-anchor="middle" font-size="12.5" fill="var(--move)" font-weight="700">142</text><text x="332" y="52" text-anchor="middle" font-size="12.5" fill="var(--move)" font-weight="700">140</text><text x="382" y="58" text-anchor="middle" font-size="12.5" fill="var(--move)" font-weight="700">142</text><text x="332" y="132" text-anchor="middle" font-size="15" font-weight="700">Fe(CO)<tspan dy="3.9" font-size="11.1">3</tspan></text><path d="M332 84L332 114" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="3 3"/><path d="M184 72L235 72" fill="none" stroke="var(--ink)" stroke-width="1.8"/><path d="M242 72L233 75.8L233 68.2Z" fill="var(--ink)"/><text x="213" y="62" text-anchor="middle" font-size="12.5" fill="var(--muted)">+ metal</text><text x="98" y="26" text-anchor="middle" font-weight="700">free</text><text x="332" y="26" text-anchor="middle" font-weight="700">bound, η<tspan dy="-4.9" font-size="10">4</tspan><tspan dy="4.9">, 4 electrons</tspan></text><text x="98" y="112" text-anchor="middle" font-size="12.5" fill="var(--muted)">bond lengths in pm</text><text x="218" y="172" text-anchor="middle" font-size="13" fill="var(--arrow)" font-weight="700">LUMO: antibonding outside, bonding in the middle</text><text x="218" y="192" text-anchor="middle" font-size="12.5" fill="var(--muted)">back-bonding fills it: outer bonds longer, inner bond shorter</text></svg>
 !cap Butadiene on iron. The metal turns two double bonds and a single one into three equal bonds.
 
@@ -35,6 +35,8 @@ Alkyls (M–{CH3}), aryls (M–{C6H5}), alkenyls (M–CH={CH2}) and alkynyls (M�
 **Cyclobutadiene** cannot be kept in a bottle: four π electrons, antiaromatic, a rectangle that reacts with itself. In {[Fe(C4H4)(CO)3]} it is a stable **square**. It has received electrons from the metal, and with six π electrons it is aromatic. The metal makes an impossible molecule possible.
 
 **Cyclooctatetraene** ({C8H8}, “cot”) has two ways. Most d metals take only four of its eight C atoms, η^4, like a butadiene, and the ring is bent. Large metals that give two electrons turn it into flat, aromatic {C8H8^2-} with ten π electrons and hold all eight atoms: uranocene, {[U(η^{8}-C8H8)2]} ([Unit 19](https://sleepycloud-06.github.io/Notes/courses/chem-201/unit19-f-block.html)).
+
+**Cycloheptatriene** ({C7H8}) gives six electrons, η^6, with one {CH2} group bent away. Take one {H-} from this group, and the ring becomes flat, aromatic {C7H7+} (six π electrons) and holds with all seven atoms: {[Mo(C7H8)(CO)3]} -> {[Mo(C7H7)(CO)3]+}. Both have 18 electrons.
 
 ## C–H bonds and noble gases as ligands | Weller 24.16
 A metal with an empty place and nothing better at hand takes even the electrons of a **C–H σ bond**. The bond is the same give and take as with {H2} (section 3). Complexes of methane live for moments at low temperature. They are the first step on the way to breaking a C–H bond.
@@ -69,7 +71,7 @@ The weakest of all: {[W(CO)5Xe]} ([Unit 17](https://sleepycloud-06.github.io/Not
 ## Common confusions | why each one is tempting
 - **“η^4 and κ^4 mean the same.”** η counts neighboring atoms of a π system, κ counts separate donor atoms.
 - **“NO always gives three electrons.”** Bent it gives one. The angle and the IR band tell.
-- **“{N2} binds like CO, so it should be just as common.”** It is both a weaker donor and a weaker acceptor.
+- **“{N2} binds like CO, so it should be just as common.”** It gives less to the metal and takes less back.
 
 ## [copy] In your notebook | drawings first, then the why
 ### Butadiene (wide)

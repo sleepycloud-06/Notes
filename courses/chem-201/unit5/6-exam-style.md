@@ -57,8 +57,8 @@ name what weakens :: π bonding (BF_3), bulky groups, few places for neighbors
 (b) {CN-} (1183) lies just below {OH-} (1188). It takes a few protons from water: {CN- + H2O <=> HCN + OH-}. The solution is **basic**. (With an acid it would give off poisonous HCN gas.)
 
 (c) {F-} is very small, so water holds it very strongly. This hydration is lost when it takes a proton. {CN-} is larger and loses less. So hydration lowers the base strength of {F-} more.
-? Explain. (a) Pyridine binds {SO3} more strongly than {SO2}. (b) Fluoride adds to {SiF4} but not to {CF4}. (c) {BBr3} is a stronger Lewis acid than {BF3}. (d) {SnCl2} reacts with {Cl-} as well as with {[PtCl4]^2-}. (e) Iodine is violet in hexane and brown in pyridine. | like W5.24, W5.28, W5.35
-: (a) A third oxygen atom pulls more electron density from sulfur, and its π^{∗} orbital is lower: **{SO3} is the stronger acid**.
+? Explain. (a) {(CH3)2SO} binds {Al^3+} through O, but {Pt^2+} through S. (b) Fluoride adds to {SiF4} but not to {CF4}. (c) {BBr3} is a stronger Lewis acid than {BF3}. (d) {SnCl2} reacts with {Cl-} as well as with {[PtCl4]^2-}. (e) Iodine is violet in hexane and brown in pyridine. | like W5.24, W5.28, W5.35
+: (a) {Al^3+} is **hard** and takes the hard O atom. {Pt^2+} is **soft** and takes the soft S atom.
 
 (b) Silicon is larger and has room for six neighbors: {SiF4 + 2F- -> [SiF6]^2-}. **Carbon is too small** and holds a full octet.
 
@@ -75,7 +75,7 @@ name what weakens :: π bonding (BF_3), bulky groups, few places for neighbors
 (c) The equation contains no **steric** term. Two methyl groups beside the nitrogen atom bump into the methyl groups on boron.
 
 (d) **Softer.** C/E is 0.88 for {SO2} and 0.28 for {B(CH3)3}: the covalent part counts for more.
-? (a) HCl, HBr and {HClO4} have the same strength in water. Why, and in what kind of solvent could you tell them apart? (b) What do {SbF5}, NaF and {CH3COOH} do in liquid HF? Write the equations and say which are acids and which are bases. (c) {AlF3} does not dissolve in HF, but it does when NaF is added. When {BF3} is passed in, {AlF3} comes out again. Explain. | like W5.36, W5.41, W5.42
+? (a) HCl, HBr and {HClO4} have the same strength in water. Why, and in what kind of solvent could you tell them apart? (b) What do {SbF5}, NaF and {CH3COOH} do in liquid HF? Write the equations and say which are acids and which are bases. (c) White {Zn(NH2)2} does not dissolve in liquid ammonia. It does when {KNH2} is added, and it comes out again with {NH4Cl}. Explain. | like W5.36, W5.41, W5.42
 : (a) Water is a good enough base to take the proton from all three. Each solution contains only {H3O+}: **leveling**. A solvent that is a **weaker base**, such as acetic acid, does not split them completely, and the differences show.
 
 (b) Liquid HF: 2 HF <=> {H2F+} + {F-} (which is bound as {HF2-}).
@@ -84,7 +84,7 @@ name what weakens :: π bonding (BF_3), bulky groups, few places for neighbors
 - **NaF is a base:** it brings {F-}, the anion of the solvent.
 - **{CH3COOH} is a base here:** {CH3COOH} + 2 HF -> {CH3C(OH)2+} + {HF2-}.
 
-(c) {AlF3} is a Lewis acid. {F-} from NaF gives the soluble ion {[AlF6]^3-}. **{BF3} is a stronger acid** toward fluoride and takes it away as {[BF4]-}. What is left is {AlF3}.
+(c) In this solvent {NH2-} is the base and {NH4+} the acid. {Zn(NH2)2} is a Lewis acid: with more {NH2-} it gives the soluble ion {[Zn(NH2)4]^2-}. **{NH4+} takes {NH2-} away** ({NH4+} + {NH2-} -> 2 {NH3}), and {Zn(NH2)2} is left. It is amphoteric, like **{Zn(OH)2} in water**.
 ? (a) At which pH does {Fe(OH)3} begin to form in 0.010 M {Fe^3+} (K_{sp} = 1 × 10^{−38})? And {Mg(OH)2} in 0.010 M {Mg^2+} (5.6 × 10^{−12})? (b) How do you separate the two ions? (c) Before it precipitates, {Fe^3+} forms {[(H2O)4Fe(OH)2Fe(OH2)4]^4+}. Write the equation. (d) Vanadate, {VO4^3-}, forms {[V10O28]^6-} when *acid* is added. What is the general rule? | like W5.22, W5.46
 : (a) Iron: [{OH-}]^3 = 10^{−38}/10^{−2} = 10^{−36}, [{OH-}] = 10^{−12}, **pH 2.0**. Magnesium: [{OH-}]^2 = 5.6 × 10^{−10}, [{OH-}] = 2.4 × 10^{−5}, **pH 9.4**.
 

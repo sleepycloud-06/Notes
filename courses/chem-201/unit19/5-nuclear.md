@@ -12,7 +12,7 @@ The pieces have too many neutrons and decay. Three kinds of waste follow:
 - **About 30 years:** cesium-137 and strontium-90. They give most of the heat and radiation in the first three centuries. The body takes them for potassium and calcium.
 - **Thousands of years:** plutonium-239 (24,100 years) and other actinoids. They decide how long a store must be safe.
 
-!copy left after the time t: N/N_0 = (½)^{t/t_½}
+!copy left after the time t: N/N_0 = (½)^n, with n = t/t_{1/2} half-lives
 
 ### Worked example: How long is the waste a problem?
 How much {^{137}Cs} (30 years) and {^{239}Pu} is left after 300 years?
@@ -47,7 +47,7 @@ From curium on the elements behave like lanthanoids. At the very end 2+ gets imp
 Up to fermium, heavy elements grow by catching neutrons, one by one. Beyond it one must shoot two nuclei together, and only single atoms form. Their chemistry is studied one atom at a time, within seconds. **Californium-252** sends out so many neutrons that a millionth of a gram starts a reactor or finds explosives in a suitcase.
 
 ### 讲解: 半衰期题
-公式只有一个：剩下的比例 = (½)^{t/t_½}。先算 t 是几个半衰期，再取 ½ 的几次方。
+公式只有一个：剩下的比例 = (½)^n，n = t/t_{1/2}。先算 t 是几个半衰期，再取 ½ 的几次方。
 
 10 个半衰期剩千分之一。所以 30 年左右的 Cs-137、Sr-90，300 年后基本没了；Pu-239 的半衰期是 2.4 万年，几百年里几乎不减少。
 
@@ -66,7 +66,7 @@ Cs 和 Sr 危险，还因为人体把它们当成 K 和 Ca 吸收。
 24,100 years :: {^{239}Pu}
 
 ### Decay
-!copy N/N_0 = (½)^{t/t_½}; ten half-lives leave one thousandth
+!copy N/N_0 = (½)^n with n = t/t_{1/2}; ten half-lives leave one thousandth
 
 ### Enrichment
 gas :: {UF6}: volatile, F has only one isotope
