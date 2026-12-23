@@ -1,6 +1,6 @@
-# Allowed and forbidden | Weller ch. 22 · why some complexes are pale
+# Allowed and forbidden | Weller 22.4 · why some complexes are pale
 
-## Two rules | Weller ch. 22
+## Two rules | Weller 22.4(a), (b)
 A photon can lift an electron easily only if two rules are obeyed. Breaking a rule does not make the jump impossible, but rare.
 
 !copy **Spin rule:** the number of unpaired electrons must not change (ΔS = 0). · **Laporte rule:** in a molecule with an inversion center the electron must go from **g to u or from u to g**.
@@ -18,7 +18,7 @@ d 轨道对反演是对称的，全部是 **g**。所以八面体里 d–d 跃�
 
 四面体没有反演中心，Laporte 选律不适用，所以颜色深得多：{[CoCl4]^2-} 的蓝色比 {[Co(OH2)6]^2+} 的粉红强约 100 倍。
 
-## Why we see them anyway | Weller ch. 22
+## Why we see them anyway | Weller 22.4(b)
 - **Vibrations.** At any moment the octahedron is a little distorted, and some distortions take the inversion center away. So a little intensity leaks through (*vibronic coupling*).
 - **No inversion center.** In a tetrahedron the Laporte rule does not hold, and p orbitals mix with the d orbitals. The bands are 10 to 100 times stronger. The same is true, less strongly, for *cis* isomers compared with *trans*.
 

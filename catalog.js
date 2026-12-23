@@ -237,29 +237,29 @@ window.CATALOG = {
         {
           "file": "unit9-d-electrons.html",
           "title": "Unit 9: d Electrons in Complexes",
-          "covers": "Weller chapters 20 and 22: ligand-field splitting, the spectrochemical series, high and low spin, magnetic moments, tetrahedral and square-planar complexes, the Jahn–Teller effect, the orbital picture with π donors and acceptors, and the effect on radii, enthalpies and spinels.",
-          "topics": ["crystal field", "ligand field", "octahedral splitting", "spectrochemical series", "LFSE", "high spin", "low spin", "magnetic moment", "spin crossover", "tetrahedral", "square planar", "Jahn–Teller effect", "π donors", "π acceptors", "hydration enthalpy", "spinels", "晶体场", "配体场", "高自旋", "低自旋", "磁矩", "姜泰勒效应"],
+          "covers": "Weller sections 7.16 and 7.17, with parts of chapters 20, 22 and 25: ligand-field splitting, the spectrochemical series, high and low spin, magnetic moments and magnetic order, tetrahedral and square-planar complexes, the Jahn–Teller effect, the orbital picture with π donors and acceptors, and the effect on radii, enthalpies and spinels, with problems in exam style.",
+          "topics": ["crystal field", "ligand field", "octahedral splitting", "spectrochemical series", "LFSE", "high spin", "low spin", "magnetic moment", "ferromagnetism", "antiferromagnetism", "superexchange", "spin crossover", "tetrahedral", "square planar", "Jahn–Teller effect", "π donors", "π acceptors", "hydration enthalpy", "spinels", "晶体场", "配体场", "高自旋", "低自旋", "磁矩", "姜泰勒效应"],
           "updated": "2026-12-22"
         },
         {
           "file": "unit10-spectra.html",
           "title": "Unit 10: Color and Spectra",
-          "covers": "Weller chapter 22, second part: color and absorption, selection rules, term symbols, Tanabe–Sugano diagrams, the parameters Δ and B, charge transfer, and light emission.",
-          "topics": ["color of complexes", "complementary colors", "selection rules", "Laporte rule", "spin rule", "term symbols", "Hund's rules", "Orgel diagram", "Tanabe–Sugano diagram", "Racah parameter", "nephelauxetic effect", "charge transfer", "LMCT", "MLCT", "luminescence", "ruby", "光谱", "颜色", "谱项", "选律", "电荷转移"],
+          "covers": "Weller chapter 22, second part: color and absorption, selection rules, term symbols, Tanabe–Sugano diagrams, the parameters Δ and B, charge transfer, light emission, and the sharp lines of the lanthanides, with problems in exam style.",
+          "topics": ["color of complexes", "complementary colors", "selection rules", "Laporte rule", "spin rule", "term symbols", "Hund's rules", "Orgel diagram", "Tanabe–Sugano diagram", "Racah parameter", "nephelauxetic effect", "charge transfer", "LMCT", "MLCT", "luminescence", "lanthanides", "Hund's third rule", "ruby", "光谱", "颜色", "谱项", "选律", "电荷转移"],
           "updated": "2026-12-22"
         },
         {
           "file": "unit11-reactions.html",
           "title": "Unit 11: Reactions of Complexes",
-          "covers": "Weller chapter 23: labile and inert complexes, associative, dissociative and interchange mechanisms, substitution at square-planar and octahedral complexes, the trans effect, base hydrolysis, and electron transfer.",
-          "topics": ["labile", "inert", "substitution mechanism", "associative", "dissociative", "interchange", "rate law", "square planar", "trans effect", "trans influence", "cisplatin", "base hydrolysis", "inner sphere", "outer sphere", "Marcus theory", "反应机理", "配体取代", "反位效应", "电子转移"],
+          "covers": "Weller chapter 23: labile and inert complexes, associative, dissociative and interchange mechanisms, substitution at square-planar and octahedral complexes, the trans effect, base hydrolysis, electron transfer, and reactions started by light, with problems in exam style.",
+          "topics": ["labile", "inert", "substitution mechanism", "associative", "dissociative", "interchange", "rate law", "square planar", "trans effect", "trans influence", "nucleophilicity", "cisplatin", "base hydrolysis", "inner sphere", "outer sphere", "Marcus theory", "photochemistry", "quantum yield", "反应机理", "配体取代", "反位效应", "电子转移"],
           "updated": "2026-12-22"
         },
         {
           "file": "unit12-organometallics.html",
           "title": "Unit 12: Organometallic Chemistry",
-          "covers": "Weller chapter 24, with parts of chapter 31: counting to 18 electrons, metal carbonyls and back-bonding, alkenes, hydrogen, phosphines, carbenes and Cp, metal–metal bonds, the basic reaction steps, and catalytic cycles.",
-          "topics": ["18-electron rule", "L and X ligands", "hapticity", "metal carbonyls", "back-bonding", "infrared of CO", "ferrocene", "carbenes", "metal–metal bonds", "quadruple bond", "oxidative addition", "reductive elimination", "migratory insertion", "β-hydride elimination", "σ-bond metathesis", "Wilkinson catalyst", "Monsanto process", "cross-coupling", "有机金属", "十八电子规则", "反馈键", "催化循环"],
+          "covers": "Weller chapter 24, with parts of chapter 31: counting to 18 electrons, metal carbonyls and back-bonding, alkenes, hydrogen, phosphines, carbenes, allyl and Cp, metal–metal bonds and clusters, the basic reaction steps, and catalytic cycles, with problems in exam style.",
+          "topics": ["18-electron rule", "L and X ligands", "hapticity", "metal carbonyls", "back-bonding", "infrared of CO", "ferrocene", "allyl", "indenyl effect", "carbenes", "metal–metal bonds", "quadruple bond", "clusters", "isolobal", "oxidative addition", "reductive elimination", "migratory insertion", "β-hydride elimination", "σ-bond metathesis", "cyclometallation", "Wilkinson catalyst", "Monsanto process", "Wacker process", "cross-coupling", "heterogeneous catalysis", "有机金属", "十八电子规则", "反馈键", "催化循环"],
           "updated": "2026-12-22"
         }
       ]

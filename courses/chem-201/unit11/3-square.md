@@ -1,6 +1,6 @@
-# The square: come in first | Weller ch. 23 · d^8 complexes and the trans effect
+# The square: come in first | Weller 23.3–23.4 · d^8 complexes and the trans effect
 
-## Associative, with a rule for the place | Weller ch. 23
+## Associative, with a rule for the place | Weller 23.3, 23.4(c)–(e)
 Square-planar complexes have free space above and below. So a new ligand simply attacks from there.
 
 <svg xmlns="http://www.w3.org/2000/svg" width="440" height="206" viewBox="0 0 440 206" role="img" aria-label="Substitution at a square-planar complex: the entering ligand Y binds from above, a trigonal bipyramid forms in which T, X and Y share the equator, then X leaves. The ligand T keeps its place opposite" font-size="13.5" fill="var(--ink)"><path d="M56 75L56 50" fill="none" stroke="var(--ink)" stroke-width="1.7"/><text x="56" y="46.4" text-anchor="middle">L</text><path d="M66.2 84L90 84" fill="none" stroke="var(--ink)" stroke-width="1.7"/><text x="93" y="88.7" fill="var(--arrow)" font-weight="700">X</text><path d="M56 93L56 118" fill="none" stroke="var(--ink)" stroke-width="1.7"/><text x="56" y="131.1" text-anchor="middle">L</text><path d="M45.8 84L22 84" fill="none" stroke="var(--ink)" stroke-width="1.7"/><text x="19" y="88.7" text-anchor="end" fill="var(--kaki)" font-weight="700">T</text><text x="56" y="88.7" text-anchor="middle" font-weight="700">Pt</text><path d="M112 84L139 84" fill="none" stroke="var(--ink)" stroke-width="1.6"/><path d="M146 84L137 87.8L137 80.2Z" fill="var(--ink)"/><text x="129" y="74" text-anchor="middle" font-size="12.5" fill="var(--move)" font-weight="700">+ Y</text><path d="M214 73L214 46" fill="none" stroke="var(--ink)" stroke-width="1.7"/><text x="214" y="42.4" text-anchor="middle">L</text><path d="M214 95L214 122" fill="none" stroke="var(--ink)" stroke-width="1.7"/><text x="214" y="135.1" text-anchor="middle">L</text><path d="M203 84L176 84" fill="none" stroke="var(--ink)" stroke-width="1.7"/><text x="173" y="88.7" text-anchor="end" fill="var(--kaki)" font-weight="700">T</text><path d="M226.9 77.1L225.9 75.5M230.1 75.5L228.7 73.2M233.4 74L231.5 70.9M236.7 72.5L234.3 68.6M240 71L237.1 66.4M243.2 69.4L239.9 64.1M246.5 67.9L242.7 61.8" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><text x="247.6" y="65.2" fill="var(--move)" font-weight="700">Y</text><path d="M223.3 89.8L242.7 106.2L246.5 100.1Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="0.6" stroke-linejoin="round"/><text x="247.6" y="112.3" fill="var(--arrow)" font-weight="700">X</text><text x="214" y="89" text-anchor="middle" font-weight="700">Pt</text><path d="M276 84L303 84" fill="none" stroke="var(--ink)" stroke-width="1.6"/><path d="M310 84L301 87.8L301 80.2Z" fill="var(--ink)"/><text x="293" y="74" text-anchor="middle" font-size="12.5" fill="var(--arrow)" font-weight="700">− X</text><path d="M372 75L372 50" fill="none" stroke="var(--ink)" stroke-width="1.7"/><text x="372" y="46.4" text-anchor="middle">L</text><path d="M382.2 84L406 84" fill="none" stroke="var(--ink)" stroke-width="1.7"/><text x="409" y="88.7" fill="var(--move)" font-weight="700">Y</text><path d="M372 93L372 118" fill="none" stroke="var(--ink)" stroke-width="1.7"/><text x="372" y="131.1" text-anchor="middle">L</text><path d="M361.8 84L338 84" fill="none" stroke="var(--ink)" stroke-width="1.7"/><text x="335" y="88.7" text-anchor="end" fill="var(--kaki)" font-weight="700">T</text><text x="372" y="88.7" text-anchor="middle" font-weight="700">Pt</text><text x="214" y="156" text-anchor="middle" font-size="13">trigonal bipyramid</text><text x="214" y="174" text-anchor="middle" font-size="12" fill="var(--muted)">T, X and Y in the equator</text><text x="372" y="156" text-anchor="middle" font-size="12.5" fill="var(--muted)">Y stands where X was</text><text x="56" y="156" text-anchor="middle" font-size="12.5" fill="var(--muted)">X is <tspan font-style="italic">trans</tspan> to T</text></svg>
@@ -31,7 +31,34 @@ Y 从上方进攻 → 四方锥 → 三角双锥（Y、X、T 在赤道面）→ 
 
 速率：Ni ≫ Pd ≫ Pt；进攻基团越**软**越快；体积大的邻位基团使反应变慢（说明是缔合）。
 
-## The trans effect | Weller ch. 23
+## A scale for entering ligands: n_{Pt} | Weller 23.3
+How good is a ligand as an attacker? To compare them all, chemists measured one reaction, the loss of {Cl-} from *trans*-{[PtCl2(py)2]} in methanol. The solvent methanol itself is the zero of the scale.
+
+!copy nucleophilicity: n_{Pt}(Y) = log [k_2(Y)/k_2({CH3OH})]
+
+<svg xmlns="http://www.w3.org/2000/svg" width="314.8" height="116" viewBox="0 0 314.8 116" role="img" aria-label="Table. Y, CH3OH, NH3, Cl-, N3-, Br-; nPt, 0, 3.07, 3.04, 3.58, 4.18; Y, I-, SCN-, CN-, PPh3; nPt, 5.42, 5.75, 7.14, 8.93" font-size="13" fill="var(--ink)"><text x="13" y="20.5" font-size="12" fill="var(--muted)" font-weight="700">Y</text><text x="79" y="20.5" text-anchor="middle" font-size="12" fill="var(--muted)" font-weight="700">CH<tspan dy="3.1" font-size="8.9">3</tspan><tspan dy="-3.1">OH</tspan></text><text x="138.1" y="20.5" text-anchor="middle" font-size="12" fill="var(--muted)" font-weight="700">NH<tspan dy="3.1" font-size="8.9">3</tspan></text><text x="190.4" y="20.5" text-anchor="middle" font-size="12" fill="var(--muted)" font-weight="700">Cl<tspan dy="-4.3" font-size="8.9">−</tspan></text><text x="241.4" y="20.5" text-anchor="middle" font-size="12" fill="var(--muted)" font-weight="700">N<tspan dy="3.1" font-size="8.9">3</tspan><tspan dy="-7.4" font-size="8.9">−</tspan></text><text x="290.6" y="20.5" text-anchor="middle" font-size="12" fill="var(--muted)" font-weight="700">Br<tspan dy="-4.3" font-size="8.9">−</tspan></text><path d="M2 30L312.8 30" fill="none" stroke="var(--ink)" stroke-width="1.4"/><text x="13" y="48.5" font-weight="700">n<tspan dy="3.4" font-size="9.6">Pt</tspan></text><text x="79" y="48.5" text-anchor="middle">0</text><text x="138.1" y="48.5" text-anchor="middle">3.07</text><text x="190.4" y="48.5" text-anchor="middle">3.04</text><text x="241.4" y="48.5" text-anchor="middle">3.58</text><text x="290.6" y="48.5" text-anchor="middle">4.18</text><path d="M2 58L312.8 58" fill="none" stroke="var(--muted)" stroke-width="0.8" opacity="0.45"/><text x="13" y="76.5" font-weight="700"><tspan font-weight="700">Y</tspan></text><text x="79" y="76.5" text-anchor="middle"><tspan font-weight="700">I</tspan><tspan dy="-4.7" font-size="9.6" font-weight="700">−</tspan></text><text x="138.1" y="76.5" text-anchor="middle"><tspan font-weight="700">SCN</tspan><tspan dy="-4.7" font-size="9.6" font-weight="700">−</tspan></text><text x="190.4" y="76.5" text-anchor="middle"><tspan font-weight="700">CN</tspan><tspan dy="-4.7" font-size="9.6" font-weight="700">−</tspan></text><text x="241.4" y="76.5" text-anchor="middle"><tspan font-weight="700">PPh</tspan><tspan dy="3.4" font-size="9.6" font-weight="700">3</tspan></text><text x="290.6" y="76.5" text-anchor="middle"></text><path d="M2 86L312.8 86" fill="none" stroke="var(--muted)" stroke-width="0.8" opacity="0.45"/><text x="13" y="104.5" font-weight="700">n<tspan dy="3.4" font-size="9.6">Pt</tspan></text><text x="79" y="104.5" text-anchor="middle">5.42</text><text x="138.1" y="104.5" text-anchor="middle">5.75</text><text x="190.4" y="104.5" text-anchor="middle">7.14</text><text x="241.4" y="104.5" text-anchor="middle">8.93</text><text x="290.6" y="104.5" text-anchor="middle"></text></svg>
+
+One unit is a factor of ten. {PPh3} attacks almost 10^9 times faster than methanol. The soft donors win: I before Br before Cl, P before N, S before O. The base strength does not matter: ammonia is no better than chloride.
+
+For any other platinum complex there is a straight line:
+
+!copy for another complex: log k_2(Y) = S × n_{Pt}(Y) + C
+
+The slope S, the **discrimination factor**, tells how much the complex cares about its partner. It is 1.43 for *trans*-{[PtCl2(PEt3)2]} and 0.65 for {[PtCl(dien)]+}. Soft ligands make the metal softer, and then it chooses more carefully.
+
+### Worked example: Predict a rate
+{[PtCl(dien)]+} reacts with {Br-} with k_2 = 5 × 10^{−3} L mol^{−1} s^{−1}. How fast is the reaction with {I-}?
+
+1. **Find C:** log k_2 = −2.30 = 0.65 × 4.18 + C, so C = −5.02.
+2. **Iodide:** log k_2 = 0.65 × 5.42 − 5.02 = −1.50.
+3. **k_2 = 0.03 L mol^{−1} s^{−1}**, about six times faster.
+
+### 讲解: 亲核性 n_{Pt}
+以甲醇为零点，n_{Pt} 每大 1，进攻快 10 倍。规律只有一条：**越软越快**（P、S、I），和碱性强弱无关。
+
+S 是“挑剔程度”：配合物自己带的配体越软，S 越大，不同进攻基团之间的差别越大。
+
+## The trans effect | Weller 23.4(a)
 Look at the bipyramid once more. The ligand T, opposite to X, sits in the equator together with X and Y. So T has the greatest influence on how fast X leaves. The two ligands *cis* to X matter much less.
 
 !copy **Trans effect:** some ligands T make the ligand *opposite* to them leave faster:

@@ -1,11 +1,11 @@
-# Counting to 18 | Weller ch. 24 · the noble-gas rule of the d block
+# Counting to 18 | Weller 24.1–24.4 · the noble-gas rule of the d block
 
-## Why eighteen? | Weller ch. 24
+## Why eighteen? | Weller 24.1
 Carbon is happy with eight electrons, because it has one s and three p orbitals. A d-block metal has one s, three p and five d orbitals. Nine orbitals hold **18 electrons**. Organometallic complexes with strong-field ligands such as CO like to fill them all.
 
 This is the same picture as in Unit 9. Six ligands fill six bonding orbitals with 12 electrons, and t_{2g} holds 6 more. With CO the t_{2g} orbitals are bonding too, and e_g^{∗} lies very high. So 18 is a full house, and electron number 19 would go into a bad place.
 
-## How to count | Weller ch. 24
+## How to count | Weller 24.3
 Two methods give the same sum. Choose one and stay with it.
 
 !copy **Neutral method:** metal = its group number; every ligand is counted as a neutral molecule or radical; then subtract the charge of the complex.
@@ -35,7 +35,7 @@ Which charge x makes {[V(CO)6]^x} obey the rule? V has 5, six CO bring 12: 17. O
 
 两种方法千万不要混用：Cp 在中性法里是 5，在离子法里是 6，同时金属也不同。
 
-## Who obeys and who does not | Weller ch. 24
+## Who obeys and who does not | Weller 24.1–24.2
 - **Groups 6 to 8 with CO and Cp:** obey nearly always.
 - **d^8 metals of Groups 9 and 10** ({Rh+}, {Ir+}, {Pd^2+}, {Pt^2+}): **16 electrons** and square planar. One orbital (p_z) stays empty. This makes them good catalysts, because there is room for something new.
 - **Early metals and bulky ligands:** often fewer than 18, because there is no space. {[W(CH3)6]} has 12.

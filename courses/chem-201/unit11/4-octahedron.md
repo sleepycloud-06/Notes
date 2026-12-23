@@ -1,6 +1,6 @@
-# The octahedron: leave first | Weller ch. 23 · dissociative reactions
+# The octahedron: leave first | Weller 23.6–23.8 · dissociative reactions
 
-## The leaving ligand sets the pace | Weller ch. 23
+## The leaving ligand sets the pace | Weller 23.6(a)
 An octahedron is full. Six ligands stand around the metal, and there is little room for a seventh. So in most octahedral complexes of the 3d metals the old bond must stretch and break first: **I_d**, sometimes D.
 
 The evidence:
@@ -18,12 +18,19 @@ Larger metals with few d electrons are more open to a seventh ligand. {Cr^3+}, {
 
 d 电子少、半径大的离子（{Ti^3+}、{V^3+}、{Cr^3+}、第二三过渡系）t_{2g} 有空位，可以容纳第七个配体，偏向 I_a。
 
-## Two typical reactions in water | Weller ch. 23
+## What the leaving and the staying ligands tell | Weller 23.6(a), (b)
+**The leaving ligand.** Measure the aquation of {[CoX(NH3)5]^2+} for several X and plot log k against log K. All points lie on one straight line, and its slope is 1. So a change of X costs the transition state just as much as it costs the products. In the products X is free. So in the transition state it must be nearly free, too: I_d.
+
+For {[RhX(NH3)5]^2+} the slope is smaller than 1, and even the order is turned around. Iodide is the *slowest*, because soft {Rh^3+} holds it best.
+
+**The staying ligands.** Strong σ donors push charge to the metal. This loosens the bond to X and helps a transition state that has one ligand too few. With {Cl-}, {[Cr(NH3)5(OH2)]^3+} reacts about 6,000 times faster than {[Cr(OH2)6]^3+}.
+
+## Two typical reactions in water | Weller 23.5–23.6
 **Aquation:** a ligand is replaced by water, {[CoCl(NH3)5]^2+} + {H2O} -> {[Co(NH3)5(OH2)]^3+} + {Cl-}.
 
 **Anation:** the reverse. Direct exchange of one anion for another is hardly ever seen. The way goes over the aqua complex.
 
-## Base makes it a million times faster | Weller ch. 23
+## Base makes it a million times faster | Weller 23.7
 {[CoCl(NH3)5]^2+} loses {Cl-} in acid within days. In base it takes seconds. The rate law is simple:
 
 !eq rate = k [{[CoCl(NH3)5]^2+}][{OH-}]
@@ -41,7 +48,7 @@ Which of these should show fast base hydrolysis: {[CoCl(NH3)5]^2+}, {[CoCl(en)2(
 2. {NH3} and en have N–H bonds: **yes**.
 3. Pyridine has no N–H: **no**. In the experiment its rate does not depend on {OH-}. This was one of the proofs.
 
-## What happens to the shape? | Weller ch. 23
+## What happens to the shape? | Weller 23.8–23.9
 In a square the geometry is kept. In an octahedron with a dissociative mechanism it depends on the five-coordinate intermediate.
 
 - If it is a **square pyramid**, the empty place stays where it was: Y comes in at the place of X. *cis* stays *cis*.

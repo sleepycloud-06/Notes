@@ -1,6 +1,6 @@
-# The basic steps | Weller ch. 24 · five moves that explain nearly everything
+# The basic steps | Weller 24.21–24.25 · five moves that explain nearly everything
 
-## Four moves and their reverse | Weller ch. 24
+## Four moves and their reverse | Weller 24.21–24.25
 A chess game has thousands of positions but only six kinds of pieces. Organometallic chemistry is similar. Besides simple ligand exchange there are only a few moves.
 
 <svg xmlns="http://www.w3.org/2000/svg" width="440" height="384" viewBox="0 0 440 384" role="img" aria-label="Four basic steps of organometallic chemistry: oxidative addition and reductive elimination, migratory insertion and its reverse, beta-hydride elimination and its reverse, and sigma-bond metathesis" font-size="13.5" fill="var(--ink)"><text x="8" y="18" font-size="13" fill="var(--move)" font-weight="700">oxidative addition →  ← reductive elimination</text><text x="432" y="18" text-anchor="end" font-size="12" fill="var(--muted)">ox. state ±2, CN ±2</text><text x="108" y="58" text-anchor="middle" font-size="15">L<tspan dy="3.9" font-size="11.1">n</tspan><tspan dy="-3.9">M  +  A–B</tspan></text><path d="M183 53L209 53" fill="none" stroke="var(--ink)" stroke-width="1.6"/><path d="M176 53L185 49.2L185 56.8Z" fill="var(--ink)"/><path d="M216 53L207 56.8L207 49.2Z" fill="var(--ink)"/><text x="262" y="58" text-anchor="middle" font-size="15">L<tspan dy="3.9" font-size="11.1">n</tspan><tspan dy="-3.9">M</tspan></text><path d="M282 48L304 38" fill="none" stroke="var(--ink)" stroke-width="1.7"/><path d="M282 58L304 68" fill="none" stroke="var(--ink)" stroke-width="1.7"/><text x="314" y="40" text-anchor="middle" font-size="15" font-weight="700">A</text><text x="314" y="74" text-anchor="middle" font-size="15" font-weight="700">B</text><text x="8" y="112" font-size="13" fill="var(--move)" font-weight="700">migratory insertion →  ← extrusion</text><text x="432" y="112" text-anchor="end" font-size="12" fill="var(--muted)">ox. state 0, CN −1</text><text x="96" y="160" text-anchor="middle" font-size="15">L<tspan dy="3.9" font-size="11.1">n</tspan><tspan dy="-3.9">M</tspan></text><path d="M116 150L138 140" fill="none" stroke="var(--ink)" stroke-width="1.7"/><path d="M116 160L138 170" fill="none" stroke="var(--ink)" stroke-width="1.7"/><text x="142" y="142" font-size="15" fill="var(--kaki)" font-weight="700">CH<tspan dy="3.9" font-size="11.1">3</tspan></text><text x="142" y="178" font-size="15" font-weight="700">CO</text><path d="M162 148Q149 150.7 151.7 157.4" fill="none" stroke="var(--arrow)" stroke-width="1.7" stroke-linejoin="round"/><path d="M154 163L147.7 156.9L154.2 154.3Z" fill="var(--arrow)"/><path d="M183 155L209 155" fill="none" stroke="var(--ink)" stroke-width="1.6"/><path d="M176 155L185 151.2L185 158.8Z" fill="var(--ink)"/><path d="M216 155L207 158.8L207 151.2Z" fill="var(--ink)"/><text x="262" y="160" text-anchor="middle" font-size="15">L<tspan dy="3.9" font-size="11.1">n</tspan><tspan dy="-3.9">M</tspan></text><path d="M282 155L302 155" fill="none" stroke="var(--ink)" stroke-width="1.7"/><text x="308" y="160" font-size="15" font-weight="700">C(=O)</text><text x="350" y="160" font-size="15" fill="var(--kaki)" font-weight="700">–CH<tspan dy="3.9" font-size="11.1">3</tspan></text><text x="8" y="212" font-size="13" fill="var(--move)" font-weight="700">β-hydride elimination →  ← insertion of an alkene</text><text x="432" y="212" text-anchor="end" font-size="12" fill="var(--muted)">needs an empty place</text><text x="84" y="268" text-anchor="middle" font-size="15" font-weight="700">M</text><path d="M94 262L114 262" fill="none" stroke="var(--ink)" stroke-width="1.7"/><text x="122" y="268" text-anchor="middle" font-size="14">C<tspan dy="3.6" font-size="10.4">α</tspan></text><path d="M122 252L110 240" fill="none" stroke="var(--ink)" stroke-width="1.7"/><text x="104" y="238" text-anchor="middle" font-size="14">C<tspan dy="3.6" font-size="10.4">β</tspan></text><path d="M92 236L76 240" fill="none" stroke="var(--ink)" stroke-width="1.7"/><text x="69" y="246" text-anchor="middle" font-size="14" fill="var(--kaki)" font-weight="700">H</text><path d="M74 250L80 256" fill="none" stroke="var(--kaki)" stroke-width="1.4" stroke-dasharray="3 3"/><path d="M183 258L209 258" fill="none" stroke="var(--ink)" stroke-width="1.6"/><path d="M176 258L185 254.2L185 261.8Z" fill="var(--ink)"/><path d="M216 258L207 261.8L207 254.2Z" fill="var(--ink)"/><text x="272" y="268" text-anchor="middle" font-size="15" font-weight="700">M</text><path d="M272 252L272 240" fill="none" stroke="var(--ink)" stroke-width="1.7"/><text x="272" y="236" text-anchor="middle" font-size="14" fill="var(--kaki)" font-weight="700">H</text><path d="M282 262L304 262" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-dasharray="3 3"/><text x="314" y="250" text-anchor="middle" font-size="14">C</text><text x="314" y="284" text-anchor="middle" font-size="14">C</text><path d="M312 255L312 271" fill="none" stroke="var(--ink)" stroke-width="1.5"/><path d="M316 255L316 271" fill="none" stroke="var(--ink)" stroke-width="1.5"/><text x="8" y="320" font-size="13" fill="var(--move)" font-weight="700">σ-bond metathesis</text><text x="432" y="320" text-anchor="end" font-size="12" fill="var(--muted)">d<tspan dy="-4.3" font-size="8.9">0</tspan><tspan dy="4.3"> metals: no change of ox. state</tspan></text><text x="94" y="362" text-anchor="middle" font-size="14.5">L<tspan dy="3.8" font-size="10.7">n</tspan><tspan dy="-3.8">M–R  +  H–H</tspan></text><path d="M166 357L187 357" fill="none" stroke="var(--ink)" stroke-width="1.6"/><path d="M194 357L185 360.8L185 353.2Z" fill="var(--ink)"/><text x="224" y="346" text-anchor="middle" font-weight="700">M</text><text x="268" y="346" text-anchor="middle" font-weight="700">R</text><text x="224" y="376" text-anchor="middle" fill="var(--kaki)" font-weight="700">H</text><text x="268" y="376" text-anchor="middle" fill="var(--kaki)" font-weight="700">H</text><path d="M234 342L259 342" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-dasharray="3 3"/><path d="M234 371L259 371" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-dasharray="3 3"/><path d="M224 349L224 362" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-dasharray="3 3"/><path d="M268 349L268 362" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-dasharray="3 3"/><text x="288" y="342" text-anchor="middle" font-size="14">‡</text><path d="M302 357L323 357" fill="none" stroke="var(--ink)" stroke-width="1.6"/><path d="M330 357L321 360.8L321 353.2Z" fill="var(--ink)"/><text x="386" y="362" text-anchor="middle" font-size="14.5">L<tspan dy="3.8" font-size="10.7">n</tspan><tspan dy="-3.8">M–H + R–H</tspan></text></svg>
@@ -19,7 +19,7 @@ A chess game has thousands of positions but only six kinds of pieces. Organometa
 
 两个数都不变，两根 σ 键交换 → σ 键复分解（常见于 d^0）。
 
-## Oxidative addition and reductive elimination | Weller ch. 24
+## Oxidative addition and reductive elimination | Weller 24.22
 A molecule A–B is split, and both halves bind to the metal. The metal loses two of its own electrons to make the new bonds, so its oxidation state rises by **two**, and so does its coordination number.
 
 It needs an electron-rich metal with an empty place, typically d^8 or d^{10} with 16 or 14 electrons. The classic is Vaska’s complex:
@@ -30,7 +30,7 @@ It needs an electron-rich metal with an empty place, typically d^8 or d^{10} wit
 
 **Reductive elimination** is the reverse. Two groups that stand **cis** join and leave. It forms the new C–C or C–H bond in most catalytic processes. Bulky ligands and electron-poor metals make it faster.
 
-## Insertion: really a migration | Weller ch. 24
+## Insertion: really a migration | Weller 24.24–24.25
 In {[Mn(CH3)(CO)5]} the methyl group can move to a neighboring CO:
 
 !eq {[Mn(CH3)(CO)5]} + CO -> {[Mn(COCH3)(CO)5]}
@@ -46,14 +46,20 @@ Alkenes insert into M–H bonds in the same way and give alkyl groups. Both atom
 2. **The {^{13}CO}** enters this place, *cis* to the new acetyl group.
 3. **Answer:** no. The label sits in a **terminal CO, *cis* to acetyl**.
 
-## β-hydride elimination, the way alkyls die | Weller ch. 24
+## β-hydride elimination, the way alkyls die | Weller 24.25
 Many metal alkyls fall apart quickly. A hydrogen atom on the second carbon (β) moves to the metal, and an alkene is set free. Three conditions must hold:
 
 !copy β-hydride elimination needs **1. a hydrogen atom on the β carbon, 2. an empty place *cis* on the metal, 3. M–C–C–H in one plane (*syn*)**
 
 If one is missing, the alkyl is stable. So {CH3}, {CH2Ph}, {CH2C(CH3)3} and {CH2Si(CH3)3} have no β-H and make stable complexes. An 18-electron complex without a free place is safe as well. And small rings such as a metallacyclopentane cannot reach the plane.
 
-## σ-bond metathesis | Weller ch. 24
+## When there is no β hydrogen | Weller 24.26
+An alkyl group without β-H is safer, but not safe for ever. The metal can take other hydrogen atoms.
+
+- **α-elimination.** A hydrogen atom of the *first* carbon atom leaves, and a carbene M=CHR is left. Schrock wanted to put five {CH2C(CH3)3} groups on tantalum. One of them took an α-H from its neighbor and left as an alkane. The product was {(t-BuCH2)3Ta=CH(t-Bu)}, the first carbene of its kind.
+- **Cyclometallation.** The metal takes a C–H bond further out (γ or δ), and a ring closes that contains the metal. It is an oxidative addition inside the molecule. When {[IrCl(PPh3)3]} is heated, iridium grips an *ortho* C–H bond of one of its own phenyl groups.
+
+## σ-bond metathesis | Weller 24.23
 Early metals with d^0 have no electrons to give, so oxidative addition is impossible. They have another trick. Four atoms form a square, and the two σ bonds change partners in one step:
 
 !eq {[Cp2LuCH3]} + {H2} -> {[Cp2LuH]} + {CH4}
