@@ -93,9 +93,9 @@ button:disabled { color: var(--muted); background: none; border-color: var(--lin
 .views button { min-height: 36px; padding: 4px 14px; font: 600 var(--t-ui)/1.4 var(--body); color: var(--ink); background: none; border: 0; border-radius: calc(var(--r) - 1px); cursor: pointer; }
 .views button:hover { background: color-mix(in srgb, var(--surface) 60%, transparent); }
 .views [aria-pressed="true"], .views [aria-pressed="true"]:hover { color: var(--accent); background: var(--surface); box-shadow: 0 1px 2px color-mix(in srgb, var(--black) 16%, transparent); }
-.progress { display: inline-flex; align-items: center; gap: 10px; font-size: var(--t-small); color: var(--muted); }
-.ticks { display: inline-flex; gap: 3px; }
-.ticks i { width: 14px; height: 14px; background: var(--pale); border-radius: var(--r-cell); }
+.progress { display: inline-flex; align-items: center; gap: 10px; min-width: 0; font-size: var(--t-small); color: var(--muted); white-space: nowrap; }
+.ticks { display: inline-flex; align-items: center; gap: 3px; min-width: 0; }
+.ticks i { width: 14px; aspect-ratio: 1; background: var(--pale); border-radius: var(--r-cell); } /* smaller in a note with many sections, so that the words keep their room */
 .ticks .on { background: var(--fill); }
 .howto { font-size: var(--t-ui); color: var(--muted); }
 .howto summary { width: fit-content; padding: 4px 0; color: var(--accent); cursor: pointer; }
