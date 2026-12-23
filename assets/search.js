@@ -21,13 +21,13 @@ window.noteSearch = ({ input, out, root = '', first = '', busy = () => {} }) => 
   /** Cuts a note into lines, each with the card it stands in. Sections and cards are counted the way note.js counts them. */
   function cut(source) {
     const found = [];
-    let sec = 0, card = 0, section = '', name = '', dashes = 0, drawing = false;
+    let sec = 0, card = 0, section = '', name = '', dashes = 0, markup = false;
     const add = (text, head = 0) => { const p = plain(text); if (p) found.push({ id: card ? `s${sec}-c${card}` : sec ? `s${sec}` : '', section, name, text: p, low: lower(p), head }); };
     for (const raw of source.split(/\r?\n/)) {
       const line = raw.trim();
       if (dashes < 2) { if (line === '---') dashes++; continue; }
-      if (line.startsWith('<svg')) drawing = true;
-      if (drawing) { if (!line) drawing = false; continue; }
+      markup = line !== '' && (markup || line.startsWith('<')); // a drawing or a program runs to the next empty line
+      if (markup) continue;
       const [, mark, rest = ''] = /^(#{1,3}|===|\?|:|!\w+)(?:\s+(.*))?$/.exec(line) ?? [];
       const title = plain(rest.split(' | ')[0]);
       if (mark === '#') { sec++; card = 0; section = title; name = ''; add(rest.split(' | ')[0], 2); }
