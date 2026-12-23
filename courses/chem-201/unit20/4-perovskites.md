@@ -74,5 +74,5 @@ holes in the copper oxide sheets :: average above +2
 ? How many oxygen atoms per formula are missing in {YBa2Cu3O7} compared with a perovskite? | three cells
 : Three cells {ABO3} would be {A3B3O9}. With seven O atoms **two are missing**. The empty places lie around Y and between Cu atoms.
 
-? {NaNbO3} and {KNbO3} are ferroelectric, {ReO3} and {LaMnO3} are not. What do Ti(IV) and Nb(V) have in common? | harder
+? {BaTiO3} and {KNbO3} are ferroelectric, {ReO3} and {LaMnO3} are not. What do Ti(IV) and Nb(V) have in common? | harder
 : They are **d^0**. Their empty d orbitals can form a stronger bond with one O atom when the ion moves toward it. With d electrons this gain is lost.

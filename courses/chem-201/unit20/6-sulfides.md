@@ -72,8 +72,8 @@ gap :: smaller than in oxides
 ? {MoS2} is a semiconductor, {NbS2} a metal, though the slabs look alike. Explain. | one electron
 : Mo(IV) is d^2: the lowest band of the trigonal prism is **full**. Nb(IV) is d^1: the band is **half full**.
 
-? Predict whether {K} and {Cl2} should both react with {MoS2} and with graphite. | who gives, who takes
-: Graphite: **both** (it can take and give). {MoS2}: potassium gives electrons to the empty band and enters. Chlorine cannot take electrons from the full band without breaking S out: it **destroys** the slab.
+? Predict whether {K} and {Br2} should both react with {MoS2} and with graphite. | who gives, who takes
+: Graphite: **both** (it can take and give). {MoS2}: potassium gives electrons to the empty band and enters. Bromine cannot take electrons from the full band without attacking S: it **destroys** the slab.
 
 ? {FeS2} is heated and gives off sulfur. What is left, and why does {FeO2} not exist? | harder
 : 2 S–S units lose sulfur: **FeS** (nearly) is left. {FeO2} would need Fe(IV), or a peroxide of {Fe^2+}. Peroxide oxidizes {Fe^2+} at once. Disulfide does not.

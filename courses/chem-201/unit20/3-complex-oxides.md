@@ -77,7 +77,7 @@ normal :: Cr(III) as B, or no LFSE at all
 : In the octahedra of {Fe3O4} there are {Fe^2+} **and** {Fe^3+} next to each other. An electron can hop without changing the total energy. {Fe2O3} has only {Fe^3+}.
 
 ? Emerald and ruby both contain {Cr^3+} in an octahedron of O atoms. Emerald is green, ruby red. What differs? | Δ_o
-: The size of the hole. In ruby {Cr^3+} is squeezed into the small place of {Al^3+}, and **Δ_o is larger**. The absorption bands lie at shorter wavelengths, and red passes.
+: The size of the hole. In both {Cr^3+} takes the place of the smaller {Al^3+}. In ruby the O atoms give way less, they stay closer, and **Δ_o is larger**. The absorption bands lie at shorter wavelengths, and red passes.
 
 ? A window darkens when a small voltage pushes {Li+} into a film of {WO3}. Write the reaction, and say why it becomes blue. | electrons in the band
 : {WO3} + x {Li+} + x {e-} -> {Li_xWO3}. The electrons go to tungsten: W(V) next to W(VI). Light of long wavelength moves them from one to the other, so red is absorbed, and it looks **blue**.
