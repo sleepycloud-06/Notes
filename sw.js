@@ -14,7 +14,9 @@ async function answer(request, library) {
     if (kept && (kept.type !== 'opaque' || request.mode === 'no-cors')) return kept; // a page may not read an opaque copy
   }
   try {
-    const fresh = await fetch(library ? new Request(request.url, { mode: 'cors', credentials: 'omit' }) : request); // so every copy can be read later
+    // Libraries: so every copy can be read later. The site's own files: always ask whether there is a newer one, because browsers
+    // may keep them for ten minutes, and a new page with old scripts stays empty.
+    const fresh = await fetch(library ? new Request(request.url, { mode: 'cors', credentials: 'omit' }) : new Request(request, { cache: 'no-cache' }));
     if (fresh.ok) cache.put(request, fresh.clone()).catch(() => { /* no room: only the copy is missing */ });
     return fresh;
   } catch (error) {
