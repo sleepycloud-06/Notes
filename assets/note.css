@@ -123,7 +123,7 @@ button:disabled { color: var(--muted); background: none; border-color: var(--lin
 .partdiv h2 { font-size: var(--t-part); }
 .sechead { display: flex; gap: 16px; align-items: flex-start; }
 .sub { margin-top: 6px; }
-.sub:empty, .sec-tag:empty { display: none; } /* it was only in Chinese */
+.sub:empty, .sec-tag:empty { display: none; } /* it was only in Chinese, or said nothing new */
 .partdiv .sub { margin: 0; }
 .part, .seal { display: grid; flex: none; place-items: center; min-width: var(--size); height: var(--size); box-sizing: border-box; color: var(--on); background: var(--fill); border-radius: var(--r); }
 .part { --size: 40px; font: var(--head-w) 22px/1 var(--head); }
@@ -192,7 +192,6 @@ svg .f-b { font-weight: 700; }
 svg .f-c { font-family: KaTeX_Caligraphic, serif; }
 svg .f-s { font-family: KaTeX_Size1, "STIX Two Math", "Cambria Math", serif; }
 .rv .katex-base { margin: .1em 0; } /* tall formulas on neighboring lines keep apart */
-.eq.copy:has(.katex) { min-width: 186px; padding-top: 17px; } /* room for the label above a tall or short formula */
 
 /* ---------- figures ---------- */
 .fig { display: grid; gap: 8px; justify-items: center; min-width: 0; margin: 0; padding: 12px 0; }
@@ -220,17 +219,19 @@ tbody th { padding-top: 16px; font: var(--sub-w) 17px/1.3 var(--sub); color: var
 .rtable td:first-child { min-width: 180px; }
 table:has(.katex), table:has(.katex) td:first-child { min-width: 0; } /* a table of formulas is only as wide as they are */
 
-/* ---------- 朱批: the one color that means "write this down" ---------- */
-.copy { position: relative; }
-.copy::before { content: "抄 Write this down"; position: absolute; z-index: 1; top: -13px; left: 20px; padding: 0 10px; font: 600 var(--t-small)/26px var(--body); color: var(--surface); background: var(--copy); border-radius: var(--r-s); }
-[data-lang="zh"] .copy::before { content: "抄下来"; }
+/* ---------- 朱批: the one color that means "write this down". The top of every note says so, and the frames need no label ---------- */
 .rcard.copy, .copybox, .eq.copy { background: var(--copy-bg); border: 1.5px solid var(--copy); border-radius: var(--r-m); }
-.rcard.copy { margin: 12px 0; padding: 32px clamp(16px, 3vw, 28px) 24px; }
+.rcard.copy { padding: 24px clamp(16px, 3vw, 28px); }
 .rcard.copy .rhead h3 { color: var(--copy); }
-.copybox { margin: 12px 0 4px; padding: 22px 18px 14px; }
+/* "In your notebook" says no more than the frame, so it is not shown and takes no room (build.js), unless the reader gave it words of
+   their own or is changing titles. The number of such a card stands in the corner. */
+body:not(.editing) .said:not([data-own]) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; -webkit-user-select: none; user-select: none; }
+body:not(.editing) .rhead:has(> .said):not(:has(> [data-own])) { display: contents; }
+body:not(.editing) .rhead:has(> .said):not(:has(> [data-own])) > .sec-tag { position: absolute; top: 6px; right: 12px; font-size: 14px; line-height: 1; }
+.copybox { margin: 4px 0; padding: 14px 18px; }
 .copybox .tablewrap { border-color: var(--copy); }
 .copybox thead th { color: var(--copy); border-color: var(--copy-line); }
-.eq.copy { margin-top: 12px; min-width: 200px; padding: 20px 22px 16px; overflow: visible; }
+.eq.copy { padding: 14px 22px; }
 .rv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 28px 32px; }
 .rv { display: grid; gap: 10px; align-content: start; min-width: 0; }
 .rv.wide { grid-column: 1 / -1; }
@@ -431,7 +432,7 @@ mark { padding: 0 1px; color: inherit; background: color-mix(in srgb, #f5c400 38
 /* a phone shows one section of a note at a time */
 .paged main[data-view="all"] > .hero.past { display: none; }
 .paged main[data-view="all"] > :is(section, .partdiv, footer, .turn):not(.shown) { display: none; }
-@media (max-width: 640px) { html .katex-display { overflow: auto hidden; margin-block: 4px; padding-block: 4px; } html .katex.long { white-space: normal; } .eq.copy .katex:has(.mtable) { display: block; overflow: auto hidden; } .katex-base { margin: .12em 0; } table:has(.katex) :is(th, td) { padding: 9px 7px; } } /* a phone may also break a long formula in a sentence. Fixed lines cannot break, so they scroll inside their frame */
+@media (max-width: 640px) { html .katex-display { overflow: auto hidden; margin-block: 4px; padding-block: 4px; } html .katex.long { white-space: normal; } .katex-base { margin: .12em 0; } table:has(.katex) :is(th, td) { padding: 9px 7px; } } /* a phone may also break a long formula in a sentence */
 @media (max-width: 345px) { html .katex { font-size: .95em; } .katex .sign { font-size: calc(1em / .95); } } /* the smallest phones: long products do not break */
 @media (pointer: coarse) { .howto summary { padding-block: 10px; } }
 @media (prefers-reduced-motion: reduce) { .sidebar, .theme i, .theme i::before { transition: none; } }

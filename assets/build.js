@@ -6,12 +6,16 @@ window.noteBuild = (root) => {
   const gaps = (html) => html.replace(/ · /g, '<i class="gap"></i>'); // "Chem 220 · Chapter 3" is set with space instead of dots
   // ---------- the note's text becomes the page (AGENTS.md explains the format) ----------
   const large = (s) => s.replace(/\\\(/g, '\\(\\displaystyle '); // a formula on its own line has full-size fractions and integrals
+  /* A red frame says by itself that its card is worth writing down. So a card called "In your notebook" shows no title: it is only there
+     for the index, for screen readers and to be renamed. Words of its own beside it, such as "the five numbers to know by heart", become
+     the title. The ones below say nothing more, and are left out. A number stays, because other cards refer to it. */
+  const PLAIN = /^(in your notebook|review notes)$/i, SAID = /(^| · )(drawings first, then the why|what to write down by hand|the lecture in short|the steps|the record of this lab|the rules behind these questions)$/i;
   function compose(source, here) {
     const times = {};
-    /** A heading the reader can rename. The rest of the page finds it by its original text. */
-    const heading = (tag, className, src, key) => {
+    /** A heading the reader can rename. The rest of the page finds it by its original text. `shown` is what stands there instead. */
+    const heading = (tag, className, src, key, shown = src) => {
       const n = (times[src] = (times[src] ?? 0) + 1); // "Common confusions" stands in every section: each one is renamed by itself
-      return named(el(tag, { className }), key ?? `${here}|${src}${n > 1 ? `|${n}` : ''}`, src, true, /^(kicker|sub|pk|sec-tag)$/.test(className) ? gaps : undefined);
+      return named(el(tag, { className }), key ?? `${here}|${src}${n > 1 ? `|${n}` : ''}`, shown, true, /^(kicker|sub|pk|sec-tag)$/.test(className) ? gaps : undefined);
     };
     const lines = source.split(/\r?\n/), make = (tag, className = '', html = '') => el(tag, { className, innerHTML: html });
     const cut = (s) => { const k = s.indexOf(' | '); return k < 0 ? [s, ''] : [s.slice(0, k).trim(), s.slice(k + 3).trim()]; };
@@ -85,14 +89,16 @@ window.noteBuild = (root) => {
       } else if (mark === '##') {
         kind = /^\[(copy|practice)\]/.exec(title)?.[1] ?? (/^(traps|common (confusions|mistakes))/i.test(title) ? 'traps' : '');
         block = example = question = answer = undefined;
-        const name = heading(section ? 'h3' : 'h2', '', title.replace(/^\[\w+\]\s*/, ''));
+        const called = title.replace(/^\[\w+\]\s*/, ''), plain = kind === 'copy' && PLAIN.test(called);
+        const [, number = '', words = ''] = plain ? /^([\d.]+(?= · |$))?(?: · )?(.*)$/.exec(note.replace(SAID, '')) : [];
+        const name = heading(section ? 'h3' : 'h2', plain && !words ? 'said' : '', called, undefined, words ? words[0].toUpperCase() + words.slice(1) : called);
         if (!section) { // before the first section: the box at the top
           const box = make('section', 'scope');
           box.append(card = el('div', { className: 'rulesbox' }, name));
           page.push(box);
           continue;
         }
-        card = el('article', { className: kind === 'copy' ? 'rcard copy' : 'rcard' }, el('div', { className: 'rhead' }, name, note ? heading('span', 'sec-tag', note) : ''));
+        card = el('article', { className: kind === 'copy' ? 'rcard copy' : 'rcard' }, el('div', { className: 'rhead' }, name, note ? heading('span', 'sec-tag', note, undefined, plain ? number : note) : ''));
         card.id = `s${sections}-c${++cards}`;
         shelf.append(card);
         if (kind === 'copy') card.append(make('div', 'rv-grid'));
