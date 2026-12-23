@@ -133,7 +133,7 @@ window.noteSearch = ({ input, out, root = '', first = '', busy = () => {} }) => 
       ...groups.slice(0, all ? 60 : 10).map(({ item, name, best }) => el('section', { className: 'hit-note' },
         el('a', { className: 'hit-title', href: `${root}courses/${item.page}` }, el('b', { innerHTML: inline(name) }), el('span', {}, mine.titles[`name:${item.course.id}`] ?? item.course.name)),
         el('ul', {}, best.length ? '' : el('li', {}, el('span', { className: 'more' }, say('Found in the title or topics of this note.'))), ...best.slice(0, few).map(({ line }) => el('li', {}, el('a', { className: 'hit', href: `${root}courses/${item.page}#${line.id}`, onclick: () => { try { sessionStorage.setItem('notes-find', input.value); } catch { /* the card still opens */ } } },
-          el('span', { className: 'where' }, [line.section, line.name !== line.text && line.name].filter(Boolean).map(sayTitle).join(say(', ')) || say('At the start')), snippet(line, words)))),
+          el('span', { className: 'where' }, [line.section, line.name !== line.text && line.name].filter(Boolean).map((words) => sayTitle(words)).join(say(', ')) || say('At the start')), snippet(line, words)))),
         best.length > few ? el('li', {}, el('span', { className: 'more' }, say('and {n} more', { n: best.length - few }))) : ''))),
       !all && (groups.length > 10 || groups.some((g) => g.best.length > few)) ? el('button', { type: 'button', className: 'plain', onclick: () => { all = true; show(); } }, say('Show every place')) : '',
       !groups.length && loaded === notes.length ? el('p', {}, say('Nothing found, not even with a similar spelling. Try one shorter word, or its name in the other language.')) : '');

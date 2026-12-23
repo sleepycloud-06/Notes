@@ -122,9 +122,8 @@ window.tools = (() => {
       const pick = (i) => {
         const [symbol, english, chinese, weight, shell, en, ie, r] = all[i], z = i + 1, [row, col] = spot(z);
         cells.forEach((c, k) => { c.setAttribute('aria-pressed', k === i); c.tabIndex = k === i ? 0 : -1; });
-        const facts = [[say('Atomic weight'), weight], [say('Electrons'), el('span', { innerHTML: shells(shell) })], [say('Place'), row > 8 ? say('period {n}, f block', { n: row - 3 }) : say('period {n}, group {group}', { n: row, group: col })], [say('Electronegativity'), en ? en.toFixed(2) : say('not known')], [say('First ionization energy'), ie ? `${ie} kJ/mol` : say('not known')], [say('Covalent radius'), r ? `${r} pm` : say('not known')]];
-        const names = [el('span', { lang: 'en' }, english), el('span', { lang: 'zh' }, chinese)], [first, second] = window.CHINESE ? names.reverse() : names;
-        about.replaceChildren(el('div', { className: `pt-big ${block(z)}` }, el('span', {}, z), el('b', {}, symbol)), el('div', {}, el('h3', {}, first, el('small', {}, second)), el('dl', {}, ...facts.map(([k, v]) => el('div', {}, el('dt', {}, k), el('dd', {}, v))))));
+        const facts = [[say('Atomic weight'), weight], [say('Electrons'), el('span', { innerHTML: shells(shell) })], [say('Place'), row > 8 ? say('period {n}, f block', { n: row - 3 }) : say('period {n}, group {group}', { n: row, group: col })], window.CHINESE ? [say('Name in English'), el('span', { lang: 'en' }, english)] : [say('Name in Chinese'), el('span', { lang: 'zh' }, chinese)], [say('Electronegativity'), en ? en.toFixed(2) : say('not known')], [say('First ionization energy'), ie ? `${ie} kJ/mol` : say('not known')], [say('Covalent radius'), r ? `${r} pm` : say('not known')]];
+        about.replaceChildren(el('div', { className: `pt-big ${block(z)}` }, el('span', {}, z), el('b', {}, symbol)), el('div', {}, el('h3', {}, window.CHINESE ? chinese : english), el('dl', {}, ...facts.map(([k, v]) => el('div', {}, el('dt', {}, k), el('dd', {}, v))))));
       };
       const paint = (how) => {
         const [, unit, at] = COLORS[how], known = at ? all.map((x) => x[at]).filter(Boolean) : [], low = Math.min(...known), high = Math.max(...known);

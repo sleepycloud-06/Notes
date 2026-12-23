@@ -123,6 +123,7 @@ button:disabled { color: var(--muted); background: none; border-color: var(--lin
 .partdiv h2 { font-size: var(--t-part); }
 .sechead { display: flex; gap: 16px; align-items: flex-start; }
 .sub { margin-top: 6px; }
+.sub:empty, .sec-tag:empty { display: none; } /* it was only in Chinese */
 .partdiv .sub { margin: 0; }
 .part, .seal { display: grid; flex: none; place-items: center; min-width: var(--size); height: var(--size); box-sizing: border-box; color: var(--on); background: var(--fill); border-radius: var(--r); }
 .part { --size: 40px; font: var(--head-w) 22px/1 var(--head); }

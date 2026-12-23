@@ -24,7 +24,7 @@ Styles are separate from the notes, so a new one never changes a note. To get on
 
 ## Chinese or English
 
-Open **Settings** on any page and choose **English** or **中文**. This changes the menus, buttons and messages, and the headings that all notes share. The text of a note stays in the language it was written in.
+Open **Settings** on any page and choose **English** or **中文**. This changes the menus, buttons and messages, and the headings that all notes share. The text of a note stays in the language it was written in. The Chinese name beside an English heading shows only in Chinese.
 
 ## The same marks and notes on every device
 

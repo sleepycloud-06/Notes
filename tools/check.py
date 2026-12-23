@@ -396,6 +396,7 @@ def check_words(add):
         add(f"assets/{name}", [f'"{words}" is only in English: write say(\'{words}\') and add the Chinese to assets/zh.js' for words in bare])
     names, everything = lambda words: set(re.findall(r"\{(\w+)\}", words)), "".join(code.values())
     errors = [f'has no Chinese for "{words}", from {name}' for words, name in said.items() if words not in chinese]
+    errors += [f'"{words}", from {name}, mixes English and Chinese' for words, name in said.items() if re.search(r"[\u3400-\u9fff]", words)]
     errors += [f'"{words}" needs the same {{names}} in both languages' for words, zh in chinese.items() if names(words) != names(zh)]
     errors += [f'"{words}" is no longer said anywhere' for words in chinese if words not in said and words[0] != "#" and f'"{words}"' not in everything and f"{words}:" not in everything]   # "# …" is a heading of the notes
     add("assets/zh.js", errors)

@@ -169,6 +169,7 @@ To change an existing style, edit only its file. To remove one, delete its file 
 The owner can switch the site between English and Chinese in the settings. This changes its menus, buttons and messages. The text of a note stays in the language it was written in.
 
 - The headings that all notes share have a Chinese name, such as "Check yourself", "In your notebook", "Common confusions", "Exam-style problems" and "Worked example". Write them exactly like this, as the template does. Otherwise they stay English.
+- **One label, one language.** No button, title or remark of the site mixes the two. If a heading of an English note should also give its Chinese name, write it after ` · `, as in `### Wave equation · 波动方程` or `# The wave equation | Lecture 17 · 波动方程`. It shows only while the site is in Chinese. A block that explains something in Chinese (`### 讲解: 标题`) is Chinese throughout.
 - If you change the site itself, write every word that it says as `say('English words')`, with `{names}` for what is filled in, and `plural(n, 'question')` for a number of things. Add the Chinese to `assets/zh.js`. `tools/check.py` finds what is missing.
 
 ## What the owner adds, and sync
