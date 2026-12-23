@@ -99,7 +99,7 @@
   /** A color of the style as numbers, whatever way it is written. */
   const color = (value) => { probe.style.color = value; dot.clearRect(0, 0, 1, 1); dot.fillStyle = '#000'; dot.fillStyle = getComputedStyle(probe).color; dot.fillRect(0, 0, 1, 1); return [...dot.getImageData(0, 0, 1, 1).data].slice(0, 3); };
   const rgba = (c, a = 1) => `rgba(${c[0]},${c[1]},${c[2]},${a})`, circle = (x, y, r) => { pen.beginPath(); pen.arc(x, y, Math.max(0, r), 0, TAU); };
-  const easel = { pen, circle, rgba, mix, TAU, ink: null, W: 0, H: 0, dark: false }, looks = window.looks(easel);
+  const easel = { pen, circle, rgba, mix, TAU, ink: null, W: 0, H: 0, dpr: 1, dark: false }, looks = window.looks(easel);
   let look = looks(), ink = null;
   const dye = () => {
     const html = document.documentElement, names = (list) => Object.fromEntries(list.map((name) => [name, color(`var(--${name})`)]));
@@ -189,7 +189,7 @@
   const tick = (now) => {
     asked = 0;
     for (const m of [...moves]) { const t = clamp(0, (now - m.from) / m.ms, 1); m.step(m.ease(t)); if (t === 1) { moves = moves.filter((x) => x !== m); m.end?.(); } }
-    if (swing()) redraw();
+    if (swing(now)) redraw();
     draw();
     if (moves.length) redraw();
   };
@@ -206,12 +206,20 @@
   const cloth = new Map(flowers.map((f) => [f, []]));
   for (const { own } of lands) own.forEach((f, n) => { const last = own[n - 1]; if (last) { cloth.get(f).push([last, .3]); cloth.get(last).push([f, .3]); } });
   for (const [a, b, n] of near) { const s = Math.min(.12, n * .03) * (a.k === b.k ? 1 : .5); cloth.get(a).push([b, s]); cloth.get(b).push([a, s]); }
-  const swing = () => {
+  let beat = 0, owed = 0; // when they moved last, and how many steps they are behind: 60 a second, however many pictures the screen shows
+  const swing = (now) => {
     if (!held && !flowers.some((f) => f.dx || f.dy)) return false;
+    owed = Math.min(6, beat ? owed + (now - beat) * .06 : 1);
+    beat = now;
+    let busy = !!held || !still.matches;
+    for (; busy && owed >= 1; owed--) busy = tug();
+    if (!busy) { beat = 0; for (const f of flowers) f.dx = f.dy = f.vx = f.vy = 0; }
+    return busy;
+  };
+  const tug = () => {
     let busy = !!held;
     for (const f of flowers) { if (f === held) continue; let ax = -f.dx * .05, ay = -f.dy * .05; for (const [o, s] of cloth.get(f)) { ax += (o.dx - f.dx) * s * .3; ay += (o.dy - f.dy) * s * .3; } f.vx = (f.vx + ax) * .8; f.vy = (f.vy + ay) * .8; }
     for (const f of flowers) { if (f !== held) { f.dx += f.vx; f.dy += f.vy; } if (Math.abs(f.dx) + Math.abs(f.dy) + Math.abs(f.vx) + Math.abs(f.vy) > .06) busy = true; }
-    if (!busy) for (const f of flowers) f.dx = f.dy = f.vx = f.vy = 0;
     return busy;
   };
 
@@ -617,7 +625,7 @@
     const w = sky.clientWidth, h = sky.clientHeight;
     if (!w || !h || (w === W && h === H && dpr === Math.min(2, devicePixelRatio || 1))) return;
     const fresh = !W;
-    dpr = Math.min(2, devicePixelRatio || 1); W = easel.W = w; H = easel.H = h;
+    dpr = easel.dpr = Math.min(2, devicePixelRatio || 1); W = easel.W = w; H = easel.H = h;
     canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
     const ratio = clamp(.6, w / free(), 1.9);
     if (Math.abs(Math.log(ratio / (shape || 1e-9))) > .3) { shape = ratio; arrange(ratio); }

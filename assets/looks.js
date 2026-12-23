@@ -12,9 +12,22 @@ window.looks = (easel) => {
   const dashed = (dash, act) => { pen.setLineDash(dash); act(); pen.setLineDash([]); };
   /** The number of a note, in the middle of whatever stands for it. */
   const count = (x, y, size, no, how) => { if (!no || size < 9) return; pen.fillStyle = how; pen.font = `${easel.ink.head[1]} ${size}px ${easel.ink.head[0]}`; pen.textAlign = 'center'; pen.textBaseline = 'alphabetic'; pen.fillText(no, x, y + pen.measureText('8').actualBoundingBoxAscent / 2); };
-  /** From the color of one course to that of the other, faint at the ends if the line arrives in the middle of others. */
-  const blend = ([p, , , q], a, b, faint) => { const g = pen.createLinearGradient(...p, ...q), end = faint ? .14 : 1; for (const [stop, c, full] of [[0, a, end], [.28, a, 1], [.72, b, 1], [1, b, end]]) g.addColorStop(stop, rgba(c.fill, full)); return g; };
-  const hue = (way, { a, b, own, faint }) => (own || !a || !b ? rgba(easel.ink.plum) : blend(way, a, b, faint));
+  /** From the color of one course to that of the other, faint at the ends if the line arrives in the middle of others. It is kept, and runs from 0 to 1: see link(). */
+  const blends = new Map();
+  const blend = (a, b, faint) => {
+    const key = `${a.fill} ${b.fill} ${faint}`, end = faint ? .14 : 1;
+    if (!blends.has(key)) { const g = pen.createLinearGradient(0, 0, 1, 0); for (const [stop, c, full] of [[0, a, end], [.28, a, 1], [.72, b, 1], [1, b, end]]) g.addColorStop(stop, rgba(c.fill, full)); blends.set(key, g); }
+    return blends.get(key);
+  };
+  /** Draws the connection that was just traced. The pen is stretched along its way, so that one blend serves all lines between two courses: hundreds of new ones for every picture are slow. */
+  const link = ([p, , , q], { a, b, own, faint }, wide, dash = []) => {
+    const plain = own || !a || !b ? easel.ink.plum : a.fill === b.fill && !faint ? a.fill : null, x = q[0] - p[0], y = q[1] - p[1], far = plain ? 1 : Math.hypot(x, y) || 1, { dpr } = easel;
+    if (!plain) pen.setTransform(x * dpr, y * dpr, -y * dpr, x * dpr, p[0] * dpr, p[1] * dpr);
+    if (dash.length) pen.setLineDash(dash.map((d) => d / far));
+    stroke(plain ? rgba(plain) : blend(a, b, faint), wide / far);
+    if (dash.length) pen.setLineDash([]);
+    pen.setTransform(dpr, 0, 0, dpr, 0, 0);
+  };
   const spikes = (n, r, inner, turn = -PI / 2) => Array.from({ length: 2 * n }, (_, i) => { const t = turn + i * PI / n, d = i % 2 ? inner : r; return [cos(t) * d, sin(t) * d]; });
   const wait = (r) => stroke(rgba(easel.ink.copy), max(1.2, r * .48)); // a question to review: a ring in the color of what to write down
 
@@ -30,7 +43,7 @@ window.looks = (easel) => {
     /** The way through a course, from note to note. */
     path(points, { c, s }) { trace(points); stroke(rgba(c.fill, .45), 1.5 * s); },
     /** A connection. `a` and `b` are the colors of its ends, `own` is one of the reader. */
-    line(way, how) { curve(way); stroke(hue(way, how), how.wide); },
+    line(way, how) { curve(way); link(way, how, how.wide); },
     /** A section around its note, full when it is done. `turn`: the way it points. */
     petal(x, y, r, { c, full, wait: due }) { circle(x, y, r); fill(rgba(full ? c.fill : c.pale)); if (due) wait(r); },
     /** A note. `place` counts the notes of its course, `ring` is how far away its sections are. */
@@ -66,7 +79,7 @@ window.looks = (easel) => {
       paint(tone(grass, p1, .5), -5.6); paint(tone(grass, p5, .6), -6.6);
     },
     path(points, { s }) { trace(points); stroke(rgba(easel.ink.p1), 4.4 * s); trace(points); stroke(rgba(easel.ink.p5), 2.4 * s); },
-    line(way, how) { curve(way); if (how.near) return stroke(hue(way, how), how.wide); dashed([5, 5], () => stroke(hue(way, how), how.wide * 1.1)); },
+    line(way, how) { curve(way); if (how.near) link(way, how, how.wide); else link(way, how, how.wide * 1.1, [5, 5]); },
     petal(x, y, r, { c, full, wait: due }) { circle(x, y, r * .92); fill(rgba(full ? c.fill : easel.ink.p5)); stroke(rgba(c.fill), max(.8, r * .3)); if (due) wait(r); },
     disc(x, y, r, { c, no }) { circle(x, y, r * 1.08); fill(rgba(easel.ink.p5)); stroke(rgba(c.fill), max(1, r * .1)); circle(x, y, r * .86); fill(rgba(c.fill)); count(x, y, r * 1.02, no, rgba(c.on)); },
   };
@@ -123,7 +136,7 @@ window.looks = (easel) => {
   const waves = {
     land(area, { c, at: [x, y], k }) { const { page, p1, p2 } = easel.ink; pen.fillStyle = pen.strokeStyle = solid(page, c.fill, .08); area(15); pen.fillStyle = pen.strokeStyle = dots(tone(page, c.fill, .42), { x, y }); area(15); },
     path(points, { c, s }) { trace(points); stroke(rgba(c.fill, .8), 2 * s); },
-    line(way, how) { curve(way); press(() => stroke(hue(way, how), how.wide * 1.15)); },
+    line(way, how) { curve(way); press(() => link(way, how, how.wide * 1.15)); },
     petal(x, y, r, { c, full, wait: due }) { circle(x, y, r); fill(rgba(full ? c.fill : easel.ink.page)); if (!full) stroke(rgba(c.fill), max(.8, r * .3)); if (due) wait(r); },
     disc(x, y, r, { c, no, k }) { const other = tone(easel.ink.p1, easel.ink.p2, abs(c.fill[0] - easel.ink.p2[0]) < 60 ? 0 : 1); circle(x + r * .2, y + r * .16, r); press(() => fill(rgba(other, .55))); circle(x, y, r); fill(rgba(c.fill)); count(x, y, r * 1.12, no, rgba(c.on)); },
   };
@@ -176,7 +189,7 @@ window.looks = (easel) => {
   // ---------- Bauhaus: circle, square, triangle, and straight lines ----------
   const molecule = {
     path(points, { s }) { trace(points); stroke(rgba(easel.ink.ink), 2.4 * s); },
-    line(way, how) { const [p, [a, b], [c, d], q] = way; if (how.near) curve(way); else trace(how.far ? [p, [(a + c) / 2, (b + d) / 2], q] : [p, q]); stroke(hue(way, how), how.wide); },
+    line(way, how) { const [p, [a, b], [c, d], q] = way; if (how.near) curve(way); else trace(how.far ? [p, [(a + c) / 2, (b + d) / 2], q] : [p, q]); link(way, how, how.wide); },
     petal(x, y, r, { c, full, wait: due }) { pen.beginPath(); pen.rect(x - r * .85, y - r * .85, r * 1.7, r * 1.7); fill(rgba(full ? c.fill : c.pale)); if (due) wait(r); },
     disc(x, y, r, { c, no, place }) {
       const form = no ? place % 3 : 0;
@@ -191,7 +204,7 @@ window.looks = (easel) => {
   const stickers = {
     land(area, { c }) { for (const [how, wide] of [[shade(), 20.4], [easel.dark ? tone(easel.ink.page, easel.ink.p0, .3) : paper(), 19], [c.soft, 14.5]]) { pen.fillStyle = pen.strokeStyle = rgba(how); area(wide); } },
     path(points, { s }) { trace(points); dashed([5 * s, 5 * s], () => stroke(rgba(easel.ink.p6, .6), 1.6 * s)); },
-    line(way, how) { const pens = { ...how, a: how.a && { fill: how.a.accent }, b: how.b && { fill: how.b.accent } }; curve(way); dashed(how.near ? [7, 6] : [.1, 4.5], () => stroke(hue(way, pens), how.wide * (how.near ? 1.2 : 1.6))); }, // the stickers are pale, a pen is not
+    line(way, how) { const pens = { ...how, a: how.a && { fill: how.a.accent }, b: how.b && { fill: how.b.accent } }; curve(way); link(way, pens, how.wide * (how.near ? 1.2 : 1.6), how.near ? [7, 6] : [.1, 4.5]); }, // the stickers are pale, a pen is not
     petal(x, y, r, { c, full, turn, wait: due }) { if (full) { shape(spikes(5, r * 1.5, r * .72, turn), x, y); stroke(rgba(paper()), r * .9); fill(rgba(c.fill)); } else { circle(x, y, r * .85); fill(rgba(paper())); stroke(rgba(c.fill), max(.8, r * .26)); } if (due) { circle(x, y, r * 1.6); wait(r * .8); } },
     disc(x, y, r, { c, no }) { circle(x, y + r * .13, r * 1.24); fill(rgba(shade())); circle(x, y, r * 1.2); fill(rgba(paper())); circle(x, y, r); fill(rgba(c.fill)); count(x, y, r * 1.1, no, rgba(c.on)); },
     gem(x, y, r) { const heart = () => { pen.beginPath(); pen.moveTo(x, y + r * 1.05); pen.bezierCurveTo(x - r * 2, y - r * .3, x - r * .9, y - r * 1.5, x, y - r * .5); pen.bezierCurveTo(x + r * .9, y - r * 1.5, x + r * 2, y - r * .3, x, y + r * 1.05); pen.closePath(); }; heart(); stroke(rgba(paper()), r * .5); fill(rgba(easel.ink.plum)); },
