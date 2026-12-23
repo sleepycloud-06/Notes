@@ -41,7 +41,7 @@ Benzaldehyde and dimethylamine: the iminium ion has no H on N, and the neighbori
 
 !draw CC1CCCCC1=O + C1CCNC1 ->{H^+ | − H2O} CC1CCCC=C1N1CCCC1{main product}
 
-For the lone pair to help the C=C, the {NR2} group must lie flat, in the plane of the double bond. In the other isomer the {CH3} would sit in the same plane, right in its way. (This kind of crowding across a double bond is called **allylic strain**.) So the enamine puts new groups on the *less* crowded side of a ketone. That is hard to do in other ways.
+For the lone pair to help the C=C, the {NR2} group must lie flat, in the plane of the double bond. In the other isomer the {CH3} would sit in the same plane, right in its way. (This kind of crowding across a double bond is called **allylic strain**, [Honors 3](https://sleepycloud-06.github.io/Notes/courses/chem-220/honors-3-shapes.html#s1).) So the enamine puts new groups on the *less* crowded side of a ketone. That is hard to do in other ways.
 
 ## Small amines as catalysts | Honors
 If iminium ions and enamines form and fall apart so easily, a little amine is enough to serve many molecules. The amino acid **proline** has a secondary amine. It turns a ketone into an enamine, holds the partner in place with its acid group, and makes one enantiomer. Afterwards water sets it free. Benjamin List and David MacMillan received the Nobel Prize in 2021 for this idea: catalysis with small organic molecules, without a metal and without an enzyme.

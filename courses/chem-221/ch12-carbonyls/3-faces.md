@@ -5,7 +5,7 @@ A C=O is flat, so a nucleophile can come from two sides. For acetone or cyclohex
 
 !draw CCC(C)=O ->{NaBH4 | CH3OH} CC[C@H](C)O + CC[C@@H](C)O{50 : 50}
 
-An achiral reagent cannot tell the faces apart. You get a **racemate**. The faces themselves have names. Look at one face and rank the three groups on the carbon as for *R* and *S*. Clockwise is the **Re** face, counterclockwise the **Si** face.
+An achiral reagent cannot tell the faces apart. You get a **racemate**. The faces themselves have names. Look at one face and rank the three groups on the carbon as for *R* and *S*. Clockwise is the **Re** face, counterclockwise the **Si** face ([Honors 3](https://sleepycloud-06.github.io/Notes/courses/chem-220/honors-3-shapes.html#s3)).
 
 Three things can make the two sides unequal, and they are the subject of this section: a chiral center *in the molecule*, the shape of a *ring*, or a chiral *reagent*.
 

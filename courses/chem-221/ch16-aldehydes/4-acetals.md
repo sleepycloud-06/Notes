@@ -11,7 +11,7 @@ The second form of the cation has a plus on oxygen, but every atom has its octet
 **Why only acid?** Look at the step where water leaves. In base the leaving group would have to be {HO−}, and it does not leave. So base makes hemiacetals, but never acetals. Turned around, this is the most useful fact of the section: **acetals are stable to base.**
 
 ## Who wins? The water decides | Solomons 16.7B
-!eq {R2C=O} + 2 R′OH <-> {R2C(OR′)2} + {H2O}
+!eq {R2C=O} + 2 R′OH <=> {R2C(OR′)2} + {H2O}
 
 Every step is reversible, so you steer with the amounts:
 

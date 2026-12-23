@@ -54,7 +54,7 @@ A lone pair of the ring oxygen points straight along the axis. If the C–{OCH3}
 - The effect is worth about 1 to 1.5 kcal/mol. That is enough to beat the crowding of a small group such as {OCH3} or Cl, but not of a large one.
 - It gets weaker in water, which holds on to equatorial OH groups. So glucose in water has a little more of the equatorial form (β, 64%) than of the axial one (α, 36%).
 
-This is the first of several places where you will meet the same thought: *a lone pair likes to stand parallel to a weak bond behind it.*
+It is one case of a general idea: *a lone pair likes to stand parallel to a weak bond behind it.* You find the others in the [Orgo I honors supplement](https://sleepycloud-06.github.io/Notes/courses/chem-220/honors-1-orbitals.html#s3).
 
 ## Common confusions | why each one is tempting
 - **Any ring with O and OH is a hemiacetal.** Only if both oxygens are on the *same* carbon.
