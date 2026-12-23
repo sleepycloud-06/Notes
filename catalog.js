@@ -291,6 +291,13 @@ window.CATALOG = {
           "updated": "2026-12-22"
         },
         {
+          "file": "unit17-halogens-noble-gases.html",
+          "title": "Unit 17: The Halogens and the Noble Gases",
+          "covers": "Weller chapters 18 and 19 in detail: recovery of the halogens, why fluorine is the strongest oxidant, pseudohalogens, the special effects of fluorine, fluorocarbons and ozone, interhalogens and polyiodides, halogen oxides and oxoanions with their potentials and rates, the noble gases as elements, and the chemistry of xenon, with problems in exam style.",
+          "topics": ["halogen", "fluorine", "chlorine", "bromine", "iodine", "chloralkali", "pseudohalogen", "cyanogen", "thiocyanate", "hydrogen fluoride", "fluorocarbon", "CFC", "ozone layer", "PTFE", "interhalogen", "bromine trifluoride", "triiodide", "polyiodide", "chlorine dioxide", "hypochlorite", "chlorate", "perchlorate", "periodic acid", "Frost diagram", "noble gas", "helium", "radon", "xenon difluoride", "xenon hexafluoride", "xenon trioxide", "perxenate", "matrix isolation", "卤素", "氟", "氯碱工业", "臭氧层", "稀有气体", "氙"],
+          "updated": "2026-12-23"
+        },
+        {
           "file": "unit19-f-block.html",
           "title": "Unit 19: The f Block",
           "covers": "Weller chapter 21: lanthanoids and actinoids, buried 4f and wider 5f orbitals, the lanthanoid contraction, oxidation states, separation, compounds and complexes, the uranyl ion, uranium chemistry, nuclear fuel and the heavy actinoids, with problems in exam style.",
