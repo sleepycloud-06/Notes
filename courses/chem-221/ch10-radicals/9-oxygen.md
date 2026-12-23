@@ -25,7 +25,7 @@ An **antioxidant** gives its H more readily than the fat does, and its radical i
 
 The O–H bond of BHT costs only about 81 kcal/mol, because the radical is spread over the ring. The two *tert*-butyl groups stand guard around the oxygen, so nothing else can react with it. One molecule stops one chain, and each chain would have destroyed hundreds of molecules.
 
-## The ozone layer | Solomons 10, chapter topics
+## The ozone layer | Solomons 10.12, box
 Ozone in the upper atmosphere absorbs hard ultraviolet light. **Chlorofluorocarbons** such as {CF2Cl2} were once used in every refrigerator. They are so stable that they reach a height of 20 km unchanged. There, hard ultraviolet light breaks a C–Cl bond, and a chain begins:
 
 !eq Cl^{•} + {O3} -> ClO^{•} + {O2}

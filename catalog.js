@@ -553,6 +553,13 @@ window.CATALOG = {
           "updated": "2026-12-23"
         },
         {
+          "file": "unit12-metals.html",
+          "title": "Unit 12: Transition Metals",
+          "covers": "High spin and low spin, how exact exchange shifts spin states, broken symmetry and magnetic coupling, relativistic effects and core potentials, CO vibrations as a probe, and a protocol for a new complex.",
+          "topics": ["spin states", "high spin and low spin", "spin crossover", "exact exchange", "broken symmetry", "magnetic coupling", "relativity", "effective core potential", "spin–orbit coupling", "back-donation", "carbonyl complexes", "自旋态", "对称性破缺", "相对论效应"],
+          "updated": "2026-12-23"
+        },
+        {
           "file": "unit13-solids.html",
           "title": "Unit 13: Crystals and Bands",
           "covers": "From molecular orbitals to bands, Bloch's theorem, k-points, plane-wave cutoff and PAW, lattice constants and bulk modulus, band structures and the gap problem, smearing, and DFT+U.",
@@ -597,6 +604,13 @@ window.CATALOG = {
       "term": "Winter 2027",
       "seal": "药",
       "notes": [
+        {
+          "file": "start.html",
+          "title": "Start here",
+          "covers": "How to use these notes, what the Honors mark means, what you need to bring from Orgo I with a self-check, how the chapters hang together, and a plan for the ten weeks of the quarter.",
+          "topics": ["how to use", "honors", "review", "self-check", "study plan", "course map", "prerequisites", "学习计划", "复习", "荣誉课程"],
+          "updated": "2026-12-23"
+        },
         {
           "file": "ch9-nmr.html",
           "title": "NMR Spectroscopy",
@@ -665,6 +679,20 @@ window.CATALOG = {
           "title": "Aldehydes and Ketones",
           "covers": "Solomons chapter 16: making aldehydes and ketones, nucleophilic addition in base and in acid, hemiacetals and acetals, thioacetals, imines, oximes, hydrazones, enamines, cyanohydrins, Wittig and Horner–Wadsworth–Emmons reactions, oxidation of aldehydes, Baeyer–Villiger oxidation, spectra. Honors: hydrate equilibria, anomeric effect, dithianes and umpolung, Beckmann rearrangement, reductive amination, sulfur ylides, Cannizzaro reaction.",
           "topics": ["aldehydes", "ketones", "nucleophilic addition", "hydrate", "hemiacetal", "acetal", "protecting group", "thioacetal", "Raney nickel", "dithiane", "umpolung", "imine", "oxime", "hydrazone", "enamine", "iminium ion", "cyanohydrin", "Wittig reaction", "ylide", "Horner–Wadsworth–Emmons", "Baeyer–Villiger", "Tollens", "Beckmann rearrangement", "anomeric effect", "醛", "酮", "缩醛", "亚胺", "维蒂希反应", "极性翻转"],
+          "updated": "2026-12-23"
+        },
+        {
+          "file": "synthesis.html",
+          "title": "Synthesis workshop",
+          "covers": "How to plan a synthesis: counting carbons, retrosynthetic cuts, the disconnections of the course, protecting groups, the order of steps on a benzene ring, stereochemistry, and twelve worked problems with full answers.",
+          "topics": ["retrosynthesis", "synthesis planning", "disconnection", "synthon", "protecting groups", "order of steps", "multistep synthesis", "合成", "逆合成分析", "多步合成", "保护基"],
+          "updated": "2026-12-23"
+        },
+        {
+          "file": "reactions.html",
+          "title": "All reactions, sorted by what you want",
+          "covers": "Every reaction of chapters 9 to 16 in tables, sorted by what you want to make: alkanes and alkenes, alkyl halides, alcohols, ethers and epoxides, aldehydes and ketones, acids, amines, benzene rings, rings. With the reactions that change a group without changing the oxidation level, and the ones that protect it.",
+          "topics": ["reaction tables", "reagents", "functional group interconversion", "summary", "review", "protecting groups", "oxidation levels", "反应总表", "试剂", "官能团转化", "复习"],
           "updated": "2026-12-23"
         }
       ]
