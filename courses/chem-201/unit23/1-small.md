@@ -22,6 +22,7 @@ There are two ways to make them. **Top-down:** start large and cut, grind or etc
 4. **D = 1 mm:** 5.7 cm². A hundred thousand times less.
 5. **Rule:** half the diameter, twice the surface per gram.
 
+---
 Atoms at the surface have fewer neighbors and higher energy. From this follow three effects:
 
 - **Lower melting point.** Gold melts at 1064 °C, grains of 3 nm already below 700 °C.

@@ -14,6 +14,7 @@ Take one layer of graphite, **graphene**, and roll it into a tube without a seam
 5. **Where does it come from?** In graphene the π and π^{∗} bands touch at only six points. Rolling allows only certain waves around the tube. If one of them passes through a touching point, the tube is a metal.
 6. **By chance** one third of all tubes are metals, two thirds semiconductors. To sort them is hard work.
 
+---
 **Multi-walled** tubes (MWNT) are several tubes inside each other. Tubes are made by **CVD**: methane or ethene decomposes on iron grains of a few nanometers, and a tube grows out of each grain. Along its axis a tube is stronger than steel and conducts heat better than copper. In plastics it takes away static charge and adds strength.
 
 ## One layer only | Weller 28.9(a)

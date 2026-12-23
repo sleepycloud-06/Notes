@@ -303,6 +303,13 @@ window.CATALOG = {
           "covers": "Weller chapters 28 and 29 (with 25.16 and 25.17): surface and size, nucleation and growth, gold and silver particles, quantum dots, plasmons, nanotubes, graphene, quantum wells, mesoporous silica and composites, zeolites and clays, metal–organic frameworks, isotherms, gas storage and carbon capture, with problems in exam style.",
           "topics": ["nanoparticle", "surface-to-volume ratio", "nucleation", "Ostwald ripening", "capping agent", "core–shell", "quantum dot", "quantum confinement", "plasmon", "carbon nanotube", "graphene", "quantum well", "superlattice", "mesoporous silica", "MCM-41", "zeolite", "Löwenstein rule", "structure-directing agent", "ion exchange", "molecular sieve", "clay", "MOF", "MOF-5", "HKUST-1", "ZIF-8", "UiO-66", "COF", "HOF", "isotherm", "working capacity", "carbon capture", "纳米材料", "量子点", "石墨烯", "沸石", "金属有机框架", "吸附"],
           "updated": "2026-12-22"
+        },
+        {
+          "file": "unit24-energy.html",
+          "title": "Unit 24: Energy Materials",
+          "covers": "Weller chapter 30 (with 25.7, 25.8 and 25.15): pigments, transparent conductors, phosphors and LEDs, solar cells, photocatalytic water splitting, thermoelectrics, ion conductors and fuel cells, permanent magnets, magnetoresistance, superconductors, lithium and sodium batteries, and hydrogen storage, with problems in exam style.",
+          "topics": ["pigment", "band gap", "charge transfer", "phosphor", "LED", "indium tin oxide", "solar cell", "p–n junction", "direct band gap", "perovskite solar cell", "photocatalyst", "water splitting", "Z-scheme", "thermoelectric", "ion conductor", "YSZ", "solid oxide fuel cell", "ferrite", "permanent magnet", "Nd2Fe14B", "magnetoresistance", "double exchange", "superconductor", "YBCO", "Meissner effect", "lithium-ion battery", "LiCoO2", "LiFePO4", "sodium-ion battery", "hydrogen storage", "MgH2", "NaAlH4", "能源材料", "太阳能电池", "超导体", "锂离子电池", "储氢"],
+          "updated": "2026-12-22"
         }
       ]
     }

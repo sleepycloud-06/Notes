@@ -24,6 +24,7 @@ The E-factor is *measured* in the factory. The atom economy can be calculated fr
 4. **New way** (silver catalyst): 2 {C2H4} + {O2} -> 2 {C2H4O}. All atoms are in the product: **100 %**.
 5. **What made it possible?** A catalyst. It opened a direct way.
 
+---
 Reactions of the type A + B -> C are the best ones: additions, polymerizations, {N2} + 3 {H2}. In A + B -> C + D something is always left over.
 
 ### 讲解: 产率、原子经济性、E 因子
