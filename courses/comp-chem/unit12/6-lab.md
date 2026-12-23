@@ -6,9 +6,9 @@ The program builds the complex with six equal Fe–N distances. It calculates ea
 <pre>def energy(d, unpaired, functional, dispersion, density):
     mol = molecule(complex_(d), basis=BASIS, charge=2, unpaired=unpaired)
     mf = dft_method(mol, functional, dispersion, grid=3).to_uks().density_fit()
-    # First push the empty orbitals up, or the 3d electrons jump back and forth.
-    # Then finish without the push. 1e-5 hartree is 0.006 kcal/mol. The sixth 3d
-    # electron never settles better, since three orbitals are equally good for it.
+    &#35; First push the empty orbitals up, or the 3d electrons jump back and forth.
+    &#35; Then finish without the push. 1e-5 hartree is 0.006 kcal/mol. The sixth 3d
+    &#35; electron never settles better, since three orbitals are equally good for it.
     for shift, limit in ((0.2, 1e-3), (0.0, 1e-5)):
         mf.level_shift, mf.conv_tol = shift, limit
         mf.kernel(dm0=density)

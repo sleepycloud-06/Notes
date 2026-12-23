@@ -63,8 +63,8 @@ MP2 校正后在小基组里偏弱，因为分子间的相关作用收敛慢，�
 ## In ORCA | the same jobs
 The inputs are in the folder `orca`. For the dimer, ORCA marks a ghost atom with a colon after the symbol. So the first molecule with the functions of the second reads:
 
-<pre># Lab 4: the first water molecule of the dimer, with the basis functions of the second one.
-# A colon after the symbol makes a ghost atom: functions, but no nucleus and no electrons.
+<pre>&#35; Lab 4: the first water molecule of the dimer, with the basis functions of the second one.
+&#35; A colon after the symbol makes a ghost atom: functions, but no nucleus and no electrons.
 ! PBE0 D4 def2-SVP TightSCF
 <!-- -->
 * xyz 0 1
