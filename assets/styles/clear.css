@@ -1,0 +1,35 @@
+/* Style: Clear. A white page, a pale side menu, and one strong color for each course.
+
+   A style holds the page background and every color, once for light and once for dark, and it never touches the notes.
+   To make another one, copy this file, change the values, and add the file's name to the list at the top of ../theme.js.
+   "python3 tools/check.py" then finds missing or unreadable colors. */
+:root {
+  /* background */
+  --bg: #ffffff;                              /* page color */
+  --page: var(--bg);                          /* page background: that color, or a gradient or pattern on top of it */
+  --surface: #ffffff;                         /* cards, menus, and the text on strong colors */
+  --side: #f5f7f8;                            /* the side menu */
+  --line: #dfe4e7;                            /* thin lines */
+  --tint: #eff3f5;                            /* quiet boxes, hovered rows */
+  --off: #7f8a92;                             /* borders of controls */
+  /* text */
+  --ink: #1a2126;                             /* main text, and the lines of drawings */
+  --muted: #56616a;                           /* secondary text */
+  /* courses: the first course in catalog.js gets the first color, and so on; the reader can choose another */
+  --c1: #0f7549; --c2: #a3286a; --c3: #1d55b5; --c4: #a34a08; --c5: #0b7079; --c6: #6d43b0; --c7: #4d5a63;
+  /* drawings: notes name some of these ("the blue arrow"), so keep them green, blue, ochre, purple and brown */
+  --move: #1f7a54;                            /* the part to look at */
+  --arrow: #1c69b0;                           /* curved arrows */
+  --move2: #86691f; --plum: #7d4a8a; --kaki: #9c5422;
+  --copy: #b8321f; --copy-bg: #fdf3f0; --copy-line: #eec1b8;   /* "Write this down" blocks */
+}
+/* "screen" keeps printed pages light */
+@media screen {
+  [data-theme="dark"] {
+    --bg: #14181b; --surface: #1b2024; --side: #181d20; --line: #2f373c; --tint: #232a2f; --off: #7c8790;
+    --ink: #dfe5e8; --muted: #a2adb5;
+    --c1: #6cc79d; --c2: #ee94c0; --c3: #8fb6f5; --c4: #eda769; --c5: #6cc5cd; --c6: #bfa3f0; --c7: #b4c0c8;
+    --move: #74c9a2; --arrow: #7db7ec; --move2: #d6b96c; --plum: #cda3da; --kaki: #e5a677;
+    --copy: #f39480; --copy-bg: #2b1f1d; --copy-line: #74433a;
+  }
+}

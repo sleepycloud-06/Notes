@@ -9,10 +9,13 @@ self.addEventListener('fetch', (e) => {
 });
 async function answer(request, library) {
   const cache = await caches.open(CACHE);
-  if (library) { const kept = await cache.match(request); if (kept) return kept; } // libraries carry their version in the address
+  if (library) { // libraries carry their version in the address, so a kept one is as good as new
+    const kept = await cache.match(request);
+    if (kept && (kept.type !== 'opaque' || request.mode === 'no-cors')) return kept; // a page may not read an opaque copy
+  }
   try {
-    const fresh = await fetch(request);
-    if (fresh.ok || fresh.type === 'opaque') cache.put(request, fresh.clone()).catch(() => { /* no room: only the copy is missing */ });
+    const fresh = await fetch(library ? new Request(request.url, { mode: 'cors', credentials: 'omit' }) : request); // so every copy can be read later
+    if (fresh.ok) cache.put(request, fresh.clone()).catch(() => { /* no room: only the copy is missing */ });
     return fresh;
   } catch (error) {
     const kept = await cache.match(request, { ignoreSearch: true, ignoreVary: true });

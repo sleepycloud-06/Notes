@@ -4,8 +4,16 @@ window.noteSearch = ({ input, out, root = '', first = '', busy = () => {} }) => 
   const { el, inline } = window.reader;
   const notes = (window.CATALOG?.courses ?? []).flatMap((course) => course.notes.map((note) => ({ course, note, page: `${course.id}/${note.file}`, cards: null })))
     .sort((a, b) => (b.course.id === first) - (a.course.id === first));
-  const lower = (s) => s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '');
-  const tex = (s) => s.replace(/\\(?:text|mathrm|mathbf|operatorname|vec|hat|bar)\{([^{}]*)\}/g, '$1').replace(/\\[a-zA-Z]+/g, ' ').replace(/[\\{}]/g, '');
+  /** Letters as they are compared: small, without accents and apostrophes, one kind of epsilon and dash. `map` leads back to the original. */
+  const fold = (s) => {
+    let low = '';
+    const map = [];
+    for (let i = 0; i < s.length; i++) for (const c of s[i].toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f'’‘`´]/g, '').replace(/ϵ/g, 'ε').replace(/ϕ/g, 'φ').replace(/[–—−]/g, '-')) { low += c; map.push(i); }
+    return { low, map };
+  };
+  const lower = (s) => fold(s).low;
+  const SIGNS = { alpha: 'α', beta: 'β', gamma: 'γ', delta: 'δ', epsilon: 'ε', varepsilon: 'ε', eta: 'η', theta: 'θ', kappa: 'κ', lambda: 'λ', mu: 'μ', nu: 'ν', pi: 'π', rho: 'ρ', sigma: 'σ', tau: 'τ', phi: 'φ', varphi: 'φ', chi: 'χ', psi: 'ψ', omega: 'ω', Gamma: 'Γ', Delta: 'Δ', Phi: 'Φ', Psi: 'Ψ', Omega: 'Ω', nabla: '∇', partial: '∂', int: '∫', oint: '∮', sum: 'Σ', cdot: '·', times: '×', infty: '∞', approx: '≈', pm: '±', to: '→', le: '≤', ge: '≥', hbar: 'ħ', ell: 'ℓ' };
+  const tex = (s) => s.replace(/\\(?:text|mathrm|mathbf|operatorname|vec|hat|bar)\{([^{}]*)\}/g, '$1').replace(/\\frac\{([^{}]*)\}\{([^{}]*)\}/g, '$1/$2').replace(/\\([a-zA-Z]+) ?/g, (_, name) => SIGNS[name] ?? ' ').replace(/[\\{}]/g, '');
   /** What a line says, without its markup: S_N2 is found as SN2, {H2O} as H2O. */
   const plain = (s) => s.replace(/\\[([](.*?)\\[)\]]/g, (_, t) => tex(t)).replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
     .replace(/<-?=?>/g, '↔').replace(/->/g, '→').replace(/\*\*?|[`{}]/g, '').replace(/[_^](?=\S)/g, '').replace(/\s+/g, ' ').trim();
@@ -55,43 +63,80 @@ window.noteSearch = ({ input, out, root = '', first = '', busy = () => {} }) => 
   }
 
   /** The part of a line around the first hit, with every hit marked. */
-  function snippet({ text: t, low }, words) {
-    const found = words.map((w) => low.indexOf(w)).filter((k) => k >= 0), at = low.length === t.length && found.length ? Math.min(...found) : 0;
-    const from = at > 70 ? t.indexOf(' ', at - 60) + 1 : 0, piece = t.slice(from, from + 190), node = el('span', { className: 'bit' }, from ? '… ' : '');
-    const hits = new RegExp(words.map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'), 'gi');
-    let last = 0;
-    for (const m of piece.matchAll(hits)) { node.append(piece.slice(last, m.index), el('mark', {}, m[0])); last = m.index + m[0].length; }
-    node.append(piece.slice(last), from + 190 < t.length ? ' …' : '');
+  function snippet({ text: t }, words) {
+    const { low, map } = fold(t), hits = [];
+    for (const w of words) for (let k = low.indexOf(w); k >= 0; k = low.indexOf(w, k + w.length)) hits.push([map[k], map[k + w.length - 1] + 1]);
+    hits.sort((a, b) => a[0] - b[0]);
+    const at = hits[0]?.[0] ?? 0, from = at > 70 ? t.indexOf(' ', at - 60) + 1 : 0, end = Math.min(t.length, from + 190), node = el('span', { className: 'bit' }, from ? '… ' : '');
+    let last = from;
+    for (const [x, y] of hits) { if (x < last || y > end) continue; node.append(t.slice(last, x), el('mark', {}, t.slice(x, y))); last = y; }
+    node.append(t.slice(last, end), end < t.length ? ' …' : '');
     return node;
   }
 
-  function show() {
-    const words = lower(input.value).split(/\s+/).filter(Boolean), mine = window.reader.mine;
-    busy(words.length > 0);
-    if (!words.length) { out.replaceChildren(); return; }
-    start();
-    const groups = [];
+  // ---------- when nothing has every word: a word spelled almost like it, then the cards that have most of the words ----------
+  const SMALL = new Set(['vs', 'vs.', 'versus', 'and', 'or', 'the', 'of', 'a', 'an', 'in', 'on', 'to', 'is', 'for', 'with', 'what', 'how', '和', '与', '的']);
+  let vocabulary = null;
+  const near = (a, b, most) => { // the number of letters to change, if it is at most `most`
+    if (Math.abs(a.length - b.length) > most) return 99;
+    let row = Array.from({ length: b.length + 1 }, (_, i) => i);
+    for (let i = 1; i <= a.length; i++) {
+      const next = [i];
+      for (let j = 1; j <= b.length; j++) next[j] = Math.min(row[j] + 1, next[j - 1] + 1, row[j - 1] + (a[i - 1] !== b[j - 1]));
+      if (Math.min(...next) > most) return 99;
+      row = next;
+    }
+    return row.at(-1);
+  };
+  function respell(words) {
+    if (!vocabulary) { vocabulary = new Map(); for (const { cards } of notes) for (const { low } of cards ?? []) for (const w of low.match(/[a-z]{4,}/g) ?? []) vocabulary.set(w, (vocabulary.get(w) ?? 0) + 1); }
+    return words.map((w) => {
+      if (!/^[a-z]{5,}$/.test(w) || [...vocabulary.keys()].some((v) => v.includes(w))) return w;
+      let best = w, top = [w.length > 7 ? 3 : 2, Infinity];
+      for (const [v, n] of vocabulary) { const d = near(w, v, top[0] === 3 ? 2 : Math.min(top[0], 2)); if (d < top[0] || (d === top[0] && n > top[1])) { best = v; top = [d, n]; } }
+      return best;
+    });
+  }
+
+  /** The notes and cards that have at least `least` of the words. */
+  function gather(words, least) {
+    const mine = window.reader.mine, groups = [], count = (text) => words.filter((w) => text.includes(w)).length;
     for (const item of notes) {
       const name = mine.titles[`title:${item.page}`] ?? item.note.title;
       const about = lower([plain(name), item.note.title, item.note.covers, ...(item.note.topics ?? []), item.course.name, item.course.code].join(' '));
-      const inTitle = words.every((w) => lower(`${plain(name)} ${item.note.title}`).includes(w)), inAbout = words.every((w) => about.includes(w));
-      // a card counts if it has every word somewhere, and it is shown by the line that has most of them
-      const best = (item.cards ?? []).filter((card) => words.every((w) => card.low.includes(w))).map((card) => card.lines
-        .map((line) => { const own = words.filter((w) => line.low.includes(w)).length; return { line, score: own * 30 + (own && line.head * 20) + (line.low.includes(words.join(' ')) ? 25 : 0) - Math.min(line.text.length / 100, 5) }; })
+      const inTitle = count(lower(`${plain(name)} ${item.note.title}`)) >= least, inAbout = count(about) >= least;
+      // a card counts if it has enough of the words somewhere, and it is shown by the line that has most of them
+      const best = (item.cards ?? []).map((card) => ({ card, all: count(card.low) })).filter(({ all }) => all >= least).map(({ card, all }) => card.lines
+        .map((line) => { const own = count(line.low); return { line, score: all * 40 + own * 30 + (own && line.head * 20) + (line.low.includes(words.join(' ')) ? 25 : 0) - Math.min(line.text.length / 100, 5) }; })
         .reduce((a, b) => (b.score > a.score ? b : a))).sort((a, b) => b.score - a.score);
       if (best.length || inAbout) groups.push({ item, name, best, score: (inTitle ? 1000 : 0) + (inAbout ? 200 : 0) + (best[0]?.score ?? 0) + Math.min(best.length, 20) });
+    }
+    return groups;
+  }
+
+  function show() {
+    const typed = lower(input.value).split(/[\s,;?!]+/).filter(Boolean), big = typed.filter((w) => !SMALL.has(w)), mine = window.reader.mine;
+    let words = big.length ? big : typed, hint = '';
+    busy(words.length > 0);
+    if (!words.length) { out.replaceChildren(); return; }
+    start();
+    let groups = gather(words, words.length);
+    if (!groups.length && loaded === notes.length) {
+      const other = respell(words);
+      if (other.join() !== words.join() && (groups = gather(other, other.length)).length) { words = other; hint = `Nothing has “${input.value.trim()}”. Showing “${words.join(' ')}” instead.`; }
+      if (!groups.length && words.length > 1 && (groups = gather(words, Math.ceil(words.length / 2))).length) hint = 'No card has all of these words. These have some of them.';
     }
     groups.sort((a, b) => b.score - a.score);
     const total = groups.reduce((n, g) => n + g.best.length, 0), few = all ? Infinity : 3;
     out.replaceChildren(
-      el('p', { className: 'found-count', role: 'status' }, `${total} ${total === 1 ? 'place' : 'places'} in ${groups.length} ${groups.length === 1 ? 'note' : 'notes'}`, loaded < notes.length ? `. Still reading: ${loaded} of ${notes.length} notes` : ''),
+      el('p', { className: 'found-count', role: 'status' }, hint ? `${hint} ` : '', total ? `${total} ${total === 1 ? 'place' : 'places'} in ${groups.length} ${groups.length === 1 ? 'note' : 'notes'}` : groups.length ? `${groups.length} ${groups.length === 1 ? 'note is' : 'notes are'} about this` : '', loaded < notes.length ? `. Still reading: ${loaded} of ${notes.length} notes` : ''),
       ...groups.slice(0, all ? 60 : 10).map(({ item, name, best }) => el('section', { className: 'hit-note' },
         el('a', { className: 'hit-title', href: `${root}courses/${item.page}` }, el('b', { innerHTML: inline(name) }), el('span', {}, mine.titles[`name:${item.course.id}`] ?? item.course.name)),
-        el('ul', {}, ...best.slice(0, few).map(({ line }) => el('li', {}, el('a', { className: 'hit', href: `${root}courses/${item.page}#${line.id}`, onclick: () => { try { sessionStorage.setItem('notes-find', input.value); } catch { /* the card still opens */ } } },
-          el('span', { className: 'where' }, line.name && line.name !== line.text ? `${line.section}, ${line.name}` : line.section), snippet(line, words)))),
+        el('ul', {}, best.length ? '' : el('li', {}, el('span', { className: 'more' }, 'Found in the title or topics of this note.')), ...best.slice(0, few).map(({ line }) => el('li', {}, el('a', { className: 'hit', href: `${root}courses/${item.page}#${line.id}`, onclick: () => { try { sessionStorage.setItem('notes-find', input.value); } catch { /* the card still opens */ } } },
+          el('span', { className: 'where' }, [line.section, line.name !== line.text && line.name].filter(Boolean).join(', ') || 'At the start'), snippet(line, words)))),
         best.length > few ? el('li', {}, el('span', { className: 'more' }, `and ${best.length - few} more`)) : ''))),
       !all && (groups.length > 10 || groups.some((g) => g.best.length > few)) ? el('button', { type: 'button', className: 'plain', onclick: () => { all = true; show(); } }, 'Show every place') : '',
-      !groups.length && loaded === notes.length ? el('p', {}, 'Nothing found. Try fewer or shorter words: a card has to contain all of them.') : '');
+      !groups.length && loaded === notes.length ? el('p', {}, 'Nothing found, not even with a similar spelling. Try one shorter word, or its name in the other language.') : '');
   }
   input.addEventListener('focus', start);
   input.addEventListener('input', () => { all = false; clearTimeout(timer); timer = setTimeout(show, 90); });

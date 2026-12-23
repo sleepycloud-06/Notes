@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Checks every note, catalog.js and the styles. Run it before committing: python3 tools/check.py
+"""Checks every note, catalog.js and the styles, and brings outline.js up to date. Run it before committing: python3 tools/check.py
 Notes are read the way assets/note.js reads them. With RDKit installed (pip install rdkit), structures are checked too."""
 import json
 import re
@@ -312,8 +312,8 @@ def check_note(path, add, course=None, entry=None):
 
 # ---------- styles: text on background, and the least contrast that is easy to read (3 is enough for lines and controls) ----------
 READABLE = [(text, back, 4.5) for text, backs in {
-    "ink": "bg surface side tint copy-bg", "muted": "bg surface side copy-bg", "move": "bg surface side tint",
-    "copy": "surface copy-bg", "surface": "move copy"}.items() for back in backs.split()]
+    "ink": "bg surface side tint copy-bg", "muted": "bg surface side tint copy-bg", "move": "bg surface side",
+    "copy": "surface copy-bg", "surface": "copy c1 c2 c3 c4 c5 c6 c7", **{f"c{n}": "bg surface side tint" for n in range(1, 8)}}.items() for back in backs.split()]
 READABLE += [("arrow", "surface", 3), ("off", "bg", 3), ("off", "surface", 3), ("off", "side", 3)]
 
 
@@ -334,7 +334,7 @@ def check_styles(add):
     if not ids:
         add("assets/theme.js", ["the list of styles is missing or empty"])
     page = CSS + (ROOT / "index.html").read_text(encoding="utf-8")
-    needed = set(re.findall(r"var\(--([\w-]+)\)", page)) - set(re.findall(r"--([\w-]+):", CSS)) - {"c"} | {"move2", "plum", "kaki"}   # the last three are for drawings
+    needed = set(re.findall(r"var\(--([\w-]+)\)", page)) - set(re.findall(r"--([\w-]+):", CSS)) - {"c", "hue", "fig", "bar"} | {"move2", "plum", "kaki"}   # the last three are for drawings
     for path in sorted((ROOT / "assets/styles").glob("*.css")):
         if path.stem not in ids:
             add(path.relative_to(ROOT), ["not in the list at the top of assets/theme.js"])
@@ -356,6 +356,39 @@ def check_styles(add):
                     errors.append(f"{mode}: --{text} on --{back} is hard to see ({contrast(*pair):.1f}, needs {least})")
         add(path.relative_to(ROOT), errors)
     return len(ids)
+
+
+# ---------- outline.js: the sections of every note, so that the homepage can show progress without loading the notes ----------
+def outline(path):
+    """[section title, number of questions, 1 if it holds exam-style problems] for each section."""
+    source = path.read_text(encoding="utf-8")
+    found = re.search(r'<script type="text/note"([^>]*)>(.*?)</script>', source, re.S)
+    parts = (re.search(r'data-parts="([^"]*)"', found.group(1)) or ["", ""])[1].split()
+    text = "\n".join([found.group(2)] + [(path.parent / p).read_text(encoding="utf-8") for p in parts])
+    sections, kind = [], ""
+    for line in text.split("---", 2)[2].splitlines():
+        line = line.strip()
+        if line.startswith("# "):
+            title = line[2:].strip().split(" | ")[0].strip()
+            sections.append([title, 0, int(bool(re.search("exam", title, re.I)))])
+            kind = ""
+        elif line.startswith("## "):
+            kind = line[3:].strip()
+        elif line.startswith("? ") and kind.startswith("[practice]") and sections:
+            sections[-1][1] += 1
+    return sections
+
+
+def write_outline(courses):
+    pages = {f"{c['id']}/{n['file']}": outline(ROOT / "courses" / c["id"] / n["file"]) for c in courses for n in c["notes"]}
+    rows = ",\n".join(f"{json.dumps(page)}: {json.dumps(found, ensure_ascii=False, separators=(',', ':'))}" for page, found in pages.items())
+    text = ("/* The sections of every note: title, number of questions, and 1 for exam-style problems.\n"
+            "   tools/check.py writes this file. Do not edit it by hand. */\n"
+            f"window.OUTLINE = {{\n{rows}\n}};\n")
+    file = ROOT / "outline.js"
+    if not file.is_file() or file.read_text(encoding="utf-8") != text:
+        file.write_text(text, encoding="utf-8")
+        print("outline.js was brought up to date: commit it together with the note.")
 
 
 def main():
@@ -406,6 +439,10 @@ def main():
         print("Worth a look (fine for a cheat sheet):", *(f"  - {h}" for h in HINTS), sep="\n")
     if not Chem and any("!draw" in p.read_text(encoding="utf-8") for p in PARTS | listed if p.is_file()):
         print("Structures were not checked: that needs RDKit (pip install rdkit)")
+    try:
+        write_outline(courses)
+    except (OSError, AttributeError, KeyError, IndexError) as e:   # the problem itself is already in the list
+        print(f"outline.js was not updated: {e}")
     if problems:
         sys.exit(f"\n{sum(map(len, problems.values()))} problem(s) to fix")
     print(f"All good: {count} note(s) in {len(courses)} course(s), {styles} style(s)")

@@ -1,12 +1,7 @@
 /* The look of every page: which style it wears, and light or dark.
    To add a style, put its file in styles/ and add it here. The first one is the default. */
 const STYLES = {
-  zhihu: '知乎',
-  paper: 'Warm paper',
-  qinghua: '青花 Porcelain',
-  shuimo: '水墨 Ink wash',
-  mei: '梅 Plum',
-  graph: 'Graph paper',
+  clear: 'Clear',
 };
 
 /* Pages load this first in <head>, without defer, so they never flash in the wrong colors. Notes know nothing
@@ -99,6 +94,7 @@ const STYLES = {
   };
   /** The styles as small pictures, painted with the colors in their files. */
   window.stylePicker = () => {
+    if (Object.keys(STYLES).length < 2) return ''; // nothing to choose from
     const box = document.createElement('div');
     box.className = 'look';
     box.setAttribute('role', 'group');

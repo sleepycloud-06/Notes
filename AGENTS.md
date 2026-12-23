@@ -18,8 +18,9 @@ If the owner asks for a new background or style instead of a note, go to "Adding
 | `courses/<course-id>/<note>.html` | The notes |
 | `courses/<course-id>/<folder>/*.md` | The sections of a long note, one file each (see "Long notes") |
 | `catalog.js` | The courses and notes the homepage lists, in this order. The format is explained at the top of the file. |
-| `tools/check.py` | Checks every note, the catalog and the styles (Python; also checks structures if RDKit is installed) |
-| `assets/`, `index.html` | The site itself. Do not change these while adding a note. |
+| `outline.js` | The section titles of every note, for the progress squares on the homepage. `tools/check.py` writes it. Never edit it by hand. |
+| `tools/check.py` | Checks every note, the catalog and the styles, and updates `outline.js` (Python; also checks structures if RDKit is installed) |
+| `assets/`, `index.html`, `study.html` | The site itself. Do not change these while adding a note. |
 
 ## Steps
 
@@ -29,7 +30,7 @@ If the owner asks for a new background or style instead of a note, go to "Adding
 4. Copy the template to `courses/<course-id>/<note>.html`, with a lowercase name such as `ch3-acids.html`. Set `data-seal` and `<title>`, and replace all of the text.
 5. Add the note to `catalog.js`, where it belongs in the course. When you change a note, update its `updated` date.
 6. Run `python3 tools/check.py` and look at the page. If you cannot run code, use the checklist at the end.
-7. Commit the note and `catalog.js` together: `Add <course>: <title>`.
+7. Commit the note, `catalog.js` and `outline.js` together: `Add <course>: <title>`. If you cannot run code, leave `outline.js` as it is; the site still works, and the next check brings it up to date.
 8. Tell the owner what the note covers, what you left out, and anything in the materials that looked wrong or unclear.
 
 ## Two kinds of notes
@@ -145,7 +146,7 @@ Always look at the finished drawings, and check the chemistry: wedges, charges, 
 
 A style changes the background and colors of every page at once. No note has to change.
 
-1. Copy `assets/styles/zhihu.css` to `assets/styles/<id>.css`, with a short lowercase id, and change the values. The comments in that file say what each one does. Set every color for light and for dark. `--page` can hold a gradient or a pattern drawn with CSS.
+1. Copy `assets/styles/clear.css` to `assets/styles/<id>.css`, with a short lowercase id, and change the values. The comments in that file say what each one does. Set every color for light and for dark. `--page` can hold a gradient or a pattern drawn with CSS.
 2. Add the id and its display name to the list at the top of `assets/theme.js`. The first style in the list is the default, so add new ones at the end unless the owner wants a new default.
 3. Run `python3 tools/check.py`. It finds missing colors and text that is hard to read.
 4. Look at the homepage and at `courses/_template/note.html` in the new style, in light and in dark.
