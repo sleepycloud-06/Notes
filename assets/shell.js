@@ -1,0 +1,81 @@
+/* What stands around every page: the side menu, and on a phone the bar at the top and the tabs at the bottom.
+   The homepage and study.html use all of it. A note has its own index at the side and takes only the pieces it needs. */
+window.shell = (() => {
+  const { el, aria, button, picture, seal, cover, title, watch, due, saved, backup, gear } = window.reader;
+  const root = new URL('../', document.currentScript.src).href;
+  const ICONS = {
+    home: '<path d="M4 11l8-7 8 7M6 9.5V20h12V9.5M10 20v-6h4v6"/>',
+    keys: '<path d="M6 3h12v18l-6-4.5L6 21z"/>',
+    review: '<path d="M20 11.5A8 8 0 1 0 18 17M20 5v6.5h-6.5"/>',
+    exam: '<path d="M6 3h12v18H6zM9.5 8h5M9.5 12h5M9.5 16h2.5"/>',
+    marks: '<path d="M4 20l1-5L16 4l4 4L9 19zM14 6l4 4"/>',
+    find: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/>',
+    list: '<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>',
+    read: '<path d="M12 6c-3-2-6-2-8-1v14c2-1 5-1 8 1 3-2 6-2 8-1V5c-2-1-5-1-8 1zM12 6v14"/>',
+    back: '<path d="M14.5 5l-7 7 7 7"/>',
+    save: '<path d="M12 4v11M7.5 11l4.5 4.5 4.5-4.5M4 20h16"/>',
+  };
+  const icon = (name) => picture(ICONS[name]);
+  const PLACES = [['home', 'Home', 'index.html'], ['keys', 'Key points', 'study.html#keys'], ['review', 'Review', 'study.html#review'], ['exam', 'Exam practice', 'study.html#exam'], ['marks', 'My marks', 'study.html#marks']];
+  /** How many questions wait to be asked again, on the pages of the catalog. */
+  const waiting = (mine) => {
+    const known = new Set((window.CATALOG?.courses ?? []).flatMap((c) => c.notes.map((n) => `${c.id}/${n.file}`)));
+    return Object.entries(mine.tries).reduce((n, [page, all]) => n + (known.has(page) ? Object.values(all).filter(due).length : 0), 0);
+  };
+  const counter = () => { const n = el('span', { className: 'n' }); watch((mine) => { const k = waiting(mine); n.textContent = k; n.hidden = !k; }); return n; };
+
+  // ---------- search: one window for every page ----------
+  const field = aria(el('input', { type: 'search', placeholder: 'A word, a reagent, a formula', autocomplete: 'off' }), { label: 'Search every note' });
+  const results = el('div', { className: 'results' });
+  const finder = aria(el('dialog', { className: 'finder' }, el('div', { className: 'find' }, icon('find'), field, button('Close', () => finder.close(), 'plain')), results), { label: 'Search every note' });
+  let engine;
+  async function search(first = '') {
+    window.reader.close();
+    if (!finder.isConnected) document.body.append(finder);
+    finder.showModal();
+    field.select();
+    engine ??= new Promise((ok, no) => document.head.append(Object.assign(document.createElement('script'), { src: `${root}assets/search.js`, onload: ok, onerror: no })))
+      .then(() => window.noteSearch({ input: field, out: results, root, first: typeof first === 'string' ? first : '' }));
+    (await engine).show();
+  }
+  finder.addEventListener('click', (e) => (e.target === finder || e.target.closest('a')) && finder.close());
+  addEventListener('keydown', (e) => {
+    if (e.key !== '/' || e.metaKey || e.ctrlKey || e.target.closest?.('input, textarea, select') || document.querySelector('dialog[open]')) return;
+    e.preventDefault();
+    search(document.documentElement.dataset.book);
+  });
+  const seek = () => aria(el('button', { type: 'button', className: 'seek', onclick: () => search(document.documentElement.dataset.book) }, icon('find'), 'Search every note', el('kbd', {}, '/')), { haspopup: 'dialog' });
+
+  /** Puts the settings button where the screen has room for it: in the menu, or in the bar of a phone. */
+  const small = matchMedia('(max-width: 980px)');
+  const seat = (wide, narrow) => { const put = () => { window.reader.close(); (small.matches ? narrow : wide).append(gear); }; small.addEventListener('change', put); put(); };
+
+  /** For the keyboard: past the menu, straight to the text. */
+  const skip = (main) => { main.id ||= 'content'; main.tabIndex = -1; return el('a', { className: 'skip', href: `#${main.id}`, onclick: (e) => { e.preventDefault(); main.focus(); } }, 'Skip to content'); };
+
+  // ---------- menu, bar and tabs of the homepage and the study pages ----------
+  function build(main) {
+    const courses = window.CATALOG?.courses ?? [];
+    const rows = PLACES.map(([id, label, href]) => { const a = el('a', { className: 'menu-row', href: root + href }, icon(id), label, id === 'review' ? counter() : ''); a.dataset.place = id; return a; });
+    const books = courses.map((c) => { const a = cover(el('a', { className: 'menu-row', href: `${root}index.html#${c.id}` }, seal(el('span', { className: 'seal' }), c.id, c.seal), title(el('span'), `name:${c.id}`, c.name)), c.id); a.dataset.place = c.id; return a; });
+    const keep = el('button', { type: 'button', className: 'menu-row', onclick: () => { backup(); window.reader.toast('Your backup was saved to your downloads.'); remind(); } }, icon('save'), el('span'));
+    const remind = () => { // only when there is something to lose
+      const { marks, tries, done } = window.reader.mine, last = saved(), days = Math.floor((Date.now() - last) / 864e5);
+      keep.hidden = Object.keys(marks).length + Object.keys(tries).length + Object.keys(done).length === 0 || (last && days < 14);
+      keep.lastChild.textContent = last ? `Back up: last time ${days} days ago` : 'Back up your marks';
+    };
+    watch(remind);
+    const end = el('div', { className: 'menu-end' }, keep);
+    const menu = aria(el('nav', { className: 'menu' }, el('a', { className: 'brand', href: `${root}index.html` }, title(el('span'), 'site:title', 'Notes')), seek(), ...rows, el('h2', {}, 'Courses'), ...books, end), { label: 'Main menu' });
+    const now = el('a', { className: 'now', href: `${root}index.html` }, title(el('span'), 'site:title', 'Notes', false));
+    const bar = el('div', { className: 'topbar' }, now, aria(button(icon('find'), () => search(), 'lens'), { label: 'Search every note' }));
+    const tabs = aria(el('nav', { className: 'tabs' }, ...PLACES.map(([id, label, href]) => { const a = el('a', { className: 'tab', href: root + href }, icon(id), { exam: 'Exam', marks: 'Marks' }[id] ?? label, id === 'review' ? counter() : ''); a.dataset.place = id; return a; })), { label: 'Main menu' });
+    main.before(menu);
+    document.body.prepend(skip(main), bar);
+    document.body.append(tabs);
+    seat(end, bar);
+    /** Marks where the reader is. */
+    return (...places) => document.querySelectorAll('[data-place]').forEach((a) => (places.includes(a.dataset.place) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
+  }
+  return { build, skip, search, seek, seat, icon, waiting, small, root };
+})();
