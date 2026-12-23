@@ -497,6 +497,13 @@ window.CATALOG = {
           "updated": "2026-12-23"
         },
         {
+          "file": "unit9-getting-it-right.html",
+          "title": "Unit 9: Getting It Right",
+          "covers": "Four sources of error and an error budget, a plan from the question to the number, CCSD(T) and DLPNO references, reading and building benchmarks, failed SCF and optimization jobs, and how to report a calculation.",
+          "topics": ["error budget", "benchmark", "CCSD(T)", "DLPNO-CCSD(T)", "composite methods", "mean absolute error", "SCF convergence", "stability analysis", "computational protocol", "reporting", "误差分析", "基准测试", "收敛失败"],
+          "updated": "2026-12-23"
+        },
+        {
           "file": "unit13-solids.html",
           "title": "Unit 13: Crystals and Bands",
           "covers": "From molecular orbitals to bands, Bloch's theorem, k-points, plane-wave cutoff and PAW, lattice constants and bulk modulus, band structures and the gap problem, smearing, and DFT+U.",

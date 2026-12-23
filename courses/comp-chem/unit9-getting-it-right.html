@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en" data-seal="计">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comp Chem, Unit 9: Getting It Right</title>
+<script src="../../assets/theme.js"></script>
+<link rel="stylesheet" href="../../assets/note.css">
+<script src="../../assets/note.js" defer></script>
+</head>
+<body>
+<div class="shell"><main><script type="text/note" data-parts="unit9/1-errors.md unit9/2-path.md unit9/3-reference.md unit9/4-benchmarks.md unit9/5-failures.md unit9/6-reporting.md unit9/7-lab.md">
+---
+title: Unit 9: Getting It Right
+kicker: Comp Chem · Study note · Unit 9
+lead: A program always gives an answer. It prints the same number of digits for a good calculation and for nonsense. This unit is about the difference: where errors come from, how to plan a study so that you notice them, how to get a reference value, what to do when a job fails, and how to report the result so that others can trust it.
+src: The blocks marked 讲解 explain each idea once more in Chinese. The lab uses `lab09_benchmark.py` and, for reading, `lab09_reference.py`.
+sources: M. Bursch, J.-M. Mewes, A. Hansen and S. Grimme, *Best-Practice DFT Protocols for Basic Molecular Computational Chemistry*, *Angew. Chem. Int. Ed.* 2022, 61, e202205735; F. Neese, A. Hansen and D. G. Liakos, *J. Chem. Phys.* 2009, 131, 064103, and C. Riplinger and F. Neese, *J. Chem. Phys.* 2013, 138, 034106 (DLPNO coupled cluster); K. Raghavachari, G. W. Trucks, J. A. Pople and M. Head-Gordon, *Chem. Phys. Lett.* 1989, 157, 479 (CCSD(T)). The reference energies of section 3 and all errors in section 4 were calculated for these notes.
+---
+
+## Before you start
+- **You need** functionals (Unit 6), basis sets (Unit 4) and free energies (Unit 7).
+- **By the end** you can make an error budget, plan a study from structure to final energy, build your own benchmark, repair a job that does not converge, and write a methods section that another person can repeat.
+- **The idea in one line:** a result is a number with an error bar and a reason. Without the last two it is a guess.
+</script></main></div>
+</body>
+</html>
