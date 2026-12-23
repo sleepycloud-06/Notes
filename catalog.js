@@ -289,6 +289,13 @@ window.CATALOG = {
           "covers": "Weller chapters 26 and 32: ions across membranes, calcium signals, the ligands of proteins, iron uptake, hemoglobin, cytochromes, iron–sulfur clusters and blue copper, zinc enzymes, cytochrome P450, photosynthesis, vitamin B12, hydrogenase and nitrogenase, and inorganic medicines from cisplatin to MRI, with problems in exam style.",
           "topics": ["bioinorganic chemistry", "ion channel", "sodium pump", "calmodulin", "siderophore", "transferrin", "ferritin", "myoglobin", "hemoglobin", "cooperativity", "hemocyanin", "cytochrome", "iron–sulfur cluster", "blue copper", "carbonic anhydrase", "carboxypeptidase", "cytochrome P450", "compound I", "cytochrome c oxidase", "oxygen-evolving complex", "cobalamin", "hydrogenase", "nitrogenase", "FeMoco", "molybdenum enzymes", "zinc finger", "cisplatin", "gold drugs", "MRI contrast agent", "technetium", "chelation therapy", "生物无机化学", "血红蛋白", "铁硫簇", "固氮酶", "顺铂"],
           "updated": "2026-12-22"
+        },
+        {
+          "file": "unit22-catalysis-green.html",
+          "title": "Unit 22: Catalysis and Green Chemistry",
+          "covers": "Weller chapters 27 and 31: the twelve principles, E-factor and atom economy, hazard and risk, alkene metathesis, asymmetric hydrogenation, hydroformylation, Wacker and Sharpless oxidation, palladium couplings, carbonylation, solid catalysts, ammonia, sulfuric acid and Fischer–Tropsch, the catalytic converter, zeolites and polymerization, with problems in exam style.",
+          "topics": ["green chemistry", "E-factor", "atom economy", "hazard", "risk", "supercritical CO2", "ionic liquid", "catalyst", "turnover frequency", "metathesis", "Grubbs", "hydrogenation", "enantiomeric excess", "hydroformylation", "Wacker process", "Sharpless epoxidation", "Heck", "Suzuki", "Monsanto process", "Cativa", "heterogeneous catalysis", "chemisorption", "volcano plot", "Haber–Bosch", "contact process", "Fischer–Tropsch", "catalytic converter", "zeolite", "shape selectivity", "Ziegler–Natta", "metallocene", "tacticity", "绿色化学", "催化", "原子经济性", "沸石", "聚合"],
+          "updated": "2026-12-22"
         }
       ]
     }
