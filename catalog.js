@@ -347,6 +347,78 @@ window.CATALOG = {
           "updated": "2026-12-23"
         }
       ]
+    },
+    {
+      "id": "math-185",
+      "name": "Math Methods in the Physical Sciences III",
+      "code": "Math 185",
+      "term": "Fall 2026",
+      "seal": "数",
+      "notes": [
+        {
+          "file": "unit1-first-order.html",
+          "title": "Unit 1: First-Order Equations",
+          "covers": "Lectures 1–3: what a solution is, slope fields, equilibria, separation of variables, the logistic equation and harvesting, the integrating factor, and mixing problems.",
+          "topics": ["differential equations", "slope field", "equilibrium", "stability", "separation of variables", "logistic equation", "partial fractions", "integrating factor", "mixing problem", "微分方程", "斜率场", "平衡解", "分离变量", "积分因子"],
+          "updated": "2026-12-23"
+        },
+        {
+          "file": "unit2-systems.html",
+          "title": "Unit 2: Systems and Phase Portraits",
+          "covers": "Lectures 4–6: linearity, systems with a 2×2 matrix, constant forcing, complex and repeated eigenvalues, and the phase portraits: node, saddle, spiral and center.",
+          "topics": ["linearity", "superposition", "systems of ODEs", "eigenvalues", "eigenvectors", "complex eigenvalues", "repeated eigenvalues", "phase portrait", "node", "saddle", "spiral", "center", "方程组", "特征值", "特征向量", "相图"],
+          "updated": "2026-12-23"
+        },
+        {
+          "file": "unit3-second-order.html",
+          "title": "Unit 3: Second-Order Equations and Oscillations",
+          "covers": "Lectures 7–10: the characteristic equation, the Wronskian, simple harmonic motion, amplitude and phase, damping, undetermined coefficients, superposition and resonance.",
+          "topics": ["second-order equations", "characteristic equation", "Wronskian", "harmonic motion", "amplitude and phase", "damping", "undetermined coefficients", "superposition", "resonance", "beats", "pendulum", "二阶方程", "简谐运动", "阻尼", "待定系数法", "共振"],
+          "updated": "2026-12-23"
+        },
+        {
+          "file": "unit4-variation-and-series.html",
+          "title": "Unit 4: Variation of Parameters and Power Series",
+          "covers": "Lectures 11–13: variation of parameters, Euler equations, a first look at Green's functions, power series and recursions, the Airy and Legendre equations.",
+          "topics": ["variation of parameters", "Wronskian", "Euler equation", "power series", "recursion", "reindexing", "Airy equation", "Legendre polynomials", "Hermite equation", "参数变易法", "欧拉方程", "幂级数", "递推", "勒让德"],
+          "updated": "2026-12-23"
+        },
+        {
+          "file": "unit5-fourier-series-heat-wave.html",
+          "title": "Unit 5: Heat, Waves and Fourier Series",
+          "covers": "Lectures 14–18: separation of variables, the heat equation with fixed, insulated and nonzero ends, Fourier series and convergence, sine and cosine series, the wave equation, and complex Fourier series.",
+          "topics": ["heat equation", "separation of variables", "boundary conditions", "steady state", "Fourier series", "orthogonality", "even and odd functions", "sine series", "cosine series", "wave equation", "standing waves", "complex Fourier series", "热方程", "分离变量法", "傅里叶级数", "波动方程", "稳态"],
+          "updated": "2026-12-23"
+        },
+        {
+          "file": "unit6-fourier-transform.html",
+          "title": "Unit 6: The Fourier Transform",
+          "covers": "Lectures 19–21: the Fourier transform and its rules, the delta function, convolution, Gaussians, d'Alembert's formula for waves, and the heat kernel.",
+          "topics": ["Fourier transform", "inverse transform", "delta function", "shift rule", "convolution", "Gaussian", "d'Alembert", "traveling waves", "heat kernel", "Poisson kernel", "傅里叶变换", "δ 函数", "卷积", "高斯函数", "达朗贝尔公式", "热核"],
+          "updated": "2026-12-23"
+        },
+        {
+          "file": "unit7-laplace-green.html",
+          "title": "Unit 7: The Laplace Transform and Green's Functions",
+          "covers": "Lectures 22–25: the Laplace transform and its rules, initial value problems, partial fractions, step functions, impulses, Green's functions and convolution.",
+          "topics": ["Laplace transform", "initial value problems", "partial fractions", "s-shift", "Heaviside step function", "delta function", "impulse response", "Green's functions", "convolution", "拉普拉斯变换", "部分分式", "阶跃函数", "冲激响应", "格林函数", "卷积"],
+          "updated": "2026-12-23"
+        },
+        {
+          "file": "final-review.html",
+          "title": "Final Review",
+          "covers": "Twelve kinds of problems with steps, traps and model solutions, the official formula sheet line by line, two mock finals, and the last problem of the real final.",
+          "topics": ["final exam", "formula sheet", "mock final", "Fourier transform", "Laplace transform", "delta function", "complex Fourier series", "separation of variables", "power series", "resonance", "phase portraits", "期末复习", "公式表", "模拟期末"],
+          "updated": "2026-12-23"
+        },
+        {
+          "file": "reference.html",
+          "title": "Formulas, Words and Corrections",
+          "covers": "All formulas of lectures 1–25, English and Chinese words, and the mistakes in the lecture notes with page numbers.",
+          "topics": ["formula sheet", "Laplace table", "Fourier pairs", "undetermined coefficients table", "glossary", "corrections", "公式总表", "术语表", "勘误"],
+          "updated": "2026-12-23"
+        }
+      ]
     }
   ]
 };
