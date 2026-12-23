@@ -546,6 +546,13 @@ window.CATALOG = {
           "updated": "2026-12-23"
         },
         {
+          "file": "unit11-spectra.html",
+          "title": "Unit 11: Spectra and Properties",
+          "covers": "Atomic charges, electrostatic potential and bond analysis, NMR shifts, excited states with TDDFT, charge-transfer failures and range-separated functionals, and what to calculate for other instruments.",
+          "topics": ["atomic charges", "Mulliken", "electrostatic potential", "sigma hole", "NBO", "NMR shift", "GIAO", "TDDFT", "excited states", "oscillator strength", "charge transfer", "UV/Vis", "circular dichroism", "XPS", "激发态", "化学位移", "电荷布居"],
+          "updated": "2026-12-23"
+        },
+        {
           "file": "unit13-solids.html",
           "title": "Unit 13: Crystals and Bands",
           "covers": "From molecular orbitals to bands, Bloch's theorem, k-points, plane-wave cutoff and PAW, lattice constants and bulk modulus, band structures and the gap problem, smearing, and DFT+U.",
