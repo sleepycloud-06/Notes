@@ -32,14 +32,17 @@ window.connect = (root = '', local = {}) => {
         cards.forEach((card, c) => { if (card) spots.set(know(`${page} | ${title} | ${card}`), { page, s: s + 1, c: c + 1, exam }); });
       });
     }
+    const said = new Set(); // where a connection leads to one card, a sentence that only names the whole note adds nothing
     for (const { from, to, why } of window.LINKS ?? []) {
       const ends = [know(from), know(to)];
-      if (!window.POINTS || ends.every((id) => spots.has(id))) add(...ends, why, 'written');
+      if (window.POINTS && !ends.every((id) => spots.has(id))) continue;
+      add(...ends, why, 'written');
+      for (const [a, b] of [[from, to], [to, from]]) b.split(' | ').forEach((_, i, parts) => i && said.add(pair(address(a), address(parts.slice(0, i).join(' | ')))));
     }
     const at = (page, s, c) => { const [title, exam, cards] = window.POINTS[page]?.[s - 1] ?? []; return exam ? null : !s ? page : title === undefined ? null : address([page, title, ...(cards[c - 1] ? [cards[c - 1]] : [])].join(' | ')); };
     for (const [page, list] of Object.entries(window.REFERENCES ?? {})) for (const [s, c, other, s2, c2, words = ''] of list) {
       const from = at(page, s, c), to = file.has(other) && at(other, s2, c2);
-      if (from && to) add(from, to, words, 'named');
+      if (from && to && !said.has(pair(from, to))) add(from, to, words, 'named');
     }
   };
 

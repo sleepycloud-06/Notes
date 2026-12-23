@@ -515,9 +515,10 @@ def check_links(points, add):
         return add("links.js", [f"cannot be read: {e}"])
     spots, seen, errors = {}, set(), []
     for page, sections in points.items():
-        for title, _, cards in sections:
-            for end in [page, f"{page} | {title}"] + [f"{page} | {title} | {card}" for card in cards if card]:
-                spots[end] = spots.get(end, 0) + (end != page)
+        spots[page] = 0
+        for title, exam, cards in sections:
+            for end in [] if exam else [f"{page} | {title}"] + [f"{page} | {title} | {card}" for card in cards if card]:
+                spots[end] = spots.get(end, 0) + 1
     for link in links:
         ends = [link.get("from", ""), link.get("to", "")]
         errors += [f"there is no {end}" + ("; is it " + near[0] + "?" if (near := difflib.get_close_matches(end, spots, 1)) else "") for end in ends if end not in spots]

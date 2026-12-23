@@ -21,6 +21,8 @@ window.looks = (easel) => {
   const base = {
     /** The color behind the map, where it is not that of the page. */
     ground: () => easel.ink.page,
+    /** What stands on the background at its own place, so that no name of a course lands on it: [x, y, width, height]. */
+    keep: () => [],
     /** Behind everything. { x, y, k }: where the middle of the map is, and how large. */
     back() {},
     /** The land of a course. area(n) fills it, n steps wider than its notes. */
@@ -40,6 +42,7 @@ window.looks = (easel) => {
   // ---------- Atlas: islands with contour lines, roads, towns, and ferries between them ----------
   const map = {
     ground: () => tone(easel.ink.p2, easel.ink.page, .42),
+    keep: (W, H) => [[14, H - 94, 64, 76]],
     back(W, H, { x, y, k }) {
       const { p3, p6 } = easel.ink, step = 170 * k;
       pen.fillStyle = rgba(map.ground()); pen.fillRect(0, 0, W, H);
@@ -173,7 +176,7 @@ window.looks = (easel) => {
   // ---------- Bauhaus: circle, square, triangle, and straight lines ----------
   const molecule = {
     path(points, { s }) { trace(points); stroke(rgba(easel.ink.ink), 2.4 * s); },
-    line(way, how) { trace([way[0], way[3]]); if (how.near) curve(way); stroke(hue(way, how), how.wide); },
+    line(way, how) { const [p, [a, b], [c, d], q] = way; if (how.near) curve(way); else trace(how.far ? [p, [(a + c) / 2, (b + d) / 2], q] : [p, q]); stroke(hue(way, how), how.wide); },
     petal(x, y, r, { c, full, wait: due }) { pen.beginPath(); pen.rect(x - r * .85, y - r * .85, r * 1.7, r * 1.7); fill(rgba(full ? c.fill : c.pale)); if (due) wait(r); },
     disc(x, y, r, { c, no, place }) {
       const form = no ? place % 3 : 0;

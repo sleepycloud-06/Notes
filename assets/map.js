@@ -112,7 +112,7 @@
   };
 
   // ---------- what the reader has done, and what is connected ----------
-  let links = [], done = new Set(), waits = new Set(), seeds = []; // seeds: the points of the reader
+  let links = [], calm = 1, done = new Set(), waits = new Set(), seeds = []; // calm: the more connections there are, the fainter is each of them. seeds: the points of the reader
   const wanted = { abroad: true, inside: false, mine: true }; // which lines are on the map: between the courses, inside them, those of the reader
   const gather = (mine) => {
     const old = new Map(seeds.map((f) => [f.id, f]));
@@ -120,6 +120,7 @@
     seeds = Object.keys(mine.points).map((id) => old.get(`mine~${id}`) ?? { id: `mine~${id}`, k: -1, petals: [], r: 8, reach: 14, x: 0, y: 0, dx: 0, dy: 0, vx: 0, vy: 0 });
     for (const f of seeds) byId.set(f.id, f);
     links = [...web.list().values()].map((x) => ({ ...x, a: spot(x.ends[0]), b: spot(x.ends[1]) })).filter((x) => x.a && x.b);
+    calm = Math.min(1, Math.sqrt(240 / (links.filter((x) => x.a.f.k !== x.b.f.k).length || 1)));
     done = new Set(flowers.flatMap((f) => f.petals.filter((p) => mine.done[f.id]?.[p.key]).map((p) => p.id)));
     waits = new Set(flowers.flatMap((f) => { const again = new Set(Object.values(mine.tries[f.id] ?? {}).filter(due).map((q) => q.s)); return f.petals.filter((p) => again.has(web.spots.get(p.id)?.s)).map((p) => p.id); }));
     sow();
@@ -201,6 +202,7 @@
 
   // ---------- drawing ----------
   let open = 1, veil = 0; // how far the flowers have opened, and how far the map has stepped back behind a chosen point
+  const TIGHT = .84, passes = new Map(); // how closely the roads between two courses run together, and where: see pass()
   const at = (f) => [toX(f.x + f.dx), toY(f.y + f.dy)];
   /** The place of a spot on the screen: that of its petal, or the middle of its flower. */
   const where = ({ f, petal }) => { const [x, y] = at(f), r = f.ring * grow(); return petal ? [x + Math.cos(petal.turn) * r, y + Math.sin(petal.turn) * r] : [x, y]; };
@@ -215,6 +217,7 @@
     const s = grow(), on = hub || !(lit ?? found) ? null : lit ?? found;
     /** Makes all that is drawn so far fainter, as one piece. */
     const fade = (by) => { pen.save(); pen.globalCompositeOperation = 'destination-out'; pen.globalAlpha = by; pen.fillRect(0, 0, W, H); pen.restore(); };
+    passes.clear();
     for (const land of lands) land.at = land.own.reduce(([x, y], f) => { const [a, b] = at(f); return [x + a / land.own.length, y + b / land.own.length]; }, [0, 0]);
     const ground = (list) => { for (const { near: ties, holes, own, k, at: mid } of list) look.land((wide) => {
       for (const three of holes) { pen.beginPath(); three.forEach((f, i) => (i ? pen.lineTo(...at(f)) : pen.moveTo(...at(f)))); pen.fill(); }
@@ -240,13 +243,27 @@
     label(s, on);
   }
   const shown = (x) => { const ks = [x.a.f.k, x.b.f.k]; return view.other ? ks[0] !== ks[1] && ks.every((k) => k >= 0 && [view.course, view.other].includes(courses[k].id)) : x.own ? wanted.mine : ks[0] === ks[1] ? wanted.inside : wanted.abroad; };
+  /** Where the roads between two courses meet: halfway, but beside a third course that lies in between, not across it. */
+  const pass = (a, b) => {
+    const [x, y] = lands[a].at, dx = lands[b].at[0] - x, dy = lands[b].at[1] - y, far = Math.hypot(dx, dy) || 1, across = [-dy / far, dx / far], along = (from, [u, v]) => from[0] * u + from[1] * v;
+    let aside = 0;
+    for (const { at: mid, own, k } of lands) {
+      const from = [mid[0] - x, mid[1] - y], t = along(from, [dx, dy]) / far ** 2, off = along(from, across), side = off > 0 ? -1 : 1;
+      if (k === a || k === b || t < .15 || t > .85) continue;
+      const edge = off + side * (Math.max(...own.map((f) => side * along([at(f)[0] - mid[0], at(f)[1] - mid[1]], across) + f.reach * cam.k)) + 6 * cam.k), push = edge / (3 * t * (1 - t)); // a curve does not go all the way to the point that pulls it
+      if (side * edge > 0 && Math.abs(push) > Math.abs(aside)) aside = push;
+    }
+    return [x + dx / 2 + across[0] * aside, y + dy / 2 + across[1] * aside];
+  };
   /** A connection. Those between two courses run together in the middle, like roads over a pass, and grow faint where they arrive. */
   const thread = (x, weight) => {
     const p = where(x.a), q = where(x.b), a = x.a.f.k, b = x.b.f.k, abroad = a !== b && a >= 0 && b >= 0, bold = weight > 1 || !!view.other;
     const aside = view.course && !view.other && abroad && ![courses[a].id, courses[b].id].includes(view.course) && weight <= 1;
-    pen.globalAlpha = open * Math.min(1, (x.own ? .95 : abroad ? .34 : .28) * weight * (view.other ? 1.7 : 1) * (aside ? .15 : 1));
-    const [mx, my] = abroad ? [0, 1].map((i) => (lands[a].at[i] + lands[b].at[i]) / 2) : [];
-    const way = abroad ? [p, [mix(p[0], mx, .62), mix(p[1], my, .62)], [mix(q[0], mx, .62), mix(q[1], my, .62)], q]
+    pen.globalAlpha = open * Math.min(1, (x.own ? .95 : abroad ? .34 * calm * (bold ? 1 : clamp(.5, cam.k / .8, 1)) : .28) * weight * (view.other ? 1.7 : 1) * (aside ? .15 : 1));
+    const pair = Math.min(a, b) * 100 + Math.max(a, b);
+    if (abroad && !passes.has(pair)) passes.set(pair, pass(a, b));
+    const [mx, my] = passes.get(pair) ?? [];
+    const way = abroad ? [p, [mix(p[0], mx, TIGHT), mix(p[1], my, TIGHT)], [mix(q[0], mx, TIGHT), mix(q[1], my, TIGHT)], q]
       : (([u, v]) => [p, [mix(p[0], u, .66), mix(p[1], v, .66)], [mix(q[0], u, .66), mix(q[1], v, .66)], q])([(p[0] + q[0]) / 2 + (q[1] - p[1]) * .14, (p[1] + q[1]) / 2 - (q[0] - p[0]) * .14]);
     look.line(way, { a: ink.land[a], b: ink.land[b], own: !!x.own, far: abroad, faint: abroad && !bold, wide: (x.own ? 2 : 1.1) * Math.max(1, grow()) * (bold ? 1.4 : 1) });
   };
@@ -374,7 +391,7 @@
   /** Where the name of each course stands: above its land or below it, wherever it covers least. */
   const post = () => {
     for (const land of lands) land.tag.classList.add('brief');
-    const c = home(), X = (x) => (x - c.x) * c.k + W / 2, Y = (y) => (y - c.y) * c.k + H / 2, set = seeds.map((f) => [X(f.x) - f.box[0] * c.k / 2, Y(f.y) - 12, f.box[0] * c.k, f.box[1] * c.k + 12]).concat(small.matches ? [[0, 0, 60, 60]] : []), end = free();
+    const c = home(), X = (x) => (x - c.x) * c.k + W / 2, Y = (y) => (y - c.y) * c.k + H / 2, set = seeds.map((f) => [X(f.x) - f.box[0] * c.k / 2, Y(f.y) - 12, f.box[0] * c.k, f.box[1] * c.k + 12]).concat(small.matches ? [[0, 0, 60, 60]] : [[W - 66, H - 146, 60, 140]], look.keep(W, H)), end = free();
     for (const land of [...lands].sort((a, b) => a.y - b.y)) {
       const w = land.tag.offsetWidth, h = land.tag.offsetHeight, mid = land.own.reduce((n, f) => n + X(f.x) / land.own.length, 0), half = Math.max(...land.own.map((f) => Math.abs(X(f.x) - mid)));
       let low = Infinity;
