@@ -617,6 +617,13 @@ window.CATALOG = {
           "covers": "Solomons chapter 15: electrophilic aromatic substitution (halogenation, nitration, sulfonation, Friedel–Crafts), directing and activating effects, side chains, synthesis planning, SNAr, benzyne, Birch reduction. Honors: isotope effect, partial rate factors, Hammett equation, naphthalene and heteroaromatic rings, directed lithiation.",
           "topics": ["electrophilic aromatic substitution", "arenium ion", "nitration", "sulfonation", "Friedel–Crafts", "Clemmensen", "Wolff–Kishner", "directing effects", "ortho-para directors", "meta directors", "blocking groups", "SNAr", "Meisenheimer", "benzyne", "Birch reduction", "Hammett equation", "naphthalene", "pyridine", "亲电芳香取代", "傅–克反应", "定位效应", "苯炔"],
           "updated": "2026-12-23"
+        },
+        {
+          "file": "ch16-aldehydes.html",
+          "title": "Aldehydes and Ketones",
+          "covers": "Solomons chapter 16: making aldehydes and ketones, nucleophilic addition in base and in acid, hemiacetals and acetals, thioacetals, imines, oximes, hydrazones, enamines, cyanohydrins, Wittig and Horner–Wadsworth–Emmons reactions, oxidation of aldehydes, Baeyer–Villiger oxidation, spectra. Honors: hydrate equilibria, anomeric effect, dithianes and umpolung, Beckmann rearrangement, reductive amination, sulfur ylides, Cannizzaro reaction.",
+          "topics": ["aldehydes", "ketones", "nucleophilic addition", "hydrate", "hemiacetal", "acetal", "protecting group", "thioacetal", "Raney nickel", "dithiane", "umpolung", "imine", "oxime", "hydrazone", "enamine", "iminium ion", "cyanohydrin", "Wittig reaction", "ylide", "Horner–Wadsworth–Emmons", "Baeyer–Villiger", "Tollens", "Beckmann rearrangement", "anomeric effect", "醛", "酮", "缩醛", "亚胺", "维蒂希反应", "极性翻转"],
+          "updated": "2026-12-23"
         }
       ]
     }
