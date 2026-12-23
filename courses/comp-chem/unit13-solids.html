@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en" data-seal="计">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comp Chem, Unit 13: Crystals and Bands</title>
+<script src="../../assets/theme.js"></script>
+<link rel="stylesheet" href="../../assets/note.css">
+<script src="../../assets/note.js" defer></script>
+</head>
+<body>
+<div class="shell"><main><script type="text/note" data-parts="unit13/1-bands.md unit13/2-settings.md unit13/3-lattice.md unit13/4-gaps.md unit13/5-functionals.md unit13/6-lab.md">
+---
+title: Unit 13: Crystals and Bands
+kicker: Comp Chem · Study note · Unit 13
+lead: A crystal contains more atoms than any computer can count, and yet it is often easier to calculate than a protein, because it repeats. This unit shows how repetition turns orbitals into bands, which three settings every solid needs, how to find the size of a crystal, and why DFT band gaps are too small.
+src: The blocks marked 讲解 explain each idea once more in Chinese. The lab uses `lab13_silicon.py` and the environment “solids” from the [start page](https://sleepycloud-06.github.io/Notes/courses/comp-chem/start.html#s2).
+sources: D. S. Sholl and J. A. Steckel, *Density Functional Theory: A Practical Introduction*; R. Hoffmann, *Angew. Chem. Int. Ed. Engl.* 1987, 26, 846 (how chemistry and physics meet in the solid state); P. E. Blöchl, *Phys. Rev. B* 1994, 50, 17953 (PAW); J. Heyd, G. E. Scuseria and M. Ernzerhof, *J. Chem. Phys.* 2003, 118, 8207 (HSE); the band gaps of MgO and black phosphorus from arXiv:2012.08960 and arXiv:2604.26108. The numbers for silicon were calculated for these notes with GPAW.
+---
+
+## Before you start
+- **You need** molecular orbitals as sums of atomic orbitals, the Kohn–Sham idea (Unit 5) and the ladder of functionals (Unit 6). Hückel theory from organic chemistry helps.
+- **By the end** you can explain a band structure to a chemist, test the convergence of k-points and cutoff, find a lattice constant, and judge a calculated band gap.
+- **The idea in one line:** a crystal is one very large ring of equal units, so each orbital becomes a band, and the position within the band is called k.
+</script></main></div>
+</body>
+</html>

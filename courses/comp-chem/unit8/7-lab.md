@@ -33,6 +33,8 @@ Read the output in three steps.
 2. **Vibrations.** The complex has none that is imaginary, the transition state exactly one, 414i. The motion belongs to the reaction.
 3. **The table.** Go down the column of the overall barrier. It rises from −4 to +4 with the share of exact exchange. The row “no diffuse” shows what happens without diffuse functions: the complex appears 2.3 kcal/mol too stable, and the overall barrier is 3.6 too low.
 
+(To save time, the program uses density fitting (Unit 4). For the free chloride ion with its diffuse electrons this costs 0.3 kcal/mol, so without it all overall barriers would be 0.3 lower and all complexation energies 0.3 larger. The order of the functionals does not change.)
+
 ### 讲解: 这个实验串起了整个单元
 结构 → 过渡态搜索 → 频率验证 → 虚频的运动方向 → 三个特征能量 → 换八个泛函比较 → 和耦合簇、实验对照。
 
