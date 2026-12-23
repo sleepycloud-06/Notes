@@ -25,10 +25,10 @@
   if (written) {
     // a long note keeps each section in a file of its own, listed in data-parts
     const files = (written.dataset.parts ?? '').split(/\s+/).filter(Boolean);
-    const missing = (name, why) => `# ${name}\n## This section did not load\n${why}`;
+    const missing = (name, why) => `# ${name}\n## ${say('This section did not load')}\n${why}`;
     const parts = await Promise.all(files.map((name) => fetch(name)
-      .then((r) => (r.ok ? r.text() : missing(name, `The file ${name} is missing.`)))
-      .catch(() => missing(name, 'Long notes only work on the website, not when the file is opened directly.'))));
+      .then((r) => (r.ok ? r.text() : missing(name, say('The file {name} is missing.', { name }))))
+      .catch(() => missing(name, say('Long notes only work on the website, not when the file is opened directly.')))));
     const made = build.compose([written.textContent, ...parts].join('\n'), here);
     about = made.about;
     main.replaceChildren(...made.page);
@@ -45,11 +45,11 @@
     for (let s = part.nextElementSibling; s && !s.matches('.partdiv'); s = s.nextElementSibling) {
       if (s.matches('section')) numbers.push(text(s.querySelector('.part')));
     }
-    const range = numbers.length > 1 ? `ections ${numbers[0]}–${numbers.at(-1)}` : `ection ${numbers[0]}`;
+    const many = numbers.length > 1, range = { from: numbers[0], to: numbers.at(-1) };
     const [label, ...covers] = (part.querySelector('.pk').dataset.now ?? '').split(' · ');
-    if (!part.querySelector('.sub')) part.append(el('p', { className: 'sub', textContent: 'S' + range }));
+    if (!part.querySelector('.sub')) part.append(el('p', { className: 'sub' }, many ? say('Sections {from}–{to}', range) : say('Section {from}', range)));
     tiles.append(el('a', { className: 'tile', href: '#' + part.id },
-      el('span', { className: 'tn', textContent: `${label}, s${range}` }),
+      el('span', { className: 'tn' }, label, say(', '), many ? say('sections {from}–{to}', range) : say('section {from}', range)),
       twin(part.querySelector('h2'), 'b'),
       el('span', { textContent: covers.join(', ') })));
   });
@@ -58,8 +58,9 @@
   // ---------- under the title: what to show, how far the reader is, how the page works ----------
   const sections = [...main.querySelectorAll('section:not(.scope)')];
   const doneKey = (section) => hash(section.querySelector('h2').dataset.src);
-  const headline = (node) => node?.querySelector('h1, h2, h3')?.dataset.now ?? '';
-  const VIEWS = { all: 'Read', copy: 'Key points', practice: 'Questions' };
+  /** Its heading, as it is stored: the reader's own, or the one of the note. */
+  const headline = (node) => { const h = node?.querySelector('h1, h2, h3'); return h ? window.reader.mine.titles[h.dataset.key] ?? h.dataset.src ?? '' : ''; };
+  const VIEWS = { all: say('Read'), copy: say('Key points'), practice: say('Questions') };
   const viewers = [];
   const setView = (view) => {
     main.dataset.view = view;
@@ -72,25 +73,25 @@
     b.dataset.view = view;
     viewers.push(b);
     return b;
-  })), { role: 'group', label: 'What to show' });
+  })), { role: 'group', label: say('What to show') });
   addEventListener('show-everything', () => setView('all'));
 
   const drawn = [...main.querySelectorAll('[data-draw]')].some((d) => / \| \d+:/.test(d.dataset.draw)) || main.querySelector('svg [stroke="var(--arrow)"]');
   const ink = (color, label) => { const mark = el('span', { className: 'sw' }); mark.style.setProperty('--c', `var(--${color})`); return el('li', {}, mark, label); };
-  const howto = el('details', { className: 'howto' }, el('summary', {}, 'How this page works'), el('ul', {},
-    main.querySelector('.copy') ? ink('copy', 'Everything in a red frame is worth writing down by hand. “Key points” shows only these.') : '',
-    drawn ? ink('arrow', 'Curved arrows in this color show where a pair of electrons goes.') : '',
-    ink('move', 'This color in a drawing marks the part to look at.'),
-    el('li', {}, 'Point at a paragraph, or tap it on a phone, to star it, highlight it or write a note next to it. Select a few words to highlight only those.'),
-    el('li', {}, 'On a wide screen your notes stand beside the text. The handle at the right edge folds them, and then they stand below their paragraphs.'),
-    el('li', {}, 'Rate each answer. What went well comes back after 1, 3, 7, 16 and 35 days, and the homepage tells you when.'),
-    el('li', {}, 'Press / to search every note, and ? for all shortcuts.'),
+  const howto = el('details', { className: 'howto' }, el('summary', {}, say('How this page works')), el('ul', {},
+    main.querySelector('.copy') ? ink('copy', say('Everything in a red frame is worth writing down by hand. “Key points” shows only these.')) : '',
+    drawn ? ink('arrow', say('Curved arrows in this color show where a pair of electrons goes.')) : '',
+    ink('move', say('This color in a drawing marks the part to look at.')),
+    el('li', {}, say('Point at a paragraph, or tap it on a phone, to star it, highlight it or write a note next to it. Select a few words to highlight only those.')),
+    el('li', {}, say('On a wide screen your notes stand beside the text. The handle at the right edge folds them, and then they stand below their paragraphs.')),
+    el('li', {}, say('Rate each answer. What went well comes back after 1, 3, 7, 16 and 35 days, and the homepage tells you when.')),
+    el('li', {}, say('Press / to search every note, and ? for all shortcuts.')),
     about ? el('li', { innerHTML: inline(about) }) : ''));
   const progress = () => {
     const node = el('p', { className: 'progress' });
     watch((mine) => {
       const all = mine.done[here] ?? {}, n = sections.filter((s) => all[doneKey(s)]).length;
-      node.replaceChildren(aria(el('span', { className: 'ticks' }, ...sections.map((s) => el('i', { className: all[doneKey(s)] ? 'on' : '' }))), { hidden: true }), n ? `${n} of ${sections.length} done` : `${sections.length} sections`);
+      node.replaceChildren(aria(el('span', { className: 'ticks' }, ...sections.map((s) => el('i', { className: all[doneKey(s)] ? 'on' : '' }))), { hidden: true }), n ? say('{n} of {all} done', { n, all: sections.length }) : plural(sections.length, 'section'));
     });
     return node;
   };
@@ -107,10 +108,10 @@
     watch((mine) => {
       const done = !!mine.done[here]?.[key];
       tick.setAttribute('aria-pressed', done);
-      tick.textContent = done ? 'Section done' : 'Mark this section as done';
+      tick.textContent = done ? say('Section done') : say('Mark this section as done');
       section.classList.toggle('finished', done);
     });
-    section.append(el('div', { className: 'sec-end' }, tick, next ? el('a', { href: `#${next.id}` }, 'Go on to ', twin(next.querySelector('h2'))) : ''));
+    section.append(el('div', { className: 'sec-end' }, tick, next ? el('a', { href: `#${next.id}` }, say('Go on to'), say(' '), twin(next.querySelector('h2'))) : ''));
   });
 
   // ---------- index ----------
@@ -121,13 +122,13 @@
   const kicker = (hero.querySelector('.kicker').dataset.now ?? '').split(' · ')[0];
   const side = el('aside', { className: 'sidebar', id: 'sidebar' },
     el('div', { className: 'side-top' },
-      el('div', { className: 'side-bar' }, el('a', { className: 'side-head', href: home + (course ? `#${course.id}` : ''), title: 'All courses' },
+      el('div', { className: 'side-bar' }, el('a', { className: 'side-head', href: home + (course ? `#${course.id}` : ''), title: say('All courses') },
         seal(el('span', { className: 'seal' }), folder, course?.seal ?? document.documentElement.dataset.seal ?? '学'),
-        el('div', {}, named(el('b'), `name:${folder}`, course?.name || kicker || 'All courses'), named(el('span'), `sub:${folder}`, [course?.code, course?.term].filter(Boolean).join(' · ') || 'All courses', true, (html) => html.replace(/ · /g, '<i class="gap"></i>')))), corner),
+        el('div', {}, named(el('b'), `name:${folder}`, course?.name || kicker || say('All courses')), named(el('span'), `sub:${folder}`, [course?.code, course?.term].filter(Boolean).join(' · ') || say('All courses'), true, (html) => html.replace(/ · /g, '<i class="gap"></i>')))), corner),
       twin(hero.querySelector('h1'), 'span'), progress()),
     viewSwitch(), seek(), el('div', { className: 'side-list' }, marks, again, nav));
   side.querySelector('.side-top').children[1].className = 'side-note';
-  side.setAttribute('aria-label', 'Index');
+  side.setAttribute('aria-label', say('Index'));
 
   // the finished page as one file, for reading offline or importing into Benzene
   const saveFile = async () => {
@@ -162,7 +163,7 @@
   for (const block of main.children) {
     if (block.matches('.scope')) {
       block.id ||= 'scope';
-      group(link(block, { className: 'tpart-h' }, 'Start here', twin(block.querySelector('h2, h3'), 'b')));
+      group(link(block, { className: 'tpart-h' }, say('Start here'), twin(block.querySelector('h2, h3'), 'b')));
     } else if (block.matches('.partdiv')) {
       list = el('ol', { className: 'toc' });
       group(link(block, { className: 'tpart-h' }, twin(block.querySelector('.pk')), twin(block.querySelector('h2'), 'b')), list);
@@ -172,7 +173,7 @@
       for (const card of block.querySelectorAll('.rcard')) {
         const item = link(card, {}, twin(card.querySelector('h3')));
         const row = el('li', { className: card.querySelector('.practice') ? 'drill' : '' }, item);
-        if (card.matches('.copy') || card.querySelector('.copy')) { item.append(el('span', { className: 'cdot', title: 'something to write down' })); row.classList.add('jot'); }
+        if (card.matches('.copy') || card.querySelector('.copy')) { item.append(el('span', { className: 'cdot', title: say('something to write down') })); row.classList.add('jot'); }
         cards.append(row);
       }
       const row = el('li', { className: 'sec' },
@@ -184,12 +185,12 @@
 
   // a phone: at the top where you are and the way back, at the bottom what to show
   const now = el('span', { className: 'now' }, twin(hero.querySelector('h1')));
-  const topbar = el('div', { className: 'topbar' }, aria(el('a', { className: 'lens', href: home + (course ? `#${course.id}` : '') }, icon('back')), { label: 'Back to the course' }), now, aria(button(icon('find'), () => search(), 'lens'), { label: 'Search every note' }));
+  const topbar = el('div', { className: 'topbar' }, aria(el('a', { className: 'lens', href: home + (course ? `#${course.id}` : '') }, icon('back')), { label: say('Back to the course') }), now, aria(button(icon('find'), () => search(), 'lens'), { label: say('Search every note') }));
   const tab = (name, label, view) => { const b = button(icon(name), () => { toggle(false); setView(view); scrollTo(0, 0); where(); }, 'tab'); b.append(label); b.dataset.view = view; viewers.push(b); return b; };
   let current = null; // the card or section being read
   const index = aria(button(icon('list'), () => toggle(!side.classList.contains('open')), 'tab'), { controls: 'sidebar' });
-  index.append('Contents');
-  const tabs = aria(el('nav', { className: 'tabs' }, index, tab('read', 'Read', 'all'), tab('keys', 'Key points', 'copy'), tab('exam', 'Questions', 'practice')), { label: 'What to show' });
+  index.append(say('Contents'));
+  const tabs = aria(el('nav', { className: 'tabs' }, index, tab('read', VIEWS.all, 'all'), tab('keys', VIEWS.copy, 'copy'), tab('exam', VIEWS.practice, 'practice')), { label: say('What to show') });
   /** After a change of view: the bar names what stands at the top now. */
   const where = () => {
     const leaf = main.dataset.view === 'all' && document.documentElement.matches('.paged') && hero.matches('.past') && main.querySelector(':scope > section.shown');
@@ -208,17 +209,18 @@
   document.body.prepend(window.shell.skip(main), topbar);
   document.body.append(tabs);
   seat(corner, topbar);
-  window.reader.settings(['Save this note as a file', saveFile]);
+  window.reader.settings([say('Save this note as a file'), saveFile]);
   const marking = window.reader.annotate(main, here, marks);
   let view = new URLSearchParams(location.search).get('view') ?? '';
   try { if (!view && document.referrer.includes(`/courses/${folder}/`)) view = sessionStorage.getItem('notes-view') ?? ''; } catch { /* in full */ }
-  setView(VIEWS[view] && !location.hash ? view : 'all'); // going through the key points of a course, the next note opens on them too
+  const { again: before } = window.reader; // the page was just built in the other language
+  setView(before ? before.view : VIEWS[view] && !location.hash ? view : 'all'); // going through the key points of a course, the next note opens on them too
 
   // questions that did not work out yet, or that are due again
   watch((mine) => {
     const open = Object.entries(mine.tries[here] ?? {}).filter(([, x]) => due(x)).map(([id, x]) => ({ node: document.getElementById(id), x })).filter(({ node }) => node);
     again.hidden = !open.length;
-    again.replaceChildren(el('summary', {}, `To review (${open.length})`), el('ol', { className: 'toc' }, ...open.map(({ node, x }) =>
+    again.replaceChildren(el('summary', {}, say('To review ({n})', { n: open.length })), el('ol', { className: 'toc' }, ...open.map(({ node, x }) =>
       el('li', {}, el('a', { href: `#${node.id}` }, el('span', { className: 'qn' }, text(node.querySelector('.q-n'))), el('span', { innerHTML: inline(trim(x.t, 90)) }))))));
     window.reader.math?.(again);
   });
@@ -282,10 +284,10 @@
     clearTimeout(resting);
     resting = setTimeout(() => { if (current && main.dataset.view === 'all' && (scrollY > hero.offsetHeight || hero.matches('.past')) && Date.now() - opened > 8000) window.reader.place(here, { id: current.id, h: headline(current), at: Date.now() }); }, 600);
   }, { passive: true });
-  const back = location.hash ? null : document.getElementById(stopped?.id ?? '');
+  const back = location.hash || before ? null : document.getElementById(stopped?.id ?? '');
   if (back && back.id !== 's1') {
-    const words = el('span', {}, 'You stopped at ', el('b', { innerHTML: inline(stopped.h) }));
-    const toast = window.reader.toast(words, [['Go there', () => { ensure(back); if (!back.offsetParent) setView('all'); back.scrollIntoView(); }]], true);
+    const words = el('span', {}, say('You stopped at'), say(' '), el('b', { innerHTML: inline(sayTitle(stopped.h)) }));
+    const toast = window.reader.toast(words, [[say('Go there'), () => { ensure(back); if (!back.offsetParent) setView('all'); back.scrollIntoView(); }]], true);
     window.reader.math?.(toast);
     addEventListener('scroll', () => scrollY > 900 && toast.remove(), { passive: true });
   }
@@ -293,7 +295,7 @@
   // ---------- the notes before and after this one in its course ----------
   const notes = course?.notes ?? [], at = notes.findIndex((n) => n.file === file);
   const turn = (note, word, side) => (note ? el('a', { className: side, href: note.file }, el('span', {}, word), named(el('b'), `title:${folder}/${note.file}`, note.title), named(el('small'), `covers:${folder}/${note.file}`, note.covers)) : '');
-  if (at >= 0 && notes.length > 1) main.append(aria(el('nav', { className: 'turn' }, turn(notes[at - 1], 'Before this', 'prev'), turn(notes[at + 1], 'Next', 'next')), { label: 'More of this course' }));
+  if (at >= 0 && notes.length > 1) main.append(aria(el('nav', { className: 'turn' }, turn(notes[at - 1], say('Before this'), 'prev'), turn(notes[at + 1], say('Next'), 'next')), { label: say('More of this course') }));
 
   // ---------- drawings, from their descriptions ----------
   const goal = () => (location.hash.length > 1 ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null);
@@ -311,6 +313,7 @@
   };
   /** Coming from a search or a list: go on to the very line, and show it for a moment. */
   const arrive = () => {
+    if (window.reader.again) return; // it is where it was
     let words = '';
     try { words = sessionStorage.getItem('notes-find') ?? ''; sessionStorage.removeItem('notes-find'); } catch { /* the card is close enough */ }
     const node = goal();
@@ -320,8 +323,14 @@
     marking.jump(line);
     stay(() => line.scrollIntoView({ block: 'center' }));
   };
-  addEventListener('hashchange', () => { jump(); arrive(); });
-  jump();
+  addEventListener('hashchange', () => { window.reader.again = null; jump(); arrive(); });
+  /** What stands at the top of the screen, for the page that comes back in the other language. */
+  window.reader.spot = () => {
+    const node = [...main.querySelectorAll('.hero, .sechead, [data-p]')].find((n) => n.offsetParent && n.getBoundingClientRect().bottom > 80)?.closest('[id]');
+    return { view: main.dataset.view, ...(node && { id: node.id, y: Math.round(node.getBoundingClientRect().top) }) };
+  };
+  const same = document.getElementById(before?.id ?? '');
+  if (same) { ensure(same); stay(() => scrollBy({ top: same.getBoundingClientRect().top - before.y, behavior: 'instant' })); } else if (!before) jump();
   const done = () => { arrive(); document.documentElement.dataset.drawn = 'yes'; };
   const spots = [...main.querySelectorAll('[data-draw]')];
   if (!spots.length) done();

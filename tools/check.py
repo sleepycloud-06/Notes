@@ -380,6 +380,27 @@ def check_styles(add):
     return len(ids)
 
 
+# ---------- the words of the site, in English and in Chinese ----------
+def check_words(add):
+    """Everything the scripts say has its Chinese in zh.js, with the same {names}, and zh.js holds nothing that is no longer said."""
+    code = {p.name: p.read_text(encoding="utf-8") for p in sorted((ROOT / "assets").glob("*.js")) if p.name != "zh.js"}
+    try:
+        chinese = json.loads((ROOT / "assets/zh.js").read_text(encoding="utf-8").split("window.CHINESE =", 1)[1].strip().rstrip(";"))
+    except (OSError, IndexError, ValueError) as e:
+        return add("assets/zh.js", [f"cannot be read: {e}"])
+    said = {name: "theme.js" for name in re.findall(r":\s*\['([^']+)'", code["theme.js"].split("};")[0])}   # the names of the styles
+    for name, text in code.items():
+        said |= {words.replace("\\'", "'"): name for words in re.findall(r"\bsay\('((?:[^'\\]|\\.)*)'", text)}
+        said |= {"{n} " + noun: name for noun in re.findall(r"\bplural\(.*?, '(\w+)'\)", text)}
+        bare = re.findall(r"(?:\bbutton\(|\btoast\(|\b(?:label|title|placeholder): |\.(?:title|textContent) = )'([A-Z][a-z][^']*)'", text)
+        add(f"assets/{name}", [f'"{words}" is only in English: write say(\'{words}\') and add the Chinese to assets/zh.js' for words in bare])
+    names, everything = lambda words: set(re.findall(r"\{(\w+)\}", words)), "".join(code.values())
+    errors = [f'has no Chinese for "{words}", from {name}' for words, name in said.items() if words not in chinese]
+    errors += [f'"{words}" needs the same {{names}} in both languages' for words, zh in chinese.items() if names(words) != names(zh)]
+    errors += [f'"{words}" is no longer said anywhere' for words in chinese if words not in said and words[0] != "#" and f'"{words}"' not in everything and f"{words}:" not in everything]   # "# …" is a heading of the notes
+    add("assets/zh.js", errors)
+
+
 # ---------- outline.js: the sections of every note, so that the homepage can show progress without loading the notes ----------
 def outline(path):
     """[section title, number of questions, 1 if it holds exam-style problems] for each section."""
@@ -455,6 +476,7 @@ def main():
         if path.is_file() and path != TEMPLATE and path not in PARTS and not (path.suffix == ".html" and path.parent.parent.name == "courses"):
             add(path.relative_to(ROOT), ["no note uses this file; keep course materials out of this public repo"])
     styles = check_styles(add)
+    check_words(add)
     for where, errors in problems.items():
         print(where, *(f"  - {e}" for e in errors), sep="\n")
     if HINTS:

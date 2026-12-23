@@ -19,14 +19,14 @@ If the owner asks for a new style instead of a note, go to "Adding a style".
 | `courses/<course-id>/<folder>/*.md` | The sections of a long note, one file each (see "Long notes") |
 | `catalog.js` | The courses and notes the homepage lists, in this order. The format is explained at the top of the file. |
 | `outline.js` | The section titles of every note, for the progress squares on the homepage. `tools/check.py` writes it. Never edit it by hand. |
-| `tools/check.py` | Checks every note, the catalog and the styles, and updates `outline.js` (Python; also checks structures if RDKit is installed) |
+| `tools/check.py` | Checks every note, the catalog, the styles and the Chinese words of the site, and updates `outline.js` (Python; also checks structures if RDKit is installed) |
 | `assets/`, `index.html`, `study.html` | The site itself. Do not change these while adding a note. |
 
 ## Steps
 
 1. Read `catalog.js` and `courses/_template/note.html`. For a second note in a course, also read one of its existing notes and match it.
 2. Read all of the materials before writing. Scanned pages have no text that a program can extract, so look at them as images. If you cannot read a file or page, tell the owner; never guess what it says. List which exam and homework problems tested each topic, because the last section of the note is built on them.
-3. Find the course in `catalog.js`, or add it. A new course needs a seal: one character that no other course uses, such as 化 chemistry, 生 biology, 物 physics, 数 math, 统 statistics, 计 computing, 心 psychology, 经 economics, 史 history, 文 literature, 语 languages, 哲 philosophy. The site shows these as small pictures (`PICTURES` in `assets/reader.js`); any other character stands as it is.
+3. Find the course in `catalog.js`, or add it. A new course needs a seal: one character that no other course uses, such as 化 chemistry, 生 biology, 物 physics, 数 math, 统 statistics, 计 computing, 心 psychology, 经 economics, 史 history, 文 literature, 语 languages, 哲 philosophy. The site shows these as small pictures (`PICTURES` in `assets/reader.js`); any other character stands as it is. Give the course a Chinese name as well (`"zh"`), for when the site is in Chinese.
 4. Copy the template to `courses/<course-id>/<note>.html`, with a lowercase name such as `ch3-acids.html`. Set `data-seal` and `<title>`, and replace all of the text.
 5. Add the note to `catalog.js`, where it belongs in the course. When you change a note, update its `updated` date.
 6. Run `python3 tools/check.py` and look at the page. If you cannot run code, use the checklist at the end.
@@ -151,7 +151,7 @@ The owner switches styles in the settings of any page. A style changes the lette
 1. Copy `assets/styles/clear.css` to `assets/styles/<id>.css`, with a short lowercase id, and write that id in every `[data-style="…"]`. The comments say what each color does. Set every color for light and for dark. Every rule starts with `[data-style="<id>"]`, because the settings show all styles side by side.
 2. Set what else should differ from Clear: letters, corners, sizes. The names are at the top of `assets/note.css`, and `assets/styles/atlas.css` is an example. Load fonts with `@import` from Google Fonts, and end each list of fonts with Chinese ones. Drawings keep their own letters, because `draw.js` knows how wide those are.
 3. Draw a picture, if the style wants one: a function in `PICTURES` in `assets/plates.js` that returns SVG in the colors `--p0` to `--p6`. It is 1200 wide and 400 high, or 240 high in a low band, where it goes on to the left as far as `x0`. Titles stand on the left half, so keep that quiet. Every course gets its own version.
-4. Add the id, the name and the picture to the list at the top of `assets/theme.js`. The first style is the default, so add new ones at the end unless the owner wants a new default.
+4. Add the id, the name and the picture to the list at the top of `assets/theme.js`, and the Chinese name to `assets/zh.js`. The first style is the default, so add new ones at the end unless the owner wants a new default.
 5. Raise the number after `?v=` everywhere in `index.html` and `study.html`, so that browsers load the new files.
 6. Run `python3 tools/check.py`. It finds missing colors and text that is hard to read.
 7. Look at the homepage, the page of a course, `study.html#exam`, `courses/_template/note.html` and the settings, in light and in dark, on a wide screen and on a phone.
@@ -159,7 +159,16 @@ The owner switches styles in the settings of any page. A style changes the lette
 
 The file of a style loads before those of the pages, so a rule that should win over one of theirs needs one more bracket: `[data-style="dusk"][data-plate] .cover`, not `[data-style="dusk"] .cover`.
 
+Chinese titles use the fonts at the end of the list. If the letters of the style are fat but come in one weight only, Chinese titles look thin beside them; the first lines of `dusk.css` show what to do then.
+
 To change an existing style, edit only its file. To remove one, delete its file and its line in the list, and its picture if no other style uses it.
+
+## English and Chinese
+
+The owner can switch the site between English and Chinese in the settings. This changes its menus, buttons and messages. The text of a note stays in the language it was written in.
+
+- The headings that all notes share have a Chinese name, such as "Check yourself", "In your notebook", "Common confusions", "Exam-style problems" and "Worked example". Write them exactly like this, as the template does. Otherwise they stay English.
+- If you change the site itself, write every word that it says as `say('English words')`, with `{names}` for what is filled in, and `plural(n, 'question')` for a number of things. Add the Chinese to `assets/zh.js`. `tools/check.py` finds what is missing.
 
 ## Checklist for a note
 

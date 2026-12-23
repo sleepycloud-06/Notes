@@ -104,7 +104,7 @@ window.noteBuild = (root) => {
         const [, label = 'Example', name] = /^(?:([^:]+):\s+)?(.+)$/.exec(title);
         example = undefined;
         const zh = label.startsWith('讲解');
-        const box = el('div', { className: zh ? 'ex zh' : 'ex' }, el('div', { className: 'ex-head' }, make('span', 'ex-n', inline(label)), heading('h3', '', name), note ? make('span', 'ref', inline(note)) : ''));
+        const box = el('div', { className: zh ? 'ex zh' : 'ex' }, el('div', { className: 'ex-head' }, make('span', 'ex-n', inline(sayTitle(label))), heading('h3', '', name), note ? make('span', 'ref', inline(note)) : ''));
         place(box);
         box.append(example = make('div', 'ex-body'));
         if (zh) {
@@ -125,7 +125,7 @@ window.noteBuild = (root) => {
         question.dataset.source = note;
         card.lastChild.append(q);
       } else if (mark === ':') {
-        question.append(make('div', 'qfoot', `<button type="button" class="reveal">Show answer</button><span class="src-q">${inline(question.dataset.source)}</span>`));
+        question.append(make('div', 'qfoot', `<button type="button" class="reveal"></button><span class="src-q">${inline(question.dataset.source)}</span>`));
         question.append(answer = make('div', 'ans'));
         answer.hidden = true;
         lines[i--] = rest; // the rest of the line is read again, as the start of the answer
@@ -146,7 +146,7 @@ window.noteBuild = (root) => {
         place(make('p', example ? '' : 'prose', inline(words)));
       }
     }
-    if (info.sources) page.push(make('footer', '', `<p>Sources: ${inline(info.sources)}</p>`));
+    if (info.sources) page.push(make('footer', '', `<p>${say('Sources:')}${say(' ')}${inline(info.sources)}</p>`));
     return { page, about, title: info.title ?? '' };
   }
   // ---------- answers ----------
@@ -166,8 +166,8 @@ window.noteBuild = (root) => {
     q.id ||= id;
     Object.assign(q.dataset, { try: id, asked, section: parseInt(text(q.querySelector('.q-n')), 10) || 0 });
     asks.set(id, { text: asked, section: +q.dataset.section });
-    const rate = (ok) => button(ok ? 'I had it' : 'Not yet', () => window.reader.rate(here, id, asked, ok, false, +q.dataset.section));
-    const [had, missed] = [rate(1), rate(0)], row = aria(el('div', { className: 'rate', hidden: true }, el('span', {}, 'How did it go?'), missed, had), { role: 'group', label: 'How did it go?' });
+    const rate = (ok) => button(ok ? say('I had it') : say('Not yet'), () => window.reader.rate(here, id, asked, ok, false, +q.dataset.section));
+    const [had, missed] = [rate(1), rate(0)], row = aria(el('div', { className: 'rate', hidden: true }, el('span', {}, say('How did it go?')), missed, had), { role: 'group', label: say('How did it go?') });
     answer.after(row);
     watch((mine) => {
       const x = mine.tries[here]?.[id], ok = x?.ok;
@@ -179,7 +179,7 @@ window.noteBuild = (root) => {
     const show = (open) => {
       answer.hidden = row.hidden = !open;
       reveal.setAttribute('aria-expanded', open);
-      reveal.textContent = open ? 'Hide answer' : 'Show answer';
+      reveal.textContent = open ? say('Hide answer') : say('Show answer');
     };
     show(false);
     reveal.addEventListener('click', () => show(answer.hidden));
@@ -196,7 +196,7 @@ window.noteBuild = (root) => {
     for (const spot of spots) {
       spot.dataset.drawn = 'yes';
       try { spot.innerHTML = await drawFigure(spot.dataset.draw); } catch (e) {
-        spot.append(el('p', { className: 'copynote', textContent: `This drawing did not work: ${e.message}. (${spot.dataset.draw})` }));
+        spot.append(el('p', { className: 'copynote', textContent: say('This drawing did not work: {why}. ({code})', { why: e.message, code: spot.dataset.draw }) }));
       }
       if (++count % 8 === 0) await new Promise((next) => setTimeout(next)); // let the page breathe
     }

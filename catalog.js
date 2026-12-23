@@ -4,6 +4,7 @@
    {
      "id": "chem-220",                  folder name under courses/: lowercase, digits, hyphens
      "name": "Organic Chemistry I",
+     "zh": "有机化学 I",                its name when the site is in Chinese; may be left out
      "code": "Chem 220",                or "" if there is none
      "term": "Fall 2026",               or "" if not known
      "seal": "化",                      one character for the course's stamp; each course has its own (see AGENTS.md)
@@ -23,6 +24,7 @@ window.CATALOG = {
     {
       "id": "chem-220",
       "name": "Organic Chemistry I",
+      "zh": "有机化学 I",
       "code": "Chem 220",
       "term": "Fall 2026",
       "seal": "化",
@@ -88,6 +90,7 @@ window.CATALOG = {
     {
       "id": "phys-142",
       "name": "Honors Electricity and Magnetism",
+      "zh": "荣誉电磁学",
       "code": "Phys 142",
       "term": "Self-study, winter break 2026",
       "seal": "物",
@@ -167,6 +170,7 @@ window.CATALOG = {
     {
       "id": "chem-201",
       "name": "Inorganic Chemistry",
+      "zh": "无机化学",
       "code": "Chem 201",
       "term": "Self-study, winter break 2026",
       "seal": "晶",
@@ -351,6 +355,7 @@ window.CATALOG = {
     {
       "id": "math-185",
       "name": "Math Methods in the Physical Sciences III",
+      "zh": "物理科学中的数学方法 III",
       "code": "Math 185",
       "term": "Fall 2026",
       "seal": "数",
@@ -423,6 +428,7 @@ window.CATALOG = {
     {
       "id": "comp-chem",
       "name": "Computational Chemistry and DFT",
+      "zh": "计算化学与密度泛函理论",
       "code": "Comp Chem",
       "term": "Self-study, winter 2026–27",
       "seal": "计",

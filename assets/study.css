@@ -10,14 +10,14 @@ html[data-size="large"] .rv :is(dl, ol.mini, .rules, p) { font-size: 18px; }
 ::highlight(ink-pink) { background-color: rgba(235, 80, 145, .3); }
 .markbar.words > :is(.star, :last-child) { display: none; } /* a star and a note belong to a paragraph */
 
-/* ---------- settings: text size, colors of the courses ---------- */
+/* ---------- settings: text size, language, colors of the courses ---------- */
 .pop.settings { width: min(620px, calc(100% - 24px)); }
-.sizes { display: flex; align-items: baseline; gap: 6px; }
+:is(.sizes, .languages) { display: flex; align-items: baseline; gap: 6px; }
 .pop .sizes button { min-width: 40px; padding: 4px 8px; font-size: 16px; }
-.sizes button:first-of-type { margin-left: auto; }
+:is(.sizes, .languages) button:first-of-type { margin-left: auto; }
 .pop .sizes button:nth-of-type(1) { font-size: 13px; }
 .pop .sizes button:nth-of-type(3) { font-size: 20px; }
-.pop .sizes [aria-pressed="true"], .pop .sizes [aria-pressed="true"]:hover { color: var(--on); background: var(--fill); border-color: var(--fill); }
+.pop :is(.sizes, .languages) [aria-pressed="true"], .pop :is(.sizes, .languages) [aria-pressed="true"]:hover { color: var(--on); background: var(--fill); border-color: var(--fill); }
 .cloth { width: 40px; height: 40px; padding: 0; background: var(--hue-fill); border: 0; border-radius: var(--r); cursor: pointer; }
 .cloth:hover { opacity: .85; }
 .cloth[aria-pressed="true"] { outline: 2.5px solid var(--arrow); outline-offset: 2px; }

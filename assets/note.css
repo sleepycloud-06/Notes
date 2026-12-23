@@ -55,6 +55,7 @@ a { color: var(--accent); text-underline-offset: .18em; }
 sub, sup { font-size: .72em; line-height: 0; }
 h1, h2, h3, h4 { overflow-wrap: break-word; min-width: 0; }
 h2 { margin: 0; font: var(--head-w) var(--t-section)/1.15 var(--head); letter-spacing: var(--track-2); text-wrap: balance; }
+[data-lang="zh"] :is(.top h1, .books-head, .brand, .kit-head h2, .result h2, .none h1) { letter-spacing: 0; } /* Chinese characters are not set closer in large sizes */
 h3 { margin: 0; font: var(--head-w) var(--t-card)/1.25 var(--head); text-wrap: balance; }
 section { display: grid; gap: 24px; min-width: 0; }
 button { font-family: inherit; }
@@ -219,6 +220,7 @@ table:has(.katex), table:has(.katex) td:first-child { min-width: 0; } /* a table
 /* ---------- 朱批: the one color that means "write this down" ---------- */
 .copy { position: relative; }
 .copy::before { content: "抄 Write this down"; position: absolute; z-index: 1; top: -13px; left: 20px; padding: 0 10px; font: 600 var(--t-small)/26px var(--body); color: var(--surface); background: var(--copy); border-radius: var(--r-s); }
+[data-lang="zh"] .copy::before { content: "抄下来"; }
 .rcard.copy, .copybox, .eq.copy { background: var(--copy-bg); border: 1.5px solid var(--copy); border-radius: var(--r-m); }
 .rcard.copy { margin: 12px 0; padding: 32px clamp(16px, 3vw, 28px) 24px; }
 .rcard.copy .rhead h3 { color: var(--copy); }
@@ -257,6 +259,8 @@ table:has(.katex), table:has(.katex) td:first-child { min-width: 0; } /* a table
 .had .q-n::after, .missed .q-n::after { display: block; margin-top: 6px; font: 600 13px/1.3 var(--body); }
 .had .q-n::after { content: "had it"; }
 .missed .q-n::after { content: "again"; color: var(--copy); }
+[data-lang="zh"] .had .q-n::after { content: "会了"; }
+[data-lang="zh"] .missed .q-n::after { content: "再做"; }
 
 /* ---------- the end of a note ---------- */
 footer { max-width: var(--measure); padding-top: 16px; border-top: 1px solid var(--line); font-size: var(--t-small); color: var(--muted); }

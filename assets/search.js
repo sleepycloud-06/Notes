@@ -103,7 +103,7 @@ window.noteSearch = ({ input, out, root = '', first = '', busy = () => {} }) => 
     const mine = window.reader.mine, groups = [], count = (text) => words.filter((w) => text.includes(w)).length;
     for (const item of notes) {
       const name = mine.titles[`title:${item.page}`] ?? item.note.title;
-      const about = lower([plain(name), item.note.title, item.note.covers, ...(item.note.topics ?? []), item.course.name, item.course.code].join(' '));
+      const about = lower([plain(name), item.note.title, item.note.covers, ...(item.note.topics ?? []), item.course.name, item.course.english, item.course.code].join(' '));
       const inTitle = count(lower(`${plain(name)} ${item.note.title}`)) >= least, inAbout = count(about) >= least;
       // a card counts if it has enough of the words somewhere, and it is shown by the line that has most of them
       const best = (item.cards ?? []).map((card) => ({ card, all: count(card.low) })).filter(({ all }) => all >= least).map(({ card, all }) => card.lines
@@ -123,20 +123,20 @@ window.noteSearch = ({ input, out, root = '', first = '', busy = () => {} }) => 
     let groups = gather(words, words.length);
     if (!groups.length && loaded === notes.length) {
       const other = respell(words);
-      if (other.join() !== words.join() && (groups = gather(other, other.length)).length) { words = other; hint = `Nothing has “${input.value.trim()}”. Showing “${words.join(' ')}” instead.`; }
-      if (!groups.length && words.length > 1 && (groups = gather(words, Math.ceil(words.length / 2))).length) hint = 'No card has all of these words. These have some of them.';
+      if (other.join() !== words.join() && (groups = gather(other, other.length)).length) { words = other; hint = say('Nothing has “{typed}”. Showing “{other}” instead.', { typed: input.value.trim(), other: words.join(' ') }); }
+      if (!groups.length && words.length > 1 && (groups = gather(words, Math.ceil(words.length / 2))).length) hint = say('No card has all of these words. These have some of them.');
     }
     groups.sort((a, b) => b.score - a.score);
     const total = groups.reduce((n, g) => n + g.best.length, 0), few = all ? Infinity : 3;
     out.replaceChildren(
-      el('p', { className: 'found-count', role: 'status' }, hint ? `${hint} ` : '', total ? `${total} ${total === 1 ? 'place' : 'places'} in ${groups.length} ${groups.length === 1 ? 'note' : 'notes'}` : groups.length ? `${groups.length} ${groups.length === 1 ? 'note is' : 'notes are'} about this` : '', loaded < notes.length ? `. Still reading: ${loaded} of ${notes.length} notes` : ''),
+      el('p', { className: 'found-count', role: 'status' }, hint && hint + say(' '), total ? say('{places} in {notes}', { places: plural(total, 'place'), notes: plural(groups.length, 'note') }) : groups.length ? say('{notes} about this', { notes: plural(groups.length, 'note') }) : '', loaded < notes.length ? say('. Still reading: {n} of {all} notes', { n: loaded, all: notes.length }) : ''),
       ...groups.slice(0, all ? 60 : 10).map(({ item, name, best }) => el('section', { className: 'hit-note' },
         el('a', { className: 'hit-title', href: `${root}courses/${item.page}` }, el('b', { innerHTML: inline(name) }), el('span', {}, mine.titles[`name:${item.course.id}`] ?? item.course.name)),
-        el('ul', {}, best.length ? '' : el('li', {}, el('span', { className: 'more' }, 'Found in the title or topics of this note.')), ...best.slice(0, few).map(({ line }) => el('li', {}, el('a', { className: 'hit', href: `${root}courses/${item.page}#${line.id}`, onclick: () => { try { sessionStorage.setItem('notes-find', input.value); } catch { /* the card still opens */ } } },
-          el('span', { className: 'where' }, [line.section, line.name !== line.text && line.name].filter(Boolean).join(', ') || 'At the start'), snippet(line, words)))),
-        best.length > few ? el('li', {}, el('span', { className: 'more' }, `and ${best.length - few} more`)) : ''))),
-      !all && (groups.length > 10 || groups.some((g) => g.best.length > few)) ? el('button', { type: 'button', className: 'plain', onclick: () => { all = true; show(); } }, 'Show every place') : '',
-      !groups.length && loaded === notes.length ? el('p', {}, 'Nothing found, not even with a similar spelling. Try one shorter word, or its name in the other language.') : '');
+        el('ul', {}, best.length ? '' : el('li', {}, el('span', { className: 'more' }, say('Found in the title or topics of this note.'))), ...best.slice(0, few).map(({ line }) => el('li', {}, el('a', { className: 'hit', href: `${root}courses/${item.page}#${line.id}`, onclick: () => { try { sessionStorage.setItem('notes-find', input.value); } catch { /* the card still opens */ } } },
+          el('span', { className: 'where' }, [line.section, line.name !== line.text && line.name].filter(Boolean).map(sayTitle).join(say(', ')) || say('At the start')), snippet(line, words)))),
+        best.length > few ? el('li', {}, el('span', { className: 'more' }, say('and {n} more', { n: best.length - few }))) : ''))),
+      !all && (groups.length > 10 || groups.some((g) => g.best.length > few)) ? el('button', { type: 'button', className: 'plain', onclick: () => { all = true; show(); } }, say('Show every place')) : '',
+      !groups.length && loaded === notes.length ? el('p', {}, say('Nothing found, not even with a similar spelling. Try one shorter word, or its name in the other language.')) : '');
   }
   input.addEventListener('focus', start);
   input.addEventListener('input', () => { all = false; clearTimeout(timer); timer = setTimeout(show, 90); });

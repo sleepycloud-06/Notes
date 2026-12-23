@@ -11,7 +11,7 @@ window.tools = (() => {
   const show = (name, make) => {
     if (!windows.has(name)) {
       const box = aria(el('dialog', { className: 'kit' }), { label: name });
-      box.append(el('div', { className: 'kit-head' }, el('h2', {}, name), button('Close', () => box.close(), 'plain')), ...make(box));
+      box.append(el('div', { className: 'kit-head' }, el('h2', {}, name), button(say('Close'), () => box.close(), 'plain')), ...make(box));
       box.addEventListener('click', (e) => e.target === box && box.close()); // beside the window
       document.body.append(box);
       windows.set(name, box);
@@ -31,9 +31,9 @@ window.tools = (() => {
   const clock = (ms) => { const t = Math.max(0, Math.ceil(ms / 1000)); return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`; };
   const face = el('span', { className: 'timer-time' }), kind = el('span', { className: 'timer-kind' });
   const hold = button(icon('pause'), () => { const s = read(); if (!s) return paint(); write(s.ends ? { ...s, ends: 0, left: left(s) } : { ...s, ends: Date.now() + s.left }); paint(); });
-  const end = aria(button(icon('stop'), () => { const s = read(); write(null); if (s) credit(s, s.len * 60000 - left(s)); paint(); }), { label: 'Stop the timer' });
-  end.title = 'Stop';
-  const pill = aria(el('div', { className: 'timer', hidden: true }, icon('timer'), kind, face, hold, end), { role: 'group', label: 'Focus timer' });
+  const end = aria(button(icon('stop'), () => { const s = read(); write(null); if (s) credit(s, s.len * 60000 - left(s)); paint(); }), { label: say('Stop the timer') });
+  end.title = say('Stop');
+  const pill = aria(el('div', { className: 'timer', hidden: true }, icon('timer'), kind, face, hold, end), { role: 'group', label: say('Focus timer') });
   document.body.append(pill);
   let beat = 0, sound = null;
   const title = document.title;
@@ -64,9 +64,9 @@ window.tools = (() => {
     clearInterval(beat);
     if (!s) { if (document.title.startsWith('⏱')) document.title = title; return; }
     beat = setInterval(tick, 1000);
-    kind.textContent = s.kind === 'break' ? 'Break' : 'Focus';
+    kind.textContent = s.kind === 'break' ? say('Break') : say('Focus');
     hold.replaceChildren(icon(s.ends ? 'pause' : 'play'));
-    aria(hold, { label: s.ends ? 'Pause the timer' : 'Go on with the timer' }).title = s.ends ? 'Pause' : 'Go on';
+    aria(hold, { label: s.ends ? say('Pause the timer') : say('Go on with the timer') }).title = s.ends ? say('Pause') : say('Go on');
     tick();
   }
   function tick() {
@@ -79,23 +79,23 @@ window.tools = (() => {
     paint();
     chime();
     const again = () => begin(s.kind === 'break' ? 25 : s.len);
-    if (s.kind === 'break') toast('The break is over.', [['Focus for 25 minutes', again]], true);
-    else toast(`${s.len} minutes of focus done.`, [[`Take a ${s.len >= 45 ? 10 : 5}-minute break`, () => begin(s.len >= 45 ? 10 : 5, 'break')], ['Go on', again]], true);
+    if (s.kind === 'break') toast(say('The break is over.'), [[say('Focus for 25 minutes'), again]], true);
+    else toast(say('{n} minutes of focus done.', { n: s.len }), [[say('Take a {n}-minute break', { n: s.len >= 45 ? 10 : 5 }), () => begin(s.len >= 45 ? 10 : 5, 'break')], [say('Go on'), again]], true);
   }
   addEventListener('storage', (e) => (e.key === KEY || e.key === null) && paint());
   paint();
   const timer = (near) => {
     if (read()) { pill.classList.remove('nudge'); void pill.offsetWidth; pill.classList.add('nudge'); hold.focus(); return; }
-    const own = aria(el('input', { type: 'number', min: 1, max: 180, value: 40 }), { label: 'Minutes' }), go = (n) => { close(); begin(n); };
-    popup(el('form', { className: 'timer-pick', onsubmit: (e) => { e.preventDefault(); go(Math.min(180, Math.max(1, Math.round(+own.value) || 25))); } }, el('b', {}, 'Focus for how long?'),
-      el('div', { className: 'choices' }, ...[15, 25, 50].map((n) => button(`${n} min`, () => go(n)))),
-      el('label', {}, 'Or ', own, ' minutes ', el('button', { type: 'submit', className: 'main' }, 'Start')),
-      el('p', {}, `The timer stays with you when you open a note.${focused() ? ` Today so far: ${focused()} minute${focused() === 1 ? '' : 's'} of focus.` : ''}`)), near, 'Focus timer');
+    const own = aria(el('input', { type: 'number', min: 1, max: 180, value: 40 }), { label: say('Minutes') }), go = (n) => { close(); begin(n); };
+    popup(el('form', { className: 'timer-pick', onsubmit: (e) => { e.preventDefault(); go(Math.min(180, Math.max(1, Math.round(+own.value) || 25))); } }, el('b', {}, say('Focus for how long?')),
+      el('div', { className: 'choices' }, ...[15, 25, 50].map((n) => button(say('{n} min', { n }), () => go(n)))),
+      el('label', {}, say('Or'), ' ', own, ' ', say('minutes'), ' ', el('button', { type: 'submit', className: 'main' }, say('Start'))),
+      el('p', {}, say('The timer stays with you when you open a note.'), focused() ? say(' ') + say('Today so far: {minutes} of focus.', { minutes: plural(focused(), 'minute') }) : '')), near, say('Focus timer'));
   };
 
   // ---------- periodic table ----------
   const COLORS = { // what the color of a square says: [label, unit, place in ELEMENTS]
-    block: ['Block', '', 0], negativity: ['Electronegativity', '', 5], ionization: ['Ionization energy', 'kJ/mol', 6], radius: ['Radius', 'pm', 7],
+    block: [say('Block'), '', 0], negativity: [say('Electronegativity'), '', 5], ionization: [say('Ionization energy'), 'kJ/mol', 6], radius: [say('Radius'), 'pm', 7],
   };
   /** Row and column. The 14 lanthanides and actinides stand below, so Lu and Lr are in group 3. */
   const spot = (z) => {
@@ -110,20 +110,21 @@ window.tools = (() => {
   const shells = (s) => inline(s.replace(/([spdf])(\d+)/g, '$1^{$2}'));
   const table = async () => {
     await lookup();
-    show('Periodic table', () => {
-      const all = window.ELEMENTS, grid = aria(el('div', { className: 'pt' }), { role: 'group', label: 'Elements. Use the arrow keys' }), about = aria(el('div', { className: 'pt-about' }), { live: 'polite' }), scale = el('p', { className: 'pt-scale' });
-      const cells = all.map(([symbol, name, , weight], i) => {
-        const [row, col] = spot(i + 1), b = button('', () => pick(i), `pt-el ${block(i + 1)}`);
+    show(say('Periodic table'), () => {
+      const all = window.ELEMENTS, grid = aria(el('div', { className: 'pt' }), { role: 'group', label: say('Elements. Use the arrow keys') }), about = aria(el('div', { className: 'pt-about' }), { live: 'polite' }), scale = el('p', { className: 'pt-scale' });
+      const cells = all.map(([symbol, english, chinese], i) => {
+        const [row, col] = spot(i + 1), name = window.CHINESE ? chinese : english, b = button('', () => pick(i), `pt-el ${block(i + 1)}`);
         b.append(el('span', { className: 'pt-z' }, i + 1), el('b', {}, symbol), el('span', { className: 'pt-v' }));
         Object.assign(b, { title: name, tabIndex: i ? -1 : 0 });
         b.style.gridArea = `${row} / ${col}`;
         return aria(b, { label: `${i + 1}, ${name}` });
       });
       const pick = (i) => {
-        const [symbol, name, zh, weight, shell, en, ie, r] = all[i], z = i + 1, [row, col] = spot(z);
+        const [symbol, english, chinese, weight, shell, en, ie, r] = all[i], z = i + 1, [row, col] = spot(z);
         cells.forEach((c, k) => { c.setAttribute('aria-pressed', k === i); c.tabIndex = k === i ? 0 : -1; });
-        const facts = [['Atomic weight', weight], ['Electrons', el('span', { innerHTML: shells(shell) })], ['Place', row > 8 ? `period ${row - 3}, f block` : `period ${row}, group ${col}`], ['Electronegativity', en ? en.toFixed(2) : 'not known'], ['First ionization energy', ie ? `${ie} kJ/mol` : 'not known'], ['Covalent radius', r ? `${r} pm` : 'not known']];
-        about.replaceChildren(el('div', { className: `pt-big ${block(z)}` }, el('span', {}, z), el('b', {}, symbol)), el('div', {}, el('h3', {}, name, el('span', { lang: 'zh' }, zh)), el('dl', {}, ...facts.map(([k, v]) => el('div', {}, el('dt', {}, k), el('dd', {}, v))))));
+        const facts = [[say('Atomic weight'), weight], [say('Electrons'), el('span', { innerHTML: shells(shell) })], [say('Place'), row > 8 ? say('period {n}, f block', { n: row - 3 }) : say('period {n}, group {group}', { n: row, group: col })], [say('Electronegativity'), en ? en.toFixed(2) : say('not known')], [say('First ionization energy'), ie ? `${ie} kJ/mol` : say('not known')], [say('Covalent radius'), r ? `${r} pm` : say('not known')]];
+        const names = [el('span', { lang: 'en' }, english), el('span', { lang: 'zh' }, chinese)], [first, second] = window.CHINESE ? names.reverse() : names;
+        about.replaceChildren(el('div', { className: `pt-big ${block(z)}` }, el('span', {}, z), el('b', {}, symbol)), el('div', {}, el('h3', {}, first, el('small', {}, second)), el('dl', {}, ...facts.map(([k, v]) => el('div', {}, el('dt', {}, k), el('dd', {}, v))))));
       };
       const paint = (how) => {
         const [, unit, at] = COLORS[how], known = at ? all.map((x) => x[at]).filter(Boolean) : [], low = Math.min(...known), high = Math.max(...known);
@@ -134,7 +135,7 @@ window.tools = (() => {
           c.style.setProperty('--much', at && x ? `${Math.round(6 + 62 * (x - low) / (high - low))}%` : '0%');
           c.querySelector('.pt-v').textContent = at ? (x && how === 'negativity' ? x.toFixed(2) : x || '–') : all[i][3].replace(/^(\d+\.\d\d)\d+$/, (s) => (+s).toFixed(2));
         });
-        scale.replaceChildren(...(at ? [`${low}${unit && ` ${unit}`}`, el('i'), `${high}${unit && ` ${unit}`}`] : [...'spdf'].map((b) => el('span', { className: b }, `${b} block`))));
+        scale.replaceChildren(...(at ? [`${low}${unit && ` ${unit}`}`, el('i'), `${high}${unit && ` ${unit}`}`] : [...'spdf'].map((b) => el('span', { className: b }, say('{b} block', { b })))));
       };
       const views = Object.entries(COLORS).map(([how, [label]]) => { const b = button(label, () => paint(how)); b.dataset.color = how; return b; });
       grid.append(...cells);
@@ -151,7 +152,7 @@ window.tools = (() => {
       });
       paint('block');
       pick(5);
-      return [el('div', { className: 'pt-bar' }, aria(el('div', { className: 'views' }, ...views), { role: 'group', label: 'What the colors show' }), scale), el('div', { className: 'pt-scroll' }, grid), about];
+      return [el('div', { className: 'pt-bar' }, aria(el('div', { className: 'views' }, ...views), { role: 'group', label: say('What the colors show') }), scale), el('div', { className: 'pt-scroll' }, grid), about];
     });
   };
 
@@ -160,25 +161,25 @@ window.tools = (() => {
   const atoms = (text) => {
     const known = new Set(window.ELEMENTS.map((x) => x[0])), total = new Map();
     const s = text.replace(/[₀-₉]/g, (c) => c.charCodeAt(0) - 0x2080).replace(/[（［｛[{]/g, '(').replace(/[）］｝\]}]/g, ')').replace(/[·•∙*⋅]/g, '.').replace(/\s+/g, '');
-    if (/[+−^-]/.test(s)) throw new Error('Leave out the charge. It does not change the mass.');
+    if (/[+−^-]/.test(s)) throw new Error(say('Leave out the charge. It does not change the mass.'));
     for (const piece of s.split('.').filter(Boolean)) {
       const [, times, rest] = /^(\d*)(.*)$/.exec(piece), stack = [new Map()];
       for (let i = 0; i < rest.length;) {
         const part = /^(?:([A-Z][a-z]?)(\d*)|(\()|\)(\d*))/.exec(rest.slice(i));
-        if (!part) throw new Error(`“${rest[i]}” does not fit here. Write symbols with a capital letter, as in NaCl.`);
+        if (!part) throw new Error(say('“{sign}” does not fit here. Write symbols with a capital letter, as in NaCl.', { sign: rest[i] }));
         let [whole, symbol, n, opens, after] = part;
         if (symbol) {
-          if (!known.has(symbol)) throw new Error(`There is no element “${symbol}”.`);
+          if (!known.has(symbol)) throw new Error(say('There is no element “{symbol}”.', { symbol }));
           stack.at(-1).set(symbol, (stack.at(-1).get(symbol) ?? 0) + (n === '' ? 1 : +n));
         } else if (opens) stack.push(new Map());
         else {
-          if (stack.length < 2) throw new Error('A bracket is closed that was never opened.');
+          if (stack.length < 2) throw new Error(say('A bracket is closed that was never opened.'));
           const inner = stack.pop();
           for (const [k, v] of inner) stack.at(-1).set(k, (stack.at(-1).get(k) ?? 0) + v * (after === '' ? 1 : +after));
         }
         i += whole.length;
       }
-      if (stack.length > 1) throw new Error('A bracket is still open.');
+      if (stack.length > 1) throw new Error(say('A bracket is still open.'));
       for (const [k, v] of stack[0]) total.set(k, (total.get(k) ?? 0) + v * (times === '' ? 1 : +times));
     }
     return total;
@@ -189,8 +190,8 @@ window.tools = (() => {
   };
   const mass = async () => {
     await lookup();
-    const box = show('Molar mass', () => {
-      const field = aria(el('input', { type: 'text', autocomplete: 'off', autocapitalize: 'off', spellcheck: false, placeholder: 'Such as CuSO4·5H2O or Ca(OH)2' }), { label: 'Formula' });
+    const box = show(say('Molar mass'), () => {
+      const field = aria(el('input', { type: 'text', autocomplete: 'off', autocapitalize: 'off', spellcheck: false, placeholder: say('Such as CuSO4·5H2O or Ca(OH)2') }), { label: say('Formula') });
       const out = aria(el('div', { className: 'mass-out' }), { live: 'polite' }), grams = el('input', { type: 'number', min: 0, step: 'any' }), moles = el('input', { type: 'number', min: 0, step: 'any' }), swap = el('div', { className: 'mass-swap', hidden: true }, el('label', {}, grams, ' g'), ' = ', el('label', {}, moles, ' mol'));
       let now = 0;
       const short = (x) => String(+x.toPrecision(5));
@@ -203,7 +204,7 @@ window.tools = (() => {
         if (!text) { swap.hidden = true; return out.replaceChildren(); }
         try {
           const { parts, mass: m } = weigh(text);
-          if (!m) throw new Error('Write a formula.');
+          if (!m) throw new Error(say('Write a formula.'));
           now = m;
           const pretty = text /* only letters, digits, brackets and dots came this far */.replace(/[*.•∙⋅]/g, '·').replace(/(?<=[A-Za-z)\]}])(\d+)/g, '<sub>$1</sub>');
           out.replaceChildren(el('p', { className: 'mass-is' }, el('span', { innerHTML: pretty }), el('b', {}, `${m.toFixed(3)} g/mol`)),
@@ -227,9 +228,9 @@ window.tools = (() => {
   };
   const constants = async () => {
     await lookup();
-    show('Constants', () => [el('p', { className: 'kit-tip' }, 'Click a line to copy the exact number. CODATA 2022.'), el('div', { className: 'consts' }, ...window.CONSTANTS.map(([group, rows]) => el('section', {}, el('h3', {}, group), ...rows.map(([name, symbol, value, unit]) => {
-      const said = el('span', { className: 'copied' }), row = button('', async () => { try { await navigator.clipboard.writeText(value); said.textContent = 'Copied'; } catch { said.textContent = value; } setTimeout(() => { said.textContent = ''; }, 1600); }, 'const');
-      row.append(el('span', { innerHTML: `${inline(name)}${symbol && ` <span class="const-s">${inline(symbol)}</span>`}` }), el('span', { className: 'const-v', innerHTML: `${inline(number(value))} ${inline(unit)}` }), said);
+    show(say('Constants'), () => [el('p', { className: 'kit-tip' }, say('Click a line to copy the exact number. CODATA 2022.')), el('div', { className: 'consts' }, ...window.CONSTANTS.map(([group, rows]) => el('section', {}, el('h3', {}, say(group)), ...rows.map(([name, symbol, value, unit]) => {
+      const said = el('span', { className: 'copied' }), row = button('', async () => { try { await navigator.clipboard.writeText(value); said.textContent = say('Copied'); } catch { said.textContent = value; } setTimeout(() => { said.textContent = ''; }, 1600); }, 'const');
+      row.append(el('span', { innerHTML: `${inline(say(name))}${symbol && ` <span class="const-s">${inline(symbol)}</span>`}` }), el('span', { className: 'const-v', innerHTML: `${inline(number(value))} ${inline(unit)}` }), said);
       return row;
     }))))]);
   };

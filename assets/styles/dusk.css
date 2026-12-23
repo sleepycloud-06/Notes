@@ -1,9 +1,10 @@
 /* Hallmark · scope: app, restyle · theme: custom · idea: "any shape can be cut from waves, so the sea is a pile of paper waves under a low sun" · vibe: "warm evening, cut paper, soft letters" · display: Caprasimo · body: Hanken Grotesk · signature: the sun over sheets of sea, each one a sum of three waves · posture: committed */
 @import url("https://fonts.googleapis.com/css2?family=Caprasimo&family=Hanken+Grotesk:ital,wght@0,400;0,600;0,700;1,400&display=swap");
+@font-face { font-family: "Dusk Chinese"; src: local("PingFangSC-Semibold"), local("MicrosoftYaHei-Bold"), local("Microsoft YaHei Bold"), local("NotoSansSC-Bold"), local("Noto Sans SC Bold"), local("NotoSansCJKsc-Bold"), local("Noto Sans CJK SC Bold"); unicode-range: U+2e80-9fff, U+ff00-ffef; } /* titles are fat letters of one weight, so Chinese ones are bold */
 /* Style: Dusk. Apricot sky, coral and plum water. By night the sun is a moon. */
 [data-style="dusk"] {
   --body: "Hanken Grotesk", system-ui, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
-  --head: "Caprasimo", "Cooper Black", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif; --head-w: 400; --track: -.012em; --track-2: -.006em;
+  --head: "Caprasimo", "Cooper Black", "Dusk Chinese", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif; --head-w: 400; --track: -.012em; --track-2: -.006em;
   --r-s: 6px; --r: 12px; --r-m: 16px; --r-l: 20px; --r-cell: 99px; --r-seal: 34%;
   --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 10' width='48' height='10'%3E%3Cpath d='M0 5.0q6.0 -3.5 12.0 0t12.0 0 12.0 0 12.0 0' fill='none' stroke='%23000' stroke-width='2.6'/%3E%3C/svg%3E");
   --bg: #fff7f4; --page: var(--bg); --surface: #ffffff; --side: #ffe9e1; --line: #f3d2c9; --tint: #ffeee8; --off: #a0747f;

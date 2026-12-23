@@ -22,6 +22,10 @@ Styles are separate from the notes, so a new one never changes a note. To get on
 
 > Read "Adding a style" in AGENTS.md in the GitHub repo sleepycloud-06/Notes and follow it. Add a style that looks like [description].
 
+## Chinese or English
+
+Open **Settings** on any page and choose **English** or **中文**. This changes the menus, buttons and messages, and the headings that all notes share. The text of a note stays in the language it was written in.
+
 ## What is in here
 
 | Path | What it is |
@@ -34,5 +38,6 @@ Styles are separate from the notes, so a new one never changes a note. To get on
 | `labs/` | Programs that belong to a course, to download and run (so far for Computational Chemistry) |
 | `AGENTS.md` | The instructions the AI follows |
 | `assets/styles/` | The styles: one small file each, with letters, colors and background. Their pictures are drawn by `assets/plates.js`. |
+| `assets/zh.js` | The menus, buttons and messages in Chinese |
 | `assets/` | The site itself: layout, index, and the scripts that draw structures from text |
-| `tools/check.py` | Checks the notes, the catalog and the styles, and updates `outline.js` |
+| `tools/check.py` | Checks the notes, the catalog, the styles and the Chinese words, and updates `outline.js` |

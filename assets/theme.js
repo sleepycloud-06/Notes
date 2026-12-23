@@ -1,4 +1,4 @@
-/* The look of every page: which style it wears, and light or dark.
+/* The look of every page: which style it wears, light or dark, and the language of its menus and buttons.
    To add a style, put its file in styles/ and add it here: its name, and the picture it wants from plates.js, if any.
    The first one is the default. */
 const STYLES = {
@@ -36,6 +36,17 @@ const STYLES = {
   const keep = (key, value) => {
     try { value ? localStorage.setItem(key, value) : localStorage.removeItem(key); } catch { /* as above */ }
   };
+
+  // ---------- the language: English stands in the scripts, and Chinese in zh.js, which only loads when it is chosen ----------
+  let lang = 'en';
+  try { if (localStorage.getItem('notes-lang') === 'zh') lang = 'zh'; } catch { /* English */ }
+  root.dataset.lang = lang;
+  /** Words of the site in the chosen language. A {name} in them is filled in from `fill`. say(' ') is the space between two sentences, which Chinese does not have. */
+  window.say = (words, fill) => { const said = window.CHINESE?.[words] ?? words; return fill ? said.replace(/\{(\w+)\}/g, (_, name) => fill[name]) : said; };
+  /** A heading of a note. Those that all notes share, such as Check yourself, stand in zh.js with a # in front. */
+  window.sayTitle = (words) => window.CHINESE?.[`# ${words}`] ?? words;
+  /** How many of something: "1 question", "3 questions", "3 道题". */
+  window.plural = (n, word) => (window.CHINESE ? say(`{n} ${word}`, { n }) : `${n} ${word}${n === 1 ? '' : 's'}`);
 
   // ---------- light and dark ----------
   const shade = () => {
@@ -104,11 +115,15 @@ const STYLES = {
   put();
   document.write(`<link rel="stylesheet" class="style-sheet" href="${sheet(style)}">`); // written, not added, so the page waits for it
   loaded.set(style, Promise.resolve());
+  if (lang === 'zh') { root.lang = 'zh-CN'; document.write(`<script src="${beside('zh.js')}"><\/script>`); }
 
   const refresh = () => { recall(); shade(); fit(); wear(); };
   system.addEventListener('change', shade);
   addEventListener('storage', refresh); // changed in another tab
-  addEventListener('pageshow', refresh); // reached with the Back button, where browsers also refill menus with old values
+  addEventListener('pageshow', (e) => { // reached with the Back button, where browsers also refill menus with old values
+    refresh();
+    try { if (e.persisted && (localStorage.getItem('notes-lang') ?? 'en') !== lang) location.reload(); } catch { /* the language stays */ }
+  });
 
   // ---------- controls: pages can place as many as they need, and all of them stay in step ----------
   /** An on/off switch for dark mode. */
@@ -118,7 +133,7 @@ const STYLES = {
     button.className = 'theme';
     button.setAttribute('role', 'switch');
     button.setAttribute('aria-checked', root.dataset.theme === 'dark');
-    button.append('Dark mode', document.createElement('i'));
+    button.append(say('Dark mode'), document.createElement('i'));
     button.addEventListener('click', () => {
       const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
       theme = next === (system.matches ? 'dark' : 'light') ? null : next;
@@ -134,10 +149,10 @@ const STYLES = {
     const box = document.createElement('div');
     box.className = 'look';
     box.setAttribute('role', 'group');
-    box.setAttribute('aria-label', 'Style');
+    box.setAttribute('aria-label', say('Style'));
     for (const [id, [name, picture]] of Object.entries(STYLES)) {
       const button = Object.assign(document.createElement('button'), { type: 'button', className: 'skin', onclick: () => pick(id) });
-      const mini = Object.assign(document.createElement('span'), { className: 'skin-pic' }), words = Object.assign(document.createElement('span'), { className: 'skin-name', textContent: name });
+      const mini = Object.assign(document.createElement('span'), { className: 'skin-pic' }), words = Object.assign(document.createElement('span'), { className: 'skin-name', textContent: say(name) });
       button.dataset.style = id;
       button.setAttribute('aria-pressed', id === style);
       button.append(mini, words);
@@ -152,20 +167,36 @@ const STYLES = {
   };
   /** The files of all styles, for the copies that are kept for reading offline. */
   window.styleFiles = () => ({ all: [...Object.keys(STYLES).map(sheet), beside('plates.js')], worn: sheet(style) });
-  /** Smaller or larger text in the notes. */
-  window.textSize = () => {
-    const box = document.createElement('div');
-    box.className = 'sizes';
+  /** A line with a few choices, one of which is on: [id, what it says, its name]. */
+  const choices = (label, className, now, list, choose) => {
+    const box = Object.assign(document.createElement('div'), { className });
     box.setAttribute('role', 'group');
-    box.setAttribute('aria-label', 'Text size');
-    box.append('Text size');
-    for (const [id, name] of [['small', 'Small'], ['', 'Normal'], ['large', 'Large']]) {
-      const button = Object.assign(document.createElement('button'), { type: 'button', textContent: 'A', title: name, onclick: () => { size = id; keep('notes-size', id); fit(); } });
-      button.dataset.size = id;
+    box.setAttribute('aria-label', label);
+    box.append(label);
+    for (const [id, words, name = words] of list) {
+      const button = Object.assign(document.createElement('button'), { type: 'button', textContent: words, title: name, onclick: () => choose(id) });
       button.setAttribute('aria-label', name);
-      button.setAttribute('aria-pressed', id === size);
+      button.setAttribute('aria-pressed', id === now);
       box.append(button);
     }
+    return box;
+  };
+  /** Smaller or larger text in the notes. */
+  window.textSize = () => {
+    const sizes = [['small', 'A', say('Small')], ['', 'A', say('Normal')], ['large', 'A', say('Large')]];
+    const box = choices(say('Text size'), 'sizes', size, sizes, (id) => { size = id; keep('notes-size', id); fit(); });
+    box.querySelectorAll('button').forEach((button, i) => { button.dataset.size = sizes[i][0]; });
+    return box;
+  };
+  /** English or Chinese. The page is built again in the other language; `before` lets it remember where the reader is. */
+  window.languageSwitch = (before) => {
+    const box = choices(say('Language'), 'languages', lang, [['en', 'English'], ['zh', '中文']], (id) => {
+      if (id === lang) return;
+      keep('notes-lang', id === 'en' ? null : id);
+      before?.();
+      location.reload();
+    });
+    box.querySelectorAll('button').forEach((button, i) => { button.lang = ['en', 'zh-CN'][i]; });
     return box;
   };
 
