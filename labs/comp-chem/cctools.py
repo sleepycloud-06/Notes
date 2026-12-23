@@ -5,7 +5,7 @@ import warnings
 
 import numpy as np
 from pyscf import dft, gto
-from pyscf.hessian import thermo
+from pyscf.hessian import rhf, thermo, uhf
 
 warnings.filterwarnings("ignore")
 
@@ -51,23 +51,44 @@ format=%(message)s
 """
 
 
+def second_derivatives(mf):
+    """The Hessian of the energy, as an array [atom, atom, xyz, xyz] in hartree/bohr^2."""
+    if mf.mo_coeff is None:
+        mf.run()
+    hessian = mf.Hessian()
+    if hasattr(mf, "grids"):                                    # how the electrons follow the nuclei: a coarse grid is enough here and 3 times faster
+        rough, solve = mf.copy(), hessian.solve_mo1
+        rough.grids = dft.gen_grid.Grids(mf.mol)
+        rough.grids.level = 1
+        follow = uhf.gen_vind if np.ndim(mf.mo_coeff) == 3 else rhf.gen_vind
+        hessian.solve_mo1 = lambda e, c, occ, h1, fx=None, *rest: solve(e, c, occ, h1, follow(rough, c, occ), *rest)
+    return hessian.kernel()
+
+
 def relax(mf, ts=False, **options):
-    """Move the atoms downhill until the forces vanish. With ts=True: climb to a transition state instead.
-    Every step is written to optimizer.log."""
-    from pyscf.geomopt.geometric_solver import optimize
+    """Move the atoms downhill until the forces vanish. With ts=True: climb to a transition state instead,
+    guided by a calculated Hessian. Every step is written to optimizer.log."""
+    from pyscf.geomopt import geometric_solver as solver
+
+    def save_hessian(scanner, option, folder):
+        size, name = 3 * scanner.mol.natm, os.path.join(folder, "start.hess")
+        np.savetxt(name, second_derivatives(scanner.base).transpose(0, 2, 1, 3).reshape(size, size))
+        return "file:" + name
+
     with tempfile.NamedTemporaryFile("w", suffix=".ini", delete=False) as ini:
         ini.write(QUIET)
     if ts:
         options = {"transition": True, "hessian": True, **options}
+        solver._make_hessian = save_hessian
     try:
-        return optimize(mf, logIni=ini.name, **options)
+        return solver.optimize(mf, logIni=ini.name, **options)
     finally:
         os.remove(ini.name)
 
 
 def vibrations(mf):
     """Harmonic wavenumbers in cm-1. An imaginary one is returned as a negative number."""
-    found = thermo.harmonic_analysis(mf.mol, mf.Hessian().kernel(), imaginary_freq=True)
+    found = thermo.harmonic_analysis(mf.mol, second_derivatives(mf), imaginary_freq=True)
     waves = np.asarray(found["freq_wavenumber"], complex)
     return np.where(abs(waves.imag) > abs(waves.real), -abs(waves), waves.real).real, found
 
@@ -107,3 +128,26 @@ def ir_intensities(mf, found, step=0.01):
             dipoles.append(mf.reset(moved).run().dip_moment(unit="AU", verbose=0))
         strength.append(974.88 * np.sum(((dipoles[0] - dipoles[1]) / 2 / step) ** 2))
     return np.array(strength)
+
+
+def shieldings(mf):
+    """NMR shielding of every atom in ppm (GIAO method, closed shells). The package pyscf-properties is older than PySCF;
+    the first lines repair two places where they no longer fit together."""
+    from pyscf.dft import numint
+    from pyscf.prop import nmr
+
+    def gen_vind(mf, c, occ):
+        filled, response = c[:, occ > 0], mf.gen_response(singlet=True, hermi=2)
+
+        def vind(x):
+            dm = [2 * c @ y @ filled.T for y in x.reshape(-1, c.shape[1], filled.shape[1])]
+            return np.array([c.T @ v @ filled for v in response(np.array([d - d.T for d in dm]))]).ravel()
+        return vind
+
+    nmr.rhf.gen_vind = gen_vind
+    plain = numint.NumInt.block_loop
+    numint.NumInt.block_loop = lambda self, *a, blksize=None, buf=None, **k: plain(self, *a, **k)
+    try:
+        return np.array([np.trace(t) / 3 for t in nmr.RKS(mf).kernel()])
+    finally:
+        numint.NumInt.block_loop = plain

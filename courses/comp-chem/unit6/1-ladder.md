@@ -50,7 +50,6 @@ A **double hybrid** also replaces a part of the correlation by an MP2-like term,
 ### Worked example: One bond on every rung
 The bond energy of {H2} and {N2} in kcal/mol, with a large basis set:
 
-!copy
 | Functional | Rung | {H2} | {N2} |
 |---|---|---|---|
 | LDA | 1 | 113.1 | 267.4 |

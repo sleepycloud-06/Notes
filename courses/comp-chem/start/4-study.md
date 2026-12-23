@@ -25,6 +25,8 @@ Never interpret a number that has not passed its check. The checks are simple, a
 | an energy difference | Same functional, same basis set, same settings on both sides |
 | anything new | A similar case with a known answer, calculated in the same way |
 
+**Which numbers in these pages are real?** Tables, figures and labs contain measured values, or calculations that were run for these notes. Worked examples about a compound without a name, such as “a dye” or “a catalyst”, are practice cases. Their numbers are invented, but have a realistic size.
+
 ### 讲解: 不检查就不解读
 这是全课唯一的“硬规则”：**没有通过检查的数字，不要解读**。最常用的是最后一行：先用同样的方法算一个已知答案的类似体系，看误差有多大，再去算未知的。
 
