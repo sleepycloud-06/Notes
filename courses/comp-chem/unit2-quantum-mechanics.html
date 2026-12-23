@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en" data-seal="计">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comp Chem, Unit 2: The Quantum Mechanics You Need</title>
+<script src="../../assets/theme.js"></script>
+<link rel="stylesheet" href="../../assets/note.css">
+<script src="../../assets/note.js" defer></script>
+</head>
+<body>
+<div class="shell"><main><script type="text/note" data-parts="unit2/1-waves.md unit2/2-matrices.md unit2/3-vibrations.md unit2/4-hydrogen.md unit2/5-variation.md unit2/6-many.md unit2/7-lab.md">
+---
+title: Unit 2: The Quantum Mechanics You Need
+kicker: Comp Chem · Study note · Unit 2
+lead: Everything a quantum chemistry program does goes back to one equation. This unit builds the equation from waves in a box, shows how a computer turns it into a matrix, and ends with the two facts that shape the rest of the course: any guess gives an energy that is too high, and electrons with equal spins avoid each other.
+src: The blocks marked 讲解 explain each idea once more in Chinese. The mathematics uses eigenvalues and separation of variables, as in the notes for [Math 185](https://sleepycloud-06.github.io/Notes/#math-185).
+sources: standard results of introductory quantum mechanics. Molecular constants of HCl and DCl are from the NIST WebBook, the absorption of the cyanine dyes and the helium levels are the usual measured values. All other numbers were calculated for these notes with `lab02_grid.py`.
+---
+
+## Before you start
+- **You need** derivatives, integrals, the idea of an eigenvalue, and [Unit 1](https://sleepycloud-06.github.io/Notes/courses/comp-chem/unit1-first-calculation.html). If separation of variables for the heat equation is familiar, the first section will feel like home.
+- **By the end** you can solve a one-dimensional problem on your computer, explain why vibrations never stop, read atomic units, and say what a Slater determinant is for.
+- **The idea in one line:** a bound electron is a standing wave; its allowed energies are the eigenvalues of an operator, and a computer finds them as the eigenvalues of a matrix.
+- **If time is short:** read sections 1, 4, 5 and 6, and do the lab.
+</script></main></div>
+</body>
+</html>

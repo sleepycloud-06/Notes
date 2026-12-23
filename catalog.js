@@ -419,6 +419,36 @@ window.CATALOG = {
           "updated": "2026-12-23"
         }
       ]
+    },
+    {
+      "id": "comp-chem",
+      "name": "Computational Chemistry and DFT",
+      "code": "Comp Chem",
+      "term": "Self-study, winter 2026–27",
+      "seal": "计",
+      "notes": [
+        {
+          "file": "start.html",
+          "title": "Start Here: Course Map and Setup",
+          "covers": "The map of the course and a pace, installing Python, PySCF, ORCA and Avogadro on a Mac, ten terminal commands, reading a Python script, and how to study with the labs.",
+          "topics": ["course map", "installation", "conda", "PySCF", "ORCA", "Avogadro", "terminal", "Python", "课程地图", "安装"],
+          "updated": "2026-12-23"
+        },
+        {
+          "file": "unit1-first-calculation.html",
+          "title": "Unit 1: Your First Calculation",
+          "covers": "The potential energy surface, four families of methods, hartree and kcal/mol, chemical accuracy, charge and multiplicity, input and output files, and water from start to finish.",
+          "topics": ["potential energy surface", "hartree", "chemical accuracy", "error cancellation", "input file", "charge and multiplicity", "functional", "basis set", "SCF", "geometry optimization", "势能面", "多重度"],
+          "updated": "2026-12-23"
+        },
+        {
+          "file": "unit2-quantum-mechanics.html",
+          "title": "Unit 2: The Quantum Mechanics You Need",
+          "covers": "Waves in a box, operators and matrices, vibrations and zero-point energy, the hydrogen atom, atomic units, the variational principle, the Born–Oppenheimer approximation, Slater determinants and exchange.",
+          "topics": ["Schrödinger equation", "wavefunction", "particle in a box", "eigenvalues", "basis set", "harmonic oscillator", "zero-point energy", "Morse potential", "hydrogen atom", "atomic units", "variational principle", "Born–Oppenheimer", "Pauli principle", "Slater determinant", "exchange", "薛定谔方程", "变分原理", "零点能"],
+          "updated": "2026-12-23"
+        }
+      ]
     }
   ]
 };

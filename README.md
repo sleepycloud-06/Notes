@@ -29,6 +29,7 @@ The background and colors are separate from the notes, and they follow the devic
 | `catalog.js` | The list behind the homepage |
 | `outline.js` | The sections of every note, written by `tools/check.py` |
 | `courses/` | One folder per course, plus `_template/note.html`, the page every note starts from |
+| `labs/` | Programs that belong to a course, to download and run (so far for Computational Chemistry) |
 | `AGENTS.md` | The instructions the AI follows |
 | `assets/styles/` | The styles: one small file each, with the background and colors |
 | `assets/` | The site itself: layout, index, and the scripts that draw structures from text |
