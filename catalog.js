@@ -277,6 +277,13 @@ window.CATALOG = {
           "updated": "2026-12-22"
         },
         {
+          "file": "unit15-boron-carbon-groups.html",
+          "title": "Unit 15: The Boron and Carbon Groups",
+          "covers": "Weller chapters 14 and 15 in detail: diborane and its cleavage, tetrahydridoborate, boron halides, borates, boron–nitrogen compounds, borides, the reason behind Wade's rules, carboranes, aluminum to thallium, forms and compounds of carbon, pure silicon, silanes, clays, glass, silicones, and tin, lead and heavy double bonds, with problems in exam style.",
+          "topics": ["boron", "diborane", "borohydride", "hydroboration", "boron trihalide", "borate", "borazine", "boron nitride", "boride", "Wade's rules", "carborane", "dicarbollide", "aluminum", "gallium", "indium", "thallium", "inert pair", "diamond", "graphite", "intercalation", "fullerene", "carbide", "cyanide", "silicon", "silane", "hydrosilylation", "clay", "mica", "glass", "silicone", "tin", "lead", "stannylene", "硼", "铝", "碳", "硅", "锡", "铅", "硅酸盐", "硼烷"],
+          "updated": "2026-12-22"
+        },
+        {
           "file": "unit19-f-block.html",
           "title": "Unit 19: The f Block",
           "covers": "Weller chapter 21: lanthanoids and actinoids, buried 4f and wider 5f orbitals, the lanthanoid contraction, oxidation states, separation, compounds and complexes, the uranyl ion, uranium chemistry, nuclear fuel and the heavy actinoids, with problems in exam style.",
