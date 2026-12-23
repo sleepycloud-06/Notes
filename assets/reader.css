@@ -24,6 +24,11 @@
 .settings > :is(b, p, .look) { grid-column: 1 / -1; }
 .settings .theme { justify-content: space-between; width: 100%; }
 .settings > button:not(.theme) { text-align: left; }
+.sync { display: flex; flex-wrap: wrap; grid-column: 1 / -1; align-items: center; justify-content: space-between; gap: 10px 20px; }
+.sync p { flex: 1 1 260px; }
+.pop .wrong, .kit .wrong { color: var(--copy); }
+.gear.wants .ico { position: relative; }
+.gear.wants .ico::after { content: ""; position: absolute; top: -3px; right: -4px; width: 9px; height: 9px; background: var(--copy); border: 2px solid var(--surface); border-radius: 50%; }
 /* The styles. Each tile wears its own one: its colors, its letters and its picture. */
 .look { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-bottom: 6px; }
 .skin { --hue: var(--c1); --hue-fill: var(--c1-fill, var(--c1)); --hue-on: var(--c1-on, var(--surface)); display: grid; padding: 0; overflow: hidden; color: var(--ink); text-align: left; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }
@@ -100,4 +105,30 @@ li.starred::after { left: -42px; }
 @media (pointer: coarse) { .markbar button { width: 44px; height: 44px; } .pop button:not(.seal, .theme, .cloth, .skin) { min-height: 44px; } .dot { width: 20px; height: 20px; } }
 @media (prefers-reduced-motion: reduce) { .aimed { outline: 2px solid var(--arrow); outline-offset: 6px; border-radius: 2px; }
 .flash { animation-duration: 1ms; } }
-@media print { .pop, .editbar, .markbar, .drawer { display: none; } }
+@media print { .pop, .editbar, .markbar, .drawer, .kit { display: none; } }
+
+/* ---------- larger windows with a title: syncing, and the tools of the homepage ---------- */
+.kit { box-sizing: border-box; width: min(720px, calc(100% - 24px)); max-width: none; max-height: calc(100dvh - 32px); padding: 14px 20px 22px; overflow-y: auto; color: var(--ink); background: var(--surface); border: 0; border-radius: var(--r-l); box-shadow: var(--lift); }
+.kit[open] { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; align-content: start; }
+.kit::backdrop { background: color-mix(in srgb, var(--black) 42%, transparent); }
+.kit-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.kit-head h2 { font-size: 24px; }
+.kit-head .plain { border-color: transparent; }
+.kit-tip { font-size: var(--t-small); color: var(--muted); }
+.kit input { box-sizing: border-box; min-height: 48px; padding: 8px 12px; font: 18px/1.4 var(--body); color: var(--ink); background: var(--surface); border: 1px solid var(--off); border-radius: var(--r); }
+.syncing { width: min(640px, calc(100% - 24px)); }
+.syncing .steps li > div { display: grid; gap: 8px; }
+.syncing .steps li:last-child { padding-bottom: 0; }
+.syncing .steps p:not(.wrong) { color: var(--muted); }
+.syncing .steps p b { color: var(--ink); white-space: nowrap; }
+.key { display: flex; flex-wrap: wrap; gap: 8px; }
+.key input { flex: 1 1 240px; min-width: 0; font-size: 16px; }
+.key button { min-height: 48px; padding: 8px 20px; }
+.key p { flex: 1 1 100%; }
+.key p:empty, .syncing > .wrong:empty { display: none; }
+.syncing .good { font-weight: 600; }
+.pair { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; }
+.pair > :last-child { display: grid; flex: 1 1 240px; gap: 12px; }
+.qr { width: min(264px, 100%); }
+.qr svg { display: block; width: 100%; shape-rendering: crispEdges; border-radius: var(--r); }
+@media (max-width: 640px) { .kit { padding: 10px 14px 18px; } }

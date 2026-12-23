@@ -1,7 +1,8 @@
 /* What the homepage and every note share: the text markup, the settings button, and everything the reader adds:
    own titles, icons and book covers, stars, highlights and notes, finished sections, the review of questions, the
    days of study, and the place where reading stopped.
-   What the reader adds is kept in this browser (localStorage). It never changes the files of the site. */
+   What the reader adds is kept in this browser (localStorage), and sync.js can keep it the same on other devices. It never
+   changes the files of the site. */
 window.reader = (() => {
   const el = (tag, props = {}, ...kids) => { const node = Object.assign(document.createElement(tag), props); node.append(...kids); return node; };
   const aria = (node, roles) => { for (const [k, v] of Object.entries(roles)) node.setAttribute(k === 'role' ? k : `aria-${k}`, v); return node; };
@@ -49,16 +50,45 @@ window.reader = (() => {
   const empty = () => ({ titles: {}, icons: {}, covers: {}, marks: {}, done: {}, tries: {}, places: {}, days: {} });
   let mine = empty();
   const load = () => { try { mine = { ...empty(), ...JSON.parse(localStorage.getItem(KEY) ?? '{}') }; } catch { /* blocked: keep what this page has */ } };
+  const store = () => localStorage.setItem(KEY, JSON.stringify(mine));
+  const tell = (what) => dispatchEvent(new CustomEvent('mine', { detail: what })); // sync.js wants to know
   let asked = false;
-  const change = (edit) => {
+  const change = (edit, what = 'change') => {
     load(); // another tab may have written since
     edit(mine);
     if (!asked) { asked = true; navigator.storage?.persist?.().catch(() => {}); } // asks the browser not to clean this up by itself
-    try { localStorage.setItem(KEY, JSON.stringify(mine)); } catch { alert(say('This browser did not let the page save your change. It will be gone when you close the page.')); }
+    try { store(); } catch { alert(say('This browser did not let the page save your change. It will be gone when you close the page.')); }
     repaint();
+    tell(what);
   };
   /** Remembers where the reader is. It happens while scrolling, so nothing is redrawn and a full storage is no reason to interrupt. */
-  const place = (page, at) => { load(); mine.places[page] = { ...mine.places[page], ...at }; if (at.id) study(mine, 0); try { localStorage.setItem(KEY, JSON.stringify(mine)); } catch { /* not worth a message */ } };
+  const place = (page, at) => { load(); mine.places[page] = { ...mine.places[page], ...at }; if (at.id) study(mine, 0); try { store(); } catch { /* not worth a message */ } if (at.id) tell('place'); };
+  /** What comes from another device. `join` is given what is here, and whether this browser has lost it. It returns what is new, or nothing. */
+  const take = (join) => {
+    load();
+    const news = join(mine, localStorage.getItem(KEY) === null);
+    if (!news) return;
+    Object.assign(mine, news);
+    store(); // if there is no room, sync.js has to know
+    repaint();
+    dispatchEvent(new Event('synced'));
+  };
+  /** What a backup or another device sends, in the form it has here. Whatever else it holds is left out. */
+  const clean = (got) => {
+    const m = empty(), all = (x) => Object.entries(x && typeof x === 'object' ? x : {}), put = (part, page, id, x) => { (m[part][page] ??= {})[id] = x; };
+    for (const part of ['titles', 'icons', 'covers']) for (const [key, words] of all(got[part])) if (typeof words === 'string') m[part][key] = words;
+    for (const [d, n] of all(got.days)) if (/^\d{4}-\d\d-\d\d$/.test(d)) m.days[d] = +n || 0;
+    for (const [page, marks] of all(got.marks)) for (const [id, x] of all(marks)) {
+      const h = (Array.isArray(x?.h) ? x.h : []).filter((p) => typeof p?.q === 'string' && INKS.includes(p.c)).map((p) => ({ q: p.q, k: +p.k || 0, c: p.c }));
+      put('marks', page, id, { t: String(x?.t ?? ''), ...(+x?.u && { u: +x.u }), ...(x?.s && { s: 1 }), ...(INKS.includes(x?.c) && { c: x.c }), ...(x?.n && { n: String(x.n) }), ...(h.length && { h }) });
+    }
+    for (const [page, keys] of all(got.done)) for (const [key] of all(keys)) put('done', page, key, 1);
+    for (const [page, tries] of all(got.tries)) for (const [id, x] of all(tries)) put('tries', page, id, { t: String(x?.t ?? ''), ok: x?.ok ? 1 : 0, n: +x?.n || 0, at: +x?.at || 0, ...(+x?.s && { s: +x.s }) });
+    for (const [page, x] of all(got.places)) if (+x?.at) m.places[page] = { id: String(x.id ?? ''), h: String(x.h ?? ''), n: +x.n || 0, at: +x.at };
+    return m;
+  };
+  /** Two versions of a note the reader wrote: both stay, unless one holds the other. */
+  const both = (a, b) => (!b || a?.includes(b) ? a : !a || b.includes(a) ? b : `${a}\n\n${b}`);
   load();
 
   // ---------- review: a question that went well comes back after 1, 3, 7, 16 and 35 days, one that did not comes back at once ----------
@@ -267,26 +297,23 @@ window.reader = (() => {
     return { ...got, ...now, ...(got.n && now.n && got.n !== now.n && !now.n.includes(got.n) && { n: `${now.n}\n\n${say('From the backup:')}${say(' ')}${got.n}` }), ...(words.length && { h: words }) };
   };
   async function restore(file) {
-    const words = (all) => Object.fromEntries(Object.entries(all ?? {}).filter(([, v]) => typeof v === 'string'));
     try {
-      const got = JSON.parse(await file.text()), pages = Object.entries(got.marks ?? {});
-      if (!Object.keys(empty()).some((part) => got[part])) throw new Error();
+      const read = JSON.parse(await file.text());
+      if (!Object.keys(empty()).some((part) => read[part])) throw new Error();
+      const got = clean(read);
       load();
       const before = JSON.stringify(mine), size = () => Object.values(mine.marks).reduce((n, m) => n + Object.keys(m).length, 0), had = size();
       change((m) => {
-        for (const part of ['titles', 'icons', 'covers']) m[part] = { ...words(got[part]), ...m[part] };
-        for (const [d, n] of Object.entries(got.days ?? {})) if (/^\d{4}-\d\d-\d\d$/.test(d)) m.days[d] = Math.max(m.days[d] ?? 0, +n || 0);
-        for (const [page, marks] of pages) for (const [id, x] of Object.entries(marks)) {
-          const all = (m.marks[page] ??= {});
-          all[id] = join(all[id], { t: String(x.t ?? ''), ...(+x.u && { u: +x.u }), ...(x.s && { s: 1 }), ...(INKS.includes(x.c) && { c: x.c }), ...(x.n && { n: String(x.n) }), ...(Array.isArray(x.h) && { h: x.h.filter((p) => typeof p.q === 'string' && INKS.includes(p.c)).map((p) => ({ q: p.q, k: +p.k || 0, c: p.c })) }) });
-        }
-        for (const [page, keys] of Object.entries(got.done ?? {})) for (const key of Object.keys(keys)) (m.done[page] ??= {})[key] = 1;
-        for (const [page, all] of Object.entries(got.tries ?? {})) for (const [id, x] of Object.entries(all)) if ((x.at ?? 0) >= (m.tries[page]?.[id]?.at ?? 0)) (m.tries[page] ??= {})[id] = { t: String(x.t ?? ''), ok: x.ok ? 1 : 0, n: +x.n || 0, at: +x.at || 0, ...(+x.s && { s: +x.s }) };
-        for (const [page, x] of Object.entries(got.places ?? {})) if ((x.at ?? 0) > (m.places[page]?.at ?? 0)) m.places[page] = { id: String(x.id ?? ''), h: String(x.h ?? ''), n: +x.n || 0, at: +x.at || 0 };
+        for (const part of ['titles', 'icons', 'covers']) m[part] = { ...got[part], ...m[part] };
+        for (const [d, n] of Object.entries(got.days)) m.days[d] = Math.max(m.days[d] ?? 0, n);
+        for (const [page, marks] of Object.entries(got.marks)) for (const [id, x] of Object.entries(marks)) { const all = (m.marks[page] ??= {}); all[id] = join(all[id], x); }
+        for (const [page, keys] of Object.entries(got.done)) m.done[page] = { ...m.done[page], ...keys };
+        for (const [page, all] of Object.entries(got.tries)) for (const [id, x] of Object.entries(all)) if (x.at >= (m.tries[page]?.[id]?.at ?? 0)) (m.tries[page] ??= {})[id] = x;
+        for (const [page, x] of Object.entries(got.places)) if (x.at > (m.places[page]?.at ?? 0)) m.places[page] = x;
       });
       close();
       const more = size() - had;
-      toast(more ? say('Backup loaded. {marks} added, and nothing you had was removed.', { marks: plural(more, 'mark') }) : say('Backup loaded. No new marks were in it, and nothing you had was removed.'), [[say('Undo'), () => change((m) => { for (const part of Object.keys(m)) delete m[part]; Object.assign(m, JSON.parse(before)); })]], true);
+      toast(more ? say('Backup loaded. {marks} added, and nothing you had was removed.', { marks: plural(more, 'mark') }) : say('Backup loaded. No new marks were in it, and nothing you had was removed.'), [[say('Undo'), () => change((m) => { for (const part of Object.keys(m)) delete m[part]; Object.assign(m, JSON.parse(before)); }, 'undo')]], true);
     } catch { alert(say('This file is not a backup of your notes.')); }
   }
 
@@ -312,12 +339,38 @@ window.reader = (() => {
     open(el('div', { className: 'settings' }, el('b', {}, say('Style')), window.stylePicker?.() ?? '', window.themeSwitch?.() ?? '', window.textSize?.() ?? '', window.languageSwitch?.(leave) ?? '', chinese(),
       button(say('Edit titles and icons'), () => { close(); editing(true); }),
       ...extras.map(([label, go]) => button(label, () => { close(); go(); })),
+      el('b', {}, say('Your marks, notes and progress')), syncing(),
       button(say('Back up my changes'), () => { close(); backup(); }), button(say('Load a backup'), () => file.click()), file,
-      el('p', {}, say('Your marks and progress are kept in this browser only. A backup file keeps them safe and moves them to another device.'), say(' '), saved() ? say('Last backup: {day}.', { day: date(saved()) }) : say('You have not made a backup yet.'))), gear, say('Settings'));
+      el('p', {}, saved() ? say('Last backup: {day}.', { day: date(saved()) }) : say('You have not made a backup yet.'))), gear, say('Settings'));
     gear.setAttribute('aria-expanded', true);
   }
-  /** A day, such as December 23 or 12月23日. */
+  /** A day, such as December 23 or 12月23日, and a time of the day. */
   const date = (time) => new Date(time).toLocaleDateString(document.documentElement.lang, { day: 'numeric', month: 'long' });
+  const clock = (time) => new Date(time).toLocaleTimeString(document.documentElement.lang, { hour: 'numeric', minute: '2-digit' });
+
+  // ---------- the same on every device: sync.js does the work. It only loads when that is set up, or about to be ----------
+  const SELF = document.currentScript.src, SYNC = 'notes-sync', SYNCED = 'notes-synced';
+  let machine;
+  const sync = () => (machine ??= new Promise((ok, no) => document.head.append(el('script', { src: SELF.replace('reader.js', 'sync.js'), onload: () => ok(window.notesSync), onerror: () => { machine = null; no(new Error('sync.js')); } }))));
+  const linked = () => { try { return !!JSON.parse(localStorage.getItem(SYNC))?.key; } catch { return false; } };
+  /** Whether the other devices have what is here, so that a backup can wait. */
+  const synced = () => { try { return linked() && Date.now() - localStorage.getItem(SYNCED) < 7 * 864e5; } catch { return false; } };
+  const failed = () => toast(say('That did not load. Check your connection and try again.'));
+  const syncing = () => {
+    const box = el('div', { className: 'sync' }, el('p', {}, linked() ? say('Syncing…') : say('They are kept in this browser only. With sync, they are the same on all your devices.')));
+    if (linked()) sync().then((s) => s.show(box)).catch(() => { box.textContent = say('That did not load. Check your connection and try again.'); }); else box.append(el('div', { className: 'choices' }, button(say('Set up sync'), () => { close(); sync().then((s) => s.setup()).catch(failed); }, 'main')));
+    return box;
+  };
+  /** A link from another device ends in #sync= and the key. The key leaves the address at once. */
+  const invited = () => {
+    if (!location.hash.startsWith('#sync=')) return;
+    const words = location.hash;
+    history.replaceState(null, '', location.pathname + location.search);
+    sync().then((s) => s.invite(words)).catch(failed);
+  };
+  invited();
+  addEventListener('hashchange', invited);
+  if (linked()) sync().catch(() => { /* what is new here waits for the next page */ });
 
   // ---------- another language: the page is built again, and comes back where it was, with the settings open ----------
   const STAY = 'notes-stay';
@@ -364,7 +417,10 @@ window.reader = (() => {
     });
     const get = (id) => mine.marks[here]?.[owner.get(id) ?? id] ?? {};
     const write = (id) => {
-      const x = get(id), put = (text) => update(id, (m) => { if (text) m.n = text; else delete m.n; });
+      const x = get(id), put = (text) => update(id, (m) => { // it may have changed on another device while the box was open
+        const n = (m.n ?? '') === (x.n ?? '') ? text : both(m.n, text);
+        if (n) m.n = n; else delete m.n;
+      });
       hide();
       ask({ near: blocks.get(id), label: say('My note'), value: x.n ?? '', rows: 4, draft: `${here}#${id}`, save: put, reset: x.n && { label: say('Delete'), go: () => { put(''); toast(say('Your note was deleted.'), [[say('Undo'), () => put(x.n)]]); } } });
     };
@@ -608,6 +664,6 @@ window.reader = (() => {
       find: (card, words) => [...blocks.values()].filter((node) => card.contains(node)).map((node) => ({ node, n: words.filter((w) => node.textContent.toLowerCase().includes(w)).length })).reduce((a, b) => (b.n > a.n ? b : a), { node: null, n: 0 }).node };
   }
 
-  const api = { KATEX, RDKIT, toast, trim, el, aria, button, picture, inline, title, seal, cover, tint, settings, annotate, download, change, place, watch, saved, backup, folded, gear, hash, close, popup: open, rate, follow, due, next, day, study, again, get mine() { return mine; } };
+  const api = { KATEX, RDKIT, toast, trim, el, aria, button, picture, inline, title, seal, cover, tint, settings, annotate, download, change, place, take, clean, both, watch, saved, backup, synced, date, clock, folded, gear, hash, close, popup: open, rate, follow, due, next, day, study, again, get mine() { return mine; } };
   return api;
 })();

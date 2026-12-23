@@ -26,6 +26,19 @@ Styles are separate from the notes, so a new one never changes a note. To get on
 
 Open **Settings** on any page and choose **English** or **中文**. This changes the menus, buttons and messages, and the headings that all notes share. The text of a note stays in the language it was written in.
 
+## The same marks and notes on every device
+
+Stars, highlights, notes of your own, new titles, finished sections and answered questions are kept in the browser. With sync, they are the same on all your devices. You set it up once:
+
+1. Open **Settings** on any page and choose **Set up sync**. It leads you through three steps: make a private repository called `notes-sync`, make a key that opens only this repository, and paste the key.
+2. To add your phone, choose **Connect another device** and point its camera at the code. For another computer, copy the link and open it there.
+
+After that it works by itself. What you change goes out after a few seconds, and when you open a page or come back to it, it shows what you changed elsewhere. Without a connection, everything waits in the browser. If two devices wrote different notes on the same paragraph, both notes stay.
+
+- The code, the link and the key open your marks and notes, so show them only to your own devices. To lock out a lost phone, delete the key on GitHub (Settings → Developer settings → Personal access tokens) and enter a new one on the devices you still have.
+- Every earlier version is in the history of `notes-sync`.
+- Style, dark mode, text size and language are chosen on each device.
+
 ## What is in here
 
 | Path | What it is |
@@ -39,5 +52,6 @@ Open **Settings** on any page and choose **English** or **中文**. This changes
 | `AGENTS.md` | The instructions the AI follows |
 | `assets/styles/` | The styles: one small file each, with letters, colors and background. Their pictures are drawn by `assets/plates.js`. |
 | `assets/zh.js` | The menus, buttons and messages in Chinese |
+| `assets/sync.js` | Keeps marks, notes and progress the same on all devices |
 | `assets/` | The site itself: layout, index, and the scripts that draw structures from text |
 | `tools/check.py` | Checks the notes, the catalog, the styles and the Chinese words, and updates `outline.js` |

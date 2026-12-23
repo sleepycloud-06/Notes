@@ -1,7 +1,7 @@
 /* What stands around every page: the side menu, and on a phone the bar at the top and the tabs at the bottom.
    The homepage and study.html use all of it. A note has its own index at the side and takes only the pieces it needs. */
 window.shell = (() => {
-  const { el, aria, button, picture, seal, cover, title, watch, due, saved, backup, gear } = window.reader;
+  const { el, aria, button, picture, seal, cover, title, watch, due, saved, backup, synced, gear } = window.reader;
   const root = new URL('../', document.currentScript.src).href;
   if (window.CHINESE) for (const c of window.CATALOG?.courses ?? []) if (c.zh) Object.assign(c, { name: c.zh, english: c.name }); // a course may have a Chinese name as well
   const ICONS = {
@@ -69,12 +69,13 @@ window.shell = (() => {
     const rows = PLACES.map(([id, label, href]) => { const a = el('a', { className: 'menu-row', href: root + href }, icon(id), label, id === 'review' ? counter() : ''); a.dataset.place = id; return a; });
     const books = courses.map((c) => { const a = cover(el('a', { className: 'menu-row', href: `${root}index.html#${c.id}` }, seal(el('span', { className: 'seal' }), c.id, c.seal), title(el('span'), `name:${c.id}`, c.name)), c.id); a.dataset.place = c.id; return a; });
     const keep = el('button', { type: 'button', className: 'menu-row', onclick: () => { backup(); window.reader.toast(say('Your backup was saved to your downloads.')); remind(); } }, icon('save'), el('span'));
-    const remind = () => { // only when there is something to lose
+    const remind = () => { // only when there is something to lose, and no other device has it
       const { marks, tries, done } = window.reader.mine, last = saved(), days = Math.floor((Date.now() - last) / 864e5);
-      keep.hidden = Object.keys(marks).length + Object.keys(tries).length + Object.keys(done).length === 0 || (last && days < 14);
+      keep.hidden = synced() || Object.keys(marks).length + Object.keys(tries).length + Object.keys(done).length === 0 || (last && days < 14);
       keep.lastChild.textContent = last ? say('Back up: last time {days} days ago', { days }) : say('Back up your marks');
     };
     watch(remind);
+    for (const change of ['storage', 'insync']) addEventListener(change, remind);
     const end = el('div', { className: 'menu-end' }, keep);
     const menu = aria(el('nav', { className: 'menu' }, el('a', { className: 'brand', href: `${root}index.html` }, title(el('span'), 'site:title', say('Notes'))), seek(), ...rows, el('h2', {}, say('Courses')), ...books, end), { label: say('Main menu') });
     const now = el('a', { className: 'now', href: `${root}index.html` }, title(el('span'), 'site:title', say('Notes'), false));

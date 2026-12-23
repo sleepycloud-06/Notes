@@ -278,19 +278,27 @@
     seen.observe(target);
     a.addEventListener('click', () => { ensure(target); if (!target.offsetParent) setView('all'); activate(target); });
   });
-  let resting = 0;
+  let resting = 0, own = stopped?.at ?? 0; // when this device wrote down its place last
   const opened = Date.now(); // a glance at a note does not count as reading it
   addEventListener('scroll', () => { // remembered once the page rests
     clearTimeout(resting);
-    resting = setTimeout(() => { if (current && main.dataset.view === 'all' && (scrollY > hero.offsetHeight || hero.matches('.past')) && Date.now() - opened > 8000) window.reader.place(here, { id: current.id, h: headline(current), at: Date.now() }); }, 600);
+    resting = setTimeout(() => { if (current && main.dataset.view === 'all' && (scrollY > hero.offsetHeight || hero.matches('.past')) && Date.now() - opened > 8000) window.reader.place(here, { id: current.id, h: headline(current), at: own = Date.now() }); }, 600);
   }, { passive: true });
-  const back = location.hash || before ? null : document.getElementById(stopped?.id ?? '');
-  if (back && back.id !== 's1') {
-    const words = el('span', {}, say('You stopped at'), say(' '), el('b', { innerHTML: inline(sayTitle(stopped.h)) }));
-    const toast = window.reader.toast(words, [[say('Go there'), () => { ensure(back); if (!back.offsetParent) setView('all'); back.scrollIntoView(); }]], true);
+  const offer = (place, lead) => {
+    const back = document.getElementById(place?.id ?? '');
+    if (!back || back.id === 's1') return;
+    const words = el('span', {}, lead, say(' '), el('b', { innerHTML: inline(sayTitle(place.h)) }));
+    const toast = window.reader.toast(words, [[say('Go there'), () => { ensure(back); if (!back.offsetParent) setView('all'); back.scrollIntoView(); }]], true), from = scrollY;
     window.reader.math?.(toast);
-    addEventListener('scroll', () => scrollY > 900 && toast.remove(), { passive: true });
-  }
+    addEventListener('scroll', () => Math.abs(scrollY - from) > 900 && toast.remove(), { passive: true });
+  };
+  if (!location.hash && !before) offer(stopped, say('You stopped at'));
+  addEventListener('synced', () => { // reading went on somewhere else
+    const place = window.reader.mine.places[here];
+    if (!(place?.at > own)) return;
+    own = place.at;
+    if (location.hash !== `#${place.id}` && current?.id !== place.id) offer(place, say('On another device you stopped at'));
+  });
 
   // ---------- the notes before and after this one in its course ----------
   const notes = course?.notes ?? [], at = notes.findIndex((n) => n.file === file);

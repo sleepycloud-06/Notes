@@ -8,7 +8,7 @@ If the owner asks for a new style instead of a note, go to "Adding a style".
 
 **You may not be the only AI working here.** Read the current version of every shared file, above all `catalog.js`, right before you change it. Add to it, and never replace somebody else's work with an older copy.
 
-**The owner writes in these notes.** Stars, highlights, written notes and renamed titles are kept in the owner's browser and are tied to the words of each paragraph, heading and drawing. So do not reword, split or merge existing text without a reason. A small correction is fine, because the mark follows it.
+**The owner writes in these notes.** Stars, highlights, written notes and renamed titles are kept in the owner's browsers, never in this repo, and are tied to the words of each paragraph, heading and drawing. So do not reword, split or merge existing text without a reason. A small correction is fine, because the mark follows it.
 
 ## Files
 
@@ -169,6 +169,18 @@ The owner can switch the site between English and Chinese in the settings. This 
 
 - The headings that all notes share have a Chinese name, such as "Check yourself", "In your notebook", "Common confusions", "Exam-style problems" and "Worked example". Write them exactly like this, as the template does. Otherwise they stay English.
 - If you change the site itself, write every word that it says as `say('English words')`, with `{names}` for what is filled in, and `plural(n, 'question')` for a number of things. Add the Chinese to `assets/zh.js`. `tools/check.py` finds what is missing.
+
+## What the owner adds, and sync
+
+Everything the owner adds is one object, `mine` in `assets/reader.js`: titles, icons, colors, marks, finished sections, answers, places and days. The browser keeps it. With sync, it also stands in `notes.json` in a private repository of the owner, `notes-sync`, and `assets/sync.js` joins what the devices changed. None of it goes into this repo, which is public.
+
+Write to `mine` only through `change()`. If you change what it holds:
+
+1. Let `clean()` in `assets/reader.js` accept the new form. It checks what comes from a backup or from another device, and leaves out whatever it does not know.
+2. Add a new part to `empty()` in the same file and to `PARTS` in `assets/sync.js`, and let `merge()` there say what is right when two devices changed the same thing.
+3. Raise `FORMAT` in `assets/sync.js`. A page that was loaded before then stops syncing and asks to be loaded again, so it cannot damage the new data.
+
+Style, dark mode, text size and language belong to each device and are not synced. The key stays in the owner's browsers: never ask for it, and never write it down.
 
 ## Checklist for a note
 
