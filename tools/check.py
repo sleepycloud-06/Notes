@@ -440,7 +440,7 @@ def exam(title):
 
 
 LINK = re.compile(r"\[([^\]]*)\]\(([^)\s]+)\)")
-MENTION = re.compile(r"\b(?:([A-Z][a-z]+ \w+), )?(?:Unit|Chapter)s? (\d+(?:(?:, | and |, and | to |–)\d+)*)(?:, section (\d+))?")
+MENTION = re.compile(r"\b(?:([A-Z][a-z]+ \w+), )?(Unit|Chapter|Honors)s? (\d+(?:(?:, | and |, and | to |–)\d+)*)(?:, section (\d+))?")
 EMPTY = re.compile(r"(used in|used for|go to|see|see also|more about|more problems|explained from|example|from|in)\b[^a-z]*", re.I)   # a sentence that says no more than where to look
 
 
@@ -461,7 +461,7 @@ def sentence(line, start, end):
 
 def references(page, sections, pages, codes):
     """What a note refers to: [section, card, page, section, card, the sentence that does it], where 0 stands for the whole section or note."""
-    found, numbers = {}, {(other.split("/")[0], int(m[1])): other for other in pages if (m := re.search(r"/(?:unit|ch|chapter|week|lecture)-?(\d+)", other))}
+    found, numbers = {}, {(other.split("/")[0], m[1] == "honors", int(m[2])): other for other in pages if (m := re.search(r"/(unit|ch|chapter|week|lecture|honors)-?(\d+)", other))}
     for s, (_, _, cards, own) in enumerate(sections, 1):
         for c, line in ((c, line) for c, text in enumerate([own] + [card[1] for card in cards]) for line in text.splitlines()):
             targets = []
@@ -473,9 +473,9 @@ def references(page, sections, pages, codes):
                 if to and (to != page or at):
                     targets.append((link, to, int(at[1]) if at else 0, int(at[2] or 0) if at else 0))
             for name in MENTION.finditer(LINK.sub(lambda link: " " * len(link[0]), line)):   # named without a link
-                named = {int(n) for n in re.findall(r"\d+", name[2])} | {n for a, b in re.findall(r"(\d+)(?: to |–)(\d+)", name[2]) for n in range(int(a), int(b))}
-                others = [numbers.get((codes.get(name[1], page.split("/")[0]), n), page) for n in sorted(named)]
-                targets += [(name, other, int(name[3] or 0) if len(others) == 1 else 0, 0) for other in others if other != page]
+                named = {int(n) for n in re.findall(r"\d+", name[3])} | {n for a, b in re.findall(r"(\d+)(?: to |–)(\d+)", name[3]) for n in range(int(a), int(b))}
+                others = [numbers.get((codes.get(name[1], page.split("/")[0]), name[2] == "Honors", n), page) for n in sorted(named)]
+                targets += [(name, other, int(name[4] or 0) if len(others) == 1 else 0, 0) for other in others if other != page]
             for where, *to in targets:
                 if to != [page, s, c] and to != [page, s, 0]:
                     key, words = (s, c, *to), sentence(line, *where.span())

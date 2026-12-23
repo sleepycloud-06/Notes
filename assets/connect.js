@@ -90,14 +90,14 @@ window.connect = (root = '', local = {}) => {
   const title = (id) => { const name = nameOf(id); if (name === null) return ''; const [page, ...titles] = name.split(' | '); return isMine(id) ? name : titles.length ? mine().titles[`${page}|${titles.at(-1)}`] ?? sayTitle(titles.at(-1)) : noteName(page); };
   const noteName = (page) => { const own = mine().titles[`title:${page}`]; return own ?? sayTitle(file.get(page)?.note.title ?? page); };
   /** The same without the number in front, where it already stands in a disc beside it. */
-  const bare = (html) => html.replace(/^(?:Unit|Chapter|Week|Lecture) \d+: /, ''), short = (id) => (id.includes('~') ? title(id) : bare(title(id)));
+  const bare = (html) => html.replace(/^(?:Unit|Chapter|Week|Lecture|Honors) \d+: /, ''), short = (id) => (id.includes('~') ? title(id) : bare(title(id)));
   const courseOf = (id) => (isMine(id) ? null : file.get(id.split('~')[0])?.course ?? null);
   const courseName = (course) => mine().titles[`name:${course.id}`] ?? course.name;
   const pageOf = (id) => id.split('~')[0];
   /** The address of the point in its note. Without points.js the note itself finds the place (see note.js). A point of the reader is only on the map. */
   const href = (id) => { if (isMine(id)) return chart(id); const page = pageOf(id), spot = spots.get(id), part = id.slice(page.length); return `${root}courses/${page}${spot?.s ? `#s${spot.s}${spot.c ? `-c${spot.c}` : ''}` : part ? `#${part}` : ''}`; };
   const chart = (id) => `${root}map.html#${id}`; // and on the map
-  const number = (page) => /\/(?:ch|chapter|unit|week|lecture)-?0*(\d+)/i.exec(page)?.[1] ?? '';
+  const number = (page) => { const [, kind, no] = /\/(ch|chapter|unit|week|lecture|honors)-?0*(\d+)/i.exec(page) ?? []; return !no ? '' : kind === 'honors' ? `H${no}` : no; };
 
   // ---------- finding a point by its title ----------
   const fold = (s) => s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f'’‘`´*{}_^\\()[\]]/g, '').replace(/[–—−-]/g, ' ');
