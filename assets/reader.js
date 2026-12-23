@@ -174,7 +174,8 @@ window.reader = (() => {
   const CHARACTERS = [...'化生物数统计心经史文语哲医药法地天学书艺乐理工机电农政美'];
 
   const paintTitle = (node) => {
-    const now = mine.titles[node.dataset.key] ?? sayTitle(node.dataset.src);
+    const own = mine.titles[node.dataset.key], now = own ?? sayTitle(node.dataset.src, node.matches('.sub, .sec-tag'));
+    node.toggleAttribute('data-own', own !== undefined);
     if (node.dataset.now === now) return;
     node.dataset.now = now;
     node.innerHTML = node.show ? node.show(inline(now)) : inline(now);
@@ -325,7 +326,7 @@ window.reader = (() => {
   /** The Chinese explanations in the notes: open, or folded to one line. */
   const folded = () => { try { return localStorage.getItem('notes-zh') === 'fold'; } catch { return false; } };
   const chinese = () => {
-    const node = aria(button(say('Open the 讲解 blocks'), () => {
+    const node = aria(button(say('Open the Chinese explanations'), () => {
       const fold = !folded();
       try { localStorage.setItem('notes-zh', fold ? 'fold' : 'open'); } catch { /* for this page only */ }
       node.setAttribute('aria-checked', !fold);

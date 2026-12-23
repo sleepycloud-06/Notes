@@ -7,8 +7,8 @@ const STYLES = {
   stars: ['Star chart', 'orbital'],
   cyanotype: ['Cyanotype', 'fern'],
   riso: ['Two inks', 'waves'],
-  hills: ['青绿 Hills', 'hills'],
-  plum: ['梅 Plum', 'plum'],
+  hills: ['Hills', 'hills'],
+  plum: ['Plum', 'plum'],
   dusk: ['Dusk', 'sea'],
   bauhaus: ['Bauhaus', 'molecule'],
   planner: ['Planner', 'stickers'],
@@ -43,8 +43,14 @@ const STYLES = {
   root.dataset.lang = lang;
   /** Words of the site in the chosen language. A {name} in them is filled in from `fill`. say(' ') is the space between two sentences, which Chinese does not have. */
   window.say = (words, fill) => { const said = window.CHINESE?.[words] ?? words; return fill ? said.replace(/\{(\w+)\}/g, (_, name) => fill[name]) : said; };
-  /** A heading of a note. Those that all notes share, such as Check yourself, stand in zh.js with a # in front. */
-  window.sayTitle = (words) => window.CHINESE?.[`# ${words}`] ?? words;
+  /** A heading of a note. Those that all notes share, such as Check yourself, stand in zh.js with a # in front. The Chinese beside
+      an English one, as in "Wave equation · 波动方程", shows only while the site is in Chinese. `aside` is what stands next to a
+      heading, and may be nothing but Chinese. */
+  window.sayTitle = (words, aside = false) => {
+    if (window.CHINESE) return window.CHINESE[`# ${words}`] ?? words;
+    const english = words.split(' · ').filter((part) => !/[\u3400-\u9fff]/.test(part)).join(' · ');
+    return english || (aside ? '' : words);
+  };
   /** How many of something: "1 question", "3 questions", "3 道题". */
   window.plural = (n, word) => (window.CHINESE ? say(`{n} ${word}`, { n }) : `${n} ${word}${n === 1 ? '' : 's'}`);
 

@@ -40,7 +40,7 @@ If the owner asks for a new style instead of a note, go to "Adding a style".
 1. Two to five cards that each teach one idea: what it is, a drawing, why it is so, and an example. Write in connected paragraphs, and use bullets only for lists of facts. Start from something the reader already knows. Define each term in bold the first time.
 2. `### Worked example:` blocks that show the thinking step by step, not only the result.
 3. A **Common confusions** card: each wrong idea, why it is tempting, and what is true.
-4. A `[copy]` card, "In your notebook": what is worth writing down by hand.
+4. A `[copy]` card, "In your notebook": what is worth writing down by hand, with drawings first and then the why.
 5. A `[practice]` card, "Check yourself": three to six questions, from easy to hard, with answers that explain the reasoning.
 
 These sections teach. Keep exams, points and grading out of them. The **last section of every study note is "Exam-style problems"** (next heading), whenever the owner has given you exams or homework.
@@ -67,7 +67,7 @@ The note sits inside `<script type="text/note">`. It starts with lines between `
 | `## Before you start` before the first section | A box at the top |
 | `=== Part 1 · Ch. 1–3 \| Title` | A part that groups sections (long notes only) |
 | `# Title \| source · short remark` | A numbered section |
-| `## Title \| source` | A card. `## [copy] …` is the vermilion card, `## [practice] …` holds questions. |
+| `## Title \| source` | A card. `## [copy] …` is the card in a red frame (see below), `## [practice] …` holds questions. |
 | `### Worked example: Title \| source` | An example inside a card; `---` ends it early |
 | `### Heading` in a `[copy]` card | A block of that card; add ` (wide)` for full width |
 | `label :: text` | A labelled line, for `[copy]` cards |
@@ -78,6 +78,8 @@ The note sits inside `<script type="text/note">`. It starts with lines between `
 | `!draw …`, then `!cap caption` | A drawing (below). Several `!draw` lines make one figure. End each with ` // label` to put them side by side (in an answer they stand below each other). |
 
 Inside text: `**bold**`, `*italic*`, `[link](#s2-c1)`, `->` `<->` `<=>` `=>` for arrows, `_` and `^` for sub- and superscripts (`pK_a`, `sp^3`, `t_{1/2}`, `S_N2`), braces for chemical formulas (`{H3O+}`, `{(CH3)3COH}`, `{SO4^2-}`), and TeX between `\(` and `\)` for real math.
+
+**Cards in a red frame.** The top of every note says that a red frame is worth writing down by hand. So the site does not show the title "In your notebook" or "Review notes" on the card, only in the index. Begin the card with a `### Heading`, which is then the first thing in the frame. If the card is about something of its own, say it after the ` | `, and it becomes the title: `## [copy] In your notebook | the five numbers to know by heart`. Do not write there what is true of every such card, such as "what to write down". In a sentence, call them "the red cards".
 
 **Formulas in TeX.** Set them the way LaTeX does, so that they all have one size and fit the text:
 
@@ -169,6 +171,7 @@ To change an existing style, edit only its file. To remove one, delete its file 
 The owner can switch the site between English and Chinese in the settings. This changes its menus, buttons and messages. The text of a note stays in the language it was written in.
 
 - The headings that all notes share have a Chinese name, such as "Check yourself", "In your notebook", "Common confusions", "Exam-style problems" and "Worked example". Write them exactly like this, as the template does. Otherwise they stay English.
+- **One label, one language.** No button, title or remark of the site mixes the two. If a heading of an English note should also give its Chinese name, write it after ` · `, as in `### Wave equation · 波动方程` or `# The wave equation | Lecture 17 · 波动方程`. It shows only while the site is in Chinese. A block that explains something in Chinese (`### 讲解: 标题`) is Chinese throughout.
 - If you change the site itself, write every word that it says as `say('English words')`, with `{names}` for what is filled in, and `plural(n, 'question')` for a number of things. Add the Chinese to `assets/zh.js`. `tools/check.py` finds what is missing.
 
 ## What the owner adds, and sync
