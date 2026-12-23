@@ -145,7 +145,7 @@ button:disabled { color: var(--muted); background: none; border-color: var(--lin
 .tick[aria-pressed="true"]::before { content: "✓"; font: 700 13px/11px var(--body); text-align: center; color: var(--fill); background: var(--on); border-color: var(--on); }
 
 /* ---------- what a card has to do with other courses: it hangs from the card on a thread (note.js) ---------- */
-.ties { position: relative; max-width: var(--measure); padding-right: 44px; font-size: var(--t-ui); line-height: 1.5; }
+.ties { position: relative; max-width: var(--measure); padding-right: 44px; font-size: max(15px, var(--t-text) - 2px); line-height: 1.5; }
 .tied { position: relative; display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 12px; padding-top: 14px; }
 .tied::before { content: ""; position: absolute; top: 0; bottom: 0; left: 13px; border-left: 2px solid var(--off); }
 .tied:nth-last-child(2)::before { bottom: auto; height: 20px; } /* the last one: down to its picture */

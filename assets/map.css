@@ -30,7 +30,7 @@ main.atlas { grid-template: 100% / minmax(0, 1fr) clamp(330px, 26vw, 420px); gap
 .spoke { display: grid; gap: 1px; box-sizing: border-box; min-height: 44px; align-content: center; padding: 3px 6px; font: 15px/1.22 var(--body); text-align: left; color: var(--ink); background: none; border: 0; border-radius: var(--r); transform: translateY(-50%); pointer-events: auto; cursor: pointer; }
 .spoke.left { text-align: right; }
 .spoke b { display: -webkit-box; overflow: hidden; font-weight: 600; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow-wrap: break-word; }
-.spoke small { overflow: hidden; font-size: 13.5px; color: var(--muted); text-overflow: ellipsis; white-space: nowrap; }
+.spoke small { overflow: hidden; font-size: 13.5px; color: color-mix(in srgb, var(--ink) 45%, var(--muted)); text-overflow: ellipsis; white-space: nowrap; }
 .spoke:hover b, .spoke:focus-visible b { color: var(--accent); }
 .spoke.more { min-height: 32px; white-space: nowrap; font-weight: 600; color: var(--accent); }
 .core { font: var(--head-w) 19px/1.2 var(--head); text-align: center; text-wrap: balance; transform: translateX(-50%); }
@@ -65,7 +65,7 @@ main.atlas { grid-template: 100% / minmax(0, 1fr) clamp(330px, 26vw, 420px); gap
 
 /* the distances between the courses */
 .roads { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 38px)) minmax(76px, 1fr); grid-auto-rows: minmax(38px, auto); gap: 3px; }
-.roads > button:not(.book) { padding: 0; font: 600 14px/1 var(--body); color: var(--ink); background: color-mix(in srgb, var(--fill) calc(5% + var(--w) * 38%), var(--bg)); border: 0; border-radius: var(--r-s); cursor: pointer; font-variant-numeric: tabular-nums; }
+.roads > button:not(.book) { padding: 0; font: 600 14px/1 var(--body); color: var(--ink); background: color-mix(in srgb, var(--fill) calc(5% + var(--w) * 29%), var(--bg)); border: 0; border-radius: var(--r-s); cursor: pointer; font-variant-numeric: tabular-nums; }
 .roads > button:not(.book):hover { outline: 2px solid var(--accent); outline-offset: -1px; }
 .roads .book { font-size: 14px; }
 .roads > button:disabled { background: var(--tint); cursor: default; }
@@ -92,10 +92,12 @@ div.book { cursor: default; }
 .wire[aria-checked="true"] .knob::before { background: var(--on); transform: translateX(18px); }
 
 /* connections */
-.pages .spot { margin-inline: -6px; width: calc(100% + 12px); padding-inline: 6px 8px; }
+.pages .spot { margin-inline: -6px; width: calc(100% + 12px); padding-inline: 6px 8px; font-size: var(--read, 16px); }
 .tie { position: relative; display: grid; gap: 0; padding: 6px 0 12px; }
 .tie + .tie { border-top: 1px solid var(--line); }
-.tie > p { padding-left: 34px; font-size: 16px; line-height: 1.5; }
+.tie > p { padding-left: 34px; font-size: var(--read, 16px); line-height: 1.5; }
+html[data-size="small"] { --read: 15px; }
+html[data-size="large"] { --read: 18px; }
 .tie > p + p { margin-top: 6px; }
 .pages .mine { font-size: 16px; line-height: 1.5; color: var(--plum); white-space: pre-line; }
 .tie > .plain { justify-self: start; min-height: 34px; margin: 2px 0 0 22px; padding: 3px 12px; font-size: 15px; border-color: transparent; }
