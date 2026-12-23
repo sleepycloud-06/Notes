@@ -39,7 +39,8 @@ So write **2 equivalents (or excess) of RMgX** and draw *two* identical groups o
 ## A closer look at the first step | Honors · Solomons problem 12.41
 Real Grignard reagents work in teams. One magnesium sits on the oxygen as a *Lewis acid*. Another one brings the carbon group. The electrons move around a ring:
 
-!draw CC(C)=O{lp 3:2} + [Mg](C)Br ->{} CC(C)=[O+][Mg-](C)Br{C=O is activated} ->{second RMgBr} CC(C)(C)O[Mg]Br
+!draw CC(C)=O{lp 3:2} + [Mg](C)Br ->{} CC(C)=[O+][Mg-](C)Br{C=O is activated}
+!draw CC(C)=[O+][Mg-](C)Br ->{second RMgBr} CC(C)(C)O[Mg]Br
 
 This explains two things. Hindered ketones react slowly, because two bulky reagents must meet at one place. And cerium salts, which are strong Lewis acids and weak bases, help so much (section 8).
 
@@ -74,6 +75,7 @@ oxirane :: 1° alcohol (+2 C)
 ? Draw the full mechanism for {γ}-butyrolactone with excess {CH3MgBr}, then {H3O+}.
 : Addition to C=O; the ring oxygen leaves and opens the ring to a ketone with an alkoxide at the other end; a second addition; then both alkoxides take a proton.
 !draw C[Mg]Br + O=C1CCCO1{lp 0:2} -> CC1([O-])CCCO1{lp 2:3} -> CC(=O)CCC[O-] | 0:0-1>1:1 1:0-1>1:0 2:2>2:1-2 2:1-6>2:6
-!draw CC(=O)CCC[O-] ->{CH3MgBr} CC(C)([O-])CCC[O-] ->{H3O^+} CC(C)(O)CCCO
+!draw CC(=O)CCC[O-] ->{CH3MgBr} CC(C)([O-])CCC[O-]
+!draw CC(C)([O-])CCC[O-] ->{H3O^+} CC(C)(O)CCCO
 ? Acetophenone and ethylmagnesium bromide give a product with a new chiral center. Is it optically active? What changes with 2-phenylpropanal?
 : No: a racemate, because both faces of the ketone are equal for an achiral reagent. 2-Phenylpropanal already has a chiral center, so the two products are diastereomers and form in unequal amounts (Felkin–Anh).

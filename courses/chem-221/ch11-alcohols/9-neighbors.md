@@ -5,7 +5,8 @@ In 1939 Winstein and Lucas treated the two diastereomers of 3-bromo-2-butanol wi
 
 The explanation is that somebody else was faster. The bromine that is already in the molecule sits right next to the reacting carbon. It attacks from behind, inside the molecule, and pushes the water out. A **bromonium ion** forms. You know it from the addition of {Br2}. Then bromide from outside opens it, again from behind:
 
-!draw C[C@H](Br)[C@@H](C)[OH2+]{lp 2:3} ->{first inversion, − H_2O} C[C@@H]1[Br+][C@H]1C{lp 2:2} ->{Br^−, second inversion} C[C@H](Br)[C@@H](C)Br{net retention}
+!draw C[C@H](Br)[C@@H](C)[OH2+]{lp 2:3} ->{first inversion, − H_2O} C[C@@H]1[Br+][C@H]1C{lp 2:2}
+!draw C[C@@H]1[Br+][C@H]1C{lp 2:2} ->{Br^−, second inversion} C[C@H](Br)[C@@H](C)Br{net retention}
 
 *Two inversions make a retention.* Helping from inside like this is called **neighboring group participation**.
 
@@ -32,7 +33,8 @@ The oxygen of the same molecule pushes out chloride: inversion, and an epoxide f
 ## The pinacol rearrangement | Honors · problem 11.50
 Treat a 1,2-diol with acid. One OH leaves as water, and you expect an alkene. Instead a **ketone** appears, with a changed skeleton:
 
-!draw CC(C)(O)C(C)(C)[OH2+]{lp 3:2} ->{− H2O} CC(C)(O)[C+](C)C{3° cation; lp 3:2} ->{CH_3 shift} CC(=[OH+])C(C)(C)C{lp 2:1} ->{− H^+} CC(=O)C(C)(C)C{pinacolone}
+!draw CC(C)(O)C(C)(C)[OH2+]{lp 3:2} ->{− H2O} CC(C)(O)[C+](C)C{3° cation; lp 3:2}
+!draw CC(C)(O)[C+](C)C{lp 3:2} ->{CH_3 shift} CC(=[OH+])C(C)(C)C{lp 2:1} ->{− H^+} CC(=O)C(C)(C)C{pinacolone}
 
 Why should a tertiary cation, a good one, want to rearrange? Look at the carbon next door. It carries an OH. When the methyl group moves over, the positive charge arrives at this carbon, and the lone pair of oxygen fills the gap at once. The new cation has a complete octet on every atom. This is worth far more than "tertiary". The loss of a proton then gives a C=O, a very strong double bond.
 

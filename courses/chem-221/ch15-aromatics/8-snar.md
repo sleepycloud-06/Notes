@@ -72,7 +72,8 @@ The N of pyridine acts like a built-in {NO2} group. 2- and 4-chloropyridine unde
 
 ## [copy] In your notebook
 ### SNAr (wide)
-!draw O=[N+]([O-])c1ccc(F)cc1 ->{CH3O^−} CO[C]1(F)C=CC(C=C1)=[N+]([O-])[O-] ->{− F^−} COc1ccc([N+](=O)[O-])cc1
+!draw O=[N+]([O-])c1ccc(F)cc1 ->{CH3O^−} CO[C]1(F)C=CC(C=C1)=[N+]([O-])[O-]
+!draw CO[C]1(F)C=CC(C=C1)=[N+]([O-])[O-] ->{− F^−} COc1ccc([N+](=O)[O-])cc1
 need :: acceptor *o* or *p*; F > Cl ≈ Br > I
 ### Benzyne (wide)
 !draw Brc1ccccc1 ->{NaNH2 | NH3} C1=CC=CC#C1 ->{NH2^−, then NH3} Nc1ccccc1

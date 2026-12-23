@@ -47,7 +47,8 @@ Chapter 8 told you that ozone cuts a C=C. Now you can see how:
 1. **[3+2]:** ozone (4 electrons) adds to the C=C (2).
 2. **Retro-[3+2]:** the ring breaks the other way, into a C=O and a *carbonyl oxide*, a new 1,3-dipole.
 3. **[3+2]:** the carbonyl oxide turns around and adds to the C=O. This gives the ozonide.
-!draw CC=CC ->{O3 | 3+2} CC1OOOC1C{first ozonide} ->{retro 3+2} CC=O + CC=[O+][O-]{carbonyl oxide} ->{3+2} CC1OOC(C)O1{ozonide}
+!draw CC=CC ->{O3 | 3+2} CC1OOOC1C{first ozonide}
+!draw CC1OOOC1C ->{retro 3+2} CC=O + CC=[O+][O-]{carbonyl oxide} ->{3+2} CC1OOC(C)O1{ozonide}
 
 {OsO4} does something similar: O=Os=O adds with six electrons in a ring of five. This is why it is always *syn*.
 

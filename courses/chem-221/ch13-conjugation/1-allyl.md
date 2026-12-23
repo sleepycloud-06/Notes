@@ -42,7 +42,8 @@ Allylic halides are fast in **both** substitution reactions.
 
 **S_N1** gives a cation with *two* ends, and the nucleophile can choose. This is called **allylic rearrangement**:
 
-!draw C/C=C/CCl ->{H2O | − Cl^−} C/C=C/[CH2+] <-> C[CH+]C=C ->{H2O | − H^+} C/C=C/CO + CC(O)C=C
+!draw C/C=C/CCl ->{H2O | − Cl^−} C/C=C/[CH2+] <-> C[CH+]C=C
+!draw C[CH+]C=C ->{H2O | − H^+} C/C=C/CO + CC(O)C=C
 
 Both products also appear if you start with 3-chloro-1-butene, because the same cation forms. If you see a mixture like this, think of an allylic cation.
 
@@ -87,7 +88,8 @@ S_N2 :: fast
 : Those on the three *sp*^3 carbons next to the C=C: the two ring {CH2} groups (C3 and C6) and the {CH2} of the ethyl group. Three kinds.
 ? Draw all products of the S_N1 reaction of (*E*)-1-chloro-2-pentene with methanol.
 : The cation has its charge on C1 and C3. (*E*)-1-Methoxy-2-pentene (and some *Z*) and 3-methoxy-1-pentene, racemic.
-!draw CC/C=C/[CH2+] <-> CC[CH+]C=C ->{CH3OH | − H^+} CC/C=C/COC + CCC(OC)C=C
+!draw CC/C=C/[CH2+] <-> CC[CH+]C=C
+!draw CC[CH+]C=C ->{CH3OH | − H^+} CC/C=C/COC + CCC(OC)C=C
 ? Both 3-chlorocyclohexene and chlorocyclohexane are secondary. Which one reacts faster in warm ethanol? Why is there only one constitutional isomer of the product?
 : 3-Chlorocyclohexene, by a large factor, because its cation is allylic. The cation is symmetric: attack at either end gives 3-ethoxycyclohexene.
 ? Use the starred-atom trick to find where the negative charge of the pentadienyl anion is. Then check with resonance structures. | Honors

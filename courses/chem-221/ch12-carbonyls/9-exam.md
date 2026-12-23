@@ -44,17 +44,20 @@ new center :: "racemic", or "major" with a reason
 : **Backwards:** the ketone from 4-phenyl-2-butanol. Cut it into {C6H5CH2CH2MgBr} and acetaldehyde. The bromide comes from 2-phenylethanol, and this from {C6H5MgBr} + oxirane.
 !draw Brc1ccccc1 ->{1. Mg, Et2O / 2. oxirane / 3. H3O^+} OCCc1ccccc1 ->{PBr3} BrCCc1ccccc1
 !draw CCO ->{PCC | CH2Cl2} CC=O
-!draw BrCCc1ccccc1 ->{1. Mg, Et2O / 2. CH3CHO / 3. H3O^+} CC(O)CCc1ccccc1 ->{PCC | CH2Cl2} CC(=O)CCc1ccccc1
+!draw BrCCc1ccccc1 ->{1. Mg, Et2O / 2. CH3CHO / 3. H3O^+} CC(O)CCc1ccccc1
+!draw CC(O)CCc1ccccc1 ->{PCC | CH2Cl2} CC(=O)CCc1ccccc1
 ? Work backwards. (a) A reacts with 1. {CH3CH2MgBr} (excess) 2. {H3O+} 3. {H2SO4}, heat, and gives 3-ethyl-2-pentene as the only alkene. A has five carbons and is an ester. (b) B, {C6H10}, reacts with 1. {O3} 2. {(CH3)2S} 3. {CH3MgBr} (excess) 4. {H3O+} and gives 2,7-octanediol. | like S12.36
 : (a) The alkene comes from 3-ethyl-3-pentanol. Its three ethyl groups are two from the reagent and one from the ester. So the acid part is propanoic acid. Five carbons in all leave two for the alcohol part: **ethyl propanoate**.
 (b) 2,7-Octanediol comes from hexanedial, {OHC(CH2)4CHO}, and two {CH3MgBr}. The dialdehyde comes from **cyclohexene**. The product is a mixture of stereoisomers.
-!draw C1=CCCCC1 ->{1. O3 / 2. (CH3)2S} O=CCCCCC=O ->{1. CH3MgBr (excess) / 2. H3O^+} CC(O)CCCCC(C)O
+!draw C1=CCCCC1 ->{1. O3 / 2. (CH3)2S} O=CCCCCC=O
+!draw O=CCCCCC=O ->{1. CH3MgBr (excess) / 2. H3O^+} CC(O)CCCCC(C)O
 ? A compound X contains only C, H and O. In the IR it shows a broad band at 3350 {cm^−1} and none near 1700. 52.0 mg of X give 24.4 mL of methane at 25 °C and 1.00 atm with excess {CH3MgI} (molar volume 24.4 L/mol). PCC turns X into Y, {C5H8O2}. ^1H NMR of Y: 9.77 (t, 2H), 2.53 (dt, 4H), 1.95 (quintet, 2H). What are X and Y? | like S12.40
 : 24.4 mL is **1.00 mmol** of methane. If X has *n* OH groups, there are 1.00/*n* mmol of X. Y has five carbons and two O. If both O of X are OH groups, X is {C5H12O2}, M = 104, and 52.0 mg are 0.500 mmol: exactly **two OH** for each molecule. Y shows two equal CHO groups (9.77, 2H). Each is next to {CH2}, and one {CH2} stands in the middle. **Y = pentanedial, X = 1,5-pentanediol.**
 !draw OCCCCCO ->{PCC | CH2Cl2} O=CCCCC=O
 ? Make (*Z*)-4-hexen-3-one from propyne and 1-propanol. In which order do you do the reduction and the oxidation, and which oxidant do you choose? | like S12.23, 12.35 · with honors reagent
 : Propanal comes from 1-propanol with PCC. Add propynylsodium: 4-hexyn-3-ol. Then Lindlar to the *Z* alkene, and at the end the oxidation of an **allylic** alcohol: {MnO2} is ideal (PCC or Swern also work). If you oxidized first, you would have to hydrogenate an ynone, which easily goes too far.
-!draw CC#C ->{1. NaNH2 / 2. propanal / 3. H3O^+} CC#CC(O)CC ->{H2 | Lindlar} C/C=C\C(O)CC ->{MnO2 | CH2Cl2} C/C=C\C(=O)CC
+!draw CC#C ->{1. NaNH2 / 2. propanal / 3. H3O^+} CC#CC(O)CC ->{H2 | Lindlar} C/C=C\C(O)CC
+!draw C/C=C\C(O)CC ->{MnO2 | CH2Cl2} C/C=C\C(=O)CC
 ? (a) 4-Isopropylcyclohexanone is reduced with {NaBH4} and with L-Selectride. Draw the main product of each and explain. (b) (*S*)-2-(Benzyloxy)propanal reacts with ethylmagnesium bromide, and the TBS ether of the same aldehyde with ethyllithium. The two main products differ in one stereocenter. Predict both. | Honors
 : (a) Small hydride: along the axis, OH equatorial, ***trans***. Bulky hydride: from the side, OH axial, ***cis***.
 !draw CC(C)[C@H]1CC[C@H](O)CC1{NaBH_4: trans} + CC(C)[C@H]1CC[C@@H](O)CC1{L-Selectride: cis}

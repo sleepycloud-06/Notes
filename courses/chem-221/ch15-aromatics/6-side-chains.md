@@ -61,7 +61,8 @@ elimination :: C=C goes next to the ring
 : (a) 4-Chloroethylbenzene (and *ortho*). (b) (1-Bromoethyl)benzene. (c) Benzoic acid. (d) 4-Ethylacetophenone.
 ? How do you make styrene from ethylbenzene? And 2-phenylethanol from styrene?
 : 1. NBS, light. 2. {KOC(CH3)3} (E2). Then 1. {BH3}·THF 2. {H2O2}, {HO−}: anti-Markovnikov.
-!draw CCc1ccccc1 ->{NBS, light} CC(Br)c1ccccc1 ->{KOC(CH3)3} C=Cc1ccccc1 ->{1. BH3 / 2. H2O2, HO^−} OCCc1ccccc1
+!draw CCc1ccccc1 ->{NBS, light} CC(Br)c1ccccc1 ->{KOC(CH3)3} C=Cc1ccccc1
+!draw C=Cc1ccccc1 ->{1. BH3 / 2. H2O2, HO^−} OCCc1ccccc1
 ? 1-*tert*-Butyl-4-ethylbenzene is heated with {KMnO4} and base, then acidified. What forms?
 : 4-*tert*-Butylbenzoic acid. Only the ethyl group has benzylic H.
 ? Why does (*E*)-1-phenylpropene give 1-bromo-1-phenylpropane with HBr, although both possible cations are secondary?

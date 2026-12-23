@@ -32,23 +32,27 @@ So the *same three steps in different order* give different isomers:
 
 ### Worked example: 1-Bromo-3-propylbenzene from benzene
 Both groups are *ortho/para* directors, but they stand *meta*. So one of them must have been a *meta* director at the time. Which one? Propyl comes from an acyl group! **Acylate, brominate, reduce:**
-!draw c1ccccc1 ->{CH3CH2COCl | AlCl3} CCC(=O)c1ccccc1 ->{Br2, FeBr3} CCC(=O)c1cccc(Br)c1
+!draw c1ccccc1 ->{CH3CH2COCl | AlCl3} CCC(=O)c1ccccc1
+!draw CCC(=O)c1ccccc1 ->{Br2, FeBr3} CCC(=O)c1cccc(Br)c1
 !draw CCC(=O)c1cccc(Br)c1 ->{Zn(Hg), HCl | heat} CCCc1cccc(Br)c1
 
 ## Protect, block, and take it off again | Solomons 15.12B
 **Protect {NH2} as the amide.** Aniline is too reactive: {HNO3} oxidizes it, {Br2} puts on three bromines, and acid makes {NH3^+}, a *meta* director. With acetic anhydride it becomes *acetanilide*: still *ortho/para*, but tame. At the end acid and water remove the acetyl group.
-!draw Nc1ccccc1 ->{(CH3CO)2O} CC(=O)Nc1ccccc1{acetanilide} ->{HNO3, H2SO4} CC(=O)Nc1ccc([N+](=O)[O-])cc1
+!draw Nc1ccccc1 ->{(CH3CO)2O} CC(=O)Nc1ccccc1{acetanilide}
+!draw CC(=O)Nc1ccccc1 ->{HNO3, H2SO4} CC(=O)Nc1ccc([N+](=O)[O-])cc1
 !draw CC(=O)Nc1ccc([N+](=O)[O-])cc1 ->{1. H3O^+, heat / 2. HO^−} Nc1ccc([N+](=O)[O-])cc1
 
 **Block a place with {SO3H}.** You want *ortho*, but everything goes to *para*? Put {SO3H} there first, do the reaction, and steam it off:
-!draw CC(=O)Nc1ccccc1 ->{SO3, H2SO4} CC(=O)Nc1ccc(S(=O)(=O)O)cc1 ->{HNO3, H2SO4} CC(=O)Nc1ccc(S(=O)(=O)O)cc1[N+](=O)[O-]
+!draw CC(=O)Nc1ccccc1 ->{SO3, H2SO4} CC(=O)Nc1ccc(S(=O)(=O)O)cc1
+!draw CC(=O)Nc1ccc(S(=O)(=O)O)cc1 ->{HNO3, H2SO4} CC(=O)Nc1ccc(S(=O)(=O)O)cc1[N+](=O)[O-]
 !draw CC(=O)Nc1ccc(S(=O)(=O)O)cc1[N+](=O)[O-] ->{1. dilute H2SO4, heat / 2. HO^−} Nc1ccccc1[N+](=O)[O-]
 
 **A director that disappears.** An {NH2} group can direct three bromines into place and then be *removed* completely, through a diazonium salt ({NaNO2}, HCl, then {H3PO2}; Chapter 20). This is how 1,3,5-tribromobenzene is made. No direct way leads there.
 
 ### Worked example: 2-Bromo-4-nitrotoluene
 Look at the target: {CH3} on C1, Br on C2, {NO2} on C4. Put {NO2} on first: toluene gives 4-nitrotoluene (separate from *ortho*). Now {CH3} directs *ortho* to itself and {NO2} *meta* to itself: the same place. One product:
-!draw Cc1ccccc1 ->{HNO3, H2SO4} Cc1ccc([N+](=O)[O-])cc1 ->{Br2, FeBr3} Cc1ccc([N+](=O)[O-])cc1Br
+!draw Cc1ccccc1 ->{HNO3, H2SO4} Cc1ccc([N+](=O)[O-])cc1
+!draw Cc1ccc([N+](=O)[O-])cc1 ->{Br2, FeBr3} Cc1ccc([N+](=O)[O-])cc1Br
 
 ## A checklist for retrosynthesis | Honors
 - Mark every group as *o/p* or *m*, and as "can be made from …".
@@ -85,7 +89,9 @@ two *o/p* groups in *meta* :: one was C=O or {NO2}
 !draw CCc1ccccc1 ->{Br2, FeBr3} CCc1ccc(Br)cc1 ->{1. Mg, Et2O / 2. CO2 / 3. H3O^+} CCc1ccc(C(=O)O)cc1
 ? Make 2-bromo-4-methylaniline from 4-methylaniline. Why not simply add {Br2}?
 : {Br2} alone puts bromine on *both* sides of the {NH2}. So make the amide first, add one {Br2}, and hydrolyze.
-!draw Nc1ccc(C)cc1 ->{(CH3CO)2O} CC(=O)Nc1ccc(C)cc1 ->{Br2} CC(=O)Nc1ccc(C)cc1Br ->{1. H3O^+, heat / 2. HO^−} Nc1ccc(C)cc1Br
+!draw Nc1ccc(C)cc1 ->{(CH3CO)2O} CC(=O)Nc1ccc(C)cc1
+!draw CC(=O)Nc1ccc(C)cc1 ->{Br2} CC(=O)Nc1ccc(C)cc1Br
+!draw CC(=O)Nc1ccc(C)cc1Br ->{1. H3O^+, heat / 2. HO^−} Nc1ccc(C)cc1Br
 ? Make 1,3,5-tribromobenzene from aniline. | Honors
 : {Br2} in water (three times), then {NaNO2}, HCl, then {H3PO2}: the {NH2} group did its work and leaves.
 !draw Nc1ccccc1 ->{3 Br2 | H2O} Nc1c(Br)cc(Br)cc1Br ->{1. NaNO2, HCl / 2. H3PO2} Brc1cc(Br)cc(Br)c1

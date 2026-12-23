@@ -4,7 +4,8 @@
 Add one equivalent of HCl or HBr to butadiene. The proton goes to an **end**, because only then is the cation allylic:
 
 !draw C=CC=C + [H]Br -> CC=C[CH2+] <-> C[CH+]C=C + [Br-]{lp 0:4} | 0:0-1>1:0 1:0-1>1:1
-!draw CC=C[CH2+] <-> C[CH+]C=C ->{Br^−} CC(Br)C=C{1,2-product} + C/C=C/CBr{1,4-product}
+!draw CC=C[CH2+] <-> C[CH+]C=C
+!draw C[CH+]C=C ->{Br^−} CC(Br)C=C{1,2-product} + C/C=C/CBr{1,4-product}
 
 - **1,2-addition:** H and Br on neighboring carbons.
 - **1,4-addition:** H and Br on the two ends, and the C=C has moved to the middle.
@@ -66,7 +67,8 @@ Here the **1,2-product is also the more stable one**, because its C=C stays in c
 
 ## [copy] In your notebook
 ### Addition to dienes (wide)
-!draw C=CC=C ->{H^+} C[CH+]C=C <-> CC=C[CH2+] ->{Br^−} CC(Br)C=C{1,2: cold, kinetic} + C/C=C/CBr{1,4: warm, thermodynamic}
+!draw C=CC=C ->{H^+} C[CH+]C=C <-> CC=C[CH2+]
+!draw CC=C[CH2+] ->{Br^−} CC(Br)C=C{1,2: cold, kinetic} + C/C=C/CBr{1,4: warm, thermodynamic}
 ### Two controls (wide)
 <svg xmlns="http://www.w3.org/2000/svg" width="440" height="230" viewBox="0 0 440 230" role="img" aria-label="From the allylic cation in the middle, the hill to the 1,2-product on the left is lower, but the 1,4-product on the right lies deeper" font-size="12.5" fill="var(--ink)"><path d="M42 158H60C93.3 158 100.7 50 134 50C170 50 178 84 214 84H232" fill="none" stroke="var(--arrow)" stroke-width="2.2" stroke-linejoin="round"/><path d="M196 84H214C251.8 84 260.2 30 298 30C334.9 30 343.1 186 380 186H398" fill="none" stroke="var(--move)" stroke-width="2.2" stroke-linejoin="round"/><text x="214" y="104" text-anchor="middle" font-size="12" font-weight="700">allylic cation</text><text x="214" y="119" text-anchor="middle" font-size="12" font-weight="700">+ Br<tspan dy="-4.3" font-size="8.9">−</tspan></text><text x="60" y="178" text-anchor="middle" font-size="12" fill="var(--arrow)" font-weight="700">1,2-product</text><text x="60" y="193" text-anchor="middle" font-size="12" fill="var(--arrow)" font-weight="700">made faster</text><text x="380" y="206" text-anchor="middle" font-size="12" fill="var(--move)" font-weight="700">1,4-product</text><text x="380" y="221" text-anchor="middle" font-size="12" fill="var(--move)" font-weight="700">more stable</text><text x="134" y="40" text-anchor="middle" font-size="11.5" fill="var(--arrow)">lower hill</text><text x="298" y="20" text-anchor="middle" font-size="11.5" fill="var(--move)">higher hill</text></svg>
 
@@ -78,7 +80,8 @@ proton :: goes to the end that gives the best allylic cation
 ## [practice] Check yourself | try first, then open the answer
 ? HCl adds to 2-methyl-1,3-butadiene (isoprene). Where does the proton go? Give the main product cold and warm.
 : To C1, next to the {CH3} group: the cation is then *tertiary* and allylic. Cold: 3-chloro-3-methyl-1-butene (1,2). Warm: 1-chloro-3-methyl-2-butene (1,4, trisubstituted C=C).
-!draw C=C(C)C=C ->{H^+} C[C+](C)C=C <-> CC(C)=C[CH2+] ->{Cl^−} CC(C)(Cl)C=C{cold} + CC(C)=CCCl{warm}
+!draw C=C(C)C=C ->{H^+} C[C+](C)C=C <-> CC(C)=C[CH2+]
+!draw CC(C)=C[CH2+] ->{Cl^−} CC(C)(Cl)C=C{cold} + CC(C)=CCCl{warm}
 ? 1,3-Cyclohexadiene and HBr give only one product, whatever the temperature. Explain. What would DBr show?
 : 1,2- and 1,4-addition both give 3-bromocyclohexene. With DBr the D marks the place: the two products differ in where D and Br stand (neighbors, or across the C=C), and each is a mixture of *cis* and *trans*.
 ? 1,4-Dibromo-2-butene forms from butadiene and {Br2} at 60 °C. How could you turn a sample of 3,4-dibromo-1-butene into it?

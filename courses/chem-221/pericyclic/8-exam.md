@@ -31,7 +31,8 @@ labels :: number the atoms before and after
 !draw C=C[C@@H]1CC[C@@H]1C=C ->{120 °C} C1=CCCC=CCC1
 ? Fill in the reagents and name each step. | Honors · synthesis
 !draw C=CCO -> C=COCC=C -> O=CCCC=C
-!draw O=CCCC=C -> OC(CCC=C)CC=C -> O=C(CCC=C)CC=C
+!draw O=CCCC=C -> OC(CCC=C)CC=C
+!draw OC(CCC=C)CC=C -> O=C(CCC=C)CC=C
 : Four steps:
 1. Ethyl vinyl ether and {Hg(OAc)2}: the vinyl group is exchanged.
 2. Heat, 150 °C: **Claisen rearrangement**, [3,3].

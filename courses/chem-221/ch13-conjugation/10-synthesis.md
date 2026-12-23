@@ -9,7 +9,8 @@ The two carbons opposite the C=C were the dienophile. They should carry an accep
 
 ### Worked example: *cis*-4,5-Dimethylcyclohexene
 Cutting gives butadiene and *cis*-2-butene. But an alkene without an acceptor hardly reacts. **Trick:** use a dienophile with C=O groups, and turn them into {CH3} later.
-!draw C=CC=C + O=C1C=CC(=O)O1 ->{heat} O=C1OC(=O)[C@H]2CC=CC[C@@H]12{cis} ->{1. LiAlH4 / 2. H3O^+} OC[C@@H]1CC=CC[C@@H]1CO
+!draw C=CC=C + O=C1C=CC(=O)O1 ->{heat} O=C1OC(=O)[C@H]2CC=CC[C@@H]12{cis}
+!draw O=C1OC(=O)[C@H]2CC=CC[C@@H]12 ->{1. LiAlH4 / 2. H3O^+} OC[C@@H]1CC=CC[C@@H]1CO
 !draw OC[C@@H]1CC=CC[C@@H]1CO ->{TsCl | pyridine} Cc1ccc(cc1)S(=O)(=O)OC[C@@H]1CC=CC[C@@H]1COS(=O)(=O)c1ccc(C)cc1{ditosylate} 
 The ditosylate and {LiAlH4} give the target: hydride replaces each OTs (Chapter 12). *cis* stays *cis* all the way.
 

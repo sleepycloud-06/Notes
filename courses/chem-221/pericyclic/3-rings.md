@@ -11,7 +11,8 @@ Only the number of *electrons* counts. A charge changes nothing except that numb
 ## The Nazarov reaction: five-membered rings
 A ketone with a C=C on both sides (a divinyl ketone) and a strong acid give a **cyclopentenone**:
 
-!draw C=C(C)C(=O)C(C)=C ->{H^+} C=C(C)C([OH])=C(C)[CH2+] ->{con} CC1=C(O)[C+](C)CC1 ->{− H^+} CC1=CCC(C)=C1O
+!draw C=C(C)C(=O)C(C)=C ->{H^+} C=C(C)C([OH])=C(C)[CH2+]
+!draw C=C(C)C([OH])=C(C)[CH2+] ->{con} CC1=C(O)[C+](C)CC1 ->{− H^+} CC1=CCC(C)=C1O
 !cap The last structure is an enol. It becomes the ketone, 2,5-dimethyl-2-cyclopentenone.
 
 1. Acid protonates the C=O. The cation is spread over five carbons: a **pentadienyl cation** with an OH in the middle. Four π electrons.
