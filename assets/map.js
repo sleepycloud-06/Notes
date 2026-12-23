@@ -404,12 +404,11 @@
       wall(x, y, big + 3);
       for (const p of hub.petals) { const [u, v] = hub.at.get(p.id), r = (hot === p.id ? 4.6 : 3.4) * s; wall(u, v, r + 2); look.petal(u, v, r, { c, full: p.full, wait: p.wait, turn: p.turn, s, near: true }); }
       look.disc(x, y, big, { c, no: hub.f.no, place: hub.f.place, s, ring: hub.petals.length && ring, near: true });
-    } else { wall(x, y, 15 * s); look.gem(x, y, 11 * s); }
+    } else look.gem(x, y, 11 * s); // its lines have its color, so they may run into it
     for (const sp of hub.spokes) {
       if (sp.off) continue;
       const [u, v] = sp.now, d = ink.land[sp.spot.f.k], r = mix(sp.spot.f.r * s0, hot === sp.id ? 14.5 : 12.5, t);
-      wall(u, v, r + 3);
-      if (d) look.disc(u, v, r, { c: d, no: sp.spot.f.no, place: sp.spot.f.place, s: r / 13, near: true }); else look.gem(u, v, r * .8);
+      if (d) { wall(u, v, r + 3); look.disc(u, v, r, { c: d, no: sp.spot.f.no, place: sp.spot.f.place, s: r / 13, near: true }); } else look.gem(u, v, r * .8);
     }
     hub.tags.style.opacity = clamp(0, t * 2.4 - 1.4, 1);
   }
