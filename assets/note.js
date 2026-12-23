@@ -1,41 +1,39 @@
-/* What every note does: text to page, the index, part tiles, legends, answer buttons, drawings, math.
+/* What every note does: text to page, the index, views and progress, answers, search, drawings, math.
    The style menu and dark mode switch come from theme.js. Notes load both files and add no scripts of their own. */
 (async () => {
   const home = new URL('../index.html', document.currentScript.src).href;
   const main = document.querySelector('main');
-  const el = (tag, props = {}, ...kids) => {
-    const node = Object.assign(document.createElement(tag), props);
-    node.append(...kids);
-    return node;
-  };
   const text = (node) => node?.textContent.trim() ?? '';
   const root = home.replace(/index\.html$/, '');
   const [folder, file] = location.pathname.split('/').slice(-2), here = `${folder}/${file}`;
-  const need = (src) => new Promise((done, no) => document.head.append(el('script', { src: root + src, onload: done, onerror: no })));
+  const need = (src) => new Promise((done, no) => document.head.append(Object.assign(document.createElement('script'), { src: root + src, onload: done, onerror: no })));
 
   // reader.js holds what this page shares with the homepage; catalog.js knows the course and its other notes
-  document.head.append(el('link', { rel: 'stylesheet', href: root + 'assets/reader.css' }));
+  document.head.append(Object.assign(document.createElement('link'), { rel: 'stylesheet', href: root + 'assets/reader.css' }));
   await Promise.all([need('assets/reader.js'), need('catalog.js').catch(() => {})]);
-  const { inline, title: named, seal } = window.reader;
+  const { el, aria, button, picture, inline, title: named, seal, change, watch, hash } = window.reader;
   const course = window.CATALOG?.courses.find((c) => c.id === folder);
   const times = {};
+  const gaps = (html) => html.replace(/ · /g, '<i class="gap"></i>'); // "Chem 220 · Chapter 3" is set with space instead of dots
   /** A heading the reader can rename. The rest of the page finds it by its original text. */
   const heading = (tag, className, src, key) => {
     const n = (times[src] = (times[src] ?? 0) + 1); // "Common confusions" stands in every section: each one is renamed by itself
-    return named(el(tag, { className }), key ?? `${here}|${src}${n > 1 ? `|${n}` : ''}`, src);
+    return named(el(tag, { className }), key ?? `${here}|${src}${n > 1 ? `|${n}` : ''}`, src, true, /^(kicker|sub|pk|sec-tag)$/.test(className) ? gaps : undefined);
   };
   /** The same heading in another place, such as the index: it changes along. */
-  const twin = (node, tag = 'span') => (node?.dataset.key ? named(el(tag), node.dataset.key, node.dataset.src, false) : el(tag, {}, ...(node ? [...node.cloneNode(true).childNodes] : [])));
+  const twin = (node, tag = 'span') => (node?.dataset.key ? named(el(tag), node.dataset.key, node.dataset.src, false, node.show) : el(tag, {}, ...(node ? [...node.cloneNode(true).childNodes] : [])));
 
   // ---------- the note's text becomes the page (AGENTS.md explains the format) ----------
   const large = (s) => s.replace(/\\\(/g, '\\(\\displaystyle '); // a formula on its own line has full-size fractions and integrals
+  let about = '';
   function compose(source) {
     const lines = source.split(/\r?\n/), make = (tag, className = '', html = '') => el(tag, { className, innerHTML: html });
     const cut = (s) => { const k = s.indexOf(' | '); return k < 0 ? [s, ''] : [s.slice(0, k).trim(), s.slice(k + 3).trim()]; };
     const page = [], info = {};
     let i = lines.findIndex((l) => l.trim() === '---') + 1, sections = 0, cards = 0, questions = 0;
     for (; lines[i].trim() !== '---'; i++) { const m = /^(\w+):\s*(.+)$/.exec(lines[i]); if (m) info[m[1]] = m[2]; }
-    page.push(el('header', { className: 'hero' }, heading('p', 'kicker', info.kicker ?? ''), heading('h1', '', info.title ?? '', `title:${here}`), heading('p', 'lead', info.lead ?? ''), info.src ? make('p', 'src', inline(info.src)) : ''));
+    page.push(el('header', { className: 'hero' }, heading('p', 'kicker', info.kicker ?? ''), heading('h1', '', info.title ?? '', `title:${here}`), heading('p', 'lead', info.lead ?? '')));
+    about = info.src ?? '';
 
     let section, shelf, card, kind, block, example, question, answer;
     const place = (node) => {
@@ -166,18 +164,34 @@
 
   // ---------- answers ----------
   main.querySelectorAll('.q').forEach((q, n) => {
-    const button = q.querySelector('.reveal');
+    const reveal = q.querySelector('.reveal');
     const answer = q.querySelector('.ans');
-    if (!button || !answer) return;
+    if (!reveal || !answer) return;
     answer.id ||= `answer-${n + 1}`;
-    button.setAttribute('aria-controls', answer.id);
+    reveal.setAttribute('aria-controls', answer.id);
+    const asked = text(q.querySelector('.prose')), id = `q${hash(asked)}`;
+    q.id ||= id;
+    const rate = (ok) => button(ok ? 'I had it' : 'Not yet', () => change((m) => {
+      const all = (m.tries[here] ??= {});
+      if (all[id]?.ok === ok) delete all[id]; else all[id] = { t: asked.slice(0, 160), ok };
+      if (!Object.keys(all).length) delete m.tries[here];
+    }));
+    const [had, missed] = [rate(1), rate(0)], row = aria(el('div', { className: 'rate', hidden: true }, el('span', {}, 'How did it go?'), had, missed), { role: 'group', label: 'How did it go?' });
+    answer.after(row);
+    watch((mine) => {
+      const ok = mine.tries[here]?.[id]?.ok;
+      had.setAttribute('aria-pressed', ok === 1);
+      missed.setAttribute('aria-pressed', ok === 0);
+      q.classList.toggle('had', ok === 1);
+      q.classList.toggle('missed', ok === 0);
+    });
     const show = (open) => {
-      answer.hidden = !open;
-      button.setAttribute('aria-expanded', open);
-      button.textContent = open ? 'Hide answer' : 'Show answer';
+      answer.hidden = row.hidden = !open;
+      reveal.setAttribute('aria-expanded', open);
+      reveal.textContent = open ? 'Hide answer' : 'Show answer';
     };
     show(false);
-    button.addEventListener('click', () => show(answer.hidden));
+    reveal.addEventListener('click', () => show(answer.hidden));
   });
 
   // ---------- parts: number ranges and the tiles under the title ----------
@@ -190,42 +204,84 @@
       if (s.matches('section')) numbers.push(text(s.querySelector('.part')));
     }
     const range = numbers.length > 1 ? `ections ${numbers[0]}–${numbers.at(-1)}` : `ection ${numbers[0]}`;
-    const [label, ...covers] = text(part.querySelector('.pk')).split(' · ');
+    const [label, ...covers] = (part.querySelector('.pk').dataset.now ?? '').split(' · ');
     if (!part.querySelector('.sub')) part.append(el('p', { className: 'sub', textContent: 'S' + range }));
     tiles.append(el('a', { className: 'tile', href: '#' + part.id },
-      el('span', { className: 'tn', textContent: `${label} · s${range}` }),
+      el('span', { className: 'tn', textContent: `${label}, s${range}` }),
       twin(part.querySelector('h2'), 'b'),
-      el('span', { textContent: covers.join(' · ') })));
+      el('span', { textContent: covers.join(', ') })));
   });
   if (parts.length > 1) hero.querySelector('.lead').after(tiles);
 
-  // ---------- legends at the end of the title block ----------
-  if ([...main.querySelectorAll('[data-draw]')].some((d) => / \| \d+:/.test(d.dataset.draw)) || main.querySelector('svg [stroke="var(--arrow)"]')) {
-    const key = (color, label) => {
-      const mark = el('span', { className: 'sw' });
-      mark.style.setProperty('--c', `var(--${color})`);
-      return el('span', {}, mark, label);
-    };
-    hero.append(el('div', { className: 'keyrow' },
-      key('arrow', 'curved arrows (electron pairs)'), key('move', 'the part to look at'), key('copy', 'copy into your notes')));
-  }
-  if (main.querySelector('.copy')) {
-    hero.append(el('p', { className: 'copynote' }, el('i', { textContent: '抄 Copy into notes' }),
-      ' Everything in a vermilion frame is what to write down. Each section has such a card, with the key drawings next to what they mean and why; formula boxes and key tables are framed the same way, like the 朱批 vermilion annotations that marked what mattered on old documents. The vermilion squares in the index show where they are.'));
-  }
+  // ---------- under the title: what to show, how far the reader is, how the page works ----------
+  const sections = [...main.querySelectorAll('section:not(.scope)')];
+  const doneKey = (section) => hash(section.querySelector('h2').dataset.src);
+  const headline = (node) => node?.querySelector('h1, h2, h3')?.dataset.now ?? '';
+  const VIEWS = { all: 'Everything', copy: 'Notebook', practice: 'Practice' };
+  const viewers = [];
+  const setView = (view) => {
+    main.dataset.view = view;
+    document.querySelector('.sidebar')?.setAttribute('data-view', view);
+    viewers.forEach((b) => b.setAttribute('aria-pressed', b.dataset.view === view));
+  };
+  const viewSwitch = () => aria(el('div', { className: 'views' }, ...Object.entries(VIEWS).map(([view, label]) => {
+    const b = button(label, () => { const at = scrollY > hero.offsetHeight; setView(view); if (at) scrollTo(0, 0); });
+    b.dataset.view = view;
+    viewers.push(b);
+    return b;
+  })), { role: 'group', label: 'What to show' });
+  addEventListener('show-everything', () => setView('all'));
+
+  const drawn = [...main.querySelectorAll('[data-draw]')].some((d) => / \| \d+:/.test(d.dataset.draw)) || main.querySelector('svg [stroke="var(--arrow)"]');
+  const ink = (color, label) => { const mark = el('span', { className: 'sw' }); mark.style.setProperty('--c', `var(--${color})`); return el('li', {}, mark, label); };
+  const howto = el('details', { className: 'howto' }, el('summary', {}, 'How this page works'), el('ul', {},
+    main.querySelector('.copy') ? ink('copy', 'Everything in a vermilion frame is worth writing down by hand, like the 朱批 notes in vermilion ink on old documents. “Notebook” shows only these.') : '',
+    drawn ? ink('arrow', 'Blue curved arrows show where a pair of electrons goes.') : '',
+    ink('move', 'Green in a drawing marks the part to look at.'),
+    el('li', {}, 'Point at a paragraph, or tap it on a phone, to star it, highlight it or write a note next to it.'),
+    el('li', {}, 'Press / to search every note.'),
+    about ? el('li', { innerHTML: inline(about) }) : ''));
+  const progress = () => {
+    const node = el('p', { className: 'progress' });
+    watch((mine) => {
+      const all = mine.done[here] ?? {}, n = sections.filter((s) => all[doneKey(s)]).length;
+      node.replaceChildren(aria(el('span', { className: 'ticks' }, ...sections.map((s) => el('i', { className: all[doneKey(s)] ? 'on' : '' }))), { hidden: true }), n ? `${n} of ${sections.length} sections done` : `${sections.length} sections`);
+    });
+    return node;
+  };
+  hero.append(el('div', { className: 'desk' }, viewSwitch(), progress()), howto);
+
+  // ---------- the end of a section: tick it off, go on ----------
+  sections.forEach((section, i) => {
+    const key = doneKey(section), next = sections[i + 1];
+    const tick = button('', () => change((m) => {
+      const all = (m.done[here] ??= {});
+      if (all[key]) delete all[key]; else all[key] = 1;
+      if (!Object.keys(all).length) delete m.done[here];
+    }), 'tick');
+    watch((mine) => {
+      const done = !!mine.done[here]?.[key];
+      tick.setAttribute('aria-pressed', done);
+      tick.textContent = done ? 'Section done' : 'Mark this section as done';
+      section.classList.toggle('finished', done);
+    });
+    section.append(el('div', { className: 'sec-end' }, tick, next ? el('a', { href: `#${next.id}` }, 'Go on to ', twin(next.querySelector('h2'))) : ''));
+  });
 
   // ---------- index ----------
+  const LENS = '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/>';
   const nav = el('nav');
   const marks = el('div', { className: 'tpart my-marks', hidden: true });
-  const kicker = text(hero.querySelector('.kicker')).split(' · ')[0];
+  const again = el('div', { className: 'tpart again', hidden: true });
+  const kicker = (hero.querySelector('.kicker').dataset.now ?? '').split(' · ')[0];
   const side = el('aside', { className: 'sidebar', id: 'sidebar' },
     el('div', { className: 'side-top' },
       el('a', { className: 'side-head', href: home + (course ? `#${course.id}` : ''), title: 'All courses' },
         seal(el('span', { className: 'seal' }), folder, course?.seal ?? document.documentElement.dataset.seal ?? '学'),
         el('div', {}, named(el('b'), `name:${folder}`, course?.name || kicker || 'All courses'), named(el('span'), `sub:${folder}`, [course?.code, course?.term].filter(Boolean).join(' · ') || 'All courses'))),
-      twin(hero.querySelector('h1'), 'span')),
-    el('div', { className: 'side-key' }, el('b', { textContent: 'Vermilion square' }), ' = this card has notes to copy.'), marks, nav);
-  side.querySelector('.side-top').lastChild.className = 'side-note';
+      twin(hero.querySelector('h1'), 'span'), progress()),
+    aria(el('button', { type: 'button', className: 'seek', onclick: () => search() }, picture(LENS), 'Search all notes', el('kbd', {}, '/')), { haspopup: 'dialog' }), el('div', { className: 'side-list' }, marks, again, nav));
+  side.querySelector('.side-top').children[1].className = 'side-note';
   side.setAttribute('aria-label', 'Index');
 
   // the finished page as one file, for reading offline or importing into Benzene
@@ -233,7 +289,10 @@
     const sheets = [...document.querySelectorAll('link[rel="stylesheet"]')].filter((l) => l.href.startsWith(root));
     const css = (await Promise.all(sheets.map((l) => fetch(l.href).then((r) => r.text())))).join('\n').replace(/@import[^\n]*\n/g, '');
     const copy = document.documentElement.cloneNode(true);
-    copy.querySelectorAll('script, link, .sidebar, .idxbtn, .gear, .pop, .editbar, .markbar, .reveal, main > nav').forEach((n) => n.remove());
+    copy.querySelectorAll('script, link, dialog, .sidebar, .topbar, .gear, .pop, .editbar, .markbar, .toast, .reveal, .rate, .desk, .sec-end, .howto, main > nav').forEach((n) => n.remove());
+    copy.querySelectorAll('.my-note, .sec-tag').forEach((n) => n.removeAttribute('style'));
+    copy.classList.remove('margins');
+    copy.querySelector('main').removeAttribute('data-view');
     copy.querySelectorAll('.ans').forEach((n) => n.removeAttribute('hidden'));
     copy.querySelectorAll('.katex-html').forEach((drawn) => { // the file comes without KaTeX, so the browser draws the formulas from their MathML
       drawn.querySelectorAll('.sign').forEach((sign) => (sign.previousSibling ? drawn.after(sign) : drawn.parentNode.prepend(sign)));
@@ -264,63 +323,139 @@
       const cards = el('ol');
       for (const card of block.querySelectorAll('.rcard')) {
         const item = link(card, {}, twin(card.querySelector('h3')));
-        if (card.matches('.copy') || card.querySelector('.copy')) item.append(el('span', { className: 'cdot', title: 'has notes to copy' }));
-        cards.append(el('li', {}, item));
+        const row = el('li', { className: card.querySelector('.practice') ? 'drill' : '' }, item);
+        if (card.matches('.copy') || card.querySelector('.copy')) { item.append(el('span', { className: 'cdot', title: 'something to write down' })); row.classList.add('jot'); }
+        cards.append(row);
       }
-      list.append(el('li', { className: 'sec' },
-        link(block, {}, el('span', { className: 'pnum', textContent: text(block.querySelector('.part')) }), twin(block.querySelector('h2'))), cards));
+      const row = el('li', { className: 'sec' },
+        link(block, {}, el('span', { className: 'pnum', textContent: text(block.querySelector('.part')) }), twin(block.querySelector('h2'))), cards);
+      watch((mine) => row.classList.toggle('finished', !!mine.done[here]?.[doneKey(block)]));
+      list.append(row);
     }
   }
 
-  const button = el('button', { type: 'button', className: 'idxbtn', textContent: 'Index' });
-  button.setAttribute('aria-controls', 'sidebar');
+  // a bar for small screens: where you are, search, index. The settings button stands at its left end.
+  const now = el('span', { className: 'now' });
+  const index = aria(button('Index', () => toggle(!side.classList.contains('open')), 'idxbtn'), { controls: 'sidebar' });
+  const topbar = el('div', { className: 'topbar' }, now, aria(button(picture(LENS), () => search(), 'lens'), { label: 'Search all notes' }), index);
   const toggle = (open) => {
     side.classList.toggle('open', open);
-    button.setAttribute('aria-expanded', open);
-    button.textContent = open ? 'Close' : 'Index';
+    index.setAttribute('aria-expanded', open);
+    index.textContent = open ? 'Close' : 'Index';
   };
   toggle(false);
-  button.addEventListener('click', () => toggle(!side.classList.contains('open')));
   main.addEventListener('click', () => toggle(false));
-  addEventListener('keydown', (e) => e.key === 'Escape' && toggle(false));
   main.before(side);
   side.addEventListener('click', (e) => e.target.closest('a[href^="#"]') && toggle(false));
-  document.body.prepend(button);
+  document.body.prepend(topbar);
   window.reader.settings(['Save this note as a file', saveFile]);
-  window.reader.annotate(main, here, marks);
+  const marking = window.reader.annotate(main, here, marks);
+  setView('all');
 
-  const activate = (a) => {
+  // questions that did not work out yet
+  watch((mine) => {
+    const open = Object.entries(mine.tries[here] ?? {}).filter(([, x]) => !x.ok).map(([id, x]) => ({ node: document.getElementById(id), x })).filter(({ node }) => node);
+    again.hidden = !open.length;
+    again.replaceChildren(el('b', { className: 'tpart-h' }, `To try again (${open.length})`), el('ol', { className: 'toc' }, ...open.map(({ node, x }) =>
+      el('li', {}, el('a', { href: `#${node.id}` }, el('span', { className: 'qn' }, text(node.querySelector('.q-n'))), el('span', { innerHTML: inline(x.t.replace(/\\[([].*?\\[)\]]/g, '…')) }))))));
+  });
+
+  // ---------- search, from the index, the bar or the / key ----------
+  const field = aria(el('input', { type: 'search', placeholder: 'A word, a reagent, a formula', autocomplete: 'off' }), { label: 'Search all notes' });
+  const results = el('div', { className: 'results' });
+  const finder = aria(el('dialog', { className: 'finder' }, el('div', { className: 'find' }, picture(LENS), field, button('Close', () => finder.close(), 'plain')), results), { label: 'Search all notes' });
+  let engine;
+  async function search() {
+    toggle(false);
+    window.reader.close();
+    finder.showModal();
+    field.select();
+    engine ??= need('assets/search.js').then(() => window.noteSearch({ input: field, out: results, root, first: folder }));
+    (await engine).show();
+  }
+  finder.addEventListener('click', (e) => (e.target === finder || e.target.closest('a')) && finder.close());
+  document.body.append(finder);
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') toggle(false);
+    if (e.key !== '/' || e.metaKey || e.ctrlKey || e.target.closest?.('input, textarea, select') || finder.open) return;
+    e.preventDefault();
+    search();
+  });
+
+  // ---------- where the reader is ----------
+  window.reader.place(here, { n: sections.length, at: Date.now() });
+  const stopped = window.reader.mine.places[here];
+  let current = null;
+  const activate = (target) => {
+    const a = links.get(target), section = a.closest('.sec');
     side.querySelector('.active')?.classList.remove('active');
     a.classList.add('active');
-    const section = a.closest('.sec');
     side.querySelectorAll('.cur').forEach((x) => x !== section && x.classList.remove('cur'));
     section?.classList.add('cur');
+    now.replaceChildren(twin((target.closest('section:not(.scope)') ?? target).querySelector('h2, h3')));
     const r = a.getBoundingClientRect();
-    if (r.top < 60 || r.bottom > innerHeight - 20) side.scrollTop += r.top - innerHeight / 3;
+    const box = side.lastChild.getBoundingClientRect();
+    if (r.top < box.top + 8 || r.bottom > box.bottom - 20) side.lastChild.scrollTop += r.top - box.top - box.height / 3;
+    current = target;
   };
+  const inView = new Set();
   const seen = new IntersectionObserver((entries) => {
-    for (const e of entries) if (e.isIntersecting) activate(links.get(e.target));
+    for (const e of entries) inView[e.isIntersecting ? 'add' : 'delete'](e.target);
+    const deepest = [...inView].reduce((a, b) => (a && a.compareDocumentPosition(b) & 2 ? a : b), null); // a card counts more than its section
+    if (deepest && deepest !== current) activate(deepest);
   }, { rootMargin: '-12% 0px -78% 0px' });
   links.forEach((a, target) => {
     seen.observe(target);
-    a.addEventListener('click', () => activate(a));
+    a.addEventListener('click', () => { if (!target.offsetParent) setView('all'); activate(target); });
   });
+  let resting = 0;
+  addEventListener('scroll', () => { // remembered once the page rests
+    clearTimeout(resting);
+    resting = setTimeout(() => { if (current && scrollY > hero.offsetHeight) window.reader.place(here, { id: current.id, h: headline(current), at: Date.now() }); }, 600);
+  }, { passive: true });
+  const back = location.hash ? null : document.getElementById(stopped?.id ?? '');
+  if (back && back.id !== 's1') {
+    const toast = aria(el('div', { className: 'toast' }, el('span', {}, 'You stopped at ', el('b', { innerHTML: inline(stopped.h) })), button('Go there', () => { toast.remove(); back.scrollIntoView(); }, 'main'), button('Dismiss', () => toast.remove(), 'plain')), { role: 'status' });
+    document.body.append(toast);
+    addEventListener('scroll', () => scrollY > 900 && toast.remove(), { passive: true });
+  }
 
   // ---------- the notes before and after this one in its course ----------
   const notes = course?.notes ?? [], at = notes.findIndex((n) => n.file === file);
-  const tile = (note, word) => (note ? el('a', { className: 'tile', href: note.file }, el('span', { className: 'tn', textContent: word }),
-    named(el('b'), `title:${folder}/${note.file}`, note.title), named(el('span'), `covers:${folder}/${note.file}`, note.covers)) : '');
-  if (at >= 0 && notes.length > 1) main.append(el('nav', { className: 'fmt', ariaLabel: 'More of this course' }, tile(notes[at - 1], 'Before this'), tile(notes[at + 1], 'Next')));
+  const turn = (note, word, side) => (note ? el('a', { className: side, href: note.file }, el('span', {}, word), named(el('b'), `title:${folder}/${note.file}`, note.title), named(el('small'), `covers:${folder}/${note.file}`, note.covers)) : '');
+  if (at >= 0 && notes.length > 1) main.append(aria(el('nav', { className: 'turn' }, turn(notes[at - 1], 'Before this', 'prev'), turn(notes[at + 1], 'Next', 'next')), { label: 'More of this course' }));
 
   // ---------- drawings, from their descriptions ----------
-  const jump = () => location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
+  const goal = () => (location.hash.length > 1 ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null);
+  // a page still grows while fonts, drawings and formulas arrive: the wanted line is held in place until the reader moves
+  let hold = null;
+  const stay = (go) => { hold = go; go(); };
+  new ResizeObserver(() => hold?.()).observe(main);
+  for (const move of ['wheel', 'touchmove', 'pointerdown', 'keydown']) addEventListener(move, () => { hold = null; }, { capture: true, passive: true });
+  const jump = () => {
+    const node = goal();
+    if (!node) return;
+    if (!node.offsetParent) setView('all');
+    stay(() => node.scrollIntoView());
+  };
+  /** Coming from a search or a list: go on to the very line, and show it for a moment. */
+  const arrive = () => {
+    let words = '';
+    try { words = sessionStorage.getItem('notes-find') ?? ''; sessionStorage.removeItem('notes-find'); } catch { /* the card is close enough */ }
+    const node = goal();
+    if (!node) return;
+    const line = node.dataset.p || node.matches('.q') ? node : words && marking.find(node, words.toLowerCase().split(/\s+/).filter(Boolean));
+    if (!line) return;
+    marking.jump(line);
+    stay(() => line.scrollIntoView({ block: 'center' }));
+  };
+  addEventListener('hashchange', () => { jump(); arrive(); });
   jump();
-  const done = () => { document.documentElement.dataset.drawn = 'yes'; };
+  const done = () => { arrive(); document.documentElement.dataset.drawn = 'yes'; };
   const spots = [...main.querySelectorAll('[data-draw]')];
   if (!spots.length) done();
   else {
     need('assets/draw.js').then(async () => {
-      const before = scrollY;
       let count = 0;
       for (const spot of spots) {
         try { spot.innerHTML = await drawFigure(spot.dataset.draw); } catch (e) {
@@ -329,7 +464,6 @@
         if (++count % 8 === 0) await new Promise((next) => setTimeout(next)); // let the page breathe
       }
       drawFigure.save();
-      if (scrollY === before) jump(); // drawings moved the text, so go to the linked place again
       done();
     });
   }

@@ -1,5 +1,6 @@
 /* What the homepage and every note share: the text markup, the settings button, and everything the reader adds:
-   own titles and icons, stars, highlights and notes.
+   own titles and icons, stars, highlights and notes, the sections that are done, the questions to try again, and
+   the place where reading stopped.
    What the reader adds is kept in this browser (localStorage). It never changes the files of the site. */
 window.reader = (() => {
   const el = (tag, props = {}, ...kids) => { const node = Object.assign(document.createElement(tag), props); node.append(...kids); return node; };
@@ -27,14 +28,17 @@ window.reader = (() => {
 
   // ---------- storage ----------
   const KEY = 'notes-mine', INKS = ['yellow', 'green', 'blue', 'pink'];
-  let mine = { titles: {}, icons: {}, marks: {} };
-  const load = () => { try { mine = { titles: {}, icons: {}, marks: {}, ...JSON.parse(localStorage.getItem(KEY) ?? '{}') }; } catch { /* blocked: keep what this page has */ } };
+  const empty = () => ({ titles: {}, icons: {}, marks: {}, done: {}, tries: {}, places: {} });
+  let mine = empty();
+  const load = () => { try { mine = { ...empty(), ...JSON.parse(localStorage.getItem(KEY) ?? '{}') }; } catch { /* blocked: keep what this page has */ } };
   const change = (edit) => {
     load(); // another tab may have written since
     edit(mine);
     try { localStorage.setItem(KEY, JSON.stringify(mine)); } catch { alert('This browser did not let the page save your change. It will be gone when you close the page.'); }
     repaint();
   };
+  /** Remembers where the reader is. It happens while scrolling, so nothing is redrawn and a full storage is no reason to interrupt. */
+  const place = (page, at) => { load(); mine.places[page] = { ...mine.places[page], ...at }; try { localStorage.setItem(KEY, JSON.stringify(mine)); } catch { /* not worth a message */ } };
   load();
 
   // ---------- titles and icons ----------
@@ -76,11 +80,13 @@ window.reader = (() => {
     const now = mine.titles[node.dataset.key] ?? node.dataset.src;
     if (node.dataset.now === now) return;
     node.dataset.now = now;
-    node.innerHTML = inline(now);
+    node.innerHTML = node.show ? node.show(inline(now)) : inline(now);
     api.math?.(node);
   };
-  /** Fills a node with a title the reader can change. The same key anywhere on the site shows the same title. */
-  const title = (node, key, src, edit = true) => {
+  /** Fills a node with a title the reader can change. The same key anywhere on the site shows the same title.
+      `show` can adjust how it looks in one place, such as "Unit 3: " left out next to a large 3. */
+  const title = (node, key, src, edit = true, show) => {
+    node.show = show;
     Object.assign(node.dataset, { key, src }, edit ? { edit: '' } : {});
     paintTitle(node);
     return node;
@@ -93,12 +99,13 @@ window.reader = (() => {
   /** The same for the icon of a course. */
   const seal = (node, course, src) => { Object.assign(node.dataset, { icon: course, src }); paintIcon(node); return node; };
 
-  let paintMarks = () => {};
+  const painters = []; // what else a page redraws when something changes, here or in another tab
   const repaint = () => {
     document.querySelectorAll('[data-key]').forEach(paintTitle);
     document.querySelectorAll('[data-icon]').forEach(paintIcon);
-    paintMarks();
+    painters.forEach((paint) => paint(mine));
   };
+  const watch = (paint) => { painters.push(paint); paint(mine); };
   const refresh = () => { load(); repaint(); };
   addEventListener('storage', (e) => (e.key === KEY || e.key === null) && refresh());
   addEventListener('pageshow', (e) => e.persisted && refresh());
@@ -174,13 +181,16 @@ window.reader = (() => {
     const words = (all) => Object.fromEntries(Object.entries(all ?? {}).filter(([, v]) => typeof v === 'string'));
     try {
       const got = JSON.parse(await file.text()), pages = Object.entries(got.marks ?? {});
-      if (!got.titles && !got.icons && !got.marks) throw new Error();
+      if (!Object.keys(empty()).some((part) => got[part])) throw new Error();
       change((m) => {
         Object.assign(m.titles, words(got.titles));
         Object.assign(m.icons, words(got.icons));
         for (const [page, marks] of pages) for (const [id, x] of Object.entries(marks)) {
           (m.marks[page] ??= {})[id] = { t: String(x.t ?? ''), ...(x.s && { s: 1 }), ...(INKS.includes(x.c) && { c: x.c }), ...(x.n && { n: String(x.n) }) };
         }
+        for (const [page, keys] of Object.entries(got.done ?? {})) for (const key of Object.keys(keys)) (m.done[page] ??= {})[key] = 1;
+        for (const [page, all] of Object.entries(got.tries ?? {})) for (const [id, x] of Object.entries(all)) (m.tries[page] ??= {})[id] = { t: String(x.t ?? ''), ok: x.ok ? 1 : 0 };
+        for (const [page, x] of Object.entries(got.places ?? {})) if ((x.at ?? 0) > (m.places[page]?.at ?? 0)) m.places[page] = { id: String(x.id ?? ''), h: String(x.h ?? ''), n: +x.n || 0, at: +x.at || 0 };
       });
       close();
     } catch { alert('This file is not a backup of your notes.'); }
@@ -196,7 +206,7 @@ window.reader = (() => {
       button('Edit titles and icons', () => { close(); editing(true); }),
       ...extras.map(([label, go]) => button(label, () => { close(); go(); })),
       button('Back up my changes', () => { close(); backup(); }), button('Load a backup', () => file.click()), file,
-      el('p', {}, 'Your titles, icons, stars, highlights and notes are kept in this browser only. A backup file moves them to another device.')), gear, 'Settings');
+      el('p', {}, 'Your titles, icons, marks and progress are kept in this browser only. A backup file moves them to another device.')), gear, 'Settings');
     gear.setAttribute('aria-expanded', true);
   }
   /** Puts the button on the page. A page can add lines of its own: [label, action]. */
@@ -230,6 +240,7 @@ window.reader = (() => {
       return best;
     };
     const jump = (node) => {
+      if (!node.offsetParent) dispatchEvent(new Event('show-everything')); // it may be filtered out
       node.closest('.ans[hidden]')?.closest('.q').querySelector('.reveal').click();
       node.scrollIntoView({ block: 'center' });
       node.classList.remove('flash'); void node.offsetWidth; node.classList.add('flash');
@@ -248,7 +259,31 @@ window.reader = (() => {
       ask({ near: blocks.get(id), label: 'My note', value: x.n ?? '', rows: 4, save: put, reset: x.n && { label: 'Delete', go: () => put('') } });
     };
 
-    paintMarks = () => {
+    // on a wide screen the page has a margin: textbook sections and the reader's notes stand in it, next to what they belong to
+    const roomy = matchMedia('(min-width: 1340px)');
+    const beside = new Map();
+    let waiting = 0;
+    const arrange = () => {
+      waiting = 0;
+      document.documentElement.classList.toggle('margins', roomy.matches);
+      const items = [...main.querySelectorAll('.sec-tag, .my-note')];
+      if (!roomy.matches) { items.forEach((n) => { n.style.top = n.style.left = ''; }); return; }
+      const edge = main.querySelector('.cards')?.getBoundingClientRect().right + 28;
+      const spots = items.filter((n) => n.offsetParent).map((n) => ({ n, y: (beside.get(n) ?? n.parentNode).getBoundingClientRect().top, h: n.offsetHeight, host: n.offsetParent.getBoundingClientRect() }));
+      let low = -Infinity;
+      for (const { n, y, h, host } of spots.sort((a, b) => a.y - b.y)) {
+        const top = Math.max(y, low);
+        n.style.top = `${top - host.top}px`;
+        n.style.left = `${edge - host.left}px`;
+        low = top + h + 12;
+      }
+    };
+    const tidyUp = () => { waiting ||= requestAnimationFrame(arrange); };
+    roomy.addEventListener('change', tidyUp);
+    new ResizeObserver(tidyUp).observe(main);
+
+    const paintMarks = () => {
+      beside.clear();
       main.querySelectorAll('.my-note').forEach((n) => n.remove());
       main.querySelectorAll('.starred, [data-ink]').forEach((n) => { n.classList.remove('starred'); delete n.dataset.ink; });
       owner.clear();
@@ -262,6 +297,7 @@ window.reader = (() => {
             const note = aria(button('', () => write(at), 'my-note'), { label: `My note: ${x.n}. Edit` });
             note.innerHTML = inline(x.n);
             if (node.matches('li, dd')) (node.querySelector(':scope > div') ?? node).append(note); else node.after(note);
+            beside.set(note, node);
             api.math?.(note);
           }
         }
@@ -276,6 +312,7 @@ window.reader = (() => {
         return el('li', { className: 'lost' }, signs, label, button('Delete', () => change((m) => { delete m.marks[here][id]; })));
       })));
       if (current) press();
+      tidyUp();
     };
 
     // the little bar next to a paragraph: on a computer when the mouse is over it, on a phone after a tap
@@ -295,13 +332,13 @@ window.reader = (() => {
       press();
       bar.hidden = false;
       const r = node.getBoundingClientRect(), w = bar.offsetWidth, h = bar.offsetHeight;
-      const beside = !touch && r.right + 12 + w <= innerWidth - 8, over = r.top - h - 4;
-      bar.style.left = `${beside ? r.right + 24 : Math.max(8, Math.min(r.right, innerWidth - 8) - w)}px`;
-      bar.style.top = `${Math.max(8, beside ? r.top - 4 : over >= 8 ? over : Math.min(r.bottom + 4, innerHeight - h - 8))}px`;
+      const right = !touch && r.right + 12 + w <= innerWidth - 8, over = r.top - h - 4;
+      bar.style.left = `${right ? r.right + 24 : Math.max(8, Math.min(r.right, innerWidth - 8) - w)}px`;
+      bar.style.top = `${Math.max(8, right ? r.top - 4 : over >= 8 ? over : Math.min(r.bottom + 4, innerHeight - h - 8))}px`;
     };
     const later = () => { clearTimeout(timer); timer = setTimeout(hide, 450); };
     addEventListener('pointerdown', (e) => { touch = e.pointerType !== 'mouse'; if (touch && !bar.hidden && !bar.contains(e.target) && !e.target.closest?.('[data-p]')) hide(); }, true);
-    main.addEventListener('pointerover', (e) => { if (e.pointerType !== 'mouse') return; touch = false; const node = e.target.closest('[data-p]'); if (node) show(node); else later(); });
+    main.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse') return; touch = false; const node = e.target.closest('[data-p]'); if (node) show(node); else later(); });
     main.addEventListener('pointerleave', (e) => e.pointerType === 'mouse' && later());
     bar.addEventListener('pointerenter', () => clearTimeout(timer));
     bar.addEventListener('pointerleave', (e) => e.pointerType === 'mouse' && later());
@@ -312,9 +349,13 @@ window.reader = (() => {
     });
     addEventListener('scroll', hide, { passive: true });
     document.body.append(bar);
-    paintMarks();
+    watch(paintMarks);
+    return {
+      jump,
+      /** The paragraph inside a card that has most of the words. */
+      find: (card, words) => [...blocks.values()].filter((node) => card.contains(node)).map((node) => ({ node, n: words.filter((w) => node.textContent.toLowerCase().includes(w)).length })).reduce((a, b) => (b.n > a.n ? b : a), { node: null, n: 0 }).node };
   }
 
-  const api = { inline, title, seal, settings, annotate, download };
+  const api = { el, aria, button, picture, inline, title, seal, settings, annotate, download, change, place, watch, hash, close, get mine() { return mine; } };
   return api;
 })();
