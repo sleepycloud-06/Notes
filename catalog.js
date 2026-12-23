@@ -539,6 +539,30 @@ window.CATALOG = {
           "updated": "2026-12-23"
         }
       ]
+    },
+    {
+      "id": "chem-221",
+      "name": "Organic Chemistry II",
+      "zh": "有机化学 II",
+      "code": "Chem 221 / 231",
+      "term": "Winter 2027",
+      "seal": "药",
+      "notes": [
+        {
+          "file": "ch9-nmr.html",
+          "title": "NMR Spectroscopy",
+          "covers": "Solomons chapter 9, first half: chemical shift, equivalent protons, splitting and coupling constants, exchange and ring flips, carbon-13, DEPT and two-dimensional NMR.",
+          "topics": ["NMR", "chemical shift", "shielding", "integration", "homotopic", "enantiotopic", "diastereotopic", "n + 1 rule", "coupling constants", "Karplus curve", "second-order spectra", "dynamic NMR", "carbon-13 NMR", "DEPT", "COSY", "HSQC", "HMBC", "NOE", "核磁共振", "化学位移", "耦合常数"],
+          "updated": "2026-12-23"
+        },
+        {
+          "file": "ch9-structures.html",
+          "title": "Mass Spectra and Solving Structures",
+          "covers": "Solomons chapter 9, second half: the molecular ion, isotopes and exact mass, fragmentation and the McLafferty rearrangement, GC/MS and electrospray, and combining IR, NMR and mass spectra into one structure.",
+          "topics": ["mass spectrometry", "molecular ion", "base peak", "nitrogen rule", "isotope patterns", "high-resolution mass", "fragmentation", "alpha cleavage", "McLafferty rearrangement", "tropylium ion", "GC/MS", "electrospray", "structure elucidation", "Mosher ester", "enantiomeric excess", "质谱", "结构解析", "分子离子峰"],
+          "updated": "2026-12-23"
+        }
+      ]
     }
   ]
 };

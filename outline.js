@@ -67,5 +67,7 @@ window.OUTLINE = {
 "comp-chem/unit14-surfaces.html": [["Build a surface",3,0],["Molecules on a surface",3,0],["Neither too weak nor too strong",3,0],["Add a voltage",3,0],["Gases in porous crystals",3,0],["Lab 14: Your own volcano",3,0]],
 "comp-chem/unit15-dynamics.html": [["Force fields",3,0],["Molecular dynamics",3,0],["What to measure",3,0],["Free energy from simulations",3,0],["Machine-learned potentials",3,0],["Two levels in one calculation",3,0],["Lab 15: A liquid on your laptop",3,0]],
 "comp-chem/unit16-your-own-study.html": [["From a question to a calculation",3,0],["Cut the model to size",3,0],["Plan the computer time",3,0],["Read a computational paper",3,0],["Show what you found",3,0],["Six projects to start with",3,0]],
-"comp-chem/reference.html": [["Formulas and numbers",0,0],["Keywords",0,0],["Choices and errors",0,0],["Words",0,0],["Reading and tools",0,0]]
+"comp-chem/reference.html": [["Formulas and numbers",0,0],["Keywords",0,0],["Choices and errors",0,0],["Words",0,0],["Reading and tools",0,0]],
+"chem-221/ch9-nmr.html": [["Nuclei as small magnets",5,0],["Chemical shift: how well is the proton shielded?",5,0],["Which protons are the same?",5,0],["Splitting: counting the neighbors",5,0],["Coupling constants: *J* sees the shape",5,0],["Beyond n + 1: neighbors that differ",5,0],["Molecules in motion",5,0],["Carbon-13 NMR",6,0],["Two-dimensional NMR",4,0],["Exam-style problems",9,1]],
+"chem-221/ch9-structures.html": [["Weighing a molecule",5,0],["Isotopes and exact masses",5,0],["Breaking apart",5,0],["Gentle ionization, and mixtures",4,0],["From four spectra to one structure",4,0],["Shape from spectra",4,0],["Exam-style problems",9,1]]
 };
