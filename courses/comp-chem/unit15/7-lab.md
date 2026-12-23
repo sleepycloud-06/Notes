@@ -79,7 +79,7 @@ These are the curves of section 1. At 120° MMFF94 is 0.7 kcal/mol too high and 
 1. Set `dt = 0.02` in the first program. What happens to the energy? At which step length does the simulation explode?
 2. Heat the liquid to 300 K at the same density. How do the peaks of \(g(r)\) and the diffusion constant change?
 3. Lower the density to 0.05 of its value at 300 K. Now you have a gas. What does \(g(r)\) look like?
-4. In the second program, replace butane by 1,2-difluoroethane, `FCCF`. Which form is the most stable one? (The answer is a famous surprise, the *gauche* effect.)
+4. In the second program, replace butane by 1,2-difluoroethane, `FCCF`, and ignore the last column, which belongs to butane. In reality the *gauche* form is more stable by about 0.8 kcal/mol. This surprise is called the *gauche* effect. Which of the three methods find it?
 
 ## [copy] In your notebook | the record of this lab
 ### Liquid argon at 94 K

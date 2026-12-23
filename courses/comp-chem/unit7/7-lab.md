@@ -13,7 +13,7 @@ mode                calculated  intensity (km/mol)  measured   ratio    scaled
   CH2 asym. stretch     2961         126.6            2843   0.960     2851
 best single scale factor: 0.963;  mean error 72 cm-1 before, 19 after</pre>
 
-The bond lengths agree with experiment to 0.01 Å. The C=O bond is a little too short, and its vibration is the one with the largest error. Both have the same cause: PBE0 makes this bond too strong.
+The bond lengths agree with experiment to 0.01 Å. The C=O bond is a little too short, and its vibration has the largest error in percent, 6% too high. Both have the same cause: PBE0 makes this bond too strong.
 
 ## Program 2: entropy from three formulas | `lab07_thermo.py`
 Here the thermodynamics is not hidden in a library. This function contains everything:
@@ -73,7 +73,7 @@ At the end of the output you find a block with the title `GIBBS FREE ENERGY`. It
 
 ## Things to try | change one thing, predict first
 1. In program 1, use the functional `"pbe"` with `"d4"`. Which scale factor do you expect?
-2. In program 1, replace the hydrogen atoms by deuterium. In PySCF you write `H@2` in the place of `H`. Which bands move, and by how much?
+2. In program 1, make the hydrogen atoms twice as heavy: after the line with `relax`, add `mol.nucprop = {"H": {"mass": 2.014}}`. Which bands move, and by how much? The structure stays the same. Why?
 3. In program 2, use a pressure of 24.5 atm. By how much does \(G\) change? Compare with section 4.
 4. In program 3, calculate the shares at 373 K instead of 298 K. Does the amount of *gauche* grow or shrink?
 

@@ -10,6 +10,14 @@ cd labs/comp-chem
 python lab01_water.py
 ```
 
+Labs 13 and 14 are about crystals and need a second environment:
+
+```
+conda create -n solids -c conda-forge python=3.12 gpaw gpaw-data ase matplotlib
+conda activate solids
+python lab13_silicon.py
+```
+
 | File | What it does | Time |
 |---|---|---|
 | `cctools.py` | the helpers that all labs share; read it once | |
@@ -31,6 +39,8 @@ python lab01_water.py
 | `lab08_ccsdt.py` | the same barrier with coupled cluster | 20 min |
 | `lab09_benchmark.py` | a small benchmark of your own | 25 min |
 | `lab09_reference.py` | the reference values for it (already done) | 2 h |
+| `lab10_dimers.py` | weakly bound dimers | 30 min |
+| `lab10_solvent.py` | ions, acids and the SN2 reaction in water | 5 min |
 | `lab13_silicon.py` | silicon: convergence, lattice constant, bands (environment solids) | 10 min |
 | `lab14_hydrogen.py` | hydrogen on metal surfaces (environment solids) | 25 min |
 | `lab15_argon.py` | molecular dynamics of liquid argon | 1 min |

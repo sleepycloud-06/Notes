@@ -504,6 +504,13 @@ window.CATALOG = {
           "updated": "2026-12-23"
         },
         {
+          "file": "unit10-solvents.html",
+          "title": "Unit 10: Molecules Together and in Solution",
+          "covers": "Electrostatics, repulsion, induction and dispersion, hydrogen bonds and stacking, continuum solvent models and Born's formula, explicit solvent molecules, acid constants by proton exchange, and electrode potentials.",
+          "topics": ["intermolecular forces", "SAPT", "hydrogen bond", "pi stacking", "S22", "solvent model", "PCM", "SMD", "Born equation", "explicit solvent", "pKa", "redox potential", "thermodynamic cycle", "溶剂化", "分子间作用力", "氢键"],
+          "updated": "2026-12-23"
+        },
+        {
           "file": "unit13-solids.html",
           "title": "Unit 13: Crystals and Bands",
           "covers": "From molecular orbitals to bands, Bloch's theorem, k-points, plane-wave cutoff and PAW, lattice constants and bulk modulus, band structures and the gap problem, smearing, and DFT+U.",

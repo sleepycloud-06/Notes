@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en" data-seal="计">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comp Chem, Unit 10: Molecules Together and in Solution</title>
+<script src="../../assets/theme.js"></script>
+<link rel="stylesheet" href="../../assets/note.css">
+<script src="../../assets/note.js" defer></script>
+</head>
+<body>
+<div class="shell"><main><script type="text/note" data-parts="unit10/1-forces.md unit10/2-dimers.md unit10/3-continuum.md unit10/4-explicit.md unit10/5-pka-redox.md unit10/6-lab.md">
+---
+title: Unit 10: Molecules Together and in Solution
+kicker: Comp Chem · Study note · Unit 10
+lead: Until now every molecule was alone in a vacuum. In a flask it is surrounded by others, and for ions the surroundings are worth more than any chemical bond. This unit explains the forces between molecules, how well DFT describes them, how a solvent can be replaced by a simple medium, when it cannot, and how to calculate acid constants and electrode potentials.
+src: The blocks marked 讲解 explain each idea once more in Chinese. The lab uses `lab10_dimers.py` and `lab10_solvent.py`.
+sources: P. Jurečka, J. Šponer, J. Černý and P. Hobza, *Phys. Chem. Chem. Phys.* 2006, 8, 1985, with the revised energies of T. Takatani et al., *J. Chem. Phys.* 2010, 132, 144104 (test set S22); A. V. Marenich, C. J. Cramer and D. G. Truhlar, *J. Phys. Chem. B* 2009, 113, 6378 (SMD); C. P. Kelly, C. J. Cramer and D. G. Truhlar, *J. Phys. Chem. B* 2006, 110, 16066 (ions in water) and 2007, 111, 408 (electrode potential); J. Tirado-Rives and W. L. Jorgensen, *J. Phys. Chem. A* 2019 (the S_N2 reaction in water). All other numbers were calculated for these notes.
+---
+
+## Before you start
+- **You need** dispersion from [Unit 6](https://sleepycloud-06.github.io/Notes/courses/comp-chem/unit6-functionals.html#s4), borrowed functions from Unit 4, and free energies from Unit 7. The electric field of charges is in the notes on [electricity](https://sleepycloud-06.github.io/Notes/courses/phys-142/).
+- **By the end** you can say which force holds two molecules together, choose a functional and a basis set for weak interactions, decide whether a continuum is enough for your solvent, and calculate a relative acid constant.
+- **The idea in one line:** neutral molecules feel their surroundings a little, ions feel them enormously, and hydrogen bonds to a reacting atom must be real.
+</script></main></div>
+</body>
+</html>

@@ -76,7 +76,7 @@ The output lists the dispersion energy on a line of its own, `Dispersion correct
 
 ## Things to try | change one thing, predict first
 1. Add `"wb97m-v"` to the list of functionals in the first program. It has 100% exact exchange at long distance. Where will the curve end?
-2. Pull apart {He2+} instead of {H2+} (charge 1, one unpaired electron). It has a three-electron bond. The exact bond energy is 57 kcal/mol. Which functionals make it too strong?
+2. Calculate {He2+} at 1.08 Å (charge 1, one unpaired electron). It has a bond of three electrons with an energy of 57 kcal/mol. The pieces are now He and {He+}, so you need two reference energies. Hartree–Fock is not exact here. On which side is it wrong, and on which side are the functionals?
 3. Replace argon by two methane molecules. How large is the dispersion energy per atom compared to argon?
 
 ## [copy] In your notebook | the record of this lab
