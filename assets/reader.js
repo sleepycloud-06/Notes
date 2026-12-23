@@ -114,7 +114,7 @@ window.reader = (() => {
     star: '<path d="M12 3l2.7 5.8 6.3.8-4.6 4.3 1.2 6.3L12 17l-5.6 3.2 1.2-6.3L3 9.6l6.3-.8z"/>',
   };
   const COVERS = ['c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'c7']; // the colors a course can have, in every style
-  const OLDER = { move: 'c1', arrow: 'c3', plum: 'c6', kaki: 'c4', move2: 'c4', copy: 'c2', ink: 'c7' }; // names from before
+  const OLDER = { move: 'c1', arrow: 'c3', plum: 'c4', kaki: 'c6', move2: 'c6', copy: 'c2', ink: 'c7' }; // names from before
   const own = (course) => COVERS[Math.max(0, window.CATALOG?.courses.findIndex((c) => c.id === course) ?? 0) % COVERS.length];
   const colorOf = (course) => { const c = mine.covers[course]; return COVERS.includes(c) ? c : OLDER[c] ?? own(course); };
   const CHARACTERS = [...'化生物数统计心经史文语哲医药法地天学书艺乐理工机电农政美'];
@@ -141,7 +141,7 @@ window.reader = (() => {
   };
   /** The same for the icon of a course. */
   const seal = (node, course, src) => { Object.assign(node.dataset, { icon: course, src }); paintIcon(node); return node; };
-  const paintCover = (node) => node.style.setProperty('--hue', `var(--${colorOf(node.dataset.book)})`);
+  const paintCover = (node) => { const c = colorOf(node.dataset.book); for (const [name, ink] of [['--hue', 'c'], ['--hue-k', 'k'], ['--hue-s', 's']]) node.style.setProperty(name, `var(--${c.replace('c', ink)})`); };
   /** And for its color. */
   const cover = (node, course) => { node.dataset.book = course; paintCover(node); return node; };
 

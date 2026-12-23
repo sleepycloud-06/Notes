@@ -154,6 +154,8 @@ A style changes the background and colors of every page at once. No note has to 
 
 To change an existing style, edit only its file. To remove one, delete its file and its line in the list.
 
+**Covers.** Every course has a printed cover in two flat inks, `--k1` … `--k7` with `--s1` … `--s7`, and a picture from its subject. The picture is chosen by the seal and drawn in `assets/art.js`; a new seal gets plain circles until somebody adds a picture there. Keep to the look: flat inks, no gradients or shadows, and no cream, terracotta or thin elegant serifs, because the owner finds that style too typical of AI.
+
 ## Checklist for a note
 
 - [ ] None of the template's sample text is left

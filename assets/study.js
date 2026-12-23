@@ -5,7 +5,7 @@
 window.keepOffline = async (root, courses, say) => {
   if (!('caches' in window)) return say('This browser cannot keep pages for offline reading.');
   const cache = await caches.open('notes-1'), text = (url) => fetch(url).then((r) => (r.ok ? r.text() : ''));
-  const list = ['', 'index.html', 'study.html', 'catalog.js', 'outline.js', 'icon.svg', 'manifest.webmanifest', ...['theme', 'note', 'reader', 'home', 'search', 'study', 'draw', 'build', 'shell', 'study-page'].map((f) => `assets/${f}.js`), ...['note', 'reader', 'home', 'study'].map((f) => `assets/${f}.css`)].map((f) => root + f);
+  const list = ['', 'index.html', 'study.html', 'catalog.js', 'outline.js', 'icon.svg', 'manifest.webmanifest', ...['theme', 'note', 'reader', 'home', 'search', 'study', 'draw', 'build', 'shell', 'art', 'study-page'].map((f) => `assets/${f}.js`), ...['note', 'reader', 'home', 'study'].map((f) => `assets/${f}.css`)].map((f) => root + f);
   document.querySelectorAll('.skin').forEach((b) => list.push(`${root}assets/styles/${b.dataset.skin}.css`));
   list.push(...[...document.querySelectorAll('link.style-sheet')].map((l) => l.href));
   list.push(...performance.getEntriesByType('resource').map((r) => r.name).filter((u) => /jsdelivr|googleapis|gstatic/.test(u))); // fonts, formulas, structures
@@ -17,7 +17,7 @@ window.keepOffline = async (root, courses, say) => {
     }
   }
   // what draws formulas and structures comes from other addresses, and a page only asks for it when it needs it
-  const outside = async (sheet) => { try { const css = await text(sheet); return [sheet, ...[...css.matchAll(/url\(["']?([^"')]+?\.woff2)["']?\)/g)].map((m) => new URL(m[1], sheet).href)]; } catch { return [sheet]; } };
+  const outside = async (sheet) => { try { const css = await text(sheet); return [sheet, ...[...css.matchAll(/url\(["']?([^"')]+?\.woff2)["']?\)/g)].map((m) => new URL(m[1], sheet).href).filter((u) => !/\.\d+\.woff2$/.test(u))] /* not the hundreds of files with Chinese characters: those in use are in the list already */; } catch { return [sheet]; } };
   const fonts = /@import url\("([^"]+)"\)/.exec(await text(`${root}assets/note.css`))?.[1];
   const { KATEX, RDKIT } = window.reader;
   list.push(`${KATEX}katex.min.js`, `${KATEX}contrib/auto-render.min.js`, ...await outside(`${KATEX}katex.min.css`), ...(fonts ? await outside(fonts) : []), `${RDKIT}RDKit_minimal.js`, `${RDKIT}RDKit_minimal.wasm`);

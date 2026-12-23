@@ -314,6 +314,7 @@ def check_note(path, add, course=None, entry=None):
 READABLE = [(text, back, 4.5) for text, backs in {
     "ink": "bg surface side tint copy-bg", "muted": "bg surface side tint copy-bg", "move": "bg surface side",
     "copy": "surface copy-bg", "surface": "copy c1 c2 c3 c4 c5 c6 c7", **{f"c{n}": "bg surface side tint" for n in range(1, 8)}}.items() for back in backs.split()]
+READABLE += [(text, back, 4.5) for n in range(1, 8) for text, back in (("paper", f"k{n}"), (f"s{n}", f"k{n}"))] + [("paper", "spine", 4.5), ("s2", "spine", 4.5)]   # on the covers
 READABLE += [("arrow", "surface", 3), ("off", "bg", 3), ("off", "surface", 3), ("off", "side", 3)]
 
 
@@ -334,7 +335,7 @@ def check_styles(add):
     if not ids:
         add("assets/theme.js", ["the list of styles is missing or empty"])
     page = CSS + (ROOT / "index.html").read_text(encoding="utf-8")
-    needed = set(re.findall(r"var\(--([\w-]+)\)", page)) - set(re.findall(r"--([\w-]+):", CSS)) - {"c", "hue", "fig", "bar"} | {"move2", "plum", "kaki"}   # the last three are for drawings
+    needed = set(re.findall(r"var\(--([\w-]+)\)", page)) - set(re.findall(r"--([\w-]+):", CSS)) - {"c", "hue", "hue-k", "hue-s", "fig", "bar"} | {"move2", "plum", "kaki"} | {f"{ink}{n}" for ink in "cks" for n in range(1, 8)}   # for drawings, and the colors a course can have
     for path in sorted((ROOT / "assets/styles").glob("*.css")):
         if path.stem not in ids:
             add(path.relative_to(ROOT), ["not in the list at the top of assets/theme.js"])

@@ -4,7 +4,7 @@
   const { el, aria, inline, title, seal, cover, settings, watch, due, day, hash, toast } = window.reader;
   const { build, waiting, icon } = window.shell;
   const courses = window.CATALOG?.courses ?? [], main = document.querySelector('main');
-  const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+  const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`, art = (course) => window.coverArt?.(course.seal) ?? '';
   const setCurrent = build(main);
   settings(['Keep all notes for offline reading', () => window.keepOffline('', courses, (words) => toast(words, [], true))]);
   const foot = el('footer', {}, el('a', { href: 'courses/_template/note.html' }, 'Note template'), el('a', { href: 'https://github.com/sleepycloud-06/Notes/blob/main/AGENTS.md' }, 'Instructions for AI'), el('a', { href: 'https://github.com/sleepycloud-06/Notes' }, 'Repo'));
@@ -57,7 +57,7 @@
       const mates = all.filter((o) => o.course === x.course), i = mates.indexOf(x), next = done ? [...mates.slice(i + 1), ...mates.slice(0, i)].find((o) => !state(mine, o).finished) : null; // a finished note leads to the next one that is not
       const y = next ?? x, now = next ? state(mine, next) : s, spot = next ? now.here && now.seen : done ? null : at, whole = done && !next, part = now.sections[now.here - 1];
       cover(go, y.course.id);
-      go.replaceChildren(
+      go.replaceChildren(art(y.course),
         el('div', { className: 'what' }, title(el('h2'), `title:${y.page}`, y.note.title, false),
           el('p', {}, title(el('span', { className: 'of' }), `name:${y.course.id}`, y.course.name, false), whole ? 'You finished every note of this course' : next && !spot ? 'Next, after the note you finished' : part ? el('span', { innerHTML: `Section ${now.here} of ${now.sections.length}: ${inline(part.name)}` }) : el('span', { innerHTML: inline(at.h ?? '') }))),
         cells(now),
@@ -73,6 +73,14 @@
 
   const books = el('div', { className: 'books' });
   home.append(books);
+  // long courses take the whole width, and so does one that would stand alone beside a gap
+  const wide = new Set();
+  let row = [];
+  for (const course of [...courses, null]) {
+    const long = !course || course.notes.length > 12;
+    if (long && row.length % 2) wide.add(row.at(-1));
+    if (long) { row = []; wide.add(course); } else row.push(course);
+  }
   for (const course of courses) {
     const notes = all.filter((x) => x.course === course), sum = el('span', { className: 'sum' }), chart = aria(el('div', { className: 'chart' }), { role: 'group', label: `Sections of ${course.name}. Use the arrow keys` });
     chart.addEventListener('keydown', (e) => { // one stop for the whole chart; the arrows move inside it
@@ -91,7 +99,7 @@
       sum.textContent = done ? `${done} of ${plural(notes.length, 'note')} finished` : some ? `${some} of ${total} sections done` : plural(notes.length, 'note');
       chart.replaceChildren(...notes.map((x, i) => el('div', { className: 'pile' }, aria(el('a', { className: 'no', href: x.href, tabIndex: i ? -1 : 0, title: x.note.title }, number(x.note) || '–'), { label: plain(x.note.title) }), cells(states[i], !states[i].finished && states[i].seen?.at === last, x.href))));
     });
-    books.append(cover(el('section', { className: notes.length > 12 ? 'book wide' : 'book' }, el('a', { className: 'book-head', href: `#${course.id}` }, seal(el('span', { className: 'seal' }), course.id, course.seal), title(el('h2'), `name:${course.id}`, course.name, false), sum), chart), course.id));
+    books.append(cover(el('section', { className: `book${wide.has(course) ? ' wide' : ''}${notes.length > 12 ? ' long' : ''}` }, art(course), el('a', { className: 'book-head', href: `#${course.id}` }, seal(el('span', { className: 'seal' }), course.id, course.seal), title(el('h2'), `name:${course.id}`, course.name, false), sum), chart), course.id));
   }
   home.append(aria(el('p', { className: 'legend' }, 'Each square is a section:', el('span', {}, el('i'), 'not done'), el('span', {}, el('i', { className: 'on' }), 'done'), el('span', {}, el('i', { className: 'due' }), 'has a question to review'), el('span', {}, el('i', { className: 'here' }), 'you stopped here')), { hidden: true }));
 
@@ -122,7 +130,7 @@
     });
     const sub = [course.code, course.term].filter(Boolean).join(' · ') || plural(notes.length, 'note');
     views.set(course.id, cover(el('div', { className: 'view' },
-      el('header', { className: 'top' }, el('div', { className: 'name' }, seal(el('span', { className: 'seal' }), course.id, course.seal), title(el('h1'), `name:${course.id}`, course.name)), title(el('p', { className: 'sub' }), `sub:${course.id}`, sub, true, (html) => html.replace(/ · /g, '<i class="gap"></i>'))),
+      el('header', { className: 'top plate' }, art(course), el('div', { className: 'name' }, seal(el('span', { className: 'seal' }), course.id, course.seal), title(el('h1'), `name:${course.id}`, course.name)), title(el('p', { className: 'sub' }), `sub:${course.id}`, sub, true, (html) => html.replace(/ · /g, '<i class="gap"></i>'))),
       el('div', { className: 'choices' }, el('a', { className: 'plain', href: `study.html#keys/${course.id}` }, 'All key points'), el('a', { className: 'plain', href: `study.html#exam/${course.id}` }, 'Exam practice')),
       el('ol', { className: 'contents' }, ...rows)), course.id));
   }

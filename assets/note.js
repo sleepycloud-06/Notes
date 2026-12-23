@@ -11,7 +11,7 @@
   // reader.js holds what this page shares with the homepage; catalog.js knows the course and its other notes
   for (const sheet of ['reader', 'study']) document.head.append(Object.assign(document.createElement('link'), { rel: 'stylesheet', href: `${root}assets/${sheet}.css` }));
   await Promise.all([need('assets/reader.js'), need('assets/study.js'), need('catalog.js').catch(() => {})]);
-  await Promise.all([need('assets/build.js'), need('assets/shell.js')]);
+  await Promise.all([need('assets/build.js'), need('assets/shell.js'), need('assets/art.js').catch(() => {})]);
   const { el, aria, button, inline, title: named, seal, cover, change, watch, hash, due, study, trim } = window.reader;
   const { search: find, seek, seat, icon, small } = window.shell;
   cover(document.documentElement, folder); // the whole page wears the color of its course
@@ -34,6 +34,7 @@
     main.replaceChildren(...made.page);
   }
   const hero = main.querySelector('.hero');
+  hero.prepend(el('div', { className: 'plate' }, hero.querySelector('.kicker'), hero.querySelector('h1'), window.coverArt?.(course?.seal) ?? '')); // the title stands on the cover of the course
   build.answers(main, here);
 
   // ---------- parts: number ranges and the tiles under the title ----------

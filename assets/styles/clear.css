@@ -1,4 +1,4 @@
-/* Style: Clear. A white page, a pale side menu, and one strong color for each course.
+/* Style: Clear. A white page to read on, and around it covers printed in two inks, a pair for each course.
 
    A style holds the page background and every color, once for light and once for dark, and it never touches the notes.
    To make another one, copy this file, change the values, and add the file's name to the list at the top of ../theme.js.
@@ -8,7 +8,7 @@
   --bg: #ffffff;                              /* page color */
   --page: var(--bg);                          /* page background: that color, or a gradient or pattern on top of it */
   --surface: #ffffff;                         /* cards, menus, and the text on strong colors */
-  --side: #f5f7f8;                            /* the side menu */
+  --side: #f2f4f9;                            /* quiet panels */
   --line: #dfe4e7;                            /* thin lines */
   --tint: #eff3f5;                            /* quiet boxes, hovered rows */
   --off: #7f8a92;                             /* borders of controls */
@@ -16,7 +16,12 @@
   --ink: #1a2126;                             /* main text, and the lines of drawings */
   --muted: #56616a;                           /* secondary text */
   /* courses: the first course in catalog.js gets the first color, and so on; the reader can choose another */
-  --c1: #0f7549; --c2: #a3286a; --c3: #1d55b5; --c4: #a34a08; --c5: #0b7079; --c6: #6d43b0; --c7: #4d5a63;
+  --c1: #00694f; --c2: #b3154f; --c3: #2a3fbe; --c4: #6030b0; --c5: #04697a; --c6: #a83f00; --c7: #46535e;
+  /* covers, the side menu of a note, and seals: k is the ink of the whole sheet, s the second ink on it, --paper the text.
+     k1 and s1 belong to c1, and so on */
+  --k1: #00694f; --k2: #b3154f; --k3: #2a3fbe; --k4: #6030b0; --k5: #04697a; --k6: #a83f00; --k7: #46535e;
+  --s1: #ffc6d8; --s2: #ffd338; --s3: #6fe8c6; --s4: #c8f060; --s5: #ffd2b5; --s6: #ffe07a; --s7: #ffd338;
+  --paper: #ffffff; --spine: #1c1f5e;         /* the menu of the homepage; its second ink is s2 */
   /* drawings: notes name some of these ("the blue arrow"), so keep them green, blue, ochre, purple and brown */
   --move: #1f7a54;                            /* the part to look at */
   --arrow: #1c69b0;                           /* curved arrows */
@@ -28,7 +33,10 @@
   [data-theme="dark"] {
     --bg: #14181b; --surface: #1b2024; --side: #181d20; --line: #2f373c; --tint: #232a2f; --off: #7c8790;
     --ink: #dfe5e8; --muted: #a2adb5;
-    --c1: #6cc79d; --c2: #ee94c0; --c3: #8fb6f5; --c4: #eda769; --c5: #6cc5cd; --c6: #bfa3f0; --c7: #b4c0c8;
+    --c1: #6cc79d; --c2: #f590b4; --c3: #a3b1ff; --c4: #c6a5f2; --c5: #6cc5cd; --c6: #f2a56b; --c7: #b4c0c8;
+    --k1: #00533f; --k2: #8a1240; --k3: #25348f; --k4: #482585; --k5: #06525f; --k6: #8f3a06; --k7: #38434c;
+    --s1: #f5a9c2; --s2: #f2c62f; --s3: #63d6b6; --s4: #b9df58; --s5: #f2b48d; --s6: #f2d26a; --s7: #f2c62f;
+    --paper: #f4f6f8; --spine: #1a1c4a;
     --move: #74c9a2; --arrow: #7db7ec; --move2: #d6b96c; --plum: #cda3da; --kaki: #e5a677;
     --copy: #f39480; --copy-bg: #2b1f1d; --copy-line: #74433a;
   }
