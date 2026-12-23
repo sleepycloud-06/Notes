@@ -11,6 +11,7 @@ The reason is easy: {Fe^2+} is oxidized easily. If one {Fe^2+} is missing, two o
 3. **Subtract** twice the first from the second: b = 2 − 1.86 = 0.14, a = 0.79.
 4. **Share:** 0.14/0.93 = **15 %** of the iron is {Fe^3+}, and 7 % of the places are empty.
 
+---
 NiO shows almost no such deviation, because {Ni^3+} is much harder to make.
 
 ## Metal or insulator? | Weller 25.5, 25.10(b)

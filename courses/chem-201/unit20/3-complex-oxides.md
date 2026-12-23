@@ -20,6 +20,7 @@ A simple ionic model predicts *normal* for all. Many are not, and LFSE tells why
 2. **{ZnFe2O4}:** neither ion has a LFSE. {Zn^2+} likes four covalent bonds and takes A: **normal**.
 3. **Magnetism:** in {NiFe2O4} the iron spins in A and B point against each other and cancel. The two unpaired electrons of {Ni^2+} are left over: a **ferrimagnet**, attracted by a magnet.
 
+---
 **Magnetite**, {Fe3O4}, is inverse. In its octahedra {Fe^2+} and {Fe^3+} sit side by side, and an electron hops between them millions of times in a second. So it conducts a million times better than {Fe2O3}. Ferrites are used where a magnet must *not* conduct, such as in transformers and antennas.
 
 ### 讲解: 正尖晶石还是反尖晶石

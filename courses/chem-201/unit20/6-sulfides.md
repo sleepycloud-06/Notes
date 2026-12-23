@@ -58,7 +58,7 @@ guest :: comes in as a cation, its electron goes to the d band
 reversible :: the slab does not change
 
 ### Sulfides
-{FeS2}: {Fe^2+} and {S2^2-}
+{FeS2} :: {Fe^2+} and {S2^2-}
 structures :: tetrahedra, NiAs, layers
 gap :: smaller than in oxides
 
