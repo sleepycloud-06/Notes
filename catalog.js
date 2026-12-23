@@ -296,6 +296,13 @@ window.CATALOG = {
           "covers": "Weller chapters 27 and 31: the twelve principles, E-factor and atom economy, hazard and risk, alkene metathesis, asymmetric hydrogenation, hydroformylation, Wacker and Sharpless oxidation, palladium couplings, carbonylation, solid catalysts, ammonia, sulfuric acid and Fischer–Tropsch, the catalytic converter, zeolites and polymerization, with problems in exam style.",
           "topics": ["green chemistry", "E-factor", "atom economy", "hazard", "risk", "supercritical CO2", "ionic liquid", "catalyst", "turnover frequency", "metathesis", "Grubbs", "hydrogenation", "enantiomeric excess", "hydroformylation", "Wacker process", "Sharpless epoxidation", "Heck", "Suzuki", "Monsanto process", "Cativa", "heterogeneous catalysis", "chemisorption", "volcano plot", "Haber–Bosch", "contact process", "Fischer–Tropsch", "catalytic converter", "zeolite", "shape selectivity", "Ziegler–Natta", "metallocene", "tacticity", "绿色化学", "催化", "原子经济性", "沸石", "聚合"],
           "updated": "2026-12-22"
+        },
+        {
+          "file": "unit23-nano-and-porous.html",
+          "title": "Unit 23: Nanomaterials and Porous Frameworks",
+          "covers": "Weller chapters 28 and 29 (with 25.16 and 25.17): surface and size, nucleation and growth, gold and silver particles, quantum dots, plasmons, nanotubes, graphene, quantum wells, mesoporous silica and composites, zeolites and clays, metal–organic frameworks, isotherms, gas storage and carbon capture, with problems in exam style.",
+          "topics": ["nanoparticle", "surface-to-volume ratio", "nucleation", "Ostwald ripening", "capping agent", "core–shell", "quantum dot", "quantum confinement", "plasmon", "carbon nanotube", "graphene", "quantum well", "superlattice", "mesoporous silica", "MCM-41", "zeolite", "Löwenstein rule", "structure-directing agent", "ion exchange", "molecular sieve", "clay", "MOF", "MOF-5", "HKUST-1", "ZIF-8", "UiO-66", "COF", "HOF", "isotherm", "working capacity", "carbon capture", "纳米材料", "量子点", "石墨烯", "沸石", "金属有机框架", "吸附"],
+          "updated": "2026-12-22"
         }
       ]
     }

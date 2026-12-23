@@ -41,7 +41,7 @@ The channel prefers {K+} by a factor of 10^4. And because the binding is weak, 1
 选择性约 10^4，而且结合弱，所以通过得很快。
 
 ## Calcium: a signal | Weller 26.5
-Inside a cell there is almost no free {Ca^2+}, only 10^-7 mol/L. That is 10 000 times less than outside. When a signal opens a channel, {Ca^2+} rushes in. The concentration rises a hundredfold in a moment, and proteins notice it. **Calmodulin** binds four {Ca^2+}, changes its shape and switches on other enzymes. **Troponin C** does the same in muscle: every movement you make starts this way.
+Inside a cell there is almost no free {Ca^2+}, only 10^-7 mol/L. That is 10,000 times less than outside. When a signal opens a channel, {Ca^2+} rushes in. The concentration rises a hundredfold in a moment, and proteins notice it. **Calmodulin** binds four {Ca^2+}, changes its shape and switches on other enzymes. **Troponin C** does the same in muscle: every movement you make starts this way.
 
 Why {Ca^2+} and not {Mg^2+}?
 

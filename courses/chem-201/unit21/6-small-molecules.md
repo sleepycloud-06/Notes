@@ -10,7 +10,7 @@ Cobalt sits in a **corrin** ring, a relative of porphyrin. In the coenzyme the s
 **It makes radicals.** The Co–C bond is weak, about 130 kJ/mol. It breaks into Co(II) and R–{CH2}·. This radical takes an H atom from the substrate, the substrate rearranges, and H comes back. Iron would not do: it would need the unstable state Fe(I).
 
 ## {H2} and {CH4} | Weller 26.11(c), 26.13
-**Hydrogenases** make or split {H2} up to 10 000 times per second, without platinum. The active site has two metal ions, Fe with Fe, or Ni with Fe. Their ligands are a surprise: **CO and {CN-}**. These strong-field ligands keep iron in a low-spin, low oxidation state, as in organometallic chemistry ([Unit 12](https://sleepycloud-06.github.io/Notes/courses/chem-201/unit12-organometallics.html)).
+**Hydrogenases** make or split {H2} up to 10,000 times per second, without platinum. The active site has two metal ions, Fe with Fe, or Ni with Fe. Their ligands are a surprise: **CO and {CN-}**. These strong-field ligands keep iron in a low-spin, low oxidation state, as in organometallic chemistry ([Unit 12](https://sleepycloud-06.github.io/Notes/courses/chem-201/unit12-organometallics.html)).
 
 {H2} is split in an uneven way (**heterolysis**): iron takes {H-}, a nitrogen base beside it takes {H+}. A Lewis acid and a base that are kept apart: a frustrated pair ([Unit 5](https://sleepycloud-06.github.io/Notes/courses/chem-201/unit5-acids-bases.html)).
 
