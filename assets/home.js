@@ -19,8 +19,8 @@
     return { course, note, page, href: `courses/${page}`, sections: (window.OUTLINE?.[page] ?? []).map(([name, questions]) => ({ name: sayTitle(name), questions, key: hash(name) })) };
   }));
   const byPage = new Map(all.map((x) => [x.page, x]));
-  const number = (note) => /^(?:ch|chapter|unit|week|lecture)-?0*(\d+)/i.exec(note.file)?.[1] ?? '';
-  const short = (html) => html.replace(/^(?:Unit|Chapter|Week|Lecture) \d+: /, ''); // the number already stands beside it
+  const number = (note) => { const [, kind, no] = /^(ch|chapter|unit|week|lecture|honors)-?0*(\d+)/i.exec(note.file) ?? []; return !no ? '' : kind === 'honors' ? `H${no}` : no; };
+  const short = (html) => html.replace(/^(?:Unit|Chapter|Week|Lecture|Honors) \d+: /, ''); // the number already stands beside it
   const newest = (mine) => Object.entries(mine.places).filter(([page, x]) => byPage.has(page) && x.at).sort(([, a], [, b]) => b.at - a.at)[0];
   /** How far a note is: its sections, which are done, and which have a question to ask again. */
   const state = (mine, x) => {
