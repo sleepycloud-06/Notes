@@ -1,0 +1,19 @@
+/* Style: Graph paper by day, blackboard by night. The grid is drawn with two gradients. zhihu.css explains each value. */
+:root {
+  --bg: #f3f7f8; --page: linear-gradient(#dde8ec 1px, transparent 1px) 0 0 / 24px 24px, linear-gradient(90deg, #dde8ec 1px, transparent 1px) 0 0 / 24px 24px, #f3f7f8;
+  --surface: #ffffff; --side: #ffffff; --edge: #cfdde2; --shadow: none;
+  --line: #dde7ea; --tint: #e0f0f1; --off: #71838b;
+  --ink: #14222a; --muted: #4f626b;
+  --move: #0b636d; --fret: transparent; --arrow: #b8490f; --move2: #6d6a1c; --plum: #7b4a97; --kaki: #94541a;
+  --copy: #b3342a; --copy-bg: #fdf1ef; --copy-line: #e8b5ae;
+}
+@media screen {
+  [data-theme="dark"] {
+    --bg: #1a2a25; --page: linear-gradient(#22352f 1px, transparent 1px) 0 0 / 24px 24px, linear-gradient(90deg, #22352f 1px, transparent 1px) 0 0 / 24px 24px, #1a2a25;
+    --surface: #20332d; --side: #1d2e29; --edge: #36514a; --shadow: none;
+    --line: #36514a; --tint: #2b433b; --off: #86a096;
+    --ink: #eef4ee; --muted: #b1c4bb;
+    --move: #f2d680; --fret: transparent; --arrow: #93d3f2; --move2: #e2c58b; --plum: #e0bdf0; --kaki: #f5b98a;
+    --copy: #ff9f8c; --copy-bg: #42292a; --copy-line: #935048;
+  }
+}
