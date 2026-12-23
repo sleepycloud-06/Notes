@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Checks every note, catalog.js and the styles, and brings outline.js up to date. Run it before committing: python3 tools/check.py
+"""Checks every note, catalog.js, links.js and the styles, and brings outline.js and points.js up to date. Run it before committing: python3 tools/check.py
 Notes are read the way assets/note.js reads them. With RDKit installed (pip install rdkit), structures are checked too."""
+import difflib
 import json
 import re
 import sys
@@ -403,36 +404,131 @@ def check_words(add):
 
 
 # ---------- outline.js: the sections of every note, so that the homepage can show progress without loading the notes ----------
-def outline(path):
-    """[section title, number of questions, 1 if it holds exam-style problems] for each section."""
+# ---------- points.js: also their cards, and which of them refer to each other, for the map ----------
+SHARED = re.compile(r"\[|(common (confusions|mistakes)|traps|before you go on|the plan of this lecture|why these steps|how to use this (paper|section)|what (earns the points|the keys look for))$", re.I)   # cards that every note has: no points of their own
+
+
+def sections_of(path):
+    """The sections and cards of a note, numbered the way assets/build.js numbers them: [title, questions, cards, text], with [title, text] for a card."""
     source = path.read_text(encoding="utf-8")
     found = re.search(r'<script type="text/note"([^>]*)>(.*?)</script>', source, re.S)
     parts = (re.search(r'data-parts="([^"]*)"', found.group(1)) or ["", ""])[1].split()
     text = "\n".join([found.group(2)] + [(path.parent / p).read_text(encoding="utf-8") for p in parts])
-    sections, kind = [], ""
+    sections, kind, markup = [], "", False
     for line in text.split("---", 2)[2].splitlines():
         line = line.strip()
+        markup = bool(line) and (markup or line.startswith("<"))   # a drawing or a program runs to the next empty line
+        here = None if not sections else sections[-1][2][-1] if sections[-1][2] else sections[-1]
+        if markup or line.startswith("!draw"):
+            continue
         if line.startswith("# "):
-            title = line[2:].strip().split(" | ")[0].strip()
-            sections.append([title, 0, int(bool(re.search("exam", title, re.I)))])
+            sections.append([line[2:].strip().split(" | ")[0].strip(), 0, [], ""])
             kind = ""
         elif line.startswith("## "):
             kind = line[3:].strip()
-        elif line.startswith("? ") and kind.startswith("[practice]") and sections:
-            sections[-1][1] += 1
+            if sections:
+                sections[-1][2].append([kind.split(" | ")[0].strip(), ""])
+        elif here:
+            here[-1] += line + "\n"
+            if line.startswith("? ") and kind.startswith("[practice]"):
+                sections[-1][1] += 1
     return sections
 
 
-def write_outline(courses):
-    pages = {f"{c['id']}/{n['file']}": outline(ROOT / "courses" / c["id"] / n["file"]) for c in courses for n in c["notes"]}
-    rows = ",\n".join(f"{json.dumps(page)}: {json.dumps(found, ensure_ascii=False, separators=(',', ':'))}" for page, found in pages.items())
-    text = ("/* The sections of every note: title, number of questions, and 1 for exam-style problems.\n"
-            "   tools/check.py writes this file. Do not edit it by hand. */\n"
-            f"window.OUTLINE = {{\n{rows}\n}};\n")
-    file = ROOT / "outline.js"
+def exam(title):
+    return int(bool(re.search("exam", title, re.I)))
+
+
+LINK = re.compile(r"\[([^\]]*)\]\(([^)\s]+)\)")
+MENTION = re.compile(r"\b(?:([A-Z][a-z]+ \w+), )?(?:Unit|Chapter)s? (\d+(?:(?:, | and |, and | to |–)\d+)*)(?:, section (\d+))?")
+EMPTY = re.compile(r"(used in|used for|go to|see|see also|more about|more problems|explained from|example|from|in)\b[^a-z]*", re.I)   # a sentence that says no more than where to look
+
+
+def sentence(line, start, end):
+    """The sentence of a line that holds a reference, without the marks of its links, if it says why the two belong together."""
+    if line.startswith("|"):   # only this cell of the table
+        left, right = line.rfind("|", 0, start) + 1, line.find("|", end)
+        line, start, end = line[left:right], start - left, end - left
+    ends = [m.end() for m in re.finditer(r"(?<=[a-z0-9)}\]*”])[.!?]\)? +(?=[^a-z])|[。！？](?!$)", line) if m.end() <= start or m.start() >= end]
+    ends = [e for e in ends if line[:e].count("\\(") == line[:e].count("\\)") and line[:e].count("\\[") == line[:e].count("\\]")]
+    first, last = max([e for e in ends if e <= start], default=0), min([e for e in ends if e >= end], default=len(line))
+    words = LINK.sub(r"\1", re.sub(r"^(- |\d+\. |: |\? |!\w+ |\*\*(Why|Use|Used|So|Note):\*\* )+", "", line[first:last].strip())).strip()
+    if words.count("**") % 2:
+        words = words.replace("**", "")
+    said = MENTION.sub("", EMPTY.sub("", LINK.sub("", line[first:last])))
+    return words if len(re.findall(r"[A-Za-z]{2,}|[\u3400-\u9fff]{2}", said)) > 5 and len(words) <= 300 else ""
+
+
+def references(page, sections, pages, codes):
+    """What a note refers to: [section, card, page, section, card, the sentence that does it], where 0 stands for the whole section or note."""
+    found, numbers = {}, {(other.split("/")[0], int(m[1])): other for other in pages if (m := re.search(r"/(?:unit|ch|chapter|week|lecture)-?(\d+)", other))}
+    for s, (_, _, cards, own) in enumerate(sections, 1):
+        for c, line in ((c, line) for c, text in enumerate([own] + [card[1] for card in cards]) for line in text.splitlines()):
+            targets = []
+            for link in LINK.finditer(line):
+                there, _, spot = link[2].partition("#")
+                m = re.search(r"([a-z0-9-]+/[a-z0-9-]+\.html)$", there.split("?")[0])
+                to = page if not there else m[1] if m and m[1] in pages else None
+                at = re.fullmatch(r"s(\d+)(?:-c(\d+))?", spot)
+                if to and (to != page or at):
+                    targets.append((link, to, int(at[1]) if at else 0, int(at[2] or 0) if at else 0))
+            for name in MENTION.finditer(LINK.sub(lambda link: " " * len(link[0]), line)):   # named without a link
+                named = {int(n) for n in re.findall(r"\d+", name[2])} | {n for a, b in re.findall(r"(\d+)(?: to |–)(\d+)", name[2]) for n in range(int(a), int(b))}
+                others = [numbers.get((codes.get(name[1], page.split("/")[0]), n), page) for n in sorted(named)]
+                targets += [(name, other, int(name[3] or 0) if len(others) == 1 else 0, 0) for other in others if other != page]
+            for where, *to in targets:
+                if to != [page, s, c] and to != [page, s, 0]:
+                    key, words = (s, c, *to), sentence(line, *where.span())
+                    if not found.get(key) or (words and re.search(r"[\u3400-\u9fff]", found[key])):   # English, if there is a choice
+                        found[key] = words
+    return [[*key, *([words] if words else [])] for key, words in sorted(found.items())]
+
+
+def write(name, text):
+    file = ROOT / name
     if not file.is_file() or file.read_text(encoding="utf-8") != text:
         file.write_text(text, encoding="utf-8")
-        print("outline.js was brought up to date: commit it together with the note.")
+        print(f"{name} was brought up to date: commit it together with the note.")
+
+
+def write_outline(courses):
+    pages = {f"{c['id']}/{n['file']}": sections_of(ROOT / "courses" / c["id"] / n["file"]) for c in courses for n in c["notes"]}
+    codes = {c.get("code", "").split(" / ")[0]: c["id"] for c in courses}   # "Chem 220, Chapter 5" in a note of another course
+    table = lambda rows: ",\n".join(f"{json.dumps(page)}: {json.dumps(found, ensure_ascii=False, separators=(',', ':'))}" for page, found in rows.items())
+    write("outline.js", "/* The sections of every note: title, number of questions, and 1 for exam-style problems.\n"
+          "   tools/check.py writes this file. Do not edit it by hand. */\n"
+          f"window.OUTLINE = {{\n{table({page: [[title, n, exam(title)] for title, n, _, _ in found] for page, found in pages.items()})}\n}};\n")
+    points = {page: [[title, exam(title), ["" if SHARED.match(card) else card for card, _ in cards]] for title, _, cards, _ in found] for page, found in pages.items()}
+    write("points.js", "/* For the map. POINTS: the sections of every note with 1 for exam-style problems, and the titles of their cards (\"\" for one that every\n"
+          "   section has). REFERENCES: which of them name each other, as section, card, note, section, card, and the sentence; 0 stands for all of it.\n"
+          "   tools/check.py writes this file. Do not edit it by hand. */\n"
+          f"window.POINTS = {{\n{table(points)}\n}};\nwindow.REFERENCES = {{\n{table({page: references(page, found, pages, codes) for page, found in pages.items()})}\n}};\n")
+    return points
+
+
+# ---------- links.js: the connections between courses ----------
+def check_links(points, add):
+    """Every connection has a reason and two ends that exist, in two different courses."""
+    try:
+        links = json.loads((ROOT / "links.js").read_text(encoding="utf-8").split("window.LINKS =", 1)[1].strip().rstrip(";"))
+    except (OSError, IndexError, ValueError) as e:
+        return add("links.js", [f"cannot be read: {e}"])
+    spots, seen, errors = {}, set(), []
+    for page, sections in points.items():
+        for title, _, cards in sections:
+            for end in [page, f"{page} | {title}"] + [f"{page} | {title} | {card}" for card in cards if card]:
+                spots[end] = spots.get(end, 0) + (end != page)
+    for link in links:
+        ends = [link.get("from", ""), link.get("to", "")]
+        errors += [f"there is no {end}" + ("; is it " + near[0] + "?" if (near := difflib.get_close_matches(end, spots, 1)) else "") for end in ends if end not in spots]
+        errors += [f"{end} stands there twice, so nobody can tell which one is meant" for end in ends if spots.get(end, 0) > 1]
+        if ends[0].split("/")[0] == ends[1].split("/")[0]:
+            errors.append(f"{ends[0]} and {ends[1]} are in the same course: write a link into the note instead")
+        if tuple(sorted(ends)) in seen:
+            errors.append(f"{ends[0]} and {ends[1]} are connected twice")
+        seen.add(tuple(sorted(ends)))
+        errors += check_text(link.get("why", "")) if link.get("why", "").strip() else [f"{ends[0]} and {ends[1]}: say why they belong together"]
+    add("links.js", errors)
 
 
 def main():
@@ -478,16 +574,16 @@ def main():
             add(path.relative_to(ROOT), ["no note uses this file; keep course materials out of this public repo"])
     styles = check_styles(add)
     check_words(add)
+    try:
+        check_links(write_outline(courses), add)
+    except (OSError, AttributeError, KeyError, IndexError) as e:   # the problem itself is already in the list
+        print(f"outline.js and points.js were not updated: {e}")
     for where, errors in problems.items():
         print(where, *(f"  - {e}" for e in errors), sep="\n")
     if HINTS:
         print("Worth a look (fine for a cheat sheet):", *(f"  - {h}" for h in HINTS), sep="\n")
     if not Chem and any("!draw" in p.read_text(encoding="utf-8") for p in PARTS | listed if p.is_file()):
         print("Structures were not checked: that needs RDKit (pip install rdkit)")
-    try:
-        write_outline(courses)
-    except (OSError, AttributeError, KeyError, IndexError) as e:   # the problem itself is already in the list
-        print(f"outline.js was not updated: {e}")
     if problems:
         sys.exit(f"\n{sum(map(len, problems.values()))} problem(s) to fix")
     print(f"All good: {count} note(s) in {len(courses)} course(s), {styles} style(s)")
