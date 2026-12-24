@@ -341,7 +341,9 @@ window.reader = (() => {
   function panel() {
     const file = el('input', { type: 'file', accept: '.json,application/json', hidden: true, onchange: () => file.files[0] && restore(file.files[0]) });
     const row = ([label, go]) => button(label, () => { close(); go(); }), help = ([, , where]) => where === 'help';
-    open(el('div', { className: 'settings' }, el('b', {}, say('Style')), window.stylePicker?.() ?? '', window.themeSwitch?.() ?? '', window.textSize?.() ?? '', window.languageSwitch?.(leave) ?? '', chinese(),
+    const shut = aria(button(picture('<path d="M6 6L18 18M18 6L6 18"/>'), close, 'shut'), { label: say('Close') });
+    shut.title = say('Close');
+    open(el('div', { className: 'settings' }, el('div', { className: 'pop-head' }, el('b', {}, say('Settings')), shut), el('b', {}, say('Style')), window.stylePicker?.() ?? '', window.themeSwitch?.() ?? '', window.textSize?.() ?? '', window.languageSwitch?.(leave) ?? '', chinese(),
       row([say('Edit titles and icons'), () => editing(true)]), ...extras.filter((x) => !help(x)).map(row),
       el('b', {}, say('Your marks, notes and progress')), syncing(),
       row([say('Back up my changes'), backup]), button(say('Load a backup'), () => file.click()), file,
