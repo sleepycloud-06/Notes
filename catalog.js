@@ -361,6 +361,7 @@ window.CATALOG = {
           "file": "unit15-boron-carbon-groups.html",
           "title": "Unit 15: The Boron and Carbon Groups",
           "covers": "Weller chapters 14 and 15 in detail: diborane and its cleavage, tetrahydridoborate, boron halides, borates, boron–nitrogen compounds, borides, the reason behind Wade's rules, carboranes, aluminum to thallium, forms and compounds of carbon, pure silicon, silanes, clays, glass, silicones, and tin, lead and heavy double bonds, with problems in exam style.",
+          "zh": "详讲 Weller 第 14 和 15 章：乙硼烷和它的裂解、四氢硼酸根、硼的卤化物、硼酸盐、硼氮化合物、硼化物、Wade 规则背后的原因、碳硼烷、铝到铊、碳的各种形式和化合物、纯硅、硅烷、黏土、玻璃、硅酮，以及锡、铅和重元素的双键，附考试风格的题。",
           "topics": ["boron", "diborane", "borohydride", "hydroboration", "boron trihalide", "borate", "borazine", "boron nitride", "boride", "Wade's rules", "carborane", "dicarbollide", "aluminum", "gallium", "indium", "thallium", "inert pair", "diamond", "graphite", "intercalation", "fullerene", "carbide", "cyanide", "silicon", "silane", "hydrosilylation", "clay", "mica", "glass", "silicone", "tin", "lead", "stannylene", "硼", "铝", "碳", "硅", "锡", "铅", "硅酸盐", "硼烷"],
           "updated": "2026-12-23"
         },
@@ -368,6 +369,7 @@ window.CATALOG = {
           "file": "unit16-nitrogen-oxygen-groups.html",
           "title": "Unit 16: The Nitrogen and Oxygen Groups",
           "covers": "Weller chapters 16 and 17 in detail: why nitrogen is inert, hydrazine, nitrides and azides, the oxides and acids of nitrogen, forms and compounds of phosphorus, condensed phosphates and phosphazenes, arsenic to bismuth, dioxygen and its spin states, ozone and peroxide, sulfur, selenium and tellurium, metal sulfides, sulfur–nitrogen rings and the oxoanions of sulfur, with problems in exam style.",
+          "zh": "详讲 Weller 第 16 和 17 章：氮为什么惰性、肼、氮化物和叠氮化物、氮的氧化物和酸、磷的各种形式和化合物、多磷酸盐和磷腈、砷到铋、氧气和它的自旋态、臭氧和过氧化氢、硫、硒和碲、金属硫化物、硫氮环，以及硫的含氧酸根，附考试风格的题。",
           "topics": ["nitrogen", "ammonia", "hydrazine", "azide", "nitride", "nitric oxide", "nitrogen dioxide", "nitrite", "nitrate", "aqua regia", "phosphorus", "phosphine", "phosphorus pentachloride", "polyphosphate", "phosphazene", "phosphides", "arsenic", "antimony", "bismuth", "dioxygen", "singlet oxygen", "ozone", "hydrogen peroxide", "superoxide", "sulfur", "selenium", "tellurium", "sulfide", "sulfuric acid", "thiosulfate", "dithionite", "peroxodisulfate", "氮", "磷", "砷", "氧", "硫", "臭氧", "过氧化氢", "硝酸"],
           "updated": "2026-12-23"
         },
@@ -375,6 +377,7 @@ window.CATALOG = {
           "file": "unit17-halogens-noble-gases.html",
           "title": "Unit 17: The Halogens and the Noble Gases",
           "covers": "Weller chapters 18 and 19 in detail: recovery of the halogens, why fluorine is the strongest oxidant, pseudohalogens, the special effects of fluorine, fluorocarbons and ozone, interhalogens and polyiodides, halogen oxides and oxoanions with their potentials and rates, the noble gases as elements, and the chemistry of xenon, with problems in exam style.",
+          "zh": "详讲 Weller 第 18 和 19 章：卤素的制取、氟为什么是最强的氧化剂、拟卤素、氟的特殊效应、碳氟化合物和臭氧、卤素互化物和多碘离子、卤素的氧化物和含氧酸根（电势和速率）、稀有气体单质，以及氙的化学，附考试风格的题。",
           "topics": ["halogen", "fluorine", "chlorine", "bromine", "iodine", "chloralkali", "pseudohalogen", "cyanogen", "thiocyanate", "hydrogen fluoride", "fluorocarbon", "CFC", "ozone layer", "PTFE", "interhalogen", "bromine trifluoride", "triiodide", "polyiodide", "chlorine dioxide", "hypochlorite", "chlorate", "perchlorate", "periodic acid", "Frost diagram", "noble gas", "helium", "radon", "xenon difluoride", "xenon hexafluoride", "xenon trioxide", "perxenate", "matrix isolation", "卤素", "氟", "氯碱工业", "臭氧层", "稀有气体", "氙"],
           "updated": "2026-12-23"
         },
@@ -382,6 +385,7 @@ window.CATALOG = {
           "file": "unit18-d-block-elements.html",
           "title": "Unit 18: The d-Block Elements",
           "covers": "Weller chapter 20, all thirty metals of the d block: ores and recovery, trends in size, melting point and oxidation state, relativity, the oxo wall, then group by group from scandium to mercury, polyoxometallates, the many states of manganese and iron, cobalt and its ligands, coinage metals, mercury in nature, organometallic chemistry across the block and the 6d elements, with problems in exam style.",
+          "zh": "Weller 第 20 章，d 区全部三十种金属：矿石和提取，大小、熔点和氧化态的趋势，相对论效应，氧墙，然后从钪到汞一族一族地讲，多金属氧酸盐，锰和铁的许多氧化态，钴和它的配体，铸币金属，自然界里的汞，整个 d 区的金属有机化学，以及 6d 元素，附考试风格的题。",
           "topics": ["d block", "transition metals", "ores", "melting point", "relativistic effects", "oxo wall", "titanium", "zirconium", "hafnium", "vanadium", "vanadyl", "chromium", "dichromate", "molybdenum", "tungsten", "polyoxometallate", "Keggin", "manganese", "permanganate", "technetium", "rhenium", "iron", "rust", "ruthenium", "osmium tetroxide", "cobalt", "nickel", "Mond process", "palladium", "platinum", "copper", "silver", "gold", "zinc", "cadmium", "mercury", "methylmercury", "cadmium yellow", "seaborgium", "d区元素", "过渡金属", "钒", "铬", "锰", "铁", "多金属氧酸盐", "汞"],
           "updated": "2026-12-23"
         },
@@ -389,6 +393,7 @@ window.CATALOG = {
           "file": "unit19-f-block.html",
           "title": "Unit 19: The f Block",
           "covers": "Weller chapter 21: lanthanoids and actinoids, buried 4f and wider 5f orbitals, the lanthanoid contraction, oxidation states, separation, compounds and complexes, the uranyl ion, uranium chemistry, nuclear fuel and the heavy actinoids, with problems in exam style.",
+          "zh": "Weller 第 21 章：镧系和锕系元素、埋在里面的 4f 和伸得更远的 5f 轨道、镧系收缩、氧化态、分离、化合物和配合物、铀酰离子、铀的化学、核燃料和重锕系元素，附考试风格的题。",
           "topics": ["lanthanoids", "lanthanides", "actinoids", "actinides", "rare earths", "4f orbitals", "5f orbitals", "lanthanoid contraction", "europium", "cerium", "ion exchange", "solvent extraction", "neodymium magnets", "uranyl", "Frost diagram", "uranium hexafluoride", "enrichment", "fission", "plutonium", "americium", "镧系元素", "锕系元素", "稀土", "镧系收缩", "铀酰离子", "核燃料"],
           "updated": "2026-12-23"
         },
@@ -396,6 +401,7 @@ window.CATALOG = {
           "file": "unit20-solid-state.html",
           "title": "Unit 20: Advanced Solid-State Chemistry",
           "covers": "Weller chapter 25: making solids, solid solutions, alloys and Zintl phases, shear planes, 3d monoxides, corundum, spinels, rhenium trioxide, perovskites and layered cuprates, glasses, nitrides and fluorides, layered sulfides and intercalation, fullerides, one-dimensional metals and molecular magnets, with problems in exam style.",
+          "zh": "Weller 第 25 章：固体的制备、固溶体、合金和 Zintl 相、剪切面、3d 金属的一氧化物、刚玉、尖晶石、三氧化铼、钙钛矿和层状铜酸盐、玻璃、氮化物和氟化物、层状硫化物和插层、富勒烯化物、一维金属和分子磁体，附考试风格的题。",
           "topics": ["solid-state synthesis", "chemical vapour transport", "hydrothermal synthesis", "solid solution", "alloy", "Zintl phase", "shear plane", "nonstoichiometry", "monoxides", "hopping", "antiferromagnetism", "corundum", "spinel", "rhenium trioxide", "tungsten bronze", "perovskite", "barium titanate", "ferroelectric", "piezoelectric", "cuprate", "glass", "Zachariasen", "nitride", "oxide-nitride", "intercalation", "Chevrel phase", "fulleride", "KCP", "Peierls", "single-molecule magnet", "固体化学", "钙钛矿", "尖晶石", "玻璃", "插层"],
           "updated": "2026-12-23"
         },
@@ -403,6 +409,7 @@ window.CATALOG = {
           "file": "unit21-life-and-medicine.html",
           "title": "Unit 21: Metals in Life and Medicine",
           "covers": "Weller chapters 26 and 32: ions across membranes, calcium signals, the ligands of proteins, iron uptake, hemoglobin, cytochromes, iron–sulfur clusters and blue copper, zinc enzymes, cytochrome P450, photosynthesis, vitamin B12, hydrogenase and nitrogenase, and inorganic medicines from cisplatin to MRI, malaria, antiviral complexes and nanoparticles, with problems in exam style.",
+          "zh": "Weller 第 26 和 32 章：跨膜的离子、钙信号、蛋白质的配体、铁的吸收、血红蛋白、细胞色素、铁硫簇和蓝铜、锌酶、细胞色素 P450、光合作用、维生素 B12、氢化酶和固氮酶，以及从顺铂到 MRI、疟疾、抗病毒配合物和纳米颗粒的无机药物，附考试风格的题。",
           "topics": ["bioinorganic chemistry", "ion channel", "sodium pump", "calmodulin", "siderophore", "transferrin", "ferritin", "myoglobin", "hemoglobin", "cooperativity", "hemocyanin", "cytochrome", "iron–sulfur cluster", "blue copper", "carbonic anhydrase", "carboxypeptidase", "cytochrome P450", "compound I", "cytochrome c oxidase", "oxygen-evolving complex", "cobalamin", "hydrogenase", "nitrogenase", "FeMoco", "molybdenum enzymes", "zinc finger", "cisplatin", "gold drugs", "MRI contrast agent", "technetium", "chelation therapy", "malaria", "hemozoin", "ferroquine", "antiviral", "directed evolution", "drug delivery", "生物无机化学", "血红蛋白", "铁硫簇", "固氮酶", "顺铂"],
           "updated": "2026-12-23"
         },
