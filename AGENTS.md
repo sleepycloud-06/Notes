@@ -10,7 +10,7 @@ If the owner asks for a new style instead of a note, go to "Adding a style".
 
 **The owner writes in these notes.** Stars, highlights, written notes and renamed titles are kept in the owner's browsers, never in this repo, and are tied to the words of each paragraph, heading and drawing. So do not reword, split or merge existing text without a reason. A small correction is fine, because the mark follows it.
 
-**Notes are in English and in Chinese.** The owner changes the language in the settings, and the whole note changes with it. So a new note needs its Chinese, and when you change a text, its Chinese has to follow (see "English and Chinese"). Two courses are in English only for now, because the owner wants to leave them: Math 185 and Computational Chemistry. Do not translate them unless you are asked.
+**Notes are in English and in Chinese.** The owner changes the language in the settings, and the whole note changes with it. So a new note needs its Chinese, and when you change a text, its Chinese has to follow (see "English and Chinese").
 
 ## Files
 
@@ -235,7 +235,7 @@ To change an existing style, edit only its file. To remove one, delete its file 
 
 The owner switches between English and Chinese in the settings. This changes everything: the menus, the titles, the text of the notes, their questions and answers, and the words in the drawings.
 
-Every note of Chem 201, Chem 220, Chem 221 and Phys 142 has its Chinese. Math 185 and Computational Chemistry stay in English until the owner asks for more. `tools/check.py` names what is missing as a hint, not as an error, and on the page a text without Chinese stays English.
+Every note of Chem 201, Chem 220, Chem 221 and Phys 142 has its Chinese. `tools/check.py` names what is missing as a hint, not as an error, and on the page a text without Chinese stays English.
 
 **The English note is the original.** It alone decides what a page has: its sections, its formulas, its drawings, the ids that the marks of the owner are tied to. The Chinese stands beside it, in `courses/<course-id>/zh/<note>.txt`, as pairs: a text exactly as the note has it, and below it, after `= `, its Chinese.
 
@@ -270,7 +270,7 @@ How the Chinese should read:
 Besides:
 
 - The headings that all notes share have their Chinese in `assets/zh.js`, such as "Check yourself", "In your notebook", "Common confusions", "Exam-style problems" and "Worked example". Write them exactly like this, as the template does, and they need no pair.
-- **One label, one language.** No button, title or remark mixes the two. Some notes have blocks that explain an idea once more in Chinese (`### 讲解: 标题`). They are Chinese throughout, stand in both versions, and need no pair. New notes do not need such blocks, because the whole note is there in Chinese.
+- **One label, one language.** No button, title or remark mixes the two. Some notes have blocks that explain an idea once more in Chinese (`### 讲解: 标题`). They are Chinese throughout, stand in both versions, and need no pair.
 
 ## Changing the site itself
 
@@ -304,6 +304,6 @@ Style, dark mode, text size and language belong to each device and are not synce
 - [ ] Every section has a `[copy]` card and a `[practice]` card, and every `?` has a `: ` answer
 - [ ] The last section has exam-style problems, each with the code of the real problem it is modelled on
 - [ ] Every brace is closed, and no drawing shows an error on the page
-- [ ] Every text has its Chinese, with the same formulas and links, and `catalog.js` and `links.js` have their `zh` (not in Math 185 and Computational Chemistry for now)
+- [ ] Every text has its Chinese, with the same formulas and links, and `catalog.js` and `links.js` have their `zh`
 - [ ] A label that the page uses twice has a Chinese word that is right in both places
 - [ ] Every number and every structure has been checked, and the practice answers and tables a second time on their own
