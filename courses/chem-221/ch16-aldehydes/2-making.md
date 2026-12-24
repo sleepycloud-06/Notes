@@ -1,4 +1,4 @@
-# Making aldehydes and ketones | Solomons 16.4–16.5 · from above, from below, and by cutting
+# Making aldehydes and ketones | Solomons 16.4–16.5 · From above, from below, and by cutting
 
 ## The map | Solomons 16.4–16.5
 An aldehyde stands between an alcohol and an acid. So you can climb up to it by oxidation or down to it by reduction. A ketone has no acid above it, which makes it easier.
@@ -27,9 +27,9 @@ Oxidation was the subject of [Chapter 12](https://sleepycloud-06.github.io/Notes
 1. **A tired hydride.** Two bulky groups or more on aluminum slow it down: {LiAlH(OtBu)3}, or **DIBAL**, {(^iBu)2AlH}.
 2. **An intermediate that waits.** At −78 °C the tetrahedral product stays as it is. The aldehyde appears only when you add water, and then no hydride is left.
 
-!draw O=C(Cl)CC(C)C ->{1. LiAlH(OtBu)3, −78 °C / 2. H2O} O=CCC(C)C{from an acyl chloride}
-!draw COC(=O)CCC(C)C ->{1. DIBAL, −78 °C / 2. H2O} O=CCCC(C)C{from an ester}
-!draw N#CCCC(C)C ->{1. DIBAL / 2. H2O} O=CCCC(C)C{from a nitrile}
+!draw O=C(Cl)CC(C)C ->{1. LiAlH(OtBu)3, −78 °C / 2. H2O} O=CCC(C)C{From an acyl chloride}
+!draw COC(=O)CCC(C)C ->{1. DIBAL, −78 °C / 2. H2O} O=CCCC(C)C{From an ester}
+!draw N#CCCC(C)C ->{1. DIBAL / 2. H2O} O=CCCC(C)C{From a nitrile}
 
 Where do the starting materials come from? Acyl chlorides from acids with {SOCl2}, esters from acids and alcohols, nitriles from alkyl halides with NaCN.
 
@@ -37,7 +37,7 @@ Where do the starting materials come from? Acyl chlorides from acids with {SOCl2
 The carbon of C≡N is poor in electrons, just like that of C=O. A Grignard reagent or a hydride adds to it. This makes a C=N with a negative charge on nitrogen, and water turns it into C=O:
 
 !draw CC[Mg]Br + N#Cc1ccccc1 ->{ether} CCC(=N[Mg]Br)c1ccccc1 | 0:1-2>1:1 1:0-1>1:0
-!draw CCC(=N[Mg]Br)c1ccccc1 ->{H3O^+} CCC(=N)c1ccccc1{an imine}
+!draw CCC(=N[Mg]Br)c1ccccc1 ->{H3O^+} CCC(=N)c1ccccc1{An imine}
 !draw CCC(=N)c1ccccc1 ->{H3O^+} CCC(=O)c1ccccc1 + [NH4+]
 
 **Why does the reagent add only once?** A second addition would put two negative charges on the same nitrogen. So here you *can* stop at the ketone, which is impossible with an ester.
@@ -61,11 +61,11 @@ Both work on paper. The first one is better: S_N2 is fast and clean on a *primar
 An organolithium reagent makes a ketone directly from a carboxylic acid. You need two equivalents. The first one only takes the proton. The second one is strong enough to attack even a carboxylate:
 
 !draw OC(=O)C1CCCCC1 ->{CH3Li | − CH4} [O-]C(=O)C1CCCCC1 ->{CH3Li} CC([O-])([O-])C1CCCCC1
-!draw CC([O-])([O-])C1CCCCC1 ->{H3O^+} CC(O)(O)C1CCCCC1{a hydrate} ->{− H2O} CC(=O)C1CCCCC1
+!draw CC([O-])([O-])C1CCCCC1 ->{H3O^+} CC(O)(O)C1CCCCC1{A hydrate} ->{− H2O} CC(=O)C1CCCCC1
 
 Neither oxygen can leave as {O^{2−}}, so the ion waits until you add water. It becomes a hydrate, and the hydrate becomes a ketone. DIBAL, nitriles, [Weinreb amides](https://sleepycloud-06.github.io/Notes/courses/chem-221/ch12-carbonyls.html#s8) and this reaction all follow one idea: *hide the C=O until the reagent is gone.*
 
-## Common confusions | why each one is tempting
+## Common confusions | Why each one is tempting
 - **{NaBH4} or {LiAlH4} to get an aldehyde.** The first does not touch acids and esters, the second does not stop.
 - **DIBAL without the cold.** The temperature is part of the reagent when you start from an ester. Write −78 °C.
 - **"A nitrile and a Grignard reagent give an amine."** They give a C=N, and the workup turns it into a **ketone**. The amine comes from {LiAlH4}.
@@ -76,15 +76,15 @@ Neither oxygen can leave as {O^{2−}}, so the ion waits until you add water. It
 ### Nitrile to ketone (wide)
 !draw CC[Mg]Br + N#Cc1ccccc1 -> CCC(=N[Mg]Br)c1ccccc1 ->{H3O^+} CCC(=O)c1ccccc1 | 0:1-2>1:1 1:0-1>1:0
 ### Stop at the aldehyde
-ester :: DIBAL, −78 °C, then {H2O}
-nitrile :: DIBAL, then {H2O}
-acyl chloride :: {LiAlH(OtBu)3}, −78 °C
+Ester :: DIBAL, −78 °C, then {H2O}
+Nitrile :: DIBAL, then {H2O}
+Acyl chloride :: {LiAlH(OtBu)3}, −78 °C
 ### Why it stops
-the adduct :: survives in the cold and falls apart only in water
+The adduct :: Survives in the cold and falls apart only in water
 ### Honors
 {RCO2H} + 2 R′Li :: RCOR′ after water
 
-## [practice] Check yourself | try first, then open the answer
+## [practice] Check yourself | Try first, then open the answer
 ? Hexanenitrile, {CH3(CH2)4CN}, is treated with (a) 1. DIBAL 2. {H2O} (b) 1. {C2H5MgBr} 2. {H3O+} (c) 1. {LiAlH4} 2. {H2O}. Give the products.
 : (a) **Hexanal.** (b) **3-Octanone**: five carbons, C=O, two carbons. (c) **1-Hexanamine.** Same starting material, three functional groups.
 ? Make acetophenone, {C6H5COCH3}, in one or two steps from (a) benzene (b) benzonitrile (c) 1-phenylethanol (d) 2-phenylpropene (e) phenylacetylene.

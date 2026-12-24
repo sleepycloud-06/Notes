@@ -1,4 +1,4 @@
-# Planning: the order is everything | Solomons 15.12 · tricks for groups in the wrong place
+# Planning: the order is everything | Solomons 15.12 · Tricks for groups in the wrong place
 
 ## Ask three questions about every step | Solomons 15.12A
 1. **Where will the new group go**, with the groups that are there *now*?
@@ -16,7 +16,7 @@ Many groups can be turned into one of the other kind:
 !copy
 | Before (*o, p*) | Reagent | After (*m*) |
 |---|---|---|
-| alkyl | {KMnO4}, heat | {CO2H} |
+| Alkyl | {KMnO4}, heat | {CO2H} |
 | {CH3} | {Cl2} (3 equiv.), light | {CCl3} |
 
 !copy
@@ -27,8 +27,8 @@ Many groups can be turned into one of the other kind:
 
 So the *same three steps in different order* give different isomers:
 
-!draw Cc1ccccc1 ->{1. HNO3, H2SO4 / 2. KMnO4} O=C(O)c1ccc([N+](=O)[O-])cc1{para (and ortho)}
-!draw Cc1ccccc1 ->{1. KMnO4 / 2. HNO3, H2SO4} O=C(O)c1cccc([N+](=O)[O-])c1{meta}
+!draw Cc1ccccc1 ->{1. HNO3, H2SO4 / 2. KMnO4} O=C(O)c1ccc([N+](=O)[O-])cc1{Para (and ortho)}
+!draw Cc1ccccc1 ->{1. KMnO4 / 2. HNO3, H2SO4} O=C(O)c1cccc([N+](=O)[O-])c1{Meta}
 
 ### Worked example: 1-Bromo-3-propylbenzene from benzene
 Both groups are *ortho/para* directors, but they stand *meta*. So one of them must have been a *meta* director at the time. Which one? Propyl comes from an acyl group! **Acylate, brominate, reduce:**
@@ -38,7 +38,7 @@ Both groups are *ortho/para* directors, but they stand *meta*. So one of them mu
 
 ## Protect, block, and take it off again | Solomons 15.12B
 **Protect {NH2} as the amide.** Aniline is too reactive: {HNO3} oxidizes it, {Br2} puts on three bromines, and acid makes {NH3^+}, a *meta* director. With acetic anhydride it becomes *acetanilide*: still *ortho/para*, but tame. At the end acid and water remove the acetyl group.
-!draw Nc1ccccc1 ->{(CH3CO)2O} CC(=O)Nc1ccccc1{acetanilide}
+!draw Nc1ccccc1 ->{(CH3CO)2O} CC(=O)Nc1ccccc1{Acetanilide}
 !draw CC(=O)Nc1ccccc1 ->{HNO3, H2SO4} CC(=O)Nc1ccc([N+](=O)[O-])cc1
 !draw CC(=O)Nc1ccc([N+](=O)[O-])cc1 ->{1. H3O^+, heat / 2. HO^−} Nc1ccc([N+](=O)[O-])cc1
 
@@ -62,7 +62,7 @@ Look at the target: {CH3} on C1, Br on C2, {NO2} on C4. Put {NO2} on first: tolu
 - Put the **Friedel–Crafts step early**, the **oxidation late**, the **nitration** where the ring is just rich enough.
 - *Ortho* and *para* mixtures are allowed if you say "separate". Prefer routes in which only one place is open.
 
-## Common confusions | why each one is tempting
+## Common confusions | Why each one is tempting
 - **Nitrate first, then Friedel–Crafts.** The second step does not work.
 - **Forgetting to take the protecting group off.** It is a step. Write it.
 - **{KMnO4} while a second alkyl group is still needed.** Both burn.
@@ -73,13 +73,13 @@ Look at the target: {CH3} on C1, Br on C2, {NO2} on C4. Put {NO2} on first: tolu
 !draw Cc1ccccc1 ->{1. HNO3, H2SO4 / 2. KMnO4} O=C(O)c1ccc([N+](=O)[O-])cc1
 !draw Cc1ccccc1 ->{1. KMnO4 / 2. HNO3, H2SO4} O=C(O)c1cccc([N+](=O)[O-])c1
 ### Switches
-to *m* :: alkyl to {CO2H}
-to *o, p* :: {NO2} to {NH2}, C=O to {CH2}
-{NH2} :: protect as {NHCOCH3}
-*para* place :: block with {SO3H}
-two *o/p* groups in *meta* :: one was C=O or {NO2}
+To *m* :: Alkyl to {CO2H}
+To *o, p* :: {NO2} to {NH2}, C=O to {CH2}
+{NH2} :: Protect as {NHCOCH3}
+*Para* place :: Block with {SO3H}
+Two *o/p* groups in *meta* :: One was C=O or {NO2}
 
-## [practice] Check yourself | try first, then open the answer
+## [practice] Check yourself | Try first, then open the answer
 ? Make 3-chloroaniline and 4-chloroaniline from benzene.
 : *Meta*: nitrate, chlorinate, reduce ({NO2} directs *meta*). *Para*: chlorinate, nitrate (separate *ortho*), reduce.
 ? All three plans fail. Say why. (a) Nitrobenzene + {CH3CH2Cl}, {AlCl3} to 3-ethylnitrobenzene. (b) Aniline + {HNO3}, {H2SO4} to 4-nitroaniline. (c) 4-Ethyltoluene + {KMnO4} to 4-ethylbenzoic acid.

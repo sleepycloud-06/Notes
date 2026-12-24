@@ -1,4 +1,4 @@
-# Adding water: two roads to the same alcohol | Solomons 8.4–8.5 · with and without a free cation
+# Adding water: two roads to the same alcohol | Solomons 8.4–8.5 · With and without a free cation
 
 ## Road 1: dilute acid | Solomons 8.4
 Water alone does nothing to an alkene, because it is far too weak an acid. Add a little sulfuric acid, and {H3O+} starts the reaction. The three steps are old friends.
@@ -19,7 +19,7 @@ There is a way to keep the cation on a leash. Mercury(II) acetate, {Hg(OAc)2}, i
 
 Water then opens the ring from the back:
 
-!draw CC1C[Hg+]1OC(C)=O{mercurinium ion} + O{lp 0:2} -> CC([OH2+])C[Hg]OC(C)=O{lp 2:1} | 1:0>0:1~-0.4 0:1-3>0:3
+!draw CC1C[Hg+]1OC(C)=O{Mercurinium ion; flip y} + O{lp 0:2} -> CC([OH2+])C[Hg]OC(C)=O{lp 2:1} | 1:0>0:1 0:1-3>0:3
 
 Which carbon does it choose? In the bridged ion the more substituted carbon carries more of the positive charge, and its bond to mercury is the longer and weaker one. So water goes there: **Markovnikov** again. After losing a proton, the molecule has OH on one carbon and mercury on the other. In a second step, sodium borohydride replaces the mercury by hydrogen.
 
@@ -27,31 +27,31 @@ Which carbon does it choose? In the bridged ion the more substituted carbon carr
 
 Because there is never a free cation, **nothing rearranges**. Compare the two roads:
 
-!draw C=CC(C)(C)C ->{H2O | H2SO4} CC(C)C(C)(C)O{rearranged}
-!draw C=CC(C)(C)C ->{1. Hg(OAc)2, H2O, THF / 2. NaBH4, NaOH} CC(O)C(C)(C)C{not rearranged}
+!draw C=CC(C)(C)C ->{H2O | H2SO4} CC(C)C(C)(C)O{Rearranged}
+!draw C=CC(C)(C)C ->{1. Hg(OAc)2, H2O, THF / 2. NaBH4, NaOH} CC(O)C(C)(C)C{Not rearranged}
 
 An alcohol instead of water in step 1 gives an ether here too.
 
 ### Worked example: Which alkene gives 2-pentanol, and by which road?
-!draw CCCC(C)O{2-pentanol}
+!draw CCCC(C)O{2-Pentanol}
 **The alkene.** OH must land on the more substituted carbon of the double bond. In 1-pentene that is C2, so **1-pentene** works. 2-Pentene is a poor choice: both carbons of its double bond carry one group, so OH would go to C2 *and* C3.
 
 **The road.** With dilute acid the free cation on C2 can turn into one on C3 by a hydride shift. Both are secondary, so nothing stops it, and some 3-pentanol appears. **Mercury** avoids this.
 
-## Common confusions | why each one is tempting
+## Common confusions | Why each one is tempting
 - **"Mercury gives the anti-Markovnikov alcohol."** No, that is boron (next section). Mercury gives the same alcohol as acid, without the shifts.
 - **Rearranging a mercurinium ion.** The bridge keeps the charge in place.
 - **Forgetting step 2.** Without {NaBH4} the mercury stays in the molecule.
 
-## [copy] In your notebook | drawings first, then the why
+## [copy] In your notebook | Drawings first, then the why
 ### Two roads to the Markovnikov alcohol (wide)
-!draw C=CC(C)(C)C ->{H2O | H2SO4} CC(C)C(C)(C)O{free cation: rearranged}
-!draw C=CC(C)(C)C ->{1. Hg(OAc)2, H2O, THF / 2. NaBH4, NaOH} CC(O)C(C)(C)C{bridged ion: not rearranged}
-both :: OH on the more substituted carbon
-with ROH :: an ether instead of an alcohol
-why no shift with Hg :: mercury holds both carbons; the cation is never free
+!draw C=CC(C)(C)C ->{H2O | H2SO4} CC(C)C(C)(C)O{Free cation: rearranged}
+!draw C=CC(C)(C)C ->{1. Hg(OAc)2, H2O, THF / 2. NaBH4, NaOH} CC(O)C(C)(C)C{Bridged ion: not rearranged}
+Both :: OH on the more substituted carbon
+With ROH :: An ether instead of an alcohol
+Why no shift with Hg :: Mercury holds both carbons; the cation is never free
 
-## [practice] Check yourself | try first, then open the answer
+## [practice] Check yourself | Try first, then open the answer
 ? Draw the product of 2-methylpropene in methanol with a drop of sulfuric acid.
 : The tertiary cation is caught by methanol: *tert*-butyl methyl ether.
 !draw CC(C)=C ->{CH3OH | H2SO4 (cat.)} CC(C)(C)OC

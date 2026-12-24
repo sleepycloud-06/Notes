@@ -1,6 +1,6 @@
 === Part 1 · 1.1–1.7 | The drawing language
 
-# Why atoms bond | Solomons 1.1–1.3 · the octet rule and polar bonds
+# Why atoms bond | Solomons 1.1–1.3 · The octet rule and polar bonds
 
 ## Why carbon gets its own subject | Solomons 1.1–1.2
 Organic chemistry is the chemistry of carbon compounds. Carbon earns this attention because of where it sits in the periodic table. It has four outer electrons, halfway between the metals on the left, which give electrons away, and the nonmetals on the right, which take them. Giving away four or taking four would both cost too much, so carbon does neither. It *shares*.
@@ -27,7 +27,7 @@ In an **ionic bond**, one atom hands electrons over to another. Sodium gives its
 
 In a **covalent bond**, two atoms share a pair of electrons, and the shared pair counts for both. This is the bond of organic chemistry. A line stands for one shared pair. A pair that belongs to one atom alone is a **lone pair**, drawn as two dots.
 
-!draw [H]C([H])([H])[H]{methane; all} + [H][N]([H])[H]{ammonia; lp 1:1} + [H]O[H]{water; lp 1:2} + [H]F{hydrogen fluoride; lp 1:3}
+!draw [H]C([H])([H])[H]{Methane; all} + [H][N]([H])[H]{Ammonia; lp 1:1} + [H]O[H]{Water; lp 1:2} + [H]F{Hydrogen fluoride; lp 1:3}
 !cap Count around C, N, O and F: each line is two electrons and each pair of dots is two more. All four atoms have eight.
 
 Two groups of atoms break the pattern, and both matter later:
@@ -44,7 +44,7 @@ Two atoms rarely share a pair equally. **Electronegativity** measures how strong
 
 In chloromethane the C–Cl pair sits closer to chlorine. Chlorine carries a small extra negative charge, written δ^− ("delta minus"), and carbon is left slightly positive, δ^+. Such a bond is **polar covalent**.
 
-!draw [H]C([H])([H])Cl{chloromethane; all; lp 4:3; tag 1:δ^+,4:δ^−}
+!draw [H]C([H])([H])Cl{Chloromethane; all; lp 4:3; tag 1:δ^+,4:δ^−}
 
 As a rough guide, a difference below 0.5 counts as nonpolar, 0.5 to 2 is polar covalent, and above 2 is ionic. C–H has a difference of only 0.4, so we treat it as nonpolar.
 
@@ -55,25 +55,25 @@ Take the difference from carbon's 2.5 each time: C–F 1.5, C–O 1.0, C–N 0.5
 
 A warning for later: the most polar bond is not always the most reactive one. C–Br reacts far more easily than C–F, because the C–Br bond is much weaker. Polarity tells you *where* a reaction happens, not how fast.
 
-## Common confusions | why each one is tempting
+## Common confusions | Why each one is tempting
 - **"Atoms want eight electrons."** It is a handy way to speak, but atoms want nothing. Eight electrons is simply the arrangement with the lowest energy.
 - **"δ^+ means the atom is an ion."** It is a fraction of a charge. The bond is still shared.
 - **"Hydrogen can form two bonds."** Two electrons fill its shell, so one bond is all it gets.
 
-## [copy] In your notebook | what to write down by hand
+## [copy] In your notebook | What to write down by hand
 ### Neutral atoms
 C :: 4 bonds, no lone pairs
 N :: 3 bonds, 1 lone pair
 O, S :: 2 bonds, 2 lone pairs
-halogens :: 1 bond, 3 lone pairs
+Halogens :: 1 bond, 3 lone pairs
 B :: 3 bonds and only 6 electrons
-limit :: C, N, O and F never exceed 8 electrons.
+Limit :: C, N, O and F never exceed 8 electrons.
 ### Polar bonds
-order :: F 4.0 > O 3.5 > N, Cl 3.0 > Br 2.8 > C, S, I 2.5 > H 2.1
-sign :: The atom with the higher number is δ^−, its partner δ^+.
-why it matters :: Electrons flow from where they are plentiful to where they are missing. Carbon next to O, N or a halogen is δ^+.
+Order :: F 4.0 > O 3.5 > N, Cl 3.0 > Br 2.8 > C, S, I 2.5 > H 2.1
+Sign :: The atom with the higher number is δ^−, its partner δ^+.
+Why it matters :: Electrons flow from where they are plentiful to where they are missing. Carbon next to O, N or a halogen is δ^+.
 
-## [practice] Check yourself | try first, then open the answer
+## [practice] Check yourself | Try first, then open the answer
 ? How many bonds and lone pairs does sulfur have in {H2S}? How could you know without counting?
 : Two bonds and two lone pairs. Sulfur is directly below oxygen, so it has the same six valence electrons and behaves like the oxygen of water.
 ? In a C–Mg bond, magnesium has an electronegativity of 1.2. Which atom is δ^−? Why is this unusual for carbon?

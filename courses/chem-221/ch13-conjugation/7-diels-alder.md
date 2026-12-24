@@ -1,9 +1,9 @@
-# The Diels–Alder reaction | Solomons 13.10, A and C · six electrons go around, a ring appears
+# The Diels–Alder reaction | Solomons 13.10, A and C · Six electrons go around, a ring appears
 
 ## The reaction | Solomons 13.10
 A **diene** (four π electrons) and a **dienophile** (two π electrons, "lover of dienes") come together and form a ring of six. Three pairs move in a circle, all at once:
 
-!draw C=CC=C{diene ; s-cis is needed} + C=CC=O{dienophile} ->{heat} O=CC1CC=CCC1{adduct}
+!draw C=CC=C{Diene ; s-cis is needed} + C=CC=O{Dienophile} ->{heat} O=CC1CC=CCC1{Adduct}
 
 Draw the arrows like this. It does not matter whether they go clockwise or not:
 
@@ -33,9 +33,9 @@ An alkyne has a second π bond, which stays. You get a **1,4-cyclohexadiene**.
 !copy
 | | Fast | Slow or nothing |
 |---|---|---|
-| **Dienophile** | electron-*poor*: C=O, {CO2R}, CN, {NO2} on the C=C | ethene, alkyl alkenes |
-| **Diene** | electron-*rich*: alkyl, OR, {OSiR3} | with C=O or CN on it |
-| **Shape of the diene** | held s-cis: cyclopentadiene | held s-trans; *Z* groups on the ends |
+| **Dienophile** | Electron-*poor*: C=O, {CO2R}, CN, {NO2} on the C=C | Ethene, alkyl alkenes |
+| **Diene** | Electron-*rich*: alkyl, OR, {OSiR3} | With C=O or CN on it |
+| **Shape of the diene** | Held s-cis: cyclopentadiene | Held s-trans; *Z* groups on the ends |
 
 - Two acceptors are better than one: maleic anhydride, benzoquinone and dimethyl acetylenedicarboxylate are classics.
 - Heat, pressure or a Lewis acid ({AlCl3}, {BF3}) speed things up.
@@ -43,10 +43,10 @@ An alkyne has a second π bond, which stays. You get a **1,4-cyclohexadiene**.
 
 **Shape decides first.** The two ends must reach the dienophile at the same time:
 
-!draw C1=CCC=C1{very fast ; always s-cis} // cyclopentadiene
-!draw C/C=C/C=C{fast} // (E)
-!draw C/C=C\C=C{slow: CH3 points inside} // (Z)
-!draw C=C1CCCC=C1{never: fixed s-trans} // s-trans
+!draw C1=CCC=C1{Very fast ; always s-cis} // Cyclopentadiene
+!draw C/C=C/C=C{Fast} // (E)
+!draw C/C=C\C=C{Slow: CH3 points inside} // (Z)
+!draw C=C1CCCC=C1{Never: fixed s-trans} // s-trans
 
 Cyclopentadiene is so eager that it reacts with *itself* at room temperature. You buy the dimer and "crack" it by distilling at 170 °C.
 
@@ -58,7 +58,7 @@ The Diels–Alder reaction is an equilibrium. Two molecules become one, which co
 ### Worked example: At which temperature does it turn around?
 Suppose ΔH = −17 kcal/mol and ΔS = −36 cal/(mol K), as for the dimer of cyclopentadiene. ΔG is zero at T = ΔH/ΔS = 17,000/36 = 470 K, about **200 °C**. In a distillation the monomer escapes as a gas, so 170 °C is enough.
 
-## Common confusions | why each one is tempting
+## Common confusions | Why each one is tempting
 - **C=C left where the diene had them.** The new C=C is in the *middle*.
 - **Three new σ bonds.** Two. The third pair becomes the new π bond.
 - **Forgetting the {CH2} bridge of cyclopentadiene.** The product is *bicyclic*: C1 and C4 stay connected through the {CH2}.
@@ -68,15 +68,15 @@ Suppose ΔH = −17 kcal/mol and ΔS = −36 cal/(mol K), as for the dimer of cy
 ### Diels–Alder (wide)
 <svg xmlns="http://www.w3.org/2000/svg" width="430" height="150" viewBox="0 0 430 150" role="img" aria-label="Three electron pairs move around a ring of six: the diene carbons 1 to 4 join the dienophile carbons 5 and 6; new bonds form between 4 and 5 and between 6 and 1, and the new double bond lies between 2 and 3" font-size="12.5" fill="var(--ink)"><path d="M92 32L55.6 53" fill="none" stroke="var(--ink)" stroke-width="1.8"/><path d="M89.9 38.3L62.2 54.3" fill="none" stroke="var(--ink)" stroke-width="1.5"/><path d="M55.6 53L55.6 95" fill="none" stroke="var(--ink)" stroke-width="1.8"/><path d="M55.6 95L92 116" fill="none" stroke="var(--ink)" stroke-width="1.8"/><path d="M62.2 93.7L89.9 109.7" fill="none" stroke="var(--ink)" stroke-width="1.5"/><path d="M92 116L150.4 95" fill="none" stroke="var(--arrow)" stroke-width="1.8" stroke-dasharray="4 3"/><path d="M150.4 95L150.4 53" fill="none" stroke="var(--ink)" stroke-width="1.8"/><path d="M146 90L146 58" fill="none" stroke="var(--ink)" stroke-width="1.5"/><path d="M150.4 53L92 32" fill="none" stroke="var(--arrow)" stroke-width="1.8" stroke-dasharray="4 3"/><text x="92" y="23.2" text-anchor="middle" font-size="11.5" fill="var(--muted)">1</text><text x="44.4" y="50.7" text-anchor="middle" font-size="11.5" fill="var(--muted)">2</text><text x="44.4" y="105.7" text-anchor="middle" font-size="11.5" fill="var(--muted)">3</text><text x="92" y="133.2" text-anchor="middle" font-size="11.5" fill="var(--muted)">4</text><text x="161.6" y="105.7" text-anchor="middle" font-size="11.5" fill="var(--muted)">5</text><text x="161.6" y="50.7" text-anchor="middle" font-size="11.5" fill="var(--muted)">6</text><path d="M77.5 48.8Q78.6 69.3 64.4 72.6" fill="none" stroke="var(--arrow)" stroke-width="1.8" stroke-linejoin="round"/><path d="M58.5 74L65.5 68.8L67.1 75.6Z" fill="var(--arrow)"/><path d="M77.5 99.2Q99.7 83.7 114.6 98.7" fill="none" stroke="var(--arrow)" stroke-width="1.8" stroke-linejoin="round"/><path d="M118.9 103L110.7 99.8L115.7 94.8Z" fill="var(--arrow)"/><path d="M138.7 74Q116.6 67.8 118.3 51" fill="none" stroke="var(--arrow)" stroke-width="1.8" stroke-linejoin="round"/><path d="M118.9 45L121.6 53.3L114.6 52.6Z" fill="var(--arrow)"/><path d="M192 74L245 74" fill="none" stroke="var(--ink)" stroke-width="1.7"/><path d="M252 74L243 77.8L243 70.2Z" fill="var(--ink)"/><path d="M330 32L293.6 53" fill="none" stroke="var(--ink)" stroke-width="1.8"/><path d="M293.6 53L293.6 95" fill="none" stroke="var(--move)" stroke-width="2.4"/><path d="M298 58L298 90" fill="none" stroke="var(--move)" stroke-width="2"/><path d="M293.6 95L330 116" fill="none" stroke="var(--ink)" stroke-width="1.8"/><path d="M330 116L366.4 95" fill="none" stroke="var(--move)" stroke-width="2.4"/><path d="M366.4 95L366.4 53" fill="none" stroke="var(--ink)" stroke-width="1.8"/><path d="M366.4 53L330 32" fill="none" stroke="var(--move)" stroke-width="2.4"/><text x="330" y="23.2" text-anchor="middle" font-size="11.5" fill="var(--muted)">1</text><text x="282.4" y="50.7" text-anchor="middle" font-size="11.5" fill="var(--muted)">2</text><text x="282.4" y="105.7" text-anchor="middle" font-size="11.5" fill="var(--muted)">3</text><text x="330" y="133.2" text-anchor="middle" font-size="11.5" fill="var(--muted)">4</text><text x="377.6" y="105.7" text-anchor="middle" font-size="11.5" fill="var(--muted)">5</text><text x="377.6" y="50.7" text-anchor="middle" font-size="11.5" fill="var(--muted)">6</text></svg>
 
-new :: σ bonds 4–5 and 6–1, π bond 2–3
-diene :: s-cis; donors help
-dienophile :: acceptors help
-alkyne :: gives a 1,4-cyclohexadiene
-retro :: at high temperature
+New :: σ bonds 4–5 and 6–1, π bond 2–3
+Diene :: s-cis; donors help
+Dienophile :: Acceptors help
+Alkyne :: Gives a 1,4-cyclohexadiene
+Retro :: At high temperature
 ### Bicyclic (wide)
-!draw C1=CCC=C1 + C=CC#N ->{heat} N#C[C@H]1C[C@H]2C=C[C@@H]1C2{racemic, endo}
+!draw C1=CCC=C1 + C=CC#N ->{heat} N#C[C@H]1C[C@H]2C=C[C@@H]1C2{Racemic, endo}
 
-## [practice] Check yourself | try first, then open the answer
+## [practice] Check yourself | Try first, then open the answer
 ? Give the products (without stereochemistry): (a) butadiene + acrylonitrile (b) isoprene + ethene, heat and pressure (c) 2,3-dimethylbutadiene + benzoquinone, 1 equiv. (d) butadiene + dimethyl acetylenedicarboxylate.
 : (a) 4-Cyanocyclohexene.
 !draw N#CC1CC=CCC1 // (a)

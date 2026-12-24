@@ -1,10 +1,10 @@
-# Optical activity and racemates | Solomons 5.8–5.11 · how to tell the hands apart
+# Optical activity and racemates | Solomons 5.8–5.11 · How to tell the hands apart
 
 ## Enantiomers are twins | Solomons 5.8
 Two enantiomers have the same melting point, the same boiling point, the same solubility and the same IR spectrum. That makes sense: every distance and angle in one is the same as in the other. They differ in only two situations:
 
-- when they meet something else that is chiral, such as an enzyme, a receptor or a chiral reagent,
-- when they meet **plane-polarized light**.
+- When they meet something else that is chiral, such as an enzyme, a receptor or a chiral reagent.
+- When they meet **plane-polarized light**.
 
 Ordinary light vibrates in all directions. A polarizing filter lets only one direction through. If this light then passes through a solution of a single enantiomer, its plane is *turned*. The compound is **optically active**. The other enantiomer turns it by exactly the same angle in the other direction. A turn to the right is written (+), a turn to the left (−).
 
@@ -27,7 +27,7 @@ Pure (S)-2-butanol has +13.52. So the ee is 6.76/13.52 = 50%, in favor of S. Tha
 ## Where racemates come from | Solomons 5.10
 Hydrogenate 2-butanone, and a new chiral center appears:
 
-!draw CCC(C)=O ->{H2 | Ni} CCC(C)O{racemic; tag 2:*}
+!draw CCC(C)=O ->{H2 | Ni} CCC(C)O{Racemic; tag 2:*}
 
 The C=O carbon is flat. Hydrogen can come from above or from below, and nothing in the flask prefers one side. So both enantiomers form in equal amounts. This is a general rule:
 
@@ -35,22 +35,22 @@ The C=O carbon is flat. Hydrogen can come from above or from below, and nothing 
 
 To get one enantiomer in excess, something chiral must take part: a chiral catalyst, a chiral reagent, or an enzyme. Enzymes are chiral, which is why nature usually makes just one of the two.
 
-## Common confusions | why each one is tempting
+## Common confusions | Why each one is tempting
 - **"(+) means R."** There is no connection. One is an experiment, the other a rule for drawings.
 - **"No rotation means the molecules are achiral."** It may also be a racemate.
 - **"The reaction made a chiral center, so the product is optically active."** Not unless something chiral decided which side reacted.
 
-## [copy] In your notebook | what to write down by hand
+## [copy] In your notebook | What to write down by hand
 ### Optical activity
-enantiomers :: same properties, opposite rotation
-(+), (−) :: measured; not related to R, S
-racemate (±) :: 50 : 50, rotation 0
+Enantiomers :: Same properties, opposite rotation
+(+), (−) :: Measured; not related to R, S
+Racemate (±) :: 50 : 50, rotation 0
 ee :: % major − % minor
 ### Rule for reactions
-achiral in, achiral out :: or a racemate; a chiral influence is needed for one enantiomer
-why :: a flat C=O, C=C or cation is attacked equally from both sides
+Achiral in, achiral out :: Or a racemate; a chiral influence is needed for one enantiomer
+Why :: A flat C=O, C=C or cation is attacked equally from both sides
 
-## [practice] Check yourself | try first, then open the answer
+## [practice] Check yourself | Try first, then open the answer
 ? A mixture contains 90% of the R and 10% of the S enantiomer. What is its ee? If pure R has [α] = −40, what will you measure?
 : ee = 90 − 10 = 80%. [α] = 0.80 × (−40) = **−32**.
 ? Can you separate a racemate by distillation?

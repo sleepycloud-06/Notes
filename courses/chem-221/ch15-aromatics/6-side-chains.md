@@ -1,10 +1,10 @@
-# The side chain has a life of its own | Solomons 15.11 · the benzylic position
+# The side chain has a life of its own | Solomons 15.11 · The benzylic position
 
 ## Ring or side chain? The reagent decides | Solomons 15.11A
 Toluene and bromine can react in two completely different ways:
 
 !draw Cc1ccccc1 ->{Br2, FeBr3} Cc1ccc(Br)cc1{+ ortho ; ions, on the ring}
-!draw Cc1ccccc1 ->{NBS, light} BrCc1ccccc1{radicals, on the side chain}
+!draw Cc1ccccc1 ->{NBS, light} BrCc1ccccc1{Radicals, on the side chain}
 
 - **Lewis acid, dark, cold:** {Br^+}, attack on the ring.
 - **Light, heat, peroxide, NBS:** {Br^{•}}, takes the weakest H. That is the **benzylic** one ([Chapter 10](https://sleepycloud-06.github.io/Notes/courses/chem-221/ch10-radicals.html)).
@@ -13,11 +13,11 @@ Everything that happens *at the benzylic carbon* is easy: radical, cation and an
 
 ## Eliminations and additions follow the ring | Solomons 15.11B–C
 **Elimination** gives the C=C that is *conjugated with the ring*:
-!draw CCC(O)Cc1ccccc1 ->{H3O^+, heat} CC/C=C/c1ccccc1{conjugated: the only alkene}
+!draw CCC(O)Cc1ccccc1 ->{H3O^+, heat} CC/C=C/c1ccccc1{Conjugated: the only alkene}
 
 **Addition** to such an alkene goes through the benzylic position, too:
-!draw C/C=C/c1ccccc1 ->{HBr} CCC(Br)c1ccccc1{via the benzylic cation}
-!draw C/C=C/c1ccccc1 ->{HBr, peroxide} CC(Br)Cc1ccccc1{via the benzylic radical}
+!draw C/C=C/c1ccccc1 ->{HBr} CCC(Br)c1ccccc1{Via the benzylic cation}
+!draw C/C=C/c1ccccc1 ->{HBr, peroxide} CC(Br)Cc1ccccc1{Via the benzylic radical}
 In both cases the *first* thing that arrives makes a benzylic species: {H^+} in the first line, {Br^{•}} in the second.
 
 ## Burning the side chain down | Solomons 15.11D–E
@@ -41,7 +41,7 @@ The opposite also exists: *ozone* followed by {H2O2} destroys the *ring* and lea
 ### Worked example: Three ways to use one methyl group
 From 4-chlorotoluene: (a) NBS, light, then NaCN: 4-chlorophenylacetonitrile. (b) {KMnO4}: 4-chlorobenzoic acid. (c) {Br2}, {FeBr3}: bromine on the ring, *ortho* to {CH3}. The same starting material, three reagents, three places.
 
-## Common confusions | why each one is tempting
+## Common confusions | Why each one is tempting
 - **{Br2}, {FeBr3} for the side chain.** No light, no radicals.
 - **{KMnO4} takes only the last carbon.** It leaves exactly *one* carbon on the ring.
 - **The most substituted alkene always wins.** Conjugation with the ring counts more.
@@ -49,14 +49,14 @@ From 4-chlorotoluene: (a) NBS, light, then NaCN: 4-chlorophenylacetonitrile. (b)
 
 ## [copy] In your notebook
 ### Two places (wide)
-!draw Cc1ccccc1 ->{Br2, FeBr3} Cc1ccc(Br)cc1{ring}
-!draw Cc1ccccc1 ->{NBS, light} BrCc1ccccc1{side chain}
+!draw Cc1ccccc1 ->{Br2, FeBr3} Cc1ccc(Br)cc1{Ring}
+!draw Cc1ccccc1 ->{NBS, light} BrCc1ccccc1{Side chain}
 !draw CCCc1ccccc1 ->{1. KMnO4, HO^−, heat / 2. H3O^+} O=C(O)c1ccccc1
-benzylic :: radical, cation, anion: all stabilized
-elimination :: C=C goes next to the ring
-*tert*-butyl :: survives {KMnO4}
+Benzylic :: Radical, cation, anion: all stabilized
+Elimination :: C=C goes next to the ring
+*tert*-Butyl :: Survives {KMnO4}
 
-## [practice] Check yourself | try first, then open the answer
+## [practice] Check yourself | Try first, then open the answer
 ? Give the main product of ethylbenzene with (a) {Cl2}, {FeCl3} (b) NBS, light (c) {KMnO4}, {HO−}, heat, then {H3O+} (d) {CH3COCl}, {AlCl3}.
 : (a) 4-Chloroethylbenzene (and *ortho*). (b) (1-Bromoethyl)benzene. (c) Benzoic acid. (d) 4-Ethylacetophenone.
 ? How do you make styrene from ethylbenzene? And 2-phenylethanol from styrene?

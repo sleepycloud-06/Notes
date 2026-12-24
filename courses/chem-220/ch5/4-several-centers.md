@@ -1,4 +1,4 @@
-# More than one chiral center | Solomons 5.12 · diastereomers and meso compounds
+# More than one chiral center | Solomons 5.12 · Diastereomers and meso compounds
 
 ## Counting the possibilities | Solomons 5.12
 Each chiral center can be R or S. With two centers there are four combinations: R,R, S,S, R,S and S,R. In general, n centers allow at most **2^n** stereoisomers. For 2,3-dichloropentane all four exist:
@@ -31,24 +31,24 @@ Do not try to turn them in your head. Go through three questions instead.
 
 This method works for any pair of drawings, however twisted they are.
 
-## Common confusions | why each one is tempting
+## Common confusions | Why each one is tempting
 - **"Two chiral centers, so it is chiral."** Check for a mirror plane. It may be meso.
 - **Reversing one center and calling the result the enantiomer.** To get the enantiomer you must reverse *all* of them.
 - **"R,S and S,R are always different."** In a molecule with two equal ends they are the same thing, read from the other side.
 
-## [copy] In your notebook | drawings first, then the why
+## [copy] In your notebook | Drawings first, then the why
 ### Three stereoisomers instead of four (wide)
 !draw C[C@H](Br)[C@@H](Br)C{(S,S)} + C[C@@H](Br)[C@H](Br)C{(R,R)} + C[C@H](Br)[C@H](Br)C{(S,R) meso}
-n centers :: at most 2^n stereoisomers; fewer if there is a meso form
-enantiomers :: every label reversed
-diastereomers :: some reversed; different properties, can be separated
-meso :: chiral centers plus a mirror plane; achiral, no rotation
-to compare two drawings :: 1. same connections? 2. assign R and S everywhere. 3. count the differences.
+n centers :: At most 2^n stereoisomers; fewer if there is a meso form
+Enantiomers :: Every label reversed
+Diastereomers :: Some reversed; different properties, can be separated
+Meso :: Chiral centers plus a mirror plane; achiral, no rotation
+To compare two drawings :: 1. same connections? 2. assign R and S everywhere. 3. count the differences.
 
-## [practice] Check yourself | try first, then open the answer
+## [practice] Check yourself | Try first, then open the answer
 ? Tartaric acid is {HO2C–CH(OH)–CH(OH)–CO2H}. How many stereoisomers does it have?
 : Two chiral centers with the same four groups, so there is a meso form: three stereoisomers. (R,R) and (S,S) are enantiomers, and (R,S) is meso. Louis Pasteur discovered molecular chirality with salts of this acid in 1848, by sorting crystals under a microscope.
-!draw OC(=O)[C@H](O)[C@@H](O)C(=O)O{natural tartaric acid; tag 3:R,5:R}
+!draw OC(=O)[C@H](O)[C@@H](O)C(=O)O{Natural tartaric acid; tag 3:R,5:R}
 ? How many stereoisomers does 2-bromo-3-chlorobutane have?
 : Four. There are two centers, but they carry different groups (one has Br, the other Cl), so there is no meso form.
 ? A compound has the configuration (2R,3S,4R). What is its enantiomer? Give one of its diastereomers.

@@ -1,4 +1,4 @@
-# Adding hydrogen: {NaBH4} and {LiAlH4} | Solomons 12.3 · the same nucleophile, two temperaments
+# Adding hydrogen: {NaBH4} and {LiAlH4} | Solomons 12.3 · The same nucleophile, two temperaments
 
 ## A hydride on loan | Solomons 12.3
 The ion {H−} would be the obvious nucleophile for a C=O. But NaH is only a base. Its small, hard ion takes protons and nothing else. The trick is to tie the hydride to boron or aluminum. In {BH4−} and {AlH4−} the hydrogens carry extra electrons, because B and Al are less electronegative than H, and they are handed over together with the bond pair:
@@ -16,14 +16,14 @@ An aldehyde gives a **primary** alcohol, a ketone a **secondary** one.
 !copy
 | Starting compound | {NaBH4} | {LiAlH4} | Product |
 |---|---|---|---|
-| aldehyde | yes | yes | 1° alcohol |
-| ketone | yes | yes | 2° alcohol |
-| ester | (very slow) | **yes** | 1° alcohol + ROH |
-| carboxylic acid | no | **yes** | 1° alcohol |
-| amide, nitrile | no | **yes** | amine |
-| epoxide | no | yes | alcohol |
-| 1° alkyl halide, tosylate | (slow) | yes | alkane |
-| C=C, C≡C | no | no | – |
+| Aldehyde | Yes | Yes | 1° alcohol |
+| Ketone | Yes | Yes | 2° alcohol |
+| Ester | (Very slow) | **Yes** | 1° alcohol + ROH |
+| Carboxylic acid | No | **Yes** | 1° alcohol |
+| Amide, nitrile | No | **Yes** | Amine |
+| Epoxide | No | Yes | Alcohol |
+| 1° alkyl halide, tosylate | (Slow) | Yes | Alkane |
+| C=C, C≡C | No | No | – |
 
 With {LiAlH4} always write *two* steps: **1. {LiAlH4}, {Et2O}. 2. {H3O+}** (or {H2O}). The acid may only come after all hydride is used up. If you put both in one line, you have written an explosion.
 
@@ -50,11 +50,11 @@ Cells reduce C=O groups with **NADH**. Its hydride sits on a carbon of a six-mem
 !copy
 | Reagent | What it does | When you need it |
 |---|---|---|
-| **DIBAL**, {(^iBu)2AlH}, 1 equiv, −78 °C | ester or nitrile -> **aldehyde** | to stop half-way |
-| {LiBH4} | esters, but not acids or amides | ester next to an acid |
-| {BH3}·THF | **acids** (fast), amides; not esters | acid next to an ester |
-| {NaBH4}, {CeCl3} (**Luche**) | enone -> allylic alcohol, C=C stays | conjugated ketones |
-| {H2}, Pd/C | C=C before C=O | alkene next to a ketone |
+| **DIBAL**, {(^iBu)2AlH}, 1 equiv, −78 °C | Ester or nitrile -> **aldehyde** | To stop half-way |
+| {LiBH4} | Esters, but not acids or amides | Ester next to an acid |
+| {BH3}·THF | **Acids** (fast), amides; not esters | Acid next to an ester |
+| {NaBH4}, {CeCl3} (**Luche**) | Enone -> allylic alcohol, C=C stays | Conjugated ketones |
+| {H2}, Pd/C | C=C before C=O | Alkene next to a ketone |
 
 **Why does DIBAL stop?** It is not an ion but a neutral Lewis acid. It first sits on the carbonyl oxygen and then hands over its hydride. The tetrahedral product is held together by aluminum and does not fall apart at −78 °C. The aldehyde appears only when water is added, and by then the DIBAL has been destroyed.
 
@@ -63,7 +63,7 @@ Cells reduce C=O groups with **NADH**. Its hydride sits on a carbon of a six-mem
 !draw OC(=O)CCC(=O)OC ->{BH3·THF} OCCCC(=O)OC
 !draw OC(=O)CCC(=O)OC ->{1. LiBH4 / 2. H3O^+} OC(=O)CCCO
 
-## Common confusions | why each one is tempting
+## Common confusions | Why each one is tempting
 - **NaH to reduce a ketone.** NaH is a base. It takes an α-H (Chapter 18) or an O–H.
 - **{LiAlH4} in methanol.** It reacts with the solvent and gives {H2}, heat and fire.
 - **{NaBH4} with an ester or an acid.** Too mild. (An acid just gives off {H2} and becomes a carboxylate.)
@@ -73,15 +73,15 @@ Cells reduce C=O groups with **NADH**. Its hydride sits on a carbon of a six-mem
 ## [copy] In your notebook
 ### Hydride addition (wide)
 !draw [H][B-]([H])([H])[H] + CC(C)=O{lp 3:2} -> CC(C)[O-]{lp 3:3} + [H]B([H])[H] | 0:0-1>1:1 1:1-3>1:3
-{NaBH4} :: aldehydes, ketones; in {CH3OH}
-{LiAlH4} :: also esters, acids, amides, nitriles, epoxides; dry ether, then {H3O+}
-ester :: two hydrides; the aldehyde in between is not isolated
-neither :: C=C, C≡C
+{NaBH4} :: Aldehydes, ketones; in {CH3OH}
+{LiAlH4} :: Also esters, acids, amides, nitriles, epoxides; dry ether, then {H3O+}
+Ester :: Two hydrides; the aldehyde in between is not isolated
+Neither :: C=C, C≡C
 ### Honors
-DIBAL :: ester to aldehyde at −78 °C
-{BH3} :: acid before ester; {LiBH4} ester before acid
+DIBAL :: Ester to aldehyde at −78 °C
+{BH3} :: Acid before ester; {LiBH4} ester before acid
 
-## [practice] Check yourself | try first, then open the answer
+## [practice] Check yourself | Try first, then open the answer
 ? Give the products: (a) cyclohexanone + {NaBH4}, {CH3OH} (b) propanoic acid + 1. {LiAlH4}, 2. {H3O+} (c) ethyl benzoate + 1. {LiAlH4}, 2. {H3O+} (d) 3-cyclohexenecarbaldehyde + {NaBH4}, {CH3OH}.
 : (a) Cyclohexanol. (b) 1-Propanol. (c) Benzyl alcohol **and** ethanol. (d) The aldehyde becomes {CH2OH}, the C=C stays.
 !draw O=CC1CCC=CC1 ->{NaBH4 | CH3OH} OCC1CCC=CC1

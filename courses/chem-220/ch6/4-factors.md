@@ -1,4 +1,4 @@
-# What decides the speed | Solomons 6.13 · four dials you can turn
+# What decides the speed | Solomons 6.13 · Four dials you can turn
 
 ## Dial 1: the substrate | Solomons 6.13
 The two mechanisms want opposite things from the carbon. S_N2 needs *space* behind it. S_N1 needs *support* for a positive charge. More carbon groups take away space and give support, so the preference flips as you go from methyl to tertiary:
@@ -6,12 +6,12 @@ The two mechanisms want opposite things from the carbon. S_N2 needs *space* behi
 !copy
 | Substrate | S_N2 | S_N1 |
 |---|---|---|
-| methyl | fastest | never |
-| 1° | fast | never, unless allylic or benzylic |
-| 2° | slow but possible | slow but possible |
-| 3° | never | fast |
-| allylic, benzylic | very fast | very fast |
-| vinylic, aryl | never | never |
+| Methyl | Fastest | Never |
+| 1° | Fast | Never, unless allylic or benzylic |
+| 2° | Slow but possible | Slow but possible |
+| 3° | Never | Fast |
+| Allylic, benzylic | Very fast | Very fast |
+| Vinylic, aryl | Never | Never |
 
 Secondary halides sit in the middle. For them the other three dials decide.
 
@@ -43,31 +43,31 @@ This one helps both mechanisms, because the bond to the leaving group breaks in 
 !copy
 | | S_N2 | S_N1 |
 |---|---|---|
-| Steps | one | two or three |
+| Steps | One | Two or three |
 | Rate | k [RX][Nu] | k [RX] |
-| Substrate | methyl > 1° > 2° | 3° > 2°; allylic, benzylic |
-| Nucleophile | must be strong | weak is fine |
-| Solvent | polar aprotic | polar protic |
-| Shape | inversion | racemization |
-| Rearrangement | never | possible |
+| Substrate | Methyl > 1° > 2° | 3° > 2°; allylic, benzylic |
+| Nucleophile | Must be strong | Weak is fine |
+| Solvent | Polar aprotic | Polar protic |
+| Shape | Inversion | Racemization |
+| Rearrangement | Never | Possible |
 
-## Common confusions | why each one is tempting
+## Common confusions | Why each one is tempting
 - **"The strongest base is always the best nucleophile."** True for the same atom, false down a column and for bulky bases.
 - **"Polar solvents are good for everything."** Ask whether the solvent has an O–H or N–H. That one detail reverses the effect.
 - **"DMSO contains hydrogens, so it is protic."** They sit on carbon. Only H on O or N counts.
 
-## [copy] In your notebook | what to write down by hand
+## [copy] In your notebook | What to write down by hand
 ### Four dials
-substrate :: S_N2 wants space (methyl, 1°); S_N1 wants a stable cation (3°, allylic, benzylic)
-nucleophile :: matters for S_N2 only; strong and slim
-solvent :: aprotic (acetone, DMSO, DMF) for S_N2; protic (water, alcohols) for S_N1
-leaving group :: {I−} > {Br−} > {Cl−}, for both
+Substrate :: S_N2 wants space (methyl, 1°); S_N1 wants a stable cation (3°, allylic, benzylic)
+Nucleophile :: Matters for S_N2 only; strong and slim
+Solvent :: Aprotic (acetone, DMSO, DMF) for S_N2; protic (water, alcohols) for S_N1
+Leaving group :: {I−} > {Br−} > {Cl−}, for both
 ### Nucleophile strength
-in water or alcohol :: {HS−}, {CN−}, {I−} > {HO−} > {Br−} > {Cl−} > ROH
-same atom :: follows basicity
-bulky :: *tert*-butoxide is a base, not a nucleophile
+In water or alcohol :: {HS−}, {CN−}, {I−} > {HO−} > {Br−} > {Cl−} > ROH
+Same atom :: Follows basicity
+Bulky :: *tert*-Butoxide is a base, not a nucleophile
 
-## [practice] Check yourself | try first, then open the answer
+## [practice] Check yourself | Try first, then open the answer
 ? Which is the better nucleophile in methanol: {CH3S−} or {CH3O−}? {CH3CO2−} or {CH3O−}?
 : {CH3S−}, because sulfur is below oxygen and larger. {CH3O−}, because the same atom attacks and methoxide is the stronger base.
 ? 1-Bromobutane reacts with sodium azide much faster in DMSO than in methanol. Explain in two sentences.

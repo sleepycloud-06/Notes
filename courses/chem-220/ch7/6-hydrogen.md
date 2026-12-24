@@ -1,9 +1,9 @@
-# Adding hydrogen, and a first look at synthesis | Solomons 7.15–7.18 · choosing how far and which side
+# Adding hydrogen, and a first look at synthesis | Solomons 7.15–7.18 · Choosing how far and which side
 
 ## Hydrogenation of alkenes | Solomons 7.15–7.16
 Hydrogen gas and an alkene can be mixed for years without reacting. The hill is too high. Add a pinch of palladium or platinum, and the reaction is over in minutes. The metal surface takes the H–H bond apart and holds the hydrogen atoms. The alkene lies down on the surface, and both hydrogens are handed over from *below*. So they add to the **same face** of the double bond. This is called **syn addition**.
 
-!draw CC1=C(C)CCCC1 ->{H2 | Pd/C} C[C@@H]1CCCC[C@@H]1C{cis}
+!draw CC1=C(C)CCCC1 ->{H2 | Pd/C} C[C@@H]1CCCC[C@@H]1C{Cis}
 
 The reaction is reliable and gives heat, the heat of hydrogenation from section 1. Edible oils are turned into margarine this way.
 
@@ -16,18 +16,18 @@ An alkyne has two π bonds, so there are three possible products. Each has its o
 
 **Stop at the *cis* alkene.** Palladium can be "poisoned" with lead salts and quinoline. This is **Lindlar's catalyst**. It is too weak to hold an alkene, but an alkyne still sticks to it. So the reaction stops after one {H2}. Both hydrogens come from the surface, on the same side: *cis*.
 
-!draw CCC#CCC ->{H2 | Lindlar's catalyst} CC/C=C\CC{cis-3-hexene}
+!draw CCC#CCC ->{H2 | Lindlar's catalyst} CC/C=C\CC{cis-3-Hexene}
 
 **Stop at the *trans* alkene.** Lithium or sodium dissolved in liquid ammonia works without a surface. The metal delivers electrons one at a time, and ammonia delivers protons. In between, the molecule can arrange its groups as far apart as possible: *trans*.
 
-!draw CCC#CCC ->{Li or Na | NH3 (liquid)} CC/C=C/CC{trans-3-hexene}
+!draw CCC#CCC ->{Li or Na | NH3 (liquid)} CC/C=C/CC{trans-3-Hexene}
 
 !copy
 | Reagents | Alkyne becomes | How the H atoms add |
 |---|---|---|
-| {H2}, Pd/C or Pt | alkane | – |
-| {H2}, Lindlar's catalyst | *cis* alkene | same side |
-| Li or Na in liquid {NH3} | *trans* alkene | opposite sides |
+| {H2}, Pd/C or Pt | Alkane | – |
+| {H2}, Lindlar's catalyst | *Cis* alkene | Same side |
+| Li or Na in liquid {NH3} | *Trans* alkene | Opposite sides |
 
 With {D2} instead of {H2}, or {ND3} instead of {NH3}, deuterium ends up exactly where the hydrogen would have gone. An ordinary C=C elsewhere in the molecule survives Lindlar's catalyst and lithium in ammonia, but not Pd/C.
 
@@ -37,7 +37,7 @@ You now know enough reactions to combine them. In a synthesis you are given a ta
 ### Worked example: Make *cis*-2-pentene from ethyne
 **Last step.** A *cis* alkene comes from an alkyne with Lindlar's catalyst.
 
-!draw C/C=C\CC => CC#CCC{2-pentyne}
+!draw C/C=C\CC => CC#CCC{2-Pentyne}
 
 **Before that.** 2-Pentyne has a {CH3} and an ethyl group on the triple bond. Each can be attached by alkylation.
 
@@ -49,24 +49,24 @@ You now know enough reactions to combine them. In a synthesis you are given a ta
 
 For the *trans* alkene, only the last step would change: Li in {NH3}.
 
-## Common confusions | why each one is tempting
+## Common confusions | Why each one is tempting
 - **Mixing up Lindlar and lithium.** Lindlar has a flat surface, so both H come from one side: *cis*.
 - **Using Pd/C to get an alkene from an alkyne.** It goes on to the alkane.
 - **Forgetting to count carbons in a synthesis.** Do it first. It tells you whether you need a new C–C bond.
 
-## [copy] In your notebook | drawings first, then the why
+## [copy] In your notebook | Drawings first, then the why
 ### Reducing an alkyne (wide)
-!draw CCC#CCC ->{H2 | Lindlar} CC/C=C\CC{cis}
-!draw CCC#CCC ->{Li | NH3} CC/C=C/CC{trans}
+!draw CCC#CCC ->{H2 | Lindlar} CC/C=C\CC{Cis}
+!draw CCC#CCC ->{Li | NH3} CC/C=C/CC{Trans}
 !draw CCC#CCC ->{H2 | Pd/C} CCCCCC
-why *cis* :: both H come from the same metal surface
-why *trans* :: no surface; the groups spread out before the second H arrives
+Why *cis* :: Both H come from the same metal surface
+Why *trans* :: No surface; the groups spread out before the second H arrives
 ### Synthesis
 1. Count carbons: is a new C–C bond needed?
 2. Work backwards, one step at a time.
 3. Write it forward with every reagent.
 
-## [practice] Check yourself | try first, then open the answer
+## [practice] Check yourself | Try first, then open the answer
 ? What does 1-hexen-4-yne give with {H2} and Lindlar's catalyst?
 !draw C=CCC#CC
 : Only the triple bond reacts, and it becomes a *cis* double bond.

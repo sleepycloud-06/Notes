@@ -1,4 +1,4 @@
-# The three players | Solomons 6.1–6.4 · nucleophile, substrate, leaving group
+# The three players | Solomons 6.1–6.4 · Nucleophile, substrate, leaving group
 
 ## A swap at carbon | Solomons 6.2
 Every reaction in this chapter has the same outline. Something with a lone pair attacks a carbon, and something else leaves that carbon and takes its electrons along:
@@ -27,7 +27,7 @@ This settles a question left open in Chapter 1. C–F is the most polar of these
 
 Alkyl halides are sorted by the carbon that holds the halogen, because everything in this chapter depends on it:
 
-!draw CCBr{1°} + CC(C)Br{2°} + CC(C)(C)Br{3°} + C=CBr{vinylic} + Brc1ccccc1{aryl}
+!draw CCBr{1°} + CC(C)Br{2°} + CC(C)(C)Br{3°} + C=CBr{Vinylic} + Brc1ccccc1{Aryl}
 
 The last two do *not* take part. If the halogen sits directly on a C=C or on a benzene ring, neither mechanism of this chapter works. The bond to an sp^2 carbon is shorter and stronger, a nucleophile is repelled by the π electrons, and a positive charge there would be very unstable. Do not confuse vinylic with *allylic* halides, where the halogen is one carbon further away. Those are among the fastest of all.
 
@@ -43,32 +43,32 @@ A good leaving group is happy on its own. It takes the bonding electrons with it
 
 | Quality | Leaving group | Conjugate acid (pK_a) |
 |---|---|---|
-| excellent | {I−}, {Br−}, sulfonates such as tosylate | HI (−10), HBr (−9), sulfonic acids (below 0) |
-| good | {Cl−}, {H2O} | HCl (−7), {H3O+} (−1.7) |
-| very poor | {F−} | HF (3.2) |
-| practically never | {HO−}, {RO−}, {NH2−} | {H2O} (15.7), ROH (16), {NH3} (38) |
+| Excellent | {I−}, {Br−}, sulfonates such as tosylate | HI (−10), HBr (−9), sulfonic acids (below 0) |
+| Good | {Cl−}, {H2O} | HCl (−7), {H3O+} (−1.7) |
+| Very poor | {F−} | HF (3.2) |
+| Practically never | {HO−}, {RO−}, {NH2−} | {H2O} (15.7), ROH (16), {NH3} (38) |
 
 This is why alcohols do not react directly. {HO−} is a strong base and refuses to leave. There are two ways to help: add acid, so that it can leave as water (Chapter 3), or turn it into a sulfonate, an excellent leaving group.
 
 ### Worked example: Name the players in {CH3CH2O−} + {CH3I} -> {CH3OCH2CH3} + {I−}
 Ethoxide has the lone pairs and the negative charge: the **nucleophile**. The {CH3} carbon of iodomethane is attacked: iodomethane is the **substrate**. Iodide goes away with the electrons: the **leaving group**. {Na+} may be in the flask as well, but it only watches.
 
-## Common confusions | why each one is tempting
+## Common confusions | Why each one is tempting
 - **"The more polar bond reacts faster."** It is the *weaker* bond. RI > RBr > RCl >> RF.
 - **"Vinyl bromide is an alkyl bromide with a double bond."** The bromine sits on an sp^2 carbon, and that makes it nearly inert here.
 - **Letting {HO−} leave.** If you draw it, stop and protonate first.
 
-## [copy] In your notebook | what to write down by hand
+## [copy] In your notebook | What to write down by hand
 ### The players
-nucleophile :: brings a pair; anions are stronger than neutral molecules
-substrate :: δ^+ carbon; note 1°, 2°, 3°, allylic, benzylic
-leaving group :: takes the pair; the weaker the base, the better
+Nucleophile :: Brings a pair; anions are stronger than neutral molecules
+Substrate :: δ^+ carbon; note 1°, 2°, 3°, allylic, benzylic
+Leaving group :: Takes the pair; the weaker the base, the better
 ### Leaving groups
-good :: {I−} > {Br−} > {Cl−}; tosylate; {H2O} from protonated OH
-never :: {F−}, {HO−}, {RO−}, {NH2−}
-no reaction :: halogen on C=C or on a benzene ring
+Good :: {I−} > {Br−} > {Cl−}; tosylate; {H2O} from protonated OH
+Never :: {F−}, {HO−}, {RO−}, {NH2−}
+No reaction :: Halogen on C=C or on a benzene ring
 
-## [practice] Check yourself | try first, then open the answer
+## [practice] Check yourself | Try first, then open the answer
 ? Label nucleophile, substrate and leaving group: 1-bromobutane + NaCN gives pentanenitrile + NaBr.
 : {CN−} is the nucleophile, and it attacks with its carbon. 1-Bromobutane is the substrate, and {Br−} is the leaving group. Note that the chain has grown by one carbon.
 ? Sort as 1°, 2°, 3°, vinylic or aryl.

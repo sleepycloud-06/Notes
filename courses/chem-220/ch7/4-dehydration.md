@@ -1,4 +1,4 @@
-# From alcohols to alkenes, and cations that rearrange | Solomons 7.10–7.11 · dehydration
+# From alcohols to alkenes, and cations that rearrange | Solomons 7.10–7.11 · Dehydration
 
 ## Losing water | Solomons 7.10
 Heat an alcohol with a strong acid, and it loses water. This **dehydration** is the most direct way from an alcohol to an alkene.
@@ -9,7 +9,7 @@ The class of the alcohol decides how hard you must push:
 
 | Alcohol | Typical conditions |
 |---|---|
-| 1° (ethanol) | concentrated {H2SO4}, 180 °C |
+| 1° (ethanol) | Concentrated {H2SO4}, 180 °C |
 | 2° (cyclohexanol) | 85% {H3PO4}, 165–170 °C |
 | 3° (*tert*-butyl alcohol) | 20% {H2SO4}, 85 °C |
 
@@ -34,7 +34,7 @@ Primary alcohols do the same in one step, without a free cation, because a prima
 ## When the skeleton changes | Solomons 7.11
 Dehydrate 3,3-dimethyl-2-butanol, and the product has a different carbon skeleton:
 
-!draw CC(C)(C)C(C)O ->{H3PO4 | heat} CC(C)=C(C)C{main product} + C=C(C)C(C)C{some of this}
+!draw CC(C)(C)C(C)O ->{H3PO4 | heat} CC(C)=C(C)C{Main product} + C=C(C)C(C)C{Some of this}
 
 A {CH3} group has moved. Here is how. Water leaves and creates a *secondary* cation. Right next to it is a carbon with three {CH3} groups. One of them slides over, taking its bonding pair along. Now the positive charge is on the carbon it left behind, and that carbon is *tertiary*:
 
@@ -67,26 +67,26 @@ And a ring bond can shift, which makes the ring larger:
 
 !draw CC(C)=CC
 
-## Common confusions | why each one is tempting
+## Common confusions | Why each one is tempting
 - **Moving the plus sign and forgetting the group.** The charge moves *because* a group with its pair moved the other way. Count carbons before and after.
 - **Shifting over two carbons.** Only direct neighbors move.
 - **Shifting to a worse cation.** Check the class before and after.
 - **Letting {HO−} take the proton.** In acid the base is water.
 
-## [copy] In your notebook | drawings first, then the why
-### 1,2-shifts (wide)
+## [copy] In your notebook | Drawings first, then the why
+### 1,2-Shifts (wide)
 !draw [H]C(C)(C)[CH+]C{2°} ->{hydride shift} C[C+](C)CC{3°} | 0:0-1>0:4
 !draw CC(C)(C)[CH+]C{2°} ->{methyl shift} C[C+](C)C(C)C{3°} | 0:1-0>0:4
-arrow :: from the bond that moves to the positive carbon
-why :: a more stable cation, or less ring strain
-what :: H > {CH3} > larger groups, from the next carbon only
+Arrow :: From the bond that moves to the positive carbon
+Why :: A more stable cation, or less ring strain
+What :: H > {CH3} > larger groups, from the next carbon only
 ### Dehydration
-ease :: 3° > 2° > 1°
-steps :: protonate, lose water (slow), maybe shift, lose {H+}
-product :: the most substituted alkene
-reversible :: dilute acid adds water back
+Ease :: 3° > 2° > 1°
+Steps :: Protonate, lose water (slow), maybe shift, lose {H+}
+Product :: The most substituted alkene
+Reversible :: Dilute acid adds water back
 
-## [practice] Check yourself | try first, then open the answer
+## [practice] Check yourself | Try first, then open the answer
 ? Put in order of how easily they lose water: 1-butanol, 2-butanol, 2-methyl-2-butanol.
 : 2-Methyl-2-butanol (3°) > 2-butanol (2°) > 1-butanol (1°).
 ? Does this cation rearrange? If so, how?

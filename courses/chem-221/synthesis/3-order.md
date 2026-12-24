@@ -1,16 +1,16 @@
-# The order of steps, and when to protect | what gets in the way
+# The order of steps, and when to protect | What gets in the way
 
 ## Reagents and the groups they destroy
 | Reagent | Destroys or attacks |
 |---|---|
 | RMgX, RLi, {RC≡C^−}, NaH | OH, NH, SH, {CO2H}, terminal {C≡CH}; also any other C=O in the flask |
-| {LiAlH4} | esters, acids, amides, nitriles, epoxides; water |
-| strong base ({RO^−}, KO*t*-Bu) | halides (E2), esters (hydrolysis), acidic H |
-| {H3O+}, {H2SO4} | acetals, silyl ethers, THP ethers, epoxides; makes cations rearrange |
+| {LiAlH4} | Esters, acids, amides, nitriles, epoxides; water |
+| Strong base ({RO^−}, KO*t*-Bu) | Halides (E2), esters (hydrolysis), acidic H |
+| {H3O+}, {H2SO4} | Acetals, silyl ethers, THP ethers, epoxides; makes cations rearrange |
 | {H2}, Pd | C=C, C≡C, benzylic C–O, nitro groups, aryl ketones |
-| {KMnO4}, {H2CrO4} | alcohols, aldehydes, benzylic C–H, C=C |
-| {Br2}, mCPBA | the richest C=C first |
-| {AlCl3} | a free {NH2}; does nothing on a poor ring |
+| {KMnO4}, {H2CrO4} | Alcohols, aldehydes, benzylic C–H, C=C |
+| {Br2}, mCPBA | The richest C=C first |
+| {AlCl3} | A free {NH2}; does nothing on a poor ring |
 
 ## The three ways out
 1. **Change the order.** Do the step that would be destroyed later, or make the dangerous group last. This is free, so try it first.
@@ -22,9 +22,9 @@
 |---|---|---|---|
 | OH | TBS ether | TBSCl, imidazole | {Bu4N^+F^−} |
 | OH | THP ether | DHP, {H^+} | {H3O+} |
-| C=O | cyclic acetal | diol, TsOH, − {H2O} | {H3O+} |
-| {ArNH2} | amide | {(CH3CO)2O} | {H3O+}, heat |
-| a position on a ring | {SO3H} | {SO3}, {H2SO4} | dilute acid, steam |
+| C=O | Cyclic acetal | Diol, TsOH, − {H2O} | {H3O+} |
+| {ArNH2} | Amide | {(CH3CO)2O} | {H3O+}, heat |
+| A position on a ring | {SO3H} | {SO3}, {H2SO4} | Dilute acid, steam |
 
 ### Worked example: The classic
 Make 5-hydroxypentanal from 1,5-pentanediol. Oxidize one OH to an aldehyde and leave the other.
@@ -43,20 +43,20 @@ This is the most common planning question of the course.
 
 1. **Draw the target** and mark which group directs where.
 2. **Decide the order by the final positions:**
-   - two groups *ortho* or *para* to each other: the **donor** goes on first;
-   - two groups *meta* to each other: the **acceptor** goes on first.
+   - Two groups *ortho* or *para* to each other: the **donor** goes on first.
+   - Two groups *meta* to each other: the **acceptor** goes on first.
 3. **Check the rules that forbid steps:** no Friedel–Crafts on a ring with a strong acceptor or a free {NH2}.
 4. **Only now write the reagents.**
 
 | The trick | What it does | Where |
 |---|---|---|
-| acylate, then Clemmensen or Wolff–Kishner | a straight chain, no rearrangement | [15](https://sleepycloud-06.github.io/Notes/courses/chem-221/ch15-aromatics.html#s3) |
-| {NH2} as the amide | tames it for {HNO3} and {Br2} | [15](https://sleepycloud-06.github.io/Notes/courses/chem-221/ch15-aromatics.html#s7) |
-| {SO3H} as a blocker | keeps the *para* place free, comes off with steam | [15](https://sleepycloud-06.github.io/Notes/courses/chem-221/ch15-aromatics.html#s7) |
-| {KMnO4} on a side chain | turns an *o*/*p* director into a *meta* director | [15](https://sleepycloud-06.github.io/Notes/courses/chem-221/ch15-aromatics.html#s6) |
-| {NO2} then Fe/HCl | makes a strong acceptor into a strong donor | [15](https://sleepycloud-06.github.io/Notes/courses/chem-221/ch15-aromatics.html#s7) |
+| Acylate, then Clemmensen or Wolff–Kishner | A straight chain, no rearrangement | [15](https://sleepycloud-06.github.io/Notes/courses/chem-221/ch15-aromatics.html#s3) |
+| {NH2} as the amide | Tames it for {HNO3} and {Br2} | [15](https://sleepycloud-06.github.io/Notes/courses/chem-221/ch15-aromatics.html#s7) |
+| {SO3H} as a blocker | Keeps the *para* place free, comes off with steam | [15](https://sleepycloud-06.github.io/Notes/courses/chem-221/ch15-aromatics.html#s7) |
+| {KMnO4} on a side chain | Turns an *o*/*p* director into a *meta* director | [15](https://sleepycloud-06.github.io/Notes/courses/chem-221/ch15-aromatics.html#s6) |
+| {NO2} then Fe/HCl | Makes a strong acceptor into a strong donor | [15](https://sleepycloud-06.github.io/Notes/courses/chem-221/ch15-aromatics.html#s7) |
 
-## Common confusions | why each one is tempting
+## Common confusions | Why each one is tempting
 - **Protecting first, thinking later.** Try the order first; it costs nothing.
 - **Taking the helmet off with a reagent that eats the product.**
 - **Reducing a nitro group too early,** so that the next Friedel–Crafts fails.
@@ -64,17 +64,17 @@ This is the most common planning question of the course.
 
 ## [copy] In your notebook
 ### Before every step
-does this reagent meet :: OH, NH, {CO2H}, another C=O, a C=C, an acetal?
+Does this reagent meet :: OH, NH, {CO2H}, another C=O, a C=C, an acetal?
 ### Three ways out
-1 :: change the order
-2 :: a milder reagent
-3 :: protect (and check how it comes off)
+1 :: Change the order
+2 :: A milder reagent
+3 :: Protect (and check how it comes off)
 ### On a ring
-*o*/*p* to each other :: donor first
-*m* to each other :: acceptor first
-no Friedel–Crafts :: poor ring, free {NH2}
+*o*/*p* to each other :: Donor first
+*m* to each other :: Acceptor first
+No Friedel–Crafts :: Poor ring, free {NH2}
 
-## [practice] Check yourself | try first, then open the answer
+## [practice] Check yourself | Try first, then open the answer
 ? Make 4-bromoaniline from benzene. Why not nitrate, reduce, then brominate?
 : Nitrate, reduce to aniline, **protect as the amide**, brominate (*para*), then {H3O+}, heat. Free aniline with {Br2} gives the 2,4,6-tribromide at once.
 !draw c1ccccc1 ->{1. HNO3, H2SO4 / 2. Fe, HCl} Nc1ccccc1 ->{(CH3CO)2O} CC(=O)Nc1ccccc1
@@ -83,10 +83,10 @@ no Friedel–Crafts :: poor ring, free {NH2}
 ? Make 3-nitroacetophenone and 4-nitroacetophenone from benzene.
 : **3-Nitro:** acylate first, then nitrate. {COCH3} is a *meta* director, so the nitro group goes where you want it.
 **4-Nitro:** the acetyl group must not be on the ring while you nitrate, and it cannot go on afterwards either (no Friedel–Crafts on a nitro ring). So bring the carbon on as an **alkyl** group, nitrate, and build the C=O at the end: ethylbenzene, nitrate (*para*), NBS at the benzylic position, hydrolyze, oxidize.
-!draw c1ccccc1 ->{1. CH3COCl, AlCl3 / 2. HNO3, H2SO4} CC(=O)c1cccc([N+](=O)[O-])c1{3-nitro}
+!draw c1ccccc1 ->{1. CH3COCl, AlCl3 / 2. HNO3, H2SO4} CC(=O)c1cccc([N+](=O)[O-])c1{3-Nitro}
 !draw CCc1ccccc1 ->{HNO3 | H2SO4} CCc1ccc([N+](=O)[O-])cc1
 !draw CCc1ccc([N+](=O)[O-])cc1 ->{NBS | light} CC(Br)c1ccc([N+](=O)[O-])cc1
-!draw CC(Br)c1ccc([N+](=O)[O-])cc1 ->{1. H2O / 2. PCC} CC(=O)c1ccc([N+](=O)[O-])cc1{4-nitro}
+!draw CC(Br)c1ccc([N+](=O)[O-])cc1 ->{1. H2O / 2. PCC} CC(=O)c1ccc([N+](=O)[O-])cc1{4-Nitro}
 ? A molecule has a ketone and a primary alcohol. You want the aldehyde from the alcohol and the ketone unchanged. Do you need to protect?
 : No. PCC or Swern oxidizes the alcohol and does not touch a ketone. Reducing the ketone and leaving the alcohol needs no helmet either, because {NaBH4} passes an OH by. What does need one is **adding a Grignard reagent to the ketone**: the free OH would destroy the reagent before it arrives.
 ? Which helmet for an OH if the next step is {LiAlH4} and the one after that is aqueous acid?

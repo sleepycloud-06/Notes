@@ -1,4 +1,4 @@
-# Gentle ionization, and mixtures | Solomons 9.14–9.15 · mass spectrometry as it is used today
+# Gentle ionization, and mixtures | Solomons 9.14–9.15 · Mass spectrometry as it is used today
 
 ## GC/MS: separate first, then weigh | Solomons 9.14
 A mass spectrum of a mixture would be a hopeless pile of peaks. So a **gas chromatograph**, GC, is put in front. The mixture is evaporated and carried by a gas through a long, thin column. Each compound sticks to the wall a little differently and comes out at its own time. The mass spectrometer takes a spectrum of whatever is coming out, several times per second. You get one mass spectrum for *each* component, together with its retention time, and a computer compares both with a library of several hundred thousand spectra. This is how drug tests, arson investigations and perfume analyses are done.
@@ -37,7 +37,7 @@ A gentle ion tells you the mass but nothing about the structure. **Tandem mass s
 
 Peptides break mostly at their amide bonds. The pieces form a ladder, and the distance between two rungs is the mass of one amino acid: 57 for glycine, 71 for alanine, 99 for valine. So the sequence can be read from the spectrum. This is how thousands of proteins are identified in one afternoon.
 
-## Common confusions | why each one is tempting
+## Common confusions | Why each one is tempting
 - **Reading [M + H]^{+} as M.** With ESI subtract 1. With EI do not.
 - **"The peak at 1211 is a fragment of the protein."** It is the whole protein with 14 charges.
 - **Expecting ¹³C satellites one unit apart for a multiply charged ion.** They are 1/z apart. If the isotope peaks are 0.5 apart, z = 2.
@@ -47,12 +47,12 @@ Peptides break mostly at their amide bonds. The pieces form a ladder, and the di
 ### Which ion? (wide)
 EI :: M^{+•}, many fragments; for small, volatile compounds
 ESI, MALDI :: [M + H]^{+}, few fragments; for large or fragile ones
-GC/MS, LC/MS :: separate first, then a spectrum of each component
+GC/MS, LC/MS :: Separate first, then a spectrum of each component
 ### Multiple charges
 !copy M = z × (*m*/*z* of the peak − 1.007)
-find z :: from two neighboring peaks, or from the isotope distance 1/z
+Find z :: From two neighboring peaks, or from the isotope distance 1/z
 
-## [practice] Check yourself | try first, then open the answer
+## [practice] Check yourself | Try first, then open the answer
 ? Which method would you choose? (a) a mixture of terpenes from orange peel (b) insulin (c) a sugar with seven OH groups
 : (a) **GC/MS**: volatile mixture. (b) **ESI** or **MALDI**: large. (c) **ESI**: it does not evaporate without decomposing.
 ? An ESI spectrum shows 152 and 174. What is M, and does the compound contain nitrogen?

@@ -1,4 +1,4 @@
-# Oxygen moves in: acids and the Baeyer–Villiger reaction | Solomons 16.11–16.12 · which group moves, and how
+# Oxygen moves in: acids and the Baeyer–Villiger reaction | Solomons 16.11–16.12 · Which group moves, and how
 
 ## Aldehydes are easy to oxidize | Solomons 16.11
 An aldehyde has an H on its C=O carbon. A ketone does not. This H is why aldehydes become acids with almost anything: {KMnO4}, {H2CrO4}, even {Ag2O} or the oxygen of the air.
@@ -14,16 +14,16 @@ An old bottle of an aldehyde always contains some acid. The air has done it, by 
 ## The Baeyer–Villiger oxidation | Solomons 16.12
 A peroxy acid does something surprising to a *ketone*. It puts an oxygen atom **between** the C=O and one of its neighbors. The product is an **ester**:
 
-!draw CC(=O)c1ccccc1 ->{mCPBA} CC(=O)Oc1ccccc1{phenyl acetate}
+!draw CC(=O)c1ccccc1 ->{mCPBA} CC(=O)Oc1ccccc1{Phenyl acetate}
 
 With a ring you get a cyclic ester, a **lactone**, and the ring grows by one:
 
-!draw O=C1CCCCC1 ->{mCPBA} O=C1CCCCCO1{ring of six becomes ring of seven}
+!draw O=C1CCCCC1 ->{mCPBA} O=C1CCCCCO1{Ring of six becomes ring of seven}
 
 **The mechanism.** The peroxy acid is a nucleophile. It adds to the C=O (with a little help from acid) and gives a tetrahedral intermediate. In the second step three things happen at once: the OH pushes the C=O back, one group **moves from carbon to oxygen**, and the weak O–O bond breaks:
 
-!draw CC(=[OH+])C(C)(C)C{lp 2:1} + OOC(=O)c1ccccc1{lp 0:2} -> CC(O)(OOC(=O)c1ccccc1)C(C)(C)C{tetrahedral} | 1:0>0:1 0:1-2>0:2
-!draw CC(O)(OOC(=O)c1ccccc1)C(C)(C)C{lp 2:2} -> CC(=[OH+])OC(C)(C)C{lp 2:1} ->{− H^+} CC(=O)OC(C)(C)C{ester} | 0:2>0:1-2~-0.6 0:1-13>0:3~0.7 0:3-4>0:4~-0.6
+!draw CC(=[OH+])C(C)(C)C{lp 2:1} + OOC(=O)c1ccccc1{lp 0:2} -> CC(O)(OOC(=O)c1ccccc1)C(C)(C)C{Tetrahedral} | 1:0>0:1 0:1-2>0:2
+!draw CC(O)(OOC(=O)c1ccccc1)C(C)(C)C{lp 2:2} -> CC(=[OH+])OC(C)(C)C{lp 2:1} ->{− H^+} CC(=O)OC(C)(C)C{Ester} | 0:2>0:1-2~-0.6 0:1-13>0:3~0.7 0:3-4>0:4~-0.6
 
 (The acid leaves as a carboxylate and takes the proton at the end.)
 
@@ -43,7 +43,7 @@ One exception is worth knowing: a benzaldehyde with a strong donor in *para* or 
 ### Worked example: 2-Methylcyclopentanone
 Which lactone forms? Left of the C=O is CH({CH3}), a secondary carbon. Right of it is {CH2}, a primary one. The secondary one moves, and the oxygen goes in between:
 
-!draw CC1CCCC1=O ->{mCPBA} CC1CCCC(=O)O1{six-membered lactone}
+!draw CC1CCCC1=O ->{mCPBA} CC1CCCC(=O)O1{Six-membered lactone}
 
 Check the product: the carbon with {CH3} is now attached to the ring *oxygen*.
 
@@ -70,7 +70,7 @@ What does concentrated NaOH do to benzaldehyde? There is no H on the neighboring
 
 One aldehyde is oxidized, the other reduced. It is the same trick as in your body: NADH also gives a hydride from carbon to a C=O. Only aldehydes *without* an H on the neighboring carbon do this (benzaldehydes, formaldehyde). All others have something faster to do in base (Chapter 19).
 
-## Common confusions | why each one is tempting
+## Common confusions | Why each one is tempting
 - **The oxygen goes to the less crowded side.** No, to the more substituted one.
 - **An ester from an aldehyde.** H moves first, so you get an acid.
 - **The ring stays the same size.** Count: one oxygen has joined it.
@@ -83,13 +83,13 @@ One aldehyde is oxidized, the other reduced. It is the same trick as in your bod
 ### Who moves
 !copy H > phenyl > 3° > 2° > 1° > {CH3}
 ### Remember
-ring ketone :: lactone, ring + 1
-stereocenter :: retention
-aldehyde + {Ag2O} :: acid; ketones and alcohols stay
+Ring ketone :: Lactone, ring + 1
+Stereocenter :: Retention
+Aldehyde + {Ag2O} :: Acid; ketones and alcohols stay
 ### Honors
 {ArCHO}, conc. NaOH :: {ArCH2OH} + {ArCO2^−}
 
-## [practice] Check yourself | try first, then open the answer
+## [practice] Check yourself | Try first, then open the answer
 ? Give the product with mCPBA. (a) 3-methyl-2-butanone (b) cyclobutanone (c) 1-phenyl-1-propanone (d) 4-nitrobenzaldehyde
 : (a) Isopropyl moves: isopropyl acetate. (b) The five-membered lactone. (c) **Phenyl** moves, not ethyl: phenyl propanoate. (d) H moves: 4-nitrobenzoic acid.
 !draw CC(=O)OC(C)C // (a)

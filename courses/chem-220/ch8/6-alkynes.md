@@ -1,4 +1,4 @@
-# The same reactions on alkynes | Solomons 8.17–8.19 · one π bond at a time
+# The same reactions on alkynes | Solomons 8.17–8.19 · One π bond at a time
 
 ## Adding HX and halogens | Solomons 8.17–8.18
 An alkyne has two π bonds and can react twice. With one equivalent of HBr it stops half-way, with two it goes on:
@@ -15,10 +15,10 @@ Halogens add twice as well. With one equivalent the two halogens end up *trans*,
 
 !draw CC#CC ->{Br2 (1 equiv)} C/C(Br)=C(\Br)C{Br and Br trans} ->{Br2} CC(Br)(Br)C(Br)(Br)C
 
-## Adding water: a detour | hydration of alkynes
+## Adding water: a detour | Hydration of alkynes
 Mercury helps water to add to an alkyne, with OH on the more substituted carbon, as you would expect. But the product is not stable. An OH group on a C=C is an **enol**, and it turns into a ketone within moments:
 
-!draw CC#C ->{H2O | Hg(OAc)2} CC(O)=C{enol; lp 2:2} -> CC(C)=O{ketone; lp 3:2}
+!draw CC#C ->{H2O | Hg(OAc)2} CC(O)=C{Enol; lp 2:2} -> CC(C)=O{Ketone; lp 3:2}
 
 The change from enol to ketone is called **tautomerization**. A proton moves from oxygen to carbon, and the double bond moves the other way. These are two different compounds in equilibrium, *not* resonance forms, because an atom has changed its place. The ketone is favored by far, because C=O is a much stronger bond than C=C.
 
@@ -30,8 +30,8 @@ In acid it takes two steps. The C=C picks up a proton, and then oxygen loses one
 ## Ketone or aldehyde: you choose
 Hydroboration works on alkynes too, and it again puts OH on the *less* substituted carbon. From a terminal alkyne this enol becomes an **aldehyde**:
 
-!draw CCC#C ->{H2O | Hg(OAc)2} CCC(C)=O{ketone}
-!draw CCC#C ->{1. BH3·THF / 2. H2O2, NaOH} CCCC=O{aldehyde}
+!draw CCC#C ->{H2O | Hg(OAc)2} CCC(C)=O{Ketone}
+!draw CCC#C ->{1. BH3·THF / 2. H2O2, NaOH} CCCC=O{Aldehyde}
 
 In practice a bulky borane is used, so that it adds only once. Internal alkynes give ketones by either road, usually a mixture of two unless the alkyne is symmetrical.
 
@@ -48,21 +48,21 @@ Both ends of the triple bond carry one carbon group, so water has no reason to p
 ## Cutting a triple bond | Solomons 8.19, optional
 Ozone or hot {KMnO4} cuts C≡C too. Both ends become carboxylic acids, and a ≡C–H end becomes {CO2}.
 
-## Common confusions | why each one is tempting
+## Common confusions | Why each one is tempting
 - **Stopping at the enol.** Always draw the ketone or aldehyde.
 - **Calling enol and ketone resonance forms.** A hydrogen has moved, so they are different compounds.
 - **Putting the two bromines of excess HBr on neighboring carbons.** They end up on the same one.
 
-## [copy] In your notebook | drawings first, then the why
+## [copy] In your notebook | Drawings first, then the why
 ### Water on a terminal alkyne (wide)
-!draw CCC#C ->{H2O | Hg(OAc)2} CCC(O)=C{enol} -> CCC(C)=O{ketone}
-!draw CCC#C ->{1. BH3·THF / 2. H2O2, NaOH} CCC=CO{enol} -> CCCC=O{aldehyde}
-tautomers :: enol and ketone; H moves from O to C; the C=O form wins
-HX twice :: both X on the same carbon
-{Br2} once :: *trans* dibromoalkene
-one step or two :: together gives *cis*; one after the other gives *trans*
+!draw CCC#C ->{H2O | Hg(OAc)2} CCC(O)=C{Enol} -> CCC(C)=O{Ketone}
+!draw CCC#C ->{1. BH3·THF / 2. H2O2, NaOH} CCC=CO{Enol} -> CCCC=O{Aldehyde}
+Tautomers :: Enol and ketone; H moves from O to C; the C=O form wins
+HX twice :: Both X on the same carbon
+{Br2} once :: *Trans* dibromoalkene
+One step or two :: Together gives *cis*; one after the other gives *trans*
 
-## [practice] Check yourself | try first, then open the answer
+## [practice] Check yourself | Try first, then open the answer
 ? Which alkyne gives cyclohexyl methyl ketone cleanly with Hg(II) and water?
 !draw CC(=O)C1CCCCC1
 : Ethynylcyclohexane. It is a terminal alkyne, so OH goes to the inner carbon only.

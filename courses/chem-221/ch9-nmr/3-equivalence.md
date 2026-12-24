@@ -1,19 +1,19 @@
-# Which protons are the same? | Solomons 9.2B, 9.5 · counting signals and comparing areas
+# Which protons are the same? | Solomons 9.2B, 9.5 · Counting signals and comparing areas
 
 ## The replacement test | Solomons 9.5A–B
 The number of signals equals the number of *different* protons. Often you see at once that two protons are the same: the three H of a spinning {CH3} group, or the two halves of a symmetric molecule. When you are not sure, there is a test that always works. Replace one of the two H by another atom, for example Cl. Go back, and replace the other one instead. Then compare the two products.
 
-!draw CCC{propane: test the CH_2} ->{either H / to Cl} CC(Cl)C{the same compound}
-!draw CCCC{butane: test one CH_2} ->{one H, or / the other} CC[C@H](C)Cl + CC[C@@H](C)Cl{enantiomers}
-!draw CC[C@H](C)Cl{2-chlorobutane: its CH_2} ->{one H, or / the other} C[C@H](Cl)[C@H](Cl)C{meso} + C[C@H](Cl)[C@@H](Cl)C{chiral: diastereomers}
+!draw CCC{Propane: test the CH_2} ->{either H / to Cl} CC(Cl)C{The same compound}
+!draw CCCC{Butane: test one CH_2} ->{one H, or / the other} CC[C@H](C)Cl + CC[C@@H](C)Cl{Enantiomers}
+!draw CC[C@H](C)Cl{2-Chlorobutane: its CH_2} ->{one H, or / the other} C[C@H](Cl)[C@H](Cl)C{Meso} + C[C@H](Cl)[C@@H](Cl)C{Chiral: diastereomers}
 
 !copy
 | The two products are | The two protons are | You see |
 |---|---|---|
-| the same compound | homotopic | one signal |
-| enantiomers | enantiotopic | one signal |
-| diastereomers | diastereotopic | two signals |
-| constitutional isomers | heterotopic | two signals |
+| The same compound | Homotopic | One signal |
+| Enantiomers | Enantiotopic | One signal |
+| Diastereomers | Diastereotopic | Two signals |
+| Constitutional isomers | Heterotopic | Two signals |
 
 Why does it work? Enantiomers have the same properties in every ordinary surrounding, and so do the places that lead to them. Diastereomers are different compounds with different properties. So the two places are different too, and protons in different places have different shifts.
 
@@ -28,7 +28,7 @@ In I, H_a sits between Cl and {CH3}. In II, it is H_b that sits between Cl and {
 
 In a {CH3} group, by contrast, a turn by 120° puts each H exactly where another one was.
 
-## Shortcuts | what to look for
+## Shortcuts | What to look for
 - **The H of one {CH3}** are always the same.
 - **A mirror plane or a rotation of the molecule** that swaps two protons makes them one signal.
 - **A chiral center anywhere in the molecule** makes every {CH2} group diastereotopic. The difference may be too small to see if the center is far away.
@@ -36,10 +36,10 @@ In a {CH3} group, by contrast, a turn by 120° puts each H exactly where another
 - **={CH2} at the end of a double bond:** one H is *cis* to a group and the other *trans*. They are diastereotopic if the other carbon carries two different groups.
 - **Rings:** the two H of a ring {CH2} point to different faces. If the faces differ, so do the H.
 
-### Worked example: *cis* and *trans* told apart by counting
+### Worked example: *Cis* and *trans* told apart by counting
 How many proton signals do the two 1,2-dichlorocyclopropanes give?
 
-!draw Cl[C@H]1C[C@H]1Cl{cis} + Cl[C@H]1C[C@@H]1Cl{trans}
+!draw Cl[C@H]1C[C@H]1Cl{Cis} + Cl[C@H]1C[C@@H]1Cl{Trans}
 
 In the *cis* isomer both Cl are on the same face. One H of the {CH2} is on the side of the chlorines, the other on the empty side, so they are diastereotopic. With the two equal CHCl protons this makes **three signals**.
 
@@ -53,7 +53,7 @@ A compound {C6H12O2} shows two singlets with areas 1.0 and 3.0. The small one is
 
 Twelve hydrogens in the ratio 1 : 3 are 3 and 9. Nine equal hydrogens are a *tert*-butyl group, and three are a {CH3}. The formula has one degree of unsaturation and two oxygens: an ester. Two esters fit:
 
-!draw COC(=O)C(C)(C)C{methyl pivalate} + CC(=O)OC(C)(C)C{tert-butyl acetate}
+!draw COC(=O)C(C)(C)C{Methyl pivalate} + CC(=O)OC(C)(C)C{tert-Butyl acetate}
 
 A {CH3} on oxygen lies near 3.7, a {CH3} on C=O near 2.0. So it is **methyl pivalate**. The areas alone could not decide. The shift did.
 
@@ -64,7 +64,7 @@ Suppose a reduction gives two alcohols. The CHOH proton of one appears at 4.03 w
 
 What NMR cannot do is tell two *enantiomers* apart. In {CDCl3} they give the same spectrum, line for line. They differ only in a chiral surrounding, for example in a chiral solvent, or after they have been turned into diastereomers with a chiral reagent. The [next note](https://sleepycloud-06.github.io/Notes/courses/chem-221/ch9-structures.html) shows how.
 
-## Common confusions | why each one is tempting
+## Common confusions | Why each one is tempting
 - **"Same carbon, same signal."** Not when the two H are diastereotopic. Look for a chiral center, a ring or an unsymmetrical C=C.
 - **"Free rotation makes everything equal."** It does for a {CH3}. For a {CH2} next to a chiral center it does not, whatever the speed.
 - **Counting groups instead of kinds.** Diethyl ether has four carbon groups, but only two kinds of protons.
@@ -72,16 +72,16 @@ What NMR cannot do is tell two *enantiomers* apart. In {CDCl3} they give the sam
 
 ## [copy] In your notebook
 ### Same or different? (wide)
-!draw CC[C@H](C)Cl{2-chlorobutane} ->{replace one H / or the other} C[C@H](Cl)[C@H](Cl)C + C[C@H](Cl)[C@@H](Cl)C{diastereomers: two signals}
-same compound :: homotopic, one signal
-enantiomers :: enantiotopic, one signal
-diastereomers :: diastereotopic, two signals
-where to look :: {CH2} or C{(CH3)2} in a molecule with a chiral center; ring {CH2}; ={CH2}
+!draw CC[C@H](C)Cl{2-Chlorobutane} ->{replace one H / or the other} C[C@H](Cl)[C@H](Cl)C + C[C@H](Cl)[C@@H](Cl)C{Diastereomers: two signals}
+Same compound :: Homotopic, one signal
+Enantiomers :: Enantiotopic, one signal
+Diastereomers :: Diastereotopic, two signals
+Where to look :: {CH2} or C{(CH3)2} in a molecule with a chiral center; ring {CH2}; ={CH2}
 ### Areas
-rule :: ratio of the numbers of H; divide by the smallest
-mixtures :: divide each area by its number of H first
+Rule :: Ratio of the numbers of H; divide by the smallest
+Mixtures :: Divide each area by its number of H first
 
-## [practice] Check yourself | try first, then open the answer
+## [practice] Check yourself | Try first, then open the answer
 ? How many proton signals does each compound give? (a) diisopropyl ether (b) 1-bromo-4-*tert*-butylbenzene (c) 2,3-dimethyl-2-butene (d) cyclohexanone
 : (a) **2**: twelve equal {CH3} hydrogens and two CH. (b) **3**: the nine H of *tert*-butyl, and two kinds of ring H. (c) **1**. (d) **3**: the {CH2} groups next to C=O, the next ones, and the one opposite. The ring flips fast, so the two H of each {CH2} are averaged.
 ? Are the two {CH2} hydrogens homotopic, enantiotopic or diastereotopic? (a) in ethanol (b) in {CH2Cl2} (c) in 1,2-dibromopropane

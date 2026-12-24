@@ -1,4 +1,4 @@
-# Chemical shift: how well is the proton shielded? | Solomons 9.2A, 9.4 · what δ says about the surroundings
+# Chemical shift: how well is the proton shielded? | Solomons 9.2A, 9.4 · What δ says about the surroundings
 
 ## Electrons are a shield | Solomons 9.4
 Electrons move when a magnetic field is switched on, and their motion makes a small magnetic field of its own, against the big one. So a proton wrapped in many electrons feels a little less than the full field. It is **shielded**. It resonates at a lower frequency and shows up on the right, at small δ.
@@ -71,7 +71,7 @@ Alkene protons spread over a wide range, and resonance tells you why. In an unsa
 
 In 2-cyclohexenone Hβ is at 7.0 and Hα at 6.0. In methyl vinyl ether it is the other way round: Hα, next to oxygen, is at 6.5, and the two Hβ are near 4.0, far to the right of a normal alkene proton.
 
-## Common confusions | why each one is tempting
+## Common confusions | Why each one is tempting
 - **"Next to C=O means 4 ppm."** That is for a neighboring *oxygen*. Next to the carbon of a C=O it is only 2 to 2.6.
 - **"Alkyne hydrogens must lie left of alkene hydrogens, because *sp* is more electronegative."** The circling π electrons win: 2 to 3 ppm.
 - **Using δ as a proof for one group.** Regions overlap. A signal at 3.5 may be H–C–O or H–C–Cl. Let the formula and the other spectra decide.
@@ -86,9 +86,9 @@ In 2-cyclohexenone Hβ is at 7.0 and Hα at 6.0. In methyl vinyl ether it is the
 2. It sits on the rim of a π system: benzene 7.3, C=C 5–6, O=C–H about 10.
 3. Hydrogen bonds: COOH 10–13.
 ### The exception
-alkyne H :: on the axis of the π tube, shielded: 2–3
+Alkyne H :: On the axis of the π tube, shielded: 2–3
 
-## [practice] Check yourself | try first, then open the answer
+## [practice] Check yourself | Try first, then open the answer
 ? Put the {CH2} groups in order of increasing δ: {CH3CH2I}, {CH3CH2OCH3}, {CH3CH2COCH3}, {CH3CH2CH3}.
 : {CH3CH2CH3} (1.3) < {CH3CH2COCH3} (2.4) < {CH3CH2I} (3.2) < {CH3CH2OCH3} (3.5). Nothing pulls in propane, C=O pulls a little, iodine more, and oxygen most.
 ? *tert*-Butyl methyl ether shows two singlets, at 1.2 and 3.2. Which is which, and what is the ratio of the areas?

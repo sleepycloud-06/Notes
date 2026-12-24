@@ -1,4 +1,4 @@
-# Lewis structures and formal charge | Solomons 1.4–1.5 · the accounting behind every mechanism
+# Lewis structures and formal charge | Solomons 1.4–1.5 · The accounting behind every mechanism
 
 ## A method that always works | Solomons 1.4
 A **Lewis structure** shows every atom, every bond and every lone pair. For small molecules you can often write one from memory, using the table in section 1. When that fails, this method never does.
@@ -24,7 +24,7 @@ A **Lewis structure** shows every atom, every bond and every lone pair. For smal
 ## Formal charge is bookkeeping | Solomons 1.5
 To find an atom's **formal charge**, pretend that every bond is shared exactly evenly. Give the atom all of its lone-pair electrons and one electron from each bond, then compare the total with the number it brought along as a free atom. One electron too few is +1. One too many is −1.
 
-!copy **formal charge = valence electrons − (dots + lines)**
+!copy **Formal charge = valence electrons − (dots + lines)**
 
 For the nitromethane above: nitrogen has 5 − (0 dots + 4 lines) = **+1**. The single-bonded oxygen has 6 − (6 + 1) = **−1**. The double-bonded oxygen has 6 − (4 + 2) = **0**. The charges add up to zero, as they must for a neutral molecule.
 
@@ -33,8 +33,8 @@ Formal charge is not the real distribution of charge. In {NH4+} the formula puts
 ## Seeing charges at a glance
 You will meet the same few situations hundreds of times. Learn them as pictures, and you will rarely need the formula.
 
-!draw [CH3+]{carbocation} + [CH3-]{carbanion; lp 0:1} + [NH4+]{ammonium} + C[NH-]{amide ion; lp 1:2}
-!draw [OH3+]{oxonium; lp 0:1} + C[O-]{alkoxide; lp 1:3} + F[B-](F)(F)F{borate} + [Br-]{bromide; lp 0:4}
+!draw [CH3+]{Carbocation} + [CH3-]{Carbanion; lp 0:1} + [NH4+]{Ammonium} + C[NH-]{Amide ion; lp 1:2}
+!draw [OH3+]{Oxonium; lp 0:1} + C[O-]{Alkoxide; lp 1:3} + F[B-](F)(F)F{Borate} + [Br-]{Bromide; lp 0:4}
 
 !copy
 | Atom | Charge +1 | Neutral | Charge −1 |
@@ -42,17 +42,17 @@ You will meet the same few situations hundreds of times. Learn them as pictures,
 | C | 3 bonds, nothing else | 4 bonds | 3 bonds, 1 lone pair |
 | N | 4 bonds | 3 bonds, 1 lone pair | 2 bonds, 2 lone pairs |
 | O | 3 bonds, 1 lone pair | 2 bonds, 2 lone pairs | 1 bond, 3 lone pairs |
-| halogen | 2 bonds, 2 lone pairs | 1 bond, 3 lone pairs | 0 bonds, 4 lone pairs |
-| B | does not occur | 3 bonds | 4 bonds |
+| Halogen | 2 bonds, 2 lone pairs | 1 bond, 3 lone pairs | 0 bonds, 4 lone pairs |
+| B | Does not occur | 3 bonds | 4 bonds |
 
 The table has a rhythm. For N, O and the halogens, one bond more than usual means +1, and one bond fewer means −1. Carbon is the exception with *two* ways to have three bonds: without a lone pair it is positive, with one it is negative. Two more neutral carbons turn up later: a **radical** (three bonds and one single electron) and a **carbene** (two bonds and one lone pair).
 
-## Common confusions | why each one is tempting
+## Common confusions | Why each one is tempting
 - **Two N=O bonds in a nitro group.** It looks tidy and needs no charges, but it gives nitrogen five bonds and ten electrons. The version with charges is the real one.
 - **"Four bonds on boron: that must be positive, like nitrogen."** Boron starts with three electrons, not five. A fourth bond gives it one more than its own, so it is −1.
 - **"{H3O+} has no lone pair left."** Water has two lone pairs and used one to pick up {H+}. One remains.
 
-## [copy] In your notebook | what to write down by hand
+## [copy] In your notebook | What to write down by hand
 ### Lewis structure in five moves
 1. Count valence electrons (add for −, subtract for +).
 2. Skeleton of single bonds, H and halogens outside.
@@ -60,12 +60,12 @@ The table has a rhythm. For N, O and the halogens, one bond more than usual mean
 4. Still short? A neighbor's lone pair becomes a bond.
 5. Formal charges; do they add up?
 ### Formal charge
-formula :: valence electrons − (dots + lines)
-N, O, halogens :: one extra bond is +1, one missing bond is −1
-C with 3 bonds :: no lone pair is +1, one lone pair is −1
+Formula :: Valence electrons − (dots + lines)
+N, O, halogens :: One extra bond is +1, one missing bond is −1
+C with 3 bonds :: No lone pair is +1, one lone pair is −1
 B with 4 bonds :: −1
 
-## [practice] Check yourself | try first, then open the answer
+## [practice] Check yourself | Try first, then open the answer
 ? Draw carbonate, {CO3^2-}, with every lone pair and charge.
 : Electrons: 4 + 18 + 2 = 24. Three C–O bonds use 6, and 18 more give each oxygen three lone pairs. Carbon is then two electrons short, so one oxygen shares a lone pair as C=O. That oxygen is neutral, the other two are −1 each, and the total is −2.
 !draw [O-]C(=O)[O-]{lp 0:3,2:2,3:3}

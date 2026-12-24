@@ -1,4 +1,4 @@
-# Exam-style problems | new problems, modelled on the textbook
+# Exam-style problems | New problems, modelled on the textbook
 
 ## How to use this section
 You have not given me an exam of this course yet, so each problem follows the type, length and traps of an end-of-chapter problem in Solomons. The code beside the answer button names it: **S9.35** is problem 9.35. The compounds and numbers are new. Work on paper, with the shift charts beside you: such charts are usually printed on the exam. Problems about whole unknowns, with IR and mass spectra, are in the [next note](https://sleepycloud-06.github.io/Notes/courses/chem-221/ch9-structures.html).
@@ -8,12 +8,12 @@ You have not given me an exam of this course yet, so each problem follows the ty
 1. A letter on every kind of H in the structure.
 2. For each letter: δ, number of H, pattern, and *J* if it is not 7.
 ### Explaining a spectrum
-number of signals :: symmetry, diastereotopic protons
-δ :: name the neighbor that pulls
-pattern :: name the neighbors that split
-*J* :: say what it proves: *cis* or *trans*, axial or equatorial
+Number of signals :: Symmetry, diastereotopic protons
+δ :: Name the neighbor that pulls
+Pattern :: Name the neighbors that split
+*J* :: Say what it proves: *cis* or *trans*, axial or equatorial
 ### Always
-check :: the numbers of H must add up to the formula
+Check :: The numbers of H must add up to the formula
 
 ## [practice] Problems
 ? How many {^1H} signals and how many {^{13}C} lines does each compound give? (a) 1,4-dioxane (b) 4-methylanisole (c) 2-bromobutane (d) isopropyl propenoate (e) norbornane | like S9.20 and S9.21
@@ -37,12 +37,12 @@ A: CH on oxygen, with six neighbors. B: {CH3} on oxygen, and the CH next to C=O.
 6.12 has no geminal coupling: the CH next to C=O. 6.40 has the *trans* coupling and the geminal one: the H *trans* to that CH. 5.82 has the *cis* coupling: the other H.
 ? *cis*- and *trans*-1-Bromo-3-*tert*-butylcyclohexane differ in the shape and the place of their CHBr signal. Predict both, with chairs. | like S9.37
 : The *tert*-butyl group is equatorial in both. For 1,3 positions, *cis* means both equatorial.
-!draw chair 1d=Br 1u=H* 3d=C(CH3)3 // ***cis*:** Br equatorial, H axial
-!draw chair 1u=Br 1d=H* 3d=C(CH3)3 // ***trans*:** Br axial, H equatorial
+!draw chair 1d=Br 1u=H* 3d=C(CH3)3 // ***Cis*:** Br equatorial, H axial
+!draw chair 1u=Br 1d=H* 3d=C(CH3)3 // ***Trans*:** Br axial, H equatorial
 *cis*: the H is axial, with two large (about 12) and two small (about 4) couplings: a **wide** signal, about 32 Hz, near 4.0. *trans*: the H is equatorial, all couplings about 3: a **narrow** signal, about 12 Hz, further left, near 4.6.
 ? You have the three methylcyclohexanones (2-, 3- and 4-) in unlabeled bottles, and only a carbon instrument with DEPT. How do you tell them apart? | like S9.24 and S9.26
 : 
-!draw CC1CCCCC1=O{2-methyl: 7 lines} + CC1CCCC(=O)C1{3-methyl: 7 lines} + CC1CCC(=O)CC1{4-methyl: 5 lines}
+!draw CC1CCCCC1=O{2-Methyl: 7 lines} + CC1CCCC(=O)C1{3-Methyl: 7 lines} + CC1CCC(=O)CC1{4-Methyl: 5 lines}
 The 4-isomer has a mirror plane and gives only **5 lines**. The other two both give 7. In DEPT-90 only the CH remains. In the 2-isomer it is next to the C=O and lies at about **45**. In the 3-isomer it is one carbon further away, near **34**. So one number decides.
 ? Methyl 3-phenylpropynoate can be reduced to methyl (*Z*)- or (*E*)-3-phenylpropenoate. A student gets one of them. On a 400 MHz instrument one alkene doublet of the product has its lines at 5.972 and 5.940 ppm. Which isomer is it, and which reagent was used? | like S9.26
 : 0.032 × 400 = **12.8 Hz**. That is a *cis* coupling, so the product is the (*Z*) isomer, made with **{H2} and Lindlar’s catalyst**.

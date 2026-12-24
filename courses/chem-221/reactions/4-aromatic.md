@@ -1,14 +1,14 @@
-# The benzene ring | which reagent, which position
+# The benzene ring | Which reagent, which position
 
 ## Putting a group on
 | To make | Reagents | Catalyst does | Where |
 |---|---|---|---|
-| Ar–Br, Ar–Cl | {Br2}, {FeBr3}; {Cl2}, {AlCl3} | makes {Br^+} nearly free | [15](https://sleepycloud-06.github.io/Notes/courses/chem-221/ch15-aromatics.html#s2) |
+| Ar–Br, Ar–Cl | {Br2}, {FeBr3}; {Cl2}, {AlCl3} | Makes {Br^+} nearly free | [15](https://sleepycloud-06.github.io/Notes/courses/chem-221/ch15-aromatics.html#s2) |
 | Ar–I | {I2} + {HNO3} or {H2O2} | I alone is too lazy | [15](https://sleepycloud-06.github.io/Notes/courses/chem-221/ch15-aromatics.html#s2) |
-| {Ar–NO2} | {HNO3}, {H2SO4} | makes {^+NO2} | [15](https://sleepycloud-06.github.io/Notes/courses/chem-221/ch15-aromatics.html#s2) |
-| {Ar–SO3H} | {SO3}, {H2SO4} (fuming) | reversible: steam takes it off | [15](https://sleepycloud-06.github.io/Notes/courses/chem-221/ch15-aromatics.html#s2) |
-| Ar–R | R–X, {AlCl3} | **rearranges**; not on poor rings | [15](https://sleepycloud-06.github.io/Notes/courses/chem-221/ch15-aromatics.html#s3) |
-| Ar–COR | RCOCl or an anhydride, {AlCl3} | no rearrangement, stops after one | [15](https://sleepycloud-06.github.io/Notes/courses/chem-221/ch15-aromatics.html#s3) |
+| {Ar–NO2} | {HNO3}, {H2SO4} | Makes {^+NO2} | [15](https://sleepycloud-06.github.io/Notes/courses/chem-221/ch15-aromatics.html#s2) |
+| {Ar–SO3H} | {SO3}, {H2SO4} (fuming) | Reversible: steam takes it off | [15](https://sleepycloud-06.github.io/Notes/courses/chem-221/ch15-aromatics.html#s2) |
+| Ar–R | R–X, {AlCl3} | **Rearranges**; not on poor rings | [15](https://sleepycloud-06.github.io/Notes/courses/chem-221/ch15-aromatics.html#s3) |
+| Ar–COR | RCOCl or an anhydride, {AlCl3} | No rearrangement, stops after one | [15](https://sleepycloud-06.github.io/Notes/courses/chem-221/ch15-aromatics.html#s3) |
 
 **Friedel–Crafts fails** on a ring with a strong acceptor ({NO2}, {CN}, {SO3H}, {COR}) and on a ring with a free {NH2} (the Lewis acid binds to N). Protect the amine as its amide first.
 
@@ -16,12 +16,12 @@
 !copy
 | Group on the ring | Directs | Speed |
 |---|---|---|
-| {NH2}, NHR, {NR2}, OH, {O^−}, OR | *ortho*, *para* | much faster |
-| NHCOR, OCOR | *ortho*, *para* | faster |
-| R, Ar, vinyl | *ortho*, *para* | a little faster |
-| F, Cl, Br, I | ***ortho*, *para*** | **slower** |
-| CHO, COR, {CO2H}, {CO2R}, CN, {SO3H} | *meta* | slower |
-| {NO2}, {NR3^+}, {CF3}, {CCl3} | *meta* | much slower |
+| {NH2}, NHR, {NR2}, OH, {O^−}, OR | *Ortho*, *para* | Much faster |
+| NHCOR, OCOR | *Ortho*, *para* | Faster |
+| R, Ar, vinyl | *Ortho*, *para* | A little faster |
+| F, Cl, Br, I | ***Ortho*, *para*** | **Slower** |
+| CHO, COR, {CO2H}, {CO2R}, CN, {SO3H} | *Meta* | Slower |
+| {NO2}, {NR3^+}, {CF3}, {CCl3} | *Meta* | Much slower |
 
 **The quick test:** look at the atom bound to the ring. A lone pair on it: *ortho*/*para*. A plus or a double bond to O or N: *meta*. Alkyl: *ortho*/*para*.
 
@@ -35,10 +35,10 @@
 | {ArCO2H} | {ArCH2R} with a benzylic H | {KMnO4}, {HO^−}, heat, then {H3O+} | [15](https://sleepycloud-06.github.io/Notes/courses/chem-221/ch15-aromatics.html#s6) |
 | {ArCHBrR} | {ArCH2R} | NBS, light or peroxide (**side chain**) | [15](https://sleepycloud-06.github.io/Notes/courses/chem-221/ch15-aromatics.html#s6) |
 | Ar–Br on the **ring** | ArH | {Br2}, {FeBr3} (dark, cold) | [15](https://sleepycloud-06.github.io/Notes/courses/chem-221/ch15-aromatics.html#s2) |
-| ArOH, ArCl, ArCN, ArH | {ArN2^+} | diazonium salt, Chapter 20 | — |
-| Ar–Nu | Ar–X with 2 strong acceptors *o*/*p* | the nucleophile, {S_NAr} | [15](https://sleepycloud-06.github.io/Notes/courses/chem-221/ch15-aromatics.html#s8) |
+| ArOH, ArCl, ArCN, ArH | {ArN2^+} | Diazonium salt, Chapter 20 | — |
+| Ar–Nu | Ar–X with 2 strong acceptors *o*/*p* | The nucleophile, {S_NAr} | [15](https://sleepycloud-06.github.io/Notes/courses/chem-221/ch15-aromatics.html#s8) |
 | Ar–Nu (no acceptors) | Ar–X | {NaNH2}, {NH3}: benzyne, two positions | [15](https://sleepycloud-06.github.io/Notes/courses/chem-221/ch15-aromatics.html#s8) |
-| 1,4-cyclohexadiene | benzene ring | Na, {NH3} (l), ROH (Birch) | [15](https://sleepycloud-06.github.io/Notes/courses/chem-221/ch15-aromatics.html#s9) |
+| 1,4-Cyclohexadiene | Benzene ring | Na, {NH3} (l), ROH (Birch) | [15](https://sleepycloud-06.github.io/Notes/courses/chem-221/ch15-aromatics.html#s9) |
 
 ## Planning on a ring: the three questions
 1. **Where will the new group go,** with the groups that are there *now*?
@@ -49,25 +49,25 @@
 
 ### Worked example: 3-Bromonitrobenzene and 4-bromonitrobenzene
 Both from benzene, with {Br2}/{FeBr3} and {HNO3}/{H2SO4}, only the order changes:
-!draw c1ccccc1 ->{1. Br2, FeBr3 / 2. HNO3, H2SO4} O=[N+]([O-])c1ccc(Br)cc1{para, plus ortho}
-!draw c1ccccc1 ->{1. HNO3, H2SO4 / 2. Br2, FeBr3} O=[N+]([O-])c1cccc(Br)c1{meta}
+!draw c1ccccc1 ->{1. Br2, FeBr3 / 2. HNO3, H2SO4} O=[N+]([O-])c1ccc(Br)cc1{Para, plus ortho}
+!draw c1ccccc1 ->{1. HNO3, H2SO4 / 2. Br2, FeBr3} O=[N+]([O-])c1cccc(Br)c1{Meta}
 
 ## [copy] In your notebook
 ### Five ways in
 {Br2}/{FeBr3} · {HNO3}/{H2SO4} · {SO3}/{H2SO4} · RX/{AlCl3} · RCOCl/{AlCl3}
 ### Direction
-lone pair on the atom :: *o*, *p*
-plus or =O on the atom :: *m*
-halogen :: *o*, *p* but slow
+Lone pair on the atom :: *o*, *p*
+Plus or =O on the atom :: *m*
+Halogen :: *o*, *p* but slow
 ### Order
-*o* or *p* to each other :: donor first
-*m* to each other :: acceptor first
+*o* or *p* to each other :: Donor first
+*m* to each other :: Acceptor first
 ### Tricks
-{NH2} too reactive :: as the amide
-everything goes *para* :: block with {SO3H}
-alkyl to *meta* director :: {KMnO4} makes {CO2H}
+{NH2} too reactive :: As the amide
+Everything goes *para* :: Block with {SO3H}
+Alkyl to *meta* director :: {KMnO4} makes {CO2H}
 
-## [practice] Check yourself | try first, then open the answer
+## [practice] Check yourself | Try first, then open the answer
 ? Make 4-nitrobenzoic acid and 3-nitrobenzoic acid from toluene.
 : 4-Nitro: nitrate first ({CH3} directs *para*), then {KMnO4}. 3-Nitro: oxidize first ({CO2H} directs *meta*), then nitrate.
 ? Why does {AlCl3} with 1-chlorobutane and benzene give mostly *sec*-butylbenzene?

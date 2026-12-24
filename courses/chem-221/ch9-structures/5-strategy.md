@@ -1,6 +1,6 @@
-# From four spectra to one structure | Solomons 9.3 and problems 9.35–9.42 · a fixed order of steps
+# From four spectra to one structure | Solomons 9.3 and problems 9.35–9.42 · A fixed order of steps
 
-## Each method has its own question | method
+## Each method has its own question | Method
 Solving an unknown is like solving a crossword. No single clue is enough, but every answer makes the next one easier. Work in the same order every time, and write down each piece as soon as you have it.
 
 1. **Formula.** From the mass spectrum: M, the nitrogen rule, isotope patterns, M + 1, or an exact mass.
@@ -29,7 +29,7 @@ Step 9 is the one that students skip and that graders look for.
 
 **Add up.** {C6H5} + {OC2H5} + {CH2} + CO = {C10H12O2}. Nothing is left. **Join.** The {CH2} must stand between the ring and the C=O. If it stood between ring and oxygen, there would be no ethyl–O.
 
-!draw CCOC(=O)Cc1ccccc1{ethyl phenylacetate; tag 0:a,1:b,5:c,8:d}
+!draw CCOC(=O)Cc1ccccc1{Ethyl phenylacetate; tag 0:a,1:b,5:c,8:d}
 
 **Check.** {CH2} between a ring and C=O: 0.23 + 1.9 + 1.6 = 3.7, found 3.61. Base peak 91: the benzyl cation. Good.
 
@@ -44,7 +44,7 @@ IR: 2720 (weak) and 1727 (strong) cm^−1. Carbon: 202.7 (CH), 52.6 ({CH2}), 23.
 
 **Pieces.** 0.98 (d, 6H): two {CH3} on one CH. 9.76 (t, 1H): the CHO has *two* neighbors, so it stands next to a {CH2}. That {CH2} is at 2.30 (dd): split by the CHO (2.6 Hz) and by one CH (6.8 Hz). The multiplet at 2.19 is the CH.
 
-!draw CC(C)CC=O{3-methylbutanal; tag 0:d,1:c,3:b,4:a}
+!draw CC(C)CC=O{3-Methylbutanal; tag 0:d,1:c,3:b,4:a}
 
 **Check with the mass spectrum.** 44, even: McLafferty of an aldehyde, propene leaves (86 − 42). 58 = 86 − 28: loss of CO or ethene, a rearrangement you need not explain. 43: the isopropyl cation. 71: loss of {CH3}. 29: {CHO^+}.
 
@@ -57,17 +57,17 @@ IR: 2720 (weak) and 1727 (strong) cm^−1. Carbon: 202.7 (CH), 52.6 ({CH2}), 23.
 
 **Pieces.** HC≡C–, –{CH2OH}, and three more {CH2}. There is only one way to join them without a branch.
 
-!draw C#CCCCCO{5-hexyn-1-ol; tag 0:c,2:b,3:d,4:e,5:a}
+!draw C#CCCCCO{5-Hexyn-1-ol; tag 0:c,2:b,3:d,4:e,5:a}
 
 **The coupling is the proof.** The alkyne H at 1.96 is a *triplet* with 2.6 Hz. It has no neighbor on the next carbon. It feels the {CH2} on the other side of the triple bond, four bonds away. The {CH2} at 2.23 shows the same 2.6 Hz inside its triplet: td.
 
-## When it does not fit | what to do
+## When it does not fit | What to do
 - **Two lines of evidence disagree.** Trust the formula first, then the number of signals, then *J*, then areas, and shifts last.
 - **A piece is left over.** Symmetry: the piece may be present twice.
 - **You have one unsaturation too many.** A ring makes no signal of its own. If nothing shows a double bond, it is a ring.
 - **An N or O too many.** A nitro group, an ether or a tertiary amine shows little in the NMR. Look for its bands and for shifted neighbors.
 
-## Common confusions | why each one is tempting
+## Common confusions | Why each one is tempting
 - **Falling in love with the first idea.** Write down two candidates and look for the signal that separates them.
 - **Ignoring what is missing.** No O–H in the IR of an {O2} compound rules out acids and alcohols at once.
 - **Forgetting the count.** All H of the formula must appear in the proton spectrum.
@@ -82,13 +82,13 @@ IR: 2720 (weak) and 1727 (strong) cm^−1. Carbon: 202.7 (CH), 52.6 ({CH2}), 23.
 6. Join them in every possible way, decide.
 7. Check backwards: predict every signal.
 ### Pieces at sight
-1.2 t + 4.1 q :: ethyl on the O of an ester
+1.2 t + 4.1 q :: Ethyl on the O of an ester
 2.1 s, 3H :: {CH3}–C=O
 3.7 s, 3H :: {OCH3} of an ester; 3.8 on a ring
-9–10, 1H :: aldehyde
+9–10, 1H :: Aldehyde
 7.3, 5H :: {C6H5}, and 91 in the mass spectrum
 
-## [practice] Check yourself | try first, then open the answer
+## [practice] Check yourself | Try first, then open the answer
 ? {C4H8O}: IR 1715 cm^−1. Proton: 2.45 (q, 2H), 2.14 (s, 3H), 1.06 (t, 3H). Go through the steps.
 : One unsaturation, the C=O of a ketone. Pieces: ethyl (2.45 and 1.06), {CH3} next to C=O (2.14), CO. Sum {C4H8O}. **Butanone.** Check: base peak 43, {CH3CO^+}.
 ? {C8H8O}: IR 1686 cm^−1. Proton: 7.95 (d, 2H), 7.55 (t, 1H), 7.45 (t, 2H), 2.60 (s, 3H). What is it?

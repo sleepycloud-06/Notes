@@ -1,4 +1,4 @@
-# Opening epoxides | Solomons 11.15–11.16 · which carbon is attacked?
+# Opening epoxides | Solomons 11.15–11.16 · Which carbon is attacked?
 
 ## Why this ether is different | Solomons 11.15
 An ordinary ether needs hot HBr. An epoxide opens with almost everything, even with bases. The reason is **strain**. The angles in the ring are 60° instead of 109°, and opening it releases about 27 kcal/mol. The leaving group is still an alkoxide, but now it is worth it.
@@ -22,9 +22,9 @@ It is a mixture of S_N1 and S_N2. The *place* is chosen as in S_N1 (more substit
 !copy
 | | Basic: strong Nu, no acid | Acidic: weak Nu, {H^+} |
 |---|---|---|
-| Attack on | less substituted C | more substituted C |
-| Reason | room | positive charge |
-| Direction | from behind | from behind |
+| Attack on | Less substituted C | More substituted C |
+| Reason | Room | Positive charge |
+| Direction | From behind | From behind |
 | Examples | {CH3ONa}, {NH3}, NaCN | {H3O+}, {CH3OH}/{H^+}, HBr |
 
 If both carbons are secondary or primary, the acidic way is less clear, and mixtures form. If one carbon is tertiary or benzylic, it wins in acid.
@@ -37,22 +37,22 @@ Base: methoxide attacks the CH, and the OH ends up on the tertiary carbon. Acid:
 ## *Anti* diols | Solomons 11.16
 Open an epoxide with water, by either way, and you get a 1,2-diol whose OH groups came from opposite faces:
 
-!draw C1CCCC=C1 ->{mCPBA} C1CC[C@H]2O[C@H]2C1 ->{H3O^+} O[C@H]1CCCC[C@@H]1O{trans, racemic}
-!draw C1CCCC=C1 ->{1. OsO4 / 2. NaHSO3} O[C@H]1CCCC[C@H]1O{cis, meso}
+!draw C1CCCC=C1 ->{mCPBA} C1CC[C@H]2O[C@H]2C1 ->{H3O^+} O[C@H]1CCCC[C@@H]1O{Trans, racemic}
+!draw C1CCCC=C1 ->{1. OsO4 / 2. NaHSO3} O[C@H]1CCCC[C@H]1O{Cis, meso}
 
 Together with {OsO4} you can now make *both* diols from one alkene. In open chains you have to think in one more step: *syn* addition to a *cis* alkene gives *meso*, *anti* addition to a *cis* alkene gives the racemate, and for a *trans* alkene it is the other way round.
 
 !copy
-| Alkene | *syn* ({OsO4}) | *anti* (mCPBA, then {H3O+}) |
+| Alkene | *Syn* ({OsO4}) | *Anti* (mCPBA, then {H3O+}) |
 |---|---|---|
-| *cis*-2-butene | *meso* | racemate |
-| *trans*-2-butene | racemate | *meso* |
+| *cis*-2-Butene | *Meso* | Racemate |
+| *trans*-2-Butene | Racemate | *Meso* |
 
-## Rings insist on two axial groups | Honors · the Fürst–Plattner rule
+## Rings insist on two axial groups | Honors · The Fürst–Plattner rule
 In a cyclohexene oxide the two carbons may be equally substituted. Then which one is attacked? The answer lies in the chair. The nucleophile and the leaving oxygen must be anti, 180° apart. In a chair two neighbors are anti only if **both are axial**. So the ring opens in the way that leads *directly to a chair with Nu and O both axial*. The other way would lead to a twist-boat, which costs about 5 kcal/mol.
 
-!draw chair 1u=OH* 2d=Nu* 4u=C(CH3)3 // epoxide *cis* to *tert*-butyl: attack at C2
-!draw chair 1u=Nu* 2d=OH* 4u=C(CH3)3 // epoxide *trans* to *tert*-butyl: attack at C1
+!draw chair 1u=OH* 2d=Nu* 4u=C(CH3)3 // Epoxide *cis* to *tert*-butyl: attack at C2
+!draw chair 1u=Nu* 2d=OH* 4u=C(CH3)3 // Epoxide *trans* to *tert*-butyl: attack at C1
 !cap The *tert*-butyl group holds the chair (it is on C4 and equatorial). Each of the two epoxides gives one single product, with both new groups axial.
 
 If the ring is not locked, it flips afterwards, and in the end both groups are equatorial. The product is *trans* in any case.
@@ -63,10 +63,10 @@ If the ring is not locked, it flips afterwards, and in the end both groups are e
 2. Find the epoxide oxygen. It is axial on one of the two carbons. It *stays* there.
 3. The other carbon is the one that is attacked, from the opposite axial direction.
 
-## Epoxides that wander | Honors · the Payne rearrangement
+## Epoxides that wander | Honors · The Payne rearrangement
 An epoxide with an OH group on the next carbon can open itself. In base the alkoxide attacks the epoxide from behind, a new epoxide forms, and the old oxygen becomes the alkoxide:
 
-!draw OC[C@@H]1O[C@H]1C{(2S,3S)} ->{NaOH | H2O} C[C@H](O)[C@H]1CO1{center C2 inverted}
+!draw OC[C@@H]1O[C@H]1C{(2S,3S)} ->{NaOH | H2O} C[C@H](O)[C@H]1CO1{Center C2 inverted}
 
 Both epoxides are present in equilibrium. If you now add a strong nucleophile such as {C6H5S−}, only *one* product forms: the thiolate attacks the {CH2} of the second epoxide, the least crowded carbon of all. The first epoxide is used up as well, because it keeps turning into the second. The product does not tell you which epoxide was there in excess. It tells you which one reacts faster. (This is the Curtin–Hammett principle, see [Honors 2](https://sleepycloud-06.github.io/Notes/courses/chem-220/honors-2-energy.html#s4).)
 
@@ -76,7 +76,7 @@ Both epoxides are present in equilibrium. If you now add a strong nucleophile su
 - **Cancer from smoke.** The body tries to make the hydrocarbon benzo[*a*]pyrene soluble in water and puts an epoxide on it. If a nitrogen of DNA opens this epoxide before water does, the DNA is damaged for good.
 - **Protection.** The peptide glutathione, a thiol, is kept in every cell to open such epoxides first.
 
-## Common confusions | why each one is tempting
+## Common confusions | Why each one is tempting
 - **Attacking the more substituted carbon with a strong nucleophile.** Without acid it is S_N2: the less substituted one.
 - **Drawing a free tertiary cation in acid and losing the stereochemistry.** The ring is still holding on. Attack from behind, *trans* product.
 - **HO^− and mCPBA for a *syn* diol.** Epoxide plus water is *anti*. {OsO4} is *syn*.
@@ -84,18 +84,18 @@ Both epoxides are present in equilibrium. If you now add a strong nucleophile su
 
 ## [copy] In your notebook
 ### Two ways to open (wide)
-!draw C[O-]{lp 1:3} + C1OC1(C)C -> COCC(C)(C)[O-]{base: less substituted C} | 0:1>1:0 1:0-1>1:1
-!draw CO{lp 1:2} + C1[OH+]C1(C)C -> C[OH+]C(C)(C)CO{acid: more substituted C} | 0:1>1:2 1:1-2>1:1
-both :: from behind, inversion, *trans* on a ring
-why base :: S_N2, room decides
-why acid :: positive charge sits on the more substituted C
+!draw C[O-]{lp 1:3} + C1OC1(C)C -> COCC(C)(C)[O-]{Base: less substituted C} | 0:1>1:0 1:0-1>1:1
+!draw CO{lp 1:2} + C1[OH+]C1(C)C -> C[OH+]C(C)(C)CO{Acid: more substituted C} | 0:1>1:2 1:1-2>1:1
+Both :: From behind, inversion, *trans* on a ring
+Why base :: S_N2, room decides
+Why acid :: Positive charge sits on the more substituted C
 ### Diols
-{OsO4} :: *syn*
-mCPBA, {H3O+} :: *anti*
+{OsO4} :: *Syn*
+mCPBA, {H3O+} :: *Anti*
 ### Honors
-!draw chair 1u=Nu* 2d=OH* // rings open to two *axial* groups
+!draw chair 1u=Nu* 2d=OH* // Rings open to two *axial* groups
 
-## [practice] Check yourself | try first, then open the answer
+## [practice] Check yourself | Try first, then open the answer
 ? Give the products of 2-phenyloxirane (styrene oxide) with (a) NaSH (b) methanol and a drop of {H2SO4}.
 : (a) Attack at {CH2}: {C6H5CH(OH)CH2SH}. (b) Attack at the benzylic carbon: {C6H5CH(OCH3)CH2OH}.
 !draw SCC(O)c1ccccc1{a} + COC(CO)c1ccccc1{b}

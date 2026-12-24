@@ -1,11 +1,11 @@
-# Planning: cut the bond next to the OH | Solomons 12.8A–D, 12.9 · retrosynthesis and protecting groups
+# Planning: cut the bond next to the OH | Solomons 12.8A–D, 12.9 · Retrosynthesis and protecting groups
 
 ## Think backwards | Solomons 12.8A
 You are given an alcohol and must make it. Put your finger on the carbon that carries the OH. Each bond from it to another *carbon* is a place where you can **cut**. On one side of the cut you put MgBr, on the other side you make C=O:
 
-!draw CCC(C)(O)C1CCCCC1 => Br[Mg]C1CCCCC1 + CCC(C)=O // cut a: ring–C
-!draw CCC(C)(O)C1CCCCC1 => CC[Mg]Br + CC(=O)C1CCCCC1 // cut b: ethyl–C
-!draw CCC(C)(O)C1CCCCC1 => C[Mg]Br + CCC(=O)C1CCCCC1 // cut c: methyl–C
+!draw CCC(C)(O)C1CCCCC1 => Br[Mg]C1CCCCC1 + CCC(C)=O // Cut a: ring–C
+!draw CCC(C)(O)C1CCCCC1 => CC[Mg]Br + CC(=O)C1CCCCC1 // Cut b: ethyl–C
+!draw CCC(C)(O)C1CCCCC1 => C[Mg]Br + CCC(=O)C1CCCCC1 // Cut c: methyl–C
 !cap Three cuts for 2-cyclohexyl-2-butanol. All three work.
 
 The arrow **=>** means "can be made from". It is a thought, not a reaction.
@@ -62,7 +62,7 @@ The Grignard reagent of 5-bromo-1-pentanol cannot exist, because its own OH woul
 
 Protecting costs two extra steps. Use it only when you must. Chapter 16 shows the helmet for a C=O, the acetal.
 
-## Common confusions | why each one is tempting
+## Common confusions | Why each one is tempting
 - **Cutting the C–O bond.** The Grignard reaction makes *C–C* bonds.
 - **Forgetting where the OH goes with oxirane.** Cut *two* bonds away: R–|–{CH2–CH2–OH}.
 - **Planning forwards only.** Start at the product. There are too many ways to begin and only few ways to end.
@@ -72,23 +72,23 @@ Protecting costs two extra steps. Use it only when you must. Chapter 16 shows th
 ## [copy] In your notebook
 ### Cuts (wide)
 !draw CCC(C)(O)C1CCCCC1 => Br[Mg]C1CCCCC1 + CCC(C)=O
-cut :: next to the C–OH; one side MgBr, the other side C=O
+Cut :: Next to the C–OH; one side MgBr, the other side C=O
 {RCH2OH} :: RMgX + {H2C=O}
 {RCH2CH2OH} :: RMgX + oxirane
-two equal R :: ester + 2 RMgX
-ketone :: first write the alcohol, then cut
+Two equal R :: Ester + 2 RMgX
+Ketone :: First write the alcohol, then cut
 ### Forbidden in RMgX
-acidic H :: OH, NH, SH, {CO2H}, {C≡CH}
-electrophile :: C=O, epoxide, CN, {NO2}
-helmet for OH :: TBSCl on, {Bu4NF} off
+Acidic H :: OH, NH, SH, {CO2H}, {C≡CH}
+Electrophile :: C=O, epoxide, CN, {NO2}
+Helmet for OH :: TBSCl on, {Bu4NF} off
 
-## [practice] Check yourself | try first, then open the answer
+## [practice] Check yourself | Try first, then open the answer
 ? Show all the ways to make 3-hexanol from a Grignard reagent and an aldehyde.
 : Two cuts. Left of the C–OH: {CH3CH2MgBr} + butanal. Right: {CH3CH2CH2MgBr} + propanal.
 ? Make 3-phenyl-1-propanol in two different ways, each with a Grignard reagent.
 : {C6H5CH2CH2MgBr} + **formaldehyde**, or {C6H5CH2MgBr} + **oxirane**, each followed by {H3O+}.
-!draw OCCCc1ccccc1 => Br[Mg]CCc1ccccc1 + C=O // one carbon
-!draw OCCCc1ccccc1 => Br[Mg]Cc1ccccc1 + C1CO1 // two carbons
+!draw OCCCc1ccccc1 => Br[Mg]CCc1ccccc1 + C=O // One carbon
+!draw OCCCc1ccccc1 => Br[Mg]Cc1ccccc1 + C1CO1 // Two carbons
 ? A student wants to add {CH3MgBr} to 4-hydroxycyclohexanone and uses one equivalent. What comes out? Give two ways to do it right.
 : Methane, and the starting ketone after workup: the first equivalent took the proton of the OH. Either use **at least two equivalents**, or protect the OH as a TBS ether first and remove it at the end.
 ? Make 2,5-dimethyl-3-hexanone from alcohols with at most four carbons.

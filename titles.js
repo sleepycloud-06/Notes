@@ -2800,7 +2800,7 @@ window.TITLES = {
 "Changing a group that is already there": "改变已有的基团",
 "Planning on a ring: the three questions": "在环上规划：三个问题",
 "Which face, which side": "哪一面，哪一侧",
-"*syn* or *anti*?": "*syn* 还是 *anti*？",
+"*Syn* or *anti*?": "*syn* 还是 *anti*？",
 "When is the product racemic?": "什么时候产物是外消旋的？",
 "Which face, when the molecule decides": "由分子决定时，哪一面？",
 "Finding a reaction when you only know the product": "只知道产物时怎样找反应",

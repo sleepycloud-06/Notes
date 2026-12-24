@@ -1,4 +1,4 @@
-# Carbon with a negative charge | Solomons 12.5–12.7 · organolithium and Grignard reagents
+# Carbon with a negative charge | Solomons 12.5–12.7 · Organolithium and Grignard reagents
 
 ## Turning carbon around | Solomons 12.5
 In {CH3CH2Br} the carbon is *positive*: it is attacked by nucleophiles. In all the chemistry so far, carbon next to a halogen was the one that receives electrons. A metal turns this around. Metals give electrons away, so in a carbon–metal bond the **carbon is negative**:
@@ -24,7 +24,7 @@ A radical has no fixed shape. So a chiral halide such as (*R*)-2-bromobutane giv
 ## A very strong base first of all | Solomons 12.7A
 The carbon in R–MgX behaves like {R−}, the conjugate base of an alkane (p*K*_a near 50). It takes a proton from almost everything:
 
-!draw CC[Mg]Br + [H]O -> CC + [OH-]{as HOMgBr} | 0:1-2>1:0 1:0-1>1:1
+!draw CC[Mg]Br + [H]O -> CC + [OH-]{As HOMgBr} | 0:1-2>1:0 1:0-1>1:1
 
 !copy
 | This H kills a Grignard reagent | p*K*_a |
@@ -54,9 +54,9 @@ Compare: formaldehyde adds *one* carbon, oxirane adds *two*. This pair solves ma
 
 ### Worked example: Where does the new bond go?
 Ethylmagnesium bromide with (*S*)-methyloxirane: attack at {CH2}, the free end. The chiral carbon is not touched and keeps its groups in space.
-!draw C[C@H]1CO1{(S)} ->{1. EtMgBr / 2. H3O^+} CCC[C@H](C)O{(S)-2-pentanol}
+!draw C[C@H]1CO1{(S)} ->{1. EtMgBr / 2. H3O^+} CCC[C@H](C)O{(S)-2-Pentanol}
 
-## What a Grignard reagent does not do | Honors · honest limits
+## What a Grignard reagent does not do | Honors · Honest limits
 - **It does not do S_N2 with ordinary alkyl halides.** {RMgX} + R′Br gives mostly nothing or a mixture. (It works with allylic and benzylic halides, and with copper, section 8.) This is the most common mistake in synthesis answers.
 - **It is not simply RMgX.** In ether, {2 RMgX <-> R2Mg + MgX2}, the *Schlenk equilibrium*, and the molecules stick together in pairs.
 - **Butyllithium comes as clusters**, six molecules in hexane, four in ether. TMEDA, a diamine that grips lithium, breaks them up and makes the reagent stronger.
@@ -67,7 +67,7 @@ Ethylmagnesium bromide with (*S*)-methyloxirane: attack at {CH2}, the free end. 
 !draw Brc1ccc(OC)cc1 ->{n-BuLi | THF, −78 °C} [Li]c1ccc(OC)cc1 + CCCCBr
 Butyllithium attacks the *bromine*, not the carbon. The lithium goes to the carbon that holds a negative charge better: *sp*^2 before *sp*^3. This **lithium–halogen exchange** is so fast at −78 to −100 °C that it can win even when the ring carries a nitrile or a bulky ester. With an alkyl iodide you need two *t*-BuLi. The second one destroys the *t*-BuI that forms and makes the reaction irreversible.
 
-## Common confusions | why each one is tempting
+## Common confusions | Why each one is tempting
 - **Grignard reagent + alkyl halide = longer chain.** No. Use a C=O or an epoxide, or a cuprate.
 - **Making a Grignard reagent from a molecule with OH.** It destroys itself: one molecule protonates the next.
 - **Writing water and RMgX in one step.** The water comes *after*, as step 2.
@@ -77,16 +77,16 @@ Butyllithium attacks the *bromine*, not the carbon. The lithium goes to the carb
 ## [copy] In your notebook
 ### Making and using (wide)
 !draw Brc1ccccc1 ->{Mg | Et2O} Br[Mg]c1ccccc1 ->{1. oxirane / 2. H3O^+} OCCc1ccccc1
-polarity :: C–Br: C is δ+; C–MgBr: C is δ–
-order :: RI > RBr > RCl; no F
-as a base :: takes H from O–H, N–H, S–H, {C≡C–H}
-{D2O} :: puts D where the metal was
-epoxide :: less substituted C; +2 C with oxirane
+Polarity :: C–Br: C is δ+; C–MgBr: C is δ–
+Order :: RI > RBr > RCl; no F
+As a base :: Takes H from O–H, N–H, S–H, {C≡C–H}
+{D2O} :: Puts D where the metal was
+Epoxide :: Less substituted C; +2 C with oxirane
 ### Honors
 RLi :: *t*-BuLi > *s*-BuLi > *n*-BuLi
-exchange :: ArBr + BuLi, −78 °C, gives ArLi
+Exchange :: ArBr + BuLi, −78 °C, gives ArLi
 
-## [practice] Check yourself | try first, then open the answer
+## [practice] Check yourself | Try first, then open the answer
 ? Butylmagnesium bromide is added to (a) {H2O} (b) {D2O} (c) phenylacetylene (d) oxirane, then {H3O+} (e) ethanol. Give the organic products.
 : (a) Butane. (b) 1-Deuteriobutane, {CH3CH2CH2CH2D}. (c) Butane and {C6H5C≡CMgBr}. (d) 1-Hexanol. (e) Butane (and {CH3CH2OMgBr}).
 ? Why can you not make a Grignard reagent from 4-bromophenol? What happens instead?

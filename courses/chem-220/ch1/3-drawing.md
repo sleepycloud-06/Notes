@@ -1,4 +1,4 @@
-# Drawing molecules and counting isomers | Solomons 1.6–1.7, 4.17 · how chemists actually write
+# Drawing molecules and counting isomers | Solomons 1.6–1.7, 4.17 · How chemists actually write
 
 ## Bond-line formulas | Solomons 1.7
 Drawing every atom soon becomes unreadable, so chemists leave out whatever the reader can fill in. The usual shorthand is the **bond-line formula**, and from here on this note uses almost nothing else.
@@ -7,7 +7,7 @@ Drawing every atom soon becomes unreadable, so chemists leave out whatever the r
 - Hydrogens on carbon are not drawn. Each carbon has as many as it needs to reach four bonds.
 - All other atoms are written out, together with the hydrogens attached to them.
 
-!draw CCCC{butane} + CCC(C)CO{2-methyl-1-butanol} + OC1CCCC1{cyclopentanol} + CC(=O)CC(C)C{4-methyl-2-pentanone}
+!draw CCCC{Butane} + CCC(C)CO{2-Methyl-1-butanol} + OC1CCCC1{Cyclopentanol} + CC(=O)CC(C)C{4-Methyl-2-pentanone}
 
 You will also see **condensed formulas**, which put everything on one line: {CH3CH2CH(CH3)CH2OH} is the second molecule above. A group in parentheses hangs off the carbon in front of it. A few groups have fixed short forms: {CO2H} is a carboxylic acid, {CO2R} an ester, CHO an aldehyde and CN a nitrile.
 
@@ -19,8 +19,8 @@ Carbons: 6. Hydrogens: 3 + 0 + 2 + 1 + 3 + 3 = 12. The formula is **{C6H12O}**.
 ## Showing the third dimension | Solomons 1.7
 A carbon with four single bonds is not flat. Its bonds point to the corners of a tetrahedron. To show this on paper, two bonds are drawn as plain lines in the plane of the page, one as a solid **wedge** coming toward you, and one as a **hashed** line going away.
 
-!draw N[C@@](F)(Cl)Br{show 1} // two plain bonds, one wedge, one hash
-!draw C[C@H](O)F{} // the fourth group, H, is often left out
+!draw N[C@@](F)(Cl)Br{show 1} // Two plain bonds, one wedge, one hash
+!draw C[C@H](O)F{} // The fourth group, H, is often left out
 !cap Keep the two plain lines next to each other, and the wedge and hash next to each other.
 
 If a drawing shows only one wedge or one hash, the missing hydrogen is on the other side. Chapter 5 depends on reading these drawings without hesitation, so it is worth building a few molecules with a model kit.
@@ -28,7 +28,7 @@ If a drawing shows only one wedge or one hash, the missing hydrogen is on the ot
 ## Isomers: same atoms, different molecule | Solomons 1.6
 **Constitutional isomers** have the same formula but are connected differently. They are different compounds with different properties.
 
-!draw CCO{ethanol, boils at 78 °C} + COC{dimethyl ether, boils at −24 °C}
+!draw CCO{Ethanol, boils at 78 °C} + COC{Dimethyl ether, boils at −24 °C}
 !cap Both are {C2H6O}. One is a liquid you can drink (diluted), the other a gas.
 
 The test is always *which atom is bonded to which*. Bending or turning a chain on paper changes nothing, so do not be fooled by a drawing that looks different. If you are unsure, name both structures. The same name means the same compound.
@@ -43,27 +43,27 @@ A halogen X takes the place of a hydrogen, so it counts like one. Nitrogen has t
 ### Worked example: Draw three isomers of {C3H5NO}
 DoU = (6 + 2 + 1 − 5)/2 = 4/2 = **2**. The oxygen does not appear in the sum. So we need one triple bond, or two double bonds, or a ring plus a double bond, or two rings. Spend the two units in different ways:
 
-!draw C=CC(N)=O{two double bonds} + OCCC#N{one triple bond} + O=C1CCN1{a ring and a double bond}
+!draw C=CC(N)=O{Two double bonds} + OCCC#N{One triple bond} + O=C1CCN1{A ring and a double bond}
 
 Check each one: 3 C, 5 H, 1 N, 1 O.
 
-## Common confusions | why each one is tempting
+## Common confusions | Why each one is tempting
 - **Forgetting the hydrogens in a bond-line drawing.** They are there even though you cannot see them. Many reactions remove one, so practise seeing them.
 - **Putting oxygen into the DoU formula.** {C2H6O} has DoU (4 + 2 − 6)/2 = 0. The oxygen changes nothing.
 - **Counting a bent chain as a new isomer.** Redraw it straight and compare the connections.
 
-## [copy] In your notebook | what to write down by hand
+## [copy] In your notebook | What to write down by hand
 ### Reading bond-line drawings
-corner or end :: a carbon
-hydrogens on C :: 4 minus the bonds you can see
-wedge, hash :: toward you, away from you
-condensed :: {CO2H} acid, {CO2R} ester, CHO aldehyde, CN nitrile
+Corner or end :: A carbon
+Hydrogens on C :: 4 minus the bonds you can see
+Wedge, hash :: Toward you, away from you
+Condensed :: {CO2H} acid, {CO2R} ester, CHO aldehyde, CN nitrile
 ### DoU
-formula :: (2C + 2 + N − H − X)/2, ignore O and S
-means :: ring 1, double bond 1, triple bond 2, benzene ring 4
-use :: Work it out first whenever you are given a formula.
+Formula :: (2C + 2 + N − H − X)/2, ignore O and S
+Means :: Ring 1, double bond 1, triple bond 2, benzene ring 4
+Use :: Work it out first whenever you are given a formula.
 
-## [practice] Check yourself | try first, then open the answer
+## [practice] Check yourself | Try first, then open the answer
 ? What are the formula and DoU of cyclopentanol, drawn above?
 : {C5H10O}. DoU = (10 + 2 − 10)/2 = 1, which is the ring.
 ? What is the DoU of {C4H7Br}? Draw one open-chain and one cyclic compound with this formula.
@@ -71,7 +71,7 @@ use :: Work it out first whenever you are given a formula.
 !draw C=CCCBr + BrC1CCC1
 ? Draw all constitutional isomers of {C3H8O}.
 : DoU is 0, so there are only open chains and single bonds. The oxygen sits at the end of the chain, on the middle carbon, or between two carbons.
-!draw CCCO{1-propanol} + CC(C)O{2-propanol} + CCOC{ethyl methyl ether}
+!draw CCCO{1-Propanol} + CC(C)O{2-Propanol} + CCOC{Ethyl methyl ether}
 ? How many constitutional isomers have the formula {C4H8}?
 : Five. DoU is 1. With a double bond: 1-butene, 2-butene and 2-methylpropene. With a ring: cyclobutane and methylcyclopropane. (2-Butene comes in two shapes, *cis* and *trans*, but these have the same connections. Chapter 4 names them.)
 !draw C=CCC + CC=CC + C=C(C)C + C1CCC1 + CC1CC1

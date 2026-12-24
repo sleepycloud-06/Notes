@@ -1,10 +1,10 @@
-# Enamines, and how to tell all these products apart | Solomons 16.8D · what the nucleophile can still give away
+# Enamines, and how to tell all these products apart | Solomons 16.8D · What the nucleophile can still give away
 
 ## No hydrogen left on nitrogen | Solomons 16.8D
 A *secondary* amine, {R2NH}, adds to the C=O and loses water just like a primary one. But the iminium ion that forms has no H on nitrogen. It finds the nearest H it can lose, on the *neighboring carbon*. The electrons of this C–H bond make a C=C, and the nitrogen gets its lone pair back. The product is an **enamine** (*ene* + *amine*):
 
-!draw O=C1CCCC1 + C1CCNC1 <=>{H^+} OC1(N2CCCC2)CCCC1{an amino alcohol} ->{H^+ | − H2O} C1CCC(=[N+]2CCCC2)C1{iminium ion}
-!draw [H]C1CCCC1=[N+]1CCCC1 ->{base takes H} C1=C(N2CCCC2)CCC1{an enamine} | 0:0-1>0:1-5~0.5 0:5-6>0:6~-0.6
+!draw O=C1CCCC1 + C1CCNC1 <=>{H^+} OC1(N2CCCC2)CCCC1{An amino alcohol} ->{H^+ | − H2O} C1CCC(=[N+]2CCCC2)C1{Iminium ion}
+!draw [H]C1CCCC1=[N+]1CCCC1 ->{base takes H} C1=C(N2CCCC2)CCC1{An enamine} | 0:0-1>0:1-5~0.5 0:5-6>0:6~-0.6
 
 Everything is reversible. To get the enamine, take out the water. To get the ketone back, add water and acid.
 
@@ -23,10 +23,10 @@ After the loss of water every one of these reactions has a cation with C=O^+ or 
 !copy
 | Nucleophile | The cation | How it finds peace | Product |
 |---|---|---|---|
-| ROH | {C=O^+R} | a second ROH adds | acetal |
-| {RNH2} | {C=N^+HR} | loses H from **N** | imine |
-| {R2NH} | {C=N^+R2} | loses H from the neighbor **C** | enamine |
-| {R3N} | none | leaves again | nothing |
+| ROH | {C=O^+R} | A second ROH adds | Acetal |
+| {RNH2} | {C=N^+HR} | Loses H from **N** | Imine |
+| {R2NH} | {C=N^+R2} | Loses H from the neighbor **C** | Enamine |
+| {R3N} | None | Leaves again | Nothing |
 
 ### Worked example: Five amines and cyclohexanone
 What forms from cyclohexanone with (a) {NH3} (b) aniline (c) dimethylamine (d) triethylamine (e) {(CH3)2N–NH2}?
@@ -39,14 +39,14 @@ Benzaldehyde and dimethylamine: the iminium ion has no H on N, and the neighbori
 ## Which side gets the C=C? | Honors
 2-Methylcyclohexanone has two neighbors that could lose an H. From alkenes you would expect the more substituted C=C. The enamine forms the *less* substituted one:
 
-!draw CC1CCCCC1=O + C1CCNC1 ->{H^+ | − H2O} CC1CCCC=C1N1CCCC1{main product}
+!draw CC1CCCCC1=O + C1CCNC1 ->{H^+ | − H2O} CC1CCCC=C1N1CCCC1{Main product}
 
 For the lone pair to help the C=C, the {NR2} group must lie flat, in the plane of the double bond. In the other isomer the {CH3} would sit in the same plane, right in its way. (This kind of crowding across a double bond is called **allylic strain**, [Honors 3](https://sleepycloud-06.github.io/Notes/courses/chem-220/honors-3-shapes.html#s1).) So the enamine puts new groups on the *less* crowded side of a ketone. That is hard to do in other ways.
 
 ## Small amines as catalysts | Honors
 If iminium ions and enamines form and fall apart so easily, a little amine is enough to serve many molecules. The amino acid **proline** has a secondary amine. It turns a ketone into an enamine, holds the partner in place with its acid group, and makes one enantiomer. Afterwards water sets it free. Benjamin List and David MacMillan received the Nobel Prize in 2021 for this idea: catalysis with small organic molecules, without a metal and without an enzyme.
 
-## Common confusions | why each one is tempting
+## Common confusions | Why each one is tempting
 - **An imine from a secondary amine.** Neutral C=N with two more groups on N would give nitrogen four bonds. Count them.
 - **An enamine from an aldehyde or ketone without an H on the neighbor carbon.** There is none to lose.
 - **Enamine and enol.** N instead of O, but the same idea: a lone pair next to a C=C.
@@ -57,15 +57,15 @@ If iminium ions and enamines form and fall apart so easily, a little amine is en
 ### Enamine: the last H comes from carbon (wide)
 !draw [H]C1CCCC1=[N+]1CCCC1 ->{− H^+} C1=C(N2CCCC2)CCC1 | 0:0-1>0:1-5~0.5 0:5-6>0:6~-0.6
 ### Which amine?
-1° amine :: imine, loses H from N
-2° amine :: enamine, loses H from C
-3° amine :: nothing
+1° amine :: Imine, loses H from N
+2° amine :: Enamine, loses H from C
+3° amine :: Nothing
 ### Nucleophilic carbon (wide)
 !draw C1=C(N2CCCC2)CCC1{lp 2:1} <-> [CH-]1CCCC1=[N+]1CCCC1 | 0:2>0:1-2 0:0-1>0:0
 ### Honors
-unsymmetrical ketone :: C=C on the less crowded side
+Unsymmetrical ketone :: C=C on the less crowded side
 
-## [practice] Check yourself | try first, then open the answer
+## [practice] Check yourself | Try first, then open the answer
 ? Give the products (H^+ as catalyst, water removed). (a) 3-pentanone + pyrrolidine (b) 3-pentanone + methylamine (c) phenylacetaldehyde + diethylamine (d) cyclohexanone + triethylamine
 : (d) No reaction. The others:
 !draw CCC(=CC)N1CCCC1 // (a)

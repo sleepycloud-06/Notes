@@ -1,18 +1,18 @@
-# Twelve problems | from two steps to eight
+# Twelve problems | From two steps to eight
 
 ## How to use this section
 Cover the answer. Count the carbons, write a => scheme, then the steps forwards. Give yourself 10 minutes for the first six, 15 for the rest. The codes refer to the "Synthesizing the Material" problems at the end of the chapters of Solomons.
 
 ## [copy] What a full answer contains
 ### The plan
-=> scheme :: with the pieces drawn
-count :: carbons in the target against the start
+=> scheme :: With the pieces drawn
+Count :: Carbons in the target against the start
 ### The steps
-numbered :: 1. … 2. …; {H3O+} as its own step
-every structure :: drawn, not named
+Numbered :: 1. … 2. …; {H3O+} as its own step
+Every structure :: Drawn, not named
 ### The words
-"racemic" :: whenever it is
-why this order :: one line is enough
+"racemic" :: Whenever it is
+Why this order :: One line is enough
 
 ## [practice] Problems
 ? From 1-butanol and any reagents: **2-methyl-2-hexanol**. | like S12.27
@@ -34,7 +34,7 @@ why this order :: one line is enough
 !draw CCCCCC#N ->{H3O^+ | heat} CCCCCC(=O)O
 !draw CCCCCBr ->{Mg | ether} CCCCC[Mg]Br
 !draw CCCCC[Mg]Br ->{1. CO2 / 2. H3O^+} CCCCCC(=O)O
-!draw CCCCCO ->{H2CrO4} CCCCC(=O)O{pentanoic acid}
+!draw CCCCCO ->{H2CrO4} CCCCC(=O)O{Pentanoic acid}
 ? From benzene: **1-phenyl-2-propanone**, {C6H5CH2COCH3}. A Friedel–Crafts acylation puts the C=O *on* the ring, so it is no help here. | like S16.36
 : Build the chain instead. Toluene, then NBS, gives benzyl bromide. The {COCH3} group then has to grow on that carbon, which means making it negative where the C=O will be: a **dithiane** ([Chapter 16](https://sleepycloud-06.github.io/Notes/courses/chem-221/ch16-aldehydes.html#s5)). A second route: benzyl bromide + Mg, then acetaldehyde, then oxidize the secondary alcohol.
 !draw Cc1ccccc1 ->{NBS | light} BrCc1ccccc1 ->{1. 1,3-dithiane, BuLi / 2. BuLi, CH3I / 3. HgCl2, H2O} CC(=O)Cc1ccccc1
@@ -64,8 +64,8 @@ Starting from benzene costs one step more: {CH3Cl}, {AlCl3}. A methyl group is t
 !draw O=Cc1ccccc1 ->{(EtO)2P(O)CH2CO2Et | NaH} CCOC(=O)/C=C/c1ccccc1
 ? Make a chain with two ester groups and two aldehyde groups, in which the two esters are *cis* neighbors, from 1,3-butadiene. | like S13.43
 : Build the relationship in a ring, then open it. Dimethyl maleate is *cis*, and a Diels–Alder reaction keeps that: both esters end up on the same face. Ozone cuts only the ring C=C and leaves the two centers alone. The product is *meso*.
-!draw C=CC=C + COC(=O)/C=C\C(=O)OC{dimethyl maleate} ->{heat} COC(=O)[C@H]1CC=CC[C@H]1C(=O)OC{cis, meso}
-!draw COC(=O)[C@H]1CC=CC[C@H]1C(=O)OC ->{1. O3 / 2. (CH3)2S} COC(=O)[C@H](CC=O)[C@H](CC=O)C(=O)OC{meso}
+!draw C=CC=C + COC(=O)/C=C\C(=O)OC{Dimethyl maleate} ->{heat} COC(=O)[C@H]1CC=CC[C@H]1C(=O)OC{Cis, meso}
+!draw COC(=O)[C@H]1CC=CC[C@H]1C(=O)OC ->{1. O3 / 2. (CH3)2S} COC(=O)[C@H](CC=O)[C@H](CC=O)C(=O)OC{Meso}
 ? From toluene and any reagents: **3-bromobenzoic acid** and **4-bromobenzoic acid**. Explain the order in each case. | like S15.26
 : 3-Bromo: {CO2H} is a *meta* director, so **oxidize first**, then brominate. 4-Bromo: {CH3} is an *o*/*p* director, so **brominate first**, then oxidize.
 !draw Cc1ccccc1 ->{1. KMnO4, HO^−, heat / 2. H3O^+} OC(=O)c1ccccc1 ->{Br2, FeBr3} OC(=O)c1cccc(Br)c1

@@ -1,13 +1,13 @@
-# How to use these notes | the shortest instructions
+# How to use these notes | The shortest instructions
 
 ## The five parts of a section
 | Part | What it is for | How to use it |
 |---|---|---|
-| **teaching cards** | the idea, a drawing, the reason, an example | read slowly, draw along |
-| **Worked example** | the thinking, step by step | cover the answer, try first |
-| **Common confusions** | the mistakes that cost points | read before an exam |
-| **red card** | what to write down by hand | copy it, do not just look |
-| **Check yourself** | 3 to 6 questions | answer, then open |
+| **Teaching cards** | The idea, a drawing, the reason, an example | Read slowly, draw along |
+| **Worked example** | The thinking, step by step | Cover the answer, try first |
+| **Common confusions** | The mistakes that cost points | Read before an exam |
+| **Red card** | What to write down by hand | Copy it, do not just look |
+| **Check yourself** | 3 to 6 questions | Answer, then open |
 
 The last section of every chapter is **Exam-style problems**. Each problem is built like a real one from the end of the chapter in Solomons. The code after the `|` says which one: `like S16.24` means problem 16.24.
 
@@ -31,23 +31,23 @@ Chem 231 uses the same textbook but asks *why* much more often. Three things hel
 2. Work through the [five honors notes for Orgo I](https://sleepycloud-06.github.io/Notes/courses/chem-220/honors-1-orbitals.html). They cover what the normal Chem 220 does not: orbitals, rate laws and evidence, conformations in depth, ion pairs and neighboring groups, selective additions.
 3. Draw orbitals, not only arrows. An honors answer says *which* orbital gives and *which* takes.
 
-## Common confusions | why each one is tempting
+## Common confusions | Why each one is tempting
 - **Reading without a pen.** Chemistry is a drawing subject. Your hand remembers what your eye forgets.
 - **Opening the answer "just to check the idea".** Write something down first, even if it is wrong. A wrong answer that you then correct sticks.
 - **Doing all questions of one kind in a row.** Mixing is harder and works better. The exam mixes, too.
 - **Leaving the red cards for the last evening.** They are a *result* of reading, not a replacement for it.
 
-## [copy] In your notebook | the plan on one page
+## [copy] In your notebook | The plan on one page
 ### Per chapter
-1 :: read the cards, copy the red ones
+1 :: Read the cards, copy the red ones
 2 :: *Check yourself* while reading
-3 :: exam-style problems with a clock
+3 :: Exam-style problems with a clock
 ### Signs
-Honors :: beyond the course
-`like S16.24` :: the model problem in the book
-red frame :: write it down
+Honors :: Beyond the course
+`like S16.24` :: The model problem in the book
+Red frame :: Write it down
 
-## [practice] Check yourself | try first, then open the answer
+## [practice] Check yourself | Try first, then open the answer
 ? You have 45 minutes before a problem set on Chapter 12. What do you read?
 : The **red cards** of the chapter (about 8 minutes), then the *Common confusions* cards, then go straight to the problem set. Come back to the section where you get stuck.
 ? Is a question marked **Honors** on the exam of Chem 221?

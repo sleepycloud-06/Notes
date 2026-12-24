@@ -1,4 +1,4 @@
-# Rings that are not simple chairs | builds on Solomons 4.10–4.14, 7.4 · half-chairs, twists, large rings, bridges
+# Rings that are not simple chairs | Builds on Solomons 4.10–4.14, 7.4 · Half-chairs, twists, large rings, bridges
 
 ## How much does each group want to be equatorial? | A values
 Chapter 4 counted 1,3-diaxial contacts for {CH3}. For other groups you look the number up. The **A value** is the energy difference between axial and equatorial on a cyclohexane, in kcal/mol:
@@ -38,12 +38,12 @@ Rings with an oxygen or a C=O are similar: each {CH2} that is missing takes away
 ## Large rings, and why 8 to 11 is a bad size
 | Ring | Strain (kcal/mol) | Reason |
 |---|---|---|
-| 3, 4 | 27, 26 | angles |
-| 5 | 6 | eclipsed bonds |
+| 3, 4 | 27, 26 | Angles |
+| 5 | 6 | Eclipsed bonds |
 | 6 | 0 | |
-| 7 | 6 | eclipsed bonds |
+| 7 | 6 | Eclipsed bonds |
 | 8 to 11 | 10 to 13 | H atoms bump *across* the ring |
-| 14 and more | about 0 | like two parallel zigzag chains |
+| 14 and more | About 0 | Like two parallel zigzag chains |
 
 In a medium ring some H atoms point inward and meet others on the far side. This is **transannular strain**. It is why rings of 8 to 11 are the hardest to close: the chain must bring its ends together *and* build up this strain.
 
@@ -52,7 +52,7 @@ In a medium ring some H atoms point inward and meet others on the far side. This
 ## Bridges and double bonds: Bredt’s rule | Solomons problem 7.59
 In a small bicyclic molecule a C=C cannot start at a **bridgehead**. Why? The two p orbitals of a π bond must be parallel. The bridges hold them at almost a right angle. You can also see it like this: in one of the two rings the C=C would be *trans*, and a *trans* double bond needs a ring of eight.
 
-!draw CC1(C)C2CCC1C(Br)C2{no C=C at the bridgeheads}
+!draw CC1(C)C2CCC1C(Br)C2{No C=C at the bridgeheads}
 
 This makes predictions easy. If an elimination could only give a bridgehead alkene, it does not happen. If the molecule is large enough (one ring of eight or more), it does. Taxol has such a C=C.
 
@@ -64,7 +64,7 @@ This makes predictions easy. If an elimination could only give a bridgehead alke
 ## Small rings are not flat | Solomons problems 4.42, 4.45
 Cyclobutane bends by about 30° like a book that is slightly open. So there are axial and equatorial places here, too. In *cis*-1,3-dimethylcyclobutane both groups can be equatorial, in the *trans* isomer one must be axial. So *cis* is the more stable one, as in cyclohexane. Cyclopentane looks like an open envelope, and the flap wanders around the ring.
 
-## Common confusions | why each one is tempting
+## Common confusions | Why each one is tempting
 - **Adding A values for groups that touch.** *cis*-1,3 diaxial groups cost much more than the sum.
 - **"Bigger atom, bigger A value."** Bond length counts as well.
 - **Drawing cyclohexene as a chair.** Four of its atoms lie in a plane.
@@ -74,16 +74,16 @@ Cyclobutane bends by about 30° like a book that is slightly open. So there are 
 ### Half-chair (wide)
 <svg xmlns="http://www.w3.org/2000/svg" width="440" height="196" viewBox="0 0 440 196" role="img" aria-label="Half-chair of cyclohexene: four carbons around the double bond lie in one plane, one carbon is above and one below it" font-size="12.5" fill="var(--ink)"><path d="M162.5 109.5 L96.7 112.5 L60.4 99.7 L81.7 82.5Z" fill="var(--move)" stroke="none" stroke-width="0.1" fill-opacity="0.17" stroke-linejoin="round"/><path d="M60.4 99.7L81.7 82.5" fill="none" stroke="var(--ink)" stroke-width="2.1"/><path d="M81.7 82.5L147.3 94.8" fill="none" stroke="var(--ink)" stroke-width="2.1"/><path d="M147.3 94.8L183.4 77.1" fill="none" stroke="var(--ink)" stroke-width="2.1"/><path d="M183.4 77.1L162.5 109.5" fill="none" stroke="var(--ink)" stroke-width="2.1"/><path d="M162.5 109.5L96.7 112.5" fill="none" stroke="var(--ink)" stroke-width="2.1"/><path d="M96 114.4L59.7 101.6" fill="none" stroke="var(--ink)" stroke-width="1.8"/><path d="M97.4 110.6L61 97.8" fill="none" stroke="var(--ink)" stroke-width="1.8"/><path d="M81.7 82.5L71.9 29.8" fill="none" stroke="var(--arrow)" stroke-width="2.2"/><text x="71.9" y="24.8" text-anchor="middle" font-size="13.5" fill="var(--arrow)" font-weight="700">a′</text><path d="M162.5 109.5L181.9 159.9" fill="none" stroke="var(--arrow)" stroke-width="2.2"/><text x="181.9" y="173.9" text-anchor="middle" font-size="13.5" fill="var(--arrow)" font-weight="700">a′</text><path d="M147.3 94.8L154.6 147.5" fill="none" stroke="var(--ink)" stroke-width="1.7"/><text x="154.6" y="161.5" text-anchor="middle" font-size="13.5" font-weight="700">a</text><path d="M183.4 77.1L179 23.7" fill="none" stroke="var(--ink)" stroke-width="1.7"/><text x="179" y="18.7" text-anchor="middle" font-size="13.5" font-weight="700">a</text><path d="M81.7 82.5L56.4 106.3" fill="none" stroke="var(--muted)" stroke-width="1.2"/><path d="M147.3 94.8L162.9 71.1" fill="none" stroke="var(--muted)" stroke-width="1.2"/><path d="M183.4 77.1L230.1 86.3" fill="none" stroke="var(--muted)" stroke-width="1.2"/><path d="M162.5 109.5L180.5 87.4" fill="none" stroke="var(--muted)" stroke-width="1.2"/><text x="250" y="48" font-size="12.2">Four carbons lie in one plane</text><text x="250" y="65" font-size="12.2">(green). The other two stand</text><text x="250" y="82" font-size="12.2">above and below it.</text><text x="250" y="99" font-size="12.2"></text><text x="250" y="116" font-size="12.2"><tspan font-weight="700">a′</tspan>, <tspan font-style="italic">pseudoaxial</tspan>: on the carbons</text><text x="250" y="133" font-size="12.2">next to C=C. Here a leaving</text><text x="250" y="150" font-size="12.2">group lines up with the π bond.</text></svg>
 
-flips :: about 5 kcal/mol, easier than a chair (11)
-leaving groups :: go from the pseudoaxial place
+Flips :: About 5 kcal/mol, easier than a chair (11)
+Leaving groups :: Go from the pseudoaxial place
 ### Rings
-8 to 11 :: strained across the ring, hard to close
-*trans* C=C :: needs a ring of 8 or more
-Bredt :: no C=C at the bridgehead of a small bicycle
+8 to 11 :: Strained across the ring, hard to close
+*Trans* C=C :: Needs a ring of 8 or more
+Bredt :: No C=C at the bridgehead of a small bicycle
 ### When a chair is not enough
-*trans*-1,3-di-*tert*-butyl :: twist-boat
+*trans*-1,3-Di-*tert*-butyl :: Twist-boat
 
-## [practice] Check yourself | try first, then open the answer
+## [practice] Check yourself | Try first, then open the answer
 ? Which chair of *trans*-1-bromo-4-methylcyclohexane is better, and by how much? What share of the molecules is in it at 25 °C?
 : Both equatorial against both axial: 1.7 + 0.5 = **2.2 kcal/mol**. 10^{2.2/1.36} = 41, so about **98%** diequatorial.
 ? *cis*-1-Isopropyl-4-methylcyclohexane: which group is axial, and what is the ratio?

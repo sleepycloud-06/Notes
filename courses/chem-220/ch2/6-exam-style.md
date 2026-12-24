@@ -1,6 +1,6 @@
 === Part 3 · exam practice | Problems like the real ones
 
-# Exam-style problems | new problems, modelled on your exams and problem sets
+# Exam-style problems | New problems, modelled on your exams and problem sets
 
 ## How to use this section
 Each problem is new, but it has the form, the difficulty and the traps of a real one. The code beside the answer button names its model: **E1-26 3** is Exam 1, 2026, problem 3. **F** is the final, **PE** a practice exam and **PS** a problem set.
@@ -11,10 +11,10 @@ Each problem is new, but it has the form, the difficulty and the traps of a real
 2. Label each large peak with its bond.
 3. Give a structure that explains every peak *and* the formula.
 ### "Why" questions
-position of a band :: stiffer bond or lighter atom, higher
-strength of a band :: larger change in dipole, deeper
-C=O lower than usual :: draw the resonance form with a C–O single bond
-boiling points :: name the strongest force in each compound
+Position of a band :: Stiffer bond or lighter atom, higher
+Strength of a band :: Larger change in dipole, deeper
+C=O lower than usual :: Draw the resonance form with a C–O single bond
+Boiling points :: Name the strongest force in each compound
 
 ## [practice] Problems
 ? Name every functional group in capsaicin, the hot substance in chili peppers. | like PS1-26 3

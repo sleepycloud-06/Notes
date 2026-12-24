@@ -1,4 +1,4 @@
-# Benzene: a puzzle, and its names | Solomons 14.1–14.4 · unsaturated, but it does not act like it
+# Benzene: a puzzle, and its names | Solomons 14.1–14.4 · Unsaturated, but it does not act like it
 
 ## What benzene refuses to do | Solomons 14.1, 14.3
 Michael Faraday found benzene in 1825 in the liquid left over from lighting gas. Its formula, {C6H6}, says "very unsaturated": four rings or double bonds. An alkene of this kind should react with everything. Benzene does not:
@@ -6,11 +6,11 @@ Michael Faraday found benzene in 1825 in the liquid left over from lighting gas.
 !copy
 | Reagent | An alkene | Benzene |
 |---|---|---|
-| {Br2}, dark | adds at once | nothing |
-| {KMnO4}, {H2O} | is oxidized | nothing |
-| {H3O+} | adds water | nothing |
-| {H2}, Ni | room temperature | only hot and under pressure |
-| {Br2} + {FeBr3} | adds | **substitution**: {C6H5Br} + HBr |
+| {Br2}, dark | Adds at once | Nothing |
+| {KMnO4}, {H2O} | Is oxidized | Nothing |
+| {H3O+} | Adds water | Nothing |
+| {H2}, Ni | Room temperature | Only hot and under pressure |
+| {Br2} + {FeBr3} | Adds | **Substitution**: {C6H5Br} + HBr |
 
 !draw c1ccccc1 + BrBr ->{FeBr3} Brc1ccccc1 + [H]Br
 
@@ -19,23 +19,23 @@ When it does react, it *keeps its ring* and gives away an H instead. This choice
 ## Kekulé's ring | Solomons 14.4
 Benzene gives only **one** bromobenzene, so all six H are equal. In 1865 August Kekulé proposed a ring of six carbons with alternating double and single bonds. That explains the one bromobenzene. But it predicts *two* 1,2-dibromobenzenes: one with a double bond between the two C–Br, one with a single bond.
 
-!draw Brc1ccccc1Br // only one 1,2-dibromobenzene exists
+!draw Brc1ccccc1Br // Only one 1,2-dibromobenzene exists
 
 There is only one. Kekulé thought that the two forms change into each other very fast. This was almost right. Today we know that there is nothing to change: there is one structure, in between.
 
 Willstätter’s cyclooctatetraene, {C8H8}, made in 1911, was the next surprise. It has alternating bonds in a ring as well, but it reacts like any alkene. So **alternating bonds in a ring are not enough.** Something about the number *six* matters.
 
 ## Names you must know | Solomons 14.2
-!draw Cc1ccccc1 // toluene
-!draw Oc1ccccc1 // phenol
-!draw Nc1ccccc1 // aniline
-!draw COc1ccccc1 // anisole
-!draw O=C(O)c1ccccc1 // benzoic acid
-!draw O=Cc1ccccc1 // benzaldehyde
-!draw CC(=O)c1ccccc1 // acetophenone
-!draw C=Cc1ccccc1 // styrene
-!draw CC(C)c1ccccc1 // cumene
-!draw O=S(=O)(O)c1ccccc1 // benzenesulfonic acid
+!draw Cc1ccccc1 // Toluene
+!draw Oc1ccccc1 // Phenol
+!draw Nc1ccccc1 // Aniline
+!draw COc1ccccc1 // Anisole
+!draw O=C(O)c1ccccc1 // Benzoic acid
+!draw O=Cc1ccccc1 // Benzaldehyde
+!draw CC(=O)c1ccccc1 // Acetophenone
+!draw C=Cc1ccccc1 // Styrene
+!draw CC(C)c1ccccc1 // Cumene
+!draw O=S(=O)(O)c1ccccc1 // Benzenesulfonic acid
 
 - **Two groups:** *ortho* (1,2), *meta* (1,3), *para* (1,4). The dimethylbenzenes are the **xylenes**.
 - **Three or more:** numbers, as low as possible, groups in alphabetical order. If one group gives a parent name (toluene, phenol, aniline, benzoic acid), it sits on C1: 4-bromo-2-nitrotoluene.
@@ -46,7 +46,7 @@ Willstätter’s cyclooctatetraene, {C8H8}, made in 1911, was the next surprise.
 !draw Cc1ccc(Cl)cc1[N+](=O)[O-]
 The {CH3} makes it a toluene, so that carbon is C1. Going one way, {NO2} is on C2 and Cl on C4. Going the other way it would be 4 and 6. Lowest numbers, alphabetical order: **4-chloro-2-nitrotoluene**.
 
-## Common confusions | why each one is tempting
+## Common confusions | Why each one is tempting
 - **Phenyl and benzyl.** Count the carbons outside the ring: zero or one.
 - **The two Kekulé forms as an equilibrium.** Use <->, never <=>.
 - **"Benzene is unreactive."** It is unwilling to *add*. With strong electrophiles it substitutes quickly (Chapter 15).
@@ -57,11 +57,11 @@ The {CH3} makes it a toluene, so that carbon is C1. Going one way, {NO2} is on C
 !draw c1ccccc1 + BrBr ->{FeBr3} Brc1ccccc1 + [H]Br
 Ph :: {C6H5–}
 Bn :: {C6H5CH2–}
-places :: *ortho* 1,2; *meta* 1,3; *para* 1,4
-names :: toluene, phenol, aniline, anisole, styrene, cumene, benzoic acid
-number :: parent group on C1, then lowest numbers
+Places :: *Ortho* 1,2; *meta* 1,3; *para* 1,4
+Names :: Toluene, phenol, aniline, anisole, styrene, cumene, benzoic acid
+Number :: Parent group on C1, then lowest numbers
 
-## [practice] Check yourself | try first, then open the answer
+## [practice] Check yourself | Try first, then open the answer
 ? Draw (a) *m*-chlorophenol (b) 2,4,6-trinitrotoluene (c) *p*-bromobenzyl alcohol (d) isopropyl phenyl ether.
 : The structures:
 !draw Oc1cccc(Cl)c1 // (a)

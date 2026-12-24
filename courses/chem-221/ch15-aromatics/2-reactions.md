@@ -1,4 +1,4 @@
-# Halogen, nitro, sulfonic acid | Solomons 15.3–15.5 · how to make the electrophile
+# Halogen, nitro, sulfonic acid | Solomons 15.3–15.5 · How to make the electrophile
 
 ## The five reactions | Solomons 15.1
 The second half of the mechanism is always the same. The only new thing to learn for each reaction is **how the electrophile is made**.
@@ -24,7 +24,7 @@ At the end {FeBr3} is back: it is a catalyst. Iron powder does as well, because 
 
 ## Nitration | Solomons 15.4
 Sulfuric acid is stronger than nitric acid. It protonates the OH, water leaves, and the **nitronium ion** remains, a linear cation:
-!draw O[N+](=O)[O-]{lp 0:2} ->{H2SO4} [OH2+][N+](=O)[O-] ->{− H2O} O=[N+]=O{nitronium} | 1:3>1:1-3 1:0-1>1:0
+!draw O[N+](=O)[O-]{lp 0:2} ->{H2SO4} [OH2+][N+](=O)[O-] ->{− H2O} O=[N+]=O{Nitronium} | 1:3>1:1-3 1:0-1>1:0
 !draw C1=CC=CC=C1 + O=[N+]=O -> [H]C1([CH+]C=CC=C1)[N+](=O)[O-] ->{− H^+} O=[N+]([O-])C1=CC=CC=C1 | 0:2-3>1:1 1:1-2>1:2 2:0-1>2:1-2
 
 **Why nitro groups are so useful:** they are strong acceptors, and tin or iron with HCl, or {H2} with a catalyst, turns {NO2} into {NH2}. This is the way to anilines (Chapter 20).
@@ -43,7 +43,7 @@ So {SO3H} is a perfect **blocking group**: put it on, do your reaction somewhere
 ### Worked example: Which electrophile is stronger?
 {NO2^+} nitrates benzene in minutes at 50 °C. {Br2} without a Lewis acid does nothing. But *phenol* reacts with plain bromine water at once. The faster the ring, the weaker the electrophile may be. Keep this balance in mind: a strong ring with a strong electrophile gives you too much of everything.
 
-## Common confusions | why each one is tempting
+## Common confusions | Why each one is tempting
 - **{Br2} and light for the ring.** Light makes radicals, and they attack the *side chain* (section 6). The ring needs {FeBr3}.
 - **{HNO3} attacks as {NO3^−}.** The electrophile is {NO2^+}.
 - **Arrow from the ring to an O of {NO2^+}.** To N. One N=O pair moves to O.
@@ -56,9 +56,9 @@ So {SO3H} is a perfect **blocking group**: put it on, do your reaction somewhere
 !draw C1=CC=CC=C1 + O=[N+]=O -> [H]C1([CH+]C=CC=C1)[N+](=O)[O-] ->{− H^+} O=[N+]([O-])C1=CC=CC=C1 | 0:2-3>1:1 1:1-2>1:2 2:0-1>2:1-2
 {NO2} to {NH2} :: Fe, HCl or {H2}, Pd
 {SO3H} on :: {SO3}, {H2SO4}
-{SO3H} off :: dilute {H2SO4}, heat
+{SO3H} off :: Dilute {H2SO4}, heat
 
-## [practice] Check yourself | try first, then open the answer
+## [practice] Check yourself | Try first, then open the answer
 ? Write the reagents for benzene to (a) chlorobenzene (b) nitrobenzene (c) benzenesulfonic acid (d) aniline (two steps) (e) iodobenzene.
 : (a) {Cl2}, {FeCl3} or {AlCl3}. (b) {HNO3}, {H2SO4}. (c) {SO3}, {H2SO4}. (d) Nitration, then Fe, HCl, then {HO−}. (e) {I2}, {HNO3} (or {H2O2}, {H2SO4}).
 ? Why is nitric acid protonated by sulfuric acid, although it is an acid itself?

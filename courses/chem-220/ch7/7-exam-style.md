@@ -1,4 +1,4 @@
-# Exam-style problems | new problems, modelled on your exams and problem sets
+# Exam-style problems | New problems, modelled on your exams and problem sets
 
 ## How to use this section
 Each problem is new, but it has the form, the difficulty and the traps of a real one. The code beside the answer button names its model: **PS5-26 4** is Problem Set 5, 2026, problem 4. **E2** is Exam 2 and **F** the final.
@@ -9,16 +9,16 @@ Each problem is new, but it has the form, the difficulty and the traps of a real
 2. No such H? Then it is E1, not E2.
 3. Small base: more substituted alkene. Bulky base: less substituted.
 ### Shifts
-label each one :: "1,2-hydride", "1,2-methyl" or "1,2-alkyl shift"
-say why :: a more stable cation, or less ring strain
-energy diagram :: forming the *first* cation is the highest hill
+Label each one :: "1,2-hydride", "1,2-methyl" or "1,2-alkyl shift"
+Say why :: A more stable cation, or less ring strain
+Energy diagram :: Forming the *first* cation is the highest hill
 
 ## [practice] Problems
 ? (2R,3R)-2-Bromo-3-methylpentane reacts with a small strong base (E2). Which stereoisomer of 3-methyl-2-pentene forms? Use a Newman projection. | like PS5-26 4
 !draw C[C@@H]([C@H](Br)C)CC{tag 1:R,2:R}
 : Look from C3 to C2 and turn until H and Br are at 180°. Ethyl is then on the left, and the {CH3} of C2 is on the right. They end up on opposite sides of the double bond: the **E** alkene, and only that one.
 !draw newman front=H*,CH3,C2H5 back=Br*,H,CH3 turn=180
-!draw C/C=C(\C)CC{(E)-3-methyl-2-pentene}
+!draw C/C=C(\C)CC{(E)-3-Methyl-2-pentene}
 ? 2-Bromo-2-methylpentane is treated with NaOR in ROH. With R = ethyl one alkene dominates, with R = *tert*-butyl the other. Which is which, and why? | like PS5-25 6
 : Ethoxide is small and gives the more stable, trisubstituted alkene. *tert*-Butoxide is too large to reach the {CH2} inside the chain. It takes an H from one of the {CH3} groups at the edge, which leads to the less substituted alkene.
 !draw CCC=C(C)C{R = ethyl} + CCCC(C)=C{R = tert-butyl}
