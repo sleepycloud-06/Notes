@@ -8,7 +8,7 @@ In [Chapter 8](https://sleepycloud-06.github.io/Notes/courses/chem-220/ch8-addit
 3. The nucleophile can only reach the face on which it stands. So one existing center decides about **two new ones**.
 
 ### Worked example: 3-Cyclohexenecarboxylic acid and {I2}
-!draw OC(=O)C1CC=CCC1 ->{I2 | NaHCO3} I[C@H]1CC[C@H]2C[C@@H]1OC2=O{Iodolactone, racemic}
+!draw OC(=O)C1CC=CCC1 ->{I2 | NaHCO3} I[C@H]1CC[C@H]2C[C@@H]1OC2=O{Iodolactone, racemic; at 2.08,-1.59,-1.06 .73,-.53,-.79 -.31,-1.18,-.82 -1.26,-.62,-.27 -.91,.02,.72 .16,-.35,1.16 .88,.08,.28 .46,1.15,.14 -.61,1.13,.37 -1.21,1.89,.26}
 
 The base makes the carboxylate. The acid group must stand *axial* to reach the C=C. The iodonium ion on the opposite face is opened by the carboxylate oxygen from behind. Result: the lactone bridges *one* face of the ring, iodine stands on the *other*. From one center to three, and only one diastereomer.
 
@@ -33,7 +33,7 @@ In an open bridged ion the nucleophile goes to the *more substituted* carbon (mo
 
 ## [copy] In your notebook
 ### Iodolactonization (wide)
-!draw OC(=O)C1CC=CCC1 ->{I2 | NaHCO3} I[C@H]1CC[C@H]2C[C@@H]1OC2=O
+!draw OC(=O)C1CC=CCC1 ->{I2 | NaHCO3} I[C@H]1CC[C@H]2C[C@@H]1OC2=O{at 2.08,-1.59,-1.06 .73,-.53,-.79 -.31,-1.18,-.82 -1.26,-.62,-.27 -.91,.02,.72 .16,-.35,1.16 .88,.08,.28 .46,1.15,.14 -.61,1.13,.37 -1.21,1.89,.26}
 O and I :: *Anti*
 The acid group :: Chooses the face
 Back again :: Zn

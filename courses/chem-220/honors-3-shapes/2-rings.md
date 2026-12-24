@@ -52,14 +52,14 @@ In a medium ring some H atoms point inward and meet others on the far side. This
 ## Bridges and double bonds: Bredt’s rule | Solomons problem 7.59
 In a small bicyclic molecule a C=C cannot start at a **bridgehead**. Why? The two p orbitals of a π bond must be parallel. The bridges hold them at almost a right angle. You can also see it like this: in one of the two rings the C=C would be *trans*, and a *trans* double bond needs a ring of eight.
 
-!draw CC1(C)C2CCC1C(Br)C2{No C=C at the bridgeheads}
+!draw CC1(C)[C@H]2CC[C@@H]1[C@@H](Br)C2{No C=C at the bridgeheads; at .73,1.43,.59 -.2,.64,.47 -1.19,1.2,.95 .02,-.49,.92 -.99,-1.13,.6 -1.29,-.65,-.49 -.38,.18,-.68 .62,-.52,-.91 1.73,.25,-1.66 .95,-.91,.2}
 
 This makes predictions easy. If an elimination could only give a bridgehead alkene, it does not happen. If the molecule is large enough (one ring of eight or more), it does. Taxol has such a C=C.
 
 ### Worked example: Which H can go?
 2-Bromobicyclo[2.2.1]heptane has H atoms on C1 (a bridgehead) and on C3. A base gives only bicyclo[2.2.1]hept-2-ene. The H on C1 is not touched. A 1,2-double bond would break Bredt’s rule.
 
-!draw BrC1CC2CCC1C2 ->{KOC(CH3)3} C1=CC2CCC1C2
+!draw Br[C@@H]1C[C@H]2CC[C@@H]1C2{at 2.18,-.09,.62 .79,-.53,.09 .54,-.02,-1 -.51,.59,-.79 -1.42,-.22,-.6 -1.15,-.67,.52 -.11,-.09,.81 -.32,1.02,.34} ->{KOC(CH3)3} C1=CC2CCC1C2{at -1.07,-.25,-.43 -.83,-.66,.53 .18,-.11,.9 1.11,-.51,.2 .83,-.04,-.92 -.22,.57,-.7 -.01,1,.43}
 
 ## Small rings are not flat | Solomons problems 4.42, 4.45
 Cyclobutane bends by about 30° like a book that is slightly open. So there are axial and equatorial places here, too. In *cis*-1,3-dimethylcyclobutane both groups can be equatorial, in the *trans* isomer one must be axial. So *cis* is the more stable one, as in cyclohexane. Cyclopentane looks like an open envelope, and the flap wanders around the ring.

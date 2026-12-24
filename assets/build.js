@@ -211,10 +211,12 @@ window.noteBuild = (root) => {
     spots = [...(spots.querySelectorAll ? spots.querySelectorAll('[data-draw]') : spots)].filter((s) => !s.dataset.drawn);
     if (!spots.length) return;
     await (drawer ??= new Promise((ok, no) => document.head.append(Object.assign(document.createElement('script'), { src: `${root}assets/draw.js`, onload: ok, onerror: no }))));
-    let count = 0;
+    let count = 0, figure = null, lines, before;
     for (const spot of spots) {
+      if (spot.parentElement.parentElement !== figure) { figure = spot.parentElement.parentElement; lines = [...figure.querySelectorAll('[data-draw]')].map((s) => s.dataset.draw); before = []; }
       spot.dataset.drawn = 'yes';
-      try { spot.innerHTML = await drawFigure(spot.dataset.draw); } catch (e) {
+      drawFigure.placed = [];
+      try { spot.innerHTML = await drawFigure(spot.dataset.draw, { lines, before }); before = [...drawFigure.placed, ...before]; } catch (e) {
         spot.append(el('p', { className: 'copynote', textContent: say('This drawing did not work: {why}. ({code})', { why: e.message, code: spot.dataset.draw }) }));
       }
       if (++count % 8 === 0) await new Promise((next) => setTimeout(next)); // let the page breathe

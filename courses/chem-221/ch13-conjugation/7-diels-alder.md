@@ -45,7 +45,7 @@ An alkyne has a second π bond, which stays. You get a **1,4-cyclohexadiene**.
 
 !draw C1=CCC=C1{Very fast ; always s-cis} // Cyclopentadiene
 !draw C/C=C/C=C{Fast} // (E)
-!draw C/C=C\C=C{Slow: CH3 points inside} // (Z)
+!draw C/C=C\C=C{Slow: CH_3 points inside} // (Z)
 !draw C=C1CCCC=C1{Never: fixed s-trans} // s-trans
 
 Cyclopentadiene is so eager that it reacts with *itself* at room temperature. You buy the dimer and "crack" it by distilling at 170 °C.
@@ -53,7 +53,7 @@ Cyclopentadiene is so eager that it reacts with *itself* at room temperature. Yo
 ## And backwards | Solomons 13.10B
 The Diels–Alder reaction is an equilibrium. Two molecules become one, which costs entropy. So at high temperature it runs backwards: **retro-Diels–Alder**. Any cyclohexene can do it in principle. You saw it in the mass spectrometer in Chapter 9.
 
-!draw C1=CC2CC1C1C=CCC21 ->{170 °C} C1=CCC=C1{2 equiv.}
+!draw C1=C[C@H]2[C@@H](C1)[C@H]1C=C[C@@H]2C1{at .63,-1.52,-.81 1.17,-1.03,-.02 .93,.14,.03 .1,.32,-.88 -.08,-.77,-1.41 -.86,.83,-.28 -1.34,.04,.51 -.63,-.11,1.29 .34,.58,1.03 -.25,1.53,.53} ->{170 °C} C1=CCC=C1{2 equiv.}
 
 ### Worked example: At which temperature does it turn around?
 Suppose ΔH = −17 kcal/mol and ΔS = −36 cal/(mol K), as for the dimer of cyclopentadiene. ΔG is zero at T = ΔH/ΔS = 17,000/36 = 470 K, about **200 °C**. In a distillation the monomer escapes as a gas, so 170 °C is enough.
@@ -74,7 +74,7 @@ Dienophile :: Acceptors help
 Alkyne :: Gives a 1,4-cyclohexadiene
 Retro :: At high temperature
 ### Bicyclic (wide)
-!draw C1=CCC=C1 + C=CC#N ->{heat} N#C[C@H]1C[C@H]2C=C[C@@H]1C2{Racemic, endo}
+!draw C1=CCC=C1 + C=CC#N ->{heat} [CN][C@H]1C[C@H]2C=C[C@@H]1C2{Racemic, endo; at 1.18,-1.48,.19 .97,-.28,.17 .66,.16,-.95 -.39,.78,-.73 -1.24,-.03,-.46 -1.01,-.44,.5 .01,.09,.88 -.18,1.21,.4}
 
 ## [practice] Check yourself | Try first, then open the answer
 ? Give the products (without stereochemistry): (a) butadiene + acrylonitrile (b) isoprene + ethene, heat and pressure (c) 2,3-dimethylbutadiene + benzoquinone, 1 equiv. (d) butadiene + dimethyl acetylenedicarboxylate.

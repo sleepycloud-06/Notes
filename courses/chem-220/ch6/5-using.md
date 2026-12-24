@@ -68,7 +68,7 @@ Ethers :: Leaving group on the less hindered side
 ? What is the product, and by which mechanism?
 !draw C[C@H]1CC[C@H](Br)CC1{Trans} ->{NaN3 | DMF}
 : Secondary halide, strong nucleophile that is a weak base, aprotic solvent: S_N2 with inversion. The *trans* bromide gives the ***cis* azide**.
-!draw C[C@H]1CC[C@@H](N=[N+]=[N-])CC1{Cis}
+!draw C[C@H]1CC[C@@H]([N3])CC1{Cis}
 ? Plan a synthesis of isopropyl methyl ether from an alkoxide and an alkyl halide.
 : Put the halide on the smaller side: isopropoxide + iodomethane. The other way round, methoxide would meet a secondary halide and give mostly propene.
 ? 5-Bromo-1-pentanol is treated with NaH. What forms?

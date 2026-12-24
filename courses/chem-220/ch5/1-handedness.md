@@ -27,7 +27,7 @@ A carbon with four different groups is a **chiral center** (also called a stereo
 2. Cross out all sp^2 and sp carbons. They do not have four groups.
 3. Look at what is left, and compare the four groups *as whole pieces*, not just the first atom.
 
-!draw CC(C)O{No: two CH3 groups} + CCC(C)O{tag 2:*} + CC1CCCCC1{No: both ways around the ring are the same} + O=C1CCCC(C)C1{tag 5:*}
+!draw CC(C)O{No: two CH_3 groups} + CCC(C)O{tag 2:*} + CC1CCCCC1{No: both ways around the ring are the same} + O=C1CCCC(C)C1{tag 5:*}
 !cap The asterisk marks the chiral center.
 
 Rings need a careful look. Start at the carbon and walk around the ring in both directions. If you meet the same things in the same order, the two ring paths count as identical groups. In methylcyclohexane they do. In 3-methylcyclohexanone one path reaches the C=O sooner than the other, so they differ.

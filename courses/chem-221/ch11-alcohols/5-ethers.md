@@ -80,4 +80,4 @@ Baldwin :: *Exo* good; 5- and 6-*endo-tet* impossible
 : Alkoxymercuration in methanol, then {NaBH4}. With acid the secondary cation next to the *tert*-butyl group would rearrange by a methyl shift.
 ? *cis*-4-Chlorocyclohexanol and *trans*-4-chlorocyclohexanol are treated with strong base. One gives a bicyclic ether, the other an alkene. Which is which? | Honors
 : The oxygen must reach the carbon from the side opposite to Cl. In the ***trans*** isomer O and Cl are on opposite faces. In the boat form the alkoxide swings under the ring and attacks from behind: **7-oxabicyclo[2.2.1]heptane**. In the *cis* isomer O and Cl are on the same face, so only elimination remains.
-!draw O[C@H]1CC[C@H](Cl)CC1{Trans} ->{t-BuOK} C1CC2CCC1O2
+!draw O[C@H]1CC[C@H](Cl)CC1{Trans} ->{t-BuOK} C1CC2CCC1O2{at -.84,-.68,.61 -1.12,-.21,-.49 -.19,.57,-.68 .84,-.03,-.91 1.12,-.5,.19 .19,-.09,.88 0,.95,.4}

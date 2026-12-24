@@ -31,7 +31,7 @@ Neither works, so E2 is impossible: it is **E1**. Heat drives Br off, and the fl
 !draw CC1CCCC(C)C1Br ->{heat} CC1=CC(C)CCC1
 ? For each cation, decide whether a 1,2-shift will happen. If so, label it, draw the new cation, and say why. (a) {(CH3)3C–CH^+–CH2CH3} (b) a cyclobutane ring attached to {CH^+–CH3} (c) {CH3CH2–CH^+–CH2CH3} | like E2-26 2a
 : (a) A **1,2-methyl shift**: secondary becomes tertiary.
-!draw CC(C)(C)[CH+]CC{2°} -> C[C+](C)C(C)CC{3°} | 0:1-0>0:4
+!draw CC(C)(C)[CH+]CC{2°} -> C[C+](C)C(C)CC{3°; flip x} | 0:1-0>0:4
 (b) A **1,2-alkyl shift** of a ring bond. The charge stays secondary, but the strained four-membered ring becomes a five-membered one. (A hydride shift then makes it tertiary.)
 !draw C[CH+]C1CCC1{2°, strained} -> CC1CCC[CH+]1{2°, little strain} | 0:2-3>0:1
 (c) **None.** Moving an H would only give another secondary cation.

@@ -1314,7 +1314,7 @@ window.TITLES = {
 "Four electrons at once: cytochrome *c* oxidase": "一次四个电子：细胞色素 *c* 氧化酶",
 "Where {O2} comes from": "{O2} 从哪里来",
 "Cobalt, nickel, molybdenum": "钴、镍、钼",
-"Vitamin B12: a metal–carbon bond in your body": "维生素 B12：你身体里的金属–碳键",
+"Vitamin {B12}: a metal–carbon bond in your body": "维生素 {B12}：你身体里的金属–碳键",
 "{H2} and {CH4}": "{H2} 和 {CH4}",
 "Nitrogenase: ammonia at room temperature": "固氮酶：室温下制氨",
 "Molybdenum: oxygen from water": "钼：来自水的氧",

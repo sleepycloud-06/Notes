@@ -57,7 +57,7 @@ sum of Fe + sum of S = core charge
 (c) Into **{H2}**, which leaves when {N2} binds.
 
 (d) Stop the reaction with acid or base after a short time and look for **{N2H4}**. Only the second way passes through bound hydrazine. Or offer {N2H4} as a substrate and see whether it is reduced.
-? Vitamin B12 enzymes remove Cl from poisons such as {ClCH=CCl2}. (a) Give d electrons and geometry of Co(I). (b) Propose two ways in which Co(I) can attack R–Cl. (c) What must happen to Co afterward, and what is the role of a tyrosine nearby? (d) Laboratory catalysts activate C–H with metals in low states, enzymes with high states. Why can enzymes not copy the laboratory? | like W26.11, W26.12
+? Vitamin {B12} enzymes remove Cl from poisons such as {ClCH=CCl2}. (a) Give d electrons and geometry of Co(I). (b) Propose two ways in which Co(I) can attack R–Cl. (c) What must happen to Co afterward, and what is the role of a tyrosine nearby? (d) Laboratory catalysts activate C–H with metals in low states, enzymes with high states. Why can enzymes not copy the laboratory? | like W26.11, W26.12
 : (a) d^8, **square planar**, a lone pair in d_{z²}.
 
 (b) S_N2 at carbon: Co–R is formed and {Cl-} leaves. Or at the **halogen**: the lone pair of Co attacks the σ hole of Cl, Co–Cl is formed, and R· or {R-} is set free.

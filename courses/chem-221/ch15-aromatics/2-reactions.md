@@ -16,7 +16,7 @@ The second half of the mechanism is always the same. The only new thing to learn
 {FeBr3} is a Lewis acid. It takes a lone pair of one bromine and so turns {Br2} into something close to {Br^+}:
 !draw BrBr{lp 1:3} + Br[Fe](Br)Br -> Br[Br+][Fe-](Br)(Br)Br | 0:1>1:1
 !draw C1=CC=CC=C1 + Br[Br+][Fe-](Br)(Br)Br -> [H]C1(Br)[CH+]C=CC=C1 + Br[Fe-](Br)(Br)Br | 0:2-3>1:0 1:0-1>1:1
-!draw [H]C1(Br)[CH+]C=CC=C1 + Br[Fe-](Br)(Br)Br -> BrC1=CC=CC=C1 + [H]Br + Br[Fe](Br)Br | 1:0>0:0 0:0-1>0:1-3
+!draw [H]C1(Br)[CH+]C=CC=C1{rot 180} + Br[Fe-](Br)(Br)Br{lp 0:3} -> BrC1=CC=CC=C1 + [H]Br + Br[Fe](Br)Br | 1:0>0:0 0:0-1>0:1-3
 At the end {FeBr3} is back: it is a catalyst. Iron powder does as well, because it makes {FeBr3} with the bromine.
 
 - **Fluorine** is too violent, **iodine** too lazy. For iodine add an oxidizing agent such as {HNO3} or {H2O2}, which makes something like {I^+}.
@@ -65,7 +65,7 @@ So {SO3H} is a perfect **blocking group**: put it on, do your reaction somewhere
 : Whether something is an acid or a base depends on the partner. {H2SO4} (p*K*_a −9) is much stronger than {HNO3} (−1.4), so {HNO3} must take the proton.
 ? Draw the mechanism for the chlorination of benzene with {Cl2} and {AlCl3}.
 : Exactly as with bromine.
-!draw ClCl + Cl[Al](Cl)Cl -> Cl[Cl+][Al-](Cl)(Cl)Cl | 0:1>1:1
+!draw ClCl{lp 1:3} + Cl[Al](Cl)Cl -> Cl[Cl+][Al-](Cl)(Cl)Cl | 0:1>1:1
 !draw C1=CC=CC=C1 + Cl[Cl+][Al-](Cl)(Cl)Cl -> [H]C1(Cl)[CH+]C=CC=C1 ->{− H^+} ClC1=CC=CC=C1 | 0:2-3>1:0 1:0-1>1:1 2:0-1>2:1-3
 ? Deuterated benzene {C6D6} is warmed with ordinary dilute {H2SO4} for days. What happens, and what does it tell you about desulfonation?
 : The D atoms are slowly replaced by H, because {H^+} is an electrophile for the ring. Desulfonation is the same: {H^+} adds to the carbon that carries {SO3H}, and {SO3} leaves instead of {H^+}.

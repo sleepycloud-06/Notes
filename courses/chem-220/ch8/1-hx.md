@@ -35,7 +35,7 @@ The cation is flat, so the halide can come from either side. If a new chiral cen
 The cation is also free, so it may **rearrange**. 3,3-Dimethyl-1-butene shows it clearly:
 
 !draw C=CC(C)(C)C ->{HCl} CC(C)C(C)(C)Cl{Main product, rearranged} + CC(Cl)C(C)(C)C{Less}
-!draw CC(C)(C)[CH+]C{2°} ->{1,2-methyl shift} C[C+](C)C(C)C{3°} | 0:1-0>0:4
+!draw CC(C)(C)[CH+]C{2°} ->{1,2-methyl shift} C[C+](C)C(C)C{3°; flip x} | 0:1-0>0:4
 
 Here is a useful habit. Each time you draw a carbocation, look at the neighbors before you go on. Could a hydrogen or a carbon group move and make a better one?
 

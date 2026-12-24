@@ -33,7 +33,7 @@ window.bilingual = (() => {
     const english = words.replace(/\s+/g, ' ').trim(), chinese = tr(english);
     return chinese === english ? all : tag + chinese;
   });
-  const OPTION = /^(lp|tag|mark|show|new|flip|rot|all|ts)(?:\s+(.*))?$/;
+  const OPTION = /^(lp|tag|mark|show|new|flip|rot|all|ts|at(?=\s+-?[\d.]))(?:\s+(.*))?$/;
   /** In one that is described in a line: captions, what stands on arrows, the labels of a curve or a spectrum. See draw.js. */
   const drawing = (code, tr) => {
     const kind = /^(newman|chair|energy|ir|orbital)\b/.exec(code)?.[1];

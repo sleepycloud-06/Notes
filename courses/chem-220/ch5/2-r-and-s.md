@@ -29,9 +29,9 @@ The size of a group does not matter at all. {–CH2Cl} outranks {–C(CH3)3} bec
 !draw C[C@H](N)C(=O)O{tag 1:?}
 **Rank.** N is highest (1). Then two carbons are tied: {CO2H} is (O, O, O) and {CH3} is (H, H, H), so {CO2H} is 2 and {CH3} is 3. H is 4.
 
-**Look.** The {CH3} is on a wedge, so the hidden H points away from us. That is what we want.
+**Look.** The {NH2} is on a wedge, so the hidden H points away from us. That is what we want.
 
-**Turn.** N (lower left) -> {CO2H} (lower right) -> {CH3} (top). That runs counterclockwise: **S**.
+**Turn.** N (bottom) -> {CO2H} (upper right) -> {CH3} (upper left). That runs counterclockwise: **S**.
 
 ### Worked example: 2-Butanol, with H pointing at you
 !draw CC[C@](C)([H])O{show 2}
@@ -65,8 +65,8 @@ Double bond :: Counts twice: CHO is (O, O, H)
 ? Rank these groups: –CHO, {–CH2OH}, {–CH3}, –OH.
 : –OH (O) comes first. The other three are carbons: CHO is (O, O, H), {CH2OH} is (O, H, H) and {CH3} is (H, H, H). So OH > CHO > {CH2OH} > {CH3}.
 ? R or S?
-!draw C[C@@H](O)C=C
-: Ranks: OH 1, {CH=CH2} (C, C, H) 2, {CH3} 3, H 4. The {CH3} is on a hash, so H is on a wedge, toward us. OH (top) -> vinyl (left) -> {CH3} (right) is counterclockwise. H is in front, so reverse: **R**.
+!draw C[C@@H](O)C=C{flip x}
+: Ranks: OH 1, {CH=CH2} (C, C, H) 2, {CH3} 3, H 4. The OH is on a hash, so H is on a wedge, toward us. OH (top) -> vinyl (left) -> {CH3} (right) is counterclockwise. H is in front, so reverse: **R**.
 ? R or S? This is the amino acid serine.
 !draw OC[C@H](N)C(=O)O{Serine}
 : N is 1. {CO2H} (O, O, O) is 2, {CH2OH} (O, H, H) is 3 and H is 4. Follow the recipe with the drawing in front of you: the answer is **S**. Nearly all natural amino acids are S.

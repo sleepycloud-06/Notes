@@ -32,7 +32,7 @@ Name both :: Angle strain *and* eclipsed bonds; add a Newman projection
 | 180° | Cl/{CH3} 0.4 | **0.4** |
 | 240° | 1.4 + 1.4 + 1.1 | 3.9 |
 | 300° | {CH3}/{CH3} 0.9 | **0.9** |
-!draw energy 4.6:0° 1.3:60° 3.8:120° 0.4:180° 3.9:240° 0.9:300° 4.6:360° {Angle between the two CH3 groups}
+!draw energy 4.6:0° 1.3:60° 3.8:120° 0.4:180° 3.9:240° 0.9:300° 4.6:360° {Angle between the two CH_3 groups}
 !draw newman front=CH3,Cl,H back=CH3*,H,H turn=180 // 180°: 0.4
 !draw newman front=CH3,Cl,H back=CH3*,H,H turn=300 // 300°: 0.9
 The difference is 0.5, so the ratio is 10^{0.5/1.36} = **2.3 : 1**.
