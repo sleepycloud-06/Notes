@@ -10,7 +10,7 @@ If the owner asks for a new style instead of a note, go to "Adding a style".
 
 **The owner writes in these notes.** Stars, highlights, written notes and renamed titles are kept in the owner's browsers, never in this repo, and are tied to the words of each paragraph, heading and drawing. So do not reword, split or merge existing text without a reason. A small correction is fine, because the mark follows it.
 
-**Every note is in English and in Chinese.** The owner changes the language in the settings, and the whole note changes with it. So a new note needs its Chinese, and when you change a text, its Chinese has to follow (see "English and Chinese").
+**Notes are in English and in Chinese.** The owner changes the language in the settings, and the whole note changes with it. So a new note needs its Chinese, and when you change a text, its Chinese has to follow (see "English and Chinese"). Two courses are in English only for now, because the owner wants to leave them: Math 185 and Computational Chemistry. Do not translate them unless you are asked.
 
 ## Files
 
@@ -25,7 +25,22 @@ If the owner asks for a new style instead of a note, go to "Adding a style".
 | `outline.js`, `points.js`, `titles.js` | The sections of every note for the progress squares on the homepage, its cards for the knowledge map, and the Chinese of all titles. `tools/check.py` writes them. Never edit them by hand. |
 | `tools/check.py` | Checks every note and its Chinese, the catalog, the connections, the styles and the Chinese words of the site, and updates the three files above (Python; also checks structures if RDKit is installed) |
 | `tools/zh.py` | Lists the texts of a note that have no Chinese yet, ready to be filled in |
-| `assets/`, `index.html`, `study.html`, `map.html` | The site itself. Do not change these while adding a note. |
+| `tools/structures.py` | The older way to draw a scheme, which gives an SVG file. Notes use `!draw` now. |
+| `labs/<course-id>/` | Programs that belong to a course, and in `expected/` what they printed (so far for Computational Chemistry) |
+| `assets/`, `index.html`, `study.html`, `map.html`, `sw.js`, `manifest.webmanifest`, `icon.svg` | The site itself. Do not change it while adding a note (see "Changing the site itself"). |
+
+## The courses so far
+
+A new note in one of these courses follows the same book, the same codes and the same form as its neighbors. When you add a course, add it here.
+
+| Course | Built on | Codes beside the questions | Besides the chapters |
+|---|---|---|---|
+| `chem-220` Organic Chemistry I | Solomons, *Organic Chemistry*, 13th ed.; the exams, problem sets and worksheets of the course | `E1-26 4b`, `F25 2d`, `PE1-24`, `PS3-26`, `S6.36` | five honors notes |
+| `chem-221` Organic Chemistry II | Solomons, 13th ed.; no exams yet | `S10.21` | start page, pericyclic reactions, synthesis workshop, reaction tables |
+| `chem-201` Inorganic Chemistry | Weller, *Inorganic Chemistry*, 8th ed.; worksheets of an earlier course | `W7.26`, `WS7-2` | self-check over all units |
+| `phys-142` Electricity and Magnetism | Purcell and Morin, 3rd ed.; Schey, 4th ed. | `Purcell 2.15` | |
+| `math-185` Math Methods III | the lecture notes, problem sets and midterms of fall 2026 | `PS2-26`, `E1-26`, with ★ to ★★★ for how hard it is | final review, reference sheet |
+| `comp-chem` Computational Chemistry | papers and manuals, named under each note | none | start page, reference, a lab at the end of units 1 to 15 |
 
 ## Steps
 
@@ -36,13 +51,15 @@ If the owner asks for a new style instead of a note, go to "Adding a style".
 5. Add the note to `catalog.js`, where it belongs in the course. When you change a note, update its `updated` date.
 6. Connect the note with the other courses in `links.js` (see "The knowledge map").
 7. When the English is finished and checked, write the Chinese of the note (see "English and Chinese").
-8. Run `python3 tools/check.py` and look at the page in both languages. If you cannot run code, use the checklist at the end.
-9. Commit the note, its Chinese, `catalog.js`, `links.js`, `outline.js`, `points.js` and `titles.js` together: `Add <course>: <title>`. If you cannot run code, leave the last three as they are; the site still works, and the next check brings them up to date.
-10. Tell the owner what the note covers, what you left out, and anything in the materials that looked wrong or unclear.
+8. Run `python3 tools/check.py` and look at the page in both languages, on a wide screen and on a phone. For this, start `python3 -m http.server` in the repo and open `http://localhost:8000/courses/<course-id>/<note>.html`. Opened as a file, a page does not find its section files. In a browser that you control, the choices are in `localStorage`: `notes-lang` is `zh` or `en`, `notes-theme` is `dark` or `light`, and `notes-style` is the id of a style. If you cannot run code, use the checklist at the end.
+9. Commit the note, its Chinese, `catalog.js`, `links.js`, `outline.js`, `points.js` and `titles.js` together: `Add <course>: <title>`. If you cannot run code, leave the last three as they are; the site still works, and the next check brings them up to date. Then `git pull --rebase`, run the check again if something came in, and push to `main`. GitHub builds the site from it in about a minute.
+10. Tell the owner what the note covers, what you left out, and anything in the materials that looked wrong or unclear. Say "checked" only about what you really checked.
 
-## Two kinds of notes
+In a big job, such as a whole course, finish, check and push one note after the other. Then the owner can already read the first ones, and nothing is lost if your session ends.
 
-**A study note** is for learning a subject and coming back to it later. This is the default. It explains everything from the ground up and is longer than a review. One note usually covers one chapter, in four to eight sections. A section has:
+## Kinds of notes
+
+**A study note** is for learning a subject and coming back to it later. This is the default. It explains everything from the ground up and is longer than a review. It covers the whole chapter, also what no exam asks for: the exam is the occasion, and knowing the subject is the aim. One note usually covers one chapter, in four to eight sections, or up to twelve for a big one. It begins with the box "Before you start": what the reader needs, and what the reader can do **by the end**. A section has:
 
 1. Two to five cards that each teach one idea: what it is, a drawing, why it is so, and an example. Write in connected paragraphs, and use bullets only for lists of facts. Start from something the reader already knows. Define each term in bold the first time.
 2. `### Worked example:` blocks that show the thinking step by step, not only the result.
@@ -50,18 +67,29 @@ If the owner asks for a new style instead of a note, go to "Adding a style".
 4. A `[copy]` card, "In your notebook": what is worth writing down by hand, with drawings first and then the why.
 5. A `[practice]` card, "Check yourself": three to six questions, from easy to hard, with answers that explain the reasoning.
 
-These sections teach. Keep exams, points and grading out of them. The **last section of every study note is "Exam-style problems"** (next heading), whenever the owner has given you exams or homework.
+These sections teach. Keep exams, points and grading out of them. The **last section of every study note is "Exam-style problems"** (next heading), whenever there are exams, homework or textbook exercises to build it on.
 
-**An exam review** is for the last days before an exam. It is shorter and built around what gets tested. Each section starts with a "What earns the points" card (which past questions tested it, and what the key wanted), then short cards of rules, a `[copy]` card "Review notes", a "Traps" card and `[practice]`.
+**An exam review** is for the last days before an exam. It is shorter and built around what gets tested. Each section starts with a "What earns the points" card (which past questions tested it, and what the key wanted), then short cards of rules, a `[copy]` card "Review notes", a "Traps" card and `[practice]`. `courses/math-185/final-review.html` is an example.
+
+**Other pages** that a course can have, when they help. Each of these is an example to follow:
+
+- **A start page** says what the course covers and how to study it: `courses/chem-221/start.html`.
+- **A self-check** asks questions over all units of a course, and each answer links to the section that explains it. So the owner sees what to learn and what to skip: `courses/chem-201/self-check.html`.
+- **Honors notes** add what a harder version of the course asks for: `courses/chem-220/honors-1-orbitals.html`. Inside a normal note, a card that goes beyond the book has `Honors` after the ` | `.
+- **A page to look things up** has tables instead of explanations: `courses/chem-221/reactions.html` (reactions, sorted by what you want) and `courses/math-185/reference.html` (formulas, words, mistakes in the lecture notes).
+- **A workshop** trains one skill across the chapters: `courses/chem-221/synthesis.html`.
+- **A lab** ends a unit of Computational Chemistry. Its programs are in `labs/comp-chem`, what they printed is in `expected/`, and the note takes its numbers from there. If you change a program, run it again and correct both.
 
 ## Exam-style problems
 
 This section prepares the owner for real exams, so its problems must be strongly connected with the real exams and homework of the course. `courses/chem-220/ch4/6-exam-style.md` is an example.
 
 - **Write new problems, each modelled on a real one.** Keep the type of task, the skills it needs, its length, its difficulty and its traps. Change the molecule, the numbers or the situation, so that knowing the old answer does not help.
-- **Say which problem is the model,** after the ` | `: `like E1-26 4b`. The codes are `E1-26 4b` (Exam 1, 2026, problem 4b), `F25` (final 2025), `PE1-24` (practice exam) and `PS3-26` (problem set). Use only codes from papers you have seen.
+- **Say which problem is the model,** after the ` | `: `like E1-26 4b`. The codes are `E1-26 4b` (Exam 1, 2026, problem 4b), `F25` (final 2025), `PE1-24` (practice exam), `PS3-26` (problem set), `WS7-2` (worksheet), and the letter of the textbook with the number of the exercise, such as `S10.21` (Solomons) or `W7.26` (Weller). Use only codes from papers you have seen.
+- **If there are no exams yet,** take the exercises at the end of the chapter in the textbook as models, and say so. When the owner sends real exams later, build the section again around them.
 - **Cover what is tested most.** Six to ten problems for a chapter, with more for topics that come back every year.
-- **Start with a `[copy]` card, "What the keys look for"**: what the answer keys reward, and what they take points off for.
+- **The section has three cards.** `## How to use this section` says where the problems come from, what the codes mean and how to work. Then comes a `[copy]` card, "What the keys look for": what the answer keys reward, and what they take points off for. Without keys, it is called "What a full answer contains". The last one is `## [practice] Problems`.
+- **Keep the title "Exam-style problems".** The page for exam practice finds these sections by the word "exam".
 - **Answer in the form the key uses:** the same steps, drawings, tables and labels, with the reasoning.
 - A real exam or homework problem may also be worked through as it is, if it teaches something a new one would not. Mark it with its code without "like".
 
@@ -81,10 +109,11 @@ The note sits inside `<script type="text/note">`. It starts with lines between `
 | `- item`, `1. step` | A list, or numbered steps |
 | `!eq text`, `!copy text` | A formula on its own line; the second is framed for copying |
 | A Markdown table | A table. `\| # Group \|` is a group row. A line `!copy` just before it frames it. |
-| `? question \| source`, then `: answer` | A practice question. Everything up to the next `?` belongs to the answer. |
+| `? question \| source`, then `: answer` | A practice question. Everything up to the next `?` belongs to the answer. What stands after the ` \| ` is shown beside the answer button: a code, a short hint such as `count the electrons`, or `harder`. |
 | `!draw …`, then `!cap caption` | A drawing (below). Several `!draw` lines make one figure. End each with ` // label` to put them side by side (in an answer they stand below each other). |
+| `<pre>…</pre>` | A program, or what it printed. It ends at the next empty line, so write `<!-- -->` for an empty line inside it, `&gt;` and `&lt;` for > and <, and `&#35;` for a # at the beginning of a line. |
 
-Inside text: `**bold**`, `*italic*`, `[link](#s2-c1)`, `->` `<->` `<=>` `=>` for arrows, `_` and `^` for sub- and superscripts (`pK_a`, `sp^3`, `t_{1/2}`, `S_N2`), braces for chemical formulas (`{H3O+}`, `{(CH3)3COH}`, `{SO4^2-}`), and TeX between `\(` and `\)` for real math.
+Inside text: `**bold**`, `*italic*`, `[link](#s2-c1)`, `->` `<->` `<=>` `=>` for arrows, `_` and `^` for sub- and superscripts (`pK_a`, `sp^3`, `t_{1/2}`, `S_N2`), braces for chemical formulas (`{H3O+}`, `{(CH3)3COH}`, `{SO4^2-}`), `` `code` `` for names of files and commands, and TeX between `\(` and `\)` for real math. A link to another note needs the whole address: `[Chapter 11](https://sleepycloud-06.github.io/Notes/courses/chem-221/ch11-alcohols.html#s8)`. The star of π^{∗} is ∗ and not *, because * begins italics.
 
 **Cards in a red frame.** The top of every note says that a red frame is worth writing down by hand. So the site does not show the title "In your notebook" or "Review notes" on the card, only in the index. Begin the card with a `### Heading`, which is then the first thing in the frame. If the card is about something of its own, say it after the ` | `, and it becomes the title: `## [copy] In your notebook | the five numbers to know by heart`. Do not write there what is true of every such card, such as "what to write down". In a sentence, call them "the red cards".
 
@@ -114,9 +143,9 @@ Each file starts with its `# Title` (or with `===` if a part begins there). `cou
 ```
 
 - In braces after a molecule, separated by `;`: a caption, `lp 1:3` (atom 1 has 3 lone pairs), `tag 2:β` (a small label), `mark 2` (highlight an atom), `new 1-4` (highlight a bond), `show 0` (write out a carbon), `all` (write out every atom), `flip x`, `flip y`, `rot 30`, `ts` (transition state brackets).
-- Atoms count from 0 in the order of the SMILES. A written `[H]` counts too, so an arrow can point at it. Charges are drawn from the SMILES. `[2H]` is deuterium. `~` is a partial bond.
+- Atoms count from 0 in the order of the SMILES. A written `[H]` counts too, so an arrow can point at it. Charges are drawn from the SMILES, and so is a single electron: `C[CH2]` gets its dot. `[2H]` is deuterium. `~` is a partial bond.
 - Arrows: `->`, `<->` (resonance), `<=>` (equilibrium), `=>` ("can be made from"). In braces: `{above | below}`, with ` / ` for a new line.
-- After ` | ` come curved arrows, as `structure:atom>structure:atom`. `0:0-1>1:0` goes from the bond between atoms 0 and 1 of the first structure to atom 0 of the second. End with `~-0.4` to bend it the other way.
+- After ` | ` come curved arrows, as `structure:atom>structure:atom`. `0:0-1>1:0` goes from the bond between atoms 0 and 1 of the first structure to atom 0 of the second. End with `~-0.4` to bend it the other way. There are no half arrows. For a mechanism that moves single electrons, take the finished `<svg>` of the scheme from the page, put it into the note, and leave one barb out of each arrowhead (the last `L` of its path), as in `courses/chem-221/ch10-radicals/1-radicals.md`.
 
 **Other drawings:**
 
@@ -135,12 +164,15 @@ Each file starts with its `# Title` (or with `===` if a part begins there). `cou
 
 For anything else, write an inline `<svg>` with `width`, `height`, `viewBox` and an `aria-label`. Use only `var(--ink)` for lines, `var(--move)` for the part to look at, `var(--arrow)`, `var(--muted)`, `var(--surface)`, `var(--move2)`, `var(--plum)` and `var(--kaki)`, so that it works in every style and in dark mode. In its labels, write a variable in italics (`<tspan font-style="italic">E</tspan>`), a vector in bold (`font-weight="700"`), and numbers, units and words upright. In a note with TeX, the site then shows these labels in the letters of the formulas, about a tenth wider than they are written.
 
+**Look for a drawing of the same kind first,** and keep its form: NMR spectra are in `courses/chem-221/ch9-nmr/`, mass spectra in `courses/chem-221/ch9-structures/`, orbital diagrams in `courses/chem-201/unit2/`, unit cells in `courses/chem-201/unit4/`, field lines and circuits in `courses/phys-142/`. Keep a label in one `<text>`. If it needs two lines, end the first one where the meaning ends, because each `<text>` is translated by itself.
+
 Always look at the finished drawings, and check the chemistry: wedges, charges, and where each arrow starts and ends. If you can run RDKit, let it work out R and S, E and Z, and *cis* and *trans* instead of trusting your eye.
 
 ## Rules for the content
 
 - **The materials come first.** Use the course's order, notation and conventions. If you add something the materials do not cover, say so.
-- **Get it right.** Work out every answer yourself and check it a second way. Recalculate all numbers, with units.
+- **Get it right.** Work out every answer yourself and check it a second way. Recalculate all numbers, with units. A result has to agree with the rounded numbers that stand beside it.
+- **Then read the practice answers, the examples and the tables once more, on their own.** Most mistakes so far were found there, not in the explanations. Count the carbons and the charges, name the product from its drawing, and ask of every row of a table whether it is always true.
 - **Write plainly.** Short sentences, everyday words, one idea at a time. Say why, not only what. No filler. Write the note in English, whatever the language of the materials, and then its Chinese.
 - **Exams and homework are welcome as a source.** Build on them as closely as you like (see "Exam-style problems"). For the textbook and slides, explain in your own words and redraw the figures instead of copying them.
 - **Do not commit the uploaded files themselves,** and leave out names, grades and student numbers.
@@ -172,7 +204,7 @@ To connect a new note, go through its cards and ask of each one: does the owner 
 - **The two ends** are `note | section | card`, with the titles exactly as they stand in the notes, without the source. They are in different courses. Choose the card that says it, not a whole section, and never an exam-style problem or a card that every section has.
 - **The reason** says in one to three short sentences what one of them does for the other: the same equation, the cause behind a rule, the way to measure something. "Both are about acids" is no reason. Keep it under 200 characters. It can use everything of "Inside text"; in TeX, write each backslash twice.
 - **It is read from both sides.** So it has to be true and clear on either of them. Do not write "here", "there", "later" or "as you will see"; name the thing instead.
-- **`zh`** is the same reason in Chinese. The titles of the two ends stay English in this file; the site shows their Chinese by itself.
+- **`zh`** is the same reason in Chinese. The titles of the two ends stay English in this file; the site shows their Chinese by itself. The first 468 connections have no `zh` yet, so their reasons are in English on every page. Give it to the ones you write.
 - **Connect only what helps.** A chapter has about 10 to 20 good ones, a very long one up to 30. If the reason needs a long explanation, leave it out.
 - If you change the title of a section or a card, change it in `links.js` as well. `tools/check.py` names every end that does not exist.
 
@@ -203,6 +235,8 @@ To change an existing style, edit only its file. To remove one, delete its file 
 
 The owner switches between English and Chinese in the settings. This changes everything: the menus, the titles, the text of the notes, their questions and answers, and the words in the drawings.
 
+Every note of Chem 201, Chem 220, Chem 221 and Phys 142 has its Chinese. Math 185 and Computational Chemistry stay in English until the owner asks for more. `tools/check.py` names what is missing as a hint, not as an error, and on the page a text without Chinese stays English.
+
 **The English note is the original.** It alone decides what a page has: its sections, its formulas, its drawings, the ids that the marks of the owner are tied to. The Chinese stands beside it, in `courses/<course-id>/zh/<note>.txt`, as pairs: a text exactly as the note has it, and below it, after `= `, its Chinese.
 
 ```
@@ -210,12 +244,14 @@ A **Brønsted acid** gives away a proton.
 = **布朗斯特酸**（Brønsted acid）给出一个质子。
 ```
 
-A text is a title, the remark beside a title, a paragraph (its lines joined by spaces), an item of a list, a cell of a table, each half of a `label :: text` line, a question, a formula line with words in it, or a word in a drawing: a caption, a label, what stands on an arrow. The same text stands in the file only once. Lines that start with `//` are remarks.
+A text is a title, the remark beside a title, a paragraph (its lines joined by spaces), an item of a list, a cell of a table, each half of a `label :: text` line, a question, a formula line with words in it, or a word in a drawing: a caption, a label (all of one `<text>` in an `<svg>`), what stands on an arrow. Lines that start with `//` are remarks.
+
+**One text has one Chinese on the whole page.** It stands in the file only once, however often the note uses it. So before you translate a short label, such as "good", "none" or "square", search the note for it, and choose a word that is right in every place.
 
 1. Run `python3 tools/zh.py <course-id>/<note>.html`. It writes every text that has no Chinese yet into the file, with an empty `= ` below it. If you cannot run code, write the pairs by hand.
-2. Fill them in. Do not change the English lines.
+2. Fill them in, section by section, with the note open beside them: a label means little without its drawing. Do not change the English lines.
 3. Give the note a `"zh"` line in `catalog.js`, the Chinese of `covers`. A new course also needs `"zh"` and `"termZh"`.
-4. Run `python3 tools/check.py`. It says what is still empty, and where a formula or a link is not the same as in the English.
+4. Run `python3 tools/check.py`. It says what is still empty, and where a formula or a link is not the same as in the English. Then look at the page in Chinese, above all at its drawings and tables.
 
 **When you change an English text, change it in the pair as well,** and see whether its Chinese is still right. A text whose pair no longer fits falls back to English on the page. `tools/zh.py` puts pairs that no longer belong to anything at the end of the file, so you can copy from them.
 
@@ -224,17 +260,27 @@ How the Chinese should read:
 - **Translate the meaning, not the words.** Write the way a good Chinese textbook speaks to one student: short sentences, "你", no translated idioms. A reader should not notice that there was an English version first.
 - **Formulas, numbers, units, links and codes stay exactly as they are,** and so does the bold. A word inside a formula is translated: `\text{enclosed}` becomes `\text{包住}`. `like E1-26 4b` becomes `仿 E1-26 4b`.
 - **A defined term gives its English once,** in brackets behind the bold: `**亲核试剂**（nucleophile）`. The exams are in English, so the owner needs both. After that, use only the Chinese.
-- **Use one word for one thing,** the same as in the other notes of the course. Look in their files first. Rules and reactions named after chemists keep the name (Zaitsev 规则, Diels–Alder 反应); laws of physics and mathematics have their usual Chinese name (高斯定律, 傅里叶级数).
+- **Use one word for one thing,** the same as in the other notes of the course. Look it up first: `grep -rh -A1 "ligand field" courses/*/zh`. In a course with blocks marked 讲解, these show which words it already uses. Rules and reactions named after chemists keep the name (Zaitsev 规则, Diels–Alder 反应); laws of physics and mathematics have their usual Chinese name (高斯定律, 傅里叶级数).
 - Chinese punctuation, quotation marks “ ”, and a space between Chinese and Latin letters or numbers.
-- Labels in drawings have little room: keep them as short as the English ones, and look at the drawing.
+- **Names of compounds** are translated: 2-甲基丁烷. Where the name itself is the answer, it stays English, with the Chinese in brackets: `**3-ethyl-2-methylhexane**（2-甲基-3-乙基己烷）`. Names of complexes stay English.
+- Labels in drawings have little room: keep them as short as the English ones, and look at the drawing. If a label stands on two lines, each half is a text of its own, and the two have to read well one under the other.
 - "Unit 3: Symmetry" becomes "第 3 单元：对称性", with this colon, because lists cut the number off. "Unit 3, section 7" becomes "第 3 单元第 7 节", and "practice 4.3" becomes "练习 4.3".
+- What comes back in many notes is always the same: "Study note" 学习笔记, "You need" 你需要, "By the end you can" 学完之后，你能, "The idea in one line" 一句话说完, "How the unit hangs together" 这个单元怎样连起来, "Where it goes on" 往后去哪里, "harder" 较难, "measured" 测量值.
 
 Besides:
 
 - The headings that all notes share have their Chinese in `assets/zh.js`, such as "Check yourself", "In your notebook", "Common confusions", "Exam-style problems" and "Worked example". Write them exactly like this, as the template does, and they need no pair.
-- **One label, one language.** No button, title or remark mixes the two. Some notes have blocks that explain an idea once more in Chinese (`### 讲解: 标题`). They are Chinese throughout, stand in both versions, and need no pair.
-- If you change the site itself, write every word that it says as `say('English words')`, with `{names}` for what is filled in, and `plural(n, 'question')` for a number of things. Add the Chinese to `assets/zh.js`. `tools/check.py` finds what is missing.
+- **One label, one language.** No button, title or remark mixes the two. Some notes have blocks that explain an idea once more in Chinese (`### 讲解: 标题`). They are Chinese throughout, stand in both versions, and need no pair. New notes do not need such blocks, because the whole note is there in Chinese.
+
+## Changing the site itself
+
+Only do this when the owner asks for it. Nothing has to be built: GitHub shows the files as they are. A note loads `assets/theme.js`, `assets/note.css` and `assets/note.js`, and these load the rest.
+
+- Write every word that the site says as `say('English words')`, with `{names}` for what is filled in, and `plural(n, 'question')` for a number of things. Add the Chinese to `assets/zh.js`. `tools/check.py` finds what is missing.
 - The intro under Help in the settings (`assets/help.js`) tells how to study a chapter and what each page is for. If you change one of these things, change its words there as well.
+- Raise the number after `?v=` everywhere in `index.html`, `study.html` and `map.html`, so that browsers load the new files.
+- Add a new file to the list at the top of `assets/study.js` as well. It names what is kept for reading without a connection.
+- Look at the result in both languages, in light and in dark, on a wide screen and on a phone, and in more than one style.
 
 ## What the owner adds, and sync
 
@@ -258,5 +304,6 @@ Style, dark mode, text size and language belong to each device and are not synce
 - [ ] Every section has a `[copy]` card and a `[practice]` card, and every `?` has a `: ` answer
 - [ ] The last section has exam-style problems, each with the code of the real problem it is modelled on
 - [ ] Every brace is closed, and no drawing shows an error on the page
-- [ ] Every text has its Chinese, with the same formulas and links, and `catalog.js` and `links.js` have their `zh`
-- [ ] Every number and every structure has been checked
+- [ ] Every text has its Chinese, with the same formulas and links, and `catalog.js` and `links.js` have their `zh` (not in Math 185 and Computational Chemistry for now)
+- [ ] A label that the page uses twice has a Chinese word that is right in both places
+- [ ] Every number and every structure has been checked, and the practice answers and tables a second time on their own

@@ -1,7 +1,7 @@
 /* Connections between points of different courses, for the map and for the end of a card. Each one names its two ends, as
    note | section | card with the titles exactly as they stand in the note, and says in a sentence or two why they belong together.
    The reason is read from both sides, so it must be true and clear on either of them.
-   Connections inside a course need no entry here: they come from the links in the notes. See "The map" in AGENTS.md. */
+   Connections inside a course need no entry here: they come from the links in the notes. See "The knowledge map" in AGENTS.md. */
 window.LINKS = [
   { "from": "math-185/unit1-first-order.html | First-order linear equations | The integrating factor",
     "to": "phys-142/unit5-currents-and-circuits.html | Capacitors charge and discharge | Charging through a resistor",
