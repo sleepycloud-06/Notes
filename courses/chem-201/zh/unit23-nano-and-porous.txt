@@ -1,0 +1,2036 @@
+// The Chinese of chem-201/unit23-nano-and-porous.html: a text of the note, and below it its Chinese. See AGENTS.md, “English and Chinese”.
+
+Chem 201 · Study note · Weller chapters 28 and 29
+= Chem 201 · 学习笔记 · Weller 第 28 和 29 章
+
+Unit 23: Nanomaterials and Porous Frameworks
+= 第 23 单元：纳米材料和多孔骨架
+
+Gold is yellow and does not react with anything. Cut into pieces of five nanometers it is red and burns CO at room temperature. In one gram of a good framework there is as much inner surface as on a football field. In this unit the elements are the ones you know. What is new is the size: of the grain, of the layer, or of the hole.
+= 金是黄色的，不与任何东西反应。切成五纳米的小块，它就是红色的，在室温就能燃烧 CO。一克好的骨架材料，内表面有一个足球场那么大。这个单元里的元素你都认识。新的是大小：颗粒的大小、层的厚薄，或孔的大小。
+
+Follows the order of topics in Weller, Rourke, Armstrong, Lancaster and Overton, *Inorganic Chemistry*, 8th ed., chapters 28 and 29, with sections 25.16 and 25.17. A tag such as **Weller 29.4** names the section to read alongside. The blocks marked 讲解 explain each idea once more in Chinese, and the last section has new problems in exam style.
+= 主题的次序按照 Weller、Rourke、Armstrong、Lancaster 和 Overton 的 *Inorganic Chemistry*，第 8 版，第 28 和 29 章，以及第 25.16 和 25.17 节。**Weller 29.4** 这样的标记告诉你该同时读哪一节。标着“讲解”的部分把每个想法换一种说法再讲一遍，最后一节是考试风格的新题。
+
+**You need** bands and band gaps ([Unit 4](https://sleepycloud-06.github.io/Notes/courses/chem-201/unit4-solids.html)), silicates ([Unit 7](https://sleepycloud-06.github.io/Notes/courses/chem-201/unit7-main-group.html)), hard and soft ([Unit 5](https://sleepycloud-06.github.io/Notes/courses/chem-201/unit5-acids-and-bases.html)), and layers from [Unit 20](https://sleepycloud-06.github.io/Notes/courses/chem-201/unit20-solid-state.html).
+= **你需要**能带和带隙（[第 4 单元](https://sleepycloud-06.github.io/Notes/courses/chem-201/unit4-solids.html)）、硅酸盐（[第 7 单元](https://sleepycloud-06.github.io/Notes/courses/chem-201/unit7-main-group.html)）、软硬（[第 5 单元](https://sleepycloud-06.github.io/Notes/courses/chem-201/unit5-acids-and-bases.html)），以及[第 20 单元](https://sleepycloud-06.github.io/Notes/courses/chem-201/unit20-solid-state.html)的层状固体。
+
+**By the end** you can estimate the share of atoms at a surface, explain how to make grains of one size, connect the color of a quantum dot with its diameter, predict whether a nanotube is a metal, count acid sites and cations in a zeolite, take a framework apart into nodes and linkers, and choose a material for carbon capture from its isotherm.
+= **学完之后**，你能估计表面原子的比例，解释怎样制造大小一致的颗粒，把量子点的颜色与直径联系起来，预测一根纳米管是不是金属，数出沸石里的酸位和阳离子，把一种骨架拆成节点和连接体，并由等温线为碳捕集选择材料。
+
+**The idea in one line:** below 100 nm size is a new variable, as important as composition.
+= **一句话说完：** 在 100 nm 以下，大小是一个新的变量，与组成一样重要。
+
+**How the unit hangs together:** sections 1 to 3 are about small grains, section 4 about wires and sheets. Sections 5 and 6 are about holes: zeolites and metal–organic frameworks. Section 7 uses the holes. Section 8 has longer problems.
+= **这个单元怎样连起来：** 第 1 到 3 节讲小颗粒，第 4 节讲线和片。第 5、6 节讲孔：沸石和金属有机框架。第 7 节使用这些孔。第 8 节是较长的题。
+
+// ---------- What changes when things get small ----------
+
+What changes when things get small
+= 变小时什么会改变
+
+Weller 28.1 · surface, melting, and four dimensions
+= Weller 28.1 · 表面、熔化和四种维度
+
+Between a molecule and a crystal
+= 在分子和晶体之间
+
+A **nanomaterial** has at least one dimension between 1 and 100 nm. A stricter definition asks for more: it must show a property that neither the molecule nor the large crystal has.
+= **纳米材料**（nanomaterial）至少有一个维度在 1 到 100 nm 之间。更严格的定义要求更多：它必须表现出分子和大晶体都没有的性质。
+
+One counts the directions that are *not* small:
+= 数的是*不*小的方向：
+
+name
+= 名称
+
+small in
+= 小的方向
+
+examples
+= 例子
+
+0D, dots
+= 0D，点
+
+all three directions
+= 全部三个方向
+
+gold particles, quantum
+= 金颗粒、量子
+
+dots
+= 点
+
+1D, wires
+= 1D，线
+
+two directions
+= 两个方向
+
+nanotubes, nanorods
+= 纳米管、纳米棒
+
+2D, sheets
+= 2D，片
+
+one direction
+= 一个方向
+
+graphene, thin films
+= 石墨烯、薄膜
+
+3D, built from nano
+= 3D，由纳米
+
+parts
+= 部件搭成
+
+(outside large)
+= （外形大）
+
+mesoporous silica,
+= 介孔二氧化硅、
+
+composites
+= 复合材料
+
+There are two ways to make them. **Top-down:** start large and cut, grind or etch, as for computer chips. **Bottom-up:** start with atoms or molecules and let them grow together in a controlled way.
+= 有两种制造办法。**自上而下**（top-down）：从大块开始，切割、研磨或蚀刻，就像制造计算机芯片。**自下而上**（bottom-up）：从原子或分子开始，让它们受控地长到一起。
+
+top-down
+= 自上而下
+
+bottom-up
+= 自下而上
+
+good
+= 好
+
+exact places and patterns
+= 位置和图案准确
+
+very small, cheap, every
+= 非常小，便宜，每个
+
+grain perfect
+= 颗粒都完美
+
+bad
+= 坏
+
+defects, expensive below
+= 有缺陷；昂贵：低于
+
+hard to put each grain in
+= 难以把每个颗粒
+
+its place
+= 放到位
+
+Everything is surface
+= 一切都是表面
+
+diameter / nm
+= 直径 / nm
+
+atoms at the surface
+= 在表面的原子
+
+for gold, atoms 0.28 nm wide
+= 以金为例，原子宽 0.28 nm
+
+From 5 nm on down there are more atoms at the edge of things than one would think.
+= 从 5 nm 往下，处在边缘的原子比人们想象的多。
+
+Surface of one gram of silver
+= 一克银的表面
+
+**A sphere** of diameter D has the area πD² and the volume πD³/6. So area/volume = 6/D.
+= 直径为 D 的**球**，面积是 πD²，体积是 πD³/6。所以面积/体积 = 6/D。
+
+**Per gram:** 6/(ρ D). For silver ρ = 10.5 g/cm³.
+= **每克：** 6/(ρ D)。银的 ρ = 10.5 g/cm³。
+
+**D = 10 nm = 10^-6 cm:** 6/(10.5 × 10^-6) = 5.7 × 10^5 cm² = **57 m²** per gram.
+= **D = 10 nm = 10^-6 cm：** 6/(10.5 × 10^-6) = 5.7 × 10^5 cm² = 每克 **57 m²**。
+
+**D = 1 mm:** 5.7 cm². A hundred thousand times less.
+= **D = 1 mm：** 5.7 cm²。只有前者的十万分之一。
+
+**Rule:** half the diameter, twice the surface per gram.
+= **规则：** 直径减半，每克的表面加倍。
+
+Atoms at the surface have fewer neighbors and higher energy. From this follow three effects:
+= 表面的原子邻居较少，能量较高。由此产生三种效应：
+
+**Lower melting point.** Gold melts at 1064 °C, grains of 3 nm already below 700 °C.
+= **熔点较低。** 金在 1064 °C 熔化，3 nm 的颗粒低于 700 °C 就熔化。
+
+**More reactive.** Gold grains of 3 nm on {TiO2} catalyze CO + ½ {O2} -> {CO2} even below 0 °C. A gold ring does nothing.
+= **更活泼。** {TiO2} 上 3 nm 的金颗粒，甚至低于 0 °C 就能催化 CO + ½ {O2} -> {CO2}。金戒指什么也不做。
+
+**They want to grow.** Many small grains have more surface than one large grain. So they join, unless something stops them (section 2).
+= **它们想长大。** 许多小颗粒的表面比一个大颗粒大。所以它们会合并，除非有东西阻止（第 2 节）。
+
+Below the size of an electron
+= 比电子还小
+
+The second reason for new properties is quantum mechanics. An electron in a crystal is spread over several nanometers. If the grain is smaller than that, the electron feels the walls. Its energy levels move apart, as in the particle in a box ([Unit 1](https://sleepycloud-06.github.io/Notes/courses/chem-201/unit1-atoms.html)). Section 3 is about this.
+= 新性质的第二个原因是量子力学。晶体里的电子铺开在几个纳米的范围。如果颗粒比这还小，电子就感觉到墙壁。它的能级分开，就像盒子里的粒子（[第 1 单元](https://sleepycloud-06.github.io/Notes/courses/chem-201/unit1-atoms.html)）。第 3 节讲这个。
+
+**“1D means small in one direction.”** It is the other way round: *large* in one direction.
+= **“1D 就是在一个方向上小。”** 正相反：是在一个方向上*大*。
+
+**“Nano is new.”** Romans colored glass with gold, and soot in ink is nano. New is that we can see and control it.
+= **“纳米是新东西。”** 罗马人用金给玻璃着色，墨里的烟灰也是纳米的。新的是我们能看见它、控制它。
+
+**“Smaller is always better.”** Very small grains melt together, are lost, or are covered with impurities.
+= **“越小越好。”** 非常小的颗粒会熔到一起、丢失，或盖上杂质。
+
+Surface
+= 表面
+
+area per gram
+= 每克的面积
+
+6/(density × diameter)
+= 6/（密度 × 直径）
+
+surface atoms
+= 表面原子
+
+fewer neighbors, higher energy
+= 邻居较少，能量较高
+
+Dimensions
+= 维度
+
+dot
+= 点
+
+wire, tube
+= 线、管
+
+sheet
+= 片
+
+Classify: (a) soot, (b) a film of 20 nm on a chip, (c) a needle of ZnO, 50 nm thick and 3 μm long, (d) a zeolite crystal of 5 μm.
+= 归类：(a) 烟灰，(b) 芯片上 20 nm 的薄膜，(c) ZnO 的针，50 nm 粗，3 μm 长，(d) 5 μm 的沸石晶体。
+
+count directions
+= 数方向
+
+(a) **0D**. (b) **2D**. (c) **1D**. (d) Not a nanomaterial by its outer size. Its pores are nano, so it belongs to the **3D** materials with a nano structure.
+= (a) **0D**。(b) **2D**。(c) **1D**。(d) 就外部大小来说不是纳米材料。它的孔是纳米的，所以属于有纳米结构的 **3D** 材料。
+
+How much larger is the surface per gram of 20 nm grains than of 5 μm grains?
+= 20 nm 的颗粒，每克的表面是 5 μm 颗粒的多少倍？
+
+5000/20 = **250 times.**
+= 5000/20 = **250 倍。**
+
+Why does the melting point fall in small grains?
+= 小颗粒的熔点为什么降低？
+
+neighbors
+= 邻居
+
+The atoms at the surface have **fewer bonds** to break. The more of them, the less heat is needed per atom.
+= 表面的原子要断开的**键较少**。这种原子越多，每个原子需要的热就越少。
+
+A factory needs ten tons of {Al2O3} grains of roughly 200 nm, a laboratory a few milligrams of CdSe grains of exactly 4.0 nm. Top-down or bottom-up?
+= 一家工厂需要十吨约 200 nm 的 {Al2O3} 颗粒，一个实验室需要几毫克恰好 4.0 nm 的 CdSe 颗粒。自上而下还是自下而上？
+
+Factory: **top-down**, in a mill. This is cheap, and a wide spread of sizes does no harm. Laboratory: **bottom-up**, from ions in solution. Only there can one stop the growth at the wanted size.
+= 工厂：**自上而下**，用磨机。这便宜，大小不一也没有害处。实验室：**自下而上**，由溶液里的离子开始。只有这样才能在想要的大小停止生长。
+
+A cube of 10 × 10 × 10 atoms: what share of the atoms lies at the surface, and what share has only three neighbors (simple cubic)?
+= 一个 10 × 10 × 10 原子的立方体：有多大比例的原子在表面？有多大比例只有三个邻居（简单立方）？
+
+harder
+= 较难
+
+Inside: 8³ = 512, so 488 of 1000 = **49 %** at the surface. Only the **8 corners**, 0.8 %, have three neighbors.
+= 里面：8³ = 512，所以 1000 个中有 488 个 = **49 %** 在表面。只有 **8 个顶角**，即 0.8 %，有三个邻居。
+
+// ---------- Making grains of one size ----------
+
+Making grains of one size
+= 制造大小一致的颗粒
+
+Weller 28.2–28.5 · nucleation, growth, soap, vapor, and the microscope
+= Weller 28.2–28.5 · 成核、生长、肥皂、蒸气和显微镜
+
+First all seeds, then all growth
+= 先全部成核，再全部生长
+
+Color, catalysis and magnetism depend on size. So a useful sample must have grains of **one** size. The trick is to separate two steps:
+= 颜色、催化和磁性都取决于大小。所以有用的样品必须只有**一种**大小的颗粒。窍门是把两个步骤分开：
+
+dissolved atoms
+= 溶解的原子
+
+time
+= 时间
+
+nuclei can form
+= 能成核
+
+solubility
+= 溶解度
+
+rise
+= 上升
+
+burst
+= 爆发
+
+growth only
+= 只生长
+
+The picture goes back to V. LaMer (1950).
+= 这幅图源自 V. LaMer（1950）。
+
+**Rise:** a reaction sets atoms free in solution. Nothing solid is formed, because very small clusters dissolve again.
+= **上升：** 反应在溶液里放出原子。不生成固体，因为非常小的簇又会溶解。
+
+**Burst:** the concentration crosses a threshold. In one moment many **nuclei** form. This uses up so many atoms that the concentration falls again.
+= **爆发：** 浓度越过一个阈值。一瞬间形成许多**晶核**（nucleus）。这用掉很多原子，浓度又降下来。
+
+**Growth:** below the threshold no new nuclei form. All grains have the same age and grow at the same speed.
+= **生长：** 低于阈值，不再形成新的晶核。所有颗粒的年龄相同，以同样的速度生长。
+
+This explains the recipes. Inject the reagent **quickly** into a **hot** solution, and cool it at once. A slow addition makes new seeds all the time, and one gets grains of every size.
+= 这说明了配方为什么那样写。把试剂**快速**注入**热**的溶液，并立刻冷却。慢慢加就不断产生新的晶核，得到各种大小的颗粒。
+
+How many nuclei for grains of 5 nm?
+= 5 nm 的颗粒需要多少晶核？
+
+**Volume** of one gold grain: π/6 × (5.0 nm)³ = 65 nm³.
+= 一个金颗粒的**体积**：π/6 × (5.0 nm)³ = 65 nm³。
+
+**Atoms:** gold has 59 atoms per nm³: 65 × 59 = **3900 atoms** per grain.
+= **原子：** 每 nm³ 有 59 个金原子：65 × 59 = 每个颗粒 **3900 个原子**。
+
+**1.0 mmol of gold** is 6.0 × 10^20 atoms: 1.5 × 10^17 grains.
+= **1.0 mmol 金**是 6.0 × 10^20 个原子：1.5 × 10^17 个颗粒。
+
+**Twice as many nuclei** from the same amount: half the atoms per grain. The diameter falls by the *third* root of 2, to 4.0 nm.
+= **晶核加倍，** 总量不变：每个颗粒的原子减半。直径按 2 的*立方*根减小，变为 4.0 nm。
+
+**Lesson:** to change the size a little, one must change the number of nuclei a lot.
+= **教训：** 要稍微改变大小，就得大大改变晶核的数目。
+
+The enemy: Ostwald ripening
+= 敌人：Ostwald 熟化
+
+Small grains dissolve a little better than large ones. So atoms wander from the small to the large ones. The small ones vanish, the large ones grow, and the sample gets coarse. (The same happens in old ice cream.)
+= 小颗粒比大颗粒稍微容易溶解。所以原子从小的跑到大的。小的消失，大的长大，样品就变粗。（放久的冰淇淋里也会这样。）
+
+**Stabilizers** (capping agents) stop it. They are molecules with one end that binds to the surface and a long tail. They keep grains apart and slow down both dissolving and growth. Hard and soft decide the head group:
+= **稳定剂**（stabilizer，也叫封端剂）能阻止它。它们是一端与表面结合、另一端是长尾巴的分子。它们把颗粒隔开，使溶解和生长都变慢。头部基团由软硬决定：
+
+solid
+= 固体
+
+head group
+= 头部基团
+
+example
+= 例子
+
+thiol, –SH (soft)
+= 硫醇，–SH（软）
+
+dodecanethiol
+= 十二烷硫醇
+
+phosphine, phosphine oxide
+= 膦、氧化膦
+
+trioctylphosphine oxide
+= 三辛基氧化膦
+
+carboxylate (hard)
+= 羧酸根（硬）
+
+oleic acid
+= 油酸
+
+Three recipes worth knowing
+= 三个值得知道的配方
+
+**Gold** (M. Faraday 1857, later M. Brust): move {[AuCl4]-} into toluene with a large ammonium ion, add dodecanethiol, then add {NaBH4} quickly. More thiol per gold gives smaller grains, 1.5 to 5 nm. In water, citrate does both jobs: it reduces and it caps.
+= **金**（M. Faraday 1857，后来 M. Brust）：用一种大的铵离子把 {[AuCl4]-} 带进甲苯，加入十二烷硫醇，再快速加入 {NaBH4}。每份金配的硫醇越多，颗粒越小，1.5 到 5 nm。在水里，柠檬酸根一身两职：既还原，又封端。
+
+**CdSe:** inject a cadmium and a selenium compound into a solvent at 300 °C. Growth at a lower temperature, minutes for a few nanometers.
+= **CdSe：** 把镉的化合物和硒的化合物注入 300 °C 的溶剂。在较低温度生长，几分钟长到几纳米。
+
+**Oxides:** hydrolyze a metal alkoxide or salt (**sol–gel**, [Unit 20](https://sleepycloud-06.github.io/Notes/courses/chem-201/unit20-solid-state.html)).
+= **氧化物：** 使金属的醇盐或盐水解（**溶胶–凝胶法**，[第 20 单元](https://sleepycloud-06.github.io/Notes/courses/chem-201/unit20-solid-state.html)）。
+
+**Core–shell** grains have one solid inside and another around it, written Core@Shell. First make the core, then let the second solid grow on it slowly, so that no new seeds form. A shell of ZnS on CdSe repairs the surface and makes the dot glow ten times brighter.
+= **核–壳**（core–shell）颗粒里面是一种固体，外面包着另一种，写作 Core@Shell。先制核，再让第二种固体慢慢长在上面，这样不会形成新的晶核。CdSe 外面的一层 ZnS 修补了表面，使量子点发光亮十倍。
+
+Without a solvent
+= 不用溶剂
+
+**From vapor or flame:** {SiCl4} burned in {H2} and {O2} gives **fumed silica**, oil burned in little air gives **carbon black**. Tons per hour, but the grains stick together, because no soap is there.
+= **由蒸气或火焰：** {SiCl4} 在 {H2} 和 {O2} 里燃烧，给出**气相二氧化硅**（fumed silica）；油在少量空气里燃烧，给出**炭黑**（carbon black）。每小时几吨，但颗粒粘在一起，因为那里没有肥皂。
+
+**Inside a small vessel:** a drop of water in oil, held by soap (an **inverse micelle**), is a reactor of a few nanometers. The grain cannot become larger than the drop.
+= **在小容器里：** 油里的一滴水，由肥皂围住（**反胶束**，inverse micelle），就是几纳米大的反应器。颗粒不能长得比水滴大。
+
+**Films, physical (PVD):** atoms fly to a surface and stay. In **molecular beam epitaxy** one can lay down one atomic layer after another. “Epitaxy” means that the film continues the crystal below it.
+= **薄膜，物理方法（PVD）：** 原子飞到表面并留下。用**分子束外延**可以一层原子接一层地铺上去。“外延”的意思是薄膜延续了下面的晶体。
+
+**Films, chemical (CVD):** molecules such as {Ga(CH3)3} and {AsH3} decompose *on* the hot surface: GaAs and methane.
+= **薄膜，化学方法（CVD）：** {Ga(CH3)3} 和 {AsH3} 这样的分子*在*热的表面上分解：得到 GaAs 和甲烷。
+
+Seeing it
+= 看见它
+
+**TEM:** electrons go through the grain. One counts and measures hundreds of grains, and sees rows of atoms.
+= **TEM：** 电子穿过颗粒。可以数出并测量几百个颗粒，还能看到一排排原子。
+
+**SEM:** electrons from the surface show the shape.
+= **SEM：** 来自表面的电子显示形状。
+
+**AFM and STM:** a fine needle feels the surface or measures a current.
+= **AFM 和 STM：** 细针触摸表面，或测量电流。
+
+**X-ray powder diffraction:** small grains give **broad lines**. Width and size are linked by the Scherrer formula: D ≈ 0.9 λ/(β cos θ) ([Unit 13](https://sleepycloud-06.github.io/Notes/courses/chem-201/unit13-techniques.html)).
+= **X 射线粉末衍射：** 小颗粒给出**宽的谱线**。宽度和大小由 Scherrer 公式联系起来：D ≈ 0.9 λ/(β cos θ)（[第 13 单元](https://sleepycloud-06.github.io/Notes/courses/chem-201/unit13-techniques.html)）。
+
+**“More reagent, larger grains.”** Often more reagent makes more nuclei, and the grains get *smaller*.
+= **“试剂越多，颗粒越大。”** 常常是试剂越多，晶核越多，颗粒反而*更小*。
+
+**“The capping agent is an impurity.”** It is a part of the particle. Without it there would be one lump.
+= **“封端剂是杂质。”** 它是颗粒的一部分。没有它就会成为一整块。
+
+**“CVD and PVD differ only in the name.”** In CVD bonds are broken at the surface. In PVD the atoms only settle.
+= **“CVD 和 PVD 只是名称不同。”** 在 CVD 里，键在表面断开。在 PVD 里，原子只是落下来。
+
+One size
+= 大小一致
+
+fast injection
+= 快速注入
+
+one burst of nuclei
+= 一次爆发成核
+
+cooling
+= 冷却
+
+no new nuclei
+= 没有新的晶核
+
+capping agent
+= 封端剂
+
+stops ripening
+= 阻止熟化
+
+Methods
+= 方法
+
+atoms settle
+= 原子落下
+
+molecules decompose on the surface
+= 分子在表面分解
+
+broad X-ray lines
+= 宽的 X 射线谱线
+
+small grains
+= 小颗粒
+
+Why does citrate work as a reducing agent *and* as a stabilizer for gold in water?
+= 为什么柠檬酸根在水里对金既能作还原剂，*又*能作稳定剂？
+
+two jobs
+= 一身两职
+
+Its OH group next to a carboxylate is **oxidized**, which reduces {[AuCl4]-}. Unused citrate sits on the grain with its **negative carboxylates**. All grains are negative and repel each other.
+= 羧酸根旁边的 OH 基团**被氧化**，同时还原 {[AuCl4]-}。没用掉的柠檬酸根带着**负的羧酸根**坐在颗粒上。所有颗粒都带负电，互相排斥。
+
+Which head group would you choose for grains of Pt, and which for {ZrO2}?
+= 对 Pt 颗粒你会选哪种头部基团？对 {ZrO2} 呢？
+
+hard and soft
+= 硬和软
+
+Pt: soft, **thiol, phosphine or amine**. {ZrO2}: hard, **carboxylate or phosphonate**.
+= Pt：软，**硫醇、膦或胺**。{ZrO2}：硬，**羧酸根或膦酸根**。
+
+The line of a gold sample at 2θ = 38° has a width of 1.7° with λ = 154 pm. Estimate the grain size.
+= 一份金样品在 2θ = 38° 的谱线宽 1.7°，λ = 154 pm。估计颗粒大小。
+
+Scherrer
+= Scherrer 公式
+
+Gold seeds of 5 nm are to grow to 20 nm in a solution of {[AuCl4]-}. Would you add much {NaBH4}, or little by little the weaker ascorbic acid? How much gold does a seed take up?
+= 要让 5 nm 的金晶种在 {[AuCl4]-} 溶液里长到 20 nm。你会加很多 {NaBH4}，还是一点一点地加较弱的抗坏血酸？一个晶种要吸收多少金？
+
+no new seeds
+= 不要新的晶核
+
+**Ascorbic acid, slowly.** The concentration of free gold atoms must stay below the threshold for new seeds, so that gold settles only on the old ones. Strong {NaBH4} makes many new small grains at once. In the end each grain has (20/5)³ = **64 times** the gold of its seed.
+= **抗坏血酸，慢慢加。** 自由金原子的浓度必须保持在形成新晶核的阈值以下，使金只落在旧的晶种上。强的 {NaBH4} 会立刻造出许多新的小颗粒。最后，每个颗粒的金是晶种的 (20/5)³ = **64 倍**。
+
+How could one make Fe@Au grains, and why does nobody try Au@Na in water?
+= 怎样制造 Fe@Au 颗粒？为什么没有人在水里试 Au@Na？
+
+Reduce {Fe^2+} in an inverse micelle, then add {[AuCl4]-} and reductant **slowly**: gold grows on iron (and protects it from air). Sodium would react with water at once, and its atoms are much larger than those of gold, so it would not grow on it in order.
+= 在反胶束里还原 {Fe^2+}，再**慢慢**加入 {[AuCl4]-} 和还原剂：金长在铁上（并保护它不受空气作用）。钠会立刻与水反应，它的原子也比金大得多，所以不能整齐地长在金上。
+
+// ---------- Color by size ----------
+
+Color by size
+= 由大小决定的颜色
+
+Weller 28.6–28.7 · quantum dots, red gold, white and black powders
+= Weller 28.6–28.7 · 量子点、红色的金、白色和黑色的粉末
+
+A crystal that behaves like an atom
+= 表现得像原子的晶体
+
+In a large crystal of CdSe there is a band gap of 1.74 eV. It looks nearly black. Make the crystal smaller, and its color goes through red, orange and yellow.
+= CdSe 大晶体的带隙是 1.74 eV。它看起来几乎是黑的。把晶体做小，它的颜色就经过红、橙和黄。
+
+large
+= 大
+
+dark red
+= 暗红
+
+red
+= 红
+
+orange
+= 橙
+
+yellow-green
+= 黄绿
+
+blue-green
+= 蓝绿
+
+gap in eV, and the light that it can just absorb
+= 带隙（eV），以及刚好能吸收的光
+
+Same substance, four sizes. Above: conduction levels. Below: valence levels.
+= 同一种物质，四种大小。上：导带能级。下：价带能级。
+
+Two things happen:
+= 发生了两件事：
+
+**The gap grows.** Light lifts an electron and leaves a hole. In a small dot both are locked in a tiny box. This costs energy, and the more so, the smaller the box: about 1/D².
+= **带隙变大。** 光提起一个电子，留下一个空穴。在小的点里，两者都锁在很小的盒子里。这要付出能量，盒子越小付出越多：约与 1/D² 成正比。
+
+**The bands fall apart into single levels**, as in a molecule. The dot has something like a HOMO and a LUMO.
+= **能带散成单个的能级，** 就像在分子里。这个点有类似 HOMO 和 LUMO 的东西。
+
+This is **quantum confinement**. It begins when the dot is smaller than the natural distance of electron and hole, about 10 nm in CdSe.
+= 这就是**量子限域**（quantum confinement）。当点小于电子和空穴的天然距离时，它就开始了，在 CdSe 里约是 10 nm。
+
+A dot that has absorbed any light above its gap sends out light of just its own gap. So one can excite a mixture of sizes with one blue lamp, and each size glows in its own pure color. Televisions use this. (Nobel Prize 2023: M. Bawendi, L. Brus, A. Ekimov.) Cadmium is poisonous, so InP has replaced CdSe in most screens.
+= 点吸收了任何能量高于带隙的光之后，放出的光正好是自己的带隙。所以可以用一盏蓝灯激发各种大小的混合物，每种大小都发出自己纯净的颜色。电视机就用这个。（2023 年诺贝尔奖：M. Bawendi、L. Brus、A. Ekimov。）镉有毒，所以多数屏幕里 InP 已经代替了 CdSe。
+
+Compare with the particle in a box
+= 与盒子里的粒子比较
+
+**Energy of the box:** the shift is proportional to 1/D².
+= **盒子的能量：** 移动与 1/D² 成正比。
+
+**Data:** 6.9 nm: 1.94 − 1.74 = 0.20 eV. 3.1 nm: 2.25 − 1.74 = 0.51 eV.
+= **数据：** 6.9 nm：1.94 − 1.74 = 0.20 eV。3.1 nm：2.25 − 1.74 = 0.51 eV。
+
+**Prediction** from the first: 0.20 × (6.9/3.1)² = 0.99 eV.
+= 由前一个来**预测**：0.20 × (6.9/3.1)² = 0.99 eV。
+
+**Found: only half of it.** The box has no infinitely high walls, and the electron and the hole attract each other. For small dots the shift grows more slowly than 1/D².
+= **实际只有一半。** 盒子的墙不是无限高的，电子和空穴又互相吸引。对小的点，移动的增长比 1/D² 慢。
+
+**The direction is right, the size is rough.** This is how one should use simple models.
+= **方向对，大小粗略。** 简单模型就该这样使用。
+
+Gold that is red
+= 红色的金
+
+Metals have no gap. Their color comes from something else. The free electrons of a grain are pushed back and forth by light, all together, like water in a bowl. At one frequency they swing strongly. This is the **localized surface plasmon**.
+= 金属没有带隙。它们的颜色来自别的东西。光把颗粒里的自由电子一起推来推去，像碗里的水。在某个频率，它们摆动得很强。这就是**局域表面等离激元**（localized surface plasmon）。
+
+For **gold** grains of 20 nm this lies at 520 nm. Green is taken away, and we see **red**. For **silver** it lies near 400 nm: yellow.
+= 对 20 nm 的**金**颗粒，它在 520 nm。绿光被拿走，我们看到**红色**。**银**的在 400 nm 附近：黄色。
+
+It depends on **shape** and **surroundings** more than on size. Gold rods absorb in the red or infrared, along their long axis.
+= 它更多取决于**形状**和**环境**，而不是大小。金棒沿着长轴吸收红光或红外光。
+
+When grains come **together**, their plasmons couple, and red turns to **blue**. Pregnancy tests and quick virus tests show a line of red gold grains.
+= 颗粒**靠到一起**时，它们的等离激元耦合，红色变成**蓝色**。验孕试纸和病毒快速检测显示的就是一条红色的金颗粒线。
+
+quantum dot
+= 量子点
+
+metal grain
+= 金属颗粒
+
+what moves
+= 什么在移动
+
+one electron, across a
+= 一个电子，越过
+
+gap
+= 带隙
+
+all free electrons
+= 所有自由电子
+
+together
+= 一起
+
+smaller size
+= 变小时
+
+color shifts to blue
+= 颜色移向蓝
+
+color hardly changes
+= 颜色几乎不变
+
+glows?
+= 发光吗？
+
+yes, a pure color
+= 会，颜色纯净
+
+hardly
+= 几乎不
+
+used for
+= 用于
+
+screens, labels
+= 屏幕、标记
+
+tests, sensors,
+= 检测、传感器、
+
+therapy
+= 治疗
+
+Silver against germs, powders by the ton
+= 对付细菌的银，成吨的粉末
+
+**Silver:** grains sit on the cell wall of bacteria and slowly give off {Ag+}. This soft ion binds to thiol groups of enzymes and stops them. Used in bandages, textiles and filters. (It harms useful bacteria in rivers as well.)
+= **银：** 颗粒坐在细菌的细胞壁上，慢慢放出 {Ag+}。这种软离子与酶的硫醇基团结合，使酶停下来。用于绷带、纺织品和过滤器。（它也伤害河里有用的细菌。）
+
+**Carbon black:** 10 to 100 nm. It makes tires strong and ink black.
+= **炭黑：** 10 到 100 nm。它使轮胎结实，使墨水变黑。
+
+**Fumed silica:** a fluffy powder with OH groups at the surface. Hydrogen bonds between the grains thicken toothpaste and paint. Shake it, and they break. Then it flows.
+= **气相二氧化硅：** 蓬松的粉末，表面有 OH 基团。颗粒之间的氢键使牙膏和油漆变稠。摇一摇，氢键就断开。这时它会流动。
+
+**{TiO2} and ZnO in sunscreen:** they absorb UV, because their gap is 3.2 eV (390 nm). White paint uses grains of 250 nm, which scatter visible light. In a sunscreen the grains have 20 to 50 nm. They scatter too little to be seen: the cream is **transparent**.
+= **防晒霜里的 {TiO2} 和 ZnO：** 它们吸收紫外光，因为带隙是 3.2 eV（390 nm）。白漆用 250 nm 的颗粒，它们散射可见光。防晒霜里的颗粒是 20 到 50 nm。散射太少，看不见：霜是**透明**的。
+
+**“A smaller dot is redder.”** Smaller box, larger gap, shorter waves: **bluer**.
+= **“点越小越红。”** 盒子越小，带隙越大，波长越短：**越蓝**。
+
+**“Gold is red because of a band gap.”** Metals have none. It is a swing of all electrons.
+= **“金是红的，因为有带隙。”** 金属没有带隙。这是所有电子的摆动。
+
+**“Nano {TiO2} is a different substance.”** The gap is the same. Only the scattering has changed.
+= **“纳米 {TiO2} 是另一种物质。”** 带隙是一样的。改变的只是散射。
+
+Quantum dots
+= 量子点
+
+small dot
+= 小的点
+
+large gap, blue
+= 带隙大，蓝
+
+large dot
+= 大的点
+
+small gap, red
+= 带隙小，红
+
+Gold
+= 金
+
+plasmon
+= 等离激元
+
+all free electrons swing together
+= 所有自由电子一起摆动
+
+grains touch
+= 颗粒相碰
+
+red turns blue
+= 红变蓝
+
+One flask with CdSe dots glows green, one red. Which holds the larger dots, and which glow can excite the other?
+= 一个装着 CdSe 量子点的瓶子发绿光，另一个发红光。哪个里的点较大？哪种光能激发另一个？
+
+**Red** ones are larger. Green light has more energy than the gap of the red dots, so **green excites red**, not the other way round.
+= 发**红光**的较大。绿光的能量比红点的带隙大，所以**绿光激发红点**，反过来不行。
+
+A dot absorbs at 590 nm. Calculate the gap and the shift against the large crystal.
+= 一个点在 590 nm 吸收。计算带隙，以及相对于大晶体的移动。
+
+1240/590 = **2.10 eV**. Shift: 2.10 − 1.74 = **0.36 eV**.
+= 1240/590 = **2.10 eV**。移动：2.10 − 1.74 = **0.36 eV**。
+
+Why does a shell of ZnS (gap 3.6 eV) make a CdSe dot brighter?
+= 为什么 ZnS 的壳（带隙 3.6 eV）使 CdSe 点更亮？
+
+surface
+= 表面
+
+Unfinished bonds at the surface catch electrons, and the energy becomes heat. ZnS **closes these bonds**, and its larger gap keeps the electron and hole **inside the core**.
+= 表面未完成的键会捕获电子，能量就变成热。ZnS **封住这些键**，而且它较大的带隙把电子和空穴留在**核里面**。
+
+A gold sol turns from red to blue when salt is added. Explain.
+= 加盐时，金溶胶由红变蓝。解释原因。
+
+charges
+= 电荷
+
+The ions of the salt **shield the negative charges** of the grains. They no longer repel each other, come together, and their plasmons couple.
+= 盐的离子**屏蔽颗粒的负电荷**。它们不再互相排斥，靠到一起，等离激元就耦合。
+
+Would you expect quantum confinement in NaCl grains of 3 nm? In PbS (electron–hole distance 18 nm) of 8 nm?
+= 你预期 3 nm 的 NaCl 颗粒有量子限域吗？8 nm 的 PbS（电子–空穴距离 18 nm）呢？
+
+NaCl: hardly. Its electron and hole sit on **neighboring ions**, much closer than 3 nm. PbS: **yes, strongly**. The dot is much smaller than 18 nm. The gap grows from 0.4 to about 0.7 eV.
+= NaCl：几乎没有。它的电子和空穴坐在**相邻的离子**上，远比 3 nm 近。PbS：**有，而且很强**。点比 18 nm 小得多。带隙从 0.4 增大到约 0.7 eV。
+
+// ---------- Tubes, sheets, layers ----------
+
+Tubes, sheets, layers
+= 管、片、层
+
+Weller 28.8–28.10 · carbon in one and two dimensions, sandwiches, soap honeycombs
+= Weller 28.8–28.10 · 一维和二维的碳、夹心层、肥皂做的蜂窝
+
+Rolling up a sheet
+= 把一片卷起来
+
+Take one layer of graphite, **graphene**, and roll it into a tube without a seam: a **single-walled carbon nanotube** (SWNT), 0.5 to 3 nm wide and up to millimeters long. The direction in which one rolls decides everything.
+= 取一层石墨，即**石墨烯**（graphene），把它无缝地卷成管：**单壁碳纳米管**（single-walled carbon nanotube，SWNT），宽 0.5 到 3 nm，长可达几毫米。卷的方向决定一切。
+
+<tspan font-weight="700">along the blue arrow</tspan>
+= <tspan font-weight="700">沿蓝色箭头</tspan>
+
+zigzag tube (<tspan font-style="italic">n</tspan>, 0)
+= 锯齿型管 (<tspan font-style="italic">n</tspan>, 0)
+
+<tspan font-weight="700">along the brown arrow</tspan>
+= <tspan font-weight="700">沿棕色箭头</tspan>
+
+armchair tube (<tspan font-style="italic">n</tspan>, <tspan font-style="italic">n</tspan>)
+= 扶手椅型管 (<tspan font-style="italic">n</tspan>, <tspan font-style="italic">n</tspan>)
+
+<tspan font-weight="700">any other direction</tspan>
+= <tspan font-weight="700">其他任何方向</tspan>
+
+chiral tube (<tspan font-style="italic">n</tspan>, <tspan font-style="italic">m</tspan>)
+= 手性管 (<tspan font-style="italic">n</tspan>, <tspan font-style="italic">m</tspan>)
+
+metal if <tspan font-style="italic">n</tspan> − <tspan font-style="italic">m</tspan> can be divided by 3, otherwise semiconductor
+= 如果 <tspan font-style="italic">n</tspan> − <tspan font-style="italic">m</tspan> 能被 3 整除，就是金属，否则是半导体
+
+The tip of the arrow must land on the starting point when the tube is closed. (*n*, *m*) counts the steps along the two basic directions.
+= 管子合拢时，箭头的尖端必须落在起点上。(*n*, *m*) 数的是沿两个基本方向走的步数。
+
+Is a (9, 0) tube a metal? And a (10, 0) tube?
+= (9, 0) 管是金属吗？(10, 0) 管呢？
+
+**Rule:** metal if *n* − *m* is a multiple of 3.
+= **规则：** 如果 *n* − *m* 是 3 的倍数，就是金属。
+
+**(9, 0):** 9 − 0 = 9 = 3 × 3: **metal** (with a tiny gap from the bending).
+= **(9, 0)：** 9 − 0 = 9 = 3 × 3：**金属**（因为弯曲，有极小的带隙）。
+
+**(10, 0):** 10: **semiconductor**.
+= **(10, 0)：** 10：**半导体**。
+
+**(5, 5):** 0: **metal**. All armchair tubes are metals.
+= **(5, 5)：** 0：**金属**。所有扶手椅型管都是金属。
+
+**Where does it come from?** In graphene the π and π^{∗} bands touch at only six points. Rolling allows only certain waves around the tube. If one of them passes through a touching point, the tube is a metal.
+= **这从哪里来？** 在石墨烯里，π 带和 π^{∗} 带只在六个点相接。卷起来之后，绕着管子只允许某些波。如果其中一个正好经过相接的点，管子就是金属。
+
+**By chance** one third of all tubes are metals, two thirds semiconductors. To sort them is hard work.
+= **随机制造时，** 三分之一的管子是金属，三分之二是半导体。把它们分开很费力。
+
+**Multi-walled** tubes (MWNT) are several tubes inside each other. Tubes are made by **CVD**: methane or ethene decomposes on iron grains of a few nanometers, and a tube grows out of each grain. Along its axis a tube is stronger than steel and conducts heat better than copper. In plastics it takes away static charge and adds strength.
+= **多壁**管（MWNT）是套在一起的几根管子。管子用 **CVD** 制造：甲烷或乙烯在几纳米的铁颗粒上分解，每个颗粒里长出一根管子。沿着轴向，管子比钢还强，导热比铜还好。在塑料里，它带走静电，并增加强度。
+
+One layer only
+= 只有一层
+
+In 2004 A. Geim and K. Novoselov pulled graphite apart with sticky tape until one single layer was left (Nobel Prize 2010).
+= 2004 年，A. Geim 和 K. Novoselov 用胶带把石墨一层层撕开，直到只剩一个单层（2010 年诺贝尔奖）。
+
+**Electrons in graphene** move as if they had no mass, and very fast: 100 times faster than in silicon.
+= **石墨烯里的电子**移动起来好像没有质量，非常快：比在硅里快 100 倍。
+
+**It absorbs 2.3 %** of light, conducts and bends: good for touch screens.
+= **它吸收 2.3 %** 的光，导电，又能弯曲：适合做触摸屏。
+
+**There is no band gap.** So a transistor of graphene cannot be switched off. This is its weak point.
+= **没有带隙。** 所以石墨烯的晶体管关不掉。这是它的弱点。
+
+way
+= 方法
+
+result
+= 结果
+
+sticky tape
+= 胶带
+
+perfect, tiny pieces
+= 完美，但很小片
+
+CVD of CH<tspan dy="3.4" font-size="9.6">4</tspan><tspan dy="-3.4"> on copper foil</tspan>
+= CH<tspan dy="3.4" font-size="9.6">4</tspan><tspan dy="-3.4"> 在铜箔上的 CVD</tspan>
+
+large sheets; growth stops
+= 大片；长满一层
+
+after one layer
+= 就停止
+
+oxidize graphite, separate
+= 氧化石墨，在水里
+
+in water, reduce
+= 分开，再还原
+
+tons, but many defects
+= 成吨，但缺陷多
+
+**Copper foil** is clever: carbon does not dissolve in copper, and only bare copper splits {CH4}. When the first layer is complete, the reaction ends by itself.
+= **铜箔**很巧妙：碳不溶于铜，而且只有裸露的铜能拆开 {CH4}。第一层完成后，反应就自己结束。
+
+**Other sheets:** every layered solid can be tried. **BN** has the same structure but is an insulator (gap 6 eV), a perfect support for graphene. **{MoS2}** has a gap of 1.8 eV as a single layer. In the thick crystal the gap is indirect, in one layer it is direct, and the layer glows. **Borophene** has too few electrons for a flat honeycomb. Extra boron atoms sit in some of the hexagons, and it is a metal.
+= **其他的片：** 每种层状固体都可以试。**BN** 结构相同，却是绝缘体（带隙 6 eV），是石墨烯的完美衬底。**{MoS2}** 的单层带隙是 1.8 eV。在厚晶体里带隙是间接的，在单层里是直接的，所以单层会发光。**硼烯**（borophene）的电子太少，不能形成平的蜂窝。一些六边形里坐着额外的硼原子，它是金属。
+
+Sandwiches
+= 夹心层
+
+Put a thin layer of GaAs (gap 1.4 eV) between two layers of {Al_xGa_{1−x}As} (gap 1.8 eV). Electrons fall into the GaAs layer and cannot get out: a **quantum well**. The thinner the layer, the larger the gap. Every laser pointer and every LED contains such wells ([Unit 24](https://sleepycloud-06.github.io/Notes/courses/chem-201/unit24-energy.html)).
+= 把一薄层 GaAs（带隙 1.4 eV）放在两层 {Al_xGa_{1−x}As}（带隙 1.8 eV）之间。电子落进 GaAs 层，出不来：这就是**量子阱**（quantum well）。层越薄，带隙越大。每支激光笔和每个 LED 都含有这样的阱（[第 24 单元](https://sleepycloud-06.github.io/Notes/courses/chem-201/unit24-energy.html)）。
+
+If two solids are laid down in turns, again and again, one gets a **superlattice**. AlN and TiN in layers of a few nanometers are twice as hard as either alone, because cracks and shifts stop at each border.
+= 如果把两种固体一层隔一层地反复铺，就得到**超晶格**（superlattice）。几纳米厚的 AlN 和 TiN 交替层，硬度是单独任一种的两倍，因为裂纹和滑移在每个边界都停下来。
+
+A honeycomb made by soap
+= 用肥皂做的蜂窝
+
+Zeolites have pores up to 1 nm. For larger molecules one needs larger pores. Soap helps:
+= 沸石的孔最大到 1 nm。较大的分子需要较大的孔。肥皂（表面活性剂）能帮忙：
+
+soap forms rods
+= 肥皂形成棒
+
+silica fills the gaps
+= 二氧化硅填满空隙
+
+heat removes the soap
+= 加热除去肥皂
+
+pores 2 to 10 nm, all equal
+= 孔 2 到 10 nm，全都一样
+
+The best-known product is called MCM-41. Its walls are glassy, but the pores form a perfect hexagonal order.
+= 最有名的产品叫 MCM-41。它的壁是玻璃态的，但孔排成完美的六方次序。
+
+**Pore size** = length of the soap. {C12} chains give 2 nm, block polymers up to 30 nm.
+= **孔径** = 肥皂的长度。{C12} 链给出 2 nm，嵌段聚合物可达 30 nm。
+
+**Surface:** 1000 m² per gram.
+= **表面：** 每克 1000 m²。
+
+**Difference to a zeolite:** the walls are amorphous. So the acid sites are weaker, and the material is less stable in steam.
+= **与沸石的差别：** 壁是无定形的。所以酸位较弱，材料在水蒸气里也较不稳定。
+
+Inorganic and organic together
+= 无机和有机在一起
+
+In **class I** composites the parts are held only by weak forces: clay plates in nylon. 5 % of clay makes the plastic much stiffer and tighter against gases, because molecules have to walk around the plates. In **class II** there are covalent bonds, for example Si–C bonds that tie an organic group to silica.
+= 在**第一类**（class I）复合材料里，各部分只靠弱的作用力结合：尼龙里的黏土片。5 % 的黏土就使塑料硬得多，也更能挡住气体，因为分子得绕着薄片走。在**第二类**（class II）里有共价键，例如把有机基团连到二氧化硅上的 Si–C 键。
+
+**“Graphene is a semiconductor.”** Its gap is exactly zero.
+= **“石墨烯是半导体。”** 它的带隙正好是零。
+
+**“All nanotubes conduct like metals.”** Only one in three.
+= **“所有纳米管都像金属那样导电。”** 三根里只有一根。
+
+**“MCM-41 is a zeolite.”** Its walls have no crystal order. It is *mesoporous*, zeolites are *microporous*.
+= **“MCM-41 是沸石。”** 它的壁没有晶体次序。它是*介孔*的，沸石是*微孔*的。
+
+Nanotube
+= 纳米管
+
+always a metal
+= 总是金属
+
+a metal if *n* is a multiple of 3
+= *n* 是 3 的倍数时是金属
+
+Sheets
+= 片
+
+graphene
+= 石墨烯
+
+gap 0
+= 带隙 0
+
+gap 1.8 eV
+= 带隙 1.8 eV
+
+gap 6 eV
+= 带隙 6 eV
+
+Which of these tubes are metals: (6, 6), (8, 0), (12, 0), (7, 4), (6, 5)?
+= 这些管子里哪些是金属：(6, 6)、(8, 0)、(12, 0)、(7, 4)、(6, 5)？
+
+subtract
+= 相减
+
+**(6, 6)**: 0. **(12, 0)**: 12. **(7, 4)**: 3. The others, 8 and 1, are semiconductors.
+= **(6, 6)**：0。**(12, 0)**：12。**(7, 4)**：3。另外两个是 8 和 1，是半导体。
+
+Explain why one third of all tubes made without control are metals.
+= 解释为什么不加控制时，制得的管子有三分之一是金属。
+
+remainders
+= 余数
+
+*n* − *m* divided by 3 leaves 0, 1 or 2 with **equal chance**.
+= *n* − *m* 除以 3，余数是 0、1 或 2，**机会相等**。
+
+Why does growth of graphene on nickel give several layers, on copper only one?
+= 为什么石墨烯在镍上长出好几层，在铜上只有一层？
+
+**Carbon dissolves in nickel** when it is hot. On cooling it comes out as many layers. In copper it does not dissolve.
+= 热的时候**碳溶于镍**。冷却时它以许多层的形式析出。它不溶于铜。
+
+Which of these can be peeled into single layers with a piece of tape: {MoS2}, {CaF2}, {CrI3}, NaCl? What decides?
+= 下列哪些能用胶带撕成单层：{MoS2}、{CaF2}、{CrI3}、NaCl？由什么决定？
+
+layers
+= 层
+
+**{MoS2} and {CrI3}**: strong bonds only within the layers, weak **van der Waals forces** between two sheets of S or I atoms. In {CaF2} and NaCl the forces are equally strong in all directions.
+= **{MoS2} 和 {CrI3}**：只有层内的键强，两片 S 或 I 原子之间是弱的**范德华力**。在 {CaF2} 和 NaCl 里，各个方向的作用力一样强。
+
+The gap of a GaAs well grows from 1.42 to 1.55 eV when it is 6 nm thick. Estimate the value for 3 nm with the simple box, and say why the real one is smaller.
+= GaAs 阱厚 6 nm 时，带隙从 1.42 增大到 1.55 eV。用简单的盒子估计 3 nm 时的值，并说明为什么真实的值较小。
+
+Shift 0.13 eV × (6/3)² = 0.52: **1.94 eV**. But the walls are only about 0.4 eV high. The electron **leaks into the walls**, and the gap can never exceed that of the wall material (1.8 eV).
+= 移动 0.13 eV × (6/3)² = 0.52：**1.94 eV**。但墙只有约 0.4 eV 高。电子**漏进墙里**，而且带隙永远不会超过墙的材料（1.8 eV）。
+
+// ---------- Zeolites and clays ----------
+
+Zeolites and clays
+= 沸石和黏土
+
+Weller 25.16–25.17, 29.1–29.3 · frameworks of tetrahedra
+= Weller 25.16–25.17、29.1–29.3 · 由四面体搭成的骨架
+
+Tetrahedra with rooms between them
+= 四面体，中间留出房间
+
+In quartz all {SiO4} tetrahedra share their four corners and fill space. In a zeolite they do the same, but they leave rooms and channels. About 250 such frameworks are known. Each has a code of three letters.
+= 在石英里，所有 {SiO4} 四面体共用四个顶点，填满空间。在沸石里它们也这样做，但留出房间和通道。已知约 250 种这样的骨架。每种有一个三个字母的代码。
+
+sodalite cage
+= 方钠石笼
+
+corner: Si or Al, edge: O
+= 顶点：Si 或 Al，棱：O
+
+windows: number of corners, free width
+= 窗口：角的个数、自由宽度
+
+Sodalite cages are the bricks of several zeolites. The window decides what gets in.
+= 方钠石笼是几种沸石的砖块。窗口决定什么能进去。
+
+**SOD** (sodalite): cages share their faces. Windows of 6: too small for nearly everything but water.
+= **SOD**（方钠石）：笼子共用面。6 元窗口：除了水，几乎什么都进不去。
+
+**LTA** (zeolite A): cages joined by short prisms. Windows of 8.
+= **LTA**（沸石 A）：笼子由短棱柱相连。8 元窗口。
+
+**FAU** (faujasite, zeolite X and Y): the same cages, another arrangement. Windows of 12, and large rooms of 1.2 nm.
+= **FAU**（八面沸石，即沸石 X 和 Y）：同样的笼子，另一种排列。12 元窗口，还有 1.2 nm 的大房间。
+
+**MFI** (ZSM-5): no cages, but crossing channels with windows of 10.
+= **MFI**（ZSM-5）：没有笼子，而是交叉的通道，10 元窗口。
+
+Aluminum brings the charge
+= 铝带来电荷
+
+A framework of pure {SiO2} is neutral. Each {Al^3+} in place of {Si^4+} leaves one negative charge. A cation in the pore balances it:
+= 纯 {SiO2} 的骨架是中性的。每个代替 {Si^4+} 的 {Al^3+} 留下一个负电荷。由孔里的阳离子来平衡：
+
+{M_{x/n}[(AlO2)_x(SiO2)_y]·mH2O}: **one cation charge for each Al**
+= {M_{x/n}[(AlO2)_x(SiO2)_y]·mH2O}：**每个 Al 对应一个阳离子电荷**
+
+**Löwenstein’s rule:** two Al tetrahedra never share an O atom (if the zeolite is made in water). So there is at least one Si for each Al: Si/Al ≥ 1.
+= **Löwenstein 规则：** 两个 Al 四面体从不共用 O 原子（如果沸石是在水里制备的）。所以每个 Al 至少有一个 Si：Si/Al ≥ 1。
+
+much Al (Si/Al = 1)
+= Al 多（Si/Al = 1）
+
+little Al (Si/Al &gt; 20)
+= Al 少（Si/Al &gt; 20）
+
+cations
+= 阳离子
+
+many
+= 多
+
+few
+= 少
+
+likes
+= 喜欢
+
+water
+= 水
+
+oil
+= 油
+
+drying, ion exchange
+= 干燥、离子交换
+
+acid catalysis
+= 酸催化
+
+in steam and acid
+= 在水蒸气和酸里
+
+falls apart
+= 散架
+
+stable
+= 稳定
+
+Zeolite A
+= 沸石 A
+
+**Formula:** {Na12[(AlO2)12(SiO2)12]·27H2O}.
+= **化学式：** {Na12[(AlO2)12(SiO2)12]·27H2O}。
+
+**Check Löwenstein:** Si/Al = 1. Al and Si alternate strictly.
+= **检查 Löwenstein 规则：** Si/Al = 1。Al 和 Si 严格交替。
+
+**Molar mass** without water: 12 × 23.0 + 12 × 59.0 + 12 × 60.1 = 1705 g.
+= **摩尔质量**（不含水）：12 × 23.0 + 12 × 59.0 + 12 × 60.1 = 1705 g。
+
+**Capacity:** 12 mol of {Na+} in 1705 g = **7.0 mmol per gram**. This is a record for solids.
+= **容量：** 1705 g 里有 12 mol {Na+} = **每克 7.0 mmol**。这在固体里是纪录。
+
+**Use:** half the powder in a box of detergent. It takes {Ca^2+} out of hard water and gives {Na+}: one {Ca^2+} for two {Na+}, 3.5 mmol per gram.
+= **用途：** 占一盒洗衣粉的一半。它从硬水里取走 {Ca^2+}，给出 {Na+}：一个 {Ca^2+} 换两个 {Na+}，每克 3.5 mmol。
+
+How they grow
+= 它们怎样长大
+
+Silicate, aluminate and NaOH in water, sealed at 100 to 200 °C, for hours to days. The result depends on what is present while it grows:
+= 硅酸盐、铝酸盐和 NaOH 放在水里，密封，在 100 到 200 °C 加热几小时到几天。结果取决于生长时有什么在场：
+
+**Small cations** with their water shell give small cages with much Al.
+= **小的阳离子**带着水壳层，给出 Al 多的小笼子。
+
+**Large organic ammonium ions** become enclosed. The framework builds itself around them: a **template** (structure-directing agent). They have a large volume for one charge, so few Al are needed: high Si/Al. Afterward one burns them out at 550 °C, and the pores are free.
+= **大的有机铵离子**被包在里面。骨架绕着它们搭起来：它们是**模板**（template，也叫结构导向剂）。它们体积大而电荷只有一个，所以需要的 Al 少：Si/Al 高。之后在 550 °C 把它们烧掉，孔就空出来。
+
+The shape of the template can be calculated on a computer to fit a wanted cage.
+= 可以用计算机算出与想要的笼子相配的模板形状。
+
+**ALPOs:** replace two Si by one Al and one P. {AlPO4} has as many electrons as 2 {SiO2}. Al and P alternate, the framework is neutral, and it needs no cations. If some {P^5+} is replaced by {Si^4+}, there is a charge again, and with {H+} an acid: SAPO-34 turns methanol into ethene and propene.
+= **ALPO：** 用一个 Al 和一个 P 代替两个 Si。{AlPO4} 的电子数与 2 {SiO2} 一样多。Al 和 P 交替，骨架是中性的，不需要阳离子。如果用 {Si^4+} 代替一些 {P^5+}，就又有了电荷，配上 {H+} 就是酸：SAPO-34 把甲醇变成乙烯和丙烯。
+
+Uses besides catalysis
+= 催化以外的用途
+
+**Drying.** Hot, empty zeolite A takes up water until almost none is left in a gas or solvent. The names 3A, 4A, 5A give the window in ångström. The cation sets it: {K+} stands in the window (0.3 nm), {Na+} half (0.4 nm), {Ca^2+} leaves it free, because only half as many cations are needed (0.5 nm).
+= **干燥。** 热过的、空的沸石 A 吸水，直到气体或溶剂里几乎不剩水。3A、4A、5A 这些名称给出以埃（ångström）为单位的窗口。由阳离子决定：{K+} 站在窗口里（0.3 nm），{Na+} 只挡住一半（0.4 nm），{Ca^2+} 让它空着，因为只需要一半的阳离子（0.5 nm）。
+
+**Separating air.** {N2} (0.364 nm) and {O2} (0.346 nm) both fit into zeolite X. But {N2} has a larger **quadrupole moment**: its charge is spread less evenly. So {Li+} in the pore holds {N2} more tightly, and {O2} comes out first. Oxygen machines for patients work like this.
+= **分离空气。** {N2}（0.364 nm）和 {O2}（0.346 nm）都放得进沸石 X。但 {N2} 的**四极矩**较大：它的电荷分布得更不均匀。所以孔里的 {Li+} 把 {N2} 抓得更紧，{O2} 先出来。病人用的制氧机就这样工作。
+
+**Trapping cesium.** ^{137}{Cs+} from nuclear waste is large and has little water around it. Zeolites with fitting cages take it even from sea water with much {Na+}.
+= **捕获铯。** 核废料里的 ^{137}{Cs+} 离子大，周围的水少。笼子合适的沸石，甚至能从含大量 {Na+} 的海水里取走它。
+
+Sheets instead of rooms: clays
+= 用片代替房间：黏土
+
+Clays are layers of {SiO4} tetrahedra fused to layers of {AlO6} octahedra. Water between the plates lets them glide: one can shape wet clay. Dry it, and it is hard but can be wetted again. Fire it above 900 °C, and OH groups leave as water, the plates grow together: pottery.
+= 黏土的每一层由 {SiO4} 四面体层与 {AlO6} 八面体层连成。薄片之间的水让它们滑动：湿黏土可以捏成形。干了，它就硬了，但可以再弄湿。在 900 °C 以上烧，OH 基团以水的形式离开，薄片长到一起：成为陶器。
+
+In many clays the layers carry a small charge, with {Na+} between them. If one exchanges {Na+} for a large ion such as {Al13} (an oxo cluster with 13 Al) and heats, the ion becomes a pillar of alumina. The layers stay apart: a **pillared clay** with pores up to 2 nm.
+= 许多黏土的层带少量电荷，层间有 {Na+}。如果用 {Al13}（含 13 个 Al 的含氧簇）这样的大离子交换 {Na+} 再加热，这个离子就变成氧化铝的柱子。层保持分开：这就是孔径可达 2 nm 的**柱撑黏土**（pillared clay）。
+
+**Layered double hydroxides** are the opposite: positive layers, {Mg(OH)2} with some {Al^3+}, and exchangeable *anions* between them.
+= **层状双氢氧化物**（layered double hydroxide）正相反：层带正电，是含一些 {Al^3+} 的 {Mg(OH)2}，层间是可交换的*阴离子*。
+
+Octahedra can join in
+= 八面体也能加入
+
+A zeolite in the strict sense consists of tetrahedra only. But other polyhedra build open frameworks as well:
+= 严格意义上的沸石只由四面体组成。但其他多面体也能搭出敞开的骨架：
+
+**Titanosilicates:** in ETS-10, {Na2TiSi5O13}, chains of {TiO6} octahedra are held together by {SiO4}. Each octahedral Ti(IV) brings **two** negative charges, twice as many as an Al. The ions in the pores are exchanged very easily, and {Cs+} and {Sr^2+} are preferred. So these solids fish radioactive {^{137}Cs} and {^{90}Sr} out of waste water.
+= **钛硅酸盐：** 在 ETS-10，{Na2TiSi5O13} 里，{TiO6} 八面体的链由 {SiO4} 连在一起。每个八面体的 Ti(IV) 带来**两个**负电荷，是 Al 的两倍。孔里的离子很容易交换，而且偏爱 {Cs+} 和 {Sr^2+}。所以这些固体能从废水里捞出放射性的 {^{137}Cs} 和 {^{90}Sr}。
+
+**Manganese oxides:** tunnels between {MnO6} octahedra, “octahedral molecular sieves”.
+= **锰氧化物：** {MnO6} 八面体之间的隧道，“八面体分子筛”。
+
+**Metal phosphates:** VSB-1 has rings of 24 polyhedra around its channels. It contains {Ni^2+}, so it is porous and magnetic at the same time.
+= **金属磷酸盐：** VSB-1 的通道周围是 24 个多面体的环。它含有 {Ni^2+}，所以既多孔，又有磁性。
+
+**Sulfides:** tetrahedra again, {ZnS4} or {GeS4}, but larger and softer.
+= **硫化物：** 又是四面体，{ZnS4} 或 {GeS4}，但更大更软。
+
+**“The cage size decides what gets in.”** The **window** does. A large room behind a small door is still closed.
+= **“笼子的大小决定什么能进去。”** 是**窗口**决定的。小门后面的大房间仍然进不去。
+
+**“The cations are part of the framework.”** They sit loosely in the pores. This is why they can be exchanged.
+= **“阳离子是骨架的一部分。”** 它们松松地坐在孔里。正因为这样才能交换。
+
+**“More Al means a stronger acid.”** More Al means *more* sites. Each one is weaker.
+= **“Al 越多，酸越强。”** Al 越多，酸位*越多*。每一个却更弱。
+
+Zeolites
+= 沸石
+
+one Al
+= 一个 Al
+
+one + charge in the pore
+= 孔里有一个 + 电荷
+
+Löwenstein
+= Löwenstein
+
+no Al–O–Al, Si/Al at least 1
+= 没有 Al–O–Al，Si/Al 至少是 1
+
+Two families
+= 两大类
+
+much Al
+= Al 多
+
+water, ion exchange
+= 水、离子交换
+
+much Si
+= Si 多
+
+oil, acid, stable
+= 油、酸、稳定
+
+How many {Ca^2+} ions are in one formula unit when zeolite A is completely exchanged?
+= 沸石 A 完全交换后，一个化学式单元里有几个 {Ca^2+}？
+
+charge
+= 电荷
+
+12 negative charges: **6** {Ca^2+}. Half of the places are now empty, among them those in the windows.
+= 12 个负电荷：**6** 个 {Ca^2+}。一半的位置现在空着，窗口里的也在其中。
+
+Which of these get into zeolite 3A: water (0.27 nm), {CO2} (0.33 nm), ethanol (0.44 nm)? Why is 3A and not 4A used to dry ethanol?
+= 下列哪些能进入沸石 3A：水（0.27 nm）、{CO2}（0.33 nm）、乙醇（0.44 nm）？干燥乙醇为什么用 3A 而不用 4A？
+
+windows
+= 窗口
+
+Only **water**. Into 4A ethanol would come as well, slowly, and take up the space that is meant for water.
+= 只有**水**。4A 也会让乙醇慢慢进去，占掉留给水的空间。
+
+Write the formula of a neutral framework like that of silica in which all Si is replaced by B and P.
+= 类似二氧化硅的中性骨架，如果所有 Si 都由 B 和 P 代替，化学式是什么？
+
+isoelectronic
+= 等电子
+
+**{BPO4}**: {B^3+} and {P^5+} together replace two {Si^4+}.
+= **{BPO4}**：{B^3+} 和 {P^5+} 合起来代替两个 {Si^4+}。
+
+A zeolite can be made with Si/Al = 3 or 30. Which one has more acid sites in the H form? In which one is a single site the stronger acid?
+= 一种沸石可以制成 Si/Al = 3 或 30。哪一种的 H 型有更多酸位？哪一种里单个酸位是更强的酸？
+
+how many, how strong
+= 有多少、有多强
+
+More sites: **Si/Al = 3**, every fourth T atom is Al. Stronger sites: **Si/Al = 30**. The charge that stays behind when {H+} leaves spreads better over a framework with few other charges nearby.
+= 酸位更多：**Si/Al = 3**，每四个 T 原子有一个是 Al。酸位更强：**Si/Al = 30**。{H+} 离开后留下的电荷，在附近没有多少其他电荷的骨架上分散得更好。
+
+A zeolite takes up 0.20 g of water per gram. Pores hold it as a liquid. What share of the volume is free, if the framework has a density of 1.5 g/cm³ (dry crystal)?
+= 一种沸石每克吸 0.20 g 水。水在孔里是液态。如果骨架（干晶体）的密度是 1.5 g/cm³，有多大比例的体积是空的？
+
+1 g fills 1/1.5 = 0.67 cm³. The water needs 0.20 cm³: **30 %** of the crystal is empty.
+= 1 g 占 1/1.5 = 0.67 cm³。水需要 0.20 cm³：晶体的 **30 %** 是空的。
+
+// ---------- Metal–organic frameworks ----------
+
+Metal–organic frameworks
+= 金属有机框架
+
+Weller 25.17(c), 29.4 · nodes, linkers, and relatives
+= Weller 25.17(c)、29.4 · 节点、连接体和它们的亲戚
+
+Building with nodes and rods
+= 用节点和棒搭建
+
+Join metal ions by organic molecules with two or more binding ends, and an open net can form: a **metal–organic framework** (MOF). It has two parts.
+= 用有两个或更多结合端的有机分子把金属离子连起来，就能形成敞开的网络：**金属有机框架**（metal–organic framework，MOF）。它有两部分。
+
+empty
+= 空的
+
+<tspan font-weight="700">node:</tspan> Zn<tspan dy="3.4" font-size="9.6">4</tspan><tspan dy="-3.4">O</tspan><tspan dy="-4.7" font-size="9.6">6+</tspan>
+= <tspan font-weight="700">节点：</tspan> Zn<tspan dy="3.4" font-size="9.6">4</tspan><tspan dy="-3.4">O</tspan><tspan dy="-4.7" font-size="9.6">6+</tspan>
+
+four Zn<tspan dy="-4.7" font-size="9.6">2+</tspan><tspan dy="4.7"> around one O</tspan><tspan dy="-4.7" font-size="9.6">2−</tspan>
+= 四个 Zn<tspan dy="-4.7" font-size="9.6">2+</tspan><tspan dy="4.7"> 围着一个 O</tspan><tspan dy="-4.7" font-size="9.6">2−</tspan>
+
+<tspan font-weight="700">linker:</tspan>
+= <tspan font-weight="700">连接体：</tspan>
+
+terephthalate<tspan dy="-4.7" font-size="9.6">2−</tspan>
+= 对苯二甲酸根<tspan dy="-4.7" font-size="9.6">2−</tspan>
+
+80 % of the volume is free,
+= 80 % 的体积是空的，
+
+1 g has over 3000 m<tspan dy="-4.7" font-size="9.6">2</tspan>
+= 1 g 有 3000 多 m<tspan dy="-4.7" font-size="9.6">2</tspan>
+
+MOF-5 (O. Yaghi, 1999). The cluster has six arms, up, down, left, right, front, back. So the net is a cube.
+= MOF-5（O. Yaghi，1999）。这个簇有六条臂：上、下、左、右、前、后。所以网络是立方体。
+
+**Node:** a metal ion or a small cluster. Its shape decides in which directions the rods go.
+= **节点**（node）：一个金属离子或一个小的簇。它的形状决定棒朝哪些方向伸。
+
+**Linker:** usually a rigid acid with two or three carboxylate groups, or an imidazolate.
+= **连接体**（linker）：通常是有两个或三个羧酸根的刚性酸，或咪唑根。
+
+If one knows both shapes, one can predict the net. This is **reticular chemistry**. The same node with longer linkers gives the same net with larger rooms. Linkers can carry extra groups that point into the pore. More than 100,000 structures of this kind are known, about 10,000 of them porous. (Nobel Prize 2025: S. Kitagawa, R. Robson, O. Yaghi.)
+= 如果知道两者的形状，就能预测网络。这就是**网状化学**（reticular chemistry）。同样的节点配更长的连接体，给出同样的网络、更大的房间。连接体可以带额外的基团，指向孔内。已知这类结构超过 100,000 种，其中约 10,000 种是多孔的。（2025 年诺贝尔奖：S. Kitagawa、R. Robson、O. Yaghi。）
+
+Four names to know
+= 要知道的四个名字
+
+node
+= 节点
+
+linker
+= 连接体
+
+special
+= 特点
+
+terephthalate
+= 对苯二甲酸根
+
+3000 m²/g; breaks
+= 3000 m²/g；在潮湿
+
+in moist air
+= 空气里毁掉
+
+Cu<tspan dy="3.4" font-size="9.6">2</tspan><tspan dy="-8.1" font-size="9.6">4+</tspan><tspan dy="4.7"> paddle</tspan>
+= Cu<tspan dy="3.4" font-size="9.6">2</tspan><tspan dy="-8.1" font-size="9.6">4+</tspan><tspan dy="4.7"> 双核</tspan>
+
+wheel
+= 桨轮
+
+trimesate
+= 均苯三甲酸根
+
+turquoise; free
+= 青绿色；有开放的
+
+places on Cu
+= Cu 位点
+
+2-methylimidazolate
+= 2-甲基咪唑根
+
+like a zeolite
+= 像沸石
+
+(SOD); very stable
+= （SOD）；非常稳定
+
+12 arms; stable to
+= 12 条臂；稳定到
+
+500 °C and in
+= 500 °C，也耐
+
+**ZIF** means zeolitic imidazolate framework. The angle Zn–Im–Zn is 145°, the same as Si–O–Si. So ZIFs copy the nets of zeolites.
+= **ZIF** 是沸石咪唑酯骨架（zeolitic imidazolate framework）。Zn–Im–Zn 角是 145°，与 Si–O–Si 相同。所以 ZIF 照抄了沸石的网络。
+
+Take UiO-66 apart
+= 把 UiO-66 拆开看
+
+**Formula:** {Zr6O4(OH)4(BDC)6}, BDC^{2−} = terephthalate.
+= **化学式：** {Zr6O4(OH)4(BDC)6}，BDC^{2−} = 对苯二甲酸根。
+
+**Charge of the node:** 6 × (+4) − 4 × 2 − 4 × 1 = **+12**.
+= **节点的电荷：** 6 × (+4) − 4 × 2 − 4 × 1 = **+12**。
+
+**Linkers:** 6 × (−2) = −12. The framework is neutral. ✓
+= **连接体：** 6 × (−2) = −12。骨架是中性的。✓
+
+**Arms:** each linker has two ends: 12 ends per node, so **12 neighbors**. This is like atoms in close packing.
+= **臂：** 每个连接体有两端：每个节点 12 端，所以有 **12 个邻居**。就像密堆积里的原子。
+
+**Why so stable?** {Zr^4+} is hard and highly charged, carboxylate is hard: strong bonds. And if one of 12 arms lets go, eleven still hold.
+= **为什么这么稳定？** {Zr^4+} 硬，电荷高，羧酸根也硬：键很强。而且 12 条臂松开一条，还有十一条抓着。
+
+Making and changing
+= 制备和改造
+
+**Solvothermal:** metal salt + acid in DMF at 80 to 200 °C, sealed, hours to days. The bonds must form *and break again*, so that mistakes are repaired. A little acetic acid (**modulator**) slows the growth and gives larger crystals. Quicker ways use microwaves, a ball mill, or electrodes.
+= **溶剂热法：** 金属盐 + 酸，放在 DMF 里，80 到 200 °C，密封，几小时到几天。键必须能形成，*又能再断开*，这样才能修正错误。加一点乙酸（**调节剂**，modulator）使生长变慢，得到较大的晶体。更快的办法用微波、球磨机或电极。
+
+**Emptying** is the dangerous moment. Solvent fills the pores. If it boils off, its surface tension can pull the net down. One exchanges it first for a volatile solvent, or removes it with supercritical {CO2}.
+= **清空**是危险的时刻。溶剂填满了孔。如果直接煮掉，它的表面张力会把网络拉塌。要先换成易挥发的溶剂，或用超临界 {CO2} 除去。
+
+**After the synthesis** one can still change things (**postsynthetic modification**): react an –{NH2} group on the linker, exchange linkers or metal ions, or hang amines on free metal sites.
+= **合成之后**还能改造（**后合成修饰**，postsynthetic modification）：使连接体上的 –{NH2} 基团反应，交换连接体或金属离子，或在开放金属位点上挂胺。
+
+Water, the weak point
+= 水，弱点所在
+
+MOF-5 dies in moist air. {Zn^2+} has only four neighbors and room for a fifth. Water sits down there, takes the place of a carboxylate, and the net falls. Three ways to help:
+= MOF-5 在潮湿的空气里会毁掉。{Zn^2+} 只有四个邻居，还有第五个的位置。水坐到那里，占据一个羧酸根的位置，网络就塌了。有三种办法：
+
+**Harder, higher charged metals** with carboxylates: {Zr^4+}, {Cr^3+}, {Al^3+}.
+= **更硬、电荷更高的金属**配羧酸根：{Zr^4+}、{Cr^3+}、{Al^3+}。
+
+**Softer donors with softer metals:** imidazolate or pyrazolate with {Zn^2+}, {Cu^2+}, {Ni^2+}.
+= **较软的给体配较软的金属：** 咪唑根或吡唑根配 {Zn^2+}、{Cu^2+}、{Ni^2+}。
+
+**Greasy pores** that keep water out.
+= **油性的孔，** 把水挡在外面。
+
+In short: match hard with hard and soft with soft.
+= 一句话：硬配硬，软配软。
+
+MOF or zeolite?
+= MOF 还是沸石？
+
+zeolite
+= 沸石
+
+up to 900 m²/g
+= 可达 900 m²/g
+
+1000 to 7000 m²/g
+= 1000 到 7000 m²/g
+
+pores
+= 孔
+
+below 1 nm
+= 低于 1 nm
+
+0.4 to 5 nm and more
+= 0.4 到 5 nm 以上
+
+variety
+= 种类
+
+250 nets, Si and Al
+= 250 种网络，Si 和 Al
+
+nearly unlimited
+= 几乎无限
+
+heat
+= 耐热
+
+above 800 °C
+= 高于 800 °C
+
+most below 350 °C
+= 大多低于 350 °C
+
+price
+= 价格
+
+cheap
+= 便宜
+
+still high
+= 仍然高
+
+zeolites
+= 沸石
+
+mesoporous silica
+= 介孔二氧化硅
+
+micropores
+= 微孔
+
+mesopores
+= 介孔
+
+<tspan font-style="italic">p</tspan>-xylene
+= <tspan font-style="italic">p</tspan>-二甲苯
+
+vitamin B12
+= 维生素 B12
+
+small protein
+= 小蛋白质
+
+Pores and guests on one scale. Below 2 nm one speaks of micropores, up to 50 nm of mesopores.
+= 同一把尺子上的孔和客人。低于 2 nm 叫微孔，到 50 nm 叫介孔。
+
+Relatives without metal
+= 没有金属的亲戚
+
+beyond the book
+= 书外内容
+
+(This card is not in Weller.) The same idea works with light atoms only.
+= （这张卡片不在 Weller 里。）只用轻原子，同样的想法也行得通。
+
+**COFs**, covalent organic frameworks: organic pieces joined by covalent bonds that can still open again, such as boronate esters and imines. Light, stable, often layered.
+= **COF**，共价有机框架（covalent organic framework）：有机部件由仍能重新打开的共价键相连，例如硼酸酯和亚胺。轻，稳定，常是层状。
+
+**HOFs**, hydrogen-bonded organic frameworks: the pieces are held by hydrogen bonds only, for example pairs of carboxylic acids or N–H···N chains of imidazoles.
+= **HOF**，氢键有机框架（hydrogen-bonded organic framework）：部件只靠氢键结合，例如成对的羧酸，或咪唑的 N–H···N 链。
+
+link
+= 连接
+
+metal–ligand
+= 金属–配体
+
+covalent
+= 共价
+
+hydrogen bond
+= 氢键
+
+kJ/mol per link
+= 每个连接 kJ/mol
+
+300 and more
+= 300 以上
+
+crystals
+= 晶体
+
+hard to get
+= 难得到
+
+very good
+= 很好
+
+from solution
+= 能再从
+
+again?
+= 溶液得到吗？
+
+no
+= 不能
+
+yes: dissolve,
+= 能：溶解，
+
+crystallize
+= 再结晶
+
+A HOF heals itself, can be recrystallized and cast into films, and contains no metal. But single hydrogen bonds are weak and easy to bend. A net stays open only if each piece has *several* hydrogen bonds in fixed directions, rigid arms, and π stacking or interpenetration for support. Emptying the pores is again the critical step.
+= HOF 能自我修复，能重结晶，能铸成薄膜，又不含金属。但单个氢键很弱，容易弯折。只有每个部件都有*好几个*方向固定的氢键、有刚性的臂，并有 π 堆积或互穿来支撑时，网络才保持敞开。清空孔仍是关键的一步。
+
+**“The metal ion alone is the node.”** Often it is a whole cluster. This makes the corner stiff.
+= **“金属离子本身就是节点。”** 它常常是整个簇。这使顶角更牢固。
+
+**“Longer linkers are always better.”** The rooms get larger, but nets then grow *through each other* (interpenetration) or collapse.
+= **“连接体越长越好。”** 房间会变大，但网络随后会*互相穿插着*生长（互穿），或塌掉。
+
+**“A large surface means a good material.”** For {CO2} from air a MOF with a small surface and strong sites is far better (section 7).
+= **“表面大就是好材料。”** 要从空气里取 {CO2}，表面小而位点强的 MOF 好得多（第 7 节）。
+
+gives the directions
+= 决定方向
+
+gives the length
+= 决定长度
+
+same net, longer linker
+= 网络相同，连接体更长
+
+larger pore
+= 孔更大
+
+Stability
+= 稳定性
+
+{Zr^4+} with carboxylate
+= {Zr^4+} 配羧酸根
+
+hard with hard
+= 硬对硬
+
+{Zn^2+} with imidazolate
+= {Zn^2+} 配咪唑根
+
+borderline with borderline
+= 交界配交界
+
+{Zn^2+} with carboxylate
+= {Zn^2+} 配羧酸根
+
+water breaks it
+= 水会破坏它
+
+What conditions must an organic molecule fulfil to be a good linker?
+= 有机分子必须满足什么条件，才是好的连接体？
+
+three points
+= 三个点
+
+**At least two donor groups** that point in different directions, a **rigid** body between them, and stability at the temperature of the synthesis. Negative groups help, because then no anions fill the pores.
+= **至少两个给体基团**，指向不同方向；中间是**刚性**的主体；在合成温度下稳定。带负电的基团有好处，因为这样孔里就不会塞满阴离子。
+
+HKUST-1 is {Cu3(BTC)2(H2O)3}, BTC^{3−}. Check the charges. What happens on heating in vacuum, and why does the color change from turquoise to deep blue-violet?
+= HKUST-1 是 {Cu3(BTC)2(H2O)3}，BTC^{3−}。检查电荷。在真空里加热会发生什么？为什么颜色从青绿变成深蓝紫？
+
+3 × 2 = 2 × 3 ✓. The **water ligands leave**. {Cu^2+} is then four-coordinate (square). The field and so the d–d band change. Now there is a free Lewis acid site.
+= 3 × 2 = 2 × 3 ✓。**水配体离开**。{Cu^2+} 这时是四配位（正方形）。配体场改变，所以 d–d 谱带也改变。现在有了一个空的 Lewis 酸位。
+
+Terephthalate is replaced by biphenyl-4,4′-dicarboxylate in MOF-5. What changes and what stays?
+= 在 MOF-5 里用联苯-4,4′-二羧酸根代替对苯二甲酸根。什么改变，什么不变？
+
+same net
+= 网络相同
+
+The **net stays** a cube. The edge grows from 1.29 to about 1.7 nm, the free volume rises, the density falls.
+= **网络不变**，仍是立方体。边长从 1.29 增大到约 1.7 nm，空的体积增大，密度降低。
+
+Why does a synthesis at room temperature with very concentrated solutions often give a powder without order?
+= 为什么在室温用很浓的溶液合成，常常得到没有次序的粉末？
+
+reversible
+= 可逆
+
+The bonds form **faster than mistakes can be repaired**, and too many nuclei appear. Crystals need a slow, reversible growth.
+= 键形成得**比修正错误还快**，而且出现太多晶核。晶体需要缓慢、可逆的生长。
+
+A HOF with one N–H···N bond per arm loses its pores on drying, one with paired carboxylic acids on four rigid arms does not. Give two reasons.
+= 每条臂只有一根 N–H···N 键的 HOF 干燥后失去孔，四条刚性臂上带成对羧酸的 HOF 却不会。给出两个原因。
+
+Each acid pair has **two hydrogen bonds** in a flat ring: stronger and with a fixed direction. **Four rigid arms** in different directions hold the net in three dimensions, so one broken link does not matter much. A single bond acts as a hinge.
+= 每对羧酸在一个平的环里有**两根氢键**：更强，方向也固定。朝不同方向的**四条刚性臂**在三维上撑住网络，所以断开一处没有多大影响。单根键就像一个铰链。
+
+// ---------- Using the pores ----------
+
+Using the pores
+= 使用这些孔
+
+Weller 29.2, 29.4(c) · isotherms, {CO2} capture, storage, catalysis
+= Weller 29.2、29.4(c) · 等温线、捕集 {CO2}、储存、催化
+
+Reading an isotherm
+= 读懂等温线
+
+How much gas does a material hold? One measures the uptake at a constant temperature while the pressure rises: an **isotherm**. Its shape tells how the gas is held.
+= 一种材料能容纳多少气体？在恒定温度下让压力上升，测量吸附量：这就是**等温线**（isotherm）。它的形状说明气体是怎样被抓住的。
+
+gas taken up
+= 吸附的气体
+
+pressure of the gas
+= 气体的压力
+
+strong sites
+= 强位点
+
+weak
+= 弱
+
+with a step
+= 有台阶
+
+release
+= 释放
+
+capture
+= 捕集
+
+What you can use is the difference between the two dashed lines, not the height.
+= 你能用上的是两条虚线之间的差，而不是高度。
+
+**Steep and then flat:** strong sites that are soon full (Langmuir).
+= **先陡后平：** 强位点，很快就满（Langmuir）。
+
+**Nearly straight:** weak binding. Every gas does this if it is warm enough.
+= **几乎是直线：** 弱的结合。足够热时，每种气体都这样。
+
+**With a step:** the framework opens, or the guests help each other. Little pressure change, large effect.
+= **有台阶：** 骨架打开，或客人互相帮忙。压力变化小，效果大。
+
+A real process takes gas up at one pressure and gives it off at a lower one, or at a higher temperature:
+= 真实的过程在一个压力下吸收气体，在较低的压力或较高的温度下放出：
+
+**working capacity** = uptake (capture conditions) − uptake (release conditions)
+= **工作容量** = 吸附量（捕集条件）− 吸附量（释放条件）
+
+Which of the three would you take?
+= 三种里你会选哪一种？
+
+**Read the curves** at “capture” and “release”.
+= **读曲线，** 在“捕集”和“释放”处。
+
+**Strong sites:** 0.87 − 0.73 = 0.14. High uptake, but most of it never comes out again.
+= **强位点：** 0.87 − 0.73 = 0.14。吸附量高，但大部分再也出不来。
+
+**Weak:** 0.24 − 0.07 = 0.17. It lets go but takes little.
+= **弱：** 0.24 − 0.07 = 0.17。它肯放手，但拿得少。
+
+**Step:** 0.82 − 0.01 = **0.81**. The step lies between the two pressures: almost everything is used.
+= **台阶：** 0.82 − 0.01 = **0.81**。台阶落在两个压力之间：几乎全都用上了。
+
+**Lesson:** strong is not good, right is good. This is the volcano of [Unit 22](https://sleepycloud-06.github.io/Notes/courses/chem-201/unit22-catalysis-green.html) once more.
+= **教训：** 强不等于好，合适才好。这又是[第 22 单元](https://sleepycloud-06.github.io/Notes/courses/chem-201/unit22-catalysis-green.html)的火山图。
+
+Three gases, three tasks
+= 三种气体，三个任务
+
+Molecules differ in size and in how their charge is spread:
+= 分子的大小不同，电荷分布也不同：
+
+polarizability /
+= 极化率 /
+
+quadrupole / D
+= 四极矩 / D
+
+**{CO2}** is easy to recognize: large quadrupole, easy to polarize, slim, and a Lewis acid. **{N2}** and **{O2}** are nearly twins. **{H2}** interacts with almost nothing.
+= **{CO2}** 很容易认出：四极矩大，容易极化，苗条，还是 Lewis 酸。**{N2}** 和 **{O2}** 几乎是双胞胎。**{H2}** 几乎不与任何东西作用。
+
+Catching {CO2}
+= 捕集 {CO2}
+
+The difficulty depends on how thin the gas is:
+= 难度取决于气体有多稀：
+
+source
+= 来源
+
+CO<tspan dy="3.1" font-size="8.9">2</tspan><tspan dy="-3.1"> pressure</tspan>
+= CO<tspan dy="3.1" font-size="8.9">2</tspan><tspan dy="-3.1"> 压力</tspan>
+
+what is needed
+= 需要什么
+
+gas from a
+= 发酵罐的
+
+fermenter
+= 气体
+
+0.5 to 1 bar
+= 0.5 到 1 bar
+
+large surface is
+= 大的表面
+
+enough
+= 就够了
+
+chimney of a power
+= 发电厂的
+
+plant
+= 烟囱
+
+0.05 to 0.15 bar, with
+= 0.05 到 0.15 bar，含
+
+selective, medium
+= 有选择性，中等
+
+binding
+= 结合
+
+outside air
+= 室外空气
+
+0.0004 bar
+= 0.0004 bar
+
+strong, chemical
+= 强，化学
+
+Three ways to hold it:
+= 有三种抓住它的办法：
+
+**Walls only.** Physisorption, 20 to 30 kJ/mol. Cheap to release, but at 0.1 bar nearly nothing is taken up.
+= **只靠壁。** 物理吸附，20 到 30 kJ/mol。释放很便宜，但在 0.1 bar 几乎什么也吸不到。
+
+**Free metal sites.** Remove the water from {Mg^2+} in MOF-74, and each ion holds one {CO2} by its O atom: 47 kJ/mol, 5 mmol/g at 0.1 bar. But water binds more strongly and takes the place.
+= **开放金属位点。** 从 MOF-74 的 {Mg^2+} 上除去水，每个离子就抓住一个 {CO2}，抓的是它的 O 原子：47 kJ/mol，0.1 bar 时 5 mmol/g。但水结合得更强，会占据位置。
+
+**Amines.** A chemical reaction, 60 to 100 kJ/mol. {CO2} is a Lewis acid, the amine a base:
+= **胺。** 化学反应，60 到 100 kJ/mol。{CO2} 是 Lewis 酸，胺是碱：
+
+2 {RNH2} + {CO2} <=> {RNHCO2-} + {RNH3+} (carbamate)
+= 2 {RNH2} + {CO2} <=> {RNHCO2-} + {RNH3+}（氨基甲酸根）
+
+This works even with air. Release needs heat, 80 to 120 °C. In some MOFs with amines on {Mg^2+} the {CO2} inserts between metal and amine, one after the other along the pore, like falling dominoes. The result is an isotherm with a **step**.
+= 这连空气都行。释放需要热，80 到 120 °C。在一些 {Mg^2+} 上带胺的 MOF 里，{CO2} 插到金属和胺之间，沿着孔一个接一个，像倒下的多米诺骨牌。结果就是有**台阶**的等温线。
+
+How much air must pass?
+= 必须通过多少空气？
+
+**Air** has 420 ppm {CO2}: 0.00042 mol per mol of air.
+= **空气**含 420 ppm {CO2}：每摩尔空气 0.00042 mol。
+
+**One mole of air** at 25 °C fills 24.5 L. So 1 m³ holds 40.9 mol × 0.00042 = 0.0172 mol = **0.76 g** of {CO2}.
+= **一摩尔空气**在 25 °C 占 24.5 L。所以 1 m³ 含 40.9 mol × 0.00042 = 0.0172 mol = **0.76 g** {CO2}。
+
+**One ton** of {CO2} needs 1.3 million m³ of air, even if all of it is caught.
+= **一吨** {CO2} 需要 130 万 m³ 空气，这还是假定全部被抓住。
+
+**A sorbent with 2 mmol/g** takes 88 g per kilogram. For 1 t of {CO2} one needs 11,400 kg of it once, or 1140 kg ten times a day.
+= **2 mmol/g 的吸附剂**每千克吸 88 g。要得到 1 t {CO2}，只用一次需要 11,400 kg，每天用十次需要 1140 kg。
+
+**So the price** is decided by the number of cycles that it survives, by the heat for release, and by the fans. Not by the record in uptake.
+= **所以价格**取决于它能经受多少次循环、释放所需的热，以及风机。而不取决于吸附量的纪录。
+
+**Water** is always there. A material for real gas must take {CO2} in the presence of water: greasy pores, or amines, which work even better when it is moist.
+= **水**总是在场。用于真实气体的材料必须在有水时吸附 {CO2}：用油性的孔，或用胺，胺在潮湿时效果甚至更好。
+
+Storing {H2} and {CH4}
+= 储存 {H2} 和 {CH4}
+
+{H2} binds with only 4 to 10 kJ/mol. At 77 K MOFs with large surfaces take up 5 to 10 % of their weight at 40 bar. At room temperature it is about 1 %. For a car one would need 15 to 20 kJ/mol. Free metal sites help, but not enough yet ([Unit 24](https://sleepycloud-06.github.io/Notes/courses/chem-201/unit24-energy.html) has the alternatives). For **{CH4}** it works better: a tank filled with MOF at 65 bar holds as much as an empty tank at 250 bar. Dangerous gases such as {AsH3} are already sold in cylinders filled with MOF, below 1 bar. If the cylinder leaks, air goes in and nothing comes out.
+= {H2} 的结合只有 4 到 10 kJ/mol。在 77 K，表面大的 MOF 在 40 bar 吸附自身重量的 5 到 10 %。在室温约是 1 %。汽车需要 15 到 20 kJ/mol。开放金属位点有帮助，但还不够（替代办法见[第 24 单元](https://sleepycloud-06.github.io/Notes/courses/chem-201/unit24-energy.html)）。对 **{CH4}** 情况较好：装满 MOF 的罐子在 65 bar 容纳的量，与空罐在 250 bar 一样多。{AsH3} 这样的危险气体，已经装在填满 MOF 的钢瓶里出售，压力低于 1 bar。如果钢瓶漏了，是空气进去，什么也不出来。
+
+(The 8th edition prints the pressures for {H2} in “kbar”. It must be **bar**.)
+= （第 8 版把 {H2} 的压力印成了“kbar”。应当是 **bar**。）
+
+Water, medicine, catalysts
+= 水、药物、催化剂
+
+**Water from desert air:** some MOFs fill with water at 10 to 30 % humidity in a step and give it off at 80 °C, heated by the sun.
+= **从沙漠空气取水：** 一些 MOF 在 10 到 30 % 的湿度下以一个台阶装满水，再由太阳加热到 80 °C 放出来。
+
+**Medicine:** ibuprofen fills the pores of an iron MOF and comes out over days.
+= **药物：** 布洛芬填满一种铁 MOF 的孔，几天里慢慢出来。
+
+**Catalysis:** free metal sites, acids on linkers, or metal grains in the pores. The pore lets only fitting molecules in. If the linkers are chiral, one hand of the product is preferred.
+= **催化：** 开放金属位点、连接体上的酸，或孔里的金属颗粒。孔只让合适的分子进来。如果连接体有手性，产物就偏向一种手性。
+
+**Sensors:** the framework glows, and a guest puts the light out or changes its color.
+= **传感器：** 骨架发光，客人使光熄灭，或改变它的颜色。
+
+**“Record surface, record capture.”** Surface counts at high pressure. At low pressure the strength of binding counts.
+= **“表面的纪录，就是捕集的纪录。”** 高压下起作用的是表面。低压下起作用的是结合的强弱。
+
+**“Strong binding saves energy.”** It must be paid back at release.
+= **“结合强就节省能量。”** 释放时必须还回去。
+
+**“Selectivity is a matter of size.”** {CO2}, {N2} and {O2} differ by less than 0.04 nm. Charge distribution does most of the work.
+= **“选择性是大小的问题。”** {CO2}、{N2} 和 {O2} 相差不到 0.04 nm。大部分工作靠电荷分布完成。
+
+Isotherm
+= 等温线
+
+working capacity
+= 工作容量
+
+uptake at capture − uptake at release
+= 捕集时的吸附量 − 释放时的吸附量
+
+step
+= 步骤
+
+ideal, if it lies between the two
+= 理想，如果落在两者之间
+
+chimney
+= 烟囱
+
+0.1 bar, 40–50 kJ/mol
+= 0.1 bar，40–50 kJ/mol
+
+air
+= 空气
+
+0.0004 bar, amines, 60–100 kJ/mol
+= 0.0004 bar，胺，60–100 kJ/mol
+
+always there
+= 总是在场
+
+Material A takes up 8 mmol/g of {CO2} at 1 bar and 1 at 0.15 bar. Material B takes up 4 and 3. Which one do you choose for a chimney (0.15 bar)?
+= 材料 A 在 1 bar 吸附 8 mmol/g {CO2}，在 0.15 bar 吸附 1。材料 B 吸附 4 和 3。用于烟囱（0.15 bar），你选哪一种？
+
+pressure
+= 压力
+
+**B**: 3 against 1 mmol/g. The value at 1 bar does not matter.
+= **B**：3 对 1 mmol/g。1 bar 时的数值无关紧要。
+
+Why do {Li+} ions in a zeolite hold {N2} better than {O2}, although {O2} is slimmer?
+= {O2} 更苗条，为什么沸石里的 {Li+} 离子却把 {N2} 抓得比 {O2} 牢？
+
+quadrupole
+= 四极矩
+
+The **quadrupole moment** of {N2} (1.52) is four times that of {O2} (0.39). It feels the field of the small ion more.
+= {N2} 的**四极矩**（1.52）是 {O2}（0.39）的四倍。它更能感受到小离子的电场。
+
+How does one regenerate a sorbent? Name two ways and one disadvantage of each.
+= 怎样使吸附剂再生？说出两种办法，以及各自的一个缺点。
+
+swing
+= 变压或变温
+
+**Pressure swing:** lower the pressure. Fast, but needs pumps, and for thin gases the vacuum is expensive. **Temperature swing:** heat it. Works for strong binding, but costs heat and time and wears out the material.
+= **变压：** 降低压力。快，但需要泵，对稀薄的气体，真空很贵。**变温：** 加热。对强的结合也有效，但花费热量和时间，并损耗材料。
+
+{CO2} and water both come to a free {Mg^2+} site. Who wins, and why?
+= {CO2} 和水都来到一个开放的 {Mg^2+} 位点。谁赢，为什么？
+
+hard acid
+= 硬酸
+
+**Water.** {Mg^2+} is hard, and water is a hard, strong donor (about 80 against 47 kJ/mol).
+= **水。** {Mg^2+} 是硬的，水是硬的强给体（约 80 对 47 kJ/mol）。
+
+An amine MOF takes up 3.0 mmol/g with 70 kJ/mol. How much heat is needed to release the {CO2} of 1 kg? Compare with heating 1 kg of solid by 80 K (1.5 kJ/(kg K)).
+= 一种含胺的 MOF 吸附 3.0 mmol/g，吸附热 70 kJ/mol。要放出 1 kg 里的 {CO2} 需要多少热？与把 1 kg 固体加热 80 K 比较（1.5 kJ/(kg K)）。
+
+3.0 mol × 70 = **210 kJ**. Heating the solid: 1.5 × 80 = **120 kJ**. The second part brings nothing. This is why a large *working* capacity and a small temperature step are so important.
+= 3.0 mol × 70 = **210 kJ**。加热固体：1.5 × 80 = **120 kJ**。后一部分什么也没换来。所以大的*工作*容量和小的温度步幅非常重要。
+
+// ---------- Exam-style problems ----------
+
+new problems, modelled on the exercises in Weller
+= 新题，仿照 Weller 的习题
+
+Write numbers wherever you can: a share of surface atoms, a gap, a charge balance. The code beside each button names the model: **W28.3** is exercise 28.3 in Weller. The materials and numbers are new.
+= 凡是能写数字的地方就写数字：表面原子的比例、带隙、电荷平衡。每个按钮旁的代号说明它仿的是哪一道：**W28.3** 是 Weller 的习题 28.3。材料和数字都是新的。
+
+Small grains
+= 小颗粒
+
+Surface: 6/D, share of outer atoms.
+= 表面：6/D，外层原子的比例。
+
+Synthesis: nuclei first, growth later, a cap.
+= 合成：先成核，后生长，再封端。
+
+Property: surface or quantum effect?
+= 性质：表面效应还是量子效应？
+
+Frameworks
+= 骨架
+
+Tetrahedra or nodes and linkers.
+= 四面体，或节点和连接体。
+
+Charge balance: what sits in the pores?
+= 电荷平衡：孔里有什么？
+
+Window size, then binding strength.
+= 先看窗口大小，再看结合强弱。
+
+Words with a twin
+= 成对的词
+
+PVD and CVD micro (below 2 nm) and meso (2 to 50 nm) class I (weak) and class II (covalent)
+= PVD 和 CVD 微孔（低于 2 nm）和介孔（2 到 50 nm） 第一类（弱）和第二类（共价）
+
+(a) Compare the surface of one 20 nm sphere and one 400 nm sphere. (b) Compare the surface of equal masses. (c) Which of the two is a nanoparticle? (d) What else must be true for a “nanomaterial” in the strict sense? Give an example for {Fe3O4}.
+= (a) 比较一个 20 nm 的球和一个 400 nm 的球的表面。(b) 比较质量相同时的表面。(c) 两者中哪个是纳米颗粒？(d) 严格意义上的“纳米材料”还必须满足什么？以 {Fe3O4} 为例。
+
+like W28.1
+= 仿 W28.1
+
+(a) πD²: ratio (400/20)² = 400. The large one has **400 times** more.
+= (a) πD²：比值 (400/20)² = 400。大的是小的 **400 倍**。
+
+(b) 6/(ρD): the small ones have **20 times** more per gram.
+= (b) 6/(ρD)：小的每克是大的 **20 倍**。
+
+(c) Only the 20 nm sphere (below 100 nm).
+= (c) 只有 20 nm 的球（低于 100 nm）。
+
+(d) A **new property**. {Fe3O4} below about 20 nm is superparamagnetic: each grain is one magnet that turns freely, so without a field the powder is not magnetic. Large crystals are permanent magnets.
+= (d) 一种**新的性质**。低于约 20 nm 的 {Fe3O4} 是超顺磁性的：每个颗粒是一个能自由转动的磁铁，所以没有外场时粉末没有磁性。大晶体是永磁体。
+
+(a) {NaBH4} is poured into a solution of {AgNO3} all at once. Which three stages follow, and why do the grains get nearly equal sizes? (b) What goes wrong when it is dropped in over an hour? (c) What does polyvinylpyrrolidone in the flask do? (d) After two weeks without it the average size has doubled, and the number of grains has fallen. What happened? By which factor did the number fall?
+= (a) 把 {NaBH4} 一下子倒进 {AgNO3} 溶液。接着是哪三个阶段？为什么颗粒的大小几乎相同？(b) 如果用一小时慢慢滴加，会出什么问题？(c) 烧瓶里的聚乙烯吡咯烷酮起什么作用？(d) 没有它，两周后平均大小加倍，颗粒数减少。发生了什么？颗粒数减为原来的几分之一？
+
+like W28.2–28.4
+= 仿 W28.2–28.4
+
+(a) Ag atoms form and collect in the solution. Above a threshold many **nuclei** appear in one burst. The concentration falls below the threshold, and from then on the nuclei only **grow**, all for the same time.
+= (a) 生成 Ag 原子，在溶液里积累。超过阈值时，一次爆发出现许多**晶核**。浓度降到阈值以下，从此晶核只**生长**，时间都一样长。
+
+(b) The threshold is crossed **again and again**. New nuclei form while old ones grow: a **broad distribution**.
+= (b) **一次又一次**地越过阈值。旧的在生长，新的晶核又形成：**大小分布很宽**。
+
+(c) Its C=O groups bind to silver. It is a **stabilizer**: keeps grains apart, slows growth.
+= (c) 它的 C=O 基团与银结合。它是**稳定剂**：把颗粒隔开，使生长变慢。
+
+(d) **Ostwald ripening**: small grains dissolved, large ones grew. The mass is the same, the volume of each grain 2³ = 8 times larger: **8 times fewer** grains.
+= (d) **Ostwald 熟化**：小颗粒溶解了，大的长大了。质量不变，每个颗粒的体积是原来的 2³ = 8 倍：颗粒数只有原来的 **1/8**。
+
+(a) Draw a CdS@ZnS particle in words and say what the shell does. (b) Describe a way from solution. (c) Two {TiO2} powders, one from a flame, one from solution with a stabilizer, show grains of 20 nm in the electron microscope. In water light scattering finds 22 nm for one and 250 nm for the other. Which is which? (d) Why does ultrasound not help?
+= (a) 用文字描述一个 CdS@ZnS 颗粒，并说明壳的作用。(b) 描述一条由溶液制备的路线。(c) 两种 {TiO2} 粉末，一种来自火焰，一种来自加稳定剂的溶液，在电子显微镜里都显示 20 nm 的颗粒。在水里，光散射测得一种是 22 nm，另一种是 250 nm。哪个是哪个？(d) 超声为什么没有用？
+
+like W28.5, W28.6
+= 仿 W28.5, W28.6
+
+(a) A sphere of CdS, covered by a few layers of ZnS (larger gap). The shell **closes unfinished bonds** and locks electron and hole in.
+= (a) CdS 的球，外面盖着几层 ZnS（带隙较大）。壳**封住未完成的键**，并把电子和空穴锁在里面。
+
+(b) Make CdS from {Cd^2+} and {S^2-} with a stabilizer. Then add {Zn^2+} and {S^2-} **slowly**, below the threshold for new nuclei.
+= (b) 用稳定剂由 {Cd^2+} 和 {S^2-} 制 CdS。再**慢慢**加入 {Zn^2+} 和 {S^2-}，保持在形成新晶核的阈值以下。
+
+(c) 22 nm: from **solution**. The stabilizer keeps the grains apart. 250 nm: from the **flame**. Light scattering sees whole lumps.
+= (c) 22 nm：来自**溶液**。稳定剂把颗粒隔开。250 nm：来自**火焰**。光散射看到的是整团。
+
+(d) In the hot flame the grains have **grown together** at the contact points through Ti–O–Ti bonds: hard lumps. Ultrasound separates only soft lumps, which van der Waals forces hold.
+= (d) 在热的火焰里，颗粒在接触点通过 Ti–O–Ti 键**长到了一起**：成为硬的团块。超声只能分开由范德华力结合的软团块。
+
+Dots of InP (gap of the large crystal 1.34 eV) emit at 530 and 620 nm. (a) Calculate both gaps. (b) Which dots are larger? (c) Compare the levels with those of the large crystal. (d) Both are lit with 450 nm. What do you see? (e) Why does a gold sol of the same sizes not behave like this?
+= InP 的点（大晶体的带隙 1.34 eV）在 530 和 620 nm 发光。(a) 计算两个带隙。(b) 哪些点较大？(c) 与大晶体的能级比较。(d) 用 450 nm 照射两者。你看到什么？(e) 为什么同样大小的金溶胶不会这样？
+
+like W28.8
+= 仿 W28.8
+
+(b) Those with 620 nm: the smaller shift.
+= (b) 发 620 nm 的：移动较小。
+
+(c) Large crystal: continuous bands, gap 1.34 eV. Dot: a larger gap and **single levels** at the edges of the bands.
+= (c) 大晶体：连续的能带，带隙 1.34 eV。点：带隙较大，能带边缘是**单个的能级**。
+
+(d) 450 nm is 2.76 eV, above both gaps: **green and red** at the same time.
+= (d) 450 nm 是 2.76 eV，高于两个带隙：同时看到**绿光和红光**。
+
+(e) Gold has no gap. Its color comes from the **swinging of all free electrons**, which hardly depends on size.
+= (e) 金没有带隙。它的颜色来自**所有自由电子的摆动**，几乎不随大小改变。
+
+(a) Say what arrives at the surface in PVD and in CVD of TiN. (b) Which is better for coating the inside of a long tube? (c) At a higher pressure a fine dust falls on the coating. What has happened, and what do you change? (d) Copper foil in {CH4} at 1000 °C gives one layer of graphene. Which of the two methods is it, and why does it stop?
+= (a) 说明在 TiN 的 PVD 和 CVD 里，到达表面的各是什么。(b) 给长管的内壁镀膜，哪一种更好？(c) 压力较高时，有细粉落在镀层上。发生了什么，你会改变什么？(d) 铜箔在 1000 °C 的 {CH4} 里长出一层石墨烯。这是两种方法中的哪一种？为什么会停下来？
+
+like W28.7, W28.9
+= 仿 W28.7, W28.9
+
+(a) PVD: **atoms and ions** of Ti and N, or clusters, very reactive, short-lived. CVD: **stable molecules**, {TiCl4} and {NH3}, that react only on the hot surface.
+= (a) PVD：Ti 和 N 的**原子和离子**，或簇，非常活泼，寿命短。CVD：**稳定的分子** {TiCl4} 和 {NH3}，只在热的表面上反应。
+
+(b) **CVD**: molecules diffuse around corners. In PVD the atoms fly in straight lines.
+= (b) **CVD**：分子能绕过拐角扩散。在 PVD 里，原子沿直线飞。
+
+(c) **Homogeneous nucleation**: grains have formed in the gas. Lower the concentration in the gas and heat only the wall, so that nuclei form there (heterogeneous).
+= (c) **均相成核**：颗粒在气体里就形成了。降低气体的浓度，并只加热管壁，使晶核在那里形成（异相成核）。
+
+(d) CVD. {CH4} is split only by **bare copper**, and carbon does not dissolve in copper. A full layer covers it.
+= (d) CVD。只有**裸露的铜**能拆开 {CH4}，而碳不溶于铜。铺满一层就把铜盖住了。
+
+(a) Carbon black, graphite or graphene: which do you take for car tires, for the electrode of a steel furnace, for a clear electrode? Name the property that decides. (b) Which other solids can be split into single layers? Name an insulator, a semiconductor and a metal. (c) Why can boron not simply copy the honeycomb of graphene?
+= (a) 炭黑、石墨还是石墨烯：汽车轮胎、炼钢炉的电极、透明电极，各用哪一种？说出起决定作用的性质。(b) 还有哪些固体能剥成单层？说出一种绝缘体、一种半导体和一种金属。(c) 为什么硼不能简单地照抄石墨烯的蜂窝？
+
+like W28.10–28.12
+= 仿 W28.10–28.12
+
+(a) Tires: **carbon black**, round grains of 10–100 nm with a large surface that binds to rubber. Furnace: **graphite**, large crystals that conduct well along the layers and do not melt. Clear electrode: **graphene**, one layer that conducts very well in its plane and takes only 2.3 % of the light.
+= (a) 轮胎：**炭黑**，10–100 nm 的圆颗粒，表面大，能与橡胶结合。炉子：**石墨**，大晶体，沿层导电好，又不熔化。透明电极：**石墨烯**，只有一层，在平面内导电极好，只吸收 2.3 % 的光。
+
+(b) **BN** (insulator), **{MoS2}** (semiconductor), **{TaS2}** or {NbSe2} (metals).
+= (b) **BN**（绝缘体）、**{MoS2}**（半导体）、**{TaS2}** 或 {NbSe2}（金属）。
+
+(c) Boron has one electron less than carbon. A plain honeycomb would be short of electrons, so **extra B atoms** sit in some hexagons: **borophene**. Several patterns exist. It is a metal, and different along its two directions.
+= (c) 硼比碳少一个电子。单纯的蜂窝会缺电子，所以**额外的 B 原子**坐在一些六边形里：**硼烯**。有好几种图案。它是金属，而且沿两个方向的性质不同。
+
+A zeolite has the formula {Na_{4}[(AlO2)4(SiO2)92]}. (a) Si/Al? (b) How many acid sites per gram after exchange with {H+}? (c) Which element could replace Si without a change of charge, and which gives an acid: Ge, Ga, P? (d) Give the formula of a framework from Al, P and some Si, with {H+}, in which 10 % of P is replaced. (e) The H form is heated to 600 °C and loses water. What becomes of the acid sites?
+= 一种沸石的化学式是 {Na_{4}[(AlO2)4(SiO2)92]}。(a) Si/Al？(b) 用 {H+} 交换后，每克有多少酸位？(c) Ge、Ga、P：哪种元素代替 Si 时电荷不变，哪种给出酸？(d) 写出由 Al、P 和一些 Si 组成、带 {H+} 的骨架的化学式，其中 10 % 的 P 被代替。(e) 把 H 型加热到 600 °C，失去水。酸位变成什么？
+
+like W29.1–29.3
+= 仿 W29.1–29.3
+
+(b) {H4Al4Si92O192}: 4 × 1.0 + 4 × 27.0 + 92 × 28.1 + 192 × 16.0 = 5769 g/mol. 4/5769 = **0.69 mmol/g**.
+= (b) {H4Al4Si92O192}：4 × 1.0 + 4 × 27.0 + 92 × 28.1 + 192 × 16.0 = 5769 g/mol。4/5769 = **0.69 mmol/g**。
+
+(c) {Ge^4+}: no change. **{Ga^3+}**: one negative charge, so an acid. {P^5+} alone brings a positive charge.
+= (c) {Ge^4+}：没有变化。**{Ga^3+}**：一个负电荷，所以是酸。单独的 {P^5+} 带来一个正电荷。
+
+(e) Two Si–OH–Al sites give one {H2O}. An Al atom with only three O neighbors is left: a **Lewis acid** in place of two Brønsted acids.
+= (e) 两个 Si–OH–Al 位点给出一个 {H2O}。剩下只有三个 O 邻居的 Al 原子：一个 **Lewis 酸**代替了两个 Brønsted 酸。
+
+(a) A framework has nodes {Cr3O^7+} and linkers BDC^{2−}, with three linkers per node. Which charge is left, and what balances it? (b) Which MOF is more stable in moist air, with {Zn4O^6+} or with {Zr6O4(OH)4^{12+}} nodes? Two reasons. (c) Suggest two ways to put an amine into the pores. (d) When is it better to add the group after the synthesis?
+= (a) 一种骨架的节点是 {Cr3O^7+}，连接体是 BDC^{2−}，每个节点三个连接体。剩下什么电荷，由什么平衡？(b) 在潮湿的空气里，哪种 MOF 更稳定：节点是 {Zn4O^6+} 的，还是 {Zr6O4(OH)4^{12+}} 的？两个理由。(c) 提出两种把胺放进孔里的办法。(d) 什么时候在合成之后加上基团更好？
+
+like W29.4–29.6
+= 仿 W29.4–29.6
+
+(a) +7 − 6 = **+1** per node: a small anion such as {F-} or {OH-} on one Cr atom.
+= (a) 每个节点 +7 − 6 = **+1**：一个 Cr 原子上有一个 {F-} 或 {OH-} 这样的小阴离子。
+
+(b) **Zr**: hard, 4+, strong Zr–O bonds; and 12 arms per node. {Zn^2+} is four-coordinate, so water has a place to attack.
+= (b) **Zr**：硬，4+，Zr–O 键强；而且每个节点有 12 条臂。{Zn^2+} 是四配位，水有地方进攻。
+
+(c) Use a linker with an –{NH2} group from the start (**pre**). Or remove water from free metal sites and attach a **diamine** to them (**post**).
+= (c) 一开始就用带 –{NH2} 基团的连接体（**合成前**，pre）。或从开放金属位点除去水，再接上**二胺**（**合成后**，post）。
+
+(d) If the free group would **bind to the metal during the synthesis**, or would not survive the heat or acid.
+= (d) 如果自由的基团会**在合成时与金属结合**，或经受不住加热或酸。
+
+A gas has 0.12 bar {CO2} in {N2} at 40 °C. Uptake at 0.12 bar and 40 °C, and at 0.12 bar and 100 °C: X 2.2 and 0.3, Y 3.6 and 2.9, Z 0.6 and 0.1 mmol/g. (a) Working capacity in a temperature swing? (b) Which do you choose? (c) Order the heats of adsorption. (d) The real gas has 6 % water. X loses 80 % of its uptake in it. What kind of site does X probably have, and what would you try next?
+= 一种气体含 0.12 bar {CO2}，其余是 {N2}，40 °C。在 0.12 bar、40 °C 和 0.12 bar、100 °C 的吸附量：X 2.2 和 0.3，Y 3.6 和 2.9，Z 0.6 和 0.1 mmol/g。(a) 变温过程的工作容量？(b) 你选哪一种？(c) 给吸附热排序。(d) 真实气体含 6 % 水。X 在其中失去 80 % 的吸附量。X 大概有哪种位点？你接下来会试什么？
+
+like W29.6, beyond the book
+= 仿 W29.6，书外内容
+
+(a) X **1.9**, Y **0.7**, Z **0.5** mmol/g.
+= (a) X **1.9**，Y **0.7**，Z **0.5** mmol/g。
+
+(b) **X**. Y holds more but does not let go.
+= (b) **X**。Y 吸得更多，却不放手。
+
+(c) Y > X > Z. The stronger the binding, the higher the temperature at which it still holds.
+= (c) Y > X > Z。结合越强，到越高的温度仍抓得住。
+
+(d) **Free metal sites**: water binds to them more strongly. Next: put **amines** on these sites, or use a framework with greasy pores and no free sites, or dry the gas first (which costs energy).
+= (d) **开放金属位点**：水与它们结合得更强。接下来：在这些位点上放**胺**，或用孔壁油性、没有开放位点的骨架，或先把气体干燥（这要付出能量）。
+
+Order of topics, section numbers and notation follow M. Weller et al., *Inorganic Chemistry*, 8th ed. (Oxford, 2025), chapters 25, 28 and 29. Sizes of quantum dots follow a published calibration curve for CdSe. Uptake values are typical literature values. The card on COFs and HOFs and parts of section 7 go beyond the book and say so. The explanations, drawings and problems were written for these notes.
+= 主题的次序、节的编号和符号都按照 M. Weller 等人的 *Inorganic Chemistry*，第 8 版（Oxford，2025），第 25、28 和 29 章。量子点的大小依照已发表的 CdSe 校准曲线。吸附量是典型的文献数值。关于 COF 和 HOF 的卡片，以及第 7 节的一部分，超出了书的范围，并已注明。讲解、图和题目都是为这些笔记写的。

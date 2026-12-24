@@ -242,6 +242,7 @@ window.CATALOG = {
           "file": "self-check.html",
           "title": "Self-Check: Which Units Do I Need?",
           "covers": "A self-check over the whole course: 65 questions on all 24 units, each with a link to the section that explains it, and the main rules of the course on eight cards.",
+          "zh": "整门课的自测：覆盖全部 24 个单元的 65 道题，每道都链接到讲解它的那一节，另有八张卡片写着这门课的主要规则。",
           "topics": ["self-check", "review of all units", "configurations", "molecular orbitals", "point groups", "unit cells", "acids", "Latimer diagram", "Wade's rules", "isomers", "ligand field", "spectra", "reaction mechanisms", "18-electron rule", "choosing a method", "main groups", "d block", "lanthanoids", "spinel", "enzymes", "catalysis", "MOF and HOF", "band gaps", "batteries", "自测", "总复习", "查漏补缺"],
           "updated": "2026-12-23"
         },
@@ -417,6 +418,7 @@ window.CATALOG = {
           "file": "unit22-catalysis-green.html",
           "title": "Unit 22: Catalysis and Green Chemistry",
           "covers": "Weller chapters 27 and 31: the twelve principles, E-factor and atom economy, hazard and risk, alkene metathesis, asymmetric hydrogenation, hydroformylation, Wacker and Sharpless oxidation, palladium couplings, carbonylation, solid catalysts, ammonia, sulfuric acid and Fischer–Tropsch, the catalytic converter, zeolites and polymerization, with problems in exam style.",
+          "zh": "Weller 第 27 和 31 章：十二条原则、E 因子和原子经济性、危害和风险、烯烃复分解、不对称氢化、氢甲酰化、Wacker 氧化和 Sharpless 氧化、钯偶联、羰基化、固体催化剂、氨、硫酸和 Fischer–Tropsch、汽车催化转化器、沸石和聚合，附考试风格的题。",
           "topics": ["green chemistry", "E-factor", "atom economy", "hazard", "risk", "supercritical CO2", "ionic liquid", "catalyst", "turnover frequency", "metathesis", "Grubbs", "hydrogenation", "enantiomeric excess", "hydroformylation", "Wacker process", "Sharpless epoxidation", "Heck", "Suzuki", "Monsanto process", "Cativa", "heterogeneous catalysis", "chemisorption", "volcano plot", "Haber–Bosch", "contact process", "Fischer–Tropsch", "catalytic converter", "zeolite", "shape selectivity", "Ziegler–Natta", "metallocene", "tacticity", "绿色化学", "催化", "原子经济性", "沸石", "聚合"],
           "updated": "2026-12-23"
         },
@@ -424,6 +426,7 @@ window.CATALOG = {
           "file": "unit23-nano-and-porous.html",
           "title": "Unit 23: Nanomaterials and Porous Frameworks",
           "covers": "Weller chapters 28 and 29 (with 25.16 and 25.17): surface and size, nucleation and growth, gold and silver particles, quantum dots, plasmons, nanotubes, graphene, quantum wells, mesoporous silica and composites, zeolites and clays, metal–organic frameworks, isotherms, gas storage and carbon capture, with problems in exam style.",
+          "zh": "Weller 第 28 和 29 章（加 25.16 和 25.17）：表面和大小、成核和生长、金和银的颗粒、量子点、等离激元、纳米管、石墨烯、量子阱、介孔二氧化硅和复合材料、沸石和黏土、金属有机框架、等温线、储气和碳捕集，附考试风格的题。",
           "topics": ["nanoparticle", "surface-to-volume ratio", "nucleation", "Ostwald ripening", "capping agent", "core–shell", "quantum dot", "quantum confinement", "plasmon", "carbon nanotube", "graphene", "quantum well", "superlattice", "mesoporous silica", "MCM-41", "zeolite", "Löwenstein rule", "structure-directing agent", "ion exchange", "molecular sieve", "clay", "titanosilicate", "ETS-10", "MOF", "MOF-5", "HKUST-1", "ZIF-8", "UiO-66", "COF", "HOF", "isotherm", "working capacity", "carbon capture", "纳米材料", "量子点", "石墨烯", "沸石", "金属有机框架", "吸附"],
           "updated": "2026-12-23"
         },
@@ -431,6 +434,7 @@ window.CATALOG = {
           "file": "unit24-energy.html",
           "title": "Unit 24: Energy Materials",
           "covers": "Weller chapter 30 (with 25.7, 25.8 and 25.15): pigments, transparent conductors, phosphors and LEDs, solar cells, photocatalytic water splitting, thermoelectrics, ion conductors and fuel cells, permanent magnets, magnetoresistance, superconductors, lithium and sodium batteries, and hydrogen storage, with problems in exam style.",
+          "zh": "Weller 第 30 章（加 25.7、25.8 和 25.15）：颜料、透明导体、荧光粉和 LED、太阳能电池、光催化分解水、热电材料、离子导体和燃料电池、永磁体、磁电阻、超导体、锂电池和钠电池，以及储氢，附考试风格的题。",
           "topics": ["pigment", "band gap", "charge transfer", "phosphor", "LED", "indium tin oxide", "solar cell", "p–n junction", "direct band gap", "perovskite solar cell", "photocatalyst", "water splitting", "Z-scheme", "thermoelectric", "ion conductor", "YSZ", "solid oxide fuel cell", "ferrite", "permanent magnet", "Nd2Fe14B", "magnetoresistance", "double exchange", "superconductor", "YBCO", "Meissner effect", "lithium-ion battery", "LiCoO2", "LiFePO4", "sodium-ion battery", "hydrogen storage", "MgH2", "NaAlH4", "能源材料", "太阳能电池", "超导体", "锂离子电池", "储氢"],
           "updated": "2026-12-23"
         }

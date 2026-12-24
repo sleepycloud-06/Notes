@@ -1,0 +1,2051 @@
+// The Chinese of chem-201/unit22-catalysis-green.html: a text of the note, and below it its Chinese. See AGENTS.md, “English and Chinese”.
+
+Chem 201 · Study note · Weller chapters 27 and 31
+= Chem 201 · 学习笔记 · Weller 第 27 和 31 章
+
+Unit 22: Catalysis and Green Chemistry
+= 第 22 单元：催化和绿色化学
+
+About nine of ten chemical products meet a catalyst on their way. A good catalyst saves heat, saves steps, and makes one product instead of five. So it does what green chemistry asks for. This unit first gives you numbers to judge a process, and then shows how catalysts work: single molecules in solution, metal surfaces, and the pores of a zeolite.
+= 十种化工产品里，约有九种在途中遇到过催化剂。好的催化剂节省热量，节省步骤，并且只制造一种产物，而不是五种。所以它做的正是绿色化学所要求的。这个单元先给你评判一个过程的数字，再说明催化剂怎样工作：溶液里的单个分子、金属表面，以及沸石的孔。
+
+Follows the order of topics in Weller, Rourke, Armstrong, Lancaster and Overton, *Inorganic Chemistry*, 8th ed., chapters 27 and 31. A tag such as **Weller 31.9** names the section to read alongside. The blocks marked 讲解 explain each idea once more in Chinese, and the last section has new problems in exam style.
+= 主题的次序按照 Weller、Rourke、Armstrong、Lancaster 和 Overton 的 *Inorganic Chemistry*，第 8 版，第 27 和 31 章。**Weller 31.9** 这样的标记告诉你该同时读哪一节。标着“讲解”的部分把每个想法换一种说法再讲一遍，最后一节是考试风格的新题。
+
+**You need** the elementary steps and the cycles of [Unit 12](https://sleepycloud-06.github.io/Notes/courses/chem-201/unit12-organometallics.html), Brønsted and Lewis acids ([Unit 5](https://sleepycloud-06.github.io/Notes/courses/chem-201/unit5-acids-and-bases.html)), and a little thermodynamics.
+= **你需要**[第 12 单元](https://sleepycloud-06.github.io/Notes/courses/chem-201/unit12-organometallics.html)的基元步骤和催化循环、Brønsted 酸和 Lewis 酸（[第 5 单元](https://sleepycloud-06.github.io/Notes/courses/chem-201/unit5-acids-and-bases.html)），以及一点热力学。
+
+**By the end** you can calculate an E-factor and an atom economy, say what a catalyst can and cannot do, draw the cycles of hydroformylation and metathesis, explain a volcano plot, justify the conditions of the ammonia process, and explain shape selectivity and tacticity.
+= **学完之后**，你能计算 E 因子和原子经济性，说出催化剂能做什么、不能做什么，画出氢甲酰化和复分解的循环，解释火山图，说明合成氨条件的理由，并解释择形性和立构规整性。
+
+**The idea in one line:** a catalyst holds the molecules tightly enough to change them and loosely enough to let them go.
+= **一句话说完：** 催化剂把分子抓得够紧，能改变它们；又抓得够松，能放它们走。
+
+**How the unit hangs together:** sections 1 and 2 are about green chemistry. Sections 3 and 4 are about catalysts in solution, sections 5 and 6 about surfaces and the large processes, section 7 about pores and polymers. Section 8 has longer problems.
+= **这个单元怎样连起来：** 第 1、2 节讲绿色化学。第 3、4 节讲溶液里的催化剂，第 5、6 节讲表面和大型工业过程，第 7 节讲孔和聚合物。第 8 节是较长的题。
+
+**What is not repeated here:** the cycles of Wilkinson’s catalyst, the Monsanto process, cross-coupling and the Wacker process are drawn in [Unit 12](https://sleepycloud-06.github.io/Notes/courses/chem-201/unit12-organometallics.html). Here you find what comes after them.
+= **这里不再重复的内容：** Wilkinson 催化剂、Monsanto 法、交叉偶联和 Wacker 法的循环画在[第 12 单元](https://sleepycloud-06.github.io/Notes/courses/chem-201/unit12-organometallics.html)。这里讲的是它们之后的内容。
+
+// ---------- Two numbers for a process ----------
+
+Two numbers for a process
+= 评判一个过程的两个数字
+
+Weller 27.1–27.2 · waste and atoms
+= Weller 27.1–27.2 · 废物和原子
+
+Yield does not tell everything
+= 产率没有说明一切
+
+A chemist is proud of a yield of 95 %. But the yield looks only at one reactant. It says nothing about the salt, the solvent and the acid that go into the drain. Two other numbers do.
+= 化学家为 95 % 的产率自豪。但产率只看一种反应物。对流进下水道的盐、溶剂和酸，它什么也没说。另外两个数字才说明这些。
+
+**E-factor** = mass of waste / mass of product
+= **E 因子** = 废物的质量 / 产物的质量
+
+industry
+= 工业部门
+
+product per year
+= 每年的产量
+
+E-factor
+= E 因子
+
+oil refining
+= 炼油
+
+up to 10<tspan dy="-4.7" font-size="9.6">8</tspan><tspan dy="4.7"> t</tspan>
+= 可达 10<tspan dy="-4.7" font-size="9.6">8</tspan><tspan dy="4.7"> t</tspan>
+
+below 0.1
+= 低于 0.1
+
+bulk chemicals
+= 大宗化学品
+
+up to 10<tspan dy="-4.7" font-size="9.6">6</tspan><tspan dy="4.7"> t</tspan>
+= 可达 10<tspan dy="-4.7" font-size="9.6">6</tspan><tspan dy="4.7"> t</tspan>
+
+1 to 5
+= 1 到 5
+
+fine chemicals
+= 精细化学品
+
+up to 10<tspan dy="-4.7" font-size="9.6">4</tspan><tspan dy="4.7"> t</tspan>
+= 可达 10<tspan dy="-4.7" font-size="9.6">4</tspan><tspan dy="4.7"> t</tspan>
+
+5 to 50
+= 5 到 50
+
+medicines
+= 药品
+
+up to 10<tspan dy="-4.7" font-size="9.6">3</tspan><tspan dy="4.7"> t</tspan>
+= 可达 10<tspan dy="-4.7" font-size="9.6">3</tspan><tspan dy="4.7"> t</tspan>
+
+25 to 100 and more
+= 25 到 100 以上
+
+The more complicated the molecule, the more steps, and the more waste per kilogram. A refinery earns little per ton and cannot afford waste.
+= 分子越复杂，步骤越多，每千克的废物也越多。炼油厂每吨赚得很少，浪费不起。
+
+Atom economy
+= 原子经济性
+
+The E-factor is *measured* in the factory. The atom economy can be calculated from the equation, before anybody goes to the laboratory:
+= E 因子是在工厂里*测量*的。原子经济性（atom economy）在有人走进实验室之前，就能从方程式算出来：
+
+**atom economy** = molar mass of the product / sum of the molar masses of all reactants
+= **原子经济性** = 产物的摩尔质量 / 所有反应物摩尔质量之和
+
+ethylene oxide, old
+= 环氧乙烷，旧法
+
+with Cl<tspan dy="3.1" font-size="8.9">2</tspan><tspan dy="-3.1"> and lime</tspan>
+= 用 Cl<tspan dy="3.1" font-size="8.9">2</tspan><tspan dy="-3.1"> 和石灰</tspan>
+
+iron from ore
+= 由矿石炼铁
+
+with CO
+= 用 CO
+
+ethylene oxide, new
+= 环氧乙烷，新法
+
+with O<tspan dy="3.1" font-size="8.9">2</tspan><tspan dy="-3.1"> on silver</tspan>
+= 用 O<tspan dy="3.1" font-size="8.9">2</tspan><tspan dy="-3.1">，银催化</tspan>
+
+product
+= 产物
+
+waste, even at 100 % yield
+= 废物，即使产率是 100 %
+
+Even with a perfect yield the old way to ethylene oxide wastes three quarters of the mass.
+= 即使产率完美，环氧乙烷的旧法也浪费四分之三的质量。
+
+Ethylene oxide, old and new
+= 环氧乙烷，旧法和新法
+
+**Old way** (chlorine and lime, all steps added): {C2H4} + {Cl2} + {Ca(OH)2} -> {C2H4O} + {CaCl2} + {H2O}.
+= **旧法**（氯气和石灰，各步相加）：{C2H4} + {Cl2} + {Ca(OH)2} -> {C2H4O} + {CaCl2} + {H2O}。
+
+**Atom economy:** 44/(28 + 71 + 74) = **26 %**.
+= **原子经济性：** 44/(28 + 71 + 74) = **26 %**。
+
+**Waste:** 111 g of {CaCl2} and 18 g of water for 44 g of product. Counting only the salt, that is 2.5 kg per kg. In practice it was 3.5 kg, because the yield was not perfect.
+= **废物：** 每 44 g 产物有 111 g {CaCl2} 和 18 g 水。只算盐，每 kg 产物是 2.5 kg。实际上是 3.5 kg，因为产率并不完美。
+
+**New way** (silver catalyst): 2 {C2H4} + {O2} -> 2 {C2H4O}. All atoms are in the product: **100 %**.
+= **新法**（银催化剂）：2 {C2H4} + {O2} -> 2 {C2H4O}。所有原子都在产物里：**100 %**。
+
+**What made it possible?** A catalyst. It opened a direct way.
+= **靠什么做到的？** 靠催化剂。它打开了一条直路。
+
+Reactions of the type A + B -> C are the best ones: additions, polymerizations, {N2} + 3 {H2}. In A + B -> C + D something is always left over.
+= A + B -> C 型的反应最好：加成、聚合、{N2} + 3 {H2}。在 A + B -> C + D 里，总有东西剩下。
+
+The same product, two processes: {TiO2}
+= 同一种产品，两种工艺：{TiO2}
+
+White paint, paper and toothpaste contain {TiO2}. There are two ways to clean the ore.
+= 白漆、纸和牙膏含有 {TiO2}。提纯矿石有两种办法。
+
+sulfate process
+= 硫酸法
+
+chloride process
+= 氯化法
+
+idea
+= 想法
+
+dissolve FeTiO<tspan dy="3.4" font-size="9.6">3</tspan><tspan dy="-3.4"> in H</tspan><tspan dy="3.4" font-size="9.6">2</tspan><tspan dy="-3.4">SO</tspan><tspan dy="3.4" font-size="9.6">4</tspan><tspan dy="-3.4">,</tspan>
+= 用 H<tspan dy="3.4" font-size="9.6">2</tspan><tspan dy="-3.4">SO</tspan><tspan dy="3.4" font-size="9.6">4</tspan><tspan dy="-3.4"> 溶解 FeTiO</tspan><tspan dy="3.4" font-size="9.6">3</tspan><tspan dy="-3.4">，</tspan>
+
+let TiO<tspan dy="3.4" font-size="9.6">2</tspan><tspan dy="-3.4"> fall out</tspan>
+= 使 TiO<tspan dy="3.4" font-size="9.6">2</tspan><tspan dy="-3.4"> 析出</tspan>
+
+make TiCl<tspan dy="3.4" font-size="9.6">4</tspan><tspan dy="-3.4"> gas, distill it,</tspan>
+= 制成 TiCl<tspan dy="3.4" font-size="9.6">4</tspan><tspan dy="-3.4"> 气体，蒸馏，</tspan>
+
+burn it in O<tspan dy="3.4" font-size="9.6">2</tspan>
+= 再燃烧，用 O<tspan dy="3.4" font-size="9.6">2</tspan>
+
+waste per ton
+= 每吨的废物
+
+3–4 t of iron sulfate, 8 t
+= 3–4 t 硫酸铁，8 t
+
+of dilute acid
+= 稀酸
+
+little solid, Cl<tspan dy="3.4" font-size="9.6">2</tspan><tspan dy="-3.4"> goes</tspan>
+= 固体很少，Cl<tspan dy="3.4" font-size="9.6">2</tspan>
+
+round in a circle
+= 循环使用
+
+energy
+= 能量
+
+five times as much
+= 五倍
+
+less
+= 较少
+
+weak point
+= 弱点
+
+dirty
+= 脏
+
+needs a better ore; ½ t
+= 需要较好的矿石；每吨
+
+of CO<tspan dy="3.4" font-size="9.6">2</tspan><tspan dy="-3.4"> per ton</tspan>
+= 放出 ½ t CO<tspan dy="3.4" font-size="9.6">2</tspan>
+
+The chloride process wins because its helper, chlorine, comes back:
+= 氯化法胜出，因为它的帮手氯会回来：
+
+{TiO2} + 2 {Cl2} + C -> {TiCl4} + {CO2} and then {TiCl4} + {O2} -> {TiO2} + 2 {Cl2}
+= {TiO2} + 2 {Cl2} + C -> {TiCl4} + {CO2}，然后 {TiCl4} + {O2} -> {TiO2} + 2 {Cl2}
+
+**“100 % yield means no waste.”** The other products of the equation are waste, too.
+= **“产率 100 % 就没有废物。”** 方程式里的其他产物也是废物。
+
+**“The atom economy includes the solvent.”** It does not. This is its weak point. The E-factor does, if the solvent is not recycled.
+= **“原子经济性包括溶剂。”** 不包括。这是它的弱点。如果溶剂不回收，E 因子会把它算进去。
+
+**“Several steps: multiply the atom economies.”** Add all reactants of all steps, and compare them with the final product.
+= **“有好几步：把原子经济性相乘。”** 应当把所有步骤的全部反应物加起来，再与最终产物比较。
+
+Three numbers
+= 三个数字
+
+yield
+= 产率
+
+real / possible
+= 实际的 / 可能的
+
+atom economy
+= 原子经济性
+
+M(product) / sum of M(reactants)
+= M（产物）/ M（反应物）之和
+
+waste / product, measured
+= 废物 / 产物，实测
+
+Best type
+= 最好的类型
+
+always below
+= 总是低于
+
+Calculate the atom economy for {H2} from methane and steam, {CH4} + 2 {H2O} → {CO2} + 4 {H2}.
+= 计算由甲烷和水蒸气制 {H2} 的原子经济性，{CH4} + 2 {H2O} → {CO2} + 4 {H2}。
+
+molar masses
+= 摩尔质量
+
+8.1/(16.0 + 36.0) = **15.5 %**. The waste is {CO2}.
+= 8.1/(16.0 + 36.0) = **15.5 %**。废物是 {CO2}。
+
+A process makes 1 kg of a medicine and 80 kg of waste. What is its E-factor? How could solvent recycling change it?
+= 一种工艺制造 1 kg 药物，产生 80 kg 废物。它的 E 因子是多少？回收溶剂会怎样改变它？
+
+definition
+= 定义
+
+**80**. Most of this waste is usually solvent. If 90 % of 70 kg of solvent are recycled, 17 kg are left: E = 17.
+= **80**。这些废物大多通常是溶剂。如果 70 kg 溶剂回收 90 %，就剩下 17 kg：E = 17。
+
+Which has the better atom economy: {C6H5CH=CH2} by dehydrogenation of ethylbenzene, or from {C6H5CH2CH2Br} with KOH?
+= {C6H5CH=CH2} 由乙苯脱氢制得，或由 {C6H5CH2CH2Br} 与 KOH 制得，哪一种的原子经济性更好？
+
+elimination
+= 消除
+
+Dehydrogenation: 104/106 = **98 %**, only {H2} is lost. Elimination: 104/(185 + 56) = **43 %** (KBr and water).
+= 脱氢：104/106 = **98 %**，只失去 {H2}。消除：104/(185 + 56) = **43 %**（KBr 和水）。
+
+Is an E-factor of 0 possible?
+= E 因子可能是 0 吗？
+
+think of a type
+= 想一想反应类型
+
+In principle, for an addition with 100 % yield **without solvent**, or with one that is recycled completely. Polymerization of ethene in the gas phase comes close.
+= 原则上可能：产率 100 % 的加成反应，**不用溶剂**，或溶剂完全回收。乙烯的气相聚合很接近。
+
+Copper from {Cu2S} + {O2} → 2 Cu + {SO2}. Calculate the atom economy with copper as product, and with both products used.
+= 由 {Cu2S} + {O2} → 2 Cu + {SO2} 制铜。分别计算以铜为产物，以及两种产物都利用时的原子经济性。
+
+harder
+= 较难
+
+127/(159 + 32) = **66 %**. If the {SO2} is made into sulfuric acid, nearly everything is used: **100 %**. A waste is only waste as long as nobody needs it.
+= 127/(159 + 32) = **66 %**。如果把 {SO2} 制成硫酸，几乎所有东西都用上了：**100 %**。废物只在没有人需要它时才是废物。
+
+// ---------- The other ten principles ----------
+
+The other ten principles
+= 另外十条原则
+
+Weller 27.3–27.12 · hazard, solvents, energy, and life after use
+= Weller 27.3–27.12 · 危害、溶剂、能量和使用之后
+
+Hazard is not risk
+= 危害不是风险
+
+A **hazard** is what a substance *can* do. The **risk** is how likely it is to do it:
+= **危害**（hazard）是一种物质*能*造成的伤害。**风险**（risk）是它真的造成伤害的可能性：
+
+risk = hazard × exposure (how much, how often, how likely)
+= 风险 = 危害 × 暴露（多少、多频繁、多大可能）
+
+There are two ways to a safe process. One can wrap a dangerous substance in walls, alarms and rules. This lowers the exposure. But walls can fail. Or one can take **another substance**. This lowers the hazard itself, and nothing has to be guarded. Green chemistry prefers the second way.
+= 有两条路通向安全的工艺。可以用墙、警报和规章把危险物质包起来。这降低暴露。但墙会失效。或者换用**另一种物质**。这降低危害本身，什么都不用防护。绿色化学选第二条路。
+
+The list, with examples from inorganic chemistry
+= 这份清单，配无机化学的例子
+
+principle
+= 原则
+
+example
+= 例子
+
+1 prevent waste
+= 1 防止产生废物
+
+TiO<tspan dy="3.4" font-size="9.6">2</tspan><tspan dy="-3.4"> by the chloride process</tspan>
+= 用氯化法制 TiO<tspan dy="3.4" font-size="9.6">2</tspan>
+
+2 atom economy
+= 2 原子经济性
+
+ethylene oxide on silver
+= 银催化制环氧乙烷
+
+3 less dangerous reagents
+= 3 较不危险的试剂
+
+dimethyl carbonate instead of
+= 用碳酸二甲酯代替
+
+COCl<tspan dy="3.4" font-size="9.6">2</tspan><tspan dy="-3.4"> (phosgene)</tspan>
+= COCl<tspan dy="3.4" font-size="9.6">2</tspan><tspan dy="-3.4">（光气）</tspan>
+
+4 safer products
+= 4 较安全的产品
+
+NH<tspan dy="3.4" font-size="9.6">3</tspan><tspan dy="-3.4"> or CO</tspan><tspan dy="3.4" font-size="9.6">2</tspan><tspan dy="-3.4"> as a coolant instead of</tspan>
+= 用 NH<tspan dy="3.4" font-size="9.6">3</tspan><tspan dy="-3.4"> 或 CO</tspan><tspan dy="3.4" font-size="9.6">2</tspan><tspan dy="-3.4"> 作制冷剂，代替</tspan>
+
+5 safer solvents
+= 5 较安全的溶剂
+
+water, supercritical CO<tspan dy="3.4" font-size="9.6">2</tspan><tspan dy="-3.4">, no</tspan>
+= 水、超临界 CO<tspan dy="3.4" font-size="9.6">2</tspan><tspan dy="-3.4">、不用</tspan>
+
+solvent
+= 溶剂
+
+6 save energy
+= 6 节省能量
+
+ammonia with better catalysts
+= 用更好的催化剂合成氨
+
+7 renewable raw materials
+= 7 可再生的原料
+
+CO<tspan dy="3.4" font-size="9.6">2</tspan><tspan dy="-3.4"> and biomass instead of oil</tspan>
+= 用 CO<tspan dy="3.4" font-size="9.6">2</tspan><tspan dy="-3.4"> 和生物质代替石油</tspan>
+
+8 no detours
+= 8 不绕路
+
+no protecting groups
+= 不用保护基
+
+9 catalysts
+= 9 催化剂
+
+the rest of this unit
+= 本单元的其余部分
+
+10 falls apart after use
+= 10 用后能分解
+
+polylactic acid with clay
+= 加黏土的聚乳酸
+
+11 measure while it runs
+= 11 边运行边测量
+
+gas sensors of SnO<tspan dy="3.4" font-size="9.6">2</tspan>
+= 气体传感器 SnO<tspan dy="3.4" font-size="9.6">2</tspan>
+
+12 no accidents
+= 12 不出事故
+
+make a dangerous gas where it is
+= 危险气体在使用的地方制造，
+
+used, never store it
+= 从不储存
+
+**A lesson from principle 4.** CFCs were perfect coolants: not toxic, not flammable. Then it was found that they destroy ozone ([Unit 17](https://sleepycloud-06.github.io/Notes/courses/chem-201/unit17-halogens-noble-gases.html)). HFCs such as {CF3CH2F} replaced them. They leave ozone alone, but each kilogram warms the Earth like more than a ton of {CO2}. Now industry goes back to the old {NH3} and {CO2}. A very stable molecule is good in use and bad afterward.
+= **原则 4 的一个教训。** 氟氯烃曾是完美的制冷剂：无毒，不燃。后来发现它们破坏臭氧（[第 17 单元](https://sleepycloud-06.github.io/Notes/courses/chem-201/unit17-halogens-noble-gases.html)）。{CF3CH2F} 这样的氢氟烃代替了它们。它们不碰臭氧，但每千克使地球变暖的作用超过一吨 {CO2}。现在工业又回到老的 {NH3} 和 {CO2}。非常稳定的分子用起来很好，用过之后就很糟。
+
+Solvents
+= 溶剂
+
+Most of the mass in a flask is solvent, and most of the energy goes into heating and distilling it. Alternatives:
+= 烧瓶里大部分质量是溶剂，大部分能量花在加热和蒸馏它上面。替代的办法：
+
+**Water:** cheap, cannot burn. Wall paint is made with it today.
+= **水：** 便宜，不会燃烧。今天的墙面漆就是用水制的。
+
+**Supercritical {CO2}** (above 31 °C and 74 bar): flows like a gas and dissolves like a liquid. Lower the pressure, and it is gone. Nothing has to be distilled. It takes caffeine out of coffee.
+= **超临界 {CO2}**（高于 31 °C 和 74 bar）：像气体那样流动，像液体那样溶解。降低压力，它就走了。什么都不用蒸馏。它能从咖啡里提走咖啡因。
+
+**Ionic liquids:** salts that are liquid below 100 °C, because their ions are large and awkward. They have almost no vapor and do not burn. (They are not always harmless in water.)
+= **离子液体：** 低于 100 °C 就是液体的盐，因为它们的离子又大又不规则。它们几乎没有蒸气，也不燃烧。（在水里它们并不总是无害。）
+
+**No solvent:** solids react in a **ball mill**.
+= **不用溶剂：** 固体在**球磨机**里反应。
+
+Energy, raw materials, end of life
+= 能量、原料、使用之后
+
+**Energy:** the chemical industry uses 30 to 40 × 10^18 J a year, about a third of what the whole United States uses. A better catalyst allows a lower temperature.
+= **能量：** 化学工业每年用 30 到 40 × 10^18 J，约是整个美国用量的三分之一。更好的催化剂允许更低的温度。
+
+**Raw materials:** almost any plant waste can be turned into **syngas**, CO + {H2}. From this one can make nearly everything (section 6).
+= **原料：** 几乎任何植物废料都能变成**合成气**（syngas），即 CO + {H2}。由它几乎能制造一切（第 6 节）。
+
+**End of life:** a plastic bag is used for an hour and stays for centuries. Ester bonds, as in polylactic acid, are cut by water and then eaten by bacteria. Clay in the plastic speeds this up, because its OH groups start the hydrolysis.
+= **使用之后：** 一个塑料袋用一小时，却留下几百年。聚乳酸里那样的酯键会被水切断，再被细菌吃掉。塑料里的黏土使它更快，因为黏土的 OH 基团能引发水解。
+
+Judge two ways to a polycarbonate
+= 评判制造聚碳酸酯的两条路
+
+**Way A:** a diol + {COCl2} -> polymer + 2 HCl. High yield, no metal needed. But phosgene is a war gas, and HCl must be bound with base: salt waste.
+= **路线 A：** 二醇 + {COCl2} -> 聚合物 + 2 HCl。产率高，不需要金属。但光气是战争毒气，HCl 还得用碱来中和：产生废盐。
+
+**Way B:** epoxide + {CO2} -> polymer, with a chromium, cobalt or aluminum catalyst.
+= **路线 B：** 环氧化物 + {CO2} -> 聚合物，用铬、钴或铝的催化剂。
+
+**Atom economy:** B has 100 %. In poly(propylene carbonate) 44 of 102 g are {CO2}: **43 %** of the plastic.
+= **原子经济性：** B 是 100 %。在聚碳酸亚丙酯里，102 g 中有 44 g 是 {CO2}：塑料的 **43 %**。
+
+**Hazard:** in B only the epoxide is dangerous.
+= **危害：** 在 B 里只有环氧化物是危险的。
+
+**Honest limit:** plastics are far too few to change the {CO2} in the air. The gain is the avoided phosgene and oil.
+= **老实说它的限度：** 塑料的量太小，改变不了空气里的 {CO2}。得益在于避免了光气和石油。
+
+**“Natural means harmless, synthetic means dangerous.”** Look at the molecule and at the amount.
+= **“天然的就无害，合成的就危险。”** 看分子，也看用量。
+
+**“Supercritical {CO2} adds to the greenhouse effect.”** The {CO2} is taken from other processes and goes round in a circle.
+= **“超临界 {CO2} 会加剧温室效应。”** 这些 {CO2} 取自其他工艺，并循环使用。
+
+**“Biodegradable plastic vanishes in the sea.”** Polylactic acid needs warm, moist compost. In cold water it is slow.
+= **“可生物降解的塑料会在海里消失。”** 聚乳酸需要温暖潮湿的堆肥。在冷水里它分解得很慢。
+
+Risk
+= 风险
+
+risk
+= 风险
+
+hazard × exposure
+= 危害 × 暴露
+
+green way
+= 绿色的办法
+
+lower the hazard
+= 降低危害
+
+cheap, does not burn
+= 便宜，不燃烧
+
+scCO_2
+= 超临界 CO_2
+
+gone when the pressure falls
+= 压力一降就走
+
+ionic liquid
+= 离子液体
+
+no vapor
+= 没有蒸气
+
+none
+= 无
+
+ball mill
+= 球磨机
+
+Chlorine is needed in a factory. One can buy it in tank cars or make it on the spot from salt water. Which principle speaks for which way?
+= 一家工厂需要氯气。可以买整罐车的，也可以用盐水就地制造。哪条原则支持哪种做法？
+
+**Principle 12**: make it on the spot and use it at once. Then there is never a large amount that could escape.
+= **原则 12**：就地制造，立刻用掉。这样就从来没有大量氯气可以逃出来。
+
+Why are the ions of an ionic liquid large and of low symmetry?
+= 为什么离子液体的离子又大，对称性又低？
+
+lattice energy
+= 晶格能
+
+Large distances give a **small lattice energy**, and an awkward shape packs badly. So the salt melts below 100 °C.
+= 距离大，**晶格能就小**；形状不规则，堆积就差。所以这种盐在 100 °C 以下就熔化。
+
+Enzymes need no protecting groups. Why?
+= 酶不需要保护基。为什么？
+
+principle 8
+= 原则 8
+
+The pocket of an enzyme holds the molecule in **one position only**, so just one of several similar groups can react.
+= 酶的口袋**只以一种姿势**抓住分子，所以几个相似的基团里只有一个能反应。
+
+A gas sensor of {SnO2} changes its resistance when CO is present. Explain.
+= {SnO2} 气体传感器在有 CO 时电阻改变。解释原因。
+
+semiconductor
+= 半导体
+
+Oxygen on the surface has taken electrons from the solid. CO uses this oxygen to form {CO2}, and the **electrons go back** into the band. The resistance falls. ({SnO2} is an n-type semiconductor.)
+= 表面的氧从固体拿走了电子。CO 用掉这些氧，生成 {CO2}，**电子回到**能带里。电阻下降。（{SnO2} 是 n 型半导体。）
+
+A friend says: “Our process is green, because it uses only 1 % of catalyst and gives 99 % yield.” Which questions do you ask?
+= 一位朋友说：“我们的工艺是绿色的，因为只用 1 % 的催化剂，产率却有 99 %。”你会问哪些问题？
+
+What is the **atom economy**, and which by-products are there? Which **solvent**, and is it recycled? How much **energy**? Is the catalyst toxic or rare, and is it recovered? What happens to the **product** after use?
+= **原子经济性**是多少，有哪些副产物？用哪种**溶剂**，回收吗？用多少**能量**？催化剂有毒或稀有吗，回收吗？**产品**用过之后会怎样？
+
+// ---------- Catalysts in solution: alkenes ----------
+
+Catalysts in solution: alkenes
+= 溶液里的催化剂：烯烃
+
+Weller 31.1–31.3 · metathesis, hydrogenation, hydroformylation
+= Weller 31.1–31.3 · 复分解、氢化、氢甲酰化
+
+What a catalyst can and cannot do
+= 催化剂能做什么，不能做什么
+
+A catalyst opens a new way with lower barriers. It takes part, and at the end it is back. From this follow four rules:
+= 催化剂打开一条能垒较低的新路。它参与反应，最后又回来。由此得出四条规则：
+
+**It cannot change ΔG.** So it cannot change the equilibrium. An impossible reaction stays impossible.
+= **它不能改变 ΔG。** 所以它不能改变平衡。不可能的反应仍然不可能。
+
+**It speeds up both directions** by the same factor.
+= **它使两个方向**按同样的倍数加快。
+
+**It can choose.** If two products are possible, it can lower one barrier more than the other. This is **selectivity**, often more important than speed.
+= **它能选择。** 如果可能有两种产物，它能把一个能垒降得比另一个多。这就是**选择性**，常常比速度更重要。
+
+**It does not live forever.** The **turnover number** (TON) says how many cycles one molecule makes. The **turnover frequency** (TOF) is the number per second.
+= **它不会永远有效。** **转化数**（turnover number，TON）说明一个分子完成多少次循环。**转化频率**（turnover frequency，TOF）是每秒的次数。
+
+If catalyst and reactants are in one solution, the catalysis is **homogeneous**. If the catalyst is a solid in a gas or liquid, it is **heterogeneous**.
+= 如果催化剂和反应物在同一溶液里，就是**均相**（homogeneous）催化。如果催化剂是气体或液体里的固体，就是**多相**（heterogeneous）催化。
+
+homogeneous
+= 均相
+
+heterogeneous
+= 多相
+
+active places
+= 活性位点
+
+all metal atoms, all
+= 所有金属原子，全都
+
+equal
+= 相同
+
+surface only, many
+= 只有表面，许多
+
+kinds
+= 种类
+
+selectivity
+= 选择性
+
+high
+= 高
+
+often lower
+= 常常较低
+
+temperature
+= 温度
+
+below about 200 °C
+= 低于约 200 °C
+
+up to 1000 °C
+= 可达 1000 °C
+
+separation from the
+= 分离催化剂和
+
+difficult
+= 困难
+
+easy: filter it off
+= 容易：过滤
+
+Is it worth looking for a catalyst?
+= 值得去找催化剂吗？
+
+A company wants four reactions at 80 °C without electricity or light.
+= 一家公司想在 80 °C 进行四个反应，不用电，也不用光。
+
+**2 {H2O} -> 2 {H2} + {O2}:** ΔG = +474 kJ. **Impossible** for any catalyst.
+= **2 {H2O} -> 2 {H2} + {O2}：** ΔG = +474 kJ。对任何催化剂都**不可能**。
+
+**{CO2} -> C + {O2}:** ΔG = +394 kJ. **Impossible.**
+= **{CO2} -> C + {O2}：** ΔG = +394 kJ。**不可能。**
+
+**{N2} + 3 {H2} -> 2 {NH3}:** ΔG = −33 kJ at 25 °C, about −22 kJ at 80 °C. **Allowed.** A catalyst that works so cold would be a sensation.
+= **{N2} + 3 {H2} -> 2 {NH3}：** 25 °C 时 ΔG = −33 kJ，80 °C 时约 −22 kJ。**允许。** 能在这么低的温度工作的催化剂会引起轰动。
+
+**Vegetable oil + {H2}:** strongly downhill, and nickel already does it. **Yes.**
+= **植物油 + {H2}：** 能量大幅下降，镍已经能做到。**值得。**
+
+First thermodynamics, then kinetics.
+= 先看热力学，再看动力学。
+
+Trading halves: alkene metathesis
+= 交换一半：烯烃复分解
+
+Two alkenes exchange their =CHR groups. The catalyst is a metal **carbene**, M=CHR.
+= 两个烯烃交换它们的 =CHR 基团，这就是烯烃复分解（alkene metathesis）。催化剂是金属**卡宾** M=CHR。
+
+ring of four
+= 四元环
+
+metallacyclobutane
+= 金属杂环丁烷
+
+in total: A–CH=CH<tspan dy="3.4" font-size="9.6">2</tspan><tspan dy="-3.4"> + CH</tspan><tspan dy="3.4" font-size="9.6">2</tspan><tspan dy="-3.4">=CH–B → A–CH=CH–B + C</tspan><tspan dy="3.4" font-size="9.6">2</tspan><tspan dy="-3.4">H</tspan><tspan dy="3.4" font-size="9.6">4</tspan>
+= 总反应：A–CH=CH<tspan dy="3.4" font-size="9.6">2</tspan><tspan dy="-3.4"> + CH</tspan><tspan dy="3.4" font-size="9.6">2</tspan><tspan dy="-3.4">=CH–B → A–CH=CH–B + C</tspan><tspan dy="3.4" font-size="9.6">2</tspan><tspan dy="-3.4">H</tspan><tspan dy="3.4" font-size="9.6">4</tspan>
+
+ethene escapes as a gas and pulls the equilibrium to the right
+= 乙烯以气体逸出，把平衡拉向右边
+
+Y. Chauvin proposed this ring in 1971.
+= Y. Chauvin 在 1971 年提出了这个环。
+
+**Grubbs catalysts:** ruthenium. They are easy to handle and tolerate many functional groups. One phosphine must leave first to make room for the alkene. A second-generation catalyst carries an N-heterocyclic carbene in place of the other phosphine. It is a stronger σ donor, pushes the phosphine out and holds the alkene better.
+= **Grubbs 催化剂：** 钌。它们容易操作，能容忍许多官能团。必须先离开一个膦，才有位置给烯烃。第二代催化剂用一个 N-杂环卡宾代替另一个膦。它是更强的 σ 给体，能把膦推出去，把烯烃抓得更牢。
+
+**Schrock catalysts:** molybdenum or tungsten in the state +6. They are faster but sensitive to air.
+= **Schrock 催化剂：** +6 氧化态的钼或钨。它们更快，但对空气敏感。
+
+Since bonds broken and bonds made are of the same kind, ΔH is near zero. Something else must pull:
+= 断开和生成的键是同一类，所以 ΔH 接近零。必须由别的东西来拉动：
+
+kind
+= 种类
+
+what drives it
+= 靠什么推动
+
+two alkenes (cross
+= 两个烯烃（交叉
+
+metathesis)
+= 复分解）
+
+ethene escapes
+= 乙烯逸出
+
+a chain with two C=C closes to
+= 有两个 C=C 的链闭合成
+
+a ring
+= 环
+
+ethene escapes, entropy
+= 乙烯逸出，熵
+
+a strained ring opens to a
+= 有张力的环打开成
+
+polymer
+= 聚合物
+
+the strain is released
+= 释放张力
+
+Hydrogenation with only one hand
+= 只用一只手的氢化
+
+Wilkinson’s catalyst ([Unit 12](https://sleepycloud-06.github.io/Notes/courses/chem-201/unit12-organometallics.html)) adds two H atoms from one side. If the phosphine is **chiral**, the two faces of the alkene are no longer equal. One hand of the product is formed in excess:
+= Wilkinson 催化剂（[第 12 单元](https://sleepycloud-06.github.io/Notes/courses/chem-201/unit12-organometallics.html)）从一侧加上两个 H 原子。如果膦是**手性**的，烯烃的两个面就不再相同。产物的一种手性生成得更多：
+
+enantiomeric excess: **ee** = % major hand − % minor hand
+= 对映体过量：**ee** = 较多的一种的 % − 较少的一种的 %
+
+99 % of one and 1 % of the other means ee = 98 %. The drug L-dopa has been made in this way since the 1970s.
+= 一种 99 %、另一种 1 %，就是 ee = 98 %。药物左旋多巴（L-dopa）从 20 世纪 70 年代起就这样制造。
+
+One detail surprises. The alkene can bind to rhodium with either face. The two complexes are in a fast equilibrium. The *more stable* one is seen in the NMR spectrum, and it gives almost nothing. The **less stable** one reacts with {H2} much faster and gives the main product. What you can see is not always what does the work.
+= 有一个细节出人意料。烯烃能用任一个面与铑结合。这两种配合物处在快速的平衡里。*较稳定*的一种在 NMR 谱里看得到，却几乎什么也不给出。**较不稳定**的一种与 {H2} 反应快得多，给出主要产物。你能看见的，不一定是干活的那个。
+
+Adding CO and {H2}: hydroformylation
+= 加上 CO 和 {H2}：氢甲酰化
+
+Millions of tons of aldehydes are made in this way each year, for detergents and softeners. The catalyst is {HCo(CO)4}, formed from {Co2(CO)8} and {H2}, or a rhodium hydride with phosphines.
+= 每年用这种办法制造几百万吨醛，用于洗涤剂和增塑剂。催化剂是由 {Co2(CO)8} 和 {H2} 生成的 {HCo(CO)4}，或带膦的铑氢化物。
+
+binding
+= 结合
+
+insertion
+= 插入
+
+into Co–H
+= 到 Co–H 里
+
+aldehyde
+= 醛
+
+H–H splits
+= H–H 断开
+
+HCo(CO)<tspan dy="3.4" font-size="9.6">3</tspan><tspan dy="-3.4">(alkene)</tspan>
+= HCo(CO)<tspan dy="3.4" font-size="9.6">3</tspan><tspan dy="-3.4">（烯烃）</tspan>
+
+18 e<tspan dy="-4.1" font-size="8.5">−</tspan><tspan dy="4.1">, seen by IR</tspan>
+= 18 e<tspan dy="-4.1" font-size="8.5">−</tspan><tspan dy="4.1">，用 IR 看到</tspan>
+
+HCo(CO)<tspan dy="3.1" font-size="8.9">4</tspan><tspan dy="-3.1"> loses one CO to enter the cycle</tspan>
+= HCo(CO)<tspan dy="3.1" font-size="8.9">4</tspan><tspan dy="-3.1"> 失去一个 CO，进入循环</tspan>
+
+All steps are known from Unit 12: a ligand leaves, the alkene binds, two insertions, hydrogen splits.
+= 所有步骤在第 12 单元都见过：一个配体离开，烯烃结合，两次插入，拆开氢分子。
+
+**Linear or branched?** In the insertion H can go to the inner or to the outer carbon atom.
+= **直链还是支链？** 插入时，H 可以到里面的碳原子，也可以到外面的碳原子。
+
+**H to the inner carbon:** Co sits at the end of the chain, and the product is **linear**. This is usually wanted.
+= **H 到里面的碳：** Co 在链的末端，产物是**直链**的。通常要的是这个。
+
+**H to the outer carbon:** Co sits at the second carbon, and the product is **branched**.
+= **H 到外面的碳：** Co 在第二个碳，产物是**支链**的。
+
+A bulky phosphine in place of one CO makes the inner place too crowded. So more linear aldehyde is formed. Rhodium with phosphines works at 20 bar and 100 °C and gives over 90 % linear product. Cobalt needs 200 bar.
+= 用大体积的膦代替一个 CO，里面的位置就太挤。所以生成更多直链醛。带膦的铑在 20 bar 和 100 °C 工作，给出 90 % 以上的直链产物。钴需要 200 bar。
+
+**“A catalyst raises the yield at equilibrium.”** It only gets there faster. A higher yield comes from selectivity or from a lower temperature that it makes possible.
+= **“催化剂提高平衡时的产率。”** 它只是更快到达那里。更高的产率来自选择性，或来自它使之可行的较低温度。
+
+**“The catalyst does not take part.”** It does, in every step. It only comes back.
+= **“催化剂不参与反应。”** 它参与每一步。只是最后又回来。
+
+**“An intermediate that can be isolated is the active one.”** Often it is a resting place outside the cycle.
+= **“能分离出来的中间体就是有活性的那个。”** 它常常是循环外面的休息处。
+
+Metathesis
+= 复分解
+
+Hydroformylation
+= 氢甲酰化
+
+order
+= 次序
+
+alkene, H, CO, {H2}
+= 烯烃、H、CO、{H2}
+
+bulky ligand
+= 大体积配体
+
+more linear product
+= 直链产物更多
+
+Words
+= 词语
+
+cycles per catalyst molecule
+= 每个催化剂分子的循环数
+
+cycles per second
+= 每秒的循环数
+
+ee
+= ee
+
+major minus minor
+= 较多的减去较少的
+
+0.010 mmol of a catalyst makes 45 mmol of product in 30 minutes. Calculate TON and TOF.
+= 0.010 mmol 催化剂在 30 分钟内制得 45 mmol 产物。计算 TON 和 TOF。
+
+definitions
+= 定义
+
+A chiral catalyst gives 93 % *R* and 7 % *S*. What is the ee?
+= 一种手性催化剂给出 93 % *R* 和 7 % *S*。ee 是多少？
+
+subtract
+= 相减
+
+**86 %** in favor of *R*.
+= **86 %**，偏向 *R*。
+
+Which products are formed when pure 1-butene is treated with a Grubbs catalyst in an open flask?
+= 在敞开的烧瓶里用 Grubbs 催化剂处理纯的 1-丁烯，生成哪些产物？
+
+trade halves
+= 交换一半
+
+The =CH_2 halves leave as **ethene**. The other halves join: **3-hexene**, mostly *trans*.
+= =CH_2 这一半以**乙烯**的形式离开。另外的一半连起来：**3-己烯**，主要是 *trans*。
+
+Why is ethene hydrogenated only slowly by Wilkinson’s catalyst, although it is small?
+= 乙烯很小，为什么用 Wilkinson 催化剂氢化却很慢？
+
+too strong
+= 太强
+
+It binds to rhodium **too firmly**, with a stable complex, and does not go on. The cycle stops at this place.
+= 它与铑结合得**太牢**，成为稳定的配合物，不再往下走。循环就停在这里。
+
+Adding free CO to cobalt hydroformylation first helps, but too much of it slows the reaction. Explain both.
+= 向钴的氢甲酰化加入自由的 CO，起初有帮助，太多却使反应变慢。解释两者。
+
+CO is needed for the insertion and keeps the **catalyst from falling apart** into metal. But {HCo(CO)4} must **lose** one CO to bind the alkene. A high pressure of CO pushes this equilibrium back.
+= 插入需要 CO，它还能**防止催化剂分解**成金属。但 {HCo(CO)4} 必须**失去**一个 CO 才能结合烯烃。CO 压力高，就把这个平衡推回去。
+
+// ---------- Catalysts in solution: oxygen and carbon ----------
+
+Catalysts in solution: oxygen and carbon
+= 溶液里的催化剂：氧和碳
+
+Weller 31.4–31.7 · Wacker, chiral epoxides, palladium, acetic acid
+= Weller 31.4–31.7 · Wacker 法、手性环氧化物、钯、乙酸
+
+A test for the Wacker mechanism
+= 检验 Wacker 机理
+
+In the Wacker process ethene, bound to {Pd^2+}, gets an OH group ([Unit 12](https://sleepycloud-06.github.io/Notes/courses/chem-201/unit12-organometallics.html)). There are two ways:
+= 在 Wacker 法里，与 {Pd^2+} 结合的乙烯得到一个 OH 基团（[第 12 单元](https://sleepycloud-06.github.io/Notes/courses/chem-201/unit12-organometallics.html)）。有两条路：
+
+**From outside:** water from the solution attacks from the side away from the metal (**anti**).
+= **从外面：** 溶液里的水从背向金属的一侧进攻（**anti**）。
+
+**From inside:** an OH group on palladium moves over to the alkene (**syn**).
+= **从里面：** 钯上的 OH 基团移到烯烃上（**syn**）。
+
+How can one know? Label the alkene.
+= 怎样才能知道？给烯烃做标记。
+
+*trans*-CHD=CHD as a spy
+= *trans*-CHD=CHD 当间谍
+
+**Take *trans*-1,2-dideuterioethene.** Each carbon has one H and one D.
+= **取 *trans*-1,2-二氘乙烯。** 每个碳有一个 H 和一个 D。
+
+**Attack from outside:** O and Pd end on *opposite* faces. **From inside:** on the *same* face.
+= **从外面进攻：** O 和 Pd 最后在*相反*的两面。**从里面：** 在*同一*面。
+
+**Freeze the result:** a reagent such as {CuCl2} with much {Cl-} takes Pd off before any H moves. The chiral product tells the geometry.
+= **把结果冻住：** {CuCl2} 加大量 {Cl-} 这样的试剂，在任何 H 移动之前把 Pd 取下来。手性产物说明了几何关系。
+
+**Found:** the product of **anti** attack. So water comes from the solution.
+= **发现：** 是 **anti** 进攻的产物。所以水来自溶液。
+
+**Lesson:** two mechanisms with the same overall equation can differ in stereochemistry. Labels show it.
+= **教训：** 总方程相同的两种机理，立体化学可以不同。标记能显示出来。
+
+(Later studies found that the way can change with the concentration of {Cl-}. A mechanism is valid for its conditions.)
+= （后来的研究发现，路线会随 {Cl-} 的浓度改变。一种机理只在它的条件下成立。）
+
+Epoxides with a hand
+= 有手性的环氧化物
+
+Mirror-image drugs can act differently, so chemists want one hand only.
+= 镜像药物的作用可能不同，所以化学家只想要其中一种。
+
+**Sharpless epoxidation:** titanium(IV), *tert*-butyl hydroperoxide, and an ester of **tartaric acid**, a cheap chiral substance from wine. The substrate is an allylic alcohol. Its OH group binds to titanium beside the peroxide. The tartrate ligand leaves only one face free. ee above 98 %.
+= **Sharpless 环氧化：** 钛(IV)、叔丁基过氧化氢，以及**酒石酸**的酯，酒石酸是来自葡萄酒的便宜手性物质。底物是烯丙醇。它的 OH 基团在过氧化物旁边与钛结合。酒石酸酯配体只留出一个面。ee 高于 98 %。
+
+**Jacobsen epoxidation:** a manganese complex of a chiral **salen** ligand. Hypochlorite turns Mn(III) into **Mn(V)=O**, which hands its O atom to the alkene. No OH group is needed. Compare cytochrome P450 ([Unit 21](https://sleepycloud-06.github.io/Notes/courses/chem-201/unit21-life-and-medicine.html)).
+= **Jacobsen 环氧化：** 手性 **salen** 配体的锰配合物。次氯酸盐把 Mn(III) 变成 **Mn(V)=O**，它把 O 原子交给烯烃。不需要 OH 基团。与细胞色素 P450 比较（[第 21 单元](https://sleepycloud-06.github.io/Notes/courses/chem-201/unit21-life-and-medicine.html)）。
+
+Why titanium for the first? Ti(IV) is d^0. It cannot be oxidized by the peroxide. It only holds and activates it as a Lewis acid.
+= 第一种为什么用钛？Ti(IV) 是 d^0。它不能被过氧化物氧化。它只作为 Lewis 酸抓住并活化过氧化物。
+
+Palladium: more about couplings
+= 钯：再谈偶联
+
+The cycle has three steps: oxidative addition of Ar–X, exchange of X for R, reductive elimination of Ar–R. Some practical rules follow from it.
+= 循环有三步：Ar–X 的氧化加成，用 R 交换 X，Ar–R 的还原消除。由此得出一些实用的规则。
+
+**The two groups must be neighbors.** Only *cis* groups can leave together. Chelating phosphines such as dppe or dppf force them into the *cis* position.
+= **两个基团必须相邻。** 只有 *cis* 的基团才能一起离开。dppe 或 dppf 这样的螯合膦迫使它们处在 *cis* 位置。
+
+**Bulky, electron-rich phosphines** help the first step and drive ligands off, so that a 14-electron Pd(0) is free.
+= **大体积、富电子的膦**帮助第一步，并把配体赶走，使 14 电子的 Pd(0) 空出来。
+
+**Speed of Ar–X:** I > Br > Cl, in the order of the bond strengths. Aryl chlorides are cheap but hard.
+= **Ar–X 的快慢：** I > Br > Cl，由键的强度决定。芳基氯便宜，但难反应。
+
+name
+= 名称
+
+partner of Ar–X
+= Ar–X 的伙伴
+
+remark
+= 备注
+
+Suzuki
+= Suzuki
+
+not toxic, works in water;
+= 无毒，在水里可用；
+
+needs a base
+= 需要碱
+
+Stille
+= Stille
+
+tolerant; tin is toxic
+= 容忍性好；锡有毒
+
+Kumada
+= Kumada
+
+strong base, few
+= 强碱，能容忍的
+
+functional groups
+= 官能团少
+
+Negishi
+= Negishi
+
+in between
+= 介于中间
+
+Sonogashira
+= Sonogashira
+
+with CuI and an amine
+= 加 CuI 和胺
+
+Heck
+= Heck
+
+insertion and β-H
+= 插入和 β-H
+
+**Heck in four steps:** Ar–X adds to Pd(0). The alkene binds and **inserts** into Pd–Ar. A β-H goes to palladium, and the product leaves as a new alkene. A base takes HX away and gives Pd(0) back.
+= **Heck 反应分四步：** Ar–X 加到 Pd(0) 上。烯烃结合并**插入** Pd–Ar。一个 β-H 到钯上，产物作为新的烯烃离开。碱拿走 HX，还回 Pd(0)。
+
+Acetic acid: rhodium and iridium
+= 乙酸：铑和铱
+
+Methanol + CO -> acetic acid. Two metals of group 9 do the same cycle, but the slow step is different:
+= 甲醇 + CO -> 乙酸。第 9 族的两种金属做同样的循环，慢步骤却不同：
+
+rhodium (Monsanto)
+= 铑（Monsanto）
+
+iridium (Cativa)
+= 铱（Cativa）
+
+oxidative addition of
+= 氧化加成的是
+
+<tspan font-weight="700">slow</tspan>
+= <tspan font-weight="700">慢</tspan>
+
+about 100 times faster
+= 快约 100 倍
+
+CH<tspan dy="3.4" font-size="9.6">3</tspan><tspan dy="-3.4"> moves to CO</tspan>
+= CH<tspan dy="3.4" font-size="9.6">3</tspan><tspan dy="-3.4"> 移到 CO 上</tspan>
+
+fast
+= 快
+
+helper
+= 帮手
+
+takes one I<tspan dy="-4.7" font-size="9.6">−</tspan><tspan dy="4.7"> away, for</tspan>
+= 拿走一个 I<tspan dy="-4.7" font-size="9.6">−</tspan><tspan dy="4.7">，</tspan>
+
+example a Ru complex
+= 例如一种 Ru 配合物
+
+Iridium is a 5d metal. It reaches the higher state +3 more easily, and its bond to {CH3} is stronger. The first helps the oxidative addition, the second slows the migration. If one {I-} is taken away and CO comes in, the complex is neutral and poorer in electrons. Back-donation is weaker, and the {CH3} group moves faster to CO.
+= 铱是 5d 金属。它更容易达到较高的 +3，与 {CH3} 的键也更强。前一点帮助氧化加成，后一点使迁移变慢。如果拿走一个 {I-}，让 CO 进来，配合物就是中性的，电子较少。反馈较弱，{CH3} 基团更快地移到 CO 上。
+
+**The same trick for the anhydride.** Methyl acetate in place of methanol gives acetic anhydride: {CH3CO2CH3} + HI -> {CH3I} + {CH3CO2H}. The cycle turns {CH3I} into {CH3COI}. This reacts with acetic acid, not with water: {(CH3CO)2O} + HI.
+= **用同样的办法制酸酐。** 用乙酸甲酯代替甲醇，就得到乙酸酐：{CH3CO2CH3} + HI -> {CH3I} + {CH3CO2H}。循环把 {CH3I} 变成 {CH3COI}。它与乙酸反应，而不是与水反应：{(CH3CO)2O} + HI。
+
+**“Jacobsen and Sharpless are interchangeable.”** Sharpless needs an allylic OH group.
+= **“Jacobsen 和 Sharpless 可以互换。”** Sharpless 需要烯丙位的 OH 基团。
+
+**“The Heck reaction needs an organometallic partner.”** The alkene brings only a C–H bond.
+= **“Heck 反应需要金属有机伙伴。”** 烯烃只带来一根 C–H 键。
+
+**“The heavier metal is always faster.”** It can be faster in one step and slower in the next.
+= **“较重的金属总是更快。”** 它可以在这一步更快，在下一步更慢。
+
+Oxidation
+= 氧化
+
+Wacker
+= Wacker
+
+water attacks from outside
+= 水从外面进攻
+
+Sharpless
+= Sharpless
+
+Ti(IV), tartrate, allylic OH
+= Ti(IV)、酒石酸酯、烯丙位 OH
+
+Jacobsen
+= Jacobsen
+
+Couplings
+= 偶联
+
+the two groups must be *cis* Ar–I > Ar–Br > Ar–Cl
+= 两个基团必须是 *cis* Ar–I > Ar–Br > Ar–Cl
+
+Acetic acid
+= 乙酸
+
+slow step is the oxidative addition
+= 慢步骤是氧化加成
+
+slow step is the migration
+= 慢步骤是迁移
+
+Give the product of bromobenzene and styrene with Pd(0) and a base.
+= 写出溴苯和苯乙烯用 Pd(0) 和碱反应的产物。
+
+***trans*-Stilbene**, {C6H5CH=CHC6H5}. HBr is taken by the base.
+= ***trans*-二苯乙烯**，{C6H5CH=CHC6H5}。HBr 被碱拿走。
+
+Which partners would you choose for a Suzuki coupling to 4-methylbiphenyl?
+= 用 Suzuki 偶联制备 4-甲基联苯，你会选哪两个伙伴？
+
+two ways
+= 两条路
+
+4-Bromotoluene and {C6H5B(OH)2}, or bromobenzene and {CH3C6H4B(OH)2}. The **halide on the ring poorer in electrons** reacts faster, so the difference here is small.
+= 4-溴甲苯和 {C6H5B(OH)2}，或溴苯和 {CH3C6H4B(OH)2}。**卤素在电子较少的环上**时反应较快，所以这里差别很小。
+
+Why can {[PdCl2(PPh3)2]}, a Pd(II) complex, be put into the flask when Pd(0) is needed?
+= 需要的是 Pd(0)，为什么可以把 Pd(II) 配合物 {[PdCl2(PPh3)2]} 放进烧瓶？
+
+in situ
+= 就地生成
+
+It is **reduced in the flask**: two R groups from the partner couple on it to R–R, or phosphine takes the oxygen of water. Pd(0) is left.
+= 它**在烧瓶里被还原**：来自伙伴的两个 R 基团在它上面偶联成 R–R，或者膦拿走水的氧。留下 Pd(0)。
+
+In the Sharpless reaction the other tartrate (D instead of L) is used. What changes?
+= 在 Sharpless 反应里换用另一种酒石酸酯（用 D 代替 L）。什么会改变？
+
+mirror image
+= 镜像
+
+The other face of the alkene is attacked. The **other enantiomer** is formed, with the same ee.
+= 进攻的是烯烃的另一个面。生成**另一个对映体**，ee 相同。
+
+Predict how much slower the Monsanto reaction becomes when the concentration of CO is halved, and when that of {CH3I} is halved.
+= CO 的浓度减半时，Monsanto 反应慢多少？{CH3I} 的浓度减半时呢？
+
+The slow step is {[RhI2(CO)2]-} + {CH3I}. So the rate is proportional to **{CH3I}**: half as fast. CO comes in **after** the slow step: no change (as long as there is enough to keep the complex intact).
+= 慢步骤是 {[RhI2(CO)2]-} + {CH3I}。所以速率与 **{CH3I}** 成正比：慢一半。CO 在慢步骤**之后**才进来：没有变化（只要够用来保持配合物完整）。
+
+// ---------- What a surface can do ----------
+
+What a surface can do
+= 表面能做什么
+
+Weller 31.8 · area, acid sites, metal atoms with free hands
+= Weller 31.8 · 面积、酸位、空着手的金属原子
+
+Only the outside works
+= 只有外面才工作
+
+A molecule can react only where it can touch the solid. So a solid catalyst must have as much surface as possible. A gram of **γ-alumina** or silica gel has 100 to 900 m² in its pores, as much as a tennis court or more. This **support** carries tiny grains of the expensive metal, 1 to 50 nm wide, and keeps them apart so that they do not melt together.
+= 分子只能在碰得到固体的地方反应。所以固体催化剂必须有尽可能大的表面。一克 **γ-氧化铝**或硅胶的孔里有 100 到 900 m²，相当于一个网球场或更大。这种**载体**（support）带着昂贵金属的细小颗粒，宽 1 到 50 nm，并把它们隔开，免得熔到一起。
+
+How many atoms of a platinum grain are outside?
+= 铂颗粒有多少原子在外面？
+
+**A cube-like grain of 2.5 nm.** Pt atoms are 0.28 nm wide: about 9 atoms along an edge.
+= **2.5 nm 的立方形颗粒。** Pt 原子宽 0.28 nm：每条边约 9 个原子。
+
+**All atoms:** 9³ = 729.
+= **全部原子：** 9³ = 729。
+
+**Inner atoms:** 7³ = 343.
+= **里面的原子：** 7³ = 343。
+
+**Outside:** 386 of 729 = **53 %**. For a round grain it is about 40 %.
+= **外面：** 729 个里有 386 个 = **53 %**。圆形颗粒约是 40 %。
+
+**A grain of 1 μm:** 3600 atoms along the edge: only 0.2 % are outside. The rest of the platinum is paid for and does nothing.
+= **1 μm 的颗粒：** 每条边 3600 个原子：只有 0.2 % 在外面。其余的铂花了钱，却什么也不做。
+
+Acid and base on an oxide
+= 氧化物上的酸和碱
+
+In moist air every oxide is covered with OH groups. Heat alumina step by step:
+= 在潮湿的空气里，每种氧化物都盖着 OH 基团。把氧化铝一步一步加热：
+
+**To 150 °C:** loose water leaves. The **OH groups** left behind are weak **Brønsted acids**.
+= **到 150 °C：** 松散的水离开。留下的 **OH 基团**是弱的 **Brønsted 酸**。
+
+**Above 400 °C:** two OH groups lose water. One Al atom is left with only three or five O neighbors, a strong **Lewis acid**. Beside it sits an {O^2-}, a **Lewis base**.
+= **高于 400 °C：** 两个 OH 基团失去水。一个 Al 原子只剩三个或五个 O 邻居，是强的 **Lewis 酸**。旁边是一个 {O^2-}，是 **Lewis 碱**。
+
+In a solution such an acid and such a base would react at once. On a rigid surface they cannot reach each other. Together they pull molecules apart: ethanol becomes ethene and water.
+= 在溶液里，这样的酸和碱会立刻反应。在刚性的表面上，它们够不到对方。它们合力把分子拉开：乙醇变成乙烯和水。
+
+Sitting down is not binding
+= 坐下不等于成键
+
+**Physisorption:** weak forces, 5 to 30 kJ/mol. The molecule stays whole. Every surface does it when it is cold.
+= **物理吸附**（physisorption）：弱的作用力，5 到 30 kJ/mol。分子保持完整。任何表面冷的时候都会这样。
+
+**Chemisorption:** real bonds, 40 to 800 kJ/mol. The molecule changes. {H2} falls apart into two H atoms.
+= **化学吸附**（chemisorption）：真正的键，40 到 800 kJ/mol。分子发生改变。{H2} 断成两个 H 原子。
+
+A metal surface behaves like a metal complex with free places. {H2} splitting on nickel is an oxidative addition. CO stands upright on one atom or bridges two, and its IR band tells which. Even the trends agree:
+= 金属表面的表现，像有空位的金属配合物。{H2} 在镍上断开是一种氧化加成。CO 竖在一个原子上，或桥连两个原子，它的 IR 谱带说明是哪一种。连趋势都一致：
+
+metals
+= 金属
+
+what they can bind
+= 它们能结合什么
+
+Ti to Cr, Mo, W, Fe, Ru, Os
+= Ti 到 Cr、Mo、W、Fe、Ru、Os
+
+everything, even N<tspan dy="3.4" font-size="9.6">2</tspan>
+= 一切，甚至 N<tspan dy="3.4" font-size="9.6">2</tspan>
+
+O<tspan dy="3.4" font-size="9.6">2</tspan><tspan dy="-3.4">, alkenes, CO, H</tspan><tspan dy="3.4" font-size="9.6">2</tspan><tspan dy="-3.4">, not N</tspan><tspan dy="3.4" font-size="9.6">2</tspan>
+= O<tspan dy="3.4" font-size="9.6">2</tspan><tspan dy="-3.4">、烯烃、CO、H</tspan><tspan dy="3.4" font-size="9.6">2</tspan><tspan dy="-3.4">，不能 N</tspan><tspan dy="3.4" font-size="9.6">2</tspan>
+
+H<tspan dy="3.4" font-size="9.6">2</tspan><tspan dy="-3.4"> only weakly</tspan>
+= H<tspan dy="3.4" font-size="9.6">2</tspan><tspan dy="-3.4"> 只是弱结合</tspan>
+
+CO and alkenes, no H<tspan dy="3.4" font-size="9.6">2</tspan>
+= CO 和烯烃，不能 H<tspan dy="3.4" font-size="9.6">2</tspan>
+
+O<tspan dy="3.4" font-size="9.6">2</tspan><tspan dy="-3.4"> only</tspan>
+= 只有 O<tspan dy="3.4" font-size="9.6">2</tspan>
+
+Metals that form stable {N2} complexes also hold {N2} on their surface. (Table 31.4 of the 8th edition prints a plus for {N2} with Ni, Pt and Cu, too. This does not fit the text beside it or the older editions.)
+= 能形成稳定 {N2} 配合物的金属，也能在表面抓住 {N2}。（第 8 版的表 31.4 在 {N2} 一栏对 Ni、Pt 和 Cu 也印了加号。这与旁边的正文和旧版都不符。）
+
+Not too weak, not too strong
+= 不太弱，也不太强
+
+speed
+= 速率
+
+how strongly the metal holds the molecule →
+= 金属抓住分子的强弱 →
+
+too weak
+= 太弱
+
+just right
+= 正好
+
+The decomposition of formic acid on metals. The picture is simplified.
+= 甲酸在金属上的分解。图是简化的。
+
+**Left:** gold and silver hold the molecule so weakly that nothing happens to it.
+= **左边：** 金和银抓得太弱，分子什么也不发生。
+
+**Right:** tungsten and iron hold it so tightly that it stays. The surface is full, and the reaction stops.
+= **右边：** 钨和铁抓得太紧，分子留着不走。表面满了，反应停止。
+
+**At the top** are the metals of groups 8 to 10.
+= **顶上**是第 8 到 10 族的金属。
+
+This rule is over 100 years old (P. Sabatier). It holds for nearly every catalyst, also for enzymes and for hydrogen electrodes. It also explains **poisons**: CO, sulfur compounds and lead bind too strongly.
+= 这条规则已有一百多年（P. Sabatier）。它几乎对每种催化剂都成立，对酶和氢电极也成立。它还解释了**毒物**：CO、硫的化合物和铅结合得太强。
+
+Corners, edges, and moving
+= 顶角、边缘和移动
+
+An atom in the middle of a flat face has 9 neighbors (of 12). On an edge it has 7, at a corner even fewer. The fewer neighbors, the more free “hands”, and often the more active. So the *shape* of a grain counts: cubes show square faces, tetrahedra show hexagonal ones. Many different places also mean many different products. This is why solid catalysts are less selective.
+= 平整表面中间的原子有 9 个邻居（总共 12 个）。边缘上有 7 个，顶角上更少。邻居越少，空着的“手”越多，常常也越活泼。所以颗粒的*形状*很重要：立方体露出正方形的面，四面体露出六边形的面。位置种类多，产物的种类也多。这就是固体催化剂选择性较低的原因。
+
+Bound atoms do not stay where they are. H atoms walk across platinum with almost no barrier and can even walk down onto the support.
+= 结合的原子不会待在原地。H 原子在铂上走动几乎没有能垒，甚至能走下来，到载体上去。
+
+**“More catalyst, more speed.”** More *surface*, more speed. A platinum foil is a poor catalyst.
+= **“催化剂越多，速度越快。”** *表面*越大，速度越快。铂箔是很差的催化剂。
+
+**“The strongest binding is best.”** See the volcano.
+= **“结合最强的最好。”** 见火山图。
+
+**“Lewis acids and bases cancel.”** Not when a rigid solid keeps them apart. It is a frustrated pair.
+= **“Lewis 酸和碱互相抵消。”** 被刚性固体隔开时不会。这就是受阻 Lewis 酸碱对。
+
+Volcano
+= 火山图
+
+left
+= 左
+
+too weak, nothing happens
+= 太弱，什么也不发生
+
+right
+= 右
+
+too strong, the surface is blocked
+= 太强，表面被堵住
+
+Surface
+= 表面
+
+support
+= 载体
+
+much area, keeps the grains apart
+= 面积大，把颗粒隔开
+
+OH group
+= OH 基团
+
+Brønsted acid
+= Brønsted 酸
+
+bare Al
+= 裸露的 Al
+
+Lewis acid
+= Lewis 酸
+
+corner atoms
+= 顶角原子
+
+few neighbors, active
+= 邻居少，活泼
+
+Two converters hold 2.0 g of platinum each, one as grains of 3 nm, the other as grains of 15 nm. By how much do their surfaces differ? Why can the better one lose its lead with the years?
+= 两个催化转化器各有 2.0 g 铂，一个的颗粒是 3 nm，另一个是 15 nm。它们的表面相差多少？为什么较好的那个会随着年月失去领先？
+
+area
+= 面积
+
+The surface per gram goes as 1/D: the small grains have **5 times** more. At 800 °C grains move on the ceramic and **grow together**, and the smallest ones do it first.
+= 每克的表面与 1/D 成正比：小颗粒有 **5 倍**。在 800 °C，颗粒在陶瓷上移动并**长到一起**，最小的最先这样。
+
+CO on a surface shows two IR bands, at 2070 and 1850 cm^-1. Assign them.
+= 表面上的 CO 显示两条 IR 谱带，在 2070 和 1850 cm^-1。把它们归属。
+
+like complexes
+= 像配合物一样
+
+2070: CO **upright on one atom**. 1850: CO **bridging** two, with more back-donation.
+= 2070：CO **竖在一个原子上**。1850：CO **桥连**两个原子，反馈更多。
+
+Why does silver catalyze the reaction of ethene with {O2} and not burn it to {CO2}, as platinum does?
+= 银为什么能催化乙烯与 {O2} 的反应，却不像铂那样把它烧成 {CO2}？
+
+weak binding
+= 弱结合
+
+Silver holds **{O2}**, but alkenes only weakly. An O atom goes to C=C, and the epoxide leaves before more happens. Platinum binds everything firmly and splits C–H and C–C bonds.
+= 银能抓住 **{O2}**，对烯烃却只有弱结合。一个 O 原子到 C=C 上，环氧化物在发生更多反应之前就离开了。铂把什么都抓得很牢，断开 C–H 键和 C–C 键。
+
+In step 2 of heating, which molecule leaves, and how do the charges stay balanced?
+= 在加热的第 2 步里，哪种分子离开？电荷怎样保持平衡？
+
+two OH
+= 两个 OH
+
+2 {OH-} (on Al) → {H2O} + {O^2-}. The charge is the same, 2−. One Al has **lost a neighbor**.
+= 2 {OH-}（在 Al 上）→ {H2O} + {O^2-}。电荷不变，都是 2−。一个 Al **失去了一个邻居**。
+
+In fuel cells a trace of CO stops the platinum electrode. At 180 °C it hardly matters. Explain.
+= 在燃料电池里，痕量的 CO 就能使铂电极停工。在 180 °C，它几乎没有影响。解释原因。
+
+CO binds more strongly than {H2} and **covers the surface**. Adsorption gives off heat and lowers the entropy. So at **higher temperature** CO leaves more often, and places become free.
+= CO 结合得比 {H2} 牢，**盖住了表面**。吸附放热，并使熵降低。所以在**较高的温度**，CO 更常离开，位置就空出来。
+
+// ---------- The large processes ----------
+
+The large processes
+= 大型工业过程
+
+Weller 31.9–31.12 · ammonia, sulfuric acid, fuels, clean exhaust
+= Weller 31.9–31.12 · 氨、硫酸、燃料、干净的尾气
+
+Ammonia: the tug-of-war between speed and yield
+= 氨：速度和产率的拔河
+
+Four molecules become two, and heat is set free. So the equilibrium likes **low temperature and high pressure**.
+= 四个分子变成两个，并放出热。所以平衡喜欢**低温和高压**。
+
+factory
+= 工厂
+
+temperature / °C
+= 温度 / °C
+
+NH<tspan dy="3.2" font-size="9.2">3</tspan><tspan dy="-3.2"> at equilibrium</tspan>
+= 平衡时的 NH<tspan dy="3.2" font-size="9.2">3</tspan>
+
+10 bar
+= 10 bar
+
+100 bar
+= 100 bar
+
+300 bar
+= 300 bar
+
+Calculated for ideal gases from {N2} + 3 {H2}.
+= 由 {N2} + 3 {H2} 按理想气体计算。
+
+At 200 °C and 100 bar nearly 80 % would be ammonia. But at 200 °C an iron catalyst is asleep, because the N≡N bond must be broken. So one works at 400 to 500 °C and pays with pressure, 100 to 300 bar.
+= 在 200 °C 和 100 bar，近 80 % 会是氨。但在 200 °C 铁催化剂还在睡觉，因为必须断开 N≡N 键。所以在 400 到 500 °C 操作，用压力来补偿，100 到 300 bar。
+
+**The catalyst** is iron, made from {Fe3O4}, with two helpers (**promoters**):
+= **催化剂**是由 {Fe3O4} 制得的铁，带两个帮手（**助剂**，promoter）：
+
+**{Al2O3}** keeps the tiny iron grains apart.
+= **{Al2O3}** 把细小的铁颗粒隔开。
+
+**{K2O}** gives electrons to iron. Iron can then push more electron density into the π^{∗} orbitals of {N2}. The molecule is held more strongly, by about 12 kJ/mol, and breaks more easily.
+= **{K2O}** 把电子给铁。铁就能把更多电子密度推进 {N2} 的 π^{∗} 轨道。分子被抓得更牢，约多 12 kJ/mol，也更容易断开。
+
+**The steps** (G. Ertl, Nobel Prize 2007):
+= **各个步骤**（G. Ertl，2007 年诺贝尔奖）：
+
+{N2} sits down and splits into two N atoms: **slow**.
+= {N2} 坐下，断成两个 N 原子：**慢**。
+
+{H2} splits: fast.
+= {H2} 断开：快。
+
+N + H -> NH -> {NH2} -> {NH3}, one H at a time.
+= N + H -> NH -> {NH2} -> {NH3}，一次一个 H。
+
+{NH3} leaves.
+= {NH3} 离开。
+
+Ruthenium is better but expensive. Uranium works too, but nobody wants it.
+= 钌更好，但昂贵。铀也行，但没有人想用。
+
+What comes out of one pass, and what then?
+= 一次通过得到多少，然后呢？
+
+**At 450 °C and 200 bar** the equilibrium mixture contains about 25 % {NH3}.
+= **在 450 °C 和 200 bar，** 平衡混合物约含 25 % {NH3}。
+
+**In the factory** the gas does not stay long enough: about 15 %.
+= **在工厂里，** 气体停留的时间不够：约 15 %。
+
+**Cool it.** {NH3} becomes liquid (−33 °C at 1 bar, much higher under pressure). {N2} and {H2} stay gases.
+= **冷却它。** {NH3} 变成液体（1 bar 时是 −33 °C，加压时高得多）。{N2} 和 {H2} 仍是气体。
+
+**Send them round again.** In the end almost everything is used.
+= **把它们再送回去循环。** 最后几乎全部都用上了。
+
+**Green side:** the reaction has an atom economy of 100 %. But the {H2} comes from natural gas: 1.5 to 2 t of {CO2} per ton of {NH3}. The next step is {H2} from water and wind ([Unit 24](https://sleepycloud-06.github.io/Notes/courses/chem-201/unit24-energy.html)).
+= **绿色的一面：** 反应的原子经济性是 100 %。但 {H2} 来自天然气：每吨 {NH3} 产生 1.5 到 2 t {CO2}。下一步是用水和风制 {H2}（[第 24 单元](https://sleepycloud-06.github.io/Notes/courses/chem-201/unit24-energy.html)）。
+
+Sulfuric acid: vanadium passes the oxygen on
+= 硫酸：钒把氧传下去
+
+Again the equilibrium dislikes heat, and without a catalyst nothing happens. The catalyst is a thin film of **molten potassium vanadate** on silica, at 400 to 450 °C.
+= 平衡同样不喜欢热，没有催化剂就什么也不发生。催化剂是二氧化硅上一层薄薄的**熔融钒酸钾**，在 400 到 450 °C 工作。
+
+2 V(IV) + ½ {O2} -> 2 V(V) + {O^2-} (**slow**)
+= 2 V(IV) + ½ {O2} -> 2 V(V) + {O^2-}（**慢**）
+
+The oxygen for {SO3} comes from the melt, and air refills it. Many oxidations on oxides work like this. The gas passes several layers of catalyst and is cooled between them. In the end 99.7 % of the {SO2} has reacted.
+= 给 {SO3} 的氧来自熔体，空气再把它补满。氧化物上的许多氧化反应都这样进行。气体通过几层催化剂，层与层之间加以冷却。最后 99.7 % 的 {SO2} 反应掉了。
+
+Fuel from coal, gas or plants: Fischer–Tropsch
+= 由煤、天然气或植物制燃料：Fischer–Tropsch
+
+n CO + 2n {H2} -> (–{CH2}–)_n + n {H2O}, ΔH = −165 kJ per mole of CO
+= n CO + 2n {H2} -> (–{CH2}–)_n + n {H2O}，每摩尔 CO 的 ΔH = −165 kJ
+
+**Syngas**, CO + {H2}, is made from anything that contains carbon.
+= **合成气** CO + {H2} 可以由任何含碳的东西制得。
+
+On **iron or cobalt** at 200 to 350 °C and 15 to 40 bar CO splits into C and O. O leaves as water.
+= 在**铁或钴**上，200 到 350 °C，15 到 40 bar，CO 断成 C 和 O。O 以水的形式离开。
+
+C takes up H atoms: CH, {CH2}, {CH3}.
+= C 接上 H 原子：CH、{CH2}、{CH3}。
+
+{CH2} groups join to chains. (How exactly is still debated.)
+= {CH2} 基团连成链。（究竟怎样连，仍有争论。）
+
+cobalt
+= 钴
+
+iron
+= 铁
+
+activity, life
+= 活性、寿命
+
+higher, more than 5
+= 较高，超过 5
+
+years
+= 年
+
+lower, about 8 weeks
+= 较低，约 8 周
+
+products
+= 产物
+
+alkanes
+= 烷烃
+
+more alkenes and
+= 烯烃较多，
+
+alcohols
+= 还有醇
+
+sulfur
+= 硫
+
+poisons it
+= 使它中毒
+
+tolerates more
+= 能容忍较多
+
+price
+= 价格
+
+expensive
+= 昂贵
+
+cheap
+= 便宜
+
+The products are straight chains of all lengths, from methane to wax. The long ones are cracked to diesel. With {H2} from green electricity and {CO2} from the air this could become a fuel for airplanes.
+= 产物是各种长度的直链，从甲烷到蜡。长的再裂化成柴油。用绿电制的 {H2} 和空气里的 {CO2}，这可以成为飞机的燃料。
+
+Hydrogen on nickel
+= 镍上的氢
+
+Nickel turns liquid oils into solid fats and aldehydes into alcohols. P. Sabatier found it in the 1890s.
+= 镍把液态的油变成固态的脂肪，把醛变成醇。P. Sabatier 在 19 世纪 90 年代发现了这一点。
+
+both bind
+= 两者都结合
+
+first H moves
+= 第一个 H 移动
+
+second H moves
+= 第二个 H 移动
+
+ethane leaves
+= 乙烷离开
+
+The step in the middle can go back. This is important for the next question.
+= 中间那一步能倒回去。这对下一个问题很重要。
+
+If one uses {D2} instead of {H2}, one expects {CH2D–CH2D}. In fact all products from {C2H6} to {C2D6} are found. The ethyl group on the surface gives H atoms back many times before it leaves. So the first H transfer is **reversible and fast**.
+= 如果用 {D2} 代替 {H2}，预期得到 {CH2D–CH2D}。实际上，从 {C2H6} 到 {C2D6} 的所有产物都能找到。表面上的乙基在离开之前，多次把 H 原子还回去。所以第一次 H 转移是**可逆而且快**的。
+
+**Skeletal nickel** (“Raney nickel”): melt Ni with Al, then dissolve Al in NaOH. A sponge of nickel with a huge surface is left.
+= **骨架镍**（“Raney 镍”）：把 Ni 和 Al 熔在一起，再用 NaOH 溶掉 Al。留下一块表面极大的镍海绵。
+
+Three jobs in one tailpipe
+= 一根排气管里的三件工作
+
+The exhaust of an engine contains CO, unburned fuel and NO. One needs a reduction and two oxidations at the same time:
+= 发动机的尾气含有 CO、未燃烧的燃料和 NO。需要同时进行一个还原和两个氧化：
+
+2 NO -> {N2} + {O2}, on **rhodium**, which splits NO.
+= 2 NO -> {N2} + {O2}，在**铑**上，它能断开 NO。
+
+2 CO + {O2} -> 2 {CO2}, and fuel + {O2} -> {CO2} + {H2O}, on **platinum and palladium**.
+= 2 CO + {O2} -> 2 {CO2}，以及燃料 + {O2} -> {CO2} + {H2O}，在**铂和钯**上。
+
+This works only if there is exactly enough air, 14.7 kg per kg of fuel. A sensor of {ZrO2} measures it ([Unit 24](https://sleepycloud-06.github.io/Notes/courses/chem-201/unit24-energy.html)). **{CeO2}** in the coating evens it out: it gives O when there is too little and becomes {Ce2O3}, and takes O when there is too much ([Unit 19](https://sleepycloud-06.github.io/Notes/courses/chem-201/unit19-f-block.html)).
+= 只有空气的量正好时才行，每 kg 燃料 14.7 kg。由 {ZrO2} 传感器来测量（[第 24 单元](https://sleepycloud-06.github.io/Notes/courses/chem-201/unit24-energy.html)）。涂层里的 **{CeO2}** 把它拉平：氧太少时它给出 O，变成 {Ce2O3}；太多时它吸收 O（[第 19 单元](https://sleepycloud-06.github.io/Notes/courses/chem-201/unit19-f-block.html)）。
+
+**“High temperature gives more ammonia.”** It gives it faster, but less of it.
+= **“高温给出更多氨。”** 它给得更快，但更少。
+
+**“{V2O5} oxidizes {SO2} and is used up.”** It is refilled by {O2}. The slow step is the refilling.
+= **“{V2O5} 氧化 {SO2}，自己就被用掉。”** 它由 {O2} 补满。慢步骤正是补满。
+
+**“A diesel car needs the same converter.”** Its exhaust has too much {O2} for the reduction of NO. It needs ammonia (section 7).
+= **“柴油车需要同样的转化器。”** 它的尾气里 {O2} 太多，不能还原 NO。它需要氨（第 7 节）。
+
+Ammonia
+= 氨
+
+low T, high p
+= 低 T，高 p
+
+good for the yield
+= 对产率有利
+
+high T
+= 高 T
+
+needed for the speed
+= 为了速度
+
+gives electrons, N≡N breaks more easily
+= 给出电子，N≡N 更容易断开
+
+Others
+= 其他
+
+V(V)/V(IV) melt, refilling is slow
+= V(V)/V(IV) 熔体，补满很慢
+
+Co or Fe, {CH2} chains
+= Co 或 Fe，{CH2} 链
+
+exhaust
+= 尾气
+
+Rh reduces, Pt and Pd oxidize, {CeO2} buffers
+= Rh 还原，Pt 和 Pd 氧化，{CeO2} 缓冲
+
+Read from the curves: what is gained at 450 °C by going from 100 to 300 bar? Why does one not take 1000 bar?
+= 从曲线上读：在 450 °C，从 100 加到 300 bar，能多得到多少？为什么不用 1000 bar？
+
+the graph
+= 那张图
+
+From about 15 % to about **31 %**. More pressure costs steel and energy for compressing. The gain gets smaller.
+= 从约 15 % 到约 **31 %**。压力越高，钢材和压缩的能量花费越多。得益越来越小。
+
+Why is {SO3} not made at 200 °C, where the equilibrium lies completely on its side?
+= 在 200 °C，平衡完全在 {SO3} 那一边，为什么不在这个温度制它？
+
+the melt
+= 熔体
+
+The vanadate is then **solid**, and the reaction is too slow. The film must be molten.
+= 这时钒酸盐是**固体**，反应太慢。那层膜必须是熔融的。
+
+Balance the formation of octane from syngas.
+= 配平由合成气生成辛烷的方程式。
+
+count
+= 数一数
+
+{ND3} is formed if {N2} + 3 {D2} is used. If a mixture of {^{14}N2} and {^{15}N2} is sent over iron, {^{14}N^{15}N} appears. What does this show?
+= 用 {N2} + 3 {D2} 时生成 {ND3}。如果把 {^{14}N2} 和 {^{15}N2} 的混合物通过铁，就出现 {^{14}N^{15}N}。这说明什么？
+
+split
+= 断开
+
+That {N2} is **split into atoms** on the surface, and that atoms can join again.
+= 说明 {N2} 在表面**断成原子**，而且原子能重新结合。
+
+Why is a promoter such as K not a catalyst itself, and why does too much of it do harm?
+= K 这样的助剂为什么本身不是催化剂？为什么太多反而有害？
+
+K alone cannot bind and split {N2}. It only changes the iron beside it. Too much **covers the iron** and takes away its places.
+= K 自己不能结合并断开 {N2}。它只改变旁边的铁。太多就**盖住铁**，占掉它的位置。
+
+// ---------- Pores and polymers ----------
+
+Pores and polymers
+= 孔和聚合物
+
+Weller 31.13–31.16 · zeolites, chain growth, and the best of both worlds
+= Weller 31.13–31.16 · 沸石、链增长，以及两全其美的办法
+
+A crystal full of rooms
+= 满是房间的晶体
+
+Zeolites are built of {SiO4} and {AlO4} tetrahedra with shared corners ([Unit 23](https://sleepycloud-06.github.io/Notes/courses/chem-201/unit23-nano-and-porous.html)). Their channels are 0.3 to 0.8 nm wide, as wide as small molecules. Two properties make them the most important solid acids.
+= 沸石由共用顶点的 {SiO4} 和 {AlO4} 四面体搭成（[第 23 单元](https://sleepycloud-06.github.io/Notes/courses/chem-201/unit23-nano-and-porous.html)）。它们的通道宽 0.3 到 0.8 nm，与小分子一样宽。两种性质使它们成为最重要的固体酸。
+
+Al<tspan dy="-4.5" font-size="9.2">3+</tspan><tspan dy="4.5"> instead of Si</tspan><tspan dy="-4.5" font-size="9.2">4+</tspan>
+= Al<tspan dy="-4.5" font-size="9.2">3+</tspan><tspan dy="4.5"> 代替 Si</tspan><tspan dy="-4.5" font-size="9.2">4+</tspan>
+
+needs one H<tspan dy="-4.5" font-size="9.2">+</tspan>
+= 需要一个 H<tspan dy="-4.5" font-size="9.2">+</tspan>
+
+as strong as conc. H<tspan dy="3.1" font-size="8.9">2</tspan><tspan dy="-3.1">SO</tspan><tspan dy="3.1" font-size="8.9">4</tspan>
+= 强度像浓 H<tspan dy="3.1" font-size="8.9">2</tspan><tspan dy="-3.1">SO</tspan><tspan dy="3.1" font-size="8.9">4</tspan>
+
+<tspan font-style="italic">para</tspan>: slim, slips through
+= <tspan font-style="italic">para</tspan>：苗条，溜得过去
+
+<tspan font-style="italic">meta</tspan>: too wide, has to change
+= <tspan font-style="italic">meta</tspan>：太宽，得改变
+
+Left: where the acid comes from. Right: how the shape of the pore chooses.
+= 左：酸从哪里来。右：孔的形状怎样选择。
+
+**1. The acid.** Each {Al^3+} in the place of {Si^4+} leaves one negative charge. If {H+} balances it, it sits on an O atom between Si and Al. This OH group is a very strong acid, comparable to concentrated sulfuric acid, but solid, clean and reusable. Heat drives off water and leaves Lewis acid sites.
+= **1. 酸。** 每个占据 {Si^4+} 位置的 {Al^3+} 留下一个负电荷。如果由 {H+} 来平衡，它就坐在 Si 和 Al 之间的 O 原子上。这个 OH 基团是很强的酸，可与浓硫酸相比，却是固体，干净，能重复使用。加热赶走水，留下 Lewis 酸位。
+
+**2. The shape.** Three ways in which a pore chooses:
+= **2. 形状。** 孔用三种方式选择：
+
+**Reactants:** only slim molecules get in.
+= **反应物：** 只有苗条的分子进得去。
+
+**Products:** slim ones leave quickly, bulky ones stay and are changed further.
+= **产物：** 苗条的很快离开，笨重的留下来继续改变。
+
+**Transition state:** the reaction can only go through forms that fit. (Today this is seen as the main reason.)
+= **过渡态：** 反应只能经过放得下的形状。（今天认为这是主要原因。）
+
+What the acid does with oil
+= 酸对石油做什么
+
+**Cracking.** Crude oil has too many long chains. In **zeolite Y**, with {La^3+} for stability, {H+} makes a carbocation. The C–C bond in the β position breaks:
+= **裂化**（cracking）。原油里长链太多。在用 {La^3+} 稳定的**沸石 Y** 里，{H+} 造出一个碳正离子。β 位的 C–C 键断开：
+
+(The new cation at once rearranges to a better one.) Nearly every liter of gasoline has seen a zeolite.
+= （新的阳离子立刻重排成更好的。）几乎每一升汽油都见过沸石。
+
+**Xylenes.** *para*-Xylene is wanted for polyester bottles. In **ZSM-5** *meta*- and *ortho*-xylene are changed by {H+} until they are *para*. It leaves up to 1000 times faster.
+= **二甲苯。** 聚酯瓶需要 *para*-二甲苯。在 **ZSM-5** 里，{H+} 不断改变 *meta*- 和 *ortho*-二甲苯，直到它们变成 *para*。它离开得更快，可达 1000 倍。
+
+**Exhaust of diesel engines.** {Cu^2+} in a zeolite with small pores: 4 NO + 4 {NH3} + {O2} -> 4 {N2} + 6 {H2O}. The {NH3} comes from a urea tank.
+= **柴油机的尾气。** 小孔沸石里的 {Cu^2+}：4 NO + 4 {NH3} + {O2} -> 4 {N2} + 6 {H2O}。{NH3} 来自尿素罐。
+
+Ethylbenzene from benzene and ethene
+= 由苯和乙烯制乙苯
+
+**{H+} of the zeolite** adds to ethene: {C2H5+} (bound to an O atom of the wall).
+= **沸石的 {H+}** 加到乙烯上：{C2H5+}（与壁上的一个 O 原子结合）。
+
+**Benzene attacks** it with its π electrons: a ring cation.
+= **苯进攻**它，用的是自己的 π 电子：得到环上的阳离子。
+
+**{H+} leaves** and goes back to the wall: ethylbenzene.
+= **{H+} 离开，** 回到壁上：乙苯。
+
+**Compare the old way:** {AlCl3} + HCl did the same but was destroyed at the end with water and became salt waste. The zeolite stays in a tube, and the gases flow over it.
+= **与旧法比较：** {AlCl3} + HCl 做同样的事，但最后用水毁掉，变成废盐。沸石留在管子里，气体从它上面流过。
+
+How to grow a chain
+= 怎样使链增长
+
+K. Ziegler (1953) mixed {TiCl4} with {Al(C2H5)3} and found polyethylene at 1 bar. Before, 2000 bar were needed. G. Natta made ordered polypropene with it (Nobel Prize 1963).
+= K. Ziegler（1953）把 {TiCl4} 与 {Al(C2H5)3} 混合，在 1 bar 就得到聚乙烯。以前需要 2000 bar。G. Natta 用它制得有序的聚丙烯（1963 年诺贝尔奖）。
+
+free place
+= 空位
+
+alkene binds, chain moves
+= 烯烃结合，链移动
+
+two C longer
+= 多两个 C
+
+The Cossee–Arlman mechanism. The Ti atom is part of a {TiCl3} crystal.
+= Cossee–Arlman 机理。Ti 原子是 {TiCl3} 晶体的一部分。
+
+The aluminum alkyl puts an ethyl group on a Ti atom at the surface. There is a **free place** beside it.
+= 烷基铝把一个乙基放到表面的 Ti 原子上。它旁边有一个**空位**。
+
+The alkene binds there.
+= 烯烃在那里结合。
+
+**Insertion:** the chain moves to the alkene. The chain is two C atoms longer, and the old place of the chain is free.
+= **插入：** 链移到烯烃上。链长了两个 C 原子，它原来的位置空了出来。
+
+This is repeated thousands of times per second. **β-H elimination** ends the chain.
+= 这每秒重复几千次。**β-H 消除**使链终止。
+
+Why titanium? Ti(III) or Ti(IV) has almost no d electrons. So it does not hold the alkene by back-donation, and β-H elimination is slow. Late metals such as nickel eliminate early and give *short* chains. This is used too: the SHOP process makes {C4} to {C20} alkenes for detergents.
+= 为什么用钛？Ti(III) 或 Ti(IV) 几乎没有 d 电子。所以它不靠反馈抓住烯烃，β-H 消除也慢。镍这样的后部金属很早就消除，给出*短*链。这也有用：SHOP 法制造 {C4} 到 {C20} 的烯烃，用于洗涤剂。
+
+Left hand, right hand: tacticity
+= 左手，右手：立构规整性
+
+Propene brings a {CH3} group with each step. Where do they point?
+= 丙烯每一步带来一个 {CH3} 基团。它们指向哪里？
+
+isotactic
+= 等规
+
+crystalline, 165 °C
+= 结晶，165 °C
+
+syndiotactic
+= 间规
+
+atactic
+= 无规
+
+soft, below 120 °C
+= 软，低于 120 °C
+
+The order decides the melting point and the use.
+= 次序决定熔点和用途。
+
+**Atactic** chains cannot pack. The material is soft and sticky.
+= **无规**（atactic）的链不能堆积。材料又软又黏。
+
+**Isotactic** chains form helices and crystals: a hard plastic for car parts and yogurt cups.
+= **等规**（isotactic）的链形成螺旋和晶体：一种硬塑料，用于汽车零件和酸奶杯。
+
+**Metallocenes** show how the order arises. {[Zr(C5H5)2(CH3)]+} has only one kind of place, and all are equal. With simple rings the propene can turn either face to it: **atactic**. If the two rings are bridged and carry benzo groups on opposite corners (C_2 symmetry), only one face fits at both places: **isotactic**. With a mirror plane between the two places the faces alternate: **syndiotactic**. The symmetry of the catalyst is copied into the chain.
+= **茂金属**（metallocene）说明次序怎样产生。{[Zr(C5H5)2(CH3)]+} 只有一种位置，全都相同。环很简单时，丙烯可以用任一个面朝向它：**无规**。如果两个环桥连起来，并在相对的角上带苯并基团（C_2 对称），在两个位置都只有同一个面合适：**等规**。如果两个位置之间有镜面，两个面就交替：**间规**（syndiotactic）。催化剂的对称性被抄进了链里。
+
+These cations need a partner that takes away {Cl-} and brings {CH3}: **MAO**, methylaluminoxane.
+= 这些阳离子需要一个伙伴，拿走 {Cl-} 并带来 {CH3}：**MAO**，即甲基铝氧烷。
+
+Between solution and solid
+= 在溶液和固体之间
+
+A dissolved catalyst is selective but hard to get back. Three ideas:
+= 溶解的催化剂有选择性，却难以回收。有三个想法：
+
+**On a leash:** bind the complex to silica with a long chain. It behaves as if dissolved, and one filters it off.
+= **拴上链子：** 用一条长链把配合物连在二氧化硅上。它的表现像溶解了一样，又能过滤出来。
+
+**Two liquids:** the catalyst has {SO3-} groups and stays in water, the aldehyde floats on top. Rhodium hydroformylation is done like this, with almost no loss of rhodium.
+= **两种液体：** 催化剂带 {SO3-} 基团，留在水里，醛浮在上面。铑的氢甲酰化就这样做，几乎不损失铑。
+
+**Fluorous solvents:** they mix with an organic solvent when warm and separate when cold.
+= **含氟溶剂：** 温热时与有机溶剂互溶，冷时分开。
+
+**“A zeolite contains HCl or {H2SO4}.”** The acid is the OH group of the framework itself.
+= **“沸石含有 HCl 或 {H2SO4}。”** 酸就是骨架自己的 OH 基团。
+
+**“Isotactic means all {CH3} on one side of a zigzag line.”** This is how one draws it. The real chain twists into a helix.
+= **“等规就是所有 {CH3} 都在锯齿线的一侧。”** 这只是画法。真实的链扭成螺旋。
+
+**“Ziegler’s catalyst is a carbene.”** That is metathesis. Here the chain sits on titanium by a single bond.
+= **“Ziegler 的催化剂是卡宾。”** 那是复分解。这里的链用一根单键坐在钛上。
+
+Zeolite
+= 沸石
+
+acid
+= 酸
+
+one {H+} for each Al
+= 每个 Al 一个 {H+}
+
+shape
+= 形状
+
+way in, transition state, way out
+= 进去的路、过渡态、出来的路
+
+Chain growth
+= 链增长
+
+free place, alkene binds, chain moves
+= 空位，烯烃结合，链移动
+
+early metal
+= 前部的金属
+
+long chains
+= 长链
+
+late metal
+= 后部的金属
+
+short chains
+= 短链
+
+Tacticity
+= 立构规整性
+
+A zeolite has the ratio Si : Al = 25. How many acid sites are there per gram? (Si, Al: 60 g/mol per {TO2} unit)
+= 一种沸石的比例是 Si : Al = 25。每克有多少酸位？（Si、Al：每个 {TO2} 单元 60 g/mol）
+
+one per Al
+= 每个 Al 一个
+
+One Al in 26 units: 26 × 60 = 1560 g per mole of {H+}: **0.64 mmol per gram**.
+= 26 个单元里有一个 Al：每 26 × 60 = 1560 g 有一摩尔 {H+}：**每克 0.64 mmol**。
+
+Why is a zeolite with much Si used for cracking at high temperature and steam, although it has fewer acid sites?
+= 在高温和水蒸气里裂化时，为什么用 Si 多的沸石，尽管它的酸位较少？
+
+stability, strength
+= 稳定性、强度
+
+Al–O bonds are attacked by steam. **Few Al** means a more stable lattice. Isolated sites are also **stronger** acids.
+= 水蒸气会进攻 Al–O 键。**Al 少**意味着晶格更稳定。彼此隔开的酸位也是**更强**的酸。
+
+Which alkenes can enter a zeolite with pores of 0.4 nm: 1-hexene or 2-methylpropene?
+= 哪种烯烃能进入孔径 0.4 nm 的沸石：1-己烯还是 2-甲基丙烯？
+
+Only the straight **1-hexene**. 2-Methylpropene is too wide (about 0.5 nm).
+= 只有直链的 **1-己烯**。2-甲基丙烯太宽（约 0.5 nm）。
+
+Draw the repeating unit of poly(1-butene) and say which tacticity you expect with a zirconocene of C_2 symmetry.
+= 画出聚(1-丁烯)的重复单元，并说明用 C_2 对称的二茂锆类催化剂，预期得到哪种立构。
+
+same rule
+= 同样的规则
+
+–{CH2}–CH({C2H5})–. **Isotactic**, for the same reason as polypropene.
+= –{CH2}–CH({C2H5})–。**等规**，原因与聚丙烯相同。
+
+Why does {[Zr(C5H5)2(CH3)]+} work, but neutral {Zr(C5H5)2(CH3)2} does not?
+= 为什么 {[Zr(C5H5)2(CH3)]+} 有效，中性的 {Zr(C5H5)2(CH3)2} 却无效？
+
+The neutral compound has no **free place**. The cation has 14 electrons and an empty orbital, is a strong Lewis acid, and binds the alkene. MAO makes it by taking {CH3-} away.
+= 中性化合物没有**空位**。阳离子有 14 个电子和一个空轨道，是强 Lewis 酸，能结合烯烃。MAO 拿走 {CH3-}，就造出了它。
+
+// ---------- Exam-style problems ----------
+
+new problems, modelled on the exercises in Weller
+= 新题，仿照 Weller 的习题
+
+Check thermodynamics first, then the mechanism, then selectivity. For a cycle, write the electron count at each station. The code beside each button names the model: **W31.7** is exercise 31.7 in Weller. The compounds and numbers are new.
+= 先检查热力学，再看机理，再看选择性。对于循环，写出每一站的电子数。每个按钮旁的代号说明它仿的是哪一道：**W31.7** 是 Weller 的习题 31.7。化合物和数字都是新的。
+
+A process
+= 一个过程
+
+Balanced equation, atom economy.
+= 配平的方程式、原子经济性。
+
+Waste, solvent, hazard.
+= 废物、溶剂、危害。
+
+Two sentences about which principle is met or missed.
+= 用两句话说明符合或违反了哪条原则。
+
+A cycle
+= 一个循环
+
+Every station with its electron count.
+= 每一站，连同它的电子数。
+
+The name of every step.
+= 每一步的名称。
+
+What goes in and out adds up to the equation.
+= 进去的和出来的加起来就是总方程。
+
+A surface
+= 一个表面
+
+which molecule, whole or split
+= 哪个分子，完整还是断开
+
+slow step
+= 慢步骤
+
+why
+= 为什么
+
+poison
+= 毒物
+
+what binds more strongly
+= 什么结合得更强
+
+A pigment is made as follows: {Pb(NO3)2} + {K2CrO4} -> {PbCrO4} + 2 {KNO3}. From 3.31 g of {Pb(NO3)2} (331 g/mol) one gets 2.90 g of {PbCrO4} (323 g/mol). (a) Yield? (b) Atom economy ({K2CrO4}: 194 g/mol)? (c) E-factor, if 100 g of water are used and count, and if they do not count? (d) Name two principles that this process breaks.
+= 一种颜料这样制造：{Pb(NO3)2} + {K2CrO4} -> {PbCrO4} + 2 {KNO3}。由 3.31 g {Pb(NO3)2}（331 g/mol）得到 2.90 g {PbCrO4}（323 g/mol）。(a) 产率？(b) 原子经济性（{K2CrO4}：194 g/mol）？(c) 用了 100 g 水，把水算进去和不算进去，E 因子各是多少？(d) 说出这个工艺违反的两条原则。
+
+like W27.1–27.4
+= 仿 W27.1–27.4
+
+(a) 0.0100 mol gives 3.23 g at most: 2.90/3.23 = **90 %**.
+= (a) 0.0100 mol 最多给出 3.23 g：2.90/3.23 = **90 %**。
+
+(c) Reactants: 3.31 + 1.94 = 5.25 g. Waste without water: 5.25 − 2.90 = 2.35 g, E = **0.81**. With water: 102.35/2.90 = **35**.
+= (c) 反应物：3.31 + 1.94 = 5.25 g。不算水的废物：5.25 − 2.90 = 2.35 g，E = **0.81**。算上水：102.35/2.90 = **35**。
+
+(d) **Principles 3 and 4**: lead and chromate(VI) are toxic, as reagents and as a product. (A bismuth vanadate, {BiVO4}, is a yellow pigment without them.)
+= (d) **原则 3 和 4**：铅和铬(VI) 有毒，作为试剂和作为产品都是。（钒酸铋 {BiVO4} 是不含它们的黄色颜料。）
+
+Explain the difference between hazard and risk for (a) HF in an etching plant, (b) a bottle of table salt. (c) How would the green principle of safety deal with (a)? (d) Give one example in which a sensor prevents waste.
+= 就下列两者解释危害和风险的差别：(a) 蚀刻车间里的 HF，(b) 一瓶食盐。(c) 绿色化学的安全原则会怎样处理 (a)？(d) 举一个传感器防止废物的例子。
+
+like W27.5–27.7
+= 仿 W27.5–27.7
+
+(a) The **hazard** is high: HF burns the skin and removes {Ca^2+} from the body. The **risk** can be small behind closed walls with trained people.
+= (a) **危害**大：HF 烧伤皮肤，并从身体夺走 {Ca^2+}。隔着封闭的墙、由受过训练的人操作，**风险**可以很小。
+
+(b) Small hazard, much contact, small risk.
+= (b) 危害小，接触多，风险小。
+
+(c) **Replace** HF, for example by a plasma of a less dangerous gas, or make it only where and when it is needed.
+= (c) **换掉** HF，例如用较不危险的气体的等离子体，或只在需要的地点和时间制造它。
+
+(d) A probe that follows the reaction in real time stops it **before a side product forms**. Then less has to be separated and thrown away.
+= (d) 实时跟踪反应的探头，能在**副产物生成之前**使反应停下。这样，要分离和扔掉的就更少。
+
+Which of these are catalysis? Give the reason, and say homogeneous or heterogeneous. (a) {H2O2} decomposes when some {MnO2} is added. (b) Magnesium burns better in {O2} than in air. (c) {Fe^2+} and light turn {H2O2} into OH radicals, and {Fe^2+} comes back. (d) Sodium is added to {NH3} and gives {H2} and {NaNH2}.
+= 下列哪些是催化？说明理由，并说明是均相还是多相。(a) 加入一些 {MnO2}，{H2O2} 就分解。(b) 镁在 {O2} 里比在空气里烧得更旺。(c) {Fe^2+} 和光把 {H2O2} 变成 OH 自由基，{Fe^2+} 又回来。(d) 把钠加入 {NH3}，得到 {H2} 和 {NaNH2}。
+
+like W31.1–31.3
+= 仿 W31.1–31.3
+
+(a) Yes. {MnO2} is still there at the end. **Heterogeneous.**
+= (a) 是。{MnO2} 最后还在。**多相。**
+
+(b) No. The concentration of a reactant is higher.
+= (b) 不是。是一种反应物的浓度更高。
+
+(c) Yes, iron goes round between +2 and +3. **Homogeneous.** (Light only helps the second half.)
+= (c) 是，铁在 +2 和 +3 之间循环。**均相。**（光只帮助后一半。）
+
+(d) No. Sodium is **used up**: it is a reactant.
+= (d) 不是。钠**被用掉**了：它是反应物。
+
+Rates of hydrogenation with {[RhCl(PPh3)3]}, relative to 1-hexene = 1: cyclopentene 1.1, *cis*-2-hexene 0.8, *trans*-2-hexene 0.2, 2,3-dimethyl-2-butene below 0.01. (a) Explain the order. (b) Which step is affected? (c) Cyclopentene is treated with {D2} instead of {H2}. Where do the two D atoms sit in the product, and why? (d) With {P(C2H5)3} in place of {PPh3} nothing happens. Why?
+= 用 {[RhCl(PPh3)3]} 氢化的速率，以 1-己烯 = 1 为准：环戊烯 1.1，*cis*-2-己烯 0.8，*trans*-2-己烯 0.2，2,3-二甲基-2-丁烯低于 0.01。(a) 解释这个次序。(b) 受影响的是哪一步？(c) 用 {D2} 代替 {H2} 处理环戊烯。两个 D 原子在产物的什么位置，为什么？(d) 用 {P(C2H5)3} 代替 {PPh3}，什么也不发生。为什么？
+
+like W31.5, W31.6
+= 仿 W31.5, W31.6
+
+(a) The more **groups on C=C**, the less room beside the bulky phosphines. *trans* reaches further to both sides than *cis*. The ring holds its groups back.
+= (a) **C=C 上的基团**越多，大体积的膦旁边空间越小。*trans* 比 *cis* 向两侧伸得更远。环把它的基团拉向后面。
+
+(b) The **binding of the alkene**, and the insertion after it.
+= (b) **烯烃的结合**，以及之后的插入。
+
+(c) On two neighboring C atoms, on the **same side** of the ring (*cis*). Both come from the metal, one by insertion, one by reductive elimination, and the metal stays on one face.
+= (c) 在两个相邻的 C 原子上，在环的**同一侧**（*cis*）。两个都来自金属，一个靠插入，一个靠还原消除，而金属始终在同一个面。
+
+(d) {P(C2H5)3} is smaller and a **stronger donor**. It does not leave.
+= (d) {P(C2H5)3} 较小，又是**更强的给体**。它不离开。
+
+1-Octene is treated with CO and {H2}. (a) Draw the cycle with {HCo(CO)3} in words and count electrons. (b) Name both aldehydes. (c) IR shows an acyl complex during the reaction. What does this say about the slow step? (d) What changes when {P(C4H9)3} is added?
+= 用 CO 和 {H2} 处理 1-辛烯。(a) 用文字写出 {HCo(CO)3} 的循环，并数电子。(b) 写出两种醛的名称。(c) 反应过程中 IR 显示有酰基配合物。关于慢步骤，这说明什么？(d) 加入 {P(C4H9)3} 会改变什么？
+
+like W31.7, W31.9
+= 仿 W31.7, W31.9
+
+(a) {HCo(CO)3} (16) + alkene (18) → insertion and + CO: R–{Co(CO)4} (18) → insertion and + CO: RC(O)–{Co(CO)4} (18) → + {H2}, − CO: RCHO and {HCo(CO)3} (16).
+= (a) {HCo(CO)3}（16）+ 烯烃（18）→ 插入和 + CO：R–{Co(CO)4}（18）→ 插入和 + CO：RC(O)–{Co(CO)4}（18）→ + {H2}，− CO：RCHO 和 {HCo(CO)3}（16）。
+
+(b) **Nonanal** (linear) and **2-methyloctanal** (branched).
+= (b) **壬醛**（直链）和 **2-甲基辛醛**（支链）。
+
+(c) What piles up stands **before the slow step**: the reaction of the acyl complex with {H2}.
+= (c) 积累起来的东西处在**慢步骤之前**：慢的是酰基配合物与 {H2} 的反应。
+
+(d) One CO is replaced. The metal is richer in electrons, binds CO more firmly, and is more stable at low pressure, but slower. It is more crowded: **more linear** product. Now another step, such as the binding of the alkene, can be slow.
+= (d) 换掉了一个 CO。金属的电子更多，把 CO 抓得更牢，在低压下更稳定，但更慢。它更拥挤：**直链产物更多**。这时别的步骤，例如烯烃的结合，可能成为慢步骤。
+
+(a) A diene {CH2=CH–(CH2)4–CH=CH2} is treated with a Grubbs catalyst. Product? Why does the reaction go forward? (b) Norbornene, a strained ring, gives a polymer with the same catalyst. What drives it? (c) How would you favor the ring and not a polymer in (a)?
+= (a) 用 Grubbs 催化剂处理二烯 {CH2=CH–(CH2)4–CH=CH2}。产物是什么？反应为什么向前进行？(b) 降冰片烯是有张力的环，用同样的催化剂给出聚合物。靠什么推动？(c) 在 (a) 里，怎样使生成环比生成聚合物更有利？
+
+like W31.11
+= 仿 W31.11
+
+(a) **Cyclohexene** and ethene. One molecule becomes two: **entropy**, and ethene escapes.
+= (a) **环己烯**和乙烯。一个分子变成两个：**熵**增大，而且乙烯逸出。
+
+(b) Bonds are not changed in number or kind, but the **ring strain** is released.
+= (b) 键的数目和种类都没有改变，但释放了**环张力**。
+
+(c) Work in a **dilute** solution. Then the two ends of the same molecule meet more often than those of two molecules.
+= (c) 在**很稀**的溶液里做。这样，同一分子的两端相遇，比两个分子的末端相遇更常见。
+
+*cis*-CHD=CHD reacts with {PdCl2} and water. The Pd–C bond is then replaced by Cl with inversion. (a) How are O and Pd placed after an attack from outside? (b) Water attacks from the back. Which relation do OH and Cl have in the product after the inversion? (c) Why does the final product of the real process, ethanal, contain no information?
+= *cis*-CHD=CHD 与 {PdCl2} 和水反应。然后 Cl 取代 Pd–C 键里的 Pd，构型翻转。(a) 从外面进攻之后，O 和 Pd 处在什么位置？(b) 水从背面进攻。翻转之后，产物里 OH 和 Cl 是什么关系？(c) 为什么真实过程的最终产物乙醛不含任何信息？
+
+like W31.12
+= 仿 W31.12
+
+(a) On **opposite** faces (anti).
+= (a) 在**相反**的两面（anti）。
+
+(b) Cl comes from the side opposite to Pd, so it ends on the **same face as OH**: overall a syn addition of OH and Cl to the *cis* alkene. With an attack from inside it would be an anti addition. The two products are diastereomers, and NMR can tell them apart.
+= (b) Cl 从与 Pd 相反的一侧来，所以最后与 **OH 在同一面**：总的来说，是 OH 和 Cl 对 *cis* 烯烃的 syn 加成。如果从里面进攻，就会是 anti 加成。两种产物是非对映体，NMR 能分辨它们。
+
+(c) In ethanal the carbon atoms are **no longer stereocenters**, and the H (D) atoms have moved.
+= (c) 在乙醛里，碳原子**不再是立体中心**，H（D）原子也已经移动过。
+
+(a) 2,2-Dimethylbutane and {D2} on platinum give at first mainly {(CH3)3C–CD2–CD3}. Propose a mechanism. (b) Why do the other three {CH3} groups stay untouched? (c) CO stops the evolution of {H2} at platinum as long as it is in the gas. {H2S} stops it for good. Explain. (d) Correct: “With a better catalyst an ammonia plant reaches a higher equilibrium yield at the same temperature and pressure.”
+= (a) 2,2-二甲基丁烷和 {D2} 在铂上，起初主要给出 {(CH3)3C–CD2–CD3}。提出一种机理。(b) 为什么另外三个 {CH3} 基团没有变化？(c) 只要气体里有 CO，铂上就不再放出 {H2}。{H2S} 则使它永远停下。解释原因。(d) 改正：“用更好的催化剂，合成氨工厂在同样的温度和压力下能达到更高的平衡产率。”
+
+like W31.14–31.16
+= 仿 W31.14–31.16
+
+(a) A C–H bond of the **ethyl group** adds to platinum. The neighboring carbon binds, too, and gives up its H (β-H elimination to a bound alkene). D atoms from the surface go in. This is repeated many times **before** the molecule leaves, so all five positions are exchanged at once.
+= (a) **乙基**的一根 C–H 键加到铂上。相邻的碳也结合，并交出它的 H（β-H 消除，成为结合的烯烃）。表面的 D 原子进去。这在分子离开**之前**重复许多次，所以五个位置一次全都交换了。
+
+(b) The central carbon has **no H atom**. No C=C can form toward it, so the exchange cannot walk past it.
+= (b) 中间的碳**没有 H 原子**。不能朝它形成 C=C，所以交换走不过去。
+
+(c) Both bind more strongly than H and **cover** the platinum atoms. CO can leave again or be burned off. Sulfur is soft, like platinum, and its bonds are so strong that it stays: a **poison**.
+= (c) 两者都结合得比 H 牢，**盖住**铂原子。CO 能再离开，或被烧掉。硫是软的，像铂一样，它的键强到不再离开：是**毒物**。
+
+(d) A catalyst changes neither ΔG nor K. It lowers ΔG^‡, so the same yield is reached **faster**. It helps in another way: the plant can run at a **lower temperature**, where K is larger.
+= (d) 催化剂既不改变 ΔG，也不改变 K。它降低 ΔG^‡，所以**更快**达到同样的产率。它在另一方面有帮助：工厂可以在**较低的温度**运行，那里 K 更大。
+
+(a) Write the steps of the polymerization of propene on titanium. Where does the chain sit after an odd and after an even number of insertions? (b) Why does {TiCl4} alone not start? (c) Which polymer is stiff at 120 °C: isotactic or atactic? (d) {H+}-ZSM-5 turns toluene into benzene and xylenes. Why is mostly *para*-xylene found?
+= (a) 写出丙烯在钛上聚合的各步。奇数次和偶数次插入之后，链各在哪里？(b) 为什么只有 {TiCl4} 不能引发？(c) 哪种聚合物在 120 °C 仍是硬的：等规还是无规？(d) {H+}-ZSM-5 把甲苯变成苯和二甲苯。为什么得到的主要是 *para*-二甲苯？
+
+like W31.8, W31.13
+= 仿 W31.8, W31.13
+
+(a) Ti–R with a free place; propene binds; R moves to propene; a new free place. The chain **changes sides** with each step: odd on the other place, even on the first.
+= (a) 带空位的 Ti–R；丙烯结合；R 移到丙烯上；出现新的空位。链每一步都**换边**：奇数次后在另一个位置，偶数次后在原来的位置。
+
+(b) It has no **Ti–C bond**. {Al(C2H5)3} brings the ethyl group (and reduces Ti(IV) to Ti(III)).
+= (b) 它没有 **Ti–C 键**。由 {Al(C2H5)3} 带来乙基（并把 Ti(IV) 还原成 Ti(III)）。
+
+(c) **Isotactic**: it melts at 165 °C. Atactic is soft.
+= (c) **等规**：它在 165 °C 熔化。无规的是软的。
+
+(d) In the channels the transition state for *para* fits best, and *para* **leaves much faster**. The other two isomerize inside until they are *para*.
+= (d) 在通道里，*para* 的过渡态最合适，而且 *para* **离开得快得多**。另外两种在里面异构化，直到变成 *para*。
+
+Order of topics, section numbers and notation follow M. Weller et al., *Inorganic Chemistry*, 8th ed. (Oxford, 2025), chapters 27 and 31. The ammonia curves were calculated for ideal gases from published equilibrium constants. The explanations, drawings and problems were written for these notes.
+= 主题的次序、节的编号和符号都按照 M. Weller 等人的 *Inorganic Chemistry*，第 8 版（Oxford，2025），第 27 和 31 章。合成氨的曲线由已发表的平衡常数按理想气体计算。讲解、图和题目都是为这些笔记写的。

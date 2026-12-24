@@ -17,8 +17,8 @@ A real process takes gas up at one pressure and gives it off at a lower one, or 
 ### Worked example: Which of the three would you take?
 1. **Read the curves** at “capture” and “release”.
 2. **Strong sites:** 0.87 − 0.73 = 0.14. High uptake, but most of it never comes out again.
-3. **Weak:** 0.24 − 0.07 = 0.18. It lets go but takes little.
-4. **Step:** 0.82 − 0.01 = **0.82**. The step lies between the two pressures: almost everything is used.
+3. **Weak:** 0.24 − 0.07 = 0.17. It lets go but takes little.
+4. **Step:** 0.82 − 0.01 = **0.81**. The step lies between the two pressures: almost everything is used.
 5. **Lesson:** strong is not good, right is good. This is the volcano of [Unit 22](https://sleepycloud-06.github.io/Notes/courses/chem-201/unit22-catalysis-green.html) once more.
 
 ## Three gases, three tasks | Weller 29.2(b), 29.4(c)
