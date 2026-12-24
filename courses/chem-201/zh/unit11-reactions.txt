@@ -1,0 +1,1336 @@
+// The Chinese of chem-201/unit11-reactions.html: a text of the note, and below it its Chinese. See AGENTS.md, “English and Chinese”.
+
+Chem 201 · Study note · Weller chapter 23
+= Chem 201 · 学习笔记 · Weller 第 23 章
+
+Unit 11: Reactions of Complexes
+= 第 11 单元：配合物的反应
+
+Some complexes trade their ligands a billion times per second, others keep them for years. This unit asks how ligands and electrons move: which step comes first, how the rate reveals it, and how chemists use the answer to make exactly the isomer they want.
+= 有些配合物每秒交换十亿次配体，另一些把配体留住好几年。这个单元问配体和电子怎样移动：哪一步先来，速率怎样透露答案，化学家又怎样用它正好做出想要的那种异构体。
+
+Follows the order of topics in Weller, Rourke, Armstrong, Lancaster and Overton, *Inorganic Chemistry*, 8th ed., chapter 23. A tag such as **Weller 23.4** names the section to read alongside. The blocks marked 讲解 explain each idea once more in Chinese, and the last section has new problems in exam style.
+= 主题的次序按照 Weller、Rourke、Armstrong、Lancaster 和 Overton 的 *Inorganic Chemistry*，第 8 版，第 23 章。**Weller 23.4** 这样的标记告诉你该同时读哪一节。标着“讲解”的部分把每个想法换一种说法再讲一遍，最后一节是考试风格的新题。
+
+**You need** the filling of the d orbitals and LFSE ([Unit 9](https://sleepycloud-06.github.io/Notes/courses/chem-201/unit9-d-electrons.html)), the shapes of complexes ([Unit 8](https://sleepycloud-06.github.io/Notes/courses/chem-201/unit8-coordination-compounds.html)), and rate laws from general chemistry.
+= **你需要** d 轨道的填法和 LFSE（[第 9 单元](https://sleepycloud-06.github.io/Notes/courses/chem-201/unit9-d-electrons.html)）、配合物的形状（[第 8 单元](https://sleepycloud-06.github.io/Notes/courses/chem-201/unit8-coordination-compounds.html)），以及普通化学里的速率方程。
+
+**By the end** you can predict which complexes react fast, tell from a rate law and a profile how a ligand is exchanged, plan the synthesis of *cis* and *trans* platinum complexes, and decide if an electron moves with or without a bridge.
+= **学完之后**，你能预测哪些配合物反应快，从速率方程和能量图看出配体怎样交换，设计 *cis* 和 *trans* 铂配合物的合成，并判断电子移动时有没有桥。
+
+**The idea in one line:** crowded octahedra let a ligand go first, open squares let a ligand come in first.
+= **一句话说完：** 拥挤的八面体先放走一个配体，敞开的正方形先让一个配体进来。
+
+**How the unit hangs together:** section 1 is about fast and slow. Section 2 gives the three basic mechanisms. Sections 3 and 4 apply them to the square and the octahedron. Section 5 is about electrons, moved by a partner or by light. Section 6 has longer problems.
+= **这个单元怎样连起来：** 第 1 节讲快和慢。第 2 节给出三种基本机理。第 3 和 4 节把它们用到正方形和八面体上。第 5 节讲电子，由伙伴或由光来移动。第 6 节是较长的题。
+
+**Letters used here:** X is the leaving ligand, Y the entering one, T the one that stands *trans* to X.
+= **这里用的字母：** X 是离去的配体，Y 是进入的配体，T 是站在 X *trans* 位的配体。
+
+**Where it goes on:** [Unit 21](https://sleepycloud-06.github.io/Notes/courses/chem-201/unit21-life-and-medicine.html) has electron transfer in proteins (section 3) and the way of cisplatin through the body (section 7).
+= **往后去哪里：** [第 21 单元](https://sleepycloud-06.github.io/Notes/courses/chem-201/unit21-life-and-medicine.html)讲蛋白质里的电子转移（第 3 节）和顺铂在体内的路程（第 7 节）。
+
+// ---------- Fast and slow ----------
+
+Fast and slow
+= 快和慢
+
+Weller 23.1, 23.6(d) · labile and inert
+= Weller 23.1、23.6(d) · 活泼和惰性
+
+Two different questions
+= 两个不同的问题
+
+Is a complex stable? And does it react quickly? These questions are not the same. The first is about energy (Unit 8), the second about speed. Henry Taube introduced two words for the second one.
+= 一个配合物稳定吗？它反应快吗？这两个问题不一样。第一个是关于能量的（第 8 单元），第二个是关于速度的。Henry Taube 为第二个问题引入了两个词。
+
+**Labile:** the ligands are exchanged quickly, within less than about a minute.
+= **活泼**（labile）：配体交换很快，约一分钟之内。
+
+**Inert:** the exchange is slow. You can watch it, or isolate the pure isomers.
+= **惰性**（inert）：交换很慢。你可以看着它进行，或分离出纯的异构体。
+
+Two examples show that all combinations exist. {[Ni(CN)4]^2-} is very stable (log β = 30), but it trades {CN-} with the solution within fractions of a second: stable *and* labile. {[Co(NH3)6]^3+} in acid should fall apart almost completely, but it takes weeks: unstable *and* inert.
+= 两个例子说明所有组合都存在。{[Ni(CN)4]^2-} 很稳定（log β = 30），但在几分之一秒内就与溶液交换 {CN-}：稳定*而且*活泼。{[Co(NH3)6]^3+} 在酸里应该几乎完全分解，却需要几星期：不稳定*而且*惰性。
+
+Who is fast?
+= 谁快？
+
+The cleanest comparison is the exchange of water with itself.
+= 最干净的比较是水与自己的交换。
+
+inert: slow
+= 惰性：慢
+
+labile: fast
+= 活泼：快
+
+rate constant of water exchange / s<tspan dy="-4.5" font-size="9.2">−1</tspan>
+= 水交换的速率常数 / s<tspan dy="-4.5" font-size="9.2">−1</tspan>
+
+inert: t<tspan dy="3.2" font-size="9.2">2g</tspan><tspan dy="-7.8" font-size="9.2">3</tspan><tspan dy="4.5"> and low-spin t</tspan><tspan dy="3.2" font-size="9.2">2g</tspan><tspan dy="-7.8" font-size="9.2">6</tspan><tspan dy="4.5"> · labile: electrons in e</tspan><tspan dy="3.2" font-size="9.2">g</tspan>
+= 惰性：t<tspan dy="3.2" font-size="9.2">2g</tspan><tspan dy="-7.8" font-size="9.2">3</tspan><tspan dy="4.5"> 和低自旋 t</tspan><tspan dy="3.2" font-size="9.2">2g</tspan><tspan dy="-7.8" font-size="9.2">6</tspan><tspan dy="4.5"> · 活泼：电子在 e</tspan><tspan dy="3.2" font-size="9.2">g</tspan>
+
+Water exchange of [M(OH_2)_n] ions. The scale covers twenty powers of ten.
+= [M(OH_2)_n] 离子的水交换。刻度跨越二十个数量级。
+
+Three rules bring order into this picture.
+= 三条规则把这幅图理出头绪。
+
+**Weakly bound ions are fast.** s-block ions with low charge exchange as soon as the molecules meet. High charge and small size slow it down ({Al^3+}, {Be^2+}).
+= **结合弱的离子快。** 电荷低的 s 区离子，分子一相遇就交换。电荷高、体积小使它变慢（{Al^3+}、{Be^2+}）。
+
+**In the d block the d electrons decide.** An octahedral complex must change its shape to react: one ligand more or one less. If the octahedron has a large ligand-field stabilization, this shape change costs much. So **t_{2g}^3 and low-spin t_{2g}^6 are inert**: {Cr^3+}, low-spin {Co^3+}, {Rh^3+}, {Ru^2+}, low-spin {Fe^2+}.
+= **在 d 区由 d 电子决定。** 八面体配合物要反应就得改变形状：多一个配体或少一个。如果八面体的配体场稳定化很大，改变形状的代价就高。所以 **t_{2g}^3 和低自旋 t_{2g}^6 是惰性的**：{Cr^3+}、低自旋 {Co^3+}、{Rh^3+}、{Ru^2+}、低自旋 {Fe^2+}。
+
+**Electrons in e_g^{∗} make a complex labile.** They are antibonding and push the ligands out: high-spin {Mn^2+}, {Fe^2+}, {Co^2+}, {Zn^2+}. {Cu^2+} and {Cr^2+} are the fastest, because their octahedron is already stretched (Jahn–Teller) and two ligands are nearly free.
+= **e_g^{∗} 里的电子使配合物活泼。** 它们是反键的，把配体往外推：高自旋的 {Mn^2+}、{Fe^2+}、{Co^2+}，还有 {Zn^2+}。{Cu^2+} 和 {Cr^2+} 最快，因为它们的八面体本来就被拉长（Jahn–Teller），有两个配体几乎是自由的。
+
+**Inert:** t_{2g}^3, low-spin t_{2g}^4, t_{2g}^5, t_{2g}^6, and most 4d and 5d metals · **Labile:** anything with electrons in e_g^{∗}, and t_{2g}^1, t_{2g}^2
+= **惰性：** t_{2g}^3、低自旋 t_{2g}^4、t_{2g}^5、t_{2g}^6，以及大多数 4d 和 5d 金属 · **活泼：** 凡是 e_g^{∗} 里有电子的，以及 t_{2g}^1、t_{2g}^2
+
+Sort five ions
+= 给五种离子排序
+
+{Cr^2+}, {Cr^3+}, {Ni^2+}, {Rh^3+}, {Mn^2+}, all with six water molecules.
+= {Cr^2+}、{Cr^3+}、{Ni^2+}、{Rh^3+}、{Mn^2+}，都带六个水分子。
+
+**{Rh^3+}** (4d^6, low spin) and **{Cr^3+}** (t_{2g}^3): inert. The 4d metal is slower.
+= **{Rh^3+}**（4d^6，低自旋）和 **{Cr^3+}**（t_{2g}^3）：惰性。4d 金属更慢。
+
+**{Ni^2+}** (t_{2g}^6 e_g^2): electrons in e_g^{∗}, so labile, but a large LFSE makes it the slowest of the M^{2+} ions here.
+= **{Ni^2+}**（t_{2g}^6 e_g^2）：e_g^{∗} 里有电子，所以活泼，但很大的 LFSE 使它成为这里 M^{2+} 离子中最慢的。
+
+**{Mn^2+}** (t_{2g}^3 e_g^2): no LFSE, two e_g^{∗} electrons: fast.
+= **{Mn^2+}**（t_{2g}^3 e_g^2）：没有 LFSE，两个 e_g^{∗} 电子：快。
+
+**{Cr^2+}** (t_{2g}^3 e_g^1): Jahn–Teller ion: fastest.
+= **{Cr^2+}**（t_{2g}^3 e_g^1）：Jahn–Teller 离子：最快。
+
+**Order:** {Rh^3+} < {Cr^3+} < {Ni^2+} < {Mn^2+} < {Cr^2+}.
+= **次序：** {Rh^3+} < {Cr^3+} < {Ni^2+} < {Mn^2+} < {Cr^2+}。
+
+**“Inert means that it does not react.”** It means slow. With time or heat it reacts.
+= **“惰性就是不反应。”** 它的意思是慢。给它时间或加热，它就反应。
+
+**“A large formation constant makes a complex inert.”** The constant says nothing about speed.
+= **“形成常数大使配合物惰性。”** 常数不说明速度。
+
+**“{Ni^2+} is inert, because it has the same LFSE as {Cr^3+}.”** In units of Δ_o yes, but Δ_o is much smaller, and two electrons sit in e_g^{∗}.
+= **“{Ni^2+} 是惰性的，因为它的 LFSE 与 {Cr^3+} 相同。”** 以 Δ_o 为单位是相同，但它的 Δ_o 小得多，而且 e_g^{∗} 里坐着两个电子。
+
+Rates of water exchange
+= 水交换的速率
+
+stable, unstable
+= 稳定、不稳定
+
+energy, K
+= 能量，K
+
+inert, labile
+= 惰性、活泼
+
+speed, k
+= 速度，k
+
+Rule
+= 规则
+
+inert
+= 惰性
+
+t_{2g}^3, low-spin t_{2g}^6, 4d and 5d metals
+= t_{2g}^3、低自旋 t_{2g}^6、4d 和 5d 金属
+
+labile
+= 活泼
+
+electrons in e_g^{∗}
+= e_g^{∗} 里有电子
+
+fastest
+= 最快
+
+{Cu^2+} and {Cr^2+} (Jahn–Teller)
+= {Cu^2+} 和 {Cr^2+}（Jahn–Teller）
+
+Labile or inert: {[Cr(ox)3]^3-}, {[Mn(OH2)6]^2+}, {[Fe(CN)6]^4-}, {[Ca(edta)]^2-}, {[Ir(NH3)6]^3+}, {[Cu(OH2)6]^2+}?
+= 活泼还是惰性：{[Cr(ox)3]^3-}、{[Mn(OH2)6]^2+}、{[Fe(CN)6]^4-}、{[Ca(edta)]^2-}、{[Ir(NH3)6]^3+}、{[Cu(OH2)6]^2+}？
+
+count d electrons
+= 数 d 电子
+
+**Inert:** Cr(III) d^3; Fe(II) low-spin d^6; Ir(III) 5d^6. **Labile:** Mn(II) high-spin d^5; Ca(II) no d electrons; Cu(II) d^9.
+= **惰性：** Cr(III) d^3；Fe(II) 低自旋 d^6；Ir(III) 5d^6。**活泼：** Mn(II) 高自旋 d^5；Ca(II) 没有 d 电子；Cu(II) d^9。
+
+Which of the ions exchanges water fastest: {[Cr(OH2)6]^2+}, {[Cr(OH2)6]^3+}, {[Co(OH2)6]^3+}, {[Ru(OH2)6]^2+}?
+= 哪种离子交换水最快：{[Cr(OH2)6]^2+}、{[Cr(OH2)6]^3+}、{[Co(OH2)6]^3+}、{[Ru(OH2)6]^2+}？
+
+Jahn–Teller
+= Jahn–Teller
+
+**{[Cr(OH2)6]^2+}**: high-spin d^4 with one e_g^{∗} electron and long bonds. The others are d^3 or low-spin d^6.
+= **{[Cr(OH2)6]^2+}**：高自旋 d^4，有一个 e_g^{∗} 电子和长键。其他的是 d^3 或低自旋 d^6。
+
+{[Fe(CN)6]^4-} and {[Fe(CN)6]^3-} are both very stable. Yet the second one is poisonous, because it sets {CN-} free more easily. Which property matters here?
+= {[Fe(CN)6]^4-} 和 {[Fe(CN)6]^3-} 都很稳定。但第二个有毒，因为它更容易放出 {CN-}。这里起作用的是哪种性质？
+
+words
+= 用词
+
+**Speed.** Low-spin d^5 ({Fe^3+}) is somewhat less inert than low-spin d^6 ({Fe^2+}). In acid or in the body it loses {CN-} faster.
+= **速度。** 低自旋 d^5（{Fe^3+}）的惰性比低自旋 d^6（{Fe^2+}）差一些。在酸里或在体内，它失去 {CN-} 更快。
+
+Werner separated optical isomers of {[Co(en)3]^3+}. Could he have done it with {[Co(en)3]^2+}?
+= Werner 分开了 {[Co(en)3]^3+} 的光学异构体。换成 {[Co(en)3]^2+} 他能做到吗？
+
+why these metals
+= 为什么是这些金属
+
+No. {Co^2+} is high-spin d^7 and **labile**. The two forms would turn into each other much faster than they can be separated.
+= 不能。{Co^2+} 是高自旋 d^7，**活泼**。两种形式互相转变的速度，远远快于把它们分开的速度。
+
+// ---------- Three ways to change a partner ----------
+
+Three ways to change a partner
+= 换伙伴的三种方式
+
+Who moves first?
+= 谁先动？
+
+A ligand X leaves and Y takes its place. There are only three possible orders.
+= 配体 X 离开，Y 占据它的位置。只有三种可能的次序。
+
+associative, A
+= 缔合，A
+
+7 or 5 neighbors
+= 7 个或 5 个邻居
+
+interchange, I
+= 交换，I
+
+no intermediate
+= 没有中间体
+
+dissociative, D
+= 解离，D
+
+5 or 3 neighbors
+= 5 个或 3 个邻居
+
+Y comes first (A), at the same time (I), or after X has left (D)
+= Y 先来（A）、同时（I），或在 X 离开之后（D）
+
+left: ML<tspan dy="3.1" font-size="8.9">n</tspan><tspan dy="-3.1">X + Y, right: ML</tspan><tspan dy="3.1" font-size="8.9">n</tspan><tspan dy="-3.1">Y + X</tspan>
+= 左：ML<tspan dy="3.1" font-size="8.9">n</tspan><tspan dy="-3.1">X + Y，右：ML</tspan><tspan dy="3.1" font-size="8.9">n</tspan><tspan dy="-3.1">Y + X</tspan>
+
+Energy along the reaction for the three mechanisms.
+= 三种机理沿反应进程的能量。
+
+**Associative (A):** Y comes first. For a moment the metal has one ligand *more*. This intermediate is a real, short-lived molecule, a valley in the profile. (Compare the attack on a carbonyl group in organic chemistry.)
+= **缔合（associative，A）：** Y 先来。有一瞬间金属*多*一个配体。这个中间体是真实的、寿命很短的分子，是能量图里的一个谷。（与有机化学里对羰基的进攻比较。）
+
+**Dissociative (D):** X leaves first. For a moment the metal has one ligand *less*. (Compare S_N1.)
+= **解离（dissociative，D）：** X 先走。有一瞬间金属*少*一个配体。（与 S_N1 比较。）
+
+**Interchange (I):** Y comes while X leaves. There is no intermediate, only one transition state. (Compare S_N2.) One writes **I_a** if the new bond matters more for the rate, **I_d** if the breaking of the old bond matters more.
+= **交换（interchange，I）：** X 离开的同时 Y 进来。没有中间体，只有一个过渡态。（与 S_N2 比较。）如果新键对速率更重要，写作 **I_a**；如果旧键的断裂更重要，写作 **I_d**。
+
+**A or I_a:** the rate depends strongly on the **entering** ligand Y. · **D or I_d:** the rate depends on the **leaving** ligand X and hardly on Y.
+= **A 或 I_a：** 速率强烈地取决于**进入**的配体 Y。· **D 或 I_d：** 速率取决于**离去**的配体 X，几乎不取决于 Y。
+
+What an experiment can tell
+= 实验能说明什么
+
+**The rate law.** For A it contains [Y]. For a pure D reaction with much Y it does not. But a rate law alone can mislead. In water nearly every substitution goes over the aqua complex, and water is always there in huge excess, so it does not show up.
+= **速率方程。** 对 A 它含有 [Y]。对纯粹的 D 反应，Y 很多时不含 [Y]。但单凭速率方程可能误导。在水里几乎每个取代都经过水合配合物，而水总是大大过量，所以它不出现在方程里。
+
+**Changing X and Y.** This is the best test, as said above.
+= **改变 X 和 Y。** 如上所说，这是最好的检验。
+
+**Entropy and volume of activation.** If two particles come together in the transition state, disorder and volume decrease: ΔS^‡ and ΔV^‡ are **negative** for A and I_a. If a ligand is on its way out, both are **positive** for D and I_d. The volume is found by measuring the rate under high pressure.
+= **活化熵和活化体积。** 如果在过渡态里两个粒子聚到一起，无序和体积都减小：对 A 和 I_a，ΔS^‡ 和 ΔV^‡ 是**负**的。如果一个配体正在离开，两者都是**正**的，对应 D 和 I_d。在高压下测速率就能求出体积。
+
+Two reactions
+= 两个反应
+
+**{[PtCl(dien)]+} + Y:** with Y = {Br-}, {I-} and thiourea the rate rises by a factor of more than 100. ΔV^‡ is about −17 cm^3/mol. The entering ligand matters, the volume shrinks: **associative**.
+= **{[PtCl(dien)]+} + Y：** Y = {Br-}、{I-} 和硫脲时，速率增大 100 倍以上。ΔV^‡ 约为 −17 cm^3/mol。进入的配体很重要，体积缩小：**缔合**。
+
+**{[Ni(OH2)6]^2+} + Y:** with {NH3}, {F-}, {SCN-} and pyridine the rate constants are nearly equal. ΔV^‡ for water exchange is +7 cm^3/mol. The entering ligand does not matter, the volume grows: **dissociative interchange, I_d**.
+= **{[Ni(OH2)6]^2+} + Y：** 对 {NH3}、{F-}、{SCN-} 和吡啶，速率常数几乎相等。水交换的 ΔV^‡ 是 +7 cm^3/mol。进入的配体不重要，体积增大：**解离型交换，I_d**。
+
+The pair before the reaction
+= 反应之前的那一对
+
+Before Y can enter, it must be next to the complex. The complex and Y form a loose pair, the **encounter complex**, in a fast equilibrium K_E. Then the exchange happens inside the pair with the constant k (**Eigen–Wilkins mechanism**).
+= Y 进入之前，必须先待在配合物旁边。配合物和 Y 形成松散的一对，即**相遇配合物**（encounter complex），处于快速平衡 K_E。然后交换在这一对里面以常数 k 进行（**Eigen–Wilkins 机理**）。
+
+rate = k K_E [ML_6][Y] at low concentration of Y, so k_{obs} = k K_E
+= Y 的浓度低时，速率 = k K_E [ML_6][Y]，所以 k_{obs} = k K_E
+
+This explains why anions seem to react faster than neutral ligands with {[Ni(OH2)6]^2+}. Their K_E is larger, because opposite charges attract. After dividing by K_E, the k values are the same.
+= 这解释了为什么阴离子与 {[Ni(OH2)6]^2+} 的反应似乎比中性配体快。它们的 K_E 更大，因为异号电荷互相吸引。除以 K_E 之后，各个 k 值就相同了。
+
+K_E is hard to measure, but it can be estimated from the size and the charges of the two partners (**Fuoss–Eigen equation**). Typical values for a 2+ ion are 0.15 L/mol with a neutral Y, 1 to 3 with an anion of charge −1, and only 0.02 with a cation of charge +1.
+= K_E 很难测量，但可以由两个伙伴的大小和电荷估计（**Fuoss–Eigen 方程**）。对 2+ 离子，典型值是：中性的 Y 0.15 L/mol，电荷 −1 的阴离子 1 到 3，电荷 +1 的阳离子只有 0.02。
+
+**“[Y] in the rate law proves an associative mechanism.”** With the encounter complex, I_d reactions contain [Y] too.
+= **“速率方程里有 [Y] 就证明是缔合机理。”** 有相遇配合物时，I_d 反应也含 [Y]。
+
+**“An interchange has an intermediate.”** It has a transition state only.
+= **“交换机理有中间体。”** 它只有一个过渡态。
+
+**“A is for d and D is for a.”** A: associative, coordination number goes up. D: dissociative, it goes down.
+= **“A 和 D 分不清。”** A：缔合，配位数升高。D：解离，配位数降低。
+
+Profiles
+= 能量图
+
+Y in first; negative ΔS^‡ and ΔV^‡; Y matters
+= Y 先进；ΔS^‡ 和 ΔV^‡ 为负；Y 重要
+
+X out first; positive ΔS^‡ and ΔV^‡; X matters
+= X 先出；ΔS^‡ 和 ΔV^‡ 为正；X 重要
+
+one step, no intermediate
+= 一步，没有中间体
+
+Assign A/I_a or D/I_d: (a) ΔS^‡ = −100 J/(K mol); (b) the rate is the same for ten different entering ligands; (c) bulky ligands on the metal make the reaction faster; (d) bulky ligands make it slower.
+= 判断是 A/I_a 还是 D/I_d：(a) ΔS^‡ = −100 J/(K mol)；(b) 对十种不同的进入配体，速率都一样；(c) 金属上的大体积配体使反应变快；(d) 大体积配体使反应变慢。
+
+signs
+= 看符号
+
+(a) **A or I_a**. (b) **D or I_d**. (c) **D**: crowding helps X to leave. (d) **A**: crowding keeps Y away.
+= (a) **A 或 I_a**。(b) **D 或 I_d**。(c) **D**：拥挤帮助 X 离开。(d) **A**：拥挤挡住 Y。
+
+Draw in words the profile of a dissociative reaction in which breaking the M–X bond is the slow step. Where is the intermediate?
+= 用文字描述一个解离反应的能量图，其中 M–X 键断裂是慢步骤。中间体在哪里？
+
+profile
+= 能量图
+
+First a **high** hill (M–X breaks), then a valley (the intermediate {ML_n}), then a **lower** hill (Y binds), then the product. The intermediate lies between the two hills.
+= 先是一座**高**山（M–X 断裂），然后是谷（中间体 {ML_n}），再是一座**较低**的山（Y 结合），最后是产物。中间体在两座山之间。
+
+For {[Ni(OH2)6]^2+} the constant k_{obs} is 1 × 10^5 with acetate (K_E = 3) and 5 × 10^3 L mol^{−1} s^{−1} with ammonia (K_E = 0.15). Calculate k for both. Water exchange has k = 3.2 × 10^4 s^{−1}.
+= 对 {[Ni(OH2)6]^2+}，乙酸根的常数 k_{obs} 是 1 × 10^5（K_E = 3），氨的是 5 × 10^3 L mol^{−1} s^{−1}（K_E = 0.15）。计算两者的 k。水交换的 k = 3.2 × 10^4 s^{−1}。
+
+Eigen–Wilkins
+= Eigen–Wilkins
+
+Acetate: 10^5/3 = **3.3 × 10^4 s^{−1}**. Ammonia: 5 × 10^3/0.15 = **3.3 × 10^4 s^{−1}**. Both are equal, and equal to the water exchange. The rate is set by the leaving water molecule: I_d.
+= 乙酸根：10^5/3 = **3.3 × 10^4 s^{−1}**。氨：5 × 10^3/0.15 = **3.3 × 10^4 s^{−1}**。两者相等，也等于水交换。速率由离去的水分子决定：I_d。
+
+Why is a real A mechanism rare for octahedral 3d complexes with many d electrons, but common for square-planar ones?
+= 为什么真正的 A 机理在 d 电子多的八面体 3d 配合物里很少见，在平面四方形配合物里却很常见？
+
+room
+= 空间
+
+An octahedron has six ligands and filled or half-filled d orbitals in the gaps: **no room** for a seventh. The square has two open sides and an empty p_z orbital that can take a pair.
+= 八面体有六个配体，空隙里又有满的或半满的 d 轨道：**没有空间**容纳第七个。正方形有两个敞开的面，还有一个能接受电子对的空 p_z 轨道。
+
+// ---------- The square: come in first ----------
+
+The square: come in first
+= 正方形：先进来
+
+Weller 23.3–23.4 · d^8 complexes and the trans effect
+= Weller 23.3–23.4 · d^8 配合物和反位效应
+
+Associative, with a rule for the place
+= 缔合，而且位置有规则
+
+Square-planar complexes have free space above and below. So a new ligand simply attacks from there.
+= 平面四方形配合物的上方和下方有空间。所以新的配体就从那里进攻。
+
+trigonal bipyramid
+= 三角双锥
+
+T, X and Y in the equator
+= T、X 和 Y 在赤道面
+
+Y stands where X was
+= Y 站在 X 原来的位置
+
+X is <tspan font-style="italic">trans</tspan> to T
+= X 在 T 的 <tspan font-style="italic">trans</tspan> 位
+
+Substitution at a square. The entering ligand always ends up where the leaving one was.
+= 正方形上的取代。进入的配体总是落在离去配体原来的位置。
+
+Y binds to the metal from above. A square pyramid forms and folds into a **trigonal bipyramid**. In its equator lie Y, X and the ligand T that was *trans* to X. The two other ligands L stand on the axis.
+= Y 从上方与金属结合。先形成四方锥，再折成**三角双锥**。它的赤道面里是 Y、X，以及原来在 X *trans* 位的配体 T。另外两个配体 L 在轴上。
+
+X leaves from the equator, and the square opens again.
+= X 从赤道面离开，正方形重新打开。
+
+Since only X can go, and Y takes its place, the geometry is **kept**: *cis* stays *cis*, and *trans* stays *trans*.
+= 因为只有 X 能走，而 Y 占据它的位置，所以构型**保持**：*cis* 仍是 *cis*，*trans* 仍是 *trans*。
+
+**The rate law** usually has two terms:
+= **速率方程**通常有两项：
+
+rate = (k_1 + k_2[Y]) × [complex]
+= 速率 = (k_1 + k_2[Y]) × [配合物]
+
+The term k_2[Y] is the direct attack of Y. The term k_1 looks as if Y were not needed. But here a **solvent molecule** attacks first, and Y replaces it quickly later. So both ways are associative.
+= k_2[Y] 这一项是 Y 的直接进攻。k_1 这一项看起来好像不需要 Y。其实这里是**溶剂分子**先进攻，随后 Y 很快取代它。所以两条路都是缔合的。
+
+**What makes it fast?**
+= **什么使它快？**
+
+**The metal:** {Ni^2+} ≫ {Pd^2+} ≫ {Pt^2+}, roughly 10^6 : 10^5 : 1. The more easily the metal takes a fifth ligand, the faster.
+= **金属：** {Ni^2+} ≫ {Pd^2+} ≫ {Pt^2+}，大致是 10^6 : 10^5 : 1。金属越容易接受第五个配体，反应越快。
+
+**The entering ligand:** soft ones are best for soft {Pt^2+}: {PR3} > {CN-} > {I-} > {Br-} > {Cl-} ≈ {NH3} > {H2O}. Basicity plays no part.
+= **进入的配体：** 对软的 {Pt^2+}，软配体最好：{PR3} > {CN-} > {I-} > {Br-} > {Cl-} ≈ {NH3} > {H2O}。碱性不起作用。
+
+**The leaving ligand:** {H2O} leaves fastest, {CN-} hardly at all.
+= **离去的配体：** {H2O} 走得最快，{CN-} 几乎不走。
+
+**Space:** bulky groups *cis* to X block the attack. With 2,4,6-trimethylphenyl instead of phenyl the rate falls by a factor of more than 10,000.
+= **空间：** X *cis* 位的大基团挡住进攻。用 2,4,6-三甲基苯基代替苯基，速率降低 10,000 倍以上。
+
+A scale for entering ligands: n_{Pt}
+= 进入配体的标尺：n_{Pt}
+
+How good is a ligand as an attacker? To compare them all, chemists measured one reaction, the loss of {Cl-} from *trans*-{[PtCl2(py)2]} in methanol. The solvent methanol itself is the zero of the scale.
+= 一个配体作为进攻者有多好？为了比较它们，化学家测量了同一个反应：在甲醇里 *trans*-{[PtCl2(py)2]} 失去 {Cl-}。溶剂甲醇本身就是标尺的零点。
+
+nucleophilicity: n_{Pt}(Y) = log [k_2(Y)/k_2({CH3OH})]
+= 亲核性：n_{Pt}(Y) = log [k_2(Y)/k_2({CH3OH})]
+
+One unit is a factor of ten. {PPh3} attacks almost 10^9 times faster than methanol. The soft donors win: I before Br before Cl, P before N, S before O. The base strength does not matter: ammonia is no better than chloride.
+= 每一个单位就是十倍。{PPh3} 的进攻比甲醇快约 10^9 倍。软的配位原子胜出：I 先于 Br 先于 Cl，P 先于 N，S 先于 O。碱性强弱不重要：氨并不比氯离子好。
+
+For any other platinum complex there is a straight line:
+= 对其他任何铂配合物，都有一条直线：
+
+for another complex: log k_2(Y) = S × n_{Pt}(Y) + C
+= 对另一个配合物：log k_2(Y) = S × n_{Pt}(Y) + C
+
+The slope S, the **discrimination factor**, tells how much the complex cares about its partner. It is 1.43 for *trans*-{[PtCl2(PEt3)2]} and 0.65 for {[PtCl(dien)]+}. Soft ligands make the metal softer, and then it chooses more carefully.
+= 斜率 S 是**区别因子**（discrimination factor），说明配合物有多在意它的伙伴。对 *trans*-{[PtCl2(PEt3)2]} 是 1.43，对 {[PtCl(dien)]+} 是 0.65。软配体使金属变软，这时它选得更仔细。
+
+Predict a rate
+= 预测一个速率
+
+{[PtCl(dien)]+} reacts with {Br-} with k_2 = 5 × 10^{−3} L mol^{−1} s^{−1}. How fast is the reaction with {I-}?
+= {[PtCl(dien)]+} 与 {Br-} 反应，k_2 = 5 × 10^{−3} L mol^{−1} s^{−1}。与 {I-} 的反应有多快？
+
+**Find C:** log k_2 = −2.30 = 0.65 × 4.18 + C, so C = −5.02.
+= **求 C：** log k_2 = −2.30 = 0.65 × 4.18 + C，所以 C = −5.02。
+
+**Iodide:** log k_2 = 0.65 × 5.42 − 5.02 = −1.50.
+= **碘离子：** log k_2 = 0.65 × 5.42 − 5.02 = −1.50。
+
+**k_2 = 0.03 L mol^{−1} s^{−1}**, about six times faster.
+= **k_2 = 0.03 L mol^{−1} s^{−1}**，约快六倍。
+
+The trans effect
+= 反位效应
+
+Look at the bipyramid once more. The ligand T, opposite to X, sits in the equator together with X and Y. So T has the greatest influence on how fast X leaves. The two ligands *cis* to X matter much less.
+= 再看一眼那个双锥。X 对面的配体 T 与 X 和 Y 一起在赤道面里。所以 T 对 X 离开得多快影响最大。X *cis* 位的两个配体影响小得多。
+
+**Trans effect:** some ligands T make the ligand *opposite* to them leave faster:
+= **反位效应**（trans effect）：有些配体 T 使它们*对面*的配体离开得更快：
+
+Two kinds of ligands stand at the top.
+= 排在最前面的有两类配体。
+
+**Strong σ donors** ({H-}, {PR3}, {CH3-}). They compete with X for the same metal orbital and weaken the M–X bond already in the starting complex. (This weakening can be measured as a longer bond and is called the **trans influence**.)
+= **强 σ 给体**（{H-}、{PR3}、{CH3-}）。它们与 X 争夺同一个金属轨道，在起始配合物里就已经削弱了 M–X 键。（这种削弱可以量出来，表现为更长的键，叫作**反位影响**，trans influence。）
+
+**Strong π acceptors** (CO, {C2H4}, {CN-}). They take electron density out of the equator of the bipyramid and make room for the pair of Y. They stabilize the transition state.
+= **强 π 受体**（CO、{C2H4}、{CN-}）。它们把电子密度从双锥的赤道面拿走，给 Y 的电子对腾出空间。它们稳定过渡态。
+
+Both isomers on purpose
+= 两种异构体，想要哪个就做哪个
+
+Cl directs opposite to Cl
+= Cl 指向 Cl 的对面
+
+The order of the steps decides which isomer forms.
+= 步骤的次序决定生成哪种异构体。
+
+**Start with {[PtCl4]^2-} and add {NH3} twice.** After the first step there are two kinds of Cl: one opposite to {NH3}, two opposite to each other. {Cl-} has the stronger *trans* effect, so a Cl that stands *opposite to Cl* leaves next. The second {NH3} goes there, next to the first: ***cis***.
+= **从 {[PtCl4]^2-} 出发，加两次 {NH3}。** 第一步之后有两种 Cl：一个对着 {NH3}，两个互相对着。{Cl-} 的*反位*效应较强，所以下一个离开的是*对着 Cl* 的 Cl。第二个 {NH3} 就去那里，在第一个旁边：***cis***。
+
+**Start with {[Pt(NH3)4]^2+} and add {Cl-} twice.** After the first step the {NH3} opposite to Cl leaves faster. The second {Cl-} goes there: ***trans***.
+= **从 {[Pt(NH3)4]^2+} 出发，加两次 {Cl-}。** 第一步之后，对着 Cl 的 {NH3} 离开得更快。第二个 {Cl-} 就去那里：***trans***。
+
+*cis*-{[PtCl2(NH3)2]} is cisplatin, a medicine against cancer. In the cell it loses its two chlorides and binds to two neighboring bases of DNA. The *trans* isomer cannot reach both and does not work.
+= *cis*-{[PtCl2(NH3)2]} 就是顺铂，一种抗癌药。在细胞里它失去两个氯离子，与 DNA 上两个相邻的碱基结合。*trans* 异构体够不到两个，所以无效。
+
+**“{[PtCl4]^2-} + 2 {NH3} gives *trans*, because of the *trans* effect.”** The effect says which ligand *leaves*. The result is *cis*.
+= **“{[PtCl4]^2-} + 2 {NH3} 给出 *trans*，因为*反位*效应。”** 这个效应说的是哪个配体*离开*。结果是 *cis*。
+
+**“The k_1 term proves a dissociative path.”** It is an attack by the solvent.
+= **“k_1 项证明有解离的途径。”** 它是溶剂的进攻。
+
+**“Trans effect and trans influence are the same.”** One is about rates, the other about bonds in the ground state.
+= **“反位效应和反位影响是一回事。”** 一个讲速率，另一个讲基态里的键。
+
+**“A strong base is a good entering ligand.”** For {Pt^2+} softness counts: {I-} is much faster than {OH-}.
+= **“强碱是好的进入配体。”** 对 {Pt^2+} 看的是软硬：{I-} 比 {OH-} 快得多。
+
+Substitution at a square
+= 正方形上的取代
+
+mechanism
+= 机理
+
+associative, over a trigonal bipyramid
+= 缔合，经过三角双锥
+
+result
+= 结果
+
+rate law
+= 速率方程
+
+rate = (k_1 + k_2[Y]) × [complex]; k_1 is the solvent path
+= 速率 = (k_1 + k_2[Y]) × [配合物]；k_1 是溶剂途径
+
+Trans effect
+= 反位效应
+
+order
+= 次序
+
+the question at every step
+= 每一步都要问的问题
+
+which ligand stands opposite to the strongest trans director?
+= 哪个配体站在最强的反位定位基对面？
+
+Predict the product: (a) {[PtCl3(NH3)]-} + {NH3}; (b) {[PtCl3(C2H4)]-} + {NH3}; (c) *cis*-{[PtCl2(PR3)2]} + 1 {Cl-} (exchange). Which place reacts?
+= 预测产物：(a) {[PtCl3(NH3)]-} + {NH3}；(b) {[PtCl3(C2H4)]-} + {NH3}；(c) *cis*-{[PtCl2(PR3)2]} + 1 {Cl-}（交换）。哪个位置反应？
+
+opposite to whom
+= 对着谁
+
+(a) A Cl opposite to Cl leaves: ***cis*-{[PtCl2(NH3)2]}**. (b) Ethene is a strong *trans* director: the Cl opposite to it leaves, giving ***trans*-{[PtCl2(C2H4)(NH3)]}**. (c) Each Cl stands opposite to {PR3}, a strong director: the **Cl** ligands are the ones that exchange quickly.
+= (a) 对着 Cl 的那个 Cl 离开：***cis*-{[PtCl2(NH3)2]}**。(b) 乙烯是强的*反位*定位基：它对面的 Cl 离开，给出 ***trans*-{[PtCl2(C2H4)(NH3)]}**。(c) 每个 Cl 都对着 {PR3} 这个强的定位基：所以很快交换的是 **Cl** 配体。
+
+Thiourea, {S=C(NH2)2} (tu), binds through S and has a strong *trans* effect. What do *cis*- and *trans*-{[PtCl2(NH3)2]} give with an excess of it?
+= 硫脲 {S=C(NH2)2}（tu）通过 S 结合，*反位*效应很强。*cis*- 和 *trans*-{[PtCl2(NH3)2]} 与过量的它反应各得到什么？
+
+a test for the two isomers
+= 区分两种异构体的检验
+
+Both lose their two Cl. ***cis*:** now each {NH3} stands opposite a tu and leaves, too: {[Pt(tu)4]^2+}. ***trans*:** the two {NH3} stand opposite **each other**, and nothing drives them out: *trans*-{[Pt(NH3)2(tu)2]^2+}. This is **Kurnakov’s test**, still used for cisplatin.
+= 两者都失去两个 Cl。***cis*：** 这时每个 {NH3} 都对着一个 tu，也离开：{[Pt(tu)4]^2+}。***trans*：** 两个 {NH3} **互相**对着，没有什么把它们赶走：*trans*-{[Pt(NH3)2(tu)2]^2+}。这就是 **Kurnakov 检验**，至今仍用于顺铂。
+
+The rate of {[PtCl(dien)]+} + {Br-} is measured at several {Br-} concentrations. k_{obs} is a straight line with intercept 1.0 × 10^{−5} s^{−1} and slope 5 × 10^{−3} L mol^{−1} s^{−1}. What do the two numbers mean? What is k_{obs} at 0.010 M?
+= 在几种 {Br-} 浓度下测量 {[PtCl(dien)]+} + {Br-} 的速率。k_{obs} 是一条直线，截距 1.0 × 10^{−5} s^{−1}，斜率 5 × 10^{−3} L mol^{−1} s^{−1}。这两个数是什么意思？0.010 M 时 k_{obs} 是多少？
+
+two terms
+= 两项
+
+Intercept: **k_1**, the solvent path. Slope: **k_2**, the direct attack. k_{obs} = 1.0 × 10^{−5} + 5 × 10^{−3} × 0.010 = **6 × 10^{−5} s^{−1}**.
+= 截距：**k_1**，溶剂途径。斜率：**k_2**，直接进攻。k_{obs} = 1.0 × 10^{−5} + 5 × 10^{−3} × 0.010 = **6 × 10^{−5} s^{−1}**。
+
+Put in order of rate: the reaction of *trans*-{[PtCl(R)(PEt3)2]} with pyridine, R = phenyl, 2-methylphenyl, 2,4,6-trimethylphenyl. What does it prove?
+= 按速率排序：*trans*-{[PtCl(R)(PEt3)2]} 与吡啶的反应，R = 苯基、2-甲基苯基、2,4,6-三甲基苯基。这证明了什么？
+
+crowding
+= 拥挤
+
+**Phenyl > 2-methylphenyl > 2,4,6-trimethylphenyl.** The methyl groups stand above and below the metal and block the way. That bulk slows the reaction proves an **associative** mechanism.
+= **苯基 > 2-甲基苯基 > 2,4,6-三甲基苯基。** 甲基在金属的上方和下方，挡住了路。大体积使反应变慢，这证明是**缔合**机理。
+
+Why does the compound {[Pt(CN)4]^2-} exchange its ligands quickly, although {CN-} is a very bad leaving ligand in {[PtCl(dien)]+}-type reactions?
+= 为什么 {[Pt(CN)4]^2-} 很快交换配体，尽管在 {[PtCl(dien)]+} 这类反应里 {CN-} 是很差的离去配体？
+
+harder
+= 较难
+
+{CN-} is also one of the best *trans* directors and an excellent entering ligand. With {CN-} opposite to {CN-}, the fifth ligand binds easily, and the intermediate {[Pt(CN)5]^3-} is quite stable (a low valley). The complex is stable but **labile**.
+= {CN-} 也是最好的*反位*定位基之一，又是极好的进入配体。{CN-} 对着 {CN-} 时，第五个配体很容易结合，中间体 {[Pt(CN)5]^3-} 相当稳定（谷很低）。这个配合物稳定，但**活泼**。
+
+// ---------- The octahedron: leave first ----------
+
+The octahedron: leave first
+= 八面体：先离开
+
+Weller 23.6–23.8 · dissociative reactions
+= Weller 23.6–23.8 · 解离反应
+
+The leaving ligand sets the pace
+= 离去配体决定快慢
+
+An octahedron is full. Six ligands stand around the metal, and there is little room for a seventh. So in most octahedral complexes of the 3d metals the old bond must stretch and break first: **I_d**, sometimes D.
+= 八面体是满的。金属周围有六个配体，几乎没有第七个的空间。所以在大多数 3d 金属的八面体配合物里，旧键必须先伸长、断裂：**I_d**，有时是 D。
+
+The evidence:
+= 证据：
+
+With many different Y the rate is almost the same (section 2, nickel).
+= 对许多不同的 Y，速率几乎相同（第 2 节的镍）。
+
+The rate depends strongly on X. For {[CoX(NH3)5]^2+} with water it rises from {F-} over {Cl-} and {Br-} to {I-}, exactly as the Co–X bond gets weaker.
+= 速率强烈地取决于 X。{[CoX(NH3)5]^2+} 与水反应时，从 {F-} 经 {Cl-} 和 {Br-} 到 {I-}，速率增大，正好与 Co–X 键变弱一致。
+
+Bulky ligands around the metal make the reaction *faster*. They relieve their crowding when X goes.
+= 金属周围的大体积配体使反应*更快*。X 走了，它们就不那么挤。
+
+Larger metals with few d electrons are more open to a seventh ligand. {Cr^3+}, {Ti^3+}, {V^3+} and the second- and third-row ions tend toward **I_a**. The volume of activation shows a smooth change along the row, from negative ({Ti^3+}, −12 cm^3/mol) to positive ({Ni^2+}, +7).
+= d 电子少的较大金属更能接受第七个配体。{Cr^3+}、{Ti^3+}、{V^3+} 以及第二、三行的离子偏向 **I_a**。活化体积沿一行平滑地改变，从负（{Ti^3+}，−12 cm^3/mol）到正（{Ni^2+}，+7）。
+
+What the leaving and the staying ligands tell
+= 离去的和留下的配体说明什么
+
+**The leaving ligand.** Measure the aquation of {[CoX(NH3)5]^2+} for several X and plot log k against log K. All points lie on one straight line, and its slope is 1. So a change of X costs the transition state just as much as it costs the products. In the products X is free. So in the transition state it must be nearly free, too: I_d.
+= **离去的配体。** 对几种 X 测量 {[CoX(NH3)5]^2+} 的水化，把 log k 对 log K 作图。所有的点落在一条直线上，斜率是 1。所以换一个 X，对过渡态的影响与对产物的影响一样大。在产物里 X 是自由的。所以在过渡态里它也一定几乎自由了：I_d。
+
+For {[RhX(NH3)5]^2+} the slope is smaller than 1, and even the order is turned around. Iodide is the *slowest*, because soft {Rh^3+} holds it best.
+= 对 {[RhX(NH3)5]^2+}，斜率小于 1，连次序也反了过来。碘离子*最慢*，因为软的 {Rh^3+} 把它抓得最牢。
+
+**The staying ligands.** Strong σ donors push charge to the metal. This loosens the bond to X and helps a transition state that has one ligand too few. With {Cl-}, {[Cr(NH3)5(OH2)]^3+} reacts about 6,000 times faster than {[Cr(OH2)6]^3+}.
+= **留下的配体。** 强 σ 给体把电荷推向金属。这使与 X 的键松开，也帮助少一个配体的过渡态。与 {Cl-} 反应时，{[Cr(NH3)5(OH2)]^3+} 比 {[Cr(OH2)6]^3+} 快约 6,000 倍。
+
+Two typical reactions in water
+= 水里的两个典型反应
+
+**Aquation:** a ligand is replaced by water, {[CoCl(NH3)5]^2+} + {H2O} -> {[Co(NH3)5(OH2)]^3+} + {Cl-}.
+= **水化**（aquation）：一个配体被水取代，{[CoCl(NH3)5]^2+} + {H2O} -> {[Co(NH3)5(OH2)]^3+} + {Cl-}。
+
+**Anation:** the reverse. Direct exchange of one anion for another is hardly ever seen. The way goes over the aqua complex.
+= **阴离子进入**（anation）：反过来的反应。几乎从来看不到一种阴离子直接换成另一种。路要经过水合配合物。
+
+Base makes it a million times faster
+= 碱使它快一百万倍
+
+{[CoCl(NH3)5]^2+} loses {Cl-} in acid within days. In base it takes seconds. The rate law is simple:
+= {[CoCl(NH3)5]^2+} 在酸里要几天才失去 {Cl-}。在碱里只要几秒。速率方程很简单：
+
+rate = k [{[CoCl(NH3)5]^2+}][{OH-}]
+= 速率 = k [{[CoCl(NH3)5]^2+}][{OH-}]
+
+It looks like an attack by {OH-}, an associative reaction. But other anions, even better nucleophiles, do nothing. What is special about {OH-}? It is a **base**.
+= 看起来像是 {OH-} 的进攻，一个缔合反应。但其他阴离子，甚至更好的亲核试剂，都不起作用。{OH-} 有什么特别？它是**碱**。
+
+**Conjugate-base mechanism (Dcb):** 1. {OH-} takes a proton from an {NH3} ligand (fast equilibrium). 2. The conjugate base with its {NH2-} ligand loses {Cl-} (slow). 3. Water enters.
+= **共轭碱机理（Dcb）：** 1. {OH-} 从一个 {NH3} 配体拿走质子（快速平衡）。2. 带 {NH2-} 配体的共轭碱失去 {Cl-}（慢）。3. 水进入。
+
+The {NH2-} ligand is a strong π donor. It pushes electrons to the metal and helps {Cl-} to go. It stabilizes the five-coordinate intermediate, too.
+= {NH2-} 配体是强的 π 给体。它把电子推向金属，帮助 {Cl-} 离开。它也稳定五配位的中间体。
+
+Test the idea
+= 检验这个想法
+
+Which of these should show fast base hydrolysis: {[CoCl(NH3)5]^2+}, {[CoCl(en)2(NH3)]^2+}, *trans*-{[CoCl2(py)4]+}?
+= 下列哪些会显示快速的碱性水解：{[CoCl(NH3)5]^2+}、{[CoCl(en)2(NH3)]^2+}、*trans*-{[CoCl2(py)4]+}？
+
+**The mechanism needs an N–H proton** on a ligand.
+= **这个机理需要配体上有 N–H 质子**。
+
+{NH3} and en have N–H bonds: **yes**.
+= {NH3} 和 en 有 N–H 键：**会**。
+
+Pyridine has no N–H: **no**. In the experiment its rate does not depend on {OH-}. This was one of the proofs.
+= 吡啶没有 N–H：**不会**。实验中它的速率与 {OH-} 无关。这是证据之一。
+
+What happens to the shape?
+= 形状会怎样？
+
+In a square the geometry is kept. In an octahedron with a dissociative mechanism it depends on the five-coordinate intermediate.
+= 在正方形里构型保持。在八面体里，如果是解离机理，就取决于五配位的中间体。
+
+If it is a **square pyramid**, the empty place stays where it was: Y comes in at the place of X. *cis* stays *cis*.
+= 如果它是**四方锥**，空位留在原处：Y 从 X 的位置进来。*cis* 仍是 *cis*。
+
+If it is a **trigonal bipyramid**, the memory is lost, and mixtures of *cis* and *trans* form.
+= 如果它是**三角双锥**，记忆就丢失了，生成 *cis* 和 *trans* 的混合物。
+
+Chelate complexes can even turn from Δ into Λ **without** losing a ligand: the two triangles of the octahedron twist against each other over a trigonal prism (**Bailar twist**).
+= 螯合配合物甚至可以**不失去**配体就从 Δ 变成 Λ：八面体的两个三角形经过三棱柱互相扭转（**Bailar 扭转**）。
+
+**“[{OH-}] in the rate law means that {OH-} attacks the metal.”** It takes a proton. The metal reaction is dissociative.
+= **“速率方程里有 [{OH-}]，说明 {OH-} 进攻金属。”** 它拿走质子。金属上的反应是解离的。
+
+**“Crowding always slows reactions.”** It slows associative ones and speeds up dissociative ones.
+= **“拥挤总是使反应变慢。”** 它使缔合反应变慢，使解离反应变快。
+
+**“{[Cr(OH2)6]^3+} is inert because water binds strongly.”** Because d^3 has a high LFSE that is lost when the octahedron changes.
+= **“{[Cr(OH2)6]^3+} 是惰性的，因为水结合得牢。”** 是因为 d^3 的 LFSE 很大，八面体一变形就失去它。
+
+Square and octahedron compared
+= 正方形和八面体的比较
+
+square planar
+= 平面四方形
+
+octahedral
+= 八面体
+
+usual mechanism
+= 通常的机理
+
+associative (A)
+= 缔合（A）
+
+dissociative
+= 解离型
+
+interchange (I<tspan dy="3.4" font-size="9.6">d</tspan><tspan dy="-3.4">)</tspan>
+= 交换（I<tspan dy="3.4" font-size="9.6">d</tspan><tspan dy="-3.4">）</tspan>
+
+rate depends on
+= 速率取决于
+
+Y (and T)
+= Y（和 T）
+
+bulky ligands
+= 大体积配体
+
+slower
+= 变慢
+
+faster
+= 变快
+
+negative
+= 负的
+
+positive
+= 正的
+
+geometry
+= 几何形状
+
+kept
+= 保持
+
+kept or mixed
+= 保持或混合
+
+Base hydrolysis
+= 碱性水解
+
+{OH-} removes a proton from an N–H ligand.
+= {OH-} 从带 N–H 的配体拿走质子。
+
+The amide ligand pushes X out (slow step).
+= 氨基配体把 X 推出去（慢步骤）。
+
+Water comes in.
+= 水进来。
+
+condition
+= 条件
+
+the complex must have an N–H bond
+= 配合物必须有 N–H 键
+
+Order the rate of aquation of {[CoX(NH3)5]^2+} for X = {F-}, {Cl-}, {Br-}, {I-}, and say what it shows.
+= 把 X = {F-}、{Cl-}、{Br-}、{I-} 的 {[CoX(NH3)5]^2+} 按水化速率排序，并说明这表示什么。
+
+leaving ligand
+= 离去配体
+
+**{F-} < {Cl-} < {Br-} < {I-}**. The bond to hard {Co^3+} gets weaker. That X matters shows a **dissociative** path.
+= **{F-} < {Cl-} < {Br-} < {I-}**。与硬的 {Co^3+} 的键越来越弱。X 有影响，说明是**解离**的途径。
+
+*trans*-{[CoCl2(L)2]+} loses {Cl-} much faster when the diamine L carries four methyl groups instead of none. Mechanism?
+= 当二胺 L 带四个甲基而不是没有甲基时，*trans*-{[CoCl2(L)2]+} 失去 {Cl-} 快得多。机理是什么？
+
+**Dissociative.** The methyl groups crowd the octahedron. When {Cl-} leaves, there is more room, so the reaction is faster.
+= **解离。** 甲基使八面体拥挤。{Cl-} 离开后空间变大，所以反应更快。
+
+{[Co(NH3)5(OH2)]^3+} reacts with {Cl-}, {Br-}, {NCS-} and {SO4^2-} at nearly the same rate, always a little slower than its water exchange. Explain.
+= {[Co(NH3)5(OH2)]^3+} 与 {Cl-}、{Br-}、{NCS-} 和 {SO4^2-} 反应的速率几乎相同，而且总比它的水交换慢一点。解释原因。
+
+The slow step is the same every time: the Co–{OH2} bond stretches and breaks. The anion in the encounter pair, or a water molecule from outside, takes the place. Since several molecules wait, one kind of anion gets only a part of the chances. **I_d.**
+= 慢步骤每次都一样：Co–{OH2} 键伸长并断裂。相遇的那一对里的阴离子，或外面的一个水分子，占据这个位置。因为有好几个分子在等，一种阴离子只得到一部分机会。**I_d。**
+
+Should {[RhCl(NH3)5]^2+} or {[CoCl(NH3)5]^2+} react faster? Give two reasons.
+= {[RhCl(NH3)5]^2+} 和 {[CoCl(NH3)5]^2+}，哪个应该反应更快？给出两个理由。
+
+down the group
+= 沿一族往下
+
+**Cobalt.** {Rh^3+} is a 4d metal: its bonds are stronger, and its LFSE (low-spin d^6) is much larger, so any change of shape costs more.
+= **钴。** {Rh^3+} 是 4d 金属：它的键更强，LFSE（低自旋 d^6）也大得多，所以任何形状的改变代价都更高。
+
+*cis*-{[CoCl(en)2(OH)]+} loses {Cl-} and gives only *cis* product, *trans*-{[CoCl(en)2(OH)]+} gives a mixture. Think of {OH-} as a π donor and of the shape of the intermediate.
+= *cis*-{[CoCl(en)2(OH)]+} 失去 {Cl-}，只给出 *cis* 产物；*trans*-{[CoCl(en)2(OH)]+} 给出混合物。想想作为 π 给体的 {OH-}，以及中间体的形状。
+
+{OH-} has filled p orbitals that can push electrons into the orbital that X leaves empty. From the ***cis*** position this works in the **square pyramid** at once: the place is kept. From the ***trans*** position {OH-} cannot reach the empty orbital, unless the molecule turns into a **trigonal bipyramid**. There Y can enter at different places, and a mixture forms.
+= {OH-} 有满的 p 轨道，能把电子推进 X 留下的空轨道。从 ***cis*** 位置，这在**四方锥**里立刻就能做到：位置保持。从 ***trans*** 位置，{OH-} 够不到空轨道，除非分子变成**三角双锥**。在那里 Y 可以从不同的位置进入，形成混合物。
+
+// ---------- Electrons on the move ----------
+
+Electrons on the move
+= 移动的电子
+
+Weller 23.10–23.15 · outer sphere, inner sphere, Marcus
+= Weller 23.10–23.15 · 外球、内球、Marcus
+
+Two ways to hand over an electron
+= 交出电子的两种方式
+
+When a complex of {Cr^2+} meets a complex of {Co^3+}, an electron changes hands. It can do so in two ways.
+= {Cr^2+} 的配合物遇到 {Co^3+} 的配合物时，一个电子换了主人。有两种方式。
+
+outer sphere
+= 外球
+
+six CN<tspan dy="-4.1" font-size="8.5">−</tspan>
+= 六个 CN<tspan dy="-4.1" font-size="8.5">−</tspan>
+
+six NH<tspan dy="3" font-size="8.5">3</tspan>
+= 六个 NH<tspan dy="3" font-size="8.5">3</tspan>
+
+inner sphere
+= 内球
+
+five H<tspan dy="3.1" font-size="8.9">2</tspan><tspan dy="-3.1">O</tspan>
+= 五个 H<tspan dy="3.1" font-size="8.9">2</tspan><tspan dy="-3.1">O</tspan>
+
+five NH<tspan dy="3.1" font-size="8.9">3</tspan>
+= 五个 NH<tspan dy="3.1" font-size="8.9">3</tspan>
+
+bridge
+= 桥
+
+Outer-sphere and inner-sphere electron transfer.
+= 外球和内球电子转移。
+
+**Outer sphere:** the two complexes touch but keep all their ligands. The electron tunnels from one to the other.
+= **外球**（outer sphere）：两个配合物接触，但都保留自己的全部配体。电子从一个隧穿到另一个。
+
+**Inner sphere:** a ligand of one complex also binds to the other metal and forms a **bridge**. The electron goes over the bridge.
+= **内球**（inner sphere）：一个配合物的配体同时与另一个金属结合，形成**桥**。电子从桥上过去。
+
+For an inner-sphere reaction one partner needs a ligand with a free lone pair that can bridge: {Cl-}, {Br-}, {OH-}, {CN-}, {SCN-}, {O^2-}, pyrazine. And the other partner must be **labile** enough to open a place.
+= 内球反应要求一方有带自由孤对电子、能作桥的配体：{Cl-}、{Br-}、{OH-}、{CN-}、{SCN-}、{O^2-}、吡嗪。另一方必须足够**活泼**，能腾出一个位置。
+
+The proof: a labeled ligand
+= 证据：做了标记的配体
+
+Henry Taube found the experiment that shows the bridge (Nobel Prize 1983).
+= Henry Taube 找到了能显示这座桥的实验（1983 年诺贝尔奖）。
+
+Why this proves a bridge
+= 为什么这证明了有桥
+
+**At the start** cobalt is {Co^3+} (inert) and chromium {Cr^2+} (labile). The chloride sits on cobalt.
+= **开始时**钴是 {Co^3+}（惰性），铬是 {Cr^2+}（活泼）。氯离子在钴上。
+
+**At the end** chromium is {Cr^3+} (inert) and cobalt {Co^2+} (labile). The chloride sits on **chromium**.
+= **结束时**铬是 {Cr^3+}（惰性），钴是 {Co^2+}（活泼）。氯离子在**铬**上。
+
+**Could the chloride have come from the solution?** No. {Cr^3+} is inert and would take up free {Cl-} only in hours. If radioactive {Cl-} is added to the solution, none of it is found in the product.
+= **氯离子会不会来自溶液？** 不会。{Cr^3+} 是惰性的，要几小时才会接受自由的 {Cl-}。如果向溶液里加入放射性的 {Cl-}，产物里一点也找不到它。
+
+**So** the chloride was bound to both metals at the moment of transfer. When the bridge broke, it stayed with the inert partner.
+= **所以**在电子转移的瞬间，氯离子同时与两个金属结合。桥断开时，它留在惰性的一方。
+
+The bridge also makes the reaction fast: with {Cl-} k = 6 × 10^5 L mol^{−1} s^{−1}. With {[Co(NH3)6]^3+}, which cannot form a bridge, it is only about 10^{−4}.
+= 桥也使反应变快：有 {Cl-} 时 k = 6 × 10^5 L mol^{−1} s^{−1}。对不能形成桥的 {[Co(NH3)6]^3+}，它只有约 10^{−4}。
+
+Why some electrons hesitate
+= 为什么有些电子犹豫
+
+Compare exchange reactions, in which a complex reacts with its own other oxidation state. No energy is gained, so the rates show the pure barrier.
+= 比较交换反应，即配合物与自己的另一种氧化态反应。没有得到能量，所以速率显示的是纯粹的能垒。
+
+couple
+= 电对
+
+what changes
+= 什么改变了
+
+nothing
+= 没有变化
+
+bonds by 4 pm
+= 键长差 4 pm
+
+bonds by 13 pm
+= 键长差 13 pm
+
+bonds by 22 pm, and
+= 键长差 22 pm，
+
+the spin
+= 自旋也改变
+
+An electron is light and jumps in an instant. The nuclei are heavy and cannot follow. So *before* the jump both complexes must stretch and shrink their bonds to a common length. This costs energy, and it costs more, the more the two states differ.
+= 电子很轻，瞬间就跳过去。原子核很重，跟不上。所以在跳跃*之前*，两个配合物必须把键伸长和缩短到一个共同的长度。这要付出能量，两种状态差别越大，代价越高。
+
+free energy
+= 自由能
+
+positions of the ligands and the solvent
+= 配体和溶剂的位置
+
+before
+= 之前
+
+after
+= 之后
+
+The Marcus picture. The electron jumps at the crossing point.
+= Marcus 图像。电子在交叉点跳跃。
+
+This is the idea of **Marcus theory** (Nobel Prize 1992). The barrier depends on two things: how much the ligands and the solvent must move (**reorganization energy λ**), and how much energy the reaction sets free.
+= 这就是 **Marcus 理论**的想法（1992 年诺贝尔奖）。能垒取决于两件事：配体和溶剂必须移动多少（**重组能 λ**，reorganization energy），以及反应放出多少能量。
+
+Marcus cross relation: k_{12} ≈ √(k_{11} k_{22} K_{12}), with the two exchange constants and the equilibrium constant
+= Marcus 交叉关系：k_{12} ≈ √(k_{11} k_{22} K_{12})，用到两个交换常数和平衡常数
+
+A complex pair has k_{11} = 10, k_{22} = 40 L mol^{−1} s^{−1}, and the reaction has E° = +0.10 V.
+= 一对配合物的 k_{11} = 10，k_{22} = 40 L mol^{−1} s^{−1}，反应的 E° = +0.10 V。
+
+**Equilibrium constant:** log K = 0.10/0.0592 = 1.69, K = 49.
+= **平衡常数：** log K = 0.10/0.0592 = 1.69，K = 49。
+
+**Cross relation:** k_{12} = √(10 × 40 × 49) = √19,600 = **140 L mol^{−1} s^{−1}**.
+= **交叉关系：** k_{12} = √(10 × 40 × 49) = √19,600 = **140 L mol^{−1} s^{−1}**。
+
+**Use:** if the measured rate is much *faster*, the reaction probably has another, inner-sphere path.
+= **用途：** 如果测得的速率*快*得多，反应很可能有另一条内球途径。
+
+Two metals in one molecule: mixed valence
+= 一个分子里的两个金属：混合价
+
+from a worksheet, not in Weller
+= 来自一份练习单，不在 Weller 里
+
+Imagine a bridge that does not break after the electron has jumped. Then two metals stay together in one molecule, and it can have an odd number of electrons to share. The best-known case is the **Creutz–Taube ion**, {[(NH3)5Ru(pz)Ru(NH3)5]^5+}. The bridge pz is pyrazine, a benzene ring with N at positions 1 and 4.
+= 设想一座电子跳过之后不断开的桥。这时两个金属留在同一个分子里，可以有奇数个电子要共用。最著名的例子是 **Creutz–Taube 离子**，{[(NH3)5Ru(pz)Ru(NH3)5]^5+}。桥 pz 是吡嗪，即 1 位和 4 位是 N 的苯环。
+
+**Count.** {NH3} and pz are neutral, so the two Ru share the charge +5: one {Ru^2+} and one {Ru^3+}, or +2.5 for each.
+= **数一数。** {NH3} 和 pz 是中性的，所以两个 Ru 分担 +5 的电荷：一个 {Ru^2+} 和一个 {Ru^3+}，或各 +2.5。
+
+**Localized or not?** If the bridge couples the metals weakly, the electron sits on one side and has to hop. If it couples them strongly, both metals are equal.
+= **定域还是不定域？** 如果桥使两个金属的耦合很弱，电子就坐在一侧，必须跳过去。如果耦合很强，两个金属就相同。
+
+**The sign to look for** is a broad band at long wavelength, often in the infrared: the light carries the electron from one metal to the other. This is **intervalence charge transfer** (IVCT). The ions with 4+ and 6+ do not have it, because there both metals are the same.
+= **要找的标志**是长波长处的一条宽谱带，常常在红外区：光把电子从一个金属带到另一个。这就是**价间电荷转移**（intervalence charge transfer，IVCT）。4+ 和 6+ 的离子没有它，因为那时两个金属相同。
+
+For a localized ion the Marcus picture explains the size of this band. Light is too fast for the nuclei, so it must lift the electron straight up and pay the whole λ. Heat only has to reach the crossing point, and that costs λ/4.
+= 对定域的离子，Marcus 图像解释了这条谱带的大小。光对原子核来说太快，所以它必须把电子笔直地抬上去，付出整个 λ。热只需要到达交叉点，那只要 λ/4。
+
+What light can do
+= 光能做什么
+
+Light puts an electron into a higher orbital. Which orbital it reaches decides what happens next.
+= 光把一个电子送进更高的轨道。它到达哪个轨道，决定接下来发生什么。
+
+**d–d band: a ligand is exchanged.** The electron lands in e_g^{∗}, which is antibonding. A ligand falls off, although the complex was inert before: {[Cr(NH3)6]^3+} + {H2O} -> {[Cr(NH3)5(OH2)]^3+} + {NH3}. In the same way {[Cr(CO)6]} loses a CO in the light, at room temperature.
+= **d–d 谱带：配体被交换。** 电子落在反键的 e_g^{∗} 里。一个配体掉下来，尽管配合物原来是惰性的：{[Cr(NH3)6]^3+} + {H2O} -> {[Cr(NH3)5(OH2)]^3+} + {NH3}。同样，{[Cr(CO)6]} 在室温下见光就失去一个 CO。
+
+**Charge-transfer band: an electron changes its owner.** This starts a redox reaction. {[Fe(ox)3]^3-} gives {Fe^2+} and {CO2} in blue light. The same reaction with citrate made the old blueprints: the new {Fe^2+} then turned into Prussian blue.
+= **电荷转移谱带：电子换了主人。** 这引发氧化还原反应。{[Fe(ox)3]^3-} 在蓝光下给出 {Fe^2+} 和 {CO2}。用柠檬酸盐的同样反应做出了旧时的蓝图：新生成的 {Fe^2+} 接着变成普鲁士蓝。
+
+**A long-lived excited state** is almost a new compound. {[Ru(bpy)3]^2+} keeps its energy for about 1 μs. That is long enough to meet another molecule.
+= **寿命长的激发态**几乎是一种新化合物。{[Ru(bpy)3]^2+} 把能量保持约 1 μs。这段时间足够遇到另一个分子。
+
+The **quantum yield** is the amount of product per mole of absorbed photons. For {[Cr(NH3)6]^3+} it is 0.6. A value above 1 means that something made by the light reacts on in the dark.
+= **量子产率**（quantum yield）是每吸收一摩尔光子得到的产物的量。对 {[Cr(NH3)6]^3+} 是 0.6。大于 1 说明光产生的某种东西在暗处继续反应。
+
+How strong is excited {[Ru(bpy)3]^2+}?
+= 激发的 {[Ru(bpy)3]^2+} 有多强？
+
+The ground state has {Ru^3+}/{Ru^2+} +1.26 V and {Ru^2+}/{Ru+} −1.28 V. The excited state stores 202 kJ/mol, which is 2.10 eV.
+= 基态的 {Ru^3+}/{Ru^2+} 是 +1.26 V，{Ru^2+}/{Ru+} 是 −1.28 V。激发态储存了 202 kJ/mol，即 2.10 eV。
+
+**As a reducing agent** it gives the lifted electron away: 1.26 − 2.10 = **−0.84 V**. That is stronger than zinc.
+= **作为还原剂，** 它把抬高的电子给出去：1.26 − 2.10 = **−0.84 V**。这比锌还强。
+
+**As an oxidizing agent** it fills the hole below: −1.28 + 2.10 = **+0.82 V**. That is as strong as {Ag+}.
+= **作为氧化剂，** 它填满下面的空穴：−1.28 + 2.10 = **+0.82 V**。这与 {Ag+} 一样强。
+
+**Both at once** is possible only because light pays 2.10 eV. The complex is used to drive reactions with visible light.
+= **同时具备两者，** 只因为光付出了 2.10 eV。这个配合物用来以可见光推动反应。
+
+Light can make a bond between metals
+= 光能在金属之间造出键
+
+ground state
+= 基态
+
+bond order 0
+= 键级 0
+
+after light
+= 光照之后
+
+bond order 1
+= 键级 1
+
+light
+= 光
+
+lives
+= 寿命
+
+Two flat platinum(II) complexes, face to face. Light moves an electron from an antibonding into a bonding orbital.
+= 两个平面的铂(II) 配合物，面对面。光把一个电子从反键轨道移到成键轨道。
+
+In this complex ("PtPOP") four bridging ligands {P2O5H2^2-} hold two {Pt^2+} (d^8) 293 pm apart. Both combinations of the d_{z²} orbitals are full, so there is no bond. Light lifts an electron into the empty σ orbital of the 6p_z set, and the two atoms move together. The excited molecule glows green and lives for 9 µs. It is a strong reducing agent, and it can pull a hydrogen or a halogen atom out of another molecule. At the end two Pt(III) with a real bond remain, each with a halide at its outer side.
+= 在这个配合物（“PtPOP”）里，四个桥连配体 {P2O5H2^2-} 使两个 {Pt^2+}（d^8）保持 293 pm 的距离。d_{z²} 轨道的两种组合都是满的，所以没有键。光把一个电子抬进 6p_z 组的空 σ 轨道，两个原子就互相靠近。激发的分子发绿光，寿命 9 µs。它是强还原剂，还能从别的分子里拉出一个氢原子或卤素原子。最后剩下两个之间有真正的键的 Pt(III)，每个外侧带一个卤离子。
+
+In a molecule with a **quadruple bond** ([Unit 12](https://sleepycloud-06.github.io/Notes/courses/chem-201/unit12-organometallics.html)) light does the opposite. It moves an electron from δ to δ^{∗} and opens the metal pair for a reaction: {Mo2} takes both Cl atoms of {ClCH2CH2Cl}, and ethene leaves.
+= 在有**四重键**的分子里（[第 12 单元](https://sleepycloud-06.github.io/Notes/courses/chem-201/unit12-organometallics.html)），光的作用相反。它把一个电子从 δ 移到 δ^{∗}，打开金属对，使它能反应：{Mo2} 拿走 {ClCH2CH2Cl} 的两个 Cl 原子，乙烯离开。
+
+**“Every reaction with a halide complex is inner sphere.”** The other partner must be able to open a place.
+= **“与卤素配合物的每个反应都是内球的。”** 另一方必须能腾出一个位置。
+
+**“The bridge must be transferred.”** Often it is, but if the product metal is labile, the bridge can go back. No transfer does not disprove an inner-sphere path.
+= **“桥一定会转移。”** 常常如此，但如果产物中的金属是活泼的，桥可以回去。没有转移，并不否定内球途径。
+
+**“A large E° always means a fast reaction.”** The reorganization can still be large.
+= **“E° 大就一定反应快。”** 重组仍可能很大。
+
+Two ways
+= 两种方式
+
+ligands stay; no bridge; both inert, or no bridging ligand
+= 配体都留着；没有桥；两边都惰性，或没有能桥连的配体
+
+bridging ligand + one labile partner; the bridge is often transferred
+= 能桥连的配体 + 一个活泼的伙伴；桥常常转移
+
+Marcus
+= Marcus
+
+slow exchange
+= 交换慢
+
+bond lengths or spin state change much (Co)
+= 键长或自旋状态变化大（Co）
+
+fast exchange
+= 交换快
+
+hardly any change (Fe or Ru with phen, bpy)
+= 几乎没有变化（Fe 或 Ru 配 phen、bpy）
+
+Light
+= 光
+
+d–d band
+= d–d 谱带
+
+a ligand is exchanged
+= 配体被交换
+
+charge-transfer band
+= 电荷转移谱带
+
+a redox reaction starts
+= 引发氧化还原反应
+
+IVCT band
+= IVCT 谱带
+
+two metals with different oxidation states in one molecule
+= 同一个分子里两个氧化态不同的金属
+
+Inner or outer sphere: (a) {[Fe(CN)6]^4-} + {[IrCl6]^2-}; (b) {[Cr(OH2)6]^2+} + {[CoBr(NH3)5]^2+}; (c) {[Ru(NH3)6]^2+} + {[Co(bpy)3]^3+}; (d) {[V(OH2)6]^2+} + {[Fe(OH2)6]^3+} (faster than the water exchange of {V^2+}).
+= 内球还是外球：(a) {[Fe(CN)6]^4-} + {[IrCl6]^2-}；(b) {[Cr(OH2)6]^2+} + {[CoBr(NH3)5]^2+}；(c) {[Ru(NH3)6]^2+} + {[Co(bpy)3]^3+}；(d) {[V(OH2)6]^2+} + {[Fe(OH2)6]^3+}（比 {V^2+} 的水交换还快）。
+
+bridge and speed
+= 桥和速度
+
+(a) **Outer**: both are inert. (b) **Inner**: Br bridges, {Cr^2+} is labile. (c) **Outer**: no bridging ligand. (d) **Outer**: {V^2+} (t_{2g}^3) opens a place more slowly than the electron moves, so there is no time for a bridge.
+= (a) **外球**：两者都是惰性的。(b) **内球**：Br 作桥，{Cr^2+} 活泼。(c) **外球**：没有能桥连的配体。(d) **外球**：{V^2+}（t_{2g}^3）腾出位置比电子移动还慢，所以来不及架桥。
+
+The product of {[Cr(OH2)6]^2+} and {[Co(NH3)5(NCS)]^2+} is {[Cr(OH2)5(SCN)]^2+}, with Cr bound to S, which slowly changes to the N-bound form. Explain.
+= {[Cr(OH2)6]^2+} 与 {[Co(NH3)5(NCS)]^2+} 的产物是 Cr 与 S 结合的 {[Cr(OH2)5(SCN)]^2+}，它慢慢变成通过 N 结合的形式。解释原因。
+
+both ends of the bridge
+= 桥的两端
+
+The thiocyanate is bound to Co through N. The free end, S, binds to {Cr^2+} and makes the bridge. After the transfer the bridge stays on Cr, bound through **S**. This is not the preferred end for hard {Cr^3+}, so it turns around later. It is a beautiful proof of the bridge.
+= 硫氰酸根通过 N 与 Co 结合。自由的一端 S 与 {Cr^2+} 结合，架起桥。电子转移之后，桥留在 Cr 上，通过 **S** 结合。这不是硬的 {Cr^3+} 偏爱的一端，所以后来它转过来。这是有桥的一个漂亮的证据。
+
+{[Co(NH3)6]^3+}/{[Co(NH3)6]^2+} exchanges with k = 2 × 10^{−8}, {[Co(bpy)3]^3+}/{[Co(bpy)3]^2+} with k = 9 L mol^{−1} s^{−1}. Suggest a reason.
+= {[Co(NH3)6]^3+}/{[Co(NH3)6]^2+} 的交换常数 k = 2 × 10^{−8}，{[Co(bpy)3]^3+}/{[Co(bpy)3]^2+} 的 k = 9 L mol^{−1} s^{−1}。说说原因。
+
+less to change
+= 要改变的较少
+
+With bpy, a stronger π-acceptor ligand, the energies of the high-spin and low-spin states of {Co^2+} are close, and the electron is spread out over the large ligands. The **reorganization** of bonds and solvent is smaller.
+= bpy 是较强的 π 受体配体，配它时 {Co^2+} 的高自旋态和低自旋态能量接近，而且电子散开在大配体上。键和溶剂的**重组**较小。
+
+Use the cross relation: k_{11} = 6.6 × 10^3 ({[Ru(NH3)6]^{3+/2+}}, +0.10 V), k_{22} = 1.1 ({[Fe(OH2)6]^{3+/2+}}, +0.77 V). Estimate k for {[Ru(NH3)6]^2+} + {[Fe(OH2)6]^3+}.
+= 用交叉关系：k_{11} = 6.6 × 10^3（{[Ru(NH3)6]^{3+/2+}}，+0.10 V），k_{22} = 1.1（{[Fe(OH2)6]^{3+/2+}}，+0.77 V）。估计 {[Ru(NH3)6]^2+} + {[Fe(OH2)6]^3+} 的 k。
+
+arithmetic
+= 计算
+
+E° = 0.67 V, log K = 0.67/0.0592 = 11.3, K = 2 × 10^{11}. k = √(6.6 × 10^3 × 1.1 × 2 × 10^{11}) = √(1.5 × 10^{15}) = **4 × 10^7 L mol^{−1} s^{−1}**. (With such a large K the full theory adds a correction factor f under the root. Here f is about 0.02, and k becomes about 5 × 10^6.)
+= E° = 0.67 V，log K = 0.67/0.0592 = 11.3，K = 2 × 10^{11}。k = √(6.6 × 10^3 × 1.1 × 2 × 10^{11}) = √(1.5 × 10^{15}) = **4 × 10^7 L mol^{−1} s^{−1}**。（K 这么大时，完整的理论在根号下还要乘一个校正因子 f。这里 f 约为 0.02，k 变成约 5 × 10^6。）
+
+A nonbridged electron transfer becomes faster when it sets more energy free. Marcus predicted that beyond a certain point it should become *slower* again. Explain with the two parabolas.
+= 没有桥的电子转移，放出的自由能越多就越快。Marcus 预言，过了某一点它应该又*变慢*。用两条抛物线解释。
+
+Lower the right parabola step by step. The crossing point first slides down along the left curve, so the barrier shrinks. When the right curve runs through the *minimum* of the left one, the barrier is zero. If it is lowered even further, the crossing point climbs up again on the other side: the barrier grows. This is the **inverted region**, and it was found by experiment in 1984.
+= 把右边的抛物线一步一步降低。交叉点先沿左边的曲线往下滑，所以能垒缩小。当右边的曲线正好穿过左边那条的*最低点*时，能垒是零。再往下降，交叉点就在另一侧重新往上爬：能垒增大。这就是**反转区**（inverted region），1984 年由实验发现。
+
+Give the Pt–Pt bond order of PtPOP (a) in the dark, (b) after light, (c) after oxidation to two Pt(III).
+= 写出 PtPOP 的 Pt–Pt 键级：(a) 在暗处，(b) 光照之后，(c) 氧化成两个 Pt(III) 之后。
+
+d_{z²} and p_z
+= d_{z²} 和 p_z
+
+// ---------- Exam-style problems ----------
+
+new problems, modelled on worksheets, an exam and the exercises in Weller
+= 新题，仿练习单、一次考试和 Weller 的习题
+
+Draw each complex with all of its ligands in place before you answer. The code beside each button names the model: **WS8-1** is question 1 of worksheet 8, and **E3-6** is question 6 of a third exam, both from an earlier inorganic course. **W23.11** is exercise 23.11 in Weller. The complexes and numbers are new.
+= 回答之前，先画出每个配合物，全部配体都放在位置上。每个按钮旁的代号说明它仿的是哪一道：**WS8-1** 是练习单 8 的第 1 题，**E3-6** 是第三次考试的第 6 题，都来自以前的一门无机化学课。**W23.11** 是 Weller 的习题 23.11。配合物和数字都是新的。
+
+Substitution
+= 取代
+
+d count and shape: a square attacks first, an octahedron lets go first.
+= d 电子数和形状：正方形先进攻，八面体先放手。
+
+The intermediate or transition state with its number of ligands.
+= 中间体或过渡态，以及它有几个配体。
+
+The product, with every ligand in its place.
+= 产物，每个配体都在它的位置上。
+
+From data to mechanism
+= 从数据到机理
+
+Y changes the rate
+= Y 改变速率
+
+A or I_a; ΔS^‡ and ΔV^‡ negative; crowding slows it down
+= A 或 I_a；ΔS^‡ 和 ΔV^‡ 为负；拥挤使它变慢
+
+Y hardly matters, X does
+= Y 几乎不重要，X 重要
+
+D or I_d; ΔS^‡ and ΔV^‡ positive; crowding speeds it up
+= D 或 I_d；ΔS^‡ 和 ΔV^‡ 为正；拥挤使它变快
+
+Electron transfer
+= 电子转移
+
+Who gives, who takes, and how many electrons?
+= 谁给，谁拿，有几个电子？
+
+Is there a ligand with a free lone pair for a bridge?
+= 有没有带自由孤对电子、能作桥的配体？
+
+Can one partner open a place quickly? If both answers are yes: inner sphere.
+= 有没有一方能很快腾出位置？如果两个答案都是有：内球。
+
+Products: the inert metal keeps the bridge.
+= 产物：惰性的金属留住桥。
+
+{[PdCl2(en)]} reacts with pyridine. (a) Give the d count, the shape, the mechanism and the intermediate. (b) Sketch the energy profile if the attack is the slow step. (c) What happens to the rate with the {Ni^2+} or the {Pt^2+} complex, with {[AuCl2(en)]+} instead of {[PtCl2(en)]}, with thiourea instead of pyridine, and with methyl groups on the N atoms of en?
+= {[PdCl2(en)]} 与吡啶反应。(a) 写出 d 电子数、形状、机理和中间体。(b) 如果进攻是慢步骤，画出能量图。(c) 换成 {Ni^2+} 或 {Pt^2+} 的配合物，用 {[AuCl2(en)]+} 代替 {[PtCl2(en)]}，用硫脲代替吡啶，以及在 en 的 N 原子上加甲基，速率各会怎样？
+
+like WS8-1, W23.9, W23.12
+= 仿 WS8-1, W23.9, W23.12
+
+(a) {Pd^2+}, **d^8, square planar**. **Associative:** pyridine attacks from above, where the square is open. The intermediate has **five** ligands and is a trigonal bipyramid. Then {Cl-} leaves. (Such five-coordinate compounds are real: {[Ni(CN)5]^3-} can be isolated.)
+= (a) {Pd^2+}，**d^8，平面四方形**。**缔合：** 吡啶从上方进攻，正方形在那里是敞开的。中间体有**五个**配体，是三角双锥。然后 {Cl-} 离开。（这样的五配位化合物确实存在：{[Ni(CN)5]^3-} 可以分离出来。）
+
+(b) The first hill is the higher one:
+= (b) 第一座山较高：
+
+energy
+= 能量
+
+4 ligands
+= 4 个配体
+
+5 ligands
+= 5 个配体
+
+1: py attacks (slow) · 2: Cl<tspan dy="-4.5" font-size="9.2">−</tspan><tspan dy="4.5"> leaves</tspan>
+= 1：py 进攻（慢）· 2：Cl<tspan dy="-4.5" font-size="9.2">−</tspan><tspan dy="4.5"> 离开</tspan>
+
+(c) **{Ni^2+}: faster. {Pt^2+}: slower,** by a factor of about 10^5. **Au(III) instead of Pt(II): faster.** Both are 5d^8, but the higher charge pulls the entering ligand in. **Thiourea: faster,** it attacks with soft S. **Methyl groups: slower,** they cover the open sides. The last point is typical of an associative path.
+= (c) **{Ni^2+}：更快。{Pt^2+}：更慢，** 约差 10^5 倍。**Au(III) 代替 Pt(II)：更快。** 两者都是 5d^8，但更高的电荷把进入的配体拉进来。**硫脲：更快，** 它用软的 S 进攻。**甲基：更慢，** 它们盖住了敞开的两面。最后一点是缔合途径的典型特征。
+
+In {[Pt(CN)(CH3)(NH3)2]} the two {NH3} stand side by side. (a) One equivalent of {PPh3} is added. Which {NH3} leaves? (b) Draw the product after the second equivalent. (c) The solution is heated for some hours and now contains a new compound with the same formula. What has happened? (*Trans* effect: {NH3} < {CH3-} < {PR3} < {CN-}.)
+= 在 {[Pt(CN)(CH3)(NH3)2]} 里，两个 {NH3} 并排。(a) 加入一当量 {PPh3}。哪个 {NH3} 离开？(b) 画出加入第二当量后的产物。(c) 把溶液加热几小时，里面出现了一种化学式相同的新化合物。发生了什么？（*反位*效应：{NH3} < {CH3-} < {PR3} < {CN-}。）
+
+like E3-6, WS8-1
+= 仿 E3-6, WS8-1
+
+The whole sequence (N = {NH3}, P = {PPh3}):
+= 整个过程（N = {NH3}，P = {PPh3}）：
+
+heat
+= 加热
+
+<tspan font-style="italic">cis</tspan>, formed fast
+= <tspan font-style="italic">cis</tspan>，生成得快
+
+<tspan font-style="italic">trans</tspan>, stable
+= <tspan font-style="italic">trans</tspan>，稳定
+
+(a) The one **opposite {CN-}**, the ligand with the stronger *trans* effect.
+= (a) **对着 {CN-}** 的那个，因为它的*反位*效应较强。
+
+(b) The last {NH3} stands opposite {CH3-} and goes next. The two phosphines are side by side: **the *cis* isomer**.
+= (b) 剩下的 {NH3} 对着 {CH3-}，接着离开。两个膦并排：**是 *cis* 异构体**。
+
+(c) It has turned into **the *trans* isomer**. The *trans* effect only says which product forms *faster* (the **kinetic** product). It does not say which one is more stable. With heat the complex can rearrange to the **thermodynamic** product. Here the two large phosphines move as far apart as they can.
+= (c) 它变成了 ***trans* 异构体**。*反位*效应只说明哪种产物生成得*较快*（**动力学**产物）。它不说明哪种更稳定。加热时配合物可以重排成**热力学**产物。这里两个大的膦尽量离得远。
+
+(a) How many isomers does the square-planar complex {[PtBrCl(NH3)(py)]} have? (b) Start from {[PtCl4]^2-} and plan one synthesis in which Br ends up opposite py, and one in which it ends up opposite Cl. (c) How do you get the third isomer? (*Trans* effect: {Br-} > {Cl-} > py > {NH3}.)
+= (a) 平面四方形配合物 {[PtBrCl(NH3)(py)]} 有几种异构体？(b) 从 {[PtCl4]^2-} 出发，设计一条合成使 Br 最后对着 py，再设计一条使它对着 Cl。(c) 怎样得到第三种异构体？（*反位*效应：{Br-} > {Cl-} > py > {NH3}。）
+
+like W23.11, WS8-1
+= 仿 W23.11, WS8-1
+
+(a) **Three.** Opposite Br stands Cl, {NH3} or py.
+= (a) **三种。** Br 对面是 Cl、{NH3} 或 py。
+
+(b) N stands for {NH3}.
+= (b) N 代表 {NH3}。
+
+Br opposite py
+= Br 对着 py
+
+Br opposite Cl
+= Br 对着 Cl
+
+**Left:** {Br-} takes a Cl that stands opposite *Cl*, not the one opposite {NH3}. Now {Br-} is the strongest, so the Cl opposite Br leaves, and py goes there.
+= **左：** {Br-} 取代的是对着 *Cl* 的 Cl，不是对着 {NH3} 的那个。这时 {Br-} 最强，所以对着 Br 的 Cl 离开，py 到那里去。
+
+**Right:** two {NH3} give the *cis* complex. Pyridine replaces a Cl, the better leaving ligand. In the last step the *trans* effect decides: the {NH3} opposite Cl leaves, and {Br-} takes its place.
+= **右：** 两个 {NH3} 给出 *cis* 配合物。吡啶取代一个 Cl，它是较好的离去配体。最后一步由*反位*效应决定：对着 Cl 的 {NH3} 离开，{Br-} 占据它的位置。
+
+(c) Use the left way, but **change the order of py and {NH3}**: py first, then {Br-}, then {NH3}. Br stands opposite {NH3}.
+= (c) 用左边的路，但**交换 py 和 {NH3} 的次序**：先 py，再 {Br-}，然后 {NH3}。Br 对着 {NH3}。
+
+*trans*-{[PtCl2(py)2]} reacts with a large excess of {Br-} in methanol. At [{Br-}] = 0.010, 0.020 and 0.030 mol/L one finds k_{obs} = 4.7, 8.4 and 12.1 × 10^{−5} s^{−1}. (a) Write the rate law with numbers. (b) What do the two terms mean? (c) Estimate both constants for {I-} (n_{Pt} = 5.42; {Br-} has 4.18; S = 1). (d) With 2-methylpyridine in place of pyridine the complex reacts much more slowly. What does this show?
+= *trans*-{[PtCl2(py)2]} 在甲醇里与大大过量的 {Br-} 反应。[{Br-}] = 0.010、0.020 和 0.030 mol/L 时，测得 k_{obs} = 4.7、8.4 和 12.1 × 10^{−5} s^{−1}。(a) 写出带数字的速率方程。(b) 两项各是什么意思？(c) 估计 {I-} 的两个常数（n_{Pt} = 5.42；{Br-} 是 4.18；S = 1）。(d) 用 2-甲基吡啶代替吡啶，配合物反应慢得多。这说明什么？
+
+like W23.4, W23.6
+= 仿 W23.4, W23.6
+
+(a) Slope: (12.1 − 4.7) × 10^{−5}/0.020 = 3.7 × 10^{−3}. Intercept: 4.7 × 10^{−5} − 3.7 × 10^{−5} = 1.0 × 10^{−5}. **k_{obs} = 1.0 × 10^{−5} s^{−1} + 3.7 × 10^{−3} L mol^{−1} s^{−1} × [{Br-}]**
+= (a) 斜率：(12.1 − 4.7) × 10^{−5}/0.020 = 3.7 × 10^{−3}。截距：4.7 × 10^{−5} − 3.7 × 10^{−5} = 1.0 × 10^{−5}。**k_{obs} = 1.0 × 10^{−5} s^{−1} + 3.7 × 10^{−3} L mol^{−1} s^{−1} × [{Br-}]**
+
+(b) **k_2:** direct attack of {Br-}. **k_1:** attack of the solvent methanol, which {Br-} replaces quickly afterwards. Both are associative.
+= (b) **k_2：** {Br-} 的直接进攻。**k_1：** 溶剂甲醇的进攻，随后 {Br-} 很快取代它。两者都是缔合的。
+
+(c) k_2 is larger by 10^{5.42 − 4.18} = 17: **about 0.06 L mol^{−1} s^{−1}**. **k_1 stays 1.0 × 10^{−5} s^{−1}**, because Y takes no part in this path.
+= (c) k_2 大 10^{5.42 − 4.18} = 17 倍：**约 0.06 L mol^{−1} s^{−1}**。**k_1 仍是 1.0 × 10^{−5} s^{−1}**，因为 Y 不参与这条途径。
+
+(d) The methyl groups stand above and below the plane and block the attack. **The path is associative.** A dissociative one would become faster.
+= (d) 甲基在平面的上方和下方，挡住进攻。**途径是缔合的。** 解离的途径会变快。
+
+Is the slow step associative or dissociative? Give the reason in one line. (a) Water exchange of {[Ti(OH2)6]^3+}, ΔV^‡ = −12.1 cm^3/mol. (b) {[Cr(CO)6]} + {PR3}: nearly the same rate for many phosphines, ΔS^‡ = +95 J/(K mol). (c) {[NiL4]} loses a phosphine L faster if L has a larger cone angle. (d) {[Cr(OH2)6]^3+} + {X-}: k = 0.46 ({Br-}), 1.2 ({Cl-}) and 49 ({NCS-}) × 10^{−8}. (e) {[Cr(NH3)5(OH2)]^3+} + {X-}: k = 3.7, 0.7 and 4.2 × 10^{−4} L mol^{−1} s^{−1}.
+= 慢步骤是缔合的还是解离的？用一句话说明理由。(a) {[Ti(OH2)6]^3+} 的水交换，ΔV^‡ = −12.1 cm^3/mol。(b) {[Cr(CO)6]} + {PR3}：许多膦的速率几乎相同，ΔS^‡ = +95 J/(K mol)。(c) L 的锥角越大，{[NiL4]} 失去一个膦 L 越快。(d) {[Cr(OH2)6]^3+} + {X-}：k = 0.46（{Br-}）、1.2（{Cl-}）和 49（{NCS-}）× 10^{−8}。(e) {[Cr(NH3)5(OH2)]^3+} + {X-}：k = 3.7、0.7 和 4.2 × 10^{−4} L mol^{−1} s^{−1}。
+
+like W23.1, W23.3, W23.7, W23.8
+= 仿 W23.1, W23.3, W23.7, W23.8
+
+(a) **Associative.** The volume shrinks because a seventh water comes in. {Ti^3+} (d^1) has room and empty t_{2g} orbitals.
+= (a) **缔合。** 体积缩小，因为第七个水进来了。{Ti^3+}（d^1）有空间，也有空的 t_{2g} 轨道。
+
+(b) **Dissociative.** The entering ligand does not matter, and ΔS^‡ is positive: a CO leaves first.
+= (b) **解离。** 进入的配体不重要，ΔS^‡ 是正的：先有一个 CO 离开。
+
+(c) **Dissociative.** The crowding is relieved when one L goes.
+= (c) **解离。** 走掉一个 L，拥挤就缓解了。
+
+(d) **Associative (I_a).** The rate changes by a factor of 100 with {X-}.
+= (d) **缔合（I_a）。** 速率随 {X-} 改变 100 倍。
+
+(e) **Dissociative (I_d).** The rates differ only by a factor of 6. The five {NH3} are stronger σ donors than water. They loosen the bond to the last {H2O}, so the reaction is thousands of times faster than in (d), and {X-} matters less.
+= (e) **解离（I_d）。** 速率只差 6 倍。五个 {NH3} 是比水强的 σ 给体。它们使与最后一个 {H2O} 的键松开，所以反应比 (d) 快几千倍，{X-} 也不那么重要。
+
+{[CoCl(NH3)5]^2+} loses {Cl-} in neutral water with k = 1.7 × 10^{−6} s^{−1}, in base with k_{OH} = 0.86 L mol^{−1} s^{−1}. (a) Find both half-lives, for pH 7 and pH 13. (b) Write the mechanism in base and derive the rate law. (c) Which of these also react faster in base: {[CoCl(CN)5]^3-}, {[CoBr(en)2(NH3)]^2+}, *trans*-{[CoCl2(py)4]+}, {[CrCl(NH3)5]^2+}? (d) {[Fe(OH)(OH2)5]^2+} exchanges water 750 times faster than {[Fe(OH2)6]^3+}, and ΔV^‡ changes from −5.4 to +7.0 cm^3/mol. Explain.
+= {[CoCl(NH3)5]^2+} 在中性水里失去 {Cl-}，k = 1.7 × 10^{−6} s^{−1}，在碱里 k_{OH} = 0.86 L mol^{−1} s^{−1}。(a) 求 pH 7 和 pH 13 时的两个半衰期。(b) 写出在碱里的机理，并推导速率方程。(c) 下列哪些在碱里也反应得更快：{[CoCl(CN)5]^3-}、{[CoBr(en)2(NH3)]^2+}、*trans*-{[CoCl2(py)4]+}、{[CrCl(NH3)5]^2+}？(d) {[Fe(OH)(OH2)5]^2+} 交换水比 {[Fe(OH2)6]^3+} 快 750 倍，ΔV^‡ 从 −5.4 变成 +7.0 cm^3/mol。解释原因。
+
+like W23.13, W23.16
+= 仿 W23.13, W23.16
+
+(a) pH 7: 0.693/(1.7 × 10^{−6}) = 4.1 × 10^5 s, **4.7 days**. pH 13: [{OH-}] = 0.10, k_{obs} = 0.086 s^{−1}, **8 seconds**.
+= (a) pH 7：0.693/(1.7 × 10^{−6}) = 4.1 × 10^5 s，**4.7 天**。pH 13：[{OH-}] = 0.10，k_{obs} = 0.086 s^{−1}，**8 秒**。
+
+(b) Fast equilibrium: {[CoCl(NH3)5]^2+} + {OH-} <=> {[CoCl(NH2)(NH3)4]+} + {H2O}, constant K. Slow: the conjugate base loses {Cl-}, constant k. Then water enters.
+= (b) 快速平衡：{[CoCl(NH3)5]^2+} + {OH-} <=> {[CoCl(NH2)(NH3)4]+} + {H2O}，常数 K。慢：共轭碱失去 {Cl-}，常数 k。然后水进入。
+
+rate = k [conjugate base] = k K [complex][{OH-}]
+= 速率 = k [共轭碱] = k K [配合物][{OH-}]
+
+(c) The complex needs an **N–H bond**: **{[CoBr(en)2(NH3)]^2+}** and **{[CrCl(NH3)5]^2+}** (more weakly). {CN-} and py have no N–H.
+= (c) 配合物需要 **N–H 键**：**{[CoBr(en)2(NH3)]^2+}** 和 **{[CrCl(NH3)5]^2+}**（较弱）。{CN-} 和 py 没有 N–H。
+
+(d) It is the same idea. A water ligand has lost a proton and is now {OH-}, a strong donor. It lowers the charge, pushes electrons to the metal and loosens the other water molecules. The path changes from **associative** (volume shrinks) to **dissociative** (volume grows).
+= (d) 是同一个想法。一个水配体失去质子，成为 {OH-}，一个强给体。它降低电荷，把电子推向金属，使其他水分子松开。途径从**缔合**（体积缩小）变成**解离**（体积增大）。
+
+Name the reductant, the oxidant, the path and the products: (a) {[Cr(OH2)6]^2+} + {[Co(N3)(NH3)5]^2+}; (b) {[Ru(NH3)6]^2+} + {[CoCl(NH3)5]^2+}; (c) {[Fe(CN)6]^4-} + {[Mo(CN)8]^3-}; (d) {[Cr(OH2)6]^2+} + {[Co(NH3)6]^3+}. (e) Can {[IrBr6]^3-} reduce {[Cr(OH2)6]^3+}? (E°: {[IrBr6]^{2−/3−}} +0.81 V, {Cr^{3+/2+}} −0.42 V.)
+= 说出还原剂、氧化剂、途径和产物：(a) {[Cr(OH2)6]^2+} + {[Co(N3)(NH3)5]^2+}；(b) {[Ru(NH3)6]^2+} + {[CoCl(NH3)5]^2+}；(c) {[Fe(CN)6]^4-} + {[Mo(CN)8]^3-}；(d) {[Cr(OH2)6]^2+} + {[Co(NH3)6]^3+}。(e) {[IrBr6]^3-} 能还原 {[Cr(OH2)6]^3+} 吗？（E°：{[IrBr6]^{2−/3−}} +0.81 V，{Cr^{3+/2+}} −0.42 V。）
+
+like WS8-4, WS8-6, E3 (multiple choice), W23.17–23.19
+= 仿 WS8-4、WS8-6、E3（选择题）、W23.17–23.19
+
+One electron moves in each case.
+= 每种情况都移动一个电子。
+
+(a) {Cr^2+} reduces {Co^3+}. Azide can bridge, and {Cr^2+} is labile: **inner sphere** over [({NH3})_5Co–{N3}–Cr({OH2})_5]^{4+}. Products: {[Cr(N3)(OH2)5]^2+}, {Co^2+} and, in acid, 5 {NH4+}. Inert {Cr^3+} keeps the bridge.
+= (a) {Cr^2+} 还原 {Co^3+}。叠氮离子能作桥，{Cr^2+} 活泼：经过 [({NH3})_5Co–{N3}–Cr({OH2})_5]^{4+} 的**内球**。产物：{[Cr(N3)(OH2)5]^2+}、{Co^2+}，在酸里还有 5 {NH4+}。惰性的 {Cr^3+} 留住桥。
+
+(b) {Ru^2+} reduces {Co^3+}. Chloride could bridge, but {Ru^2+} (low-spin d^6) is inert and opens no place: **outer sphere**. Products: {[Ru(NH3)6]^3+}, {Co^2+}, {Cl-} and {NH4+}.
+= (b) {Ru^2+} 还原 {Co^3+}。氯离子能作桥，但 {Ru^2+}（低自旋 d^6）是惰性的，腾不出位置：**外球**。产物：{[Ru(NH3)6]^3+}、{Co^2+}、{Cl-} 和 {NH4+}。
+
+(c) {[Fe(CN)6]^4-} is the reductant. Both complexes are inert: **outer sphere**. Products: {[Fe(CN)6]^3-} and {[Mo(CN)8]^4-}.
+= (c) {[Fe(CN)6]^4-} 是还原剂。两个配合物都是惰性的：**外球**。产物：{[Fe(CN)6]^3-} 和 {[Mo(CN)8]^4-}。
+
+(d) {Cr^2+} is the reductant. {NH3} has no second lone pair, so there is no bridge: **outer sphere**, and very slow (k = 8 × 10^{−5}).
+= (d) {Cr^2+} 是还原剂。{NH3} 没有第二对孤对电子，所以没有桥：**外球**，而且很慢（k = 8 × 10^{−5}）。
+
+(e) **No.** E° = −0.42 − 0.81 = −1.23 V. The *reverse* reaction runs: {Cr^2+} reduces {[IrBr6]^2-}, and bromide makes the bridge (inner sphere).
+= (e) **不能。** E° = −0.42 − 0.81 = −1.23 V。进行的是*逆*反应：{Cr^2+} 还原 {[IrBr6]^2-}，溴离子作桥（内球）。
+
+(a) Which aqua ion is the best reductant: {V^2+}, {Cr^2+} or {Mn^2+}? Use the d levels. (E° of M^{3+}/M^{2+}: −0.26, −0.42, +1.54 V.) (b) {Cr^2+} is slow in outer-sphere reactions (k_{11} = 10^{−5}) although it is a strong reductant. Why? (c) Estimate k for {[Ru(NH3)6]^2+} + {[Co(phen)3]^3+} (k_{11} = 6.6 × 10^3, k_{22} = 40 L mol^{−1} s^{−1}; E° = +0.10 and +0.33 V). (d) Which would be the better reductant, an ion of {Mn^2+} or one of {Re^2+} with the same ligands?
+= (a) 哪种水合离子是最好的还原剂：{V^2+}、{Cr^2+} 还是 {Mn^2+}？用 d 能级说明。（M^{3+}/M^{2+} 的 E°：−0.26、−0.42、+1.54 V。）(b) {Cr^2+} 虽是强还原剂，在外球反应里却很慢（k_{11} = 10^{−5}）。为什么？(c) 估计 {[Ru(NH3)6]^2+} + {[Co(phen)3]^3+} 的 k（k_{11} = 6.6 × 10^3，k_{22} = 40 L mol^{−1} s^{−1}；E° = +0.10 和 +0.33 V）。(d) 配体相同时，{Mn^2+} 和 {Re^2+} 的离子，哪个是更好的还原剂？
+
+like WS8-7, E3 (multiple choice), W23.20, W23.21
+= 仿 WS8-7、E3（选择题）、W23.20、W23.21
+
+(a) **{Cr^2+}.** It is high-spin d^4. Its last electron sits in e_g^{∗}, high in energy, and without it t_{2g}^3 remains, which has a large LFSE. {V^2+} must give an electron from t_{2g}^3. {Mn^2+} would lose its half-filled shell d^5, so it is a very poor reductant, and {Mn^3+} is a strong oxidant.
+= (a) **{Cr^2+}。** 它是高自旋 d^4。最后一个电子坐在能量高的 e_g^{∗} 里，去掉它就剩下 LFSE 很大的 t_{2g}^3。{V^2+} 必须从 t_{2g}^3 给出电子。{Mn^2+} 会失去半满的 d^5，所以是很差的还原剂，而 {Mn^3+} 是强氧化剂。
+
+(b) The e_g^{∗} electron points at the ligands. When it leaves, the bonds shrink by about 20 pm. So much **reorganization** makes the jump slow. Strong is not the same as fast.
+= (b) e_g^{∗} 电子指向配体。它离开时，键缩短约 20 pm。这么大的**重组**使跳跃变慢。强不等于快。
+
+(d) **{Re^2+}.** The 5d electrons lie farther out and are given away more easily. In group 7 the high oxidation states become more stable down the group.
+= (d) **{Re^2+}。** 5d 电子离得更远，更容易给出。在第 7 族，高氧化态沿族往下越来越稳定。
+
+(a) {[Cr(CO)6]} is irradiated together with {PPh3}. It gives {[Cr(CO)5(PPh3)]} with quantum yield 0.67, and a flash experiment shows {[Cr(CO)5]}. What do you expect with pyridine instead of {PPh3}? (b) A solution of {[Fe(ox)3]^3-} absorbs 2.0 × 10^{17} photons per second for 10 minutes. Then it contains 2.2 × 10^{−4} mol {Fe^2+}. Find the quantum yield. How can it be larger than 1? (c) {[(NH3)5Ru(pz)Ru(NH3)5]^{n+}} exists with n = 4, 5 and 6. Give the oxidation states. Which ion has a band near 1,570 nm, and what is it?
+= (a) {[Cr(CO)6]} 与 {PPh3} 一起光照，给出 {[Cr(CO)5(PPh3)]}，量子产率 0.67，闪光实验显示有 {[Cr(CO)5]}。用吡啶代替 {PPh3}，你预期什么？(b) {[Fe(ox)3]^3-} 的溶液每秒吸收 2.0 × 10^{17} 个光子，持续 10 分钟。之后含有 2.2 × 10^{−4} mol {Fe^2+}。求量子产率。它怎么会大于 1？(c) {[(NH3)5Ru(pz)Ru(NH3)5]^{n+}} 有 n = 4、5 和 6。写出氧化态。哪种离子在 1,570 nm 附近有谱带？它是什么？
+
+like W23.22, W23.23, WS8-5, WS8-8
+= 仿 W23.22, W23.23, WS8-5, WS8-8
+
+(a) **{[Cr(CO)5(py)]}, with the same quantum yield, 0.67.** Light only removes a CO. This step does not know which ligand comes later: {[Cr(CO)5]} takes whatever is there.
+= (a) **{[Cr(CO)5(py)]}，量子产率相同，0.67。** 光只是去掉一个 CO。这一步不知道后来是哪个配体：{[Cr(CO)5]} 有什么就接什么。
+
+(b) Photons: 2.0 × 10^{17} × 600 = 1.2 × 10^{20}, or 2.0 × 10^{−4} mol. Quantum yield: 2.2/2.0 = **1.1**. In the LMCT state oxalate has given an electron to {Fe^3+}. The oxalate radical that is left is a strong reductant and can reduce **a second {Fe^3+}** in the dark.
+= (b) 光子：2.0 × 10^{17} × 600 = 1.2 × 10^{20}，即 2.0 × 10^{−4} mol。量子产率：2.2/2.0 = **1.1**。在 LMCT 态里，草酸根已把一个电子给了 {Fe^3+}。剩下的草酸根自由基是强还原剂，在暗处能还原**第二个 {Fe^3+}**。
+
+(c) 4+: **Ru(II), Ru(II)**. 5+: **Ru(II) and Ru(III)**, on average +2.5. 6+: **Ru(III), Ru(III)**. Only the **5+** ion has the band: **intervalence charge transfer** from one Ru to the other. In the 4+ ion there is no hole to take the electron, in the 6+ ion there is no electron to give.
+= (c) 4+：**Ru(II)、Ru(II)**。5+：**Ru(II) 和 Ru(III)**，平均 +2.5。6+：**Ru(III)、Ru(III)**。只有 **5+** 离子有这条谱带：从一个 Ru 到另一个的**价间电荷转移**。4+ 离子里没有空穴接受电子，6+ 离子里没有电子可给。
+
+Order of topics, section numbers and notation follow M. Weller et al., *Inorganic Chemistry*, 8th ed. (Oxford, 2025), chapter 23. Rate constants are the usual literature values for about 25 °C. The explanations, drawings and problems were written for these notes.
+= 主题的次序、节的编号和符号都按照 M. Weller 等人的 *Inorganic Chemistry*，第 8 版（Oxford，2025），第 23 章。速率常数是约 25 °C 的通常文献数值。讲解、图和题目都是为这些笔记写的。

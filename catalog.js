@@ -249,6 +249,7 @@ window.CATALOG = {
           "file": "unit1-atoms.html",
           "title": "Unit 1: Atoms and Periodic Trends",
           "covers": "Weller chapters 1 and 9: orbitals and nodes, radial functions and penetration, effective nuclear charge and Slater's rules, electron configurations of atoms and ions, radii, ionization energy, electron affinity, electronegativity and enthalpies of atomization, with problems in exam style.",
+          "zh": "Weller 第 1 和 9 章：轨道和节点、径向函数和穿透、有效核电荷和 Slater 规则、原子和离子的电子排布、半径、电离能、电子亲和能、电负性和原子化焓，附考试风格的题。",
           "topics": ["quantum numbers", "orbitals", "nodes", "radial distribution function", "penetration", "shielding", "effective nuclear charge", "Slater's rules", "electron configuration", "Hund's rule", "exchange energy", "ionic radius", "lanthanide contraction", "ionization energy", "electron affinity", "electronegativity", "de Broglie wavelength", "uncertainty principle", "wavefunction", "原子轨道", "屏蔽效应", "有效核电荷", "镧系收缩", "电离能"],
           "updated": "2026-12-23"
         },
@@ -256,6 +257,7 @@ window.CATALOG = {
           "file": "unit2-molecular-orbitals.html",
           "title": "Unit 2: Bonding and Molecular Orbitals",
           "covers": "Weller chapter 2: Lewis structures and shapes, hybrid orbitals, bonding and antibonding orbitals, the diagrams of N2, O2, HF, CO and other diatomic molecules, bond order, length and strength, the Ketelaar triangle, and bonds over three centers, with problems in exam style.",
+          "zh": "Weller 第 2 章：Lewis 结构和形状、杂化轨道、成键和反键轨道，N2、O2、HF、CO 等双原子分子的能级图，键级、键长和键能，Ketelaar 三角形，以及三中心的键，附考试风格的题。",
           "topics": ["Lewis structures", "formal charge", "VSEPR", "valence bond theory", "hybridization", "molecular orbitals", "bonding and antibonding", "bond order", "s–p mixing", "photoelectron spectrum", "HOMO and LUMO", "carbon monoxide", "bond enthalpy", "Ketelaar triangle", "three-center bonds", "diborane", "xenon difluoride", "分子轨道", "键级", "三中心键", "前线轨道"],
           "updated": "2026-12-23"
         },
@@ -263,6 +265,7 @@ window.CATALOG = {
           "file": "unit3-symmetry.html",
           "title": "Unit 3: Molecular Symmetry",
           "covers": "Weller chapter 3: symmetry operations, finding the point group, polarity and chirality, character tables and reducible representations, infrared and Raman activity, all vibrations by the 3N method, carbonyl bands, projection operators, and the orbital diagrams of H2O, NH3 and BH3, with problems in exam style.",
+          "zh": "Weller 第 3 章：对称操作、确定点群、极性和手性、特征标表和可约表示、红外和拉曼活性、用 3N 法求全部振动、羰基谱带、投影算符，以及 H2O、NH3 和 BH3 的轨道图，附考试风格的题。",
           "topics": ["symmetry operations", "point groups", "decision tree", "polarity", "chirality", "character tables", "reducible representations", "IR and Raman activity", "mutual exclusion", "3N method", "projection operator", "CO stretching bands", "SALCs", "orbital diagram of water", "vibrations as SALCs", "对称性", "点群", "特征标表", "红外", "拉曼", "手性"],
           "updated": "2026-12-23"
         },
@@ -270,6 +273,7 @@ window.CATALOG = {
           "file": "unit4-solids.html",
           "title": "Unit 4: Simple Solids",
           "covers": "Weller chapter 4, with the first ideas of chapter 25: unit cells, projections and density, close packing and holes, the common ionic structures, lattice enthalpy, defects, and bands in metals and semiconductors, with problems in exam style.",
+          "zh": "Weller 第 4 章和第 25 章的基本概念：晶胞、投影和密度、密堆积和空隙、常见的离子结构、晶格焓、缺陷，以及金属和半导体的能带，附考试风格的题。",
           "topics": ["unit cell", "density", "projection", "fractional coordinates", "structure map", "close packing", "octahedral and tetrahedral holes", "polymorphism", "rock salt", "cesium chloride", "zinc blende", "fluorite", "rutile", "perovskite", "radius ratio", "lattice enthalpy", "Born–Haber cycle", "Kapustinskii equation", "thermal stability", "Schottky and Frenkel defects", "band theory", "semiconductors", "晶胞", "密堆积", "晶格能", "能带", "缺陷"],
           "updated": "2026-12-23"
         },
@@ -277,6 +281,7 @@ window.CATALOG = {
           "file": "unit5-acids-and-bases.html",
           "title": "Unit 5: Acids and Bases",
           "covers": "Weller chapter 5: Brønsted acids, proton affinity, polyprotic acids and leveling, aqua acids and oxoacids, oxides, Lewis acids and bases, hard and soft, E and C parameters, and acids in other solvents, up to superacids, with problems in exam style.",
+          "zh": "Weller 第 5 章：布朗斯特酸、质子亲和能、多元酸和拉平效应、水合酸和含氧酸、氧化物、Lewis 酸碱、软硬酸碱、E 和 C 参数，以及其他溶剂里的酸，直到超强酸，附考试风格的题。",
           "topics": ["Brønsted acids", "proton affinity", "polyprotic acids", "leveling", "aqua acids", "oxoacids", "Pauling's rules", "amphoteric oxides", "Lewis acids", "boron halides", "hard and soft acids and bases", "HSAB", "Drago–Wayland equation", "superacids", "frustrated Lewis pairs", "acid catalysis", "solid acids", "silica surface", "酸碱", "路易斯酸", "软硬酸碱", "超强酸"],
           "updated": "2026-12-23"
         },
@@ -284,6 +289,7 @@ window.CATALOG = {
           "file": "unit6-redox.html",
           "title": "Unit 6: Oxidation and Reduction",
           "covers": "Weller chapter 6: standard potentials, the Nernst equation, why metals are noble, what water allows, disproportionation, Latimer and Frost diagrams, Pourbaix diagrams, the effect of ligands, and the Ellingham diagram, with problems in exam style.",
+          "zh": "Weller 第 6 章：标准电势、能斯特方程、金属为什么贵重、水允许什么、歧化、Latimer 图和 Frost 图、Pourbaix 图、配体的影响，以及 Ellingham 图，附考试风格的题。",
           "topics": ["standard potential", "Nernst equation", "hydration enthalpy", "noble metals", "stability field of water", "disproportionation", "comproportionation", "Latimer diagram", "Frost diagram", "Pourbaix diagram", "complexation and potential", "Ellingham diagram", "extraction of metals", "natural waters", "electrocatalyst", "overpotential", "氧化还原", "标准电势", "歧化", "能斯特方程"],
           "updated": "2026-12-23"
         },
@@ -291,6 +297,7 @@ window.CATALOG = {
           "file": "unit7-main-group.html",
           "title": "Unit 7: Main-Group Chemistry",
           "covers": "Weller chapters 9 to 19, selected topics: periodic patterns, hydrogen and hydrides, Groups 1 and 2, boron clusters and Wade's rules, carbon and silicates, nitrogen to sulfur, halogens and xenon, and at the end the trends across the whole table, with problems in exam style.",
+          "zh": "Weller 第 9 到 19 章选讲：周期规律、氢和氢化物、第 1 和 2 族、硼簇和 Wade 规则、碳和硅酸盐、从氮到硫、卤素和氙，最后是整张周期表的趋势，附考试风格的题。",
           "topics": ["diagonal relationship", "inert pair effect", "alternation effect", "hydrides", "hydrogen bond", "alkali metals", "crown ethers", "solvated electrons", "boranes", "Wade's rules", "silicates", "silicones", "Haber process", "Ostwald process", "phosphorus", "sulfuric acid", "interhalogens", "xenon fluorides", "periodic trends", "metallic character", "Goldschmidt classification", "amphoteric oxides", "bond enthalpy trends", "主族元素", "周期律", "惰性电子对", "硼烷", "硅酸盐"],
           "updated": "2026-12-23"
         },
@@ -298,6 +305,7 @@ window.CATALOG = {
           "file": "unit8-coordination-compounds.html",
           "title": "Unit 8: Coordination Compounds",
           "covers": "Weller chapter 7: ligands, oxidation state and d-electron count, naming complexes in both directions, coordination numbers and shapes, isomers (with Δ and Λ), and what makes a complex stable (chelate effect, Irving–Williams series), with problems in exam style.",
+          "zh": "Weller 第 7 章：配体、氧化态和 d 电子数、配合物的双向命名、配位数和形状、异构体（包括 Δ 和 Λ），以及配合物为什么稳定（螯合效应、Irving–Williams 次序），附考试风格的题。",
           "topics": ["ligands", "chelates", "denticity", "oxidation state", "d-electron count", "naming complexes", "coordination number", "geometry", "cis and trans", "fac and mer", "optical isomers", "Δ and Λ", "bite angle", "linkage isomers", "formation constants", "chelate effect", "Irving–Williams series", "配合物", "命名", "配体", "异构体", "螯合效应", "稳定常数"],
           "updated": "2026-12-23"
         },
@@ -305,6 +313,7 @@ window.CATALOG = {
           "file": "unit9-d-electrons.html",
           "title": "Unit 9: d Electrons in Complexes",
           "covers": "Weller sections 7.16 and 7.17, with parts of chapters 20, 22 and 25: ligand-field splitting, the spectrochemical series, high and low spin, magnetic moments and magnetic order, tetrahedral and square-planar complexes, the Jahn–Teller effect, the orbital picture with π donors and acceptors, and the effect on radii, enthalpies and spinels, with problems in exam style.",
+          "zh": "Weller 第 7.16 和 7.17 节，加上第 20、22 和 25 章的一些部分：配体场分裂、光谱化学序列、高自旋和低自旋、磁矩和磁有序、四面体和平面四方形配合物、Jahn–Teller 效应、含 π 给体和受体的轨道图像，以及对半径、焓和尖晶石的影响，附考试风格的题。",
           "topics": ["crystal field", "ligand field", "octahedral splitting", "spectrochemical series", "LFSE", "high spin", "low spin", "magnetic moment", "ferromagnetism", "antiferromagnetism", "superexchange", "spin crossover", "tetrahedral", "square planar", "Jahn–Teller effect", "π donors", "π acceptors", "hydration enthalpy", "spinels", "晶体场", "配体场", "高自旋", "低自旋", "磁矩", "姜泰勒效应"],
           "updated": "2026-12-23"
         },
@@ -312,6 +321,7 @@ window.CATALOG = {
           "file": "unit10-spectra.html",
           "title": "Unit 10: Color and Spectra",
           "covers": "Weller chapter 22, second part: color and absorption, selection rules, term symbols, Tanabe–Sugano diagrams, the parameters Δ and B, charge transfer, light emission, and the sharp lines of the lanthanides, with problems in exam style.",
+          "zh": "Weller 第 22 章第二部分：颜色和吸收、选律、谱项符号、Tanabe–Sugano 图、参数 Δ 和 B、电荷转移、发光，以及镧系元素的尖锐谱线，附考试风格的题。",
           "topics": ["color of complexes", "complementary colors", "selection rules", "Laporte rule", "spin rule", "term symbols", "Hund's rules", "Orgel diagram", "Tanabe–Sugano diagram", "Racah parameter", "nephelauxetic effect", "charge transfer", "LMCT", "MLCT", "luminescence", "lanthanides", "Hund's third rule", "ruby", "光谱", "颜色", "谱项", "选律", "电荷转移"],
           "updated": "2026-12-23"
         },
@@ -319,6 +329,7 @@ window.CATALOG = {
           "file": "unit11-reactions.html",
           "title": "Unit 11: Reactions of Complexes",
           "covers": "Weller chapter 23: labile and inert complexes, associative, dissociative and interchange mechanisms, substitution at square-planar and octahedral complexes, the trans effect, base hydrolysis, electron transfer, and reactions started by light, with problems in exam style.",
+          "zh": "Weller 第 23 章：活泼和惰性的配合物，缔合、解离和交换机理，平面四方形和八面体配合物的取代，反位效应，碱性水解，电子转移，以及光引发的反应，附考试风格的题。",
           "topics": ["labile", "inert", "substitution mechanism", "associative", "dissociative", "interchange", "rate law", "square planar", "trans effect", "trans influence", "nucleophilicity", "cisplatin", "base hydrolysis", "inner sphere", "outer sphere", "Marcus theory", "photochemistry", "quantum yield", "PtPOP", "反应机理", "配体取代", "反位效应", "电子转移"],
           "updated": "2026-12-23"
         },
@@ -326,6 +337,7 @@ window.CATALOG = {
           "file": "unit12-organometallics.html",
           "title": "Unit 12: Organometallic Chemistry",
           "covers": "Weller chapter 24, with parts of chapter 31: counting to 18 electrons, metal carbonyls and back-bonding, alkenes, hydrogen, phosphines, carbenes, allyl and Cp, metal–metal bonds and clusters, the basic reaction steps, catalytic cycles, and dienes, agostic hydrogens, dinitrogen and nitrosyl ligands, with problems in exam style.",
+          "zh": "Weller 第 24 章和第 31 章的一些部分：数到 18 个电子、金属羰基化合物和反馈键、烯烃、氢、膦、卡宾、烯丙基和 Cp、金属–金属键和簇、基本反应步骤、催化循环，以及二烯、抓氢作用、双氮和亚硝酰配体，附考试风格的题。",
           "topics": ["18-electron rule", "L and X ligands", "hapticity", "metal carbonyls", "back-bonding", "infrared of CO", "ferrocene", "allyl", "indenyl effect", "carbenes", "metal–metal bonds", "quadruple bond", "clusters", "isolobal", "oxidative addition", "reductive elimination", "migratory insertion", "β-hydride elimination", "σ-bond metathesis", "cyclometallation", "Wilkinson catalyst", "Monsanto process", "Wacker process", "cross-coupling", "heterogeneous catalysis", "cyclooctadiene", "butadiene", "cyclobutadiene", "agostic", "dinitrogen complex", "nitrosyl", "有机金属", "十八电子规则", "反馈键", "催化循环"],
           "updated": "2026-12-23"
         },
@@ -333,6 +345,7 @@ window.CATALOG = {
           "file": "unit13-techniques.html",
           "title": "Unit 13: Physical Techniques",
           "covers": "Weller chapter 8: X-ray and neutron diffraction, UV–visible, infrared and Raman spectroscopy, NMR, EPR and Mössbauer spectroscopy, photoelectron and X-ray absorption spectroscopy, mass spectrometry, elemental and thermal analysis, magnetometry, cyclic voltammetry and microscopy, with problems in exam style.",
+          "zh": "Weller 第 8 章：X 射线和中子衍射，紫外–可见、红外和拉曼光谱，NMR、EPR 和穆斯堡尔谱，光电子能谱和 X 射线吸收谱，质谱，元素分析和热分析，磁测量，循环伏安法和显微镜，附考试风格的题。",
           "topics": ["powder diffraction", "single-crystal diffraction", "Bragg equation", "neutron diffraction", "UV–vis", "isosbestic point", "infrared", "Raman", "mutual exclusion", "NMR", "coupling", "satellites", "fluxional", "EPR", "hyperfine", "Mössbauer", "photoelectron spectroscopy", "XPS", "XANES", "EXAFS", "XRF", "mass spectrometry", "isotope pattern", "TGA", "DSC", "SQUID", "cyclic voltammetry", "SEM", "TEM", "STM", "AFM", "表征方法", "衍射", "核磁共振", "穆斯堡尔谱", "循环伏安"],
           "updated": "2026-12-23"
         },
@@ -340,6 +353,7 @@ window.CATALOG = {
           "file": "unit14-hydrogen-s-block.html",
           "title": "Unit 14: Hydrogen and the s Block",
           "covers": "Weller chapters 11 to 13 in detail: isotopes, the making of hydrogen, homolytic and heterolytic splitting, stability of hydrides, hydrido and dihydrogen complexes, extraction and compounds of the alkali metals, liquid ammonia, Zintl ions, organolithium compounds, beryllium, hardness and cement, solubility rules, Grignard reagents and low oxidation states, with problems in exam style.",
+          "zh": "详讲 Weller 第 11 到 13 章：同位素、氢的制备、均裂和异裂、氢化物的稳定性、氢负离子和双氢配合物、碱金属的提取和化合物、液氨、Zintl 离子、有机锂化合物、铍、硬水和水泥、溶解度规则、Grignard 试剂和低氧化态，附考试风格的题。",
           "topics": ["hydrogen", "deuterium", "tritium", "isotope effect", "zero-point energy", "steam reforming", "green hydrogen", "hydride", "dihydrogen complex", "alkali metals", "lithium", "Downs cell", "chloralkali", "Solvay process", "superoxide", "ozonide", "liquid ammonia", "Zintl ions", "crown ether", "cryptand", "organolithium", "alkaline earth metals", "beryllium", "hard water", "lime", "cement", "gypsum", "Grignard reagent", "Schlenk equilibrium", "氢", "碱金属", "碱土金属", "同位素效应", "格氏试剂"],
           "updated": "2026-12-23"
         },

@@ -1,0 +1,1533 @@
+// The Chinese of chem-201/unit3-symmetry.html: a text of the note, and below it its Chinese. See AGENTS.md, “English and Chinese”.
+
+Chem 201 · Study note · Weller chapter 3
+= Chem 201 · 学习笔记 · Weller 第 3 章
+
+Unit 3: Molecular Symmetry
+= 第 3 单元：分子对称性
+
+Symmetry is the shortcut of inorganic chemistry. Once you know the point group of a molecule, you can say without any calculation whether it is polar, whether it is chiral, how many bands it shows in the infrared, and which orbitals may combine. This unit teaches the few steps that this needs, one at a time.
+= 对称性是无机化学的捷径。一旦知道分子的点群，不用任何计算你就能说出它有没有极性、有没有手性，在红外里有几条谱带，以及哪些轨道可以组合。这个单元一次一步，教你需要的那几个步骤。
+
+Follows the order of topics in Weller, Rourke, Armstrong, Lancaster and Overton, *Inorganic Chemistry*, 8th ed., chapter 3. A tag such as **Weller 3.5** names the section to read alongside. The blocks marked 讲解 explain each idea once more in Chinese, and the last section has new problems in exam style.
+= 主题的次序按照 Weller、Rourke、Armstrong、Lancaster 和 Overton 的 *Inorganic Chemistry*，第 8 版，第 3 章。**Weller 3.5** 这样的标记告诉你该同时读哪一节。标着“讲解”的部分把每个想法换一种说法再讲一遍，最后一节是考试风格的新题。
+
+**You need** the shapes from VSEPR and the idea of bonding and antibonding orbitals ([Unit 2](https://sleepycloud-06.github.io/Notes/courses/chem-201/unit2-molecular-orbitals.html)).
+= **你需要** VSEPR 给出的形状，以及成键和反键轨道的概念（[第 2 单元](https://sleepycloud-06.github.io/Notes/courses/chem-201/unit2-molecular-orbitals.html)）。
+
+**By the end** you can find the point group of a molecule in a minute, use it to decide if the molecule is polar or chiral, predict the number of bands in its infrared spectrum, and build the orbital diagram of a molecule such as water.
+= **学完之后**，你能在一分钟内找出分子的点群，用它判断分子有没有极性或手性，预测红外光谱的谱带数，并画出水这样的分子的轨道图。
+
+**The idea in one line:** a symmetry operation moves the atoms, and the molecule looks as if nothing had happened.
+= **一句话说完：** 对称操作移动了原子，分子看起来却像什么也没发生。
+
+**How the unit hangs together:** sections 1 to 3 use only your eyes. Sections 4 to 6 use a small table of numbers, the character table. Section 7 has longer problems. If you are short of time, learn sections 1 to 3 first; they are used in every later unit.
+= **这个单元怎样连起来：** 第 1 到 3 节只用眼睛。第 4 到 6 节用一张小小的数字表，即特征标表。第 7 节是较长的题。如果时间不够，先学第 1 到 3 节；以后每个单元都要用。
+
+**A tip:** build models. Four balls and some sticks save more time here than any formula. The website SymOtter shows the operations of many molecules as movies.
+= **提示：** 搭模型。四个球和几根棍，在这里比任何公式都省时间。网站 SymOtter 用动画显示许多分子的对称操作。
+
+**Where it goes on:** [Unit 13](https://sleepycloud-06.github.io/Notes/courses/chem-201/unit13-techniques.html#s2) uses symmetry to read infrared and Raman spectra.
+= **往后去哪里：** [第 13 单元](https://sleepycloud-06.github.io/Notes/courses/chem-201/unit13-techniques.html#s2)用对称性来读红外和拉曼光谱。
+
+// ---------- Symmetry operations ----------
+
+Symmetry operations
+= 对称操作
+
+Weller 3.1 · what you can do to a molecule
+= Weller 3.1 · 你能对分子做什么
+
+Move it, and nobody notices
+= 动一动，没有人发觉
+
+Close your eyes while a friend turns a square tile by 90°. When you look again, you cannot tell that anything has happened. The turn is a **symmetry operation** of the square. A molecule has such operations too.
+= 闭上眼睛，让朋友把一块方砖转 90°。再看时，你说不出发生过什么。这个转动就是正方形的一个**对称操作**（symmetry operation）。分子也有这样的操作。
+
+Behind every operation stands a **symmetry element**: the line, the plane or the point about which it happens. The element is a thing, the operation is an action. There are only five kinds.
+= 每个操作背后都有一个**对称元素**（symmetry element）：操作所依据的线、面或点。元素是东西，操作是动作。一共只有五种。
+
+rotation C<tspan dy="3.5" font-size="10">3</tspan>
+= 旋转 C<tspan dy="3.5" font-size="10">3</tspan>
+
+reflection σ
+= 反射 σ
+
+inversion i
+= 反演 i
+
+90°, then reflect
+= 90°，然后反射
+
+improper rotation S<tspan dy="3.5" font-size="10">4</tspan>
+= 旋转反射 S<tspan dy="3.5" font-size="10">4</tspan>
+
+Four of the five kinds. The fifth is the identity, which does nothing.
+= 五种里的四种。第五种是恒等操作，什么也不做。
+
+**Identity, E.** Do nothing. Every molecule has it. It sounds silly, but the mathematics needs it.
+= **恒等，E。** 什么也不做。每个分子都有它。听起来很傻，但数学上需要它。
+
+**Rotation, C_n.** Turn by 360°/n about an axis. {NH3} has a C_3 axis, water a C_2 axis. A turn by 120° and one by 240° are two different operations with the same axis.
+= **旋转，C_n。** 绕一根轴转 360°/n。{NH3} 有一根 C_3 轴，水有一根 C_2 轴。转 120° 和转 240° 是同一根轴的两个不同操作。
+
+**Reflection, σ.** Reflect in a mirror plane.
+= **反射，σ。** 对一个镜面反射。
+
+**Inversion, i.** Send every atom through the center to the opposite side, to the same distance.
+= **反演，i。** 把每个原子穿过中心送到对面，距离不变。
+
+**Improper rotation, S_n.** Turn by 360°/n, then reflect in the plane that stands perpendicular to the axis. Only the two steps together have to work.
+= **旋转反射，S_n。** 先转 360°/n，再对垂直于轴的平面反射。只要求两步合起来成立。
+
+Main axis and planes
+= 主轴和镜面
+
+A molecule can have several axes. The one with the largest n is the **principal axis**. By convention it stands upright, along z. The planes are then named by their position relative to it.
+= 一个分子可以有好几根轴。n 最大的那根是**主轴**（principal axis）。按约定它竖直放，沿着 z。然后按相对于主轴的位置给镜面命名。
+
+<tspan font-weight="700">σ</tspan><tspan dy="3.5" font-size="10" font-weight="700">v</tspan><tspan dy="-3.5"> through the ligands</tspan>
+= <tspan font-weight="700">σ</tspan><tspan dy="3.5" font-size="10" font-weight="700">v</tspan><tspan dy="-3.5"> 穿过配体</tspan>
+
+<tspan font-weight="700">σ</tspan><tspan dy="3.5" font-size="10" font-weight="700">d</tspan><tspan dy="-3.5"> between them</tspan>
+= <tspan font-weight="700">σ</tspan><tspan dy="3.5" font-size="10" font-weight="700">d</tspan><tspan dy="-3.5"> 在它们之间</tspan>
+
+<tspan font-weight="700">σ</tspan><tspan dy="3.5" font-size="10" font-weight="700">h</tspan><tspan dy="-3.5"> the plane of</tspan>
+= <tspan font-weight="700">σ</tspan><tspan dy="3.5" font-size="10" font-weight="700">h</tspan><tspan dy="-3.5"> 就是</tspan>
+
+the paper
+= 纸面
+
+<tspan font-weight="700">C</tspan><tspan dy="3.5" font-size="10" font-weight="700">4</tspan><tspan dy="-3.5"> stands on the</tspan>
+= <tspan font-weight="700">C</tspan><tspan dy="3.5" font-size="10" font-weight="700">4</tspan><tspan dy="-3.5"> 立在纸面上，</tspan>
+
+paper at Pt
+= 穿过 Pt
+
+{[PtCl4]^2-} from above. It has one C_4 axis, four C_2 axes in the plane, five mirror planes, an inversion center and S_4.
+= 从上面看 {[PtCl4]^2-}。它有一根 C_4 轴、平面内四根 C_2 轴、五个镜面、一个反演中心和 S_4。
+
+**σ_h** (horizontal) lies perpendicular to the principal axis. There is at most one.
+= **σ_h**（水平）垂直于主轴。最多有一个。
+
+**σ_v** (vertical) contains the principal axis.
+= **σ_v**（竖直）包含主轴。
+
+**σ_d** (dihedral) contains it too, and runs between two C_2 axes.
+= **σ_d**（二面）也包含主轴，并夹在两根 C_2 轴之间。
+
+All operations of {NH3} and {BF3}
+= {NH3} 和 {BF3} 的全部操作
+
+**{NH3}** is a pyramid. The C_3 axis goes through N. It gives two operations, C_3 and C_3^2. Each N–H bond lies in one mirror plane: 3 σ_v. With E that makes **6** operations.
+= **{NH3}** 是三角锥。C_3 轴穿过 N。它给出两个操作，C_3 和 C_3^2。每根 N–H 键在一个镜面里：3 个 σ_v。加上 E，一共 **6** 个操作。
+
+**{BF3}** is flat. It has the same C_3 axis and the same three σ_v. Because it is flat, there is more: the plane of the molecule is σ_h, and each B–F bond is a C_2 axis (turn the molecule over). The combination of C_3 and σ_h gives two S_3.
+= **{BF3}** 是平的。它有同样的 C_3 轴和同样的三个 σ_v。因为是平的，还有更多：分子平面是 σ_h，每根 B–F 键是一根 C_2 轴（把分子翻个面）。C_3 和 σ_h 组合给出两个 S_3。
+
+**Count:** E, 2 C_3, 3 C_2, σ_h, 2 S_3, 3 σ_v = **12** operations.
+= **数一数：** E、2 C_3、3 C_2、σ_h、2 S_3、3 σ_v = **12** 个操作。
+
+A flat molecule has more symmetry than a pyramid made of the same atoms. This difference will show up in the infrared spectrum.
+= 由同样的原子组成，平面分子比锥形分子对称性更高。这个差别会出现在红外光谱里。
+
+**“S_4 needs a C_4 axis.”** No. {CH4} has S_4 but no C_4. If both C_n and σ_h are there, S_n is there too, but not the other way round.
+= **“有 S_4 就得有 C_4 轴。”** 不。{CH4} 有 S_4 却没有 C_4。如果 C_n 和 σ_h 都有，S_n 也就有，但反过来不成立。
+
+**“C_3 is one operation.”** It is one axis with two operations, 120° and 240°.
+= **“C_3 是一个操作。”** 它是一根轴、两个操作，120° 和 240°。
+
+**“The plane of a flat molecule is always σ_h.”** In water the principal axis lies in the plane of the molecule, so this plane is σ_v.
+= **“平面分子的平面总是 σ_h。”** 水的主轴就在分子平面里，所以这个平面是 σ_v。
+
+**“i means there must be an atom at the center.”** The center can be empty, as in benzene, or in the middle of a bond, as in ethene.
+= **“有 i 就说明中心一定有原子。”** 中心可以是空的，例如苯，也可以在键的中点，例如乙烯。
+
+**“S_1 and S_2 are new operations.”** S_1 is simply σ, and S_2 is simply i.
+= **“S_1 和 S_2 是新的操作。”** S_1 就是 σ，S_2 就是 i。
+
+The operations
+= 各种操作
+
+element
+= 元素
+
+the axis, plane or point; a thing
+= 轴、面或点；是东西
+
+operation
+= 操作
+
+the movement; one axis C_3 gives two
+= 是动作；一根 C_3 轴给出两个
+
+improper rotation
+= 旋转反射
+
+turn by 360°/n, then reflect in the plane perpendicular to the axis
+= 转 360°/n，再对垂直于轴的平面反射
+
+Planes
+= 镜面
+
+principal axis
+= 主轴
+
+the one with the largest n, along z
+= n 最大的那根，沿着 z
+
+three planes
+= 三种镜面
+
+σ_h perpendicular to it, σ_v through it, σ_d through it and between two C_2
+= σ_h 垂直于主轴，σ_v 包含它，σ_d 包含它并夹在两根 C_2 之间
+
+List all elements of (a) {H2O}, (b) {CO2}, (c) {CHCl3}.
+= 列出下列分子的全部对称元素：(a) {H2O} (b) {CO2} (c) {CHCl3}。
+
+warm-up
+= 热身
+
+(a) E, C_2, two σ_v (the plane of the molecule and the plane between the H atoms). (b) E, C_{∞}, infinitely many C_2 perpendicular to it, infinitely many σ_v, σ_h, i, S_{∞}. (c) E, C_3, three σ_v.
+= (a) E、C_2、两个 σ_v（分子平面，以及两个 H 原子之间的平面）。(b) E、C_{∞}、无穷多根垂直于它的 C_2、无穷多个 σ_v、σ_h、i、S_{∞}。(c) E、C_3、三个 σ_v。
+
+Which of these have an inversion center: {SF6}, {CH4}, {CO2}, {PF5}, benzene, *trans*-{[CoCl2(NH3)4]+}, staggered ethane?
+= 下列哪些有反演中心：{SF6}、{CH4}、{CO2}、{PF5}、苯、*trans*-{[CoCl2(NH3)4]+}、交叉式乙烷？
+
+look for the opposite partner
+= 找对面的伙伴
+
+**{SF6}, {CO2}, benzene, *trans*-{[CoCl2(NH3)4]+} and staggered ethane.** Every atom has an equal partner on the opposite side. In {CH4} and {PF5} this is not so. (For the complex the H atoms of {NH3} are ignored.)
+= **{SF6}、{CO2}、苯、*trans*-{[CoCl2(NH3)4]+} 和交叉式乙烷。** 每个原子在对面都有一个相同的伙伴。{CH4} 和 {PF5} 不是这样。（对配合物，忽略 {NH3} 的 H 原子。）
+
+{CCl4} has an S_4 axis. Describe where it lies and how many there are.
+= {CCl4} 有 S_4 轴。说明它在哪里，一共有几根。
+
+It runs through the middle of two opposite edges of the tetrahedron, that is, between two Cl atoms at the top and two at the bottom. A turn by 90° puts the upper pair above the lower one, and the reflection swaps them. A tetrahedron has six edges in three opposite pairs, so there are **three** S_4 axes.
+= 它穿过四面体两条相对的棱的中点，也就是在上面两个 Cl 原子之间和下面两个之间。转 90° 使上面的一对正对下面的一对，反射再把它们互换。四面体有六条棱，组成三对相对的棱，所以有**三**根 S_4 轴。
+
+What is C_3 followed by C_3^2? What is σ followed by σ? What is S_4 done twice?
+= 先 C_3 再 C_3^2 是什么？先 σ 再 σ 呢？S_4 做两次呢？
+
+combine
+= 组合
+
+120° + 240° = 360°, which is **E**. Two reflections in the same plane are **E**. S_4 twice is a turn by 180° with two reflections that cancel: **C_2**. That is why every S_4 axis is also a C_2 axis.
+= 120° + 240° = 360°，就是 **E**。对同一平面反射两次是 **E**。S_4 做两次是转 180°，两次反射互相抵消：**C_2**。所以每根 S_4 轴也是 C_2 轴。
+
+// ---------- Point groups ----------
+
+Point groups
+= 点群
+
+Weller 3.1 · one label for the whole molecule
+= Weller 3.1 · 用一个标记概括整个分子
+
+A label from a few questions
+= 几个问题得出一个标记
+
+The complete set of symmetry operations of a molecule is its **point group**. There are only a few dozen that matter. You do not have to find every operation. A handful of questions, always in the same order, leads to the label.
+= 一个分子的全部对称操作就是它的**点群**（point group）。重要的只有几十种。你不必找出每一个操作。总是按同样的次序问几个问题，就能得到标记。
+
+Is it linear?
+= 是直线形吗？
+
+yes
+= 是
+
+no
+= 否
+
+Two or more axes C<tspan dy="3.2" font-size="9.2">3</tspan><tspan dy="-3.2"> or higher?</tspan>
+= 有两根以上 C<tspan dy="3.2" font-size="9.2">3</tspan><tspan dy="-3.2"> 或更高的轴？</tspan>
+
+Is there any axis C<tspan dy="3.2" font-size="9.2">n</tspan><tspan dy="-3.2">?</tspan>
+= 有没有 C<tspan dy="3.2" font-size="9.2">n</tspan><tspan dy="-3.2"> 轴？</tspan>
+
+yes: take the highest n
+= 有：取 n 最大的
+
+with i: <tspan font-weight="700">D</tspan><tspan dy="3.2" font-size="9.2" font-weight="700">∞h</tspan>
+= 有 i：<tspan font-weight="700">D</tspan><tspan dy="3.2" font-size="9.2" font-weight="700">∞h</tspan>
+
+without: <tspan font-weight="700">C</tspan><tspan dy="3.2" font-size="9.2" font-weight="700">∞v</tspan>
+= 没有：<tspan font-weight="700">C</tspan><tspan dy="3.2" font-size="9.2" font-weight="700">∞v</tspan>
+
+tetrahedron: <tspan font-weight="700">T</tspan><tspan dy="3.2" font-size="9.2" font-weight="700">d</tspan>
+= 四面体：<tspan font-weight="700">T</tspan><tspan dy="3.2" font-size="9.2" font-weight="700">d</tspan>
+
+octahedron: <tspan font-weight="700">O</tspan><tspan dy="3.2" font-size="9.2" font-weight="700">h</tspan>
+= 八面体：<tspan font-weight="700">O</tspan><tspan dy="3.2" font-size="9.2" font-weight="700">h</tspan>
+
+σ only: <tspan font-weight="700">C</tspan><tspan dy="3.2" font-size="9.2" font-weight="700">s</tspan><tspan dy="-3.2">, i only: </tspan><tspan font-weight="700">C</tspan><tspan dy="3.2" font-size="9.2" font-weight="700">i</tspan>
+= 只有 σ：<tspan font-weight="700">C</tspan><tspan dy="3.2" font-size="9.2" font-weight="700">s</tspan><tspan dy="-3.2">；只有 i：</tspan><tspan font-weight="700">C</tspan><tspan dy="3.2" font-size="9.2" font-weight="700">i</tspan>
+
+nothing: <tspan font-weight="700">C</tspan><tspan dy="3.2" font-size="9.2" font-weight="700">1</tspan>
+= 什么都没有：<tspan font-weight="700">C</tspan><tspan dy="3.2" font-size="9.2" font-weight="700">1</tspan>
+
+Are there n axes C<tspan dy="3.2" font-size="9.2">2</tspan>
+= 有 n 根 C<tspan dy="3.2" font-size="9.2">2</tspan> 轴
+
+perpendicular to C<tspan dy="3.2" font-size="9.2">n</tspan><tspan dy="-3.2">?</tspan>
+= 垂直于 C<tspan dy="3.2" font-size="9.2">n</tspan><tspan dy="-3.2"> 吗？</tspan>
+
+yes: a D group
+= 有：D 群
+
+no: a C group
+= 没有：C 群
+
+D<tspan dy="3.6" font-size="10.4">nh</tspan>
+= D<tspan dy="3.6" font-size="10.4">nh</tspan>
+
+σ<tspan dy="3.4" font-size="9.6">d</tspan><tspan dy="-3.4">, no σ</tspan><tspan dy="3.4" font-size="9.6">h</tspan>
+= 有 σ<tspan dy="3.4" font-size="9.6">d</tspan><tspan dy="-3.4">，无 σ</tspan><tspan dy="3.4" font-size="9.6">h</tspan>
+
+D<tspan dy="3.6" font-size="10.4">nd</tspan>
+= D<tspan dy="3.6" font-size="10.4">nd</tspan>
+
+no planes
+= 没有镜面
+
+C<tspan dy="3.6" font-size="10.4">nh</tspan>
+= C<tspan dy="3.6" font-size="10.4">nh</tspan>
+
+σ<tspan dy="3.4" font-size="9.6">v</tspan><tspan dy="-3.4">, no σ</tspan><tspan dy="3.4" font-size="9.6">h</tspan>
+= 有 σ<tspan dy="3.4" font-size="9.6">v</tspan><tspan dy="-3.4">，无 σ</tspan><tspan dy="3.4" font-size="9.6">h</tspan>
+
+C<tspan dy="3.6" font-size="10.4">nv</tspan>
+= C<tspan dy="3.6" font-size="10.4">nv</tspan>
+
+only S<tspan dy="3.4" font-size="9.6">2n</tspan>
+= 只有 S<tspan dy="3.4" font-size="9.6">2n</tspan>
+
+nothing more
+= 没有别的
+
+Go from top to bottom. n is always the number of the principal axis.
+= 从上往下走。n 总是主轴的次数。
+
+The names are built in a logical way. **C** means that there is one main axis. **D** (dihedral) means that there are also C_2 axes lying flat, perpendicular to it. The small **h** says that there is a horizontal plane, **v** and **d** that there are only vertical ones. **T_d** and **O_h** are the regular tetrahedron and octahedron.
+= 名称是按逻辑构成的。**C** 表示有一根主轴。**D**（二面）表示还有平躺着、垂直于主轴的 C_2 轴。小写的 **h** 表示有水平镜面，**v** 和 **d** 表示只有竖直的。**T_d** 和 **O_h** 是正四面体和正八面体。
+
+Twelve molecules that you will meet again and again.
+= 你会反复遇到的十二个分子。
+
+**Linear?** No. **Regular tetrahedron or octahedron?** No.
+= **直线形吗？** 不是。**正四面体或正八面体吗？** 不是。
+
+**Principal axis?** C_3, through the two axial F atoms.
+= **主轴？** C_3，穿过两个轴向的 F 原子。
+
+**Three C_2 perpendicular to it?** Yes. Each runs along one equatorial P–F bond and swaps the two axial atoms. So it is a **D** group.
+= **有三根垂直于它的 C_2 吗？** 有。每根沿着一根赤道面的 P–F 键，使两个轴向原子互换。所以是 **D** 群。
+
+**σ_h?** Yes, the plane of the three equatorial atoms. The point group is **D_{3h}**.
+= **σ_h？** 有，就是三个赤道原子所在的平面。点群是 **D_{3h}**。
+
+It is an octahedron with one ligand exchanged, so no longer O_h.
+= 它是换掉一个配体的八面体，所以不再是 O_h。
+
+**Principal axis:** C_4, along Br–Mn–CO.
+= **主轴：** C_4，沿着 Br–Mn–CO。
+
+**Four C_2 perpendicular to it?** No. Turning it over would put Br at the bottom. So it is a **C** group.
+= **有四根垂直于它的 C_2 吗？** 没有。翻过来会把 Br 放到下面。所以是 **C** 群。
+
+**σ_h?** No, for the same reason. **σ_v?** Yes, four vertical planes. The point group is **C_{4v}**.
+= **σ_h？** 没有，理由相同。**σ_v？** 有，四个竖直镜面。点群是 **C_{4v}**。
+
+*cis*- and *trans*-dichloroethene
+= *cis*- 和 *trans*-二氯乙烯
+
+*trans*: the only axis is C_2, perpendicular to the plane of the molecule. There are no C_2 axes in the plane. The plane itself is σ_h. Point group **C_{2h}**.
+= *trans*：唯一的轴是 C_2，垂直于分子平面。平面内没有 C_2 轴。分子平面本身是 σ_h。点群 **C_{2h}**。
+
+*cis*: the C_2 axis lies in the plane, through the middle of the C=C bond. Both planes contain it. Point group **C_{2v}**.
+= *cis*：C_2 轴在分子平面内，穿过 C=C 键的中点。两个镜面都包含它。点群 **C_{2v}**。
+
+**“{NH3} and {BF3} are both C_{3v}.”** {BF3} is flat, so it has σ_h and three horizontal C_2 axes: D_{3h}.
+= **“{NH3} 和 {BF3} 都是 C_{3v}。”** {BF3} 是平的，所以它有 σ_h 和三根水平的 C_2 轴：D_{3h}。
+
+**“*mer* is C_{3v}, because three ligands are equal.”** There is no C_3 axis in the *mer* isomer. The three equal ligands lie in one plane with the metal, in the shape of a T. It is C_{2v}. The *fac* isomer is C_{3v}.
+= **“*mer* 是 C_{3v}，因为有三个配体相同。”** *mer* 异构体没有 C_3 轴。三个相同的配体与金属在同一平面内，排成 T 形。它是 C_{2v}。*fac* 异构体才是 C_{3v}。
+
+**“{SO2} and {CO2} have the same formula type, so the same group.”** Always draw the shape first. {SO2} is bent (C_{2v}), {CO2} is linear (D_{∞h}).
+= **“{SO2} 和 {CO2} 的化学式类型相同，所以点群相同。”** 总要先画出形状。{SO2} 是弯的（C_{2v}），{CO2} 是直线形（D_{∞h}）。
+
+**“If I find a C_2 axis, the group starts with C_2.”** Look for a higher axis first, and then for *other* C_2 axes. Ethene has three C_2 axes and is D_{2h}.
+= **“找到一根 C_2 轴，点群就以 C_2 开头。”** 先找更高的轴，再找*其他的* C_2 轴。乙烯有三根 C_2 轴，是 D_{2h}。
+
+The decision tree
+= 决策树
+
+C or D
+= C 还是 D
+
+turn the molecule over: does it look the same? Then D.
+= 把分子翻个面：看起来一样吗？一样就是 D。
+
+small letter
+= 小写字母
+
+h: horizontal plane; v or d: only vertical planes (v in C groups, d in D groups)
+= h：水平镜面；v 或 d：只有竖直镜面（C 群用 v，D 群用 d）
+
+Octahedral complexes with two kinds of ligand
+= 有两种配体的八面体配合物
+
+**{MA3B3}:** *fac* C_{3v}, *mer* C_{2v}
+= **{MA3B3}：** *fac* C_{3v}，*mer* C_{2v}
+
+three chelate rings
+= 三个螯合环
+
+Find the point groups of the three difluorobenzenes.
+= 找出三种二氟苯的点群。
+
+turn it over
+= 翻过来
+
+1,2- and 1,3-difluorobenzene: one C_2 axis in the plane, two planes through it, **C_{2v}**. 1,4-difluorobenzene: three C_2 axes (through both F, through the ring at right angles to it, and perpendicular to the ring), with σ_h: **D_{2h}**.
+= 1,2- 和 1,3-二氟苯：平面内一根 C_2 轴，两个镜面包含它，**C_{2v}**。1,4-二氟苯：三根 C_2 轴（穿过两个 F 的，在环平面内与它垂直的，和垂直于环的），还有 σ_h：**D_{2h}**。
+
+Find the point groups of {SF4}, {ClF3}, {BrF5}, {XeF4} and {IF7} (a pentagonal bipyramid).
+= 找出 {SF4}、{ClF3}、{BrF5}、{XeF4} 和 {IF7}（五角双锥）的点群。
+
+shape first, then symmetry
+= 先形状，后对称性
+
+Do the same for hydrogen sulfate, {HSO4-}, and the thiosulfate ion, {S2O3^2-}.
+= 对硫酸氢根 {HSO4-} 和硫代硫酸根 {S2O3^2-} 做同样的事。
+
+which atoms are different
+= 哪些原子不同
+
+{S2O3^2-}: one S–S and three S–O bonds, a tetrahedron with one corner exchanged: **C_{3v}**. {HSO4-}: the H atom sticks out to one side and destroys the C_3 axis. Only one mirror plane is left: **C_s**.
+= {S2O3^2-}：一根 S–S 键和三根 S–O 键，是换掉一个角的四面体：**C_{3v}**。{HSO4-}：H 原子伸向一侧，破坏了 C_3 轴。只剩一个镜面：**C_s**。
+
+Ferrocene has two parallel {C5H5} rings. What is the group if the rings are eclipsed, and what if they are staggered?
+= 二茂铁有两个平行的 {C5H5} 环。两环重叠时是什么点群？交错时呢？
+
+h or d
+= h 还是 d
+
+Both have C_5 and five horizontal C_2 axes. **Eclipsed:** the plane between the rings is σ_h, D_{5h}. **Staggered:** no σ_h, but vertical planes between the C_2 axes, **D_{5d}**, with an inversion center.
+= 两者都有 C_5 和五根水平的 C_2 轴。**重叠：** 两环之间的平面是 σ_h，D_{5h}。**交错：** 没有 σ_h，但在 C_2 轴之间有竖直镜面，**D_{5d}**，有反演中心。
+
+Boric acid, {B(OH)3}, is flat, and all three O–H bonds point the same way round, like a pinwheel. Its point group?
+= 硼酸 {B(OH)3} 是平的，三根 O–H 键都朝同一方向转，像风车一样。它的点群是什么？
+
+harder
+= 较难
+
+C_3 is there. Turning the molecule over reverses the direction of the pinwheel, so there are **no** horizontal C_2 axes, and it is a C group. The plane of the molecule is σ_h: **C_{3h}**.
+= 有 C_3。把分子翻过来会使风车的方向反过来，所以**没有**水平的 C_2 轴，是 C 群。分子平面是 σ_h：**C_{3h}**。
+
+// ---------- Polar? Chiral? ----------
+
+Polar? Chiral?
+= 有极性吗？有手性吗？
+
+Weller 3.3–3.4 · two answers for free
+= Weller 3.3–3.4 · 两个不费力就得到的答案
+
+When is a molecule polar?
+= 分子什么时候有极性？
+
+The dipole moment is an arrow, from the positive to the negative side in chemists' drawings. Every symmetry operation leaves the molecule as it was. So it must leave its dipole as it was too. If an operation would turn the arrow into another direction, there can be no arrow.
+= 偶极矩是一根箭头，在化学家的图里从正的一侧指向负的一侧。每个对称操作都使分子保持原样。所以它也必须使偶极保持原样。如果某个操作会把箭头转到别的方向，就不可能有箭头。
+
+This decides everything.
+= 由此一切都确定了。
+
+An **inversion center** would reverse the arrow. No dipole.
+= **反演中心**会把箭头反过来。没有偶极。
+
+A **C_n axis** allows only an arrow *along* the axis. **Two axes** in different directions leave no room at all.
+= **C_n 轴**只允许*沿着*轴的箭头。方向不同的**两根轴**就完全不留余地了。
+
+A plane **σ_h** perpendicular to the axis would reverse an arrow along the axis.
+= 垂直于轴的 **σ_h** 会把沿轴的箭头反过来。
+
+Only molecules of the groups **C_1, C_s, C_n and C_{nv}** can be polar.
+= 只有属于 **C_1、C_s、C_n 和 C_{nv}** 群的分子才可能有极性。
+
+<tspan font-style="italic">cis</tspan>: C<tspan dy="3.5" font-size="10">2v</tspan><tspan dy="-3.5">, polar</tspan>
+= <tspan font-style="italic">cis</tspan>：C<tspan dy="3.5" font-size="10">2v</tspan><tspan dy="-3.5">，有极性</tspan>
+
+<tspan font-style="italic">trans</tspan>: D<tspan dy="3.5" font-size="10">2h</tspan><tspan dy="-3.5">, not polar</tspan>
+= <tspan font-style="italic">trans</tspan>：D<tspan dy="3.5" font-size="10">2h</tspan><tspan dy="-3.5">，无极性</tspan>
+
+two C<tspan dy="3.1" font-size="8.9">2</tspan><tspan dy="-3.1"> axes and i</tspan>
+= 两根 C<tspan dy="3.1" font-size="8.9">2</tspan><tspan dy="-3.1"> 轴和 i</tspan>
+
+one C<tspan dy="3.1" font-size="8.9">2</tspan><tspan dy="-3.1"> axis</tspan>
+= 一根 C<tspan dy="3.1" font-size="8.9">2</tspan><tspan dy="-3.1"> 轴</tspan>
+
+Two isomers of {[PtCl2(NH3)2]}. The dipole of the *cis* isomer lies on its C_2 axis.
+= {[PtCl2(NH3)2]} 的两种异构体。*cis* 异构体的偶极在它的 C_2 轴上。
+
+So a single measurement can tell two isomers apart. Only the *cis* isomer has a dipole moment. It is also more soluble in water, and it is the anticancer drug cisplatin.
+= 所以一次测量就能区分两种异构体。只有 *cis* 异构体有偶极矩。它在水里的溶解度也较大，它就是抗癌药顺铂。
+
+When is a molecule chiral?
+= 分子什么时候有手性？
+
+A molecule is **chiral** if it cannot be placed on top of its mirror image, like your two hands. In organic chemistry you look for a carbon atom with four different groups. For metal complexes this is not enough. The general rule is:
+= 如果分子不能与它的镜像重合，就像你的两只手，它就有**手性**（chiral）。在有机化学里，你找带四个不同基团的碳原子。对金属配合物，这还不够。普遍的规则是：
+
+A molecule is chiral if it has **no improper rotation S_n**. Since S_1 = σ and S_2 = i, this means: no mirror plane, no inversion center, no S_4.
+= 分子**没有旋转反射轴 S_n**，就有手性。因为 S_1 = σ，S_2 = i，这就是说：没有镜面，没有反演中心，没有 S_4。
+
+In practice the chiral groups are **C_1, C_n and D_n**, those without any plane.
+= 实际上，手性的点群是 **C_1、C_n 和 D_n**，即没有任何镜面的那些。
+
+mirror
+= 镜面
+
+Λ, point group D<tspan dy="3.5" font-size="10">3</tspan>
+= Λ，点群 D<tspan dy="3.5" font-size="10">3</tspan>
+
+Δ, point group D<tspan dy="3.5" font-size="10">3</tspan>
+= Δ，点群 D<tspan dy="3.5" font-size="10">3</tspan>
+
+The two forms of {[Co(en)3]^3+}. The three rings run like the blades of a propeller, left-handed (Λ) or right-handed (Δ).
+= {[Co(en)3]^3+} 的两种形式。三个环像螺旋桨的叶片，左旋（Λ）或右旋（Δ）。
+
+The complex {[Co(en)3]^3+} has a C_3 axis and three C_2 axes and is still chiral. Symmetry and chirality do not exclude each other. What matters is the *kind* of symmetry.
+= 配合物 {[Co(en)3]^3+} 有一根 C_3 轴和三根 C_2 轴，却仍有手性。对称性和手性并不互相排斥。重要的是对称性的*种类*。
+
+The isomers of {[CoCl2(en)2]+}
+= {[CoCl2(en)2]+} 的异构体
+
+The ligand en, {H2NCH2CH2NH2}, holds two neighboring places of the octahedron.
+= 配体 en，即 {H2NCH2CH2NH2}，占八面体两个相邻的位置。
+
+***trans*:** the two Cl are opposite, the two rings lie in one plane. That plane is a mirror plane (ignoring small twists of the rings). **Not chiral.** It also has an inversion center, so it is not polar.
+= ***trans*：** 两个 Cl 相对，两个环在同一平面内。那个平面是镜面（忽略环的小扭转）。**没有手性。** 它还有反演中心，所以没有极性。
+
+***cis*:** the two Cl are neighbors. One C_2 axis runs between them. No planes are left, because the rings are in the way. Point group **C_2**: **chiral and polar**. There are two forms, Δ and Λ.
+= ***cis*：** 两个 Cl 相邻。一根 C_2 轴从它们之间穿过。没有镜面了，因为环挡着。点群 **C_2**：**有手性，也有极性**。有两种形式，Δ 和 Λ。
+
+Alfred Werner separated the two forms of such a complex in 1911. This proved that the octahedral picture was right.
+= Alfred Werner 在 1911 年分开了这样一种配合物的两种形式。这证明八面体的图像是对的。
+
+**“Chiral means without symmetry.”** {[Co(en)3]^3+} has six operations and is chiral. Without *any* symmetry is called asymmetric.
+= **“手性就是没有对称性。”** {[Co(en)3]^3+} 有六个操作，却有手性。*完全*没有对称性叫作不对称。
+
+**“Polar bonds make a polar molecule.”** {CF4} and {SF6} have very polar bonds and no dipole moment.
+= **“极性键造成极性分子。”** {CF4} 和 {SF6} 的键极性很强，却没有偶极矩。
+
+**“{NF3} and {BF3} are both nonpolar, since the three bonds cancel.”** They cancel in the flat {BF3}. {NF3} is a pyramid (C_{3v}) and polar.
+= **“{NF3} 和 {BF3} 都没有极性，因为三根键互相抵消。”** 在平面的 {BF3} 里它们抵消。{NF3} 是三角锥（C_{3v}），有极性。
+
+**“C_s cannot be polar, because it has a plane.”** The arrow can lie in the plane.
+= **“C_s 不可能有极性，因为它有镜面。”** 箭头可以躺在镜面里。
+
+Polar
+= 极性
+
+polar groups
+= 有极性的点群
+
+never polar
+= 绝没有极性
+
+with i, with σ_h (n > 1), any D group, T_d, O_h
+= 有 i 的、有 σ_h 的（n > 1）、任何 D 群、T_d、O_h
+
+Chiral
+= 手性
+
+chiral groups
+= 手性点群
+
+test
+= 检验
+
+no σ, no i, no S_4
+= 没有 σ，没有 i，没有 S_4
+
+Λ and Δ
+= Λ 和 Δ
+
+left-handed and right-handed propeller
+= 左旋和右旋的螺旋桨
+
+Polar or not: {SF4}, {XeF2}, {PCl3F2} (both F axial), {OCS}, {S8} ring (D_{4d}), *fac*- and *mer*-{[RhCl3(NH3)3]}?
+= 有没有极性：{SF4}、{XeF2}、{PCl3F2}（两个 F 都在轴向）、{OCS}、{S8} 环（D_{4d}）、*fac*- 和 *mer*-{[RhCl3(NH3)3]}？
+
+group, then rule
+= 先点群，后规则
+
+**{SF4}** (C_{2v}) polar. {XeF2} (D_{∞h}) not. {PCl3F2} (D_{3h}) not. **{OCS}** (C_{∞v}) polar. {S8} not. ***fac*** (C_{3v}) and ***mer*** (C_{2v}) both polar.
+= **{SF4}**（C_{2v}）有。{XeF2}（D_{∞h}）没有。{PCl3F2}（D_{3h}）没有。**{OCS}**（C_{∞v}）有。{S8} 没有。***fac***（C_{3v}）和 ***mer***（C_{2v}）都有。
+
+Chiral or not: {H2O2} (C_2), {[Fe(ox)3]^3-} (ox = oxalate, a chelate), *trans*-{[CoCl2(en)2]+}, CHFClBr?
+= 有没有手性：{H2O2}（C_2）、{[Fe(ox)3]^3-}（ox = 草酸根，一种螯合配体）、*trans*-{[CoCl2(en)2]+}、CHFClBr？
+
+look for planes
+= 找镜面
+
+**{H2O2}** chiral, but the two forms turn into each other within a tiny fraction of a second. **{[Fe(ox)3]^3-}** chiral (D_3). *trans*-{[CoCl2(en)2]+} not. **CHFClBr** chiral (C_1).
+= **{H2O2}** 有，但两种形式在极短的时间内就互相转变。**{[Fe(ox)3]^3-}** 有（D_3）。*trans*-{[CoCl2(en)2]+} 没有。**CHFClBr** 有（C_1）。
+
+A compound {MA2B2} is made in two forms. One has a dipole moment of 0 and one of 6 D. Which geometry do they have, tetrahedral or square planar?
+= 化合物 {MA2B2} 制得两种形式。一种的偶极矩是 0，另一种是 6 D。它们是什么几何形状，四面体还是平面四方形？
+
+an old argument
+= 一个古老的论证
+
+**Square planar.** A tetrahedral {MA2B2} exists in only one form, because all corners are neighbors, and that form is polar. Two forms, one of them nonpolar, need the square: *trans* (D_{2h}) and *cis* (C_{2v}). Werner used this argument for platinum.
+= **平面四方形。** 四面体的 {MA2B2} 只有一种形式，因为所有的角都相邻，而且那种形式有极性。有两种形式、其中一种没有极性，就需要正方形：*trans*（D_{2h}）和 *cis*（C_{2v}）。Werner 对铂用的就是这个论证。
+
+An octahedral complex has the formula {[M(AA)2B2]}, where AA is a symmetrical chelate. How many forms exist in all?
+= 八面体配合物的化学式是 {[M(AA)2B2]}，AA 是对称的螯合配体。一共有几种形式？
+
+count carefully
+= 仔细数
+
+*trans*: 1. *cis*: 2 (Δ and Λ). In all **3**.
+= *trans*：1 种。*cis*：2 种（Δ 和 Λ）。一共 **3** 种。
+
+Can a molecule with a C_3 axis be polar and chiral at the same time?
+= 有 C_3 轴的分子能同时有极性和手性吗？
+
+Yes, if its point group is **C_3**: the axis allows a dipole along it, and there are no planes. Example: a tetrahedral molecule in which three equal, twisted groups stand around one axis like a propeller. In C_{3v} it would be polar but not chiral, in D_3 chiral but not polar.
+= 能，如果它的点群是 **C_3**：轴允许沿轴的偶极，又没有镜面。例子：四面体分子，其中三个相同的扭转基团像螺旋桨一样围着一根轴。在 C_{3v} 里它会有极性而没有手性，在 D_3 里有手性而没有极性。
+
+// ---------- Character tables ----------
+
+Character tables
+= 特征标表
+
+Weller 3.2, 3.9 · symmetry as a table of numbers
+= Weller 3.2、3.9 · 把对称性写成数字表
+
+What the numbers mean
+= 这些数是什么意思
+
+Until now an operation either worked or it did not. Orbitals and vibrations are more interesting, because they can also change their *sign*. Take the oxygen atom of water and its three 2p orbitals. The z axis is the C_2 axis, and the molecule lies in the yz plane.
+= 到目前为止，一个操作要么成立，要么不成立。轨道和振动更有意思，因为它们还能改变*正负号*。以水的氧原子和它的三个 2p 轨道为例。z 轴是 C_2 轴，分子在 yz 平面内。
+
+σ(xz)
+= σ(xz)
+
+σ(yz)
+= σ(yz)
+
+species
+= 种类
+
+What the four operations of C_{2v} do to the 2p orbitals of oxygen. p_x stands on the paper.
+= C_{2v} 的四个操作对氧的 2p 轨道做了什么。p_x 立在纸面上。
+
+If an operation leaves the orbital unchanged, write **1**. If it turns plus into minus, write **−1**. This number is called the **character**. Each orbital now has a row of four numbers. The three rows are different, and each has a name: A_1, B_1 and B_2. Such a name is called a **symmetry species**, or irreducible representation. It is a kind of surname. Everything that behaves in the same way under all operations has the same surname.
+= 如果操作使轨道不变，就写 **1**。如果把正变成负，就写 **−1**。这个数叫作**特征标**（character）。现在每个轨道都有一行四个数。三行各不相同，每行都有名称：A_1、B_1 和 B_2。这样的名称叫作**对称种类**（symmetry species），或不可约表示。它就像姓氏。凡是在所有操作下表现相同的，姓氏就相同。
+
+Two orbitals can combine only if they belong to the **same symmetry species**.
+= 两个轨道只有属于**同一对称种类**，才能组合。
+
+All possible surnames of a point group are listed in its **character table**.
+= 一个点群所有可能的姓氏都列在它的**特征标表**（character table）里。
+
+Reading a table
+= 怎样读表
+
+σ<tspan dy="3.1" font-size="8.9">v</tspan><tspan dy="-3.1">(xz)</tspan>
+= σ<tspan dy="3.1" font-size="8.9">v</tspan><tspan dy="-3.1">(xz)</tspan>
+
+σ<tspan dy="3.1" font-size="8.9">v</tspan><tspan dy="-3.1">(yz)</tspan>
+= σ<tspan dy="3.1" font-size="8.9">v</tspan><tspan dy="-3.1">(yz)</tspan>
+
+functions
+= 函数
+
+xy
+= xy
+
+xz
+= xz
+
+yz
+= yz
+
+(x<tspan dy="-4.7" font-size="9.6">2</tspan><tspan dy="4.7"> − y</tspan><tspan dy="-4.7" font-size="9.6">2</tspan><tspan dy="4.7">, xy) (xz, yz)</tspan>
+= (x<tspan dy="-4.7" font-size="9.6">2</tspan><tspan dy="4.7"> − y</tspan><tspan dy="-4.7" font-size="9.6">2</tspan><tspan dy="4.7">，xy) (xz，yz)</tspan>
+
+**Top row:** the operations, sorted into classes. “2C_3” means that two operations of this kind exist.
+= **最上面一行：** 各个操作，按类分组。“2C_3” 表示这类操作有两个。
+
+**Left column:** the names. **A** and **B** stand for single orbitals (A: symmetric to the main axis, B: antisymmetric). **E** stands for a pair of equal energy, **T** for a set of three. A small g or u is about inversion, ′ and ″ are about σ_h.
+= **左边一列：** 名称。**A** 和 **B** 代表单个轨道（A：对主轴对称，B：反对称）。**E** 代表能量相等的一对，**T** 代表一组三个。小写的 g 或 u 说的是反演，′ 和 ″ 说的是 σ_h。
+
+**The column E** gives the number of orbitals in the set: 1, 2 or 3.
+= **E 那一列**给出这一组里有几个轨道：1、2 或 3。
+
+**Right columns:** what belongs to each species. x, y, z are the three p orbitals *and* the three directions of a dipole. The products xy, z^2 and so on are the d orbitals. R_x, R_y, R_z are rotations of the whole molecule. An s orbital always belongs to the first row, because nothing changes a sphere.
+= **右边几列：** 属于每个种类的东西。x、y、z 是三个 p 轨道，*也*是偶极的三个方向。xy、z^2 等乘积是 d 轨道。R_x、R_y、R_z 是整个分子的转动。s 轨道总属于第一行，因为什么都不能改变一个球。
+
+Two orbitals in one bracket, such as (x, y), are mixed by the rotation. They always have the same energy.
+= 同一个括号里的两个轨道，例如 (x, y)，会被旋转混在一起。它们的能量总是相同。
+
+The d orbitals of a metal in C_{3v}
+= C_{3v} 中金属的 d 轨道
+
+Look up the five d functions in the right column of the table. z^2 stands in the row A_1. The other four stand in the row E, in two brackets. So the five d orbitals split into **a_1 + e + e**. Names of orbitals are written with small letters, names of species in general with capitals.
+= 在表的右边找五个 d 函数。z^2 在 A_1 那一行。另外四个在 E 那一行，分在两个括号里。所以五个 d 轨道分裂成 **a_1 + e + e**。轨道的名称用小写字母，一般的种类用大写。
+
+Many orbitals at once
+= 一次处理许多轨道
+
+Now take the two 1s orbitals of the hydrogen atoms in water *together*. An operation may leave them in place or exchange them. There is a quick way to find the character.
+= 现在把水里两个氢原子的 1s 轨道*放在一起*看。一个操作可以使它们留在原处，也可以使它们互换。有一个快速求特征标的办法。
+
+For s orbitals and bonds: the character is the number of them that **stay in place**. Those that move to another place count 0.
+= 对 s 轨道和键：特征标就是其中**留在原处**的个数。移到别处的算 0。
+
+two H 1s
+= 两个 H 1s
+
+This row is not in the table. It must be a sum of rows of the table, a **reducible representation**. For small cases you see the answer: A_1 + B_2 = (2, 0, 0, 2). In general there is a formula. For every species, multiply three numbers in each column, add up, and divide by the number of all operations, h.
+= 表里没有这一行。它一定是表中几行之和，即**可约表示**（reducible representation）。简单的情况一眼就能看出答案：A_1 + B_2 = (2, 0, 0, 2)。一般情况有公式。对每个种类，在每一列里把三个数相乘，加起来，再除以全部操作的个数 h。
+
+how often a species occurs = (1/h) × sum of [number in class × your character × character in the table]
+= 一个种类出现的次数 = (1/h) ×（该类的个数 × 你的特征标 × 表里的特征标）之和
+
+The three H 1s orbitals of {NH3}
+= {NH3} 的三个 H 1s 轨道
+
+**Point group** C_{3v}, h = 1 + 2 + 3 = 6.
+= **点群** C_{3v}，h = 1 + 2 + 3 = 6。
+
+**Count what stays.** E: 3. C_3: all three move, 0. σ_v: the H atom in the plane stays, 1. The row is (3, 0, 1).
+= **数留在原处的。** E：3。C_3：三个都移动，0。σ_v：镜面里的那个 H 原子不动，1。这一行是 (3, 0, 1)。
+
+**Result:** A_1 + E. Check: 1 + 2 = 3 orbitals, as many as we put in.
+= **结果：** A_1 + E。检查：1 + 2 = 3 个轨道，与放进去的一样多。
+
+**“E is E.”** In the top row it is the identity. In the left column it is a species with two orbitals. Bad luck with letters.
+= **“E 就是 E。”** 在最上面一行，它是恒等操作。在左边一列，它是有两个轨道的种类。只怪字母不够用。
+
+**“An atom that moves counts −1.”** It counts 0. Only a sign change in place gives −1.
+= **“移动的原子算 −1。”** 它算 0。只有在原处变号才给出 −1。
+
+**“I may forget the number in front of the class.”** This is the most frequent slip. 3σ_v counts three times.
+= **“类前面的数可以忘掉。”** 这是最常见的疏忽。3σ_v 要算三次。
+
+**“B_1 and B_2 are fixed by nature.”** They depend on which plane is called xz. Say how you put the axes. Here the molecule lies in yz.
+= **“B_1 和 B_2 是自然规定的。”** 它们取决于把哪个平面叫作 xz。要说明你怎样放坐标轴。这里分子在 yz 平面内。
+
+Characters
+= 特征标
+
+unchanged
+= 不变
+
+sign reversed
+= 变号
+
+moved to another place
+= 移到别处
+
+Species of the orbitals of the central atom
+= 中心原子轨道的种类
+
+group
+= 点群
+
+Reducing a row
+= 约化一行数
+
+Count how many orbitals stay in place, for each class.
+= 对每一类，数有几个轨道留在原处。
+
+For each species: number in class × your value × table value, add, divide by h.
+= 对每个种类：类的个数 × 你的数 × 表里的数，相加，除以 h。
+
+Check that the dimensions add up.
+= 检查维数加起来对不对。
+
+In C_{2v}, which row describes the d_{xy} orbital? Check it with your fingers: what does the plane σ_v(xz) do to it?
+= 在 C_{2v} 里，哪一行描述 d_{xy} 轨道？用手指检查：平面 σ_v(xz) 对它做了什么？
+
+reading
+= 读表
+
+**A_2.** Reflection in the xz plane changes y into −y, so the product xy changes sign: −1. C_2 changes both x and y, and the sign stays: 1.
+= **A_2。** 对 xz 平面反射把 y 变成 −y，所以乘积 xy 变号：−1。C_2 使 x 和 y 都变号，结果不变：1。
+
+Reduce (4, 1, 2) in C_{3v}.
+= 在 C_{3v} 里约化 (4, 1, 2)。
+
+arithmetic
+= 计算
+
+h = 6. A_1: (4 + 2·1 + 3·2)/6 = 12/6 = **2**. A_2: (4 + 2 − 6)/6 = **0**. E: (8 + 2·1·(−1) + 0)/6 = 6/6 = **1**. Result **2A_1 + E**; check 2 + 2 = 4.
+= h = 6。A_1：(4 + 2·1 + 3·2)/6 = 12/6 = **2**。A_2：(4 + 2 − 6)/6 = **0**。E：(8 + 2·1·(−1) + 0)/6 = 6/6 = **1**。结果 **2A_1 + E**；检查 2 + 2 = 4。
+
+A metal sits in a molecule of the group D_{4h}. Which of its orbitals can combine with a ligand orbital of species e_u?
+= 金属在一个 D_{4h} 群的分子里。它的哪些轨道能与种类为 e_u 的配体轨道组合？
+
+same surname
+= 姓氏相同
+
+Only the **p_x and p_y** orbitals. The d orbitals are all g, and the s orbital is a_{1g}.
+= 只有 **p_x 和 p_y** 轨道。d 轨道全是 g，s 轨道是 a_{1g}。
+
+The four H 1s orbitals of {CH4} in T_d. The classes are E, 8C_3, 3C_2, 6S_4, 6σ_d. A_1 is (1, 1, 1, 1, 1), T_2 is (3, 0, −1, −1, 1).
+= T_d 里 {CH4} 的四个 H 1s 轨道。各类是 E、8C_3、3C_2、6S_4、6σ_d。A_1 是 (1, 1, 1, 1, 1)，T_2 是 (3, 0, −1, −1, 1)。
+
+count, then reduce
+= 先数，再约化
+
+What stays: E 4; C_3 1 (the H on the axis); C_2 0; S_4 0; σ_d 2. h = 24. A_1: (4 + 8·1 + 0 + 0 + 6·2)/24 = 24/24 = **1**. T_2: (12 + 0 + 0 + 0 + 6·2·1)/24 = 24/24 = **1**. Together **A_1 + T_2**, 1 + 3 = 4 orbitals. They fit 2s (a_1) and the three 2p (t_2) of carbon.
+= 留在原处的：E 4；C_3 1（轴上的 H）；C_2 0；S_4 0；σ_d 2。h = 24。A_1：(4 + 8·1 + 0 + 0 + 6·2)/24 = 24/24 = **1**。T_2：(12 + 0 + 0 + 0 + 6·2·1)/24 = 24/24 = **1**。合起来 **A_1 + T_2**，1 + 3 = 4 个轨道。它们与碳的 2s（a_1）和三个 2p（t_2）相配。
+
+Show with characters that the π orbitals of a planar molecule can never mix with its σ orbitals.
+= 用特征标证明，平面分子的 π 轨道永远不能与它的 σ 轨道混合。
+
+The plane of the molecule is a mirror plane. All σ orbitals (made of s orbitals and of p orbitals in the plane) have the character +1 for this reflection. The p orbitals perpendicular to the plane have −1. The rows differ in at least this one number, so the species are different, and different species do not mix.
+= 分子平面是镜面。所有 σ 轨道（由 s 轨道和平面内的 p 轨道组成）对这个反射的特征标是 +1。垂直于平面的 p 轨道是 −1。两行至少在这一个数上不同，所以种类不同，而不同的种类不混合。
+
+// ---------- Vibrations in infrared and Raman spectra ----------
+
+Vibrations in infrared and Raman spectra
+= 红外和拉曼光谱里的振动
+
+Weller 3.5, 3.9 · counting bands
+= Weller 3.5、3.9 · 数谱带
+
+Which vibrations can light excite?
+= 光能激发哪些振动？
+
+A molecule of N atoms can vibrate in 3N − 6 ways (3N − 5 if it is linear). Water has three.
+= N 个原子的分子有 3N − 6 种振动方式（直线形是 3N − 5）。水有三种。
+
+3657 cm<tspan dy="-4.3" font-size="8.9">−1</tspan>
+= 3657 cm<tspan dy="-4.3" font-size="8.9">−1</tspan>
+
+1595 cm<tspan dy="-4.3" font-size="8.9">−1</tspan>
+= 1595 cm<tspan dy="-4.3" font-size="8.9">−1</tspan>
+
+3756 cm<tspan dy="-4.3" font-size="8.9">−1</tspan>
+= 3756 cm<tspan dy="-4.3" font-size="8.9">−1</tspan>
+
+The three vibrations of water with their symmetry species.
+= 水的三种振动和它们的对称种类。
+
+A spectrum does not show all of them. The reason is simple. **Infrared** light is a changing electric field. It can only push a molecule if the vibration makes the dipole moment change. The dipole has the directions x, y and z. So:
+= 光谱并不显示全部。原因很简单。**红外**光是变化的电场。只有振动使偶极矩改变时，它才能推动分子。偶极有 x、y、z 三个方向。所以：
+
+**Infrared active:** the species of the vibration contains x, y or z. **Raman active:** it contains a product such as x^2, z^2 or xy.
+= **红外活性：** 振动的种类含有 x、y 或 z。**拉曼活性：** 含有 x^2、z^2 或 xy 这样的乘积。
+
+In water, A_1 contains z, and B_2 contains y. All three vibrations are active in the infrared. That is why water vapor absorbs so much heat radiation from the Earth.
+= 在水里，A_1 含有 z，B_2 含有 y。三种振动都有红外活性。所以水蒸气吸收那么多来自地球的热辐射。
+
+A molecule with an inversion center has a special rule. The coordinates x, y, z are all u, and the products are all g. No vibration can be both. This is the **exclusion rule**: with an inversion center, no band appears in both spectra.
+= 有反演中心的分子有一条特别的规则。坐标 x、y、z 都是 u，乘积都是 g。没有振动能两者兼有。这就是**互斥规则**（exclusion rule）：有反演中心时，没有谱带会同时出现在两种光谱里。
+
+Four vibrations (3 × 3 − 5 = 4).
+= 四种振动（3 × 3 − 5 = 4）。
+
+**Symmetric stretch:** both C=O bonds get longer together. The dipole stays zero. Not in the infrared, but in the Raman spectrum, at 1388 cm^{−1}.
+= **对称伸缩：** 两根 C=O 键同时变长。偶极始终为零。不在红外里，而在拉曼光谱里，1388 cm^{−1}。
+
+**Antisymmetric stretch:** one bond gets longer, the other shorter. The dipole changes. Infrared, 2349 cm^{−1}.
+= **反对称伸缩：** 一根键变长，另一根变短。偶极改变。红外，2349 cm^{−1}。
+
+**Bending:** two equal vibrations in two directions. The dipole changes. Infrared, 667 cm^{−1}.
+= **弯曲：** 两种相同的振动，方向不同。偶极改变。红外，667 cm^{−1}。
+
+No band appears twice, as the exclusion rule says.
+= 没有谱带出现两次，正如互斥规则所说。
+
+Counting CO bands
+= 数 CO 谱带
+
+Carbonyl complexes are where this pays off. The C–O stretching bands lie alone in the region of 1800 to 2100 cm^{−1}, are very strong, and tell the shape of the complex by their number. You only have to look at the CO bonds, not at the whole molecule.
+= 羰基配合物是最能显出它价值的地方。C–O 伸缩谱带单独出现在 1800 到 2100 cm^{−1} 的区域，非常强，用它们的数目说明配合物的形状。你只需要看 CO 键，不必看整个分子。
+
+Find the point group.
+= 找出点群。
+
+For each class count the CO bonds that **stay in place**.
+= 对每一类，数**留在原处**的 CO 键。
+
+Reduce the row.
+= 约化这一行。
+
+Count the species that contain x, y or z.
+= 数含有 x、y 或 z 的种类。
+
+*cis*- and *trans*-{[ML4(CO)2]}
+= *cis*- 和 *trans*-{[ML4(CO)2]}
+
+***cis*, C_{2v}.** Let both CO lie in the yz plane. The row is (2, 0, 0, 2) = A_1 + B_2. Both are infrared active: **two bands**.
+= ***cis*，C_{2v}。** 让两个 CO 在 yz 平面内。这一行是 (2, 0, 0, 2) = A_1 + B_2。两者都有红外活性：**两条谱带**。
+
+***trans*, D_{4h}.** The two CO bonds can stretch in phase or against each other. In phase the dipole stays zero (A_{1g}, only Raman). Against each other it changes along the axis (A_{2u}). So the infrared shows **one band**.
+= ***trans*，D_{4h}。** 两根 CO 键可以同相伸缩，也可以反相伸缩。同相时偶极始终为零（A_{1g}，只有拉曼）。反相时它沿着轴改变（A_{2u}）。所以红外显示**一条谱带**。
+
+2 bands
+= 2 条谱带
+
+1 band
+= 1 条谱带
+
+<tspan font-style="italic">fac</tspan>, C<tspan dy="3.4" font-size="9.6">3v</tspan>
+= <tspan font-style="italic">fac</tspan>，C<tspan dy="3.4" font-size="9.6">3v</tspan>
+
+<tspan font-style="italic">mer</tspan>, C<tspan dy="3.4" font-size="9.6">2v</tspan>
+= <tspan font-style="italic">mer</tspan>，C<tspan dy="3.4" font-size="9.6">2v</tspan>
+
+3 bands
+= 3 条谱带
+
+infrared spectrum in the CO region, bands point down
+= CO 区域的红外光谱，谱带朝下
+
+The number of CO bands tells isomers apart (sketch).
+= CO 谱带的数目能区分异构体（示意图）。
+
+*fac*-{[ML3(CO)3]}, C_{3v}
+= *fac*-{[ML3(CO)3]}，C_{3v}
+
+The row is (3, 0, 1), the same as for the H atoms in {NH3}. It gives A_1 + E. A_1 contains z, E contains (x, y). **Two bands.** The *mer* isomer (C_{2v}) gives 2A_1 + B, **three bands**. The less symmetrical isomer shows more bands. This is a general rule.
+= 这一行是 (3, 0, 1)，与 {NH3} 的 H 原子相同。它给出 A_1 + E。A_1 含有 z，E 含有 (x, y)。**两条谱带。** *mer* 异构体（C_{2v}）给出 2A_1 + B，**三条谱带**。对称性较低的异构体谱带较多。这是普遍的规律。
+
+All vibrations at once: the 3N method
+= 一次求出全部振动：3N 法
+
+For the CO bands we looked only at some bonds. The same way of counting gives *all* vibrations of a small molecule. Each of the N atoms can move along x, y and z, so there are 3N movements. Three of them only shift the whole molecule, and three only turn it. The rest are vibrations.
+= 对 CO 谱带，我们只看了某些键。同样的数法能给出小分子的*全部*振动。N 个原子每个都能沿 x、y 和 z 移动，所以有 3N 种运动。其中三种只是平移整个分子，三种只是转动它。其余的就是振动。
+
+For each class count the **atoms that stay in place**.
+= 对每一类，数**留在原处的原子**。
+
+Multiply this number by what the operation does to the three little arrows x, y, z of such an atom (table).
+= 乘上这个操作对这样一个原子的三个小箭头 x、y、z 所做的（见表）。
+
+Reduce the row. The dimensions must add up to 3N.
+= 约化这一行。维数加起来必须是 3N。
+
+Take away the species of x, y, z (shifts) and of R_x, R_y, R_z (turns).
+= 减去 x、y、z（平移）和 R_x、R_y、R_z（转动）的种类。
+
+factor
+= 系数
+
+What each operation contributes per atom that stays in place.
+= 每个留在原处的原子，由各种操作贡献多少。
+
+The factors are easy to find again. A mirror plane keeps two arrows and turns one round: 1 + 1 − 1 = 1. C_2 keeps one and turns two round: 1 − 1 − 1 = −1. The inversion turns all three round: −3.
+= 这些系数很容易再推出来。镜面保留两个箭头，反转一个：1 + 1 − 1 = 1。C_2 保留一个，反转两个：1 − 1 − 1 = −1。反演把三个都反转：−3。
+
+Water, C_{2v}
+= 水，C_{2v}
+
+The molecule lies in the yz plane.
+= 分子在 yz 平面内。
+
+**Atoms in place** for E, C_2, σ_v(xz), σ_v(yz): 3, 1, 1, 3.
+= 对 E、C_2、σ_v(xz)、σ_v(yz)，**留在原处的原子**是 3、1、1、3。
+
+**Times the factors** 3, −1, 1, 1: the row is (9, −1, 1, 3).
+= **乘上系数** 3、−1、1、1：这一行是 (9, −1, 1, 3)。
+
+**Reduce:** 3A_1 + A_2 + 2B_1 + 3B_2. Check: 3 + 1 + 2 + 3 = 9 = 3N.
+= **约化：** 3A_1 + A_2 + 2B_1 + 3B_2。检查：3 + 1 + 2 + 3 = 9 = 3N。
+
+**Shifts** z, x, y: A_1 + B_1 + B_2. **Turns:** A_2 + B_1 + B_2.
+= **平移** z、x、y：A_1 + B_1 + B_2。**转动：** A_2 + B_1 + B_2。
+
+**What is left:** 2A_1 + B_2. These are the three vibrations in the drawing above.
+= **剩下的：** 2A_1 + B_2。这就是上图里的三种振动。
+
+**“A nonpolar molecule has no infrared bands.”** {CO2} and {CH4} have strong bands. The dipole has to *change* during the vibration; it does not need to exist at rest.
+= **“没有极性的分子没有红外谱带。”** {CO2} 和 {CH4} 有很强的谱带。偶极只需要在振动时*改变*；静止时不必有偶极。
+
+**“{N2} and {O2} absorb infrared light.”** They do not. Stretching two equal atoms never makes a dipole. That is why they are not greenhouse gases.
+= **“{N2} 和 {O2} 吸收红外光。”** 不吸收。拉伸两个相同的原子从不产生偶极。所以它们不是温室气体。
+
+**“An E species gives two bands.”** The two vibrations have the same energy, so they give one band.
+= **“E 种类给出两条谱带。”** 两种振动的能量相同，所以给出一条谱带。
+
+**“The number of CO bands is the number of CO ligands.”** Only if nothing is symmetric.
+= **“CO 谱带数就是 CO 配体数。”** 只有毫无对称性时才是。
+
+Selection rules
+= 选律
+
+infrared
+= 红外
+
+dipole changes: x, y, z in the row
+= 偶极改变：那一行有 x、y、z
+
+Raman
+= 拉曼
+
+polarizability changes: a product in the row
+= 极化率改变：那一行有乘积
+
+inversion center
+= 反演中心
+
+no band in both spectra
+= 没有谱带同时出现在两种光谱里
+
+all vibrations
+= 全部振动
+
+atoms in place × factor, reduce, minus shifts and turns
+= 留在原处的原子 × 系数，约化，减去平移和转动
+
+**Factors:** E 3, C_2 −1, C_3 0, C_4 1, i −3, σ 1, S_4 −1
+= **系数：** E 3，C_2 −1，C_3 0，C_4 1，i −3，σ 1，S_4 −1
+
+CO bands
+= CO 谱带
+
+complex
+= 配合物
+
+CO species
+= CO 的种类
+
+IR bands
+= 红外谱带
+
+How many vibrations do {NH3}, HCN and {SF6} have?
+= {NH3}、HCN 和 {SF6} 各有几种振动？
+
+3·4 − 6 = **6**; 3·3 − 5 = **4** (linear); 3·7 − 6 = **15**.
+= 3·4 − 6 = **6**；3·3 − 5 = **4**（直线形）；3·7 − 6 = **15**。
+
+{XeF4} shows bands in the infrared and in the Raman spectrum, but no band has the same position in both. What does this say about the shape?
+= {XeF4} 在红外和拉曼光谱里都有谱带，但没有一条谱带在两者里位置相同。这说明它的形状怎么样？
+
+exclusion
+= 互斥
+
+The molecule has an **inversion center**. So it is square planar and not tetrahedral, seesaw or pyramidal.
+= 分子有**反演中心**。所以它是平面四方形，不是四面体、跷跷板形或锥形。
+
+The infrared spectrum of {Fe(CO)5} shows two CO bands in solution. Is it a trigonal bipyramid (D_{3h}) or a square pyramid (C_{4v})?
+= 溶液里 {Fe(CO)5} 的红外光谱显示两条 CO 谱带。它是三角双锥（D_{3h}）还是四方锥（C_{4v}）？
+
+use the table above
+= 用上面的表
+
+D_{3h}: the species with x, y, z are A_2″ and E′: **two bands**. C_{4v}: 2A_1 + E: three bands. Two bands fit the **trigonal bipyramid**.
+= D_{3h}：含 x、y、z 的种类是 A_2″ 和 E′：**两条谱带**。C_{4v}：2A_1 + E：三条谱带。两条谱带符合**三角双锥**。
+
+Two isomers of {[Mo(CO)3(PR3)3]} have been made. One shows two strong CO bands, the other three. Assign them and say which has the higher symmetry.
+= 制得了 {[Mo(CO)3(PR3)3]} 的两种异构体。一种显示两条强的 CO 谱带，另一种显示三条。判断各是哪一种，并说出哪种的对称性更高。
+
+fewer bands, more symmetry
+= 谱带较少，对称性较高
+
+Two bands: ***fac***, C_{3v}. Three bands: ***mer***, C_{2v}. The *fac* isomer has the higher symmetry and fewer bands.
+= 两条谱带：***fac***，C_{3v}。三条谱带：***mer***，C_{2v}。*fac* 异构体的对称性较高，谱带较少。
+
+Work out the CO stretching species of tetrahedral {Ni(CO)4} with the T_d numbers of section 4, and predict the infrared and Raman spectra. T_2 contains (x, y, z) and (xy, xz, yz), A_1 contains x^2 + y^2 + z^2.
+= 用第 4 节里 T_d 的数，求出四面体 {Ni(CO)4} 的 CO 伸缩种类，并预测红外和拉曼光谱。T_2 含有 (x, y, z) 和 (xy, xz, yz)，A_1 含有 x^2 + y^2 + z^2。
+
+The four CO bonds behave like the four H 1s orbitals of {CH4}: (4, 1, 0, 0, 2) = **A_1 + T_2**. Infrared: only T_2, **one band**. Raman: A_1 and T_2, **two bands**. T_2 appears in both, which is allowed, because a tetrahedron has no inversion center.
+= 四根 CO 键与 {CH4} 的四个 H 1s 轨道一样：(4, 1, 0, 0, 2) = **A_1 + T_2**。红外：只有 T_2，**一条谱带**。拉曼：A_1 和 T_2，**两条谱带**。T_2 在两者里都出现，这是允许的，因为四面体没有反演中心。
+
+// ---------- Building orbitals with symmetry ----------
+
+Building orbitals with symmetry
+= 用对称性搭建轨道
+
+Weller 3.6–3.11 · water, borane, ammonia
+= Weller 3.6–3.11 · 水、硼烷、氨
+
+Orbitals for more than two atoms
+= 两个以上原子的轨道
+
+In Unit 2 two atoms met, and it was easy to see which orbitals combine. In water a central atom meets *two* hydrogen atoms at once. The trick is to treat the outer atoms as one team.
+= 在第 2 单元里两个原子相遇，很容易看出哪些轨道组合。在水里，中心原子同时遇到*两个*氢原子。诀窍是把外围原子当成一个团队。
+
+Find the point group and put the main axis along z.
+= 找出点群，把主轴放在 z 上。
+
+Take the orbitals of the outer atoms together and reduce them. The combinations that you get are called **symmetry-adapted linear combinations**, or **SALCs**.
+= 把外围原子的轨道放在一起约化。得到的组合叫作**对称性匹配的线性组合**（symmetry-adapted linear combination），即 **SALC**。
+
+Look up the species of the orbitals of the central atom.
+= 查出中心原子各轨道的种类。
+
+Combine only partners of the same species. An orbital without a partner stays nonbonding.
+= 只让种类相同的伙伴组合。没有伙伴的轨道保持非键。
+
+Draw the levels and fill in the electrons.
+= 画出能级，填入电子。
+
+a<tspan dy="3.4" font-size="9.6">1</tspan><tspan dy="-3.4"> with 2s</tspan>
+= a<tspan dy="3.4" font-size="9.6">1</tspan><tspan dy="-3.4"> 配 2s</tspan>
+
+a<tspan dy="3.4" font-size="9.6">1</tspan><tspan dy="-3.4"> with 2p</tspan><tspan dy="3.4" font-size="9.6">z</tspan>
+= a<tspan dy="3.4" font-size="9.6">1</tspan><tspan dy="-3.4"> 配 2p</tspan><tspan dy="3.4" font-size="9.6">z</tspan>
+
+b<tspan dy="3.4" font-size="9.6">2</tspan><tspan dy="-3.4"> with 2p</tspan><tspan dy="3.4" font-size="9.6">y</tspan>
+= b<tspan dy="3.4" font-size="9.6">2</tspan><tspan dy="-3.4"> 配 2p</tspan><tspan dy="3.4" font-size="9.6">y</tspan>
+
+no partner
+= 没有伙伴
+
+same sign on both H
+= 两个 H 符号相同
+
+opposite signs
+= 符号相反
+
+Water. The two hydrogen orbitals can have equal signs (a_1) or opposite signs (b_2).
+= 水。两个氢的轨道可以符号相同（a_1），也可以符号相反（b_2）。
+
+For water the two H 1s orbitals gave A_1 + B_2 in section 4. Equal signs are a_1: they fit 2s and 2p_z of oxygen. Opposite signs are b_2: they fit 2p_y. The orbital 2p_x is b_1, and there is no hydrogen combination of this species. So it stays alone.
+= 在第 4 节，水的两个 H 1s 轨道给出 A_1 + B_2。符号相同是 a_1：它们配氧的 2s 和 2p_z。符号相反是 b_2：它们配 2p_y。轨道 2p_x 是 b_1，没有这个种类的氢组合。所以它单独留下。
+
+a<tspan dy="3.2" font-size="9.2">1</tspan><tspan dy="-3.2"> and b</tspan><tspan dy="3.2" font-size="9.2">2</tspan>
+= a<tspan dy="3.2" font-size="9.2">1</tspan><tspan dy="-3.2"> 和 b</tspan><tspan dy="3.2" font-size="9.2">2</tspan>
+
+from two H 1s
+= 来自两个 H 1s
+
+mostly 2s
+= 主要是 2s
+
+O–H bonding
+= O–H 成键
+
+lone pair, partly bonding
+= 孤对电子，部分成键
+
+lone pair, pure 2p<tspan dy="3" font-size="8.5">x</tspan>
+= 孤对电子，纯 2p<tspan dy="3" font-size="8.5">x</tspan>
+
+The orbitals of water. The highest filled one is a pure 2p orbital of oxygen.
+= 水的轨道。最高的满轨道是氧的纯 2p 轨道。
+
+Fill in the eight electrons. The two electrons of 1b_1 are a lone pair in a 2p orbital, perpendicular to the plane of the molecule. The other lone pair, 2a_1, is lower and also helps a little in the bonding.
+= 填入八个电子。1b_1 的两个电子是 2p 轨道里的一对孤对电子，垂直于分子平面。另一对孤对电子 2a_1 较低，也对成键略有帮助。
+
+Are the two lone pairs of water equal?
+= 水的两对孤对电子相同吗？
+
+Many drawings show two equal lone pairs, like rabbit ears. The orbital diagram says something else: one lone pair is a pure 2p orbital and lies high, the other has a lot of 2s in it and lies lower. The photoelectron spectrum decides. It shows four bands for the valence electrons of water, at about 12.6, 14.7, 18.5 and 32 eV. Four different energies fit the orbitals 1b_1, 2a_1, 1b_2 and 1a_1. Two equal lone pairs and two equal bonds would give fewer.
+= 许多图画出两对相同的孤对电子，像兔子耳朵。轨道图说的是另一回事：一对是纯的 2p 轨道，位置高；另一对含有许多 2s，位置较低。由光电子能谱来裁决。水的价电子显示四条谱带，约在 12.6、14.7、18.5 和 32 eV。四个不同的能量与轨道 1b_1、2a_1、1b_2 和 1a_1 相符。如果有两对相同的孤对电子和两根相同的键，谱带会更少。
+
+Borane and ammonia
+= 硼烷和氨
+
+{BH3} is flat (D_{3h}), {NH3} is a pyramid (C_{3v}). In both, three H 1s orbitals meet a central atom.
+= {BH3} 是平的（D_{3h}），{NH3} 是三角锥（C_{3v}）。两者都是三个 H 1s 轨道遇到一个中心原子。
+
+with 2s
+= 配 2s
+
+with 2p<tspan dy="3.1" font-size="8.9">y</tspan><tspan dy="-3.1"> and 2p</tspan><tspan dy="3.1" font-size="8.9">x</tspan>
+= 配 2p<tspan dy="3.1" font-size="8.9">y</tspan><tspan dy="-3.1"> 和 2p</tspan><tspan dy="3.1" font-size="8.9">x</tspan>
+
+2p<tspan dy="3.1" font-size="8.9">z</tspan><tspan dy="-3.1"> has</tspan>
+= 2p<tspan dy="3.1" font-size="8.9">z</tspan><tspan dy="-3.1"> 没有</tspan>
+
+The three H orbitals of {BH3}, combined, and their partners on boron.
+= {BH3} 的三个 H 轨道组合之后，以及它们在硼上的伙伴。
+
+The orbitals of {BH3}
+= {BH3} 的轨道
+
+**Point group** D_{3h}, h = 12. The classes are E, 2C_3, 3C_2, σ_h, 2S_3, 3σ_v.
+= **点群** D_{3h}，h = 12。各类是 E、2C_3、3C_2、σ_h、2S_3、3σ_v。
+
+**What stays:** (3, 0, 1, 3, 0, 1).
+= **留在原处的：** (3, 0, 1, 3, 0, 1)。
+
+**Reduce.** A_1′ (1, 1, 1, 1, 1, 1): (3 + 0 + 3 + 3 + 0 + 3)/12 = **1**. E′ (2, −1, 0, 2, −1, 0): (6 + 0 + 0 + 6 + 0 + 0)/12 = **1**. Total 1 + 2 = 3 orbitals. ✓
+= **约化。** A_1′ (1, 1, 1, 1, 1, 1)：(3 + 0 + 3 + 3 + 0 + 3)/12 = **1**。E′ (2, −1, 0, 2, −1, 0)：(6 + 0 + 0 + 6 + 0 + 0)/12 = **1**。一共 1 + 2 = 3 个轨道。✓
+
+**Partners on boron:** 2s is a_1′, 2p_x and 2p_y together are e′, 2p_z is a_2″.
+= **硼上的伙伴：** 2s 是 a_1′，2p_x 和 2p_y 一起是 e′，2p_z 是 a_2″。
+
+**Result:** 2s makes one bond orbital, 2p_x and 2p_y make two more. **2p_z has no partner and stays empty.**
+= **结果：** 2s 形成一个成键轨道，2p_x 和 2p_y 再形成两个。**2p_z 没有伙伴，保持空着。**
+
+The same three hydrogen orbitals, two different molecules. The orbital in green decides the chemistry.
+= 同样的三个氢轨道，两种不同的分子。绿色的轨道决定化学性质。
+
+{BH3} has six electrons. They fill the three bonding orbitals. The lowest empty orbital, 1a_2″, is a bare 2p orbital that waits for electrons: {BH3} is a **Lewis acid**. {NH3} has two electrons more. They fill 2a_1, the lone pair, which is the highest filled orbital: {NH3} is a **Lewis base**. In {H3N–BH3} one gives to the other.
+= {BH3} 有六个电子。它们填满三个成键轨道。最低的空轨道 1a_2″ 是光秃秃的 2p 轨道，等着电子：{BH3} 是 **Lewis 酸**。{NH3} 多两个电子。它们填满 2a_1，即孤对电子，这是最高的满轨道：{NH3} 是 **Lewis 碱**。在 {H3N–BH3} 里，一方把电子给另一方。
+
+What does a combination look like?
+= 组合是什么样子？
+
+Reduction tells you *which* species occur. For the drawing you also need the signs and sizes. In small molecules you can guess them. When you cannot, the **projection operator** finds them. The name sounds hard, but the recipe has three steps.
+= 约化告诉你出现*哪些*种类。要画图，还需要正负号和大小。在小分子里你可以猜出来。猜不出来时，用**投影算符**（projection operator）找。名称听起来很难，但配方只有三步。
+
+Take **one** of the outer orbitals, say ψ_1.
+= 取外围轨道中的**一个**，比如 ψ_1。
+
+Write down where **each single operation** sends it.
+= 写下**每一个操作**把它送到哪里。
+
+Multiply each result by the character of the species you want, and add everything.
+= 把每个结果乘上你想要的种类的特征标，全部加起来。
+
+The three H orbitals of {NH3}, C_{3v}
+= {NH3} 的三个 H 轨道，C_{3v}
+
+Here the three planes and the two turns must be written one by one.
+= 这里三个镜面和两次转动必须一个一个写出来。
+
+ψ<tspan dy="3.4" font-size="9.6">1</tspan><tspan dy="-3.4"> goes to</tspan>
+= ψ<tspan dy="3.4" font-size="9.6">1</tspan><tspan dy="-3.4"> 变成</tspan>
+
+**A_1:** add with all signs plus: 2ψ_1 + 2ψ_2 + 2ψ_3. So it is **ψ_1 + ψ_2 + ψ_3**, all in phase.
+= **A_1：** 所有符号都取正，相加：2ψ_1 + 2ψ_2 + 2ψ_3。所以是 **ψ_1 + ψ_2 + ψ_3**，全部同相。
+
+**The partner:** an E species needs two combinations. Start from ψ_2 and from ψ_3 in the same way, and subtract the two results. This gives **ψ_2 − ψ_3**.
+= **伙伴：** E 种类需要两个组合。用同样的办法从 ψ_2 和 ψ_3 出发，把两个结果相减。得到 **ψ_2 − ψ_3**。
+
+These are the three combinations of the drawing for {BH3} above. In the first one of the pair, one lobe is large and two are small; in the second, one hydrogen atom takes no part.
+= 这就是上面 {BH3} 图里的三个组合。那一对里的第一个，一个瓣大，两个小；第二个里有一个氢原子不参与。
+
+The same pictures for vibrations
+= 同样的图，用于振动
+
+Take the pictures of the outer orbitals and read each sign as a movement: + means that this bond gets longer, − that it gets shorter. The symmetry is the same, so the work is already done.
+= 拿外围轨道的图，把每个符号读成运动：+ 表示这根键变长，− 表示变短。对称性相同，所以工作已经做完了。
+
+The four Pt–Cl stretches of {[PtCl4]^2-}
+= {[PtCl4]^2-} 的四种 Pt–Cl 伸缩
+
+**The four outer orbitals** of a square (D_{4h}) give A_{1g} + B_{1g} + E_u.
+= 正方形（D_{4h}）的**四个外围轨道**给出 A_{1g} + B_{1g} + E_u。
+
+**Read them as movements.** A_{1g}: all four bonds breathe together. B_{1g}: two opposite ones get longer, the other two shorter. E_u (a pair): one bond longer, the opposite one shorter.
+= **把它们读成运动。** A_{1g}：四根键一起呼吸。B_{1g}：相对的两根变长，另外两根变短。E_u（一对）：一根变长，对面的变短。
+
+**Who is seen?** Only E_u moves the center of charge: **infrared**. A_{1g} and B_{1g} are g: **Raman**.
+= **看得到哪些？** 只有 E_u 移动电荷中心：**红外**。A_{1g} 和 B_{1g} 是 g：**拉曼**。
+
+**Result:** one IR band, two Raman bands, and none in both. With a center of inversion it must be so (section 5).
+= **结果：** 一条红外谱带，两条拉曼谱带，没有同时出现在两者里的。有反演中心就必定如此（第 5 节）。
+
+**“SALCs are new orbitals that the H atoms really have.”** They are a way of bookkeeping: the same three orbitals, sorted by symmetry.
+= **“SALC 是 H 原子真的拥有的新轨道。”** 它们只是一种记账方式：还是那三个轨道，按对称性整理过。
+
+**“Each bond of {NH3} is one orbital.”** The three N–H bonds are equal, but the bonding orbitals are 1a_1 and a pair 1e, and each covers the whole molecule.
+= **“{NH3} 的每根键是一个轨道。”** 三根 N–H 键相同，但成键轨道是 1a_1 和一对 1e，每个都覆盖整个分子。
+
+**“The lone pair of ammonia is a pure p orbital.”** That would be so if it were flat. In the pyramid it is mixed with 2s and points away from the hydrogen atoms.
+= **“氨的孤对电子是纯的 p 轨道。”** 如果它是平的，就是这样。在三角锥里，它与 2s 混合，背对着氢原子。
+
+Water
+= 水
+
+H orbitals
+= H 轨道
+
+a_1 (equal signs) + b_2 (opposite signs)
+= a_1（符号相同）+ b_2（符号相反）
+
+highest orbital
+= 最高的轨道
+
+2p_x (b_1), no partner, a pure lone pair
+= 2p_x（b_1），没有伙伴，纯粹的孤对电子
+
+evidence
+= 证据
+
+four bands in the photoelectron spectrum
+= 光电子能谱里有四条谱带
+
+**{BH3}:** empty 2p_z (a_2″): Lewis acid
+= **{BH3}：** 空的 2p_z（a_2″）：Lewis 酸
+
+**{NH3}:** filled 2a_1: Lewis base
+= **{NH3}：** 满的 2a_1：Lewis 碱
+
+The photoelectron spectrum of {CH4} shows two bands for the valence electrons, near 14 and 23 eV, although all four bonds are equal. Explain.
+= {CH4} 的光电子能谱里，价电子显示两条谱带，接近 14 和 23 eV，尽管四根键都相同。解释原因。
+
+from section 4
+= 来自第 4 节
+
+The four H orbitals are A_1 + T_2. They make one bonding orbital with 2s (a_1, two electrons, deep) and three with 2p (t_2, six electrons, higher). Two energies give **two bands**. The bonds are equal, but the electrons do not all have the same energy.
+= 四个 H 轨道是 A_1 + T_2。它们与 2s 形成一个成键轨道（a_1，两个电子，较深），与 2p 形成三个（t_2，六个电子，较高）。两个能量给出**两条谱带**。键是相同的，但电子的能量并不都相同。
+
+{CO3^2-} is flat (D_{3h}). The p_z orbitals of the three O atoms, perpendicular to the plane, give the row (3, 0, −1, −3, 0, 1). Which species are they, and which of them meets 2p_z of carbon? Use A_2″ (1, 1, −1, −1, −1, 1) and E″ (2, −1, 0, −2, 1, 0).
+= {CO3^2-} 是平的（D_{3h}）。三个 O 原子垂直于平面的 p_z 轨道给出 (3, 0, −1, −3, 0, 1)。它们是哪些种类？其中哪个遇到碳的 2p_z？用 A_2″ (1, 1, −1, −1, −1, 1) 和 E″ (2, −1, 0, −2, 1, 0)。
+
+π bonds
+= π 键
+
+A_2″: (3 + 0 + 3 + 3 + 0 + 3)/12 = **1**. E″: (6 + 0 + 0 + 6 + 0 + 0)/12 = **1**. 2p_z of carbon is a_2″, so it meets the **a_2″** combination. This is one π bond spread over all three C–O links. The e″ pair has no partner and holds lone pairs on oxygen.
+= A_2″：(3 + 0 + 3 + 3 + 0 + 3)/12 = **1**。E″：(6 + 0 + 0 + 6 + 0 + 0)/12 = **1**。碳的 2p_z 是 a_2″，所以它遇到 **a_2″** 组合。这是一根分散在三段 C–O 上的 π 键。e″ 那一对没有伙伴，容纳氧上的孤对电子。
+
+Linear {BeH2} belongs to D_{∞h}. The two H orbitals give σ_g (equal signs) and σ_u (opposite signs). Which orbitals of Be do they meet, and what is left over?
+= 直线形的 {BeH2} 属于 D_{∞h}。两个 H 轨道给出 σ_g（符号相同）和 σ_u（符号相反）。它们遇到 Be 的哪些轨道？剩下什么？
+
+a smaller case
+= 更小的例子
+
+σ_g meets **2s**, σ_u meets **2p_z**. The orbitals 2p_x and 2p_y (π_u) find no partner and are empty. So {BeH2} is a strong Lewis acid; in the solid it uses hydrogen bridges.
+= σ_g 遇到 **2s**，σ_u 遇到 **2p_z**。轨道 2p_x 和 2p_y（π_u）找不到伙伴，是空的。所以 {BeH2} 是强的 Lewis 酸；在固体里它用氢桥。
+
+Suppose water were linear. Which orbital of the diagram would lose most, and why does the molecule bend?
+= 假设水是直线形的。图中哪个轨道受损最大？分子为什么会弯？
+
+In a linear molecule 2p_z (now perpendicular to the axis) finds no partner, just like 2p_x. Both would be nonbonding lone pairs. When the molecule bends, 2p_z meets the a_1 combination of the H atoms and mixes with 2s. The orbital **2a_1** goes down. It holds two electrons, so bending pays. {BeH2} has no electrons there and stays linear.
+= 在直线形分子里，2p_z（这时垂直于轴）和 2p_x 一样找不到伙伴。两者都会是非键的孤对电子。分子弯折时，2p_z 遇到 H 原子的 a_1 组合，并与 2s 混合。轨道 **2a_1** 下降。它容纳两个电子，所以弯折划算。{BeH2} 在那里没有电子，仍是直线形。
+
+The six outer orbitals of an octahedron give A_{1g} + E_g + T_{1u}. How many M–L stretching bands do you expect for {[PtCl6]^2-} in the IR and in the Raman spectrum? What changes for *trans*-{[PtCl4Br2]^2-}, if you look only at the four Pt–Cl bonds?
+= 八面体的六个外围轨道给出 A_{1g} + E_g + T_{1u}。你预期 {[PtCl6]^2-} 在红外和拉曼光谱里各有几条 M–L 伸缩谱带？对 *trans*-{[PtCl4Br2]^2-}，如果只看四根 Pt–Cl 键，有什么变化？
+
+signs as movements
+= 把符号读成运动
+
+Octahedron: **1 IR** (T_{1u}) and **2 Raman** (A_{1g}, E_g). The four Pt–Cl bonds of the *trans* complex form a square, D_{4h}: A_{1g} + B_{1g} + E_u, again **1 IR and 2 Raman**, but the threefold T_{1u} is now only a pair.
+= 八面体：**1 条红外**（T_{1u}）和 **2 条拉曼**（A_{1g}、E_g）。*trans* 配合物的四根 Pt–Cl 键组成正方形，D_{4h}：A_{1g} + B_{1g} + E_u，仍是 **1 条红外和 2 条拉曼**，但三重的 T_{1u} 现在只是一对。
+
+// ---------- Exam-style problems ----------
+
+new problems, modelled on worksheets and on the exercises in Weller
+= 新题，仿照练习单和 Weller 的习题
+
+Write a full answer on paper before you open mine. The code beside each button names the model: **WS3-3** is question 3 of worksheet 3 from an earlier inorganic course, and **W3.9** is exercise 3.9 in Weller. Character tables are normally given in an exam, so where you need one, the rows stand in the problem.
+= 先在纸上写出完整的答案，再打开我的答案。每个按钮旁的代号说明它仿的是哪一道：**WS3-3** 是以前一门无机化学课练习单 3 的第 3 题，**W3.9** 是 Weller 的习题 3.9。考试通常会给出特征标表，所以需要用表时，题目里就写着那几行。
+
+Point group
+= 点群
+
+Lewis structure and shape first.
+= 先画 Lewis 结构和形状。
+
+Name the axis and the planes that you see, then the group.
+= 说出你看到的轴和镜面，再写点群。
+
+polar
+= 极性
+
+only C_n, C_{nv} and C_s: name the direction
+= 只有 C_n、C_{nv} 和 C_s：说出方向
+
+chiral
+= 手性
+
+only if there is no S_n (no plane, no center)
+= 只有没有 S_n 时（没有镜面，没有中心）
+
+Spectra and orbitals
+= 光谱和轨道
+
+Write the row: what stays in place in each class.
+= 写出那一行：每一类里什么留在原处。
+
+Show the reduction for one species in full, then give the sum.
+= 对一个种类完整写出约化过程，然后给出总和。
+
+Check the total number.
+= 检查总数。
+
+Infrared: x, y, z. Raman: products.
+= 红外：x、y、z。拉曼：乘积。
+
+Orbitals: partner of the same species, or nonbonding.
+= 轨道：种类相同的伙伴，否则非键。
+
+{PF3Cl2} is a trigonal bipyramid. (a) Draw all possible isomers and give the point group of each. (b) The molecule has a dipole moment. What does this rule out? (c) The more electronegative atoms prefer the axial places. Which isomer do you expect?
+= {PF3Cl2} 是三角双锥。(a) 画出所有可能的异构体，写出各自的点群。(b) 这个分子有偶极矩。这排除了什么？(c) 电负性较大的原子偏爱轴向位置。你预期是哪种异构体？
+
+like WS3-2, WS3-3
+= 仿 WS3-2, WS3-3
+
+(a) and (b)
+= (a) 和 (b)
+
+not polar
+= 无极性
+
+A molecule in **D_{3h}** cannot be polar: the two axial bonds cancel, and so do the three equatorial ones. So the isomer with both Cl atoms axial is ruled out. C_s and C_{2v} allow a dipole.
+= **D_{3h}** 的分子不可能有极性：两根轴向键互相抵消，三根赤道键也互相抵消。所以两个 Cl 原子都在轴向的异构体被排除。C_s 和 C_{2v} 允许有偶极。
+
+(c) Fluorine is more electronegative, so two F atoms are axial and both Cl atoms equatorial: **C_{2v}**. This is the isomer that is found.
+= (c) 氟的电负性较大，所以两个 F 原子在轴向，两个 Cl 原子都在赤道面：**C_{2v}**。实际找到的就是这种异构体。
+
+Give the point group of each: (a) HOCl, (b) {B2H6}, (c) {P4}, (d) allene, {H2C=C=CH2}, (e) *trans*-{N2F2}, (f) {IF5}, (g) {[Co(en)3]^3+} (en = {H2NCH2CH2NH2}), (h) *trans*-{[PtCl2(NH3)2]} (treat {NH3} as a ball). Which ones are chiral?
+= 写出下列各物种的点群：(a) HOCl，(b) {B2H6}，(c) {P4}，(d) 丙二烯 {H2C=C=CH2}，(e) *trans*-{N2F2}，(f) {IF5}，(g) {[Co(en)3]^3+}（en = {H2NCH2CH2NH2}），(h) *trans*-{[PtCl2(NH3)2]}（把 {NH3} 当成一个球）。哪些有手性？
+
+like WS3-3, W3.4
+= 仿 WS3-3, W3.4
+
+(a) **C_s**: bent, only the plane of the molecule.
+= (a) **C_s**：弯的，只有分子平面。
+
+(b) **D_{2h}**: three C_2 axes and three planes at right angles.
+= (b) **D_{2h}**：三根 C_2 轴和三个互相垂直的镜面。
+
+(c) **T_d**: a tetrahedron of four equal atoms.
+= (c) **T_d**：四个相同原子组成的四面体。
+
+(d) **D_{2d}**: the two {CH2} groups stand at 90° to each other. The main axis is C_2 (and S_4), two more C_2 lie across it, and two planes contain the main axis.
+= (d) **D_{2d}**：两个 {CH2} 互成 90°。主轴是 C_2（也是 S_4），另外两根 C_2 横在上面，有两个镜面包含主轴。
+
+(e) **C_{2h}**: flat, C_2 perpendicular to the plane, and an inversion center.
+= (e) **C_{2h}**：平的，C_2 垂直于平面，有反演中心。
+
+(f) **C_{4v}**: a square pyramid.
+= (f) **C_{4v}**：四方锥。
+
+(g) **D_3**: a C_3 axis and three C_2, but no plane.
+= (g) **D_3**：一根 C_3 轴和三根 C_2，但没有镜面。
+
+(h) **D_{2h}**: flat, with different ligands along x and y.
+= (h) **D_{2h}**：平的，沿 x 和 y 的配体不同。
+
+Chiral: only **(g)**. All others have a mirror plane.
+= 有手性的只有 **(g)**。其他的都有镜面。
+
+There are three trichlorobenzenes, {C6H3Cl3}. Give the point group of each, the number of different kinds of carbon atoms, and say which one has no dipole moment.
+= 三氯苯 {C6H3Cl3} 有三种。写出每种的点群、不同种类的碳原子数，并说出哪一种没有偶极矩。
+
+like WS3-3, W3.5
+= 仿 WS3-3, W3.5
+
+**1,2,3:** C_{2v}. The axis runs through C2 and C5. Different carbon atoms: C1 = C3, C2, C4 = C6, C5: **4 kinds**.
+= **1,2,3：** C_{2v}。轴穿过 C2 和 C5。不同的碳原子：C1 = C3、C2、C4 = C6、C5：**4 种**。
+
+**1,2,4:** C_s. Only the plane of the ring is left: **6 kinds**.
+= **1,2,4：** C_s。只剩下环平面：**6 种**。
+
+**1,3,5:** D_{3h}: **2 kinds**, C–Cl and C–H. **No dipole moment**, because the three C–Cl bonds pull evenly in three directions.
+= **1,3,5：** D_{3h}：**2 种**，C–Cl 和 C–H。**没有偶极矩**，因为三根 C–Cl 键在三个方向上拉得一样狠。
+
+(The number of kinds is the number of lines in the carbon NMR spectrum. So one spectrum tells the three isomers apart.)
+= （种类数就是碳 NMR 谱的谱线数。所以一张谱图就能区分三种异构体。）
+
+For {SO2Cl2}, {SO2ClF} and {SO3Cl-}: (a) draw the Lewis structure and name the shape, (b) give the point group, (c) say how many S–O stretching bands you expect in the infrared.
+= 对 {SO2Cl2}、{SO2ClF} 和 {SO3Cl-}：(a) 画出 Lewis 结构并说出形状，(b) 写出点群，(c) 说出你预期红外里有几条 S–O 伸缩谱带。
+
+like WS3-4
+= 仿 WS3-4
+
+(a) Sulfur has four neighbors and no lone pair: all three are **tetrahedral** (distorted).
+= (a) 硫有四个邻居，没有孤对电子：三者都是（变形的）**四面体**。
+
+{SO3Cl-}, one of three resonance structures
+= {SO3Cl-}，三个共振式之一
+
+(b) {SO2Cl2}: **C_{2v}**. {SO2ClF}: **C_s**, only the plane through S, Cl and F. {SO3Cl-}: **C_{3v}**, the axis runs along S–Cl.
+= (b) {SO2Cl2}：**C_{2v}**。{SO2ClF}：**C_s**，只有穿过 S、Cl 和 F 的平面。{SO3Cl-}：**C_{3v}**，轴沿着 S–Cl。
+
+(c) {SO2Cl2}: the two S–O bonds give (2, 0, 0, 2) = A_1 + B_2: **2 bands**. {SO2ClF}: in phase and out of phase, A′ + A″: **2 bands**. {SO3Cl-}: (3, 0, 1) = A_1 + E: **2 bands**.
+= (c) {SO2Cl2}：两根 S–O 键给出 (2, 0, 0, 2) = A_1 + B_2：**2 条谱带**。{SO2ClF}：同相和反相，A′ + A″：**2 条谱带**。{SO3Cl-}：(3, 0, 1) = A_1 + E：**2 条谱带**。
+
+So the number of S–O bands does not tell them apart, but the point group does predict other differences: {SO3Cl-} has the only degenerate vibrations.
+= 所以 S–O 谱带的数目不能区分它们，但点群确实预测了别的差别：只有 {SO3Cl-} 有简并的振动。
+
+The ion {[PdH4]^2-} is a flat square (D_{4h}). (a) The four H 1s orbitals give the row 4, 0, 0, 2, 0, 0, 0, 4, 2, 0 for E, 2C_4, C_2, 2C_2′, 2C_2″, i, 2S_4, σ_h, 2σ_v, 2σ_d. Show that it contains B_{1g} (1, −1, 1, 1, −1, 1, −1, 1, 1, −1) once. (b) The full result is A_{1g} + B_{1g} + E_u. Draw the combinations. (c) Which orbitals of Pd do they meet? Which d orbital ends up highest?
+= 离子 {[PdH4]^2-} 是平面正方形（D_{4h}）。(a) 四个 H 1s 轨道对 E、2C_4、C_2、2C_2′、2C_2″、i、2S_4、σ_h、2σ_v、2σ_d 给出 4, 0, 0, 2, 0, 0, 0, 4, 2, 0。证明它含有一次 B_{1g} (1, −1, 1, 1, −1, 1, −1, 1, 1, −1)。(b) 完整的结果是 A_{1g} + B_{1g} + E_u。画出这些组合。(c) 它们遇到 Pd 的哪些轨道？哪个 d 轨道最后最高？
+
+like WS3-5, W3.13
+= 仿 WS3-5, W3.13
+
+(a) h = 16. Only E, 2C_2′, σ_h and 2σ_v count: (4 + 2·2·1 + 4 + 2·2·1)/16 = 16/16 = **1**.
+= (a) h = 16。只有 E、2C_2′、σ_h 和 2σ_v 有贡献：(4 + 2·2·1 + 4 + 2·2·1)/16 = 16/16 = **1**。
+
+(b) The signs are the same as in the orbital in the middle.
+= (b) 正负号与中间那个轨道相同。
+
+with s
+= 配 s
+
+(and d<tspan dy="3.1" font-size="8.9">z²</tspan><tspan dy="-3.1">)</tspan>
+= （和 d<tspan dy="3.1" font-size="8.9">z²</tspan><tspan dy="-3.1">）</tspan>
+
+with d<tspan dy="3.1" font-size="8.9">x²−y²</tspan>
+= 配 d<tspan dy="3.1" font-size="8.9">x²−y²</tspan>
+
+with p<tspan dy="3.1" font-size="8.9">x</tspan><tspan dy="-3.1"> and p</tspan><tspan dy="3.1" font-size="8.9">y</tspan>
+= 配 p<tspan dy="3.1" font-size="8.9">x</tspan><tspan dy="-3.1"> 和 p</tspan><tspan dy="3.1" font-size="8.9">y</tspan>
+
+(c) a_{1g}: **5s and 4d_{z²}**. b_{1g}: **4d_{x²−y²}**. e_u: **5p_x and 5p_y**. The orbitals d_{xy}, d_{xz} and d_{yz} find no σ partner and stay nonbonding.
+= (c) a_{1g}：**5s 和 4d_{z²}**。b_{1g}：**4d_{x²−y²}**。e_u：**5p_x 和 5p_y**。轨道 d_{xy}、d_{xz} 和 d_{yz} 找不到 σ 伙伴，保持非键。
+
+**d_{x²−y²}** points straight at all four hydrogen atoms, so its antibonding combination is pushed up most. {Pd^2+} is d^8 and leaves just this orbital empty. That is why d^8 ions like the square (Unit 9).
+= **d_{x²−y²}** 正对着全部四个氢原子，所以它的反键组合被推得最高。{Pd^2+} 是 d^8，正好只让这个轨道空着。所以 d^8 离子喜欢平面四方形（第 9 单元）。
+
+Three hydrogen atoms can form a triangle or a line. (a) Sketch the three molecular orbitals for each shape and order them by energy. (b) Which shape do you expect for {H3+} and which for {H3-}?
+= 三个氢原子可以组成三角形或一条直线。(a) 画出每种形状的三个分子轨道，并按能量排序。(b) 你预期 {H3+} 是哪种形状？{H3-} 呢？
+
+like W3.16
+= 仿 W3.16
+
+(a) **Triangle (D_{3h}):** one combination with all signs equal (a_1′), strongly bonding because all three pairs overlap. Then a pair e′, antibonding. **Line (D_{∞h}):** all equal (σ_g, bonding), then the two end atoms with opposite signs (σ_u, nonbonding, node at the center), then alternating signs (σ_g*, antibonding).
+= (a) **三角形（D_{3h}）：** 一个所有符号都相同的组合（a_1′），强成键，因为三对都重叠。然后是反键的一对 e′。**直线（D_{∞h}）：** 全部相同（σ_g，成键），然后是两端原子符号相反（σ_u，非键，节点在中心），然后是符号交替（σ_g*，反键）。
+
+(b) **{H3+}** has two electrons. Both go into the lowest orbital, and that is lower in the **triangle**, with three overlaps instead of two. This is a 3c–2e bond.
+= (b) **{H3+}** 有两个电子。两个都进入最低的轨道，而它在**三角形**里更低，因为有三处重叠而不是两处。这是 3c–2e 键。
+
+**{H3-}** has four. In the triangle the second pair would have to go into the antibonding e′ pair, one electron in each. In the **line** it goes into the nonbonding orbital. So {H3-} is linear, a 3c–4e bond as in {HF2-}.
+= **{H3-}** 有四个。在三角形里，第二对得进入反键的 e′ 那一对，每个轨道一个电子。在**直线**里，它进入非键轨道。所以 {H3-} 是直线形，和 {HF2-} 一样是 3c–4e 键。
+
+One ion of the formula {NO2+} or {NO2-} shows three bands, near 830, 1260 and 1330 cm^{−1}, and each of them appears in both the infrared and the Raman spectrum. The other shows 1396 cm^{−1} only in the Raman spectrum, and 570 and 2360 cm^{−1} only in the infrared. Assign the spectra and explain.
+= {NO2+} 和 {NO2-} 中，一种离子显示三条谱带，接近 830、1260 和 1330 cm^{−1}，每一条都同时出现在红外和拉曼光谱里。另一种只在拉曼光谱里显示 1396 cm^{−1}，只在红外里显示 570 和 2360 cm^{−1}。判断光谱各属于谁，并解释。
+
+like Weller 3.5(a)
+= 仿 Weller 3.5(a)
+
+No common band means an **inversion center**. The second ion is linear, O=N=O: **{NO2+}** (16 valence electrons like {CO2}, no lone pair on N). The symmetric stretch, 1396, does not change the dipole: only Raman. The antisymmetric stretch, 2360, and the bend, 570, do: only infrared.
+= 没有共同的谱带，说明有**反演中心**。第二种离子是直线形，O=N=O：**{NO2+}**（和 {CO2} 一样有 16 个价电子，N 上没有孤对电子）。对称伸缩 1396 不改变偶极：只有拉曼。反对称伸缩 2360 和弯曲 570 改变偶极：只有红外。
+
+The first ion is bent: **{NO2-}** (18 electrons, a lone pair on N), C_{2v}. Its vibrations are 2A_1 + B_2, as in water, and all three are active in both spectra.
+= 第一种离子是弯的：**{NO2-}**（18 个电子，N 上有一对孤对电子），C_{2v}。它的振动是 2A_1 + B_2，和水一样，三种在两种光谱里都有活性。
+
+The number of vibrations also fits: 3·3 − 5 = 4 for the linear ion, but the bend counts twice and gives one band.
+= 振动的数目也相符：直线形离子是 3·3 − 5 = 4，但弯曲算两次，只给出一条谱带。
+
+How many bands do you expect in the infrared and in the Raman spectrum of (a) nitrate, {NO3-} (D_{3h}), and (b) chlorate, {ClO3-} (C_{3v})? For D_{3h} use the classes E, 2C_3, 3C_2, σ_h, 2S_3, 3σ_v. In D_{3h}, E′ contains (x, y) and products, A_2″ contains z, A_1′ contains products.
+= 你预期下列离子在红外和拉曼光谱里各有几条谱带？(a) 硝酸根 {NO3-}（D_{3h}） (b) 氯酸根 {ClO3-}（C_{3v}）。对 D_{3h} 用 E、2C_3、3C_2、σ_h、2S_3、3σ_v 各类。在 D_{3h} 里，E′ 含有 (x, y) 和乘积，A_2″ 含有 z，A_1′ 含有乘积。
+
+like W3.9–3.11
+= 仿 W3.9–3.11
+
+(a) **Atoms in place:** 4, 1, 2, 4, 1, 2. **Times the factors** 3, 0, −1, 1, −2, 1: (12, 0, −2, 4, −2, 2). **Reduced:** A_1′ + A_2′ + 3E′ + 2A_2″ + E″, together 12.
+= (a) **留在原处的原子：** 4, 1, 2, 4, 1, 2。**乘上系数** 3, 0, −1, 1, −2, 1：(12, 0, −2, 4, −2, 2)。**约化：** A_1′ + A_2′ + 3E′ + 2A_2″ + E″，一共 12。
+
+Shifts: E′ + A_2″. Turns: A_2′ + E″. **Vibrations: A_1′ + 2E′ + A_2″** (1 + 4 + 1 = 6 = 3·4 − 6).
+= 平移：E′ + A_2″。转动：A_2′ + E″。**振动：A_1′ + 2E′ + A_2″**（1 + 4 + 1 = 6 = 3·4 − 6）。
+
+Infrared: 2E′ + A_2″, **3 bands**. Raman: A_1′ + 2E′, **3 bands**. Two of them appear in both.
+= 红外：2E′ + A_2″，**3 条谱带**。拉曼：A_1′ + 2E′，**3 条谱带**。其中两条在两者里都出现。
+
+(b) **Atoms in place** for E, 2C_3, 3σ_v: 4, 1, 2. The row is (12, 0, 2) = 3A_1 + A_2 + 4E. Take away A_1 + E (shifts) and A_2 + E (turns): **2A_1 + 2E**. A_1 and E are active in both: **4 bands in each spectrum**, at the same places.
+= (b) 对 E、2C_3、3σ_v，**留在原处的原子**：4, 1, 2。这一行是 (12, 0, 2) = 3A_1 + A_2 + 4E。减去 A_1 + E（平移）和 A_2 + E（转动）：**2A_1 + 2E**。A_1 和 E 在两者里都有活性：**每种光谱 4 条谱带**，位置相同。
+
+So the lone pair on chlorine shows itself in the spectrum: one more band, and all bands coincide.
+= 所以氯上的孤对电子在光谱里露了面：多一条谱带，而且所有谱带都重合。
+
+In {[Fe(CO)4(PPh3)]}, a trigonal bipyramid, the phosphine can be axial or equatorial. The infrared spectrum shows three CO bands, near 2050, 1980 and 1945 cm^{−1}. Where is the phosphine? Show the reduction.
+= 在三角双锥 {[Fe(CO)4(PPh3)]} 里，膦可以在轴向或赤道面。红外光谱显示三条 CO 谱带，接近 2050、1980 和 1945 cm^{−1}。膦在哪里？写出约化过程。
+
+like Weller 3.5(c)
+= 仿 Weller 3.5(c)
+
+**Axial phosphine, C_{3v}.** One CO lies on the axis, three stand around it. The row for E, 2C_3, 3σ_v is (4, 1, 2). A_1: (4 + 2 + 6)/6 = 2. A_2: (4 + 2 − 6)/6 = 0. E: (8 − 2 + 0)/6 = 1. So 2A_1 + E, all infrared active: **3 bands**.
+= **膦在轴向，C_{3v}。** 一个 CO 在轴上，三个围着它。对 E、2C_3、3σ_v，这一行是 (4, 1, 2)。A_1：(4 + 2 + 6)/6 = 2。A_2：(4 + 2 − 6)/6 = 0。E：(8 − 2 + 0)/6 = 1。所以是 2A_1 + E，都有红外活性：**3 条谱带**。
+
+**Equatorial phosphine, C_{2v}.** The axis runs along Fe–P. The two axial CO lie in one plane, the two equatorial CO in the other: (4, 0, 2, 2) = 2A_1 + B_1 + B_2: **4 bands**.
+= **膦在赤道面，C_{2v}。** 轴沿着 Fe–P。两个轴向 CO 在一个镜面里，两个赤道 CO 在另一个里：(4, 0, 2, 2) = 2A_1 + B_1 + B_2：**4 条谱带**。
+
+Three bands fit the **axial** isomer. On average the bands also lie lower than those of {Fe(CO)5} (2022 and 2000), because the phosphine gives more electrons to iron, and iron passes them on to 2π^{∗} of CO.
+= 三条谱带符合**轴向**异构体。平均来看，谱带也比 {Fe(CO)5} 的（2022 和 2000）低，因为膦给铁更多电子，铁又把它们传到 CO 的 2π^{∗} 里。
+
+Order of topics, section numbers and notation follow M. Weller et al., *Inorganic Chemistry*, 8th ed. (Oxford, 2025), chapter 3. Character tables are mathematics and the same in every book. The vibration frequencies of water are the usual gas-phase values. The explanations, drawings and problems were written for these notes.
+= 主题的次序、节的编号和符号都按照 M. Weller 等人的 *Inorganic Chemistry*，第 8 版（Oxford，2025），第 3 章。特征标表是数学，在每本书里都一样。水的振动频率是常用的气相数值。讲解、图和题目都是为这些笔记写的。

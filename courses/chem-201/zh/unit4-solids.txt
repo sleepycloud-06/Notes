@@ -1,0 +1,1515 @@
+// The Chinese of chem-201/unit4-solids.html: a text of the note, and below it its Chinese. See AGENTS.md, “English and Chinese”.
+
+Chem 201 · Study note · Weller chapter 4
+= Chem 201 · 学习笔记 · Weller 第 4 章
+
+Unit 4: Simple Solids
+= 第 4 单元：简单固体
+
+Most inorganic compounds are not molecules. They are crystals, in which one small pattern repeats without end. This unit shows how to read such a pattern, why salts choose one structure and not another, how much energy holds them together, and why copper conducts, silicon conducts a little and diamond not at all.
+= 大多数无机化合物不是分子。它们是晶体，一个小小的图案无休止地重复。这个单元教你怎样读这样的图案，盐为什么选这种结构而不选那种，要多少能量才能把它们拆开，以及为什么铜导电，硅只导一点，金刚石完全不导。
+
+Follows the order of topics in Weller, Rourke, Armstrong, Lancaster and Overton, *Inorganic Chemistry*, 8th ed., chapter 4, with some topics of chapter 25. A tag such as **Weller 4.9** names the section to read alongside. The blocks marked 讲解 explain each idea once more in Chinese, and the last section has new problems in exam style.
+= 主题的次序按照 Weller、Rourke、Armstrong、Lancaster 和 Overton 的 *Inorganic Chemistry*，第 8 版，第 4 章，加上第 25 章的一些主题。**Weller 4.9** 这样的标记告诉你该同时读哪一节。标着“讲解”的部分把每个想法换一种说法再讲一遍，最后一节是考试风格的新题。
+
+**You need** ionic radii and ionization energies ([Unit 1](https://sleepycloud-06.github.io/Notes/courses/chem-201/unit1-atoms.html)) and the idea of bonding and antibonding orbitals ([Unit 2](https://sleepycloud-06.github.io/Notes/courses/chem-201/unit2-molecular-orbitals.html)).
+= **你需要**离子半径和电离能（[第 1 单元](https://sleepycloud-06.github.io/Notes/courses/chem-201/unit1-atoms.html)），以及成键和反键轨道的概念（[第 2 单元](https://sleepycloud-06.github.io/Notes/courses/chem-201/unit2-molecular-orbitals.html)）。
+
+**By the end** you can count the atoms in a unit cell and find an element from its density, name the common ionic structures and say which holes are filled, calculate a lattice enthalpy in three ways, and explain conductivity with bands.
+= **学完之后**，你能数出晶胞里的原子，由密度找出元素，说出常见离子结构的名称和填了哪些空隙，用三种办法计算晶格焓，并用能带解释导电性。
+
+**The idea in one line:** big ions pack like oranges in a box, small ions sit in the holes, and attraction between opposite charges pays for it all.
+= **一句话说完：** 大离子像箱子里的橙子一样堆放，小离子坐在空隙里，这一切的代价由相反电荷的吸引来支付。
+
+**How the unit hangs together:** sections 1 and 2 are about packing spheres. Section 3 fills the holes and gets the ionic structures. Section 4 is about energy, section 5 about mistakes in the crystal, and section 6 about electrons that move. Section 7 has longer problems.
+= **这个单元怎样连起来：** 第 1 和 2 节讲球的堆积。第 3 节填充空隙，得到离子结构。第 4 节讲能量，第 5 节讲晶体里的差错，第 6 节讲移动的电子。第 7 节是较长的题。
+
+**Useful numbers:** N_A = 6.022 × 10^{23} mol^{−1}, 1 pm = 10^{−10} cm, and 1 pm^3 = 10^{−30} cm^3.
+= **有用的数：** N_A = 6.022 × 10^{23} mol^{−1}，1 pm = 10^{−10} cm，1 pm^3 = 10^{−30} cm^3。
+
+**Where it goes on:** [Unit 20](https://sleepycloud-06.github.io/Notes/courses/chem-201/unit20-solid-state.html) has many more solids and how they are made, [Unit 23](https://sleepycloud-06.github.io/Notes/courses/chem-201/unit23-nano-and-porous.html) tiny and porous ones, and [Unit 24](https://sleepycloud-06.github.io/Notes/courses/chem-201/unit24-energy.html) what they are used for.
+= **往后去哪里：** [第 20 单元](https://sleepycloud-06.github.io/Notes/courses/chem-201/unit20-solid-state.html)有更多固体和它们的制法，[第 23 单元](https://sleepycloud-06.github.io/Notes/courses/chem-201/unit23-nano-and-porous.html)讲微小的和多孔的固体，[第 24 单元](https://sleepycloud-06.github.io/Notes/courses/chem-201/unit24-energy.html)讲它们的用途。
+
+// ---------- Unit cells ----------
+
+Unit cells
+= 晶胞
+
+Weller 4.1, 4.7 · the smallest piece of the pattern
+= Weller 4.1、4.7 · 图案的最小一块
+
+The box that repeats
+= 不断重复的盒子
+
+A wallpaper has a pattern that repeats. To describe the whole wall, you only need one tile and the instruction “put it next to itself again and again”. For a crystal this tile is a small box, the **unit cell**.
+= 墙纸有重复的图案。要描述整面墙，你只需要一小块，再加上一句“一次又一次地把它放在自己旁边”。对晶体来说，这一小块是一个小盒子，即**晶胞**（unit cell）。
+
+The simplest boxes are cubes. There are three kinds, which differ in where else the same atom sits.
+= 最简单的盒子是立方体。有三种，区别在于同样的原子还待在哪里。
+
+primitive (P)
+= 简单立方 (P)
+
+1 atom per cell
+= 每个晶胞 1 个原子
+
+body-centered (I)
+= 体心立方 (I)
+
+2 atoms per cell
+= 每个晶胞 2 个原子
+
+face-centered (F)
+= 面心立方 (F)
+
+4 atoms per cell
+= 每个晶胞 4 个原子
+
+The three cubic cells. Blue atoms are the same kind of atom as the green ones; the color only shows the extra places.
+= 三种立方晶胞。蓝色原子与绿色原子是同一种原子；颜色只是标出多出来的位置。
+
+Count the atoms with care, because atoms at the border belong to several cells at once.
+= 数原子要小心，因为边界上的原子同时属于好几个晶胞。
+
+corner
+= 顶点
+
+edge
+= 棱
+
+face
+= 面
+
+inside
+= 内部
+
+Which part of an atom belongs to one cell.
+= 一个原子有多大部分属于一个晶胞。
+
+**Primitive:** 8 × 1/8 = **1** atom.
+= **简单立方：** 8 × 1/8 = **1** 个原子。
+
+**Body-centered:** 8 × 1/8 + 1 = **2** atoms.
+= **体心立方：** 8 × 1/8 + 1 = **2** 个原子。
+
+**Face-centered:** 8 × 1/8 + 6 × 1/2 = **4** atoms.
+= **面心立方：** 8 × 1/8 + 6 × 1/2 = **4** 个原子。
+
+From the cell to the density
+= 从晶胞到密度
+
+A unit cell is a tiny piece of the substance with the same density as the whole. Mass divided by volume gives:
+= 晶胞是物质的极小一块，密度与整块相同。质量除以体积得到：
+
+Density of a cubic crystal: ρ = Z × M/(N_A × a^3)
+= 立方晶体的密度：ρ = Z × M/(N_A × a^3)
+
+Here Z is the number of atoms (or formula units) in the cell, M the molar mass and a the edge of the cube. The edge comes from X-ray diffraction. So with a balance and an X-ray tube you can weigh atoms.
+= 这里 Z 是晶胞里的原子数（或化学式单元数），M 是摩尔质量，a 是立方体的棱长。棱长来自 X 射线衍射。所以用一架天平和一支 X 射线管，你就能称原子。
+
+Which metal is it?
+= 是哪种金属？
+
+A metal crystallizes face-centered cubic with a = 408.6 pm. Its density is 10.5 g/cm^3.
+= 一种金属以面心立方结晶，a = 408.6 pm。它的密度是 10.5 g/cm^3。
+
+**Volume of the cell:** a = 4.086 × 10^{−8} cm, so a^3 = 6.822 × 10^{−23} cm^3.
+= **晶胞体积：** a = 4.086 × 10^{−8} cm，所以 a^3 = 6.822 × 10^{−23} cm^3。
+
+**Mass of the cell:** 10.5 × 6.822 × 10^{−23} = 7.163 × 10^{−22} g. This is the mass of 4 atoms.
+= **晶胞质量：** 10.5 × 6.822 × 10^{−23} = 7.163 × 10^{−22} g。这是 4 个原子的质量。
+
+**Molar mass:** 7.163 × 10^{−22}/4 × 6.022 × 10^{23} = **107.8 g/mol**.
+= **摩尔质量：** 7.163 × 10^{−22}/4 × 6.022 × 10^{23} = **107.8 g/mol**。
+
+**Answer:** silver (107.9 g/mol).
+= **答案：** 银（107.9 g/mol）。
+
+Atoms that touch
+= 互相接触的原子
+
+If you know where the atoms touch, you can get the radius from the edge.
+= 如果知道原子在哪里接触，就能由棱长得到半径。
+
+**Primitive:** along the edge. a = 2r.
+= **简单立方：** 沿着棱。a = 2r。
+
+**Body-centered:** along the diagonal through the cube, which has the length √3 a. √3 a = 4r.
+= **体心立方：** 沿着立方体的体对角线，长度是 √3 a。√3 a = 4r。
+
+**Face-centered:** along the diagonal of a face, length √2 a. √2 a = 4r.
+= **面心立方：** 沿着面对角线，长度是 √2 a。√2 a = 4r。
+
+For copper, a = 361.5 pm and the cell is face-centered. r = √2 × 361.5/4 = **128 pm**. For tungsten, a = 316.5 pm and the cell is body-centered. r = √3 × 316.5/4 = **137 pm**.
+= 对铜，a = 361.5 pm，晶胞是面心的。r = √2 × 361.5/4 = **128 pm**。对钨，a = 316.5 pm，晶胞是体心的。r = √3 × 316.5/4 = **137 pm**。
+
+These two radii are not quite comparable. An atom with fewer neighbors sits a little closer to each of them, so it looks smaller. Before you compare metals with different packings, correct all radii to 12 neighbors.
+= 这两个半径不能直接比较。邻居较少的原子离每个邻居稍近一点，所以看起来较小。在比较堆积方式不同的金属之前，先把所有半径换算成 12 个邻居的。
+
+neighbors
+= 邻居数
+
+relative radius
+= 相对半径
+
+Goldschmidt’s correction. Tungsten with 12 neighbors would have 137/0.97 = 141 pm.
+= Goldschmidt 校正。钨如果有 12 个邻居，会是 137/0.97 = 141 pm。
+
+Seen from above: projections
+= 从上面看：投影图
+
+A crystal is hard to draw in three dimensions. There is a simpler way. Look at the cell from above, draw the atoms flat on a square, and write the **height** beside each one as a fraction of the edge: 0 is the floor, ½ the middle, 1 the roof. An atom on the floor comes back on the roof, because there the next box begins. So both are written: (0,1).
+= 在三维里画晶体很难。有个更简单的办法。从上面看晶胞，把原子平画在一个正方形上，旁边写上**高度**，用棱长的几分之几表示：0 是地板，½ 是中间，1 是天花板。地板上的原子会在天花板上再次出现，因为那里开始下一个盒子。所以两者都写：(0,1)。
+
+face-centered metal
+= 面心立方金属
+
+zinc blende, ZnS
+= 闪锌矿，ZnS
+
+numbers: height above the floor, as a fraction of the edge
+= 数字：离地板的高度，用棱长的几分之几表示
+
+Green: anions or metal atoms. Blue: cations. For the corners the height is written only once.
+= 绿色：阴离子或金属原子。蓝色：阳离子。四个角的高度只写了一次。
+
+The place of an atom is given by three such fractions, its **fractional coordinates** (x, y, z). The center of the cell is (½, ½, ½), the middle of the floor (½, ½, 0).
+= 原子的位置用三个这样的分数给出，即它的**分数坐标**（fractional coordinates）(x, y, z)。晶胞的中心是 (½, ½, ½)，地板的中央是 (½, ½, 0)。
+
+Read the projection of zinc blende
+= 读闪锌矿的投影图
+
+**Sulfur (green).** Corners: 8 × 1/8 = 1. Middle of floor and roof: 2 × 1/2 = 1. The four at height ½ lie in the side faces: 4 × 1/2 = 2. Together **4**.
+= **硫（绿色）。** 顶点：8 × 1/8 = 1。地板和天花板的中央：2 × 1/2 = 1。高度 ½ 的四个在侧面上：4 × 1/2 = 2。一共 **4** 个。
+
+**Zinc (blue).** All four lie inside the cell: **4**.
+= **锌（蓝色）。** 四个都在晶胞里面：**4** 个。
+
+**Formula:** {Zn4S4}, so ZnS, with four formula units per cell.
+= **化学式：** {Zn4S4}，即 ZnS，每个晶胞四个化学式单元。
+
+**Neighbors of the zinc atom at (¼, ¼, ¼):** sulfur at (0, 0, 0), (½, ½, 0), (½, 0, ½) and (0, ½, ½). Four neighbors, a tetrahedron.
+= **(¼, ¼, ¼) 处锌原子的邻居：** (0, 0, 0)、(½, ½, 0)、(½, 0, ½) 和 (0, ½, ½) 处的硫。四个邻居，一个四面体。
+
+**“The unit cell has eight atoms, because I see eight corners.”** Each corner atom belongs to eight cells. One cell owns one atom in total.
+= **“晶胞有八个原子，因为我看到八个顶点。”** 每个顶点原子属于八个晶胞。一个晶胞总共只拥有一个原子。
+
+**“In a body-centered cell the corner atoms touch.”** They do not. The atom in the middle holds them apart.
+= **“体心晶胞里顶点的原子互相接触。”** 不接触。中间的原子把它们撑开了。
+
+**“Cesium chloride is body-centered.”** The atom in the middle must be the *same* as the one at the corner. In CsCl it is a different ion, so the lattice is primitive.
+= **“氯化铯是体心的。”** 中间的原子必须与顶点上的*相同*。在 CsCl 里它是另一种离子，所以晶格是简单的。
+
+**“The unit cell is a molecule.”** It is only a way of cutting the pattern. You could start the box at another point.
+= **“晶胞就是分子。”** 它只是切割图案的一种方式。你可以从别的点开始画盒子。
+
+Three cubic cells
+= 三种立方晶胞
+
+shares
+= 分摊
+
+corner 1/8, edge 1/4, face 1/2, inside 1
+= 顶点 1/8，棱 1/4，面 1/2，内部 1
+
+touching
+= 接触
+
+Density
+= 密度
+
+Density from the cell: ρ = Z M/(N_A a^3)
+= 由晶胞求密度：ρ = Z M/(N_A a^3)
+
+units
+= 单位
+
+a in cm: 1 pm = 10^{−10} cm
+= a 用 cm：1 pm = 10^{−10} cm
+
+Iron at room temperature is body-centered cubic with a = 286.6 pm. Calculate its density and its metallic radius.
+= 室温下的铁是体心立方，a = 286.6 pm。计算它的密度和金属半径。
+
+formula
+= 公式
+
+ρ = 2 × 55.85/(6.022 × 10^{23} × (2.866 × 10^{−8})^3) = 111.7/14.18 = **7.88 g/cm^3**. r = √3 × 286.6/4 = **124 pm**.
+= ρ = 2 × 55.85/(6.022 × 10^{23} × (2.866 × 10^{−8})^3) = 111.7/14.18 = **7.88 g/cm^3**。r = √3 × 286.6/4 = **124 pm**。
+
+A cubic oxide has metal ions at the corners and in the middle of all faces, and oxide ions in the middle of all edges and in the center. Find its formula.
+= 一种立方氧化物的金属离子在顶点和所有面的中央，氧离子在所有棱的中点和中心。求它的化学式。
+
+count
+= 数一数
+
+Metal: 8/8 + 6/2 = 4. Oxide: 12/4 + 1 = 4. The formula is **MO**, with four formula units in the cell. This is the rock salt structure.
+= 金属：8/8 + 6/2 = 4。氧：12/4 + 1 = 4。化学式是 **MO**，晶胞里有四个化学式单元。这就是岩盐结构。
+
+Rhenium oxide has Re at the corners of a cube and O in the middle of the edges. Formula and neighbors of Re?
+= 氧化铼的 Re 在立方体的顶点，O 在棱的中点。化学式是什么？Re 有哪些邻居？
+
+Re: 1. O: 12/4 = 3. **{ReO3}**. Each Re at a corner has six edges around it, so six O: an octahedron.
+= Re：1。O：12/4 = 3。**{ReO3}**。顶点上的每个 Re 周围有六条棱，所以有六个 O：八面体。
+
+A metal has a density of 10.28 g/cm^3 and a cubic cell with a = 314.7 pm. It is molybdenum (95.95 g/mol). Is the cell body-centered or face-centered?
+= 一种金属的密度是 10.28 g/cm^3，立方晶胞的 a = 314.7 pm。它是钼（95.95 g/mol）。晶胞是体心还是面心？
+
+turn it round
+= 反过来算
+
+Z = ρ N_A a^3/M = 10.28 × 6.022 × 10^{23} × 3.117 × 10^{−23}/95.95 = 192.9/95.95 = **2.0**. Body-centered.
+= Z = ρ N_A a^3/M = 10.28 × 6.022 × 10^{23} × 3.117 × 10^{−23}/95.95 = 192.9/95.95 = **2.0**。体心。
+
+What fraction of a body-centered cubic cell is filled by spheres that touch?
+= 体心立方晶胞有多大比例被互相接触的球占据？
+
+harder
+= 较难
+
+Two spheres of volume 4πr^3/3 in a cube with a = 4r/√3. Fraction = (8πr^3/3)/(64 r^3/(3√3)) = π√3/8 = **0.68**. The same calculation gives 0.52 for the primitive and 0.74 for the face-centered cell.
+= 边长 a = 4r/√3 的立方体里有两个体积为 4πr^3/3 的球。比例 = (8πr^3/3)/(64 r^3/(3√3)) = π√3/8 = **0.68**。同样的计算对简单立方给出 0.52，对面心立方给出 0.74。
+
+// ---------- Close packing and holes ----------
+
+Close packing and holes
+= 密堆积和空隙
+
+Weller 4.2–4.8 · oranges in a box
+= Weller 4.2–4.8 · 箱子里的橙子
+
+Two ways to stack
+= 两种堆法
+
+Most metals behave like hard balls that attract each other. They want as many neighbors as possible. In one flat layer, each ball touches six others. The next layer lies in the hollows of the first one. For the third layer there is a choice.
+= 大多数金属表现得像互相吸引的硬球。它们想要尽可能多的邻居。在一个平层里，每个球挨着六个别的球。下一层放在第一层的凹坑里。第三层就有选择了。
+
+ABA … : hexagonal (hcp)
+= ABA …：六方 (hcp)
+
+ABC … : cubic (ccp)
+= ABC …：立方 (ccp)
+
+gray: layer A, green: layer B, blue: third layer
+= 灰色：A 层，绿色：B 层，蓝色：第三层
+
+The third layer lies above the first one (ABA) or above the hollows that are still free (ABC).
+= 第三层在第一层的正上方（ABA），或在仍然空着的凹坑上方（ABC）。
+
+**ABABAB …** is **hexagonal close packing (hcp)**: Mg, Zn, Ti, Co.
+= **ABABAB …** 是**六方密堆积**（hexagonal close packing，hcp）：Mg、Zn、Ti、Co。
+
+**ABCABC …** is **cubic close packing (ccp)**. It is the same thing as the face-centered cubic cell, seen along the diagonal of the cube: Cu, Ag, Au, Al, Ni.
+= **ABCABC …** 是**立方密堆积**（cubic close packing，ccp）。它就是沿立方体对角线看的面心立方晶胞：Cu、Ag、Au、Al、Ni。
+
+Both fill 74% of the space. No arrangement of equal spheres is denser. In both, each atom has **12 neighbors**: six in its own layer, three above and three below.
+= 两者都填满 74% 的空间。相同的球没有更密的排法。在两者里，每个原子都有 **12 个邻居**：同层六个，上面三个，下面三个。
+
+Some metals are body-centered: Fe, Cr, W and all alkali metals. Here each atom has 8 neighbors and six more that are only a little further away. This packing fills 68%.
+= 有些金属是体心的：Fe、Cr、W 和所有碱金属。这里每个原子有 8 个邻居，还有六个只稍远一点。这种堆积填满 68%。
+
+Heat and pressure change the packing
+= 温度和压强改变堆积
+
+Many substances change their structure when they are heated or squeezed. This is called **polymorphism**. Two simple rules help.
+= 许多物质在加热或加压时改变结构。这叫作**多晶型现象**（polymorphism）。两条简单的规则有帮助。
+
+**High pressure** favors the denser structure with more neighbors. **High temperature** usually favors the more open structure, in which atoms have more freedom to vibrate.
+= **高压**有利于较密、邻居较多的结构。**高温**通常有利于较敞开的结构，那里原子振动得更自由。
+
+Titanium is hexagonal close-packed at room temperature and body-centered above 882 °C. Salts follow the same rules. At high pressure RbCl gives up the rock salt structure (6 neighbors) for the cesium chloride structure (8 neighbors). And CsCl itself changes the other way, to rock salt, when it is heated above about 450 °C.
+= 钛在室温下是六方密堆积，882 °C 以上是体心立方。盐遵循同样的规则。高压下 RbCl 放弃岩盐结构（6 个邻居），改用氯化铯结构（8 个邻居）。而 CsCl 本身在约 450 °C 以上朝相反方向变化，变成岩盐结构。
+
+The holes
+= 空隙
+
+Even the best packing leaves 26% empty. The gaps have only two shapes.
+= 即使最好的堆积也留下 26% 的空处。空隙只有两种形状。
+
+octahedral hole
+= 八面体空隙
+
+six neighbors, 0.414 r
+= 六个邻居，0.414 r
+
+tetrahedral hole
+= 四面体空隙
+
+four neighbors, 0.225 r
+= 四个邻居，0.225 r
+
+The blue spheres show the largest ball that fits into a hole between spheres of radius r.
+= 蓝球表示半径为 r 的球之间的空隙里放得下的最大的球。
+
+An **octahedral hole** lies between six spheres, a **tetrahedral hole** between four. The tetrahedral hole is smaller, but there are twice as many.
+= **八面体空隙**在六个球之间，**四面体空隙**在四个球之间。四面体空隙较小，但数目多一倍。
+
+N close-packed spheres -> **N octahedral holes** and **2N tetrahedral holes**
+= N 个密堆积的球 -> **N 个八面体空隙**和 **2N 个四面体空隙**
+
+This rule is the key to the next section. Most ionic structures are nothing but close-packed large ions with small ions in some of the holes.
+= 这条规则是下一节的钥匙。大多数离子结构不过是大离子密堆积，小离子坐在其中一些空隙里。
+
+Where are the holes in a face-centered cell?
+= 面心晶胞里的空隙在哪里？
+
+**Octahedral holes:** one in the center of the cube and one in the middle of each edge. 1 + 12/4 = **4**.
+= **八面体空隙：** 立方体中心一个，每条棱的中点一个。1 + 12/4 = **4**。
+
+**Tetrahedral holes:** one in the middle of each of the eight small cubes. All lie inside: **8**.
+= **四面体空隙：** 八个小立方体的中央各一个。都在里面：**8**。
+
+**Compare** with the four spheres of the cell: 4 : 4 : 8 = 1 : 1 : 2. The rule holds.
+= 与晶胞的四个球**比较**：4 : 4 : 8 = 1 : 1 : 2。规则成立。
+
+Alloys
+= 合金
+
+When two metals are melted together, the atoms may replace each other or fill holes.
+= 两种金属熔在一起时，原子可以互相取代，或者填进空隙。
+
+In a **substitutional** alloy one metal takes the places of the other. This works if the radii differ by less than about 15%, the crystal structures are the same and the electronegativities are similar. Copper (128 pm) and nickel (125 pm) mix in every ratio.
+= 在**置换**合金（substitutional alloy）里，一种金属占据另一种的位置。条件是半径相差不到约 15%，晶体结构相同，电负性相近。铜（128 pm）和镍（125 pm）能以任何比例混合。
+
+In an **interstitial** alloy small atoms, such as C, N or B, sit in the holes. Steel is iron with a little carbon in octahedral holes. The carbon atoms stop the layers from gliding, so steel is hard.
+= 在**间隙**合金（interstitial alloy）里，C、N 或 B 这样的小原子坐在空隙里。钢就是八面体空隙里有少量碳的铁。碳原子阻止各层滑动，所以钢很硬。
+
+If the electronegativities are very different, electrons move, and a compound forms: NaTl is an example of a **Zintl phase**, with {Na+} and a network of {Tl-}.
+= 如果电负性相差很大，电子就会转移，形成化合物：NaTl 是 **Zintl 相**的例子，含有 {Na+} 和 {Tl-} 的网络。
+
+**“hcp and ccp have different densities.”** The packing fraction is the same, 74%. Only the order of the layers is different.
+= **“hcp 和 ccp 的密度不同。”** 空间占有率相同，都是 74%。只是层的次序不同。
+
+**“Face-centered and cubic close-packed are two structures.”** They are one structure with two names.
+= **“面心立方和立方密堆积是两种结构。”** 它们是同一种结构的两个名称。
+
+**“High temperature gives the dense structure, because atoms move closer.”** Heat makes them move *more*, and that needs room.
+= **“高温给出较密的结构，因为原子靠得更近。”** 热使它们*动得*更厉害，那需要空间。
+
+**“There are more octahedral holes, because they are bigger.”** Tetrahedral holes are smaller and twice as many.
+= **“八面体空隙更多，因为它们更大。”** 四面体空隙较小，数目多一倍。
+
+Stacking
+= 堆积
+
+hcp: Mg, Zn, Ti, Co
+= hcp：Mg、Zn、Ti、Co
+
+ccp = face-centered cubic: Cu, Ag, Au, Al, Ni
+= ccp = 面心立方：Cu、Ag、Au、Al、Ni
+
+neighbors and filling
+= 邻居数和占有率
+
+ccp and hcp 12 and 74%; bcc 8 and 68%; primitive 6 and 52%
+= ccp 和 hcp 12 个，74%；bcc 8 个，68%；简单立方 6 个，52%
+
+Holes
+= 空隙
+
+for N spheres
+= 对 N 个球
+
+N octahedral holes, 2N tetrahedral holes
+= N 个八面体空隙，2N 个四面体空隙
+
+in the ccp cell
+= 在 ccp 晶胞里
+
+octahedral: center and edges; tetrahedral: the eight small cubes
+= 八面体空隙：中心和棱；四面体空隙：八个小立方体
+
+Heat and pressure
+= 温度和压强
+
+high pressure
+= 高压
+
+denser, more neighbors
+= 更密，邻居更多
+
+high temperature
+= 高温
+
+more open, fewer neighbors
+= 更敞开，邻居更少
+
+Iron is body-centered at room temperature and at 1 bar. What do you expect at very high pressure?
+= 铁在室温和 1 bar 下是体心立方。你预期在非常高的压强下会怎样？
+
+rule
+= 规则
+
+The packing with 74% filling. Above about 13 GPa iron becomes **hexagonal close-packed**. The solid inner core of the Earth probably consists of this form.
+= 占有率 74% 的那种堆积。约 13 GPa 以上，铁变成**六方密堆积**。地球的固态内核可能就由这种形式组成。
+
+A compound of A and B has close-packed B atoms. A fills (a) all octahedral holes, (b) all tetrahedral holes, (c) half of the tetrahedral holes, (d) one third of the octahedral holes. Give the formulas.
+= A 和 B 的化合物里，B 原子密堆积。A 填满 (a) 全部八面体空隙，(b) 全部四面体空隙，(c) 一半四面体空隙，(d) 三分之一八面体空隙。写出化学式。
+
+count holes
+= 数空隙
+
+How could an {AB3} compound be built with A in tetrahedral holes only?
+= 如果 A 只在四面体空隙里，怎样搭出化合物 {AB3}？
+
+the same, reversed
+= 同样的问题，反过来
+
+A : B = 1 : 3 = N/3 for N atoms of B. There are 2N tetrahedral holes, so the fraction is (N/3)/2N = **1/6**.
+= A : B = 1 : 3，即对 N 个 B 原子有 N/3 个 A。四面体空隙有 2N 个，所以比例是 (N/3)/2N = **1/6**。
+
+Will copper (128 pm, ccp, 1.90) form a full range of alloys with silver (144 pm, ccp, 1.93)? And with sodium (186 pm, bcc, 0.93)?
+= 铜（128 pm，ccp，1.90）能与银（144 pm，ccp，1.93）以任何比例形成合金吗？与钠（186 pm，bcc，0.93）呢？
+
+the three conditions
+= 三个条件
+
+Silver has the same structure and the same electronegativity, but its atoms are 12.5% larger (16/128), close to the limit. In fact the two metals dissolve in each other only to a small extent when cold. Sodium differs in everything: **no mixing**.
+= 银的结构相同，电负性也相同，但它的原子大 12.5%（16/128），接近极限。实际上两种金属在低温下只能少量互溶。钠处处不同：**不混合**。
+
+Show that the largest sphere that fits into an octahedral hole has the radius 0.414 r.
+= 证明八面体空隙里放得下的最大的球，半径是 0.414 r。
+
+Look at the square of four spheres around the hole. They touch along the edge, so the edge is 2r. The diagonal is 2√2 r. It must hold r + 2x + r. So 2x = 2√2 r − 2r, and x = (√2 − 1) r = **0.414 r**.
+= 看空隙周围四个球组成的正方形。它们沿着边接触，所以边长是 2r。对角线是 2√2 r。它必须容纳 r + 2x + r。所以 2x = 2√2 r − 2r，x = (√2 − 1) r = **0.414 r**。
+
+// ---------- Ionic structures ----------
+
+Ionic structures
+= 离子结构
+
+Weller 4.9–4.10 · small ions in the holes of large ones
+= Weller 4.9–4.10 · 小离子在大离子的空隙里
+
+Four structures to know by heart
+= 要记在心里的四种结构
+
+In a salt the large ions, mostly the anions, form the packing. The small ions sit in the holes. Say which packing and which holes, and you have described the structure.
+= 在盐里，大离子（多半是阴离子）组成堆积，小离子坐在空隙里。说出是哪种堆积、哪些空隙，你就描述了整个结构。
+
+rock salt, NaCl
+= 岩盐，NaCl
+
+cesium chloride, CsCl
+= 氯化铯，CsCl
+
+fluorite, CaF<tspan dy="3.4" font-size="9.6">2</tspan>
+= 萤石，CaF<tspan dy="3.4" font-size="9.6">2</tspan>
+
+Green: the larger ion (or sulfide, fluoride). Blue: the metal ion. The numbers give the neighbors of cation and anion.
+= 绿色：较大的离子（或硫、氟离子）。蓝色：金属离子。数字给出阳离子和阴离子的邻居数。
+
+structure
+= 结构
+
+packing
+= 堆积
+
+holes filled
+= 填充的空隙
+
+ccp anions
+= ccp 阴离子
+
+all octahedral
+= 全部八面体
+
+zinc blende,
+= 闪锌矿，
+
+½ tetrahedral
+= ½ 四面体
+
+wurtzite, ZnS
+= 纤锌矿，ZnS
+
+hcp anions
+= hcp 阴离子
+
+ccp cations
+= ccp 阳离子
+
+all tetrahedral
+= 全部四面体
+
+(by F<tspan dy="-4.7" font-size="9.6">−</tspan><tspan dy="4.7">)</tspan>
+= （由 F<tspan dy="-4.7" font-size="9.6">−</tspan><tspan dy="4.7"> 填）</tspan>
+
+nickel arsenide
+= 砷化镍
+
+hcp As
+= hcp As
+
+rutile, TiO<tspan dy="3.4" font-size="9.6">2</tspan>
+= 金红石，TiO<tspan dy="3.4" font-size="9.6">2</tspan>
+
+hcp O
+= hcp O
+
+(distorted)
+= （变形）
+
+½ octahedral
+= ½ 八面体
+
+primitive
+= 简单
+
+the center of
+= 立方体的
+
+the cube
+= 中心
+
+**Antifluorite** is fluorite with the roles exchanged: in {Li2O}, {Na2O} and {K2O} the metal ions fill all tetrahedral holes between the oxide ions.
+= **反萤石**就是角色互换的萤石：在 {Li2O}、{Na2O} 和 {K2O} 里，金属离子填满氧离子之间的全部四面体空隙。
+
+**Neighbors and formula** go together. In {AB2} the cation has twice as many neighbors as the anion: 8 : 4 or 6 : 3.
+= **邻居数和化学式**是绑在一起的。在 {AB2} 里，阳离子的邻居数是阴离子的两倍：8 : 4 或 6 : 3。
+
+Two more that matter today
+= 今天很重要的另外两种
+
+perovskite, ABO<tspan dy="3.4" font-size="9.6">3</tspan>
+= 钙钛矿，ABO<tspan dy="3.4" font-size="9.6">3</tspan>
+
+A brown, B blue, O green
+= A 棕色，B 蓝色，O 绿色
+
+pyrite, FeS<tspan dy="3.4" font-size="9.6">2</tspan><tspan dy="-3.4"> (one layer)</tspan>
+= 黄铁矿，FeS<tspan dy="3.4" font-size="9.6">2</tspan><tspan dy="-3.4">（一层）</tspan>
+
+Fe<tspan dy="-4.5" font-size="9.2">2+</tspan><tspan dy="4.5"> blue, S</tspan><tspan dy="3.2" font-size="9.2">2</tspan><tspan dy="-7.8" font-size="9.2">2−</tspan><tspan dy="4.5"> pairs green</tspan>
+= Fe<tspan dy="-4.5" font-size="9.2">2+</tspan><tspan dy="4.5"> 蓝色，S</tspan><tspan dy="3.2" font-size="9.2">2</tspan><tspan dy="-7.8" font-size="9.2">2−</tspan><tspan dy="4.5"> 对绿色</tspan>
+
+Perovskite and pyrite. The oxide ions and the pairs {S2^2-} play the part of the large anions.
+= 钙钛矿和黄铁矿。氧离子和 {S2^2-} 对扮演大阴离子的角色。
+
+**Perovskite, {ABO3}.** The small ion B has six oxide neighbors, the large ion A twelve. If B is a little too small for its place, it can sit off center, and the crystal becomes a tiny electric dipole. {BaTiO3} is used in capacitors for this reason. The best new solar cells use {CH3NH3PbI3}, a perovskite with iodide.
+= **钙钛矿**（perovskite）{ABO3}。小离子 B 有六个氧邻居，大离子 A 有十二个。如果 B 对它的位置来说稍小一点，它就能偏离中心，晶体成为微小的电偶极。{BaTiO3} 因此用在电容器里。最好的新型太阳能电池用的是 {CH3NH3PbI3}，一种含碘离子的钙钛矿。
+
+**Pyrite, {FeS2}.** The formula seems to say {Fe^4+} and 2 {S^2-}. Iron with four positive charges next to sulfide cannot be right, because sulfide would reduce it. The crystal shows pairs of sulfur atoms. So it is {Fe^2+} and {S2^2-}, disulfide, arranged like Na and Cl in rock salt.
+= **黄铁矿**（pyrite）{FeS2}。化学式似乎在说 {Fe^4+} 和 2 {S^2-}。带四个正电荷的铁挨着硫离子，这不可能对，因为硫离子会把它还原。晶体里看到的是成对的硫原子。所以它是 {Fe^2+} 和 {S2^2-}（二硫离子），排列方式像岩盐里的 Na 和 Cl。
+
+Count the ions in fluorite
+= 数萤石里的离子
+
+**{Ca^2+}** at the corners and faces: 8/8 + 6/2 = **4**.
+= **{Ca^2+}** 在顶点和面上：8/8 + 6/2 = **4**。
+
+**{F-}** in all eight small cubes: **8**.
+= **{F-}** 在全部八个小立方体里：**8**。
+
+**Formula:** {Ca4F8} = {CaF2}, four formula units per cell.
+= **化学式：** {Ca4F8} = {CaF2}，每个晶胞四个化学式单元。
+
+**Neighbors:** each {F-} touches the 4 {Ca^2+} of its small cube. By the formula, each {Ca^2+} has 4 × 8/4 = **8** {F-}.
+= **邻居：** 每个 {F-} 挨着自己那个小立方体的 4 个 {Ca^2+}。由化学式，每个 {Ca^2+} 有 4 × 8/4 = **8** 个 {F-}。
+
+Which structure will a salt choose?
+= 盐会选哪种结构？
+
+An ion wants many neighbors of the opposite charge, but the large ions must not bump into each other. A small cation between large anions rattles in a big hole. So the size ratio decides, at least roughly.
+= 离子想要许多带相反电荷的邻居，但大离子之间不能互相碰撞。小阳离子在大阴离子之间，会在大空隙里晃荡。所以由大小之比决定，至少大致如此。
+
+coordination number
+= 配位数
+
+r<tspan dy="3.2" font-size="9.2">small</tspan><tspan dy="-3.2">/r</tspan><tspan dy="3.2" font-size="9.2">large</tspan>
+= r<tspan dy="3.2" font-size="9.2">小</tspan><tspan dy="-3.2">/r</tspan><tspan dy="3.2" font-size="9.2">大</tspan>
+
+The radius ratio rule. The limits come from pure geometry.
+= 半径比规则。界限来自纯粹的几何。
+
+The rule works because of the holes: a hole with more neighbors is bigger. At a ratio of 0.414 the cation just fills an octahedral hole, and at 0.732 a cube.
+= 这条规则之所以有效，是因为空隙：邻居越多的空隙越大。比值为 0.414 时，阳离子正好填满八面体空隙，0.732 时正好填满立方体空隙。
+
+NaCl, CsCl, MgO and LiI
+= NaCl、CsCl、MgO 和 LiI
+
+Radii in pm: {Na+} 102, {Cs+} 167, {Mg^2+} 72, {Li+} 76, {Cl-} 181, {O^2-} 140, {I-} 220.
+= 半径（pm）：{Na+} 102、{Cs+} 167、{Mg^2+} 72、{Li+} 76、{Cl-} 181、{O^2-} 140、{I-} 220。
+
+**NaCl:** 102/181 = 0.56. Six neighbors, rock salt. ✓
+= **NaCl：** 102/181 = 0.56。六个邻居，岩盐。✓
+
+**CsCl:** 167/181 = 0.92. Eight neighbors. ✓
+= **CsCl：** 167/181 = 0.92。八个邻居。✓
+
+**MgO:** 72/140 = 0.51. Six, rock salt. ✓
+= **MgO：** 72/140 = 0.51。六个，岩盐。✓
+
+**LiI:** 76/220 = 0.35. The rule says four, but LiI has the **rock salt** structure. ✗
+= **LiI：** 76/220 = 0.35。规则说四个，但 LiI 是**岩盐**结构。✗
+
+The rule is right in little more than half of all cases. Ions are not hard balls, and covalent bonding adds its own wishes. ZnS has four neighbors mostly because Zn and S form covalent bonds in the four directions of sp^3 orbitals.
+= 这条规则只在略多于一半的情况下正确。离子不是硬球，共价键也有自己的愿望。ZnS 有四个邻居，主要是因为 Zn 和 S 沿 sp^3 轨道的四个方向形成共价键。
+
+**A better map.** The radius ratio knows only the sizes. A **structure map** also looks at the bond. It places each compound MX by two numbers: the difference in electronegativity, and the average principal quantum number of the two outer shells. Small atoms with a small difference form directed covalent bonds and have four neighbors (ZnS, SiC, GaAs). With a larger difference or with larger, softer atoms the ions get six neighbors, and then eight. So a line on the map separates 4 : 4 from 6 : 6 much more cleanly than the radius ratio does.
+= **更好的地图。** 半径比只知道大小。**结构图**（structure map）还考虑键。它用两个数给每种化合物 MX 定位：电负性之差，以及两个外层的平均主量子数。差很小的小原子形成有方向的共价键，有四个邻居（ZnS、SiC、GaAs）。差较大，或原子较大、较软时，离子有六个邻居，然后是八个。所以图上的一条线把 4 : 4 与 6 : 6 分得比半径比清楚得多。
+
+**“In fluorite the calcium ions sit in the holes.”** Here the *anions* are in the holes, all tetrahedral ones.
+= **“在萤石里，钙离子坐在空隙里。”** 这里坐在空隙里的是*阴离子*，占满全部四面体空隙。
+
+**“In zinc blende Zn fills all tetrahedral holes.”** Only half. All of them would give {Zn2S}.
+= **“在闪锌矿里，Zn 填满全部四面体空隙。”** 只填一半。全部填满会得到 {Zn2S}。
+
+**“{FeS2} contains {Fe^4+}.”** It contains {Fe^2+} and {S2^2-}. The same trap waits in {BaO2} (peroxide, {O2^2-}) and {CsO2} (superoxide, {O2-}).
+= **“{FeS2} 含有 {Fe^4+}。”** 它含有 {Fe^2+} 和 {S2^2-}。同样的陷阱还等在 {BaO2}（过氧化物，{O2^2-}）和 {CsO2}（超氧化物，{O2-}）里。
+
+**“6 : 6 means twelve neighbors.”** It means that the cation has 6 and the anion has 6.
+= **“6 : 6 就是十二个邻居。”** 它的意思是阳离子有 6 个，阴离子有 6 个。
+
+Four structures
+= 四种结构
+
+rock salt
+= 岩盐
+
+ccp anions, all octahedral holes, 6 : 6
+= ccp 阴离子，全部八面体空隙，6 : 6
+
+zinc blende
+= 闪锌矿
+
+ccp anions, half of the tetrahedral holes, 4 : 4
+= ccp 阴离子，一半四面体空隙，4 : 4
+
+fluorite
+= 萤石
+
+ccp cations, anions in all tetrahedral holes, 8 : 4
+= ccp 阳离子，阴离子在全部四面体空隙，8 : 4
+
+cesium chloride
+= 氯化铯
+
+cube of anions, cation in the center, 8 : 8
+= 阴离子组成立方体，阳离子在中心，8 : 8
+
+Radius ratio
+= 半径比
+
+Describe the structure of {Na2O} in one sentence and give the neighbors of each ion.
+= 用一句话描述 {Na2O} 的结构，并给出每种离子的邻居数。
+
+antifluorite
+= 反萤石
+
+Oxide ions are cubic close-packed, and {Na+} fills all tetrahedral holes. {Na+} has **4** neighbors, {O^2-} has **8**.
+= 氧离子立方密堆积，{Na+} 填满全部四面体空隙。{Na+} 有 **4** 个邻居，{O^2-} 有 **8** 个。
+
+Which structures do you expect for BeO (45 and 140 pm), CaO (100 and 140 pm) and {CaF2} (100 and 133 pm)?
+= 你预期 BeO（45 和 140 pm）、CaO（100 和 140 pm）和 {CaF2}（100 和 133 pm）是哪种结构？
+
+radius ratio
+= 半径比
+
+BeO: 0.32, four neighbors (it has the **wurtzite** structure). CaO: 0.71, six neighbors, **rock salt**. {CaF2}: 0.75, eight neighbors, **fluorite**.
+= BeO：0.32，四个邻居（它是**纤锌矿**结构）。CaO：0.71，六个邻居，**岩盐**。{CaF2}：0.75，八个邻居，**萤石**。
+
+The mineral spinel, {MgAl2O4}, has ccp oxide ions. {Mg^2+} fills 1/8 of the tetrahedral holes and {Al^3+} fills 1/2 of the octahedral holes. Check the formula.
+= 尖晶石矿 {MgAl2O4} 的氧离子是 ccp。{Mg^2+} 填 1/8 的四面体空隙，{Al^3+} 填 1/2 的八面体空隙。检查化学式。
+
+hole counting
+= 数空隙
+
+For 4 oxide ions there are 8 tetrahedral and 4 octahedral holes. 8 × 1/8 = 1 Mg, 4 × 1/2 = 2 Al: **{MgAl2O4}**. ✓ Charges: 2 + 6 = 8. ✓
+= 4 个氧离子对应 8 个四面体空隙和 4 个八面体空隙。8 × 1/8 = 1 个 Mg，4 × 1/2 = 2 个 Al：**{MgAl2O4}**。✓ 电荷：2 + 6 = 8。✓
+
+The bromide {CsBr} has the CsCl structure, NaBr the rock salt structure. What do you expect for {TlBr} ({Tl+} 150, {Br-} 196 pm)?
+= 溴化物 {CsBr} 是 CsCl 结构，NaBr 是岩盐结构。你预期 {TlBr} 是哪种（{Tl+} 150、{Br-} 196 pm）？
+
+150/196 = 0.77, above 0.732: eight neighbors, the **CsCl structure**. This is what is found.
+= 150/196 = 0.77，大于 0.732：八个邻居，**CsCl 结构**。实际正是如此。
+
+In perovskite, {CaTiO3}, how many oxide neighbors does the ion at the corner have, and how many the one in the center? Which ion is where?
+= 在钙钛矿 {CaTiO3} 里，顶点上的离子有几个氧邻居？中心的有几个？各是哪种离子？
+
+look at the drawing
+= 看图
+
+The corner has an oxide ion on each of the six edges that meet there: **6**. The center has the 12 edge positions around it: **12**. The small {Ti^4+} (61 pm) is at the corner, the large {Ca^2+} in the center.
+= 顶点处有六条棱相交，每条棱上有一个氧离子：**6** 个。中心周围有 12 个棱的位置：**12** 个。小的 {Ti^4+}（61 pm）在顶点，大的 {Ca^2+} 在中心。
+
+// ---------- Lattice enthalpy ----------
+
+Lattice enthalpy
+= 晶格焓
+
+Weller 4.11–4.15 · what holds a salt together
+= Weller 4.11–4.15 · 是什么把盐连在一起
+
+What it is and what makes it large
+= 它是什么，什么使它变大
+
+The **lattice enthalpy** ΔH_L is the energy needed to pull one mole of a solid salt apart into ions in the gas: {MX}(s) -> {M+}(g) + {X-}(g). It is always positive, and it is large.
+= **晶格焓**（lattice enthalpy，也叫晶格能）ΔH_L 是把一摩尔固态盐拆成气态离子所需的能量：{MX}(s) -> {M+}(g) + {X-}(g)。它总是正的，而且很大。
+
+The attraction of two charges grows with the charges and falls with the distance. Therefore:
+= 两个电荷的吸引随电荷增大，随距离减小。因此：
+
+ΔH_L grows with **|z_+ z_−|/d**: high charges and small ions make a strong lattice.
+= ΔH_L 随 **|z_+ z_−|/d** 增大：电荷高、离子小，晶格就强。
+
+Charge is the stronger of the two. NaF and MgO have almost the same distance between the ions (about 231 and 211 pm). But the product of the charges is 1 in one case and 4 in the other. The lattice enthalpies are 929 and 3790 kJ/mol, and the melting points 993 and 2852 °C.
+= 两者中电荷的影响更大。NaF 和 MgO 的离子间距几乎相同（约 231 和 211 pm）。但电荷的乘积一个是 1，另一个是 4。晶格焓是 929 和 3790 kJ/mol，熔点是 993 和 2852 °C。
+
+Measuring it: the Born–Haber cycle
+= 测量它：Born–Haber 循环
+
+Nobody can pull a crystal apart into ions and measure the heat. But enthalpy does not depend on the way. So go around the other way, over steps that can be measured.
+= 没有人能把晶体拆成离子再测量热量。但焓与走哪条路无关。所以绕另一条路走，每一步都能测量。
+
+lattice
+= 晶格
+
+enthalpy
+= 焓
+
+formation
+= 生成焓
+
+kJ/mol; heights are to scale
+= kJ/mol；高度按比例
+
+The Born–Haber cycle of sodium chloride.
+= 氯化钠的 Born–Haber 循环。
+
+Start at the elements. Sodium has to be vaporized (108) and ionized (496), chlorine has to be split (121 for half a mole of {Cl2}) and takes up an electron (−349). Or go directly down to the salt (−411). The lattice enthalpy closes the circle:
+= 从单质出发。钠要气化（108）并电离（496），氯要拆开（半摩尔 {Cl2} 是 121），再接受一个电子（−349）。或者直接往下走到盐（−411）。晶格焓把圈闭合：
+
+ΔH_L = −ΔH_f + (all steps from the elements to the gaseous ions)
+= ΔH_L = −ΔH_f + (从单质到气态离子的所有步骤)
+
+For NaCl: 411 + 108 + 496 + 121 − 349 = **787 kJ/mol**.
+= 对 NaCl：411 + 108 + 496 + 121 − 349 = **787 kJ/mol**。
+
+Data in kJ/mol: ΔH_f −796, vaporization of Ca 178, ionization of Ca 590 and 1145, Cl–Cl bond 242, electron attachment of Cl −349.
+= 数据（kJ/mol）：ΔH_f −796，Ca 的气化 178，Ca 的电离 590 和 1145，Cl–Cl 键 242，Cl 接受电子 −349。
+
+**Ca:** 178 + 590 + 1145 = 1913. Both electrons must go.
+= **Ca：** 178 + 590 + 1145 = 1913。两个电子都得走。
+
+**Two Cl atoms:** one whole mole of bonds, 242.
+= **两个 Cl 原子：** 整整一摩尔的键，242。
+
+**Two electrons taken up:** 2 × (−349) = −698.
+= **接受两个电子：** 2 × (−349) = −698。
+
+**Sum:** 796 + 1913 + 242 − 698 = **2253 kJ/mol**.
+= **总和：** 796 + 1913 + 242 − 698 = **2253 kJ/mol**。
+
+Born–Haber 循环的三个易错点
+= Born–Haber 循环的三个易错点
+
+Calculating it
+= 计算它
+
+If the ions are hard, charged spheres, the energy can be calculated by adding up all attractions and repulsions in the crystal. The result is the **Born–Mayer equation**:
+= 如果离子是带电的硬球，把晶体里所有的吸引和排斥加起来，就能算出能量。结果就是 **Born–Mayer 方程**：
+
+d is the distance between neighboring ions in pm. **A** is the **Madelung constant**, a number that belongs to the structure type: 1.748 for rock salt, 1.763 for CsCl, 1.638 for zinc blende and 2.519 for fluorite. The last bracket is a small correction for the repulsion of the electron clouds.
+= d 是相邻离子之间的距离，以 pm 计。**A** 是 **Madelung 常数**，由结构类型决定：岩盐 1.748，CsCl 1.763，闪锌矿 1.638，萤石 2.519。最后的括号是对电子云排斥的小小校正。
+
+If you do not know the structure, use the **Kapustinskii equation**. n is the number of ions in the formula (2 for NaCl, 3 for {CaF2}):
+= 如果不知道结构，就用 **Kapustinskii 方程**。n 是化学式里的离子数（NaCl 是 2，{CaF2} 是 3）：
+
+NaCl in two ways
+= 用两种办法算 NaCl
+
+**Born–Mayer:** d = 282 pm. 138,935/282 = 492.7. × 1.748 = 861.2. × (1 − 0.122) = **756 kJ/mol**.
+= **Born–Mayer：** d = 282 pm。138,935/282 = 492.7。× 1.748 = 861.2。× (1 − 0.122) = **756 kJ/mol**。
+
+**Kapustinskii:** d = 102 + 181 = 283 pm. 121,000 × 2/283 = 855. × 0.878 = **751 kJ/mol**.
+= **Kapustinskii：** d = 102 + 181 = 283 pm。121,000 × 2/283 = 855。× 0.878 = **751 kJ/mol**。
+
+**Compare** with 787 from the cycle: 4% off. The picture of charged spheres is good.
+= 与循环得到的 787 **比较**：相差 4%。带电小球的图像很好。
+
+For AgI the same comparison fails. The cycle gives 890, Born–Mayer only 712 kJ/mol. The extra strength comes from **covalent bonding**. A large difference between the two values is a sign that a salt is not purely ionic.
+= 对 AgI，同样的比较就不行了。循环给出 890，Born–Mayer 只有 712 kJ/mol。多出来的强度来自**共价键**。两个数值相差很大，就说明这种盐不是纯粹的离子型。
+
+What lattice enthalpy explains
+= 晶格焓能解释什么
+
+**Stability of carbonates.** When {MCO3} is heated, it loses {CO2} and becomes MO. The oxide ion is small, the carbonate ion large. With a small cation the lattice gains a lot when the small oxide ion takes the place of the large carbonate ion. With a large cation the change is small, because d is large anyway.
+= **碳酸盐的稳定性。** 加热 {MCO3} 时，它失去 {CO2}，变成 MO。氧离子小，碳酸根离子大。阳离子小时，小的氧离子取代大的碳酸根离子，晶格得到许多能量。阳离子大时，变化很小，因为 d 本来就大。
+
+radius of M<tspan dy="-4.5" font-size="9.2">2+</tspan><tspan dy="4.5"> / pm</tspan>
+= M<tspan dy="-4.5" font-size="9.2">2+</tspan><tspan dy="4.5"> 的半径 / pm</tspan>
+
+decomposition at / °C
+= 分解温度 / °C
+
+Large cations stabilize large anions. The dots grow with the size of the cation.
+= 大阳离子稳定大阴离子。点的大小随阳离子增大。
+
+**Large cations stabilize large anions**, small cations go well with small anions.
+= **大阳离子稳定大阴离子**，小阳离子与小阴离子相配。
+
+The same rule explains why {CsO2} and {KO2} are stable superoxides, while lithium burns to {Li2O}.
+= 同一条规则解释了为什么 {CsO2} 和 {KO2} 是稳定的超氧化物，而锂燃烧成 {Li2O}。
+
+**Solubility.** To dissolve a salt, the lattice must be broken, and water must surround the ions. If both ions are small or both large, the salt is often hard to dissolve. If the sizes are very different, it dissolves well. LiF is poorly soluble, LiI very soluble; {MgSO4} dissolves, {BaSO4} does not.
+= **溶解度。** 要溶解一种盐，必须破坏晶格，再由水包围离子。如果两种离子都小或都大，这种盐常常难溶。如果大小相差很大，就容易溶。LiF 难溶，LiI 极易溶；{MgSO4} 能溶，{BaSO4} 不溶。
+
+**High oxidation states.** They need a large lattice enthalpy to pay for the ionization. The small fluoride ion provides it. That is why {CuF2} exists, while {CuI2} falls apart into CuI and iodine.
+= **高氧化态。** 它们需要很大的晶格焓来支付电离的代价。小的氟离子能提供它。所以 {CuF2} 存在，而 {CuI2} 散成 CuI 和碘。
+
+**“A stable compound is one with a large lattice enthalpy.”** The whole cycle decides. {NaCl2} would have about 2500 kJ/mol, but the second ionization of sodium costs 4562 kJ/mol.
+= **“稳定的化合物就是晶格焓大的化合物。”** 由整个循环决定。{NaCl2} 的晶格焓会有约 2500 kJ/mol，但钠的第二电离能要 4562 kJ/mol。
+
+**“The size matters most.”** Compare the charges first, the sizes second.
+= **“大小最重要。”** 先比电荷，再比大小。
+
+**“The Kapustinskii radii give exact values.”** It is an estimate, good to a few percent for ionic salts.
+= **“Kapustinskii 半径给出精确值。”** 它是估计，对离子型的盐误差在百分之几以内。
+
+**“{BaCO3} is more stable because its lattice is stronger.”** Its lattice is weaker than that of {MgCO3}. What counts is the *difference* between carbonate and oxide.
+= **“{BaCO3} 更稳定，因为它的晶格更强。”** 它的晶格比 {MgCO3} 的弱。重要的是碳酸盐和氧化物之间的*差*。
+
+Born–Haber cycle
+= Born–Haber 循环
+
+watch
+= 注意
+
+all ionization energies, the number of halogen atoms, the sign of the electron attachment
+= 全部电离能、卤素原子的个数、接受电子的符号
+
+Three ways to a number
+= 得到数值的三种办法
+
+cycle much larger than Born–Mayer
+= 循环比 Born–Mayer 大得多
+
+covalent bonding (AgI)
+= 共价键（AgI）
+
+Large with large
+= 大配大
+
+Which has the largest lattice enthalpy: KBr, {CaCl2}, CaO, {Al2O3}, LiF?
+= 哪个的晶格焓最大：KBr、{CaCl2}、CaO、{Al2O3}、LiF？
+
+charges first
+= 先看电荷
+
+**{Al2O3}** (charges 3 and 2, small ions; about 15,000 kJ/mol), then CaO (2 and 2), {CaCl2} (2 and 1), LiF (1 and 1, small), KBr.
+= **{Al2O3}**（电荷 3 和 2，离子小；约 15,000 kJ/mol），然后是 CaO（2 和 2）、{CaCl2}（2 和 1）、LiF（1 和 1，小）、KBr。
+
+Calculate the lattice enthalpy of {MgBr2} from: ΔH_f −524, vaporization of Mg 147, ionization 738 and 1451, {Br2}(l) -> 2 Br(g) 224, electron attachment of Br −325 kJ/mol.
+= 由下列数据计算 {MgBr2} 的晶格焓：ΔH_f −524，Mg 的气化 147，电离 738 和 1451，{Br2}(l) -> 2 Br(g) 224，Br 接受电子 −325 kJ/mol。
+
+cycle
+= 循环
+
+524 + 147 + 738 + 1451 + 224 − 650 = **2434 kJ/mol**. The value 224 already contains the vaporization of liquid bromine and holds for two Br atoms.
+= 524 + 147 + 738 + 1451 + 224 − 650 = **2434 kJ/mol**。数值 224 已经包括液溴的气化，而且对应两个 Br 原子。
+
+Estimate the lattice enthalpy of CaO with the Kapustinskii equation (100 and 140 pm).
+= 用 Kapustinskii 方程估计 CaO 的晶格焓（100 和 140 pm）。
+
+d = 240 pm, n = 2, charges 4. 121,000 × 8/240 = 4033. × (1 − 34.5/240) = 4033 × 0.856 = **3450 kJ/mol** (from the cycle: about 3400).
+= d = 240 pm，n = 2，电荷乘积 4。121,000 × 8/240 = 4033。× (1 − 34.5/240) = 4033 × 0.856 = **3450 kJ/mol**（由循环得到约 3400）。
+
+Is {NaCl2} possible? Use 2526 kJ/mol, the lattice enthalpy of {MgCl2}, as an estimate. Vaporization of Na 108, ionization 496 and 4562, Cl–Cl 242, electron attachment −349.
+= {NaCl2} 可能存在吗？用 {MgCl2} 的晶格焓 2526 kJ/mol 作估计值。Na 的气化 108，电离 496 和 4562，Cl–Cl 242，接受电子 −349。
+
+why not
+= 为什么不行
+
+ΔH_f = 108 + 496 + 4562 + 242 − 698 − 2526 = **+2184 kJ/mol**. The formation costs an enormous amount of energy. The electron of a noble gas shell is too expensive.
+= ΔH_f = 108 + 496 + 4562 + 242 − 698 − 2526 = **+2184 kJ/mol**。生成它要付出巨大的能量。稀有气体电子层里的电子太贵了。
+
+Which carbonate decomposes at the lower temperature: (a) {Li2CO3} or {K2CO3}; (b) {CdCO3} (95 pm) or {CaCO3} (100 pm)?
+= 哪种碳酸盐在较低的温度分解：(a) {Li2CO3} 还是 {K2CO3}；(b) {CdCO3}（95 pm）还是 {CaCO3}（100 pm）？
+
+large with large
+= 大配大
+
+(a) **{Li2CO3}**, with the small cation. (b) **{CdCO3}**, already near 350 °C. The size alone hardly explains it: {Cd^2+} has a filled d shell that shields badly, so it pulls more strongly on the oxygen atoms and helps to break the carbonate ion.
+= (a) **{Li2CO3}**，阳离子小。(b) **{CdCO3}**，接近 350 °C 就分解。单凭大小很难解释：{Cd^2+} 有屏蔽得差的满 d 层，所以对氧原子拉得更狠，帮助碳酸根离子断开。
+
+// ---------- Mistakes in the crystal ----------
+
+Mistakes in the crystal
+= 晶体里的差错
+
+Weller 25.1–25.2, 25.7 · defects and why they are useful
+= Weller 25.1–25.2、25.7 · 缺陷，以及它们为什么有用
+
+Every crystal has defects
+= 每个晶体都有缺陷
+
+A perfect crystal would be perfectly ordered. Nature does not like perfect order: a few mistakes cost some energy, but they bring a lot of disorder (entropy). So above 0 K every crystal has defects, and the hotter it is, the more.
+= 完美的晶体会是完全有序的。大自然不喜欢完全有序：少数差错要付出一些能量，却带来许多无序（熵）。所以在 0 K 以上，每个晶体都有缺陷，而且越热越多。
+
+Schottky
+= Schottky
+
+a pair is missing
+= 缺了一对
+
+Frenkel
+= Frenkel
+
+a cation has moved
+= 一个阳离子移走了
+
+doping
+= 掺杂
+
+one Ca<tspan dy="-4.3" font-size="8.9">2+</tspan><tspan dy="4.3"> replaces</tspan>
+= 一个 Ca<tspan dy="-4.3" font-size="8.9">2+</tspan><tspan dy="4.3"> 取代</tspan>
+
+two Na<tspan dy="-4.3" font-size="8.9">+</tspan>
+= 两个 Na<tspan dy="-4.3" font-size="8.9">+</tspan>
+
+Three kinds of point defects. Dashed squares are empty places.
+= 三种点缺陷。虚线方框是空位。
+
+**Schottky defect:** ions are missing. To keep the crystal neutral, a cation and an anion are missing together (in NaCl). The crystal becomes a little less dense. It is typical of salts with high coordination numbers and ions of similar size.
+= **Schottky 缺陷：** 缺少离子。为了保持晶体中性，一个阳离子和一个阴离子一起缺少（在 NaCl 里）。晶体的密度稍微变小。它常见于配位数高、离子大小相近的盐。
+
+**Frenkel defect:** an ion has moved from its place into a hole between the others. Nothing is missing, so the density stays the same. It is typical of open structures and of small ions that can fit into a hole, such as {Ag+} in AgCl and AgBr.
+= **Frenkel 缺陷：** 一个离子从自己的位置移到别的离子之间的空隙里。什么也没有少，所以密度不变。它常见于敞开的结构，以及能放进空隙的小离子，例如 AgCl 和 AgBr 里的 {Ag+}。
+
+**Foreign ions:** if {Ca^2+} takes the place of {Na+} in NaCl, there is one positive charge too many. So another {Na+} place stays empty.
+= **外来离子：** 如果 {Ca^2+} 占据 NaCl 里 {Na+} 的位置，就多出一个正电荷。所以另一个 {Na+} 的位置空着。
+
+Ions that travel
+= 会旅行的离子
+
+Defects make ions mobile. An ion can jump into an empty place next to it, and then the next one follows. So a hot salt conducts electricity through its ions. In zirconia, {ZrO2}, some {Zr^4+} is replaced by {Y^3+}. For every two yttrium ions one oxide ion is missing. Near 800 °C the other oxide ions hop through these gaps. This solid carries oxygen in fuel cells and measures the oxygen in the exhaust of cars.
+= 缺陷使离子能够移动。离子可以跳进旁边的空位，然后下一个跟上。所以热的盐通过离子导电。在氧化锆 {ZrO2} 里，一部分 {Zr^4+} 被 {Y^3+} 取代。每两个钇离子就少一个氧离子。在接近 800 °C 时，其他氧离子通过这些空位跳跃。这种固体在燃料电池里传送氧，也用来测量汽车尾气里的氧。
+
+Empty places in yttria-stabilized zirconia
+= 钇稳定氧化锆里的空位
+
+A sample has the composition {Zr_{0.90}Y_{0.10}O_x}. Find x and the fraction of empty oxide places.
+= 一个样品的组成是 {Zr_{0.90}Y_{0.10}O_x}。求 x 和氧空位的比例。
+
+**Charge of the cations:** 0.90 × 4 + 0.10 × 3 = 3.90.
+= **阳离子的电荷：** 0.90 × 4 + 0.10 × 3 = 3.90。
+
+**Oxide ions needed:** x = 3.90/2 = **1.95**.
+= **需要的氧离子：** x = 3.90/2 = **1.95**。
+
+**Places:** the fluorite structure has 2 per metal ion. Empty: 0.05/2 = **2.5%**.
+= **位置数：** 萤石结构里每个金属离子对应 2 个。空的：0.05/2 = **2.5%**。
+
+Compounds without a fixed formula
+= 没有固定化学式的化合物
+
+Some solids do not obey simple formulas. Iron(II) oxide is never FeO, but about {Fe_{0.95}O}. Some of the {Fe^2+} has turned into {Fe^3+}, and to balance the charge some iron places are empty. Such a compound is called **nonstoichiometric**. This needs a metal that can change its oxidation state easily, so it is common for d-block oxides, sulfides and hydrides, and unknown for NaCl or MgO.
+= 有些固体不服从简单的化学式。氧化亚铁从来不是 FeO，而是约 {Fe_{0.95}O}。一部分 {Fe^2+} 变成了 {Fe^3+}，为了平衡电荷，一些铁的位置空着。这样的化合物叫作**非化学计量**的（nonstoichiometric）。它需要能方便地改变氧化态的金属，所以常见于 d 区的氧化物、硫化物和氢化物，而 NaCl 或 MgO 里没有。
+
+How much {Fe^3+} is in {Fe_{0.95}O}?
+= {Fe_{0.95}O} 里有多少 {Fe^3+}？
+
+Let there be x {Fe^3+} and y {Fe^2+} for each oxide ion.
+= 设每个氧离子对应 x 个 {Fe^3+} 和 y 个 {Fe^2+}。
+
+**Atoms:** x + y = 0.95. **Charge:** 3x + 2y = 2.
+= **原子：** x + y = 0.95。**电荷：** 3x + 2y = 2。
+
+Twice the first equation taken from the second: x = 2 − 1.90 = **0.10**. So y = 0.85.
+= 第二式减去第一式的两倍：x = 2 − 1.90 = **0.10**。所以 y = 0.85。
+
+**Share:** 0.10/0.95 = 10.5% of the iron is {Fe^3+}.
+= **比例：** 0.10/0.95 = 10.5% 的铁是 {Fe^3+}。
+
+**“Defects are impurities.”** Schottky and Frenkel defects exist in a perfectly pure crystal.
+= **“缺陷就是杂质。”** 完全纯的晶体里也有 Schottky 和 Frenkel 缺陷。
+
+**“In a Frenkel defect an ion is lost.”** It is still in the crystal, only at the wrong place.
+= **“Frenkel 缺陷里丢了一个离子。”** 它还在晶体里，只是在错误的位置。
+
+**“{Fe_{0.95}O} has too much oxygen.”** The oxide ions are complete. Iron is missing.
+= **“{Fe_{0.95}O} 的氧太多。”** 氧离子一个不少。缺的是铁。
+
+**“A crystal conducts only with electrons.”** Ions can carry current too, if there are places to jump to.
+= **“晶体只靠电子导电。”** 只要有可以跳去的位置，离子也能传导电流。
+
+Three defects
+= 三种缺陷
+
+a pair missing, density falls: NaCl
+= 缺了一对，密度下降：NaCl
+
+a cation in a hole, density unchanged: AgCl
+= 一个阳离子在空隙里，密度不变：AgCl
+
+doping with a higher charge
+= 掺入电荷更高的离子
+
+creates empty cation places
+= 产生阳离子空位
+
+Calculating
+= 计算
+
+two equations
+= 两个方程
+
+number of atoms, and total charge = 0
+= 原子数，以及总电荷 = 0
+
+Which defect do you expect most in CsCl, and which in ZnS?
+= 你预期 CsCl 里主要是哪种缺陷？ZnS 里呢？
+
+CsCl: **Schottky** (8 : 8, ions of similar size, no room for a large ion in between). ZnS: **Frenkel** (4 : 4, open structure, small {Zn^2+}).
+= CsCl：**Schottky**（8 : 8，离子大小相近，中间没有放大离子的空间）。ZnS：**Frenkel**（4 : 4，结构敞开，{Zn^2+} 小）。
+
+The measured density of a crystal is a little lower than the one calculated from its unit cell. Which defect explains this?
+= 一个晶体测得的密度比由晶胞算出的略低。哪种缺陷能解释？
+
+density
+= 密度
+
+**Schottky** defects. Atoms are missing, but the size of the cell from X-rays is an average that hardly changes.
+= **Schottky** 缺陷。缺少了原子，而 X 射线得到的晶胞大小是平均值，几乎不变。
+
+{AgCl} is doped with a little {CdCl2}. What happens to the number of empty silver places and to the conductivity?
+= {AgCl} 掺入少量 {CdCl2}。银的空位数会怎样？导电性会怎样？
+
+charge
+= 电荷
+
+Each {Cd^2+} replaces **two** {Ag+}: it sits on one place and leaves one empty. More empty places mean more {Ag+} ions that can jump, so the conductivity **rises** at low temperature.
+= 每个 {Cd^2+} 取代**两个** {Ag+}：它占一个位置，留下一个空位。空位越多，能跳跃的 {Ag+} 就越多，所以低温下导电性**增大**。
+
+A sample of nickel oxide has the formula {Ni_{0.98}O}. What fraction of the nickel is {Ni^3+}? The pure oxide is green, this one is black.
+= 一个氧化镍样品的化学式是 {Ni_{0.98}O}。镍里有多大比例是 {Ni^3+}？纯的氧化物是绿色的，这个是黑色的。
+
+x + y = 0.98; 3x + 2y = 2. x = 2 − 1.96 = 0.04. Fraction 0.04/0.98 = **4.1%**. The color comes from electrons that jump between {Ni^2+} and {Ni^3+}, which needs little energy.
+= x + y = 0.98；3x + 2y = 2。x = 2 − 1.96 = 0.04。比例 0.04/0.98 = **4.1%**。颜色来自在 {Ni^2+} 和 {Ni^3+} 之间跳跃的电子，这只需要很少的能量。
+
+The color centers of NaCl: if the crystal is heated in sodium vapor, it turns yellow-brown. Sodium atoms give their electrons to the crystal, and each electron sits in an empty anion place. Is the crystal still neutral, and why is it colored?
+= NaCl 的色心：把晶体放在钠蒸气里加热，它就变成黄褐色。钠原子把电子交给晶体，每个电子待在一个阴离子空位里。晶体仍是中性的吗？为什么有颜色？
+
+Yes. A {Na+} ion and an electron came in together, and the electron takes the place of a {Cl-}. It is caught in a small box, like the particle in a box of physics. The jump to its next level needs visible light, so the crystal is colored. Such a place is called an **F-center**.
+= 是的。一个 {Na+} 离子和一个电子一起进来，电子占据了一个 {Cl-} 的位置。它被关在一个小盒子里，就像物理里的盒中粒子。跳到下一个能级需要可见光，所以晶体有颜色。这样的位置叫作 **F 色心**（F-center）。
+
+// ---------- Bands ----------
+
+Bands
+= 能带
+
+Weller 2.11, 25.6 · electrons that belong to the whole crystal
+= Weller 2.11、25.6 · 属于整个晶体的电子
+
+From levels to bands
+= 从能级到能带
+
+In Unit 2 two orbitals made two molecular orbitals, one lower and one higher. Now take a long row of atoms. Three atoms give three orbitals, eight give eight. The lowest is bonding between all neighbors, the highest antibonding between all neighbors, and the rest lies in between.
+= 在第 2 单元里，两个轨道形成两个分子轨道，一个较低，一个较高。现在取长长的一排原子。三个原子给出三个轨道，八个给出八个。最低的在所有邻居之间都成键，最高的在所有邻居之间都反键，其余的在中间。
+
+1 atom
+= 1 个原子
+
+very many
+= 非常多
+
+a band
+= 能带
+
+green: filled, if each atom brings one electron
+= 绿色：填满的部分，如果每个原子带来一个电子
+
+More atoms do not make the ladder much taller. They make its steps smaller.
+= 原子增多不会使梯子高多少，只会使台阶变小。
+
+In a crystal there are about 10^{23} atoms, so there are 10^{23} levels in a range of a few electronvolts. The steps are so small that nobody can see them. This is a **band**. The s orbitals make an s band, the p orbitals a p band. Between two bands there may be a range without any level, the **band gap** E_g.
+= 晶体里约有 10^{23} 个原子，所以在几个电子伏特的范围内有 10^{23} 个能级。台阶小得谁也看不出来。这就是**能带**（band）。s 轨道组成 s 带，p 轨道组成 p 带。两条能带之间可以有一段没有任何能级的区域，即**带隙**（band gap）E_g。
+
+An electron can carry current only if it can change its motion a little, and for this it needs an empty level just above. So everything depends on where the electrons end.
+= 电子只有能稍微改变自己的运动，才能传导电流，为此它需要紧挨在上面的空能级。所以一切都取决于电子填到哪里为止。
+
+metal
+= 金属
+
+no gap
+= 没有带隙
+
+insulator
+= 绝缘体
+
+gap &gt; 4 eV
+= 带隙 &gt; 4 eV
+
+semiconductor
+= 半导体
+
+small gap
+= 带隙小
+
+n-type
+= n 型
+
+P in Si
+= Si 中的 P
+
+p-type
+= p 型
+
+B in Si
+= Si 中的 B
+
+energy
+= 能量
+
+Green: filled. White: empty levels. Only electrons next to empty levels can move.
+= 绿色：填满。白色：空能级。只有挨着空能级的电子才能移动。
+
+**Metal:** a band is only partly filled, or a full band overlaps with an empty one. There is always an empty level right above. Metals conduct at every temperature.
+= **金属：** 能带只填了一部分，或者满带与空带重叠。紧挨在上面总有空能级。金属在任何温度下都导电。
+
+**Insulator:** one band is full, the next is empty, and the gap is large (more than about 4 eV).
+= **绝缘体：** 一条能带是满的，下一条是空的，带隙很大（大于约 4 eV）。
+
+**Semiconductor:** the same, but the gap is small. Heat lifts a few electrons over it.
+= **半导体：** 也是这样，但带隙小。热把少量电子送过带隙。
+
+Metal or semiconductor? Heat it
+= 金属还是半导体？加热它
+
+There is a simple test. In a **metal** the conductivity *falls* when it gets hotter. The number of moving electrons stays the same, but the atoms vibrate more and get in the way. In a **semiconductor** the conductivity *rises*, because more and more electrons jump over the gap.
+= 有一个简单的检验。**金属**变热时，导电性*下降*。移动的电子数不变，但原子振动得更厉害，挡住去路。**半导体**的导电性*上升*，因为越来越多的电子跳过带隙。
+
+The size of the gap
+= 带隙的大小
+
+Down Group 14 the bonds become longer and weaker. Bonding and antibonding levels come closer, and the gap shrinks: diamond 5.5, silicon 1.1, germanium 0.7 eV, gray tin less than 0.1 eV. Lead is a metal.
+= 沿第 14 族往下，键变得更长、更弱。成键和反键能级互相靠近，带隙缩小：金刚石 5.5，硅 1.1，锗 0.7 eV，灰锡小于 0.1 eV。铅是金属。
+
+A difference in electronegativity makes the gap larger, because the filled band then belongs to the anion and the empty one to the cation. Compare compounds with the same number of electrons: Ge 0.7, GaAs 1.4, ZnSe 2.7 eV.
+= 电负性之差使带隙变大，因为这时满带属于阴离子，空带属于阳离子。比较电子数相同的化合物：Ge 0.7、GaAs 1.4、ZnSe 2.7 eV。
+
+visible light
+= 可见光
+
+C (diamond)
+= C（金刚石）
+
+band gap / eV
+= 带隙 / eV
+
+black, gray
+= 黑色、灰色
+
+colored
+= 有颜色
+
+colorless
+= 无色
+
+A semiconductor absorbs all light with more energy than its band gap.
+= 半导体吸收所有能量大于带隙的光。
+
+If the gap lies in the visible range, the substance is colored. Use E in eV = 1240/λ in nm.
+= 如果带隙在可见光范围内，物质就有颜色。用 E（eV）= 1240/λ（nm）。
+
+Why is CdS yellow?
+= 为什么 CdS 是黄色的？
+
+**The gap** of CdS is 2.42 eV. λ = 1240/2.42 = **512 nm**, green-blue light.
+= CdS 的**带隙**是 2.42 eV。λ = 1240/2.42 = **512 nm**，蓝绿光。
+
+**Absorbed** is everything shorter than 512 nm: blue and violet.
+= **被吸收**的是所有短于 512 nm 的光：蓝光和紫光。
+
+**What is left** is green, yellow, orange and red. Together they look **yellow** to orange.
+= **剩下的**是绿、黄、橙和红。合起来看是**黄色**到橙色。
+
+CdSe has 1.74 eV (713 nm). It absorbs nearly all visible light and looks almost black. Mixtures of the two are the orange and red cadmium pigments. {TiO2} (3.0 eV) absorbs only ultraviolet light and is white.
+= CdSe 是 1.74 eV（713 nm）。它吸收几乎全部可见光，看起来几乎是黑的。两者的混合物就是橙色和红色的镉颜料。{TiO2}（3.0 eV）只吸收紫外光，是白色的。
+
+Doping
+= 掺杂
+
+Pure silicon conducts badly. One foreign atom in a million changes that.
+= 纯硅导电很差。百万分之一的外来原子就能改变这一点。
+
+**n-type:** a phosphorus atom has five valence electrons and takes the place of a silicon atom, which has four. The fifth electron is held only weakly. Its level lies just below the empty band, so it goes up at room temperature. The current is carried by *negative* electrons.
+= **n 型：** 磷原子有五个价电子，占据只有四个价电子的硅原子的位置。第五个电子只被松松地抓着。它的能级就在空带的下方，所以室温下它就上去了。传导电流的是带*负*电的电子。
+
+**p-type:** a boron atom has only three. One electron is missing, a **hole**. The empty level lies just above the full band. An electron from the band fills it, and the hole wanders through the band like a *positive* charge.
+= **p 型：** 硼原子只有三个。缺一个电子，即一个**空穴**（hole）。空能级就在满带的上方。能带里的一个电子去填它，空穴就像*正*电荷一样在能带里游走。
+
+Where p-type and n-type silicon meet, current can flow in one direction only. This is a diode, and it is the basis of solar cells, light-emitting diodes and transistors.
+= 在 p 型硅和 n 型硅相接的地方，电流只能朝一个方向流动。这就是二极管，它是太阳能电池、发光二极管和晶体管的基础。
+
+**“Magnesium has a full 3s band, so it should be an insulator.”** The full 3s band overlaps with the empty 3p band. There are empty levels right above.
+= **“镁的 3s 带是满的，所以应该是绝缘体。”** 满的 3s 带与空的 3p 带重叠。紧挨在上面就有空能级。
+
+**“A semiconductor is a bad metal.”** The difference is not the size of the conductivity but its change with temperature.
+= **“半导体就是差的金属。”** 区别不在导电性的大小，而在它随温度的变化。
+
+**“n-type silicon is negatively charged.”** It is neutral. Phosphorus brings one more electron *and* one more proton.
+= **“n 型硅带负电。”** 它是中性的。磷多带来一个电子，*也*多带来一个质子。
+
+**“A colored semiconductor absorbs only light of its gap.”** It absorbs that light and everything with more energy.
+= **“有颜色的半导体只吸收带隙那种光。”** 它吸收那种光，以及所有能量更高的光。
+
+Filled and empty bands
+= 满带和空带
+
+conductivity falls when heated
+= 加热时导电性下降
+
+conductivity rises when heated
+= 加热时导电性上升
+
+more valence electrons than the host (P in Si), level below the empty band
+= 价电子比基体多（Si 中的 P），能级在空带下方
+
+fewer valence electrons (B in Si), level above the full band
+= 价电子较少（Si 中的 B），能级在满带上方
+
+Band gap
+= 带隙
+
+down a group
+= 沿一族往下
+
+gap gets smaller
+= 带隙变小
+
+larger difference in electronegativity
+= 电负性之差越大
+
+gap gets larger
+= 带隙越大
+
+color
+= 颜色
+
+absorbs everything above E_g; λ in nm = 1240/E in eV
+= 吸收 E_g 以上的一切；λ（nm）= 1240/E（eV）
+
+Order the band gaps: (a) C, Si, Ge; (b) GaAs, GaN, GaP; (c) NaCl, Si, CdS.
+= 按带隙排序：(a) C、Si、Ge；(b) GaAs、GaN、GaP；(c) NaCl、Si、CdS。
+
+two trends
+= 两个趋势
+
+(a) **C > Si > Ge**. (b) **GaN (3.4) > GaP (2.3) > GaAs (1.4 eV)**: the smaller and more electronegative the anion, the larger the gap. (c) **NaCl (about 9) > CdS > Si**.
+= (a) **C > Si > Ge**。(b) **GaN（3.4）> GaP（2.3）> GaAs（1.4 eV）**：阴离子越小、电负性越大，带隙越大。(c) **NaCl（约 9）> CdS > Si**。
+
+What type of semiconductor do you get from: Ge with As; Si with Al; GaAs with Si on places of Ga; GaAs with Zn on places of Ga?
+= 下列各得到哪种半导体：Ge 掺 As；Si 掺 Al；GaAs 里 Si 占 Ga 的位置；GaAs 里 Zn 占 Ga 的位置？
+
+count valence electrons
+= 数价电子
+
+As in Ge: one more, **n**. Al in Si: one less, **p**. Si (4) for Ga (3): one more, **n**. Zn (2) for Ga (3): one less, **p**.
+= Ge 里的 As：多一个，**n**。Si 里的 Al：少一个，**p**。Si（4）代替 Ga（3）：多一个，**n**。Zn（2）代替 Ga（3）：少一个，**p**。
+
+A black solid conducts badly at 100 K and a thousand times better at 300 K. Metal or semiconductor? Estimate where it absorbs light.
+= 一种黑色固体在 100 K 导电很差，在 300 K 好一千倍。是金属还是半导体？估计它吸收哪里的光。
+
+the test
+= 那个检验
+
+**Semiconductor**, because the conductivity rises with temperature. It is black, so it absorbs all visible light: its gap is smaller than about **1.8 eV**.
+= **半导体**，因为导电性随温度上升。它是黑色的，所以吸收全部可见光：带隙小于约 **1.8 eV**。
+
+A light-emitting diode should give green light of 530 nm. Which band gap is needed?
+= 要让发光二极管发出 530 nm 的绿光，需要多大的带隙？
+
+1240/530 = **2.34 eV**. This is between GaP (2.26) and GaN (3.4). In practice, mixtures of GaN and InN are used.
+= 1240/530 = **2.34 eV**。它在 GaP（2.26）和 GaN（3.4）之间。实际上用的是 GaN 和 InN 的混合物。
+
+Sodium has one valence electron per atom, and its 3s band can hold two. Magnesium has two. Explain why both are metals, but diamond with four valence electrons is an insulator.
+= 钠每个原子有一个价电子，它的 3s 带能容纳两个。镁有两个。解释为什么两者都是金属，而有四个价电子的金刚石是绝缘体。
+
+Sodium: the 3s band is half full. Magnesium: the 3s band is full but overlaps with the 3p band, so electrons spill over and both are partly filled. Diamond: the overlap between neighbors is very strong. The orbitals split into a bonding band and an antibonding band, far apart (5.5 eV). Four electrons per atom fill the bonding band exactly.
+= 钠：3s 带半满。镁：3s 带是满的，但与 3p 带重叠，所以电子溢过去，两条都部分填充。金刚石：相邻原子的重叠非常强。轨道分裂成相距很远（5.5 eV）的成键带和反键带。每个原子四个电子正好填满成键带。
+
+// ---------- Exam-style problems ----------
+
+new problems, modelled on worksheets and on the exercises in Weller
+= 新题，仿照练习单和 Weller 的习题
+
+You need a calculator, and paper for the drawings. The code beside each button names the model: **WS4-9** is question 9 of worksheet 4 from an earlier inorganic course, and **W4.21** is exercise 4.21 in Weller. The substances and numbers are new. Radii are given in pm and enthalpies in kJ/mol.
+= 你需要计算器，还需要纸来画图。每个按钮旁的代号说明它仿的是哪一道：**WS4-9** 是以前一门无机化学课练习单 4 的第 9 题，**W4.21** 是 Weller 的习题 4.21。物质和数字都是新的。半径以 pm 计，焓以 kJ/mol 计。
+
+Cells and density
+= 晶胞和密度
+
+Atoms per cell with the fractions 1/8, 1/4, 1/2 and 1.
+= 用 1/8、1/4、1/2 和 1 数每个晶胞的原子。
+
+a in cm, then a^3, then the mass of the cell.
+= a 用 cm，然后 a^3，然后晶胞的质量。
+
+The line along which the atoms touch.
+= 原子沿哪条线接触。
+
+N close-packed atoms
+= N 个密堆积的原子
+
+N octahedral and 2N tetrahedral holes
+= N 个八面体空隙和 2N 个四面体空隙
+
+fraction filled
+= 填充的比例
+
+write formula units, then divide by the number of holes
+= 写出化学式单元，再除以空隙数
+
+Charges first, distances second.
+= 先电荷，后距离。
+
+Cycle: write every step with its sign.
+= 循环：每一步都带着符号写出来。
+
+If cycle and formula differ, the bond is partly covalent.
+= 如果循环和公式的结果不同，键就部分是共价的。
+
+thermal stability and low solubility
+= 热稳定性和低溶解度
+
+A metal has a body-centered cubic cell with a = 330.1 pm and a density of 8.57 g/cm^3. (a) Which metal is it? (b) Calculate its radius. (c) What radius would it have with 12 neighbors?
+= 一种金属是体心立方晶胞，a = 330.1 pm，密度 8.57 g/cm^3。(a) 是哪种金属？(b) 计算它的半径。(c) 有 12 个邻居时，它的半径会是多少？
+
+like WS4-1, W4.7, W4.10
+= 仿 WS4-1, W4.7, W4.10
+
+(a) a^3 = (3.301 × 10^{−8} cm)^3 = 3.597 × 10^{−23} cm^3. Mass of the cell: 8.57 × 3.597 × 10^{−23} = 3.083 × 10^{−22} g. This is 2 atoms, so M = 3.083 × 10^{−22}/2 × 6.022 × 10^{23} = **92.8 g/mol: niobium** (92.9).
+= (a) a^3 = (3.301 × 10^{−8} cm)^3 = 3.597 × 10^{−23} cm^3。晶胞质量：8.57 × 3.597 × 10^{−23} = 3.083 × 10^{−22} g。这是 2 个原子，所以 M = 3.083 × 10^{−22}/2 × 6.022 × 10^{23} = **92.8 g/mol：铌**（92.9）。
+
+(b) The atoms touch along the diagonal through the cube: √3 a = 4r, r = √3 × 330.1/4 = **142.9 pm**.
+= (b) 原子沿体对角线接触：√3 a = 4r，r = √3 × 330.1/4 = **142.9 pm**。
+
+(c) A body-centered atom has 8 neighbors: 142.9/0.97 = **147 pm**.
+= (c) 体心的原子有 8 个邻居：142.9/0.97 = **147 pm**。
+
+The projection shows the cubic cell of a compound of M and X. (a) Find the formula and the number of formula units per cell. (b) Give the number of neighbors and the geometry of M and of X.
+= 投影图是由 M 和 X 组成的一种化合物的立方晶胞。(a) 求化学式和每个晶胞的化学式单元数。(b) 写出 M 和 X 的邻居数和几何形状。
+
+like WS4-4, W4.25
+= 仿 WS4-4, W4.25
+
+(a) X: 8 × 1/8 (corners) + 1 (center) = **2**. M: four inside the cell = **4**. The formula is **{M2X}**, two units per cell.
+= (a) X：8 × 1/8（顶点）+ 1（中心）= **2**。M：晶胞里面四个 = **4**。化学式是 **{M2X}**，每个晶胞两个单元。
+
+(b) The X atom in the center, (½, ½, ½), has four M around it at (¼, ¼, ¼), (¾, ¾, ¼), (¾, ¼, ¾) and (¼, ¾, ¾): **a tetrahedron**. Each M lies halfway between two X, for example (¼, ¼, ¼) between (0, 0, 0) and (½, ½, ½): **two neighbors, linear**. Check: 4 × 2 = 2 × 4. ✓
+= (b) 中心 (½, ½, ½) 的 X 原子周围有四个 M，在 (¼, ¼, ¼)、(¾, ¾, ¼)、(¾, ¼, ¾) 和 (¼, ¾, ¾)：**四面体**。每个 M 在两个 X 的正中间，例如 (¼, ¼, ¼) 在 (0, 0, 0) 和 (½, ½, ½) 之间：**两个邻居，直线形**。检查：4 × 2 = 2 × 4。✓
+
+This is {Cu2O}. Copper(I), d^{10}, likes to be linear.
+= 这是 {Cu2O}。铜(I) 是 d^{10}，喜欢直线形。
+
+The anions in these solids are close-packed. Which holes does the cation fill, and which fraction of them? (a) {SnI4}, tin in tetrahedral holes; (b) {CrCl3}, chromium in octahedral holes; (c) {Al2O3}, octahedral. (d) For {MX2} there are two simple ways to fill holes. Which one do you expect for {ZnCl2} ({Zn^2+} 60) and which for {CdCl2} ({Cd^2+} 95, {Cl-} 181 pm)?
+= 这些固体里的阴离子密堆积。阳离子填哪种空隙？填多大比例？(a) {SnI4}，锡在四面体空隙；(b) {CrCl3}，铬在八面体空隙；(c) {Al2O3}，八面体空隙。(d) 对 {MX2}，有两种简单的填法。你预期 {ZnCl2}（{Zn^2+} 60）是哪种？{CdCl2}（{Cd^2+} 95，{Cl-} 181 pm）呢？
+
+like WS4-5, W4.6, W4.19
+= 仿 WS4-5, W4.6, W4.19
+
+Count per anion: 1 octahedral hole and 2 tetrahedral holes.
+= 按每个阴离子来数：1 个八面体空隙和 2 个四面体空隙。
+
+(a) 4 I have 8 tetrahedral holes, 1 Sn: **1/8**.
+= (a) 4 个 I 有 8 个四面体空隙，1 个 Sn：**1/8**。
+
+(b) 3 Cl have 3 octahedral holes, 1 Cr: **1/3**.
+= (b) 3 个 Cl 有 3 个八面体空隙，1 个 Cr：**1/3**。
+
+(c) 3 O have 3 octahedral holes, 2 Al: **2/3**.
+= (c) 3 个 O 有 3 个八面体空隙，2 个 Al：**2/3**。
+
+(d) 2 X have 2 octahedral and 4 tetrahedral holes. So M fills **half of the octahedral** or **a quarter of the tetrahedral** holes. {Zn^2+}: 60/181 = 0.33, below 0.414: **tetrahedral**. {Cd^2+}: 95/181 = 0.52: **octahedral**. Both predictions are right.
+= (d) 2 个 X 有 2 个八面体空隙和 4 个四面体空隙。所以 M 填**一半的八面体**空隙，或**四分之一的四面体**空隙。{Zn^2+}：60/181 = 0.33，小于 0.414：**四面体**。{Cd^2+}：95/181 = 0.52：**八面体**。两个预测都对。
+
+{RbCl} changes from the rock salt to the cesium chloride structure when it is pressed. (a) Why does pressure do this? (b) In the new form the ions are about 3 % *further* from their neighbors. Show that it is denser all the same. (c) What would heating do?
+= 加压时，{RbCl} 从岩盐结构变成氯化铯结构。(a) 压强为什么会这样？(b) 在新的形式里，离子与邻居的距离*远*了约 3 %。证明它仍然更密。(c) 加热会怎样？
+
+like WS4-3, W4.14
+= 仿 WS4-3, W4.14
+
+(a) Pressure favors the form with the smaller volume. In CsCl each ion has 8 neighbors instead of 6.
+= (a) 压强有利于体积较小的形式。在 CsCl 里每个离子有 8 个邻居，而不是 6 个。
+
+(b) Let d be the distance in rock salt. **Rock salt:** a = 2d, and 4 units share 8d^3, so 2.00 d^3 per unit. **CsCl:** the ions touch along the diagonal of the cube: √3 a = 2d′, so a = 1.155 d′ and the volume is 1.540 d′^3 per unit. With d′ = 1.03 d this is 1.540 × 1.093 d^3 = 1.68 d^3. The density grows by 2.00/1.68 = **1.19**, that is by 19 %.
+= (b) 设 d 是岩盐里的距离。**岩盐：** a = 2d，4 个单元共占 8d^3，所以每个单元 2.00 d^3。**CsCl：** 离子沿体对角线接触：√3 a = 2d′，所以 a = 1.155 d′，每个单元的体积是 1.540 d′^3。d′ = 1.03 d 时，这是 1.540 × 1.093 d^3 = 1.68 d^3。密度变为 2.00/1.68 = **1.19** 倍，即增大 19 %。
+
+(c) Heating favors the more open form with fewer neighbors: **rock salt**. (CsCl itself changes to rock salt near 470 °C.)
+= (c) 加热有利于邻居较少、较敞开的形式：**岩盐**。（CsCl 本身在接近 470 °C 时变成岩盐。）
+
+Order the compounds by their lattice enthalpy: KBr, MgO, ScN, NaF, BaO. All have the rock salt structure. Radii: {K+} 138, {Na+} 102, {Mg^2+} 72, {Ba^2+} 135, {Sc^3+} 75, {F-} 133, {Br-} 196, {O^2-} 140, {N^3-} 146.
+= 按晶格焓给下列化合物排序：KBr、MgO、ScN、NaF、BaO。它们都是岩盐结构。半径：{K+} 138、{Na+} 102、{Mg^2+} 72、{Ba^2+} 135、{Sc^3+} 75、{F-} 133、{Br-} 196、{O^2-} 140、{N^3-} 146。
+
+like WS4-6, W4.28
+= 仿 WS4-6, W4.28
+
+Compare |z_+ z_−|/d.
+= 比较 |z_+ z_−|/d。
+
+**KBr < NaF < BaO < MgO < ScN.** The charges decide first (1, 4, 9), and the distance orders the compounds with equal charges.
+= **KBr < NaF < BaO < MgO < ScN。** 先由电荷决定（1、4、9），电荷相同时再由距离排序。
+
+(a) Calculate the lattice enthalpy of CuCl with a Born–Haber cycle: ΔH_f −137, atomization of Cu 338, ionization 746, {½Cl2 -> Cl} 122, electron attachment −349. (b) Calculate it with the Born–Mayer equation (zinc blende structure, A = 1.638, d = 234 pm). (c) For NaCl the same two ways give 787 and 757. Explain the difference between the two salts.
+= (a) 用 Born–Haber 循环计算 CuCl 的晶格焓：ΔH_f −137，Cu 的原子化 338，电离 746，{½Cl2 -> Cl} 122，接受电子 −349。(b) 用 Born–Mayer 方程计算（闪锌矿结构，A = 1.638，d = 234 pm）。(c) 对 NaCl，同样两种办法给出 787 和 757。解释两种盐之间的差别。
+
+like WS4-9, W4.33
+= 仿 WS4-9, W4.33
+
+(c) The formula knows only charged balls. The cycle measures what is really there. For NaCl they differ by 30 kJ/mol (4 %), for CuCl by 165 kJ/mol (17 %). The extra energy is **covalent bonding**: {Cu+} is a soft d^{10} ion that polarizes the chloride ion, and the four neighbors (instead of six) say the same.
+= (c) 公式只知道带电的小球。循环测量的是真实存在的东西。对 NaCl 两者相差 30 kJ/mol（4 %），对 CuCl 相差 165 kJ/mol（17 %）。多出来的能量是**共价键**：{Cu+} 是软的 d^{10} 离子，使氯离子极化，四个邻居（而不是六个）也说明同一件事。
+
+{CuF2} is stable, but {CuI2} falls apart into CuI and iodine. Explain it with the terms of a cycle for {CuX2 -> CuX + ½X2}.
+= {CuF2} 是稳定的，{CuI2} 却散成 CuI 和碘。用 {CuX2 -> CuX + ½X2} 的循环里的各项来解释。
+
+like W4.27, W4.30
+= 仿 W4.27, W4.30
+
+Three terms change on the way from {CuX2} to {CuX}.
+= 从 {CuX2} 到 {CuX}，有三项改变。
+
+**The lattice enthalpy of {CuX2} is lost,** and the smaller one of {CuX} is gained. The difference is large for the small {F-} (estimate with Kapustinskii: 2930 − 960 = 1970) and smaller for the large {I-} (2190 − 720 = 1470).
+= **失去 {CuX2} 的晶格焓，** 得到 {CuX} 较小的晶格焓。对小的 {F-}，差别很大（用 Kapustinskii 估计：2930 − 960 = 1970），对大的 {I-} 较小（2190 − 720 = 1470）。
+
+**{Cu^2+} takes an electron back.** This gives 1958 kJ/mol in both cases.
+= **{Cu^2+} 收回一个电子。** 两种情况下都放出 1958 kJ/mol。
+
+**{X-} gives up this electron,** and {½X2} forms. This costs 328 − 80 = 248 for fluoride, but only 295 − 107 = 188 for iodide.
+= **{X-} 交出这个电子，** 并生成 {½X2}。对氟离子要付出 328 − 80 = 248，对碘离子只要 295 − 107 = 188。
+
+Sum: 1970 − 1958 + 248 = **+260** for fluoride (stays), and 1470 − 1958 + 188 = **−300** for iodide (falls apart). The ionic model is rough, but the direction is clear. In words: only a **small anion** gives enough lattice enthalpy to pay for the second ionization, and iodide is easily oxidized as well.
+= 总和：氟化物 1970 − 1958 + 248 = **+260**（留下），碘化物 1470 − 1958 + 188 = **−300**（散开）。离子模型很粗略，但方向很清楚。用文字说：只有**小的阴离子**给出的晶格焓才足以支付第二次电离，而且碘离子也容易被氧化。
+
+(a) The salts {MHF2} lose HF on heating: {MHF2 -> MF + HF}. Order {NaHF2}, {KHF2} and {CsHF2} by the temperature this needs. (b) Which is less soluble in water: {LiF} or CsF; {LiClO4} or {CsClO4}? (c) Which cation would you choose to crystallize the large, unstable anion {[ICl4]-}: {Na+}, {Rb+} or {[N(CH3)4]+}?
+= (a) 盐 {MHF2} 加热时失去 HF：{MHF2 -> MF + HF}。按所需温度给 {NaHF2}、{KHF2} 和 {CsHF2} 排序。(b) 哪个在水里溶解度较小：{LiF} 还是 CsF；{LiClO4} 还是 {CsClO4}？(c) 要使又大又不稳定的阴离子 {[ICl4]-} 结晶，你会选哪种阳离子：{Na+}、{Rb+} 还是 {[N(CH3)4]+}？
+
+like W4.35, W4.38, W4.39
+= 仿 W4.35, W4.38, W4.39
+
+(a) **{NaHF2} < {KHF2} < {CsHF2}.** The large anion {HF2-} turns into the small {F-}. With a small cation the lattice enthalpy grows a lot, so the decomposition is easy. With {Cs+} the lattice is governed by the big cation and gains little.
+= (a) **{NaHF2} < {KHF2} < {CsHF2}。** 大的阴离子 {HF2-} 变成小的 {F-}。阳离子小时，晶格焓增大很多，所以容易分解。对 {Cs+}，晶格由大的阳离子主导，得到的很少。
+
+(b) **{LiF}** (small with small: a strong lattice) and **{CsClO4}** (large with large: water holds such large ions only weakly, and this cannot pay for breaking the lattice). The pairs of unequal size, CsF and {LiClO4}, are very soluble.
+= (b) **{LiF}**（小配小：强的晶格）和 **{CsClO4}**（大配大：水对这样大的离子抓得很弱，不足以支付破坏晶格的代价）。大小不等的 CsF 和 {LiClO4} 极易溶。
+
+(c) **{[N(CH3)4]+}**, the largest one. Large cations stabilize large anions, here against the loss of {Cl2}.
+= (c) **{[N(CH3)4]+}**，最大的那个。大阳离子稳定大阴离子，这里是防止失去 {Cl2}。
+
+(a) A sample of NiO is heated with a little {Li2O} in air and becomes {Li_{0.05}Ni_{0.95}O}. Which fraction of the nickel is now {Ni^3+}? The conductivity rises sharply. Is this n- or p-type? (b) Order Ge, GaAs, ZnSe and CuBr by band gap. What do these solids have in common? (c) Which type of defect do you expect in AgBr, and why not the other?
+= (a) NiO 样品与少量 {Li2O} 在空气中加热，变成 {Li_{0.05}Ni_{0.95}O}。现在镍里有多大比例是 {Ni^3+}？导电性急剧上升。这是 n 型还是 p 型？(b) 按带隙给 Ge、GaAs、ZnSe 和 CuBr 排序。这些固体有什么共同点？(c) 你预期 AgBr 里是哪种缺陷？为什么不是另一种？
+
+like WS4-7, WS4-8, W25.1, W25.6
+= 仿 WS4-7, WS4-8, W25.1, W25.6
+
+(a) Charge: 0.05 × 1 + 0.95 × x = 2, so x = 2.0526. The fraction of {Ni^3+} is 0.05/0.95 = **5.3 %**: one {Ni^3+} for each {Li+}. A {Ni^3+} is a missing electron, a **hole**, that can move from nickel to nickel: **p-type**.
+= (a) 电荷：0.05 × 1 + 0.95 × x = 2，所以 x = 2.0526。{Ni^3+} 的比例是 0.05/0.95 = **5.3 %**：每个 {Li+} 对应一个 {Ni^3+}。{Ni^3+} 就是缺少的电子，即**空穴**，它能从一个镍移到另一个镍：**p 型**。
+
+(b) **Ge (0.67) < GaAs (1.42) < ZnSe (2.7) < CuBr (about 3 eV).** All have eight valence electrons per pair of atoms and the same tetrahedral arrangement. The difference in electronegativity grows, so the gap grows.
+= (b) **Ge（0.67）< GaAs（1.42）< ZnSe（2.7）< CuBr（约 3 eV）。** 它们每一对原子都有八个价电子，都是同样的四面体排列。电负性之差增大，所以带隙增大。
+
+(c) **Frenkel** defects: {Ag+} leaves its place and sits between the ions. {Ag+} is small, and its bonds to bromide are partly covalent, so it finds enough neighbors in a tetrahedral hole. In Schottky defects both kinds of ions would be missing; that is the rule for salts such as NaCl, in which the ions are too large for the holes.
+= (c) **Frenkel** 缺陷：{Ag+} 离开自己的位置，待在离子之间。{Ag+} 小，它与溴离子的键部分是共价的，所以在四面体空隙里能找到足够的邻居。在 Schottky 缺陷里两种离子都会缺少；NaCl 这样的盐通常如此，因为离子对空隙来说太大。
+
+Order of topics, section numbers and notation follow M. Weller et al., *Inorganic Chemistry*, 8th ed. (Oxford, 2025), chapters 4 and 25. Radii are the usual ionic radii for six neighbors. Lattice enthalpies were calculated for these notes from standard thermochemical data. The explanations, drawings and problems were written for these notes.
+= 主题的次序、节的编号和符号都按照 M. Weller 等人的 *Inorganic Chemistry*，第 8 版（Oxford，2025），第 4 章和第 25 章。半径是六个邻居时的常用离子半径。晶格焓是为这些笔记由标准热化学数据算出的。讲解、图和题目都是为这些笔记写的。

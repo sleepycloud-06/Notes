@@ -1,0 +1,1351 @@
+// The Chinese of chem-201/unit5-acids-and-bases.html: a text of the note, and below it its Chinese. See AGENTS.md, “English and Chinese”.
+
+Chem 201 · Study note · Weller chapter 5
+= Chem 201 · 学习笔记 · Weller 第 5 章
+
+Unit 5: Acids and Bases
+= 第 5 单元：酸和碱
+
+Two definitions run through all of inorganic chemistry. Brønsted acids give a proton away. Lewis acids take an electron pair. The first explains why a solution of iron(III) is sour, the second why metals bind ligands at all. This unit shows how to predict which acid is stronger, and which partner it prefers.
+= 有两个定义贯穿整个无机化学。布朗斯特酸给出质子。Lewis 酸接受电子对。前者解释为什么铁(III) 的溶液是酸的，后者解释金属为什么能与配体结合。这个单元教你预测哪个酸更强，以及它偏爱哪个伙伴。
+
+Follows the order of topics in Weller, Rourke, Armstrong, Lancaster and Overton, *Inorganic Chemistry*, 8th ed., chapter 5. A tag such as **Weller 5.10** names the section to read alongside. The blocks marked 讲解 explain each idea once more in Chinese, and the last section has new problems in exam style.
+= 主题的次序按照 Weller、Rourke、Armstrong、Lancaster 和 Overton 的 *Inorganic Chemistry*，第 8 版，第 5 章。**Weller 5.10** 这样的标记告诉你该同时读哪一节。标着“讲解”的部分把每个想法换一种说法再讲一遍，最后一节是考试风格的新题。
+
+**You need** pH and pK_a from general chemistry, oxidation states, and the idea of HOMO and LUMO ([Unit 2](https://sleepycloud-06.github.io/Notes/courses/chem-201/unit2-molecular-orbitals.html)).
+= **你需要**普通化学里的 pH 和 pK_a、氧化态，以及 HOMO 和 LUMO 的概念（[第 2 单元](https://sleepycloud-06.github.io/Notes/courses/chem-201/unit2-molecular-orbitals.html)）。
+
+**By the end** you can put oxoacids and metal ions in order of acid strength without a table, say if an oxide is acidic, basic or both, recognize Lewis acids and bases in any reaction, and predict who goes with whom.
+= **学完之后**，你不用查表就能给含氧酸和金属离子按酸性排序，说出一种氧化物是酸性、碱性还是两性，在任何反应里认出 Lewis 酸和 Lewis 碱，并预测谁和谁配对。
+
+**The idea in one line:** whatever pulls electrons away makes an acid stronger; hard acids like hard bases, soft acids like soft bases.
+= **一句话说完：** 凡是把电子拉走的都使酸更强；硬酸喜欢硬碱，软酸喜欢软碱。
+
+**How the unit hangs together:** sections 1 and 2 are about protons, sections 3 and 4 about electron pairs. Section 5 leaves water and looks at what other solvents allow. Section 6 has longer problems.
+= **这个单元怎样连起来：** 第 1 和 2 节讲质子，第 3 和 4 节讲电子对。第 5 节离开水，看别的溶剂能做什么。第 6 节是较长的题。
+
+**Reading pK_a:** the smaller the value, the stronger the acid. A negative value means that the acid is completely split in water.
+= **怎样读 pK_a：** 数值越小，酸越强。负值表示这种酸在水里完全解离。
+
+// ---------- Giving away a proton ----------
+
+Giving away a proton
+= 给出质子
+
+Weller 5.1, 5.12 · strength, and what water hides
+= Weller 5.1、5.12 · 强度，以及水掩盖了什么
+
+Acids without oxygen
+= 不含氧的酸
+
+A **Brønsted acid** gives a proton, a **Brønsted base** takes it. Every acid HX leaves behind its **conjugate base** {X-}. The stronger the acid, the weaker its conjugate base.
+= **布朗斯特酸**（Brønsted acid）给出质子，**布朗斯特碱**接受质子。每个酸 HX 留下它的**共轭碱** {X-}。酸越强，共轭碱越弱。
+
+What makes HX strong? Breaking it into {H+} and {X-} is easy if the bond is weak and if {X-} is happy with its charge. Along a row and down a group, different factors win.
+= 什么使 HX 变强？如果键弱，而且 {X-} 能安于自己的电荷，把它拆成 {H+} 和 {X-} 就容易。沿一行和沿一族，胜出的因素不同。
+
+about 48
+= 约 48
+
+Left: along a row. Right: down a group.
+= 左：沿一行。右：沿一族往下。
+
+**Along a row** the atoms have nearly the same size. The more electronegative one carries the negative charge better: {CH4} < {NH3} < {H2O} < HF.
+= **沿一行**，原子大小几乎相同。电负性较大的更能承受负电荷：{CH4} < {NH3} < {H2O} < HF。
+
+**Down a group** the bond gets much longer and weaker, and the charge is spread over a larger ion: HF < HCl < HBr < HI. This wins over electronegativity.
+= **沿一族往下**，键变得长得多、弱得多，电荷分散在更大的离子上：HF < HCl < HBr < HI。这一点压倒了电负性。
+
+Where the differences come from
+= 差别从哪里来
+
+Is it really the bond that makes HF weak? Numbers can answer this. The **proton affinity** of a base {X-} is the energy it gives when it catches a proton in the gas phase. It is the sum of three steps: take the electron away from {X-}, give an electron to {H+}, and join the two atoms.
+= 使 HF 变弱的真的是键吗？数字能回答。碱 {X-} 的**质子亲和能**（proton affinity）是它在气相里抓住一个质子时放出的能量。它是三步之和：从 {X-} 拿走电子，把一个电子给 {H+}，再把两个原子连起来。
+
+proton affinity of {X-} = 1312 − (electron affinity of X) + (bond enthalpy of H–X), in kJ/mol
+= {X-} 的质子亲和能 = 1312 − (X 的电子亲和能) + (H–X 的键焓)，以 kJ/mol 计
+
+electron
+= 电子
+
+affinity
+= 亲和能
+
+bond H–X
+= H–X 键
+
+proton affinity
+= 质子亲和能
+
+effective, in
+= 在水里的
+
+water
+= 有效值
+
+The last column includes hydration. For comparison, in water {H2O} has 1130 and {OH-} 1188.
+= 最后一列包括水合。作为比较，在水里 {H2O} 是 1130，{OH-} 是 1188。
+
+Down the group the electron affinities are nearly equal, but the bond enthalpy falls from 567 to 298. So it is the **bond** that decides. Along a row it is the other way round: from {CH3-} to {F-} the bond even gets stronger (439 to 567), but the electron affinity grows from 8 to 328.
+= 沿一族往下，电子亲和能几乎相等，键焓却从 567 降到 298。所以起决定作用的是**键**。沿一行正好相反：从 {CH3-} 到 {F-}，键甚至变强（439 到 567），但电子亲和能从 8 增大到 328。
+
+The last column tells what happens **in water**. A base below 1130 cannot hold its proton against water: HCl, HBr and HI are strong acids. A base between 1130 and 1188 keeps most of its protons, but cannot take them from water: {F-} is a weak base, HF a weak acid. A base above 1188 takes protons from water itself.
+= 最后一列说明**在水里**会怎样。低于 1130 的碱守不住质子，会被水拿走：HCl、HBr 和 HI 是强酸。在 1130 和 1188 之间的碱守得住大部分质子，但不能从水里拿质子：{F-} 是弱碱，HF 是弱酸。高于 1188 的碱会从水本身拿走质子。
+
+Several protons, one after the other
+= 好几个质子，一个接一个
+
+Phosphoric acid can lose three protons. Each is harder to remove than the one before, because it has to leave a more negative ion. So at any pH only one or two forms are present.
+= 磷酸能失去三个质子。每一个都比前一个难拿走，因为它要离开负电荷更多的离子。所以在任何 pH 下，只有一两种形式存在。
+
+fraction
+= 比例
+
+curves cross at pH = pK<tspan dy="3.1" font-size="8.9">a</tspan><tspan dy="-3.1">: 2.1, 7.2 and 12.7</tspan>
+= 曲线在 pH = pK<tspan dy="3.1" font-size="8.9">a</tspan><tspan dy="-3.1"> 处相交：2.1、7.2 和 12.7</tspan>
+
+The four forms of phosphoric acid.
+= 磷酸的四种形式。
+
+pH below pK_a: the form **with** the proton wins. pH = pK_a: both are equal. pH above pK_a: the form **without** it wins.
+= pH 低于 pK_a：**带**质子的形式胜出。pH = pK_a：两者相等。pH 高于 pK_a：**不带**质子的胜出。
+
+Phosphate in blood, pH 7.4
+= 血液里的磷酸根，pH 7.4
+
+**The nearest pK_a** is 7.21, between {H2PO4-} and {HPO4^2-}.
+= **最近的 pK_a** 是 7.21，在 {H2PO4-} 和 {HPO4^2-} 之间。
+
+**Ratio:** [{HPO4^2-}]/[{H2PO4-}] = 10^{7.4 − 7.21} = 1.55.
+= **比值：** [{HPO4^2-}]/[{H2PO4-}] = 10^{7.4 − 7.21} = 1.55。
+
+**Fractions:** 1.55/2.55 = **61 % {HPO4^2-}** and **39 % {H2PO4-}**. The other two forms do not matter here.
+= **比例：** 1.55/2.55 = **61 % {HPO4^2-}** 和 **39 % {H2PO4-}**。另外两种形式在这里不重要。
+
+The leveling effect
+= 拉平效应
+
+In water HCl, HBr and HI look equally strong. All three are split completely, because water takes the proton from each of them:
+= 在水里，HCl、HBr 和 HI 看起来一样强。三者都完全解离，因为水从每一个那里都拿走质子：
+
+After this reaction all three solutions contain the same acid, {H3O+}. It is the strongest acid that can exist in water. This is the **leveling effect**. For bases it works in the same way: {OH-} is the strongest base in water. A stronger one, such as {NH2-}, takes a proton from water at once and leaves {OH-} behind.
+= 这个反应之后，三种溶液含有同样的酸，{H3O+}。它是水里能存在的最强的酸。这就是**拉平效应**（leveling effect）。对碱也一样：{OH-} 是水里最强的碱。更强的碱，例如 {NH2-}，立刻从水里拿走质子，留下 {OH-}。
+
+To compare very strong acids you need a solvent that is a weaker base than water. To compare very weak acids you need one that is a weaker acid than water.
+= 要比较很强的酸，需要碱性比水弱的溶剂。要比较很弱的酸，需要酸性比水弱的溶剂。
+
+pK<tspan dy="3.2" font-size="9.2">a</tspan><tspan dy="-3.2"> on the scale of water</tspan>
+= 以水为标度的 pK<tspan dy="3.2" font-size="9.2">a</tspan>
+
+stronger acids
+= 更强的酸
+
+In which range of pK_a a solvent can tell acids apart. Values outside are leveled. (Approximate.)
+= 一种溶剂能在哪个 pK_a 范围内区分酸。范围以外的数值都被拉平。（近似值。）
+
+The width of this window depends on how easily the solvent splits by itself. Water has 2 {H2O} <=> {H3O+} + {OH-} with K = 10^{−14}, so its window is 14 units wide.
+= 这个窗口的宽度取决于溶剂自己解离得有多容易。水有 2 {H2O} <=> {H3O+} + {OH-}，K = 10^{−14}，所以它的窗口宽 14 个单位。
+
+Which solvent?
+= 用哪种溶剂？
+
+**HCl (−7) against HBr (−9):** both are leveled in water and in ammonia. In **acetic acid**, a much weaker base than water, neither is split completely, and HBr turns out to be stronger.
+= **HCl（−7）对 HBr（−9）：** 两者在水和氨里都被拉平。**乙酸**的碱性比水弱得多，在其中两者都不完全解离，结果表明 HBr 更强。
+
+**An acid with pK_a 25 against one with 30:** in water neither gives away a proton. In **ammonia** or **DMSO** the difference can be measured.
+= **pK_a 25 的酸对 30 的酸：** 在水里两者都不给出质子。在**氨**或 **DMSO** 里可以测出差别。
+
+**Acetic acid (4.8) in liquid ammonia:** it lies outside the window of ammonia, on the strong side. It is split completely. In ammonia, acetic acid is a strong acid.
+= **液氨里的乙酸（4.8）：** 它在氨的窗口之外，在强的一侧。它完全解离。在氨里，乙酸是强酸。
+
+**“HF is weak, so it is harmless.”** It is one of the most dangerous acids in a lab. Weak means only that it is not fully split.
+= **“HF 是弱酸，所以没有危险。”** 它是实验室里最危险的酸之一。弱只表示它没有完全解离。
+
+**“A strong acid is a concentrated acid.”** Strength is about how completely it is split, concentration about how much is there.
+= **“强酸就是浓酸。”** 强度说的是解离得有多完全，浓度说的是有多少。
+
+**“In water {HClO4} is stronger than HCl.”** In water they are equal, because both are leveled. In other solvents {HClO4} is stronger.
+= **“在水里 {HClO4} 比 HCl 强。”** 在水里它们相等，因为都被拉平了。在别的溶剂里 {HClO4} 更强。
+
+**“{NH3} is always a base.”** Toward very strong bases, such as {CH3-}, it is an acid (pK_a 38).
+= **“{NH3} 总是碱。”** 对很强的碱，例如 {CH3-}，它是酸（pK_a 38）。
+
+Leveling
+= 拉平
+
+strongest acid in water
+= 水里最强的酸
+
+strongest base in water
+= 水里最强的碱
+
+outside the window
+= 在窗口之外
+
+all look the same
+= 看起来都一样
+
+Trends
+= 趋势
+
+along a row
+= 沿一行
+
+more electronegative, stronger acid
+= 电负性越大，酸越强
+
+down a group
+= 沿一族往下
+
+weaker bond, stronger acid
+= 键越弱，酸越强
+
+Order by acid strength: (a) {H2O}, {H2S}, {H2Se}; (b) {PH3}, {H2S}, HCl.
+= 按酸性排序：(a) {H2O}、{H2S}、{H2Se}；(b) {PH3}、{H2S}、HCl。
+
+two directions
+= 两个方向
+
+(a) Down a group the bond gets weaker: **{H2O} < {H2S} (7.0) < {H2Se} (3.9)**. (b) Along a row electronegativity decides: **{PH3} < {H2S} < HCl**.
+= (a) 沿一族往下键变弱：**{H2O} < {H2S}（7.0）< {H2Se}（3.9）**。(b) 沿一行由电负性决定：**{PH3} < {H2S} < HCl**。
+
+What happens when a little KH is put into water, and what base is left?
+= 把少量 KH 放进水里会怎样？留下什么碱？
+
+leveling
+= 拉平
+
+{H-} is a much stronger base than {OH-}. It takes a proton: {H-} + {H2O} -> {H2} + {OH-}. Only **{OH-}** is left.
+= {H-} 是比 {OH-} 强得多的碱。它拿走质子：{H-} + {H2O} -> {H2} + {OH-}。只留下 **{OH-}**。
+
+The conjugate base of which acid is stronger: {H2O} or {NH3}? What follows for reactions with alkynes (pK_a 25)?
+= {H2O} 和 {NH3}，哪个的共轭碱更强？对与炔烃（pK_a 25）的反应有什么结果？
+
+conjugate pairs
+= 共轭酸碱对
+
+{NH3} (38) is the weaker acid, so **{NH2-}** is the stronger base. It can take the proton of a terminal alkyne; {OH-} cannot, because 14 is lower than 25.
+= {NH3}（38）是较弱的酸，所以 **{NH2-}** 是较强的碱。它能拿走末端炔烃的质子；{OH-} 不行，因为 14 比 25 小。
+
+Liquid ammonia splits by itself: 2 {NH3} <=> {NH4+} + {NH2-}. Which ions play the part of {H3O+} and {OH-}? Write the neutralization.
+= 液氨自己会解离：2 {NH3} <=> {NH4+} + {NH2-}。哪些离子扮演 {H3O+} 和 {OH-} 的角色？写出中和反应。
+
+the same idea in another solvent
+= 同样的想法，另一种溶剂
+
+**{NH4+}** is the strongest acid, **{NH2-}** the strongest base. Neutralization: {NH4Cl} + {KNH2} -> KCl + 2 {NH3}.
+= **{NH4+}** 是最强的酸，**{NH2-}** 是最强的碱。中和：{NH4Cl} + {KNH2} -> KCl + 2 {NH3}。
+
+// ---------- Aqua ions, oxoacids and oxides ----------
+
+Aqua ions, oxoacids and oxides
+= 水合离子、含氧酸和氧化物
+
+Weller 5.2–5.5 · who pulls on the O–H bond
+= Weller 5.2–5.5 · 谁在拉 O–H 键
+
+Metal ions are acids
+= 金属离子是酸
+
+A solution of iron(III) chloride is sour enough to attack metal. No {H+} was put in. Where does it come from? The {Fe^3+} ion is surrounded by six water molecules. Its charge pulls electrons from their O–H bonds, and one of them loses a proton:
+= 氯化铁(III) 的溶液酸得足以腐蚀金属。并没有加入 {H+}。它从哪里来？{Fe^3+} 离子被六个水分子包围。它的电荷从它们的 O–H 键拉走电子，其中一个就失去质子：
+
+Such an ion is called an **aqua acid**. The pull grows with the charge z and falls with the distance to the protons. So there is a simple rule: the larger z^2/d, the stronger the acid.
+= 这样的离子叫作**水合离子酸**（aqua acid）。拉力随电荷 z 增大，随到质子的距离减小。所以有一条简单的规则：z^2/d 越大，酸越强。
+
+charge<tspan dy="-4.5" font-size="9.2">2</tspan><tspan dy="4.5">/distance, z</tspan><tspan dy="-4.5" font-size="9.2">2</tspan><tspan dy="4.5">/(r + 140 pm) × 100</tspan>
+= 电荷<tspan dy="-4.5" font-size="9.2">2</tspan><tspan dy="4.5">/距离，z</tspan><tspan dy="-4.5" font-size="9.2">2</tspan><tspan dy="4.5">/(r + 140 pm) × 100</tspan>
+
+hard, purely ionic
+= 硬，纯离子型
+
+more covalent
+= 共价性较大
+
+Green ions lie on a line, as the simple rule says. Blue ions are more acidic than their charge and size suggest.
+= 绿色的离子落在一条线上，正如简单规则所说。蓝色离子的酸性比由电荷和大小推测的更强。
+
+Many ions of the d block and p block are more acidic than expected ({Hg^2+}, {Cu^2+}, {Fe^3+}). In them the bond between metal and oxygen is partly covalent. The oxygen atom gives away more electron density, so it holds its protons less tightly.
+= 许多 d 区和 p 区的离子比预期的更酸（{Hg^2+}、{Cu^2+}、{Fe^3+}）。在它们里面，金属和氧之间的键部分是共价的。氧原子交出更多电子密度，所以质子抓得更松。
+
+Pauling’s rules for oxoacids
+= 含氧酸的 Pauling 规则
+
+Most acids of the nonmetals have the form {O_pE(OH)_q}: a central atom E with p oxygen atoms without hydrogen, and q OH groups. Only the first number counts for the strength. Each =O pulls electrons away from the O–H bond and also shares the negative charge that is left behind.
+= 非金属的大多数酸都是 {O_pE(OH)_q} 的形式：中心原子 E，带 p 个不带氢的氧原子和 q 个 OH。只有第一个数影响强度。每个 =O 都从 O–H 键拉走电子，也分担留下的负电荷。
+
+1. pK_a ≈ **8 − 5p**, where p is the number of O atoms *without* H. 2. Each further proton is harder to remove: pK_a goes up by about **5**.
+= 1. pK_a ≈ **8 − 5p**，p 是*不带* H 的 O 原子数。2. 之后的每个质子更难拿走：pK_a 约增大 **5**。
+
+estimate
+= 估计值
+
+examples (pK<tspan dy="3.1" font-size="8.9">a</tspan><tspan dy="-3.1">)</tspan>
+= 例子（pK<tspan dy="3.1" font-size="8.9">a</tspan><tspan dy="-3.1">）</tspan>
+
+Phosphorus acids with a trap
+= 带陷阱的含磷酸
+
+{H3PO4}, {H3PO3} and {H3PO2} have pK_a values of 2.1, 2.0 and 1.2. By the formula, p seems to be 1, 0 and … less than nothing.
+= {H3PO4}、{H3PO3} 和 {H3PO2} 的 pK_a 是 2.1、2.0 和 1.2。按化学式，p 似乎是 1、0，还有……比没有还少。
+
+**Draw them.** In {H3PO3} one hydrogen atom is bound to phosphorus: {HPO(OH)2}. In {H3PO2} two are: {H2PO(OH)}.
+= **画出来。** 在 {H3PO3} 里，有一个氢原子连在磷上：{HPO(OH)2}。在 {H3PO2} 里有两个：{H2PO(OH)}。
+
+**Count p again.** All three have exactly one P=O, so p = 1 in all of them. The estimate is 3, and the values are close to each other.
+= **再数一次 p。** 三者都正好有一个 P=O，所以 p 都是 1。估计值是 3，而实际数值彼此接近。
+
+**Consequence.** Only O–H protons are acidic. {H3PO3} has two of them, {H3PO2} only one.
+= **结果。** 只有 O–H 的质子是酸性的。{H3PO3} 有两个，{H3PO2} 只有一个。
+
+Pauling 规则的用法
+= Pauling 规则的用法
+
+Oxides
+= 氧化物
+
+Add water to an oxide, and you see its character. {SO3} gives sulfuric acid, so it is an **acidic oxide**. CaO gives {Ca(OH)2}, a **basic oxide**. An **amphoteric oxide** reacts with acids *and* with bases:
+= 把水加到氧化物上，就看出它的性质。{SO3} 给出硫酸，所以是**酸性氧化物**。CaO 给出 {Ca(OH)2}，是**碱性氧化物**。**两性氧化物**（amphoteric oxide）*既*与酸反应*又*与碱反应：
+
+{Al2O3} + 6 {H3O+} + 3 {H2O} -> 2 {[Al(OH2)6]^3+}: as a base
+= {Al2O3} + 6 {H3O+} + 3 {H2O} -> 2 {[Al(OH2)6]^3+}：作碱
+
+{Al2O3} + 2 {OH-} + 3 {H2O} -> 2 {[Al(OH)4]-}: as an acid
+= {Al2O3} + 2 {OH-} + 3 {H2O} -> 2 {[Al(OH)4]-}：作酸
+
+basic
+= 碱性
+
+amphoteric
+= 两性
+
+acidic
+= 酸性
+
+The oxides of the main groups in their usual oxidation states. Amphoteric oxides lie on a diagonal.
+= 主族元素通常氧化态的氧化物。两性氧化物在一条对角线上。
+
+For one element with several oxides the oxidation state decides. The higher it is, the more the metal pulls on the oxygen, and the more acidic is the oxide.
+= 如果一种元素有几种氧化物，由氧化态决定。氧化态越高，金属对氧拉得越狠，氧化物的酸性越强。
+
+CrO **basic** · {Cr2O3} **amphoteric** · {CrO3} **acidic**
+= CrO **碱性** · {Cr2O3} **两性** · {CrO3} **酸性**
+
+**“More OH groups make a stronger acid.”** The number of OH groups hardly matters. The number of O atoms *without* H does.
+= **“OH 越多，酸越强。”** OH 的个数几乎没有影响。*不带* H 的 O 原子数才有。
+
+**“{H3PO3} has three acidic protons.”** One H is bound to P. It stays there.
+= **“{H3PO3} 有三个酸性质子。”** 有一个 H 连在 P 上。它留在那里。
+
+**“All metal oxides are basic.”** {CrO3} and {Mn2O7} are acids. Look at the oxidation state.
+= **“金属氧化物都是碱性的。”** {CrO3} 和 {Mn2O7} 是酸。要看氧化态。
+
+**“The anion makes {FeCl3} solutions acidic.”** {Cl-} does nothing. The acid is {[Fe(OH2)6]^3+}.
+= **“是阴离子使 {FeCl3} 溶液呈酸性。”** {Cl-} 什么都没做。酸是 {[Fe(OH2)6]^3+}。
+
+Aqua ions
+= 水合离子
+
+rule
+= 规则
+
+larger charge, smaller radius, stronger acid
+= 电荷越高、半径越小，酸越强
+
+even more acidic
+= 还要更酸
+
+d- and p-block ions with covalent M–O bonds
+= M–O 键有共价性的 d 区和 p 区离子
+
+Oxoacids
+= 含氧酸
+
+pK_a ≈ 8 − 5p (p = O without H), then + 5 for each further proton
+= pK_a ≈ 8 − 5p（p = 不带 H 的 O），之后每个质子 + 5
+
+the four values
+= 四个数值
+
+p = 0, 1, 2, 3 gives about 8, 3, −2, −7
+= p = 0、1、2、3 约给出 8、3、−2、−7
+
+higher oxidation state
+= 氧化态越高
+
+more acidic: CrO, {Cr2O3}, {CrO3}
+= 越酸：CrO、{Cr2O3}、{CrO3}
+
+Order by acid strength: {[Na(OH2)6]+}, {[Sc(OH2)6]^3+}, {[Mn(OH2)6]^2+}, {[Ni(OH2)6]^2+}.
+= 按酸性排序：{[Na(OH2)6]+}、{[Sc(OH2)6]^3+}、{[Mn(OH2)6]^2+}、{[Ni(OH2)6]^2+}。
+
+charge, then size
+= 先电荷，后大小
+
+**{Na+} < {Mn^2+} < {Ni^2+} < {Sc^3+}**. Charge first. Between the two M^{2+} ions, {Ni^2+} (69 pm) is smaller than {Mn^2+} (83 pm).
+= **{Na+} < {Mn^2+} < {Ni^2+} < {Sc^3+}**。先看电荷。两个 M^{2+} 离子之间，{Ni^2+}（69 pm）比 {Mn^2+}（83 pm）小。
+
+Estimate pK_{a1} and pK_{a2} of {H2SeO4}, {H3AsO4} and {HIO3}.
+= 估计 {H2SeO4}、{H3AsO4} 和 {HIO3} 的 pK_{a1} 和 pK_{a2}。
+
+Pauling
+= Pauling
+
+{H2SeO4}: p = 2: **−2 and 3** (measured: strong; 1.7). {H3AsO4}: p = 1: **3 and 8** (2.2 and 6.9). {HIO3}: p = 2: **−2** (0.8); only one proton.
+= {H2SeO4}：p = 2：**−2 和 3**（测量值：强酸；1.7）。{H3AsO4}：p = 1：**3 和 8**（2.2 和 6.9）。{HIO3}：p = 2：**−2**（0.8）；只有一个质子。
+
+The pK_a of {H5IO6} is 3.3. Is its structure {IO(OH)5} or {I(OH)6+}-like with p = 0?
+= {H5IO6} 的 pK_a 是 3.3。它的结构是 {IO(OH)5}，还是像 {I(OH)6+} 那样 p = 0？
+
+working backward
+= 倒推
+
+3.3 fits p = 1: **{IO(OH)5}**. With p = 0 it would be about 8.
+= 3.3 符合 p = 1：**{IO(OH)5}**。p = 0 时应约为 8。
+
+Which oxide of each pair is more acidic: (a) {SO2} or {SO3}; (b) {Al2O3} or {B2O3}; (c) {MnO} or {Mn2O7}; (d) {P4O10} or {Bi2O3}?
+= 每一对里哪种氧化物酸性更强：(a) {SO2} 还是 {SO3}；(b) {Al2O3} 还是 {B2O3}；(c) {MnO} 还是 {Mn2O7}；(d) {P4O10} 还是 {Bi2O3}？
+
+position and oxidation state
+= 位置和氧化态
+
+A white precipitate forms when NaOH is added to a solution of {Zn^2+}. It dissolves again with more NaOH, and also with HCl. Write the three reactions and name the behavior.
+= 往 {Zn^2+} 溶液里加 NaOH，生成白色沉淀。再加 NaOH 它又溶解，加 HCl 也溶解。写出三个反应，并说出这种性质的名称。
+
+{Zn^2+} + 2 {OH-} -> {Zn(OH)2}. {Zn(OH)2} + 2 {OH-} -> {[Zn(OH)4]^2-}. {Zn(OH)2} + 2 {H+} -> {Zn^2+} + 2 {H2O}. **Amphoteric.**
+= {Zn^2+} + 2 {OH-} -> {Zn(OH)2}。{Zn(OH)2} + 2 {OH-} -> {[Zn(OH)4]^2-}。{Zn(OH)2} + 2 {H+} -> {Zn^2+} + 2 {H2O}。**两性。**
+
+Why does an alum solution form {[AlO4Al12(OH)24(OH2)12]^7+} when base is added slowly? Think of what a loosened proton leaves behind.
+= 往明矾溶液里慢慢加碱，为什么会形成 {[AlO4Al12(OH)24(OH2)12]^7+}？想想质子离开之后留下了什么。
+
+harder
+= 较难
+
+{[Al(OH2)6]^3+} loses protons and gets OH groups. An OH group still has lone pairs and can bind a second aluminum ion. Water leaves, and Al–OH–Al bridges form. Step by step the ions grow into large **polycations** and finally into solid {Al(OH)3}. The same happens with {Fe^3+}, where the solid is rust.
+= {[Al(OH2)6]^3+} 失去质子，得到 OH。OH 上还有孤对电子，能再与第二个铝离子结合。水离开，形成 Al–OH–Al 桥。离子一步一步长成大的**聚阳离子**，最后成为固体 {Al(OH)3}。{Fe^3+} 也是这样，那时的固体就是铁锈。
+
+// ---------- Lewis acids and bases ----------
+
+Lewis acids and bases
+= Lewis 酸和 Lewis 碱
+
+Weller 5.6–5.8 · giving and taking an electron pair
+= Weller 5.6–5.8 · 给出和接受电子对
+
+A wider definition
+= 更宽的定义
+
+Protons are not needed for an acid. A **Lewis acid** takes an electron pair, a **Lewis base** gives one. When they meet, the pair becomes a bond between them. The product is a **complex**, or adduct.
+= 酸不一定需要质子。**Lewis 酸**（路易斯酸，Lewis acid）接受电子对，**Lewis 碱**（Lewis base）给出电子对。两者相遇时，这对电子成为它们之间的键。产物是**配合物**，或叫加合物。
+
+base
+= 碱
+
+full HOMO
+= 满的 HOMO
+
+acid
+= 酸
+
+empty LUMO
+= 空的 LUMO
+
+the new bond
+= 新的键
+
+energy
+= 能量
+
+The base brings a full orbital, the acid an empty one.
+= 碱带来一个满的轨道，酸带来一个空的。
+
+{NH3} + {BH3} -> {H3N–BH3} is the textbook case. But the same words describe a proton that joins {OH-}, and a metal ion that binds six water molecules. All of coordination chemistry is Lewis acid–base chemistry: the metal is the acid, the ligands are the bases.
+= {NH3} + {BH3} -> {H3N–BH3} 是教科书里的例子。但同样的说法也描述与 {OH-} 结合的质子，以及与六个水分子结合的金属离子。整个配位化学都是 Lewis 酸碱化学：金属是酸，配体是碱。
+
+Who can be a Lewis acid? Anything with an empty orbital at low energy.
+= 什么能当 Lewis 酸？凡是有低能量空轨道的都行。
+
+**Molecules without an octet:** {BF3}, {AlCl3}, {BH3}.
+= **不满八隅体的分子：** {BF3}、{AlCl3}、{BH3}。
+
+**Metal cations:** {Fe^3+}, {Ag+}, {Al^3+}.
+= **金属阳离子：** {Fe^3+}、{Ag+}、{Al^3+}。
+
+**Molecules that can take more neighbors:** {SiF4}, {PF5}, {SbF5}, {XeF4}. For example {SiF4} + 2 {F-} -> {[SiF6]^2-}. The empty orbital is a σ^{∗} orbital.
+= **还能接受更多邻居的分子：** {SiF4}、{PF5}、{SbF5}、{XeF4}。例如 {SiF4} + 2 {F-} -> {[SiF6]^2-}。空轨道是 σ^{∗} 轨道。
+
+**Molecules with an empty π^{∗} orbital:** {CO2} with {OH-} gives {HCO3-}, {SO3} with water gives {H2SO4}.
+= **有空 π^{∗} 轨道的分子：** {CO2} 与 {OH-} 给出 {HCO3-}，{SO3} 与水给出 {H2SO4}。
+
+**Large halogen molecules:** {I2} takes an electron pair into its σ^{∗} orbital. {I2} + {I-} -> {I3-}.
+= **大的卤素分子：** {I2} 把电子对接受到它的 σ^{∗} 轨道里。{I2} + {I-} -> {I3-}。
+
+The boron halides, a famous surprise
+= 卤化硼，一个著名的意外
+
+Fluorine pulls electrons most strongly. So {BF3} should be the strongest Lewis acid of the boron halides. The experiment with bases such as {(CH3)3N} shows the opposite:
+= 氟对电子拉得最狠。所以 {BF3} 应该是卤化硼里最强的 Lewis 酸。用 {(CH3)3N} 这样的碱做实验，结果正好相反：
+
+Lewis acidity: **{BF3} < {BCl3} < {BBr3}**
+= Lewis 酸性：**{BF3} < {BCl3} < {BBr3}**
+
+strong π overlap
+= 强的 π 重叠
+
+2p with 2p
+= 2p 对 2p
+
+weak π overlap
+= 弱的 π 重叠
+
+2p with 4p
+= 2p 对 4p
+
+The halogen gives electron density back into the empty orbital of boron.
+= 卤素把电子密度还给硼的空轨道。
+
+The empty 2p orbital of boron is not quite empty. A lone pair of the halogen leans into it and makes a partial π bond. In {BF3} this works very well, because both orbitals are 2p and have the same size. The bond is short and strong. If a base comes, the molecule must bend from flat to pyramidal, and the π bond is lost. This costs most in {BF3}. In {BBr3} the π bond is weak, and little is lost.
+= 硼的空 2p 轨道并不完全是空的。卤素的一对孤对电子伸进去，形成部分 π 键。在 {BF3} 里这做得很好，因为两个轨道都是 2p，大小相同。键又短又强。碱来的时候，分子必须从平面弯成锥形，这份 π 键就丢了。{BF3} 付出的代价最大。{BBr3} 的 π 键弱，损失很小。
+
+Find the acid and the base
+= 找出酸和碱
+
+**{BrF3} + {F-} -> {[BrF4]-}.** {F-} brings the pair: base. {BrF3} is the acid, although it has lone pairs of its own.
+= **{BrF3} + {F-} -> {[BrF4]-}。** {F-} 带来电子对：碱。{BrF3} 是酸，尽管它自己也有孤对电子。
+
+**KH + {H2O} -> KOH + {H2}.** The base is {H-}. The acid is the proton of water.
+= **KH + {H2O} -> KOH + {H2}。** 碱是 {H-}。酸是水的质子。
+
+**{[Ag(NH3)2]+}** from {Ag+} and 2 {NH3}: {Ag+} is the acid.
+= 由 {Ag+} 和 2 {NH3} 得到 **{[Ag(NH3)2]+}**：{Ag+} 是酸。
+
+**{SO2} + {OH-} -> {HSO3-}.** {OH-} is the base; it gives its pair to sulfur, into the π^{∗} orbital.
+= **{SO2} + {OH-} -> {HSO3-}。** {OH-} 是碱；它把电子对给硫，进入 π^{∗} 轨道。
+
+Lewis acids across the p block
+= p 区的 Lewis 酸
+
+Boron is the most famous Lewis acid of the main groups, but not the only one. This list shows where the pair of the base goes.
+= 硼是主族里最有名的 Lewis 酸，但不是唯一的。这张表说明碱的电子对去了哪里。
+
+group
+= 族
+
+takes the pair
+= 接受电子对的
+
+into
+= 放进
+
+example
+= 例子
+
+an empty p
+= 空的 p
+
+orbital
+= 轨道
+
+π<tspan dy="-4.7" font-size="9.6">∗</tspan><tspan dy="4.7">, at carbon</tspan>
+= π<tspan dy="-4.7" font-size="9.6">∗</tspan><tspan dy="4.7">，在碳上</tspan>
+
+σ<tspan dy="-4.7" font-size="9.6">∗</tspan><tspan dy="4.7">, more</tspan>
+= σ<tspan dy="-4.7" font-size="9.6">∗</tspan><tspan dy="4.7">，邻居</tspan>
+
+neighbors
+= 变多
+
+π<tspan dy="-4.7" font-size="9.6">∗</tspan><tspan dy="4.7">, at sulfur</tspan>
+= π<tspan dy="-4.7" font-size="9.6">∗</tspan><tspan dy="4.7">，在硫上</tspan>
+
+**Heavier is better** in Groups 14 and 15. The larger atom has room for more neighbors. {SbF5} is one of the strongest Lewis acids of all, {NF3} is none.
+= 在第 14 和 15 族，**越重越好**。较大的原子有地方容纳更多邻居。{SbF5} 是最强的 Lewis 酸之一，{NF3} 则完全不是。
+
+**{SnCl2} can do both.** It has an empty orbital (acid, with {Cl-} to {[SnCl3]-}) and a lone pair (base, toward metals).
+= **{SnCl2} 两样都行。** 它有空轨道（作酸，与 {Cl-} 生成 {[SnCl3]-}），也有孤对电子（对金属作碱）。
+
+**{SO2} can do both,** too. {SO3} is a much stronger acid, because the third oxygen atom pulls more electrons away from sulfur.
+= **{SO2} 也两样都行。** {SO3} 是强得多的酸，因为第三个氧原子从硫拉走更多电子。
+
+**Iodine shows its bonds by color.** In hexane it is violet. In a donor solvent such as ethanol the pair of oxygen pushes the σ^{∗} level of {I2} up, and the solution is brown. A weak bond of this kind, from a donor to a halogen atom, is called a **halogen bond**.
+= **碘用颜色显示它的键。** 在己烷里它是紫色的。在乙醇这样的给体溶剂里，氧的电子对把 {I2} 的 σ^{∗} 能级推高，溶液就成了棕色。这种从给体到卤素原子的弱键叫作**卤键**（halogen bond）。
+
+Reactions of Lewis acids
+= Lewis 酸的反应
+
+Three patterns cover most cases.
+= 三种模式涵盖大多数情况。
+
+**Forming a complex:** A + :B -> A–B.
+= **形成配合物：** A + :B -> A–B。
+
+**Displacement:** a stronger base pushes out a weaker one. B–A + :B′ -> B + A–B′. For example, {(CH3)3N} takes {BF3} away from ether.
+= **取代：** 较强的碱把较弱的碱挤出去。B–A + :B′ -> B + A–B′。例如 {(CH3)3N} 从乙醚那里夺走 {BF3}。
+
+**Double exchange (metathesis):** two pairs change partners. A–B + A′–B′ -> A–B′ + A′–B.
+= **双交换（复分解）：** 两对交换伙伴。A–B + A′–B′ -> A–B′ + A′–B。
+
+Bulky groups can spoil a good match. {(CH3)3N} binds {BF3} strongly, but 2,6-dimethylpyridine hardly binds {B(CH3)3}, because the methyl groups push against each other.
+= 大基团会毁掉好的配对。{(CH3)3N} 与 {BF3} 结合得很牢，但 2,6-二甲基吡啶几乎不与 {B(CH3)3} 结合，因为甲基互相顶着。
+
+**“An acid must have an H.”** A Lewis acid needs an empty orbital, nothing else.
+= **“酸必须有 H。”** Lewis 酸只需要一个空轨道，别的都不需要。
+
+**“{BF3} is the strongest, because F is the most electronegative.”** π bonding from fluorine works against this.
+= **“{BF3} 最强，因为 F 的电负性最大。”** 来自氟的 π 键起相反作用。
+
+**“An acid has a positive charge.”** {SbF5}, {SO3} and {CO2} are neutral.
+= **“酸带正电荷。”** {SbF5}、{SO3} 和 {CO2} 是中性的。
+
+**“A molecule with lone pairs cannot be an acid.”** {BrF3}, {XeF4} and {SnCl2} have lone pairs and still take up {F-} or {Cl-}.
+= **“有孤对电子的分子不可能是酸。”** {BrF3}、{XeF4} 和 {SnCl2} 有孤对电子，仍能接受 {F-} 或 {Cl-}。
+
+Acid and base
+= 酸和碱
+
+Lewis base
+= Lewis 碱
+
+gives the pair of its HOMO
+= 给出 HOMO 里的电子对
+
+Lewis acid
+= Lewis 酸
+
+takes it into its LUMO
+= 把它接受到 LUMO 里
+
+Boron halides
+= 卤化硼
+
+order
+= 次序
+
+reason
+= 原因
+
+the B–F π bond is lost when a base binds
+= 与碱结合时，B–F 的 π 键丢失
+
+Name the Lewis acid and base that you would combine to get {[AlCl4]-}, {[HF2]-}, {(CH3)3P–BH3} and {Ni(CO)4}.
+= 要得到 {[AlCl4]-}、{[HF2]-}、{(CH3)3P–BH3} 和 {Ni(CO)4}，应把哪种 Lewis 酸和哪种 Lewis 碱结合？
+
+take it apart
+= 把它拆开
+
+{AlCl3} + {Cl-}. HF + {F-} (the acid is the H of HF). {BH3} + {P(CH3)3}. **Ni** (oxidation state 0) + 4 CO; CO is the base.
+= {AlCl3} + {Cl-}。HF + {F-}（酸是 HF 的 H）。{BH3} + {P(CH3)3}。**Ni**（氧化态 0）+ 4 CO；CO 是碱。
+
+Which is the stronger Lewis acid: (a) {B(CH3)3} or {BCl3}; (b) {BF3} or {BI3}; (c) {SiF4} or {SiCl4} toward {F-}; (d) {Fe^2+} or {Fe^3+}?
+= 哪个是更强的 Lewis 酸：(a) {B(CH3)3} 还是 {BCl3}；(b) {BF3} 还是 {BI3}；(c) 对 {F-}，{SiF4} 还是 {SiCl4}；(d) {Fe^2+} 还是 {Fe^3+}？
+
+pull and π bonds
+= 拉电子和 π 键
+
+(a) **{BCl3}**: chlorine pulls electrons, methyl gives them. (b) **{BI3}**: weak π bonds. (c) **{SiF4}**: with silicon the π bonding matters less and the pull of fluorine wins. (d) **{Fe^3+}**: higher charge.
+= (a) **{BCl3}**：氯拉走电子，甲基给出电子。(b) **{BI3}**：π 键弱。(c) **{SiF4}**：对硅来说 π 键不那么重要，氟的拉电子胜出。(d) **{Fe^3+}**：电荷更高。
+
+Solid iodine is violet in hexane and brown in ethanol or acetone. What happens in ethanol?
+= 固体碘在己烷里是紫色，在乙醇或丙酮里是棕色。在乙醇里发生了什么？
+
+a Lewis acid you can see
+= 看得见的 Lewis 酸
+
+Ethanol gives a lone pair of oxygen to the σ^{∗} orbital of {I2} and forms a **complex**. This changes the energy of the σ^{∗} orbital and with it the color. Hexane has no lone pair, so {I2} keeps the violet color of its vapor.
+= 乙醇把氧的一对孤对电子给 {I2} 的 σ^{∗} 轨道，形成**配合物**。这改变了 σ^{∗} 轨道的能量，颜色也随之改变。己烷没有孤对电子，所以 {I2} 保持蒸气的紫色。
+
+{AlCl3} is used for reactions of benzene with {CH3Cl}. Write the first step in the language of Lewis.
+= 苯与 {CH3Cl} 的反应要用 {AlCl3}。用 Lewis 的语言写出第一步。
+
+link to organic chemistry
+= 与有机化学的联系
+
+{CH3Cl} is the base: a lone pair of Cl goes to Al. The adduct {CH3–Cl–AlCl3} has a weakened C–Cl bond, so the methyl group is attacked almost like {CH3+}. {AlCl3} is the acid.
+= {CH3Cl} 是碱：Cl 的一对孤对电子去 Al。加合物 {CH3–Cl–AlCl3} 的 C–Cl 键变弱，所以甲基受到进攻时几乎像 {CH3+} 一样。{AlCl3} 是酸。
+
+{B(CH3)3} binds {(CH3)3N} more weakly than {(CH3)2NH}, although {(CH3)3N} should be the better donor. Give a reason.
+= {B(CH3)3} 与 {(CH3)3N} 的结合比与 {(CH3)2NH} 弱，尽管 {(CH3)3N} 应该是更好的给体。给出理由。
+
+Three methyl groups on N meet three methyl groups on B. When the bond forms, both sides become pyramids that point at each other, and the groups collide. {(CH3)2NH} has a small H atom in one place. **Steric** repulsion beats the electronic effect.
+= N 上的三个甲基遇到 B 上的三个甲基。成键时，两边都变成互相顶着的锥形，基团就碰在一起。{(CH3)2NH} 有一处是小的 H 原子。**空间**排斥压倒了电子效应。
+
+// ---------- Hard and soft ----------
+
+Hard and soft
+= 硬和软
+
+Weller 5.10 · who prefers whom
+= Weller 5.10 · 谁偏爱谁
+
+Like prefers like
+= 同类相亲
+
+Strength is not everything. Silver ions bind iodide much better than fluoride, but aluminum ions do the opposite. No single list of “strong bases” can explain this. R. G. Pearson sorted acids and bases into two families.
+= 强度不是一切。银离子与碘离子的结合比与氟离子好得多，铝离子却正好相反。没有哪一张“强碱”清单能解释这一点。R. G. Pearson 把酸和碱分成两个家族。
+
+hard
+= 硬
+
+soft
+= 软
+
+borderline
+= 交界
+
+<tspan font-weight="700">acids</tspan> H<tspan dy="-4.5" font-size="9.2">+</tspan><tspan dy="4.5">, Li</tspan><tspan dy="-4.5" font-size="9.2">+</tspan><tspan dy="4.5">, Na</tspan><tspan dy="-4.5" font-size="9.2">+</tspan><tspan dy="4.5">, Mg</tspan><tspan dy="-4.5" font-size="9.2">2+</tspan><tspan dy="4.5">,</tspan>
+= <tspan font-weight="700">酸</tspan> H<tspan dy="-4.5" font-size="9.2">+</tspan><tspan dy="4.5">、Li</tspan><tspan dy="-4.5" font-size="9.2">+</tspan><tspan dy="4.5">、Na</tspan><tspan dy="-4.5" font-size="9.2">+</tspan><tspan dy="4.5">、Mg</tspan><tspan dy="-4.5" font-size="9.2">2+</tspan><tspan dy="4.5">、</tspan>
+
+<tspan font-weight="700">bases</tspan> F<tspan dy="-4.5" font-size="9.2">−</tspan><tspan dy="4.5">, OH</tspan><tspan dy="-4.5" font-size="9.2">−</tspan><tspan dy="4.5">, H</tspan><tspan dy="3.2" font-size="9.2">2</tspan><tspan dy="-3.2">O,</tspan>
+= <tspan font-weight="700">碱</tspan> F<tspan dy="-4.5" font-size="9.2">−</tspan><tspan dy="4.5">、OH</tspan><tspan dy="-4.5" font-size="9.2">−</tspan><tspan dy="4.5">、H</tspan><tspan dy="3.2" font-size="9.2">2</tspan><tspan dy="-3.2">O、</tspan>
+
+pyridine,
+= 吡啶、
+
+ionic attraction
+= 离子型的吸引
+
+covalent overlap
+= 共价的重叠
+
+Hard and soft species, with some that lie in between.
+= 硬的和软的物种，以及一些居中的。
+
+**Hard** means small, highly charged, and hard to polarize: the electron cloud keeps its shape.
+= **硬**的意思是小、电荷高、难以极化：电子云保持形状。
+
+**Soft** means large, with low charge, and easy to polarize: the electron cloud is loose and can be pulled over.
+= **软**的意思是大、电荷低、容易极化：电子云松散，能被拉过去。
+
+Hard acids prefer **hard bases**. Soft acids prefer **soft bases**.
+= 硬酸偏爱**硬碱**。软酸偏爱**软碱**。
+
+The reason lies in the kind of bond. Hard partners attract each other like charged balls: small and highly charged is best. Soft partners share electrons: their orbitals are close in energy and overlap well.
+= 原因在于键的种类。硬的伙伴像带电小球一样互相吸引：又小、电荷又高最好。软的伙伴共用电子：它们的轨道能量相近，重叠得好。
+
+The numbers
+= 数字
+
+Compare how strongly two metal ions bind the first halide ion in water. The larger log K, the stronger the bond.
+= 比较两种金属离子在水里与第一个卤离子结合得多牢。log K 越大，键越强。
+
+Al<tspan dy="-4.7" font-size="9.6">3+</tspan><tspan dy="4.7"> (hard)</tspan>
+= Al<tspan dy="-4.7" font-size="9.6">3+</tspan><tspan dy="4.7">（硬）</tspan>
+
+weak
+= 弱
+
+Fe<tspan dy="-4.7" font-size="9.6">3+</tspan><tspan dy="4.7"> (hard)</tspan>
+= Fe<tspan dy="-4.7" font-size="9.6">3+</tspan><tspan dy="4.7">（硬）</tspan>
+
+Hg<tspan dy="-4.7" font-size="9.6">2+</tspan><tspan dy="4.7"> (soft)</tspan>
+= Hg<tspan dy="-4.7" font-size="9.6">2+</tspan><tspan dy="4.7">（软）</tspan>
+
+The order is reversed. {Al^3+} and {Fe^3+} hold fluoride and let iodide go. {Hg^2+} does the opposite.
+= 次序是相反的。{Al^3+} 和 {Fe^3+} 抓住氟离子，放走碘离子。{Hg^2+} 正好相反。
+
+Where you meet it
+= 你在哪里会遇到它
+
+**In the ground.** Hard metals are found as oxides, silicates and carbonates: {Al2O3}, {TiO2}, {CaCO3}. Soft metals are found as sulfides: HgS, {Cu2S}, PbS, {Ag2S}. Geologists call the first group *lithophile* (stone-loving) and the second *chalcophile* (copper-loving).
+= **在地下。** 硬的金属以氧化物、硅酸盐和碳酸盐存在：{Al2O3}、{TiO2}、{CaCO3}。软的金属以硫化物存在：HgS、{Cu2S}、PbS、{Ag2S}。地质学家把前一组叫作*亲石*元素（lithophile），后一组叫作*亲铜*元素（chalcophile）。
+
+**In the body.** Mercury, cadmium and lead ions bind to the sulfur of cysteine in proteins and block them. A good antidote therefore has two SH groups.
+= **在身体里。** 汞、镉和铅离子与蛋白质里半胱氨酸的硫结合，把它堵住。所以好的解毒剂有两个 SH。
+
+**In complexes.** Thiocyanate, {SCN-}, has a soft end (S) and a hard end (N). {Cr^3+} binds it through N, {Pt^2+} through S.
+= **在配合物里。** 硫氰酸根 {SCN-} 有软的一端（S）和硬的一端（N）。{Cr^3+} 通过 N 与它结合，{Pt^2+} 通过 S。
+
+In which direction does it go?
+= 反应朝哪个方向走？
+
+**Sort the acids:** {BF3} is hard, {BH3} is soft.
+= **给酸分类：** {BF3} 是硬的，{BH3} 是软的。
+
+**Sort the bases:** ether binds through O, hard. Dimethyl sulfide binds through S, soft.
+= **给碱分类：** 乙醚通过 O 结合，硬。二甲硫醚通过 S 结合，软。
+
+**Look at the pairs.** Left: hard–hard and soft–soft. Right: hard–soft and soft–hard.
+= **看各对。** 左边：硬–硬和软–软。右边：硬–软和软–硬。
+
+**Answer:** the left side is better, so **K < 1**.
+= **答案：** 左边更好，所以 **K < 1**。
+
+Two numbers for each partner
+= 每个伙伴两个数
+
+“Hard” and “soft” are words. R. S. Drago and B. B. Wayland replaced them by numbers. Every neutral acid and base gets two: **E** for the electrostatic part of the bond and **C** for the covalent part. The enthalpy of the bond is then
+= “硬”和“软”是词语。R. S. Drago 和 B. B. Wayland 用数字代替了它们。每个中性的酸和碱都有两个数：**E** 代表键的静电部分，**C** 代表共价部分。于是成键的焓变是
+
+−ΔH = E_A × E_B + C_A × C_B (in kJ/mol)
+= −ΔH = E_A × E_B + C_A × C_B（以 kJ/mol 计）
+
+acetone (O)
+= 丙酮（O）
+
+phenol
+= 苯酚
+
+pyridine (N)
+= 吡啶（N）
+
+Oxygen or sulfur?
+= 氧还是硫？
+
+**Iodine with acetone:** 2.05 × 2.02 + 2.05 × 4.67 = 4.1 + 9.6 = **13.7**. **With dimethyl sulfide:** 1.4 + 31.3 = **32.7**. Iodine is soft and prefers sulfur by far, and nearly all of this bond is covalent.
+= **碘与丙酮：** 2.05 × 2.02 + 2.05 × 4.67 = 4.1 + 9.6 = **13.7**。**与二甲硫醚：** 1.4 + 31.3 = **32.7**。碘是软的，对硫的偏爱大得多，而且这根键几乎全是共价的。
+
+**Phenol with acetone:** 17.9 + 4.2 = **22.1**. **With dimethyl sulfide:** 6.2 + 13.7 = **19.9**. Phenol is hard and prefers oxygen.
+= **苯酚与丙酮：** 17.9 + 4.2 = **22.1**。**与二甲硫醚：** 6.2 + 13.7 = **19.9**。苯酚是硬的，偏爱氧。
+
+The equation holds for neutral partners in the gas phase or in solvents that do not interfere. It knows nothing about bulky groups.
+= 这个方程适用于气相里或不干扰的溶剂里的中性伙伴。它不知道大基团的存在。
+
+The limits of the rule
+= 规则的界限
+
+The rule compares *preferences*. It does not say that a hard–soft bond is impossible. {OH-} is a hard base but so strong that it binds {Ag+} and {Hg^2+} as well. First ask about strength, then use hard and soft to decide between partners of similar strength.
+= 这条规则比较的是*偏爱*。它并不是说硬–软的键不可能。{OH-} 是硬碱，但很强，所以也能与 {Ag+} 和 {Hg^2+} 结合。先问强度，再用硬和软在强度相近的伙伴之间做决定。
+
+**“Hard means strong.”** Hard is about the shape of the electron cloud. {H2O} is a hard but weak base, {CN-} is soft and strong.
+= **“硬就是强。”** 硬说的是电子云的形状。{H2O} 是硬碱，却是弱碱；{CN-} 软而强。
+
+**“All ions of one metal belong to the same class.”** {Cu+} is soft, {Cu^2+} is borderline. {Tl+} is soft, {Tl^3+} too, but {Fe^2+} is borderline and {Fe^3+} hard.
+= **“一种金属的所有离子属于同一类。”** {Cu+} 是软的，{Cu^2+} 是交界的。{Tl+} 是软的，{Tl^3+} 也是，但 {Fe^2+} 是交界的，{Fe^3+} 是硬的。
+
+**“Boron acids are all alike.”** The groups on boron matter: {BF3} hard, {BH3} soft.
+= **“含硼的酸都一样。”** 硼上的基团很重要：{BF3} 硬，{BH3} 软。
+
+hard with hard
+= 硬对硬
+
+soft with soft
+= 软对软
+
+direction of an exchange
+= 交换的方向
+
+toward the side with hard–hard and soft–soft pairs
+= 朝向有硬–硬和软–软配对的一边
+
+Is K larger or smaller than 1? {HgF2} + {BeI2} <=> {HgI2} + {BeF2}
+= K 大于还是小于 1？{HgF2} + {BeI2} <=> {HgI2} + {BeF2}
+
+sort first
+= 先分类
+
+{Hg^2+} soft, {Be^2+} hard, {I-} soft, {F-} hard. The matched pairs are on the right: **K > 1**.
+= {Hg^2+} 软，{Be^2+} 硬，{I-} 软，{F-} 硬。配得好的在右边：**K > 1**。
+
+Through which atom does each metal bind {SCN-}: {[Fe(SCN)(OH2)5]^2+}, {[Pd(SCN)4]^2-}, {[Co(SCN)4]^2-}?
+= 下列每种金属通过哪个原子与 {SCN-} 结合：{[Fe(SCN)(OH2)5]^2+}、{[Pd(SCN)4]^2-}、{[Co(SCN)4]^2-}？
+
+hard end, soft end
+= 硬的一端，软的一端
+
+{Fe^3+} is hard: **N**. {Pd^2+} is soft: **S**. {Co^2+} is borderline; here it binds through **N**.
+= {Fe^3+} 是硬的：**N**。{Pd^2+} 是软的：**S**。{Co^2+} 是交界的；这里它通过 **N** 结合。
+
+In which ore would you look for zinc, titanium, mercury, magnesium? Choose sulfide or oxide/carbonate.
+= 你会在哪种矿石里寻找锌、钛、汞、镁？选硫化物，还是氧化物/碳酸盐。
+
+geology
+= 地质学
+
+Titanium and magnesium: **oxide, carbonate or silicate**. Mercury: **sulfide**. Zinc is borderline and occurs as both; the main ore is the **sulfide**, ZnS.
+= 钛和镁：**氧化物、碳酸盐或硅酸盐**。汞：**硫化物**。锌是交界的，两种都有；主要的矿石是**硫化物** ZnS。
+
+AgCl dissolves in ammonia, but AgI does not. Use hard and soft.
+= AgCl 能溶于氨水，AgI 不能。用硬和软解释。
+
+competition
+= 竞争
+
+{Ag+} is soft. Iodide is a much softer base than chloride, so AgI holds together far more strongly. Ammonia can win against chloride but **not against iodide**. (Cyanide, a soft and strong base, dissolves both.)
+= {Ag+} 是软的。碘离子是比氯离子软得多的碱，所以 AgI 结合得牢固得多。氨能胜过氯离子，**却胜不过碘离子**。（氰离子又软又强，两者都能溶解。）
+
+Patients with too much iron in the blood are treated with a molecule that has many negatively charged O atoms. Mercury poisoning is treated with molecules that carry SH groups. Explain the choice.
+= 血液里铁太多的病人，用带许多负电荷 O 原子的分子治疗。汞中毒用带 SH 的分子治疗。解释这样的选择。
+
+{Fe^3+} is hard and prefers **hard O donors** (O atoms with a negative charge). {Hg^2+} is soft and prefers **soft S donors**. Several donor atoms in one molecule make the complex even more stable (the chelate effect, Unit 8).
+= {Fe^3+} 是硬的，偏爱**硬的 O 给体**（带负电荷的 O 原子）。{Hg^2+} 是软的，偏爱**软的 S 给体**。一个分子里有好几个给体原子，使配合物更加稳定（螯合效应，第 8 单元）。
+
+// ---------- Beyond water ----------
+
+Beyond water
+= 水之外
+
+Weller 5.12–5.18 · superacids and other solvents
+= Weller 5.12–5.18 · 超强酸和其他溶剂
+
+Other solvents, other rules
+= 别的溶剂，别的规则
+
+Water is only one solvent. Many others split by themselves in the same way, and each has its own strongest acid and strongest base.
+= 水只是一种溶剂。许多别的溶剂也以同样的方式自己解离，每种都有自己最强的酸和最强的碱。
+
+solvent
+= 溶剂
+
+strongest acid
+= 最强的酸
+
+strongest
+= 最强的碱
+
+good for
+= 适合
+
+most salts
+= 大多数盐
+
+NH<tspan dy="3.4" font-size="9.6">3</tspan><tspan dy="-3.4"> (liquid)</tspan>
+= NH<tspan dy="3.4" font-size="9.6">3</tspan><tspan dy="-3.4">（液态）</tspan>
+
+very strong
+= 很强的
+
+bases
+= 碱
+
+HF (liquid)
+= HF（液态）
+
+strong
+= 强
+
+oxidizing
+= 氧化
+
+agents
+= 剂
+
+strong acids,
+= 强酸、
+
+cations
+= 阳离子
+
+In a very acidic solvent even an “acid” becomes a base. Nitric acid in sulfuric acid is protonated and loses water:
+= 在酸性很强的溶剂里，连“酸”也会变成碱。硝酸在硫酸里被质子化，再失去水：
+
+The ion {NO2+} is what puts nitro groups on benzene.
+= 正是离子 {NO2+} 把硝基放到苯上。
+
+Solvents that have no protons to give, such as DMSO, {(CH3)2SO}, or ether, act as Lewis bases. They surround cations with their lone pairs. Liquid {SO2} and {BrF3} act as Lewis acids.
+= 不能给出质子的溶剂，例如 DMSO（{(CH3)2SO}）或乙醚，充当 Lewis 碱。它们用孤对电子包围阳离子。液态 {SO2} 和 {BrF3} 充当 Lewis 酸。
+
+The words can be stretched even to solvents without any protons. In the **solvent-system** definition, an acid is whatever raises the amount of the solvent’s own cation, and a base whatever raises the amount of its anion. {BrF3} splits into {BrF2+} and {BrF4-}. So in this liquid {SbF5} is an acid (it makes {[BrF2]+}{[SbF6]-}), and KF is a base (it makes {K+}{[BrF4]-}).
+= 这些说法甚至可以推广到完全没有质子的溶剂。按**溶剂体系**的定义，凡是增加溶剂自身阳离子的就是酸，增加其阴离子的就是碱。{BrF3} 解离成 {BrF2+} 和 {BrF4-}。所以在这种液体里 {SbF5} 是酸（它生成 {[BrF2]+}{[SbF6]-}），KF 是碱（它生成 {K+}{[BrF4]-}）。
+
+Superacids
+= 超强酸
+
+How can one get an acid that is stronger than pure sulfuric acid? Take a strong Brønsted acid and add a strong Lewis acid that catches the base:
+= 怎样才能得到比纯硫酸更强的酸？取一种强的布朗斯特酸，加入能抓住碱的强 Lewis 酸：
+
+The antimony atom takes {F-} and spreads its charge over six fluorine atoms. What is left of the base, {[SbF6]-}, hardly wants a proton back. The proton is almost naked. Such mixtures are **superacids**. They can be more than a billion times stronger than sulfuric acid.
+= 锑原子接受 {F-}，把它的电荷分散到六个氟原子上。碱剩下的部分 {[SbF6]-} 几乎不想要回质子。质子几乎是裸露的。这样的混合物就是**超强酸**（superacid）。它们可以比硫酸强十亿倍以上。
+
+They protonate molecules that are not bases at all by normal standards, even methane, to {CH5+}. They make it possible to keep carbocations such as {(CH3)3C+} in a bottle for study. Ordinary anions would attack them at once; {[SbF6]-} leaves them alone. Such an anion is called **weakly coordinating**. You will meet {[SbF6]-}, {[PF6]-} and {[BF4]-} again as partners of reactive metal cations.
+= 它们能使按通常标准根本不是碱的分子质子化，连甲烷也行，变成 {CH5+}。它们使 {(CH3)3C+} 这样的碳正离子能装在瓶子里供研究。普通的阴离子会立刻进攻它们；{[SbF6]-} 则不去打扰。这样的阴离子叫作**弱配位**阴离子（weakly coordinating）。你会再次遇到 {[SbF6]-}、{[PF6]-} 和 {[BF4]-}，它们是活泼金属阳离子的伙伴。
+
+Why is {HSO3F}/{SbF5} so acidic?
+= {HSO3F}/{SbF5} 为什么这么酸？
+
+**{HSO3F}** alone is like sulfuric acid with an OH group replaced by F. Fluorine pulls electrons, so it is stronger.
+= **{HSO3F}** 本身就像把一个 OH 换成 F 的硫酸。氟拉走电子，所以它更强。
+
+**{SbF5}** is one of the strongest Lewis acids. It binds the {SO3F-} ion.
+= **{SbF5}** 是最强的 Lewis 酸之一。它与 {SO3F-} 离子结合。
+
+**Le Chatelier:** the base is taken out of the equilibrium, so the proton becomes more available. This mixture is known as **magic acid**.
+= **Le Chatelier 原理：** 碱被移出平衡，所以质子更容易得到。这种混合物叫作**魔酸**（magic acid）。
+
+Frustrated pairs
+= 受阻的一对
+
+An acid and a base in one flask normally bind each other and are quiet. But if both carry very bulky groups, they cannot come close enough. Both stay “hungry”. This is a **frustrated Lewis pair**.
+= 同一烧瓶里的酸和碱通常会互相结合，然后安静下来。但如果两者都带很大的基团，就不能靠得足够近。两者都仍然“饥饿”。这就是**受阻 Lewis 酸碱对**（frustrated Lewis pair）。
+
+too bulky to form a bond
+= 太大，不能成键
+
+H<tspan dy="3.2" font-size="9.2">2</tspan><tspan dy="-3.2"> is split</tspan>
+= H<tspan dy="3.2" font-size="9.2">2</tspan><tspan dy="-3.2"> 被拆开</tspan>
+
+The base pulls at one hydrogen atom, the acid at the other.
+= 碱拉一个氢原子，酸拉另一个。
+
+Such a pair can split {H2} between them, a reaction that otherwise needs a metal such as platinum. The first example was found in 2006 with a phosphine and a borane of the type {B(C6F5)3}. Today such pairs are used to add hydrogen to organic molecules without any metal.
+= 这样的一对能一起把 {H2} 拆开，这个反应通常需要铂这样的金属。第一个例子是 2006 年发现的，用的是一种膦和 {B(C6F5)3} 类的硼烷。今天人们用这样的酸碱对给有机分子加氢，完全不用金属。
+
+Acids and bases as catalysts
+= 酸和碱作催化剂
+
+A catalyst takes part and comes out again. Acids and bases do this in three ways:
+= 催化剂参与反应，又重新出来。酸和碱有三种方式：
+
+**Specific acid catalysis.** The solvent carries the proton: {H3O+}. It puts {H+} on the molecule *before* the slow step. So only the pH counts, not which acid made it.
+= **特殊酸催化。** 由溶剂携带质子：{H3O+}。它在慢步骤*之前*把 {H+} 放到分子上。所以只看 pH，与是哪种酸造成的无关。
+
+**General acid or base catalysis.** The proton moves *during* the slow step. So every acid or base in the solution helps, also a weak one. A buffer of the same pH works faster when it is more concentrated. Enzymes work this way, with their side chains.
+= **一般酸碱催化。** 质子在慢步骤*之中*移动。所以溶液里的每种酸或碱都有帮助，弱的也行。pH 相同的缓冲液，越浓越快。酶用它们的侧链这样工作。
+
+**Lewis acid catalysis.** {AlCl3} pulls {Cl-} away from RCl. What is left is nearly a carbocation, and it attacks a benzene ring (Friedel–Crafts). At the end {[AlCl4]-} takes the proton: HCl leaves, and {AlCl3} is free again.
+= **Lewis 酸催化。** {AlCl3} 把 {Cl-} 从 RCl 拉走。留下的几乎就是碳正离子，它进攻苯环（Friedel–Crafts）。最后 {[AlCl4]-} 拿走质子：HCl 离开，{AlCl3} 又空出来。
+
+Specific or general?
+= 特殊还是一般？
+
+A hydrolysis is measured at pH 5.0 with 0.05, 0.10 and 0.20 mol/L of acetate buffer. k = 2.1, 3.2 and 5.4 × 10^-4 s^-1.
+= 在 pH 5.0，用 0.05、0.10 和 0.20 mol/L 的乙酸盐缓冲液测量一个水解反应。k = 2.1、3.2 和 5.4 × 10^-4 s^-1。
+
+**The pH is the same** in all three. Specific catalysis would give the same k.
+= 三者的 **pH 相同**。特殊催化会给出同样的 k。
+
+**k grows** by 1.1 for each 0.05 mol/L of buffer: k = 1.0 + 22 c (in 10^-4 s^-1).
+= 缓冲液每增加 0.05 mol/L，**k 增大** 1.1：k = 1.0 + 22 c（以 10^-4 s^-1 计）。
+
+**So the buffer takes part:** general catalysis. The rest at c = 0, 1.0 × 10^-4 s^-1, belongs to {H3O+} and water.
+= **所以缓冲液参与了反应：** 一般催化。c = 0 时剩下的 1.0 × 10^-4 s^-1 属于 {H3O+} 和水。
+
+Acids that are solids
+= 固体的酸
+
+A surface can be an acid, too:
+= 表面也可以是酸：
+
+weak, like acetic acid
+= 弱，像乙酸
+
+strong Brønsted acid
+= 强的布朗斯特酸
+
+Al with 3 O
+= 带 3 个 O 的 Al
+
+heat
+= 加热
+
+silica
+= 二氧化硅
+
+aluminosilicate, before and after 500 °C
+= 硅铝酸盐，500 °C 加热前后
+
+**Silica** is covered with Si–OH groups, about as acidic as acetic acid. They also serve as hooks: Si–OH + Cl–Si{R3} -> Si–O–Si{R3} + HCl. In this way glass and chromatography columns get a greasy coat.
+= **二氧化硅**的表面盖满 Si–OH，酸性与乙酸差不多。它们也能当挂钩：Si–OH + Cl–Si{R3} -> Si–O–Si{R3} + HCl。玻璃和色谱柱就这样得到一层油性的外衣。
+
+**Put Al in place of some Si** and each Al brings one negative charge. The {H+} that belongs to it sits on the bridge and is very acidic.
+= **用 Al 代替一部分 Si**，每个 Al 带来一个负电荷。属于它的 {H+} 坐在桥上，酸性很强。
+
+**Heat** drives two OH groups out as water and leaves aluminum with three neighbors, a strong Lewis acid.
+= **加热**使两个 OH 以水的形式离开，留下只有三个邻居的铝，它是强的 Lewis 酸。
+
+Zeolites ([Unit 23](https://sleepycloud-06.github.io/Notes/courses/chem-201/unit23-nano-and-porous.html)) and clays are such solids. Industry loves them: one filters them off, nothing corrodes, and there is no waste to neutralize ([Unit 22](https://sleepycloud-06.github.io/Notes/courses/chem-201/unit22-catalysis-green.html)).
+= 沸石（[第 23 单元](https://sleepycloud-06.github.io/Notes/courses/chem-201/unit23-nano-and-porous.html)）和黏土就是这样的固体。工业喜欢它们：过滤一下就能分离，不腐蚀设备，也没有要中和的废液（[第 22 单元](https://sleepycloud-06.github.io/Notes/courses/chem-201/unit22-catalysis-green.html)）。
+
+**“A superacid is an acid with a pH below 0.”** 10 M HCl has a pH below 0 and is no superacid. A superacid is stronger than pure {H2SO4}.
+= **“超强酸就是 pH 低于 0 的酸。”** 10 M HCl 的 pH 低于 0，却不是超强酸。超强酸比纯 {H2SO4} 还强。
+
+**“{[SbF6]-} is a strong base, because it is an anion.”** Its charge is spread over six F atoms, so it is one of the weakest bases.
+= **“{[SbF6]-} 是强碱，因为它是阴离子。”** 它的电荷分散在六个 F 原子上，所以是最弱的碱之一。
+
+**“Liquid ammonia is the same as ammonia solution.”** Liquid ammonia is pure {NH3} below −33 °C. The solution in the bottle is mostly water.
+= **“液氨就是氨水。”** 液氨是 −33 °C 以下的纯 {NH3}。瓶子里的溶液大部分是水。
+
+Superacid
+= 超强酸
+
+recipe
+= 配方
+
+strong Brønsted acid + strong Lewis acid that binds the base
+= 强的布朗斯特酸 + 能与碱结合的强 Lewis 酸
+
+weakly coordinating anions
+= 弱配位阴离子
+
+Frustrated Lewis pair
+= 受阻 Lewis 酸碱对
+
+condition
+= 条件
+
+bulky acid and bulky base cannot form a bond
+= 大体积的酸和大体积的碱不能成键
+
+result
+= 结果
+
+together they split {H2}
+= 它们一起把 {H2} 拆开
+
+What do you get when {NH4Cl} and {NaNH2} meet in liquid ammonia?
+= {NH4Cl} 和 {NaNH2} 在液氨里相遇，得到什么？
+
+neutralization
+= 中和
+
+{NH4+} + {NH2-} -> 2 {NH3}. The salt **NaCl** is left. It is the neutralization of this solvent.
+= {NH4+} + {NH2-} -> 2 {NH3}。留下盐 **NaCl**。这就是这种溶剂里的中和反应。
+
+Acetic acid is dissolved in liquid HF. Is it an acid or a base there?
+= 乙酸溶在液态 HF 里。它在那里是酸还是碱？
+
+who is stronger
+= 谁更强
+
+A **base**. HF is the more acidic medium. {CH3COOH} takes up a proton: {CH3COOH} + 2 HF <=> {CH3C(OH)2+} + {HF2-}.
+= 是**碱**。HF 是酸性更强的介质。{CH3COOH} 接受一个质子：{CH3COOH} + 2 HF <=> {CH3C(OH)2+} + {HF2-}。
+
+{BrF3} conducts electricity a little as a pure liquid. Write its self-ionization and name the acid and the base in this solvent.
+= 纯液态的 {BrF3} 能稍微导电。写出它的自身电离，并说出这种溶剂里的酸和碱。
+
+transfer of F−
+= 转移的是 F−
+
+2 {BrF3} <=> {[BrF2]+} + {[BrF4]-}. {[BrF2]+} is the strongest acid, {[BrF4]-} the strongest base. Here {F-} moves, not {H+}.
+= 2 {BrF3} <=> {[BrF2]+} + {[BrF4]-}。{[BrF2]+} 是最强的酸，{[BrF4]-} 是最强的碱。这里移动的是 {F-}，不是 {H+}。
+
+Which anion would you choose to isolate a very reactive cation: {Cl-}, {[BF4]-}, {NO3-}, {[SbF6]-}? Give a reason.
+= 要分离一种非常活泼的阳离子，你会选哪种阴离子：{Cl-}、{[BF4]-}、{NO3-}、{[SbF6]-}？给出理由。
+
+weakly coordinating
+= 弱配位
+
+**{[SbF6]-}** (or {[BF4]-}). The charge is spread over many F atoms, which hold their electrons tightly. {Cl-} and {NO3-} would bind to the cation.
+= **{[SbF6]-}**（或 {[BF4]-}）。电荷分散在许多 F 原子上，它们把电子抓得很紧。{Cl-} 和 {NO3-} 会与阳离子结合。
+
+{B(C6F5)3} is a strong Lewis acid, but {B(C6H5)3} is not strong enough for a frustrated pair with {H2}. Explain, and say why {BF3} would not work either.
+= {B(C6F5)3} 是强的 Lewis 酸，而 {B(C6H5)3} 不够强，不能与 {H2} 组成受阻的酸碱对。解释原因，并说明为什么 {BF3} 也不行。
+
+The fluorine atoms on the rings pull electrons away from boron, so {B(C6F5)3} is much **more acidic** than {B(C6H5)3}. {BF3} is acidic but **small**. It would simply form a bond with the phosphine, and the pair would no longer be frustrated.
+= 环上的氟原子把电子从硼拉走，所以 {B(C6F5)3} 的**酸性**比 {B(C6H5)3} **强得多**。{BF3} 有酸性，但**太小**。它会直接与膦成键，这一对就不再受阻了。
+
+The same clay turns toluene into benzyltoluene, once with benzyl chloride and once with benzyl alcohol. Which kind of acid site does each reaction need, and how could you switch one of them off?
+= 同一种黏土把甲苯变成苄基甲苯，一次用苄基氯，一次用苄醇。每个反应需要哪种酸性位点？怎样关掉其中一种？
+
+what has to leave?
+= 要离开的是什么？
+
+{Cl-} must be pulled away: a **Lewis site** (Al). OH must first become {OH2+} and leave as water: a **Brønsted site**. Heating to 500 °C removes the OH groups: fewer Brønsted sites, more Lewis sites.
+= 必须把 {Cl-} 拉走：**Lewis 位点**（Al）。OH 必须先变成 {OH2+}，再以水离去：**布朗斯特位点**。加热到 500 °C 除去 OH：布朗斯特位点减少，Lewis 位点增多。
+
+// ---------- Exam-style problems ----------
+
+new problems, modelled on worksheets and on the exercises in Weller
+= 新题，仿照练习单和 Weller 的习题
+
+Give a reason in every answer, not only the order. The code beside each button names the model: **WS5-3** is question 3 of worksheet 5 from an earlier inorganic course, and **W5.17** is exercise 5.17 in Weller. The molecules and numbers are new.
+= 每个答案都要给出理由，不要只写次序。每个按钮旁的代号说明它仿的是哪一道：**WS5-3** 是以前一门无机化学课练习单 5 的第 3 题，**W5.17** 是 Weller 的习题 5.17。分子和数字都是新的。
+
+Which acid is stronger?
+= 哪个酸更强？
+
+HX: electronegativity along a row, bond strength down a group.
+= HX：沿一行看电负性，沿一族往下看键的强度。
+
+Oxoacid: draw it, count the O atoms without H, use 8 − 5p.
+= 含氧酸：画出来，数不带 H 的 O 原子，用 8 − 5p。
+
+Aqua ion: charge first, then size, then covalent bonding (late metals).
+= 水合离子：先电荷，再大小，再看共价性（后过渡金属）。
+
+Which way does it go?
+= 反应朝哪边走？
+
+Look only at the two atoms that touch.
+= 只看互相接触的两个原子。
+
+Label each partner hard or soft.
+= 给每个伙伴标上硬或软。
+
+Say which side has hard–hard and soft–soft, then K > 1 or K < 1.
+= 说出哪一边有硬–硬和软–软，然后写 K > 1 或 K < 1。
+
+Lewis acids
+= Lewis 酸
+
+name the empty orbital
+= 说出是哪个空轨道
+
+p, π^{∗} or σ^{∗}
+= p、π^{∗} 或 σ^{∗}
+
+name what weakens
+= 说出什么使它变弱
+
+π bonding (BF_3), bulky groups, few places for neighbors
+= π 键（BF_3）、大基团、容纳邻居的位置太少
+
+Which is the stronger Lewis base, and why? (a) {N(CH3)3} or {NF3}; (b) {N(CH3)3} or {N(SiH3)3}; (c) {P(CH3)3} or {PCl3}; (d) {(CH3)2S} or {(CH3)2O} toward {BH3}; the same toward {BF3}.
+= 哪个是更强的 Lewis 碱？为什么？(a) {N(CH3)3} 还是 {NF3}；(b) {N(CH3)3} 还是 {N(SiH3)3}；(c) {P(CH3)3} 还是 {PCl3}；(d) 对 {BH3}，{(CH3)2S} 还是 {(CH3)2O}；对 {BF3} 呢？
+
+like WS5-1, W5.30
+= 仿 WS5-1, W5.30
+
+(a) **{N(CH3)3}.** Methyl groups give electron density to N, fluorine pulls it away. The lone pair of {NF3} is held so tightly that it is hardly a base.
+= (a) **{N(CH3)3}。** 甲基把电子密度给 N，氟把它拉走。{NF3} 的孤对电子抓得太紧，几乎不是碱。
+
+(b) **{N(CH3)3}.** Silicon can take part of the lone pair of N into its own empty (σ^{∗}) orbitals. The pair is spread out, and {N(SiH3)3} is even flat.
+= (b) **{N(CH3)3}。** 硅能把 N 的一部分孤对电子接受到自己的空（σ^{∗}）轨道里。这对电子被分散开，{N(SiH3)3} 甚至是平的。
+
+(c) **{P(CH3)3}**, for the same reason as in (a).
+= (c) **{P(CH3)3}**，理由与 (a) 相同。
+
+(d) {BH3} is a soft acid: **{(CH3)2S}** binds better. {BF3} is hard: **{(CH3)2O}** binds better. So there is no answer without naming the acid.
+= (d) {BH3} 是软酸：**{(CH3)2S}** 结合得更好。{BF3} 是硬的：**{(CH3)2O}** 结合得更好。所以不说出是哪种酸，就没有答案。
+
+(a) Estimate the pK_a of HOBr, {HBrO3} and {HBrO4} with Pauling’s rule. (b) {H3PO3} has pK_a 2, {H3AsO3} has 9.2. What does this say about their structures? (c) Order {CH3SO3H}, {FSO3H} and {H2NSO3H} by acid strength.
+= (a) 用 Pauling 规则估计 HOBr、{HBrO3} 和 {HBrO4} 的 pK_a。(b) {H3PO3} 的 pK_a 是 2，{H3AsO3} 是 9.2。这说明它们的结构怎么样？(c) 按酸性给 {CH3SO3H}、{FSO3H} 和 {H2NSO3H} 排序。
+
+like WS5-2, W5.14, W5.15
+= 仿 WS5-2, W5.14, W5.15
+
+(a) Oxygen atoms without H: p = 0, 2, 3. pK_a ≈ 8 − 5p: **8, −2, −7**. (Measured for HOBr: 8.7.)
+= (a) 不带 H 的氧原子：p = 0、2、3。pK_a ≈ 8 − 5p：**8、−2、−7**。（HOBr 的测量值：8.7。）
+
+(b) pK_a 2 means p = 1, and pK_a 9 means p = 0. So phosphorous acid is **{HPO(OH)2}** with one H bound to P, and arsenous acid is **{As(OH)3}** with three OH groups and a lone pair on As.
+= (b) pK_a 为 2 说明 p = 1，pK_a 为 9 说明 p = 0。所以亚磷酸是 **{HPO(OH)2}**，有一个 H 连在 P 上；亚砷酸是 **{As(OH)3}**，有三个 OH，As 上有一对孤对电子。
+
+(c) All have p = 2 and differ in the group on sulfur. F pulls electrons most, {CH3} gives a little, and {NH2} gives most, with its lone pair. **{H2NSO3H} < {CH3SO3H} < {FSO3H}.**
+= (c) 三者 p 都是 2，区别在硫上的基团。F 拉走的电子最多，{CH3} 给出一点，{NH2} 用孤对电子给出最多。**{H2NSO3H} < {CH3SO3H} < {FSO3H}。**
+
+Is K larger or smaller than 1? (a) {AgF + LiI <=> AgI + LiF}; (b) {[HgCl4]^2-} + 4 {I-} <=> {[HgI4]^2-} + 4 {Cl-}; (c) {CdSe + HgS <=> CdS + HgSe}; (d) {CH3HgBr + HF <=> CH3HgF + HBr}; (e) {TiO2 + 2HgS <=> TiS2 + 2HgO}.
+= K 大于还是小于 1？(a) {AgF + LiI <=> AgI + LiF}；(b) {[HgCl4]^2-} + 4 {I-} <=> {[HgI4]^2-} + 4 {Cl-}；(c) {CdSe + HgS <=> CdS + HgSe}；(d) {CH3HgBr + HF <=> CH3HgF + HBr}；(e) {TiO2 + 2HgS <=> TiS2 + 2HgO}。
+
+like WS5-3, W5.27, W5.34
+= 仿 WS5-3, W5.27, W5.34
+
+(a) Right: soft {Ag+} with soft {I-}, hard {Li+} with hard {F-}. **K > 1.**
+= (a) 右边：软的 {Ag+} 配软的 {I-}，硬的 {Li+} 配硬的 {F-}。**K > 1。**
+
+(b) {Hg^2+} is soft and prefers soft {I-}: **K > 1.**
+= (b) {Hg^2+} 是软的，偏爱软的 {I-}：**K > 1。**
+
+(c) Both metals are soft, but {Hg^2+} is softer, and selenide is softer than sulfide. The softest go together in HgSe: **K > 1.**
+= (c) 两种金属都是软的，但 {Hg^2+} 更软，硒离子也比硫离子软。最软的一对在 HgSe 里：**K > 1。**
+
+(d) {CH3Hg+} is soft. On the left it holds the softer {Br-}, and hard {H+} holds hard {F-}: **K < 1.**
+= (d) {CH3Hg+} 是软的。在左边它带着较软的 {Br-}，硬的 {H+} 带着硬的 {F-}：**K < 1。**
+
+(e) {Ti^4+} is hard and wants oxide, {Hg^2+} is soft and wants sulfide. Both are true on the left: **K < 1.** (Titanium is found as an oxide, mercury as a sulfide.)
+= (e) {Ti^4+} 是硬的，想要氧离子；{Hg^2+} 是软的，想要硫离子。左边两者都满足：**K < 1。**（钛以氧化物存在，汞以硫化物存在。）
+
+(a) Order these aqua ions by acid strength: {Mg^2+}, {Fe^2+}, {Fe^3+}, {Al^3+}, {La^3+}. (b) {Hg^2+} (102 pm) is about as large as {Ca^2+} (100 pm), but its pK_a is 3.4 and that of {Ca^2+} is 12.8. Why? (c) Calculate the pH of 0.10 M {Fe(NO3)3} (pK_a = 2.2). (d) Compare pK_{a1} and pK_{a2} of {[Al(OH2)6]^3+}.
+= (a) 按酸性给这些水合离子排序：{Mg^2+}、{Fe^2+}、{Fe^3+}、{Al^3+}、{La^3+}。(b) {Hg^2+}（102 pm）与 {Ca^2+}（100 pm）差不多大，但它的 pK_a 是 3.4，{Ca^2+} 是 12.8。为什么？(c) 计算 0.10 M {Fe(NO3)3} 的 pH（pK_a = 2.2）。(d) 比较 {[Al(OH2)6]^3+} 的 pK_{a1} 和 pK_{a2}。
+
+like WS5-5, W5.17–5.19, W5.49
+= 仿 WS5-5, W5.17–5.19, W5.49
+
+(a) First the charge, then the size (72, 78 pm for 2+; 103, 65, 54 for 3+): **{Mg^2+} < {Fe^2+} < {La^3+} < {Al^3+} < {Fe^3+}** (pK_a 11.4, 9.5, 8.5, 5.0, 2.2). By size alone {Mg^2+} should beat {Fe^2+}, and {Al^3+} should beat {Fe^3+}. The iron ions win because their bonds to oxygen are more covalent.
+= (a) 先看电荷，再看大小（2+ 的是 72、78 pm；3+ 的是 103、65、54）：**{Mg^2+} < {Fe^2+} < {La^3+} < {Al^3+} < {Fe^3+}**（pK_a 11.4、9.5、8.5、5.0、2.2）。单看大小，{Mg^2+} 应胜过 {Fe^2+}，{Al^3+} 应胜过 {Fe^3+}。铁离子胜出，因为它们与氧的键共价性更大。
+
+(b) {Hg^2+} is a late, soft metal ion with a high electronegativity. Its bond to water is partly **covalent**. It pulls real electron density away from oxygen, not only by its charge.
+= (b) {Hg^2+} 是后面的、软的金属离子，电负性大。它与水的键部分是**共价**的。它不只靠电荷，还真正地把电子密度从氧拉走。
+
+(c) K_a = 10^{−2.2} = 6.3 × 10^{−3}. x^2/(0.10 − x) = 6.3 × 10^{−3} gives x = 0.022 M, so **pH = 1.7**. As sour as lemon juice.
+= (c) K_a = 10^{−2.2} = 6.3 × 10^{−3}。x^2/(0.10 − x) = 6.3 × 10^{−3} 给出 x = 0.022 M，所以 **pH = 1.7**。和柠檬汁一样酸。
+
+(d) **pK_{a1} < pK_{a2}.** The second proton leaves an ion with only 2+ charge.
+= (d) **pK_{a1} < pK_{a2}。** 第二个质子离开的是只有 2+ 电荷的离子。
+
+The effective proton affinities in water are (kJ/mol): {Br-} 1079, {H2O} 1130, {F-} 1150, {NH3} 1182, {CN-} 1183, {OH-} 1188. (a) Which of HBr, HF and HCN are strong acids in water? (b) What do you expect for a solution of KCN? (c) In the gas phase {F-} (1554) is a much stronger base than {CN-} (1476). In water it is the other way round. Explain.
+= 在水里的有效质子亲和能是（kJ/mol）：{Br-} 1079、{H2O} 1130、{F-} 1150、{NH3} 1182、{CN-} 1183、{OH-} 1188。(a) HBr、HF 和 HCN 中，哪些在水里是强酸？(b) 你预期 KCN 溶液怎么样？(c) 在气相里，{F-}（1554）是比 {CN-}（1476）强得多的碱。在水里正好相反。解释原因。
+
+like W5.8, W5.10
+= 仿 W5.8, W5.10
+
+(a) {Br-} lies below water: HBr gives its proton to water, a **strong acid**. {F-} and {CN-} lie above water: HF and HCN keep their protons, **weak acids**. HCN is the weaker one.
+= (a) {Br-} 低于水：HBr 把质子给水，是**强酸**。{F-} 和 {CN-} 高于水：HF 和 HCN 守住质子，是**弱酸**。HCN 更弱。
+
+(b) {CN-} (1183) lies just below {OH-} (1188). It takes a few protons from water: {CN- + H2O <=> HCN + OH-}. The solution is **basic**. (With an acid it would give off poisonous HCN gas.)
+= (b) {CN-}（1183）只比 {OH-}（1188）低一点。它从水里拿走少量质子：{CN- + H2O <=> HCN + OH-}。溶液是**碱性**的。（遇酸会放出有毒的 HCN 气体。）
+
+(c) {F-} is very small, so water holds it very strongly. This hydration is lost when it takes a proton. {CN-} is larger and loses less. So hydration lowers the base strength of {F-} more.
+= (c) {F-} 很小，所以水把它抓得很牢。它接受质子时就失去这份水合。{CN-} 较大，失去的较少。所以水合使 {F-} 的碱性降低得更多。
+
+Explain. (a) {(CH3)2SO} binds {Al^3+} through O, but {Pt^2+} through S. (b) Fluoride adds to {SiF4} but not to {CF4}. (c) {BBr3} is a stronger Lewis acid than {BF3}. (d) {SnCl2} reacts with {Cl-} as well as with {[PtCl4]^2-}. (e) Iodine is violet in hexane and brown in pyridine.
+= 解释下列事实。(a) {(CH3)2SO} 通过 O 与 {Al^3+} 结合，却通过 S 与 {Pt^2+} 结合。(b) 氟离子能加到 {SiF4} 上，却不能加到 {CF4} 上。(c) {BBr3} 是比 {BF3} 强的 Lewis 酸。(d) {SnCl2} 既与 {Cl-} 反应，也与 {[PtCl4]^2-} 反应。(e) 碘在己烷里是紫色，在吡啶里是棕色。
+
+like W5.24, W5.28, W5.35
+= 仿 W5.24, W5.28, W5.35
+
+(a) {Al^3+} is **hard** and takes the hard O atom. {Pt^2+} is **soft** and takes the soft S atom.
+= (a) {Al^3+} 是**硬**的，选硬的 O 原子。{Pt^2+} 是**软**的，选软的 S 原子。
+
+(b) Silicon is larger and has room for six neighbors: {SiF4 + 2F- -> [SiF6]^2-}. **Carbon is too small** and holds a full octet.
+= (b) 硅较大，能容纳六个邻居：{SiF4 + 2F- -> [SiF6]^2-}。**碳太小**，而且已经满了八隅体。
+
+(c) In {BF3} lone pairs of F fill the empty p orbital by **π bonding** (2p with 2p). This is lost when a base comes. In {BBr3} it is weak (4p with 2p).
+= (c) 在 {BF3} 里，F 的孤对电子以 **π 键**填进空的 p 轨道（2p 对 2p）。碱来的时候，这份 π 键就丢了。在 {BBr3} 里它很弱（4p 对 2p）。
+
+(d) It has an **empty orbital** and a **lone pair**. With {Cl-} it is the acid and gives {[SnCl3]-}. With platinum(II) it is the base, and {[SnCl3]-} binds through Sn.
+= (d) 它有一个**空轨道**和一对**孤对电子**。与 {Cl-} 在一起它是酸，给出 {[SnCl3]-}。与铂(II) 在一起它是碱，{[SnCl3]-} 通过 Sn 结合。
+
+(e) Pyridine gives its lone pair into the **σ^{∗} orbital of {I2}**. This changes the energy levels, and the color changes with them.
+= (e) 吡啶把孤对电子给 **{I2} 的 σ^{∗} 轨道**。这改变了能级，颜色也随之改变。
+
+E and C (for kJ/mol): {B(CH3)3} 12.6 and 3.48; {NH3} 2.78 and 7.08; pyridine 2.39 and 13.10; {SO2} 1.88 and 1.65. (a) Calculate ΔH for {B(CH3)3} with {NH3} and with pyridine. (b) Which part of each bond is larger, the electrostatic or the covalent one? (c) 2,6-Dimethylpyridine is a better donor than pyridine, but it hardly binds {B(CH3)3}. Why does the equation fail here? (d) Is {SO2} harder or softer than {B(CH3)3}?
+= E 和 C（以 kJ/mol 计）：{B(CH3)3} 12.6 和 3.48；{NH3} 2.78 和 7.08；吡啶 2.39 和 13.10；{SO2} 1.88 和 1.65。(a) 计算 {B(CH3)3} 与 {NH3} 以及与吡啶的 ΔH。(b) 每根键里，静电部分和共价部分哪个较大？(c) 2,6-二甲基吡啶是比吡啶更好的给体，却几乎不与 {B(CH3)3} 结合。方程为什么在这里失效？(d) {SO2} 比 {B(CH3)3} 硬还是软？
+
+like W5.29, W5.39, W5.40
+= 仿 W5.29, W5.39, W5.40
+
+(a) {NH3}: 12.6 × 2.78 + 3.48 × 7.08 = 35.0 + 24.6 = 59.7, **ΔH = −60 kJ/mol** (measured −58). Pyridine: 30.1 + 45.6 = 75.7, **ΔH = −76 kJ/mol**.
+= (a) {NH3}：12.6 × 2.78 + 3.48 × 7.08 = 35.0 + 24.6 = 59.7，**ΔH = −60 kJ/mol**（测量值 −58）。吡啶：30.1 + 45.6 = 75.7，**ΔH = −76 kJ/mol**。
+
+(b) {NH3}: the **electrostatic** part (35 of 60). Pyridine: the **covalent** part (46 of 76).
+= (b) {NH3}：**静电**部分较大（60 里的 35）。吡啶：**共价**部分较大（76 里的 46）。
+
+(c) The equation contains no **steric** term. Two methyl groups beside the nitrogen atom bump into the methyl groups on boron.
+= (c) 方程里没有**空间**项。氮原子旁边的两个甲基撞上硼上的甲基。
+
+(d) **Softer.** C/E is 0.88 for {SO2} and 0.28 for {B(CH3)3}: the covalent part counts for more.
+= (d) **更软。** {SO2} 的 C/E 是 0.88，{B(CH3)3} 是 0.28：共价部分更重要。
+
+(a) HCl, HBr and {HClO4} have the same strength in water. Why, and in what kind of solvent could you tell them apart? (b) What do {SbF5}, NaF and {CH3COOH} do in liquid HF? Write the equations and say which are acids and which are bases. (c) White {Zn(NH2)2} does not dissolve in liquid ammonia. It does when {KNH2} is added, and it comes out again with {NH4Cl}. Explain.
+= (a) HCl、HBr 和 {HClO4} 在水里一样强。为什么？在哪类溶剂里能把它们区分开？(b) {SbF5}、NaF 和 {CH3COOH} 在液态 HF 里做什么？写出方程式，并说出哪些是酸，哪些是碱。(c) 白色的 {Zn(NH2)2} 不溶于液氨。加入 {KNH2} 它就溶解，加入 {NH4Cl} 又析出。解释原因。
+
+like W5.36, W5.41, W5.42
+= 仿 W5.36, W5.41, W5.42
+
+(a) Water is a good enough base to take the proton from all three. Each solution contains only {H3O+}: **leveling**. A solvent that is a **weaker base**, such as acetic acid, does not split them completely, and the differences show.
+= (a) 水这种碱足以从三者那里拿走质子。每种溶液里都只有 {H3O+}：**拉平**。**碱性较弱**的溶剂，例如乙酸，不能使它们完全解离，差别就显出来了。
+
+(b) Liquid HF: 2 HF <=> {H2F+} + {F-} (which is bound as {HF2-}).
+= (b) 液态 HF：2 HF <=> {H2F+} + {F-}（它以 {HF2-} 的形式存在）。
+
+**{SbF5} is an acid:** {SbF5} + 2 HF -> {H2F+} + {[SbF6]-}.
+= **{SbF5} 是酸：** {SbF5} + 2 HF -> {H2F+} + {[SbF6]-}。
+
+**NaF is a base:** it brings {F-}, the anion of the solvent.
+= **NaF 是碱：** 它带来 {F-}，即溶剂的阴离子。
+
+**{CH3COOH} is a base here:** {CH3COOH} + 2 HF -> {CH3C(OH)2+} + {HF2-}.
+= **{CH3COOH} 在这里是碱：** {CH3COOH} + 2 HF -> {CH3C(OH)2+} + {HF2-}。
+
+(c) In this solvent {NH2-} is the base and {NH4+} the acid. {Zn(NH2)2} is a Lewis acid: with more {NH2-} it gives the soluble ion {[Zn(NH2)4]^2-}. **{NH4+} takes {NH2-} away** ({NH4+} + {NH2-} -> 2 {NH3}), and {Zn(NH2)2} is left. It is amphoteric, like **{Zn(OH)2} in water**.
+= (c) 在这种溶剂里，{NH2-} 是碱，{NH4+} 是酸。{Zn(NH2)2} 是 Lewis 酸：遇到更多 {NH2-}，它给出可溶的离子 {[Zn(NH2)4]^2-}。**{NH4+} 把 {NH2-} 拿走**（{NH4+} + {NH2-} -> 2 {NH3}），留下 {Zn(NH2)2}。它是两性的，就像**水里的 {Zn(OH)2}**。
+
+(a) At which pH does {Fe(OH)3} begin to form in 0.010 M {Fe^3+} (K_{sp} = 1 × 10^{−38})? And {Mg(OH)2} in 0.010 M {Mg^2+} (5.6 × 10^{−12})? (b) How do you separate the two ions? (c) Before it precipitates, {Fe^3+} forms {[(H2O)4Fe(OH)2Fe(OH2)4]^4+}. Write the equation. (d) Vanadate, {VO4^3-}, forms {[V10O28]^6-} when *acid* is added. What is the general rule?
+= (a) 在 0.010 M {Fe^3+} 里，{Fe(OH)3}（K_{sp} = 1 × 10^{−38}）在什么 pH 开始生成？在 0.010 M {Mg^2+} 里，{Mg(OH)2}（5.6 × 10^{−12}）呢？(b) 怎样分离这两种离子？(c) {Fe^3+} 沉淀之前先生成 {[(H2O)4Fe(OH)2Fe(OH2)4]^4+}。写出方程式。(d) 钒酸根 {VO4^3-} 在加*酸*时生成 {[V10O28]^6-}。普遍的规则是什么？
+
+like W5.22, W5.46
+= 仿 W5.22, W5.46
+
+(a) Iron: [{OH-}]^3 = 10^{−38}/10^{−2} = 10^{−36}, [{OH-}] = 10^{−12}, **pH 2.0**. Magnesium: [{OH-}]^2 = 5.6 × 10^{−10}, [{OH-}] = 2.4 × 10^{−5}, **pH 9.4**.
+= (a) 铁：[{OH-}]^3 = 10^{−38}/10^{−2} = 10^{−36}，[{OH-}] = 10^{−12}，**pH 2.0**。镁：[{OH-}]^2 = 5.6 × 10^{−10}，[{OH-}] = 2.4 × 10^{−5}，**pH 9.4**。
+
+(b) Bring the solution to a pH between, for example 5. All iron precipitates, magnesium stays dissolved.
+= (b) 把溶液调到两者之间的 pH，例如 5。铁全部沉淀，镁留在溶液里。
+
+(c) 2 {[Fe(OH2)6]^3+} -> {[(H2O)4Fe(OH)2Fe(OH2)4]^4+} + 2 {H3O+}. Each ion loses one proton, and two OH groups make the bridges. Two water molecules leave with the protons as {H3O+}.
+= (c) 2 {[Fe(OH2)6]^3+} -> {[(H2O)4Fe(OH)2Fe(OH2)4]^4+} + 2 {H3O+}。每个离子失去一个质子，两个 OH 组成桥。两个水分子带着质子以 {H3O+} 离开。
+
+(d) **Cations join up when base is added** (they lose protons, OH and O bridges form). **Oxoanions join up when acid is added** (oxide leaves as water, and the rest shares corners and edges).
+= (d) **加碱时阳离子互相连接**（它们失去质子，形成 OH 和 O 桥）。**加酸时含氧阴离子互相连接**（氧离子以水的形式离开，其余的共用顶点和棱）。
+
+Order of topics, section numbers and notation follow M. Weller et al., *Inorganic Chemistry*, 8th ed. (Oxford, 2025), chapter 5. Acidity constants and stability constants are the usual tabulated values and differ a little from book to book. The explanations, drawings and problems were written for these notes.
+= 主题的次序、节的编号和符号都按照 M. Weller 等人的 *Inorganic Chemistry*，第 8 版（Oxford，2025），第 5 章。酸度常数和稳定常数是常用的列表数值，不同的书略有差别。讲解、图和题目都是为这些笔记写的。
