@@ -35,7 +35,7 @@ A new note in one of these courses follows the same book, the same codes and the
 
 | Course | Built on | Codes beside the questions | Besides the chapters |
 |---|---|---|---|
-| `chem-220` Organic Chemistry I | Solomons, *Organic Chemistry*, 13th ed.; the exams, problem sets and worksheets of the course | `E1-26 4b`, `F25 2d`, `PE1-24`, `PS3-26`, `S6.36` | five honors notes |
+| `chem-220` Organic Chemistry I | Solomons, *Organic Chemistry*, 13th ed.; the exams, problem sets and worksheets of the course | `E1-26 4b`, `F25 2d`, `PE1-24`, `PS4-26 2b`, `S6.36` | five honors notes |
 | `chem-221` Organic Chemistry II | Solomons, 13th ed.; no exams yet | `S10.21` | start page, pericyclic reactions, synthesis workshop, reaction tables |
 | `chem-201` Inorganic Chemistry | Weller, *Inorganic Chemistry*, 8th ed.; worksheets of an earlier course | `W7.26`, `WS7-2` | self-check over all units |
 | `phys-142` Electricity and Magnetism | Purcell and Morin, 3rd ed.; Schey, 4th ed. | `Purcell 2.15` | |
@@ -85,7 +85,7 @@ These sections teach. Keep exams, points and grading out of them. The **last sec
 This section prepares the owner for real exams, so its problems must be strongly connected with the real exams and homework of the course. `courses/chem-220/ch4/6-exam-style.md` is an example.
 
 - **Write new problems, each modelled on a real one.** Keep the type of task, the skills it needs, its length, its difficulty and its traps. Change the molecule, the numbers or the situation, so that knowing the old answer does not help.
-- **Say which problem is the model,** after the ` | `: `like E1-26 4b`. The codes are `E1-26 4b` (Exam 1, 2026, problem 4b), `F25` (final 2025), `PE1-24` (practice exam), `PS3-26` (problem set), `WS7-2` (worksheet), and the letter of the textbook with the number of the exercise, such as `S10.21` (Solomons) or `W7.26` (Weller). Use only codes from papers you have seen.
+- **Say which problem is the model,** after the ` | `: `like E1-26 4b`. The codes are `E1-26 4b` (Exam 1, 2026, problem 4b), `F25` (final 2025), `PE1-24` (practice exam), `PS4-26 2b` (Problem Set 4, 2026, problem 2b), `WS7-2` (worksheet), and the letter of the textbook with the number of the exercise, such as `S10.21` (Solomons) or `W7.26` (Weller). Use only codes from papers you have seen.
 - **If there are no exams yet,** take the exercises at the end of the chapter in the textbook as models, and say so. When the owner sends real exams later, build the section again around them.
 - **Cover what is tested most.** Six to ten problems for a chapter, with more for topics that come back every year.
 - **The section has three cards.** `## How to use this section` says where the problems come from, what the codes mean and how to work. Then comes a `[copy]` card, "What the keys look for": what the answer keys reward, and what they take points off for. Without keys, it is called "What a full answer contains". The last one is `## [practice] Problems`.
