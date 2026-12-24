@@ -36,9 +36,9 @@ Styles are separate from the notes, so a new one never changes a note. To get on
 
 ## Chinese or English
 
-Open **Settings** on any page and choose **English** or **中文**. This changes everything: the menus, the notes with their questions and answers, and the words in the drawings. Marks, notes of your own, finished sections and answers belong to the paragraph, so they are there in both languages. The search finds words of both.
+Open **Settings** on any page and choose **English** or **中文**. This changes the menus, the notes with their questions and answers, and the words in the drawings. Math 185 and Computational Chemistry are in English only for now, and so are the reasons for the connections between courses. Marks, notes of your own, finished sections and answers belong to the paragraph, so they are there in both languages. The search finds words of both.
 
-The Chinese of every note is a file of its own, `courses/<course>/zh/<note>.txt`. If a sentence sounds wrong, change it there, or tell an AI which one it is.
+The Chinese of a note is a file of its own, `courses/<course>/zh/<note>.txt`. If a sentence sounds wrong, change it there, or tell an AI which one it is.
 
 ## The same marks and notes on every device
 
