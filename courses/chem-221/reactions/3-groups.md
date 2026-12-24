@@ -67,10 +67,10 @@ OH :: TBS (off with {F^−}), THP (off with acid)
 C=O :: acetal (off with aqueous acid)
 
 ## [practice] Check yourself | try first, then open the answer
-? Make 1-bromo-4-pentanone from 5-hydroxy-2-pentanone... that is, protect, substitute, deprotect. Give the three steps.
+? Make 5-bromo-2-pentanone from 5-hydroxy-2-pentanone. Protect, substitute, deprotect: give the three steps.
 : 1. {HOCH2CH2OH}, TsOH (the ketone becomes an acetal). 2. {PBr3}. 3. {H3O+}.
 ? A molecule has a secondary OH and a ketone. You want to reduce only the ketone and keep the alcohol. Do you need a protecting group?
-: No. {NaBH4} does not touch an alcohol. (You would need one for the reverse job: oxidize the alcohol and keep the ketone — then protect the ketone as an acetal.)
+: No. {NaBH4} does not touch an alcohol. The helmet is needed when the reagent is a **Grignard reagent or a hydride that the OH would destroy before it reaches the C=O**: then the OH goes under a TBS or THP ether, or the ketone itself becomes an acetal while you work somewhere else.
 ? Which conditions open 2-methyl-1,2-epoxypropane at the {CH2} group, and which at the other carbon?
 : {CH3O^−} (base) attacks **{CH2}**; {CH3OH} with {H2SO4} attacks the **more substituted** carbon.
 ? You want an ether from *tert*-butyl alcohol and ethanol. Which alkoxide and which halide?

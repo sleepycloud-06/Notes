@@ -53,7 +53,7 @@ check for acidic H :: OH, NH, {CO2H}, {C≡CH}
 ## [practice] Check yourself | try first, then open the answer
 ? Which reactions of this list make a bond to a *ring* carbon of benzene?
 : Friedel–Crafts alkylation and acylation. (And with an aryl halide: the cuprate, or a metal-catalyzed coupling, which is Chapter 21.)
-? You need {C6H5CH2CH2OH} from benzene. Name two routes with a C–C bond.
-: (1) Friedel–Crafts with an acyl chloride, then reduce. (2) {C6H5MgBr} (from bromobenzene) + oxirane, then {H3O+}. The second is shorter.
-? Why can you not make 2,2-dimethyl-1-propanol by a Grignard reaction with a *tert*-butyl halide and formaldehyde?
-: You can: *tert*-butylmagnesium chloride + {HCHO} works. (What fails is the S_N2 route, {(CH3)3CCH2^−} is not available, and a tertiary halide with a nucleophile gives elimination.)
+? You need {C6H5CH2CH2OH} (2-phenylethanol) from benzene. Name two routes with a C–C bond.
+: (1) {C6H5MgBr} (from bromobenzene) + **oxirane**, then {H3O+}: two carbons at once, and the OH ends up at the far one. (2) Toluene, NBS, then {C6H5CH2MgBr} + **formaldehyde**: one carbon at a time. A Friedel–Crafts acylation is no help, because it puts the C=O *on* the ring.
+? Can you make 2,2-dimethyl-1-propanol (neopentyl alcohol) from a tertiary halide and formaldehyde?
+: Yes. *tert*-Butylmagnesium chloride + {HCHO} works: the magnesium reagent is a nucleophile at carbon, and {HCHO} has no β hydrogen to be taken instead. What fails on these same partners is S_N2: a tertiary halide with a nucleophile gives elimination.

@@ -60,10 +60,10 @@ Write the answer forwards, with numbered steps.
 write :: => scheme, then 1. 2. 3. forwards, every structure drawn
 
 ## [practice] Check yourself | try first, then open the answer
-? 3-Methyl-3-pentanol from alcohols with three carbons or fewer. Give two cuts and choose one.
-: Cuts: ethyl + 2-butanone, or {CH3} + 3-pentanone. **Better: ethylmagnesium bromide + 2-butanone**, because 2-butanone comes from 2-butanol... which has four carbons. So take the ester route: 2 {CH3CH2MgBr} + ethyl acetate, both within the limit.
+? 3-Methyl-3-pentanol from alcohols with three carbons or fewer. Give three cuts and choose one.
+: Cuts: ethyl + 2-butanone; methyl + 3-pentanone; or both ethyls at once + ethyl acetate. The first two need a ketone with four or five carbons, and such a ketone would have to come from an alcohol of the same length, which you may not use. **So take the ester route: 2 {CH3CH2MgBr} + ethyl acetate.** Ethanol gives the Grignard reagent (through bromoethane) and, oxidized to acetic acid, the ester as well.
 !draw CCOC(C)=O ->{1. 2 CH3CH2MgBr / 2. H3O^+} CCC(C)(O)CC
 ? Why is "cut in the middle of the chain" a bad idea for 3-methylhexane?
 : There is no functional group, so no reaction can be aimed at that bond. You would have to build the skeleton while a group is still there and remove it at the end: an alkene and {H2}, for example.
-? Which question would have caught this mistake: "{CH3MgBr} + 4-hydroxybutanal gives 4-hydroxy-2-pentanol"?
+? Which question would have caught this mistake: "{CH3MgBr} + 4-hydroxybutanal gives 1,4-pentanediol"?
 : Question 4. The molecule contains an **OH**, which destroys the Grignard reagent. Protect it, or use a different route.

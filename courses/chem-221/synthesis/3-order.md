@@ -81,8 +81,13 @@ no Friedel–Crafts :: poor ring, free {NH2}
 !draw CC(=O)Nc1ccccc1 ->{Br2} CC(=O)Nc1ccc(Br)cc1
 !draw CC(=O)Nc1ccc(Br)cc1 ->{H3O^+, heat} Nc1ccc(Br)cc1
 ? Make 3-nitroacetophenone and 4-nitroacetophenone from benzene.
-: 3-Nitro: acylate first ({COCH3} is a *meta* director), then nitrate. 4-Nitro: you cannot acylate a nitrobenzene. Alkylate... also fails. Instead: brominate, nitrate (*para* to Br), then put the acetyl group... In practice you start from 4-nitrotoluene and oxidize, or you make 4-aminoacetophenone and use a diazonium salt (Chapter 20). **The honest answer: 3-nitro is easy, 4-nitro is not possible with the reactions of this chapter.**
+: **3-Nitro:** acylate first, then nitrate. {COCH3} is a *meta* director, so the nitro group goes where you want it.
+**4-Nitro:** the acetyl group must not be on the ring while you nitrate, and it cannot go on afterwards either (no Friedel–Crafts on a nitro ring). So bring the carbon on as an **alkyl** group, nitrate, and build the C=O at the end: ethylbenzene, nitrate (*para*), NBS at the benzylic position, hydrolyze, oxidize.
+!draw c1ccccc1 ->{1. CH3COCl, AlCl3 / 2. HNO3, H2SO4} CC(=O)c1cccc([N+](=O)[O-])c1{3-nitro}
+!draw CCc1ccccc1 ->{HNO3 | H2SO4} CCc1ccc([N+](=O)[O-])cc1
+!draw CCc1ccc([N+](=O)[O-])cc1 ->{NBS | light} CC(Br)c1ccc([N+](=O)[O-])cc1
+!draw CC(Br)c1ccc([N+](=O)[O-])cc1 ->{1. H2O / 2. PCC} CC(=O)c1ccc([N+](=O)[O-])cc1{4-nitro}
 ? A molecule has a ketone and a primary alcohol. You want the aldehyde from the alcohol and the ketone unchanged. Do you need to protect?
-: No. PCC or Swern oxidizes the alcohol and does not touch a ketone. (You would protect if the job were the other way round.)
+: No. PCC or Swern oxidizes the alcohol and does not touch a ketone. Reducing the ketone and leaving the alcohol needs no helmet either, because {NaBH4} passes an OH by. What does need one is **adding a Grignard reagent to the ketone**: the free OH would destroy the reagent before it arrives.
 ? Which helmet for an OH if the next step is {LiAlH4} and the one after that is aqueous acid?
 : A **THP ether** is enough: it survives {LiAlH4} and comes off in the acid you use anyway. A TBS ether would also survive but would need fluoride.

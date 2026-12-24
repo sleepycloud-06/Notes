@@ -42,8 +42,9 @@ A benzene ring with a C=O next to it: **Friedel–Crafts acylation**. A ring wit
 | {CO2H} one carbon longer | halide + NaCN, then {H3O+} |
 | {CH2NH2} | the same nitrile + {LiAlH4} |
 | {CH2OH} | halide + Mg, then {HCHO} |
-| {CO2H} with the *same* number | RMgX + {CO2}, then {H3O+} |
-| a methyl ketone | terminal alkyne + {H2O}, Hg^{2+} |
+| {CO2H} one carbon longer | halide + Mg, then {CO2}, then {H3O+} |
+
+Both ways to the acid add exactly one carbon: the {CN^−} and the {CO2} become the new {CO2H}. For an acid with the **same** number of carbons there is no cut at all — you oxidize the primary alcohol with {H2CrO4} or {KMnO4}.
 
 ## Two carbons more
 An **epoxide** with a Grignard reagent gives {R–CH2CH2–OH}. Ethylene oxide is the standard partner. An **acetylide** with a primary halide builds any length you like, and the triple bond then becomes a *cis* or *trans* alkene, an alkane, a ketone or an aldehyde.
@@ -53,7 +54,8 @@ C–OH :: C=O + RMgX (count: 1°, 2°, 3°)
 C=C :: C=O + ylide, halide must be 1°
 cyclohexene :: diene + dienophile
 Ar–CO :: acylation; Ar–chain: acylation + {CH2}
-+1 C :: {CN^−}, or {HCHO}; same C: {CO2}
++1 C :: {CN^−}, {CO2}, or {HCHO} for the alcohol
+same C :: no cut; oxidize the alcohol
 +2 C :: epoxide
 any length :: acetylide
 

@@ -72,7 +72,7 @@ alkyl to *meta* director :: {KMnO4} makes {CO2H}
 : 4-Nitro: nitrate first ({CH3} directs *para*), then {KMnO4}. 3-Nitro: oxidize first ({CO2H} directs *meta*), then nitrate.
 ? Why does {AlCl3} with 1-chlorobutane and benzene give mostly *sec*-butylbenzene?
 : The primary cation (or its complex) **rearranges** by a hydride shift to the secondary one. Use butanoyl chloride and then Clemmensen instead.
-? Which positions can be brominated in 3-nitrotoluene?
-: {CH3} says *o*/*p* to itself (positions 2, 4, 6), {NO2} says *meta* to itself (3, 5 counted from it, which are 2 and 6 of the ring... in practice): the activator wins, and the free place that both allow is **position 4 or 6**. Position 2, between the two groups, is too crowded.
+? Which positions can be brominated in 3-nitrotoluene ({CH3} on C1, {NO2} on C3)?
+: {CH3} offers 2, 4 and 6; {NO2} only sends to its own *meta* places, C1 and C5, which are taken or not offered. The activator decides, so bromine goes to **C4 and C6**. C2 would also be *ortho* to the methyl group, but it stands between the two groups and is too crowded.
 ? A ring carries {OCH3} and {NO2} in *para* positions. Where does {Br2}/{FeBr3} go?
-: *ortho* to {OCH3}, which is the stronger activator: positions 2 or 3 counted from the methoxy group, that is, **next to {OCH3}**.
+: **Next to {OCH3}**, on C2 or C6 counted from the methoxy group. Here the two groups do not fight: those carbons are *ortho* to the donor and at the same time *meta* to the nitro group, so both effects point to the same place.

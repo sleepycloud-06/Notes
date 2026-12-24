@@ -21,8 +21,9 @@ Climbing or falling costs a reagent. Moving sideways on the same step does not.
 | *syn* diol | alkene | 1. {OsO4} 2. {NaHSO3} | (220) |
 | two C=O | alkene | 1. {O3} 2. {(CH3)2S} | (220) |
 | {ArCO2H} | alkylbenzene with a benzylic H | {KMnO4}, {HO^−}, heat, then {H3O+} | [15](https://sleepycloud-06.github.io/Notes/courses/chem-221/ch15-aromatics.html#s6) |
-| ketone | alkyne (terminal) | {H2O}, Hg^{2+}, {H2SO4} | (220) |
 | hydroperoxide | ether, aldehyde | {O2} in air, slowly | [10](https://sleepycloud-06.github.io/Notes/courses/chem-221/ch10-radicals.html#s9) |
+
+Hydrating a terminal alkyne ({H2O}, Hg^{2+}) also ends at a ketone, but it is **no oxidation**: the two carbons only trade a bond to each other for a bond to oxygen.
 
 **Which chromium, which alcohol?** Water is the switch. {H2CrO4} contains water, so the aldehyde becomes its hydrate and is oxidized on. PCC and Swern have none, so they stop.
 
@@ -34,7 +35,7 @@ Climbing or falling costs a reagent. Moving sideways on the same step does not.
 | aldehyde | ester, nitrile | DIBAL, 1 equiv., −78 °C, then {H2O} | [16](https://sleepycloud-06.github.io/Notes/courses/chem-221/ch16-aldehydes.html#s2) |
 | aldehyde | acyl chloride | {LiAlH(OtBu)3}, −78 °C | [16](https://sleepycloud-06.github.io/Notes/courses/chem-221/ch16-aldehydes.html#s2) |
 | 1° amine | nitrile, amide | {LiAlH4}, then {H2O} | [12](https://sleepycloud-06.github.io/Notes/courses/chem-221/ch12-carbonyls.html#s2) |
-| diol | epoxide (at the less crowded C) | {LiAlH4} | [11](https://sleepycloud-06.github.io/Notes/courses/chem-221/ch11-alcohols.html#s8) |
+| alcohol | epoxide ({H^−} at the less crowded C) | {LiAlH4} | [11](https://sleepycloud-06.github.io/Notes/courses/chem-221/ch11-alcohols.html#s8) |
 | alkane | alkene, alkyne | {H2}, Pd/C or Pt | (220) |
 | *cis* alkene | alkyne | {H2}, Lindlar | (220) |
 | *trans* alkene | alkyne | Na, {NH3} (l) | (220) |
@@ -51,9 +52,10 @@ Climbing or falling costs a reagent. Moving sideways on the same step does not.
 ## Which {CH2} method?
 | The molecule also has | Take |
 |---|---|
-| an acetal, a tertiary alcohol, an acid-sensitive group | Wolff–Kishner (base) |
-| an ester, a halide that could eliminate | Clemmensen (acid) |
-| neither, but a C=C or C≡C | thioacetal + Raney Ni is *not* safe (it hydrogenates); use one of the other two |
+| an acetal, a tertiary alcohol, anything that acid attacks | Wolff–Kishner (hot base) |
+| a halide that would eliminate, or another group that base attacks | Clemmensen (hot acid) |
+| an ester, which both of those attack | thioacetal, then Raney Ni ([16](https://sleepycloud-06.github.io/Notes/courses/chem-221/ch16-aldehydes.html#s5)) |
+| a C=C or C≡C | Clemmensen or Wolff–Kishner; Raney nickel hydrogenates them |
 | nothing special | any of the three |
 
 ## [copy] In your notebook
