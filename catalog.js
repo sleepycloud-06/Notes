@@ -36,6 +36,7 @@ window.CATALOG = {
           "file": "ch1-bonding.html",
           "title": "Bonding and Molecular Structure",
           "covers": "Solomons chapter 1: the octet rule, Lewis structures and formal charge, bond-line formulas, isomers, resonance, orbitals and hybridization, and the shapes of molecules.",
+          "zh": "Solomons 第 1 章：八隅体规则、Lewis 结构和形式电荷、键线式、异构体、共振、轨道和杂化，以及分子的形状。",
           "topics": ["octet rule", "polar bonds", "Lewis structures", "formal charge", "bond-line formulas", "isomers", "degrees of unsaturation", "resonance", "hybridization", "VSEPR", "共振", "杂化轨道"],
           "updated": "2026-12-22"
         },
@@ -43,6 +44,7 @@ window.CATALOG = {
           "file": "ch2-functional-groups.html",
           "title": "Functional Groups, Forces and IR",
           "covers": "Solomons chapter 2: polar molecules, the functional groups, the forces between molecules, boiling points and solubility, and reading an infrared spectrum.",
+          "zh": "Solomons 第 2 章：极性分子、官能团、分子间作用力、沸点和溶解度，以及怎样读红外光谱。",
           "topics": ["dipole moment", "functional groups", "hydrogen bonds", "boiling points", "solubility", "IR spectroscopy", "carbonyl", "官能团", "红外光谱"],
           "updated": "2026-12-22"
         },
@@ -50,6 +52,7 @@ window.CATALOG = {
           "file": "ch3-acids.html",
           "title": "Acids and Bases",
           "covers": "Solomons chapter 3: curved arrows, Brønsted and Lewis acids, pKa, predicting equilibria, what makes an acid strong, energy and rate, and the role of the solvent.",
+          "zh": "Solomons 第 3 章：弯箭头、布朗斯特酸和 Lewis 酸、pKa、判断平衡、酸为什么强、能量和速率，以及溶剂的作用。",
           "topics": ["curved arrows", "Brønsted acids", "Lewis acids", "pKa", "acid strength", "ARIO", "induction", "equilibrium", "leveling effect", "酸碱", "弯箭头"],
           "updated": "2026-12-22"
         },
@@ -57,6 +60,7 @@ window.CATALOG = {
           "file": "ch4-shapes.html",
           "title": "Names and Shapes of Alkanes",
           "covers": "Solomons chapter 4: naming molecules, Newman projections, ring strain, the chair and its substituents, fused rings, and making alkanes.",
+          "zh": "Solomons 第 4 章：分子的命名、Newman 投影式、环张力、椅式及其取代基、稠环，以及烷烃的制备。",
           "topics": ["IUPAC names", "conformations", "Newman projections", "ring strain", "cyclohexane chair", "ring flip", "axial and equatorial", "decalin", "hydrogenation", "命名", "构象", "椅式"],
           "updated": "2026-12-22"
         },
@@ -64,6 +68,7 @@ window.CATALOG = {
           "file": "ch5-stereochemistry.html",
           "title": "Stereochemistry",
           "covers": "Solomons chapter 5: chirality, R and S names, optical activity, racemates, diastereomers and meso compounds, and stereochemistry in rings.",
+          "zh": "Solomons 第 5 章：手性、R 和 S 命名、旋光性、外消旋体、非对映体和内消旋化合物，以及环的立体化学。",
           "topics": ["chirality", "chiral centers", "enantiomers", "R and S", "optical activity", "enantiomeric excess", "racemates", "diastereomers", "meso compounds", "手性", "立体化学"],
           "updated": "2026-12-22"
         },
@@ -71,6 +76,7 @@ window.CATALOG = {
           "file": "ch6-substitution.html",
           "title": "Nucleophilic Substitution",
           "covers": "Solomons chapter 6: alkyl halides, nucleophiles and leaving groups, the SN2 and SN1 mechanisms, what decides the speed, and choosing between the two.",
+          "zh": "Solomons 第 6 章：卤代烷、亲核试剂和离去基团、SN2 和 SN1 机理、什么决定速度，以及怎样在两者之间选择。",
           "topics": ["SN1", "SN2", "alkyl halides", "nucleophiles", "leaving groups", "inversion", "carbocations", "hyperconjugation", "solvent effects", "亲核取代"],
           "updated": "2026-12-22"
         },
@@ -78,6 +84,7 @@ window.CATALOG = {
           "file": "ch7-elimination.html",
           "title": "Alkenes and Alkynes, Making Them",
           "covers": "Solomons chapter 7: E and Z names, alkene stability, E2 and E1, substitution against elimination, dehydration and rearrangements, alkynes, hydrogenation, and a first look at synthesis.",
+          "zh": "Solomons 第 7 章：E 和 Z 命名、烯烃的稳定性、E2 和 E1、取代与消除的竞争、脱水和重排、炔烃、加氢，以及初看合成。",
           "topics": ["E and Z", "E1", "E2", "Zaitsev's rule", "elimination", "dehydration", "carbocation rearrangements", "alkynide ions", "Lindlar's catalyst", "hydrogenation", "消除反应", "烯烃"],
           "updated": "2026-12-22"
         },
@@ -85,6 +92,7 @@ window.CATALOG = {
           "file": "ch8-additions.html",
           "title": "Additions to Alkenes and Alkynes",
           "covers": "Solomons chapter 8: adding HX and water, oxymercuration, hydroboration, halogens and halohydrins, oxidation and ozone, the same reactions on alkynes, and planning a synthesis.",
+          "zh": "Solomons 第 8 章：加 HX 和加水、羟汞化、硼氢化、卤素和卤代醇、氧化和臭氧、炔烃的同样反应，以及规划合成。",
           "topics": ["Markovnikov's rule", "hydration", "oxymercuration", "hydroboration", "bromination", "halohydrins", "diols", "ozonolysis", "tautomers", "synthesis planning", "加成反应", "炔烃"],
           "updated": "2026-12-22"
         },
@@ -92,6 +100,7 @@ window.CATALOG = {
           "file": "honors-1-orbitals.html",
           "title": "Honors 1: Orbitals That React",
           "covers": "Honors supplement to Chapters 1, 3 and 6: molecular orbitals, bonding and antibonding, HOMO and LUMO, the orbital picture of SN2, E2 and additions, hyperconjugation, the gauche effect, hard and soft acids and bases, nucleophiles with two ends.",
+          "zh": "第 1、3、6 章的荣誉补充：分子轨道、成键和反键、HOMO 和 LUMO、SN2、E2 和加成的轨道图像、超共轭、邻交叉效应、硬软酸碱、有两端的亲核试剂。",
           "topics": ["molecular orbitals", "antibonding orbital", "HOMO", "LUMO", "frontier orbitals", "stereoelectronic effects", "hyperconjugation", "gauche effect", "anomeric effect", "HSAB", "ambident nucleophiles", "分子轨道", "前线轨道", "软硬酸碱", "荣誉补充"],
           "updated": "2026-12-23"
         },
@@ -99,6 +108,7 @@ window.CATALOG = {
           "file": "honors-2-energy.html",
           "title": "Honors 2: Energy, Rates and Evidence",
           "covers": "Honors supplement to Chapters 3, 6 and 7: rate laws and the slow step, steady state and the common-ion effect, the Eyring equation and half-lives, enthalpy and entropy of activation, the Hammond postulate, kinetic and thermodynamic control, the Curtin–Hammett principle, isotope effects and other evidence for mechanisms.",
+          "zh": "第 3、6、7 章的荣誉补充：速率方程和慢步骤、稳态和同离子效应、Eyring 方程和半衰期、活化焓和活化熵、Hammond 假说、动力学控制和热力学控制、Curtin–Hammett 原理、同位素效应和机理的其他证据。",
           "topics": ["rate law", "rate-determining step", "steady state", "common-ion effect", "Eyring equation", "activation energy", "half-life", "activation entropy", "Hammond postulate", "kinetic control", "thermodynamic control", "Curtin–Hammett principle", "kinetic isotope effect", "reaction mechanism evidence", "反应动力学", "过渡态", "动力学控制", "同位素效应", "荣誉补充"],
           "updated": "2026-12-23"
         },
@@ -106,6 +116,7 @@ window.CATALOG = {
           "file": "honors-3-shapes.html",
           "title": "Honors 3: Shapes and Stereochemistry in Depth",
           "covers": "Honors supplement to Chapters 4 and 5: allylic strain, half-chairs, twist-boats, medium rings and Bredt's rule, A values, prochirality with pro-R, pro-S, Re and Si, chirality of an axis, sulfoxides and amines, Fischer projections, resolution, kinetic resolution and asymmetric synthesis.",
+          "zh": "第 4、5 章的荣誉补充：烯丙位张力、半椅式、扭船式、中等大小的环和 Bredt 规则、A 值、前手性与 pro-R、pro-S、Re 和 Si、手性轴、亚砜和胺、Fischer 投影式、拆分、动力学拆分和不对称合成。",
           "topics": ["allylic strain", "syn-pentane interaction", "half-chair", "twist-boat", "A values", "medium rings", "Bredt's rule", "topicity", "prochirality", "pro-R and pro-S", "Re and Si faces", "atropisomers", "axial chirality", "Fischer projection", "D and L", "resolution of enantiomers", "kinetic resolution", "enantiomeric excess", "构象分析", "烯丙基张力", "前手性", "轴手性", "费歇尔投影式", "拆分", "荣誉补充"],
           "updated": "2026-12-23"
         },
@@ -113,6 +124,7 @@ window.CATALOG = {
           "file": "honors-4-substitution.html",
           "title": "Honors 4: Substitution and Elimination in Depth",
           "covers": "Honors supplement to Chapters 6 and 7: ion pairs and the border between SN1 and SN2, SN2 prime, neighboring group participation by carboxylate, acetate, aryl and alkene, phenonium ions, the 2-norbornyl cation, the scale from E1 to E1cB, leaving groups and Zaitsev or Hofmann products, stereospecific eliminations and dehalogenation.",
+          "zh": "第 6、7 章的荣誉补充：离子对和 SN1 与 SN2 的边界、SN2′、羧酸根、乙酸酯、芳基和烯烃的邻基参与、苯鎓离子、2-降冰片基正离子、从 E1 到 E1cB 的标尺、离去基团与 Zaitsev 或 Hofmann 产物、立体专一的消除和脱卤。",
           "topics": ["ion pairs", "borderline SN1 SN2", "SN2 prime", "neighboring group participation", "anchimeric assistance", "phenonium ion", "nonclassical ion", "norbornyl cation", "E1cB", "variable transition state", "Hofmann product", "stereospecific elimination", "dehalogenation", "离子对", "邻基参与", "非经典碳正离子", "消除反应", "荣誉补充"],
           "updated": "2026-12-23"
         },
@@ -120,6 +132,7 @@ window.CATALOG = {
           "file": "honors-5-additions.html",
           "title": "Honors 5: Additions, Selective and Asymmetric",
           "covers": "Honors supplement to Chapter 8: which of two double bonds reacts first, directed reactions, iodolactonization, carbenes and Simmons–Smith cyclopropanation, cations that build rings, asymmetric hydroboration and the many products from boranes, Sharpless dihydroxylation, asymmetric hydrogenation, a first look at the Wacker oxidation and olefin metathesis.",
+          "zh": "第 8 章的荣誉补充：两根双键哪根先反应、导向反应、碘内酯化、卡宾和 Simmons–Smith 环丙烷化、搭建环的正离子、不对称硼氢化和硼烷的多种产物、Sharpless 双羟基化、不对称氢化、初看 Wacker 氧化和烯烃复分解。",
           "topics": ["chemoselectivity", "directed epoxidation", "9-BBN", "iodolactonization", "halocyclization", "carbenes", "dichlorocarbene", "Simmons–Smith", "cyclopropanes", "polyene cyclization", "asymmetric hydroboration", "Sharpless dihydroxylation", "AD-mix", "asymmetric hydrogenation", "Wacker oxidation", "olefin metathesis", "Grubbs", "加成反应", "选择性", "卡宾", "环丙烷化", "不对称催化", "烯烃复分解", "荣誉补充"],
           "updated": "2026-12-23"
         }

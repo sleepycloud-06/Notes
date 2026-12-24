@@ -1,0 +1,1231 @@
+// The Chinese of chem-220/honors-2-energy.html: a text of the note, and below it its Chinese. See AGENTS.md, “English and Chinese”.
+
+Chem 220 · Honors supplement 2 of 5
+= Chem 220 · 荣誉补充 2（共 5 篇）
+
+Honors 2: Energy, Rates and Evidence
+= 荣誉补充 2：能量、速率和证据
+
+How do chemists know a mechanism that nobody has ever seen? They measure how fast things go, change one atom, and compare. This note gives you the numbers behind the energy diagrams, and the experiments behind the arrows.
+= 从来没人见过的机理，化学家是怎么知道的？他们测量快慢，换掉一个原子，再作比较。这篇笔记给你能量图背后的数字，以及箭头背后的实验。
+
+Written for a student who took the regular Chem 220 and wants to follow the honors sequence. It goes beyond the class and uses general knowledge of the field.
+= 写给上过普通班 Chem 220、想跟上荣誉班课程的学生。它超出课堂内容，用的是这个领域的一般知识。
+
+**This is an addition.** It starts where [Chapter 3, section 5](https://sleepycloud-06.github.io/Notes/courses/chem-220/ch3-acids.html#s5) ends: ΔG° decides how far, ΔG^‡ how fast, and 1.36 kcal/mol is a factor of ten.
+= **这是补充。** 它从[第 3 章第 5 节](https://sleepycloud-06.github.io/Notes/courses/chem-220/ch3-acids.html#s5)结束的地方开始：ΔG° 决定走多远，ΔG^‡ 决定走多快，1.36 kcal/mol 就是十倍。
+
+**You need** S_N1, S_N2, E1, E2 and logarithms.
+= **你需要** S_N1、S_N2、E1、E2 和对数。
+
+**By the end** you can read a mechanism from a rate law, turn a barrier into a time, say when conformers matter and when not, and plan the experiment that decides between two mechanisms.
+= **学完之后**，你能从速率方程读出机理，把能垒换算成时间，说出构象什么时候重要、什么时候不重要，并设计能在两种机理之间做出判断的实验。
+
+**Later you need it for** radical selectivity ([Chapter 10](https://sleepycloud-06.github.io/Notes/courses/chem-221/ch10-radicals.html#s4)), 1,2- and 1,4-addition ([Chapter 13](https://sleepycloud-06.github.io/Notes/courses/chem-221/ch13-conjugation.html#s6)) and the Hammett equation ([Chapter 15](https://sleepycloud-06.github.io/Notes/courses/chem-221/ch15-aromatics.html#s5)).
+= **以后哪里会用到：** 自由基的选择性（[第 10 章](https://sleepycloud-06.github.io/Notes/courses/chem-221/ch10-radicals.html#s4)）、1,2- 和 1,4-加成（[第 13 章](https://sleepycloud-06.github.io/Notes/courses/chem-221/ch13-conjugation.html#s6)）、Hammett 方程（[第 15 章](https://sleepycloud-06.github.io/Notes/courses/chem-221/ch15-aromatics.html#s5)）。
+
+// ---------- Rate laws: what the slow step tells you ----------
+
+Rate laws: what the slow step tells you
+= 速率方程：慢的一步告诉你什么
+
+builds on Solomons 6.5, 6.9 · from a mechanism to an equation, and back
+= 接着 Solomons 6.5、6.9 · 从机理到方程，再返回来
+
+One step, one line
+= 一步，一行
+
+the basic rule
+= 基本规则
+
+For a *single* step the rate is simple. Molecules must meet, so the rate is a constant times the concentrations of those that meet:
+= 对*单独*的一步，速率很简单。分子必须相遇，所以速率等于一个常数乘以相遇各方的浓度：
+
+Step
+= 步骤
+
+Rate
+= 速率
+
+A -> products
+= A -> 产物
+
+A + B -> products
+= A + B -> 产物
+
+For a reaction with several steps you cannot read the rate law from the overall equation. You must measure it, or derive it from a mechanism. The measured law then tells you a very precise thing:
+= 对有好几步的反应，你不能从总方程式读出速率方程。你必须测量它，或由机理推导它。测出来的方程于是告诉你一件非常精确的事：
+
+The rate law counts what is in the transition state of the slow step, measured from the starting materials.
+= 速率方程数的是慢步骤的过渡态里有什么，从原料算起。
+
+S_N2: rate = *k*[RX][Nu]. Both are at the top of the hill. S_N1: rate = *k*[RX]. Only RX is there.
+= S_N2：速率 = *k*[RX][Nu]。两者都在山顶。S_N1：速率 = *k*[RX]。那里只有 RX。
+
+Read a table
+= 读一张表
+
+Three experiments with 2-bromo-2-methylbutane, ethanol as solvent:
+= 用 2-溴-2-甲基丁烷做三个实验，溶剂是乙醇：
+
+rate (M/s)
+= 速率 (M/s)
+
+Twice the halide, twice the rate: first order in RBr. Three times the base, about three times the rate: first order in base. So the base is in the transition state: **E2**. And why 5.9 and not 6.0? A small part goes by S_N1 and E1, which do not need the base.
+= 卤代物加倍，速率加倍：对 RBr 是一级。碱变成三倍，速率约变成三倍：对碱是一级。所以碱在过渡态里：**E2**。为什么是 5.9 而不是 6.0？有一小部分按 S_N1 和 E1 进行，它们不需要碱。
+
+A fast balance before the slow step
+= 慢步骤之前的快速平衡
+
+pre-equilibrium
+= 预平衡
+
+Often a quick, reversible step comes first. Take the reaction of *tert*-butyl alcohol with HBr:
+= 常常先有一个又快又可逆的步骤。以*叔*丁醇与 HBr 的反应为例：
+
+ROH + {H^+} <=> {ROH2^+}, fast, equilibrium constant *K*
+= ROH + {H^+} <=> {ROH2^+}，快，平衡常数 *K*
+
+{ROH2^+} -> {R^+} + {H2O}, slow, *k*_2
+= {ROH2^+} -> {R^+} + {H2O}，慢，*k*_2
+
+{R^+} + {Br^−} -> RBr, fast
+= {R^+} + {Br^−} -> RBr，快
+
+The rate is that of step 2: *k*_2[{ROH2^+}]. But {ROH2^+} is an intermediate. You cannot weigh it, so it must not appear in the final law. Use step 1: [{ROH2^+}] = *K*[ROH][{H^+}].
+= 速率就是步骤 2 的速率：*k*_2[{ROH2^+}]。但 {ROH2^+} 是中间体。你没法称量它，所以它不能出现在最后的方程里。用步骤 1：[{ROH2^+}] = *K*[ROH][{H^+}]。
+
+rate = *k*_2*K* [ROH][{H^+}]
+= 速率 = *k*_2*K* [ROH][{H^+}]
+
+The proton is in the law, although it took part *before* the slow step. Bromide is not, because it comes *after* it. This is a general pattern: **what enters before or in the slow step counts, what enters after it does not.**
+= 质子在方程里，虽然它是在慢步骤*之前*参与的。溴离子不在，因为它在*之后*才来。这是普遍的规律：**在慢步骤之前或之中进入的算数，之后进入的不算。**
+
+When no step is clearly slow: the steady state
+= 没有哪一步明显较慢时：稳态
+
+In S_N1 the cation has two choices. It can go back to RX, or it can go on to the product:
+= 在 S_N1 里，正离子有两种选择。它可以回到 RX，也可以继续走到产物：
+
+RX <=> {R^+} + {X^−}   (*k*_1 forward, *k*_{−1} back)
+= RX <=> {R^+} + {X^−}   （正向 *k*_1，逆向 *k*_{−1}）
+
+{R^+} + Nu -> product   (*k*_2)
+= {R^+} + Nu -> 产物   (*k*_2)
+
+The cation is used up as fast as it is made. Its tiny amount stays constant. This is the **steady state**:
+= 正离子生成多快，就消耗多快。它那极少的量保持不变。这就是**稳态**（steady state）：
+
+made = used:   *k*_1[RX] = *k*_{−1}[{R^+}][{X^−}] + *k*_2[{R^+}][Nu]
+= 生成 = 消耗：   *k*_1[RX] = *k*_{−1}[{R^+}][{X^−}] + *k*_2[{R^+}][Nu]
+
+Solve this for [{R^+}] and put it into rate = *k*_2[{R^+}][Nu]:
+= 由它解出 [{R^+}]，代入 速率 = *k*_2[{R^+}][Nu]：
+
+rate = *k*_1*k*_2[RX][Nu] ÷ ( *k*_{−1}[{X^−}] + *k*_2[Nu] )
+= 速率 = *k*_1*k*_2[RX][Nu] ÷ ( *k*_{−1}[{X^−}] + *k*_2[Nu] )
+
+Do not fear the fraction. Look at the two ends of the scale:
+= 不要怕这个分式。看看两个极端：
+
+**Going on is much faster than going back** (*k*_2[Nu] is large). Then [Nu] cancels, and the law is *k*_1[RX], the S_N1 law you know.
+= **往前走比往回走快得多**（*k*_2[Nu] 大）。这时 [Nu] 约掉，方程是 *k*_1[RX]，就是你知道的 S_N1 方程。
+
+**Going back is faster.** Then {X^−} stands in the denominator. *Adding halide slows the reaction down.*
+= **往回走更快。** 这时 {X^−} 出现在分母里。*加入卤离子使反应变慢。*
+
+This is the **common-ion effect**. It proves that a free cation exists and lives long enough to be caught by its own leaving group.
+= 这就是**同离子效应**（common-ion effect）。它证明自由的正离子存在，而且活得够久，能被自己的离去基团抓回去。
+
+Two bromides and salt
+= 两种溴代物和盐
+
+like Solomons 6.36
+= 仿 Solomons 6.36
+
+NaBr has no effect on the hydrolysis of *tert*-butyl bromide, but it slows down that of {(C6H5)2CHBr}. Why? Water is everywhere, so a very unstable cation is caught by the first water molecule: *k*_2[Nu] wins, no effect. The diphenylmethyl cation is stabilized by two rings. It lives longer and can choose. Bromide is a better nucleophile than water, so many cations go back. More bromide, slower reaction.
+= NaBr 对*叔*丁基溴的水解没有影响，却使 {(C6H5)2CHBr} 的水解变慢。为什么？到处都是水，所以很不稳定的正离子被第一个水分子抓住：*k*_2[Nu] 胜出，没有影响。二苯甲基正离子有两个苯环稳定它。它活得更久，可以挑选。溴离子是比水更好的亲核试剂，所以许多正离子又回去了。溴离子越多，反应越慢。
+
+**Taking the exponents from the balanced equation.** This works only for a single step.
+= **从配平的方程式取指数。** 这只对单独的一步有效。
+
+**An intermediate in the final rate law.** Replace it with things you can measure.
+= **最后的速率方程里有中间体。** 用你能测量的东西代替它。
+
+**"First order, so only one molecule reacts."** In water or ethanol as solvent, the solvent’s concentration does not change, so you do not see it in the law.
+= **“一级，所以只有一个分子反应。”** 以水或乙醇为溶剂时，溶剂的浓度不变，所以你在方程里看不到它。
+
+**"Zero order means it does not take part."** It takes part after the slow step.
+= **“零级就是没有参与。”** 它在慢步骤之后参与。
+
+Reading a rate law
+= 读速率方程
+
+in the law
+= 在方程里
+
+enters before or in the slow step
+= 在慢步骤之前或之中进入
+
+not in the law
+= 不在方程里
+
+enters after it, or is the solvent
+= 在它之后进入，或者是溶剂
+
+Fast balance first
+= 先有快速平衡
+
+rate
+= 速率
+
+Steady state for S_N1
+= S_N1 的稳态
+
+unstable cation
+= 不稳定的正离子
+
+*k*_1[RX], no effect of {X^−}
+= *k*_1[RX]，{X^−} 没有影响
+
+stable cation
+= 稳定的正离子
+
+added {X^−} slows it down
+= 加入 {X^−} 使它变慢
+
+A reaction A + B -> C has the rate law *k*[A]^2. Suggest a mechanism.
+= 反应 A + B -> C 的速率方程是 *k*[A]^2。提出一种机理。
+
+Two A meet in the slow step, and B comes in later: A + A -> A2 (slow), then A2 + B -> C + A (fast). B does not appear.
+= 慢步骤里两个 A 相遇，B 之后才来：A + A -> A2（慢），然后 A2 + B -> C + A（快）。B 不出现。
+
+1-Bromobutane reacts with NaI in acetone. What happens to the rate if you (a) double [NaI] (b) double both (c) double the volume of acetone with the same amounts of both?
+= 1-溴丁烷与丙酮中的 NaI 反应。下列情况下速率怎样变化？(a) 把 [NaI] 加倍 (b) 两者都加倍 (c) 两者的量不变，丙酮体积加倍
+
+S_N2, *k*[RBr][I^−]. (a) × 2. (b) × 4. (c) Both concentrations are halved, so × ¼.
+= S_N2，*k*[RBr][I^−]。(a) × 2。(b) × 4。(c) 两个浓度都减半，所以 × ¼。
+
+The addition of HBr to an alkene in acetic acid has the slow step alkene + HBr -> cation + {Br^−}. What is the rate law? Does added NaBr change the rate, and the product?
+= HBr 在乙酸里加到烯烃上，慢步骤是 烯烃 + HBr -> 正离子 + {Br^−}。速率方程是什么？加入 NaBr 会改变速率吗？会改变产物吗？
+
+rate = *k*[alkene][HBr]. {Br^−} enters after the slow step, so no change in the rate (beyond a small general salt effect). It can change the product a little, because more cations are caught by bromide instead of acetic acid.
+= 速率 = *k*[烯烃][HBr]。{Br^−} 在慢步骤之后进入，所以速率不变（除了很小的一般盐效应）。它会使产物稍有变化，因为更多正离子被溴离子抓住，而不是被乙酸抓住。
+
+Alcohols such as 2-methyl-2-butanol lose water in dilute acid with rate = *k*[ROH][{H^+}]. Show that this fits E1.
+= 2-甲基-2-丁醇这样的醇在稀酸里失水，速率 = *k*[ROH][{H^+}]。说明这符合 E1。
+
+{ROH2^+} forms in a fast balance, [{ROH2^+}] = *K*[ROH][{H^+}]. The slow step is the loss of water: rate = *k*_2*K*[ROH][{H^+}]. The last step, the loss of a proton to water, comes later and does not show.
+= {ROH2^+} 在快速平衡里形成，[{ROH2^+}] = *K*[ROH][{H^+}]。慢步骤是失去水：速率 = *k*_2*K*[ROH][{H^+}]。最后一步是把质子给水，它来得更晚，所以不显示出来。
+
+In S_N1 reactions the *kind* of nucleophile hardly matters for the rate, and an S_N1 cation is also not very choosy among nucleophiles. In S_N2 both matter. Explain.
+= 在 S_N1 反应里，亲核试剂的*种类*对速率几乎没有影响，S_N1 的正离子对亲核试剂也不太挑剔。在 S_N2 里两者都重要。解释原因。
+
+like S6.41
+= 仿 S6.41
+
+The cation is so reactive that its reactions have very low hills for every nucleophile, almost as fast as they meet. Low hills differ little, so little choice. In S_N2 the nucleophile takes part in a high hill, and its quality counts fully.
+= 正离子非常活泼，它与每种亲核试剂反应的山头都很低，几乎一相遇就反应。低的山头彼此相差很小，所以几乎不挑选。在 S_N2 里，亲核试剂参与高的山头，它的好坏完全算数。
+
+// ---------- How long does it take? From barriers to times ----------
+
+How long does it take? From barriers to times
+= 要花多久？从能垒到时间
+
+builds on Solomons 3.9 · the Eyring equation without fear
+= 接着 Solomons 3.9 · 不用害怕 Eyring 方程
+
+From a hill to a clock
+= 从山头到时钟
+
+How many molecules make it over the hill in a second? Henry Eyring found the answer in 1935. Two factors decide: how often a molecule tries (about 6 × 10^{12} times per second at 25 °C), and which share of the tries has enough energy.
+= 一秒钟里有多少分子翻过山头？Henry Eyring 在 1935 年找到了答案。由两个因素决定：分子尝试得多频繁（25 °C 时每秒约 6 × 10^{12} 次），以及尝试中有多大比例的能量够用。
+
+*k* = 6 × 10^{12} s^{−1} × 10^{−ΔG^‡/1.36}     (25 °C, ΔG^‡ in kcal/mol)
+= *k* = 6 × 10^{12} s^{−1} × 10^{−ΔG^‡/1.36}     （25 °C，ΔG^‡ 以 kcal/mol 计）
+
+You know the 1.36 already: every 1.36 kcal/mol makes the reaction ten times slower. For a reaction with one molecule, the half-life is 0.69 ÷ *k*. This table is worth more than the formula:
+= 1.36 你已经知道了：每多 1.36 kcal/mol，反应就慢十倍。对单分子反应，半衰期是 0.69 ÷ *k*。这张表比公式更有价值：
+
+Half-life at 25 °C
+= 25 °C 时的半衰期
+
+less than a billionth of a second
+= 不到十亿分之一秒
+
+rotation in butane
+= 丁烷的旋转
+
+ten millionths of a second
+= 千万分之几秒
+
+ring flip of cyclohexane
+= 环己烷的环翻转
+
+1 minute
+= 1 分钟
+
+25 minutes
+= 25 分钟
+
+12 hours
+= 12 小时
+
+2 weeks
+= 2 周
+
+35 years
+= 35 年
+
+forever
+= 永远
+
+rotation around C=C
+= 绕 C=C 的旋转
+
+**A rule for the lab:** reactions with a barrier of 20 to 25 kcal/mol run at room temperature within minutes to days. If two forms of a molecule are separated by *more than about 23*, you can keep them in two bottles. If less, they are one compound.
+= **实验室里的规则：** 能垒为 20 到 25 kcal/mol 的反应，在室温下几分钟到几天就能完成。如果分子的两种形式之间隔着*大约 23 以上*，你就能把它们装在两个瓶子里。如果更低，它们就是一种化合物。
+
+What heat does
+= 加热有什么作用
+
+Heat raises the share of successful tries. A barrier of 25 kcal/mol means a half-life of 3 days at 25 °C, 2 hours at 50 °C, 5 minutes at 80 °C and 40 seconds at 100 °C. The rough rule: **10 degrees more, two to four times faster.** The higher the hill, the more heat helps.
+= 加热提高成功尝试的比例。25 kcal/mol 的能垒意味着半衰期在 25 °C 是 3 天，50 °C 是 2 小时，80 °C 是 5 分钟，100 °C 是 40 秒。粗略的规则：**高 10 度，快二到四倍。** 山头越高，加热的帮助越大。
+
+This also explains cooling. If a wanted reaction has a barrier of 12 and an unwanted one 16 kcal/mol, the ratio of the rates is about 900 at 25 °C, but over 30,000 at −78 °C. That is why sensitive reactions are run in dry ice.
+= 这也解释了冷却。如果想要的反应能垒是 12，不想要的是 16 kcal/mol，两者的速率之比在 25 °C 约为 900，在 −78 °C 则超过 30,000。所以敏感的反应在干冰温度下进行。
+
+Two parts of the hill: ΔH^‡ and ΔS^‡
+= 山头的两个部分：ΔH^‡ 和 ΔS^‡
+
+**ΔH^‡** is about bonds that are half broken. **ΔS^‡** is about order. If two molecules must come together in the right position, freedom is lost, and ΔS^‡ is negative. If a molecule falls apart, freedom is gained.
+= **ΔH^‡** 说的是断了一半的键。**ΔS^‡** 说的是有序程度。如果两个分子必须以正确的位置聚到一起，就失去自由，ΔS^‡ 是负的。如果一个分子散开，就得到自由。
+
+Reaction
+= 反应
+
+ΔS^‡, cal/(mol·K)
+= ΔS^‡，cal/(mol·K)
+
+What it says
+= 它说明什么
+
+−5 to −20
+= −5 到 −20
+
+two molecules must meet
+= 两个分子必须相遇
+
+near 0, or positive
+= 接近 0，或为正
+
+one molecule stretches a bond
+= 一个分子拉长一根键
+
+Diels–Alder
+= Diels–Alder
+
+−30 to −40
+= −30 到 −40
+
+two molecules, both ends at once
+= 两个分子，两端同时
+
+closing a ring of 6
+= 闭合六元环
+
+−10 or so
+= −10 左右
+
+the chain must curl up
+= 链必须卷起来
+
+So ΔS^‡ is a quick test for a mechanism. You find it by measuring the rate at several temperatures.
+= 所以 ΔS^‡ 是对机理的快速检验。在几个温度下测量速率，就能得到它。
+
+**Elimination or substitution?** E2 makes three particles out of two (alkene, HB, {X−}), and its transition state is looser than that of S_N2. Its ΔS^‡ is less negative, so −TΔS^‡ hurts it less at high T. This is the reason behind the rule from Chapter 7: *heat favors elimination.*
+= **消除还是取代？** E2 由两个粒子得到三个（烯烃、HB、{X−}），它的过渡态也比 S_N2 的松。它的 ΔS^‡ 负得较少，所以高温时 −TΔS^‡ 对它的损害较小。这就是第 7 章那条规则背后的原因：*热有利于消除。*
+
+Selectivity is a difference of two hills
+= 选择性就是两个山头之差
+
+If one starting material can go two ways, the ratio of the products is the ratio of the rates:
+= 如果一种原料能走两条路，产物之比就是速率之比：
+
+ratio of the products = 10^{ΔΔG^‡/1.36}
+= 产物之比 = 10^{ΔΔG^‡/1.36}
+
+Ratio
+= 比例
+
+If the products are enantiomers
+= 如果产物是对映体
+
+33% ee
+= 33% ee
+
+50% ee
+= 50% ee
+
+80% ee
+= 80% ee
+
+90% ee
+= 90% ee
+
+98% ee
+= 98% ee
+
+Look how small these numbers are. A hydrogen bond in water is worth more. This is why selectivity is hard to predict with a computer, and why chemists still try twenty catalysts.
+= 看看这些数字多小。水里的一个氢键都比它们大。所以选择性很难用计算机预测，化学家至今还要试二十种催化剂。
+
+Is it one compound or two?
+= 是一种化合物还是两种？
+
+Biphenyls with four groups in *ortho* position cannot turn freely. For one of them the barrier is 21 kcal/mol, for another 28. Can you separate the two mirror-image shapes at room temperature? 21: half-life below 5 minutes. No, they turn into each other while you try. 28: about a year. Yes. ([Honors 3](https://sleepycloud-06.github.io/Notes/courses/chem-220/honors-3-shapes.html#s4) shows such molecules.)
+= 四个*邻*位都有基团的联苯不能自由旋转。其中一种的能垒是 21 kcal/mol，另一种是 28。你能在室温下把两种互为镜像的形状分开吗？21：半衰期不到 5 分钟。不能，你还在分离，它们就互相转变了。28：大约一年。能。（[荣誉补充 3](https://sleepycloud-06.github.io/Notes/courses/chem-220/honors-3-shapes.html#s4)里有这样的分子。）
+
+**"ΔG^‡ = 25, so 25% of the molecules react."** The barrier is a height, not a share.
+= **“ΔG^‡ = 25，所以有 25% 的分子反应。”** 能垒是高度，不是比例。
+
+**Using 1.36 at other temperatures.** The factor is 0.00458 × T. At −78 °C it is 0.89.
+= **在其他温度也用 1.36。** 这个系数是 0.00458 × T。在 −78 °C 它是 0.89。
+
+**Second order and half-life.** The simple half-life holds for one molecule. For S_N2 the time also depends on the concentrations.
+= **二级反应和半衰期。** 简单的半衰期只适用于单分子反应。对 S_N2，时间还取决于浓度。
+
+**ΔS^‡ and ΔS°.** One is for reaching the top, the other for the whole trip.
+= **ΔS^‡ 和 ΔS°。** 一个说的是到达山顶，另一个说的是全程。
+
+Barrier and time
+= 能垒和时间
+
+half an hour
+= 半小时
+
+half a day
+= 半天
+
+two weeks
+= 两周
+
+over 23
+= 超过 23
+
+two bottles; under 20: one compound
+= 两个瓶子；低于 20：一种化合物
+
+Heat
+= 温度
+
+2 to 4 times faster
+= 快 2 到 4 倍
+
+cold
+= 冷却
+
+larger selectivity
+= 选择性更大
+
+Entropy of the hill
+= 山头的熵
+
+two molecules meet
+= 两个分子相遇
+
+ΔS^‡ negative
+= ΔS^‡ 为负
+
+one falls apart
+= 一个分子散开
+
+ΔS^‡ near 0 or positive
+= ΔS^‡ 接近 0 或为正
+
+A rearrangement has a half-life of 1 minute at 25 °C. Estimate ΔG^‡. What would the half-life be if a catalyst took 4 kcal/mol off?
+= 一个重排在 25 °C 的半衰期是 1 分钟。估计 ΔG^‡。如果催化剂使它降低 4 kcal/mol，半衰期会是多少？
+
+About **20 kcal/mol**. 4 ÷ 1.36 = 2.9, a factor of about 900. The half-life drops to 60 s ÷ 900, about **0.07 s**.
+= 约 **20 kcal/mol**。4 ÷ 1.36 = 2.9，约 900 倍。半衰期降到 60 s ÷ 900，约 **0.07 s**。
+
+The amide bond of *N,N*-dimethylformamide turns with a barrier of about 21 kcal/mol. Do you see one or two {CH3} signals in its NMR spectrum at room temperature? Can you separate the two forms?
+= *N,N*-二甲基甲酰胺的酰胺键旋转能垒约为 21 kcal/mol。在室温下，你在它的 NMR 谱里看到一个还是两个 {CH3} 信号？你能把两种形式分开吗？
+
+**Two signals.** NMR takes a picture within a fraction of a second, and the rotation takes minutes. **Not separable**: minutes are too short for a bottle. ([Chapter 9](https://sleepycloud-06.github.io/Notes/courses/chem-221/ch9-nmr.html#s7) explains the method.)
+= **两个信号。** NMR 在几分之一秒内拍一张照片，而旋转要几分钟。**不能分开**：几分钟太短，装不进瓶子。（方法见[第 9 章](https://sleepycloud-06.github.io/Notes/courses/chem-221/ch9-nmr.html#s7)。）
+
+Two reactions compete, with ΔG^‡ of 20.0 and 21.4 kcal/mol at 25 °C. What is the product ratio?
+= 两个反应竞争，25 °C 时 ΔG^‡ 分别为 20.0 和 21.4 kcal/mol。产物之比是多少？
+
+ΔΔG^‡ = 1.4, 10^{1.4/1.36} = **about 11 : 1**.
+= ΔΔG^‡ = 1.4，10^{1.4/1.36} = **约 11 : 1**。
+
+Reaction A has ΔS^‡ = −32, reaction B ΔS^‡ = +4 cal/(mol·K). One is the solvolysis of a tertiary halide, the other the reaction of butadiene with an alkene. Which is which?
+= 反应 A 的 ΔS^‡ = −32，反应 B 的 ΔS^‡ = +4 cal/(mol·K)。一个是三级卤代物的溶剂解，另一个是丁二烯与烯烃的反应。哪个是哪个？
+
+A: **butadiene + alkene**, two molecules that must meet with both ends at once. B: the **solvolysis**, one molecule that comes apart.
+= A：**丁二烯 + 烯烃**，两个分子必须两端同时相遇。B：**溶剂解**，一个分子散开。
+
+At 25 °C a base gives 60% S_N2 and 40% E2, at 80 °C 45% and 55%. Which one has the more negative ΔS^‡?
+= 在 25 °C，一种碱给出 60% S_N2 和 40% E2，在 80 °C 是 45% 和 55%。哪一个的 ΔS^‡ 更负？
+
+**S_N2.** Heating multiplies the term −TΔS^‡. The reaction with the more negative ΔS^‡ gets the larger penalty and falls behind.
+= **S_N2。** 加热放大了 −TΔS^‡ 这一项。ΔS^‡ 更负的反应受到更大的惩罚，于是落后。
+
+// ---------- What does the top of the hill look like? ----------
+
+What does the top of the hill look like?
+= 山顶是什么样子？
+
+builds on Solomons 6.10, 8.2 · the Hammond postulate at work
+= 接着 Solomons 6.10、8.2 · Hammond 假说的运用
+
+Early or late
+= 早还是晚
+
+the Hammond postulate
+= Hammond 假说
+
+Nobody can photograph a transition state. But you can guess its shape. George Hammond’s idea (1955): two points that follow each other on the path *and* have nearly the same energy also look nearly the same.
+= 没有人能给过渡态拍照。但你能猜出它的形状。George Hammond 的想法（1955）：如果两个点在路径上前后相接，*而且*能量几乎相同，那么它们的样子也几乎相同。
+
+energy
+= 能量
+
+early
+= 早
+
+start
+= 起点
+
+product
+= 产物
+
+late
+= 晚
+
+downhill: top looks like the start
+= 下坡：山顶像起点
+
+uphill: top looks like the product
+= 上坡：山顶像产物
+
+**A step downhill** has an **early** transition state, close to the start in energy and in shape. The old bond has hardly begun to break.
+= **下坡的一步**，过渡态来得**早**，能量和形状都接近起点。旧键几乎还没开始断开。
+
+**A step uphill** has a **late** one, close to the product. The new species is almost finished.
+= **上坡的一步**，过渡态来得**晚**，接近产物。新的物种几乎已经完成。
+
+Uphill to an ion or radical: the transition state feels a large part of its stability.
+= 上坡到离子或自由基：过渡态感受到它稳定性的大部分。
+
+This is the hidden step in many arguments that you already use. "A tertiary cation is more stable, *so it forms faster*" is only true because the step runs steeply uphill. The transition state is late, so it already has most of the plus charge and most of the help.
+= 你已经在用的许多论证里都藏着这一步。“三级正离子更稳定，*所以它生成得更快*”之所以成立，只是因为这一步是陡峭的上坡。过渡态来得晚，所以它已经有了大部分正电荷，也得到了大部分帮助。
+
+How much of the difference arrives at the top?
+= 有多少差别到达山顶？
+
+Suppose two products differ by 10 kcal/mol. In a very late transition state you find 8 or 9 of them, in a very early one 1 or 2. So:
+= 假设两种产物相差 10 kcal/mol。在非常晚的过渡态里，你会看到其中的 8 或 9，在非常早的过渡态里只有 1 或 2。所以：
+
+Uphill steps are choosy. Downhill steps are not.
+= 上坡的步骤会挑选。下坡的步骤不会。
+
+Top
+= 山顶
+
+Choice between 3° and 1°
+= 在 3° 和 1° 之间的选择
+
+{Br•} takes an H
+= {Br•} 拿走一个 H
+
+uphill
+= 上坡
+
+about 1600 : 1
+= 约 1600 : 1
+
+{Cl•} takes an H
+= {Cl•} 拿走一个 H
+
+downhill
+= 下坡
+
+about 5 : 1
+= 约 5 : 1
+
+{R–X} becomes {R^+}
+= {R–X} 变成 {R^+}
+
+steeply uphill
+= 陡峭的上坡
+
+very late
+= 非常晚
+
+3° or nothing
+= 只有 3°，否则没有
+
+The first two lines are the subject of [Chapter 10](https://sleepycloud-06.github.io/Notes/courses/chem-221/ch10-radicals.html#s4). It is the same reaction with another halogen, and only the position of the top is different.
+= 前两行是[第 10 章](https://sleepycloud-06.github.io/Notes/courses/chem-221/ch10-radicals.html#s4)的主题。那是换了卤素的同一个反应，不同的只是山顶的位置。
+
+Propene and 2-methylpropene with acid
+= 丙烯和 2-甲基丙烯与酸
+
+In the gas phase the *tert*-butyl cation is about 12 kcal/mol better than the 2-propyl cation (each compared with its own alkene). In water, 2-methylpropene takes up {H+} about 100,000 times faster than propene. How much of the 12 has arrived at the top? A factor of 10^5 is 5 × 1.36 = 6.8 kcal/mol, a little more than half. Two reasons why it is not all: water helps both cations and shrinks the difference, and at the top the proton is only partly transferred, so the plus on carbon is not complete.
+= 在气相里，*叔*丁基正离子比 2-丙基正离子好约 12 kcal/mol（各自与自己的烯烃比较）。在水里，2-甲基丙烯接受 {H+} 比丙烯快约 100,000 倍。这 12 里有多少到达了山顶？10^5 倍就是 5 × 1.36 = 6.8 kcal/mol，略多于一半。没有全部到达，有两个原因：水帮助两种正离子，使差别缩小；而在山顶时质子只转移了一部分，所以碳上的正电荷还不完整。
+
+Groups move the top
+= 基团使山顶移动
+
+when the mechanism slides
+= 机理滑动时
+
+If you make the product of a step more stable, the hill gets lower, and its top moves *toward the start*. This is why mechanisms change smoothly.
+= 如果你使一步的产物更稳定，山头就变低，山顶也*朝起点*移动。所以机理的变化是平滑的。
+
+**E2 is the best example.** In the middle of the range both bonds break together. But:
+= **E2 是最好的例子。** 在范围的中间，两根键一起断开。但是：
+
+With a very good leaving group and a tertiary carbon the C–X bond is ahead. The transition state looks like that of **E1**, with some plus on carbon.
+= 离去基团很好、又是三级碳时，C–X 键领先。过渡态像 **E1** 的，碳上有一些正电荷。
+
+With a poor leaving group such as {F−} or {N(CH3)3} the C–H bond is ahead. There is some minus on carbon, as in **E1cB** ([Honors 4](https://sleepycloud-06.github.io/Notes/courses/chem-220/honors-4-substitution.html)).
+= 离去基团差时，例如 {F−} 或 {N(CH3)3}，C–H 键领先。碳上有一些负电荷，像 **E1cB** 那样（[荣誉补充 4](https://sleepycloud-06.github.io/Notes/courses/chem-220/honors-4-substitution.html)）。
+
+In the first case the alkene is well developed and the more substituted one wins (Zaitsev). In the second the minus decides, and it prefers the *less* substituted carbon (Hofmann).
+= 第一种情况下，烯烃已经发展得很好，取代较多的胜出（Zaitsev）。第二种情况下由负电荷决定，它偏爱取代*较少*的碳（Hofmann）。
+
+**"The transition state looks like the starting material, always."** Only if the step runs downhill.
+= **“过渡态总是像原料。”** 只有下坡的步骤才这样。
+
+**Using Hammond for the whole reaction.** It works for *one step* at a time.
+= **把 Hammond 用在整个反应上。** 它一次只对*一步*有效。
+
+**"More stable product, faster reaction."** Often, but only if the top is late and feels the stability. The two are linked, not the same.
+= **“产物越稳定，反应越快。”** 常常如此，但只有山顶来得晚、感受到稳定性时才成立。两者有联系，但不是一回事。
+
+**Confusing transition state and intermediate.** An intermediate lies in a valley between two hills. A transition state is a top.
+= **混淆过渡态和中间体。** 中间体在两个山头之间的山谷里。过渡态是山顶。
+
+Early and late
+= 早和晚
+
+early, not choosy
+= 早，不挑选
+
+late, choosy
+= 晚，会挑选
+
+Use it in one sentence
+= 用一句话说出来
+
+"This step is uphill, so its transition state is late and resembles the cation. Whatever stabilizes the cation lowers the hill."
+= “这一步是上坡，所以它的过渡态来得晚，像正离子。凡是稳定正离子的，都使山头降低。”
+
+Is the transition state early or late? (a) {CH3•} + {Cl2} -> {CH3Cl} + {Cl•}, ΔH° = −26 kcal/mol (b) 2-bromobutane -> 2-butyl cation + {Br−} (c) cation + {Br−} -> bromide
+= 过渡态早还是晚？(a) {CH3•} + {Cl2} -> {CH3Cl} + {Cl•}，ΔH° = −26 kcal/mol (b) 2-溴丁烷 -> 2-丁基正离子 + {Br−} (c) 正离子 + {Br−} -> 溴代物
+
+(a) **Early**, strongly downhill. (b) **Late**, steeply uphill. (c) **Very early**, steeply downhill.
+= (a) **早**，大幅下坡。(b) **晚**，陡峭的上坡。(c) **非常早**，陡峭的下坡。
+
+In which case do you expect the larger preference for the more stable product: a step with ΔH° = +12 or one with ΔH° = −12 kcal/mol?
+= 哪种情况下，你预期对较稳定产物的偏爱更大：ΔH° = +12 的一步，还是 ΔH° = −12 kcal/mol 的一步？
+
+The uphill step, **+12**. Its top is late and feels most of the difference between the products.
+= 上坡的那步，**+12**。它的山顶来得晚，感受到两种产物之间差别的大部分。
+
+Allyl bromide loses {Br−} much faster than 1-bromopropane. Write the full argument in two sentences.
+= 烯丙基溴失去 {Br−} 比 1-溴丙烷快得多。用两句话写出完整的论证。
+
+The step is uphill, so its transition state resembles the cation. The allyl cation is stabilized by resonance, and most of this help is already there at the top, so the hill is lower.
+= 这一步是上坡，所以它的过渡态像正离子。烯丙基正离子被共振稳定，这份帮助的大部分在山顶就已经有了，所以山头较低。
+
+A chemist changes the leaving group in an E2 reaction from {I−} to {F−} and finds more of the *less* substituted alkene. Explain.
+= 化学家把 E2 反应里的离去基团从 {I−} 换成 {F−}，得到更多取代*较少*的烯烃。解释原因。
+
+Fluoride leaves badly, so the C–H bond breaks first and minus charge builds up on carbon. It prefers a carbon with fewer alkyl groups. With iodide the C=C is well formed at the top, and the more stable alkene wins.
+= 氟离子不易离去，所以 C–H 键先断开，负电荷在碳上积累。它偏爱烷基较少的碳。用碘离子时，C=C 在山顶已经形成得很好，更稳定的烯烃胜出。
+
+// ---------- Who decides, the valley or the hill? ----------
+
+Who decides, the valley or the hill?
+= 由谁决定，山谷还是山头？
+
+builds on Solomons 7.7, 13.10 · kinetic control, thermodynamic control, Curtin–Hammett
+= 接着 Solomons 7.7、13.10 · 动力学控制、热力学控制、Curtin–Hammett
+
+Two products from one start
+= 一个起点，两种产物
+
+From one starting material two roads lead to two products. Which one do you find in the flask at the end? That depends on whether the molecules can come back.
+= 从同一种原料出发，有两条路通向两种产物。最后你在烧瓶里找到哪一种？这取决于分子能不能回来。
+
+low hill: fast
+= 低的山头：快
+
+high hill: slow
+= 高的山头：慢
+
+cold, short time:
+= 低温，时间短：
+
+<tspan font-weight="700">K</tspan>, nobody returns
+= <tspan font-weight="700">K</tspan>，没有谁回头
+
+hot, long time: <tspan font-weight="700">T</tspan>,
+= 高温，时间长：<tspan font-weight="700">T</tspan>，
+
+everybody finds the deepest valley
+= 大家都找到最深的山谷
+
+**Kinetic control.** Cold, short time, no way back. The product with the *lower hill* wins, even if it is less stable.
+= **动力学控制。** 低温，时间短，没有回头路。*山头较低*的产物胜出，即使它较不稳定。
+
+**Thermodynamic control.** Warm, long time, all steps reversible. The product with the *deeper valley* wins, however high its hill is.
+= **热力学控制。** 温暖，时间长，所有步骤可逆。*山谷较深*的产物胜出，不管它的山头有多高。
+
+Sometimes both answers are the same. When they differ, you hold a switch: temperature and time. You will use it in [Chapter 13](https://sleepycloud-06.github.io/Notes/courses/chem-221/ch13-conjugation.html#s6) (1,2- or 1,4-addition), in [Chapter 15](https://sleepycloud-06.github.io/Notes/courses/chem-221/ch15-aromatics.html#s10) (sulfonation of naphthalene) and with enolates in Chapter 18.
+= 有时两个答案相同。不同时，你手里就有一个开关：温度和时间。你会在[第 13 章](https://sleepycloud-06.github.io/Notes/courses/chem-221/ch13-conjugation.html#s6)（1,2- 或 1,4-加成）、[第 15 章](https://sleepycloud-06.github.io/Notes/courses/chem-221/ch15-aromatics.html#s10)（萘的磺化）和第 18 章的烯醇负离子里用到它。
+
+**How to test it.** Take the pure "kinetic" product and put it back under the conditions of the reaction. If it turns into the other one, the steps are reversible.
+= **怎样检验。** 取纯的“动力学”产物，放回反应条件下。如果它变成另一种，这些步骤就是可逆的。
+
+The shape of the starting material does not matter (mostly)
+= 原料的形状（基本上）不重要
+
+the Curtin–Hammett principle
+= Curtin–Hammett 原理
+
+Now the case that surprises everybody. A molecule has two shapes, A and B. A is the more stable one, say 99%. From A you can only get product P_A, from B only P_B. What do you expect? 99% of P_A?
+= 现在是让每个人都吃惊的情况。一个分子有两种形状，A 和 B。A 较稳定，比如占 99%。从 A 只能得到产物 P_A，从 B 只能得到 P_B。你预期什么？99% 的 P_A？
+
+fast
+= 快
+
+A is the better shape,
+= A 是较好的形状，
+
+but TS<tspan dy="3.2" font-size="9.1">B</tspan><tspan dy="-3.2"> is lower:</tspan>
+= 但 TS<tspan dy="3.2" font-size="9.1">B</tspan><tspan dy="-3.2"> 较低：</tspan>
+
+<tspan font-weight="700">mostly P</tspan><tspan dy="3.2" font-size="9.1" font-weight="700">B</tspan>
+= <tspan font-weight="700">主要是 P</tspan><tspan dy="3.2" font-size="9.1" font-weight="700">B</tspan>
+
+P<tspan dy="3.2" font-size="9.2">A</tspan><tspan dy="-3.2"> : P</tspan><tspan dy="3.2" font-size="9.2">B</tspan><tspan dy="-3.2"> depends on ΔΔG</tspan><tspan dy="-4.5" font-size="9.2">‡</tspan><tspan dy="4.5"> only</tspan>
+= P<tspan dy="3.2" font-size="9.2">A</tspan><tspan dy="-3.2"> : P</tspan><tspan dy="3.2" font-size="9.2">B</tspan><tspan dy="-3.2"> 只看 ΔΔG</tspan><tspan dy="-4.5" font-size="9.2">‡</tspan><tspan dy="4.5"> 的大小</tspan>
+
+Wrong. A and B turn into each other a million times before one of them reacts. Whenever a B is used up, the balance makes a new one. So it does not matter how many B there are. It matters only **how high the two tops are**, both measured from the same level:
+= 错了。在其中一个反应之前，A 和 B 已经互相转变了一百万次。每消耗一个 B，平衡就补上一个新的。所以有多少 B 并不重要。重要的只是**两个山顶有多高**，两者都从同一水平量起：
+
+If the shapes exchange fast: P_A : P_B depends only on ΔΔG^‡, the difference between the two transition states.
+= 如果两种形状交换很快：P_A : P_B 只取决于 ΔΔG^‡，即两个过渡态之差。
+
+A picture: a hall with 99 people on the left and one on the right. Everybody walks around freely. The left door is narrow, the right door is wide. In the end most people have left through the *right* door.
+= 打个比方：一个大厅，左边有 99 个人，右边有一个。大家自由走动。左边的门窄，右边的门宽。最后大多数人是从*右边*的门离开的。
+
+2-Butene from 2-bromobutane
+= 由 2-溴丁烷到 2-丁烯
+
+E2 wants H and Br *anti*. Two conformers of 2-bromobutane allow that. In one the two {CH3} groups are *anti* (this gives *trans*-2-butene), in the other they are *gauche* (this gives *cis*).
+= E2 要求 H 和 Br 互为 *anti*。2-溴丁烷有两种构象允许这样。一种里两个 {CH3} 是 *anti*（给出 *trans*-2-丁烯），另一种里它们是 *gauche*（给出 *cis*）。
+
+You find *trans* and *cis* in a ratio of about 3 : 1. This is **not** the ratio of the conformers. It says that the transition state for *trans* is lower by 1.36 × log 3 = 0.65 kcal/mol, because its {CH3} groups are already on the way to opposite sides of the C=C.
+= 你得到的 *trans* 和 *cis* 之比约为 3 : 1。这**不是**两种构象之比。它说明通往 *trans* 的过渡态低 1.36 × log 3 = 0.65 kcal/mol，因为它的两个 {CH3} 已经在走向 C=C 的相反两侧。
+
+When a rare shape does all the work
+= 稀少的形状做了全部的工作
+
+menthyl chloride, Solomons 7.7
+= 薄荷基氯，Solomons 7.7
+
+In the good chair of menthyl chloride all groups are equatorial. No H stands *anti* to chlorine. In the bad chair all three groups are axial, and exactly one H is *anti*:
+= 在薄荷基氯的好椅式里，所有基团都是平伏的。没有 H 与氯互为 *anti*。在坏椅式里，三个基团全都直立，正好有一个 H 是 *anti*：
+
+almost all molecules
+= 几乎全部分子
+
+no H <tspan font-style="italic">anti</tspan> to Cl: does not react
+= 没有与 Cl 互为 <tspan font-style="italic">anti</tspan> 的 H：不反应
+
+about 1 in 1,000
+= 约千分之一
+
+one H <tspan font-style="italic">anti</tspan> to Cl: reacts
+= 有一个与 Cl 互为 <tspan font-style="italic">anti</tspan> 的 H：反应
+
+Does the compound react with base? Yes, and it gives only **one** alkene, through the bad chair:
+= 这个化合物与碱反应吗？反应，而且只给出**一种**烯烃，经过坏椅式：
+
+heat
+= 加热
+
+menthyl chloride
+= 薄荷基氯
+
+2-menthene, the only product
+= 2-薄荷烯，唯一的产物
+
+It is not Zaitsev’s alkene. The H on the carbon with the isopropyl group is never *anti* to Cl, so the more substituted C=C cannot form at all.
+= 它不是 Zaitsev 的烯烃。带异丙基的碳上的 H 从来不与 Cl 互为 *anti*，所以取代较多的 C=C 根本不能形成。
+
+But the bad chair has its price. The climb to it is part of the total hill. Menthyl chloride reacts about **200 times more slowly** than its diastereomer neomenthyl chloride, whose chlorine is axial in the *good* chair.
+= 但坏椅式有代价。爬到那里也是总山头的一部分。薄荷基氯的反应比它的非对映体新薄荷基氯**慢约 200 倍**，后者的氯在*好*椅式里就是直立的。
+
+hill to climb = cost of the reactive shape + hill from there
+= 要爬的山头 = 活性形状的代价 + 从那里起的山头
+
+So conformers do matter for the **speed**. For the **ratio** of products only the tops count.
+= 所以构象对**速度**确实重要。对产物的**比例**，只有山顶算数。
+
+When the principle does not hold
+= 原理不成立的时候
+
+Curtin and Hammett need one condition: the shapes must exchange *much faster* than they react. If the exchange is slow (around an amide bond, in a biphenyl with large groups, at very low temperature), each shape goes its own way. Then the product ratio *is* the ratio of the shapes. Always compare two hills: the one between the shapes, and the ones to the products.
+= Curtin 和 Hammett 需要一个条件：形状之间的交换必须比它们的反应*快得多*。如果交换很慢（绕酰胺键、带大基团的联苯、温度很低），每种形状就各走各的路。这时产物之比*就是*形状之比。总要比较两种山头：形状之间的那个，以及通往产物的那些。
+
+**"The main conformer gives the main product."** The most common mistake in honors exams. Compare the transition states.
+= **“主要的构象给出主要的产物。”** 荣誉班考试里最常见的错误。要比较过渡态。
+
+**"Then conformers are useless."** They tell you the cost of the reactive shape, and that enters the speed.
+= **“那么构象就没用了。”** 它们告诉你活性形状的代价，而这会进入速度。
+
+**Curtin–Hammett and thermodynamic control.** In the first the *starting* shapes are in balance, and the products do not come back. In the second the *products* are in balance.
+= **Curtin–Hammett 和热力学控制。** 前者是*起始*的形状处于平衡，产物不回头。后者是*产物*处于平衡。
+
+**"Heat favors the kinetic product."** Heat lets molecules climb back. It favors the thermodynamic one.
+= **“热有利于动力学产物。”** 热使分子能爬回来。它有利于热力学产物。
+
+Kinetic or thermodynamic
+= 动力学还是热力学
+
+Curtin–Hammett
+= Curtin–Hammett
+
+condition
+= 条件
+
+A <=> B much faster than both reactions
+= A <=> B 比两个反应都快得多
+
+result
+= 结果
+
+ratio = 10^{ΔΔG^‡/1.36}
+= 比例 = 10^{ΔΔG^‡/1.36}
+
+Speed
+= 速度
+
+rare reactive shape
+= 稀少的活性形状
+
+its cost is added to the hill
+= 它的代价加进山头
+
+Two conformers, C (95%) and D (5%), exchange with a barrier of 6 kcal/mol. C gives P_C over a top 21.0 kcal/mol above C. D gives P_D over a top 19.0 kcal/mol above *C*. What is the product ratio?
+= 两种构象 C（95%）和 D（5%）以 6 kcal/mol 的能垒交换。C 越过比 C 高 21.0 kcal/mol 的山顶给出 P_C。D 越过比 *C* 高 19.0 kcal/mol 的山顶给出 P_D。产物之比是多少？
+
+Exchange is far faster than reaction. ΔΔG^‡ = 2.0, so 10^{2.0/1.36} = 30: **P_D : P_C is about 30 : 1**, although D is only 5%.
+= 交换比反应快得多。ΔΔG^‡ = 2.0，所以 10^{2.0/1.36} = 30：**P_D : P_C 约为 30 : 1**，尽管 D 只有 5%。
+
+The same molecule, but the top for P_D is given as 17.3 kcal/mol above *D*. D lies 1.7 kcal/mol above C. Does the answer change?
+= 同一个分子，但题目说通往 P_D 的山顶比 *D* 高 17.3 kcal/mol。D 比 C 高 1.7 kcal/mol。答案会变吗？
+
+No. Measured from C, the top is at 17.3 + 1.7 = **19.0**, as before. Always measure from the same level.
+= 不会。从 C 量起，山顶在 17.3 + 1.7 = **19.0**，和以前一样。总要从同一水平量起。
+
+In neomenthyl chloride the Cl is axial in the good chair. The H on the carbon with isopropyl and one H on the other neighbor are both *anti* to it. Predict the products and compare with menthyl chloride.
+= 在新薄荷基氯的好椅式里，Cl 是直立的。带异丙基的碳上的 H 和另一个邻居上的一个 H 都与它互为 *anti*。预测产物，并与薄荷基氯比较。
+
+Both alkenes can form, and the more substituted one (**3-menthene**) wins, about 3 : 1 in practice. The reaction is fast, because no bad chair has to be paid for.
+= 两种烯烃都能形成，取代较多的（**3-薄荷烯**）胜出，实际约为 3 : 1。反应很快，因为不必为坏椅式付代价。
+
+HBr adds to 1,3-butadiene. At −80 °C the 1,2-product dominates, at 40 °C the 1,4-product. The pure 1,2-product, warmed with a trace of HBr, turns into the same mixture as at 40 °C. Which control rules at each temperature? What does the last experiment prove?
+= HBr 加到 1,3-丁二烯上。−80 °C 时 1,2-产物占优势，40 °C 时 1,4-产物占优势。把纯的 1,2-产物与痕量 HBr 一起加温，它变成与 40 °C 时相同的混合物。每个温度下是哪种控制？最后这个实验证明了什么？
+
+Cold: **kinetic**. Warm: **thermodynamic**. The experiment proves that the addition is **reversible** when it is warm.
+= 低温：**动力学**。温暖：**热力学**。这个实验证明，温暖时加成是**可逆**的。
+
+The amide bond of a molecule turns with a barrier of 20 kcal/mol. Both forms react with a very fast reagent, with barriers near 8 kcal/mol. The forms are present as 70 : 30. What is the product ratio?
+= 一个分子的酰胺键旋转能垒是 20 kcal/mol。两种形式都与一种反应很快的试剂反应，能垒接近 8 kcal/mol。两种形式之比是 70 : 30。产物之比是多少？
+
+The reactions are far *faster* than the exchange. Each form reacts as it is: **70 : 30**. Curtin–Hammett does not apply.
+= 反应比交换*快*得多。每种形式按原样反应：**70 : 30**。Curtin–Hammett 不适用。
+
+// ---------- Catching a mechanism ----------
+
+Catching a mechanism
+= 抓住机理
+
+builds on Solomons 6.8, 7.7 · isotopes, labels and other detective work
+= 接着 Solomons 6.8、7.7 · 同位素、标记和其他侦探工作
+
+Which bond breaks in the slow step?
+= 慢步骤里断开哪根键？
+
+the kinetic isotope effect
+= 动力学同位素效应
+
+Replace one H by deuterium, D. Chemically nothing changes, only the mass. Yet the reaction can become several times slower. Why?
+= 用氘 D 代替一个 H。化学上什么都没变，只是质量变了。但反应可能慢好几倍。为什么？
+
+A bond is never at rest. Even in its lowest state it vibrates a little. The heavy D vibrates more slowly and sits lower in the well:
+= 键从不静止。即使在最低的状态，它也有一点振动。重的 D 振动较慢，在势阱里也较低：
+
+transition state
+= 过渡态
+
+Bond half broken:
+= 键断了一半：
+
+H and D almost level
+= H 和 D 几乎一样高
+
+The heavier D vibrates more
+= 较重的 D 振动得
+
+slowly and sits lower. It has
+= 更慢，位置更低。
+
+<tspan font-weight="700">1.1 kcal/mol more to climb</tspan>:
+= 它<tspan font-weight="700">要多爬 1.1 kcal/mol</tspan>：
+
+about <tspan font-weight="700">7 times slower</tspan>.
+= 约<tspan font-weight="700">慢 7 倍</tspan>。
+
+length of the bond
+= 键长
+
+To break the bond, both must climb to nearly the same height. The C–D bond starts lower, so it has 1.1 kcal/mol more to climb. That is a factor of about **7**.
+= 要断开键，两者都得爬到几乎相同的高度。C–D 键起点较低，所以要多爬 1.1 kcal/mol。那就是约 **7** 倍。
+
+*k*_H/*k*_D of 3 to 8: this C–H bond breaks in the slow step. *k*_H/*k*_D near 1: it does not.
+= *k*_H/*k*_D 为 3 到 8：这根 C–H 键在慢步骤里断开。*k*_H/*k*_D 接近 1：不断开。
+
+**E2:** {CD3–CD2Br} reacts about 7 times more slowly than {CH3–CH2Br}. The H is taken in the only step.
+= **E2：** {CD3–CD2Br} 的反应比 {CH3–CH2Br} 慢约 7 倍。H 在唯一的一步里被拿走。
+
+**E1:** *k*_H/*k*_D is close to 1. The H leaves after the slow step.
+= **E1：** *k*_H/*k*_D 接近 1。H 在慢步骤之后离开。
+
+**Oxidation of an alcohol by chromic acid:** 7, so C–H breaks in the slow step ([Chapter 12](https://sleepycloud-06.github.io/Notes/courses/chem-221/ch12-carbonyls.html#s4)).
+= **铬酸氧化醇：** 7，所以 C–H 在慢步骤里断开（[第 12 章](https://sleepycloud-06.github.io/Notes/courses/chem-221/ch12-carbonyls.html#s4)）。
+
+**Nitration of benzene:** 1, so C–H breaks later ([Chapter 15](https://sleepycloud-06.github.io/Notes/courses/chem-221/ch15-aromatics.html#s1)).
+= **苯的硝化：** 1，所以 C–H 之后才断开（[第 15 章](https://sleepycloud-06.github.io/Notes/courses/chem-221/ch15-aromatics.html#s1)）。
+
+**A smaller, secondary effect** (1.1 to 1.2) appears if the D sits *on* the carbon where a leaving group departs. When this carbon turns from *sp*^3 to *sp*^2, as in S_N1, its C–H bonds get more room to bend. In S_N2 the carbon stays crowded, and the effect is close to 1.0. So D on the reacting carbon tells S_N1 from S_N2 even without a rate law.
+= 如果 D 就在离去基团离开的那个碳*上*，会出现**较小的次级效应**（1.1 到 1.2）。这个碳从 *sp*^3 变成 *sp*^2 时，例如在 S_N1 里，它的 C–H 键有了更大的弯曲空间。在 S_N2 里碳仍然拥挤，效应接近 1.0。所以反应碳上的 D 能区分 S_N1 和 S_N2，甚至不需要速率方程。
+
+Where does this atom come from?
+= 这个原子从哪里来？
+
+labels
+= 标记
+
+Mark an atom with a heavy isotope and look where it ends up.
+= 用重同位素标记一个原子，看它最后在哪里。
+
+Which C–O bond breaks?
+= 断开的是哪根 C–O 键？
+
+An ester of a primary alcohol is split by {HO−} in water with {^{18}O}. The heavy oxygen is found in the *acid*, not in the alcohol. So the bond between C=O and OR breaks, and the bond between O and the alkyl group is never touched. If the alkyl group is chiral, it keeps its configuration, too. Two independent experiments, one answer.
+= 用含 {^{18}O} 的水中的 {HO−} 使一级醇的酯断开。重的氧出现在*酸*里，不在醇里。所以断开的是 C=O 与 OR 之间的键，O 与烷基之间的键从未被碰过。如果烷基是手性的，它的构型也保持不变。两个独立的实验，一个答案。
+
+Where does the group stand?
+= 基团在哪一侧？
+
+stereochemistry
+= 立体化学
+
+The shape of the product remembers the path:
+= 产物的形状记得走过的路：
+
+Result
+= 结果
+
+It speaks for
+= 它支持
+
+inversion
+= 翻转
+
+S_N2, one attack from behind
+= S_N2，从背面的一次进攻
+
+racemization
+= 外消旋化
+
+a flat, free cation or radical
+= 平的、自由的正离子或自由基
+
+retention
+= 保持
+
+two inversions, or a move inside the molecule
+= 两次翻转，或在分子内部移动
+
+only *anti* or only *syn* products
+= 只有 *anti* 或只有 *syn* 产物
+
+both bonds made or broken in one step (or over a bridge)
+= 两根键在一步里形成或断开（或经过桥）
+
+Catch the intermediate, or look for a cross
+= 抓住中间体，或看有没有交叉
+
+**Trapping.** If you think that a cation, radical or carbene is on the way, offer it a partner that it cannot refuse. {Br^−} catches cations, TEMPO catches radicals, an alkene catches carbenes.
+= **捕获。** 如果你认为途中有正离子、自由基或卡宾，就给它一个拒绝不了的伙伴。{Br^−} 捕获正离子，TEMPO 捕获自由基，烯烃捕获卡宾。
+
+**Crossover.** Does a group move inside one molecule or from one to the other? Mix two similar molecules, one with marks on both ends and one without. If you find products with *one* mark, pieces were exchanged between molecules. If not, the move happened inside. (The Claisen rearrangement passed this test, [pericyclic reactions](https://sleepycloud-06.github.io/Notes/courses/chem-221/pericyclic.html#s5).)
+= **交叉实验。** 基团是在一个分子内部移动，还是从一个分子到另一个？把两种相似的分子混在一起，一种两端都有标记，另一种没有。如果找到只带*一个*标记的产物，就说明分子之间交换了部分。如果没有，移动就发生在内部。（Claisen 重排通过了这个检验，见[周环反应](https://sleepycloud-06.github.io/Notes/courses/chem-221/pericyclic.html#s5)。）
+
+The tool box in one table
+= 一张表里的工具箱
+
+Question
+= 问题
+
+Experiment
+= 实验
+
+What is in the slow transition state?
+= 慢步骤的过渡态里有什么？
+
+rate law
+= 速率方程
+
+Does this C–H break in the slow step?
+= 这根 C–H 在慢步骤里断开吗？
+
+One step or an ion in between?
+= 一步完成，还是中间有离子？
+
+stereochemistry, common-ion effect, trapping
+= 立体化学、同离子效应、捕获
+
+Which bond breaks?
+= 断开的是哪根键？
+
+{^{18}O} or {^{13}C} label
+= {^{18}O} 或 {^{13}C} 标记
+
+Inside one molecule or between two?
+= 在一个分子内部，还是在两个之间？
+
+crossover
+= 交叉实验
+
+Is there charge at the top?
+= 山顶有电荷吗？
+
+polar and nonpolar solvents; substituents (Hammett, [Chapter 15](https://sleepycloud-06.github.io/Notes/courses/chem-221/ch15-aromatics.html#s5))
+= 极性和非极性溶剂；取代基（Hammett，[第 15 章](https://sleepycloud-06.github.io/Notes/courses/chem-221/ch15-aromatics.html#s5)）
+
+Ordered or loose?
+= 有序还是松散？
+
+**One more thing.** An experiment can rule a mechanism *out*. It can never prove one completely. A mechanism is the simplest story that fits all the facts so far.
+= **还有一点。** 实验能*排除*一种机理，却永远不能完全证明一种机理。机理是到目前为止符合所有事实的最简单的故事。
+
+**"An isotope effect of 1 means the C–H bond does not break."** It does not break *in the slow step*. It may break later.
+= **“同位素效应为 1，说明 C–H 键不断开。”** 它*在慢步骤里*不断开。之后可能断开。
+
+**Looking for D in the wrong place.** For E2 the D must be on the *neighbor* carbon, where the base attacks.
+= **在错误的地方找 D。** 对 E2，D 必须在*相邻*的碳上，即碱进攻的地方。
+
+**"Racemization proves S_N1."** It speaks for a flat intermediate. A series of S_N2 reactions with the leaving group itself can also racemize.
+= **“外消旋化证明是 S_N1。”** 它支持平的中间体。与离去基团自身的一连串 S_N2 反应也能外消旋化。
+
+**"One experiment is enough."** Good papers use three.
+= **“一个实验就够了。”** 好的论文用三个。
+
+Isotope effect
+= 同位素效应
+
+3 to 8
+= 3 到 8
+
+C–H breaks in the slow step
+= C–H 在慢的一步断裂
+
+1.1 to 1.2
+= 1.1 到 1.2
+
+*sp*^3 turns into *sp*^2 at this carbon (S_N1)
+= 这个碳由 *sp*^3 变成 *sp*^2（S_N1）
+
+near 1
+= 接近 1
+
+neither
+= 两者都不是
+
+Ask, then choose
+= 先提问，再选择
+
+who is at the top?
+= 谁在山顶？
+
+which bond?
+= 哪根键？
+
+label
+= 标记
+
+ion on the way?
+= 途中有离子吗？
+
+racemization, common ion, trapping
+= 外消旋化、同离子、捕获
+
+inside or between?
+= 内部还是之间？
+
+The elimination of 2-phenylethyl bromide with ethoxide has *k*_H/*k*_D = 7 when both H on the benzylic carbon are replaced by D. What does this say? What value do you expect with D on the carbon that carries Br instead?
+= 用乙氧负离子使 2-苯基乙基溴消除，把苄位碳上的两个 H 都换成 D 时，*k*_H/*k*_D = 7。这说明什么？如果 D 改在带 Br 的碳上，你预期什么数值？
+
+The benzylic C–H bond breaks in the slow step: **E2**. With D on the C–Br carbon no C–D bond breaks there, so only a small secondary effect, about **1.1**.
+= 苄位的 C–H 键在慢步骤里断开：**E2**。D 在 C–Br 碳上时，那里没有 C–D 键断开，所以只有很小的次级效应，约 **1.1**。
+
+How do you decide whether water attacks the carbon or whether the C–O bond of protonated *tert*-butyl alcohol breaks first? Name two experiments.
+= 质子化的*叔*丁醇，是水进攻碳，还是 C–O 键先断开？你怎样判断？说出两个实验。
+
+**Rate law** (does the concentration of added nucleophiles matter?) and **label**: the alcohol exchanges its O with {H2^{18}O} faster than it gives other products. For a chiral tertiary alcohol, racemization at the same speed would show the flat cation.
+= **速率方程**（加入的亲核试剂的浓度有没有影响？）和**标记**：醇与 {H2^{18}O} 交换 O，比它给出其他产物更快。对手性的三级醇，以同样速度发生的外消旋化会显示平的正离子。
+
+A chiral secondary tosylate gives an acetate with 98% inversion. A chiral benzylic chloride in water gives an alcohol with 80% racemization. Explain both.
+= 一种手性的二级对甲苯磺酸酯给出 98% 翻转的乙酸酯。一种手性的苄基氯在水里给出 80% 外消旋化的醇。解释两者。
+
+Tosylate + acetate: **S_N2**. Benzylic chloride in water: **S_N1**, a stabilized cation. The 20% that is left over as inversion comes from cations that still have chloride on one side ([Honors 4](https://sleepycloud-06.github.io/Notes/courses/chem-220/honors-4-substitution.html#s1)).
+= 对甲苯磺酸酯 + 乙酸根：**S_N2**。水里的苄基氯：**S_N1**，稳定的正离子。剩下 20% 的翻转来自一侧仍有氯离子的正离子（[荣誉补充 4](https://sleepycloud-06.github.io/Notes/courses/chem-220/honors-4-substitution.html#s1)）。
+
+Two esters, R–CO–O–R′ and the same one with {CD3} groups at both ends, are heated together with acid. A rearranged product appears only as {d0} and {d6}, never as {d3}. What do you conclude?
+= 两种酯，R–CO–O–R′ 和两端都带 {CD3} 的同一种酯，与酸一起加热。重排产物只以 {d0} 和 {d6} 出现，从没有 {d3}。你得出什么结论？
+
+The rearrangement is **intramolecular**. If pieces were exchanged between molecules, mixed {d3} products would appear.
+= 重排是**分子内**的。如果分子之间交换了部分，就会出现混合的 {d3} 产物。
+
+For S_N2 reactions of {CD3I} compared with {CH3I} the value *k*_H/*k*_D is about 0.95 to 1.0. Why is it not larger than 1?
+= 比较 {CD3I} 和 {CH3I} 的 S_N2 反应，*k*_H/*k*_D 约为 0.95 到 1.0。为什么不大于 1？
+
+In the S_N2 transition state the carbon has *five* neighbors, and its C–H bonds bend less freely than before. There is no gain of room as in S_N1. The small effects cancel or even turn around.
+= 在 S_N2 过渡态里，碳有*五个*邻居，它的 C–H 键弯曲得不如以前自由。不像 S_N1 那样得到空间。这些小效应互相抵消，甚至反过来。
+
+// ---------- Exam-style problems ----------
+
+honors level · modelled on the challenge problems of Solomons and on common honors questions
+= 荣誉班水平 · 仿照 Solomons 的挑战题和荣誉班常见的题
+
+I have not seen an exam of the honors section. These problems follow the challenge problems of the textbook (code `S6.36` and so on) and questions that are common in honors courses. Have a calculator at hand, but always estimate first: one factor of ten is 1.36 kcal/mol.
+= 我没有见过荣誉班的考卷。这些题仿照课本的挑战题（代号 `S6.36`，等等）和荣誉班常见的题。手边备一个计算器，但总要先估计：一个十倍就是 1.36 kcal/mol。
+
+Data
+= 数据
+
+what changes, what stays
+= 什么变了，什么没变
+
+compare two lines of a table that differ in *one* thing
+= 比较表中只有*一处*不同的两行
+
+then the law
+= 然后是方程
+
+order in each partner, then the mechanism
+= 先求对每个伙伴的级数，再定机理
+
+Diagrams
+= 图
+
+slow step
+= 慢的一步
+
+the highest top, measured from the lowest valley *before* it
+= 最高的山顶，从它*之前*最低的山谷量起
+
+never
+= 绝不要
+
+compare heights from different starting levels
+= 比较从不同起点量起的高度
+
+first
+= 首先
+
+is the exchange faster than the reaction?
+= 交换比反应快吗？
+
+then
+= 然后
+
+only ΔΔG^‡
+= 只看 ΔΔG^‡
+
+Evidence
+= 证据
+
+say what is ruled out
+= 说明排除了什么
+
+"this excludes S_N2, because …"
+= “这排除了 S_N2，因为……”
+
+{(C6H5)2CHCl} reacts in aqueous acetone. Relative rates: no salt 1.0; with NaCl 0.7; with {NaNO3} 1.1; with {NaN3} 1.1, but now the main product is the azide. Explain every number and give the mechanism.
+= {(C6H5)2CHCl} 在含水丙酮里反应。相对速率：不加盐 1.0；加 NaCl 0.7；加 {NaNO3} 1.1；加 {NaN3} 1.1，但这时主要产物是叠氮化物。解释每个数字，并给出机理。
+
+like S6.36
+= 仿 S6.36
+
+**S_N1.** {NaN3} is a strong nucleophile. It does not change the rate much but catches most of the cations: so they form first and are caught later. NaCl slows the reaction: the cation lives long enough to go back with chloride (common ion). {NaNO3} shows the general effect of a salt. Ions around make the solution more polar and help the C–Cl bond to break a little.
+= **S_N1。** {NaN3} 是强的亲核试剂。它对速率改变不大，却抓住了大部分正离子：所以正离子先生成，之后才被抓住。NaCl 使反应变慢：正离子活得够久，能与氯离子一起回去（同离子）。{NaNO3} 显示盐的一般效应。周围的离子使溶液极性更大，对 C–Cl 键断开略有帮助。
+
+(+)-1-Phenyl-2-propanol ([α] = +33°) is turned into its tosylate with TsCl and pyridine, then with acetate into an ester, and the ester is split by {HO−} to the alcohol again. The alcohol now has [α] = −32°. In which step was the center turned over? How do you know?
+= (+)-1-苯基-2-丙醇（[α] = +33°）用 TsCl 和吡啶变成对甲苯磺酸酯，再用乙酸根变成酯，酯又被 {HO−} 断开成醇。这时醇的 [α] = −32°。手性中心在哪一步翻转？你怎么知道？
+
+like S6.45
+= 仿 S6.45
+
+Not in step 1: the O–H bond breaks, no bond at the center. Not in step 3: {HO−} attacks the C=O, and again the C–O bond at the center stays. So it is **step 2**, acetate against tosylate, an S_N2 with **inversion**. (In 1923 this was the proof that S_N2 inverts.)
+= 不在步骤 1：断开的是 O–H 键，中心上没有键断开。不在步骤 3：{HO−} 进攻 C=O，中心上的 C–O 键仍然保留。所以是**步骤 2**，乙酸根进攻对甲苯磺酸酯，是**翻转**的 S_N2。（1923 年，这就是 S_N2 使构型翻转的证明。）
+
+pyridine
+= 吡啶
+
+inverted
+= 翻转
+
+Read this diagram (kcal/mol). (a) Which step is the slow one? (b) Which intermediate is present in the larger amount during the reaction? (c) Estimate the half-life at 25 °C. (d) Is the first step a fast balance?
+= 读这张图（kcal/mol）。(a) 哪一步是慢的？(b) 反应过程中哪个中间体的量较多？(c) 估计 25 °C 时的半衰期。(d) 第一步是快速平衡吗？
+
+(a) **B -> C**: TS2 is the highest top, 19 above A. (b) C lies lower than B, but its amount is still tiny: 3 kcal/mol above A means less than 1%, and it is used up with a hill of only 11. (c) 19 kcal/mol: between 2 seconds (18) and 1 minute (20), about **10 s**. (d) Yes: B goes back over 13 − 7 = 6, forward over 12. Going back is far faster.
+= (a) **B -> C**：TS2 是最高的山顶，比 A 高 19。(b) C 比 B 低，但它的量仍然极少：比 A 高 3 kcal/mol，意味着不到 1%，而且它只需翻过 11 的山头就被消耗。(c) 19 kcal/mol：在 2 秒（18）和 1 分钟（20）之间，约 **10 s**。(d) 是的：B 往回走要翻过 13 − 7 = 6，往前走要翻过 12。往回走快得多。
+
+Two epoxides, P (90%) and Q (10%), turn into each other quickly in base. Thiophenoxide opens Q 100 times faster than P at equal concentrations. What is the ratio of the two products? Check your answer with energies.
+= 两种环氧化物 P（90%）和 Q（10%）在碱里很快互相转变。浓度相等时，苯硫负离子打开 Q 比打开 P 快 100 倍。两种产物之比是多少？用能量检验你的答案。
+
+Rate for Q: 0.10 × 100 = 10. Rate for P: 0.90 × 1 = 0.90. **11 : 1** for the product from Q. Energies: Q lies 1.36 × log 9 = 1.3 higher, and its hill is 1.36 × 2 = 2.7 lower. Its top is therefore 2.7 − 1.3 = 1.4 lower, and 10^{1.4/1.36} = 11.
+= Q 的速率：0.10 × 100 = 10。P 的速率：0.90 × 1 = 0.90。来自 Q 的产物占优，**11 : 1**。能量：Q 高 1.36 × log 9 = 1.3，它的山头低 1.36 × 2 = 2.7。所以它的山顶低 2.7 − 1.3 = 1.4，而 10^{1.4/1.36} = 11。
+
+{(CD3)3CCl} loses chloride in water 2.4 times more slowly than {(CH3)3CCl}, although no C–D bond breaks in the slow step. Explain the size of this effect. (Hint: there are nine D.)
+= {(CD3)3CCl} 在水里失去氯离子比 {(CH3)3CCl} 慢 2.4 倍，尽管慢步骤里没有 C–D 键断开。解释这个效应的大小。（提示：有九个 D。）
+
+Hyperconjugation. In the transition state the C–H bonds next door give electrons to the growing empty orbital and get weaker. A weaker bond has less zero-point energy, and C–H gains more from this than C–D, about 10% per D. For nine of them 1.1^9 = **2.4**. A secondary isotope effect, and good evidence for a cation.
+= 超共轭。在过渡态里，隔壁的 C–H 键把电子借给正在形成的空轨道，自己变弱。较弱的键零点能较小，C–H 由此得到的好处比 C–D 多，每个 D 约差 10%。九个就是 1.1^9 = **2.4**。这是次级同位素效应，也是正离子存在的好证据。
+
+A reaction has ΔG^‡ = 24.0 kcal/mol at 25 °C and a small ΔS^‡. You want it to be finished (seven half-lives) within one hour. Is it enough to heat to 60 °C? Use *k* = 2 × 10^{10} × T × 10^{−ΔG^‡/(0.00458 T)}.
+= 一个反应在 25 °C 的 ΔG^‡ = 24.0 kcal/mol，ΔS^‡ 很小。你想让它在一小时内完成（七个半衰期）。加热到 60 °C 够吗？用 *k* = 2 × 10^{10} × T × 10^{−ΔG^‡/(0.00458 T)}。
+
+T = 333 K: 0.00458 × 333 = 1.525. 24.0/1.525 = 15.74. *k* = 2 × 10^{10} × 333 × 10^{−15.74} = 1.2 × 10^{−3} s^{−1}. Half-life 0.69/*k* = 570 s, about 10 minutes. Seven of them: 67 minutes. **Almost.** 65 °C is enough.
+= T = 333 K：0.00458 × 333 = 1.525。24.0/1.525 = 15.74。*k* = 2 × 10^{10} × 333 × 10^{−15.74} = 1.2 × 10^{−3} s^{−1}。半衰期 0.69/*k* = 570 s，约 10 分钟。七个：67 分钟。**差一点。** 65 °C 就够了。
+
+Which experiment decides? (a) Does the addition of HBr to an alkene begin with {H+} or with {Br−}? (b) Is a 1,2-shift of {CH3} part of the slow step, or does it come later? (c) Do H and Br leave together, or does the halide leave first?
+= 哪个实验能做出判断？(a) HBr 加到烯烃上，是从 {H+} 开始还是从 {Br−} 开始？(b) {CH3} 的 1,2-迁移是慢步骤的一部分，还是之后才发生？(c) H 和 Br 一起离开，还是卤离子先离开？
+
+(a) Rate law cannot (both are HBr). Compare alkenes: more alkyl groups make it faster, so plus builds up on carbon, {H+} first. (b) Label the {CH3} with {^{13}C} or {CD3}: an isotope effect or a change of rate appears only if it moves in the slow step. (c) *k*_H/*k*_D at the neighboring carbon: about 7 for E2, about 1 for E1. The rate law with the base helps as well.
+= (a) 速率方程不行（两者都是 HBr）。比较不同的烯烃：烷基越多越快，说明碳上积累正电荷，{H+} 在先。(b) 用 {^{13}C} 或 {CD3} 标记 {CH3}：只有它在慢步骤里移动时，才会出现同位素效应或速率变化。(c) 相邻碳上的 *k*_H/*k*_D：E2 约为 7，E1 约为 1。与碱有关的速率方程也有帮助。
+
+Solomons 13e, sections 3.8–3.9, 6.5–6.10 and 7.7 as the starting point, and its challenge problems 6.36, 6.41 and 6.45. The rest is general knowledge of the field.
+= 以 Solomons 13e 第 3.8–3.9、6.5–6.10 和 7.7 节以及它的挑战题 6.36、6.41 和 6.45 为起点。其余是这个领域的一般知识。
