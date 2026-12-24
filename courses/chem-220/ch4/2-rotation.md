@@ -13,7 +13,7 @@ The staggered form is lower. In the eclipsed form the electrons of the C–H bon
 ## Butane: the size of the groups matters | Solomons 4.9
 Now look along the middle bond of butane. Each carbon carries one {CH3} and two hydrogens. Turn the back carbon through a full circle and follow the energy:
 
-!draw energy 4.5:0° 0.9:60° 3.8:120° 0:180° 3.8:240° 0.9:300° 4.5:360° {Butane: angle between the two CH3 groups}
+!draw energy 4.5:0° 0.9:60° 3.8:120° 0:180° 3.8:240° 0.9:300° 4.5:360° {Butane: angle between the two CH_3 groups}
 
 !draw newman front=CH3*,H,H back=CH3*,H,H turn=180 // **Anti**, 180°: 0
 !draw newman front=CH3*,H,H back=CH3*,H,H turn=60 // **Gauche**, 60°: 0.9

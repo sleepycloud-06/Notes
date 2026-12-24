@@ -17,7 +17,7 @@ Check :: The numbers of H must add up to the formula
 
 ## [practice] Problems
 ? How many {^1H} signals and how many {^{13}C} lines does each compound give? (a) 1,4-dioxane (b) 4-methylanisole (c) 2-bromobutane (d) isopropyl propenoate (e) norbornane | like S9.20 and S9.21
-!draw C1COCCO1{a} + COc1ccc(C)cc1{b} + CCC(C)Br{c} + C=CC(=O)OC(C)C{d} + C1CC2CCC1C2{e}
+!draw C1COCCO1{a} + COc1ccc(C)cc1{b} + CCC(C)Br{c} + C=CC(=O)OC(C)C{d} + C1CC2CCC1C2{e; at -.84,-.69,.6 -1.11,-.22,-.5 -.2,.58,-.7 .84,-.05,-.92 1.11,-.52,.19 .2,-.1,.9 0,1.01,.43}
 : (a) **1 and 1.** All eight H and all four C are the same.
 (b) **4 and 6.** H: {CH3}, {OCH3}, two kinds of ring H. C: {CH3}, {OCH3}, four kinds of ring C.
 (c) **5 and 4.** C2 is a chiral center, so the two H of the {CH2} are diastereotopic. The number of carbons does not change.

@@ -44,7 +44,7 @@ OH in the way? :: Protect it, or make the alkoxide on purpose
 For the other one use {Br2} and water, then NaOH: now bromine takes the convex face, and oxygen comes from inside.
 ? *trans*-2-(Ethylthio)cyclohexanol and {SOCl2} (no base) give *trans*-2-(ethylthio)cyclohexyl chloride. A normal S_N2 would give *cis*. Explain with a mechanism. | Honors, like S11.59
 : The OH becomes a chlorosulfite. Before chloride can attack, the sulfur next door pushes it out from behind. A bridged sulfonium ion forms (first inversion). Chloride opens it from the opposite side (second inversion): **net retention**.
-!draw CCS[C@H]1CCCC[C@@H]1O ->{SOCl2} CC[S+]1C2CCCCC12 ->{Cl^−} CCS[C@H]1CCCC[C@@H]1Cl{Trans, racemic}
+!draw CCS[C@H]1CCCC[C@@H]1O ->{SOCl2} CC[S+]1[C@@H]2CCCC[C@H]12 ->{Cl^−} CCS[C@H]1CCCC[C@@H]1Cl{Trans, racemic}
 ? Mephenesin, a muscle relaxant, is made in two steps from 2-methylphenol and epichlorohydrin, {ClCH2}–CH–{CH2} with an epoxide on the last two carbons. Step 1 is NaOH, step 2 is {H3O+}. Give both structures and say why step 1 gives an epoxide again. | like S11.43
 : The phenoxide opens the epoxide at its {CH2}. The alkoxide that forms sits next to {CH2Cl} and closes a new epoxide by pushing out chloride. Then acid and water open this epoxide to the diol.
 !draw Cc1ccccc1O + ClCC1CO1 ->{NaOH} Cc1ccccc1OCC1CO1

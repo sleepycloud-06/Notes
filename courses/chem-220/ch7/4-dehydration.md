@@ -38,11 +38,11 @@ Dehydrate 3,3-dimethyl-2-butanol, and the product has a different carbon skeleto
 
 A {CH3} group has moved. Here is how. Water leaves and creates a *secondary* cation. Right next to it is a carbon with three {CH3} groups. One of them slides over, taking its bonding pair along. Now the positive charge is on the carbon it left behind, and that carbon is *tertiary*:
 
-!draw CC(C)(C)[CH+]C{2°} ->{1,2-methyl shift} C[C+](C)C(C)C{3°} | 0:1-0>0:4
+!draw CC(C)(C)[CH+]C{2°} ->{1,2-methyl shift} C[C+](C)C(C)C{3°; flip x} | 0:1-0>0:4
 
 This is a **1,2-shift**. The numbers mean "from one atom to the next one". A hydrogen can do the same, together with its two electrons. It is then called a **hydride shift**:
 
-!draw [H]C(C)(C)[CH+]C{2°} ->{1,2-hydride shift} C[C+](C)CC{3°} | 0:0-1>0:4
+!draw [H]C(C)(C)[CH+]C{2°} ->{1,2-hydride shift} C[C+](C)CC{3°; flip x} | 0:0-1>0:4
 
 And a ring bond can shift, which makes the ring larger:
 
@@ -75,8 +75,8 @@ And a ring bond can shift, which makes the ring larger:
 
 ## [copy] In your notebook | Drawings first, then the why
 ### 1,2-Shifts (wide)
-!draw [H]C(C)(C)[CH+]C{2°} ->{hydride shift} C[C+](C)CC{3°} | 0:0-1>0:4
-!draw CC(C)(C)[CH+]C{2°} ->{methyl shift} C[C+](C)C(C)C{3°} | 0:1-0>0:4
+!draw [H]C(C)(C)[CH+]C{2°} ->{hydride shift} C[C+](C)CC{3°; flip x} | 0:0-1>0:4
+!draw CC(C)(C)[CH+]C{2°} ->{methyl shift} C[C+](C)C(C)C{3°; flip x} | 0:1-0>0:4
 Arrow :: From the bond that moves to the positive carbon
 Why :: A more stable cation, or less ring strain
 What :: H > {CH3} > larger groups, from the next carbon only

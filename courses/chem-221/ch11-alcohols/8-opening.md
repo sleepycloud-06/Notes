@@ -31,7 +31,7 @@ If both carbons are secondary or primary, the acidic way is less clear, and mixt
 
 ### Worked example: One epoxide, two products
 !draw C[C@]12CCCC[C@H]1O2 ->{CH3ONa | CH3OH} C[C@]1(O)CCCC[C@@H]1OC
-!draw C[C@]12CCCC[C@H]1O2 ->{H2SO4 (cat.) | CH3OH} C[C@]1(OC)CCCC[C@@H]1O
+!draw C[C@]12CCCC[C@H]1O2 ->{H2SO4 (cat.) | CH3OH} C[C@@]1(OC)CCCC[C@H]1O
 Base: methoxide attacks the CH, and the OH ends up on the tertiary carbon. Acid: methanol attacks the tertiary carbon, and the OH ends up on the CH. In *both* products OH and {OCH3} are ***trans***, because the attack comes from behind.
 
 ## *Anti* diols | Solomons 11.16

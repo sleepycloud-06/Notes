@@ -19,8 +19,8 @@ Name the shape that reacts :: Then the open face, then the product
 ? *trans*-1,2-Dichlorocyclohexane is about half diaxial in hexane but mostly diequatorial in water. From A values you would expect the diequatorial chair everywhere. Explain both facts. | like S4.45
 : Diequatorial, the two Cl are gauche: they repel each other, and their two dipoles point nearly the same way. This cancels the 2 × 0.5 kcal/mol that the axial places cost. In diaxial, the dipoles point in opposite directions. **Hexane** does not help dipoles, so the form without a net dipole does well. **Water** stabilizes the polar, diequatorial form.
 ? Explain why the hydrogenation of alkene A is easy but alkene B has never been made. What would you expect for a related compound with larger bridges? | like S7.59
-!draw C1=CC2CCC1C2 // A
-!draw C1CC2=CCC1C2 // B
+!draw C1=CC2CCC1C2{at -1.07,-.25,-.43 -.83,-.66,.53 .18,-.11,.9 1.11,-.51,.2 .83,-.04,-.92 -.22,.57,-.7 -.01,1,.43} // A
+!draw C1CC2=CCC1C2{at -.84,-.69,.6 -1.11,-.22,-.5 -.2,.58,-.7 .84,-.05,-.92 1.11,-.52,.19 .2,-.1,.9 0,1.01,.43} // B
 : B has its C=C at a **bridgehead**. In the small cage the two p orbitals cannot be parallel, and in the six-membered ring the C=C would be *trans*. A has its C=C between two ordinary carbons. With larger bridges (a ring of eight or more that contains the C=C) a bridgehead alkene can exist, as in taxol.
 ? Take (*S*,*Z*)-3-penten-2-ol. Draw the conformation that reacts with mCPBA, and the main product with wedges. Which effect locks the shape, and which one brings the reagent to one face?
 : **Lock:** allylic 1,3-strain. The H of the CHOH carbon lies in the plane and points at the *cis* {CH3}. **Guide:** the OH stands on one face and holds mCPBA by a hydrogen bond, so the epoxide oxygen comes on the side of the OH.

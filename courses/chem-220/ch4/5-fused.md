@@ -3,7 +3,7 @@
 ## Rings that share atoms | Solomons 4.14
 Two rings can share a bond, as in **decalin**, or even more, as in **norbornane**. Such molecules are **bicyclic**. Their names count carbons on the bridges between the two shared corners, the **bridgeheads**:
 
-!draw C1CC2CCC1C2{Bicyclo[2.2.1]heptane, norbornane} + C1CCC2CCCCC2C1{Bicyclo[4.4.0]decane, decalin}
+!draw C1CC2CCC1C2{Bicyclo[2.2.1]heptane, norbornane; at -.84,-.69,.6 -1.11,-.22,-.5 -.2,.58,-.7 .84,-.05,-.92 1.11,-.52,.19 .2,-.1,.9 0,1.01,.43} + C1CCC2CCCCC2C1{Bicyclo[4.4.0]decane, decalin}
 
 In norbornane, start at one bridgehead. Three paths lead to the other, over 2, 2 and 1 carbons. The whole molecule has seven carbons: bicyclo[2.2.1]heptane. In decalin the third path is just a bond, with 0 carbons.
 
@@ -46,7 +46,7 @@ DoU = (16 + 2 − 14)/2 = 2. One mole of {H2} means one π bond, so one double b
 
 ## [copy] In your notebook | Drawings first, then the why
 ### Fused rings
-!draw C1CC2CCC1C2{Bicyclo[2.2.1]heptane} + C1CCC2CCCCC2C1{Decalin}
+!draw C1CC2CCC1C2{Bicyclo[2.2.1]heptane; at -.84,-.69,.6 -1.11,-.22,-.5 -.2,.58,-.7 .84,-.05,-.92 1.11,-.52,.19 .2,-.1,.9 0,1.01,.43} + C1CCC2CCCCC2C1{Decalin}
 Name :: Bicyclo[carbons on each bridge, largest first] + name for all carbons
 *trans*-Decalin :: Rigid, no ring flip; like the steroids
 *cis*-Decalin :: Can flip; less stable
@@ -57,7 +57,7 @@ Clue :: 1 mol {H2} = 1 π bond; the rest of the DoU is rings
 
 ## [practice] Check yourself | Try first, then open the answer
 ? Name this compound.
-!draw C1CC2CCC1CC2
+!draw C1CC2CCC1CC2{at -.14,1.3,-.1 .14,.83,1 .23,-.4,.93 -.84,-.85,.53 -1.11,-.39,-.57 -.23,.4,-.93 .84,-.21,-.98 1.11,-.68,.12}
 : Two bridgeheads, connected by three bridges of two carbons each. Eight carbons in all: **bicyclo[2.2.2]octane**.
 ? {C6H10} takes up two moles of {H2} and gives hexane. Suggest two possible structures. Does it contain a ring?
 : DoU = (12 + 2 − 10)/2 = 2, and both units are π bonds, so there is no ring. It could be an alkyne such as 1-hexyne, or a diene such as 1,5-hexadiene.

@@ -19,7 +19,7 @@ The C1–C2 bond is double in two of three structures, the C2–C3 bond in only 
 The resonance energy is 61 kcal/mol, less than twice that of benzene (72). *Two rings that share electrons are each a little less aromatic than benzene.* The more rings share, the less each one has:
 
 **Anthracene** already behaves partly like a diene. It does a Diels–Alder reaction at its *middle* ring, because two full benzene rings are left afterwards:
-!draw c1ccc2cc3ccccc3cc2c1 + O=C1C=CC(=O)O1 ->{heat} O=C1OC(=O)C2C1C1c3ccccc3C2c2ccccc21
+!draw c1ccc2cc3ccccc3cc2c1 + O=C1C=CC(=O)O1 ->{heat} O=C1OC(=O)C2C1C1c3ccccc3C2c2ccccc21{at -1.34,1.33,2.12 -.85,1.43,1.29 -1.13,2.1,.49 -.44,2.03,-.35 -.53,2.53,-1.18 .44,1.26,-.1 .16,.85,1.02 .03,-.38,1.02 -.82,-.65,.18 -1.77,-1.19,.37 -2.47,-1.35,-.49 -2.21,-.98,-1.51 -1.26,-.43,-1.71 -.56,-.27,-.86 .5,.33,-.91 1.35,-.42,-.44 2.3,-.72,-.94 2.99,-1.41,-.39 2.73,-1.79,.64 1.79,-1.48,1.14 1.1,-.8,.6}
 
 ## Counting sextets: Clar’s rule | Honors
 Erich Clar (1972) had a simple and powerful idea. Draw as many **separate sextets** (circles) as you can, in rings that do *not* share a circle’s atoms. Everything else is an ordinary C=C. *The more circles, the more stable.*

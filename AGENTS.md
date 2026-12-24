@@ -25,6 +25,8 @@ If the owner asks for a new style instead of a note, go to "Adding a style".
 | `outline.js`, `points.js`, `titles.js` | The sections of every note for the progress squares on the homepage, its cards for the knowledge map, and the Chinese of all titles. `tools/check.py` writes them. Never edit them by hand. |
 | `tools/check.py` | Checks every note and its Chinese, the catalog, the connections, the styles and the Chinese words of the site, and updates the three files above (Python; also checks structures if RDKit is installed) |
 | `tools/zh.py` | Lists the texts of a note that have no Chinese yet, ready to be filled in |
+| `tools/stereo.py` | Part of the check: whether R, S, *cis*, *trans*, *meso* and the wedges of a scheme are true |
+| `tools/cage.py` | Gives the places for a cage such as norbornene, which is drawn in perspective |
 | `tools/structures.py` | The older way to draw a scheme, which gives an SVG file. Notes use `!draw` now. |
 | `labs/<course-id>/` | Programs that belong to a course, and in `expected/` what they printed (so far for Computational Chemistry) |
 | `assets/`, `index.html`, `study.html`, `map.html`, `sw.js`, `manifest.webmanifest`, `icon.svg` | The site itself. Do not change it while adding a note (see "Changing the site itself"). |
@@ -149,10 +151,24 @@ Each file starts with its `# Title` (or with `===` if a part begins there). `cou
 !draw C=CC{Propene} + [H]Br{lp 1:3} ->{slow} C[CH+]C{2° carbocation} + [Br-]{lp 0:4} | 0:0-1>1:0 1:0-1>1:1
 ```
 
-- In braces after a molecule, separated by `;`: a caption, `lp 1:3` (atom 1 has 3 lone pairs), `tag 2:β` (a small label), `mark 2` (highlight an atom), `new 1-4` (highlight a bond), `show 0` (write out a carbon), `all` (write out every atom), `flip x`, `flip y`, `rot 30`, `ts` (transition state brackets).
+- In braces after a molecule, separated by `;`: a caption, `lp 1:3` (atom 1 has 3 lone pairs), `tag 2:β` (a small label), `mark 2` (highlight an atom), `new 1-4` (highlight a bond), `show 0` (write out a carbon), `all` (write out every atom), `flip x`, `flip y`, `rot 30` (counterclockwise), `at …` (a place for every atom, see below), `ts` (transition state brackets).
 - Atoms count from 0 in the order of the SMILES. A written `[H]` counts too, so an arrow can point at it. Charges are drawn from the SMILES, and so is a single electron: `C[CH2]` gets its dot. `[2H]` is deuterium. `~` is a partial bond.
-- Arrows: `->`, `<->` (resonance), `<=>` (equilibrium), `=>` ("can be made from"). In braces: `{above | below}`, with ` / ` for a new line.
-- After ` | ` come curved arrows, as `structure:atom>structure:atom`. `0:0-1>1:0` goes from the bond between atoms 0 and 1 of the first structure to atom 0 of the second. End with `~-0.4` to bend it the other way. There are no half arrows. For a mechanism that moves single electrons, take the finished `<svg>` of the scheme from the page, put it into the note, and leave one barb out of each arrowhead (the last `L` of its path), as in `courses/chem-221/ch10-radicals/1-radicals.md`.
+- A group can stand as letters in brackets: `[OTs]`, `[OAc]`, `[N3]`, `[Ph]`, `[CO2CH3]`, `[PPh3+]`, `[SnBu3•]`, `[R]`, `[Nu]`. It counts as one atom.
+- Arrows: `->`, `<->` (resonance), `<=>` (equilibrium), `=>` ("can be made from"). In braces: `{above | below}`, with ` / ` for a new line. The numbers of a formula become small there by themselves. A caption needs them written: `CH_3`, `H_2O`, `S_N2`.
+- After ` | ` come curved arrows, as `structure:atom>structure:atom`. `0:0-1>1:0` goes from the bond between atoms 0 and 1 of the first structure to atom 0 of the second. An arrow finds its way around letters and signs. If you want it rounder, end it with `~0.7`, and with `~-0.4` it bends the other way.
+- Half arrows, for single electrons, have the word `half` in front. Two of them can meet between two atoms, `0:1+1:0`:
+
+```
+!draw C[CH]C + BrBr{lp 0:3,1:3} -> CC(C)Br{lp 3:3} + [Br]{lp 0:3} | half 0:1>0:1+1:0 1:0-1>0:1+1:0 1:0-1>1:1~-0.6
+```
+
+**The script decides how a structure lies and which bond is the wedge,** the way a textbook does it:
+
+- Rings stand upright and open chains lie flat. The wedge or the hash is on the group that hangs on them. Where rings meet, it is on the H, and an epoxide shows it on its O.
+- A structure lies as the one before the arrow did, so one sees what has changed. If a wedge becomes a hash, the center has turned over. For this, write a stereocenter that does not react with the same hand in both, and the forms of a resonance with their atoms in the same order.
+- A structure with curved arrows does not follow. If its arrows are long or cross something, turn it with `flip` or `rot`, so that what reacts faces its partner.
+- When a text says where something stands ("the wedge on the left"), look whether it is true.
+- A ring with a bridge over it is drawn in perspective, without wedges: `python3 tools/cage.py "<SMILES>"` prints the `at` for it. For a flat drawing, `at` has two numbers for each atom: to the right and up, in bond lengths.
 
 **Other drawings:**
 
@@ -173,7 +189,7 @@ For anything else, write an inline `<svg>` with `width`, `height`, `viewBox` and
 
 **Look for a drawing of the same kind first,** and keep its form: NMR spectra are in `courses/chem-221/ch9-nmr/`, mass spectra in `courses/chem-221/ch9-structures/`, orbital diagrams in `courses/chem-201/unit2/`, unit cells in `courses/chem-201/unit4/`, field lines and circuits in `courses/phys-142/`. Keep a label in one `<text>`. If it needs two lines, end the first one where the meaning ends, because each `<text>` is translated by itself.
 
-Always look at the finished drawings, and check the chemistry: wedges, charges, and where each arrow starts and ends. If you can run RDKit, let it work out R and S, E and Z, and *cis* and *trans* instead of trusting your eye.
+Always look at the finished drawings, and check the chemistry: wedges, charges, and where each arrow starts and ends. With RDKit, `tools/check.py` compares captions such as (*R*), *cis*, E or *meso* with their structures, and finds a stereocenter that turns over although it keeps all of its groups. It does not know whether a reaction goes *syn* or *anti*, or whether it inverts, so check that yourself.
 
 ## Rules for the content
 
@@ -294,7 +310,7 @@ Only do this when the owner asks for it. Nothing has to be built: GitHub shows t
 
 Everything the owner adds is one object, `mine` in `assets/reader.js`: titles, icons, colors, marks, connections and points of the knowledge map, finished sections, answers, places and days. The browser keeps it. With sync, it also stands in `notes.json` in a private repository of the owner, `notes-sync`, and `assets/sync.js` joins what the devices changed. None of it goes into this repo, which is public.
 
-Marks and answers belong to the English words of a paragraph or question, also while the page is Chinese. So they stand at the same place in both languages.
+Marks and answers belong to the English words of a paragraph or question, also while the page is Chinese. So they stand at the same place in both languages. A mark on a drawing belongs to its `!draw` line. In December 2026 many pasted pictures became such lines, and `assets/moved.json` takes their marks along; leave it as it is.
 
 Write to `mine` only through `change()`. If you change what it holds:
 

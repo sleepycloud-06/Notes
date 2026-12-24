@@ -399,8 +399,8 @@ window.reader = (() => {
   // ---------- stars, highlights and notes on paragraphs ----------
   const BLOCKS = '.rcard p, .rcard li, .rcard dd, .rcard figure, .rcard .tablewrap, .rulesbox p, .rulesbox li';
   const tidy = (s) => s.replace(/\s+/g, ' ').trim();
-  /** The words by which a paragraph is known. A drawing is known by its description. */
-  const wordsOf = (node) => tidy((node.matches('figure') && [...node.querySelectorAll('[data-draw]')].map((d) => d.dataset.draw).join(' ')) || node.textContent || node.querySelector('svg')?.getAttribute('aria-label') || '');
+  /** The words by which a paragraph is known. A drawing is known by its description, without the places of its atoms. */
+  const wordsOf = (node) => tidy((node.matches('figure') && [...node.querySelectorAll('[data-draw]')].map((d) => d.dataset.draw.replace(/(?:;\s*)?\bat(?:\s+-?[\d.]+(?:,-?[\d.]+)+)+/g, '').replace('{}', '')).join(' ')) || node.textContent || node.querySelector('svg')?.getAttribute('aria-label') || '');
   const hash = (s) => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.codePointAt(0), 16777619); return (h >>> 0).toString(36); };
   /** Lets the reader mark the paragraphs of a page. `list` is the place in the index that shows all marks. `more` is one more thing
       to do with a paragraph: [picture, words, action]. */
@@ -548,6 +548,12 @@ window.reader = (() => {
     roomy.addEventListener('change', tidyUp);
     new ResizeObserver(tidyUp).observe(main);
 
+    // Drawings that were pasted pictures until December 2026 were known by the words in the picture. moved.json says which drawing each of them is now.
+    const old = Object.keys(mine.marks[here] ?? {}).filter((id) => !blocks.has(id));
+    if (old.length) fetch(new URL('moved.json', SELF)).then((r) => r.json()).then((all) => {
+      const moves = old.map((id) => [id, all[here]?.[id]]).filter(([, to]) => blocks.has(to));
+      if (moves.length) change((m) => { for (const [id, to] of moves) if (m.marks[here]?.[id]) { m.marks[here][to] ??= { ...m.marks[here][id], t: trim(texts.get(to), 200) }; delete m.marks[here][id]; } });
+    }).catch(() => {}); // without a connection they wait for the next time
     const paintMarks = () => {
       beside.clear();
       main.querySelectorAll('.my-note').forEach((n) => n.remove());

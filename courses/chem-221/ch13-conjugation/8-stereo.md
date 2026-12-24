@@ -23,7 +23,7 @@ With a cyclic diene the product is a bicycle, and you can see the difference dir
 
 <svg xmlns="http://www.w3.org/2000/svg" width="440" height="178" viewBox="0 0 440 178" role="img" aria-label="Norbornene with a group Z: endo means under the C=C bridge, exo means on the side of the one-carbon bridge" font-size="12.5" fill="var(--ink)"><path d="M112.7 71.7L74.3 48.6" fill="none" stroke="var(--ink)" stroke-width="1.4"/><path d="M147.9 76.6L112.7 71.7" fill="none" stroke="var(--ink)" stroke-width="1.5"/><path d="M147.9 76.6L170.5 60" fill="none" stroke="var(--ink)" stroke-width="1.6"/><path d="M165.4 124.3L147.9 76.6" fill="none" stroke="var(--move)" stroke-width="1.7"/><path d="M74.3 48.6L54.6 81.6" fill="none" stroke="var(--ink)" stroke-width="1.7"/><path d="M99.1 19.7L74.3 48.6" fill="none" stroke="var(--ink)" stroke-width="1.7"/><path d="M123.6 58.9L147.9 76.6" fill="none" stroke="var(--ink)" stroke-width="1.8"/><path d="M123.6 58.9L99.1 19.7" fill="none" stroke="var(--ink)" stroke-width="2"/><path d="M54.2 83.4L83.6 89.5" fill="none" stroke="var(--ink)" stroke-width="1.7"/><path d="M54.9 79.7L84.4 85.8" fill="none" stroke="var(--ink)" stroke-width="1.7"/><path d="M84 87.6L123.6 58.9" fill="none" stroke="var(--ink)" stroke-width="2.1"/><text x="167.9" y="135.8" text-anchor="middle" fill="var(--move)" font-weight="700">Z</text><text x="176.4" y="60.1" text-anchor="middle" fill="var(--muted)">H</text><text x="108" y="154" text-anchor="middle" font-size="14" fill="var(--move)" font-weight="700">Endo</text><text x="108" y="171" text-anchor="middle" font-size="11.5" fill="var(--muted)">Z on the side of the C=C</text><path d="M323.3 80.2L284.5 58.2" fill="none" stroke="var(--ink)" stroke-width="1.4"/><path d="M357.3 88.5L323.3 80.2" fill="none" stroke="var(--ink)" stroke-width="1.5"/><path d="M401.8 64.9L357.3 88.5" fill="none" stroke="var(--plum)" stroke-width="1.6"/><path d="M357.3 88.5L362.9 116.5" fill="none" stroke="var(--ink)" stroke-width="1.7"/><path d="M284.5 58.2L265.1 91.7" fill="none" stroke="var(--ink)" stroke-width="1.7"/><path d="M309.1 29.4L284.5 58.2" fill="none" stroke="var(--ink)" stroke-width="1.7"/><path d="M333.8 68.6L357.3 88.5" fill="none" stroke="var(--ink)" stroke-width="1.9"/><path d="M333.8 68.6L309.1 29.4" fill="none" stroke="var(--ink)" stroke-width="2"/><path d="M264.7 93.6L294.1 99.7" fill="none" stroke="var(--ink)" stroke-width="1.7"/><path d="M265.5 89.9L294.9 96" fill="none" stroke="var(--ink)" stroke-width="1.7"/><path d="M294.5 97.8L333.8 68.6" fill="none" stroke="var(--ink)" stroke-width="2.1"/><text x="408.3" y="65.9" text-anchor="middle" fill="var(--plum)" font-weight="700">Z</text><text x="364.4" y="128.3" text-anchor="middle" fill="var(--muted)">H</text><text x="322" y="154" text-anchor="middle" font-size="14" fill="var(--plum)" font-weight="700">Exo</text><text x="322" y="171" text-anchor="middle" font-size="11.5" fill="var(--muted)">Z on the side of the CH<tspan dy="3" font-size="8.5">2</tspan><tspan dy="-3"> bridge</tspan></text><path d="M214 14L214 172" fill="none" stroke="var(--muted)" stroke-width="0.9" stroke-dasharray="2 4"/></svg>
 
-!draw C1=CCC=C1 + C=CC(=O)OC ->{25 °C} COC(=O)[C@H]1C[C@H]2C=C[C@@H]1C2{Endo, main} + COC(=O)[C@@H]1C[C@H]2C=C[C@@H]1C2{Exo, minor}
+!draw C1=CCC=C1 + C=CC(=O)OC ->{25 °C} [CO2CH3][C@H]1C[C@H]2C=C[C@@H]1C2{Endo, main; at 1.18,-1.48,.19 .97,-.28,.17 .66,.16,-.95 -.39,.78,-.73 -1.24,-.03,-.46 -1.01,-.44,.5 .01,.09,.88 -.18,1.21,.4} + [CO2CH3][C@@H]1C[C@H]2C=C[C@@H]1C2{Exo, minor; at 1.94,-.18,.52 .83,-.51,.12 .57,0,-.99 -.5,.6,-.77 -1.34,-.22,-.51 -1.11,-.63,.45 -.09,-.08,.83 -.3,1.03,.36}
 
 The words describe *positions on a bicycle*: **endo** is on the side of the longer bridge (the C=C), **exo** on the side of the shorter one (the {CH2}).
 
@@ -42,12 +42,12 @@ Rule 2 and Rule 3 can be put together. You then never need to imagine the approa
 4. Write "racemic" if the product is chiral and nothing in the flask was.
 
 ### Worked example: (1*E*,3*E*)-1,4-Diphenylbutadiene and maleic anhydride
-Both phenyl groups are outside: wedge. The anhydride is endo: wedge. So **all four groups are *cis***.
-!draw O=C1C=CC(=O)O1 + C(=C/C=C/c1ccccc1)\c1ccccc1 ->{heat} O=C1OC(=O)[C@H]2[C@@H]1[C@@H](c1ccccc1)C=C[C@H]2c1ccccc1{One compound, meso}
+Both phenyl groups are outside: wedge. The anhydride is endo: wedge. So **all four groups are *cis***. In the drawing the anhydride shows this by its two H: they are hashed.
+!draw O=C1C=CC(=O)O1 + C(=C/C=C/c1ccccc1)\c1ccccc1 ->{heat} O=C1OC(=O)[C@H]2[C@@H]1[C@@H](c1ccccc1)C=C[C@H]2c1ccccc1{One compound, meso; flip x}
 
 ### Worked example: (2*E*,4*E*)-2,4-Hexadiene and dimethyl fumarate
 The {CH3} groups are outside: both wedge. The esters of a *trans* dienophile cannot both be endo: one is endo (wedge), the other exo (hash). Turning the dienophile over gives the mirror image.
-!draw COC(=O)[C@H]1[C@H](C(=O)OC)[C@@H](C)C=C[C@H]1C{Racemic}
+!draw COC(=O)[C@H]1[C@H](C(=O)OC)[C@@H](C)C=C[C@H]1C{Racemic; flip x; rot 60}
 
 ## Racemic, unless … | Solomons 13.10B
 The dienophile can come from above or from below. Both ways are equally good, so chiral products are **racemic**. Only a chiral partner or a chiral catalyst changes this (section 10).
@@ -55,7 +55,7 @@ The dienophile can come from above or from below. Both ways are equally good, so
 ## Fast or stable? | Honors · When endo turns into exo
 Endo is the *kinetic* product. The exo product has less crowding and is often the more stable one. If the reaction can go backwards, the exo isomer collects. **Furan** is the classic case. It is aromatic and does not like to give that up, so its adducts fall apart easily:
 
-!draw C1=COC=C1 + O=C1C=CC(=O)O1 ->{room temperature, days} O=C1OC(=O)[C@H]2[C@@H]1[C@@H]1C=C[C@H]2O1{Exo, the only product after a while}
+!draw C1=COC=C1 + O=C1C=CC(=O)O1 ->{room temperature, days} O=C1OC(=O)[C@H]2[C@@H]1[C@@H]1C=C[C@H]2O1{Exo, the only product after a while; at 1.74,-.28,1.42 1.24,-.16,.59 1.55,.5,-.22 .81,.49,-1.01 .87,1.03,-1.82 -.07,-.27,-.77 .22,-.71,.33 -.69,-.31,1.03 -1.71,-.86,.71 -1.97,-.47,-.26 -1.11,.32,-.54 -.89,.72,.53}
 
 With cyclopentadiene the way back is slow at room temperature, and you keep the endo product. So before you use the endo rule, ask: *can this adduct go back under these conditions?*
 
@@ -84,7 +84,7 @@ Furan :: Reversible, ends as exo
 ## [practice] Check yourself | Try first, then open the answer
 ? Draw the main product of cyclopentadiene and maleic anhydride at room temperature. How many stereocenters does it have? Is it chiral?
 : The endo adduct. Four stereocenters, but a mirror plane: *meso*.
-!draw C1=CCC=C1 + O=C1C=CC(=O)O1 ->{} O=C1OC(=O)[C@H]2[C@@H]1[C@H]1C=C[C@@H]2C1{Endo}
+!draw C1=CCC=C1 + O=C1C=CC(=O)O1 ->{} O=C1OC(=O)[C@H]2[C@@H]1[C@H]1C=C[C@@H]2C1{Endo; at -.59,-.95,-1.91 -.05,-.68,-1.15 .5,-1.36,-.51 1,-.83,.29 1.53,-1.26,.99 .84,.35,.19 .12,.45,-.8 -.88,1.03,-.36 -1.46,.32,.43 -.83,.23,1.3 .17,.88,1.08 -.35,1.79,.44}
 ? (2*E*,4*Z*)-2,4-Hexadiene reacts slowly with maleic anhydride. Draw the product. Why is it slow?
 : One {CH3} is outside, one inside. They end up *trans*. The outside {CH3} is *cis* to the endo anhydride, the inside one is *trans* to it. Slow, because in the s-cis form the inside {CH3} bumps into the H on the other end.
 !draw C[C@H]1C=C[C@H](C)[C@H]2C(=O)OC(=O)[C@H]21{Racemic}
@@ -92,6 +92,6 @@ Furan :: Reversible, ends as exo
 : The {CH3} groups are *trans*, so one was inside: (2*E*,4*Z*)-2,4-hexadiene. The CN groups are *cis*: maleonitrile, the *Z* isomer of {NC–CH=CH–CN}.
 ? Draw the product of (*E*)-1-acetoxy-1,3-butadiene and maleic anhydride. | Honors
 : OAc is outside, the anhydride endo: all on one face.
-!draw CC(=O)O[C@@H]1C=CC[C@@H]2C(=O)OC(=O)[C@H]12{Every group cis, racemic}
+!draw CC(=O)O[C@@H]1C=CC[C@@H]2C(=O)OC(=O)[C@H]12{Every group cis, racemic; flip y}
 ? The furan–maleic anhydride adduct melts at 125 °C with bubbles. Explain. | Honors
 : The heat drives the retro-Diels–Alder reaction. Furan boils at 31 °C and leaves as a gas. What stays behind is maleic anhydride.

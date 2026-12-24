@@ -74,7 +74,7 @@ Oxirane :: 1° alcohol (+2 C)
 : All three groups on the C–OH are ethyl. Two come from the reagent: **ethyl propanoate + 2 {CH3CH2MgBr}**. (Diethyl carbonate and three equivalents would also work, because a carbonate is an ester twice.)
 ? Draw the full mechanism for {γ}-butyrolactone with excess {CH3MgBr}, then {H3O+}.
 : Addition to C=O; the ring oxygen leaves and opens the ring to a ketone with an alkoxide at the other end; a second addition; then both alkoxides take a proton.
-!draw C[Mg]Br + O=C1CCCO1{lp 0:2} -> CC1([O-])CCCO1{lp 2:3} -> CC(=O)CCC[O-] | 0:0-1>1:1 1:0-1>1:0 2:2>2:1-2 2:1-6>2:6
+!draw C[Mg]Br + O=C1CCCO1{lp 0:2; flip y} -> CC1([O-])CCCO1{lp 2:3} -> CC(=O)CCC[O-] | 0:0-1>1:1 1:0-1>1:0 2:2>2:1-2 2:1-6>2:6
 !draw CC(=O)CCC[O-] ->{CH3MgBr} CC(C)([O-])CCC[O-]
 !draw CC(C)([O-])CCC[O-] ->{H3O^+} CC(C)(O)CCCO
 ? Acetophenone and ethylmagnesium bromide give a product with a new chiral center. Is it optically active? What changes with 2-phenylpropanal?

@@ -29,7 +29,7 @@ Several products :: Draw them all; say major, minor or about 1 : 1
 (e) OH goes to the end carbon, and the enol becomes an aldehyde.
 !draw C#CC1CCCCC1 ->{1. BH3·THF / 2. H2O2, NaOH} O=CCC1CCCCC1
 (f) Methanol opens the bromonium ion from the back. Only one diastereomer forms, as a racemate.
-!draw CC/C=C/CC ->{NBS | CH3OH} CC[C@H](OC)[C@H](Br)CC{And its enantiomer}
+!draw CC/C=C/CC ->{NBS | CH3OH} CC[C@H](OC)[C@H](Br)CC{And its enantiomer; at -2.17,-.25 -1.3,.25 -.43,-.25 -.43,-1.25 .43,-1.75 .43,.25 .43,1.25 1.3,-.25 2.17,.25}
 ? 1-Methyl-1-vinylcyclobutane + HCl gives 1-chloro-1,2-dimethylcyclopentane. Draw the mechanism, label the shift, and draw an energy diagram with the rate-determining step. | like F25 3a–b
 : 
 !draw C=CC1(C)CCC1 + [H]Cl{lp 1:3} ->{slow} C[CH+]C1(C)CCC1{2°} + [Cl-]{lp 0:4} | 0:0-1>1:0 1:0-1>1:1
@@ -57,7 +57,7 @@ Methoxide then takes boron off the oxygen, and methanol protonates the butoxide:
 ? Turn 1-bromo-1-methylcyclopentane into *cis*-2-methylcyclopentyl azide. | like F25 6b
 : The functional group moves by one carbon, so go through an alkene. Hydroboration puts OH on the neighbor, *trans* to {CH3}. S_N2 with azide then inverts that carbon, which makes it *cis*.
 !draw CC1(Br)CCCC1 ->{NaOEt / EtOH, heat} CC1=CCCC1 ->{1. BH3·THF / 2. H2O2, NaOH} C[C@@H]1CCC[C@H]1O{Trans}
-!draw C[C@@H]1CCC[C@H]1O{Trans} ->{1. TsCl / 2. NaN3, DMF} C[C@@H]1CCC[C@@H]1N=[N+]=[N-]{Cis}
+!draw C[C@@H]1CCC[C@H]1O{Trans} ->{1. TsCl / 2. NaN3, DMF} C[C@@H]1CCC[C@@H]1[N3]{Cis}
 ? Make 5-methyl-2-hexanone from ethyne and an alkyl halide. | like E2-26 4c
 : Seven carbons from two, and a methyl ketone, which means a terminal alkyne. The missing piece is a five-carbon primary halide.
 !draw C#C ->{1. NaNH2 / 2. (CH3)2CHCH2CH2Br} C#CCCC(C)C ->{H2O | Hg(OAc)2} CC(=O)CCC(C)C

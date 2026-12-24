@@ -49,7 +49,7 @@ The two *sp*^2 orbitals point away from each other, so the third bond is very we
 
 ## Catching benzyne | Solomons 15.14, Honors
 Benzyne is a superb dienophile. If you make it in the presence of furan or cyclopentadiene, you get the Diels–Alder adduct:
-!draw Nc1ccccc1C(=O)O{Anthranilic acid} ->{NaNO2, HCl or RONO | − N2, − CO2} C1=CC=CC#C1 ->{furan} C1=CC2OC1c1ccccc12
+!draw Nc1ccccc1C(=O)O{Anthranilic acid} ->{NaNO2, HCl or RONO | − N2, − CO2} C1=CC=CC#C1 ->{furan} C1=CC2OC1c1ccccc12{at -1.86,0,.13 -1.62,.36,-.86 -.58,.96,-.76 -.75,1.4,.32 -.97,.38,.86 .06,-.16,.57 .7,-.9,1.1 1.62,-1.25,.56 1.87,-.87,-.48 1.21,-.13,-1 .32,.22,-.46}
 Today the mildest way starts from a ring with a silyl group next to a triflate. Fluoride takes the silicon, triflate leaves, and benzyne appears at room temperature.
 
 ## Pyridine likes nucleophiles | Honors

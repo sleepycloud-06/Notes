@@ -15,7 +15,7 @@ Polar protic :: Wraps the nucleophile, helps the leaving group go: S_N1
 ## [practice] Problems
 ? Give the main product of each reaction and name the mechanism. (a) (S)-2-chloropentane + {NaN3}, acetone, low temperature. (b) 1-iodo-3-methylbutane + {NaSCH3}, DMF. (c) 3-bromo-3-ethylpentane + sodium acetate in warm acetic acid. (d) one enantiomer of 1-bromo-1-phenylethane in methanol. (e) bromobenzene + NaCN, DMSO. | like F25 1 and PS5-26 1
 : (a) Secondary, good nucleophile, aprotic, cold: **S_N2**, inverted.
-!draw CCC[C@H](C)Cl{(S)} ->{NaN3 | acetone} CCC[C@@H](C)N=[N+]=[N-]{(R)}
+!draw CCC[C@H](C)Cl{(S)} ->{NaN3 | acetone} CCC[C@@H](C)[N3]{(R)}
 (b) Primary and a strong nucleophile: **S_N2**.
 !draw CC(C)CCI ->{NaSCH3 | DMF} CC(C)CCSC
 (c) Tertiary and protic: **S_N1**, with some alkene from E1.

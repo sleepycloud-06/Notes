@@ -17,8 +17,8 @@ One experiment :: Rules something *out*; say what
 ## [practice] Problems
 ? *cis*-4-Bromocyclohexanol and *trans*-4-bromocyclohexanol are heated with KO*t*-Bu. One gives 3-cyclohexenol, racemic. The other gives mainly a compound {C6H10O} *without* O–H and C=C bands in the IR. Assign and explain both. | like S7.61
 : The ***cis*** isomer gives the alkenol by E2: Br is axial, with an *anti* H next door. The ***trans*** isomer closes a ring: in a boat its {O−} reaches the back of the C–Br bond, S_N2 inside the molecule. The product is a bicyclic ether.
-!draw O[C@H]1CC[C@H](Br)CC1{Cis} ->{KOC(CH3)3} OC1CC=CCC1{Racemic}
-!draw O[C@H]1CC[C@@H](Br)CC1{Trans} ->{KOC(CH3)3} C1CC2CCC1O2{7-Oxabicyclo[2.2.1]heptane}
+!draw O[C@H]1CC[C@@H](Br)CC1{Cis} ->{KOC(CH3)3} OC1CC=CCC1{Racemic}
+!draw O[C@H]1CC[C@H](Br)CC1{Trans} ->{KOC(CH3)3} C1CC2CCC1O2{7-Oxabicyclo[2.2.1]heptane; at -.84,-.68,.61 -1.12,-.21,-.49 -.19,.57,-.68 .84,-.03,-.91 1.12,-.5,.19 .19,-.09,.88 0,.95,.4}
 ? A bromide next to a carboxylate: (*R*)-2-bromobutanoic acid gives (*S*)-2-hydroxybutanoic acid with concentrated NaOH, but the (*R*) acid with {Ag2O} and dilute base. Explain both results. | like S6.44
 : Concentrated {HO−}: S_N2 from outside, one **inversion**. With silver and little {HO−}: {Ag+} pulls at the bromide, and the carboxylate of the same molecule pushes it out from behind (first inversion, an α-lactone). {HO−} or water opens it from behind (second inversion): **retention**. (O and Br both rank first, so the letters follow the shape.)
 ? *exo*-2-Norbornyl brosylate, one pure enantiomer, reacts in acetic acid. (a) Give the product and its optical activity. (b) The *endo* isomer reacts 350 times more slowly and gives the same acetate. Why slower? (c) The rate of the *exo* compound does not change when NaOAc is added. Why? | Honors

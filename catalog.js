@@ -13,7 +13,7 @@
        {
          "file": "final-review.html",   inside courses/<id>/
          "title": "Final Review",       same as the note's <h1>
-         "covers": "Chapters 1–8: structure, stereochemistry, substitution, elimination, additions.",
+         "covers": "Chapters 1–8: structure, stereochemistry, substitution, elimination, additions.",   one line; formulas as in a note: S_N2, {PBr3}
          "zh": "第 1–8 章：结构、立体化学、取代、消除、加成。",   the covers line in Chinese (the title has its Chinese in zh/<note>.txt)
          "topics": ["SN1", "SN2", "E1", "E2"],
          "updated": "2026-12-22"        YYYY-MM-DD
@@ -62,7 +62,7 @@ window.CATALOG = {
           "covers": "Solomons chapter 4: naming molecules, Newman projections, ring strain, the chair and its substituents, fused rings, and making alkanes.",
           "zh": "Solomons 第 4 章：分子的命名、Newman 投影式、环张力、椅式及其取代基、稠环，以及烷烃的制备。",
           "topics": ["IUPAC names", "conformations", "Newman projections", "ring strain", "cyclohexane chair", "ring flip", "axial and equatorial", "decalin", "hydrogenation", "命名", "构象", "椅式"],
-          "updated": "2026-12-22"
+          "updated": "2026-12-24"
         },
         {
           "file": "ch5-stereochemistry.html",
@@ -70,15 +70,15 @@ window.CATALOG = {
           "covers": "Solomons chapter 5: chirality, R and S names, optical activity, racemates, diastereomers and meso compounds, and stereochemistry in rings.",
           "zh": "Solomons 第 5 章：手性、R 和 S 命名、旋光性、外消旋体、非对映体和内消旋化合物，以及环的立体化学。",
           "topics": ["chirality", "chiral centers", "enantiomers", "R and S", "optical activity", "enantiomeric excess", "racemates", "diastereomers", "meso compounds", "手性", "立体化学"],
-          "updated": "2026-12-22"
+          "updated": "2026-12-24"
         },
         {
           "file": "ch6-substitution.html",
           "title": "Nucleophilic Substitution",
-          "covers": "Solomons chapter 6: alkyl halides, nucleophiles and leaving groups, the SN2 and SN1 mechanisms, what decides the speed, and choosing between the two.",
-          "zh": "Solomons 第 6 章：卤代烷、亲核试剂和离去基团、SN2 和 SN1 机理、什么决定速度，以及怎样在两者之间选择。",
+          "covers": "Solomons chapter 6: alkyl halides, nucleophiles and leaving groups, the S_N2 and S_N1 mechanisms, what decides the speed, and choosing between the two.",
+          "zh": "Solomons 第 6 章：卤代烷、亲核试剂和离去基团、S_N2 和 S_N1 机理、什么决定速度，以及怎样在两者之间选择。",
           "topics": ["SN1", "SN2", "alkyl halides", "nucleophiles", "leaving groups", "inversion", "carbocations", "hyperconjugation", "solvent effects", "亲核取代"],
-          "updated": "2026-12-22"
+          "updated": "2026-12-24"
         },
         {
           "file": "ch7-elimination.html",
@@ -86,7 +86,7 @@ window.CATALOG = {
           "covers": "Solomons chapter 7: E and Z names, alkene stability, E2 and E1, substitution against elimination, dehydration and rearrangements, alkynes, hydrogenation, and a first look at synthesis.",
           "zh": "Solomons 第 7 章：E 和 Z 命名、烯烃的稳定性、E2 和 E1、取代与消除的竞争、脱水和重排、炔烃、加氢，以及初看合成。",
           "topics": ["E and Z", "E1", "E2", "Zaitsev's rule", "elimination", "dehydration", "carbocation rearrangements", "alkynide ions", "Lindlar's catalyst", "hydrogenation", "消除反应", "烯烃"],
-          "updated": "2026-12-22"
+          "updated": "2026-12-24"
         },
         {
           "file": "ch8-additions.html",
@@ -94,15 +94,15 @@ window.CATALOG = {
           "covers": "Solomons chapter 8: adding HX and water, oxymercuration, hydroboration, halogens and halohydrins, oxidation and ozone, the same reactions on alkynes, and planning a synthesis.",
           "zh": "Solomons 第 8 章：加 HX 和加水、羟汞化、硼氢化、卤素和卤代醇、氧化和臭氧、炔烃的同样反应，以及规划合成。",
           "topics": ["Markovnikov's rule", "hydration", "oxymercuration", "hydroboration", "bromination", "halohydrins", "diols", "ozonolysis", "tautomers", "synthesis planning", "加成反应", "炔烃"],
-          "updated": "2026-12-22"
+          "updated": "2026-12-24"
         },
         {
           "file": "honors-1-orbitals.html",
           "title": "Honors 1: Orbitals That React",
-          "covers": "Honors supplement to Chapters 1, 3 and 6: molecular orbitals, bonding and antibonding, HOMO and LUMO, the orbital picture of SN2, E2 and additions, hyperconjugation, the gauche effect, hard and soft acids and bases, nucleophiles with two ends.",
-          "zh": "第 1、3、6 章的荣誉补充：分子轨道、成键和反键、HOMO 和 LUMO、SN2、E2 和加成的轨道图像、超共轭、邻交叉效应、硬软酸碱、有两端的亲核试剂。",
+          "covers": "Honors supplement to Chapters 1, 3 and 6: molecular orbitals, bonding and antibonding, HOMO and LUMO, the orbital picture of S_N2, E2 and additions, hyperconjugation, the gauche effect, hard and soft acids and bases, nucleophiles with two ends.",
+          "zh": "第 1、3、6 章的荣誉补充：分子轨道、成键和反键、HOMO 和 LUMO、S_N2、E2 和加成的轨道图像、超共轭、邻交叉效应、硬软酸碱、有两端的亲核试剂。",
           "topics": ["molecular orbitals", "antibonding orbital", "HOMO", "LUMO", "frontier orbitals", "stereoelectronic effects", "hyperconjugation", "gauche effect", "anomeric effect", "HSAB", "ambident nucleophiles", "分子轨道", "前线轨道", "软硬酸碱", "荣誉补充"],
-          "updated": "2026-12-23"
+          "updated": "2026-12-24"
         },
         {
           "file": "honors-2-energy.html",
@@ -110,7 +110,7 @@ window.CATALOG = {
           "covers": "Honors supplement to Chapters 3, 6 and 7: rate laws and the slow step, steady state and the common-ion effect, the Eyring equation and half-lives, enthalpy and entropy of activation, the Hammond postulate, kinetic and thermodynamic control, the Curtin–Hammett principle, isotope effects and other evidence for mechanisms.",
           "zh": "第 3、6、7 章的荣誉补充：速率方程和慢步骤、稳态和同离子效应、Eyring 方程和半衰期、活化焓和活化熵、Hammond 假说、动力学控制和热力学控制、Curtin–Hammett 原理、同位素效应和机理的其他证据。",
           "topics": ["rate law", "rate-determining step", "steady state", "common-ion effect", "Eyring equation", "activation energy", "half-life", "activation entropy", "Hammond postulate", "kinetic control", "thermodynamic control", "Curtin–Hammett principle", "kinetic isotope effect", "reaction mechanism evidence", "反应动力学", "过渡态", "动力学控制", "同位素效应", "荣誉补充"],
-          "updated": "2026-12-23"
+          "updated": "2026-12-24"
         },
         {
           "file": "honors-3-shapes.html",
@@ -118,15 +118,15 @@ window.CATALOG = {
           "covers": "Honors supplement to Chapters 4 and 5: allylic strain, half-chairs, twist-boats, medium rings and Bredt's rule, A values, prochirality with pro-R, pro-S, Re and Si, chirality of an axis, sulfoxides and amines, Fischer projections, resolution, kinetic resolution and asymmetric synthesis.",
           "zh": "第 4、5 章的荣誉补充：烯丙位张力、半椅式、扭船式、中等大小的环和 Bredt 规则、A 值、前手性与 pro-R、pro-S、Re 和 Si、手性轴、亚砜和胺、Fischer 投影式、拆分、动力学拆分和不对称合成。",
           "topics": ["allylic strain", "syn-pentane interaction", "half-chair", "twist-boat", "A values", "medium rings", "Bredt's rule", "topicity", "prochirality", "pro-R and pro-S", "Re and Si faces", "atropisomers", "axial chirality", "Fischer projection", "D and L", "resolution of enantiomers", "kinetic resolution", "enantiomeric excess", "构象分析", "烯丙基张力", "前手性", "轴手性", "费歇尔投影式", "拆分", "荣誉补充"],
-          "updated": "2026-12-23"
+          "updated": "2026-12-24"
         },
         {
           "file": "honors-4-substitution.html",
           "title": "Honors 4: Substitution and Elimination in Depth",
-          "covers": "Honors supplement to Chapters 6 and 7: ion pairs and the border between SN1 and SN2, SN2 prime, neighboring group participation by carboxylate, acetate, aryl and alkene, phenonium ions, the 2-norbornyl cation, the scale from E1 to E1cB, leaving groups and Zaitsev or Hofmann products, stereospecific eliminations and dehalogenation.",
-          "zh": "第 6、7 章的荣誉补充：离子对和 SN1 与 SN2 的边界、SN2′、羧酸根、乙酸酯、芳基和烯烃的邻基参与、苯鎓离子、2-降冰片基正离子、从 E1 到 E1cB 的标尺、离去基团与 Zaitsev 或 Hofmann 产物、立体专一的消除和脱卤。",
+          "covers": "Honors supplement to Chapters 6 and 7: ion pairs and the border between S_N1 and S_N2, S_N2 prime, neighboring group participation by carboxylate, acetate, aryl and alkene, phenonium ions, the 2-norbornyl cation, the scale from E1 to E1cB, leaving groups and Zaitsev or Hofmann products, stereospecific eliminations and dehalogenation.",
+          "zh": "第 6、7 章的荣誉补充：离子对和 S_N1 与 S_N2 的边界、S_N2′、羧酸根、乙酸酯、芳基和烯烃的邻基参与、苯鎓离子、2-降冰片基正离子、从 E1 到 E1cB 的标尺、离去基团与 Zaitsev 或 Hofmann 产物、立体专一的消除和脱卤。",
           "topics": ["ion pairs", "borderline SN1 SN2", "SN2 prime", "neighboring group participation", "anchimeric assistance", "phenonium ion", "nonclassical ion", "norbornyl cation", "E1cB", "variable transition state", "Hofmann product", "stereospecific elimination", "dehalogenation", "离子对", "邻基参与", "非经典碳正离子", "消除反应", "荣誉补充"],
-          "updated": "2026-12-23"
+          "updated": "2026-12-24"
         },
         {
           "file": "honors-5-additions.html",
@@ -134,7 +134,7 @@ window.CATALOG = {
           "covers": "Honors supplement to Chapter 8: which of two double bonds reacts first, directed reactions, iodolactonization, carbenes and Simmons–Smith cyclopropanation, cations that build rings, asymmetric hydroboration and the many products from boranes, Sharpless dihydroxylation, asymmetric hydrogenation, a first look at the Wacker oxidation and olefin metathesis.",
           "zh": "第 8 章的荣誉补充：两根双键哪根先反应、导向反应、碘内酯化、卡宾和 Simmons–Smith 环丙烷化、搭建环的正离子、不对称硼氢化和硼烷的多种产物、Sharpless 双羟基化、不对称氢化、初看 Wacker 氧化和烯烃复分解。",
           "topics": ["chemoselectivity", "directed epoxidation", "9-BBN", "iodolactonization", "halocyclization", "carbenes", "dichlorocarbene", "Simmons–Smith", "cyclopropanes", "polyene cyclization", "asymmetric hydroboration", "Sharpless dihydroxylation", "AD-mix", "asymmetric hydrogenation", "Wacker oxidation", "olefin metathesis", "Grubbs", "加成反应", "选择性", "卡宾", "环丙烷化", "不对称催化", "烯烃复分解", "荣誉补充"],
-          "updated": "2026-12-23"
+          "updated": "2026-12-24"
         }
       ]
     },
@@ -257,16 +257,16 @@ window.CATALOG = {
         {
           "file": "unit2-molecular-orbitals.html",
           "title": "Unit 2: Bonding and Molecular Orbitals",
-          "covers": "Weller chapter 2: Lewis structures and shapes, hybrid orbitals, bonding and antibonding orbitals, the diagrams of N2, O2, HF, CO and other diatomic molecules, bond order, length and strength, the Ketelaar triangle, and bonds over three centers, with problems in exam style.",
-          "zh": "Weller 第 2 章：Lewis 结构和形状、杂化轨道、成键和反键轨道，N2、O2、HF、CO 等双原子分子的能级图，键级、键长和键能，Ketelaar 三角形，以及三中心的键，附考试风格的题。",
+          "covers": "Weller chapter 2: Lewis structures and shapes, hybrid orbitals, bonding and antibonding orbitals, the diagrams of {N2}, {O2}, HF, CO and other diatomic molecules, bond order, length and strength, the Ketelaar triangle, and bonds over three centers, with problems in exam style.",
+          "zh": "Weller 第 2 章：Lewis 结构和形状、杂化轨道、成键和反键轨道，{N2}、{O2}、HF、CO 等双原子分子的能级图，键级、键长和键能，Ketelaar 三角形，以及三中心的键，附考试风格的题。",
           "topics": ["Lewis structures", "formal charge", "VSEPR", "valence bond theory", "hybridization", "molecular orbitals", "bonding and antibonding", "bond order", "s–p mixing", "photoelectron spectrum", "HOMO and LUMO", "carbon monoxide", "bond enthalpy", "Ketelaar triangle", "three-center bonds", "diborane", "xenon difluoride", "分子轨道", "键级", "三中心键", "前线轨道"],
           "updated": "2026-12-23"
         },
         {
           "file": "unit3-symmetry.html",
           "title": "Unit 3: Molecular Symmetry",
-          "covers": "Weller chapter 3: symmetry operations, finding the point group, polarity and chirality, character tables and reducible representations, infrared and Raman activity, all vibrations by the 3N method, carbonyl bands, projection operators, and the orbital diagrams of H2O, NH3 and BH3, with problems in exam style.",
-          "zh": "Weller 第 3 章：对称操作、确定点群、极性和手性、特征标表和可约表示、红外和拉曼活性、用 3N 法求全部振动、羰基谱带、投影算符，以及 H2O、NH3 和 BH3 的轨道图，附考试风格的题。",
+          "covers": "Weller chapter 3: symmetry operations, finding the point group, polarity and chirality, character tables and reducible representations, infrared and Raman activity, all vibrations by the 3N method, carbonyl bands, projection operators, and the orbital diagrams of {H2O}, {NH3} and {BH3}, with problems in exam style.",
+          "zh": "Weller 第 3 章：对称操作、确定点群、极性和手性、特征标表和可约表示、红外和拉曼活性、用 3N 法求全部振动、羰基谱带、投影算符，以及 {H2O}、{NH3} 和 {BH3} 的轨道图，附考试风格的题。",
           "topics": ["symmetry operations", "point groups", "decision tree", "polarity", "chirality", "character tables", "reducible representations", "IR and Raman activity", "mutual exclusion", "3N method", "projection operator", "CO stretching bands", "SALCs", "orbital diagram of water", "vibrations as SALCs", "对称性", "点群", "特征标表", "红外", "拉曼", "手性"],
           "updated": "2026-12-23"
         },
@@ -409,10 +409,10 @@ window.CATALOG = {
         {
           "file": "unit21-life-and-medicine.html",
           "title": "Unit 21: Metals in Life and Medicine",
-          "covers": "Weller chapters 26 and 32: ions across membranes, calcium signals, the ligands of proteins, iron uptake, hemoglobin, cytochromes, iron–sulfur clusters and blue copper, zinc enzymes, cytochrome P450, photosynthesis, vitamin B12, hydrogenase and nitrogenase, and inorganic medicines from cisplatin to MRI, malaria, antiviral complexes and nanoparticles, with problems in exam style.",
-          "zh": "Weller 第 26 和 32 章：跨膜的离子、钙信号、蛋白质的配体、铁的吸收、血红蛋白、细胞色素、铁硫簇和蓝铜、锌酶、细胞色素 P450、光合作用、维生素 B12、氢化酶和固氮酶，以及从顺铂到 MRI、疟疾、抗病毒配合物和纳米颗粒的无机药物，附考试风格的题。",
+          "covers": "Weller chapters 26 and 32: ions across membranes, calcium signals, the ligands of proteins, iron uptake, hemoglobin, cytochromes, iron–sulfur clusters and blue copper, zinc enzymes, cytochrome P450, photosynthesis, vitamin B_{12}, hydrogenase and nitrogenase, and inorganic medicines from cisplatin to MRI, malaria, antiviral complexes and nanoparticles, with problems in exam style.",
+          "zh": "Weller 第 26 和 32 章：跨膜的离子、钙信号、蛋白质的配体、铁的吸收、血红蛋白、细胞色素、铁硫簇和蓝铜、锌酶、细胞色素 P450、光合作用、维生素 B_{12}、氢化酶和固氮酶，以及从顺铂到 MRI、疟疾、抗病毒配合物和纳米颗粒的无机药物，附考试风格的题。",
           "topics": ["bioinorganic chemistry", "ion channel", "sodium pump", "calmodulin", "siderophore", "transferrin", "ferritin", "myoglobin", "hemoglobin", "cooperativity", "hemocyanin", "cytochrome", "iron–sulfur cluster", "blue copper", "carbonic anhydrase", "carboxypeptidase", "cytochrome P450", "compound I", "cytochrome c oxidase", "oxygen-evolving complex", "cobalamin", "hydrogenase", "nitrogenase", "FeMoco", "molybdenum enzymes", "zinc finger", "cisplatin", "gold drugs", "MRI contrast agent", "technetium", "chelation therapy", "malaria", "hemozoin", "ferroquine", "antiviral", "directed evolution", "drug delivery", "生物无机化学", "血红蛋白", "铁硫簇", "固氮酶", "顺铂"],
-          "updated": "2026-12-23"
+          "updated": "2026-12-24"
         },
         {
           "file": "unit22-catalysis-green.html",
@@ -428,7 +428,7 @@ window.CATALOG = {
           "covers": "Weller chapters 28 and 29 (with 25.16 and 25.17): surface and size, nucleation and growth, gold and silver particles, quantum dots, plasmons, nanotubes, graphene, quantum wells, mesoporous silica and composites, zeolites and clays, metal–organic frameworks, isotherms, gas storage and carbon capture, with problems in exam style.",
           "zh": "Weller 第 28 和 29 章（加 25.16 和 25.17）：表面和大小、成核和生长、金和银的颗粒、量子点、等离激元、纳米管、石墨烯、量子阱、介孔二氧化硅和复合材料、沸石和黏土、金属有机框架、等温线、储气和碳捕集，附考试风格的题。",
           "topics": ["nanoparticle", "surface-to-volume ratio", "nucleation", "Ostwald ripening", "capping agent", "core–shell", "quantum dot", "quantum confinement", "plasmon", "carbon nanotube", "graphene", "quantum well", "superlattice", "mesoporous silica", "MCM-41", "zeolite", "Löwenstein rule", "structure-directing agent", "ion exchange", "molecular sieve", "clay", "titanosilicate", "ETS-10", "MOF", "MOF-5", "HKUST-1", "ZIF-8", "UiO-66", "COF", "HOF", "isotherm", "working capacity", "carbon capture", "纳米材料", "量子点", "石墨烯", "沸石", "金属有机框架", "吸附"],
-          "updated": "2026-12-23"
+          "updated": "2026-12-24"
         },
         {
           "file": "unit24-energy.html",
@@ -559,8 +559,8 @@ window.CATALOG = {
         {
           "file": "unit3-hartree-fock.html",
           "title": "Unit 3: Hartree–Fock and What It Misses",
-          "covers": "The energy of a determinant, Coulomb and exchange, the self-consistent field, H2 by hand, orbital energies and ionization, open shells and broken bonds, correlation, and the ladder from MP2 to CCSD(T).",
-          "zh": "一个行列式的能量、库仑和交换、自洽场、手算 H2、轨道能量和电离、开壳层和断开的键、相关，以及从 MP2 到 CCSD(T) 的梯子。",
+          "covers": "The energy of a determinant, Coulomb and exchange, the self-consistent field, {H2} by hand, orbital energies and ionization, open shells and broken bonds, correlation, and the ladder from MP2 to CCSD(T).",
+          "zh": "一个行列式的能量、库仑和交换、自洽场、手算 {H2}、轨道能量和电离、开壳层和断开的键、相关，以及从 MP2 到 CCSD(T) 的梯子。",
           "topics": ["Hartree–Fock", "SCF", "Fock matrix", "density matrix", "Coulomb integral", "exchange integral", "DIIS", "Koopmans' theorem", "HOMO and LUMO", "UHF", "spin contamination", "correlation energy", "MP2", "CCSD(T)", "static correlation", "自洽场", "电子相关"],
           "updated": "2026-12-23"
         },
@@ -599,8 +599,8 @@ window.CATALOG = {
         {
           "file": "unit8-reactions.html",
           "title": "Unit 8: Reactions and Transition States",
-          "covers": "The Eyring equation, tunneling, three ways to find a transition state (guess, scan, NEB), three tests to prove it, the SN2 reaction in the gas phase with eight functionals, selectivity, Curtin–Hammett, and the energetic span of catalytic cycles.",
-          "zh": "Eyring 方程、隧穿、寻找过渡态的三种办法（猜测、扫描、NEB）、证明它的三个检验、用八种泛函算气相 SN2 反应、选择性、Curtin–Hammett，以及催化循环的能量跨度。",
+          "covers": "The Eyring equation, tunneling, three ways to find a transition state (guess, scan, NEB), three tests to prove it, the S_N2 reaction in the gas phase with eight functionals, selectivity, Curtin–Hammett, and the energetic span of catalytic cycles.",
+          "zh": "Eyring 方程、隧穿、寻找过渡态的三种办法（猜测、扫描、NEB）、证明它的三个检验、用八种泛函算气相 S_N2 反应、选择性、Curtin–Hammett，以及催化循环的能量跨度。",
           "topics": ["transition state", "Eyring equation", "reaction barrier", "tunneling", "relaxed scan", "nudged elastic band", "IRC", "SN2 reaction", "selectivity", "Curtin–Hammett", "enantiomeric excess", "catalytic cycle", "energetic span", "过渡态", "能垒", "催化循环"],
           "updated": "2026-12-23"
         },
@@ -701,7 +701,7 @@ window.CATALOG = {
           "covers": "Solomons chapter 9, first half: chemical shift, equivalent protons, splitting and coupling constants, exchange and ring flips, carbon-13, DEPT and two-dimensional NMR.",
           "zh": "Solomons 第 9 章前半：化学位移、等价质子、裂分和耦合常数、交换和环翻转、碳-13、DEPT 和二维 NMR。",
           "topics": ["NMR", "chemical shift", "shielding", "integration", "homotopic", "enantiotopic", "diastereotopic", "n + 1 rule", "coupling constants", "Karplus curve", "second-order spectra", "dynamic NMR", "carbon-13 NMR", "DEPT", "COSY", "HSQC", "HMBC", "NOE", "核磁共振", "化学位移", "耦合常数"],
-          "updated": "2026-12-23"
+          "updated": "2026-12-24"
         },
         {
           "file": "ch9-structures.html",
@@ -709,7 +709,7 @@ window.CATALOG = {
           "covers": "Solomons chapter 9, second half: the molecular ion, isotopes and exact mass, fragmentation and the McLafferty rearrangement, GC/MS and electrospray, and combining IR, NMR and mass spectra into one structure.",
           "zh": "Solomons 第 9 章后半：分子离子、同位素和精确质量，碎裂和 McLafferty 重排，GC/MS 和电喷雾，以及把 IR、NMR 和质谱合起来定出一个结构。",
           "topics": ["mass spectrometry", "molecular ion", "base peak", "nitrogen rule", "isotope patterns", "high-resolution mass", "fragmentation", "alpha cleavage", "McLafferty rearrangement", "tropylium ion", "GC/MS", "electrospray", "structure elucidation", "Mosher ester", "enantiomeric excess", "质谱", "结构解析", "分子离子峰"],
-          "updated": "2026-12-23"
+          "updated": "2026-12-24"
         },
         {
           "file": "ch10-radicals.html",
@@ -717,23 +717,23 @@ window.CATALOG = {
           "covers": "Solomons chapter 10: homolysis and half arrows, bond dissociation energies, radical halogenation and its selectivity, allylic and benzylic bromination, anti-Markovnikov addition of HBr, polymers, oxygen and antioxidants. Honors: tin hydride chemistry, cyclizations and radical clocks.",
           "zh": "Solomons 第 10 章：均裂和半箭头，键解离能，自由基卤代及其选择性，烯丙位和苄位溴代，HBr 的反 Markovnikov 加成，聚合物，氧和抗氧化剂。荣誉：氢化锡化学、环化和自由基钟。",
           "topics": ["radicals", "homolysis", "bond dissociation energy", "chain reaction", "initiation", "propagation", "radical halogenation", "selectivity", "Hammond postulate", "NBS", "allylic bromination", "benzylic bromination", "anti-Markovnikov", "peroxides", "polymerization", "tributyltin hydride", "Barton–McCombie", "radical clock", "autoxidation", "antioxidants", "自由基", "链反应", "键解离能"],
-          "updated": "2026-12-23"
+          "updated": "2026-12-24"
         },
         {
           "file": "ch11-alcohols.html",
           "title": "Alcohols, Ethers and Epoxides",
-          "covers": "Solomons chapter 11: alcohols as acids and as substrates, halides from HX, PBr3 and SOCl2, tosylates and mesylates, POCl3, the Williamson synthesis, silyl ethers, ether cleavage, making and opening epoxides, crown ethers. Honors: Mitsunobu, Sharpless epoxidation, trans-diaxial opening, neighboring groups, pinacol rearrangement.",
-          "zh": "Solomons 第 11 章：醇作为酸和底物，用 HX、PBr3 和 SOCl2 制备卤代物，对甲苯磺酸酯和甲磺酸酯，POCl3，Williamson 合成，硅醚，醚的断裂，环氧化物的制备和开环，冠醚。荣誉：Mitsunobu、Sharpless 环氧化、反式双直立开环、邻基参与、频哪醇重排。",
+          "covers": "Solomons chapter 11: alcohols as acids and as substrates, halides from HX, {PBr3} and {SOCl2}, tosylates and mesylates, {POCl3}, the Williamson synthesis, silyl ethers, ether cleavage, making and opening epoxides, crown ethers. Honors: Mitsunobu, Sharpless epoxidation, trans-diaxial opening, neighboring groups, pinacol rearrangement.",
+          "zh": "Solomons 第 11 章：醇作为酸和底物，用 HX、{PBr3} 和 {SOCl2} 制备卤代物，对甲苯磺酸酯和甲磺酸酯，{POCl3}，Williamson 合成，硅醚，醚的断裂，环氧化物的制备和开环，冠醚。荣誉：Mitsunobu、Sharpless 环氧化、反式双直立开环、邻基参与、频哪醇重排。",
           "topics": ["alcohols", "ethers", "epoxides", "alkoxides", "PBr3", "SOCl2", "tosylate", "mesylate", "triflate", "POCl3", "Williamson ether synthesis", "silyl ethers", "protecting groups", "peracids", "Sharpless epoxidation", "epoxide opening", "anti dihydroxylation", "crown ethers", "Mitsunobu", "neighboring group participation", "pinacol rearrangement", "thiols", "醇", "醚", "环氧化物", "保护基"],
-          "updated": "2026-12-23"
+          "updated": "2026-12-24"
         },
         {
           "file": "ch12-carbonyls.html",
           "title": "Alcohols from Carbonyl Compounds",
-          "covers": "Solomons chapter 12: the carbonyl group, reduction with NaBH4 and LiAlH4, oxidation of alcohols (Swern, chromic acid, PCC), organolithium and Grignard reagents, planning an alcohol synthesis, protecting groups. Honors: Felkin–Anh and chelation, enantioselective reduction, cuprates, cerium, Weinreb amides.",
-          "zh": "Solomons 第 12 章：羰基，用 NaBH4 和 LiAlH4 还原，醇的氧化（Swern、铬酸、PCC），有机锂试剂和格氏试剂，规划醇的合成，保护基。荣誉：Felkin–Anh 和螯合、对映选择性还原、有机铜锂、铈、Weinreb 酰胺。",
+          "covers": "Solomons chapter 12: the carbonyl group, reduction with {NaBH4} and {LiAlH4}, oxidation of alcohols (Swern, chromic acid, PCC), organolithium and Grignard reagents, planning an alcohol synthesis, protecting groups. Honors: Felkin–Anh and chelation, enantioselective reduction, cuprates, cerium, Weinreb amides.",
+          "zh": "Solomons 第 12 章：羰基，用 {NaBH4} 和 {LiAlH4} 还原，醇的氧化（Swern、铬酸、PCC），有机锂试剂和格氏试剂，规划醇的合成，保护基。荣誉：Felkin–Anh 和螯合、对映选择性还原、有机铜锂、铈、Weinreb 酰胺。",
           "topics": ["carbonyl group", "oxidation level", "NaBH4", "LiAlH4", "DIBAL", "Swern oxidation", "chromic acid", "PCC", "Dess–Martin", "Grignard reagents", "organolithium", "retrosynthesis", "disconnection", "Bürgi–Dunitz angle", "Felkin–Anh model", "chelation control", "CBS reduction", "organocuprates", "Weinreb amide", "羰基", "格氏试剂", "氧化还原", "逆合成分析"],
-          "updated": "2026-12-23"
+          "updated": "2026-12-24"
         },
         {
           "file": "ch13-conjugation.html",
@@ -741,7 +741,7 @@ window.CATALOG = {
           "covers": "Solomons chapter 13: allyl radical and cation, resonance rules, dienes, molecular orbitals of butadiene, UV–Vis, 1,2- and 1,4-addition, kinetic and thermodynamic control, the Diels–Alder reaction. Honors: Hückel for chains, Woodward–Fieser rules, frontier orbitals, regiochemistry, hetero- and intramolecular Diels–Alder reactions.",
           "zh": "Solomons 第 13 章：烯丙基自由基和正离子，共振规则，二烯，丁二烯的分子轨道，紫外–可见光谱，1,2- 和 1,4-加成，动力学与热力学控制，Diels–Alder 反应。荣誉：链的 Hückel 方法、Woodward–Fieser 规则、前线轨道、区域化学、杂原子和分子内 Diels–Alder 反应。",
           "topics": ["conjugation", "allyl system", "resonance structures", "HOMO and LUMO", "butadiene molecular orbitals", "Hückel", "UV–Vis", "Beer–Lambert", "Woodward–Fieser", "1", "2- and 1", "4-addition", "kinetic control", "thermodynamic control", "Diels–Alder", "endo rule", "dienophile", "regiochemistry", "共轭", "分子轨道", "紫外可见光谱", "动力学控制", "狄尔斯–阿尔德反应"],
-          "updated": "2026-12-23"
+          "updated": "2026-12-24"
         },
         {
           "file": "pericyclic.html",
@@ -749,7 +749,7 @@ window.CATALOG = {
           "covers": "Honors note for Solomons Special Topic D: electrocyclic reactions, cycloadditions, sigmatropic shifts (Cope, Claisen), ene reactions, the Woodward–Hoffmann rules from frontier orbitals, aromatic transition states and correlation diagrams, with vitamin D, ozonolysis and thymine dimers as examples.",
           "zh": "对应 Solomons 专题 D 的荣誉笔记：电环化反应、环加成、σ 迁移（Cope、Claisen）、ene 反应，由前线轨道得出的 Woodward–Hoffmann 规则，芳香过渡态和相关图，以维生素 D、臭氧化和胸腺嘧啶二聚体为例。",
           "topics": ["pericyclic reactions", "Woodward–Hoffmann rules", "conrotatory", "disrotatory", "electrocyclic", "Nazarov cyclization", "[2+2] cycloaddition", "1", "3-dipolar cycloaddition", "click chemistry", "sigmatropic rearrangement", "Cope", "Claisen", "ene reaction", "orbital symmetry", "vitamin D", "周环反应", "分子轨道对称守恒", "电环化", "σ迁移", "克莱森重排"],
-          "updated": "2026-12-23"
+          "updated": "2026-12-24"
         },
         {
           "file": "ch14-aromaticity.html",
@@ -757,7 +757,7 @@ window.CATALOG = {
           "covers": "Solomons chapter 14: benzene, names, stability, molecular orbitals, Hückel's rule, annulenes, ring current and NMR, aromatic ions, fused rings, fullerenes, heterocycles, aromatic compounds in biochemistry and their spectra. Honors: Hückel energies of rings, antiaromaticity, Möbius and excited-state rules, Clar sextets, tautomers of heterocycles.",
           "zh": "Solomons 第 14 章：苯、命名、稳定性、分子轨道、Hückel 规则、轮烯、环电流和 NMR、芳香离子、稠环、富勒烯、杂环、生物化学中的芳香化合物及其谱图。荣誉：环的 Hückel 能量、反芳香性、Möbius 和激发态规则、Clar 六隅体、杂环的互变异构体。",
           "topics": ["aromaticity", "benzene", "Hückel's rule", "polygon-and-circle method", "Frost circle", "antiaromatic", "annulenes", "ring current", "cyclopentadienyl anion", "tropylium", "naphthalene", "azulene", "fullerene", "pyridine", "pyrrole", "imidazole", "Clar sextet", "芳香性", "休克尔规则", "反芳香性", "杂环", "环电流"],
-          "updated": "2026-12-23"
+          "updated": "2026-12-24"
         },
         {
           "file": "ch15-aromatics.html",
@@ -765,7 +765,7 @@ window.CATALOG = {
           "covers": "Solomons chapter 15: electrophilic aromatic substitution (halogenation, nitration, sulfonation, Friedel–Crafts), directing and activating effects, side chains, synthesis planning, SNAr, benzyne, Birch reduction. Honors: isotope effect, partial rate factors, Hammett equation, naphthalene and heteroaromatic rings, directed lithiation.",
           "zh": "Solomons 第 15 章：亲电芳香取代（卤化、硝化、磺化、Friedel–Crafts），定位和活化效应，侧链，合成规划，SNAr，苯炔，Birch 还原。荣誉：同位素效应、分速度因数、Hammett 方程、萘和杂芳环、定向锂化。",
           "topics": ["electrophilic aromatic substitution", "arenium ion", "nitration", "sulfonation", "Friedel–Crafts", "Clemmensen", "Wolff–Kishner", "directing effects", "ortho-para directors", "meta directors", "blocking groups", "SNAr", "Meisenheimer", "benzyne", "Birch reduction", "Hammett equation", "naphthalene", "pyridine", "亲电芳香取代", "傅–克反应", "定位效应", "苯炔"],
-          "updated": "2026-12-23"
+          "updated": "2026-12-24"
         },
         {
           "file": "ch16-aldehydes.html",
@@ -773,7 +773,7 @@ window.CATALOG = {
           "covers": "Solomons chapter 16: making aldehydes and ketones, nucleophilic addition in base and in acid, hemiacetals and acetals, thioacetals, imines, oximes, hydrazones, enamines, cyanohydrins, Wittig and Horner–Wadsworth–Emmons reactions, oxidation of aldehydes, Baeyer–Villiger oxidation, spectra. Honors: hydrate equilibria, anomeric effect, dithianes and umpolung, Beckmann rearrangement, reductive amination, sulfur ylides, Cannizzaro reaction.",
           "zh": "Solomons 第 16 章：制备醛和酮，碱性和酸性条件下的亲核加成，半缩醛和缩醛，硫缩醛，亚胺、肟、腙、烯胺，氰醇，Wittig 和 Horner–Wadsworth–Emmons 反应，醛的氧化，Baeyer–Villiger 氧化，谱图。荣誉：水合平衡、端基异构效应、二噻烷和极性翻转、Beckmann 重排、还原胺化、硫叶立德、Cannizzaro 反应。",
           "topics": ["aldehydes", "ketones", "nucleophilic addition", "hydrate", "hemiacetal", "acetal", "protecting group", "thioacetal", "Raney nickel", "dithiane", "umpolung", "imine", "oxime", "hydrazone", "enamine", "iminium ion", "cyanohydrin", "Wittig reaction", "ylide", "Horner–Wadsworth–Emmons", "Baeyer–Villiger", "Tollens", "Beckmann rearrangement", "anomeric effect", "醛", "酮", "缩醛", "亚胺", "维蒂希反应", "极性翻转"],
-          "updated": "2026-12-23"
+          "updated": "2026-12-24"
         },
         {
           "file": "synthesis.html",
@@ -781,7 +781,7 @@ window.CATALOG = {
           "covers": "How to plan a synthesis: counting carbons, retrosynthetic cuts, the disconnections of the course, protecting groups, the order of steps on a benzene ring, stereochemistry, and twelve worked problems with full answers.",
           "zh": "怎样规划合成：数碳、逆合成切断、这门课的切断方式、保护基、苯环上步骤的次序、立体化学，以及十二道带完整解答的题。",
           "topics": ["retrosynthesis", "synthesis planning", "disconnection", "synthon", "protecting groups", "order of steps", "multistep synthesis", "合成", "逆合成分析", "多步合成", "保护基"],
-          "updated": "2026-12-23"
+          "updated": "2026-12-24"
         },
         {
           "file": "reactions.html",

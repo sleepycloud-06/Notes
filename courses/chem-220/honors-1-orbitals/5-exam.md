@@ -22,7 +22,7 @@ Both products :: Draw them, then choose with S_N1 or S_N2
 ? 1,2-Dibromoethane is mostly *anti*, 1,2-difluoroethane mostly gauche. A student explains the second fact with "fluorine is small, so there is no repulsion". Why is this not enough? | Honors
 : Little repulsion would only make the two forms *equal*. But gauche is *preferred*. So something must pull: each empty σ^{∗}(C–F) stands *anti* to a full σ(C–H). With bromine the repulsion between the large atoms is stronger than this effect.
 ? Bicyclic compound: 1-bromobicyclo[2.2.1]heptane (Br on the bridgehead) reacts neither by S_N2 nor by S_N1. Explain both with orbitals.
-!draw BrC12CCC(C1)CC2
+!draw BrC12CCC(C1)CC2{at 1.34,.42,1.6 .4,.06,.46 -.52,-.67,.8 -1.35,-.5,-.1 -.79,.32,-.83 -.19,1.02,-.02 .14,-.24,-1.41 .97,-.41,-.51}
 : **S_N2:** the large lobe of σ^{∗}(C–Br) points *into the cage*. No nucleophile can get there. **S_N1:** the cation would need an empty p orbital and three bonds in one plane, but the bridges hold the carbon in a pyramid. The empty orbital would be a lobe of the *sp*^3 type, high in energy, and no C–H bond next door stands parallel to it.
 ? The benzenesulfinate ion, {C6H5SO2^−}, carries its minus on two oxygens and a lone pair on sulfur. With {CH3I} it gives mainly a *sulfone*, with {(CH3)3O^+ BF4^−} mainly a *sulfinate ester*. Draw both products and explain. | like S6.38
 : {CH3I} is soft (large orbital, weakly polar bond) and takes the soft end, **S**. The oxonium ion has much more plus on its {CH3} carbon. It is harder and takes the hard end, **O**, where the charge is.

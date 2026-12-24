@@ -15,6 +15,7 @@ import zh as chinese   # tools/zh.py: the Chinese of the notes
 try:
     from rdkit import Chem, RDLogger
     RDLogger.DisableLog("rdApp.*")
+    import stereo   # tools/stereo.py: does the stereochemistry hold together?
 except ImportError:
     Chem = None
 
@@ -90,21 +91,46 @@ def check_drawing(text):
         return check_scheme(text)
 
 
+# groups written as letters, such as [OTs], [Ph], [PPh3+] and [SnBu3•]: the same ones as in assets/draw.js
+GROUP = re.compile(r"\[(?:R[′″]?|Ar|Ph|Me|Et|Ac|Ts|Bn|Nu|LG|EWG|EDG|N3|[EGLMXYZ]|(?:Si|Sn|Mg|Zn|Li|[BCNOPS])(?!H\d?[+−•-]?\])[A-Z][\w′″]*)([+−-]?)•?\]")
+
+
+def check_places(mol, places):
+    """Places given with `at`: one for every atom, and not those of the mirror image."""
+    if len(places) != mol.GetNumAtoms():
+        return f"has {mol.GetNumAtoms()} atoms, but there are {len(places)} places"
+    if not any(place.count(",") > 1 for place in places):
+        return   # a flat drawing gets its wedges from draw.js
+    seen, shape = Chem.Mol(mol), Chem.Conformer(mol.GetNumAtoms())
+    shape.Set3D(True)
+    for i, place in enumerate(places):
+        shape.SetAtomPosition(i, ([float(v) for v in place.split(",")] + [0.0])[:3])
+    seen.RemoveAllConformers()
+    seen.AddConformer(shape)
+    Chem.AssignStereochemistryFrom3D(seen)
+    if any(a.GetChiralTag() != Chem.ChiralType.CHI_UNSPECIFIED for a in mol.GetAtoms()) and Chem.MolToSmiles(seen) != Chem.MolToSmiles(mol):
+        return f"looks like {Chem.MolToSmiles(seen)} in these places"
+
+
 def check_scheme(text):
     """Molecules and reactions: can the SMILES be read, and do the curved arrows point at atoms that exist?"""
-    sizes, curved = [], None
+    sizes, curved, sides, steps = [], None, [[]], []
     for token in re.findall(r"[^\s{}]+(?:\{[^{}]*\})?|\{[^{}]*\}", text):
         head, _, inner = token.partition("{")
         if head == "|":
             curved = []
         elif curved is not None:
-            curved.append(head)
-        elif head not in ("+", "->", "<->", "<=>", "=>"):
+            curved += [head] if head != "half" else []   # arrows for single electrons
+        elif head in ("->", "<->", "<=>", "=>"):
+            steps.append(head)
+            sides.append([])
+        elif head != "+":
             size = None
+            sides[-1].append(head)
             if Chem:
                 params = Chem.SmilesParserParams()
                 params.removeHs = False
-                mol = Chem.MolFromSmiles(head, params)
+                mol = Chem.MolFromSmiles(GROUP.sub(lambda m: f"[*{m[1].replace('−', '-')}]", head), params)
                 if mol is None:
                     return f"cannot read the structure {head}"
                 size = mol.GetNumAtoms()
@@ -112,19 +138,28 @@ def check_scheme(text):
                     atoms = [int(n) for w in words.split(",") for n in re.findall(r"\d+", w.split(":")[0])]
                     if max(atoms, default=0) >= size:
                         return f"{head} has no atom {max(atoms)}"
+                if (places := re.search(r"(?:^|;)\s*at\s+([^;]+)", inner.rstrip("}"))) and (wrong := check_places(mol, places[1].split())):
+                    return f"{head} {wrong}"
+                words = "; ".join(part for part in map(str.strip, inner.rstrip("}").split(";")) if not chinese.OPTION.match(part))
+                if wrong := stereo.caption(head, words):
+                    return f"{head} {wrong}"
             sizes.append(size)
     if not sizes:
         return "there is no structure in it"
     for arrow in curved or []:
-        ends = re.fullmatch(r"(\d+):(\d+)(?:-(\d+))?>(\d+):(\d+)(?:-(\d+))?(?:~-?[\d.]+)?", arrow)
-        if not ends:
+        end = r"\d+:\d+(?:-\d+|\+\d+:\d+)?"   # an atom, a bond, or the place between two atoms: 0:1+1:0
+        if not re.fullmatch(rf"{end}>{end}(?:~-?[\d.]+)?", arrow):
             return f"cannot read the curved arrow {arrow}"
-        n = [int(x) if x else None for x in ends.groups()]
-        for mol, *atoms in (n[:3], n[3:]):
+        for mol, *atoms in ([int(x) if x else None for x in m] for m in re.findall(r"(\d+):(\d+)(?:-(\d+))?", arrow.split("~")[0])):
             if mol >= len(sizes):
                 return f"the curved arrow {arrow} needs a structure number {mol}"
             if sizes[mol] and max(a or 0 for a in atoms) >= sizes[mol]:
                 return f"the curved arrow {arrow} points at an atom that structure {mol} does not have"
+    if Chem and "racem" not in text and "epimer" not in text:
+        for sign, left, right in zip(steps, sides, sides[1:]):
+            for one, two in ((a, b) for a in left for b in right if sign != "<->"):
+                if stereo.turned(one, two):
+                    return f"a stereocenter turns over between {one} and {two}, although nothing happens at it"
 
 
 class Markup(HTMLParser):

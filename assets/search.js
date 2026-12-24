@@ -110,7 +110,7 @@ window.noteSearch = ({ input, out, root = '', first = '', busy = () => {} }) => 
     const mine = window.reader.mine, groups = [], count = (text) => words.filter((w) => text.includes(w)).length;
     for (const item of notes) {
       const name = mine.titles[`title:${item.page}`] ?? sayTitle(item.note.title);
-      const about = lower([plain(name), item.note.title, item.note.covers, ...(item.note.topics ?? []), item.course.name, item.course.english, item.course.code].join(' '));
+      const about = lower([plain(name), plain(item.note.title), plain(item.note.covers), ...(item.note.topics ?? []), item.course.name, item.course.english, item.course.code].join(' '));
       const inTitle = count(lower(`${plain(name)} ${item.note.title}`)) >= least, inAbout = count(about) >= least;
       // a card counts if it has enough of the words somewhere, and it is shown by the line that has most of them
       const best = (item.cards ?? []).map((card) => ({ card, all: count(card.low) })).filter(({ all }) => all >= least).map(({ card, all }) => card.lines
