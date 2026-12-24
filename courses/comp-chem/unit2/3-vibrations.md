@@ -12,7 +12,7 @@ Put the parabola into the Schrödinger equation, and the energies come out evenl
 An infrared photon with the energy \(h\nu\) lifts the molecule from one level to the next. So the position of an infrared band measures the stiffness of the bond and the masses of the atoms, and nothing else.
 
 ### 讲解: 红外光谱测的是弹簧的硬度
-任何势能曲线在谷底附近都近似为抛物线，所以键像一根弹簧。频率由两件事决定：**力常数 k**（键越强越大）和**折合质量 μ**（接近轻的那个原子）。
+任何势能曲线在谷底附近都近似为抛物线，所以键像一根弹簧。频率由两件事决定：**力常数 k**（键越强越大）和**约化质量 μ**（接近轻的那个原子）。
 
 量子化以后，能级等间距，间距就是 \(h\nu\)，红外光子正好把分子抬高一级。所以 C–H、O–H 在 3000 cm^-1 左右（氢很轻），C=O 在 1700，C–O 单键在 1100。
 

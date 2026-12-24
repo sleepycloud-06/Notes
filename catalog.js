@@ -554,7 +554,7 @@ window.CATALOG = {
           "covers": "Waves in a box, operators and matrices, vibrations and zero-point energy, the hydrogen atom, atomic units, the variational principle, the Born–Oppenheimer approximation, Slater determinants and exchange.",
           "zh": "盒子里的波、算符和矩阵、振动和零点能、氢原子、原子单位、变分原理、玻恩–奥本海默近似、Slater 行列式和交换。",
           "topics": ["Schrödinger equation", "wavefunction", "particle in a box", "eigenvalues", "basis set", "harmonic oscillator", "zero-point energy", "Morse potential", "hydrogen atom", "atomic units", "variational principle", "Born–Oppenheimer", "Pauli principle", "Slater determinant", "exchange", "薛定谔方程", "变分原理", "零点能"],
-          "updated": "2026-12-23"
+          "updated": "2026-12-24"
         },
         {
           "file": "unit3-hartree-fock.html",
