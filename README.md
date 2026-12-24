@@ -4,6 +4,8 @@ A self-study base for all my courses. I give course materials to an AI, and it w
 
 **Read the notes:** https://sleepycloud-06.github.io/Notes/
 
+**New here?** Open **Settings** on any page and choose **How this study base works**. It explains how to study a chapter and what each page is for, in English or Chinese.
+
 ## Add a note
 
 Attach the course materials in a chat with any AI that can write to this repo, and paste:
@@ -65,5 +67,6 @@ After that it works by itself. What you change goes out after a few seconds, and
 | `assets/styles/` | The styles: one small file each, with letters, colors and background. Their pictures are drawn by `assets/plates.js`. |
 | `assets/zh.js` | The menus, buttons and messages in Chinese |
 | `assets/sync.js` | Keeps marks, notes and progress the same on all devices |
+| `assets/help.js` | The intro under Help in the settings |
 | `assets/` | The site itself: layout, index, and the scripts that draw structures from text |
 | `tools/check.py` | Checks the notes, the catalog, the connections, the styles and the Chinese words, and updates `outline.js` and `points.js` |

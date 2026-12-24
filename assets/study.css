@@ -1,7 +1,4 @@
-/* Text size, highlighted words, practice sessions, and the pages of study.html. Colors come from the style. */
-html[data-size="small"] { --t-text: 16px; }
-html[data-size="large"] { --t-text: 20.5px; }
-html[data-size="large"] .rv :is(dl, ol.mini, .rules, p) { font-size: 18px; }
+/* Highlighted words, practice sessions, and the pages of study.html. Colors come from the style. */
 
 /* ---------- words highlighted by the reader ---------- */
 ::highlight(ink-yellow) { background-color: rgba(245, 196, 0, .42); }
@@ -9,18 +6,6 @@ html[data-size="large"] .rv :is(dl, ol.mini, .rules, p) { font-size: 18px; }
 ::highlight(ink-blue) { background-color: rgba(40, 140, 235, .3); }
 ::highlight(ink-pink) { background-color: rgba(235, 80, 145, .3); }
 .markbar.words > .whole { display: none; } /* a star, a note and a connection belong to a paragraph */
-
-/* ---------- settings: text size, language, colors of the courses ---------- */
-.pop.settings { width: min(620px, calc(100% - 24px)); }
-:is(.sizes, .languages) { display: flex; align-items: center; gap: 6px; }
-.pop .sizes button { min-width: 40px; padding: 4px 8px; font-size: 16px; }
-:is(.sizes, .languages) button:first-of-type { margin-left: auto; }
-.pop .sizes button:nth-of-type(1) { font-size: 13px; }
-.pop .sizes button:nth-of-type(3) { font-size: 20px; }
-.pop :is(.sizes, .languages) [aria-pressed="true"], .pop :is(.sizes, .languages) [aria-pressed="true"]:hover { color: var(--on); background: var(--fill); border-color: var(--fill); }
-.cloth { width: 40px; height: 40px; padding: 0; background: var(--hue-fill); border: 0; border-radius: var(--r); cursor: pointer; }
-.cloth:hover { opacity: .85; }
-.cloth[aria-pressed="true"] { outline: 2.5px solid var(--arrow); outline-offset: 2px; }
 
 /* ---------- practice, one question at a time ---------- */
 .practise { min-height: 44px; }
