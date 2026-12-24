@@ -1,0 +1,1297 @@
+// The Chinese of math-185/unit5-fourier-series-heat-wave.html: a text of the note, and below it its Chinese. See AGENTS.md, “English and Chinese”.
+
+Math 185 · Study note · Lectures 14–18
+= Math 185 · 学习笔记 · 第 14–18 讲
+
+Unit 5: Heat, Waves and Fourier Series
+= 第 5 单元：热、波和傅里叶级数
+
+How does a hot rod cool, and how does a plucked string move? Both are partial differential equations. Separating the variables breaks them into simple pieces, each a sine in space times something in time. Fourier series then say how much of each piece the starting shape contains.
+= 热的杆怎样冷却？拨动的弦怎样运动？两个问题都归结为偏微分方程。分离变量把它们拆成简单的部分，每一部分都是空间上的一个正弦，乘以时间的一个函数。傅里叶级数再告诉你，初始形状里每一部分各有多少。
+
+Built from the course's lecture notes, homework and midterms. The blocks marked 讲解 explain every card in Chinese. The small number beside a card is its own number: **14.9** is lecture 14, card 9. The cards refer to each other by these numbers. For examples and questions, ★ is basic, ★★ is a normal exam question, and ★★★ is harder.
+= 根据这门课的讲义、作业和期中考试编写。标着“讲解”的方框会把每张卡片再讲一遍。卡片旁边的小数字是它自己的编号：**14.9** 是第 14 讲的第 9 张卡片。卡片之间用这些编号互相引用。在例题和练习里，★ 是基础题，★★ 是普通的考试题，★★★ 更难。
+
+**You need** Unit 3 for the equations in space and time, and integration by parts (a fast scheme is in section 2).
+= **你需要**第 3 单元（用来解空间和时间的方程）和分部积分（第 2 节有一个快捷的做法）。
+
+**By the end** you can solve the heat and wave equations on an interval with fixed or insulated ends, compute Fourier series in sines, cosines and complex exponentials, and use them to sum number series.
+= **学完之后**，你能在区间上解两端固定或绝热的热方程和波动方程，能用正弦、余弦和复指数写出傅里叶级数，还能用它们求数项级数的和。
+
+**The idea in one line:** look for solutions \(X(x)\,T(t)\), let the boundary conditions pick the allowed \(X\), add them all up, and fit the initial condition.
+= **一句话说完：** 找形如 \(X(x)\,T(t)\) 的解，让边界条件挑出可以用的 \(X\)，把它们全部加起来，再用初始条件定系数。
+
+**Notation:** subscripts are partial derivatives, so \(u_t=\partial u/\partial t\). \(L\) is the length of the rod, and a Fourier series has the period \(2L\).
+= **记号：** 下标表示偏导数，所以 \(u_t=\partial u/\partial t\)。\(L\) 是杆的长度，傅里叶级数的周期是 \(2L\)。
+
+// ---------- The heat equation ----------
+
+The heat equation
+= 热方程
+
+Lecture 14 · 热方程与分离变量法
+= 第 14 讲 · 分离变量法
+
+**Question:** How does the temperature in a rod change, and how do we solve a PDE at all?
+= **问题：** 杆里的温度怎样变化？PDE 到底该怎么解？
+
+the problem and what each part says
+= 问题，以及每一部分的含义
+
+separate: \(u=X(x)T(t)\) ⇒ two ODEs
+= 分离变量：\(u=X(x)T(t)\) ⇒ 两个 ODE
+
+which conditions move to \(X\)
+= 哪些条件转移到 \(X\) 上
+
+three cases for \(X''=\lambda X\)
+= \(X''=\lambda X\) 的三种情况
+
+modes, then add them all
+= 模态，然后全部加起来
+
+the initial condition
+= 初始条件
+
+example: \(4x(1-x)\)
+= 例题：\(4x(1-x)\)
+
+insulated ends
+= 两端绝热
+
+nonzero end temperatures
+= 两端温度不为 0
+
+The problem
+= 问题
+
+\(u(x,t)\): temperature at position \(x\), time \(t\), in a rod with insulated sides
+= \(u(x,t)\)：杆上位置 \(x\)、时刻 \(t\) 的温度；杆的侧面绝热
+
+**PDE:** at a hot spot \(u_{xx}\lt0\) ⇒ \(u_t\lt0\): peaks cool, valleys warm; \(\alpha^2\) = how well it conducts
+= **PDE：** 热的地方 \(u_{xx}\lt0\) ⇒ \(u_t\lt0\)：峰顶降温，谷底升温；\(\alpha^2\) = 导热的快慢
+
+**BC:** both ends held at temperature 0, for all \(t\)
+= **边界条件（BC）：** 对所有 \(t\)，两端都保持温度 0
+
+**IC:** the starting profile \(f(x)\)
+= **初始条件（IC）：** 初始的温度分布 \(f(x)\)
+
+**Linear:** PDE and BCs are linear and homogeneous ⇒ sums of solutions are solutions
+= **线性：** PDE 和边界条件都是线性齐次的 ⇒ 解的和还是解
+
+Separate the variables
+= 分离变量
+
+① try \(u=X(x)\,T(t)\): \(XT'=\alpha^2X''T\)
+= ① 设 \(u=X(x)\,T(t)\)：\(XT'=\alpha^2X''T\)
+
+② divide by \(\alpha^2XT\):
+= ② 除以 \(\alpha^2XT\)：
+
+③ left depends only on \(t\), right only on \(x\) ⇒ both equal one constant \(\lambda\)
+= ③ 左边只和 \(t\) 有关，右边只和 \(x\) 有关 ⇒ 两边等于同一个常数 \(\lambda\)
+
+**Two ODEs:** \(T'=\alpha^2\lambda\,T,\qquad X''=\lambda X\)
+= **两个 ODE：** \(T'=\alpha^2\lambda\,T,\qquad X''=\lambda X\)
+
+Which conditions move to \(X\)
+= 哪些条件转移到 \(X\) 上
+
+① \(u(0,t)=X(0)\,T(t)=0\) for all \(t\)
+= ① 对所有 \(t\)：\(u(0,t)=X(0)\,T(t)=0\)
+
+② \(T\equiv0\) would give \(u\equiv0\) ⇒ so \(X(0)=0\); likewise \(X(L)=0\)
+= ② \(T\equiv0\) 会给出 \(u\equiv0\) ⇒ 所以 \(X(0)=0\)；同理 \(X(L)=0\)
+
+③ the IC does **not** split: \(X(x)T(0)=f(x)\) only if \(f\) happens to be a multiple of one \(X\)
+= ③ 初始条件**不能**这样拆：只有 \(f\) 恰好是某一个 \(X\) 的倍数时，才有 \(X(x)T(0)=f(x)\)
+
+**So:** BCs now, on \(X\); the IC last, after adding solutions
+= **所以：** 边界条件现在就用，用在 \(X\) 上；初始条件最后用，在把解加起来之后
+
+Three cases for \(X''=\lambda X\), \(X(0)=X(L)=0\)
+= 三种情况：\(X''=\lambda X\)，\(X(0)=X(L)=0\)
+
+\(\lambda\gt0\): \(X=c_1e^{\sqrt\lambda x}+c_2e^{-\sqrt\lambda x}\); \(X(0)=0\) ⇒ \(c_2=-c_1\); \(X(L)=0\) ⇒ \(c_1=0\) (because \(e^{\sqrt\lambda L}\ne e^{-\sqrt\lambda L}\))
+= \(\lambda\gt0\)：\(X=c_1e^{\sqrt\lambda x}+c_2e^{-\sqrt\lambda x}\)；\(X(0)=0\) ⇒ \(c_2=-c_1\)；\(X(L)=0\) ⇒ \(c_1=0\)（因为 \(e^{\sqrt\lambda L}\ne e^{-\sqrt\lambda L}\)）
+
+\(\lambda=0\): \(X=c_1+c_2x\): a line that is 0 at both ends ⇒ \(X=0\)
+= \(\lambda=0\)：\(X=c_1+c_2x\)：一条两端都为 0 的直线 ⇒ \(X=0\)
+
+**Eigenvalues and eigenfunctions, n = 1, 2, 3, …:** \[\lambda_n=-\frac{n^2\pi^2}{L^2},\qquad X_n=\sin\frac{n\pi x}L\]
+= **特征值和本征函数，n = 1, 2, 3, …：** \[\lambda_n=-\frac{n^2\pi^2}{L^2},\qquad X_n=\sin\frac{n\pi x}L\]
+
+**Why \(n\ge1\):** \(n=0\) gives \(X=0\); negative \(n\) only flips the sign of \(\sin\)
+= **为什么 \(n\ge1\)：** \(n=0\) 给出 \(X=0\)；负的 \(n\) 只改变 \(\sin\) 的符号
+
+Modes, then add them all
+= 模态，然后全部加起来
+
+② each \(u_n=T_nX_n\) solves the PDE and the BCs
+= ② 每个 \(u_n=T_nX_n\) 都满足 PDE 和边界条件
+
+③ linear and homogeneous ⇒ add them (superposition)
+= ③ 线性、齐次 ⇒ 可以相加（叠加）
+
+**General solution:** \[u=\sum_{n=1}^\infty c_n\,e^{-\alpha^2n^2\pi^2t/L^2}\sin\frac{n\pi x}L\]
+= **通解：** \[u=\sum_{n=1}^\infty c_n\,e^{-\alpha^2n^2\pi^2t/L^2}\sin\frac{n\pi x}L\]
+
+**Read:** mode \(n\): fixed shape \(\sin\frac{n\pi x}L\), amplitude decaying like \(e^{-n^2(\cdots)t}\); higher \(n\) dies faster
+= **读法：** 模态 \(n\)：形状固定，是 \(\sin\frac{n\pi x}L\)，振幅按 \(e^{-n^2(\cdots)t}\) 衰减；\(n\) 越大，衰减越快
+
+The initial condition
+= 初始条件
+
+**Sine coefficients of f (L15–16):** \(c_n=\frac2L\int_0^Lf(x)\sin\frac{n\pi x}L\,dx\)
+= **f 的正弦系数（L15–16）：** \(c_n=\frac2L\int_0^Lf(x)\sin\frac{n\pi x}L\,dx\)
+
+② ★ shortcut: if \(f\) is already a sum of sines, read the \(c_n\) off
+= ② ★ 捷径：如果 \(f\) 已经是正弦的和，直接读出 \(c_n\)
+
+\(u_t=2u_{xx}\), \(L=\pi\), \(f=5\sin x-3\sin4x\): \(c_1=5\), \(c_4=-3\), others 0
+= \(u_t=2u_{xx}\)，\(L=\pi\)，\(f=5\sin x-3\sin4x\)：\(c_1=5\)，\(c_4=-3\)，其余为 0
+
+**Check:** mode 4 decays with \(\alpha^2n^2=2\cdot16=32\)
+= **检查：** 模态 4 的衰减率是 \(\alpha^2n^2=2\cdot16=32\)
+
+Example: \(u_t=u_{xx}\), \(L=1\), \(f=4x(1-x)\)
+= 例题：\(u_t=u_{xx}\)，\(L=1\)，\(f=4x(1-x)\)
+
+14.7 ★★ · lecture notes
+= 14.7 ★★ · 讲义
+
+① sine coefficients (computed in [16.5](#s3-c6)):
+= ① 正弦系数（在 [16.5](#s3-c6) 里算出）：
+
+② \(=\frac{32}{\pi^3n^3}\) for odd \(n\), 0 for even \(n\)
+= ② \(n\) 为奇数时 \(=\frac{32}{\pi^3n^3}\)，\(n\) 为偶数时为 0
+
+**Solution:** \[u=\frac{32}{\pi^3}\sum_{n\text{ odd}}\frac{e^{-n^2\pi^2t}\sin n\pi x}{n^3}\]
+= **解：** \[u=\frac{32}{\pi^3}\sum_{n\text{ 为奇数}}\frac{e^{-n^2\pi^2t}\sin n\pi x}{n^3}\]
+
+ends held at 0
+= 两端保持 0
+
+start, <tspan font-style="italic">f</tspan>
+= 初始 <tspan font-style="italic">f</tspan>
+
+<tspan font-style="italic">u</tspan>(<tspan font-style="italic">x</tspan>, <tspan font-style="italic">t</tspan>) at <tspan font-style="italic">t</tspan> = 0.02
+= <tspan font-style="italic">t</tspan> = 0.02 时的 <tspan font-style="italic">u</tspan>(<tspan font-style="italic">x</tspan>, <tspan font-style="italic">t</tspan>)
+
+average
+= 平均值
+
+Above: \(4x(1-x)\) with both ends held at 0. Below: the ramp of [17.1](#s4-c2) in an insulated rod; it flattens toward its average.
+= 上图：两端保持 0 的 \(4x(1-x)\)。下图：[17.1](#s4-c2) 的分段函数，杆两端绝热；它逐渐变平，趋于平均值。
+
+The decay factor \(e^{-n^2\pi^2t}\) of the first three modes. The higher modes are gone almost at once.
+= 前三个模态的衰减因子 \(e^{-n^2\pi^2t}\)。更高的模态几乎立刻就消失了。
+
+**So:** soon \(u\approx\frac{32}{\pi^3}e^{-\pi^2t}\sin\pi x\)
+= **所以：** 很快就有 \(u\approx\frac{32}{\pi^3}e^{-\pi^2t}\sin\pi x\)
+
+Insulated ends and other conditions
+= 两端绝热，以及其他条件
+
+**Insulated:** no heat flows through the end ⇒ \(u_x=0\) there ⇒ \(X'=0\) there
+= **绝热：** 没有热量流过端点 ⇒ 那里 \(u_x=0\) ⇒ 那里 \(X'=0\)
+
+ends
+= 两端
+
+both at 0
+= 都保持 0
+
+both insulated
+= 都绝热
+
+0 left, insulated right
+= 左端 0，右端绝热
+
+insulated left, 0 right
+= 左端绝热，右端 0
+
+① both insulated: \(\lambda=0\) now gives \(X_0=1\) ⇒ a constant term
+= ① 两端都绝热：\(\lambda=0\) 现在给出 \(X_0=1\) ⇒ 多一个常数项
+
+② \(a_n=\frac2L\int_0^Lf\cos\frac{n\pi x}L\,dx\) (cosine coefficients)
+= ② \(a_n=\frac2L\int_0^Lf\cos\frac{n\pi x}L\,dx\)（余弦系数）
+
+**So:** \(u\to\frac{a_0}2=\frac1L\int_0^Lf\,dx\): the average starting temperature
+= **所以：** \(u\to\frac{a_0}2=\frac1L\int_0^Lf\,dx\)：初始温度的平均值
+
+Nonzero end temperatures
+= 两端温度不为 0
+
+14.9 ★★ · from PS5-26
+= 14.9 ★★ · 取自 PS5-26
+
+**Given:** \(u(0,t)=A\), \(u(L,t)=B\): the BCs are not homogeneous, so modes cannot be added directly
+= **已知：** \(u(0,t)=A\)，\(u(L,t)=B\)：边界条件不是齐次的，所以不能直接把模态相加
+
+① steady state: \(u_t=0\) ⇒ \(y''=0\), \(y(0)=A\), \(y(L)=B\)
+= ① 稳态：\(u_t=0\) ⇒ \(y''=0\)，\(y(0)=A\)，\(y(L)=B\)
+
+② \(w=u-y\) solves \(w_t=\alpha^2w_{xx}\) with \(w=0\) at both ends and \(w(x,0)=f-y\)
+= ② \(w=u-y\) 满足 \(w_t=\alpha^2w_{xx}\)，两端 \(w=0\)，而且 \(w(x,0)=f-y\)
+
+③ solve for \(w\) as before; \(u=y+w\to y\)
+= ③ 像前面一样解出 \(w\)；\(u=y+w\to y\)
+
+**Example**
+= **例子**
+
+**Solution:** \(u=x+3e^{-4t}\sin2x\)
+= **解：** \(u=x+3e^{-4t}\sin2x\)
+
+Separation of variables, every time
+= 分离变量，每次都这样做
+
+\(u=XT\); divide; both sides \(=\lambda\)
+= \(u=XT\)；相除；两边都 \(=\lambda\)
+
+BCs → conditions on \(X\)
+= 边界条件 → \(X\) 要满足的条件
+
+three cases → \(\lambda_n\), \(X_n\)
+= 三种情况 → \(\lambda_n\)、\(X_n\)
+
+\(T_n\); add all \(u_n\)
+= \(T_n\)；把所有 \(u_n\) 加起来
+
+IC → Fourier coefficients
+= 初始条件 → 傅里叶系数
+
+ends at 0: sine series; insulated: cosine series with \(\frac{a_0}2\)
+= 两端为 0：正弦级数；两端绝热：余弦级数，带 \(\frac{a_0}2\)
+
+nonzero ends: subtract the steady state first
+= 两端不为 0：先减去稳态解
+
+\(u=\sum c_ne^{-2n^2t}\sin nx\). The initial data is already a sine series: \(c_1=5\), \(c_4=-3\).
+= \(u=\sum c_ne^{-2n^2t}\sin nx\)。初始条件已经是正弦级数：\(c_1=5\)，\(c_4=-3\)。
+
+\(=\frac4{n\pi}\) for odd \(n\), 0 for even \(n\):
+= \(n\) 为奇数时 \(=\frac4{n\pi}\)，\(n\) 为偶数时为 0：
+
+\[u=\frac4\pi\sum_{n\text{ odd}}\frac{e^{-n^2t}\sin nx}n\]
+= \[u=\frac4\pi\sum_{n\text{ 为奇数}}\frac{e^{-n^2t}\sin nx}n\]
+
+Separate \(u_t=u_{xx}+u\) with \(u(0,t)=u(\pi,t)=0\). Write the general solution. What happens as \(t\to\infty\)?
+= 对 \(u_t=u_{xx}+u\) 分离变量，边界条件是 \(u(0,t)=u(\pi,t)=0\)。写出通解。\(t\to\infty\) 时会怎样？
+
+\(\frac{T'}T=\frac{X''}X+1\); with \(\frac{X''}X=\lambda\): \(X_n=\sin nx\), \(\lambda=-n^2\), \(T_n=e^{(1-n^2)t}\).
+= \(\frac{T'}T=\frac{X''}X+1\)；令 \(\frac{X''}X=\lambda\)：\(X_n=\sin nx\)，\(\lambda=-n^2\)，\(T_n=e^{(1-n^2)t}\)。
+
+The \(n=1\) term is constant in time; the rest decay: \(u\to c_1\sin x\).
+= \(n=1\) 的项不随时间变化，其余的都衰减：\(u\to c_1\sin x\)。
+
+Steady state: \(y=2-2x\). \(w=u-y\): ends 0, \(w(x,0)=\sin\pi x\) ⇒ \(w=e^{-\pi^2t}\sin\pi x\).
+= 稳态：\(y=2-2x\)。\(w=u-y\)：两端为 0，\(w(x,0)=\sin\pi x\) ⇒ \(w=e^{-\pi^2t}\sin\pi x\)。
+
+\(u_t=u_{xx}\) with \(u(0,t)=0\) and an insulated right end \(u_x(\pi,t)=0\). Find \(X_n\) and the general solution.
+= \(u_t=u_{xx}\)，左端 \(u(0,t)=0\)，右端绝热，\(u_x(\pi,t)=0\)。求 \(X_n\) 和通解。
+
+\(\lambda\ge0\): only \(X=0\). \(\lambda=-k^2\): \(X(0)=0\) ⇒ \(X=\sin kx\); \(X'(\pi)=k\cos k\pi=0\) ⇒ \(k=n-\frac12\).
+= \(\lambda\ge0\)：只有 \(X=0\)。\(\lambda=-k^2\)：\(X(0)=0\) ⇒ \(X=\sin kx\)；\(X'(\pi)=k\cos k\pi=0\) ⇒ \(k=n-\frac12\)。
+
+with \(c_n=\frac2\pi\int_0^\pi f(x)\sin\frac{(2n-1)x}2\,dx\).
+= 其中 \(c_n=\frac2\pi\int_0^\pi f(x)\sin\frac{(2n-1)x}2\,dx\)。
+
+// ---------- Fourier series ----------
+
+Fourier series
+= 傅里叶级数
+
+Lecture 15 · 傅里叶级数
+= 第 15 讲
+
+**Question:** How do we write a given periodic \(f\) as a sum of cosines and sines?
+= **问题：** 怎样把一个给定的周期函数 \(f\) 写成余弦和正弦的和？
+
+warm-up: separating a new PDE
+= 热身：对一个新的 PDE 分离变量
+
+the formula for period \(2L\)
+= 周期为 \(2L\) 时的公式
+
+why it works: orthogonality
+= 为什么成立：正交性
+
+the recipe
+= 做法
+
+example: a square wave
+= 例题：方波
+
+convergence, and sums of number series
+= 收敛，以及数项级数的和
+
+Integration by parts for Fourier integrals
+= 求傅里叶系数要用的分部积分
+
+tool T6
+= 工具 T6
+
+**Rule:** \(\int u\,dv=uv-\int v\,du\); differentiate the polynomial, integrate the trig function
+= **规则：** \(\int u\,dv=uv-\int v\,du\)；对多项式求导，对三角函数积分
+
+**Two antiderivatives (k ≠ 0):** \[\begin{aligned}&\int x\sin kx\,dx\\&\quad=-\frac{x\cos kx}k+\frac{\sin kx}{k^2}\end{aligned}\] \[\begin{aligned}&\int x\cos kx\,dx\\&\quad=\frac{x\sin kx}k+\frac{\cos kx}{k^2}\end{aligned}\]
+= **两个原函数（k ≠ 0）：** \[\begin{aligned}&\int x\sin kx\,dx\\&\quad=-\frac{x\cos kx}k+\frac{\sin kx}{k^2}\end{aligned}\] \[\begin{aligned}&\int x\cos kx\,dx\\&\quad=\frac{x\sin kx}k+\frac{\cos kx}{k^2}\end{aligned}\]
+
+① on \([0,\pi]\) with \(k=n\) (because \(\sin n\pi=0\), \(\cos n\pi=(-1)^n\))
+= ① 在 \([0,\pi]\) 上取 \(k=n\)（因为 \(\sin n\pi=0\)，\(\cos n\pi=(-1)^n\)）
+
+② for \(x^2\): integrate by parts twice (the boundary terms do most of the work)
+= ② 对 \(x^2\)：分部积分两次（结果大多来自边界项）
+
+Used in [16.1](#s3-c2), [16.2](#s3-c3), [16.5](#s3-c6), [17.6](#s4-c7)
+= 用在 [16.1](#s3-c2)、[16.2](#s3-c3)、[16.5](#s3-c6)、[17.6](#s4-c7)
+
+Values at multiples of \(\pi\)
+= 在 \(\pi\) 的整数倍处的值
+
+tool T7
+= 工具 T7
+
+**n an integer:** \(\sin n\pi=0\) · \(\cos n\pi=(-1)^n\) · \(e^{in\pi}=(-1)^n\) \(1-(-1)^n=\begin{cases}0&n\text{ even}\\2&n\text{ odd}\end{cases}\)
+= **n 是整数：** \(\sin n\pi=0\) · \(\cos n\pi=(-1)^n\) · \(e^{in\pi}=(-1)^n\) · \(1-(-1)^n=\begin{cases}0&n\text{ 为偶数}\\2&n\text{ 为奇数}\end{cases}\)
+
+① half-multiples repeat every 4:
+= ① 在 π/2 的整数倍处，值每 4 个重复一次：
+
+② so \(\sin\frac{n\pi}2\) is \(0\) for even \(n\) and \(1,-1,1,\dots\) for \(n=1,3,5,\dots\)
+= ② 所以 \(\sin\frac{n\pi}2\) 在 \(n\) 为偶数时是 \(0\)，在 \(n=1,3,5,\dots\) 时依次是 \(1,-1,1,\dots\)
+
+Used in [15.6](#s2-c10), [17.1](#s4-c2)
+= 用在 [15.6](#s2-c10)、[17.1](#s4-c2)
+
+Even and odd functions
+= 偶函数和奇函数
+
+tool T8
+= 工具 T8
+
+**Even:** \(f(-x)=f(x)\): \(x^2\), \(|x|\), \(\cos kx\), constants
+= **偶函数：** \(f(-x)=f(x)\)：\(x^2\)、\(|x|\)、\(\cos kx\)、常数
+
+**Odd:** \(f(-x)=-f(x)\): \(x\), \(x^3\), \(\sin kx\)
+= **奇函数：** \(f(-x)=-f(x)\)：\(x\)、\(x^3\)、\(\sin kx\)
+
+**Products:** even·even = even · odd·odd = even · even·odd = odd
+= **乘积：** 偶 × 偶 = 偶 · 奇 × 奇 = 偶 · 偶 × 奇 = 奇
+
+**Symmetric integrals:** \[\int_{-L}^Lf\,dx=\begin{cases}2\int_0^Lf\,dx&f\text{ even}\\0&f\text{ odd}\end{cases}\]
+= **对称区间上的积分：** \[\int_{-L}^Lf\,dx=\begin{cases}2\int_0^Lf\,dx&f\text{ 为偶函数}\\0&f\text{ 为奇函数}\end{cases}\]
+
+① any \(f\) = even part + odd part, e.g. \(x+x^2\)
+= ① 任何 \(f\) = 偶部分 + 奇部分，例如 \(x+x^2\)
+
+Used in [16.3](#s3-c4)
+= 用在 [16.3](#s3-c4)
+
+Warm-up: separate \(u_t=u_{xx}-2xu_x\)
+= 热身：对 \(u_t=u_{xx}-2xu_x\) 分离变量
+
+② divide by \(XT\); \(t\) on the left, \(x\) on the right:
+= ② 除以 \(XT\)；\(t\) 放在左边，\(x\) 放在右边：
+
+**Two ODEs:** \(T'=\lambda T,\qquad X''-2xX'=\lambda X\)
+= **两个 ODE：** \(T'=\lambda T,\qquad X''-2xX'=\lambda X\)
+
+**Note:** the \(X\) equation has a variable coefficient ⇒ series (L12–13; it is Hermite's equation, [Unit 4, practice 3.1](https://sleepycloud-06.github.io/Notes/courses/math-185/unit4-variation-and-series.html#s3-c11))
+= **说明：** \(X\) 的方程系数不是常数 ⇒ 用幂级数解（L12–13；它就是埃尔米特方程，[第 4 单元练习 3.1](https://sleepycloud-06.github.io/Notes/courses/math-185/unit4-variation-and-series.html#s3-c11)）
+
+**Careful:** separation fails if some coefficient mixes \(x\) and \(t\), e.g. a term \(xt\,u\).
+= **注意：** 如果某个系数同时含有 \(x\) 和 \(t\)，例如有一项 \(xt\,u\)，就不能分离。
+
+The formula
+= 公式
+
+**Given:** \(f\) with period \(2L\)
+= **已知：** \(f\) 的周期是 \(2L\)
+
+**Coefficients:** \[a_n=\frac1L\int_{-L}^Lf(x)\cos\frac{n\pi x}L\,dx\] \[b_n=\frac1L\int_{-L}^Lf(x)\sin\frac{n\pi x}L\,dx\]
+= **系数：** \[a_n=\frac1L\int_{-L}^Lf(x)\cos\frac{n\pi x}L\,dx\] \[b_n=\frac1L\int_{-L}^Lf(x)\sin\frac{n\pi x}L\,dx\]
+
+\(L\): **half** the period: period 2 ⇒ \(L=1\); period \(2\pi\) ⇒ \(L=\pi\)
+= \(L\)：周期的**一半**：周期 2 ⇒ \(L=1\)；周期 \(2\pi\) ⇒ \(L=\pi\)
+
+\(\frac{a_0}2\): the average of \(f\) over one period; writing it as \(\frac{a_0}2\) lets one formula cover \(n=0\)
+= \(\frac{a_0}2\)：\(f\) 在一个周期上的平均值；写成 \(\frac{a_0}2\)，同一个公式就能包括 \(n=0\)
+
+Why it works: orthogonality
+= 为什么成立：正交性
+
+**Write:** \(C_n=\cos\frac{n\pi x}L\), \(S_n=\sin\frac{n\pi x}L\); integrals over \([-L,L]\)
+= **记：** \(C_n=\cos\frac{n\pi x}L\)，\(S_n=\sin\frac{n\pi x}L\)；积分都在 \([-L,L]\) 上
+
+① multiply the series by \(C_m\) and integrate
+= ① 级数乘以 \(C_m\)，再积分
+
+② every term is 0 except \(n=m\): \(\int fC_m\,dx=a_mL\)
+= ② 除了 \(n=m\)，每一项都是 0：\(\int fC_m\,dx=a_mL\)
+
+**So:** \(a_m=\frac1L\int fC_m\,dx\); the same with \(S_m\) gives \(b_m\)
+= **所以：** \(a_m=\frac1L\int fC_m\,dx\)；换成 \(S_m\)，同样得到 \(b_m\)
+
+**Picture:** like \(v_1=\mathbf v\cdot\mathbf e_1\) for \(\mathbf v=v_1\mathbf e_1+v_2\mathbf e_2+v_3\mathbf e_3\): \(\int fg\,dx\) is a dot product for functions
+= **类比：** 就像对 \(\mathbf v=v_1\mathbf e_1+v_2\mathbf e_2+v_3\mathbf e_3\) 有 \(v_1=\mathbf v\cdot\mathbf e_1\)：\(\int fg\,dx\) 是函数之间的点积
+
+**Fourier coefficients**
+= **傅里叶系数**
+
+find the period \(2L\), so \(L\)
+= 找出周期 \(2L\)，从而得到 \(L\)
+
+\(a_0\) on its own (no trig in the integrand)
+= \(a_0\) 单独算（被积函数里没有三角函数）
+
+\(a_n\), \(b_n\): split a piecewise \(f\); by parts for \(x\cdot\)trig ([T6](#s2-c2))
+= \(a_n\)、\(b_n\)：分段的 \(f\) 分段积；\(x\cdot\) 三角函数用分部积分（[T6](#s2-c2)）
+
+simplify with \(\sin n\pi=0\), \(\cos n\pi=(-1)^n\) ([T7](#s2-c3))
+= 用 \(\sin n\pi=0\)、\(\cos n\pi=(-1)^n\) 化简（[T7](#s2-c3)）
+
+write the series; list the first nonzero terms as a check
+= 写出级数；列出前几个非零项作检查
+
+**Careful:** the general \(a_n\) usually divides by \(n\), so it cannot give \(a_0\).
+= **注意：** 一般的 \(a_n\) 分母里通常有 \(n\)，所以不能用它得到 \(a_0\)。
+
+Example: a square wave
+= 例题：方波
+
+15.5 ★★ · lecture notes
+= 15.5 ★★ · 讲义
+
+**Given:** \(f=0\) on \([-1,0)\), \(f=1\) on \([0,1)\), period 2 ⇒ \(L=1\)
+= **已知：** 在 \([-1,0)\) 上 \(f=0\)，在 \([0,1)\) 上 \(f=1\)，周期 2 ⇒ \(L=1\)
+
+① on \([-1,0)\) the integrand is 0: only \(\int_0^1\) remains
+= ① 在 \([-1,0)\) 上被积函数是 0：只剩下 \(\int_0^1\)
+
+② \(b_n=\frac2{n\pi}\) for odd \(n\), 0 for even \(n\)
+= ② \(n\) 为奇数时 \(b_n=\frac2{n\pi}\)，\(n\) 为偶数时为 0
+
+**Fourier series:** \[\begin{aligned}f(x)&=\frac12+\frac2\pi\Big(\sin\pi x\\&\quad+\frac{\sin3\pi x}3\\&\quad+\frac{\sin5\pi x}5+\cdots\Big)\end{aligned}\]
+= **傅里叶级数：** \[\begin{aligned}f(x)&=\frac12+\frac2\pi\Big(\sin\pi x\\&\quad+\frac{\sin3\pi x}3\\&\quad+\frac{\sin5\pi x}5+\cdots\Big)\end{aligned}\]
+
+4 sine terms
+= 4 个正弦项
+
+25 sine terms
+= 25 个正弦项
+
+partial sum
+= 部分和
+
+square wave
+= 方波
+
+At a jump the sums pass through the middle (open dots). The overshoot beside it gets narrower, but not lower.
+= 在跳跃点，部分和穿过中点（空心点）。旁边的过冲会变窄，但不会变低。
+
+Convergence, and sums of number series
+= 收敛，以及数项级数的和
+
+**Where the series converges:** \(f\) continuous at \(x\) ⇒ the series gives \(f(x)\) a jump at \(x\) ⇒ the average of the left and right limits
+= **级数收敛到哪里：** \(f\) 在 \(x\) 处连续 ⇒ 级数给出 \(f(x)\)；\(x\) 是跳跃点 ⇒ 级数给出左右极限的平均值
+
+① ★★ square wave at \(x=\frac12\), where \(f=1\)
+= ① ★★ 方波在 \(x=\frac12\) 处，那里 \(f=1\)
+
+② \(\sin\frac{n\pi}2\): 0 for even \(n\); \(1,-1,1,\dots\) for \(n=1,3,5,\dots\) ([T7](#s2-c3))
+= ② \(\sin\frac{n\pi}2\)：\(n\) 为偶数时是 0；\(n=1,3,5,\dots\) 时依次是 \(1,-1,1,\dots\)（[T7](#s2-c3)）
+
+**Leibniz series:** \(\frac\pi4=1-\frac13+\frac15-\frac17+\cdots\)
+= **莱布尼茨级数：** \(\frac\pi4=1-\frac13+\frac15-\frac17+\cdots\)
+
+**Check:** at the jump \(x=0\) every sine is 0: the series gives \(\frac12\), the average of 0 and 1
+= **检查：** 在跳跃点 \(x=0\)，每个正弦都是 0：级数给出 \(\frac12\)，正是 0 和 1 的平均值
+
+**Careful:** the notes (p. 81) say \(\sin\frac{n\pi}2\) is 1 for even \(n\) and −1 for odd \(n\); see ②.
+= **注意：** 讲义（第 81 页）说 \(\sin\frac{n\pi}2\) 在 \(n\) 为偶数时是 1，在 \(n\) 为奇数时是 −1；正确的见 ②。
+
+Period 2L
+= 周期 2L
+
+\(a_n=\frac1L\int_{-L}^Lf\cos\frac{n\pi x}L\), \(b_n=\frac1L\int_{-L}^Lf\sin\frac{n\pi x}L\), constant term \(\frac{a_0}2\)
+= \(a_n=\frac1L\int_{-L}^Lf\cos\frac{n\pi x}L\)，\(b_n=\frac1L\int_{-L}^Lf\sin\frac{n\pi x}L\)，常数项 \(\frac{a_0}2\)
+
+The main points
+= 要点
+
+orthogonality: multiply by one basis function and integrate
+= 正交性：乘以一个基函数，再积分
+
+\(L\) is half the period; \(a_0\) separately
+= \(L\) 是周期的一半；\(a_0\) 单独算
+
+jumps: the average; plug in a point to sum a number series
+= 跳跃点：取平均值；代入一个点，就能求数项级数的和
+
+Find the Fourier series of \(|x|\) on \([-\pi,\pi]\), extended with period \(2\pi\). Evaluate it at \(x=0\).
+= 把 \([-\pi,\pi]\) 上的 \(|x|\) 以周期 \(2\pi\) 延拓，求它的傅里叶级数，再求级数在 \(x=0\) 处的值。
+
+Even ⇒ \(b_n=0\); \(a_0=\frac2\pi\int_0^\pi x\,dx=\pi\);
+= 偶函数 ⇒ \(b_n=0\)；\(a_0=\frac2\pi\int_0^\pi x\,dx=\pi\)；
+
+At \(x=0\) (continuous): \(\sum_{n\text{ odd}}\frac1{n^2}=\frac{\pi^2}8\).
+= 在 \(x=0\)（连续点）：\(\sum_{n\text{ 为奇数}}\frac1{n^2}=\frac{\pi^2}8\)。
+
+\(f=-1\) on \((-\pi,0)\), \(f=1\) on \((0,\pi)\). Find its Fourier series and evaluate it at \(x=\frac\pi2\) and \(x=0\).
+= 在 \((-\pi,0)\) 上 \(f=-1\)，在 \((0,\pi)\) 上 \(f=1\)。求它的傅里叶级数，再求级数在 \(x=\frac\pi2\) 和 \(x=0\) 处的值。
+
+Odd ⇒ \(a_n=0\); \(b_n=\frac2\pi\int_0^\pi\sin nx\,dx=\frac{2(1-(-1)^n)}{n\pi}\).
+= 奇函数 ⇒ \(a_n=0\)；\(b_n=\frac2\pi\int_0^\pi\sin nx\,dx=\frac{2(1-(-1)^n)}{n\pi}\)。
+
+At \(\frac\pi2\): \(\frac\pi4=1-\frac13+\frac15-\cdots\). At the jump \(x=0\): 0, the average of \(-1\) and 1.
+= 在 \(\frac\pi2\)：\(\frac\pi4=1-\frac13+\frac15-\cdots\)。在跳跃点 \(x=0\)：0，正是 \(-1\) 和 1 的平均值。
+
+\(f=2\) on \((-1,0)\) and \(f=x\) on \([0,1)\), with period 2. What does its Fourier series give at \(x=0,\ \frac12,\ 1,\ \frac52\)? What is the constant term?
+= 在 \((-1,0)\) 上 \(f=2\)，在 \([0,1)\) 上 \(f=x\)，周期为 2。它的傅里叶级数在 \(x=0,\ \frac12,\ 1,\ \frac52\) 处各给出什么？常数项是多少？
+
+\(x=0\): a jump from 2 to 0, so the average, \(1\).
+= \(x=0\)：从 2 跳到 0，所以是平均值 \(1\)。
+
+\(x=\frac12\): continuous there, so \(\frac12\).
+= \(x=\frac12\)：在那里连续，所以是 \(\frac12\)。
+
+\(x=1\): from the left 1. From the right it repeats the start at \(-1\), so 2. The average is \(\frac32\).
+= \(x=1\)：从左边看是 1。从右边看，它重复 \(-1\) 处的开头，所以是 2。平均值是 \(\frac32\)。
+
+\(x=\frac52=\frac12+2\): the same as \(x=\frac12\), so \(\frac12\).
+= \(x=\frac52=\frac12+2\)：和 \(x=\frac12\) 一样，所以是 \(\frac12\)。
+
+The constant term is the average of \(f\) over one period: \(\frac12\big(2+\frac12\big)=\frac54\).
+= 常数项是 \(f\) 在一个周期上的平均值：\(\frac12\big(2+\frac12\big)=\frac54\)。
+
+// ---------- Even, odd, sine and cosine series ----------
+
+Even, odd, sine and cosine series
+= 奇偶性、正弦级数和余弦级数
+
+Lecture 16 · 奇偶性、正弦与余弦级数
+= 第 16 讲
+
+**Question:** How does symmetry save work, and what do we do when \(f\) is given only on \([0,L]\)?
+= **问题：** 对称性怎样减少计算？如果 \(f\) 只在 \([0,L]\) 上给出，怎么办？
+
+warm-up 1: \(f=x\) on \([-\pi,\pi)\)
+= 热身 1：\([-\pi,\pi)\) 上的 \(f=x\)
+
+warm-up 2: \(x^2\), and \(\sum\frac1{n^2}=\frac{\pi^2}6\)
+= 热身 2：\(x^2\)，以及 \(\sum\frac1{n^2}=\frac{\pi^2}6\)
+
+the even/odd shortcut
+= 奇偶性的捷径
+
+functions on \([0,L]\): two extensions, two series
+= \([0,L]\) 上的函数：两种延拓，两种级数
+
+example: \(4x(1-x)\) on \((0,1)\)
+= 例题：\((0,1)\) 上的 \(4x(1-x)\)
+
+which series does a PDE need?
+= PDE 需要哪种级数？
+
+Warm-up 1: \(f=x\) on \([-\pi,\pi)\), \(L=\pi\)
+= 热身 1：\([-\pi,\pi)\) 上的 \(f=x\)，\(L=\pi\)
+
+16.1 ★★ · lecture notes
+= 16.1 ★★ · 讲义
+
+① \(x\) is odd ⇒ every \(a_n=0\) (including \(a_0\))
+= ① \(x\) 是奇函数 ⇒ 所有 \(a_n=0\)（包括 \(a_0\)）
+
+② \(x\sin nx\) is even ⇒ twice the integral over \([0,\pi]\); use [T6](#s2-c2)
+= ② \(x\sin nx\) 是偶函数 ⇒ 等于 \([0,\pi]\) 上积分的两倍；用 [T6](#s2-c2)
+
+**Fourier series:** \[\begin{aligned}x&=2\Big(\sin x-\frac{\sin2x}2\\&\quad+\frac{\sin3x}3-\cdots\Big)\end{aligned}\]
+= **傅里叶级数：** \[\begin{aligned}x&=2\Big(\sin x-\frac{\sin2x}2\\&\quad+\frac{\sin3x}3-\cdots\Big)\end{aligned}\]
+
+**Check:** at \(x=\pi\) (a jump from \(\pi\) to \(-\pi\)) every term is 0 = the average
+= **检查：** 在 \(x=\pi\)（从 \(\pi\) 跳到 \(-\pi\)），每一项都是 0 = 平均值
+
+Warm-up 2: \(g=x^2\) on \([-\pi,\pi)\)
+= 热身 2：\([-\pi,\pi)\) 上的 \(g=x^2\)
+
+16.2 ★★ · lecture notes
+= 16.2 ★★ · 讲义
+
+① even ⇒ every \(b_n=0\)
+= ① 偶函数 ⇒ 所有 \(b_n=0\)
+
+② \(a_0=\frac2\pi\int_0^\pi x^2dx=\frac{2\pi^2}3\) ⇒ constant term \(\frac{\pi^2}3\)
+= ② \(a_0=\frac2\pi\int_0^\pi x^2dx=\frac{2\pi^2}3\) ⇒ 常数项 \(\frac{\pi^2}3\)
+
+③ by parts twice:
+= ③ 分部积分两次：
+
+**Fourier series:** \[x^2=\frac{\pi^2}3+\sum_{n\ge1}\frac{4(-1)^n}{n^2}\cos nx\]
+= **傅里叶级数：** \[x^2=\frac{\pi^2}3+\sum_{n\ge1}\frac{4(-1)^n}{n^2}\cos nx\]
+
+④ at \(x=\pi\) (continuous), \(\cos n\pi=(-1)^n\): \(\pi^2=\frac{\pi^2}3+\sum\frac4{n^2}\)
+= ④ 在 \(x=\pi\)（连续点），\(\cos n\pi=(-1)^n\)：\(\pi^2=\frac{\pi^2}3+\sum\frac4{n^2}\)
+
+**A famous sum:** \(\sum_{n\ge1}\frac1{n^2}=\frac{\pi^2}6\)
+= **一个著名的和：** \(\sum_{n\ge1}\frac1{n^2}=\frac{\pi^2}6\)
+
+partial sum, n ≤ 5
+= 部分和，n ≤ 5
+
+periodic extension
+= 周期延拓
+
+The extension of \(x\) jumps, so its series converges slowly. That of \(x^2\) is continuous, and a few terms are enough.
+= \(x\) 的延拓有跳跃，所以它的级数收敛得慢。\(x^2\) 的延拓是连续的，几项就够了。
+
+The even/odd shortcut
+= 奇偶性的捷径
+
+**\(f\) even:** \(f\sin\) is odd ⇒ \(b_n=0\); \(f\cos\) is even ⇒ half the interval:
+= **\(f\) 是偶函数：** \(f\sin\) 是奇函数 ⇒ \(b_n=0\)；\(f\cos\) 是偶函数 ⇒ 只算半个区间：
+
+**\(f\) odd:** \(f\cos\) is odd ⇒ \(a_n=0\) (also \(a_0\)); \(f\sin\) is even:
+= **\(f\) 是奇函数：** \(f\cos\) 是奇函数 ⇒ \(a_n=0\)（\(a_0\) 也是）；\(f\sin\) 是偶函数：
+
+**Neither:** split into even + odd parts, e.g. \(x+x^2\) ([practice 3.3](#s3-c10))
+= **都不是：** 拆成偶部分 + 奇部分，例如 \(x+x^2\)（[练习 3.3](#s3-c10)）
+
+Functions given only on \([0,L]\)
+= 只在 \([0,L]\) 上给出的函数
+
+**Situation:** a PDE gives \(f\) only for \(0\lt x\lt L\) (the rod); we may choose its values on \((-L,0)\)
+= **情形：** PDE 只对 \(0\lt x\lt L\)（杆上）给出 \(f\)；它在 \((-L,0)\) 上的值可以由我们选
+
+**Odd ext.:** ⇒ **Fourier sine series** \(\sum b_n\sin\frac{n\pi x}L\), \(b_n=\frac2L\int_0^Lf\sin\frac{n\pi x}L\)
+= **奇延拓：** ⇒ **傅里叶正弦级数**（Fourier sine series）\(\sum b_n\sin\frac{n\pi x}L\)，\(b_n=\frac2L\int_0^Lf\sin\frac{n\pi x}L\)
+
+**Even ext.:** ⇒ **Fourier cosine series** \(\frac{a_0}2+\sum a_n\cos\frac{n\pi x}L\), \(a_n=\frac2L\int_0^Lf\cos\frac{n\pi x}L\)
+= **偶延拓：** ⇒ **傅里叶余弦级数**（Fourier cosine series）\(\frac{a_0}2+\sum a_n\cos\frac{n\pi x}L\)，\(a_n=\frac2L\int_0^Lf\cos\frac{n\pi x}L\)
+
+**So:** both equal \(f\) on \((0,L)\); they differ outside
+= **所以：** 在 \((0,L)\) 上两个级数都等于 \(f\)；在外面它们不同
+
+odd extension: sine series
+= 奇延拓：正弦级数
+
+even extension: cosine series
+= 偶延拓：余弦级数
+
+partial sum, n ≤ 6
+= 部分和，n ≤ 6
+
+extension
+= 延拓
+
+The function \(x\), given only on the shaded interval. The two series agree there and differ outside.
+= 函数 \(x\) 只在阴影区间上给出。两个级数在那里一致，在外面不同。
+
+Example: \(f=4x(1-x)\) on \((0,1)\), \(L=1\)
+= 例题：\((0,1)\) 上的 \(f=4x(1-x)\)，\(L=1\)
+
+16.5 ★★ · lecture notes
+= 16.5 ★★ · 讲义
+
+① pieces (by parts):
+= ① 各部分的积分（分部积分）：
+
+② subtract and multiply by \(2\cdot4\):
+= ② 相减，再乘以 \(2\cdot4\)：
+
+**Sine series coefficients:** \(b_n=\frac{16\big(1-(-1)^n\big)}{\pi^3n^3}\)
+= **正弦级数的系数：** \(b_n=\frac{16\big(1-(-1)^n\big)}{\pi^3n^3}\)
+
+③ cosine series, the same way:
+= ③ 余弦级数，做法相同：
+
+**Cosine series coefficients:** \[a_0=\frac43\] \[a_n=\frac{-8\big(1+(-1)^n\big)}{\pi^2n^2}\]
+= **余弦级数的系数：** \[a_0=\frac43\] \[a_n=\frac{-8\big(1+(-1)^n\big)}{\pi^2n^2}\]
+
+Used in [14.7](#s1-c8) (heat) and [17.5](#s4-c6) (wave)
+= 用在 [14.7](#s1-c8)（热方程）和 [17.5](#s4-c6)（波动方程）
+
+Which series does a PDE need?
+= PDE 需要哪种级数？
+
+**Ends at 0:** \(X_n=\sin\frac{n\pi x}L\) ⇒ sine series of the initial data
+= **两端为 0：** \(X_n=\sin\frac{n\pi x}L\) ⇒ 把初始条件写成正弦级数
+
+**Insulated:** \(X_n=\cos\frac{n\pi x}L\) ⇒ cosine series, with \(\frac{a_0}2\)
+= **两端绝热：** \(X_n=\cos\frac{n\pi x}L\) ⇒ 余弦级数，带 \(\frac{a_0}2\)
+
+**Rule:** the boundary conditions choose \(X_n\); \(X_n\) chooses the series
+= **规则：** 边界条件决定 \(X_n\)；\(X_n\) 决定用哪种级数
+
+odd \(f\): only \(b_n\); even \(f\): only \(a_n\); both with \(\frac2L\int_0^L\)
+= 奇函数 \(f\)：只有 \(b_n\)；偶函数 \(f\)：只有 \(a_n\)；两者都用 \(\frac2L\int_0^L\)
+
+\(f\) on \([0,L]\): odd extension → sine series; even → cosine series
+= \([0,L]\) 上的 \(f\)：奇延拓 → 正弦级数；偶延拓 → 余弦级数
+
+the PDE's \(X_n\) decides which series
+= 用哪种级数，由 PDE 的 \(X_n\) 决定
+
+Find the Fourier sine series of \(f(x)=x\) on \((0,1)\).
+= 求 \((0,1)\) 上 \(f(x)=x\) 的傅里叶正弦级数。
+
+Valid on \((0,1)\):
+= 在 \((0,1)\) 上成立：
+
+Find the Fourier cosine series of \(f(x)=1-x\) on \((0,1)\).
+= 求 \((0,1)\) 上 \(f(x)=1-x\) 的傅里叶余弦级数。
+
+\(a_0=2\int_0^1(1-x)\,dx=1\). By parts:
+= \(a_0=2\int_0^1(1-x)\,dx=1\)。分部积分：
+
+\[\begin{aligned}a_n&=2\int_0^1(1-x)\cos n\pi x\,dx\\&=\frac{2(1-(-1)^n)}{n^2\pi^2}\end{aligned}\] \[1-x=\frac12+\frac4{\pi^2}\sum_{n\text{ odd}}\frac{\cos n\pi x}{n^2}\]
+= \[\begin{aligned}a_n&=2\int_0^1(1-x)\cos n\pi x\,dx\\&=\frac{2(1-(-1)^n)}{n^2\pi^2}\end{aligned}\] \[1-x=\frac12+\frac4{\pi^2}\sum_{n\text{ 为奇数}}\frac{\cos n\pi x}{n^2}\]
+
+Write down the Fourier series of \(x+x^2\) on \([-\pi,\pi)\) without integrating.
+= 不用积分，直接写出 \([-\pi,\pi)\) 上 \(x+x^2\) 的傅里叶级数。
+
+Coefficients are linear in \(f\): add the series of [16.1](#s3-c2) and 16.2.
+= 系数对 \(f\) 是线性的：把 [16.1](#s3-c2) 和 16.2 的级数加起来。
+
+// ---------- The wave equation ----------
+
+The wave equation
+= 波动方程
+
+Lecture 17 · 波动方程
+= 第 17 讲
+
+**Question:** How does a string fixed at both ends vibrate?
+= **问题：** 两端固定的弦怎样振动？
+
+warm-up: sine and cosine series of a piecewise \(f\)
+= 热身：分段函数 \(f\) 的正弦级数和余弦级数
+
+the problem: position and velocity at \(t=0\)
+= 问题：\(t=0\) 时的位置和速度
+
+separation: the same \(X_n\), a new \(T_n\)
+= 分离变量：\(X_n\) 不变，\(T_n\) 是新的
+
+matching both initial conditions
+= 用两个初始条件定系数
+
+example: a plucked string
+= 例题：拨动的弦
+
+example: with a starting velocity
+= 例题：有初始速度
+
+heat versus wave
+= 热方程和波动方程对比
+
+Warm-up: a piecewise function
+= 热身：分段函数
+
+17.1 ★★★ · lecture notes
+= 17.1 ★★★ · 讲义
+
+**Given:** \(f=0\) on \((0,1]\), \(f=2-x\) on \((1,2)\); \(L=2\), so \(\frac2L=1\)
+= **已知：** 在 \((0,1]\) 上 \(f=0\)，在 \((1,2)\) 上 \(f=2-x\)；\(L=2\)，所以 \(\frac2L=1\)
+
+① only \(\int_1^2\) survives; by parts with \(u=2-x\):
+= ① 只剩下 \(\int_1^2\)；取 \(u=2-x\) 分部积分：
+
+② cosine series:
+= ② 余弦级数：
+
+**Check:** \(n=1\): \(b_1=\frac4{\pi^2}\) (directly: \(\frac2{\pi^2}(0+2)\))
+= **检查：** \(n=1\)：\(b_1=\frac4{\pi^2}\)（直接代入：\(\frac2{\pi^2}(0+2)\)）
+
+**Note:** \(\sin\frac{n\pi}2\), \(\cos\frac{n\pi}2\) stay as they are; they repeat every 4 ([T7](#s2-c3))
+= **说明：** \(\sin\frac{n\pi}2\)、\(\cos\frac{n\pi}2\) 保留原样；它们每 4 个重复一次（[T7](#s2-c3)）
+
+\(u\): vertical displacement of a string fixed at both ends
+= \(u\)：两端固定的弦在竖直方向的位移
+
+**Two ICs:** second order in \(t\) ⇒ starting position \(f\) and starting velocity \(g\)
+= **两个初始条件：** 对 \(t\) 是二阶 ⇒ 初始位置 \(f\) 和初始速度 \(g\)
+
+Separation
+= 分离变量
+
+① \(u=XT\), divide by \(v^2XT\):
+= ① \(u=XT\)，除以 \(v^2XT\)：
+
+② same \(X\) problem as heat ⇒ \(\lambda_n=-\frac{n^2\pi^2}{L^2}\), \(X_n=\sin\frac{n\pi x}L\)
+= ② \(X\) 的问题和热方程一样 ⇒ \(\lambda_n=-\frac{n^2\pi^2}{L^2}\)，\(X_n=\sin\frac{n\pi x}L\)
+
+③ time: \(T_n''+\big(\frac{vn\pi}L\big)^2T_n=0\): simple harmonic motion
+= ③ 时间部分：\(T_n''+\big(\frac{vn\pi}L\big)^2T_n=0\)：简谐运动
+
+**General solution:** \[\begin{aligned}u=\sum_{n=1}^\infty\Big[&a_n\cos\frac{vn\pi t}L\\&+b_n\sin\frac{vn\pi t}L\Big]\sin\frac{n\pi x}L\end{aligned}\]
+= **通解：** \[\begin{aligned}u=\sum_{n=1}^\infty\Big[&a_n\cos\frac{vn\pi t}L\\&+b_n\sin\frac{vn\pi t}L\Big]\sin\frac{n\pi x}L\end{aligned}\]
+
+Matching the initial conditions
+= 用初始条件定系数
+
+① position, \(t=0\): \(\sum a_n\sin\frac{n\pi x}L=f\)
+= ① 位置，\(t=0\)：\(\sum a_n\sin\frac{n\pi x}L=f\)
+
+② velocity: differentiate in \(t\), then \(t=0\) (chain rule gives the factor \(\frac{vn\pi}L\))
+= ② 速度：先对 \(t\) 求导，再令 \(t=0\)（链式法则给出因子 \(\frac{vn\pi}L\)）
+
+**Velocity coefficients:** \[b_n\cdot\frac{vn\pi}L=\frac2L\int_0^Lg(x)\sin\frac{n\pi x}L\,dx\]
+= **由速度得到的系数：** \[b_n\cdot\frac{vn\pi}L=\frac2L\int_0^Lg(x)\sin\frac{n\pi x}L\,dx\]
+
+**Careful:** \(b_n\) is the sine coefficient of \(g\) **divided by** \(\frac{vn\pi}L\).
+= **注意：** \(b_n\) 是 \(g\) 的正弦系数**再除以** \(\frac{vn\pi}L\)。
+
+Example 1: a plucked string
+= 例题 1：拨动的弦
+
+17.5 ★★ · lecture notes
+= 17.5 ★★ · 讲义
+
+**Given:** \(u_{tt}=u_{xx}\), \(L=1\), \(f=4x(1-x)\), \(g=0\)
+= **已知：** \(u_{tt}=u_{xx}\)，\(L=1\)，\(f=4x(1-x)\)，\(g=0\)
+
+② \(a_n\) = sine coefficients of \(4x(1-x)\) ([16.5](#s3-c6)) \(=\frac{16(1-(-1)^n)}{n^3\pi^3}\)
+= ② \(a_n\) = \(4x(1-x)\) 的正弦系数（[16.5](#s3-c6)）\(=\frac{16(1-(-1)^n)}{n^3\pi^3}\)
+
+**Solution:** \[u=\frac{32}{\pi^3}\sum_{n\text{ odd}}\frac{\cos(n\pi t)\sin(n\pi x)}{n^3}\]
+= **解：** \[u=\frac{32}{\pi^3}\sum_{n\text{ 为奇数}}\frac{\cos(n\pi t)\sin(n\pi x)}{n^3}\]
+
+starting position
+= 初始位置
+
+The plucked string flips down and comes back, with period 2.
+= 拨动的弦翻到下面，再翻回来，周期是 2。
+
+**So:** the string flips down and back with period \(\frac{2L}v=2\)
+= **所以：** 弦翻下去，再翻回来，周期是 \(\frac{2L}v=2\)
+
+**Careful:** the notes (p. 93) write \(\frac22\int_0^1\); with \(L=1\) it is \(\frac21\int_0^1\).
+= **注意：** 讲义（第 93 页）写的是 \(\frac22\int_0^1\)；\(L=1\) 时应为 \(\frac21\int_0^1\)。
+
+Example 2: the same \(f\), with \(g=5x\)
+= 例题 2：同样的 \(f\)，加上 \(g=5x\)
+
+17.6 ★★ · lecture notes
+= 17.6 ★★ · 讲义
+
+① \(a_n\) unchanged (they come from \(f\))
+= ① \(a_n\) 不变（它们来自 \(f\)）
+
+② \(v=L=1\): the factor is \(n\pi\); use [16.5](#s3-c6)①:
+= ② \(v=L=1\)：因子是 \(n\pi\)；用 [16.5](#s3-c6)①：
+
+**Velocity coefficients:** \(b_n=\frac{-10(-1)^n}{n^2\pi^2}\)
+= **由速度得到的系数：** \(b_n=\frac{-10(-1)^n}{n^2\pi^2}\)
+
+**So:** together:
+= **所以：** 合在一起：
+
+With the initial velocity \(5x\) the right side moves up faster, and the motion is no longer symmetric.
+= 有了初始速度 \(5x\)，右边向上运动得更快，整个运动不再对称。
+
+**Careful:** the notes (p. 94) drop the factor 2 in front of the integral (their final \(b_n\) is right), and later write \(u_t(x,0)=x\) for \(5x\).
+= **注意：** 讲义（第 94 页）漏掉了积分前面的因子 2（最后的 \(b_n\) 是对的），后面又写了 \(u_t(x,0)=x\)，应为 \(5x\)。
+
+Heat versus wave
+= 热方程和波动方程对比
+
+heat
+= 热方程
+
+wave
+= 波动方程
+
+time ODE
+= 时间方程
+
+each mode
+= 每个模态
+
+decays
+= 衰减
+
+oscillates
+= 振荡
+
+initial data
+= 初始条件
+
+temperature
+= 温度
+
+position, velocity
+= 位置、速度
+
+long run
+= 长期行为
+
+0 (or the average)
+= 0（或平均值）
+
+repeats, period \(\frac{2L}v\)
+= 重复，周期 \(\frac{2L}v\)
+
+**Both:** \(X_n=\sin k_nx\), \(k_n=\frac{n\pi}L\)
+= **共同点：** \(X_n=\sin k_nx\)，\(k_n=\frac{n\pi}L\)
+
+**Meaning:** each term is a standing wave; mode \(n\) vibrates \(n\) times as fast as mode 1 (overtones)
+= **含义：** 每一项都是一个驻波；模态 \(n\) 的频率是模态 1 的 \(n\) 倍（泛音）
+
+Wave solution
+= 波动方程的解
+
+\[\begin{aligned}u=\sum\big[&a_n\cos\omega_nt\\&+b_n\sin\omega_nt\big]\sin\frac{n\pi x}L\end{aligned}\] \(\omega_n=\frac{vn\pi}L\) \(a_n\) = sine coefficients of \(f\) · \(b_n\omega_n\) = sine coefficients of \(g\)
+= \[\begin{aligned}u=\sum\big[&a_n\cos\omega_nt\\&+b_n\sin\omega_nt\big]\sin\frac{n\pi x}L\end{aligned}\] \(\omega_n=\frac{vn\pi}L\) · \(a_n\) = \(f\) 的正弦系数 · \(b_n\omega_n\) = \(g\) 的正弦系数
+
+piecewise \(f\): integrate only the nonzero pieces
+= 分段的 \(f\)：只积不为 0 的几段
+
+modes oscillate forever; period \(\frac{2L}v\)
+= 模态永远振荡；周期 \(\frac{2L}v\)
+
+\(a_3=1\), others 0. \(u_t(x,0)=\sum2nb_n\sin nx\) \(=6\sin2x\) ⇒ \(4b_2=6\), \(b_2=\frac32\).
+= \(a_3=1\)，其余为 0。\(u_t(x,0)=\sum2nb_n\sin nx\) \(=6\sin2x\) ⇒ \(4b_2=6\)，\(b_2=\frac32\)。
+
+\[u=\frac4\pi\sum_{n\text{ odd}}\frac{\sin nt\,\sin nx}{n^2}\]
+= \[u=\frac4\pi\sum_{n\text{ 为奇数}}\frac{\sin nt\,\sin nx}{n^2}\]
+
+Separate \(u_{tt}=u_{xx}-u\) with \(u(0,t)=u(\pi,t)=0\). Which frequencies appear?
+= 对 \(u_{tt}=u_{xx}-u\) 分离变量，边界条件是 \(u(0,t)=u(\pi,t)=0\)。会出现哪些频率？
+
+Frequencies \(\sqrt2,\sqrt5,\sqrt{10},\dots\): not whole multiples of the lowest.
+= 频率是 \(\sqrt2,\sqrt5,\sqrt{10},\dots\)：不是最低频率的整数倍。
+
+// ---------- Complex Fourier series ----------
+
+Complex Fourier series
+= 复傅里叶级数
+
+Lecture 18 · 复傅里叶级数
+= 第 18 讲
+
+**Question:** Can one formula replace \(a_n\) and \(b_n\), and what do the coefficients mean?
+= **问题：** 能不能用一个公式代替 \(a_n\) 和 \(b_n\)？这些系数有什么含义？
+
+warm-up: a wave with \(L=\pi\), three set-ups
+= 热身：\(L=\pi\) 的波动方程，三种初始条件
+
+integrating \(e^{ax}\sin nx\) in one step
+= 一步算出 \(e^{ax}\sin nx\) 的积分
+
+amplitude, phase, complex waves
+= 振幅、相位、复数形式的波
+
+the complex series
+= 复级数
+
+why: orthogonality of \(e^{inx}\)
+= 为什么：\(e^{inx}\) 的正交性
+
+example: \(f=x\)
+= 例题：\(f=x\)
+
+complex ↔ real
+= 复系数 ↔ 实系数
+
+what the coefficients measure
+= 系数衡量的是什么
+
+Warm-up: \(u_{tt}=16u_{xx}\), \(u(0,t)=0=u(\pi,t)\)
+= 热身：\(u_{tt}=16u_{xx}\)，\(u(0,t)=0=u(\pi,t)\)
+
+18.1 ★★★ · lecture notes
+= 18.1 ★★★ · 讲义
+
+**Set-up:** \(v=4\), \(L=\pi\) ⇒ \(\omega_n=4n\)
+= **准备：** \(v=4\)，\(L=\pi\) ⇒ \(\omega_n=4n\)
+
+① \(b_n=0\); \(a_n\) via [18.2](#s5-c3):
+= ① \(b_n=0\)；\(a_n\) 用 [18.2](#s5-c3) 的方法：
+
+② \(a_n=0\); \(\int_0^\pi(\pi-x)\sin nx\,dx=\frac\pi n\) (see [T6](#s2-c2))
+= ② \(a_n=0\)；\(\int_0^\pi(\pi-x)\sin nx\,dx=\frac\pi n\)（见 [T6](#s2-c2)）
+
+**(c) both**
+= **(c) 两者都有**
+
+③ add the two solutions (linear: \(a_n\) from (a), \(b_n\) from (b))
+= ③ 把两个解相加（线性：\(a_n\) 来自 (a)，\(b_n\) 来自 (b)）
+
+Integrating with \(e^{(a+in)x}\)
+= 借助 \(e^{(a+in)x}\) 求积分
+
+**Idea:** \(e^x\sin nx=\mathrm{Im}\,e^{(1+in)x}\), and exponentials integrate in one step
+= **想法：** \(e^x\sin nx=\mathrm{Im}\,e^{(1+in)x}\)，而指数函数一步就能积出来
+
+**Steps:** combine exponents · integrate · \(e^{in\pi}=(-1)^n\) · multiply by the conjugate · take Im (Re for \(\cos\))
+= **步骤：** 合并指数 · 积分 · \(e^{in\pi}=(-1)^n\) · 分子分母同乘共轭 · 取虚部（\(\cos\) 取实部）
+
+Amplitude, phase, complex waves
+= 振幅、相位、复数形式的波
+
+① each time factor in sinusoidal form (L8, [8.4](https://sleepycloud-06.github.io/Notes/courses/math-185/unit3-second-order.html#s2-c5)):
+= ① 把每个时间因子写成正弦的形式（L8，[8.4](https://sleepycloud-06.github.io/Notes/courses/math-185/unit3-second-order.html#s2-c5)）：
+
+**Read:** \(\omega_n\) = frequency of piece \(n\) · \(A_n=\sqrt{a_n^2+b_n^2}\) = how strongly it contributes
+= **读法：** \(\omega_n\) = 第 \(n\) 个成分的频率 · \(A_n=\sqrt{a_n^2+b_n^2}\) = 它的贡献有多大
+
+② complex form (\(L=\pi\)): view each sine as an imaginary part; \(c_n=A_ne^{i\varphi_n}\) is the **complex amplitude**
+= ② 复数形式（\(L=\pi\)）：把每个正弦看成一个虚部；\(c_n=A_ne^{i\varphi_n}\) 是**复振幅**（complex amplitude）
+
+**Point:** allowing \(n\lt0\) makes the bookkeeping symmetric ⇒ next card
+= **要点：** 允许 \(n\lt0\)，写法就对称了 ⇒ 下一张卡片
+
+The complex Fourier series
+= 复傅里叶级数
+
+**Period 2π:** \[f(x)=\sum_{n=-\infty}^\infty c_n\,e^{inx}\] \[c_n=\frac1{2\pi}\int_{-\pi}^\pi f(x)\,e^{-inx}\,dx\]
+= **周期 2π：** \[f(x)=\sum_{n=-\infty}^\infty c_n\,e^{inx}\] \[c_n=\frac1{2\pi}\int_{-\pi}^\pi f(x)\,e^{-inx}\,dx\]
+
+**Period \(2L\):** use \(e^{in\pi x/L}\) and \(c_n=\frac1{2L}\int_{-L}^Lf(x)\,e^{-in\pi x/L}\,dx\)
+= **周期 \(2L\)：** 用 \(e^{in\pi x/L}\) 和 \(c_n=\frac1{2L}\int_{-L}^Lf(x)\,e^{-in\pi x/L}\,dx\)
+
+**Note:** \(n\) runs over **all** integers · minus sign inside the integral · \(c_0\) = average, compute it separately
+= **说明：** \(n\) 取遍**所有**整数 · 积分里有负号 · \(c_0\) = 平均值，要单独算
+
+Why: orthogonality of \(e^{inx}\)
+= 为什么：\(e^{inx}\) 的正交性
+
+① the integrand is \(e^{i(n-m)x}\); for \(n\ne m\) its antiderivative \(\frac{e^{i(n-m)x}}{i(n-m)}\) has the same value at \(\pm\pi\)
+= ① 被积函数是 \(e^{i(n-m)x}\)；\(n\ne m\) 时，它的原函数 \(\frac{e^{i(n-m)x}}{i(n-m)}\) 在 \(\pm\pi\) 处的值相同
+
+② multiply the series by \(e^{-imx}\), integrate: only \(2\pi c_m\) survives
+= ② 级数乘以 \(e^{-imx}\)，再积分：只剩下 \(2\pi c_m\)
+
+**Why \(-\):** the complex “dot product” conjugates the second function: \(\overline{e^{imx}}=e^{-imx}\)
+= **为什么是 \(-\)：** 复数的“点积”要对第二个函数取共轭：\(\overline{e^{imx}}=e^{-imx}\)
+
+Example: \(f=x\) on \([-\pi,\pi]\)
+= 例题：\([-\pi,\pi]\) 上的 \(f=x\)
+
+18.6 ★★ · lecture notes
+= 18.6 ★★ · 讲义
+
+② \(n\ne0\), by parts with \(u=x\), \(dv=e^{-inx}dx\):
+= ② \(n\ne0\)，取 \(u=x\)、\(dv=e^{-inx}dx\) 分部积分：
+
+**Coefficients:** \[c_n=\frac{i(-1)^n}n\ \ (n\ne0)\] \[c_0=0\]
+= **系数：** \[c_n=\frac{i(-1)^n}n\ \ (n\ne0)\] \[c_0=0\]
+
+Complex ↔ real
+= 复系数 ↔ 实系数
+
+① substitute \(\cos nx=\frac{e^{inx}+e^{-inx}}2\), \(\sin nx=\frac{e^{inx}-e^{-inx}}{2i}\) and collect:
+= ① 代入 \(\cos nx=\frac{e^{inx}+e^{-inx}}2\)、\(\sin nx=\frac{e^{inx}-e^{-inx}}{2i}\)，再合并同类项：
+
+**Conversion (n ≥ 1):** \[c_0=\frac{a_0}2,\quad c_{\pm n}=\frac{a_n\mp ib_n}2\] \[a_n=c_n+c_{-n}\] \[b_n=i\,(c_n-c_{-n})\]
+= **换算（n ≥ 1）：** \[c_0=\frac{a_0}2,\quad c_{\pm n}=\frac{a_n\mp ib_n}2\] \[a_n=c_n+c_{-n}\] \[b_n=i\,(c_n-c_{-n})\]
+
+② real \(f\): \(c_{-n}=\overline{c_n}\) ⇒ \(a_n=2\,\mathrm{Re}\,c_n\), \(b_n=-2\,\mathrm{Im}\,c_n\)
+= ② 实函数 \(f\)：\(c_{-n}=\overline{c_n}\) ⇒ \(a_n=2\,\mathrm{Re}\,c_n\)，\(b_n=-2\,\mathrm{Im}\,c_n\)
+
+**Check:** \(f=x\): \(c_n=\frac{i(-1)^n}n\) ⇒ \(a_n=0\), \(b_n=\frac{-2(-1)^n}n=\frac{2(-1)^{n+1}}n\), as in [16.1](#s3-c2)
+= **检查：** \(f=x\)：\(c_n=\frac{i(-1)^n}n\) ⇒ \(a_n=0\)，\(b_n=\frac{-2(-1)^n}n=\frac{2(-1)^{n+1}}n\)，和 [16.1](#s3-c2) 一样
+
+What the coefficients measure
+= 系数衡量的是什么
+
+\(|c_n|\): how strongly frequency \(n\) appears in \(f\)
+= \(|c_n|\)：\(f\) 里频率 \(n\) 的成分有多强
+
+**Decay:** jumps ⇒ \(|c_n|\sim\frac1n\) (slow) · continuous with corners ⇒ \(\frac1{n^2}\) · smoother ⇒ faster
+= **衰减：** 有跳跃 ⇒ \(|c_n|\sim\frac1n\)（慢） · 连续但有尖角 ⇒ \(\frac1{n^2}\) · 更光滑 ⇒ 更快
+
+c₀, the average
+= c₀，平均值
+
+The sizes \(|c_n|\) for \(-10\le n\le10\).
+= \(-10\le n\le10\) 时各个 \(|c_n|\) 的大小。
+
+**So:** real \(f\): \(|c_{-n}|=|c_n|\), so the bars are symmetric
+= **所以：** 实函数 \(f\)：\(|c_{-n}|=|c_n|\)，所以柱子左右对称
+
+Complex series, period 2π
+= 复级数，周期 2π
+
+\(f=\sum_{-\infty}^\infty c_ne^{inx}\), \(c_n=\frac1{2\pi}\int_{-\pi}^\pi fe^{-inx}\,dx\); \(c_0\) separately
+= \(f=\sum_{-\infty}^\infty c_ne^{inx}\)，\(c_n=\frac1{2\pi}\int_{-\pi}^\pi fe^{-inx}\,dx\)；\(c_0\) 单独算
+
+\(a_n=2\,\mathrm{Re}\,c_n\), \(b_n=-2\,\mathrm{Im}\,c_n\) for real \(f\)
+= 实函数 \(f\)：\(a_n=2\,\mathrm{Re}\,c_n\)，\(b_n=-2\,\mathrm{Im}\,c_n\)
+
+wave: \(b_n\omega_n\) = sine coefficients of \(g\)
+= 波动方程：\(b_n\omega_n\) = \(g\) 的正弦系数
+
+Find all nonzero \(c_n\) for \(f=3-2\cos2x+4\sin x\).
+= 求 \(f=3-2\cos2x+4\sin x\) 的所有非零 \(c_n\)。
+
+\(f=x\) on \((-\pi,\pi)\): find \(c_n\) and the real series.
+= \((-\pi,\pi)\) 上的 \(f=x\)：求 \(c_n\) 和实级数。
+
+\(c_0=0\). For \(n\ne0\), by parts: \(\displaystyle c_n=\frac{i(-1)^n}{n}\) (purely imaginary, \(f\) odd).
+= \(c_0=0\)。\(n\ne0\) 时，分部积分：\(\displaystyle c_n=\frac{i(-1)^n}{n}\)（纯虚数，因为 \(f\) 是奇函数）。
+
+A real function has \(c_3=2-i\). Find \(c_{-3}\) and the \(\cos3x\), \(\sin3x\) terms.
+= 一个实函数有 \(c_3=2-i\)。求 \(c_{-3}\)，以及 \(\cos3x\)、\(\sin3x\) 这两项。
+
+\(c_{-3}=\overline{c_3}=2+i\). \(a_3=2\,\mathrm{Re}\,c_3=4\), \(b_3=-2\,\mathrm{Im}\,c_3=2\): the terms are \(4\cos3x+2\sin3x\).
+= \(c_{-3}=\overline{c_3}=2+i\)。\(a_3=2\,\mathrm{Re}\,c_3=4\)，\(b_3=-2\,\mathrm{Im}\,c_3=2\)：这两项是 \(4\cos3x+2\sin3x\)。
+
+Compute \(\int_0^\pi e^{2x}\cos nx\,dx\) with complex exponentials.
+= 用复指数计算 \(\int_0^\pi e^{2x}\cos nx\,dx\)。
+
+\(f=0\) on \((-\pi,0)\), \(f=1\) on \((0,\pi)\). Find \(c_n\) and convert to the real series.
+= 在 \((-\pi,0)\) 上 \(f=0\)，在 \((0,\pi)\) 上 \(f=1\)。求 \(c_n\)，并换算成实级数。
+
+\(c_0=\frac12\). For \(n\ne0\):
+= \(c_0=\frac12\)。\(n\ne0\) 时：
+
+\(=\frac{-i}{\pi n}\) for odd \(n\). Then \(a_n=2\,\mathrm{Re}\,c_n=0\), \(b_n=-2\,\mathrm{Im}\,c_n=\frac2{\pi n}\) (odd \(n\)):
+= \(n\) 为奇数时 \(=\frac{-i}{\pi n}\)。于是 \(a_n=2\,\mathrm{Re}\,c_n=0\)，\(b_n=-2\,\mathrm{Im}\,c_n=\frac2{\pi n}\)（\(n\) 为奇数）：
+
+Find the complex Fourier series of \(f=e^x\) on \((-\pi,\pi)\).
+= 求 \((-\pi,\pi)\) 上 \(f=e^x\) 的复傅里叶级数。
+
+This also covers \(n=0\): \(c_0=\frac{\sinh\pi}\pi\), the average of \(e^x\).
+= \(n=0\) 也包括在内：\(c_0=\frac{\sinh\pi}\pi\)，就是 \(e^x\) 的平均值。
+
+// ---------- Exam-style problems ----------
+
+new problems, modelled on the homework and the exams
+= 新题，仿照作业和考试编写
+
+Each problem has the form, the difficulty and the traps of a real one. The code beside the answer button names its model, and the number after the code is the problem. All codes are from fall 2026:
+= 每道题的形式、难度和陷阱都和真题一样。答案按钮旁边的代号说明它仿的是哪份卷子，代号后面的数字是题号。所有代号都来自 2026 年秋季：
+
+**PS5-26** is the homework of week 5.
+= **PS5-26** 是第 5 周的作业。
+
+**PS6-26** is the homework of week 6.
+= **PS6-26** 是第 6 周的作业。
+
+**PS8-26** is the last homework, called “Week 8&9”.
+= **PS8-26** 是最后一次作业，叫作“Week 8&9”。
+
+**E2-26** is midterm 2.
+= **E2-26** 是第二次期中考试。
+
+A code without “like” means that this is the problem itself.
+= 代号前面没有“仿”字，说明就是原题。
+
+Write a full solution on paper first: method and reason, the equation, the solution, a check. Then open the answer. More problems, with the whole course mixed, are in the [final review](https://sleepycloud-06.github.io/Notes/courses/math-185/final-review.html).
+= 先在纸上写出完整的解答：方法和理由、方程、解、检查。然后再打开答案。更多的题在[期末复习](https://sleepycloud-06.github.io/Notes/courses/math-185/final-review.html)里，整门课混在一起。
+
+Separation of variables · 分离变量
+= 分离变量
+
+Heat equation · 热方程
+= 热方程
+
+Fourier coefficients · 傅里叶系数
+= 傅里叶系数
+
+Wave equation · 波动方程
+= 波动方程
+
+Complex Fourier series · 复傅里叶级数
+= 复傅里叶级数
+
+after every problem
+= 每做完一题
+
+like E2-26 2(2) · ★
+= 仿 E2-26 2(2) · ★
+
+\(u_t=u_{xx}\), insulated ends on \([0,\pi]\), \(u(x,0)=1+\cos^2x\). Find \(u\) and the limit.
+= \(u_t=u_{xx}\)，在 \([0,\pi]\) 上两端绝热，\(u(x,0)=1+\cos^2x\)。求 \(u\) 和它的极限。
+
+like PS6-26 1 · ★★
+= 仿 PS6-26 1 · ★★
+
+\(1+\cos^2x=\frac32+\frac12\cos2x\), already a cosine series:
+= \(1+\cos^2x=\frac32+\frac12\cos2x\)，已经是余弦级数：
+
+Steady states: (i) \(u_t=u_{xx}\), \(u(0)=2\), \(u(L)=5\); (ii) \(u_t=u_{xx}-u\), \(u(0)=1\), \(u(L)=0\).
+= 求稳态解：(i) \(u_t=u_{xx}\)，\(u(0)=2\)，\(u(L)=5\)；(ii) \(u_t=u_{xx}-u\)，\(u(0)=1\)，\(u(L)=0\)。
+
+like PS5-26 1(2) · ★★
+= 仿 PS5-26 1(2) · ★★
+
+(ii) \(y''=y\): \(y=Ae^x+Be^{-x}\) with the end values gives \(\displaystyle y=\frac{\sinh(L-x)}{\sinh L}\).
+= (ii) \(y''=y\)：\(y=Ae^x+Be^{-x}\)，代入两端的值，得到 \(\displaystyle y=\frac{\sinh(L-x)}{\sinh L}\)。
+
+like PS6-26 1(4) · ★★★
+= 仿 PS6-26 1(4) · ★★★
+
+\(X(0)=0\) ⇒ \(X=\sin kx\); \(X'(\pi)=k\cos k\pi=0\) ⇒ \(k=\frac{2n-1}2\). The data are the modes \(k=\frac12\) and \(k=\frac52\):
+= \(X(0)=0\) ⇒ \(X=\sin kx\)；\(X'(\pi)=k\cos k\pi=0\) ⇒ \(k=\frac{2n-1}2\)。初始条件就是 \(k=\frac12\) 和 \(k=\frac52\) 这两个模态：
+
+Which series goes with (i) fixed ends, (ii) insulated ends, (iii) a ring?
+= 下面各用哪种级数：(i) 两端固定，(ii) 两端绝热，(iii) 圆环？
+
+like PS6-26 1(5) · ★
+= 仿 PS6-26 1(5) · ★
+
+(i) sine series (odd extension); (ii) cosine series (even extension), including the constant; (iii) the full series on \([-\pi,\pi]\), real or complex.
+= (i) 正弦级数（奇延拓）；(ii) 余弦级数（偶延拓），包括常数项；(iii) \([-\pi,\pi]\) 上完整的级数，实的或复的都可以。
+
+\(f=1\) on \([0,\pi]\): find the sine series and the cosine series. What does \(x=\frac\pi2\) give?
+= \([0,\pi]\) 上的 \(f=1\)：求正弦级数和余弦级数。代入 \(x=\frac\pi2\) 得到什么？
+
+like PS6-26 1(2) · ★★
+= 仿 PS6-26 1(2) · ★★
+
+\(b_n=\frac2\pi\cdot\frac{1-(-1)^n}{n}\): \(\displaystyle 1=\frac4\pi\sum_{\text{odd}}\frac{\sin nx}{n}\) for \(0\lt x\lt\pi\). The cosine series is just \(1\).
+= \(b_n=\frac2\pi\cdot\frac{1-(-1)^n}{n}\)：当 \(0\lt x\lt\pi\) 时，\(\displaystyle 1=\frac4\pi\sum_{\text{奇数}}\frac{\sin nx}{n}\)。余弦级数就是 \(1\)。
+
+At \(x=\frac\pi2\), \(\sin\frac{n\pi}2=1,-1,1,\dots\) for \(n=1,3,5,\dots\): \(1-\frac13+\frac15-\dots=\frac\pi4\).
+= 在 \(x=\frac\pi2\)，\(n=1,3,5,\dots\) 时 \(\sin\frac{n\pi}2=1,-1,1,\dots\)：\(1-\frac13+\frac15-\dots=\frac\pi4\)。
+
+\(f=\cos x\) on \([0,\pi]\): write \(F_o\) and find the sine series.
+= \([0,\pi]\) 上的 \(f=\cos x\)：写出奇延拓 \(F_o\)，并求正弦级数。
+
+like E2-26 2(4) · ★★★
+= 仿 E2-26 2(4) · ★★★
+
+\(F_o(x)=-\cos x\) for \(-\pi\le x\lt0\). With \(\cos x\sin nx\) \(=\frac12[\sin(n+1)x+\sin(n-1)x]\): \(b_1=0\), \(b_n=0\) for odd \(n\), and for even \(n\)
+= 当 \(-\pi\le x\lt0\) 时，\(F_o(x)=-\cos x\)。用 \(\cos x\sin nx\) \(=\frac12[\sin(n+1)x+\sin(n-1)x]\)：\(b_1=0\)；\(n\) 为奇数时 \(b_n=0\)；\(n\) 为偶数时
+
+For \(f=x\) on \([0,\pi]\), what do the sine and cosine series give at \(x=\pi\), and why?
+= 对 \([0,\pi]\) 上的 \(f=x\)，正弦级数和余弦级数在 \(x=\pi\) 处各给出什么？为什么？
+
+Cosine series: \(\pi\), since the even extension \(|x|\) is continuous at \(\pi\). Sine series: \(0\), since the odd extension jumps from \(\pi\) to \(-\pi\) at \(x=\pi\) and the series gives the average.
+= 余弦级数：\(\pi\)，因为偶延拓 \(|x|\) 在 \(\pi\) 处连续。正弦级数：\(0\)，因为奇延拓在 \(x=\pi\) 处从 \(\pi\) 跳到 \(-\pi\)，级数给出平均值。
+
+Insulated ends: \(u_t=u_{xx}\), \(u_x(0,t)=u_x(\pi,t)=0\), \(u(x,0)=x\).
+= 两端绝热：\(u_t=u_{xx}\)，\(u_x(0,t)=u_x(\pi,t)=0\)，\(u(x,0)=x\)。
+
+\(X'(0)=X'(\pi)=0\): \(\lambda=0\) gives \(X_0=1\); \(\lambda=-n^2\) gives \(X_n=\cos nx\). \(T_n=e^{-n^2t}\).
+= \(X'(0)=X'(\pi)=0\)：\(\lambda=0\) 给出 \(X_0=1\)；\(\lambda=-n^2\) 给出 \(X_n=\cos nx\)。\(T_n=e^{-n^2t}\)。
+
+Cosine coefficients of \(x\): \(a_0=\pi\), \(a_n=\frac{2((-1)^n-1)}{\pi n^2}\).
+= \(x\) 的余弦系数：\(a_0=\pi\)，\(a_n=\frac{2((-1)^n-1)}{\pi n^2}\)。
+
+\[u=\frac\pi2-\frac4\pi\sum_{n\text{ odd}}\frac{e^{-n^2t}\cos nx}{n^2}\]
+= \[u=\frac\pi2-\frac4\pi\sum_{n\text{ 为奇数}}\frac{e^{-n^2t}\cos nx}{n^2}\]
+
+\(u\to\frac\pi2\), the average of \(x\) on \((0,\pi)\).
+= \(u\to\frac\pi2\)，就是 \(x\) 在 \((0,\pi)\) 上的平均值。
+
+\(f=1\) on \(|x|\lt a\) (\(0\lt a\lt\pi\)), 0 elsewhere on \([-\pi,\pi]\). Find \(c_n\), check \(c_n=\hat g(n)/2\pi\), and find the ring limit.
+= 在 \([-\pi,\pi]\) 上，\(|x|\lt a\)（\(0\lt a\lt\pi\)）时 \(f=1\)，其他地方为 0。求 \(c_n\)，验证 \(c_n=\hat g(n)/2\pi\)，再求圆环上的极限。
+
+like PS8-26 4 · ★★★
+= 仿 PS8-26 4 · ★★★
+
+\(\displaystyle \hat g(y)=\frac{2\sin ay}{y}\), so \(\displaystyle \frac{\hat g(n)}{2\pi}=\frac{\sin na}{\pi n}=c_n\) ✓ (and \(\frac{\hat g(0)}{2\pi}=\frac a\pi=c_0\)).
+= \(\displaystyle \hat g(y)=\frac{2\sin ay}{y}\)，所以 \(\displaystyle \frac{\hat g(n)}{2\pi}=\frac{\sin na}{\pi n}=c_n\) ✓（而且 \(\frac{\hat g(0)}{2\pi}=\frac a\pi=c_0\)）。
+
+Ring: \(u\to c_0=\frac a\pi\), the fraction of the ring that started at temperature 1.
+= 圆环：\(u\to c_0=\frac a\pi\)，就是圆环上初始温度为 1 的那一段所占的比例。
+
+The lecture notes, problem sets and midterm keys of MATH 18500, University of Chicago, fall 2026. The explanations, drawings and most answers were written for these notes; “lecture notes” beside a title marks an example from the lectures. Mistakes found in the lecture notes are corrected here and listed in the [reference sheet](https://sleepycloud-06.github.io/Notes/courses/math-185/reference.html#s5).
+= MATH 18500（University of Chicago，2026 年秋季）的讲义、作业和期中考试的标准答案。解释、图和大部分答案是为这份笔记写的；标题旁边的“讲义”表示例题来自课堂讲义。讲义里发现的错误，这里已经改正，并列在[参考页](https://sleepycloud-06.github.io/Notes/courses/math-185/reference.html#s5)里。

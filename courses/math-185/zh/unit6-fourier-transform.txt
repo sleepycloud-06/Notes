@@ -1,0 +1,1206 @@
+// The Chinese of math-185/unit6-fourier-transform.html: a text of the note, and below it its Chinese. See AGENTS.md, “English and Chinese”.
+
+Math 185 · Study note · Lectures 19–21
+= Math 185 · 学习笔记 · 第 19–21 讲
+
+Unit 6: The Fourier Transform
+= 第 6 单元：傅里叶变换
+
+A periodic function is a sum of waves with whole-number frequencies. A function on the whole line needs every frequency, so the sum becomes an integral: the Fourier transform. It turns derivatives into multiplication, and with it the heat and wave equations on an endless line become easy.
+= 周期函数是许多波的和，这些波的频率都是整数。整条直线上的函数需要所有的频率，于是求和变成积分：这就是傅里叶变换。它把求导变成乘法，有了它，无限长直线上的热方程和波动方程就变得容易了。
+
+Built from the course's lecture notes, homework and midterms. The blocks marked 讲解 explain every card in Chinese. The small number beside a card is its own number: **14.9** is lecture 14, card 9. The cards refer to each other by these numbers. For examples and questions, ★ is basic, ★★ is a normal exam question, and ★★★ is harder.
+= 根据这门课的讲义、作业和期中考试编写。标着“讲解”的方框会把每张卡片再讲一遍。卡片旁边的小数字是它自己的编号：**14.9** 是第 14 讲的第 9 张卡片。卡片之间用这些编号互相引用。在例题和练习里，★ 是基础题，★★ 是普通的考试题，★★★ 更难。
+
+**You need** the complex Fourier series (Unit 5, section 5) and integrals to infinity (section 1 repeats them).
+= **你需要**复傅里叶级数（第 5 单元第 5 节）和无穷区间上的积分（第 1 节会复习）。
+
+**By the end** you can compute transforms from the definition and with rules, work with the delta function, and solve the heat and wave equations on the whole line.
+= **学完之后**，你能按定义、也能用规则求变换，会用 δ 函数，还能解整条直线上的热方程和波动方程。
+
+**The idea in one line:** transform, solve an easy equation, transform back.
+= **一句话说完：** 变换过去，解一个简单的方程，再变换回来。
+
+**Convention:** \(\hat f(s)=\int f(x)\,e^{-isx}\,dx\), with the \(\frac1{2\pi}\) in the inverse. The homework and the formula sheet of the final write \(\hat f(y)\) for the same thing.
+= **约定：** \(\hat f(s)=\int f(x)\,e^{-isx}\,dx\)，\(\frac1{2\pi}\) 放在逆变换里。作业和期末考试的公式表把同一个东西写成 \(\hat f(y)\)。
+
+// ---------- From Fourier series to the transform ----------
+
+From Fourier series to the transform
+= 从傅里叶级数到傅里叶变换
+
+Lecture 19 · 傅里叶变换
+= 第 19 讲
+
+The big picture of lectures 19–25
+= 第 19–25 讲的全貌
+
+one idea
+= 一个想法
+
+**Idea:** A transform turns **derivatives into multiplication** ([20.2](#s2-c3), [22.3](https://sleepycloud-06.github.io/Notes/courses/math-185/unit7-laplace-green.html#s1-c4)).
+= **想法：** 变换把**求导变成乘法**（[20.2](#s2-c3)、[22.3](https://sleepycloud-06.github.io/Notes/courses/math-185/unit7-laplace-green.html#s1-c4)）。
+
+**So:** a differential equation becomes algebra, or a simpler equation.
+= **所以：** 微分方程变成代数方程，或者变成更简单的方程。
+
+**The method, every time**
+= **每次都用的方法**
+
+**Transform** the equation. \(\frac{d}{dx}\to is\) (Fourier), \(\frac{d}{dt}\to s\) (Laplace)
+= **变换**方程。\(\frac{d}{dx}\to is\)（傅里叶），\(\frac{d}{dt}\to s\)（拉普拉斯）
+
+**Solve** the easy problem: algebra, or an ODE in \(t\).
+= **求解**变简单了的问题：代数方程，或者关于 \(t\) 的 ODE。
+
+**Use the initial data**: Laplace builds it in; for a PDE, transform it too.
+= **用上初始条件**：拉普拉斯变换会自动把它带进来；解 PDE 时，要把它也做变换。
+
+**Transform back**: inversion, or partial fractions + table.
+= **变换回来**：用逆变换公式，或者用部分分式 + 变换表。
+
+**Which tool, and why**
+= **用哪个工具，为什么**
+
+**Fourier:** variable runs over \(-\infty\lt x\lt\infty\) and \(f\) decays at both ends ⇒ heat and wave equations on the whole line (L19–21)
+= **傅里叶：** 变量取遍 \(-\infty\lt x\lt\infty\)，而且 \(f\) 在两端衰减 ⇒ 整条直线上的热方程和波动方程（L19–21）
+
+**Laplace:** variable starts at \(t=0\) with initial values, solutions may grow ⇒ initial value problems, switched-on forces, kicks (L22–24)
+= **拉普拉斯：** 变量从 \(t=0\) 开始，带有初值，解可能会增长 ⇒ 初值问题、中途接通的外力、冲击（L22–24）
+
+**δ, Green:** any force = sum of kicks ⇒ response to one kick \(G\) gives all: \(y_p=\int G(t,s)f(s)\,ds\) (L24–25)
+= **δ 函数，格林函数：** 任何外力 = 许多冲击之和 ⇒ 知道对一次冲击的响应 \(G\)，就知道了全部：\(y_p=\int G(t,s)f(s)\,ds\)（L24–25）
+
+**Question:** How do we write a function on the whole line, which is not periodic, as a sum of waves?
+= **问题：** 整条直线上的函数不是周期的，怎样把它写成波的和？
+
+periodic \(f\) ⇒ Fourier series, frequencies \(n\in\mathbb Z\) only
+= 周期函数 \(f\) ⇒ 傅里叶级数，频率只有 \(n\in\mathbb Z\)
+
+no period ⇒ every \(s\in\mathbb R\): \(\sum\to\int\)
+= 没有周期 ⇒ 所有的 \(s\in\mathbb R\)：\(\sum\to\int\)
+
+the two formulas: transform and inversion
+= 两个公式：变换和逆变换
+
+symmetry halves the work and checks answers
+= 对称性让计算减半，还能检查答案
+
+compute transforms, easy → hard
+= 计算变换，由易到难
+
+what they show: wide \(f\) ⇔ narrow \(\hat f\)
+= 它们说明了什么：\(f\) 宽 ⇔ \(\hat f\) 窄
+
+Warm-up: Fourier series of a pulse
+= 热身：脉冲的傅里叶级数
+
+**Given:** \(2\pi\)-periodic, \(0\lt T\lt\pi\): \(f=1\) on \(|x|\le T\), \(f=0\) on \(T\lt|x|\lt\pi\)
+= **已知：** 周期为 \(2\pi\)，\(0\lt T\lt\pi\)：在 \(|x|\le T\) 上 \(f=1\)，在 \(T\lt|x|\lt\pi\) 上 \(f=0\)
+
+**Want:** the coefficients \(c_n\), then the real series
+= **要求：** 系数 \(c_n\)，然后是实级数
+
+① only \([-T,T]\) counts (because \(f=0\) elsewhere)
+= ① 只有 \([-T,T]\) 有贡献（因为其他地方 \(f=0\)）
+
+(because \(e^{-inT}-e^{inT}=-2i\sin nT\) ([T11](#s1-c5) ②))
+= （因为 \(e^{-inT}-e^{inT}=-2i\sin nT\)，见 [T11](#s1-c5) ②）
+
+② pair the terms \(n\) and \(-n\) (because they are conjugates ⇒ sum \(=2\,\mathrm{Re}\))
+= ② 把 \(n\) 和 \(-n\) 两项配成一对（因为它们互为共轭 ⇒ 和 \(=2\,\mathrm{Re}\)）
+
+**Check:** even pulse ⇒ cosines only
+= **检查：** 脉冲是偶函数 ⇒ 只有余弦
+
+Next: [19.2](#s1-c4) removes the period
+= 接下来：[19.2](#s1-c4) 去掉周期
+
+From series to transform
+= 从级数到变换
+
+**Why:** periodic (or a rod with ends) ⇒ only \(n\in\mathbb Z\); whole line, no ends ⇒ every \(s\in\mathbb R\)
+= **为什么：** 有周期（或者杆有两端）⇒ 只有 \(n\in\mathbb Z\)；整条直线，没有端点 ⇒ 所有的 \(s\in\mathbb R\)
+
+**Series (periodic)**
+= **级数（周期函数）**
+
+**Transform (whole line)**
+= **变换（整条直线）**
+
+**So:** \(n\to s\), \(\sum\to\int\), \(c_n\to\hat f(s)\); the \(\frac1{2\pi}\) moves to the inversion
+= **所以：** \(n\to s\)，\(\sum\to\int\)，\(c_n\to\hat f(s)\)；\(\frac1{2\pi}\) 移到逆变换里
+
+Complex numbers
+= 复数
+
+tool T11
+= 工具 T11
+
+**Why:** every Fourier answer contains \(e^{\pm isx}\); these rules turn it into \(\sin\), \(\cos\).
+= **为什么：** 傅里叶变换的答案里总有 \(e^{\pm isx}\)；这些规则把它化成 \(\sin\)、\(\cos\)。
+
+② apply ① to \(z=e^{i\theta}\) (because \(\overline{e^{i\theta}}=e^{-i\theta}\))
+= ② 对 \(z=e^{i\theta}\) 用 ①（因为 \(\overline{e^{i\theta}}=e^{-i\theta}\)）
+
+③ \(|e^{i\theta}|=1\) ⇒ \(e^{-isx}\) never decays; convergence must come from \(f\)
+= ③ \(|e^{i\theta}|=1\) ⇒ \(e^{-isx}\) 永远不衰减；收敛只能靠 \(f\)
+
+④ clear \(i\) from a denominator: multiply by the conjugate
+= ④ 消去分母里的 \(i\)：分子分母同乘共轭
+
+Used in [19.5](#s1-c9)–[19.9](#s1-c13), [20.1](#s2-c2), [23.1](https://sleepycloud-06.github.io/Notes/courses/math-185/unit7-laplace-green.html#s2-c2)
+= 用在 [19.5](#s1-c9)–[19.9](#s1-c13)、[20.1](#s2-c2)、[23.1](https://sleepycloud-06.github.io/Notes/courses/math-185/unit7-laplace-green.html#s2-c2)
+
+Integrals out to infinity
+= 无穷区间上的积分
+
+tool T12
+= 工具 T12
+
+**Exponential (Re c > 0):** \(\int_0^\infty e^{-cx}\,dx=\frac1c\)
+= **指数函数（Re c > 0）：** \(\int_0^\infty e^{-cx}\,dx=\frac1c\)
+
+(because \(|e^{-cx}|=e^{-(\mathrm{Re}\,c)x}\to0\), so the upper limit gives 0. Typical case: \(c=a+is\).)
+= （因为 \(|e^{-cx}|=e^{-(\mathrm{Re}\,c)x}\to0\)，所以上限给出 0。典型情形：\(c=a+is\)。）
+
+**Gaussian:** \[\int_{-\infty}^{\infty}e^{-u^2}\,du=\sqrt\pi\] \[\int_{-\infty}^{\infty}e^{-ax^2}\,dx=\sqrt{\frac\pi a}\]
+= **高斯函数：** \[\int_{-\infty}^{\infty}e^{-u^2}\,du=\sqrt\pi\] \[\int_{-\infty}^{\infty}e^{-ax^2}\,dx=\sqrt{\frac\pi a}\]
+
+(the second follows from the first with \(u=\sqrt a\,x\))
+= （第一个换元 \(u=\sqrt a\,x\)，就得到第二个）
+
+**Even / odd on \((-\infty,\infty)\)**
+= **\((-\infty,\infty)\) 上的奇偶性**
+
+odd \(f\) ⇒ \(\int f=0\)
+= 奇函数 \(f\) ⇒ \(\int f=0\)
+
+even \(f\) ⇒ \(\int_{-\infty}^\infty f=2\int_0^\infty f\)
+= 偶函数 \(f\) ⇒ \(\int_{-\infty}^\infty f=2\int_0^\infty f\)
+
+Used in [19.4](#s1-c8), [19.6](#s1-c10), [21.1](#s3-c2), [21.3](#s3-c4)
+= 用在 [19.4](#s1-c8)、[19.6](#s1-c10)、[21.1](#s3-c2)、[21.3](#s3-c4)
+
+Definition
+= 定义
+
+19.3 · lecture notes
+= 19.3 · 讲义
+
+**Fourier transform:** \[\hat f(s)=\int_{-\infty}^{\infty}f(x)\,e^{-isx}\,dx\]
+= **傅里叶变换：** \[\hat f(s)=\int_{-\infty}^{\infty}f(x)\,e^{-isx}\,dx\]
+
+**Fourier inversion:** \[f(x)=\frac1{2\pi}\int_{-\infty}^{\infty}\hat f(s)\,e^{isx}\,ds\]
+= **傅里叶逆变换：** \[f(x)=\frac1{2\pi}\int_{-\infty}^{\infty}\hat f(s)\,e^{isx}\,ds\]
+
+**Meaning:** \(\hat f(s)\) = how much of frequency \(s\) is in \(f\); inversion adds the waves back up.
+= **含义：** \(\hat f(s)\) = \(f\) 里频率 \(s\) 的成分有多少；逆变换把这些波重新加起来。
+
+sign: \(-\) in the transform, \(+\) in the inversion; \(\frac1{2\pi}\) in the inversion
+= 符号：变换里是 \(-\)，逆变换里是 \(+\)；\(\frac1{2\pi}\) 在逆变换里
+
+need \(f\to0\) at \(\pm\infty\) (because \(|e^{-isx}|=1\) ([T11](#s1-c5) ③))
+= 需要在 \(\pm\infty\) 处 \(f\to0\)（因为 \(|e^{-isx}|=1\)，见 [T11](#s1-c5) ③）
+
+\(\hat f\) can be complex for real \(f\) ⇒ [19.4](#s1-c8): when it is real
+= 即使 \(f\) 是实函数，\(\hat f\) 也可能是复数 ⇒ [19.4](#s1-c8) 说明什么时候它是实数
+
+**Careful:** the textbook puts \(\frac1{2\pi}\) in the transform. Use the notes' version.
+= **注意：** 教科书把 \(\frac1{2\pi}\) 放在变换里。用讲义的写法。
+
+Even / odd shortcut
+= 奇偶性的捷径
+
+**Claim:** symmetry kills one half of \(e^{-isx}=\cos sx-i\sin sx\)
+= **断言：** 对称性让 \(e^{-isx}=\cos sx-i\sin sx\) 有一半的积分为 0
+
+① \(f\) even ⇒ \(f\sin sx\) odd ⇒ its integral is 0 (see [T12](#s1-c6))
+= ① \(f\) 是偶函数 ⇒ \(f\sin sx\) 是奇函数 ⇒ 它的积分为 0（见 [T12](#s1-c6)）
+
+**f even ⇒ f̂ real and even:** \(\hat f(s)=2\int_0^\infty f(x)\cos sx\,dx\)
+= **f 是偶函数 ⇒ f̂ 是实的偶函数：** \(\hat f(s)=2\int_0^\infty f(x)\cos sx\,dx\)
+
+② \(f\) odd ⇒ \(f\cos sx\) odd ⇒ its integral is 0
+= ② \(f\) 是奇函数 ⇒ \(f\cos sx\) 是奇函数 ⇒ 它的积分为 0
+
+**f odd ⇒ f̂ imaginary and odd:** \(\hat f(s)=-2i\int_0^\infty f(x)\sin sx\,dx\)
+= **f 是奇函数 ⇒ f̂ 是纯虚的奇函数：** \(\hat f(s)=-2i\int_0^\infty f(x)\sin sx\,dx\)
+
+**Check:** use it as a check: even \(f\) but an \(i\) left in \(\hat f\) ⇒ an error
+= **检查：** 用它来检查答案：\(f\) 是偶函数，\(\hat f\) 里却还剩 \(i\) ⇒ 算错了
+
+Example 1: the box
+= 例题 1：盒子函数
+
+19.5 ★ · lecture notes
+= 19.5 ★ · 讲义
+
+**Given:** \(f=1\) on \(|x|\le T\), \(f=0\) otherwise
+= **已知：** 在 \(|x|\le T\) 上 \(f=1\)，其他地方 \(f=0\)
+
+**Plan:** definition [19.3](#s1-c7); only \([-T,T]\) contributes
+= **计划：** 用定义 [19.3](#s1-c7)；只有 \([-T,T]\) 有贡献
+
+① integrate
+= ① 积分
+
+② simplify (because \(e^{-isT}-e^{isT}=-2i\sin sT\))
+= ② 化简（因为 \(e^{-isT}-e^{isT}=-2i\sin sT\)）
+
+③ \(s=0\) separately (because the formula has \(\frac1s\)): \(\hat f(0)=\int_{-T}^{T}1\,dx=2T\)
+= ③ \(s=0\) 单独算（因为公式里有 \(\frac1s\)）：\(\hat f(0)=\int_{-T}^{T}1\,dx=2T\)
+
+**Pair:** \[\text{box on }|x|\le T\ \longrightarrow\ \frac{2\sin sT}{s}\]
+= **变换对：** \[\text{盒子 }|x|\le T\ \longrightarrow\ \frac{2\sin sT}{s}\]
+
+**Check:** even ⇒ real; \(\hat f(0)=2T=\) area
+= **检查：** 偶函数 ⇒ 实数；\(\hat f(0)=2T=\) 面积
+
+Used in [19.8](#s1-c12), [20.1](#s2-c2), [20.10](#s2-c11), [21.6](#s3-c7)
+= 用在 [19.8](#s1-c12)、[20.1](#s2-c2)、[20.10](#s2-c11)、[21.6](#s3-c7)
+
+Example 2: one-sided exponential
+= 例题 2：单边指数函数
+
+19.6 ★ · lecture notes
+= 19.6 ★ · 讲义
+
+**Given:** \(f=e^{-ax}\) for \(x\ge0\), \(f=0\) for \(x\lt0\); \(a\gt0\)
+= **已知：** \(x\ge0\) 时 \(f=e^{-ax}\)，\(x\lt0\) 时 \(f=0\)；\(a\gt0\)
+
+**Plan:** combine the exponentials, then [T12](#s1-c6) with \(c=a+is\)
+= **计划：** 合并指数，再用 [T12](#s1-c6)，取 \(c=a+is\)
+
+① start at 0 (because \(f=0\) for \(x\lt0\))
+= ① 从 0 开始积（因为 \(x\lt0\) 时 \(f=0\)）
+
+② use [T12](#s1-c6) (because \(\mathrm{Re}(a+is)=a\gt0\) ⇒ upper limit gives 0)
+= ② 用 [T12](#s1-c6)（因为 \(\mathrm{Re}(a+is)=a\gt0\) ⇒ 上限给出 0）
+
+**Check:** \(f\) neither even nor odd ⇒ a complex \(\hat f\) is expected
+= **检查：** \(f\) 既不是偶函数也不是奇函数 ⇒ \(\hat f\) 应该是复数
+
+**Careful:** \(e^{-ax}\) on all of \(\mathbb R\) blows up as \(x\to-\infty\): no transform.
+= **注意：** 如果在整个 \(\mathbb R\) 上取 \(e^{-ax}\)，当 \(x\to-\infty\) 时它趋于无穷：没有傅里叶变换。
+
+Example 3: \(e^{-a|x|}\)
+= 例题 3：\(e^{-a|x|}\)
+
+19.7 ★★ · lecture notes
+= 19.7 ★★ · 讲义
+
+**Given:** \(g=e^{-a|x|}\), \(a\gt0\)
+= **已知：** \(g=e^{-a|x|}\)，\(a\gt0\)
+
+**Plan:** remove \(|x|\) by splitting at 0; each half is like [19.6](#s1-c10)
+= **计划：** 在 0 处分开，去掉 \(|x|\)；每一半都像 [19.6](#s1-c10)
+
+② each integral by [T12](#s1-c6), then add the conjugate fractions
+= ② 每个积分用 [T12](#s1-c6)，再把两个共轭的分式相加
+
+**Pair:** \[e^{-a|x|}\ \longrightarrow\ \frac{2a}{a^2+s^2}\]
+= **变换对：** \[e^{-a|x|}\ \longrightarrow\ \frac{2a}{a^2+s^2}\]
+
+**Check:** even ⇒ real; \(\hat g(0)=\frac2a=\) area
+= **检查：** 偶函数 ⇒ 实数；\(\hat g(0)=\frac2a=\) 面积
+
+Used in [20.4](#s2-c5), [20.9](#s2-c10), [20.10](#s2-c11)
+= 用在 [20.4](#s2-c5)、[20.9](#s2-c10)、[20.10](#s2-c11)
+
+Example 4: a box on \([0,2]\)
+= 例题 4：\([0,2]\) 上的盒子
+
+**Given:** \(f=1\) on \(0\le x\le2\), 0 otherwise
+= **已知：** 在 \(0\le x\le2\) 上 \(f=1\)，其他地方为 0
+
+**Plan:** integrate, then factor out the phase of the midpoint \(x=1\)
+= **计划：** 积分，再提出中点 \(x=1\) 的相位
+
+② factor out \(e^{-is}\) (because it makes the bracket symmetric: \(e^{is}-e^{-is}\))
+= ② 提出 \(e^{-is}\)（因为这样括号里就对称了：\(e^{is}-e^{-is}\)）
+
+**So:** = (box of [19.5](#s1-c9) with \(T=1\)) \(\times\ e^{-is}\)
+= **所以：** =（[19.5](#s1-c9) 的盒子的变换，\(T=1\)）\(\times\ e^{-is}\)
+
+**Why:** it is that box moved right by 1 ⇒ shift rule ([20.8](#s2-c9))
+= **为什么：** 它就是那个盒子向右移动 1 ⇒ 平移规则（[20.8](#s2-c9)）
+
+Example 5: a cosine pulse
+= 例题 5：余弦脉冲
+
+**Given:** \(f=\cos x\) on \(|x|\le\frac\pi2\), 0 otherwise
+= **已知：** 在 \(|x|\le\frac\pi2\) 上 \(f=\cos x\)，其他地方为 0
+
+**Plan:** even ⇒ [19.4](#s1-c8); turn the product of cosines into a sum; simplify the sines
+= **计划：** 偶函数 ⇒ [19.4](#s1-c8)；把余弦的积化成和；再化简正弦
+
+① shortcut and product formula
+= ① 用捷径和积化和差公式
+
+② integrate each cosine
+= ② 分别积两个余弦
+
+③ both sines are \(\cos\frac{\pi s}2\) (because \(\sin(\frac\pi2\pm\theta)=\cos\theta\))
+= ③ 两个正弦都等于 \(\cos\frac{\pi s}2\)（因为 \(\sin(\frac\pi2\pm\theta)=\cos\theta\)）
+
+④ \(s=\pm1\) separately (because the denominator vanishes): the limit is \(\frac\pi2\)
+= ④ \(s=\pm1\) 单独算（因为分母为 0）：极限是 \(\frac\pi2\)
+
+**Check:** even ⇒ real; \(\hat f(0)=2=\int_{-\pi/2}^{\pi/2}\cos x\,dx\)
+= **检查：** 偶函数 ⇒ 实数；\(\hat f(0)=2=\int_{-\pi/2}^{\pi/2}\cos x\,dx\)
+
+Wide function, narrow transform
+= 函数越宽，变换越窄
+
+**Observe:** as \(f\) spreads out, \(\hat f\) piles up near \(s=0\)
+= **观察：** \(f\) 越展开，\(\hat f\) 就越集中在 \(s=0\) 附近
+
+a narrow box
+= 窄盒子
+
+its transform: low and wide
+= 它的变换：又低又宽
+
+a wide box
+= 宽盒子
+
+its transform: high and narrow
+= 它的变换：又高又窄
+
+A narrow function has a wide transform, and the other way round.
+= 函数窄，变换就宽；反过来也一样。
+
+**So:** \(f\) wide ⇔ \(\hat f\) narrow and tall at \(s=0\) (\(\hat f(0)=\int f\))
+= **所以：** \(f\) 宽 ⇔ \(\hat f\) 窄，而且在 \(s=0\) 处高（\(\hat f(0)=\int f\)）
+
+**Extremes:** constant 1 ⇒ only \(s=0\); a spike \(\delta\) ⇒ every \(s\) equally ([20.6](#s2-c7))
+= **两个极端：** 常数 1 ⇒ 只有 \(s=0\)；尖峰 \(\delta\) ⇒ 每个 \(s\) 一样多（[20.6](#s2-c7)）
+
+Formulas
+= 公式
+
+How to compute a transform
+= 怎样计算变换
+
+split the integral where the formula for \(f\) changes (\(|x|\), a box)
+= \(f\) 的公式在哪里改变，就在哪里把积分分开（\(|x|\)、盒子）
+
+integrate with [T12](#s1-c6); say why the ends give 0
+= 用 [T12](#s1-c6) 积分；说明两端为什么给出 0
+
+simplify with [T11](#s1-c5); give \(s=0\) separately
+= 用 [T11](#s1-c5) 化简；\(s=0\) 单独写出
+
+check: symmetry ([19.4](#s1-c8)) and \(\hat f(0)=\int f\)
+= 检查：对称性（[19.4](#s1-c8)）和 \(\hat f(0)=\int f\)
+
+Pairs
+= 变换对
+
+box \(|x|\le T\): \(\displaystyle \frac{2\sin sT}{s}\)
+= 盒子 \(|x|\le T\)：\(\displaystyle \frac{2\sin sT}{s}\)
+
+Careful
+= 注意
+
+\(\int e^{-isx}dx=\frac{e^{-isx}}{-is}\) · for \(x\lt0\), \(e^{-a|x|}=e^{+ax}\).
+= \(\int e^{-isx}dx=\frac{e^{-isx}}{-is}\) · \(x\lt0\) 时，\(e^{-a|x|}=e^{+ax}\)。
+
+Find \(\hat f(s)\) for \(f=3\) on \(|x|\le2\) and \(f=0\) otherwise.
+= 在 \(|x|\le2\) 上 \(f=3\)，其他地方 \(f=0\)。求 \(\hat f(s)\)。
+
+At \(s=0\): \(\hat f(0)=\int f\,dx=12\), which is also the limit of \(\frac{6\sin2s}{s}\).
+= 在 \(s=0\)：\(\hat f(0)=\int f\,dx=12\)，这也是 \(\frac{6\sin2s}{s}\) 的极限。
+
+Compute the transform of \(e^{-3|x|}\) from the definition.
+= 按定义计算 \(e^{-3|x|}\) 的变换。
+
+For \(x\lt0\), \(e^{-3|x|}=e^{3x}\). The boundary terms at \(\pm\infty\) vanish because \(e^{-3|x|}\to0\).
+= \(x\lt0\) 时，\(e^{-3|x|}=e^{3x}\)。\(\pm\infty\) 处的边界项为 0，因为 \(e^{-3|x|}\to0\)。
+
+Real and even, as it must be for an even function.
+= 结果是实的偶函数。原函数是偶函数，本来就该这样。
+
+Find the transform of \(f=1\) on \(0\le x\le1\) (0 otherwise), and write it as a phase factor times a real function.
+= 在 \(0\le x\le1\) 上 \(f=1\)（其他地方为 0）。求它的变换，并写成相位因子乘以实函数。
+
+This is the box of half-width \(\frac12\) (L19 Example 1, \(T=\frac12\)) shifted right by \(\frac12\), which explains the factor \(e^{-is/2}\). \(\hat f(0)=1\).
+= 这是半宽为 \(\frac12\) 的盒子（L19 例题 1，\(T=\frac12\)）向右平移 \(\frac12\)，所以有因子 \(e^{-is/2}\)。\(\hat f(0)=1\)。
+
+Find the transform of the triangle \(f=1-|x|\) for \(|x|\le1\), \(f=0\) otherwise.
+= 求三角形函数的变换：\(|x|\le1\) 时 \(f=1-|x|\)，其他地方 \(f=0\)。
+
+By parts with \(u=1-x\), \(dv=\cos sx\,dx\). The boundary term is 0 at both ends:
+= 取 \(u=1-x\)、\(dv=\cos sx\,dx\) 分部积分。边界项在两端都是 0：
+
+using \(1-\cos s=2\sin^2\frac s2\). Check: \(\hat f(0)=1\), the area of the triangle.
+= 这里用了 \(1-\cos s=2\sin^2\frac s2\)。检查：\(\hat f(0)=1\)，正是三角形的面积。
+
+Find the transform of \(e^{-a|x|}\cos bx\) (\(a\gt0\)).
+= 求 \(e^{-a|x|}\cos bx\) 的变换（\(a\gt0\)）。
+
+With \(g=e^{-a|x|}\) and \(\hat g=\frac{2a}{a^2+s^2}\):
+= 记 \(g=e^{-a|x|}\)，\(\hat g=\frac{2a}{a^2+s^2}\)：
+
+Two bumps, centred at the frequencies \(s=\pm b\) of the cosine. The answer is real and even, as \(f\) is even.
+= 两个峰，中心在余弦的频率 \(s=\pm b\) 处。答案是实的偶函数，因为 \(f\) 是偶函数。
+
+// ---------- Rules, and the delta function ----------
+
+Rules, and the delta function
+= 规则和 δ 函数
+
+Lecture 20 · 性质与 δ 函数
+= 第 20 讲
+
+**Question:** How does the transform treat derivatives and products, and how do we get \(f\) back?
+= **问题：** 变换怎样处理求导和乘积？怎样把 \(f\) 变回来？
+
+a transform by parts: \(x\) times a box
+= 用分部积分求一个变换：\(x\) 乘以盒子
+
+Rule 1: \(f'\to is\hat f\), the reason transforms solve equations
+= 规则 1：\(f'\to is\hat f\)，变换能解方程，靠的就是它
+
+Rule 2: \(xf\to i\hat f'\), redoes [20.1](#s2-c2) with no integral
+= 规则 2：\(xf\to i\hat f'\)，不用积分就能重新得到 [20.1](#s2-c2)
+
+new pairs from old ones
+= 由旧的变换对得到新的
+
+inversion needs \(\hat 1=2\pi\delta\) ⇒ the delta function and sifting
+= 逆变换需要 \(\hat 1=2\pi\delta\) ⇒ δ 函数和筛选性质
+
+more rules: shift, modulation, scaling, convolution
+= 更多规则：平移、调制、缩放、卷积
+
+payoffs: hard integrals, the triangle two ways
+= 用处：算出难算的积分，用两种方法算三角形
+
+Warm-up: \(f=x\) on \(|x|\le T\)
+= 热身：\(|x|\le T\) 上的 \(f=x\)
+
+**Given:** \(f=x\) on \(|x|\le T\), 0 otherwise (odd)
+= **已知：** 在 \(|x|\le T\) 上 \(f=x\)，其他地方为 0（奇函数）
+
+**Plan:** definition + by parts with \(u=x\), \(v=\frac{e^{-isx}}{-is}\)
+= **计划：** 定义 + 分部积分，取 \(u=x\)、\(v=\frac{e^{-isx}}{-is}\)
+
+① boundary term: \(x=\pm T\) gives \(\frac{2T\cos sT}{-is}=\frac{2iT\cos sT}{s}\)
+= ① 边界项：代入 \(x=\pm T\)，得到 \(\frac{2T\cos sT}{-is}=\frac{2iT\cos sT}{s}\)
+
+② remaining integral = the box [19.5](#s1-c9), times \(\frac1{is}\)
+= ② 剩下的积分 = 盒子的变换 [19.5](#s1-c9)，再乘以 \(\frac1{is}\)
+
+**Check:** odd \(f\) ⇒ purely imaginary
+= **检查：** 奇函数 \(f\) ⇒ 纯虚数
+
+Next: [20.3](#s2-c4) gets this with no integration
+= 接下来：[20.3](#s2-c4) 不用积分就能得到它
+
+Rule 1: derivative → multiply by \(is\)
+= 规则 1：求导 → 乘以 \(is\)
+
+**Rule 1:** \[\widehat{f'}(s)=is\,\hat f(s)\qquad\widehat{f^{(k)}}=(is)^k\hat f\]
+= **规则 1：** \[\widehat{f'}(s)=is\,\hat f(s)\qquad\widehat{f^{(k)}}=(is)^k\hat f\]
+
+**Proof:** by parts, \(dv=f'\,dx\):
+= **证明：** 分部积分，\(dv=f'\,dx\)：
+
+① boundary term \(=0\) (because \(f\to0\) at \(\pm\infty\))
+= ① 边界项 \(=0\)（因为在 \(\pm\infty\) 处 \(f\to0\)）
+
+② sign: \(\frac{d}{dx}e^{-isx}=-is\,e^{-isx}\), times the \(-\) of by-parts ⇒ \(+is\)
+= ② 符号：\(\frac{d}{dx}e^{-isx}=-is\,e^{-isx}\)，再乘上分部积分带来的 \(-\) ⇒ \(+is\)
+
+**So:** repeat \(k\) times: \((is)^k\); e.g. \(\widehat{f''}=-s^2\hat f\)
+= **所以：** 重复 \(k\) 次：\((is)^k\)；例如 \(\widehat{f''}=-s^2\hat f\)
+
+Used in [21.1](#s3-c2), [21.4](#s3-c5), [21.9](#s3-c10)
+= 用在 [21.1](#s3-c2)、[21.4](#s3-c5)、[21.9](#s3-c10)
+
+Rule 2: multiply by \(x\) → \(i\frac{d}{ds}\)
+= 规则 2：乘以 \(x\) → \(i\frac{d}{ds}\)
+
+**Rule 2:** \[\widehat{xf}(s)=i\,\frac{d\hat f}{ds}\qquad\widehat{x^nf}=i^n\frac{d^n\hat f}{ds^n}\]
+= **规则 2：** \[\widehat{xf}(s)=i\,\frac{d\hat f}{ds}\qquad\widehat{x^nf}=i^n\frac{d^n\hat f}{ds^n}\]
+
+**Proof:** hide the \(x\) inside an \(s\)-derivative
+= **证明：** 把 \(x\) 藏进对 \(s\) 的导数里
+
+② multiply by \(f\), integrate in \(x\), pull \(\frac{d}{ds}\) out (differentiation under the integral sign)
+= ② 乘以 \(f\)，对 \(x\) 积分，再把 \(\frac{d}{ds}\) 提到积分外面（积分号下求导）
+
+**Check:** with [20.1](#s2-c2):
+= **检查：** 和 [20.1](#s2-c2) 对照：
+
+**So:** same answer, no integration
+= **所以：** 答案相同，不用积分
+
+Examples 1 and 2: using the two rules
+= 例题 1 和 2：用这两条规则
+
+① \(x\,e^{-a|x|}\) (plan: Rule 2 on the pair [19.7](#s1-c11))
+= ① \(x\,e^{-a|x|}\)（计划：对变换对 [19.7](#s1-c11) 用规则 2）
+
+② \(\frac{d}{dx}e^{-|x|}=-\mathrm{sgn}(x)\,e^{-|x|}\) (plan: Rule 1 on [19.7](#s1-c11) with \(a=1\))
+= ② \(\frac{d}{dx}e^{-|x|}=-\mathrm{sgn}(x)\,e^{-|x|}\)（计划：对 [19.7](#s1-c11) 用规则 1，取 \(a=1\)）
+
+**Allowed?:** yes: the proof of Rule 1 only needs \(f\) continuous and decaying; the corner at 0 is fine
+= **可以这样做吗？** 可以：规则 1 的证明只需要 \(f\) 连续并且衰减；0 处的尖角没有关系
+
+**Check:** both functions odd ⇒ both answers purely imaginary
+= **检查：** 两个函数都是奇函数 ⇒ 两个答案都是纯虚数
+
+Inversion leads to \(\delta\)
+= 逆变换引出 \(\delta\)
+
+**Goal:** see why inversion gives \(f\) back
+= **目标：** 弄清逆变换为什么能还原 \(f\)
+
+① put \(\hat f(s)=\int f(y)e^{-isy}dy\) into the inversion formula; swap the integrals
+= ① 把 \(\hat f(s)=\int f(y)e^{-isy}dy\) 代入逆变换公式；交换积分的次序
+
+② \(K\) diverges (because \(|e^{-i(y-x)s}|=1\); it is \(\frac1{2\pi}\,\hat 1\) at \(y-x\))
+= ② \(K\) 发散（因为 \(|e^{-i(y-x)s}|=1\)；它就是 \(\frac1{2\pi}\,\hat 1\) 在 \(y-x\) 处的值）
+
+③ yet the left side is \(f(x)\) ⇒ \(K\) must pick out \(y=x\)
+= ③ 可是左边是 \(f(x)\) ⇒ \(K\) 必须挑出 \(y=x\)
+
+**So:** name it: \(\hat 1=2\pi\delta\) ⇒ \(K=\delta(y-x)\)
+= **所以：** 给它起个名字：\(\hat 1=2\pi\delta\) ⇒ \(K=\delta(y-x)\)
+
+Next: [20.6](#s2-c7) defines \(\delta\) by exactly this property
+= 接下来：[20.6](#s2-c7) 正是用这个性质来定义 \(\delta\)
+
+The delta function
+= δ 函数
+
+**Definition: sifting property:** \[\int_{-\infty}^{\infty}f(x)\,\delta(x-a)\,dx=f(a)\]
+= **定义（筛选性质，sifting property）：** \[\int_{-\infty}^{\infty}f(x)\,\delta(x-a)\,dx=f(a)\]
+
+**Picture:** 0 away from \(a\), an infinite spike at \(a\), total area 1; not a function you can evaluate
+= **图像：** 在 \(a\) 以外处处为 0，在 \(a\) 处是无穷高的尖峰，总面积为 1；它不是一个可以代入求值的函数
+
+**Consequences, each by sifting**
+= **由此得到（每个都用筛选性质）**
+
+③ \(\hat 1=2\pi\,\delta(s)\) (see [20.5](#s2-c6))
+= ③ \(\hat 1=2\pi\,\delta(s)\)（见 [20.5](#s2-c6)）
+
+**So:** the two extremes of [19.10](#s1-c14): a spike has every frequency equally; a constant has only \(s=0\)
+= **所以：** 这就是 [19.10](#s1-c14) 的两个极端：尖峰含有所有频率，而且一样多；常数只含 \(s=0\)
+
+Example 3: sifting
+= 例题 3：筛选性质
+
+**Method:** ① find the spike (bracket \(=0\)) ② inside the range ⇒ plug in; outside ⇒ 0
+= **方法：** ① 找到尖峰（括号 \(=0\)）② 在积分区间内 ⇒ 代入；在区间外 ⇒ 0
+
+(because the spike at \(x=7\) lies outside \([0,5]\))
+= （因为尖峰在 \(x=7\)，位于 \([0,5]\) 外）
+
+More rules
+= 更多规则
+
+**Shift:** \(\widehat{f(x-c)}=e^{-ics}\hat f(s)\)
+= **平移（shift）：** \(\widehat{f(x-c)}=e^{-ics}\hat f(s)\)
+
+**Modulation:** \(\widehat{e^{icx}f(x)}=\hat f(s-c)\)
+= **调制（modulation）：** \(\widehat{e^{icx}f(x)}=\hat f(s-c)\)
+
+**Scaling:** \(\widehat{f(bx)}=\frac1{|b|}\hat f\big(\frac sb\big)\)
+= **缩放（scaling）：** \(\widehat{f(bx)}=\frac1{|b|}\hat f\big(\frac sb\big)\)
+
+**Convolution:** \(\widehat{f*g}=\hat f\,\hat g\), where
+= **卷积（convolution）：** \(\widehat{f*g}=\hat f\,\hat g\)，其中
+
+**Proofs:** substitutions:
+= **证明：** 换元：
+
+① shift: \(u=x-c\) ⇒ \(e^{-isx}=e^{-ics}e^{-isu}\)
+= ① 平移：\(u=x-c\) ⇒ \(e^{-isx}=e^{-ics}e^{-isu}\)
+
+② modulation: \(e^{icx}e^{-isx}=e^{-i(s-c)x}\) ⇒ evaluate \(\hat f\) at \(s-c\)
+= ② 调制：\(e^{icx}e^{-isx}=e^{-i(s-c)x}\) ⇒ 就是 \(\hat f\) 在 \(s-c\) 处的值
+
+③ scaling: \(u=bx\)
+= ③ 缩放：\(u=bx\)
+
+Shift used in [20.9](#s2-c10), [21.4](#s3-c5); convolution in [20.11](#s2-c12), [21.6](#s3-c7), L25
+= 平移用在 [20.9](#s2-c10)、[21.4](#s3-c5)；卷积用在 [20.11](#s2-c12)、[21.6](#s3-c7)、L25
+
+Examples 4 and 5: shift and modulation
+= 例题 4 和 5：平移和调制
+
+① \(e^{-|x-3|}\) (plan: it is \(e^{-|x|}\) moved right by 3 ⇒ shift)
+= ① \(e^{-|x-3|}\)（计划：它是 \(e^{-|x|}\) 向右移动 3 ⇒ 平移规则）
+
+[19.8](#s1-c12) was the same rule: box on \([0,2]\) = box on \([-1,1]\) moved by 1
+= [19.8](#s1-c12) 用的是同一条规则：\([0,2]\) 上的盒子 = \([-1,1]\) 上的盒子移动 1
+
+② \(e^{-|x|}\cos2x\) (plan: \(\cos2x=\frac12(e^{2ix}+e^{-2ix})\) ⇒ modulation twice)
+= ② \(e^{-|x|}\cos2x\)（计划：\(\cos2x=\frac12(e^{2ix}+e^{-2ix})\) ⇒ 用两次调制规则）
+
+**So:** multiplying by \(\cos2x\) moves the spectrum to \(s=\pm2\)
+= **所以：** 乘以 \(\cos2x\)，就把频谱移到 \(s=\pm2\)
+
+Example 6: inversion evaluates integrals
+= 例题 6：用逆变换求积分
+
+**Idea:** a known pair + the inversion formula at a chosen \(x\) = the value of a hard integral
+= **想法：** 已知的变换对 + 在选定的 \(x\) 处用逆变换公式 = 一个难算的积分的值
+
+Inversion for \(e^{-|x|}\leftrightarrow\frac2{1+s^2}\):
+= 对 \(e^{-|x|}\leftrightarrow\frac2{1+s^2}\) 用逆变换：
+
+② \(x=1\) (because \(e^{is}=\cos s+i\sin s\) and the \(\sin\) part is odd ⇒ drops out)
+= ② \(x=1\)（因为 \(e^{is}=\cos s+i\sin s\)，\(\sin\) 的部分是奇函数 ⇒ 积分为 0）
+
+③ the box ([19.5](#s1-c9), \(T=1\)) at \(x=0\):
+= ③ 盒子（[19.5](#s1-c9)，\(T=1\)）在 \(x=0\)：
+
+Example 7: the triangle, two ways
+= 例题 7：三角形，两种算法
+
+**Given:** \(f=1-|x|\) on \(|x|\le1\), 0 otherwise
+= **已知：** 在 \(|x|\le1\) 上 \(f=1-|x|\)，其他地方为 0
+
+① direct (plan: even ([19.4](#s1-c8)), then by parts once)
+= ① 直接算（计划：偶函数，用 [19.4](#s1-c8)，再分部积分一次）
+
+② by convolution (sliding a box of half-width \(\frac12\) over another, the overlap length is \(1-|x|\))
+= ② 用卷积（让一个半宽为 \(\frac12\) 的盒子滑过另一个，重叠部分的长度就是 \(1-|x|\)）
+
+triangle = box\(_{1/2}\) \(*\) box\(_{1/2}\) ⇒ transform = square ([20.8](#s2-c9)):
+= 三角形 = 盒子 \(_{1/2}\) \(*\) 盒子 \(_{1/2}\) ⇒ 变换 = 平方（[20.8](#s2-c9)）：
+
+**Check:** the two answers agree; \(\hat f(0)=1=\) area
+= **检查：** 两个答案一致；\(\hat f(0)=1=\) 面积
+
+What each operation does
+= 每种运算对应什么
+
+on \(f\)
+= 对 \(f\)
+
+on \(\hat f\)
+= 对 \(\hat f\)
+
+sifting: \(\int f(x)\delta(x-a)\,dx=f(a)\), and 0 if \(a\) is outside the range
+= 筛选性质：\(\int f(x)\delta(x-a)\,dx=f(a)\)；如果 \(a\) 在积分区间外，就是 0
+
+\(\widehat{xf}=+i\hat f'\) (not \(-i\)) · right shift ⇒ \(e^{-ics}\).
+= \(\widehat{xf}=+i\hat f'\)（不是 \(-i\)） · 向右平移 ⇒ \(e^{-ics}\)。
+
+Evaluate \(\int_{-\infty}^{\infty}(x^3+2)\,\delta(x+1)\,dx\), \(\int_0^\infty e^{-t}\delta(t-2)\,dt\) and \(\int_1^5t^2\,\delta(t-7)\,dt\).
+= 计算 \(\int_{-\infty}^{\infty}(x^3+2)\,\delta(x+1)\,dx\)、\(\int_0^\infty e^{-t}\delta(t-2)\,dt\) 和 \(\int_1^5t^2\,\delta(t-7)\,dt\)。
+
+Spike at \(x=-1\): \((-1)^3+2=1\).
+= 尖峰在 \(x=-1\)：\((-1)^3+2=1\)。
+
+Spike at \(t=2\), inside \((0,\infty)\): \(e^{-2}\).
+= 尖峰在 \(t=2\)，位于 \((0,\infty)\) 内：\(e^{-2}\)。
+
+Spike at \(t=7\), outside \([1,5]\): \(0\).
+= 尖峰在 \(t=7\)，位于 \([1,5]\) 外：\(0\)。
+
+Using \(e^{-|x|}\to\frac2{1+s^2}\), find the transforms of \(x\,e^{-|x|}\) and of \(\frac{d}{dx}e^{-|x|}\).
+= 用 \(e^{-|x|}\to\frac2{1+s^2}\) 求 \(x\,e^{-|x|}\) 和 \(\frac{d}{dx}e^{-|x|}\) 的变换。
+
+Both functions are odd, and both transforms are purely imaginary and odd. ✓
+= 两个函数都是奇函数，两个变换都是纯虚的奇函数。✓
+
+Use Fourier inversion to evaluate \(\int_{-\infty}^{\infty}\frac{ds}{1+s^2}\) and \(\int_{-\infty}^{\infty}\frac{\cos s}{1+s^2}\,ds\).
+= 用傅里叶逆变换计算 \(\int_{-\infty}^{\infty}\frac{ds}{1+s^2}\) 和 \(\int_{-\infty}^{\infty}\frac{\cos s}{1+s^2}\,ds\)。
+
+At \(x=0\): \(1=\frac1\pi\int\frac{ds}{1+s^2}\), so the first integral is \(\pi\).
+= 在 \(x=0\)：\(1=\frac1\pi\int\frac{ds}{1+s^2}\)，所以第一个积分是 \(\pi\)。
+
+At \(x=1\): \(e^{is}=\cos s+i\sin s\), and the \(\sin s\) part is odd so it integrates to 0. Then \(e^{-1}=\frac1\pi\int\frac{\cos s}{1+s^2}ds\), so the second integral is \(\frac\pi e\).
+= 在 \(x=1\)：\(e^{is}=\cos s+i\sin s\)，\(\sin s\) 的部分是奇函数，积分为 0。于是 \(e^{-1}=\frac1\pi\int\frac{\cos s}{1+s^2}ds\)，所以第二个积分是 \(\frac\pi e\)。
+
+Find the transforms of \(\cos3x\) and \(\sin2x\).
+= 求 \(\cos3x\) 和 \(\sin2x\) 的变换。
+
+\(\cos3x=\frac12e^{3ix}+\frac12e^{-3ix}\), so
+= \(\cos3x=\frac12e^{3ix}+\frac12e^{-3ix}\)，所以
+
+\(\sin2x=\frac1{2i}\big(e^{2ix}-e^{-2ix}\big)\) and \(\frac1i=-i\), so
+= \(\sin2x=\frac1{2i}\big(e^{2ix}-e^{-2ix}\big)\)，而 \(\frac1i=-i\)，所以
+
+// ---------- Heat and waves on the whole line ----------
+
+Heat and waves on the whole line
+= 整条直线上的热方程和波动方程
+
+Lecture 21 · 整条直线上的 PDE
+= 第 21 讲
+
+**Question:** How do we solve the wave and heat equations on the whole line?
+= **问题：** 怎样解整条直线上的波动方程和热方程？
+
+one more pair: the Gaussian (needed for heat); \(\delta\) as its limit
+= 再加一个变换对：高斯函数（热方程要用）；\(\delta\) 是它的极限
+
+the method: transform in \(x\) ⇒ ODE in \(t\) ⇒ invert; wave equation ⇒ d'Alembert
+= 方法：对 \(x\) 做变换 ⇒ 关于 \(t\) 的 ODE ⇒ 逆变换；波动方程 ⇒ 达朗贝尔公式
+
+add an initial velocity (uses the box and convolution)
+= 加上初速度（用到盒子和卷积）
+
+examples, including the full method
+= 例题，包括完整的方法
+
+same method on the heat equation ⇒ the heat kernel
+= 同样的方法用在热方程上 ⇒ 热核
+
+The Gaussian, via an ODE
+= 高斯函数的变换，用 ODE 来求
+
+**Goal:** \(\widehat{e^{-ax^2}}\); the direct integral is hard
+= **目标：** \(\widehat{e^{-ax^2}}\)；直接积分很难
+
+**Plan:** find an ODE for \(f\), then transform the ODE ([20.2](#s2-c3), [20.3](#s2-c4))
+= **计划：** 找出 \(f\) 满足的 ODE，再对这个 ODE 做变换（[20.2](#s2-c3)、[20.3](#s2-c4)）
+
+② transform: Rule 1 on the left, Rule 2 on the right
+= ② 变换：左边用规则 1，右边用规则 2
+
+③ cancel \(i\): a first-order ODE in \(s\); separate variables
+= ③ 约去 \(i\)：得到关于 \(s\) 的一阶 ODE；分离变量
+
+④ \(C=\hat f(0)=\int e^{-ax^2}dx=\sqrt{\pi/a}\) (see [T12](#s1-c6))
+= ④ \(C=\hat f(0)=\int e^{-ax^2}dx=\sqrt{\pi/a}\)（见 [T12](#s1-c6)）
+
+**Pair (memorize):** \[e^{-ax^2}\ \longrightarrow\ \sqrt{\frac\pi a}\;e^{-s^2/4a}\]
+= **变换对（要背）：** \[e^{-ax^2}\ \longrightarrow\ \sqrt{\frac\pi a}\;e^{-s^2/4a}\]
+
+**So:** a Gaussian's transform is a Gaussian; large \(a\) (narrow \(f\)) ⇒ wide transform
+= **所以：** 高斯函数的变换还是高斯函数；\(a\) 大（\(f\) 窄）⇒ 变换宽
+
+Example 1: the Gaussian family
+= 例题 1：一族高斯函数
+
+**Start:** \(a=1\): \(\widehat{e^{-x^2}}=\sqrt\pi\,e^{-s^2/4}\)
+= **起点：** \(a=1\)：\(\widehat{e^{-x^2}}=\sqrt\pi\,e^{-s^2/4}\)
+
+① shift by 2 (see [20.8](#s2-c9))
+= ① 平移 2（见 [20.8](#s2-c9)）
+
+② Rule 2 (see [20.3](#s2-c4))
+= ② 规则 2（见 [20.3](#s2-c4)）
+
+③ ★★★ Rule 2 twice (because \(i^2=-1\))
+= ③ ★★★ 规则 2 用两次（因为 \(i^2=-1\)）
+
+**Check:** ③ at \(s=0\): \(\frac{\sqrt\pi}2=\int x^2e^{-x^2}dx\)
+= **检查：** ③ 在 \(s=0\) 处：\(\frac{\sqrt\pi}2=\int x^2e^{-x^2}dx\)
+
+\(\delta\) as a limit of Gaussians
+= \(\delta\) 是高斯函数的极限
+
+**Claim:** \(\hat 1=2\pi\delta\) ([20.5](#s2-c6)) is a limit of [21.1](#s3-c2)
+= **断言：** \(\hat 1=2\pi\delta\)（[20.5](#s2-c6)）可以由 [21.1](#s3-c2) 取极限得到
+
+① as \(a\to0^+\): \(e^{-ax^2}\to1\) (flatter and flatter)
+= ① 当 \(a\to0^+\) 时：\(e^{-ax^2}\to1\)（越来越平）
+
+② its transform \(\sqrt{\pi/a}\,e^{-s^2/4a}\): taller and narrower at \(s=0\)
+= ② 它的变换 \(\sqrt{\pi/a}\,e^{-s^2/4a}\)：在 \(s=0\) 处越来越高、越来越窄
+
+③ area always \(2\pi\) ([T12](#s1-c6) with \(\frac1{4a}\) in place of \(a\))
+= ③ 面积始终是 \(2\pi\)（用 [T12](#s1-c6)，以 \(\frac1{4a}\) 代替 \(a\)）
+
+Wave equation on \(\mathbb R\)
+= \(\mathbb R\) 上的波动方程
+
+**Given:** \(u_{tt}=v^2u_{xx}\) on \(-\infty\lt x\lt\infty\); \(u(x,0)=f(x)\), \(u_t(x,0)=0\)
+= **已知：** 在 \(-\infty\lt x\lt\infty\) 上 \(u_{tt}=v^2u_{xx}\)；\(u(x,0)=f(x)\)，\(u_t(x,0)=0\)
+
+**Plan:** transform in \(x\) only (because \(x\) runs over \(\mathbb R\); \(t\ge0\) carries the initial data)
+= **计划：** 只对 \(x\) 做变换（因为 \(x\) 取遍 \(\mathbb R\)，而 \(t\ge0\) 带着初始条件）
+
+transform in \(x\), frequency \(y\): \(\hat u(y,t)=\int u\,e^{-iyx}dx\)
+= 对 \(x\) 做变换，频率记作 \(y\)：\(\hat u(y,t)=\int u\,e^{-iyx}dx\)
+
+\(\widehat{u_{tt}}=\hat u_{tt}\), \(\widehat{u_{xx}}=(iy)^2\hat u\) (Rule 1) ⇒ \(\hat u_{tt}=-v^2y^2\hat u\), an ODE in \(t\) with \(y\) constant
+= \(\widehat{u_{tt}}=\hat u_{tt}\)，\(\widehat{u_{xx}}=(iy)^2\hat u\)（规则 1）⇒ \(\hat u_{tt}=-v^2y^2\hat u\)，这是关于 \(t\) 的 ODE，\(y\) 是常数
+
+solve: \(\hat u=c_1e^{ivyt}+c_2e^{-ivyt}\)
+= 求解：\(\hat u=c_1e^{ivyt}+c_2e^{-ivyt}\)
+
+initial data: \(\hat u(y,0)=\hat f\), \(\hat u_t(y,0)=0\) ⇒ \(c_1=c_2=\frac12\hat f\)
+= 初始条件：\(\hat u(y,0)=\hat f\)，\(\hat u_t(y,0)=0\) ⇒ \(c_1=c_2=\frac12\hat f\)
+
+invert: \(e^{\pm ivyt}\hat f\) is a shifted \(f\) (see [20.8](#s2-c9))
+= 逆变换：\(e^{\pm ivyt}\hat f\) 是平移后的 \(f\)（见 [20.8](#s2-c9)）
+
+**d'Alembert:** \(u=\tfrac12f(x+vt)+\tfrac12f(x-vt)\)
+= **达朗贝尔公式（d'Alembert）：** \(u=\tfrac12f(x+vt)+\tfrac12f(x-vt)\)
+
+**So:** two half-height copies of \(f\): one moving left, one moving right, speed \(v\)
+= **所以：** \(f\) 分成高度减半的两份：一份向左走，一份向右走，速度都是 \(v\)
+
+Picture: two waves moving apart
+= 图：两个波逐渐分开
+
+**Observe:** \(v=1\), released from rest: the start shape splits in two
+= **观察：** \(v=1\)，由静止释放：初始形状一分为二
+
+start f(x)
+= 初始 f(x)
+
+½ f(x + t), moving left
+= ½ f(x + t)，向左
+
+½ f(x − t), moving right
+= ½ f(x − t)，向右
+
+u, their sum
+= u，两者之和
+
+The start shape splits into two halves. One moves left, one moves right, both with speed 1.
+= 初始形状分成两半。一半向左走，一半向右走，速度都是 1。
+
+**So:** shapes travel unchanged; no ends ⇒ no reflection
+= **所以：** 形状在传播中不变；没有端点 ⇒ 没有反射
+
+With initial velocity \(u_t(x,0)=g(x)\)
+= 有初速度 \(u_t(x,0)=g(x)\) 时
+
+① step 4 of [21.4](#s3-c5) changes: \(\hat u=A\cos vyt+B\sin vyt\), with \(A=\hat f\), \(B\,vy=\hat g\)
+= ① [21.4](#s3-c5) 的第 4 步变了：\(\hat u=A\cos vyt+B\sin vyt\)，其中 \(A=\hat f\)，\(B\,vy=\hat g\)
+
+② first term: as in [21.4](#s3-c5) ⇒ \(\frac12[f(x+vt)+f(x-vt)]\)
+= ② 第一项：和 [21.4](#s3-c5) 一样 ⇒ \(\frac12[f(x+vt)+f(x-vt)]\)
+
+③ second term: \(\frac{\sin(vyt)}{vy}\) = transform of a box of height \(\frac1{2v}\) on \(|x|\le vt\) ([19.5](#s1-c9), \(T=vt\)); a product ⇒ convolution with that box (see [20.8](#s2-c9))
+= ③ 第二项：\(\frac{\sin(vyt)}{vy}\) = 在 \(|x|\le vt\) 上高为 \(\frac1{2v}\) 的盒子的变换（[19.5](#s1-c9)，\(T=vt\)）；变换相乘 ⇒ 和这个盒子做卷积（见 [20.8](#s2-c9)）
+
+**d'Alembert, full:** \[\begin{aligned}u(x,t)={}&\frac{f(x+vt)+f(x-vt)}2\\&+\frac1{2v}\int_{x-vt}^{x+vt}g(z)\,dz\end{aligned}\]
+= **完整的达朗贝尔公式：** \[\begin{aligned}u(x,t)={}&\frac{f(x+vt)+f(x-vt)}2\\&+\frac1{2v}\int_{x-vt}^{x+vt}g(z)\,dz\end{aligned}\]
+
+**Check:** \(t=0\) gives \(f\); \(u_t(x,0)=\frac1{2v}\big(vg+vg\big)=g\)
+= **检查：** \(t=0\) 给出 \(f\)；\(u_t(x,0)=\frac1{2v}\big(vg+vg\big)=g\)
+
+Examples 2 and 3: from a shape, from a push
+= 例题 2 和 3：一个只有初始形状，一个只有初速度
+
+① \(u_{tt}=9u_{xx}\), \(u(x,0)=e^{-x^2}\), \(u_t=0\) (plan: read off \(v=3\), use [21.4](#s3-c5))
+= ① \(u_{tt}=9u_{xx}\)，\(u(x,0)=e^{-x^2}\)，\(u_t=0\)（计划：读出 \(v=3\)，用 [21.4](#s3-c5)）
+
+at \(t=2\): two bumps of height \(\frac12\) at \(x=\pm6\)
+= 在 \(t=2\)：两个高 \(\frac12\) 的峰，位于 \(x=\pm6\)
+
+② \(u_{tt}=u_{xx}\), \(u(x,0)=0\), \(u_t(x,0)=2xe^{-x^2}\) (plan: only the integral term of [21.6](#s3-c7), \(v=1\))
+= ② \(u_{tt}=u_{xx}\)，\(u(x,0)=0\)，\(u_t(x,0)=2xe^{-x^2}\)（计划：只用 [21.6](#s3-c7) 里的积分项，\(v=1\)）
+
+(because \(-e^{-z^2}\) is an antiderivative of \(2ze^{-z^2}\))
+= （因为 \(-e^{-z^2}\) 是 \(2ze^{-z^2}\) 的一个原函数）
+
+Example 4: the full method
+= 例题 4：完整的方法
+
+**Given:** \(u_{tt}=4u_{xx}\), \(u(x,0)=e^{-x^2}\), \(u_t(x,0)=0\); use the Fourier transform in \(x\)
+= **已知：** \(u_{tt}=4u_{xx}\)，\(u(x,0)=e^{-x^2}\)，\(u_t(x,0)=0\)；对 \(x\) 用傅里叶变换
+
+transform: \(\hat u_{tt}=4(iy)^2\hat u=-4y^2\hat u\)
+= 变换：\(\hat u_{tt}=4(iy)^2\hat u=-4y^2\hat u\)
+
+solve: \(\hat u=A(y)\cos2yt\) \(+\,B(y)\sin2yt\)
+= 求解：\(\hat u=A(y)\cos2yt\) \(+\,B(y)\sin2yt\)
+
+initial data: \(\hat u(y,0)=\sqrt\pi\,e^{-y^2/4}=A\) (see [21.1](#s3-c2)); \(\hat u_t(y,0)=2yB=0\) ⇒ \(B=0\)
+= 初始条件：\(\hat u(y,0)=\sqrt\pi\,e^{-y^2/4}=A\)（见 [21.1](#s3-c2)）；\(\hat u_t(y,0)=2yB=0\) ⇒ \(B=0\)
+
+rewrite: \(\hat u=\sqrt\pi\,e^{-y^2/4}\) \(\cdot\,\frac12\big(e^{2iyt}+e^{-2iyt}\big)\)
+= 改写：\(\hat u=\sqrt\pi\,e^{-y^2/4}\) \(\cdot\,\frac12\big(e^{2iyt}+e^{-2iyt}\big)\)
+
+invert by the shift rule: \(e^{\pm2iyt}\hat f\) ↔ \(f(x\pm2t)\)
+= 用平移规则做逆变换：\(e^{\pm2iyt}\hat f\) ↔ \(f(x\pm2t)\)
+
+**Check:** \(t=0\): \(\frac12e^{-x^2}+\frac12e^{-x^2}=e^{-x^2}\)
+= **检查：** \(t=0\)：\(\frac12e^{-x^2}+\frac12e^{-x^2}=e^{-x^2}\)
+
+Heat equation on \(\mathbb R\)
+= \(\mathbb R\) 上的热方程
+
+**Given:** \(u_t=\alpha^2u_{xx}\), \(u(x,0)=\delta(x)\): total heat 1 at the single point 0
+= **已知：** \(u_t=\alpha^2u_{xx}\)，\(u(x,0)=\delta(x)\)：总热量为 1，全部集中在 0 这一点
+
+**Plan:** the method of [21.4](#s3-c5); now the ODE in \(t\) is first order
+= **计划：** 用 [21.4](#s3-c5) 的方法；现在关于 \(t\) 的 ODE 是一阶的
+
+① transform: \(\hat u_t=-\alpha^2y^2\hat u\) ⇒ \(\hat u=Ce^{-\alpha^2y^2t}\)
+= ① 变换：\(\hat u_t=-\alpha^2y^2\hat u\) ⇒ \(\hat u=Ce^{-\alpha^2y^2t}\)
+
+② initial data: \(\hat\delta=1\) ⇒ \(C=1\)
+= ② 初始条件：\(\hat\delta=1\) ⇒ \(C=1\)
+
+③ invert: \(e^{-\alpha^2y^2t}\) is a Gaussian in \(y\) ⇒ read [21.1](#s3-c2) backwards
+= ③ 逆变换：\(e^{-\alpha^2y^2t}\) 是 \(y\) 的高斯函数 ⇒ 把 [21.1](#s3-c2) 反过来用
+
+**Heat kernel:** \[G(x,t)=\frac1{\sqrt{4\pi\alpha^2t}}\;e^{-x^2/4\alpha^2t}\]
+= **热核（heat kernel）：** \[G(x,t)=\frac1{\sqrt{4\pi\alpha^2t}}\;e^{-x^2/4\alpha^2t}\]
+
+\(\int G\,dx=1\) for all \(t\gt0\) ⇒ heat is conserved
+= 对所有 \(t\gt0\)，\(\int G\,dx=1\) ⇒ 热量守恒
+
+peak \(\frac1{\sqrt{4\pi\alpha^2t}}\) drops, width grows like \(\sqrt t\)
+= 峰值 \(\frac1{\sqrt{4\pi\alpha^2t}}\) 下降，宽度按 \(\sqrt t\) 增长
+
+any start \(f\): \(u=\int G(x-s,t)\,f(s)\,ds\) (see [25.11](https://sleepycloud-06.github.io/Notes/courses/math-185/unit7-laplace-green.html#s4-c12))
+= 任意初始温度 \(f\)：\(u=\int G(x-s,t)\,f(s)\,ds\)（见 [25.11](https://sleepycloud-06.github.io/Notes/courses/math-185/unit7-laplace-green.html#s4-c12)）
+
+Picture: the heat kernel spreading
+= 图：热核逐渐展开
+
+**Observe:** \(\alpha=1\), as time goes on: the peak drops, the curve widens, the area stays 1
+= **观察：** \(\alpha=1\)，随着时间推移：峰变低，曲线变宽，面积始终是 1
+
+G(x, t) at t = 0.1
+= t = 0.1 时的 G(x, t)
+
+The peak drops and the curve widens, but the area stays 1.
+= 峰变低，曲线变宽，但面积始终是 1。
+
+**So:** time ×4 ⇒ width ×2: width \(\propto\sqrt t\)
+= **所以：** 时间 ×4 ⇒ 宽度 ×2：宽度 \(\propto\sqrt t\)
+
+Example 5: a Gaussian starting temperature
+= 例题 5：初始温度是高斯函数
+
+**Given:** \(u_t=\alpha^2u_{xx}\), \(u(x,0)=e^{-x^2}\)
+= **已知：** \(u_t=\alpha^2u_{xx}\)，\(u(x,0)=e^{-x^2}\)
+
+**Plan:** transform the start, multiply by \(e^{-\alpha^2y^2t}\), recognize a Gaussian's transform
+= **计划：** 变换初始条件，乘以 \(e^{-\alpha^2y^2t}\)，认出它是哪个高斯函数的变换
+
+① \(\hat u=\hat f\cdot e^{-\alpha^2y^2t}\), combine the exponents
+= ① \(\hat u=\hat f\cdot e^{-\alpha^2y^2t}\)，合并指数
+
+② match \(e^{-y^2/4b}\): \(b=\frac1{1+4\alpha^2t}\); fix the constant
+= ② 和 \(e^{-y^2/4b}\) 对照：\(b=\frac1{1+4\alpha^2t}\)；再配好常数
+
+③ invert:
+= ③ 逆变换：
+
+**Check:** \(t=0\) gives \(e^{-x^2}\); \(\int u\,dx=\sqrt\pi\) for all \(t\)
+= **检查：** \(t=0\) 给出 \(e^{-x^2}\)；对所有 \(t\)，\(\int u\,dx=\sqrt\pi\)
+
+The PDE method on \(\mathbb R\)
+= 在 \(\mathbb R\) 上解 PDE 的方法
+
+transform in \(x\) only; \(\partial_x\to iy\)
+= 只对 \(x\) 做变换；\(\partial_x\to iy\)
+
+solve the ODE in \(t\) (\(y\) is a constant)
+= 解关于 \(t\) 的 ODE（\(y\) 是常数）
+
+transform the initial data, find the constants
+= 变换初始条件，定出常数
+
+invert: shift rule, Gaussian pair, or convolution
+= 逆变换：平移规则、高斯变换对或卷积
+
+check \(t=0\)
+= 检查 \(t=0\)
+
+wave: \(\frac12[f(x+vt)+f(x-vt)]\) \(+\,\frac1{2v}\int_{x-vt}^{x+vt}g\)
+= 波动方程：\(\frac12[f(x+vt)+f(x-vt)]\) \(+\,\frac1{2v}\int_{x-vt}^{x+vt}g\)
+
+heat: \(G=\frac{e^{-x^2/4\alpha^2t}}{\sqrt{4\pi\alpha^2t}}\), \(u=\int G(x-s,t)f(s)\,ds\)
+= 热方程：\(G=\frac{e^{-x^2/4\alpha^2t}}{\sqrt{4\pi\alpha^2t}}\)，\(u=\int G(x-s,t)f(s)\,ds\)
+
+\(u_{tt}=4u_{xx}\) means \(v=2\) · \(e^{+iyc}\hat f\) ↔ \(f(x+c)\), a left shift.
+= \(u_{tt}=4u_{xx}\) 表示 \(v=2\) · \(e^{+iyc}\hat f\) ↔ \(f(x+c)\)，向左平移。
+
+Find the transforms of \(e^{-x^2}\), \(e^{-(x-2)^2}\) and \(x\,e^{-x^2}\).
+= 求 \(e^{-x^2}\)、\(e^{-(x-2)^2}\) 和 \(x\,e^{-x^2}\) 的变换。
+
+Find the transform of \(e^{-x^2/2}\) from the differential equation it satisfies, without using the Gaussian formula.
+= 不用高斯函数的公式，由 \(e^{-x^2/2}\) 满足的微分方程求它的变换。
+
+\(f=e^{-x^2/2}\) satisfies \(f'=-x\,f\). Transform both sides:
+= \(f=e^{-x^2/2}\) 满足 \(f'=-x\,f\)。对两边做变换：
+
+So \(\hat f=Ce^{-s^2/2}\), with \(C=\hat f(0)=\int e^{-x^2/2}dx=\sqrt{2\pi}\):
+= 所以 \(\hat f=Ce^{-s^2/2}\)，其中 \(C=\hat f(0)=\int e^{-x^2/2}dx=\sqrt{2\pi}\)：
+
+Up to the constant, this Gaussian is its own transform.
+= 除了一个常数因子，这个高斯函数的变换就是它自己。
+
+Solve \(u_{tt}=4u_{xx}\) on \(\mathbb R\) with \(u(x,0)=\frac1{1+x^2}\), \(u_t(x,0)=0\).
+= 在 \(\mathbb R\) 上解 \(u_{tt}=4u_{xx}\)，\(u(x,0)=\frac1{1+x^2}\)，\(u_t(x,0)=0\)。
+
+Two half-height bumps moving apart at speed 2.
+= 两个高度减半的峰，以速度 2 向两边分开。
+
+Solve \(u_{tt}=4u_{xx}\) with \(u(x,0)=0\), \(u_t(x,0)=\frac1{1+x^2}\).
+= 解 \(u_{tt}=4u_{xx}\)，\(u(x,0)=0\)，\(u_t(x,0)=\frac1{1+x^2}\)。
+
+**Check:** \(u(x,0)=0\), and \(u_t(x,0)=\frac14\cdot\frac{2+2}{1+x^2}=\frac1{1+x^2}\). ✓
+= **检查：** \(u(x,0)=0\)，而且 \(u_t(x,0)=\frac14\cdot\frac{2+2}{1+x^2}=\frac1{1+x^2}\)。✓
+
+Check directly that the heat kernel \(G=\frac1{\sqrt{4\pi\alpha^2t}}e^{-x^2/4\alpha^2t}\) satisfies \(u_t=\alpha^2u_{xx}\).
+= 直接验证热核 \(G=\frac1{\sqrt{4\pi\alpha^2t}}e^{-x^2/4\alpha^2t}\) 满足 \(u_t=\alpha^2u_{xx}\)。
+
+Multiplying the last line by \(\alpha^2\) gives exactly \(G_t\). ✓
+= 最后一行乘以 \(\alpha^2\)，正好是 \(G_t\)。✓
+
+Derive d'Alembert's formula for \(u_{tt}=v^2u_{xx}\), \(u(x,0)=f\), \(u_t(x,0)=0\) with the Fourier transform in \(x\).
+= 对 \(x\) 做傅里叶变换，推导 \(u_{tt}=v^2u_{xx}\)、\(u(x,0)=f\)、\(u_t(x,0)=0\) 的达朗贝尔公式。
+
+\(\hat u=c_1e^{ivyt}+c_2e^{-ivyt}\), with \(y\) treated as a constant.
+= \(\hat u=c_1e^{ivyt}+c_2e^{-ivyt}\)，这里把 \(y\) 当作常数。
+
+\(\hat u(y,0)=\hat f\) gives \(c_1+c_2=\hat f\); \(\hat u_t(y,0)=0\) gives \(c_1=c_2\). So \(c_1=c_2=\frac12\hat f\).
+= \(\hat u(y,0)=\hat f\) 给出 \(c_1+c_2=\hat f\)；\(\hat u_t(y,0)=0\) 给出 \(c_1=c_2\)。所以 \(c_1=c_2=\frac12\hat f\)。
+
+By the shift rule, \(e^{ivty}\hat f\) is the transform of \(f(x+vt)\), and \(e^{-ivty}\hat f\) of \(f(x-vt)\).
+= 由平移规则，\(e^{ivty}\hat f\) 是 \(f(x+vt)\) 的变换，\(e^{-ivty}\hat f\) 是 \(f(x-vt)\) 的变换。
+
+(Final homework topic.) Solve Laplace's equation \(u_{xx}+u_{yy}=0\) for \(y\gt0\), with \(u(x,0)=\delta(x)\) and \(u\) bounded.
+= （最后一次作业的内容。）在 \(y\gt0\) 上解拉普拉斯方程 \(u_{xx}+u_{yy}=0\)，其中 \(u(x,0)=\delta(x)\)，\(u\) 有界。
+
+So \(\hat u=Ae^{-|k|y}+Be^{|k|y}\). Boundedness forces \(B=0\), and \(\hat u(k,0)=\hat\delta=1\) gives \(A=1\). Invert, splitting at \(k=0\) as in L19 Example 3:
+= 所以 \(\hat u=Ae^{-|k|y}+Be^{|k|y}\)。要有界，必须 \(B=0\)；\(\hat u(k,0)=\hat\delta=1\) 给出 \(A=1\)。做逆变换，像 L19 例题 3 那样在 \(k=0\) 处分开：
+
+This is the **Poisson kernel**, the fundamental solution for the half-plane. It has area 1 for every \(y\gt0\) and becomes \(\delta(x)\) as \(y\to0^+\).
+= 这就是**泊松核**（Poisson kernel），也就是半平面上的基本解。对每个 \(y\gt0\)，它的面积都是 1；当 \(y\to0^+\) 时，它变成 \(\delta(x)\)。
+
+// ---------- Exam-style problems ----------
+
+new problems, modelled on the homework and the exams
+= 新题，仿照作业和考试编写
+
+Each problem has the form, the difficulty and the traps of a real one. The code beside the answer button names its model, and the number after the code is the problem. All codes are from fall 2026:
+= 每道题的形式、难度和陷阱都和真题一样。答案按钮旁边的代号说明它仿的是哪份卷子，代号后面的数字是题号。所有代号都来自 2026 年秋季：
+
+**PS8-26** is the last homework, called “Week 8&9”.
+= **PS8-26** 是最后一次作业，叫作“Week 8&9”。
+
+**F26** is the final.
+= **F26** 是期末考试。
+
+A code without “like” means that this is the problem itself.
+= 代号前面没有“仿”字，说明就是原题。
+
+Write a full solution on paper first: method and reason, the equation, the solution, a check. Then open the answer. More problems, with the whole course mixed, are in the [final review](https://sleepycloud-06.github.io/Notes/courses/math-185/final-review.html).
+= 先在纸上写出完整的解答：方法和理由、方程、解、检查。然后再打开答案。更多的题在[期末复习](https://sleepycloud-06.github.io/Notes/courses/math-185/final-review.html)里，整门课混在一起。
+
+A Fourier transform · 计算傅里叶变换
+= 计算傅里叶变换
+
+Rules and δ integrals · 用性质求变换、δ 积分
+= 用规则求变换、δ 积分
+
+A PDE on the whole line · 整条直线上的 PDE
+= 整条直线上的 PDE
+
+after every problem
+= 每做完一题
+
+Find \(\hat f\) for \(f=2\) on \(|x|\le3\), \(0\) otherwise.
+= 在 \(|x|\le3\) 上 \(f=2\)，其他地方为 \(0\)。求 \(\hat f\)。
+
+like PS8-26 1(1a) · ★
+= 仿 PS8-26 1(1a) · ★
+
+\(\hat f(0)=12\), the area \(2\times6\).
+= \(\hat f(0)=12\)，就是面积 \(2\times6\)。
+
+\(f=e^{-x}\) for \(x\ge0\), \(f=0\) for \(x\lt0\). Find \(\hat f\), then the transform of \(f(x-2)\).
+= \(x\ge0\) 时 \(f=e^{-x}\)，\(x\lt0\) 时 \(f=0\)。求 \(\hat f\)，再求 \(f(x-2)\) 的变换。
+
+like PS8-26 1(1a) · ★★
+= 仿 PS8-26 1(1a) · ★★
+
+(the term at \(\infty\) vanishes since \(|e^{-(1+iy)x}|=e^{-x}\)). By the shift rule, \(\displaystyle f(x-2)\to\frac{e^{-2iy}}{1+iy}\).
+= （\(\infty\) 处的项为 0，因为 \(|e^{-(1+iy)x}|=e^{-x}\)）。由平移规则，\(\displaystyle f(x-2)\to\frac{e^{-2iy}}{1+iy}\)。
+
+Using \(\widehat{e^{-x^2}}=\sqrt\pi\,e^{-y^2/4}\), find the transform of \(x\,e^{-x^2}\) in two ways.
+= 已知 \(\widehat{e^{-x^2}}=\sqrt\pi\,e^{-y^2/4}\)，用两种方法求 \(x\,e^{-x^2}\) 的变换。
+
+like PS8-26 1(1) · ★★
+= 仿 PS8-26 1(1) · ★★
+
+Rule \(xf\to i\hat f\,'\):
+= 规则 \(xf\to i\hat f\,'\)：
+
+Rule \(f'\to iy\hat f\): \((e^{-x^2})'=-2x e^{-x^2}\), so \(-2\,\widehat{xe^{-x^2}}=iy\sqrt\pi e^{-y^2/4}\), the same answer.
+= 规则 \(f'\to iy\hat f\)：\((e^{-x^2})'=-2x e^{-x^2}\)，所以 \(-2\,\widehat{xe^{-x^2}}=iy\sqrt\pi e^{-y^2/4}\)，答案相同。
+
+The triangle \(f=1-|x|\) for \(|x|\le1\) (0 otherwise): find \(f''\) as a sum of \(\delta\)'s and use it to get \(\hat f\).
+= 三角形函数：\(|x|\le1\) 时 \(f=1-|x|\)（其他地方为 0）。把 \(f''\) 写成几个 \(\delta\) 的和，再用它求 \(\hat f\)。
+
+like PS8-26 1(1b) · ★★★
+= 仿 PS8-26 1(1b) · ★★★
+
+\(f'=1\) on \((-1,0)\), \(-1\) on \((0,1)\), 0 outside. Its jumps: \(+1\) at \(-1\), \(-2\) at 0, \(+1\) at 1:
+= 在 \((-1,0)\) 上 \(f'=1\)，在 \((0,1)\) 上是 \(-1\)，外面是 0。它的跳跃：在 \(-1\) 处是 \(+1\)，在 0 处是 \(-2\)，在 1 处是 \(+1\)：
+
+Transform the heat equation \(u_t=\alpha^2u_{xx}\), \(u(x,0)=f(x)\), in \(x\) and find \(\hat u(y,t)\). What happens to high frequencies?
+= 把热方程 \(u_t=\alpha^2u_{xx}\)，\(u(x,0)=f(x)\) 对 \(x\) 做变换，求 \(\hat u(y,t)\)。高频的部分会怎样？
+
+like PS8-26 1(2a) · ★★
+= 仿 PS8-26 1(2a) · ★★
+
+So \(\hat u=C(y)e^{-\alpha^2y^2t}\), and \(t=0\) gives \(C(y)=\hat f(y)\):
+= 所以 \(\hat u=C(y)e^{-\alpha^2y^2t}\)，\(t=0\) 给出 \(C(y)=\hat f(y)\)：
+
+The factor \(e^{-\alpha^2y^2t}\) kills large \(|y|\) fastest, so the temperature profile gets smoother, just like \(e^{-\alpha^2n^2t}\) in the finite-rod series. Since \(e^{-\alpha^2y^2t}\) is the transform of the heat kernel, the convolution rule gives \(u=G*f\).
+= 因子 \(e^{-\alpha^2y^2t}\) 让 \(|y|\) 大的部分消失得最快，所以温度分布越来越平滑，就像有限长杆的级数里的 \(e^{-\alpha^2n^2t}\) 一样。又因为 \(e^{-\alpha^2y^2t}\) 是热核的变换，卷积规则给出 \(u=G*f\)。
+
+Solve \(u_t=u_{xx}\) on \(\mathbb R\) with \(u(x,0)=e^{-x^2}\).
+= 在 \(\mathbb R\) 上解 \(u_t=u_{xx}\)，\(u(x,0)=e^{-x^2}\)。
+
+so \(b=\frac1{1+4t}\):
+= 所以 \(b=\frac1{1+4t}\)：
+
+Total heat \(\sqrt\pi\).
+= 总热量是 \(\sqrt\pi\)。
+
+Solve \(u_t=u_{xx}\) on \(\mathbb R\) with \(u(x,0)=e^{-2x^2}\).
+= 在 \(\mathbb R\) 上解 \(u_t=u_{xx}\)，\(u(x,0)=e^{-2x^2}\)。
+
+like PS8-26 1(2b)–(2d) · ★★★
+= 仿 PS8-26 1(2b)–(2d) · ★★★
+
+Choose \(b\) with \(\frac1{4b}=\frac{1+8t}8\), that is \(b=\frac2{1+8t}\). Since \(e^{-bx^2}\) has transform \(\sqrt{\pi/b}\,e^{-y^2/4b}\),
+= 选 \(b\) 使 \(\frac1{4b}=\frac{1+8t}8\)，也就是 \(b=\frac2{1+8t}\)。因为 \(e^{-bx^2}\) 的变换是 \(\sqrt{\pi/b}\,e^{-y^2/4b}\)，
+
+**Check:** \(u(x,0)=e^{-2x^2}\), and \(\int u\,dx=\sqrt{\pi/2}\) for all \(t\).
+= **检查：** \(u(x,0)=e^{-2x^2}\)，而且对所有 \(t\)，\(\int u\,dx=\sqrt{\pi/2}\)。
+
+\(u_t=u_{xx}\), \(u(x,0)=3\) for \(|x|\le1\), 0 otherwise. Write \(\hat u(y,t)\) (do not invert) and the total heat.
+= \(u_t=u_{xx}\)，\(|x|\le1\) 时 \(u(x,0)=3\)，其他地方为 0。写出 \(\hat u(y,t)\)（不用做逆变换）和总热量。
+
+like PS8-26 1(2f) · ★★
+= 仿 PS8-26 1(2f) · ★★
+
+Total heat \(=\hat u(0,t)=\lim_{y\to0}\frac{6\sin y}{y}=6\), which is \(\int u(x,0)\,dx\).
+= 总热量 \(=\hat u(0,t)=\lim_{y\to0}\frac{6\sin y}{y}=6\)，正是 \(\int u(x,0)\,dx\)。
+
+Heat with loss: \(u_t=u_{xx}-u\) on \(\mathbb R\), \(u(x,0)=e^{-x^2/4}\). Find \(u\) and the total heat.
+= 有散热的热方程：在 \(\mathbb R\) 上 \(u_t=u_{xx}-u\)，\(u(x,0)=e^{-x^2/4}\)。求 \(u\) 和总热量。
+
+like PS8-26 1(2) · ★★★
+= 仿 PS8-26 1(2) · ★★★
+
+\(\partial_t\hat u=-(y^2+1)\hat u\), so \(\hat u=\hat u(y,0)\,e^{-t}e^{-y^2t}\). The factor \(e^{-t}\) does not depend on \(y\), so it passes through the inverse transform:
+= \(\partial_t\hat u=-(y^2+1)\hat u\)，所以 \(\hat u=\hat u(y,0)\,e^{-t}e^{-y^2t}\)。因子 \(e^{-t}\) 和 \(y\) 无关，所以做逆变换时原样留下：
+
+Total heat \(=\hat u(0,t)=2\sqrt\pi\,e^{-t}\): it decays, because \(-u\) removes heat.
+= 总热量 \(=\hat u(0,t)=2\sqrt\pi\,e^{-t}\)：它会衰减，因为 \(-u\) 这一项带走热量。
+
+\(u_{tt}=9u_{xx}\), \(u(x,0)=\frac1{1+x^2}\), \(u_t(x,0)=0\). Find \(u\) and \(u(0,t)\).
+= \(u_{tt}=9u_{xx}\)，\(u(x,0)=\frac1{1+x^2}\)，\(u_t(x,0)=0\)。求 \(u\) 和 \(u(0,t)\)。
+
+like PS8-26 1(2) · ★★
+= 仿 PS8-26 1(2) · ★★
+
+The lecture notes, problem sets and midterm keys of MATH 18500, University of Chicago, fall 2026. The explanations, drawings and most answers were written for these notes; “lecture notes” beside a title marks an example from the lectures. Mistakes found in the lecture notes are corrected here and listed in the [reference sheet](https://sleepycloud-06.github.io/Notes/courses/math-185/reference.html#s5).
+= MATH 18500（University of Chicago，2026 年秋季）的讲义、作业和期中考试的标准答案。解释、图和大部分答案是为这份笔记写的；标题旁边的“讲义”表示例题来自课堂讲义。讲义里发现的错误，这里已经改正，并列在[参考页](https://sleepycloud-06.github.io/Notes/courses/math-185/reference.html#s5)里。

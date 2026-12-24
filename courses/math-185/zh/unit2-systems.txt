@@ -1,0 +1,909 @@
+// The Chinese of math-185/unit2-systems.html: a text of the note, and below it its Chinese. See AGENTS.md, “English and Chinese”.
+
+Math 185 · Study note · Lectures 4–6
+= Math 185 · 学习笔记 · 第 4–6 讲
+
+Unit 2: Systems and Phase Portraits
+= 第 2 单元：方程组和相图
+
+Two quantities that change each other, such as a parent and a daughter isotope, need two equations at once. Written with a matrix they become one equation, and the eigenvalues solve it. The same eigenvalues also draw the picture: nodes, saddles, spirals and centers.
+= 两个量互相影响时，比如母体同位素和子体同位素，就需要同时列两个方程。写成矩阵，它们就成了一个方程，用特征值可以解出来。同样的特征值还画出图像：结点、鞍点、螺旋点和中心。
+
+Built from the course's lecture notes, homework and midterms. The blocks marked 讲解 explain every card in Chinese. The small number beside a card is its own number: **14.9** is lecture 14, card 9. The cards refer to each other by these numbers. For examples and questions, ★ is basic, ★★ is a normal exam question, and ★★★ is harder.
+= 根据这门课的讲义、作业和期中考试编写。标着“讲解”的方框会把每张卡片再讲一遍。卡片旁边的小数字是它自己的编号：**14.9** 是第 14 讲的第 9 张卡片。卡片之间用这些编号互相引用。在例题和练习里，★ 是基础题，★★ 是普通的考试题，★★★ 更难。
+
+**You need** eigenvalues and eigenvectors of a 2×2 matrix (a fast way is in section 1), and Euler's formula (section 2).
+= **你需要** 2×2 矩阵的特征值和特征向量（第 1 节有快速求法），以及欧拉公式（第 2 节）。
+
+**By the end** you can solve \(\mathbf{x}'=A\mathbf{x}+\mathbf{b}\) for real, complex and repeated eigenvalues, fit an initial value, and sketch and name every phase portrait.
+= **学完之后**，你能在特征值是实数、复数或重根时解 \(\mathbf{x}'=A\mathbf{x}+\mathbf{b}\)，用初值定出常数，还能画出每一种相图并说出它的名称。
+
+**The idea in one line:** guess \(e^{\lambda t}\mathbf{v}\). It works exactly when \(\lambda\) is an eigenvalue and \(\mathbf{v}\) its eigenvector.
+= **一句话说完：** 猜 \(e^{\lambda t}\mathbf{v}\)。当且仅当 \(\lambda\) 是特征值、\(\mathbf{v}\) 是它的特征向量时，这个猜测成立。
+
+**Notation:** bold letters are vectors, \(A\) is a matrix. A **proper node** has two eigenlines and an **improper node** only one, as in the lecture notes. Other books use these names differently.
+= **记号：** 粗体字母表示向量，\(A\) 是矩阵。**正常结点**（proper node）有两条特征直线，**退化结点**（improper node）只有一条，这和讲义一致。别的书里，这两个名称的用法不同。
+
+// ---------- Linearity, and systems of two equations ----------
+
+Linearity, and systems of two equations
+= 线性，以及两个方程的方程组
+
+Lecture 4 · 线性与方程组
+= 第 4 讲
+
+**Question:** What does “linear” really mean, and how do we solve two linked equations at once?
+= **问题：** “线性”到底是什么意思？怎样同时解两个互相牵连的方程？
+
+linear = the operator \(T\) respects sums and multiples
+= 线性 = 算子 \(T\) 保持加法和数乘
+
+so solutions look like those of \(A\mathbf{x}=\mathbf{b}\): particular + homogeneous
+= 所以解的样子和 \(A\mathbf{x}=\mathbf{b}\) 的解一样：特解 + 齐次解
+
+a system as one vector equation \(\mathbf{x}'=A\mathbf{x}\)
+= 把方程组写成一个向量方程 \(\mathbf{x}'=A\mathbf{x}\)
+
+guess \(e^{\lambda t}\mathbf{v}\) ⇒ an eigenvalue problem
+= 猜 \(e^{\lambda t}\mathbf{v}\) ⇒ 特征值问题
+
+solve \(\mathbf{x}'=\left(\begin{smallmatrix}6&2\\2&3\end{smallmatrix}\right)\mathbf{x}\)
+= 解 \(\mathbf{x}'=\left(\begin{smallmatrix}6&2\\2&3\end{smallmatrix}\right)\mathbf{x}\)
+
+add an initial condition
+= 加上初始条件
+
+What “linear” means
+= “线性”是什么意思
+
+**View:** the left side as an operation on functions: \(T(y)=y'+p(x)\,y\); the equation is \(T(y)=q(x)\)
+= **看法：** 把左边看成对函数的一种操作：\(T(y)=y'+p(x)\,y\)；方程就是 \(T(y)=q(x)\)
+
+**T is linear:** \[T(y_1+y_2)=T(y_1)+T(y_2)\] \[T(cy)=c\,T(y)\]
+= **T 是线性的：** \[T(y_1+y_2)=T(y_1)+T(y_2)\] \[T(cy)=c\,T(y)\]
+
+① check the first (because \((y_1+y_2)'=y_1'+y_2'\))
+= ① 检查第一条（因为 \((y_1+y_2)'=y_1'+y_2'\)）
+
+② the second the same way: \((cy)'+p\,cy=c\,(y'+py)\)
+= ② 第二条同理：\((cy)'+p\,cy=c\,(y'+py)\)
+
+**Not linear:** \(T(y)=y^2\): \((y_1+y_2)^2\ne y_1^2+y_2^2\), \((cy)^2\ne cy^2\).
+= **不是线性的：** \(T(y)=y^2\)：\((y_1+y_2)^2\ne y_1^2+y_2^2\)，\((cy)^2\ne cy^2\)。
+
+**So:** a linear ODE \(T(y)=q\) is the analogue of \(A\mathbf{x}=\mathbf{b}\)
+= **所以：** 线性 ODE \(T(y)=q\) 就相当于 \(A\mathbf{x}=\mathbf{b}\)
+
+Structure of solutions
+= 解的结构
+
+**Recall:** solutions of \(A\mathbf{x}=\mathbf{b}\) = one particular solution + all solutions of \(A\mathbf{x}=\mathbf 0\)
+= **回忆：** \(A\mathbf{x}=\mathbf{b}\) 的解 = 一个特解 + \(A\mathbf{x}=\mathbf 0\) 的全部解
+
+**Linear equations:** \[y=y_p+y_h\] \(y_p\): one solution of \(T(y)=q\) · \(y_h\): all solutions of \(T(y)=0\)
+= **线性方程：** \[y=y_p+y_h\] \(y_p\)：\(T(y)=q\) 的一个解 · \(y_h\)：\(T(y)=0\) 的全部解
+
+① why: if \(T(y)=q\) and \(T(y_p)=q\), then \(T(y-y_p)=q-q=0\) (see [4.1](#s1-c2))
+= ① 为什么：如果 \(T(y)=q\) 而且 \(T(y_p)=q\)，那么 \(T(y-y_p)=q-q=0\)（见 [4.1](#s1-c2)）
+
+② so \(y-y_p\) is a homogeneous solution: \(y=y_p+y_h\)
+= ② 所以 \(y-y_p\) 是齐次解：\(y=y_p+y_h\)
+
+**Seen already in L3**
+= **L3 里已经见过**
+
+**Size:** one first-order equation: \(y_h\) spanned by **one** function; \(n\times n\) system or order \(n\): by \(n\)
+= **个数：** 一个一阶方程：\(y_h\) 由**一个**函数张成；\(n\times n\) 方程组或 \(n\) 阶方程：由 \(n\) 个函数张成
+
+Systems as one vector equation
+= 把方程组写成一个向量方程
+
+**Given:** \(x'=6x+2y\), \(y'=2x+3y\) (both functions of \(t\))
+= **已知：** \(x'=6x+2y\)，\(y'=2x+3y\)（两个都是 \(t\) 的函数）
+
+① stack them: \(\mathbf{x}(t)=\left(\begin{smallmatrix}x(t)\\y(t)\end{smallmatrix}\right)\), differentiate each entry
+= ① 把它们叠成一个向量：\(\mathbf{x}(t)=\left(\begin{smallmatrix}x(t)\\y(t)\end{smallmatrix}\right)\)，每个分量分别求导
+
+② linear and homogeneous: \(T(\mathbf{x})=\mathbf{x}'-A\mathbf{x}=\mathbf 0\)
+= ② 线性、齐次：\(T(\mathbf{x})=\mathbf{x}'-A\mathbf{x}=\mathbf 0\)
+
+**So:** 2 equations, 2 unknowns ⇒ solutions form a **2-dimensional** space: find 2 independent solutions
+= **所以：** 2 个方程，2 个未知函数 ⇒ 全部解构成一个**二维**空间：找出 2 个独立解
+
+**Independence test:** \(\det\big[\,\mathbf{x}_1(t)\ \ \mathbf{x}_2(t)\,\big]\ne0\)
+= **独立性检查：** \(\det\big[\,\mathbf{x}_1(t)\ \ \mathbf{x}_2(t)\,\big]\ne0\)
+
+Guess \(e^{\lambda t}\mathbf{v}\)
+= 猜 \(e^{\lambda t}\mathbf{v}\)
+
+**Why:** exponentials are proportional to their own derivatives, which is what \(\mathbf{x}'=A\mathbf{x}\) asks for
+= **为什么：** 指数函数的导数和它自己成正比，这正是 \(\mathbf{x}'=A\mathbf{x}\) 所要求的
+
+① try \(\mathbf{x}=e^{\lambda t}\mathbf{v}\), \(\mathbf{v}\) a constant vector
+= ① 试 \(\mathbf{x}=e^{\lambda t}\mathbf{v}\)，\(\mathbf{v}\) 是常向量
+
+② \(\mathbf{x}'=\lambda e^{\lambda t}\mathbf{v}\) and \(A\mathbf{x}=e^{\lambda t}A\mathbf{v}\)
+= ② \(\mathbf{x}'=\lambda e^{\lambda t}\mathbf{v}\)，\(A\mathbf{x}=e^{\lambda t}A\mathbf{v}\)
+
+③ equal, divide by \(e^{\lambda t}\ne0\): \(A\mathbf{v}=\lambda\mathbf{v}\)
+= ③ 两边相等，除以 \(e^{\lambda t}\ne0\)：\(A\mathbf{v}=\lambda\mathbf{v}\)
+
+**Eigenvector solutions:** \(e^{\lambda t}\mathbf{v}\) solves \(\mathbf{x}'=A\mathbf{x}\) \(\Leftrightarrow\) \(A\mathbf{v}=\lambda\mathbf{v}\)
+= **特征向量给出的解：** \(e^{\lambda t}\mathbf{v}\) 是 \(\mathbf{x}'=A\mathbf{x}\) 的解 \(\Leftrightarrow\) \(A\mathbf{v}=\lambda\mathbf{v}\)
+
+**Plan:** eigenvalues ([T3](#s1-c6)) → eigenvectors → two solutions → independent? → \(c_1\mathbf{x}_1+c_2\mathbf{x}_2\)
+= **计划：** 特征值（[T3](#s1-c6)）→ 特征向量 → 两个解 → 独立吗？→ \(c_1\mathbf{x}_1+c_2\mathbf{x}_2\)
+
+Eigenvalues of a 2×2, fast
+= 快速求 2×2 矩阵的特征值
+
+tool T3
+= 工具 T3
+
+**Characteristic polynomial:** \[\lambda^2-(\operatorname{tr}A)\,\lambda+\det A=0\] \(\operatorname{tr}A=a+d\), \(\det A=ad-bc\) for \(A=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)\)
+= **特征多项式：** \[\lambda^2-(\operatorname{tr}A)\,\lambda+\det A=0\] \(\operatorname{tr}A=a+d\)，\(\det A=ad-bc\)，其中 \(A=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)\)
+
+① eigenvector from the first row \((a-\lambda,\ b)\) of \(A-\lambda I\):
+= ① 特征向量由 \(A-\lambda I\) 的第一行 \((a-\lambda,\ b)\) 得到：
+
+(because \((a-\lambda)\,b+b\,(\lambda-a)=0\). If \(b=0\), use the second row: \(\mathbf{v}=\left(\begin{smallmatrix}\lambda-d\\c\end{smallmatrix}\right)\).)
+= （因为 \((a-\lambda)\,b+b\,(\lambda-a)=0\)。如果 \(b=0\)，就用第二行：\(\mathbf{v}=\left(\begin{smallmatrix}\lambda-d\\c\end{smallmatrix}\right)\)。）
+
+② example \(A=\left(\begin{smallmatrix}6&2\\2&3\end{smallmatrix}\right)\): \(\lambda^2-9\lambda+14=(\lambda-2)(\lambda-7)\)
+= ② 例子 \(A=\left(\begin{smallmatrix}6&2\\2&3\end{smallmatrix}\right)\)：\(\lambda^2-9\lambda+14=(\lambda-2)(\lambda-7)\)
+
+**Check:** \(\lambda_1+\lambda_2=\operatorname{tr}A\): \(2+7=9\) · \(\lambda_1\lambda_2=\det A\): \(14\)
+= **检查：** \(\lambda_1+\lambda_2=\operatorname{tr}A\)：\(2+7=9\) · \(\lambda_1\lambda_2=\det A\)：\(14\)
+
+Used in [4.5](#s1-c8), [5.3](#s2-c4), [5.5](#s2-c7), [6.4](#s3-c5), [7.1](https://sleepycloud-06.github.io/Notes/courses/math-185/unit3-second-order.html#s1-c2)
+= 用在 [4.5](#s1-c8)、[5.3](#s2-c4)、[5.5](#s2-c7)、[6.4](#s3-c5)、[7.1](https://sleepycloud-06.github.io/Notes/courses/math-185/unit3-second-order.html#s1-c2)
+
+Solving for the constants
+= 定出常数
+
+tool T5
+= 工具 T5
+
+**Where:** initial conditions give two linear equations for \(c_1,c_2\)
+= **用处：** 初始条件给出关于 \(c_1,c_2\) 的两个线性方程
+
+**Inverse of a 2×2 (ad − bc ≠ 0):** \[\begin{pmatrix}a&b\\c&d\end{pmatrix}^{-1}=\frac1{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}\]
+= **2×2 矩阵的逆（ad − bc ≠ 0）：** \[\begin{pmatrix}a&b\\c&d\end{pmatrix}^{-1}=\frac1{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}\]
+
+① example: \(c_1\left(\begin{smallmatrix}1\\-2\end{smallmatrix}\right)+c_2\left(\begin{smallmatrix}2\\1\end{smallmatrix}\right)=\left(\begin{smallmatrix}3\\4\end{smallmatrix}\right)\)
+= ① 例子：\(c_1\left(\begin{smallmatrix}1\\-2\end{smallmatrix}\right)+c_2\left(\begin{smallmatrix}2\\1\end{smallmatrix}\right)=\left(\begin{smallmatrix}3\\4\end{smallmatrix}\right)\)
+
+**Check:** plug back: \(-1\left(\begin{smallmatrix}1\\-2\end{smallmatrix}\right)+2\left(\begin{smallmatrix}2\\1\end{smallmatrix}\right)=\left(\begin{smallmatrix}3\\4\end{smallmatrix}\right)\)
+= **检查：** 代回去：\(-1\left(\begin{smallmatrix}1\\-2\end{smallmatrix}\right)+2\left(\begin{smallmatrix}2\\1\end{smallmatrix}\right)=\left(\begin{smallmatrix}3\\4\end{smallmatrix}\right)\)
+
+Used in [4.6](#s1-c9), [5.3](#s2-c4), [8.1](https://sleepycloud-06.github.io/Notes/courses/math-185/unit3-second-order.html#s2-c2)
+= 用在 [4.6](#s1-c9)、[5.3](#s2-c4)、[8.1](https://sleepycloud-06.github.io/Notes/courses/math-185/unit3-second-order.html#s2-c2)
+
+Example 1: \(\mathbf{x}'=\left(\begin{smallmatrix}6&2\\2&3\end{smallmatrix}\right)\mathbf{x}\)
+= 例题 1：\(\mathbf{x}'=\left(\begin{smallmatrix}6&2\\2&3\end{smallmatrix}\right)\mathbf{x}\)
+
+4.5 ★★ · lecture notes
+= 4.5 ★★ · 讲义
+
+① \(\lambda^2-9\lambda+14=0\) ⇒ \(\lambda=2,\ 7\) (see [T3](#s1-c6))
+= ① \(\lambda^2-9\lambda+14=0\) ⇒ \(\lambda=2,\ 7\)（见 [T3](#s1-c6)）
+
+③ two solutions
+= ③ 两个解
+
+④ independent:
+= ④ 两个解独立：
+
+**General solution:** \[\mathbf{x}=c_1e^{2t}\begin{pmatrix}1\\-2\end{pmatrix}+c_2e^{7t}\begin{pmatrix}2\\1\end{pmatrix}\]
+= **通解：** \[\mathbf{x}=c_1e^{2t}\begin{pmatrix}1\\-2\end{pmatrix}+c_2e^{7t}\begin{pmatrix}2\\1\end{pmatrix}\]
+
+in components: \(x=c_1e^{2t}+2c_2e^{7t}\), \(y=-2c_1e^{2t}+c_2e^{7t}\)
+= 写成分量：\(x=c_1e^{2t}+2c_2e^{7t}\)，\(y=-2c_1e^{2t}+c_2e^{7t}\)
+
+**Check:** \(A\mathbf{v}_1=\left(\begin{smallmatrix}6-4\\2-6\end{smallmatrix}\right)=\left(\begin{smallmatrix}2\\-4\end{smallmatrix}\right)=2\mathbf{v}_1\)
+= **检查：** \(A\mathbf{v}_1=\left(\begin{smallmatrix}6-4\\2-6\end{smallmatrix}\right)=\left(\begin{smallmatrix}2\\-4\end{smallmatrix}\right)=2\mathbf{v}_1\)
+
+Example 2: add \(\mathbf{x}(0)=\left(\begin{smallmatrix}3\\4\end{smallmatrix}\right)\)
+= 例题 2：加上 \(\mathbf{x}(0)=\left(\begin{smallmatrix}3\\4\end{smallmatrix}\right)\)
+
+**Plan:** set \(t=0\) in the general solution; solve for \(c_1,c_2\) ([T5](#s1-c7))
+= **计划：** 在通解里令 \(t=0\)；解出 \(c_1,c_2\)（[T5](#s1-c7)）
+
+**Solution:** \[\mathbf{x}=-e^{2t}\begin{pmatrix}1\\-2\end{pmatrix}+2e^{7t}\begin{pmatrix}2\\1\end{pmatrix}\]
+= **解：** \[\mathbf{x}=-e^{2t}\begin{pmatrix}1\\-2\end{pmatrix}+2e^{7t}\begin{pmatrix}2\\1\end{pmatrix}\]
+
+**Check:** \(t=0\): \(\left(\begin{smallmatrix}-1+4\\2+2\end{smallmatrix}\right)=\left(\begin{smallmatrix}3\\4\end{smallmatrix}\right)\)
+= **检查：** \(t=0\)：\(\left(\begin{smallmatrix}-1+4\\2+2\end{smallmatrix}\right)=\left(\begin{smallmatrix}3\\4\end{smallmatrix}\right)\)
+
+**Long run:** \(e^{7t}\) outgrows \(e^{2t}\) ⇒ \(\mathbf{x}\approx2e^{7t}\left(\begin{smallmatrix}2\\1\end{smallmatrix}\right)\): the orbit turns toward the direction \(\left(\begin{smallmatrix}2\\1\end{smallmatrix}\right)\) ([6.5](#s3-c6))
+= **长期行为：** \(e^{7t}\) 比 \(e^{2t}\) 增长得快 ⇒ \(\mathbf{x}\approx2e^{7t}\left(\begin{smallmatrix}2\\1\end{smallmatrix}\right)\)：轨线转向 \(\left(\begin{smallmatrix}2\\1\end{smallmatrix}\right)\) 的方向（[6.5](#s3-c6)）
+
+Linear ⇒
+= 线性 ⇒
+
+\(y=y_p+y_h\); sums and multiples of homogeneous solutions are solutions
+= \(y=y_p+y_h\)；齐次解的和与倍数仍然是解
+
+\(\mathbf{x}'=A\mathbf{x}\), distinct real eigenvalues
+= \(\mathbf{x}'=A\mathbf{x}\)，特征值是互不相同的实数
+
+eigenvectors; check \(A\mathbf{v}=\lambda\mathbf{v}\)
+= 特征向量；检查 \(A\mathbf{v}=\lambda\mathbf{v}\)
+
+initial value: solve for \(c_1,c_2\); check at \(t=0\)
+= 初值：解出 \(c_1,c_2\)；在 \(t=0\) 处检查
+
+Careful
+= 注意
+
+the initial condition goes on the full general solution, never on one piece.
+= 初始条件要用在完整的通解上，不能只用在其中一部分上。
+
+Which of these are linear? (a) \(T(y)=y'+x^2y\) (b) \(T(y)=y\,y'\) (c) \(T(y)=y''+3\) (d) \(T(y)(x)=y(2x)\)
+= 下面哪些是线性的？(a) \(T(y)=y'+x^2y\) (b) \(T(y)=y\,y'\) (c) \(T(y)=y''+3\) (d) \(T(y)(x)=y(2x)\)
+
+(a) Linear: derivatives and multiplication by \(x^2\) both respect sums and multiples.
+= (a) 线性：求导和乘以 \(x^2\) 都保持加法和数乘。
+
+(b) Not linear: \(T(cy)=c^2\,yy'\), not \(c\,yy'\).
+= (b) 不是线性的：\(T(cy)=c^2\,yy'\)，不是 \(c\,yy'\)。
+
+(c) Not linear: \(T(0)=3\), but a linear map sends 0 to 0.
+= (c) 不是线性的：\(T(0)=3\)，但线性映射把 0 变成 0。
+
+(d) Linear: \((y_1+y_2)(2x)=y_1(2x)+y_2(2x)\), and multiples come out too.
+= (d) 线性：\((y_1+y_2)(2x)=y_1(2x)+y_2(2x)\)，倍数也能提出来。
+
+Solve \(\mathbf{x}'=\left(\begin{smallmatrix}1&2\\2&1\end{smallmatrix}\right)\mathbf{x}\) and name the phase portrait.
+= 解 \(\mathbf{x}'=\left(\begin{smallmatrix}1&2\\2&1\end{smallmatrix}\right)\mathbf{x}\)，并说出相图的类型。
+
+Opposite signs: saddle node.
+= 异号：鞍点。
+
+Same system, \(\mathbf{x}(0)=\left(\begin{smallmatrix}3\\1\end{smallmatrix}\right)\).
+= 同一个方程组，\(\mathbf{x}(0)=\left(\begin{smallmatrix}3\\1\end{smallmatrix}\right)\)。
+
+// ---------- Constant forcing and complex eigenvalues ----------
+
+Constant forcing and complex eigenvalues
+= 常数外力和复特征值
+
+Lecture 5 · 非齐次方程组与复特征值
+= 第 5 讲 · 非齐次方程组与复特征值
+
+**Question:** What if the system has a constant forcing term, or the eigenvalues are complex?
+= **问题：** 如果方程组带常数外力项，或者特征值是复数，怎么办？
+
+warm-up: uranium → thorium, a triangular system
+= 热身：铀 → 钍，一个三角形方程组
+
+constant forcing: a constant particular solution
+= 常数外力：一个常数特解
+
+full example with an initial value
+= 带初值的完整例题
+
+complex eigenvalues: Re and Im are real solutions
+= 复特征值：实部和虚部都是实解
+
+Warm-up: uranium → thorium
+= 热身题：铀 → 钍
+
+**Model:** \(x\) = uranium, \(y\) = thorium; each decays at a rate ∝ its amount; decaying uranium becomes thorium
+= **模型：** \(x\) = 铀，\(y\) = 钍；两者都衰变，速率 ∝ 各自的数量；衰变掉的铀变成钍
+
+① triangular ⇒ eigenvalues on the diagonal: \(-k_1,\ -k_2\)
+= ① 三角矩阵 ⇒ 特征值就在对角线上：\(-k_1,\ -k_2\)
+
+② \(\lambda=-k_1\): row \(k_1v_1+(k_1-k_2)v_2=0\) ⇒ \(\mathbf{v}_1=\left(\begin{smallmatrix}(k_2-k_1)/k_1\\1\end{smallmatrix}\right)\)
+= ② \(\lambda=-k_1\)：第二行给出 \(k_1v_1+(k_1-k_2)v_2=0\) ⇒ \(\mathbf{v}_1=\left(\begin{smallmatrix}(k_2-k_1)/k_1\\1\end{smallmatrix}\right)\)
+
+③ \(\lambda=-k_2\): row \((k_2-k_1)v_1=0\) ⇒ \(\mathbf{v}_2=\left(\begin{smallmatrix}0\\1\end{smallmatrix}\right)\) (because \(k_1\ne k_2\))
+= ③ \(\lambda=-k_2\)：第一行给出 \((k_2-k_1)v_1=0\) ⇒ \(\mathbf{v}_2=\left(\begin{smallmatrix}0\\1\end{smallmatrix}\right)\)（因为 \(k_1\ne k_2\)）
+
+**General solution:** \[\begin{aligned}\mathbf{x}={}&c_1e^{-k_1t}\begin{pmatrix}\frac{k_2-k_1}{k_1}\\1\end{pmatrix}\\&+c_2e^{-k_2t}\begin{pmatrix}0\\1\end{pmatrix}\end{aligned}\]
+= **通解：** \[\begin{aligned}\mathbf{x}={}&c_1e^{-k_1t}\begin{pmatrix}\frac{k_2-k_1}{k_1}\\1\end{pmatrix}\\&+c_2e^{-k_2t}\begin{pmatrix}0\\1\end{pmatrix}\end{aligned}\]
+
+**So:** both amounts → 0; thorium \(y=c_1e^{-k_1t}+c_2e^{-k_2t}\) mixes both rates
+= **所以：** 两种数量都 → 0；钍 \(y=c_1e^{-k_1t}+c_2e^{-k_2t}\) 里混有两种速率
+
+Constant forcing
+= 常数外力
+
+**Given:** \(\mathbf{x}'=A\mathbf{x}+\mathbf{b}\), \(\mathbf{b}\) a constant vector
+= **已知：** \(\mathbf{x}'=A\mathbf{x}+\mathbf{b}\)，\(\mathbf{b}\) 是常向量
+
+**Structure:** \(\mathbf{x}=\mathbf{x}_p+\mathbf{x}_h\) ([4.2](#s1-c3)): \(\mathbf{x}_h\) as in L4; need **one** \(\mathbf{x}_p\)
+= **结构：** \(\mathbf{x}=\mathbf{x}_p+\mathbf{x}_h\)（[4.2](#s1-c3)）：\(\mathbf{x}_h\) 和 L4 一样求；还需要**一个** \(\mathbf{x}_p\)
+
+① try a constant: \(\mathbf{x}_p'=\mathbf 0\) ⇒ \(\mathbf 0=A\mathbf{x}_p+\mathbf{b}\)
+= ① 试一个常数：\(\mathbf{x}_p'=\mathbf 0\) ⇒ \(\mathbf 0=A\mathbf{x}_p+\mathbf{b}\)
+
+**Constant particular solution (det A ≠ 0):** \(\mathbf{x}_p=-A^{-1}\mathbf{b}\)
+= **常数特解（det A ≠ 0）：** \(\mathbf{x}_p=-A^{-1}\mathbf{b}\)
+
+**Meaning:** \(\mathbf{x}_p\) is the equilibrium point; the phase portrait is the homogeneous one shifted to \(\mathbf{x}_p\) ([7.1](https://sleepycloud-06.github.io/Notes/courses/math-185/unit3-second-order.html#s1-c2))
+= **含义：** \(\mathbf{x}_p\) 是平衡点；相图就是齐次方程的相图，整个平移到 \(\mathbf{x}_p\)（[7.1](https://sleepycloud-06.github.io/Notes/courses/math-185/unit3-second-order.html#s1-c2)）
+
+Example 1: \(\mathbf{x}'=\left(\begin{smallmatrix}2&3\\4&1\end{smallmatrix}\right)\mathbf{x}+\left(\begin{smallmatrix}1\\1\end{smallmatrix}\right)\), \(\mathbf{x}(0)=\left(\begin{smallmatrix}1\\2\end{smallmatrix}\right)\)
+= 例题 1：\(\mathbf{x}'=\left(\begin{smallmatrix}2&3\\4&1\end{smallmatrix}\right)\mathbf{x}+\left(\begin{smallmatrix}1\\1\end{smallmatrix}\right)\)，\(\mathbf{x}(0)=\left(\begin{smallmatrix}1\\2\end{smallmatrix}\right)\)
+
+5.3 ★★ · lecture notes
+= 5.3 ★★ · 讲义
+
+③ general solution
+= ③ 通解
+
+④ \(t=0\), move \(\mathbf{x}_p\) across:
+= ④ \(t=0\)，把 \(\mathbf{x}_p\) 移到另一边：
+
+**So:** \(c_1=\frac17\), \(c_2=\frac{57}{35}\)
+= **所以：** \(c_1=\frac17\)，\(c_2=\frac{57}{35}\)
+
+**Careful:** subtract \(\mathbf{x}_p\) before solving for \(c_1,c_2\); the initial value belongs to the full solution.
+= **注意：** 先减去 \(\mathbf{x}_p\)，再解 \(c_1,c_2\)；初值属于完整的解。
+
+Complex exponentials
+= 复指数
+
+tool T4
+= 工具 T4
+
+**Euler's formula:** \[e^{i\theta}=\cos\theta+i\sin\theta\] \[e^{(\alpha+i\beta)t}=e^{\alpha t}(\cos\beta t+i\sin\beta t)\]
+= **欧拉公式：** \[e^{i\theta}=\cos\theta+i\sin\theta\] \[e^{(\alpha+i\beta)t}=e^{\alpha t}(\cos\beta t+i\sin\beta t)\]
+
+① complex roots of \(r^2+ar+b=0\) when \(a^2\lt4b\):
+= ① \(a^2\lt4b\) 时，\(r^2+ar+b=0\) 的复根：
+
+② real and imaginary parts of a product (because \(i^2=-1\))
+= ② 乘积的实部和虚部（因为 \(i^2=-1\)）
+
+Used in [5.5](#s2-c7), [5.6](#s2-c8), [7.6](https://sleepycloud-06.github.io/Notes/courses/math-185/unit3-second-order.html#s1-c7), [10.3](https://sleepycloud-06.github.io/Notes/courses/math-185/unit3-second-order.html#s4-c4)
+= 用在 [5.5](#s2-c7)、[5.6](#s2-c8)、[7.6](https://sleepycloud-06.github.io/Notes/courses/math-185/unit3-second-order.html#s1-c7)、[10.3](https://sleepycloud-06.github.io/Notes/courses/math-185/unit3-second-order.html#s4-c4)
+
+Complex eigenvalues
+= 复特征值
+
+**Fact:** real \(A\) ⇒ complex eigenvalues come in pairs \(\alpha\pm i\beta\)
+= **事实：** \(A\) 是实矩阵 ⇒ 复特征值成对出现：\(\alpha\pm i\beta\)
+
+**Still true:** \(\mathbf{x}=e^{(\alpha+i\beta)t}\mathbf{v}\) solves \(\mathbf{x}'=A\mathbf{x}\), but it is complex-valued
+= **仍然成立：** \(\mathbf{x}=e^{(\alpha+i\beta)t}\mathbf{v}\) 是 \(\mathbf{x}'=A\mathbf{x}\) 的解，但它的值是复数
+
+**Claim:** \(\mathrm{Re}\,\mathbf{x}\) and \(\mathrm{Im}\,\mathbf{x}\) are two independent **real** solutions
+= **断言：** \(\mathrm{Re}\,\mathbf{x}\) 和 \(\mathrm{Im}\,\mathbf{x}\) 是两个独立的**实**解
+
+① write \(\mathbf{x}=\mathbf{x}_R+i\mathbf{x}_I\); then \(\mathbf{x}'=A\mathbf{x}\) reads
+= ① 写成 \(\mathbf{x}=\mathbf{x}_R+i\mathbf{x}_I\)；那么 \(\mathbf{x}'=A\mathbf{x}\) 变成
+
+② \(A\) real ⇒ compare real and imaginary parts
+= ② \(A\) 是实矩阵 ⇒ 比较实部和虚部
+
+**So:** one eigenvalue \(\alpha+i\beta\) gives both solutions; ignore the conjugate
+= **所以：** 一个特征值 \(\alpha+i\beta\) 就给出两个解；共轭的那个不用管
+
+**Plan:** eigenvector for \(\alpha+i\beta\) ([T3](#s1-c6)) → expand with Euler ([T4](#s2-c5)) → split into Re and Im
+= **计划：** \(\alpha+i\beta\) 的特征向量（[T3](#s1-c6)）→ 用欧拉公式展开（[T4](#s2-c5)）→ 分成实部和虚部
+
+Example 2: \(\mathbf{x}'=\left(\begin{smallmatrix}1&1\\-5&-1\end{smallmatrix}\right)\mathbf{x}\)
+= 例题 2：\(\mathbf{x}'=\left(\begin{smallmatrix}1&1\\-5&-1\end{smallmatrix}\right)\mathbf{x}\)
+
+5.5 ★★ · lecture notes
+= 5.5 ★★ · 讲义
+
+③ expand \(e^{2it}\mathbf{v}=(\cos2t+i\sin2t)\,\mathbf{v}\):
+= ③ 展开 \(e^{2it}\mathbf{v}=(\cos2t+i\sin2t)\,\mathbf{v}\)：
+
+(because \(i\sin2t\cdot2i=-2\sin2t\) goes to the real part)
+= （因为 \(i\sin2t\cdot2i=-2\sin2t\) 归到实部）
+
+**General solution:** \[\begin{aligned}\mathbf{x}={}&c_1\begin{pmatrix}\cos2t\\-\cos2t-2\sin2t\end{pmatrix}\\&+c_2\begin{pmatrix}\sin2t\\2\cos2t-\sin2t\end{pmatrix}\end{aligned}\]
+= **通解：** \[\begin{aligned}\mathbf{x}={}&c_1\begin{pmatrix}\cos2t\\-\cos2t-2\sin2t\end{pmatrix}\\&+c_2\begin{pmatrix}\sin2t\\2\cos2t-\sin2t\end{pmatrix}\end{aligned}\]
+
+**So:** no exponential factor: solutions neither grow nor decay; they repeat (period \(\pi\))
+= **所以：** 没有指数因子：解既不增长也不衰减，而是周期重复（周期 \(\pi\)）
+
+Example 3: \(\mathbf{x}'=\left(\begin{smallmatrix}-1&-5\\1&-1\end{smallmatrix}\right)\mathbf{x}\)
+= 例题 3：\(\mathbf{x}'=\left(\begin{smallmatrix}-1&-5\\1&-1\end{smallmatrix}\right)\mathbf{x}\)
+
+5.6 ★★★ · lecture notes
+= 5.6 ★★★ · 讲义
+
+③ split the exponential
+= ③ 拆开指数函数
+
+④ multiply and split (because \(i\sqrt5\cdot i\sin\sqrt5t=-\sqrt5\sin\sqrt5t\))
+= ④ 相乘，再分开（因为 \(i\sqrt5\cdot i\sin\sqrt5t=-\sqrt5\sin\sqrt5t\)）
+
+**General solution:** \(\mathbf{x}=c_1\,\mathrm{Re}+c_2\,\mathrm{Im}\) (the two vectors above)
+= **通解：** \(\mathbf{x}=c_1\,\mathrm{Re}+c_2\,\mathrm{Im}\)（上面的两个向量）
+
+**So:** \(e^{-t}\to0\) and the trig part is bounded ⇒ every solution → \(\mathbf 0\), turning as it goes
+= **所以：** \(e^{-t}\to0\)，三角函数部分有界 ⇒ 每个解都 → \(\mathbf 0\)，同时在转圈
+
+**Why:** the real part \(-1\) of \(\lambda\) makes \(e^{-t}\); the imaginary part \(\sqrt5\) sets the rotation ([6.1](#s3-c2))
+= **为什么：** \(\lambda\) 的实部 \(-1\) 产生 \(e^{-t}\)；虚部 \(\sqrt5\) 决定转动（[6.1](#s3-c2)）
+
+\(\mathbf{x}=\mathbf{x}_p+\mathbf{x}_h\), \(\mathbf{x}_p=-A^{-1}\mathbf{b}\); initial value on the whole thing
+= \(\mathbf{x}=\mathbf{x}_p+\mathbf{x}_h\)，\(\mathbf{x}_p=-A^{-1}\mathbf{b}\)；初值用在整个解上
+
+Complex λ = α ± iβ
+= 复特征值 λ = α ± iβ
+
+eigenvector \(\mathbf{v}\) for \(\alpha+i\beta\) only
+= 只求 \(\alpha+i\beta\) 的特征向量 \(\mathbf{v}\)
+
+\(e^{\alpha t}(\cos\beta t+i\sin\beta t)\,\mathbf{v}\), expand
+= \(e^{\alpha t}(\cos\beta t+i\sin\beta t)\,\mathbf{v}\)，展开
+
+\(i\cdot i=-1\) moves terms between the real and imaginary parts.
+= \(i\cdot i=-1\) 会让一些项在实部和虚部之间换位置。
+
+Find the real general solution of \(\mathbf{x}'=\left(\begin{smallmatrix}1&-2\\2&1\end{smallmatrix}\right)\mathbf{x}\); classify and give the direction of rotation.
+= 求 \(\mathbf{x}'=\left(\begin{smallmatrix}1&-2\\2&1\end{smallmatrix}\right)\mathbf{x}\) 的实值通解；判断类型，并给出转动方向。
+
+\(\lambda^2-2\lambda+5=0\) ⇒ \(\lambda=1\pm2i\). For \(1+2i\): \(\mathbf{v}=\left(\begin{smallmatrix}-2\\2i\end{smallmatrix}\right)\propto\left(\begin{smallmatrix}1\\-i\end{smallmatrix}\right)\).
+= \(\lambda^2-2\lambda+5=0\) ⇒ \(\lambda=1\pm2i\)。对 \(1+2i\)：\(\mathbf{v}=\left(\begin{smallmatrix}-2\\2i\end{smallmatrix}\right)\propto\left(\begin{smallmatrix}1\\-i\end{smallmatrix}\right)\)。
+
+so
+= 所以
+
+\(\mathrm{Re}\,\lambda=1\gt0\): unstable spiral; \(c=2\gt0\): counterclockwise.
+= \(\mathrm{Re}\,\lambda=1\gt0\)：不稳定螺旋点；\(c=2\gt0\)：逆时针。
+
+Find the constant solution of \(\mathbf{x}'=\left(\begin{smallmatrix}1&2\\0&3\end{smallmatrix}\right)\mathbf{x}+\left(\begin{smallmatrix}1\\3\end{smallmatrix}\right)\).
+= 求 \(\mathbf{x}'=\left(\begin{smallmatrix}1&2\\0&3\end{smallmatrix}\right)\mathbf{x}+\left(\begin{smallmatrix}1\\3\end{smallmatrix}\right)\) 的常数解。
+
+Solve \(A\mathbf{x}_p=-\mathbf{b}\): second row \(3y=-3\) ⇒ \(y=-1\); first row \(x+2y=-1\) ⇒ \(x=1\).
+= 解 \(A\mathbf{x}_p=-\mathbf{b}\)：第二行 \(3y=-3\) ⇒ \(y=-1\)；第一行 \(x+2y=-1\) ⇒ \(x=1\)。
+
+Solve \(\mathbf{x}'=\left(\begin{smallmatrix}1&1\\4&1\end{smallmatrix}\right)\mathbf{x}+\left(\begin{smallmatrix}-1\\-4\end{smallmatrix}\right)\), \(\mathbf{x}(0)=\left(\begin{smallmatrix}2\\0\end{smallmatrix}\right)\).
+= 解 \(\mathbf{x}'=\left(\begin{smallmatrix}1&1\\4&1\end{smallmatrix}\right)\mathbf{x}+\left(\begin{smallmatrix}-1\\-4\end{smallmatrix}\right)\)，\(\mathbf{x}(0)=\left(\begin{smallmatrix}2\\0\end{smallmatrix}\right)\)。
+
+**Check:** \(A\left(\begin{smallmatrix}1\\0\end{smallmatrix}\right)=\left(\begin{smallmatrix}1\\4\end{smallmatrix}\right)=-\mathbf{b}\) ✓.
+= **检查：** \(A\left(\begin{smallmatrix}1\\0\end{smallmatrix}\right)=\left(\begin{smallmatrix}1\\4\end{smallmatrix}\right)=-\mathbf{b}\) ✓。
+
+Decay chain: \(x'=-x\), \(y'=x-2y\), \(x(0)=1\), \(y(0)=0\). Find \(x,y\) and the time when \(y\) is largest.
+= 衰变链：\(x'=-x\)，\(y'=x-2y\)，\(x(0)=1\)，\(y(0)=0\)。求 \(x,y\)，以及 \(y\) 最大的时刻。
+
+\(y'=-e^{-t}+2e^{-2t}=0\) ⇒ \(e^{-t}=\frac12\) ⇒ \(t=\ln2\), where \(y=\frac14\).
+= \(y'=-e^{-t}+2e^{-2t}=0\) ⇒ \(e^{-t}=\frac12\) ⇒ \(t=\ln2\)，这时 \(y=\frac14\)。
+
+// ---------- Repeated eigenvalues and phase portraits ----------
+
+Repeated eigenvalues and phase portraits
+= 重特征值和相图
+
+Lecture 6 · 重特征值与相图
+= 第 6 讲
+
+**Question:** What if an eigenvalue repeats, and how do we picture all solutions of a system at once?
+= **问题：** 特征值重复时怎么办？怎样把一个方程组的所有解画在一张图上？
+
+warm-up: the real part of \(\lambda\) decides growth
+= 热身：\(\lambda\) 的实部决定增长
+
+repeated eigenvalue: when it is a problem
+= 重特征值：什么时候会成为问题
+
+the second solution \(e^{\lambda t}\mathbf{w}+te^{\lambda t}\mathbf{v}\)
+= 第二个解 \(e^{\lambda t}\mathbf{w}+te^{\lambda t}\mathbf{v}\)
+
+example
+= 例子
+
+phase portraits: a node
+= 相图：结点
+
+a saddle
+= 鞍点
+
+complex: center and spiral; which way they turn
+= 复特征值：中心和螺旋点；它们往哪边转
+
+all types at a glance
+= 所有类型一览
+
+test yourself on any matrix
+= 用任意一个矩阵自测
+
+Warm-up: only \(\mathrm{Re}\,\lambda\) decides growth
+= 热身题：只有 \(\mathrm{Re}\,\lambda\) 决定增长
+
+**Given:** \(\mathbf{x}'=\left(\begin{smallmatrix}5&-9\\2&-1\end{smallmatrix}\right)\mathbf{x}\). Show \(|\mathbf{x}(t)|\to\infty\) for every nonzero solution.
+= **已知：** \(\mathbf{x}'=\left(\begin{smallmatrix}5&-9\\2&-1\end{smallmatrix}\right)\mathbf{x}\)。证明每个非零解都满足 \(|\mathbf{x}(t)|\to\infty\)。
+
+② real solutions = Re, Im of \(e^{(2+3i)t}\mathbf{v}=e^{2t}(\cos3t+i\sin3t)\mathbf{v}\)
+= ② 实解 = \(e^{(2+3i)t}\mathbf{v}=e^{2t}(\cos3t+i\sin3t)\mathbf{v}\) 的实部和虚部
+
+③ both look like \(e^{2t}\) × (bounded terms in \(\cos3t\), \(\sin3t\))
+= ③ 两者都形如 \(e^{2t}\) ×（含 \(\cos3t\)、\(\sin3t\) 的有界项）
+
+**So:** \(|\mathbf{x}(t)|=e^{2t}\cdot(\text{periodic, never }0)\to\infty\) unless \(c_1=c_2=0\)
+= **所以：** \(|\mathbf{x}(t)|=e^{2t}\cdot(\text{周期函数，从不为 }0)\to\infty\)，除非 \(c_1=c_2=0\)
+
+**Rule:** \(\mathrm{Re}\,\lambda\) decides grow (\(\gt0\)) or decay (\(\lt0\)); \(\mathrm{Im}\,\lambda\) only sets how fast it turns
+= **规则：** \(\mathrm{Re}\,\lambda\) 决定增长（\(\gt0\)）还是衰减（\(\lt0\)）；\(\mathrm{Im}\,\lambda\) 只决定转得多快
+
+Repeated eigenvalues
+= 重特征值
+
+**Case 1:** \(A=\left(\begin{smallmatrix}2&0\\0&2\end{smallmatrix}\right)\): \(\lambda=2\) twice, but **two** eigenvectors \(\left(\begin{smallmatrix}1\\0\end{smallmatrix}\right),\left(\begin{smallmatrix}0\\1\end{smallmatrix}\right)\) ⇒ nothing new:
+= **情况 1：** \(A=\left(\begin{smallmatrix}2&0\\0&2\end{smallmatrix}\right)\)：\(\lambda=2\) 出现两次，但有**两个**特征向量 \(\left(\begin{smallmatrix}1\\0\end{smallmatrix}\right),\left(\begin{smallmatrix}0\\1\end{smallmatrix}\right)\) ⇒ 没有新东西：
+
+**Case 2:** \(A=\left(\begin{smallmatrix}-1&1\\-4&3\end{smallmatrix}\right)\): \(\lambda^2-2\lambda+1=(\lambda-1)^2\), so \(\lambda=1\) only
+= **情况 2：** \(A=\left(\begin{smallmatrix}-1&1\\-4&3\end{smallmatrix}\right)\)：\(\lambda^2-2\lambda+1=(\lambda-1)^2\)，所以只有 \(\lambda=1\)
+
+① \(A-I=\left(\begin{smallmatrix}-2&1\\-4&2\end{smallmatrix}\right)\): every eigenvector is a multiple of \(\left(\begin{smallmatrix}1\\2\end{smallmatrix}\right)\)
+= ① \(A-I=\left(\begin{smallmatrix}-2&1\\-4&2\end{smallmatrix}\right)\)：每个特征向量都是 \(\left(\begin{smallmatrix}1\\2\end{smallmatrix}\right)\) 的倍数
+
+② one solution \(e^t\left(\begin{smallmatrix}1\\2\end{smallmatrix}\right)\); a second one cannot have the form \(e^{\lambda t}\mathbf{v}\)
+= ② 一个解是 \(e^t\left(\begin{smallmatrix}1\\2\end{smallmatrix}\right)\)；第二个解不可能是 \(e^{\lambda t}\mathbf{v}\) 的形式
+
+**So:** \(A\) is **not diagonalizable** ⇒ we need a new kind of solution
+= **所以：** \(A\) **不可对角化** ⇒ 需要一种新形式的解
+
+**Careful:** the notes (p. 26) say “since our matrix is diagonalizable”: it should be “not diagonalizable”.
+= **注意：** 讲义（第 26 页）写的是“since our matrix is diagonalizable”：应该是“not diagonalizable”。
+
+The second solution
+= 第二个解
+
+**Idea:** exponential × polynomial also reproduces itself when differentiated: try \(te^{\lambda t}\)
+= **想法：** 指数函数 × 多项式求导以后仍是同一类函数：试 \(te^{\lambda t}\)
+
+① guess \(\mathbf{x}=e^{\lambda t}\mathbf{w}+te^{\lambda t}\mathbf{v}\)
+= ① 猜 \(\mathbf{x}=e^{\lambda t}\mathbf{w}+te^{\lambda t}\mathbf{v}\)
+
+② differentiate, and apply \(A\)
+= ② 求导，再用 \(A\) 作用
+
+③ match \(te^{\lambda t}\) terms: \(A\mathbf{v}=\lambda\mathbf{v}\) ⇒ \(\mathbf{v}\) is the eigenvector
+= ③ 比较 \(te^{\lambda t}\) 的项：\(A\mathbf{v}=\lambda\mathbf{v}\) ⇒ \(\mathbf{v}\) 就是特征向量
+
+④ match \(e^{\lambda t}\) terms: \(\lambda\mathbf{w}+\mathbf{v}=A\mathbf{w}\)
+= ④ 比较 \(e^{\lambda t}\) 的项：\(\lambda\mathbf{w}+\mathbf{v}=A\mathbf{w}\)
+
+**Second solution:** \[\mathbf{x}_2=e^{\lambda t}\mathbf{w}+te^{\lambda t}\mathbf{v}\] \[(A-\lambda I)\,\mathbf{w}=\mathbf{v}\]
+= **第二个解：** \[\mathbf{x}_2=e^{\lambda t}\mathbf{w}+te^{\lambda t}\mathbf{v}\] \[(A-\lambda I)\,\mathbf{w}=\mathbf{v}\]
+
+**Note:** the eigenvector sits next to \(te^{\lambda t}\); \(\mathbf{w}\) is not an eigenvector
+= **说明：** 特征向量跟着 \(te^{\lambda t}\)；\(\mathbf{w}\) 不是特征向量
+
+Example 1: \(\mathbf{x}'=\left(\begin{smallmatrix}-1&1\\-4&3\end{smallmatrix}\right)\mathbf{x}\)
+= 例题 1：\(\mathbf{x}'=\left(\begin{smallmatrix}-1&1\\-4&3\end{smallmatrix}\right)\mathbf{x}\)
+
+6.4 ★★ · lecture notes
+= 6.4 ★★ · 讲义
+
+① \(\lambda=1\) (double), \(\mathbf{v}=\left(\begin{smallmatrix}1\\2\end{smallmatrix}\right)\): \(\mathbf{x}_1=e^t\left(\begin{smallmatrix}1\\2\end{smallmatrix}\right)\)
+= ① \(\lambda=1\)（二重），\(\mathbf{v}=\left(\begin{smallmatrix}1\\2\end{smallmatrix}\right)\)：\(\mathbf{x}_1=e^t\left(\begin{smallmatrix}1\\2\end{smallmatrix}\right)\)
+
+(because both rows say \(-2w_1+w_2=1\); any solution works)
+= （因为两行说的都是 \(-2w_1+w_2=1\)；取任何一个解都行）
+
+**General solution:** \[\begin{aligned}\mathbf{x}={}&c_1e^t\begin{pmatrix}1\\2\end{pmatrix}\\&+c_2\Big[e^t\begin{pmatrix}0\\1\end{pmatrix}+te^t\begin{pmatrix}1\\2\end{pmatrix}\Big]\end{aligned}\]
+= **通解：** \[\begin{aligned}\mathbf{x}={}&c_1e^t\begin{pmatrix}1\\2\end{pmatrix}\\&+c_2\Big[e^t\begin{pmatrix}0\\1\end{pmatrix}+te^t\begin{pmatrix}1\\2\end{pmatrix}\Big]\end{aligned}\]
+
+**Careful:** the notes (p. 27) write \(e^{2t}-2te^{2t}-2te^{2t}\); it is \(e^{2t}+2te^{2t}-2te^{2t}\).
+= **注意：** 讲义（第 27 页）写的是 \(e^{2t}-2te^{2t}-2te^{2t}\)；应该是 \(e^{2t}+2te^{2t}-2te^{2t}\)。
+
+Phase portraits: a node
+= 相图：结点
+
+**Orbit:** the curve traced by \((x(t),y(t))\) as \(t\) runs; an arrow shows the direction of time. Phase portrait = many orbits.
+= **轨线（orbit）：** \(t\) 变化时 \((x(t),y(t))\) 画出的曲线；箭头表示时间的方向。相图 = 许多条轨线。
+
+**Given:** \(A=\left(\begin{smallmatrix}6&2\\2&3\end{smallmatrix}\right)\): \(\mathbf{x}=c_1e^{2t}\left(\begin{smallmatrix}1\\-2\end{smallmatrix}\right)+c_2e^{7t}\left(\begin{smallmatrix}2\\1\end{smallmatrix}\right)\) ([4.5](#s1-c8))
+= **已知：** \(A=\left(\begin{smallmatrix}6&2\\2&3\end{smallmatrix}\right)\)：\(\mathbf{x}=c_1e^{2t}\left(\begin{smallmatrix}1\\-2\end{smallmatrix}\right)+c_2e^{7t}\left(\begin{smallmatrix}2\\1\end{smallmatrix}\right)\)（[4.5](#s1-c8)）
+
+① \(c_2=0\): orbits stay on the line through \(\left(\begin{smallmatrix}1\\-2\end{smallmatrix}\right)\); \(e^{2t}\) grows ⇒ arrows point out
+= ① \(c_2=0\)：轨线始终在过 \(\left(\begin{smallmatrix}1\\-2\end{smallmatrix}\right)\) 的直线上；\(e^{2t}\) 增长 ⇒ 箭头向外
+
+② \(c_1=0\): the line through \(\left(\begin{smallmatrix}2\\1\end{smallmatrix}\right)\); arrows out
+= ② \(c_1=0\)：过 \(\left(\begin{smallmatrix}2\\1\end{smallmatrix}\right)\) 的直线；箭头向外
+
+③ both \(\ne0\): \(t\to\infty\): \(e^{7t}\) dominates ⇒ orbit turns parallel to \(\left(\begin{smallmatrix}2\\1\end{smallmatrix}\right)\); \(t\to-\infty\): \(e^{2t}\) dominates ⇒ it leaves the origin along \(\left(\begin{smallmatrix}1\\-2\end{smallmatrix}\right)\)
+= ③ 两个都 \(\ne0\)：\(t\to\infty\)：\(e^{7t}\) 占主导 ⇒ 轨线变得平行于 \(\left(\begin{smallmatrix}2\\1\end{smallmatrix}\right)\)；\(t\to-\infty\)：\(e^{2t}\) 占主导 ⇒ 它沿着 \(\left(\begin{smallmatrix}1\\-2\end{smallmatrix}\right)\) 离开原点
+
+eigenline, λ > 0 (out)
+= 特征直线，λ > 0（向外）
+
+orbits
+= 轨线
+
+Near the origin the orbits hug the eigenline of the smaller eigenvalue. Far away they run parallel to the other one.
+= 在原点附近，轨线紧贴较小特征值的特征直线。离得远时，轨线平行于另一条。
+
+**So:** **unstable proper node**; both \(\lambda\lt0\) ⇒ stable proper node (arrows reversed)
+= **所以：** **不稳定正常结点**；两个都有 \(\lambda\lt0\) ⇒ 稳定正常结点（箭头反过来）
+
+**View:** \(A\mathbf{x}\) is the tangent vector at \(\mathbf{x}\): a vector field, the system version of a slope field
+= **看法：** \(A\mathbf{x}\) 是 \(\mathbf{x}\) 处的切向量：这是一个向量场，也就是方程组的“斜率场”
+
+A saddle
+= 鞍点
+
+**Given:** \(A=\left(\begin{smallmatrix}2&3\\4&1\end{smallmatrix}\right)\): \(\mathbf{x}=c_1e^{-2t}\left(\begin{smallmatrix}-3\\4\end{smallmatrix}\right)+c_2e^{5t}\left(\begin{smallmatrix}1\\1\end{smallmatrix}\right)\) ([5.3](#s2-c4))
+= **已知：** \(A=\left(\begin{smallmatrix}2&3\\4&1\end{smallmatrix}\right)\)：\(\mathbf{x}=c_1e^{-2t}\left(\begin{smallmatrix}-3\\4\end{smallmatrix}\right)+c_2e^{5t}\left(\begin{smallmatrix}1\\1\end{smallmatrix}\right)\)（[5.3](#s2-c4)）
+
+① line through \(\left(\begin{smallmatrix}-3\\4\end{smallmatrix}\right)\): \(\lambda=-2\lt0\) ⇒ arrows in
+= ① 过 \(\left(\begin{smallmatrix}-3\\4\end{smallmatrix}\right)\) 的直线：\(\lambda=-2\lt0\) ⇒ 箭头向内
+
+② line through \(\left(\begin{smallmatrix}1\\1\end{smallmatrix}\right)\): \(\lambda=5\gt0\) ⇒ arrows out
+= ② 过 \(\left(\begin{smallmatrix}1\\1\end{smallmatrix}\right)\) 的直线：\(\lambda=5\gt0\) ⇒ 箭头向外
+
+③ other orbits come in along \(\left(\begin{smallmatrix}-3\\4\end{smallmatrix}\right)\) and leave along \(\left(\begin{smallmatrix}1\\1\end{smallmatrix}\right)\) (because \(e^{-2t}\to0\) as \(t\to\infty\))
+= ③ 其他轨线沿着 \(\left(\begin{smallmatrix}-3\\4\end{smallmatrix}\right)\) 进来，沿着 \(\left(\begin{smallmatrix}1\\1\end{smallmatrix}\right)\) 离开（因为 \(t\to\infty\) 时 \(e^{-2t}\to0\)）
+
+λ > 0 (out)
+= λ > 0（向外）
+
+λ &lt; 0 (in)
+= λ &lt; 0（向内）
+
+Orbits come in along one eigenline and leave along the other.
+= 轨线沿着一条特征直线进来，沿着另一条离开。
+
+**So:** **saddle node** (\(\lambda_1\lt0\lt\lambda_2\)): unstable; only the in-line reaches the origin
+= **所以：** **鞍点**（\(\lambda_1\lt0\lt\lambda_2\)）：不稳定；只有向内那条直线上的解趋于原点
+
+**Rule:** the sign of each eigenvalue gives the arrows on its line
+= **规则：** 每个特征值的符号决定它那条直线上的箭头
+
+Complex eigenvalues: center and spiral
+= 复特征值：中心和螺旋点
+
+**Center:** \(\left(\begin{smallmatrix}1&1\\-5&-1\end{smallmatrix}\right)\), \(\lambda=\pm2i\): \(\mathrm{Re}\,\lambda=0\) ⇒ no growth, no decay ⇒ closed orbits (ellipses)
+= **中心：** \(\left(\begin{smallmatrix}1&1\\-5&-1\end{smallmatrix}\right)\)，\(\lambda=\pm2i\)：\(\mathrm{Re}\,\lambda=0\) ⇒ 不增长也不衰减 ⇒ 轨线闭合（椭圆）
+
+**Spiral:** \(\left(\begin{smallmatrix}-1&-5\\1&-1\end{smallmatrix}\right)\), \(\lambda=-1\pm i\sqrt5\): \(\mathrm{Re}\,\lambda\lt0\) ⇒ turns and shrinks: **stable spiral**; \(\mathrm{Re}\,\lambda\gt0\) ⇒ unstable spiral
+= **螺旋点：** \(\left(\begin{smallmatrix}-1&-5\\1&-1\end{smallmatrix}\right)\)，\(\lambda=-1\pm i\sqrt5\)：\(\mathrm{Re}\,\lambda\lt0\) ⇒ 一边转一边缩小：**稳定螺旋点**；\(\mathrm{Re}\,\lambda\gt0\) ⇒ 不稳定螺旋点
+
+center
+= 中心
+
+stable spiral
+= 稳定螺旋点
+
+Purely imaginary eigenvalues close the orbits. A negative real part makes them wind into the origin.
+= 特征值是纯虚数时，轨线闭合。实部为负时，轨线转着圈进入原点。
+
+**Which way does it turn?:** at \(\left(\begin{smallmatrix}1\\0\end{smallmatrix}\right)\) the velocity is \(A\left(\begin{smallmatrix}1\\0\end{smallmatrix}\right)=\left(\begin{smallmatrix}a\\c\end{smallmatrix}\right)\), the first column \(c\gt0\) ⇒ moving up ⇒ counterclockwise · \(c\lt0\) ⇒ clockwise
+= **往哪边转？** 在 \(\left(\begin{smallmatrix}1\\0\end{smallmatrix}\right)\) 处，速度是 \(A\left(\begin{smallmatrix}1\\0\end{smallmatrix}\right)=\left(\begin{smallmatrix}a\\c\end{smallmatrix}\right)\)，就是第一列。\(c\gt0\) ⇒ 向上走 ⇒ 逆时针 · \(c\lt0\) ⇒ 顺时针
+
+**Check:** center: \(c=-5\) ⇒ clockwise · spiral: \(c=1\) ⇒ counterclockwise
+= **检查：** 中心：\(c=-5\) ⇒ 顺时针 · 螺旋点：\(c=1\) ⇒ 逆时针
+
+All types at a glance
+= 所有类型一览
+
+Eigenvalues
+= 特征值
+
+Portrait
+= 相图
+
+real, both \(\gt0\)
+= 实数，两个都 \(\gt0\)
+
+unstable proper node
+= 不稳定正常结点
+
+real, both \(\lt0\)
+= 实数，两个都 \(\lt0\)
+
+stable proper node
+= 稳定正常结点
+
+real, \(\lambda_1\lt0\lt\lambda_2\)
+= 实数，\(\lambda_1\lt0\lt\lambda_2\)
+
+saddle node
+= 鞍点
+
+repeated, one eigenvector
+= 重根，一个特征向量
+
+improper node
+= 退化结点
+
+center node
+= 中心
+
+spiral node
+= 螺旋点
+
+proper node, λ = 2, 7
+= 正常结点，λ = 2, 7
+
+proper node, λ = −2, −7
+= 正常结点，λ = −2, −7
+
+saddle, λ = −2, 5
+= 鞍点，λ = −2, 5
+
+improper node, λ = 1, 1
+= 退化结点，λ = 1, 1
+
+center, λ = ±2i
+= 中心，λ = ±2i
+
+spiral, λ = 2 ± 3i
+= 螺旋点，λ = 2 ± 3i
+
+The six types. An open dot is unstable, a filled dot is not.
+= 六种类型。空心点表示不稳定，实心点则不是。
+
+**Stability:** stable \(\Leftrightarrow\) every \(\mathrm{Re}\,\lambda\lt0\) · repeated or proper node: stable if \(\lambda\lt0\)
+= **稳定性：** 稳定 \(\Leftrightarrow\) 每个 \(\mathrm{Re}\,\lambda\lt0\) · 重根或正常结点：\(\lambda\lt0\) 时稳定
+
+Test yourself on any 2×2 matrix
+= 用任意 2×2 矩阵自测
+
+**How:** write down any 2×2 matrix, name the type on paper, and check it with the table in [6.8](#s3-c9)
+= **做法：** 随便写一个 2×2 矩阵，先在纸上说出类型，再用 [6.8](#s3-c9) 的表检查
+
+**Order:** trace, determinant → \(\lambda\) → type → eigenlines and arrows → rotation
+= **次序：** 迹、行列式 → \(\lambda\) → 类型 → 特征直线和箭头 → 转向
+
+Matrix
+= 矩阵
+
+Type
+= 类型
+
+\(\lambda=1,3\): unstable proper node
+= \(\lambda=1,3\)：不稳定正常结点
+
+\(\lambda=3,-1\): saddle
+= \(\lambda=3,-1\)：鞍点
+
+\(\lambda=-1\pm2i\): stable spiral, clockwise
+= \(\lambda=-1\pm2i\)：稳定螺旋点，顺时针
+
+every direction is an eigenvector
+= 每个方向都是特征向量
+
+\(\lambda=1\) twice, one eigenvector: unstable improper node
+= \(\lambda=1\)（二重），一个特征向量：不稳定退化结点
+
+determinant 0: a whole line of equilibria
+= 行列式为 0：整条直线都是平衡点
+
+Repeated λ, one eigenvector
+= λ 是重根，只有一个特征向量
+
+Drawing a portrait
+= 画相图
+
+eigenvalues ⇒ type (table [6.8](#s3-c9))
+= 特征值 ⇒ 类型（[6.8](#s3-c9) 的表）
+
+real: eigenlines, arrows by the sign of \(\lambda\)
+= 实数：画特征直线，箭头由 \(\lambda\) 的符号决定
+
+bend the other orbits: from the smaller \(\lambda\)'s line toward the larger one's
+= 其他轨线是弯的：从 \(\lambda\) 较小的那条直线弯向较大的那条
+
+complex: in/out by \(\mathrm{Re}\,\lambda\); turn by the sign of \(c\)
+= 复数：向内还是向外看 \(\mathrm{Re}\,\lambda\)；转向看 \(c\) 的符号
+
+\((A-\lambda I)\mathbf{w}=\mathbf{v}\), not \(\mathbf 0\); and the eigenvector goes with \(te^{\lambda t}\).
+= \((A-\lambda I)\mathbf{w}=\mathbf{v}\)，不是 \(\mathbf 0\)；而且特征向量跟着 \(te^{\lambda t}\)。
+
+\(A=\left(\begin{smallmatrix}3&1\\0&3\end{smallmatrix}\right)\) has \(\lambda=3\) with \(\mathbf{v}=\left(\begin{smallmatrix}1\\0\end{smallmatrix}\right)\) only. Find a second solution of \(\mathbf{x}'=A\mathbf{x}\).
+= \(A=\left(\begin{smallmatrix}3&1\\0&3\end{smallmatrix}\right)\) 的特征值只有 \(\lambda=3\)，特征向量只有 \(\mathbf{v}=\left(\begin{smallmatrix}1\\0\end{smallmatrix}\right)\)。求 \(\mathbf{x}'=A\mathbf{x}\) 的第二个解。
+
+\((A-3I)\mathbf{w}=\mathbf{v}\): \(\left(\begin{smallmatrix}0&1\\0&0\end{smallmatrix}\right)\mathbf{w}=\left(\begin{smallmatrix}1\\0\end{smallmatrix}\right)\) ⇒ \(w_2=1\); take \(\mathbf{w}=\left(\begin{smallmatrix}0\\1\end{smallmatrix}\right)\).
+= \((A-3I)\mathbf{w}=\mathbf{v}\)：\(\left(\begin{smallmatrix}0&1\\0&0\end{smallmatrix}\right)\mathbf{w}=\left(\begin{smallmatrix}1\\0\end{smallmatrix}\right)\) ⇒ \(w_2=1\)；取 \(\mathbf{w}=\left(\begin{smallmatrix}0\\1\end{smallmatrix}\right)\)。
+
+Classify \(\mathbf{x}'=\left(\begin{smallmatrix}-2&1\\1&-2\end{smallmatrix}\right)\mathbf{x}\).
+= 判断 \(\mathbf{x}'=\left(\begin{smallmatrix}-2&1\\1&-2\end{smallmatrix}\right)\mathbf{x}\) 的类型。
+
+\(\lambda^2+4\lambda+3=0\) ⇒ \(\lambda=-1,\,-3\): both negative, stable proper node.
+= \(\lambda^2+4\lambda+3=0\) ⇒ \(\lambda=-1,\,-3\)：两个都是负的，稳定正常结点。
+
+Classify \(\mathbf{x}'=\left(\begin{smallmatrix}-1&4\\-2&-5\end{smallmatrix}\right)\mathbf{x}\), including the direction of rotation.
+= 判断 \(\mathbf{x}'=\left(\begin{smallmatrix}-1&4\\-2&-5\end{smallmatrix}\right)\mathbf{x}\) 的类型，包括转动方向。
+
+Stable spiral; \(c=-2\lt0\): clockwise.
+= 稳定螺旋点；\(c=-2\lt0\)：顺时针。
+
+// ---------- Exam-style problems ----------
+
+new problems, modelled on the homework and the exams
+= 新题，仿照作业和考试编写
+
+Each problem has the form, the difficulty and the traps of a real one. The code beside the answer button names its model, and the number after the code is the problem. All codes are from fall 2026:
+= 每道题的形式、难度和陷阱都和真题一样。答案按钮旁边的代号说明它仿的是哪份卷子，代号后面的数字是题号。所有代号都来自 2026 年秋季：
+
+**PS2-26** is the homework of week 2.
+= **PS2-26** 是第 2 周的作业。
+
+**PS3-26** is the homework of week 3.
+= **PS3-26** 是第 3 周的作业。
+
+**E1-26** is midterm 1.
+= **E1-26** 是第一次期中考试。
+
+A code without “like” means that this is the problem itself.
+= 代号前面没有“仿”字，说明就是原题。
+
+Write a full solution on paper first: method and reason, the equation, the solution, a check. Then open the answer. More problems, with the whole course mixed, are in the [final review](https://sleepycloud-06.github.io/Notes/courses/math-185/final-review.html).
+= 先在纸上写出完整的解答：方法和理由、方程、解、检查。然后再打开答案。更多的题在[期末复习](https://sleepycloud-06.github.io/Notes/courses/math-185/final-review.html)里，整门课混在一起。
+
+System · 方程组
+= 方程组
+
+Phase portrait · 相图
+= 相图
+
+after every problem
+= 每做完一题
+
+Classify the origin: \(\begin{pmatrix}3&2\\2&0\end{pmatrix}\), \(\begin{pmatrix}-2&1\\-1&-2\end{pmatrix}\), \(\begin{pmatrix}1&1\\0&1\end{pmatrix}\).
+= 判断原点的类型：\(\begin{pmatrix}3&2\\2&0\end{pmatrix}\)、\(\begin{pmatrix}-2&1\\-1&-2\end{pmatrix}\)、\(\begin{pmatrix}1&1\\0&1\end{pmatrix}\)。
+
+like PS2-26 1(4) · ★
+= 仿 PS2-26 1(4) · ★
+
+\(\det=-4\lt0\): saddle. \(\mathrm{tr}=-4\), \(\det=5\), \(\mathrm{tr}^2-4\det=-4\lt0\): stable spiral (\(\lambda=-2\pm i\)). \(\lambda=1\) double with one eigenvector: unstable improper node.
+= \(\det=-4\lt0\)：鞍点。\(\mathrm{tr}=-4\)，\(\det=5\)，\(\mathrm{tr}^2-4\det=-4\lt0\)：稳定螺旋点（\(\lambda=-2\pm i\)）。\(\lambda=1\) 是二重的，只有一个特征向量：不稳定退化结点。
+
+\(\mathbf{x}'=\begin{pmatrix}1&2\\2&1\end{pmatrix}\mathbf{x}\), \(\mathbf{x}(0)=\begin{pmatrix}1\\3\end{pmatrix}\). Solve and find \(\lim y/x\).
+= \(\mathbf{x}'=\begin{pmatrix}1&2\\2&1\end{pmatrix}\mathbf{x}\)，\(\mathbf{x}(0)=\begin{pmatrix}1\\3\end{pmatrix}\)。求解，并求 \(\lim y/x\)。
+
+like PS2-26 1(1)–(3) · ★★
+= 仿 PS2-26 1(1)–(3) · ★★
+
+so \(\frac yx\to1\).
+= 所以 \(\frac yx\to1\)。
+
+For each real \(a\), classify \(\mathbf{x}'=\left(\begin{smallmatrix}a&1\\-4&a\end{smallmatrix}\right)\mathbf{x}\).
+= 对每个实数 \(a\)，判断 \(\mathbf{x}'=\left(\begin{smallmatrix}a&1\\-4&a\end{smallmatrix}\right)\mathbf{x}\) 的类型。
+
+like PS2-26 1(5) · ★★★
+= 仿 PS2-26 1(5) · ★★★
+
+\(a\lt0\): stable spiral
+= \(a\lt0\)：稳定螺旋点
+
+\(a=0\): center
+= \(a=0\)：中心
+
+\(a\gt0\): unstable spiral
+= \(a\gt0\)：不稳定螺旋点
+
+Always clockwise, since \(c=-4\lt0\).
+= 总是顺时针，因为 \(c=-4\lt0\)。
+
+\(A=\begin{pmatrix}3&1\\-1&1\end{pmatrix}\): find two independent solutions.
+= \(A=\begin{pmatrix}3&1\\-1&1\end{pmatrix}\)：求两个独立解。
+
+like PS2-26 2 · ★★
+= 仿 PS2-26 2 · ★★
+
+\(\mathrm{tr}=4\), \(\det=4\): \(\lambda=2\) double. \(A-2I=\begin{pmatrix}1&1\\-1&-1\end{pmatrix}\): \(\mathbf{v}=\begin{pmatrix}1\\-1\end{pmatrix}\); \((A-2I)\mathbf{w}=\mathbf{v}\) gives \(\mathbf{w}=\begin{pmatrix}1\\0\end{pmatrix}\).
+= \(\mathrm{tr}=4\)，\(\det=4\)：\(\lambda=2\)（二重）。\(A-2I=\begin{pmatrix}1&1\\-1&-1\end{pmatrix}\)：\(\mathbf{v}=\begin{pmatrix}1\\-1\end{pmatrix}\)；\((A-2I)\mathbf{w}=\mathbf{v}\) 给出 \(\mathbf{w}=\begin{pmatrix}1\\0\end{pmatrix}\)。
+
+\(x''-x'-2x=4\): find the equilibrium in the \((x,v)\)-plane and its type.
+= \(x''-x'-2x=4\)：求 \((x,v)\) 平面上的平衡点和它的类型。
+
+like E1-26 1(5) · ★★
+= 仿 E1-26 1(5) · ★★
+
+Constant \(x_p\): \(-2x_p=4\), \(x_p=-2\); equilibrium \((-2,0)\). Roots of \(r^2-r-2\): \(2,-1\): a saddle, unstable.
+= 常数 \(x_p\)：\(-2x_p=4\)，\(x_p=-2\)；平衡点 \((-2,0)\)。\(r^2-r-2\) 的根：\(2,-1\)：鞍点，不稳定。
+
+Write \(y''+3y'+2y=0\) as a system and name its phase portrait. Which kind of damping is it?
+= 把 \(y''+3y'+2y=0\) 写成方程组，并说出相图的类型。这是哪一种阻尼？
+
+like PS3-26 1(3)(4) · ★★
+= 仿 PS3-26 1(3)(4) · ★★
+
+\(\lambda^2+3\lambda+2=0\) ⇒ \(\lambda=-1,\,-2\): stable proper node. \(a=3\gt2\omega=2\sqrt2\): overdamped.
+= \(\lambda^2+3\lambda+2=0\) ⇒ \(\lambda=-1,\,-2\)：稳定正常结点。\(a=3\gt2\omega=2\sqrt2\)：过阻尼。
+
+The lecture notes, problem sets and midterm keys of MATH 18500, University of Chicago, fall 2026. The explanations, drawings and most answers were written for these notes; “lecture notes” beside a title marks an example from the lectures. Mistakes found in the lecture notes are corrected here and listed in the [reference sheet](https://sleepycloud-06.github.io/Notes/courses/math-185/reference.html#s5).
+= MATH 18500（University of Chicago，2026 年秋季）的讲义、作业和期中考试的标准答案。解释、图和大部分答案是为这份笔记写的；标题旁边的“讲义”表示例题来自课堂讲义。讲义里发现的错误，这里已经改正，并列在[参考页](https://sleepycloud-06.github.io/Notes/courses/math-185/reference.html#s5)里。

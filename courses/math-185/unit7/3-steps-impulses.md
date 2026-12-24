@@ -313,7 +313,7 @@ At \(t=2\), \(y\) jumps up by 2, the strength of the kick.
 
 \(y\) stays continuous (a step force cannot make \(y\) jump) and rises towards 1.
 
-**思路** \(Y=\frac{e^{-s}}{s(s+1)}\)，和 F2 第二个一样的部分分式。
+**思路** \(Y=\frac{e^{-s}}{s(s+1)}\)，和练习 3.2 第二个一样的部分分式。
 
 ? \(y''+4y=\delta(t-\frac\pi2)\), \(y(0)=1\), \(y'(0)=0\). Write the answer piecewise. | ★★★
 :
@@ -335,4 +335,4 @@ At \(t=2\), \(y\) jumps up by 2, the strength of the kick.
 
 It rises while the force is on and decays after it switches off.
 
-**思路** “开了又关”的外力写成 \(H(t-1)-H(t-2)\)。每一项都用 F4 的结果，最后分三段写。
+**思路** “开了又关”的外力写成 \(H(t-1)-H(t-2)\)。每一项都用练习 3.4 的结果，最后分三段写。

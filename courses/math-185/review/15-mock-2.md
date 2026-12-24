@@ -64,7 +64,7 @@ The problems are new. Their form and their points follow the two midterms and th
 
 **评分要点** (a) 表上没有 \(\mathcal L[e^{at}]\)，所以要写出推导：余弦那一行令 \(\omega=0\) 得 \(\mathcal L[1]\)，再用第一平移公式。
 
-(c) 三个一次因子，用覆盖法最快。(d) 两种检查都很快，建议每次都做。
+(c) 三个一次因子，用遮盖法最快。(d) 两种检查都很快，建议每次都做。
 
 丢分对应：第 3 站。
 

@@ -364,7 +364,7 @@ For \(f=1\): \(u=\int_{-\infty}^{\infty}G(x-s,t)\cdot1\,ds=1\), because the heat
 ? Find \(\mathcal L^{-1}\big[\frac1{s^2(s^2+1)}\big]\) in two ways: partial fractions, and convolution. | ★★★
 : Partial fractions: \(\frac1{s^2(s^2+1)}=\frac1{s^2}-\frac1{s^2+1}\), so the answer is \(t-\sin t\).
 
-Convolution: it equals \(t*\sin t\), which is G4's integral (\(\sin t*t\), the same thing):
+Convolution: it equals \(t*\sin t\), which is the integral of practice 4.4 (\(\sin t*t\), the same thing):
 
 \[\int_0^t\sin(t-s)\,s\,ds=t-\sin t\]
 

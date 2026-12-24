@@ -1,0 +1,1289 @@
+// The Chinese of math-185/unit7-laplace-green.html: a text of the note, and below it its Chinese. See AGENTS.md, “English and Chinese”.
+
+Math 185 · Study note · Lectures 22–25
+= Math 185 · 学习笔记 · 第 22–25 讲
+
+Unit 7: The Laplace Transform and Green's Functions
+= 第 7 单元：拉普拉斯变换和格林函数
+
+The Laplace transform is made for problems that start at time zero. The initial values go in by themselves, and forces that switch on or strike like a hammer are no harder than any others. At the end, the answer to a single blow is enough to build the answer to every force.
+= 拉普拉斯变换专门处理从零时刻开始的问题。初值会自动进入方程；中途接通的外力，或者像锤子那样猛敲一下的外力，也不比别的外力更难。最后，只要知道对一次冲击的响应，就能拼出对任何外力的解。
+
+Built from the course's lecture notes, homework and midterms. The blocks marked 讲解 explain every card in Chinese. The small number beside a card is its own number: **14.9** is lecture 14, card 9. The cards refer to each other by these numbers. For examples and questions, ★ is basic, ★★ is a normal exam question, and ★★★ is harder.
+= 根据这门课的讲义、作业和期中考试编写。标着“讲解”的方框会把每张卡片再讲一遍。卡片旁边的小数字是它自己的编号：**14.9** 是第 14 讲的第 9 张卡片。卡片之间用这些编号互相引用。在例题和练习里，★ 是基础题，★★ 是普通的考试题，★★★ 更难。
+
+**You need** Unit 3 to check the answers, and partial fractions (a fast way is in section 2).
+= **你需要**第 3 单元（用来检查答案）和部分分式（第 2 节有一个快捷的做法）。
+
+**By the end** you can solve initial value problems with the Laplace transform, handle step functions and impulses, and build solutions from a Green's function.
+= **学完之后**，你能用拉普拉斯变换解初值问题，会处理阶跃函数和冲激，还能用格林函数构造解。
+
+**The idea in one line:** \(\mathcal L[y']=sY-y(0)\). A derivative becomes a multiplication, so a differential equation becomes algebra.
+= **一句话说完：** \(\mathcal L[y']=sY-y(0)\)。求导变成乘法，所以微分方程变成代数方程。
+
+**Two meanings of** \(s\): in Laplace transforms \(s\) is the new variable. In a Green's function \(G(t,s)\) it is the time of the blow.
+= \(s\) **有两种含义：** 在拉普拉斯变换里，\(s\) 是新的变量。在格林函数 \(G(t,s)\) 里，它是冲击发生的时刻。
+
+// ---------- The Laplace transform ----------
+
+The Laplace transform
+= 拉普拉斯变换
+
+Lecture 22 · 拉普拉斯变换
+= 第 22 讲
+
+**Question:** ODE solutions often grow and come with initial values. Which transform handles that?
+= **问题：** ODE 的解常常会增长，还带着初值。什么变换能处理这种情况？
+
+why Fourier fails ⇒ integrate over \(t\ge0\) against \(e^{-st}\)
+= 傅里叶变换为什么不行 ⇒ 只在 \(t\ge0\) 上积分，乘以 \(e^{-st}\)
+
+the basic table, from the definition
+= 基本的变换表，由定义推出
+
+rules: derivative (brings in \(f(0)\)), multiply by \(t\)
+= 规则：求导（带进 \(f(0)\)），乘以 \(t\)
+
+compared with Fourier: the new \(-f(0)\)
+= 和傅里叶变换比较：新出现的 \(-f(0)\)
+
+using table + rules
+= 使用变换表 + 规则
+
+Next lecture: [23.3](#s2-c6) turns this into a recipe for ODEs
+= 下一讲：[23.3](#s2-c6) 把它变成解 ODE 的固定步骤
+
+Why a new transform
+= 为什么要一个新的变换
+
+**Problem:** \(y'=y\) has solutions \(ce^t\), which grow ⇒ \(\int_{-\infty}^\infty ce^te^{-isx}\) diverges: Fourier fails
+= **困难：** \(y'=y\) 的解是 \(ce^t\)，会增长 ⇒ \(\int_{-\infty}^\infty ce^te^{-isx}\) 发散：傅里叶变换不行
+
+**Fix:** ① integrate only over \(t\ge0\) (where initial value problems live) ② use the real factor \(e^{-st}\), which decays and beats \(e^{at}\) once \(s\gt a\)
+= **办法：** ① 只在 \(t\ge0\) 上积分（初值问题就定义在这个范围）② 用实的因子 \(e^{-st}\)，它会衰减，只要 \(s\gt a\)，就能压住 \(e^{at}\)
+
+**Laplace transform:** \[\mathcal L[f](s)=\int_0^\infty f(t)\,e^{-st}\,dt\]
+= **拉普拉斯变换：** \[\mathcal L[f](s)=\int_0^\infty f(t)\,e^{-st}\,dt\]
+
+only \(t\ge0\) matters
+= 只和 \(t\ge0\) 的部分有关
+
+exists for \(s\) large: \(f\sim e^{at}\) ⇒ need \(s\gt a\)
+= \(s\) 足够大时才存在：\(f\sim e^{at}\) ⇒ 需要 \(s\gt a\)
+
+notation: \(\mathcal L[f]\) or \(F(s)\); \(\mathcal L[y]=Y(s)\); no \(i\), no \(2\pi\)
+= 记号：\(\mathcal L[f]\) 或 \(F(s)\)；\(\mathcal L[y]=Y(s)\)；没有 \(i\)，没有 \(2\pi\)
+
+The basic table, derived
+= 推导基本的变换表
+
+**Plan:** definition; the upper limit gives 0 whenever the exponent is negative
+= **计划：** 用定义；只要指数是负的，上限就给出 0
+
+① constant (\(s\gt0\))
+= ① 常数（\(s\gt0\)）
+
+② switched on at \(T\) (1 for \(t\ge T\), 0 before; \(H(t-T)\) in L24): start at \(T\)
+= ② 在 \(T\) 时刻接通（\(t\ge T\) 时为 1，之前为 0；就是 L24 的 \(H(t-T)\)）：从 \(T\) 开始积
+
+③ exponential (\(s\gt a\) ⇒ \(a-s\lt0\))
+= ③ 指数函数（\(s\gt a\) ⇒ \(a-s\lt0\)）
+
+④ \(t\), by parts (because boundary term 0 at both ends (\(e^{-st}\) at \(\infty\), the factor \(t\) at 0))
+= ④ \(t\)，分部积分（因为边界项在两端都是 0：在 \(\infty\) 处是由于 \(e^{-st}\)，在 0 处是由于因子 \(t\)）
+
+Rules
+= 规则
+
+**Derivative:** \(\mathcal L[f']=s\,\mathcal L[f]-f(0)\)
+= **求导：** \(\mathcal L[f']=s\,\mathcal L[f]-f(0)\)
+
+**Proof:** by parts; the boundary term is \(0-f(0)\) because the integral starts at 0
+= **证明：** 分部积分；边界项是 \(0-f(0)\)，因为积分从 0 开始
+
+**Second derivative: apply the rule twice:** \[\mathcal L[f'']=s^2\mathcal L[f]-s\,f(0)-f'(0)\]
+= **二阶导数，规则用两次：** \[\mathcal L[f'']=s^2\mathcal L[f]-s\,f(0)-f'(0)\]
+
+**Multiply by t:** \(\mathcal L[t\,f]=-\frac{d}{ds}\,\mathcal L[f]\)
+= **乘以 t：** \(\mathcal L[t\,f]=-\frac{d}{ds}\,\mathcal L[f]\)
+
+(because \(t\,e^{-st}=-\frac{d}{ds}e^{-st}\); differentiate under the integral sign)
+= （因为 \(t\,e^{-st}=-\frac{d}{ds}e^{-st}\)；积分号下求导）
+
+**So:** powers of \(t\) with no new integrals:
+= **所以：** 求 \(t\) 的各次幂的变换，不用再积分：
+
+Compare with Fourier
+= 和傅里叶变换比较
+
+**Fourier**
+= **傅里叶变换**
+
+**Laplace**
+= **拉普拉斯变换**
+
+**Same:** derivative ⇒ multiply by the variable; multiply by the variable ⇒ derivative
+= **相同：** 求导 ⇒ 乘以变量；乘以变量 ⇒ 求导
+
+**New:** \(-f(0)\) (because the integral starts at 0, not \(-\infty\))
+= **新的：** \(-f(0)\)（因为积分从 0 开始，而不是从 \(-\infty\) 开始）
+
+**So:** **initial conditions enter the equation automatically**
+= **所以：** **初始条件自动进入方程**
+
+Examples 1 and 2: reading the table both ways
+= 例题 1 和 2：变换表正着用、反着用
+
+① linearity: term by term from [22.2](#s1-c3)
+= ① 线性：按 [22.2](#s1-c3) 逐项变换
+
+② \(\sinh bt=\frac12(e^{bt}-e^{-bt})\) (plan: two exponentials, then combine)
+= ② \(\sinh bt=\frac12(e^{bt}-e^{-bt})\)（计划：两个指数函数，再合并）
+
+same way: \(\displaystyle \mathcal L[\cosh bt]=\frac{s}{s^2-b^2}\)
+= 同样的方法：\(\displaystyle \mathcal L[\cosh bt]=\frac{s}{s^2-b^2}\)
+
+Used in [25.5](#s4-c6) (\(D^2-\omega^2\))
+= 用在 [25.5](#s4-c6)（\(D^2-\omega^2\)）
+
+Example 3: multiply by \(t\)
+= 例题 3：乘以 \(t\)
+
+**Plan:** \(t\)-rule on \(\mathcal L[e^{at}]=\frac1{s-a}\)
+= **计划：** 对 \(\mathcal L[e^{at}]=\frac1{s-a}\) 用乘 \(t\) 的规则
+
+(because two factors of \(t\) ⇒ \((-1)^2=+1\))
+= （因为有两个因子 \(t\) ⇒ \((-1)^2=+1\)）
+
+**Pair (repeated roots):** \(t\,e^{at}\ \longrightarrow\ \frac1{(s-a)^2}\)
+= **变换对（重根）：** \(t\,e^{at}\ \longrightarrow\ \frac1{(s-a)^2}\)
+
+Used in [23.6](#s2-c9), [25.5](#s4-c6)
+= 用在 [23.6](#s2-c9)、[25.5](#s4-c6)
+
+Example 4: a transform with no integral
+= 例题 4：不用积分也能求变换
+
+**Idea:** transform an equation that \(f\) satisfies, as in [21.1](https://sleepycloud-06.github.io/Notes/courses/math-185/unit6-fourier-transform.html#s3-c2)
+= **想法：** 对 \(f\) 满足的方程做变换，和 [21.1](https://sleepycloud-06.github.io/Notes/courses/math-185/unit6-fourier-transform.html#s3-c2) 一样
+
+① \(f=e^{at}\) satisfies \(f'=af\), \(f(0)=1\)
+= ① \(f=e^{at}\) 满足 \(f'=af\)，\(f(0)=1\)
+
+② transform with the derivative rule:
+= ② 用求导规则做变换：
+
+Same idea: [practice 1.4](#s1-c11) (\(\sin bt\))
+= 同样的想法：[练习 1.4](#s1-c11)（\(\sin bt\)）
+
+The main points
+= 要点
+
+Careful
+= 注意
+
+don't drop \(-f(0)\) or \(-sf(0)\) · \(e^{at}\to\frac1{s-a}\), not \(\frac1{s+a}\) · the \(t\)-rule has a minus sign.
+= 不要漏掉 \(-f(0)\) 或 \(-sf(0)\) · \(e^{at}\to\frac1{s-a}\)，不是 \(\frac1{s+a}\) · 乘 \(t\) 的规则有负号。
+
+Find \(\mathcal L[4-2t+3e^{5t}]\).
+= 求 \(\mathcal L[4-2t+3e^{5t}]\)。
+
+Find \(\mathcal L[t^3]\) and \(\mathcal L[\cos3t-2\sin3t]\).
+= 求 \(\mathcal L[t^3]\) 和 \(\mathcal L[\cos3t-2\sin3t]\)。
+
+Find \(\mathcal L[t\,e^{-3t}]\) and \(\mathcal L[t\cos t]\).
+= 求 \(\mathcal L[t\,e^{-3t}]\) 和 \(\mathcal L[t\cos t]\)。
+
+Find \(\mathcal L[\sin bt]\) without integrating, using \(f''=-b^2f\), \(f(0)=0\), \(f'(0)=b\).
+= 不用积分，由 \(f''=-b^2f\)、\(f(0)=0\)、\(f'(0)=b\) 求 \(\mathcal L[\sin bt]\)。
+
+Prove \(\mathcal L[t^n]=\frac{n!}{s^{n+1}}\) for all \(n\ge0\).
+= 证明：对所有 \(n\ge0\)，\(\mathcal L[t^n]=\frac{n!}{s^{n+1}}\)。
+
+Base case: \(\mathcal L[1]=\frac1s=\frac{0!}{s}\). If \(\mathcal L[t^n]=\frac{n!}{s^{n+1}}\), then
+= 归纳基础：\(\mathcal L[1]=\frac1s=\frac{0!}{s}\)。假设 \(\mathcal L[t^n]=\frac{n!}{s^{n+1}}\)，那么
+
+// ---------- Solving equations with the Laplace transform ----------
+
+Solving equations with the Laplace transform
+= 用拉普拉斯变换解方程
+
+Lecture 23 · 用拉普拉斯变换解 ODE
+= 第 23 讲
+
+**Question:** How do we solve a constant-coefficient initial value problem with the Laplace transform?
+= **问题：** 怎样用拉普拉斯变换解常系数的初值问题？
+
+finish the table: \(\cos bt\), \(\sin bt\), \(t\sin bt\)
+= 把变换表补全：\(\cos bt\)、\(\sin bt\)、\(t\sin bt\)
+
+\(s\)-shift, needed for complex roots
+= \(s\) 平移，复根要用
+
+the four-step recipe
+= 固定的四步做法
+
+the recipe on each kind of root: simple, repeated, imaginary, resonance, complex
+= 对每一类根用这四步：单根、重根、纯虚根、共振、复根
+
+denominator of \(Y\) ⇒ form of the answer
+= \(Y\) 的分母 ⇒ 答案的形式
+
+Warm-up: cosine and sine
+= 热身：余弦和正弦
+
+**Goal:** \(\mathcal L[\cos bt]\) and \(\mathcal L[\sin bt]\)
+= **目标：** \(\mathcal L[\cos bt]\) 和 \(\mathcal L[\sin bt]\)
+
+**Plan:** one integral for \(e^{ibt}=\cos bt+i\sin bt\), then take real and imaginary parts (because \(\mathcal L\) is linear)
+= **计划：** 对 \(e^{ibt}=\cos bt+i\sin bt\) 只积一次，再取实部和虚部（因为 \(\mathcal L\) 是线性的）
+
+① [22.2](#s1-c3) ③ with \(a=ib\):
+= ① 用 [22.2](#s1-c3) ③，取 \(a=ib\)：
+
+② real part / imaginary part:
+= ② 实部和虚部：
+
+**Table:** \[\mathcal L[\cos bt]=\frac{s}{s^2+b^2}\] \[\mathcal L[\sin bt]=\frac{b}{s^2+b^2}\]
+= **变换表：** \[\mathcal L[\cos bt]=\frac{s}{s^2+b^2}\] \[\mathcal L[\sin bt]=\frac{b}{s^2+b^2}\]
+
+**Check:** \(\cos bt=\frac1b(\sin bt)'\) ⇒ \(\frac1b\big(s\cdot\frac{b}{s^2+b^2}-0\big)=\frac{s}{s^2+b^2}\)
+= **检查：** \(\cos bt=\frac1b(\sin bt)'\) ⇒ \(\frac1b\big(s\cdot\frac{b}{s^2+b^2}-0\big)=\frac{s}{s^2+b^2}\)
+
+③ \(t\)-rule ([22.3](#s1-c4)):
+= ③ 乘 \(t\) 的规则（[22.3](#s1-c4)）：
+
+Extra tool: the \(s\)-shift
+= 补充工具：\(s\) 平移
+
+**Not in the notes: justify it in one line:** \(\mathcal L[e^{at}f(t)]=F(s-a)\)
+= **讲义里没有，用时写一行理由：** \(\mathcal L[e^{at}f(t)]=F(s-a)\)
+
+**Why:** combine the exponentials:
+= **为什么：** 合并指数：
+
+**Use:** denominators like \((s+1)^2+4\) (complex roots):
+= **用途：** \((s+1)^2+4\) 这样的分母（复根）：
+
+Partial fractions: cover-up
+= 部分分式：遮盖法
+
+tool T13
+= 工具 T13
+
+**Goal:** split \(Y(s)\) into table entries, the last step of every Laplace problem
+= **目标：** 把 \(Y(s)\) 拆成变换表里有的形式，这是每道拉普拉斯题的最后一步
+
+**Rule:** coefficient of \(\frac1{s-r}\): **cover** \((s-r)\), set \(s=r\) in what is left
+= **规则：** 求 \(\frac1{s-r}\) 的系数：**遮住** \((s-r)\)，在剩下的部分里令 \(s=r\)
+
+① \(A\): cover \((s+1)\), \(s=-1\): \(A=\frac1{-1+2}=1\)
+= ① \(A\)：遮住 \((s+1)\)，\(s=-1\)：\(A=\frac1{-1+2}=1\)
+
+② \(B\): cover \((s+2)\), \(s=-2\): \(B=\frac1{-2+1}=-1\)
+= ② \(B\)：遮住 \((s+2)\)，\(s=-2\)：\(B=\frac1{-2+1}=-1\)
+
+**So:** \(\displaystyle \frac1{(s+1)(s+2)}=\frac1{s+1}-\frac1{s+2}\)
+= **所以：** \(\displaystyle \frac1{(s+1)(s+2)}=\frac1{s+1}-\frac1{s+2}\)
+
+**Check:** \(s=0\): \(\frac12=1-\frac12\)
+= **检查：** \(s=0\)：\(\frac12=1-\frac12\)
+
+**Why:** multiply by \((s+1)\), then \(s=-1\) kills the \(B\) term
+= **为什么：** 两边乘以 \((s+1)\)，再令 \(s=-1\)，含 \(B\) 的项就消失了
+
+Repeated and quadratic factors
+= 重因子和二次因子
+
+tool T14
+= 工具 T14
+
+**Repeated factor: \((s-1)^2\) needs two terms**
+= **重因子：\((s-1)^2\) 需要两项**
+
+① cover-up gives the top power and the simple factor: \(B=\frac1{1-2}=-1\), \(C=\frac1{(2-1)^2}=1\)
+= ① 遮盖法给出最高次项和单因子的系数：\(B=\frac1{1-2}=-1\)，\(C=\frac1{(2-1)^2}=1\)
+
+② \(\times s\), let \(s\to\infty\): \(0=A+C\) ⇒ \(A=-1\) (because the left side \(\to0\))
+= ② 两边 \(\times s\)，令 \(s\to\infty\)：\(0=A+C\) ⇒ \(A=-1\)（因为左边 \(\to0\)）
+
+**Quadratic factor: numerator \(Bs+C\)**
+= **二次因子：分子是 \(Bs+C\)**
+
+③ cover-up: \(A=\frac1{\omega^2}\)
+= ③ 遮盖法：\(A=\frac1{\omega^2}\)
+
+④ \(1=A(s^2+\omega^2)+(Bs+C)s\); compare \(s^2\): \(B=-\frac1{\omega^2}\); compare \(s\): \(C=0\)
+= ④ \(1=A(s^2+\omega^2)+(Bs+C)s\)；比较 \(s^2\) 的系数：\(B=-\frac1{\omega^2}\)；比较 \(s\) 的系数：\(C=0\)
+
+**Result:** \[\begin{aligned}&\frac1{s(s^2+\omega^2)}\\&\quad=\frac1{\omega^2}\Big(\frac1s-\frac{s}{s^2+\omega^2}\Big)\end{aligned}\]
+= **结果：** \[\begin{aligned}&\frac1{s(s^2+\omega^2)}\\&\quad=\frac1{\omega^2}\Big(\frac1s-\frac{s}{s^2+\omega^2}\Big)\end{aligned}\]
+
+Used in [23.4](#s2-c7), [23.6](#s2-c9), [24.5](#s3-c6)
+= 用在 [23.4](#s2-c7)、[23.6](#s2-c9)、[24.5](#s3-c6)
+
+**Transform** both sides; \(Y=\mathcal L[y]\); \(\mathcal L[y']=sY-y(0)\) \(\mathcal L[y'']=s^2Y-sy(0)-y'(0)\) (see [22.3](#s1-c4))
+= 两边做**变换**；\(Y=\mathcal L[y]\)；\(\mathcal L[y']=sY-y(0)\)，\(\mathcal L[y'']=s^2Y-sy(0)-y'(0)\)（见 [22.3](#s1-c4)）
+
+**Solve for \(Y\)** (algebra now; the factor in front of \(Y\) is the characteristic polynomial)
+= **解出 \(Y\)**（现在只是代数运算；\(Y\) 前面的因子就是特征多项式）
+
+**Split** by partial fractions ([T13](#s2-c4), [T14](#s2-c5)); complete the square if the roots are complex
+= 用部分分式**拆开**（[T13](#s2-c4)、[T14](#s2-c5)）；如果是复根，就配方
+
+**Invert** term by term from the table; then check \(y(0)\), \(y'(0)\)
+= 查表，逐项**逆变换**；再检查 \(y(0)\)、\(y'(0)\)
+
+Examples 1 and 2: first order
+= 例题 1 和 2：一阶方程
+
+**Transform:** \(sY-y(0)=aY\)
+= **变换：** \(sY-y(0)=aY\)
+
+**Solve:** \(\displaystyle Y=\frac{y(0)}{s-a}\)
+= **求解：** \(\displaystyle Y=\frac{y(0)}{s-a}\)
+
+**Invert:** \(y=y(0)\,e^{at}\)
+= **逆变换：** \(y=y(0)\,e^{at}\)
+
+**Transform:** \(\displaystyle sY-y(0)+2Y=\frac4{s^2}\)
+= **变换：** \(\displaystyle sY-y(0)+2Y=\frac4{s^2}\)
+
+**Solve:** \(\displaystyle Y=\frac{y(0)}{s+2}+\frac4{s^2(s+2)}\)
+= **求解：** \(\displaystyle Y=\frac{y(0)}{s+2}+\frac4{s^2(s+2)}\)
+
+**Split:** \(\frac{A}s+\frac{B}{s^2}+\frac{C}{s+2}\): cover-up \(B=\frac4{0+2}=2\), \(C=\frac4{(-2)^2}=1\); \(\times s\), \(s\to\infty\): \(A=-C=-1\) \[\frac4{s^2(s+2)}=\frac2{s^2}-\frac1s+\frac1{s+2}\]
+= **拆开：** \(\frac{A}s+\frac{B}{s^2}+\frac{C}{s+2}\)：遮盖法 \(B=\frac4{0+2}=2\)，\(C=\frac4{(-2)^2}=1\)；\(\times s\)，\(s\to\infty\)：\(A=-C=-1\) \[\frac4{s^2(s+2)}=\frac2{s^2}-\frac1s+\frac1{s+2}\]
+
+**Invert:** \(y=\big(y(0)+1\big)e^{-2t}+2t-1\)
+= **逆变换：** \(y=\big(y(0)+1\big)e^{-2t}+2t-1\)
+
+Example 3: \(y''+y'-2y=0\)
+= 例题 3：\(y''+y'-2y=0\)
+
+23.5 ★★ · lecture notes
+= 23.5 ★★ · 讲义
+
+**Given:** \(y_0=y(0)\), \(y_1=y'(0)\) left as letters
+= **已知：** \(y_0=y(0)\)，\(y_1=y'(0)\)，先保留字母
+
+**Transform:** \[s^2Y-sy_0-y_1+sY-y_0-2Y=0\]
+= **变换：** \[s^2Y-sy_0-y_1+sY-y_0-2Y=0\]
+
+**Solve:** \(\displaystyle Y=\frac{sy_0+y_0+y_1}{(s-1)(s+2)}\) (\(s^2+s-2\), roots \(1,-2\))
+= **求解：** \(\displaystyle Y=\frac{sy_0+y_0+y_1}{(s-1)(s+2)}\)（\(s^2+s-2\)，根是 \(1,-2\)）
+
+**Split:** cover-up at \(s=1\): \(\frac{2y_0+y_1}{3}\); at \(s=-2\): \(\frac{-y_0+y_1}{-3}=\frac{y_0-y_1}3\)
+= **拆开：** 遮盖法，在 \(s=1\)：\(\frac{2y_0+y_1}{3}\)；在 \(s=-2\)：\(\frac{-y_0+y_1}{-3}=\frac{y_0-y_1}3\)
+
+**Invert:** \[y=\frac{2y_0+y_1}3\,e^{t}+\frac{y_0-y_1}3\,e^{-2t}\]
+= **逆变换：** \[y=\frac{2y_0+y_1}3\,e^{t}+\frac{y_0-y_1}3\,e^{-2t}\]
+
+**Check:** \(t=0\): \(\frac{2y_0+y_1+y_0-y_1}{3}=y_0\)
+= **检查：** \(t=0\)：\(\frac{2y_0+y_1+y_0-y_1}{3}=y_0\)
+
+Example 4: \(y''-2y'+y=e^{2t}\), \(y(0)=0\), \(y'(0)=2\)
+= 例题 4：\(y''-2y'+y=e^{2t}\)，\(y(0)=0\)，\(y'(0)=2\)
+
+23.6 ★★★ · lecture notes
+= 23.6 ★★★ · 讲义
+
+**Transform:** \(\displaystyle s^2Y-2-2sY+Y=\frac1{s-2}\)
+= **变换：** \(\displaystyle s^2Y-2-2sY+Y=\frac1{s-2}\)
+
+**Solve:** \(\displaystyle Y=\frac2{(s-1)^2}+\frac1{(s-1)^2(s-2)}\) (repeated root 1)
+= **求解：** \(\displaystyle Y=\frac2{(s-1)^2}+\frac1{(s-1)^2(s-2)}\)（重根 1）
+
+**Split:** second piece from [T14](#s2-c5), then combine: \[Y=\frac1{(s-1)^2}-\frac1{s-1}+\frac1{s-2}\]
+= **拆开：** 第二部分用 [T14](#s2-c5)，再合并：\[Y=\frac1{(s-1)^2}-\frac1{s-1}+\frac1{s-2}\]
+
+**Invert:** \(\frac1{(s-1)^2}\to te^t\) (see [22.6](#s1-c7))
+= **逆变换：** \(\frac1{(s-1)^2}\to te^t\)（见 [22.6](#s1-c7)）
+
+**Answer:** \(y=te^t-e^t+e^{2t}\)
+= **答案：** \(y=te^t-e^t+e^{2t}\)
+
+**Check:** \(y(0)=0-1+1=0\), \(y'(0)=1-1+2=2\)
+= **检查：** \(y(0)=0-1+1=0\)，\(y'(0)=1-1+2=2\)
+
+Example 5: \(y''+4y=0\), \(y(0)=1\), \(y'(0)=2\)
+= 例题 5：\(y''+4y=0\)，\(y(0)=1\)，\(y'(0)=2\)
+
+**Transform:** \(s^2Y-s-2+4Y=0\)
+= **变换：** \(s^2Y-s-2+4Y=0\)
+
+**Solve:** \(\displaystyle Y=\frac{s+2}{s^2+4}\) (roots \(\pm2i\))
+= **求解：** \(\displaystyle Y=\frac{s+2}{s^2+4}\)（根是 \(\pm2i\)）
+
+**Split:** numerator into an \(s\) part and a constant part: \[Y=\frac{s}{s^2+4}+\frac{2}{s^2+4}\]
+= **拆开：** 把分子分成含 \(s\) 的部分和常数部分：\[Y=\frac{s}{s^2+4}+\frac{2}{s^2+4}\]
+
+**Invert:** \(y=\cos2t+\sin2t\)
+= **逆变换：** \(y=\cos2t+\sin2t\)
+
+Example 6: resonance, \(y''+y=\cos t\), \(y(0)=1\), \(y'(0)=0\)
+= 例题 6：共振，\(y''+y=\cos t\)，\(y(0)=1\)，\(y'(0)=0\)
+
+**Transform:** \(\displaystyle s^2Y-s+Y=\frac{s}{s^2+1}\)
+= **变换：** \(\displaystyle s^2Y-s+Y=\frac{s}{s^2+1}\)
+
+**Solve:** \[Y=\frac{s}{s^2+1}+\frac{s}{(s^2+1)^2}\]
+= **求解：** \[Y=\frac{s}{s^2+1}+\frac{s}{(s^2+1)^2}\]
+
+**Invert:** \(\mathcal L[t\sin t]=\frac{2s}{(s^2+1)^2}\) (see [23.1](#s2-c2)) ⇒ second piece \(=\frac12\mathcal L[t\sin t]\)
+= **逆变换：** \(\mathcal L[t\sin t]=\frac{2s}{(s^2+1)^2}\)（见 [23.1](#s2-c2)）⇒ 第二部分 \(=\frac12\mathcal L[t\sin t]\)
+
+**Answer:** \(y=\cos t+\frac t2\sin t\)
+= **答案：** \(y=\cos t+\frac t2\sin t\)
+
+**So:** forcing at the natural frequency ⇒ \((s^2+1)^2\) ⇒ \(t\sin t\) grows without bound
+= **所以：** 外力的频率等于固有频率 ⇒ \((s^2+1)^2\) ⇒ \(t\sin t\) 无限增长
+
+Example 7: complex roots, \(y''+2y'+5y=0\), \(y(0)=1\), \(y'(0)=0\)
+= 例题 7：复根，\(y''+2y'+5y=0\)，\(y(0)=1\)，\(y'(0)=0\)
+
+**Transform:** \((s^2+2s+5)Y=s+2\)
+= **变换：** \((s^2+2s+5)Y=s+2\)
+
+**Solve:** complete the square: \(s^2+2s+5=(s+1)^2+4\) (roots \(-1\pm2i\))
+= **求解：** 配方：\(s^2+2s+5=(s+1)^2+4\)（根是 \(-1\pm2i\)）
+
+**Split:** rewrite the numerator in terms of \(s+1\): \[\begin{aligned}Y&=\frac{(s+1)+1}{(s+1)^2+4}\\&=\frac{s+1}{(s+1)^2+4}\\&\quad+\frac12\cdot\frac2{(s+1)^2+4}\end{aligned}\]
+= **拆开：** 把分子用 \(s+1\) 表示：\[\begin{aligned}Y&=\frac{(s+1)+1}{(s+1)^2+4}\\&=\frac{s+1}{(s+1)^2+4}\\&\quad+\frac12\cdot\frac2{(s+1)^2+4}\end{aligned}\]
+
+**Invert:** \(s\)-shift with \(a=-1\) ([23.2](#s2-c3)): \[y=e^{-t}\Big(\cos2t+\frac12\sin2t\Big)\]
+= **逆变换：** \(s\) 平移，\(a=-1\)（[23.2](#s2-c3)）：\[y=e^{-t}\Big(\cos2t+\frac12\sin2t\Big)\]
+
+**Check:** \(y(0)=1\); \(y'(0)=-1+1=0\)
+= **检查：** \(y(0)=1\)；\(y'(0)=-1+1=0\)
+
+Denominators ⇒ answers
+= 分母 ⇒ 答案
+
+in \(Y(s)\)
+= \(Y(s)\) 里有
+
+in \(y(t)\)
+= \(y(t)\) 里有
+
+\(e^{at}\) (simple root)
+= \(e^{at}\)（单根）
+
+\(te^{at}\) (repeated root)
+= \(te^{at}\)（重根）
+
+\(\frac{t}{2b}\sin bt\) (resonance)
+= \(\frac{t}{2b}\sin bt\)（共振）
+
+keep \(-sy(0)\) · \(\frac1{s^2+4}=\frac12\mathcal L[\sin2t]\) · complex roots: rewrite the numerator too · check \(y(0)\), \(y'(0)\).
+= 别丢掉 \(-sy(0)\) · \(\frac1{s^2+4}=\frac12\mathcal L[\sin2t]\) · 复根：分子也要改写 · 检查 \(y(0)\)、\(y'(0)\)。
+
+Find the functions whose transforms are \(\frac3s-\frac2{s^3}+\frac1{s+4}\) and \(\frac{2s+3}{s^2+9}\).
+= 哪两个函数的变换是 \(\frac3s-\frac2{s^3}+\frac1{s+4}\) 和 \(\frac{2s+3}{s^2+9}\)？
+
+so the second function is \(2\cos3t+\sin3t\).
+= 所以第二个函数是 \(2\cos3t+\sin3t\)。
+
+Cover-up: \(\frac1{(s-1)(s+1)}=\frac{1/2}{s-1}-\frac{1/2}{s+1}\).
+= 遮盖法：\(\frac1{(s-1)(s+1)}=\frac{1/2}{s-1}-\frac{1/2}{s+1}\)。
+
+Cover-up: at \(s=1\), \(\frac{1-3}{1-2}=2\); at \(s=2\), \(\frac{2-3}{2-1}=-1\).
+= 遮盖法：在 \(s=1\)，\(\frac{1-3}{1-2}=2\)；在 \(s=2\)，\(\frac{2-3}{2-1}=-1\)。
+
+**Check:** \(y(0)=1\), \(y'(0)=2-2=0\). ✓
+= **检查：** \(y(0)=1\)，\(y'(0)=2-2=0\)。✓
+
+Note \(\frac1{s^2+4}\) gives \(\frac12\sin2t\), hence the \(\frac16\).
+= 注意 \(\frac1{s^2+4}\) 对应 \(\frac12\sin2t\)，所以系数是 \(\frac16\)。
+
+\(\mathcal L[t\sin2t]=\frac{4s}{(s^2+4)^2}\), so \(Y\) is a quarter of it:
+= \(\mathcal L[t\sin2t]=\frac{4s}{(s^2+4)^2}\)，所以 \(Y\) 是它的四分之一：
+
+The amplitude grows linearly: resonance.
+= 振幅线性增长：共振。
+
+// ---------- Steps and impulses ----------
+
+Steps and impulses
+= 阶跃和冲激
+
+Lecture 24 · 阶跃与冲激
+= 第 24 讲
+
+**Question:** How do we handle a force that switches on at time \(T\), or a sudden kick?
+= **问题：** 在 \(T\) 时刻接通的外力，或者突然的一次冲击，该怎么处理？
+
+switch-on \(H(t-T)\) ⇒ factor \(e^{-sT}\) = delay by \(T\) (time-shift rule)
+= 接通 \(H(t-T)\) ⇒ 因子 \(e^{-sT}\) = 推迟 \(T\)（时移规则）
+
+using the rule both ways, and its trap
+= 规则正着用、反着用，还有它的陷阱
+
+an ODE with a switched-on force
+= 外力中途接通的 ODE
+
+a kick = \(\delta(t-t_0)\) = derivative of a switch
+= 冲击 = \(\delta(t-t_0)\) = 开关函数的导数
+
+impulse response: velocity jumps by 1
+= 冲激响应：速度跳 1
+
+harder examples
+= 更难的例题
+
+any force = sum of kicks ⇒ Lecture 25
+= 任何外力 = 许多冲击之和 ⇒ 第 25 讲
+
+The Heaviside step function
+= 单位阶跃函数（Heaviside step function）
+
+**Meaning:** \(H(t-T)\): a signal switched on at time \(T\)
+= **含义：** \(H(t-T)\)：在 \(T\) 时刻接通的信号
+
+**Transform (from [22.2](#s1-c3) ②):** \(\mathcal L[H(t-T)]=\frac{e^{-sT}}{s}\)
+= **变换（来自 [22.2](#s1-c3) ②）：** \(\mathcal L[H(t-T)]=\frac{e^{-sT}}{s}\)
+
+\(T=0\): \(\frac1s\), same as \(\mathcal L[1]\) ∵ they agree for \(t\ge0\)
+= \(T=0\)：\(\frac1s\)，和 \(\mathcal L[1]\) 相同 ∵ 两者在 \(t\ge0\) 上相等
+
+**So:** the factor \(e^{-sT}\) means “delay by \(T\)”; [24.2](#s3-c3) makes this a rule
+= **所以：** 因子 \(e^{-sT}\) 的意思是“推迟 \(T\)”；[24.2](#s3-c3) 把它变成一条规则
+
+The time-shift rule
+= 时移规则
+
+**Time shift (T ≥ 0):** \[\begin{aligned}&\mathcal L\big[f(t-T)\,H(t-T)\big]\\&\quad=e^{-sT}\,\mathcal L[f]\end{aligned}\]
+= **时移（T ≥ 0）：** \[\begin{aligned}&\mathcal L\big[f(t-T)\,H(t-T)\big]\\&\quad=e^{-sT}\,\mathcal L[f]\end{aligned}\]
+
+**Proof:** integrand is 0 before \(T\); substitute \(u=t-T\):
+= **证明：** 被积函数在 \(T\) 之前是 0；换元 \(u=t-T\)：
+
+**Backwards:** **\(e^{-sT}F(s)\)**: ① invert \(F\) to get \(f\) ② replace \(t\) by \(t-T\) ③ multiply by \(H(t-T)\)
+= **反着用：** **\(e^{-sT}F(s)\)**：① 对 \(F\) 做逆变换，得到 \(f\) ② 把 \(t\) 换成 \(t-T\) ③ 乘以 \(H(t-T)\)
+
+**Careful:** the notes write \(\mathcal L[f(t-T)]=e^{-sT}\mathcal L[f]\) without \(H\). Always write the \(H\).
+= **注意：** 讲义写的是 \(\mathcal L[f(t-T)]=e^{-sT}\mathcal L[f]\)，没有 \(H\)。\(H\) 一定要写上。
+
+Examples 1 and 2: the rule, forwards and backwards
+= 例题 1 和 2：规则正着用、反着用
+
+① forwards (because both are already “function of \(t-T\)” × \(H(t-T)\))
+= ① 正着用（因为两个函数都已经是“\(t-T\) 的函数”× \(H(t-T)\) 的形式）
+
+② backwards: \(\frac1{s^2+1}\to\sin t\), then shift by 2
+= ② 反着用：\(\frac1{s^2+1}\to\sin t\)，再推迟 2
+
+Example 3: the classic trap
+= 例题 3：最常见的陷阱
+
+**Given:** \(\mathcal L[t\,H(t-3)]\)
+= **已知：** \(\mathcal L[t\,H(t-3)]\)
+
+**Problem:** the rule needs a function of \(t-3\); \(t\) is not ⇒ \(\ne\frac{e^{-3s}}{s^2}\)
+= **困难：** 规则要的是 \(t-3\) 的函数；\(t\) 不是 ⇒ \(\ne\frac{e^{-3s}}{s^2}\)
+
+**Fix:** rewrite \(t=(t-3)+3\), then apply the rule to each term
+= **办法：** 改写 \(t=(t-3)+3\)，再对每一项用规则
+
+**So:** in general \(\mathcal L[g(t)H(t-T)]\) \(=e^{-sT}\mathcal L[g(t+T)]\)
+= **所以：** 一般地，\(\mathcal L[g(t)H(t-T)]\) \(=e^{-sT}\mathcal L[g(t+T)]\)
+
+Warm-up: \(y''+\omega^2y=H(t-1)\)
+= 热身：\(y''+\omega^2y=H(t-1)\)
+
+24.5 · lecture notes
+= 24.5 · 讲义
+
+**Transform:** \[s^2Y-sy(0)-y'(0)+\omega^2Y=\frac{e^{-s}}{s}\]
+= **变换：** \[s^2Y-sy(0)-y'(0)+\omega^2Y=\frac{e^{-s}}{s}\]
+
+**Solve:** \[Y=\frac{s\,y(0)+y'(0)}{s^2+\omega^2}+\frac{e^{-s}}{s(s^2+\omega^2)}\]
+= **求解：** \[Y=\frac{s\,y(0)+y'(0)}{s^2+\omega^2}+\frac{e^{-s}}{s(s^2+\omega^2)}\]
+
+① first piece (initial values): \(y(0)\cos\omega t+\frac{y'(0)}\omega\sin\omega t\)
+= ① 第一部分（初值）：\(y(0)\cos\omega t+\frac{y'(0)}\omega\sin\omega t\)
+
+② second piece (the force): drop \(e^{-s}\); [T14](#s2-c5) gives \(\frac1{\omega^2}(1-\cos\omega t)\); then shift by 1 ([24.2](#s3-c3))
+= ② 第二部分（外力）：先不管 \(e^{-s}\)；[T14](#s2-c5) 给出 \(\frac1{\omega^2}(1-\cos\omega t)\)；再推迟 1（[24.2](#s3-c3)）
+
+**Answer:** \[\begin{aligned}y={}&y(0)\cos\omega t+\frac{y'(0)}\omega\sin\omega t\\&+\frac1{\omega^2}\big[1-\cos\omega(t-1)\big]\\&\quad\times H(t-1)\end{aligned}\]
+= **答案：** \[\begin{aligned}y={}&y(0)\cos\omega t+\frac{y'(0)}\omega\sin\omega t\\&+\frac1{\omega^2}\big[1-\cos\omega(t-1)\big]\\&\quad\times H(t-1)\end{aligned}\]
+
+**Check:** at \(t=1\) the bracket is \(1-\cos0=0\) ⇒ position continuous, as it must be for a finite force
+= **检查：** 在 \(t=1\)，方括号是 \(1-\cos0=0\) ⇒ 位置连续；外力有限时，本来就该如此
+
+**Typo in the notes:** \(+\cos[\omega(t-1)]\); the check above shows it must be \(-\).
+= **讲义的笔误：** \(+\cos[\omega(t-1)]\)；上面的检查说明应该是 \(-\)。
+
+Picture: a force that switches on
+= 图：中途接通的外力
+
+**Observe:** [24.5](#s3-c6) with \(y(0)=y'(0)=0\): nothing before \(t=1\), then oscillation about \(\frac1{\omega^2}\)
+= **观察：** [24.5](#s3-c6) 取 \(y(0)=y'(0)=0\)：\(t=1\) 之前静止不动，之后绕着 \(\frac1{\omega^2}\) 振动
+
+force H(t − 1)
+= 外力 H(t − 1)
+
+response y(t)
+= 响应 y(t)
+
+new rest position 1/ω²
+= 新平衡位置 1/ω²
+
+A constant force that starts at \(t=1\), here with \(\omega=1.5\).
+= 从 \(t=1\) 开始作用的恒力，这里 \(\omega=1.5\)。
+
+**So:** a step changes the acceleration only: \(y\) and \(y'\) stay continuous (smooth start at \(t=1\))
+= **所以：** 阶跃只改变加速度：\(y\) 和 \(y'\) 保持连续（在 \(t=1\) 处光滑地开始）
+
+The delta function as an impulse
+= 把 δ 函数看成冲激
+
+**Idea:** \(H\) is flat except for a jump of 1 at 0 ⇒ its derivative is a spike of area 1
+= **想法：** \(H\) 是平的，只在 0 处跳 1 ⇒ 它的导数是一个面积为 1 的尖峰
+
+**Meaning:** \(\delta(t-t_0)\) = an **impulse**: a kick of total size 1, all at time \(t_0\); \(m\,\delta(t-t_0)\) is a kick of size \(m\)
+= **含义：** \(\delta(t-t_0)\) = 一个**冲激**（impulse）：总强度为 1、全部集中在 \(t_0\) 时刻的一次冲击；\(m\,\delta(t-t_0)\) 是强度为 \(m\) 的冲击
+
+**Sifting with limits:** \(\int_a^b f(t)\,\delta(t-t_0)\,dt=f(t_0)\)
+= **带上下限的筛选性质：** \(\int_a^b f(t)\,\delta(t-t_0)\,dt=f(t_0)\)
+
+if \(a\lt t_0\lt b\); the integral is 0 if \(t_0\notin[a,b]\)
+= 条件是 \(a\lt t_0\lt b\)；如果 \(t_0\notin[a,b]\)，积分就是 0
+
+(sifting \(e^{-st}\) on \([0,\infty)\) ⇒)
+= （在 \([0,\infty)\) 上对 \(e^{-st}\) 用筛选性质 ⇒）
+
+**Transform (t₀ > 0):** \(\mathcal L[\delta(t-t_0)]=e^{-st_0}\)
+= **变换（t₀ > 0）：** \(\mathcal L[\delta(t-t_0)]=e^{-st_0}\)
+
+Example 4: integrals with \(\delta\)
+= 例题 4：含 \(\delta\) 的积分
+
+**Method:** locate the spike, then check it is inside the range ([20.7](https://sleepycloud-06.github.io/Notes/courses/math-185/unit6-fourier-transform.html#s2-c8))
+= **方法：** 找到尖峰的位置，再看它是不是在积分区间内（[20.7](https://sleepycloud-06.github.io/Notes/courses/math-185/unit6-fourier-transform.html#s2-c8)）
+
+(because the second spike is at \(t=-1\), outside \([0,\infty)\))
+= （因为第二个尖峰在 \(t=-1\)，位于 \([0,\infty)\) 外）
+
+Impulse responses
+= 冲激响应
+
+24.9 · lecture notes
+= 24.9 · 讲义
+
+**Question:** a system at rest gets one unit kick at \(t_0\). How does it move?
+= **问题：** 一个静止的系统在 \(t_0\) 时受到一次单位冲击，它怎么运动？
+
+① spring at rest (\(y(0)=y'(0)=0\)), kicked at \(t_0\):
+= ① 静止的弹簧（\(y(0)=y'(0)=0\)），在 \(t_0\) 时受到冲击：
+
+② damped, at rest:
+= ② 有阻尼，原来静止：
+
+**So:** at \(t_0\): position unchanged, **velocity jumps by 1**; afterwards free motion
+= **所以：** 在 \(t_0\)：位置不变，**速度跳 1**；之后自由运动
+
+Picture: the response to a kick
+= 图：对一次冲击的响应
+
+**Observe:** the response is one fixed curve, delayed to start at \(t_0\), and 0 before it
+= **观察：** 响应是一条固定的曲线，推迟到 \(t_0\) 才开始，在那之前是 0
+
+no damping
+= 无阻尼
+
+with damping
+= 有阻尼
+
+unit kick δ(<tspan font-style="italic">t</tspan> − 2)
+= 单位冲击 δ(<tspan font-style="italic">t</tspan> − 2)
+
+response
+= 响应
+
+The response is 0 before the kick and starts with a corner. Above: \(y''+4y\). Below: \(y''+3y'+2y\).
+= 冲击之前响应是 0，冲击时出现一个折角。上图：\(y''+4y\)。下图：\(y''+3y'+2y\)。
+
+**So:** a corner at \(t_0\) (slope 0 → 1) = the velocity jump; compare the smooth start in [24.6](#s3-c7)
+= **所以：** \(t_0\) 处的折角（斜率 0 → 1）= 速度的跳跃；对比 [24.6](#s3-c7) 里光滑的开始
+
+Example 5: a first-order kick
+= 例题 5：一阶方程受到冲击
+
+**Given:** \(y'+2y=\delta(t-1)\), \(y(0)=0\)
+= **已知：** \(y'+2y=\delta(t-1)\)，\(y(0)=0\)
+
+**Transform:** \((s+2)Y=e^{-s}\)
+= **变换：** \((s+2)Y=e^{-s}\)
+
+**Solve:** \(\displaystyle Y=\frac{e^{-s}}{s+2}\)
+= **求解：** \(\displaystyle Y=\frac{e^{-s}}{s+2}\)
+
+**Invert:** \(\frac1{s+2}\to e^{-2t}\), shift by 1:
+= **逆变换：** \(\frac1{s+2}\to e^{-2t}\)，推迟 1：
+
+**So:** first order: \(y\) itself jumps by 1
+= **所以：** 一阶方程：\(y\) 本身跳 1
+
+Example 6: a kick that stops the motion
+= 例题 6：让运动停下来的冲击
+
+**Given:** \(y''+y=\delta(t-\pi)\), \(y(0)=0\), \(y'(0)=1\)
+= **已知：** \(y''+y=\delta(t-\pi)\)，\(y(0)=0\)，\(y'(0)=1\)
+
+**Transform:** \(s^2Y-1+Y=e^{-\pi s}\)
+= **变换：** \(s^2Y-1+Y=e^{-\pi s}\)
+
+**Solve:** \[Y=\frac1{s^2+1}+\frac{e^{-\pi s}}{s^2+1}\]
+= **求解：** \[Y=\frac1{s^2+1}+\frac{e^{-\pi s}}{s^2+1}\]
+
+**Invert:** \(y=\sin t+\sin(t-\pi)\,H(t-\pi)\); use \(\sin(t-\pi)=-\sin t\):
+= **逆变换：** \(y=\sin t+\sin(t-\pi)\,H(t-\pi)\)；用 \(\sin(t-\pi)=-\sin t\)：
+
+**Why:** at \(t=\pi\): \(y=0\), \(y'=\cos\pi=-1\); the kick adds \(+1\) ⇒ \(y'=0\) ⇒ rest forever
+= **为什么：** 在 \(t=\pi\)：\(y=0\)，\(y'=\cos\pi=-1\)；冲击加上 \(+1\) ⇒ \(y'=0\) ⇒ 从此静止
+
+Example 7: a step into a damped system
+= 例题 7：有阻尼的系统受到阶跃外力
+
+**Given:** \(y''+3y'+2y=H(t-1)\), \(y(0)=y'(0)=0\)
+= **已知：** \(y''+3y'+2y=H(t-1)\)，\(y(0)=y'(0)=0\)
+
+**Solve:** \(\displaystyle Y=\frac{e^{-s}}{s(s+1)(s+2)}\)
+= **求解：** \(\displaystyle Y=\frac{e^{-s}}{s(s+1)(s+2)}\)
+
+**Split:** cover-up three times: \(\frac1{s(s+1)(s+2)}=\frac{1/2}{s}-\frac1{s+1}+\frac{1/2}{s+2}\) ⇒ \(\frac12-e^{-t}+\frac12e^{-2t}\)
+= **拆开：** 用三次遮盖法：\(\frac1{s(s+1)(s+2)}=\frac{1/2}{s}-\frac1{s+1}+\frac{1/2}{s+2}\) ⇒ \(\frac12-e^{-t}+\frac12e^{-2t}\)
+
+**Invert:** shift by 1:
+= **逆变换：** 推迟 1：
+
+**Check:** \(t=1\): bracket \(=0\) and its slope \(=0\) (a step: \(y\), \(y'\) continuous); \(t\to\infty\): \(y\to\frac12\), where \(2y=1\)
+= **检查：** \(t=1\)：方括号 \(=0\)，它的斜率也 \(=0\)（阶跃：\(y\)、\(y'\) 连续）；\(t\to\infty\)：\(y\to\frac12\)，这时 \(2y=1\)
+
+Functions as sums of impulses
+= 函数可以看成许多冲激之和
+
+(sifting in \(s\): the spike is at \(s=t\))
+= （对 \(s\) 用筛选性质：尖峰在 \(s=t\)）
+
+**Read:** \(f\) = impulses at every time \(s\), of strength \(f(s)\)
+= **读法：** \(f\) = 每个时刻 \(s\) 都有一个冲激，强度是 \(f(s)\)
+
+**So:** response to one impulse + linearity ⇒ response to any \(f\) ([25.3](#s4-c4))
+= **所以：** 对一个冲激的响应 + 线性 ⇒ 对任何 \(f\) 的响应（[25.3](#s4-c4)）
+
+\(H'=\delta\); sifting gives 0 if the spike is outside
+= \(H'=\delta\)；尖峰在区间外时，筛选的结果是 0
+
+force
+= 外力
+
+what jumps at that time
+= 那一刻跳变的量
+
+step, 2nd order
+= 阶跃，二阶
+
+\(y''\) only
+= 只有 \(y''\)
+
+impulse, 2nd order
+= 冲激，二阶
+
+\(y'\) by 1
+= \(y'\) 跳 1
+
+impulse, 1st order
+= 冲激，一阶
+
+\(y\) by 1
+= \(y\) 跳 1
+
+always write \(H(t-T)\) · \(\mathcal L[tH(t-3)]\ne\frac{e^{-3s}}{s^2}\) · nonzero initial values add their own terms · answer piecewise.
+= \(H(t-T)\) 一定要写 · \(\mathcal L[tH(t-3)]\ne\frac{e^{-3s}}{s^2}\) · 初值不为零时，还有它们自己的项 · 答案分段写。
+
+Find \(\mathcal L[H(t-2)]\), \(\mathcal L[\delta(t-5)]\), \(\mathcal L[(t-4)^2H(t-4)]\) and \(\mathcal L[t\,H(t-1)]\).
+= 求 \(\mathcal L[H(t-2)]\)、\(\mathcal L[\delta(t-5)]\)、\(\mathcal L[(t-4)^2H(t-4)]\) 和 \(\mathcal L[t\,H(t-1)]\)。
+
+Invert \(\frac{e^{-\pi s}}{s^2+1}\) and \(\frac{e^{-2s}}{s(s+1)}\).
+= 求 \(\frac{e^{-\pi s}}{s^2+1}\) 和 \(\frac{e^{-2s}}{s(s+1)}\) 的逆变换。
+
+\(\frac1{s^2+1}\to\sin t\), so the first is
+= \(\frac1{s^2+1}\to\sin t\)，所以第一个是
+
+\(\frac1{s(s+1)}=\frac1s-\frac1{s+1}\to1-e^{-t}\), so the second is
+= \(\frac1{s(s+1)}=\frac1s-\frac1{s+1}\to1-e^{-t}\)，所以第二个是
+
+At \(t=2\), \(y\) jumps up by 2, the strength of the kick.
+= 在 \(t=2\)，\(y\) 向上跳 2，正是冲击的强度。
+
+\(y\) stays continuous (a step force cannot make \(y\) jump) and rises towards 1.
+= \(y\) 保持连续（阶跃外力不能让 \(y\) 跳变），并逐渐上升，趋近 1。
+
+\(y''+4y=\delta(t-\frac\pi2)\), \(y(0)=1\), \(y'(0)=0\). Write the answer piecewise.
+= \(y''+4y=\delta(t-\frac\pi2)\)，\(y(0)=1\)，\(y'(0)=0\)。把答案写成分段形式。
+
+**Check:** at \(t=\frac\pi2\) the slope jumps from \(-2\sin\pi=0\) to \(0+1=1\).
+= **检查：** 在 \(t=\frac\pi2\)，斜率从 \(-2\sin\pi=0\) 跳到 \(0+1=1\)。
+
+\(y'+y=f\) with \(f=1\) for \(1\lt t\lt2\) and \(f=0\) otherwise; \(y(0)=0\).
+= \(y'+y=f\)，\(1\lt t\lt2\) 时 \(f=1\)，其他时候 \(f=0\)；\(y(0)=0\)。
+
+It rises while the force is on and decays after it switches off.
+= 外力作用时它上升，外力关掉后它衰减。
+
+// ---------- Green's functions ----------
+
+Green's functions
+= 格林函数
+
+Lecture 25 · 格林函数
+= 第 25 讲
+
+**Question:** Can one function, the response to a single kick, give the solution for every force?
+= **问题：** 只用一个函数，也就是对单次冲击的响应，能不能给出对任何外力的解？
+
+warm-up: periodic functions have a transform made of deltas
+= 热身：周期函数的变换由许多 δ 组成
+
+definition: \(G(t,s)\) = response to a unit kick at time \(s\)
+= 定义：\(G(t,s)\) = 对 \(s\) 时刻一次单位冲击的响应
+
+superposition: any force is a sum of kicks ⇒ \(y_p=\int G f\,ds\)
+= 叠加：任何外力都是许多冲击之和 ⇒ \(y_p=\int G f\,ds\)
+
+two ways to find \(G\): Laplace (convolution) and variation of parameters
+= 求 \(G\) 的两种方法：拉普拉斯变换（卷积）和参数变易法
+
+computing \(y_p\), including nonzero initial values
+= 计算 \(y_p\)，包括初值不为零的情形
+
+the same idea for PDEs; \(G\) as an inverse matrix
+= 同样的想法用于 PDE；把 \(G\) 看成逆矩阵
+
+Warm-up: transform of a periodic function
+= 热身：周期函数的变换
+
+**Given:** \(f\) with period \(2\pi\) and complex coefficients \(c_n\)
+= **已知：** \(f\) 的周期是 \(2\pi\)，复系数是 \(c_n\)
+
+① periodicity + shift rule: substitute \(u=x+2\pi\)
+= ① 周期性 + 平移规则：换元 \(u=x+2\pi\)
+
+② so \(\hat f(s)=0\) unless \(e^{2\pi is}=1\), i.e. \(s=n\in\mathbb Z\)
+= ② 所以 \(\hat f(s)=0\)，除非 \(e^{2\pi is}=1\)，也就是 \(s=n\in\mathbb Z\)
+
+③ at \(s=n\): infinitely many copies of \(\int_{-\pi}^{\pi}fe^{-inx}dx=2\pi c_n\) ⇒ a spike
+= ③ 在 \(s=n\)：无穷多份 \(\int_{-\pi}^{\pi}fe^{-inx}dx=2\pi c_n\) ⇒ 一个尖峰
+
+**Periodic f:** \[\hat f(s)=\sum_{n=-\infty}^{\infty}2\pi c_n\,\delta(s-n)\]
+= **周期函数 f：** \[\hat f(s)=\sum_{n=-\infty}^{\infty}2\pi c_n\,\delta(s-n)\]
+
+④ examples, from \(\widehat{e^{iax}}=2\pi\delta(s-a)\):
+= ④ 例子，由 \(\widehat{e^{iax}}=2\pi\delta(s-a)\) 得到：
+
+**So:** Fourier series = Fourier transform of a periodic function
+= **所以：** 傅里叶级数 = 周期函数的傅里叶变换
+
+Definition
+= 定义
+
+**Notation:** \(D=\frac{d}{dt}\): \(y''+3y'+2y=(D^2+3D+2)y\); call the operator \(L\), so the equation is \(L(y)=f(t)\)
+= **记号：** \(D=\frac{d}{dt}\)：\(y''+3y'+2y=(D^2+3D+2)y\)；把这个算子叫作 \(L\)，方程就是 \(L(y)=f(t)\)
+
+**Green's function G(t,s):** the solution of \[L(y)=\delta(t-s)\] with \(y(0)=y'(0)=0\): the response to a unit kick at time \(s\), starting at rest.
+= **格林函数 G(t,s)（Green's function）：** \[L(y)=\delta(t-s)\] 在 \(y(0)=y'(0)=0\) 条件下的解，也就是静止的系统对 \(s\) 时刻一次单位冲击的响应。
+
+**Examples:** from [24.9](#s3-c10), with \(H\) written out:
+= **例子：** 来自 [24.9](#s3-c10)，把 \(H\) 写出来：
+
+**Careful:** in \(G(t,s)\), \(s\) is a time (the kick), not the Laplace variable. The notes use \(s\) for both.
+= **注意：** 在 \(G(t,s)\) 里，\(s\) 是一个时刻（冲击发生的时刻），不是拉普拉斯变量。讲义里两者都用 \(s\)。
+
+Superposition: why \(G\) solves everything
+= 叠加：为什么有了 \(G\) 就什么都能解
+
+**Claim:** \(L(y)=f\) with zero initial values is solved by \(\int G(t,s)f(s)\,ds\)
+= **断言：** 初值为零时，\(L(y)=f\) 的解是 \(\int G(t,s)f(s)\,ds\)
+
+\(G(t,s)\) solves \(L(y)=\delta(t-s)\) (definition)
+= \(G(t,s)\) 是 \(L(y)=\delta(t-s)\) 的解（定义）
+
+\(G(t,s)f(s)\) solves \(L(y)=f(s)\,\delta(t-s)\) (because \(L\) is linear)
+= \(G(t,s)f(s)\) 是 \(L(y)=f(s)\,\delta(t-s)\) 的解（因为 \(L\) 是线性的）
+
+\(\int G(t,s)f(s)\,ds\) solves \(L(y)=\int f(s)\delta(t-s)\,ds\) \(=f(t)\) (add up; [24.14](#s3-c15))
+= \(\int G(t,s)f(s)\,ds\) 是 \(L(y)=\int f(s)\delta(t-s)\,ds\) \(=f(t)\) 的解（全部加起来；[24.14](#s3-c15)）
+
+**Solution with y(0) = y′(0) = 0:** \(y_p(t)=\int_0^{t}G(t,s)\,f(s)\,ds\)
+= **y(0) = y′(0) = 0 时的解：** \(y_p(t)=\int_0^{t}G(t,s)\,f(s)\,ds\)
+
+(because \(H(t-s)=0\) for \(s\gt t\): later kicks have no effect yet (the notes write \(\int_0^\infty\)))
+= （因为 \(s\gt t\) 时 \(H(t-s)=0\)：更晚的冲击还没有影响；讲义写的是 \(\int_0^\infty\)）
+
+Picture: a solution built from kicks
+= 图：用许多冲击拼出一个解
+
+**Observe:** \(y''+y=f\), \(f=1\) on \([0,2]\): replace \(f\) by \(N\) kicks of size \(\frac2N\), add their responses
+= **观察：** \(y''+y=f\)，在 \([0,2]\) 上 \(f=1\)：把 \(f\) 换成 \(N\) 次强度为 \(\frac2N\) 的冲击，再把它们的响应加起来
+
+4 kicks of size 0.5
+= 4 次冲击，强度 0.5
+
+20 kicks of size 0.1
+= 20 次冲击，强度 0.1
+
+force: 1 on [0, 2]
+= 外力：[0, 2] 上为 1
+
+one response per kick
+= 每次冲击的响应
+
+sum of the responses
+= 响应之和
+
+exact solution
+= 精确解
+
+The force is replaced by \(N\) kicks. The more kicks, the closer the sum of their responses comes to the exact solution.
+= 外力换成了 \(N\) 次冲击。冲击越多，响应之和就越接近精确解。
+
+**So:** more, smaller kicks ⇒ the sum tends to \(\int_0^tG(t,s)f(s)\,ds\) (Example 5, [25.9](#s4-c10))
+= **所以：** 冲击越多、越小 ⇒ 总和趋于 \(\int_0^tG(t,s)f(s)\,ds\)（例题 5，[25.9](#s4-c10)）
+
+Constant coefficients: convolution
+= 常系数：卷积
+
+① \(G(t,s)=g(t-s)\) for \(t\gt s\) (because the system does not change in time: a later kick gives the same curve, delayed)
+= ① \(t\gt s\) 时 \(G(t,s)=g(t-s)\)（因为系统不随时间改变：晚一点冲击，得到的是同一条曲线，只是推迟了）
+
+② \(g\) = response to a kick at 0: \(L(y)=\delta(t)\) ⇒ \(p(s)Y=1\) ⇒ \(\displaystyle \mathcal L[g]=\frac1{p(s)}\) (\(p\) = characteristic polynomial)
+= ② \(g\) = 对 0 时刻冲击的响应：\(L(y)=\delta(t)\) ⇒ \(p(s)Y=1\) ⇒ \(\displaystyle \mathcal L[g]=\frac1{p(s)}\)（\(p\) = 特征多项式）
+
+③ so \(y_p\) is a convolution:
+= ③ 所以 \(y_p\) 是一个卷积：
+
+**Convolution:** \[\begin{aligned}y_p(t)&=\int_0^t g(t-s)\,f(s)\,ds\\&=(g*f)(t)\end{aligned}\] \[\mathcal L[f*g]=\mathcal L[f]\;\mathcal L[g]\]
+= **卷积：** \[\begin{aligned}y_p(t)&=\int_0^t g(t-s)\,f(s)\,ds\\&=(g*f)(t)\end{aligned}\] \[\mathcal L[f*g]=\mathcal L[f]\;\mathcal L[g]\]
+
+**Check:** agrees with Laplace: zero initial values ⇒ \(p(s)Y=F\) ⇒ \(Y=\frac1{p(s)}F\), a product
+= **检查：** 和拉普拉斯变换一致：初值为零 ⇒ \(p(s)Y=F\) ⇒ \(Y=\frac1{p(s)}F\)，是一个乘积
+
+Link with variation of parameters (L11)
+= 和参数变易法的联系（L11）
+
+**Idea:** the VoP formula already has the form \(\int(\cdots)f(s)\,ds\); the \((\cdots)\) is \(G\)
+= **想法：** 参数变易公式本来就是 \(\int(\cdots)f(s)\,ds\) 的形式；这个 \((\cdots)\) 就是 \(G\)
+
+**Second order, solutions y₁, y₂, Wronskian W:** \(G=\frac{y_1(s)y_2(t)-y_1(t)y_2(s)}{W(s)}\)
+= **二阶方程，齐次解 y₁、y₂，朗斯基行列式 W：** \(G=\frac{y_1(s)y_2(t)-y_1(t)y_2(s)}{W(s)}\)
+
+**Check:** \(D^2+\omega^2\): \(y_1=\cos\omega t\), \(y_2=\sin\omega t\), \(W=\omega\)
+= **检查：** \(D^2+\omega^2\)：\(y_1=\cos\omega t\)，\(y_2=\sin\omega t\)，\(W=\omega\)
+
+**So:** same as [25.2](#s4-c3) (for \(t\gt s\)); VoP also works for non-constant coefficients
+= **所以：** 和 [25.2](#s4-c3) 一样（\(t\gt s\) 时）；参数变易法对变系数方程也成立
+
+Examples 1 and 2: two convolutions
+= 例题 1 和 2：两个卷积
+
+**Method:** pull every factor that depends only on \(t\) out of the integral; integrate in \(s\)
+= **方法：** 把只含 \(t\) 的因子都提到积分外面，再对 \(s\) 积分
+
+① the constant 1 with itself
+= ① 常数 1 和它自己
+
+**Check:** \(\frac1s\cdot\frac1s=\frac1{s^2}=\mathcal L[t]\)
+= **检查：** \(\frac1s\cdot\frac1s=\frac1{s^2}=\mathcal L[t]\)
+
+② two decaying exponentials (from the lecture notes)
+= ② 两个衰减的指数函数（来自讲义）
+
+**Check:** \(=g\) for \(D^2+3D+2\), since \(\frac1{s+1}\cdot\frac1{s+2}=\frac1{(s+1)(s+2)}\)
+= **检查：** 对 \(D^2+3D+2\) 来说，结果正好 \(=g\)，因为 \(\frac1{s+1}\cdot\frac1{s+2}=\frac1{(s+1)(s+2)}\)
+
+Examples 3 and 4: two Green's functions at work
+= 例题 3 和 4：用两个格林函数解题
+
+① \(y''+y=1\), \(y(0)=y'(0)=0\) (plan: \(g=\sin t\), convolve with 1)
+= ① \(y''+y=1\)，\(y(0)=y'(0)=0\)（计划：\(g=\sin t\)，和 1 做卷积）
+
+② \(y''+3y'+2y=e^{-t}\), zero initial values (plan: \(g=e^{-t}-e^{-2t}\))
+= ② \(y''+3y'+2y=e^{-t}\)，初值为零（计划：\(g=e^{-t}-e^{-2t}\)）
+
+(pull out \(e^{-t}\) and \(e^{-2t}\):)
+= （提出 \(e^{-t}\) 和 \(e^{-2t}\)：）
+
+**Check:** \(y(0)=0\); the \(te^{-t}\) appears because the force \(e^{-t}\) matches a homogeneous solution
+= **检查：** \(y(0)=0\)；出现 \(te^{-t}\)，是因为外力 \(e^{-t}\) 和一个齐次解重合
+
+Example 5: a force that switches off
+= 例题 5：中途关掉的外力
+
+**Given:** \(y''+y=f\), \(f=1\) on \([0,2]\), 0 after; \(y(0)=y'(0)=0\)
+= **已知：** \(y''+y=f\)，在 \([0,2]\) 上 \(f=1\)，之后为 0；\(y(0)=y'(0)=0\)
+
+**Plan:** \(g=\sin t\); the integrand vanishes for \(s\gt t\) (future) and for \(s\gt2\) (no force) ⇒ upper limit \(\min(t,2)\)
+= **计划：** \(g=\sin t\)；\(s\gt t\) 时（还没发生）和 \(s\gt2\) 时（没有外力）被积函数为 0 ⇒ 上限是 \(\min(t,2)\)
+
+① after the force stops: free oscillation
+= ① 外力停止以后：自由振动
+
+**So:** amplitude \(2\sin1\approx1.68\) (picture [25.4](#s4-c5))
+= **所以：** 振幅是 \(2\sin1\approx1.68\)（见图 [25.4](#s4-c5)）
+
+Example 6: nonzero initial values
+= 例题 6：初值不为零
+
+**Given:** \(y''+\omega^2y=f\), \(y(0)=a\), \(y'(0)=b\)
+= **已知：** \(y''+\omega^2y=f\)，\(y(0)=a\)，\(y'(0)=b\)
+
+**Plan:** linearity: homogeneous solution carries the initial values; the \(G\)-integral (which starts at rest) carries the force
+= **计划：** 利用线性：齐次解负责初值；\(G\) 的积分（从静止开始）负责外力
+
+**Every forced spring:** \[\begin{aligned}y={}&a\cos\omega t+\frac b\omega\sin\omega t\\&+\frac1\omega\int_0^t\sin\big(\omega(t-s)\big)\\&\qquad\times f(s)\,ds\end{aligned}\]
+= **任何受外力的弹簧：** \[\begin{aligned}y={}&a\cos\omega t+\frac b\omega\sin\omega t\\&+\frac1\omega\int_0^t\sin\big(\omega(t-s)\big)\\&\qquad\times f(s)\,ds\end{aligned}\]
+
+[practice 4.6](#s4-c16) uses this with \(\omega=2\), \(a=1\), \(b=0\), \(f=1\)
+= [练习 4.6](#s4-c16) 用的就是这个公式，取 \(\omega=2\)，\(a=1\)，\(b=0\)，\(f=1\)
+
+Fundamental solutions of PDEs
+= PDE 的基本解
+
+**Idea:** same superposition: solve with a \(\delta\) initial condition (the **fundamental solution**), then add up
+= **想法：** 同样是叠加：先用 \(\delta\) 作初始条件，得到**基本解**（fundamental solution），再加起来
+
+**Heat equation ([21.9](https://sleepycloud-06.github.io/Notes/courses/math-185/unit6-fourier-transform.html#s3-c10))**
+= **热方程（[21.9](https://sleepycloud-06.github.io/Notes/courses/math-185/unit6-fourier-transform.html#s3-c10)）**
+
+① \(G(x-s,t)\) solves it with \(u(x,0)=\delta(x-s)\)
+= ① \(G(x-s,t)\) 是初始条件为 \(u(x,0)=\delta(x-s)\) 时的解
+
+② \(f(x)=\int f(s)\delta(x-s)\,ds\) ⇒ superpose:
+= ② \(f(x)=\int f(s)\delta(x-s)\,ds\) ⇒ 叠加：
+
+**Wave equation**
+= **波动方程**
+
+\(u(x,0)=\delta(x)\), \(u_t=0\) ⇒ \(\frac12[\delta(x-vt)+\delta(x+vt)]\) (d'Alembert)
+= \(u(x,0)=\delta(x)\)，\(u_t=0\) ⇒ \(\frac12[\delta(x-vt)+\delta(x+vt)]\)（达朗贝尔公式）
+
+**Laplace's equation**
+= **拉普拉斯方程**
+
+Poisson kernel (final homework; [Unit 6, practice 3.7](https://sleepycloud-06.github.io/Notes/courses/math-185/unit6-fourier-transform.html#s3-c15))
+= 泊松核（最后一次作业；[第 6 单元练习 3.7](https://sleepycloud-06.github.io/Notes/courses/math-185/unit6-fourier-transform.html#s3-c15)）
+
+Big picture: \(G\) is an inverse matrix
+= 整体来看：\(G\) 就是逆矩阵
+
+**Linear algebra**
+= **线性代数**
+
+**Differential equation**
+= **微分方程**
+
+**So:** \(G(t,s)\) = entry “row \(t\), column \(s\)” of \(L^{-1}\); the sum over \(j\) becomes an integral over \(s\)
+= **所以：** \(G(t,s)\) = \(L^{-1}\) 的“第 \(t\) 行、第 \(s\) 列”元素；对 \(j\) 求和变成对 \(s\) 积分
+
+superposition ⇒ \(y_p=\int_0^tG(t,s)f(s)\,ds\)
+= 叠加 ⇒ \(y_p=\int_0^tG(t,s)f(s)\,ds\)
+
+find \(G\): constant coefficients ⇒ \(G=g(t-s)\), \(\mathcal L[g]=\frac1{p(s)}\), \(y_p=g*f\); in general \(G=\frac{y_1(s)y_2(t)-y_1(t)y_2(s)}{W(s)}\)
+= 求 \(G\)：常系数 ⇒ \(G=g(t-s)\)，\(\mathcal L[g]=\frac1{p(s)}\)，\(y_p=g*f\)；一般情形 \(G=\frac{y_1(s)y_2(t)-y_1(t)y_2(s)}{W(s)}\)
+
+nonzero initial values ⇒ add the homogeneous solution
+= 初值不为零 ⇒ 加上齐次解
+
+PDE: heat \(u=\int G(x-s,t)f(s)\,ds\); periodic \(f\): \(\hat f=\sum2\pi c_n\delta(s-n)\)
+= PDE：热方程 \(u=\int G(x-s,t)f(s)\,ds\)；周期函数 \(f\)：\(\hat f=\sum2\pi c_n\delta(s-n)\)
+
+stop the integral at \(s=t\) (and where \(f\) ends) · \(t-s\) goes into one factor only: \(g(t-s)f(s)\) or \(g(s)f(t-s)\).
+= 积分到 \(s=t\) 为止（如果 \(f\) 先结束，就到它结束的地方） · \(t-s\) 只放进一个因子：\(g(t-s)f(s)\) 或 \(g(s)f(t-s)\)。
+
+Compute \(1*t\) and \(1*e^{2t}\), and check each with Laplace transforms.
+= 计算 \(1*t\) 和 \(1*e^{2t}\)，再分别用拉普拉斯变换检查。
+
+**Check:** \(\frac1s\cdot\frac1{s^2}=\frac1{s^3}=\mathcal L\big[\frac{t^2}2\big]\).
+= **检查：** \(\frac1s\cdot\frac1{s^2}=\frac1{s^3}=\mathcal L\big[\frac{t^2}2\big]\)。
+
+**Check:** \(\frac1{s(s-2)}=\frac12\big(\frac1{s-2}-\frac1s\big)\). ✓
+= **检查：** \(\frac1{s(s-2)}=\frac12\big(\frac1{s-2}-\frac1s\big)\)。✓
+
+Find the Green's function of \(L=D^2-4\).
+= 求 \(L=D^2-4\) 的格林函数。
+
+Find the Green's function of \(D^2+1\) with the variation-of-parameters formula.
+= 用参数变易公式求 \(D^2+1\) 的格林函数。
+
+The Wronskian is \(W=y_1y_2'-y_2y_1'\):
+= 朗斯基行列式是 \(W=y_1y_2'-y_2y_1'\)：
+
+so for \(t\gt s\)
+= 所以 \(t\gt s\) 时
+
+the same as the impulse response found by Laplace.
+= 和用拉普拉斯变换求出的冲激响应相同。
+
+Solve \(y''+y=t\), \(y(0)=y'(0)=0\) with the Green's function.
+= 用格林函数解 \(y''+y=t\)，\(y(0)=y'(0)=0\)。
+
+With \(u=s\) and \(v=\cos(t-s)\) (note \(\frac{d}{ds}\cos(t-s)=\sin(t-s)\)):
+= 取 \(u=s\)，\(v=\cos(t-s)\)（注意 \(\frac{d}{ds}\cos(t-s)=\sin(t-s)\)）：
+
+**Check:** \(y''+y=\sin t+t-\sin t=t\), \(y(0)=0\), \(y'(0)=1-1=0\). ✓
+= **检查：** \(y''+y=\sin t+t-\sin t=t\)，\(y(0)=0\)，\(y'(0)=1-1=0\)。✓
+
+Solve \(y''+3y'+2y=1\), \(y(0)=y'(0)=0\) with the Green's function, and compare with L24 Example 7.
+= 用格林函数解 \(y''+3y'+2y=1\)，\(y(0)=y'(0)=0\)，并和 L24 例题 7 比较。
+
+L24 Example 7 had the same force switched on at \(t=1\) instead of 0, and its answer is this one delayed by 1.
+= L24 例题 7 的外力和这里一样，只是在 \(t=1\) 而不是 0 时接通，所以它的答案就是把这里的答案推迟 1。
+
+Solve \(y''+4y=1\), \(y(0)=1\), \(y'(0)=0\).
+= 解 \(y''+4y=1\)，\(y(0)=1\)，\(y'(0)=0\)。
+
+**Check:** \(y''=-3\cos2t\), so \(y''+4y=1\); also \(y(0)=1\) and \(y'(0)=0\). ✓
+= **检查：** \(y''=-3\cos2t\)，所以 \(y''+4y=1\)；而且 \(y(0)=1\)，\(y'(0)=0\)。✓
+
+For \(u_t=\alpha^2u_{xx}\) on \(\mathbb R\): write the solution with \(u(x,0)=\delta(x-3)\), and show that \(u(x,0)=1\) gives \(u=1\) for all \(t\).
+= 对 \(\mathbb R\) 上的 \(u_t=\alpha^2u_{xx}\)：写出 \(u(x,0)=\delta(x-3)\) 时的解，并证明 \(u(x,0)=1\) 时，对所有 \(t\) 都有 \(u=1\)。
+
+For \(f=1\): \(u=\int_{-\infty}^{\infty}G(x-s,t)\cdot1\,ds=1\), because the heat kernel has total area 1. A uniform temperature stays uniform, as it should.
+= \(f=1\) 时：\(u=\int_{-\infty}^{\infty}G(x-s,t)\cdot1\,ds=1\)，因为热核的总面积是 1。均匀的温度会一直均匀，本来就该这样。
+
+Find \(\mathcal L^{-1}\big[\frac1{s^2(s^2+1)}\big]\) in two ways: partial fractions, and convolution.
+= 用两种方法求 \(\mathcal L^{-1}\big[\frac1{s^2(s^2+1)}\big]\)：部分分式和卷积。
+
+Partial fractions: \(\frac1{s^2(s^2+1)}=\frac1{s^2}-\frac1{s^2+1}\), so the answer is \(t-\sin t\).
+= 部分分式：\(\frac1{s^2(s^2+1)}=\frac1{s^2}-\frac1{s^2+1}\)，所以答案是 \(t-\sin t\)。
+
+Convolution: it equals \(t*\sin t\), which is the integral of practice 4.4 (\(\sin t*t\), the same thing):
+= 卷积：它等于 \(t*\sin t\)，也就是练习 4.4 里的积分（\(\sin t*t\)，两者相同）：
+
+// ---------- Exam-style problems ----------
+
+new problems, modelled on the homework and the exams
+= 新题，仿照作业和考试编写
+
+Each problem has the form, the difficulty and the traps of a real one. The code beside the answer button names its model, and the number after the code is the problem. All codes are from fall 2026:
+= 每道题的形式、难度和陷阱都和真题一样。答案按钮旁边的代号说明它仿的是哪份卷子，代号后面的数字是题号。所有代号都来自 2026 年秋季：
+
+**PS8-26** is the last homework, called “Week 8&9”.
+= **PS8-26** 是最后一次作业，叫作“Week 8&9”。
+
+A code without “like” means that this is the problem itself.
+= 代号前面没有“仿”字，说明就是原题。
+
+Write a full solution on paper first: method and reason, the equation, the solution, a check. Then open the answer. More problems, with the whole course mixed, are in the [final review](https://sleepycloud-06.github.io/Notes/courses/math-185/final-review.html).
+= 先在纸上写出完整的解答：方法和理由、方程、解、检查。然后再打开答案。更多的题在[期末复习](https://sleepycloud-06.github.io/Notes/courses/math-185/final-review.html)里，整门课混在一起。
+
+An initial value problem with Laplace · 拉普拉斯解 ODE
+= 用拉普拉斯变换解初值问题
+
+Steps and impulses · 阶跃和冲激
+= 阶跃和冲激
+
+Green's function · 格林函数
+= 格林函数
+
+after every problem
+= 每做完一题
+
+Find \(\mathcal L[e^{-3t}\cos4t]\) and the inverse transform of \(\frac{1}{s^2+4s+13}\).
+= 求 \(\mathcal L[e^{-3t}\cos4t]\)，再求 \(\frac{1}{s^2+4s+13}\) 的逆变换。
+
+like PS8-26 2(1b) · ★
+= 仿 PS8-26 2(1b) · ★
+
+\(s^2+4s+13=(s+2)^2+9\), so
+= \(s^2+4s+13=(s+2)^2+9\)，所以
+
+Solve \(y''+4y=0\), \(y(0)=2\), \(y'(0)=-4\) with Laplace.
+= 用拉普拉斯变换解 \(y''+4y=0\)，\(y(0)=2\)，\(y'(0)=-4\)。
+
+like PS8-26 2(1) · ★★
+= 仿 PS8-26 2(1) · ★★
+
+\((s^2+4)Y=2s-4\), so \(\displaystyle Y=\frac{2s}{s^2+4}-2\cdot\frac{2}{s^2+4}\):
+= \((s^2+4)Y=2s-4\)，所以 \(\displaystyle Y=\frac{2s}{s^2+4}-2\cdot\frac{2}{s^2+4}\)：
+
+Solve \(y'+2y=e^{-2t}\), \(y(0)=1\).
+= 解 \(y'+2y=e^{-2t}\)，\(y(0)=1\)。
+
+\(\displaystyle (s+2)Y=1+\frac1{s+2}\), so \(\displaystyle Y=\frac1{s+2}+\frac1{(s+2)^2}\):
+= \(\displaystyle (s+2)Y=1+\frac1{s+2}\)，所以 \(\displaystyle Y=\frac1{s+2}+\frac1{(s+2)^2}\)：
+
+Solve \(y''+6y'+9y=0\), \(y(0)=1\), \(y'(0)=0\) with Laplace, and compare with the characteristic equation.
+= 用拉普拉斯变换解 \(y''+6y'+9y=0\)，\(y(0)=1\)，\(y'(0)=0\)，并和特征方程比较。
+
+like PS8-26 2(1) · ★★★
+= 仿 PS8-26 2(1) · ★★★
+
+\((s^2+6s+9)Y=s+6\), so
+= \((s^2+6s+9)Y=s+6\)，所以
+
+The characteristic equation has the double root \(r=-3\), which gives \((c_1+c_2t)e^{-3t}\): the same form.
+= 特征方程有重根 \(r=-3\)，给出 \((c_1+c_2t)e^{-3t}\)：形式相同。
+
+like PS8-26 2(1b) · ★★★
+= 仿 PS8-26 2(1b) · ★★★
+
+\(\frac1{s^2+1}\) is the transform of \(\sin t\), so by the \(s\)-shift with \(a=-1\): \(y=e^{-t}\sin t\).
+= \(\frac1{s^2+1}\) 是 \(\sin t\) 的变换，所以用 \(s\) 平移，取 \(a=-1\)：\(y=e^{-t}\sin t\)。
+
+Write \(f=2\) for \(0\le t\lt3\), \(f=-1\) for \(t\ge3\) with \(H\), and find \(\mathcal L[f]\).
+= \(0\le t\lt3\) 时 \(f=2\)，\(t\ge3\) 时 \(f=-1\)。先用 \(H\) 把它写成一个式子，再求 \(\mathcal L[f]\)。
+
+like PS8-26 3(2) · ★
+= 仿 PS8-26 3(2) · ★
+
+\(f=2+H(t-3)(-1-2)\) \(=2-3H(t-3)\), so \(\displaystyle \mathcal L[f]=\frac2s-\frac{3e^{-3s}}{s}\).
+= \(f=2+H(t-3)(-1-2)\) \(=2-3H(t-3)\)，所以 \(\displaystyle \mathcal L[f]=\frac2s-\frac{3e^{-3s}}{s}\)。
+
+Find \(\mathcal L[t\,H(t-2)]\).
+= 求 \(\mathcal L[t\,H(t-2)]\)。
+
+like PS8-26 3 · ★★
+= 仿 PS8-26 3 · ★★
+
+\(t\,H(t-2)=H(t-2)\big[(t-2)+2\big]\), so
+= \(t\,H(t-2)=H(t-2)\big[(t-2)+2\big]\)，所以
+
+Compute \(\int_{-\infty}^{\infty}\cos t\,\delta(t-\pi)\,dt\), \(\int_0^\infty e^{-2t}\delta(t-3)\,dt\), \(\int_{-1}^{1}\delta(t-2)\,dt\).
+= 计算 \(\int_{-\infty}^{\infty}\cos t\,\delta(t-\pi)\,dt\)、\(\int_0^\infty e^{-2t}\delta(t-3)\,dt\) 和 \(\int_{-1}^{1}\delta(t-2)\,dt\)。
+
+like PS8-26 3(4) · ★
+= 仿 PS8-26 3(4) · ★
+
+\(\cos\pi=-1\); \(e^{-6}\); \(0\) (the spike at 2 is outside \([-1,1]\)).
+= \(\cos\pi=-1\)；\(e^{-6}\)；\(0\)（尖峰在 2，位于 \([-1,1]\) 外）。
+
+Solve \(y'+y=\delta(t-1)\), \(y(0)=0\). What happens to \(y\) at \(t=1\)?
+= 解 \(y'+y=\delta(t-1)\)，\(y(0)=0\)。在 \(t=1\)，\(y\) 会怎样？
+
+like PS8-26 2(3) · ★★
+= 仿 PS8-26 2(3) · ★★
+
+\((s+1)Y=e^{-s}\), so \(y=H(t-1)\,e^{-(t-1)}\). For a first-order equation, \(y\) itself jumps, from 0 to 1.
+= \((s+1)Y=e^{-s}\)，所以 \(y=H(t-1)\,e^{-(t-1)}\)。对一阶方程，跳的是 \(y\) 本身，从 0 跳到 1。
+
+\(y''+4y=1-H(t-\pi)\), \(y(0)=y'(0)=0\). Find \(y\) for \(t\ge\pi\) and explain.
+= \(y''+4y=1-H(t-\pi)\)，\(y(0)=y'(0)=0\)。求 \(t\ge\pi\) 时的 \(y\)，并解释。
+
+like PS8-26 2(2) · ★★★
+= 仿 PS8-26 2(2) · ★★★
+
+As in [final review 4.1](https://sleepycloud-06.github.io/Notes/courses/math-185/final-review.html#s4-c5) with \(h=\frac14(1-\cos2t)\): \(y=h(t)-H(t-\pi)h(t-\pi)\). Since \(\cos(2t-2\pi)=\cos2t\), \(h(t-\pi)=h(t)\), so
+= 和[期末复习 4.1](https://sleepycloud-06.github.io/Notes/courses/math-185/final-review.html#s4-c5) 一样，取 \(h=\frac14(1-\cos2t)\)：\(y=h(t)-H(t-\pi)h(t-\pi)\)。因为 \(\cos(2t-2\pi)=\cos2t\)，所以 \(h(t-\pi)=h(t)\)，于是
+
+\[y=0\quad\text{for }t\ge\pi\]
+= \[y=0\quad\text{当 }t\ge\pi\]
+
+The force acts for exactly one period \(\pi\); at that moment \(y(\pi)=0\) and \(y'(\pi)=\frac12\sin2\pi=0\), so the spring is at rest when the force stops.
+= 外力正好作用了一个周期 \(\pi\)；那一刻 \(y(\pi)=0\)，\(y'(\pi)=\frac12\sin2\pi=0\)，所以外力停止时，弹簧正好静止。
+
+The lecture notes, problem sets and midterm keys of MATH 18500, University of Chicago, fall 2026. The explanations, drawings and most answers were written for these notes; “lecture notes” beside a title marks an example from the lectures. Mistakes found in the lecture notes are corrected here and listed in the [reference sheet](https://sleepycloud-06.github.io/Notes/courses/math-185/reference.html#s5).
+= MATH 18500（University of Chicago，2026 年秋季）的讲义、作业和期中考试的标准答案。解释、图和大部分答案是为这份笔记写的；标题旁边的“讲义”表示例题来自课堂讲义。讲义里发现的错误，这里已经改正，并列在[参考页](https://sleepycloud-06.github.io/Notes/courses/math-185/reference.html#s5)里。

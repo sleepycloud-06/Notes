@@ -62,7 +62,7 @@ Write a full solution on paper first: method and reason, the equation, the solut
 :
 \[u=4e^{-12t}\sin2x-e^{-75t}\sin5x\]
 
-**思路** \(\alpha^2=3\)，第 \(n\) 个模式衰减为 \(e^{-3n^2t}\)。初值已经是正弦的和，直接读系数。
+**思路** \(\alpha^2=3\)，第 \(n\) 个模态衰减为 \(e^{-3n^2t}\)。初值已经是正弦的和，直接读系数。
 
 ? \(u_t=u_{xx}\), insulated ends on \([0,\pi]\), \(u(x,0)=1+\cos^2x\). Find \(u\) and the limit. | like PS6-26 1 · ★★
 : \(1+\cos^2x=\frac32+\frac12\cos2x\), already a cosine series:

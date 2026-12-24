@@ -147,7 +147,7 @@ The problems are new. Their form and their points follow the two midterms and th
 
 (e) *(+1)* resonance (\(\pm i\) are roots): \(y_p=\frac t2\sin t\); *(+1)* unbounded, since the amplitude \(\frac t2\) grows
 
-**评分要点** (c) 描述相图时要说清三件事：类型和稳定性、两条特征线上的方向、其他轨线怎么走。这正是期中一第 1(4) 题官方解答的写法。
+**评分要点** (c) 描述相图时要说清三件事：类型和稳定性、两条特征直线上的方向、其他轨线怎么走。这正是期中一第 1(4) 题官方解答的写法。
 
 (e) 要写出“共振”这个理由。
 

@@ -1,0 +1,812 @@
+// The Chinese of math-185/reference.html: a text of the note, and below it its Chinese. See AGENTS.md, “English and Chinese”.
+
+Math 185 · Reference · Lectures 1–25
+= Math 185 · 参考 · 第 1–25 讲
+
+Formulas, Words and Corrections
+= 公式、词汇和勘误
+
+All formulas of the course on one page, the English words with their Chinese names, and the mistakes in the lecture notes.
+= 这一页收齐了整门课的公式、英文术语的中文名称，以及讲义里的错误。
+
+The formulas in the framed cards are the ones worth knowing by heart.
+= 红框里的公式都值得背下来。
+
+**Looking for a method?** The first block of each part, “Which method?”, sorts the problems.
+= **在找方法？** 每一部分的第一块“用哪种方法？”会告诉你，哪类题用哪种方法。
+
+**The proofs and examples** are in the seven units. The final itself came with a [formula sheet](https://sleepycloud-06.github.io/Notes/courses/math-185/final-review.html#s13), which had only some of these.
+= **证明和例题**在七个单元里。期末考试本身附了一张[公式表](https://sleepycloud-06.github.io/Notes/courses/math-185/final-review.html#s13)，上面只有这里的一部分公式。
+
+// ---------- Ordinary differential equations ----------
+
+Ordinary differential equations
+= 常微分方程
+
+Lectures 1–13
+= 第 1–13 讲
+
+First and second order, systems
+= 一阶方程、二阶方程和方程组
+
+Lectures 1–10
+= 第 1–10 讲
+
+Which method? · 先分类
+= 用哪种方法？
+
+\(y'=g(x)\,h(y)\): separate; add back \(h(c)=0\)
+= \(y'=g(x)\,h(y)\)：分离变量；补回 \(h(c)=0\)
+
+\(y'+p(x)\,y=q(x)\): integrating factor
+= \(y'+p(x)\,y=q(x)\)：积分因子
+
+\(\mathbf{x}'=A\mathbf{x}+\mathbf{b}\): eigenvalues; \(\mathbf{x}_p=-A^{-1}\mathbf{b}\)
+= \(\mathbf{x}'=A\mathbf{x}+\mathbf{b}\)：特征值；\(\mathbf{x}_p=-A^{-1}\mathbf{b}\)
+
+\(y''+ay'+by=f\): roots for \(y_h\); table for \(y_p\)
+= \(y''+ay'+by=f\)：由根得到 \(y_h\)；查表得到 \(y_p\)
+
+picture: equilibria and signs (1st order), phase portrait (systems)
+= 画图：平衡解和符号（一阶方程），相图（方程组）
+
+Initial values always go on the full solution \(y_p+y_h\).
+= 初值永远代进完整的解 \(y_p+y_h\)。
+
+First order · 一阶方程
+= 一阶方程
+
+Separable: \(\frac{dy}{h(y)}=g\,dx\), integrate (one \(C\)), solve, add back constant solutions.
+= 可分离：\(\frac{dy}{h(y)}=g\,dx\)，积分（一个 \(C\)），求解，补回常数解。
+
+Linear: standard form, then
+= 线性：化成标准形式，然后
+
+Equilibria of \(y'=f(y)\): \(f(c)=0\); the sign of \(f\) on each side decides attract or repel.
+= \(y'=f(y)\) 的平衡解：\(f(c)=0\)；看 \(f\) 在两侧的符号，判断是吸引还是排斥。
+
+Mixing · 混合问题
+= 混合问题
+
+\[y'=\text{rate in}-\text{rate out}\]
+= \[y'=\text{流入速率}-\text{流出速率}\]
+
+rate in = flow in × inflow concentration
+= 流入速率 = 流入的流量 × 流入液的浓度
+
+rate out = flow out × \(\frac{y}{V(t)}\)
+= 流出速率 = 流出的流量 × \(\frac{y}{V(t)}\)
+
+\(V(t)=V_0+(\text{in}-\text{out})\,t\)
+= \(V(t)=V_0+(\text{流入}-\text{流出})\,t\)
+
+Linearity · 线性
+= 线性
+
+Superposition: \(T(y_1)=f\), \(T(y_2)=g\) ⇒ \(T(y_1+y_2)=f+g\).
+= 叠加：\(T(y_1)=f\)，\(T(y_2)=g\) ⇒ \(T(y_1+y_2)=f+g\)。
+
+Dimension of \(y_h\): 1 for a first-order equation, 2 for second order or a 2×2 system.
+= \(y_h\) 的维数：一阶方程是 1，二阶方程或 2×2 方程组是 2。
+
+Systems \(\mathbf{x}'=A\mathbf{x}\) · 方程组
+= 方程组 \(\mathbf{x}'=A\mathbf{x}\)
+
+real \(\lambda_1\ne\lambda_2\): \(c_1e^{\lambda_1t}\mathbf{v}_1+c_2e^{\lambda_2t}\mathbf{v}_2\)
+= 实特征值 \(\lambda_1\ne\lambda_2\)：\(c_1e^{\lambda_1t}\mathbf{v}_1+c_2e^{\lambda_2t}\mathbf{v}_2\)
+
+complex: Re and Im of \(e^{\lambda t}\mathbf{v}\), one \(\lambda\) only
+= 复特征值：取 \(e^{\lambda t}\mathbf{v}\) 的实部和虚部，只用一个 \(\lambda\)
+
+repeated, one \(\mathbf{v}\): \(e^{\lambda t}\mathbf{w}+te^{\lambda t}\mathbf{v}\), \((A-\lambda I)\mathbf{w}=\mathbf{v}\)
+= 重特征值，只有一个 \(\mathbf{v}\)：\(e^{\lambda t}\mathbf{w}+te^{\lambda t}\mathbf{v}\)，\((A-\lambda I)\mathbf{w}=\mathbf{v}\)
+
+independent: \(\det[\mathbf{x}_1\ \mathbf{x}_2]\ne0\)
+= 线性无关：\(\det[\mathbf{x}_1\ \mathbf{x}_2]\ne0\)
+
+Phase portraits · 相图
+= 相图
+
+real, same sign: proper node
+= 实特征值，同号：正常结点
+
+real, opposite signs: saddle
+= 实特征值，异号：鞍点
+
+repeated, one eigenvector: improper node
+= 重特征值，只有一个特征向量：退化结点
+
+\(\pm i\beta\): center · \(\alpha\pm i\beta\): spiral
+= \(\pm i\beta\)：中心 · \(\alpha\pm i\beta\)：螺旋点
+
+stable \(\Leftrightarrow\) all \(\mathrm{Re}\,\lambda\lt0\)
+= 稳定 \(\Leftrightarrow\) 所有 \(\mathrm{Re}\,\lambda\lt0\)
+
+turn: \(c\gt0\) counterclockwise, \(c\lt0\) clockwise
+= 旋转方向：\(c\gt0\) 逆时针，\(c\lt0\) 顺时针
+
+\(\mathbf{x}'=A\mathbf{x}+\mathbf{b}\): same picture centred at \(\mathbf{x}_p\)
+= \(\mathbf{x}'=A\mathbf{x}+\mathbf{b}\)：图形相同，中心移到 \(\mathbf{x}_p\)
+
+Second order, homogeneous · 二阶齐次
+= 二阶齐次方程
+
+\(r^2+ar+b=0\) (= the system \(\left(\begin{smallmatrix}0&1\\-b&-a\end{smallmatrix}\right)\))
+= \(r^2+ar+b=0\)（= 方程组 \(\left(\begin{smallmatrix}0&1\\-b&-a\end{smallmatrix}\right)\)）
+
+\(r\) twice: \((c_1+c_2t)e^{rt}\)
+= \(r\) 是重根：\((c_1+c_2t)e^{rt}\)
+
+\(W=y_1y_2'-y_1'y_2\ne0\) ⇒ independent.
+= \(W=y_1y_2'-y_1'y_2\ne0\) ⇒ 线性无关。
+
+Harmonic motion · 振动
+= 振动
+
+\(a=0\): \(c_1\cos\omega t+c_2\sin\omega t\), period \(\frac{2\pi}\omega\)
+= \(a=0\)：\(c_1\cos\omega t+c_2\sin\omega t\)，周期 \(\frac{2\pi}\omega\)
+
+\(a\gt2\omega\) over · \(a=2\omega\) critical · \(a\lt2\omega\) under
+= \(a\gt2\omega\) 过阻尼 · \(a=2\omega\) 临界阻尼 · \(a\lt2\omega\) 欠阻尼
+
+underdamped period \(\frac{4\pi}{\sqrt{4\omega^2-a^2}}\)
+= 欠阻尼时的周期 \(\frac{4\pi}{\sqrt{4\omega^2-a^2}}\)
+
+Undetermined coefficients · 待定系数
+= 待定系数法
+
+guess
+= 猜测
+
+poly, degree \(n\)
+= \(n\) 次多项式
+
+full poly, degree \(n\)
+= 完整的 \(n\) 次多项式
+
+(poly \(n\))\(\,e^{kt}\)
+= （\(n\) 次多项式）\(\,e^{kt}\)
+
+Overlap with a root: \(\times t\) (double root \(\times t^2\)).
+= 和特征根重叠：\(\times t\)（重根 \(\times t^2\)）。
+
+Complex way: for \(f=e^{i\omega t}\), \(y_p=\frac{e^{i\omega t}}{p(i\omega)}\) with \(p(r)=r^2+ar+b\); then Re or Im.
+= 复数方法：对 \(f=e^{i\omega t}\)，\(y_p=\frac{e^{i\omega t}}{p(i\omega)}\)，其中 \(p(r)=r^2+ar+b\)；然后取实部或虚部。
+
+2×2 tools · 工具
+= 2×2 矩阵等工具
+
+cover-up for \(\frac1{(y-r_1)(y-r_2)}\)
+= \(\frac1{(y-r_1)(y-r_2)}\) 用遮盖法
+
+Variation of parameters, Euler equations, power series
+= 参数变易法、欧拉方程、幂级数
+
+Lectures 11–13
+= 第 11–13 讲
+
+constant coefficients, \(f\) in the table: undetermined coefficients
+= 常系数，\(f\) 在表里：待定系数法
+
+any other \(f\) (\(\sec\), \(\ln\), \(\frac1t\)): variation of parameters
+= 其他的 \(f\)（\(\sec\)、\(\ln\)、\(\frac1t\)）：参数变易法
+
+\(t^2y''+aty'+by\): Euler, try \(t^r\)
+= \(t^2y''+aty'+by\)：欧拉方程，试 \(t^r\)
+
+other variable coefficients: power series
+= 其他变系数方程：幂级数
+
+linear PDE on \(0\lt x\lt L\): separate variables
+= \(0\lt x\lt L\) 上的线性 PDE：分离变量
+
+Variation of parameters · 参数变易法
+= 参数变易法
+
+standard form \(y''+a(t)y'+b(t)y=f\); \(W=y_1y_2'-y_1'y_2\)
+= 标准形式 \(y''+a(t)y'+b(t)y=f\)；\(W=y_1y_2'-y_1'y_2\)
+
+\(y_p=c_1y_1+c_2y_2\). Green's function:
+= \(y_p=c_1y_1+c_2y_2\)。格林函数：
+
+Euler equations · 欧拉方程
+= 欧拉方程
+
+\(r\) twice: \(t^r\), \(t^r\ln t\)
+= \(r\) 是重根：\(t^r\)、\(t^r\ln t\)
+
+Series solutions · 幂级数解
+= 幂级数解
+
+\(xy\to\sum_{n\ge1}a_{n-1}x^n\): separate \(x^0\) equation
+= \(xy\to\sum_{n\ge1}a_{n-1}x^n\)：\(x^0\) 的方程要单独写
+
+solve for the highest index; \(a_0=y(0)\), \(a_1=y'(0)\)
+= 解出下标最大的系数；\(a_0=y(0)\)，\(a_1=y'(0)\)
+
+Airy: \(a_2=0\), \(a_{n+2}=\frac{a_{n-1}}{(n+2)(n+1)}\)
+= 艾里方程：\(a_2=0\)，\(a_{n+2}=\frac{a_{n-1}}{(n+2)(n+1)}\)
+
+Legendre: \(a_{n+2}=\frac{[n(n+1)-k(k+1)]a_n}{(n+2)(n+1)}\)
+= 勒让德方程：\(a_{n+2}=\frac{[n(n+1)-k(k+1)]a_n}{(n+2)(n+1)}\)
+
+which method?
+= 用哪种方法？
+
+Name the method, and the first step: (a) \(y'=x^2(1+y^2)\) (b) \(y'+\frac yx=x^2\) (c) \(y''+9y=\cos3t\) (d) \(y''+9y=\sec3t\) (e) \(t^2y''+ty'-y=0\) (f) \(y''-xy'+y=0\)
+= 说出方法和第一步：(a) \(y'=x^2(1+y^2)\) (b) \(y'+\frac yx=x^2\) (c) \(y''+9y=\cos3t\) (d) \(y''+9y=\sec3t\) (e) \(t^2y''+ty'-y=0\) (f) \(y''-xy'+y=0\)
+
+lectures 1–13
+= 第 1–13 讲
+
+(a) Separate: \(\frac{dy}{1+y^2}=x^2dx\).
+= (a) 分离变量：\(\frac{dy}{1+y^2}=x^2dx\)。
+
+(b) Integrating factor: \(I=x\), so \((xy)'=x^3\).
+= (b) 积分因子：\(I=x\)，所以 \((xy)'=x^3\)。
+
+(c) Undetermined coefficients. \(\pm3i\) are roots, so guess \(t(A\cos3t+B\sin3t)\).
+= (c) 待定系数法。\(\pm3i\) 是特征根，所以猜 \(t(A\cos3t+B\sin3t)\)。
+
+(d) Variation of parameters: \(\sec\) is not in the table. \(W=3\).
+= (d) 参数变易法：\(\sec\) 不在表里。\(W=3\)。
+
+(e) Euler: \(r(r-1)+r-1=r^2-1=0\), so \(t\) and \(\frac1t\).
+= (e) 欧拉方程：\(r(r-1)+r-1=r^2-1=0\)，所以解是 \(t\) 和 \(\frac1t\)。
+
+(f) Power series: the coefficient \(-x\) is neither constant nor of Euler's form.
+= (f) 幂级数：系数 \(-x\) 既不是常数，也不是欧拉方程的形式。
+
+// ---------- Heat, waves and Fourier series ----------
+
+Heat, waves and Fourier series
+= 热、波和傅里叶级数
+
+Lectures 14–18
+= 第 14–18 讲
+
+Separation, heat, waves, series
+= 分离变量、热、波、级数
+
+Separation of variables · 分离变量
+= 分离变量
+
+\(u=XT\); divide; both sides \(=\lambda\)
+= \(u=XT\)；相除；两边都 \(=\lambda\)
+
+BCs → conditions on \(X\)
+= 边界条件 → \(X\) 要满足的条件
+
+three cases of \(X''=\lambda X\)
+= \(X''=\lambda X\) 分三种情况
+
+\(T_n\); add all modes
+= 求 \(T_n\)；把所有模态加起来
+
+IC → Fourier coefficients
+= 初始条件 → 傅里叶系数
+
+\(X''=\lambda X\) on \([0,L]\) · 本征函数
+= \([0,L]\) 上 \(X''=\lambda X\) 的本征函数
+
+\(\lambda_n=-k_n^2\) where \(X_n\) uses \(k_nx\).
+= \(\lambda_n=-k_n^2\)，其中 \(X_n\) 的自变量写成 \(k_nx\)。
+
+Heat \(u_t=\alpha^2u_{xx}\) · 热方程
+= 热方程 \(u_t=\alpha^2u_{xx}\)
+
+\(c_n=\frac2L\int_0^Lf\sin\frac{n\pi x}L\,dx\). Insulated: cosines and \(\frac{a_0}2\), \(u\to\) average. Ends \(A,B\): subtract \(y=A+(B-A)\frac xL\).
+= \(c_n=\frac2L\int_0^Lf\sin\frac{n\pi x}L\,dx\)。两端绝热：余弦和 \(\frac{a_0}2\)，\(u\to\) 平均值。两端温度为 \(A,B\)：减去 \(y=A+(B-A)\frac xL\)。
+
+Wave \(u_{tt}=v^2u_{xx}\) · 波动方程
+= 波动方程 \(u_{tt}=v^2u_{xx}\)
+
+\(\omega_n=\frac{vn\pi}L\); \(a_n\) = sine coefficients of \(f\); \(b_n\omega_n\) = sine coefficients of \(g\). Period \(\frac{2L}v\).
+= \(\omega_n=\frac{vn\pi}L\)；\(a_n\) = \(f\) 的正弦系数；\(b_n\omega_n\) = \(g\) 的正弦系数。周期 \(\frac{2L}v\)。
+
+Fourier series, period \(2L\) · 傅里叶级数
+= 傅里叶级数，周期 \(2L\)
+
+constant term \(\frac{a_0}2\). Even: \(b_n=0\), \(a_n=\frac2L\int_0^L\). Odd: \(a_n=0\), \(b_n=\frac2L\int_0^L\). At a jump: the average.
+= 常数项 \(\frac{a_0}2\)。偶函数：\(b_n=0\)，\(a_n=\frac2L\int_0^L\)。奇函数：\(a_n=0\)，\(b_n=\frac2L\int_0^L\)。在跳跃点：取平均值。
+
+Complex series · 复傅里叶级数
+= 复傅里叶级数
+
+\(n\in\mathbb Z\); \(c_0=\frac{a_0}2\); \(c_{\pm n}=\frac{a_n\mp ib_n}2\); real \(f\): \(a_n=2\,\mathrm{Re}\,c_n\), \(b_n=-2\,\mathrm{Im}\,c_n\).
+= \(n\in\mathbb Z\)；\(c_0=\frac{a_0}2\)；\(c_{\pm n}=\frac{a_n\mp ib_n}2\)；\(f\) 是实函数时：\(a_n=2\,\mathrm{Re}\,c_n\)，\(b_n=-2\,\mathrm{Im}\,c_n\)。
+
+Integrals · 常用积分
+= 常用积分
+
+without looking up
+= 不查公式
+
+Write the form of the solution: (a) \(u_t=4u_{xx}\), \(u=0\) at \(x=0\) and \(x=2\); (b) \(u_t=u_{xx}\), insulated ends at 0 and \(\pi\); (c) \(u_{tt}=9u_{xx}\), fixed ends at 0 and \(\pi\).
+= 写出解的形式：(a) \(u_t=4u_{xx}\)，在 \(x=0\) 和 \(x=2\) 处 \(u=0\)；(b) \(u_t=u_{xx}\)，在 0 和 \(\pi\) 两端绝热；(c) \(u_{tt}=9u_{xx}\)，在 0 和 \(\pi\) 两端固定。
+
+lectures 14–18
+= 第 14–18 讲
+
+(c) \(v=3\), so \(\omega_n=3n\): \[u=\sum_{n\ge1}\big(a_n\cos3nt+b_n\sin3nt\big)\sin nx\] The sine coefficients of the initial velocity are \(3n\,b_n\), not \(b_n\).
+= (c) \(v=3\)，所以 \(\omega_n=3n\)：\[u=\sum_{n\ge1}\big(a_n\cos3nt+b_n\sin3nt\big)\sin nx\] 初速度的正弦系数是 \(3n\,b_n\)，不是 \(b_n\)。
+
+// ---------- Transforms and Green's functions ----------
+
+Transforms and Green's functions
+= 变换和格林函数
+
+Lectures 19–25
+= 第 19–25 讲
+
+Fourier, Laplace, Green
+= 傅里叶、拉普拉斯、格林
+
+Fourier transform · 定义
+= 傅里叶变换的定义
+
+Even \(f\): \(\hat f=2\int_0^\infty f\cos sx\,dx\), real. Odd \(f\): \(\hat f=-2i\int_0^\infty f\sin sx\,dx\), imaginary.
+= \(f\) 是偶函数：\(\hat f=2\int_0^\infty f\cos sx\,dx\)，是实的。\(f\) 是奇函数：\(\hat f=-2i\int_0^\infty f\sin sx\,dx\)，是纯虚的。
+
+Fourier pairs · 常用变换对
+= 常用傅里叶变换对
+
+Box \(|x|\le T\): \(\displaystyle \frac{2\sin sT}{s}\)
+= 方块函数 \(|x|\le T\)：\(\displaystyle \frac{2\sin sT}{s}\)
+
+\(e^{-ax}\) for \(x\ge0\) only: \(\displaystyle \frac1{a+is}\)
+= \(e^{-ax}\)，只在 \(x\ge0\)：\(\displaystyle \frac1{a+is}\)
+
+Periodic: \(\sum2\pi c_n\delta(s-n)\)
+= 周期函数：\(\sum2\pi c_n\delta(s-n)\)
+
+Fourier rules · 性质
+= 傅里叶变换的性质
+
+Here \((f*g)(x)\) \(=\int_{-\infty}^{\infty}f(x-y)g(y)\,dy\).
+= 这里 \((f*g)(x)\) \(=\int_{-\infty}^{\infty}f(x-y)g(y)\,dy\)。
+
+Delta and step · δ 与阶跃
+= δ 与阶跃
+
+if \(a\lt t_0\lt b\), and 0 if \(t_0\) is outside.
+= 条件是 \(a\lt t_0\lt b\)；\(t_0\) 在区间外面时，积分为 0。
+
+PDEs on the whole line · 整条直线
+= 整条直线上的 PDE
+
+Wave \(u_{tt}=v^2u_{xx}\), \(u=f\), \(u_t=g\) at \(t=0\):
+= 波动方程 \(u_{tt}=v^2u_{xx}\)，在 \(t=0\) 时 \(u=f\)、\(u_t=g\)：
+
+Heat \(u_t=\alpha^2u_{xx}\), \(u=f\) at \(t=0\):
+= 热方程 \(u_t=\alpha^2u_{xx}\)，在 \(t=0\) 时 \(u=f\)：
+
+Laplace table · 拉普拉斯变换表
+= 拉普拉斯变换表
+
+Laplace rules · 性质
+= 拉普拉斯变换的性质
+
+Here \((f*g)(t)=\int_0^tf(t-s)g(s)\,ds\). Extra, not in the notes: \(\mathcal L[e^{at}f]=F(s-a)\).
+= 这里 \((f*g)(t)=\int_0^tf(t-s)g(s)\,ds\)。补充一条讲义里没有的：\(\mathcal L[e^{at}f]=F(s-a)\)。
+
+Initial value problem by Laplace · 解题步骤
+= 用拉普拉斯变换解初值问题
+
+Transform, with the initial values.
+= 做变换，把初值代进去。
+
+Solve for \(Y\).
+= 解出 \(Y\)。
+
+Partial fractions, or complete the square.
+= 部分分式，或者配方。
+
+Invert term by term; for \(e^{-sT}\), shift and multiply by \(H(t-T)\).
+= 逐项逆变换；遇到 \(e^{-sT}\)，就平移，再乘 \(H(t-T)\)。
+
+Check \(y(0)\) and \(y'(0)\).
+= 检查 \(y(0)\) 和 \(y'(0)\)。
+
+Green's functions · 格林函数
+= 格林函数
+
+\(G(t,s)\) solves \(L(y)=\delta(t-s)\) with \(y(0)=y'(0)=0\).
+= \(G(t,s)\) 是 \(L(y)=\delta(t-s)\) 满足 \(y(0)=y'(0)=0\) 的解。
+
+Constant coefficients: \(G=g(t-s)\), \(\mathcal L[g]=\frac1{p(s)}\), \(y_p=g*f\).
+= 常系数方程：\(G=g(t-s)\)，\(\mathcal L[g]=\frac1{p(s)}\)，\(y_p=g*f\)。
+
+Partial fractions · 部分分式
+= 部分分式
+
+Simple factor \(s-r\): cover it, set \(s=r\).
+= 一次因子 \(s-r\)：遮住它，令 \(s=r\)。
+
+Repeated \((s-r)^2\): cover-up gives the \(\frac1{(s-r)^2}\) coefficient; get the \(\frac1{s-r}\) one by multiplying by \(s\) and letting \(s\to\infty\), or by plugging in a value.
+= 重因子 \((s-r)^2\)：遮盖法给出 \(\frac1{(s-r)^2}\) 的系数；要得到 \(\frac1{s-r}\) 的系数，可以两边乘 \(s\) 再令 \(s\to\infty\)，也可以代一个值。
+
+Quadratic: numerator \(Bs+C\); compare coefficients.
+= 二次因子：分子写成 \(Bs+C\)；比较系数。
+
+Check by plugging in one value of \(s\).
+= 代一个 \(s\) 的值来检查。
+
+Give the Fourier transforms of (a) \(e^{-3|x|}\), (b) the function that is 1 for \(3\le x\le5\) and 0 otherwise, (c) \(x\,e^{-x^2}\).
+= 求傅里叶变换：(a) \(e^{-3|x|}\)，(b) 在 \(3\le x\le5\) 上等于 1、其他地方等于 0 的函数，(c) \(x\,e^{-x^2}\)。
+
+lectures 19–21
+= 第 19–21 讲
+
+(b) The box \(|x|\le1\), moved right by 4: \(\displaystyle e^{-4is}\,\frac{2\sin s}{s}\)
+= (b) 把方块函数 \(|x|\le1\) 向右移 4：\(\displaystyle e^{-4is}\,\frac{2\sin s}{s}\)
+
+(c) Multiplying by \(x\) gives \(i\frac{d}{ds}\): \(\displaystyle i\frac{d}{ds}\big(\sqrt\pi\,e^{-s^2/4}\big)=-\frac{i\sqrt\pi}2\,s\,e^{-s^2/4}\)
+= (c) 乘 \(x\) 对应 \(i\frac{d}{ds}\)：\(\displaystyle i\frac{d}{ds}\big(\sqrt\pi\,e^{-s^2/4}\big)=-\frac{i\sqrt\pi}2\,s\,e^{-s^2/4}\)
+
+Which functions have the Laplace transforms (a) \(\displaystyle \frac1{(s+2)^2}\), (b) \(\displaystyle \frac{e^{-3s}}s\), (c) \(\displaystyle \frac s{s^2+4s+13}\)?
+= 哪些函数的拉普拉斯变换是 (a) \(\displaystyle \frac1{(s+2)^2}\)，(b) \(\displaystyle \frac{e^{-3s}}s\)，(c) \(\displaystyle \frac s{s^2+4s+13}\)？
+
+lectures 22–24
+= 第 22–24 讲
+
+(c) Complete the square: \(\displaystyle \frac{(s+2)-2}{(s+2)^2+9}\), so \(e^{-2t}\big(\cos3t-\frac23\sin3t\big)\)
+= (c) 配方：\(\displaystyle \frac{(s+2)-2}{(s+2)^2+9}\)，所以得到 \(e^{-2t}\big(\cos3t-\frac23\sin3t\big)\)
+
+// ---------- English and Chinese words ----------
+
+English and Chinese words
+= 中英文词汇
+
+English
+= 英文
+
+ordinary / partial differential equation
+= ordinary / partial differential equation
+
+order
+= order
+
+linear / nonlinear
+= linear / nonlinear
+
+homogeneous / inhomogeneous
+= homogeneous / inhomogeneous
+
+forcing term
+= forcing term
+
+slope field
+= slope field
+
+equilibrium solution
+= equilibrium solution
+
+attract / repel; stable / unstable
+= attract / repel; stable / unstable
+
+separation of variables
+= separation of variables
+
+partial fractions
+= partial fractions
+
+initial value problem
+= initial value problem
+
+logistic equation
+= logistic equation
+
+carrying capacity
+= carrying capacity
+
+integrating factor
+= integrating factor
+
+mixing problem
+= mixing problem
+
+linear transformation
+= linear transformation
+
+particular / general solution
+= particular / general solution
+
+system of ODEs
+= system of ODEs
+
+eigenvalue / eigenvector
+= eigenvalue / eigenvector
+
+generalized eigenvector
+= generalized eigenvector
+
+diagonalizable
+= diagonalizable
+
+phase portrait, orbit
+= phase portrait, orbit
+
+vector field
+= vector field
+
+proper node / improper node
+= proper node / improper node
+
+saddle node
+= saddle node
+
+center node / spiral node
+= center node / spiral node
+
+characteristic equation
+= characteristic equation
+
+Wronskian
+= Wronskian
+
+simple harmonic motion
+= simple harmonic motion
+
+amplitude, phase, frequency, period
+= amplitude, phase, frequency, period
+
+overdamped / critically damped / underdamped
+= overdamped / critically damped / underdamped
+
+differential operator
+= differential operator
+
+repeated integration
+= repeated integration
+
+undetermined coefficients
+= undetermined coefficients
+
+superposition
+= superposition
+
+resonance, beats
+= resonance, beats
+
+Lectures 11–18
+= 第 11–18 讲
+
+variation of parameters
+= variation of parameters
+
+standard form
+= standard form
+
+Euler equation
+= Euler equation
+
+Green's function
+= Green's function
+
+power series, coefficient
+= power series, coefficient
+
+recursion (recurrence relation)
+= recursion (recurrence relation)
+
+reindexing
+= reindexing
+
+Airy / Legendre / Hermite equation
+= Airy / Legendre / Hermite equation
+
+Legendre polynomial
+= Legendre polynomial
+
+reduction of order
+= reduction of order
+
+heat equation, wave equation
+= heat equation, wave equation
+
+boundary / initial condition
+= boundary / initial condition
+
+insulated end
+= insulated end
+
+steady state
+= steady state
+
+eigenvalue, eigenfunction
+= eigenvalue, eigenfunction
+
+mode, standing wave, overtone
+= mode, standing wave, overtone
+
+Fourier series, Fourier coefficients
+= Fourier series, Fourier coefficients
+
+orthogonality
+= orthogonality
+
+periodic extension
+= periodic extension
+
+odd / even extension
+= odd / even extension
+
+Fourier sine / cosine series
+= Fourier sine / cosine series
+
+jump discontinuity
+= jump discontinuity
+
+Gibbs phenomenon
+= Gibbs phenomenon
+
+complex Fourier series
+= complex Fourier series
+
+amplitude, phase, complex amplitude
+= amplitude, phase, complex amplitude
+
+frequency, spectrum
+= frequency, spectrum
+
+Fourier transform
+= Fourier transform
+
+Fourier inversion
+= Fourier inversion
+
+frequency
+= frequency
+
+amplitude
+= amplitude
+
+decay
+= decay
+
+Gaussian
+= Gaussian
+
+delta function
+= delta function
+
+sifting property
+= sifting property
+
+Heaviside step function
+= Heaviside step function
+
+impulse
+= impulse
+
+impulse response
+= impulse response
+
+Laplace transform
+= Laplace transform
+
+convolution
+= convolution
+
+fundamental solution
+= fundamental solution
+
+heat kernel
+= heat kernel
+
+Poisson kernel
+= Poisson kernel
+
+d'Alembert's formula
+= d'Alembert's formula
+
+left-/right-moving wave
+= left-/right-moving wave
+
+time shift
+= time shift
+
+\(s\)-shift
+= \(s\)-shift
+
+resonance
+= resonance
+
+differentiation under the integral sign
+= differentiation under the integral sign
+
+operator
+= operator
+
+// ---------- Corrections to the lecture notes ----------
+
+Corrections to the lecture notes
+= 讲义勘误
+
+讲义勘误 · with page numbers
+= 附讲义页码
+
+These places were checked against the pages of the lecture notes. This note uses the corrected versions. The main results of the lecture notes are all right.
+= 这些地方都对照讲义的原页检查过。这份笔记用的是改正后的版本。讲义的主要结果都没有问题。
+
+**p. 5 (L1, logistic).** “\(1\lt y(0)\lt4\)” and “\(1\lt y\lt4\)” should be \(0\lt y(0)\lt4\) and \(0\lt y\lt4\); “For \(0\lt y\), \(y'\) is negative” should be \(y\lt0\).
+= **第 5 页（L1，逻辑斯谛方程）。** “\(1\lt y(0)\lt4\)”和“\(1\lt y\lt4\)”应为 \(0\lt y(0)\lt4\) 和 \(0\lt y\lt4\)；“For \(0\lt y\), \(y'\) is negative”里应为 \(y\lt0\)。
+
+**p. 10 (L2, harvesting).** “larger than 4” and “between 1 and 4” should use 3, the carrying capacity.
+= **第 10 页（L2，捕捞）。** “larger than 4”和“between 1 and 4”里的 4 应为环境容纳量 3。
+
+**p. 12 (L3, tank).** The final answer is \(y=\frac12(3+7e^{-2t})\), not \(\frac12(3+Ae^{-2t})\).
+= **第 12 页（L3，水箱）。** 最后的答案是 \(y=\frac12(3+7e^{-2t})\)，不是 \(\frac12(3+Ae^{-2t})\)。
+
+**p. 26 (L6).** “since our matrix is diagonalizable” should read “is not diagonalizable”.
+= **第 26 页（L6）。** “since our matrix is diagonalizable”应为“is not diagonalizable”。
+
+**p. 27 (L6).** The determinant expands as \(e^{2t}+2te^{2t}-2te^{2t}=e^{2t}\).
+= **第 27 页（L6）。** 行列式展开后是 \(e^{2t}+2te^{2t}-2te^{2t}=e^{2t}\)。
+
+**p. 36 (L7).** \(W(e^{-t},e^{2t})\): the middle step is \(2e^t-(-e^t)\). \(W(e^{-t}\cos3t,e^{-t}\sin3t)=3e^{-2t}\), not \(6e^{-2t}\).
+= **第 36 页（L7）。** \(W(e^{-t},e^{2t})\)：中间一步是 \(2e^t-(-e^t)\)。\(W(e^{-t}\cos3t,e^{-t}\sin3t)=3e^{-2t}\)，不是 \(6e^{-2t}\)。
+
+**p. 38 (L8 warm-up).** \(y'=6c_1e^{6t}+c_2e^{6t}+6c_2te^{6t}\): the last term needs \(t\).
+= **第 38 页（L8 热身题）。** \(y'=6c_1e^{6t}+c_2e^{6t}+6c_2te^{6t}\)：最后一项要有 \(t\)。
+
+**p. 43 (L8).** The notes say critical damping returns to equilibrium more slowly than overdamping. It is the reverse: the slower root of an overdamped spring, \(\frac{-a+\sqrt{a^2-4\omega^2}}2\), is closer to 0 than the critical root \(-\omega\).
+= **第 43 页（L8）。** 讲义说临界阻尼回到平衡比过阻尼慢。其实正好相反：过阻尼弹簧较慢的那个根 \(\frac{-a+\sqrt{a^2-4\omega^2}}2\) 比临界阻尼的根 \(-\omega\) 更接近 0。
+
+**p. 46 (L9).** \(D^2-2D-15=(D-5)(D+3)\), not \((D+5)(D-3)\); “the result of \((D-3)y\)” should be \((D+3)y\).
+= **第 46 页（L9）。** \(D^2-2D-15=(D-5)(D+3)\)，不是 \((D+5)(D-3)\)；“the result of \((D-3)y\)”里应为 \((D+3)y\)。
+
+**p. 50 (L10).** “the overall coefficient of \(\cos2t\) to be 1” should be 377.
+= **第 50 页（L10）。** “the overall coefficient of \(\cos2t\) to be 1”里的 1 应为 377。
+
+**p. 53 (L10).** “\(y_p''-2y_p'=15y_p\)” should be \(y_p''-2y_p'-15y_p=8Ae^{5t}\).
+= **第 53 页（L10）。** “\(y_p''-2y_p'=15y_p\)”应为 \(y_p''-2y_p'-15y_p=8Ae^{5t}\)。
+
+**p. 54 (L11 warm-up).** The real part is \(12e^{-2t}\cos t-4e^{-2t}\sin t\); the notes print \(e^{2t}\) in the last term, and the label under the brace says \(\cos3t\) for \(\cos t\).
+= **第 54 页（L11 热身题）。** 实部是 \(12e^{-2t}\cos t-4e^{-2t}\sin t\)；讲义把最后一项印成了 \(e^{2t}\)，花括号下面的标注把 \(\cos t\) 写成了 \(\cos3t\)。
+
+**p. 59 (L12 warm-up).** The \(c_2\) integrand is \(\frac1{4s}\cdot16\ln s\), not \(\frac s4\cdot16\ln s\); so \(G(t,s)=\frac{t^2}{4s}-\frac{s^3}{4t^2}\). The values of \(c_1\), \(c_2\), \(y_p\) are right.
+= **第 59 页（L12 热身题）。** \(c_2\) 的被积函数是 \(\frac1{4s}\cdot16\ln s\)，不是 \(\frac s4\cdot16\ln s\)；所以 \(G(t,s)=\frac{t^2}{4s}-\frac{s^3}{4t^2}\)。\(c_1\)、\(c_2\)、\(y_p\) 的值是对的。
+
+**p. 69 (L14 warm-up, \(k=4\)).** Use \(a_0=1,\ a_1=0\); the notes say \(a_0=0,\ a_1=1\), then compute with \(a_0=1\).
+= **第 69 页（L14 热身题，\(k=4\)）。** 应取 \(a_0=1,\ a_1=0\)；讲义写的是 \(a_0=0,\ a_1=1\)，后面却用 \(a_0=1\) 计算。
+
+**p. 81 (end of L15).** \(\sin\frac{n\pi}2\) is 0 for even \(n\) and \(1,-1,1,\dots\) for \(n=1,3,5,\dots\); the notes say 1 for even \(n\) and \(-1\) for odd \(n\).
+= **第 81 页（L15 末尾）。** \(n\) 是偶数时 \(\sin\frac{n\pi}2\) 等于 0，\(n=1,3,5,\dots\) 时等于 \(1,-1,1,\dots\)；讲义说 \(n\) 是偶数时等于 1，\(n\) 是奇数时等于 \(-1\)。
+
+**p. 93 (L17, first wave example).** \(\frac22\int_0^1\) should be \(\frac21\int_0^1\).
+= **第 93 页（L17，波动方程的第一个例题）。** \(\frac22\int_0^1\) 应为 \(\frac21\int_0^1\)。
+
+**p. 94 (L17, second example).** \(b_nn\pi=2\int_0^15x\sin(n\pi x)\,dx\): the factor 2 is missing (the final \(b_n\) is right). The last paragraph's “\(u_t(x,0)=x\)” means \(5x\).
+= **第 94 页（L17，第二个例题）。** \(b_nn\pi=2\int_0^15x\sin(n\pi x)\,dx\)：讲义漏了因子 2（最后的 \(b_n\) 是对的）。最后一段的“\(u_t(x,0)=x\)”指的是 \(5x\)。
+
+**p. 106 (L19, Example 3).** The transform of \(e^{-a|x|}\) is \(\frac{2a}{a^2+s^2}\), not \(\frac{2s}{a^2+s^2}\).
+= **第 106 页（L19，例 3）。** \(e^{-a|x|}\) 的变换是 \(\frac{2a}{a^2+s^2}\)，不是 \(\frac{2s}{a^2+s^2}\)。
+
+**p. 108 (L20).** "\(e^{-isx}\,ex\)" should read \(e^{-isx}\,dx\).
+= **第 108 页（L20）。** “\(e^{-isx}\,ex\)”应为 \(e^{-isx}\,dx\)。
+
+**pp. 110, 112, 135.** In the inversion formula the integral is over \(s\), so it ends in \(ds\), not \(dx\).
+= **第 110、112、135 页。** 逆变换公式是对 \(s\) 积分，所以结尾是 \(ds\)，不是 \(dx\)。
+
+**p. 124 (L22).** The line deriving the \(t\)-rule starts \(\mathcal L[f(t)]=\int tf(t)e^{-st}dt\); the left side should be \(\mathcal L[t\,f(t)]\).
+= **第 124 页（L22）。** 推导 \(t\) 规则的那一行，开头是 \(\mathcal L[f(t)]=\int tf(t)e^{-st}dt\)；左边应为 \(\mathcal L[t\,f(t)]\)。
+
+**p. 124 (L23 warm-up).** \(e^{ib}e^{-st}\) should be \(e^{ibt}e^{-st}\).
+= **第 124 页（L23 热身题）。** \(e^{ib}e^{-st}\) 应为 \(e^{ibt}e^{-st}\)。
+
+**p. 129 (L24 warm-up).** Both final formulas have \(+\cos[\omega(t-1)]\); it should be \(-\cos[\omega(t-1)]\).
+= **第 129 页（L24 热身题）。** 最后两个公式里写的都是 \(+\cos[\omega(t-1)]\)；应为 \(-\cos[\omega(t-1)]\)。
+
+**pp. 132–133 (L24).** The impulse responses should carry the factor \(H(t-t_0)\): the system is at rest before the kick.
+= **第 132–133 页（L24）。** 冲激响应应该带上因子 \(H(t-t_0)\)：冲击之前系统是静止的。
+
+**p. 137 (L25).** \(e^{-2t(t-s)}\) should be \(e^{-2(t-s)}\).
+= **第 137 页（L25）。** \(e^{-2t(t-s)}\) 应为 \(e^{-2(t-s)}\)。
+
+**p. 138 (L25).** The heat equation is written \(u_t=\alpha^2t\,u_{xx}\); it is \(u_t=\alpha^2u_{xx}\). In the convolution formula, the integral should end in \(ds\), not \(dx\).
+= **第 138 页（L25）。** 热方程写成了 \(u_t=\alpha^2t\,u_{xx}\)；正确的是 \(u_t=\alpha^2u_{xx}\)。卷积公式里，积分应以 \(ds\) 结尾，不是 \(dx\)。
+
+The lecture notes of MATH 18500, University of Chicago, fall 2026.
+= MATH 18500（University of Chicago，2026 年秋季）的讲义。

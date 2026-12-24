@@ -27,7 +27,7 @@
 
 ③ both look like \(e^{2t}\) × (bounded terms in \(\cos3t\), \(\sin3t\))
 
-**So:** \(|\mathbf{x}(t)|=e^{2t}\cdot(\text{bounded})\to\infty\) unless \(c_1=c_2=0\)
+**So:** \(|\mathbf{x}(t)|=e^{2t}\cdot(\text{periodic, never }0)\to\infty\) unless \(c_1=c_2=0\)
 
 !copy **Rule:** \(\mathrm{Re}\,\lambda\) decides grow (\(\gt0\)) or decay (\(\lt0\)); \(\mathrm{Im}\,\lambda\) only sets how fast it turns
 

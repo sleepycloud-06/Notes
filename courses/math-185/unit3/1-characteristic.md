@@ -155,7 +155,9 @@ homogeneous \(\Leftrightarrow f=0\) · \(T(y)=y''+ay'+by\) is linear ⇒ \(y=y_p
 
 ## [copy] In your notebook | 7.8 · the lecture in short
 ### y″ + ay′ + by = 0: roots of r² + ar + b
-\(r_1\ne r_2\)\(y=c_1e^{r_1t}+c_2e^{r_2t}\) \(\alpha\pm i\beta\)\(y=e^{\alpha t}(c_1\cos\beta t+c_2\sin\beta t)\) \(r\) twice\(y=(c_1+c_2t)\,e^{rt}\)
+\(r_1\ne r_2\) :: \(y=c_1e^{r_1t}+c_2e^{r_2t}\)
+\(\alpha\pm i\beta\) :: \(y=e^{\alpha t}(c_1\cos\beta t+c_2\sin\beta t)\)
+\(r\) twice :: \(y=(c_1+c_2t)\,e^{rt}\)
 
 ### The main points
 - as a system: \(\left(\begin{smallmatrix}0&1\\-b&-a\end{smallmatrix}\right)\), same characteristic polynomial

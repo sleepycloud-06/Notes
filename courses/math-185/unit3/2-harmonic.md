@@ -81,7 +81,7 @@
 
 **Check:** rule of [6.7](https://sleepycloud-06.github.io/Notes/courses/math-185/unit2-systems.html#s3-c8): matrix \(\left(\begin{smallmatrix}0&1\\-\omega^2&0\end{smallmatrix}\right)\), \(c=-\omega^2\lt0\) ⇒ clockwise
 
-- **Read:** top half: moving right · bottom half: moving left · on the \(y\)-axis: fastest (passing equilibrium)
+- **Read:** top half: moving right · bottom half: moving left · on the vertical axis (\(y=0\)): fastest (passing equilibrium)
 
 Picture: closed curves around the origin, like the center in [6.7](https://sleepycloud-06.github.io/Notes/courses/math-185/unit2-systems.html#s3-c8)
 
@@ -180,7 +180,10 @@ Picture: closed curves around the origin, like the center in [6.7](https://sleep
 
 ## [copy] In your notebook | 8.8 · the lecture in short
 ### Spring y″ + ay′ + ω²y = 0
-\(a=0\)\(c_1\cos\omega t+c_2\sin\omega t\) \(=A\sin(\omega t+\varphi)\) \(a\gt2\omega\)overdamped \(a=2\omega\)critically damped \(a\lt2\omega\)underdamped, period \(\frac{4\pi}{\sqrt{4\omega^2-a^2}}\)
+\(a=0\) :: \(c_1\cos\omega t+c_2\sin\omega t=A\sin(\omega t+\varphi)\)
+\(a\lt2\omega\) :: underdamped, period \(\displaystyle\frac{4\pi}{\sqrt{4\omega^2-a^2}}\)
+\(a=2\omega\) :: critically damped
+\(a\gt2\omega\) :: overdamped
 
 ### The main points
 - IVP: \(y(0)\) and \(y'(0)\); differentiate the general solution first

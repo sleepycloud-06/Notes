@@ -56,7 +56,7 @@ Explained from the beginning: [Unit 2, section 1](https://sleepycloud-06.github.
 
 ⑤ 名称按讲义：两个同号的不同实根叫 proper node，只有一个特征向量的重根叫 improper node；讲义有时也把鞍点叫 saddle node、把中心叫 center node。考试写 saddle、spiral、node 这些词就够了。
 
-⑧ 鞍点：轨线沿着稳定的特征线进来，沿着不稳定的特征线出去。结点：靠近原点时轨线和 \(|\lambda|\) 较小的那条特征线相切。螺旋：旋转方向不能猜，要在一个点上算 \(\mathbf{x}'\)。
+⑧ 鞍点：轨线沿着稳定的特征直线进来，沿着不稳定的特征直线出去。结点：靠近原点时轨线和 \(|\lambda|\) 较小的那条特征直线相切。螺旋：旋转方向不能猜，要在一个点上算 \(\mathbf{x}'\)。
 
 ## Traps
 - **Wrong:** classifying by the trace alone. **Right:** check \(\det\) first (\(\det\lt0\) is always a saddle).
