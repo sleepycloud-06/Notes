@@ -642,6 +642,7 @@ window.CATALOG = {
           "file": "ch9-structures.html",
           "title": "Mass Spectra and Solving Structures",
           "covers": "Solomons chapter 9, second half: the molecular ion, isotopes and exact mass, fragmentation and the McLafferty rearrangement, GC/MS and electrospray, and combining IR, NMR and mass spectra into one structure.",
+          "zh": "Solomons 第 9 章后半：分子离子、同位素和精确质量，碎裂和 McLafferty 重排，GC/MS 和电喷雾，以及把 IR、NMR 和质谱合起来定出一个结构。",
           "topics": ["mass spectrometry", "molecular ion", "base peak", "nitrogen rule", "isotope patterns", "high-resolution mass", "fragmentation", "alpha cleavage", "McLafferty rearrangement", "tropylium ion", "GC/MS", "electrospray", "structure elucidation", "Mosher ester", "enantiomeric excess", "质谱", "结构解析", "分子离子峰"],
           "updated": "2026-12-23"
         },
@@ -649,6 +650,7 @@ window.CATALOG = {
           "file": "ch10-radicals.html",
           "title": "Radical Reactions",
           "covers": "Solomons chapter 10: homolysis and half arrows, bond dissociation energies, radical halogenation and its selectivity, allylic and benzylic bromination, anti-Markovnikov addition of HBr, polymers, oxygen and antioxidants. Honors: tin hydride chemistry, cyclizations and radical clocks.",
+          "zh": "Solomons 第 10 章：均裂和半箭头，键解离能，自由基卤代及其选择性，烯丙位和苄位溴代，HBr 的反 Markovnikov 加成，聚合物，氧和抗氧化剂。荣誉：氢化锡化学、环化和自由基钟。",
           "topics": ["radicals", "homolysis", "bond dissociation energy", "chain reaction", "initiation", "propagation", "radical halogenation", "selectivity", "Hammond postulate", "NBS", "allylic bromination", "benzylic bromination", "anti-Markovnikov", "peroxides", "polymerization", "tributyltin hydride", "Barton–McCombie", "radical clock", "autoxidation", "antioxidants", "自由基", "链反应", "键解离能"],
           "updated": "2026-12-23"
         },
@@ -656,6 +658,7 @@ window.CATALOG = {
           "file": "ch11-alcohols.html",
           "title": "Alcohols, Ethers and Epoxides",
           "covers": "Solomons chapter 11: alcohols as acids and as substrates, halides from HX, PBr3 and SOCl2, tosylates and mesylates, POCl3, the Williamson synthesis, silyl ethers, ether cleavage, making and opening epoxides, crown ethers. Honors: Mitsunobu, Sharpless epoxidation, trans-diaxial opening, neighboring groups, pinacol rearrangement.",
+          "zh": "Solomons 第 11 章：醇作为酸和底物，用 HX、PBr3 和 SOCl2 制备卤代物，对甲苯磺酸酯和甲磺酸酯，POCl3，Williamson 合成，硅醚，醚的断裂，环氧化物的制备和开环，冠醚。荣誉：Mitsunobu、Sharpless 环氧化、反式双直立开环、邻基参与、频哪醇重排。",
           "topics": ["alcohols", "ethers", "epoxides", "alkoxides", "PBr3", "SOCl2", "tosylate", "mesylate", "triflate", "POCl3", "Williamson ether synthesis", "silyl ethers", "protecting groups", "peracids", "Sharpless epoxidation", "epoxide opening", "anti dihydroxylation", "crown ethers", "Mitsunobu", "neighboring group participation", "pinacol rearrangement", "thiols", "醇", "醚", "环氧化物", "保护基"],
           "updated": "2026-12-23"
         },
@@ -663,6 +666,7 @@ window.CATALOG = {
           "file": "ch12-carbonyls.html",
           "title": "Alcohols from Carbonyl Compounds",
           "covers": "Solomons chapter 12: the carbonyl group, reduction with NaBH4 and LiAlH4, oxidation of alcohols (Swern, chromic acid, PCC), organolithium and Grignard reagents, planning an alcohol synthesis, protecting groups. Honors: Felkin–Anh and chelation, enantioselective reduction, cuprates, cerium, Weinreb amides.",
+          "zh": "Solomons 第 12 章：羰基，用 NaBH4 和 LiAlH4 还原，醇的氧化（Swern、铬酸、PCC），有机锂试剂和格氏试剂，规划醇的合成，保护基。荣誉：Felkin–Anh 和螯合、对映选择性还原、有机铜锂、铈、Weinreb 酰胺。",
           "topics": ["carbonyl group", "oxidation level", "NaBH4", "LiAlH4", "DIBAL", "Swern oxidation", "chromic acid", "PCC", "Dess–Martin", "Grignard reagents", "organolithium", "retrosynthesis", "disconnection", "Bürgi–Dunitz angle", "Felkin–Anh model", "chelation control", "CBS reduction", "organocuprates", "Weinreb amide", "羰基", "格氏试剂", "氧化还原", "逆合成分析"],
           "updated": "2026-12-23"
         },
@@ -670,6 +674,7 @@ window.CATALOG = {
           "file": "ch13-conjugation.html",
           "title": "Conjugation and the Diels–Alder Reaction",
           "covers": "Solomons chapter 13: allyl radical and cation, resonance rules, dienes, molecular orbitals of butadiene, UV–Vis, 1,2- and 1,4-addition, kinetic and thermodynamic control, the Diels–Alder reaction. Honors: Hückel for chains, Woodward–Fieser rules, frontier orbitals, regiochemistry, hetero- and intramolecular Diels–Alder reactions.",
+          "zh": "Solomons 第 13 章：烯丙基自由基和正离子，共振规则，二烯，丁二烯的分子轨道，紫外–可见光谱，1,2- 和 1,4-加成，动力学与热力学控制，Diels–Alder 反应。荣誉：链的 Hückel 方法、Woodward–Fieser 规则、前线轨道、区域化学、杂原子和分子内 Diels–Alder 反应。",
           "topics": ["conjugation", "allyl system", "resonance structures", "HOMO and LUMO", "butadiene molecular orbitals", "Hückel", "UV–Vis", "Beer–Lambert", "Woodward–Fieser", "1", "2- and 1", "4-addition", "kinetic control", "thermodynamic control", "Diels–Alder", "endo rule", "dienophile", "regiochemistry", "共轭", "分子轨道", "紫外可见光谱", "动力学控制", "狄尔斯–阿尔德反应"],
           "updated": "2026-12-23"
         },
@@ -677,6 +682,7 @@ window.CATALOG = {
           "file": "pericyclic.html",
           "title": "Pericyclic Reactions",
           "covers": "Honors note for Solomons Special Topic D: electrocyclic reactions, cycloadditions, sigmatropic shifts (Cope, Claisen), ene reactions, the Woodward–Hoffmann rules from frontier orbitals, aromatic transition states and correlation diagrams, with vitamin D, ozonolysis and thymine dimers as examples.",
+          "zh": "对应 Solomons 专题 D 的荣誉笔记：电环化反应、环加成、σ 迁移（Cope、Claisen）、ene 反应，由前线轨道得出的 Woodward–Hoffmann 规则，芳香过渡态和相关图，以维生素 D、臭氧化和胸腺嘧啶二聚体为例。",
           "topics": ["pericyclic reactions", "Woodward–Hoffmann rules", "conrotatory", "disrotatory", "electrocyclic", "Nazarov cyclization", "[2+2] cycloaddition", "1", "3-dipolar cycloaddition", "click chemistry", "sigmatropic rearrangement", "Cope", "Claisen", "ene reaction", "orbital symmetry", "vitamin D", "周环反应", "分子轨道对称守恒", "电环化", "σ迁移", "克莱森重排"],
           "updated": "2026-12-23"
         },
@@ -684,6 +690,7 @@ window.CATALOG = {
           "file": "ch14-aromaticity.html",
           "title": "Aromatic Compounds",
           "covers": "Solomons chapter 14: benzene, names, stability, molecular orbitals, Hückel's rule, annulenes, ring current and NMR, aromatic ions, fused rings, fullerenes, heterocycles, aromatic compounds in biochemistry and their spectra. Honors: Hückel energies of rings, antiaromaticity, Möbius and excited-state rules, Clar sextets, tautomers of heterocycles.",
+          "zh": "Solomons 第 14 章：苯、命名、稳定性、分子轨道、Hückel 规则、轮烯、环电流和 NMR、芳香离子、稠环、富勒烯、杂环、生物化学中的芳香化合物及其谱图。荣誉：环的 Hückel 能量、反芳香性、Möbius 和激发态规则、Clar 六隅体、杂环的互变异构体。",
           "topics": ["aromaticity", "benzene", "Hückel's rule", "polygon-and-circle method", "Frost circle", "antiaromatic", "annulenes", "ring current", "cyclopentadienyl anion", "tropylium", "naphthalene", "azulene", "fullerene", "pyridine", "pyrrole", "imidazole", "Clar sextet", "芳香性", "休克尔规则", "反芳香性", "杂环", "环电流"],
           "updated": "2026-12-23"
         },
@@ -691,6 +698,7 @@ window.CATALOG = {
           "file": "ch15-aromatics.html",
           "title": "Reactions of Aromatic Compounds",
           "covers": "Solomons chapter 15: electrophilic aromatic substitution (halogenation, nitration, sulfonation, Friedel–Crafts), directing and activating effects, side chains, synthesis planning, SNAr, benzyne, Birch reduction. Honors: isotope effect, partial rate factors, Hammett equation, naphthalene and heteroaromatic rings, directed lithiation.",
+          "zh": "Solomons 第 15 章：亲电芳香取代（卤化、硝化、磺化、Friedel–Crafts），定位和活化效应，侧链，合成规划，SNAr，苯炔，Birch 还原。荣誉：同位素效应、分速度因数、Hammett 方程、萘和杂芳环、定向锂化。",
           "topics": ["electrophilic aromatic substitution", "arenium ion", "nitration", "sulfonation", "Friedel–Crafts", "Clemmensen", "Wolff–Kishner", "directing effects", "ortho-para directors", "meta directors", "blocking groups", "SNAr", "Meisenheimer", "benzyne", "Birch reduction", "Hammett equation", "naphthalene", "pyridine", "亲电芳香取代", "傅–克反应", "定位效应", "苯炔"],
           "updated": "2026-12-23"
         },
@@ -698,6 +706,7 @@ window.CATALOG = {
           "file": "ch16-aldehydes.html",
           "title": "Aldehydes and Ketones",
           "covers": "Solomons chapter 16: making aldehydes and ketones, nucleophilic addition in base and in acid, hemiacetals and acetals, thioacetals, imines, oximes, hydrazones, enamines, cyanohydrins, Wittig and Horner–Wadsworth–Emmons reactions, oxidation of aldehydes, Baeyer–Villiger oxidation, spectra. Honors: hydrate equilibria, anomeric effect, dithianes and umpolung, Beckmann rearrangement, reductive amination, sulfur ylides, Cannizzaro reaction.",
+          "zh": "Solomons 第 16 章：制备醛和酮，碱性和酸性条件下的亲核加成，半缩醛和缩醛，硫缩醛，亚胺、肟、腙、烯胺，氰醇，Wittig 和 Horner–Wadsworth–Emmons 反应，醛的氧化，Baeyer–Villiger 氧化，谱图。荣誉：水合平衡、端基异构效应、二噻烷和极性翻转、Beckmann 重排、还原胺化、硫叶立德、Cannizzaro 反应。",
           "topics": ["aldehydes", "ketones", "nucleophilic addition", "hydrate", "hemiacetal", "acetal", "protecting group", "thioacetal", "Raney nickel", "dithiane", "umpolung", "imine", "oxime", "hydrazone", "enamine", "iminium ion", "cyanohydrin", "Wittig reaction", "ylide", "Horner–Wadsworth–Emmons", "Baeyer–Villiger", "Tollens", "Beckmann rearrangement", "anomeric effect", "醛", "酮", "缩醛", "亚胺", "维蒂希反应", "极性翻转"],
           "updated": "2026-12-23"
         },
@@ -705,6 +714,7 @@ window.CATALOG = {
           "file": "synthesis.html",
           "title": "Synthesis workshop",
           "covers": "How to plan a synthesis: counting carbons, retrosynthetic cuts, the disconnections of the course, protecting groups, the order of steps on a benzene ring, stereochemistry, and twelve worked problems with full answers.",
+          "zh": "怎样规划合成：数碳、逆合成切断、这门课的切断方式、保护基、苯环上步骤的次序、立体化学，以及十二道带完整解答的题。",
           "topics": ["retrosynthesis", "synthesis planning", "disconnection", "synthon", "protecting groups", "order of steps", "multistep synthesis", "合成", "逆合成分析", "多步合成", "保护基"],
           "updated": "2026-12-23"
         },
@@ -712,6 +722,7 @@ window.CATALOG = {
           "file": "reactions.html",
           "title": "All reactions, sorted by what you want",
           "covers": "Every reaction of chapters 9 to 16 in tables, sorted by what you want to make: alkanes and alkenes, alkyl halides, alcohols, ethers and epoxides, aldehydes and ketones, acids, amines, benzene rings, rings. With the reactions that change a group without changing the oxidation level, and the ones that protect it.",
+          "zh": "第 9 到 16 章的每个反应，按你想制备的东西列成表：烷烃和烯烃、卤代烷、醇、醚和环氧化物、醛和酮、酸、胺、苯环、环。还有改变基团而不改变氧化级的反应，以及保护基团的反应。",
           "topics": ["reaction tables", "reagents", "functional group interconversion", "summary", "review", "protecting groups", "oxidation levels", "反应总表", "试剂", "官能团转化", "复习"],
           "updated": "2026-12-23"
         }

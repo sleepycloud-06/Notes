@@ -1,0 +1,1374 @@
+// The Chinese of chem-221/ch9-structures.html: a text of the note, and below it its Chinese. See AGENTS.md, “English and Chinese”.
+
+Chem 221 / 231 · Study note · Chapter 9, part 2
+= Chem 221 / 231 · 学习笔记 · 第 9 章，第 2 部分
+
+Mass Spectra and Solving Structures
+= 质谱与结构解析
+
+How heavy is it, which pieces does it break into, and what do all the spectra say together? The first half of this note is about weighing molecules. The second half is detective work, the most practical skill of the whole chapter.
+= 它有多重，碎裂成哪些碎片，所有谱图合起来又说明什么？这篇笔记的前一半讲怎样称量分子。后一半是侦探工作，也是整章最实用的本领。
+
+Built from Solomons, Organic Chemistry, 13e, sections 9.9–9.15. Cards marked Honors go beyond the book.
+= 根据 Solomons, Organic Chemistry, 13e 第 9.9–9.15 节编写。标着“荣誉”的卡片超出了教材。
+
+**You need** [NMR Spectroscopy](https://sleepycloud-06.github.io/Notes/courses/chem-221/ch9-nmr.html), the infrared bands of Chem 220, Chapter 2, and degrees of unsaturation.
+= **你需要** [核磁共振谱](https://sleepycloud-06.github.io/Notes/courses/chem-221/ch9-nmr.html)、Chem 220 第 2 章的红外谱带，以及不饱和度。
+
+**By the end** you can find the formula from a mass spectrum, explain its main peaks with structures, and solve an unknown from IR, mass and NMR data in a fixed order of steps.
+= **学完之后**，你能从质谱求出分子式，用结构解释主要的峰，并按固定的步骤，用 IR、质谱和 NMR 数据解出一个未知物。
+
+**New kind of arrow:** when a bond breaks into two radicals, each electron goes its own way. A **half arrow** (one barb) shows one electron. Chapter 10 uses it on every page.
+= **一种新的箭头：** 键断裂成两个自由基时，每个电子各走各的路。**半箭头**（half arrow，只有一个倒钩）表示一个电子。第 10 章每一页都会用到它。
+
+// ---------- Weighing a molecule ----------
+
+Weighing a molecule
+= 称量一个分子
+
+Solomons 9.9–9.11 · the molecular ion
+= Solomons 9.9–9.11 · 分子离子
+
+What the instrument does
+= 仪器做了什么
+
+You cannot put a single molecule on a balance. But you can give it a charge and see how strongly a field bends its path. A light ion bends easily, a heavy one hardly at all. That is **mass spectrometry**, MS.
+= 你没法把单个分子放到天平上。但你可以让它带上电荷，看电磁场使它的路径弯曲多少。轻的离子容易弯，重的几乎不弯。这就是**质谱法**（mass spectrometry，MS）。
+
+1. Hit
+= 1. 撞击
+
+a fast electron
+= 一个快电子
+
+knocks one out:
+= 打出一个电子：
+
+2. Break
+= 2. 碎裂
+
+some ions fall
+= 一些离子碎成
+
+into a cation
+= 一个正离子
+
+and a radical
+= 和一个自由基
+
+3. Sort
+= 3. 分选
+
+a field bends light
+= 场使轻离子
+
+ions more than
+= 比重离子
+
+heavy ones
+= 弯得更多
+
+4. Count
+= 4. 计数
+
+a detector counts
+= 检测器数出
+
+the ions of
+= 离子的个数，
+
+each <tspan font-style="italic">m</tspan>/<tspan font-style="italic">z</tspan>
+= 按 <tspan font-style="italic">m</tspan>/<tspan font-style="italic">z</tspan> 分
+
+The classical method: electron impact ionization, EI.
+= 经典的方法：电子轰击电离，EI。
+
+A beam of fast electrons hits the molecule, which is a gas in a vacuum. The electron does not stick to it. It knocks another electron *out*. What remains is the **molecular ion**, M^{+•}: the whole molecule, minus one electron. It has a positive charge *and* an unpaired electron. Such a species is called a **radical cation**.
+= 分子是真空中的气体，一束快电子打到它上面。电子并不附着上去，而是把另一个电子打*出来*。剩下的就是**分子离子**（molecular ion）M^{+•}：整个分子，少了一个电子。它带正电荷，*又*有一个未成对电子。这样的物种叫作**自由基正离子**（radical cation）。
+
+An electron is about 1/1800 of a hydrogen atom, so M^{+•} weighs the same as the molecule.
+= 电子的质量约为氢原子的 1/1800，所以 M^{+•} 和分子一样重。
+
+The beam brings far more energy than is needed: 70 electron volts, about 1600 kcal/mol, when bonds cost about 90. So many molecular ions break within a millionth of a second. Every break gives a cation and a neutral piece. *Only the cations are seen.* The neutral pieces fly on without being bent and are lost.
+= 电子束带来的能量远远超过所需：70 电子伏，约 1600 kcal/mol，而断一根键只要约 90。所以许多分子离子在百万分之一秒内就碎裂了。每次碎裂给出一个正离子和一个中性碎片。*只有正离子能被看到。* 中性碎片不会偏转，直接飞走，就此丢失。
+
+Which electron goes?
+= 走的是哪个电子？
+
+The one that is held most loosely. Lone pairs are held more loosely than π electrons, and these more loosely than the electrons of single bonds:
+= 束缚得最松的那个。孤对电子比 π 电子束缚得松，π 电子又比单键的电子松：
+
+lone pair first
+= 先是孤对电子
+
+then π
+= 再是 π
+
+σ last
+= 最后是 σ
+
+So we draw the charge of the molecular ion on N or O if there is one, else on a double bond. In an alkane any of the σ bonds may be the one that lost an electron, and we write [{C8H18}]^{+•} in brackets. This matters soon, because most breaks begin next to the place where the electron is missing.
+= 所以，如果有 N 或 O，我们就把分子离子的电荷画在它上面，否则画在双键上。在烷烃里，失去电子的可能是任何一根 σ 键，我们就写成方括号 [{C8H18}]^{+•}。这一点马上就重要了，因为大多数碎裂都从缺少电子的地方旁边开始。
+
+Reading the spectrum
+= 读质谱图
+
+Butanone, M = 72
+= 丁酮，M = 72
+
+base peak
+= 基峰
+
+Horizontal: mass divided by charge, *m*/*z*. As *z* is almost always 1, read it as mass. Vertical: number of ions, with the tallest peak set to 100.
+= 横轴：质量除以电荷，*m*/*z*。*z* 几乎总是 1，所以把它当作质量来读。纵轴：离子的数目，最高的峰定为 100。
+
+The **molecular ion** is at the right end (apart from tiny isotope peaks): 72, the mass of the molecule. It gives you the molar mass for free.
+= **分子离子**在最右端（除了很小的同位素峰）：72，即分子的质量。你白白得到了摩尔质量。
+
+The **base peak** is the tallest one, here 43. It belongs to the ion that forms most easily or lives longest. It is *not* necessarily the molecule.
+= **基峰**（base peak）是最高的那个，这里是 43。它属于最容易形成或寿命最长的离子。它*不一定*是分子。
+
+The peaks between are **fragments**. The difference to M tells what was lost: 72 − 43 = 29, an ethyl radical.
+= 中间的峰是**碎片**。与 M 的差说明失去了什么：72 − 43 = 29，一个乙基自由基。
+
+Sometimes the molecular ion is missing, because every single one has broken. This is common with alcohols, with branched alkanes and with *tert*-butyl compounds. Then the heaviest peak is already a fragment, and the methods of section 4 help.
+= 有时没有分子离子，因为它们全都碎了。醇、带支链的烷烃和*叔*丁基化合物常常如此。这时最重的峰已经是碎片，第 4 节的方法会有帮助。
+
+Odd or even? The nitrogen rule
+= 奇数还是偶数？氮规则
+
+**An odd molar mass means an odd number of nitrogen atoms.** An even mass means none, or two, or four.
+= **摩尔质量是奇数，表示氮原子的个数是奇数。** 是偶数，表示没有氮，或有两个、四个。
+
+Here is why. Hydrogen has mass 1 and forms one bond. Carbon and oxygen have even masses and form an even number of bonds. As long as only these are present, the number of H is even, and so is the total mass. Nitrogen breaks the pattern: its mass, 14, is even, but it forms *three* bonds, so each N brings one extra H. Halogens fit in as well, because they have odd masses and one bond, just like hydrogen.
+= 原因如下。氢的质量是 1，形成一根键。碳和氧的质量是偶数，形成偶数根键。只要只有这些原子，H 的个数就是偶数，总质量也是偶数。氮打破了这个规律：它的质量 14 是偶数，却形成*三*根键，所以每个 N 带来一个额外的 H。卤素也符合规律，因为它们和氢一样，质量是奇数，只有一根键。
+
+60: no N
+= 60：没有 N
+
+59: one N
+= 59：一个 N
+
+60: two N
+= 60：两个 N
+
+For *fragments* the rule turns around. A piece that has lost one radical, such as 43 from 72, has an odd mass and *no* nitrogen. So even-numbered fragments are rare without N, and they deserve attention: either there is nitrogen in them, or a whole stable molecule was lost (section 3).
+= 对*碎片*，规则正好反过来。失去了一个自由基的碎片，如 72 变成的 43，质量是奇数，却*没有*氮。所以没有 N 时，偶数的碎片很少见，值得注意：要么里面有氮，要么失去的是一个完整的稳定分子（第 3 节）。
+
+What does M = 73 tell you?
+= M = 73 告诉你什么？
+
+Odd: one nitrogen (or three). Take away N: 73 − 14 = 59. With four carbons, 48, there remain 11 hydrogens: **{C4H11N}**. A saturated acyclic amine with four carbons has 2 · 4 + 3 = 11 H, so there is no ring and no double bond. If the IR shows a C=O, use three carbons and one oxygen instead: **{C3H7NO}**, for example *N*,*N*-dimethylformamide.
+= 奇数：一个氮（或三个）。减去 N：73 − 14 = 59。如果有四个碳，48，剩下 11 个氢：**{C4H11N}**。四个碳的饱和链状胺有 2 · 4 + 3 = 11 个 H，所以没有环，也没有双键。如果 IR 显示 C=O，就改用三个碳和一个氧：**{C3H7NO}**，例如 *N*,*N*-二甲基甲酰胺。
+
+How much energy is left over?
+= 剩下多少能量？
+
+Removing an electron from an organic molecule takes 8 to 11 eV. Only a part of the 70 eV of the beam is handed over, typically a few eV more than needed. But 1 eV is 23 kcal/mol, so even 4 eV of excess are more than a C–C bond costs, and they spread over all the vibrations of the ion. That is why the pattern of fragments is so regular. It does not depend on where the electron hit. The ion has time to spread its energy, and then the easiest reactions win, exactly as in a hot flask. You can use everything you know about the stability of cations and radicals. If the beam is turned down to 15 eV, most fragments disappear and M^{+•} grows.
+= 从有机分子里打出一个电子需要 8 到 11 eV。电子束的 70 eV 只有一部分传过去，通常比所需的多几个 eV。但 1 eV 就是 23 kcal/mol，所以哪怕多出 4 eV，也超过断开一根 C–C 键的代价，而且这些能量会散布到离子的所有振动里。所以碎片的图样很有规律：它与电子打在哪里无关。离子有时间把能量分散开，然后最容易的反应获胜，和加热的烧瓶里完全一样。你所知道的关于正离子和自由基稳定性的一切都用得上。如果把电子束调低到 15 eV，大部分碎片消失，M^{+•} 增大。
+
+**"The tallest peak is the molecule."** The tallest is the base peak. The molecule is at the right end.
+= **“最高的峰就是分子。”** 最高的是基峰。分子在最右端。
+
+**"The electron is added to the molecule."** It is knocked out. The ion is positive.
+= **“电子加到了分子上。”** 是打出来的。离子带正电。
+
+**Looking for the lost piece as a peak.** The neutral piece never appears. It is known only from the difference.
+= **在谱图里找失去的那一块。** 中性碎片从不出现。它只能从差值得知。
+
+**Using average atomic masses.** The instrument sees single atoms: chlorine is 35 or 37, never 35.5.
+= **使用平均原子质量。** 仪器看到的是单个原子：氯是 35 或 37，从来不是 35.5。
+
+The molecular ion
+= 分子离子
+
+a radical cation
+= 自由基正离子
+
+right end, the molar mass
+= 最右端，摩尔质量
+
+the tallest, set to 100
+= 最高的，定为 100
+
+lost piece
+= 失去的部分
+
+M minus fragment
+= M 减去碎片
+
+electron lost
+= 失去的电子
+
+lone pair first, then π, then σ
+= 先是孤对电子，再是 π，最后是 σ
+
+Nitrogen rule
+= 氮规则
+
+odd molar mass = odd number of N
+= 摩尔质量为奇数 = N 的个数为奇数
+
+fragments
+= 碎片
+
+normally odd; an even one contains N, or a whole molecule was lost
+= 通常是奇数；偶数的含有 N，或者失去了一个完整的分子
+
+What is the *m*/*z* of the molecular ion of (a) cyclohexanone (b) aniline (c) benzyl chloride (d) hexadeuterobenzene, {C6D6}?
+= 下列化合物的分子离子的 *m*/*z* 是多少？(a) 环己酮 (b) 苯胺 (c) 苄基氯 (d) 六氘代苯 {C6D6}
+
+(a) {C6H10O}: **98**. (b) {C6H7N}: **93**, odd, one N. (c) {C7H7Cl} with {^{35}Cl}: **126**, and 128 with {^{37}Cl}. (d) 6 × 12 + 6 × 2 = **84**.
+= (a) {C6H10O}：**98**。(b) {C6H7N}：**93**，奇数，一个 N。(c) 含 {^{35}Cl} 的 {C7H7Cl}：**126**，含 {^{37}Cl} 的是 128。(d) 6 × 12 + 6 × 2 = **84**。
+
+An unknown has M = 89 and an IR band at 1550 cm^−1 for a nitro group. Find the formula.
+= 一个未知物的 M = 89，IR 在 1550 cm^−1 有硝基的谱带。求分子式。
+
+Odd: one N. {NO2} is 46, so 43 remains: {C3H7}. **{C3H7NO2}**, a nitropropane.
+= 奇数：一个 N。{NO2} 是 46，剩下 43：{C3H7}。**{C3H7NO2}**，硝基丙烷。
+
+M = 74. Give three formulas with C, H and O that fit, and say how the IR spectrum would narrow them down.
+= M = 74。写出三个符合的、只含 C、H、O 的分子式，并说明 IR 谱怎样缩小范围。
+
+{C4H10O} (no unsaturation: alcohol with O–H at 3300, or ether without), {C3H6O2} (one: ester or acid with C=O near 1720) and {C2H2O3} (two). One look at 3300 and 1720 cm^−1 decides.
+= {C4H10O}（没有不饱和度：O–H 在 3300 的醇，或没有 O–H 的醚）、{C3H6O2}（一个：酯或酸，C=O 在 1720 附近）和 {C2H2O3}（两个）。看一眼 3300 和 1720 cm^−1 就能决定。
+
+Draw the molecular ion of (a) dimethyl sulfide (b) cyclohexene and say where the charge sits.
+= 画出下列化合物的分子离子，并说明电荷在哪里：(a) 二甲硫醚 (b) 环己烯
+
+(a) On sulfur, which loses one electron of a lone pair. (b) On the double bond, which loses a π electron.
+= (a) 在硫上，它失去孤对电子中的一个。(b) 在双键上，它失去一个 π 电子。
+
+The highest peak in the spectrum of an alcohol lies at 70, and there is a rather strong peak at 55. The IR and NMR spectra say {C5H12O}. Where is the molecular ion?
+= 某个醇的质谱里，最重的峰在 70，55 处还有一个相当强的峰。IR 和 NMR 谱说它是 {C5H12O}。分子离子在哪里？
+
+M would be 88, and it is missing. 70 = 88 − 18: the ion has lost water. 55 = 70 − 15: then a {CH3} radical. Alcohols lose water so easily that M^{+•} is often not seen at all.
+= M 应该是 88，它没有出现。70 = 88 − 18：离子失去了水。55 = 70 − 15：再失去一个 {CH3} 自由基。醇失水太容易，所以常常完全看不到 M^{+•}。
+
+// ---------- Isotopes and exact masses ----------
+
+Isotopes and exact masses
+= 同位素和精确质量
+
+Solomons 9.13 · from peaks to a formula
+= Solomons 9.13 · 从峰到分子式
+
+The peak next to M
+= M 旁边的峰
+
+Look closely at a molecular ion, and you find a small companion one unit higher, **M + 1**. It comes from molecules that contain one {^{13}C} atom. In nature 1.1% of all carbon is {^{13}C}. A molecule with one carbon has a 1.1% chance of containing one. With ten carbons there are ten chances: 11%.
+= 仔细看分子离子，你会发现高一个单位处有一个小伙伴，**M + 1**。它来自含有一个 {^{13}C} 原子的分子。自然界里 1.1% 的碳是 {^{13}C}。只有一个碳的分子，含有它的机会是 1.1%。有十个碳，就有十次机会：11%。
+
+number of C ≈ height of (M + 1) in % of M ÷ **1.1**
+= C 的个数 ≈（M + 1）的高度占 M 的百分比 ÷ **1.1**
+
+Counting carbons
+= 数碳
+
+M at 100 has a height of 24%, M + 1 at 101 has 1.6%. How many carbons?
+= 100 处的 M 高 24%，101 处的 M + 1 高 1.6%。有几个碳？
+
+1.6 ÷ 24 = 6.7% of M. 6.7 ÷ 1.1 = 6.1: **six carbons**. That leaves 100 − 72 = 28 for H and O: {C6H12O}. Always divide by M first. The percentages printed over the peaks refer to the base peak.
+= 1.6 ÷ 24 = M 的 6.7%。6.7 ÷ 1.1 = 6.1：**六个碳**。剩下 100 − 72 = 28 给 H 和 O：{C6H12O}。总是先除以 M。印在峰上方的百分比是相对于基峰的。
+
+The peak is small, so the number is good to about one carbon. Hydrogen and oxygen add almost nothing. Each N adds 0.4%.
+= 这个峰很小，所以结果大约准到一个碳。氢和氧几乎不增加什么。每个 N 增加 0.4%。
+
+Chlorine and bromine show themselves
+= 氯和溴会自己现身
+
+Two elements have a heavy isotope that is common, and two units heavier. Chlorine is 3/4 {^{35}Cl} and 1/4 {^{37}Cl}. Bromine is half {^{79}Br} and half {^{81}Br}. So their compounds have a large **M + 2** peak:
+= 有两种元素，重同位素很常见，而且重两个单位。氯是 3/4 {^{35}Cl} 和 1/4 {^{37}Cl}。溴是一半 {^{79}Br}、一半 {^{81}Br}。所以它们的化合物有很大的 **M + 2** 峰：
+
+The molecular ion region, with peaks two units apart.
+= 分子离子区，峰与峰相隔两个单位。
+
+**M and M + 2 as 3 : 1** means one Cl.
+= **M 和 M + 2 为 3 : 1**，表示一个 Cl。
+
+**M and M + 2 as 1 : 1** means one Br. Nothing else looks like this.
+= **M 和 M + 2 为 1 : 1**，表示一个 Br。没有别的东西像这样。
+
+**M + 2 of about 4.5%** hints at one sulfur ({^{34}S}, 4.4%).
+= **M + 2 约 4.5%**，提示有一个硫（{^{34}S}，4.4%）。
+
+Iodine has only one isotope. It is recognized by its mass: a jump of 127.
+= 碘只有一种同位素。它靠质量来辨认：跳跃 127。
+
+Every *fragment* that still contains the halogen shows the same pattern. If the pattern disappears, the halogen has left. This lets you follow the atom through the spectrum.
+= 每个仍然含有卤素的*碎片*都显示同样的图样。图样消失，就说明卤素已经离开。这样你就能在谱图里追踪这个原子。
+
+Why 3 : 4 : 1 for BrCl?
+= BrCl 为什么是 3 : 4 : 1？
+
+Let us count combinations, as for the neighbors in NMR. Br is 79 or 81, 1 : 1. Cl is 35 or 37, 3 : 1.
+= 我们来数组合，就像 NMR 里数邻居那样。Br 是 79 或 81，1 : 1。Cl 是 35 或 37，3 : 1。
+
+79 + 35: 1 × 3 = 3, lowest mass M. 79 + 37 and 81 + 35: 1 × 1 + 1 × 3 = 4, both at M + 2. 81 + 37: 1 × 1 = 1 at M + 4. So **3 : 4 : 1**. For {Cl2}: 3 × 3 = 9, then 3 × 1 twice = 6, then 1.
+= 79 + 35：1 × 3 = 3，最低的质量 M。79 + 37 和 81 + 35：1 × 1 + 1 × 3 = 4，都在 M + 2。81 + 37：1 × 1 = 1，在 M + 4。所以是 **3 : 4 : 1**。对 {Cl2}：3 × 3 = 9，然后两次 3 × 1 = 6，然后 1。
+
+Four decimals decide the formula
+= 四位小数决定分子式
+
+Many formulas share the same whole-number mass. {C7H16}, {C6H12O} and {C5H8O2} all weigh 100. But the masses of atoms are not exactly whole numbers. Only {^{12}C} is, by definition:
+= 许多分子式的整数质量相同。{C7H16}、{C6H12O} 和 {C5H8O2} 都是 100。但原子的质量并不正好是整数。只有 {^{12}C} 按定义是整数：
+
+Atom
+= 原子
+
+Exact mass
+= 精确质量
+
+A **high-resolution** instrument, HRMS, measures the mass to three or four decimals. Then the three compounds of mass 100 are far apart: {C7H16} 100.1252, {C6H12O} 100.0888, {C5H8O2} 100.0524. Journals ask for such a number for every new compound, because it proves the *formula*. It does not prove the structure. Isomers have the same exact mass.
+= **高分辨**（high-resolution）仪器 HRMS 能把质量测到小数点后三四位。这时三种质量为 100 的化合物就相差很远：{C7H16} 100.1252，{C6H12O} 100.0888，{C5H8O2} 100.0524。期刊要求每个新化合物都给出这样的数字，因为它证明*分子式*。它不能证明结构。异构体的精确质量相同。
+
+An unknown of mass 112
+= 一个质量为 112 的未知物
+
+HRMS gives 112.0887. Is it {C8H16}, {C7H12O} or {C6H8O2}?
+= HRMS 给出 112.0887。它是 {C8H16}、{C7H12O} 还是 {C6H8O2}？
+
+{C7H12O}: 7 × 12.00000 + 12 × 1.00783 + 15.99491 = 112.0889. The other two are 112.1252 and 112.0524. The answer is **{C7H12O}**, with two degrees of unsaturation.
+= {C7H12O}：7 × 12.00000 + 12 × 1.00783 + 15.99491 = 112.0889。另外两个是 112.1252 和 112.0524。答案是 **{C7H12O}**，有两个不饱和度。
+
+A quick way to see it: hydrogen lies a little above a whole number and oxygen a little below. So a formula rich in H has a high decimal part, and a formula rich in O has a low one.
+= 有个快捷的看法：氢比整数稍高，氧比整数稍低。所以含 H 多的分子式小数部分大，含 O 多的小数部分小。
+
+From mass to formula without HRMS
+= 没有 HRMS 时从质量到分子式
+
+method
+= 方法
+
+**Odd or even?** Decide about N.
+= **奇数还是偶数？** 判断 N。
+
+**M + 2:** decide about Cl, Br, S and subtract them.
+= **M + 2：** 判断 Cl、Br、S，并把它们减去。
+
+**M + 1:** estimate the number of C.
+= **M + 1：** 估计 C 的个数。
+
+**Divide the rest by 12.** The quotient is the number of C, the remainder the number of H: 128 ÷ 12 = 10, remainder 8: {C10H8}.
+= **把剩下的除以 12。** 商是 C 的个数，余数是 H 的个数：128 ÷ 12 = 10，余 8：{C10H8}。
+
+**Make other candidates.** One O replaces {CH4} (both 16). {C10H8} -> {C9H20} (one C for twelve H) -> {C8H16O} -> {C7H12O2}.
+= **列出其他候选。** 一个 O 代替 {CH4}（都是 16）。{C10H8} -> {C9H20}（一个 C 换十二个 H）-> {C8H16O} -> {C7H12O2}。
+
+**Count the degrees of unsaturation** and compare with IR and NMR.
+= **算出不饱和度，** 与 IR 和 NMR 比较。
+
+**Dividing M + 1 by 1.1 directly.** First relate it to M, not to the base peak.
+= **直接用 M + 1 除以 1.1。** 先换算成相对于 M，而不是相对于基峰。
+
+**"Average mass 35.5."** You will never see a peak at 35.5. You see 35 and 37.
+= **“平均质量 35.5。”** 你永远看不到 35.5 处的峰。你看到的是 35 和 37。
+
+**"HRMS identifies the compound."** It gives the formula. All isomers share it.
+= **“HRMS 鉴定了化合物。”** 它给出分子式。所有异构体都相同。
+
+**Using exact masses with the average atomic mass from the periodic table.** 12.011 and 1.008 are averages over isotopes. They belong on the balance, not in the mass spectrometer.
+= **把精确质量和周期表上的平均原子质量混用。** 12.011 和 1.008 是各同位素的平均值。它们属于天平，不属于质谱仪。
+
+Patterns
+= 图样
+
+one Cl
+= 一个 Cl
+
+3 : 1, one Br 1 : 1, two units apart
+= 3 : 1，一个 Br 是 1 : 1，相隔两个单位
+
+one S
+= 一个 S
+
+M + 2 about 4.5%
+= M + 2 约 4.5%
+
+iodine
+= 碘
+
+single peak, loss of 127
+= 单峰，失去 127
+
+Counting carbon
+= 数碳
+
+number of C = (M + 1) ÷ M in % ÷ 1.1
+= C 的个数 =（M + 1）÷ M，以 % 计，÷ 1.1
+
+gives
+= 给出
+
+the formula, not the structure
+= 分子式，而不是结构
+
+trend
+= 趋势
+
+much H, high decimals; much O, low decimals
+= H 多，小数大；O 多，小数小
+
+M = 150 (40%) and 151 (4.0%). Estimate the number of carbons and give a formula with C, H and O.
+= M = 150（40%），151（4.0%）。估计碳的个数，并给出含 C、H、O 的分子式。
+
+4.0 ÷ 40 = 10%, ÷ 1.1 = 9.1: **nine carbons**, 108. The rest is 42: two O (32) and ten H: **{C9H10O2}**.
+= 4.0 ÷ 40 = 10%，÷ 1.1 = 9.1：**九个碳**，108。剩下 42：两个 O（32）和十个 H：**{C9H10O2}**。
+
+Describe the molecular ion region of (a) 1-bromobutane (b) 1,2-dichloroethane (c) bromochloromethane.
+= 描述下列化合物的分子离子区：(a) 1-溴丁烷 (b) 1,2-二氯乙烷 (c) 溴氯甲烷。
+
+(a) 136 and 138, 1 : 1. (b) 98, 100, 102 as 9 : 6 : 1. (c) 128, 130, 132 as 3 : 4 : 1.
+= (a) 136 和 138，1 : 1。(b) 98、100、102，9 : 6 : 1。(c) 128、130、132，3 : 4 : 1。
+
+A compound shows 108 and 110 as 1 : 1, and a strong single peak at 29. What is it?
+= 一个化合物显示 108 和 110，比例 1 : 1，29 处有一个很强的单峰。它是什么？
+
+One Br (79 and 81). 108 − 79 = 29: {C2H5}. **Bromoethane.** The peak at 29 is the ethyl cation, which has lost the bromine and therefore shows no pair.
+= 一个 Br（79 和 81）。108 − 79 = 29：{C2H5}。**溴乙烷。** 29 处的峰是乙基正离子，它已经失去了溴，所以不成对。
+
+Two bottles contain {C5H10O} and {C4H6O2}, both 86. HRMS of one gives 86.0730. Which one is it?
+= 两个瓶子里分别是 {C5H10O} 和 {C4H6O2}，都是 86。其中一个的 HRMS 给出 86.0730。它是哪一个？
+
+{C5H10O}: 60 + 10.0783 + 15.9949 = **86.0732**, it fits. {C4H6O2} would be 86.0368.
+= {C5H10O}：60 + 10.0783 + 15.9949 = **86.0732**，符合。{C4H6O2} 会是 86.0368。
+
+Show with binomial numbers why {CHBr3} gives four peaks 1 : 3 : 3 : 1.
+= 用二项式系数说明为什么 {CHBr3} 给出 1 : 3 : 3 : 1 的四个峰。
+
+Each Br is 79 or 81 with equal chance. Three atoms, two choices each: 79,79,79 (one way), one 81 (three ways), two 81 (three ways), 81,81,81 (one way). It is the same arithmetic as for three neighbors in NMR, and the peaks are at 250, 252, 254 and 256.
+= 每个 Br 是 79 或 81，机会均等。三个原子，各有两种选择：79,79,79（一种方式），一个 81（三种），两个 81（三种），81,81,81（一种）。这和 NMR 里三个邻居的算法相同，峰在 250、252、254 和 256。
+
+// ---------- Breaking apart ----------
+
+Breaking apart
+= 碎裂
+
+Solomons 9.12 · fragments are the stable cations
+= Solomons 9.12 · 碎片就是稳定的正离子
+
+One rule explains most peaks
+= 一条规则解释大多数的峰
+
+A molecular ion breaks into two pieces: a cation, which you see, and a radical, which you do not.
+= 分子离子碎裂成两块：一个你看得到的正离子，和一个你看不到的自由基。
+
+Of all possible breaks, those that give a *stable cation* win. So a mass spectrum is a list of the best carbocations a molecule can make. You know the order from S_N1: 3° > 2° > 1°, and allylic, benzylic and "next to O or N" are better still. The stability of the radical counts as well, but less.
+= 在所有可能的碎裂里，能给出*稳定正离子*的获胜。所以质谱图就是一张清单，列出一个分子能形成的最好的碳正离子。你从 S_N1 知道次序：3° > 2° > 1°，烯丙型、苄型和“紧挨 O 或 N”的更好。自由基的稳定性也有影响，但较小。
+
+M^{+•} has an even mass (without N) and an even number of atoms with odd valence. Take one radical away, and the cation has an odd mass. This is why most peaks in the spectrum of an ordinary C, H, O compound are odd.
+= M^{+•}（没有 N 时）质量是偶数，奇数价原子的个数也是偶数。拿走一个自由基，正离子的质量就是奇数。所以普通的 C、H、O 化合物，谱图里大多数的峰是奇数。
+
+Alkanes: a picket fence
+= 烷烃：一排栅栏
+
+In an unbranched alkane any C–C bond can break. The result is a row of peaks 14 units apart, one {CH2} after the other: 29 ({C2H5^+}), 43 ({C3H7^+}), 57 ({C4H9^+}), 71, 85. The small ones are the tallest.
+= 在没有支链的烷烃里，任何一根 C–C 键都能断。结果是一排相隔 14 个单位的峰，一个 {CH2} 接一个 {CH2}：29（{C2H5^+}）、43（{C3H7^+}）、57（{C4H9^+}）、71、85。小的那些最高。
+
+Octane
+= 辛烷
+
+Branches interrupt the row. The chain prefers to break *at the branch*, because that gives a secondary or tertiary cation:
+= 支链打断了这一排。链更愿意*在支链处*断裂，因为那样给出二级或三级正离子：
+
+2-Methylpentane
+= 2-甲基戊烷
+
+2-Methylpentane breaks on both sides of its CH. Losing propyl leaves 43, losing methyl leaves 71. There is only little 57.
+= 2-甲基戊烷在它的 CH 两侧断裂。失去丙基剩下 43，失去甲基剩下 71。57 很少。
+
+43: secondary
+= 43：二级
+
+71: secondary
+= 71：二级
+
+M – 15 is weak in straight chains, because {CH3^{•}} is a poor radical to lose. If it is strong, look for a branch.
+= 直链的 M – 15 很弱，因为失去 {CH3^{•}} 是不利的。如果它很强，就去找支链。
+
+Next to a double bond or a ring
+= 双键或环的旁边
+
+An alkene breaks one bond away from the C=C, because that gives an allylic cation: 41 ({C3H5^+}) in 1-alkenes.
+= 烯烃在与 C=C 相隔一根键的地方断裂，因为那样给出烯丙基正离子：1-烯烃的 41（{C3H5^+}）。
+
+A benzene ring with a side chain breaks at the **benzylic** bond. The peak at **91** is one of the most common in all of mass spectrometry:
+= 带侧链的苯环在**苄**位的键断裂。**91** 处的峰是整个质谱法里最常见的峰之一：
+
+Butylbenzene
+= 丁基苯
+
+Butylbenzene. 91 is the benzylic break. The even peak at 92 comes from a hydrogen shift with loss of propene (see "Losing a whole molecule").
+= 丁基苯。91 是苄位断裂。92 处的偶数峰来自氢迁移并失去丙烯（见“失去一个完整的分子”）。
+
+91: benzyl
+= 91：苄基
+
+ring grows
+= 环扩大
+
+91: tropylium
+= 91：环庚三烯正离子
+
+The benzyl cation often rearranges to a seven-membered ring, the **tropylium ion**. It is aromatic (Chapter 14), and so it is unusually stable. When 91 loses acetylene (26), a peak at 65 appears. A phenyl group without a side chain, {C6H5^+}, gives 77.
+= 苄基正离子常常重排成七元环，即**环庚三烯正离子**（tropylium ion）。它有芳香性（第 14 章），所以特别稳定。91 失去乙炔（26）时，出现 65 处的峰。没有侧链的苯基 {C6H5^+} 给出 77。
+
+Next to O, N or halogen: α-cleavage
+= O、N 或卤素的旁边：α-断裂
+
+In an alcohol, an ether or an amine the missing electron comes from a lone pair. The unpaired electron that stays behind wants a partner, and it finds one in the C–C bond *next door*. Three half arrows describe the break:
+= 在醇、醚或胺里，失去的电子来自孤对电子。留下来的未成对电子想要一个伙伴，它在*隔壁*的 C–C 键里找到了。三个半箭头描述这次断裂：
+
+lost, 29
+= 失去，29
+
+The cation has a complete octet on every atom, because the oxygen gives its electrons to carbon. That makes this reaction so easy. It is called **α-cleavage**. If there are several bonds next to the O or N, the *largest* group leaves most easily:
+= 这个正离子的每个原子都有完整的八隅体，因为氧把自己的电子给了碳。所以这个反应才这么容易。它叫作 **α-断裂**（α-cleavage）。如果 O 或 N 旁边有好几根键，*最大*的基团最容易离去：
+
+2-Methyl-2-butanol, M = 88
+= 2-甲基-2-丁醇，M = 88
+
+2-Methyl-2-butanol. Loss of ethyl gives 59, loss of methyl gives 73. The molecular ion, 88, is missing.
+= 2-甲基-2-丁醇。失去乙基给出 59，失去甲基给出 73。没有分子离子 88。
+
+The products are always of the same kind and have masses worth knowing:
+= 产物总是同一类，它们的质量值得记住：
+
+Family
+= 类别
+
+Ion
+= 离子
+
+Series
+= 系列
+
+Alcohols, ethers
+= 醇，醚
+
+Amines
+= 胺
+
+Ketones, aldehydes, esters
+= 酮，醛，酯
+
+A primary amine R–{CH2NH2} shows its strongest peak at 30, whatever R is. A primary alcohol shows 31.
+= 一级胺 R–{CH2NH2} 最强的峰在 30，不管 R 是什么。一级醇显示 31。
+
+Carbonyl compounds
+= 羰基化合物
+
+The oxygen of the C=O has lost an electron, and one of the bonds *to the carbonyl carbon* breaks. The cation is an **acylium ion**, with a triple bond and a full octet:
+= C=O 的氧失去了一个电子，*连在羰基碳上*的一根键断裂。得到的正离子是**酰基正离子**（acylium ion），有一根三键和完整的八隅体：
+
+butanone, 72
+= 丁酮，72
+
+A ketone can break on both sides and gives two such ions, so the two peaks tell you both groups. An aldehyde loses its H (M − 1) or gives {HCO^+} at 29. An acylium ion can lose CO (28) in a second step and become a carbocation.
+= 酮能在两侧断裂，给出两个这样的离子，所以两个峰告诉你两边的基团。醛失去它的 H（M − 1），或给出 29 处的 {HCO^+}。酰基正离子还能再失去 CO（28），变成碳正离子。
+
+Losing a whole molecule
+= 失去一个完整的分子
+
+Some ions lose a stable *molecule* instead of a radical. The fragment is again a radical cation, and its mass is **even**. Such peaks stand out.
+= 有些离子失去的是一个稳定的*分子*，而不是自由基。这时碎片又是自由基正离子，质量是**偶数**。这样的峰很显眼。
+
+**Water.** Alcohols lose 18, often so fast that M^{+•} is not seen.
+= **水。** 醇失去 18，常常快得看不到 M^{+•}。
+
+**The McLafferty rearrangement.** A carbonyl compound with a hydrogen on the γ carbon can bend into a six-membered ring. The oxygen takes this hydrogen. Then the bond between Cα and Cβ breaks, and an alkene leaves:
+= **McLafferty 重排。** γ 碳上有氢的羰基化合物可以弯成六元环。氧拿走这个氢。然后 Cα 和 Cβ 之间的键断裂，一个烯烃离去：
+
+2-hexanone, 100
+= 2-己酮，100
+
+lost, 42
+= 失去，42
+
+2-Hexanone
+= 2-己酮
+
+2-Hexanone. 43 and 85 come from α-cleavage on the two sides, 58 from the McLafferty rearrangement.
+= 2-己酮。43 和 85 来自两侧的 α-断裂，58 来自 McLafferty 重排。
+
+You need three things: a C=O, a chain of at least three carbons beside it, and an H on the third. The mass of the even peak depends on what is on the other side: 44 for aldehydes, 58 for methyl ketones, 60 for acids and 74 for methyl esters.
+= 你需要三样东西：一个 C=O，旁边一条至少三个碳的链，第三个碳上有一个 H。偶数峰的质量取决于另一侧是什么：醛 44，甲基酮 58，酸 60，甲酯 74。
+
+Assign 2-hexanone completely
+= 完整指认 2-己酮
+
+M = 100. **85** = 100 − 15: loss of {CH3^{•}} from the C=O, butyl–C≡O^{+}. **43** = 100 − 57: loss of the butyl radical, {CH3–C≡O^+}, the base peak. **57**: the butyl cation, from 85 after losing CO (28). **58**, even: McLafferty, loss of propene (42).
+= M = 100。**85** = 100 − 15：从 C=O 失去 {CH3^{•}}，丁基–C≡O^{+}。**43** = 100 − 57：失去丁基自由基，{CH3–C≡O^+}，基峰。**57**：丁基正离子，由 85 失去 CO（28）得到。**58**，偶数：McLafferty，失去丙烯（42）。
+
+The reverse of a Diels–Alder reaction
+= 倒过来的 Diels–Alder 反应
+
+A cyclohexene breaks two bonds at once and falls into a diene and an alkene. In the flask this is the *retro*-Diels–Alder reaction of Chapter 13. In the mass spectrometer the diene keeps the charge:
+= 环己烯同时断开两根键，分成一个双烯和一个烯烃。在烧瓶里，这就是第 13 章的*逆* Diels–Alder 反应。在质谱仪里，电荷留在双烯上：
+
+54, seen
+= 54，看得到
+
+28, lost
+= 28，失去
+
+If the ring carries a group, the mass of the diene tells you on which side of the ring it sits. 4-Methylcyclohexene (96) loses propene (42) and also gives 54.
+= 如果环上带有基团，双烯的质量告诉你它在环的哪一侧。4-甲基环己烯（96）失去丙烯（42），也给出 54。
+
+Which piece keeps the charge?
+= 电荷留在哪一块上？
+
+Honors · Stevenson’s rule
+= 荣誉 · Stevenson 规则
+
+When A–B breaks, both A^{+} + B^{•} and A^{•} + B^{+} are possible. The charge stays with the piece whose radical is *easier to ionize*, that is, the one that forms the more stable cation. In 2-hexanone the pair {CH3CO^+} + {C4H9^{•}} beats {CH3CO^{•}} + {C4H9^+}, because an acylium ion is more stable than a primary carbocation. But the losers are not zero: both 43 and 57 are seen. This is a competition, as in S_N1 against E1, and the heights of the peaks tell how close it is.
+= A–B 断裂时，A^{+} + B^{•} 和 A^{•} + B^{+} 都有可能。电荷留在自由基*更容易电离*的那一块上，也就是能形成更稳定正离子的那一块。在 2-己酮里，{CH3CO^+} + {C4H9^{•}} 胜过 {CH3CO^{•}} + {C4H9^+}，因为酰基正离子比一级碳正离子稳定。但输的一方并不为零：43 和 57 都看得到。这是竞争，就像 S_N1 对 E1，峰的高度说明有多接近。
+
+**Putting a + on both pieces.** One is a cation, the other a neutral radical that you never see.
+= **两块都标上 +。** 一块是正离子，另一块是你看不到的中性自由基。
+
+**Drawing full arrows for a homolysis.** Here single electrons move. Use half arrows.
+= **均裂时画完整的箭头。** 这里移动的是单个电子。用半箭头。
+
+**McLafferty without a γ hydrogen.** Butanone has only a β carbon. It cannot do it.
+= **没有 γ 氢也做 McLafferty。** 丁酮只有 β 碳。它做不到。
+
+**Explaining every peak.** Assign the base peak, M, and those with a clear loss. Many small ones come from rearrangements that nobody draws.
+= **解释每一个峰。** 指认基峰、M，以及失去部分很清楚的峰。许多小峰来自没有人会去画的重排。
+
+**"77 and 91 are the same thing."** 77 is a bare phenyl. 91 has one more {CH2}.
+= **“77 和 91 是一回事。”** 77 是光秃秃的苯基。91 多一个 {CH2}。
+
+α-Cleavage
+= α-断裂
+
+rule
+= 规则
+
+the bond next to C–O, C–N or C=O breaks; the larger radical leaves
+= 紧挨 C–O、C–N 或 C=O 的键断裂；较大的自由基离去
+
+why
+= 为什么
+
+the cation has a full octet everywhere
+= 正离子的每个原子都满足八隅体
+
+McLafferty
+= McLafferty
+
+even mass
+= 偶数质量
+
+needs
+= 需要
+
+C=O and a γ hydrogen; an alkene leaves
+= C=O 和 γ 氢；一个烯烃离去
+
+Losses
+= 失去的部分
+
+15 {CH3} · 18 {H2O} · 28 CO or {C2H4} · 29 {C2H5} or CHO · 31 {OCH3} · 35/37 Cl · 43 {C3H7} or {CH3CO} · 45 {OC2H5} · 77 {C6H5}
+= 15 {CH3} · 18 {H2O} · 28 CO 或 {C2H4} · 29 {C2H5} 或 CHO · 31 {OCH3} · 35/37 Cl · 43 {C3H7} 或 {CH3CO} · 45 {OC2H5} · 77 {C6H5}
+
+Ions
+= 离子
+
+propyl or acetyl
+= 丙基或乙酰基
+
+butyl or propanoyl
+= 丁基或丙酰基
+
+phenyl, benzyl
+= 苯基，苄基
+
+amine, alcohol
+= 胺，醇
+
+3-Methylpentane has its base peak at 57. Which bond breaks, and why there?
+= 3-甲基戊烷的基峰在 57。哪根键断裂？为什么在那里？
+
+The bond between C3 and an ethyl group. The loss of {C2H5^{•}} (86 − 29 = 57) leaves the secondary cation {CH3CH2CH^+CH3}.
+= C3 和乙基之间的键。失去 {C2H5^{•}}（86 − 29 = 57），留下二级正离子 {CH3CH2CH^+CH3}。
+
+The amine {C4H11N} (73) has its base peak at 58. Which of these is it: butylamine, *tert*-butylamine, diethylamine?
+= 胺 {C4H11N}（73）的基峰在 58。它是下列哪一个：丁胺、*叔*丁胺、二乙胺？
+
+A loss of 15, {CH3^{•}}. Butylamine would lose propyl and give 30. In ***tert*-butylamine** the loss of {CH3} gives {(CH3)2C=NH2^+}, 58, and in **diethylamine** it gives {CH2=NHCH2CH3^+}, also 58. The mass spectrum allows both. The proton NMR decides at once: one tall singlet for *tert*-butyl, a quartet and a triplet for diethylamine.
+= 失去 15，{CH3^{•}}。丁胺会失去丙基，给出 30。在 ***叔*丁胺**里，失去 {CH3} 给出 {(CH3)2C=NH2^+}，58；在**二乙胺**里给出 {CH2=NHCH2CH3^+}，也是 58。质谱允许两者。质子谱马上就能决定：*叔*丁基是一个高单峰，二乙胺是一个四重峰和一个三重峰。
+
+Two ketones {C6H12O}: A shows 43, 58 and 85. B shows 57, 71 and 29. Name them. Both have unbranched chains.
+= 两种酮 {C6H12O}：A 显示 43、58 和 85。B 显示 57、71 和 29。写出名称。两者都没有支链。
+
+A has 43 ({CH3CO^+}) and 58 (McLafferty of a methyl ketone): **2-hexanone**. B gives 57 ({C2H5CO^+}) and 71 ({C3H7CO^+}): **3-hexanone**. B can also undergo McLafferty and lose ethene (28), which gives a peak at 72.
+= A 有 43（{CH3CO^+}）和 58（甲基酮的 McLafferty）：**2-己酮**。B 给出 57（{C2H5CO^+}）和 71（{C3H7CO^+}）：**3-己酮**。B 也能发生 McLafferty 重排，失去乙烯（28），给出 72 处的峰。
+
+Draw the fragment that methyl pentanoate, {CH3CH2CH2CH2CO2CH3}, gives in the McLafferty rearrangement. What is its mass?
+= 画出戊酸甲酯 {CH3CH2CH2CH2CO2CH3} 在 McLafferty 重排中给出的碎片。它的质量是多少？
+
+The γ hydrogen is on the third carbon of the acid chain. Propene leaves (116 − 42): **74**. For the methyl ester of any long unbranched acid, 74 is the base peak.
+= γ 氢在酸链的第三个碳上。丙烯离去（116 − 42）：**74**。对任何长的无支链酸的甲酯，74 都是基峰。
+
+In the spectrum of 1-phenyl-2-propanol (136) you find 92, 91, 45 and 118. Assign them.
+= 在 1-苯基-2-丙醇（136）的谱图里，你看到 92、91、45 和 118。指认它们。
+
+118 = M − 18: loss of water. 45 = {CH3CH=OH^+}: α-cleavage, the benzyl radical leaves. 91 = benzyl or tropylium cation, the other piece with the charge. 92 is even: an H moves from the OH to the ring, and acetaldehyde (44) leaves.
+= 118 = M − 18：失水。45 = {CH3CH=OH^+}：α-断裂，苄基自由基离去。91 = 苄基或环庚三烯正离子，即带电荷的另一块。92 是偶数：一个 H 从 OH 移到环上，乙醛（44）离去。
+
+α-cleavage
+= α-断裂
+
+lost
+= 失去
+
+// ---------- Gentle ionization, and mixtures ----------
+
+Gentle ionization, and mixtures
+= 温和的电离，以及混合物
+
+Solomons 9.14–9.15 · mass spectrometry as it is used today
+= Solomons 9.14–9.15 · 今天使用的质谱法
+
+GC/MS: separate first, then weigh
+= GC/MS：先分离，再称量
+
+A mass spectrum of a mixture would be a hopeless pile of peaks. So a **gas chromatograph**, GC, is put in front. The mixture is evaporated and carried by a gas through a long, thin column. Each compound sticks to the wall a little differently and comes out at its own time. The mass spectrometer takes a spectrum of whatever is coming out, several times per second. You get one mass spectrum for *each* component, together with its retention time, and a computer compares both with a library of several hundred thousand spectra. This is how drug tests, arson investigations and perfume analyses are done.
+= 混合物的质谱图会是一堆毫无希望的峰。所以在前面放一台**气相色谱仪**（gas chromatograph，GC）。混合物汽化后，由气体带着穿过一根又长又细的柱子。每种化合物黏附管壁的程度稍有不同，所以在各自的时间流出。质谱仪每秒几次给流出来的东西测谱。你得到*每一个*组分的质谱图，以及它的保留时间，计算机再把两者与存有几十万张谱图的谱库比较。毒品检测、纵火案调查和香水分析就是这样做的。
+
+One condition: the compound must be volatile and must survive the heat. For all others there is the liquid version, **LC/MS**.
+= 有一个条件：化合物必须能挥发，而且受得了加热。对其他化合物，有液相的版本 **LC/MS**。
+
+Ions without breaking
+= 不碎裂的离子
+
+Electron impact is brutal. A protein or a sugar would fall to dust, and it does not evaporate anyway. Two gentle methods solved the problem, and both earned a share of the 2002 Nobel Prize:
+= 电子轰击很粗暴。蛋白质或糖会被打得粉碎，而且它们本来就不能汽化。两种温和的方法解决了这个问题，它们分享了 2002 年的诺贝尔奖：
+
+**Electrospray, ESI.** A solution is sprayed from a charged needle. The tiny droplets dry up, and what is left are molecules carrying one or more protons.
+= **电喷雾**（electrospray，ESI）。溶液从带电的针尖喷出。微小的液滴干掉后，剩下带有一个或几个质子的分子。
+
+**MALDI.** The sample sits in crystals of a dye. A laser flash heats the dye, which takes the big molecules along into the gas and hands them a proton.
+= **MALDI。** 样品处在染料的晶体里。激光一闪，染料受热，把大分子一起带到气相，并交给它们一个质子。
+
+What you see is therefore not M^{+•} but **[M + H]^{+}**, one unit *above* the molar mass, and almost no fragments. In a sample with traces of salt there is also [M + Na]^{+}, 23 above. In the negative mode, acids appear as [M − H]^{−}.
+= 所以你看到的不是 M^{+•}，而是 **[M + H]^{+}**，比摩尔质量*高*一个单位，而且几乎没有碎片。含有微量盐的样品里还有 [M + Na]^{+}，高 23。在负离子模式下，酸显示为 [M − H]^{−}。
+
+So the nitrogen rule reads the other way round for these peaks. [M + H]^{+} has no unpaired electron. Without nitrogen its mass is *odd*.
+= 所以对这些峰，氮规则要反过来读。[M + H]^{+} 没有未成对电子。没有氮时，它的质量是*奇数*。
+
+Which molar mass?
+= 摩尔质量是哪一个？
+
+An ESI spectrum shows peaks at 181 and 203. The difference is 22. What is M?
+= 一张 ESI 谱显示 181 和 203 处的峰。差是 22。M 是多少？
+
+[M + H]^{+} and [M + Na]^{+} differ by 23 − 1 = 22. So M = **180**, for example aspirin or glucose. One peak alone could be misread. The pair cannot.
+= [M + H]^{+} 和 [M + Na]^{+} 相差 23 − 1 = 22。所以 M = **180**，例如阿司匹林或葡萄糖。单独一个峰可能读错。一对峰不会。
+
+Many charges at once
+= 同时带许多电荷
+
+A protein has many basic places, so it picks up many protons. The instrument measures *m*/*z*. A molecule of mass 17,000 with 14 charges appears near 1,200, well inside the normal range. The same protein with 13, 14, 15 and more charges gives a whole series of peaks:
+= 蛋白质有许多碱性位点，所以会结合许多质子。仪器测量的是 *m*/*z*。质量 17,000、带 14 个电荷的分子出现在 1,200 附近，正在普通的测量范围之内。同一种蛋白质带 13、14、15 个以及更多电荷时，给出一整串峰：
+
+A protein in ESI
+= ESI 中的蛋白质
+
+The mass of the protein
+= 蛋白质的质量
+
+Take two neighboring peaks, 1304.4 with *z* charges and 1211.3 with *z* + 1. Every charge is a proton of mass 1.007, so
+= 取两个相邻的峰，带 *z* 个电荷的 1304.4 和带 *z* + 1 个电荷的 1211.3。每个电荷是一个质量为 1.007 的质子，所以
+
+1303.4 z = 1210.3 z + 1210.3, so z = 1210.3 ÷ 93.1 = **13**. Then M = 13 × 1303.4 = **16,944**. (Horse myoglobin without its heme group has about this mass.) Each pair of peaks gives the same answer, and their average is good to about one unit in 10,000.
+= 1303.4 z = 1210.3 z + 1210.3，所以 z = 1210.3 ÷ 93.1 = **13**。于是 M = 13 × 1303.4 = **16,944**。（去掉血红素的马肌红蛋白大约就是这个质量。）每一对峰都给出同样的答案，它们的平均值大约准到万分之一。
+
+MS after MS
+= 质谱之后再做质谱
+
+A gentle ion tells you the mass but nothing about the structure. **Tandem mass spectrometry**, MS/MS, brings the fragments back in a controlled way. The first analyzer lets only one ion through. This ion collides with a gas and breaks, and the second analyzer weighs the pieces.
+= 温和电离得到的离子告诉你质量，却不说明结构。**串联质谱**（tandem mass spectrometry，MS/MS）以受控的方式把碎片找回来。第一个分析器只让一种离子通过。这种离子与气体碰撞而碎裂，第二个分析器称量碎片。
+
+Peptides break mostly at their amide bonds. The pieces form a ladder, and the distance between two rungs is the mass of one amino acid: 57 for glycine, 71 for alanine, 99 for valine. So the sequence can be read from the spectrum. This is how thousands of proteins are identified in one afternoon.
+= 肽主要在酰胺键处断裂。碎片组成一架梯子，相邻两级的差就是一个氨基酸的质量：甘氨酸 57，丙氨酸 71，缬氨酸 99。所以从谱图可以读出序列。成千上万种蛋白质就这样在一个下午里被鉴定出来。
+
+**Reading [M + H]^{+} as M.** With ESI subtract 1. With EI do not.
+= **把 [M + H]^{+} 当作 M。** 用 ESI 时减去 1。用 EI 时不用。
+
+**"The peak at 1211 is a fragment of the protein."** It is the whole protein with 14 charges.
+= **“1211 处的峰是蛋白质的碎片。”** 它是带 14 个电荷的整个蛋白质。
+
+**Expecting ¹³C satellites one unit apart for a multiply charged ion.** They are 1/z apart. If the isotope peaks are 0.5 apart, z = 2.
+= **以为多电荷离子的 ¹³C 伴峰相隔一个单位。** 它们相隔 1/z。如果同位素峰相隔 0.5，则 z = 2。
+
+**"No M^{+•} in EI, so the method is useless."** Take the gentle method for the mass and EI for the structure.
+= **“EI 里没有 M^{+•}，所以这个方法没用。”** 用温和的方法求质量，用 EI 求结构。
+
+Which ion?
+= 是哪种离子？
+
+M^{+•}, many fragments; for small, volatile compounds
+= M^{+•}，碎片多；用于小的、易挥发的化合物
+
+[M + H]^{+}, few fragments; for large or fragile ones
+= [M + H]^{+}，碎片少；用于大的或脆弱的
+
+separate first, then a spectrum of each component
+= 先分离，再给每个组分测谱
+
+Multiple charges
+= 多电荷
+
+M = z × (*m*/*z* of the peak − 1.007)
+= M = z ×（峰的 *m*/*z* − 1.007）
+
+find z
+= 求 z
+
+from two neighboring peaks, or from the isotope distance 1/z
+= 由相邻的两个峰，或由同位素峰的间距 1/z
+
+Which method would you choose? (a) a mixture of terpenes from orange peel (b) insulin (c) a sugar with seven OH groups
+= 你会选哪种方法？(a) 橙皮里的萜类混合物 (b) 胰岛素 (c) 有七个 OH 的糖
+
+(a) **GC/MS**: volatile mixture. (b) **ESI** or **MALDI**: large. (c) **ESI**: it does not evaporate without decomposing.
+= (a) **GC/MS**：易挥发的混合物。(b) **ESI** 或 **MALDI**：分子大。(c) **ESI**：它不分解就不能汽化。
+
+An ESI spectrum shows 152 and 174. What is M, and does the compound contain nitrogen?
+= 一张 ESI 谱显示 152 和 174。M 是多少？这个化合物含氮吗？
+
+174 − 152 = 22: [M + H]^{+} and [M + Na]^{+}. M = **151**, odd, so there is an odd number of N. Paracetamol, {C8H9NO2}, fits.
+= 174 − 152 = 22：[M + H]^{+} 和 [M + Na]^{+}。M = **151**，奇数，所以 N 的个数是奇数。对乙酰氨基酚 {C8H9NO2} 符合。
+
+The isotope peaks of an ion at 623 are 0.33 units apart. What is the charge, and what is M?
+= 623 处一个离子的同位素峰相隔 0.33 个单位。电荷是多少？M 是多少？
+
+In the MS/MS ladder of a peptide the peaks lie at 72, 129, 228 and 299. Which amino acids were added after the first one?
+= 在一个肽的 MS/MS 梯子里，峰在 72、129、228 和 299。第一个之后加上了哪些氨基酸？
+
+129 − 72 = 57: **glycine**. 228 − 129 = 99: **valine**. 299 − 228 = 71: **alanine**.
+= 129 − 72 = 57：**甘氨酸**。228 − 129 = 99：**缬氨酸**。299 − 228 = 71：**丙氨酸**。
+
+// ---------- From four spectra to one structure ----------
+
+From four spectra to one structure
+= 从四张谱图到一个结构
+
+Solomons 9.3 and problems 9.35–9.42 · a fixed order of steps
+= Solomons 9.3 和题 9.35–9.42 · 固定的步骤
+
+Each method has its own question
+= 每种方法有自己的问题
+
+Solving an unknown is like solving a crossword. No single clue is enough, but every answer makes the next one easier. Work in the same order every time, and write down each piece as soon as you have it.
+= 解一个未知物就像填字游戏。没有哪一条线索足够，但每个答案都使下一个更容易。每次都按同样的顺序来做，一得到碎片就写下来。
+
+**Formula.** From the mass spectrum: M, the nitrogen rule, isotope patterns, M + 1, or an exact mass.
+= **分子式。** 由质谱得到：M、氮规则、同位素图样、M + 1，或精确质量。
+
+**Degrees of unsaturation.** (2C + 2 + N − H − X) ÷ 2. Four or more: think of a benzene ring first.
+= **不饱和度。**（2C + 2 + N − H − X）÷ 2。四个或更多：先想到苯环。
+
+**Infrared:** is there O–H, N–H, C=O, C≡C, C≡N? Also note what is *missing*. It removes whole families.
+= **红外：** 有没有 O–H、N–H、C=O、C≡C、C≡N？也记下*没有*什么。这能排除一整类化合物。
+
+**Carbon-13:** how many kinds of carbon? Fewer lines than carbons means symmetry. DEPT gives C, CH, {CH2}, {CH3}.
+= **碳-13：** 有几种碳？谱线比碳少，表示有对称性。DEPT 给出 C、CH、{CH2}、{CH3}。
+
+**Proton NMR:** areas first, then pieces. Take the patterns you know: ethyl, isopropyl, a 1,4-ring, an isolated {CH3}.
+= **质子 NMR：** 先看面积，再找碎片。先认出你熟悉的图样：乙基、异丙基、1,4-取代的环、孤立的 {CH3}。
+
+**Add up the pieces.** Subtract them from the formula. What is left?
+= **把碎片加起来。** 从分子式里减去它们。还剩什么？
+
+**Join the pieces** in every way that is possible. Usually there are two or three.
+= **连接碎片，** 列出所有可能的方式。通常有两三种。
+
+**Decide** with shifts, *J* values and mass fragments.
+= 用位移、*J* 值和质谱碎片来**决定**。
+
+**Check backwards.** Predict all spectra of your answer and compare. Every signal must be explained, and nothing may be missing.
+= **倒过来检验。** 预测你的答案的所有谱图，再比较。每个信号都必须得到解释，什么都不能缺少。
+
+Step 9 is the one that students skip and that graders look for.
+= 第 9 步是学生会跳过、而评分的人会找的那一步。
+
+Unknown A
+= 未知物 A
+
+IR of unknown A
+= 未知物 A 的 IR
+
+Unknown A, C<tspan dy="3.2" font-size="9.2">10</tspan><tspan dy="-3.2">H</tspan><tspan dy="3.2" font-size="9.2">12</tspan><tspan dy="-3.2">O</tspan><tspan dy="3.2" font-size="9.2">2</tspan>
+= 未知物 A，C<tspan dy="3.2" font-size="9.2">10</tspan><tspan dy="-3.2">H</tspan><tspan dy="3.2" font-size="9.2">12</tspan><tspan dy="-3.2">O</tspan><tspan dy="3.2" font-size="9.2">2</tspan>
+
+**Formula.** M = 164, even: no N. The carbon spectrum has eight lines, but two of the ring lines stand for two carbons each, so there are ten: 120. The rest, 44, is {O2} and 12 H: {C10H12O2}. **Unsaturation:** (22 − 12) ÷ 2 = 5: a benzene ring (4) and one more. **IR:** 1735 is an ester C=O, and there is no O–H. **Carbon:** 171.6 confirms the ester. Four ring lines for six carbons, one of them without H: a ring with *one* substituent.
+= **分子式。** M = 164，偶数：没有 N。碳谱有八条线，但环上有两条线各代表两个碳，所以有十个碳：120。剩下 44，是 {O2} 和 12 个 H：{C10H12O2}。**不饱和度：**（22 − 12）÷ 2 = 5：一个苯环（4），再加一个。**IR：** 1735 是酯的 C=O，而且没有 O–H。**碳谱：** 171.6 证实是酯。环上六个碳有四条线，其中一条不带 H：环上有*一个*取代基。
+
+**Proton pieces.** 7.3 (5H): {C6H5}. 1.25 (t, 3H) with 4.15 (q, 2H): an ethyl group, and 4.15 says that it sits on *oxygen*. 3.61 (s, 2H): an isolated {CH2}.
+= **质子碎片。** 7.3（5H）：{C6H5}。1.25（t，3H）和 4.15（q，2H）：乙基，而 4.15 说明它连在*氧*上。3.61（s，2H）：孤立的 {CH2}。
+
+**Add up.** {C6H5} + {OC2H5} + {CH2} + CO = {C10H12O2}. Nothing is left. **Join.** The {CH2} must stand between the ring and the C=O. If it stood between ring and oxygen, there would be no ethyl–O.
+= **加起来。** {C6H5} + {OC2H5} + {CH2} + CO = {C10H12O2}。什么都不剩。**连接。** {CH2} 必须在环和 C=O 之间。如果它在环和氧之间，就没有乙基–O 了。
+
+ethyl phenylacetate
+= 苯乙酸乙酯
+
+**Check.** {CH2} between a ring and C=O: 0.23 + 1.9 + 1.6 = 3.7, found 3.61. Base peak 91: the benzyl cation. Good.
+= **检验。** 环和 C=O 之间的 {CH2}：0.23 + 1.9 + 1.6 = 3.7，实测 3.61。基峰 91：苄基正离子。很好。
+
+Unknown B
+= 未知物 B
+
+IR: 2720 (weak) and 1727 (strong) cm^−1. Carbon: 202.7 (CH), 52.6 ({CH2}), 23.6 (CH), 22.5 ({CH3}).
+= IR：2720（弱）和 1727（强）cm^−1。碳谱：202.7（CH），52.6（{CH2}），23.6（CH），22.5（{CH3}）。
+
+Unknown B, C<tspan dy="3.2" font-size="9.2">5</tspan><tspan dy="-3.2">H</tspan><tspan dy="3.2" font-size="9.2">10</tspan><tspan dy="-3.2">O</tspan>
+= 未知物 B，C<tspan dy="3.2" font-size="9.2">5</tspan><tspan dy="-3.2">H</tspan><tspan dy="3.2" font-size="9.2">10</tspan><tspan dy="-3.2">O</tspan>
+
+2H, dd
+= 2H，dd
+
+**Formula** {C5H10O}, M = 86. **Unsaturation:** 1. **IR:** a C=O together with the band at 2720: an aldehyde. **Carbon:** 202.7 is a CH, so indeed CHO. Four lines for five carbons: two equal {CH3}.
+= **分子式** {C5H10O}，M = 86。**不饱和度：** 1。**IR：** C=O，加上 2720 处的谱带：醛。**碳谱：** 202.7 是 CH，所以确实是 CHO。五个碳有四条线：两个相同的 {CH3}。
+
+**Pieces.** 0.98 (d, 6H): two {CH3} on one CH. 9.76 (t, 1H): the CHO has *two* neighbors, so it stands next to a {CH2}. That {CH2} is at 2.30 (dd): split by the CHO (2.6 Hz) and by one CH (6.8 Hz). The multiplet at 2.19 is the CH.
+= **碎片。** 0.98（d，6H）：同一个 CH 上的两个 {CH3}。9.76（t，1H）：CHO 有*两个*邻居，所以它紧挨 {CH2}。这个 {CH2} 在 2.30（dd）：被 CHO（2.6 Hz）和一个 CH（6.8 Hz）裂分。2.19 处的多重峰就是这个 CH。
+
+3-methylbutanal
+= 3-甲基丁醛
+
+**Check with the mass spectrum.** 44, even: McLafferty of an aldehyde, propene leaves (86 − 42). 58 = 86 − 28: loss of CO or ethene, a rearrangement you need not explain. 43: the isopropyl cation. 71: loss of {CH3}. 29: {CHO^+}.
+= **用质谱检验。** 44，偶数：醛的 McLafferty，丙烯离去（86 − 42）。58 = 86 − 28：失去 CO 或乙烯，是一个你不需要解释的重排。43：异丙基正离子。71：失去 {CH3}。29：{CHO^+}。
+
+Unknown C
+= 未知物 C
+
+{C6H10O}. IR: 3350 (broad), 3300 (sharp), 2117 (weak) cm^−1. Carbon: 84.4 (C), 68.6 (CH), 62.3, 31.6, 24.8, 18.2 (all {CH2}).
+= {C6H10O}。IR：3350（宽）、3300（尖）、2117（弱）cm^−1。碳谱：84.4（C），68.6（CH），62.3、31.6、24.8、18.2（都是 {CH2}）。
+
+Unknown C, C<tspan dy="3.2" font-size="9.2">6</tspan><tspan dy="-3.2">H</tspan><tspan dy="3.2" font-size="9.2">10</tspan><tspan dy="-3.2">O</tspan>
+= 未知物 C，C<tspan dy="3.2" font-size="9.2">6</tspan><tspan dy="-3.2">H</tspan><tspan dy="3.2" font-size="9.2">10</tspan><tspan dy="-3.2">O</tspan>
+
+2H, td
+= 2H，td
+
+**Unsaturation:** 2. **IR:** O–H (broad), and two bands that belong together: ≡C–H at 3300 and C≡C at 2117. A terminal alkyne uses up both degrees. **Carbon:** 84.4 and 68.6 are the two alkyne carbons, 62.3 is {CH2} on oxygen.
+= **不饱和度：** 2。**IR：** O–H（宽），以及属于一起的两条谱带：3300 的 ≡C–H 和 2117 的 C≡C。末端炔烃用掉了两个不饱和度。**碳谱：** 84.4 和 68.6 是两个炔碳，62.3 是氧上的 {CH2}。
+
+**Pieces.** HC≡C–, –{CH2OH}, and three more {CH2}. There is only one way to join them without a branch.
+= **碎片。** HC≡C–，–{CH2OH}，还有三个 {CH2}。不带支链时，只有一种连接方式。
+
+5-hexyn-1-ol
+= 5-己炔-1-醇
+
+**The coupling is the proof.** The alkyne H at 1.96 is a *triplet* with 2.6 Hz. It has no neighbor on the next carbon. It feels the {CH2} on the other side of the triple bond, four bonds away. The {CH2} at 2.23 shows the same 2.6 Hz inside its triplet: td.
+= **耦合就是证明。** 1.96 处的炔 H 是 2.6 Hz 的*三重峰*。它隔壁的碳上没有邻居。它感受到的是三键另一侧、隔四根键的 {CH2}。2.23 处的 {CH2} 在自己的三重峰里也显示同样的 2.6 Hz：td。
+
+When it does not fit
+= 对不上的时候
+
+what to do
+= 该怎么办
+
+**Two lines of evidence disagree.** Trust the formula first, then the number of signals, then *J*, then areas, and shifts last.
+= **两条证据互相矛盾。** 最相信分子式，其次是信号的个数，然后是 *J*，再是面积，位移放在最后。
+
+**A piece is left over.** Symmetry: the piece may be present twice.
+= **剩下一个碎片。** 对称性：这个碎片可能出现了两次。
+
+**You have one unsaturation too many.** A ring makes no signal of its own. If nothing shows a double bond, it is a ring.
+= **不饱和度多出一个。** 环没有自己的信号。如果没有什么显示双键，那就是环。
+
+**An N or O too many.** A nitro group, an ether or a tertiary amine shows little in the NMR. Look for its bands and for shifted neighbors.
+= **多出一个 N 或 O。** 硝基、醚或三级胺在 NMR 里不明显。去找它们的谱带和被移动的邻居。
+
+**Falling in love with the first idea.** Write down two candidates and look for the signal that separates them.
+= **爱上第一个想法。** 写下两个候选，再找能区分它们的信号。
+
+**Ignoring what is missing.** No O–H in the IR of an {O2} compound rules out acids and alcohols at once.
+= **忽略没有出现的东西。** 含 {O2} 的化合物，IR 里没有 O–H，就立刻排除了酸和醇。
+
+**Forgetting the count.** All H of the formula must appear in the proton spectrum.
+= **忘记计数。** 分子式里的所有 H 都必须出现在质子谱里。
+
+The order
+= 次序
+
+Formula, then degrees of unsaturation.
+= 分子式，然后不饱和度。
+
+IR: which groups, and which not?
+= IR：有哪些基团，没有哪些？
+
+Number of carbon lines, DEPT.
+= 碳谱线的条数，DEPT。
+
+Proton pieces: areas first.
+= 质子碎片：先看面积。
+
+Subtract the pieces from the formula.
+= 从分子式里减去碎片。
+
+Join them in every possible way, decide.
+= 用所有可能的方式连接，再决定。
+
+Check backwards: predict every signal.
+= 倒过来检验：预测每个信号。
+
+Pieces at sight
+= 一眼认出的碎片
+
+ethyl on the O of an ester
+= 酯的 O 上的乙基
+
+{OCH3} of an ester; 3.8 on a ring
+= 酯的 {OCH3}；在环上是 3.8
+
+aldehyde
+= 醛
+
+{C6H5}, and 91 in the mass spectrum
+= {C6H5}，质谱里还有 91
+
+{C4H8O}: IR 1715 cm^−1. Proton: 2.45 (q, 2H), 2.14 (s, 3H), 1.06 (t, 3H). Go through the steps.
+= {C4H8O}：IR 1715 cm^−1。质子谱：2.45（q，2H），2.14（s，3H），1.06（t，3H）。按步骤来做。
+
+One unsaturation, the C=O of a ketone. Pieces: ethyl (2.45 and 1.06), {CH3} next to C=O (2.14), CO. Sum {C4H8O}. **Butanone.** Check: base peak 43, {CH3CO^+}.
+= 一个不饱和度，是酮的 C=O。碎片：乙基（2.45 和 1.06）、紧挨 C=O 的 {CH3}（2.14）、CO。总和 {C4H8O}。**丁酮。** 检验：基峰 43，{CH3CO^+}。
+
+{C8H8O}: IR 1686 cm^−1. Proton: 7.95 (d, 2H), 7.55 (t, 1H), 7.45 (t, 2H), 2.60 (s, 3H). What is it?
+= {C8H8O}：IR 1686 cm^−1。质子谱：7.95（d，2H），7.55（t，1H），7.45（t，2H），2.60（s，3H）。它是什么？
+
+Five degrees: ring and C=O. 2H + 1H + 2H is a ring with one group, spread out because the group pulls electrons. {CH3} at 2.60, next to a C=O that is conjugated (1686). **Acetophenone**, {C6H5COCH3}.
+= 五个不饱和度：环和 C=O。2H + 1H + 2H 是带一个基团的环，信号散开是因为这个基团拉电子。2.60 的 {CH3} 紧挨着与环共轭的 C=O（1686）。**苯乙酮**，{C6H5COCH3}。
+
+Two isomers {C9H10O2}: A has singlets at 3.90 (3H) and 2.40 (3H) and two doublets (2H each) at 7.93 and 7.23. B has singlets at 3.86 (3H) and 2.55 (3H) and two doublets at 7.93 and 6.93. IR: A 1720, B 1680 cm^−1. Name both.
+= 两个异构体 {C9H10O2}：A 有 3.90（3H）和 2.40（3H）两个单峰，以及 7.93 和 7.23 两个二重峰（各 2H）。B 有 3.86（3H）和 2.55（3H）两个单峰，以及 7.93 和 6.93 两个二重峰。IR：A 1720，B 1680 cm^−1。写出两者的名称。
+
+Both are 1,4-disubstituted rings. A: an ester (1720) with {OCH3} at 3.90 and a {CH3} on the ring (2.40): **methyl 4-methylbenzoate**. B: a conjugated ketone (1680) with {CH3CO} (2.55) and {OCH3} on the ring. Its doublet at 6.93 is shifted right by the oxygen: **4-methoxyacetophenone**.
+= 两者都是 1,4-二取代的环。A：酯（1720），{OCH3} 在 3.90，环上的 {CH3} 在 2.40：**4-甲基苯甲酸甲酯**。B：共轭的酮（1680），有 {CH3CO}（2.55）和环上的 {OCH3}。氧使它 6.93 的二重峰向右移：**4-甲氧基苯乙酮**。
+
+{C5H10} gives one single line in the proton *and* in the carbon spectrum. What is it, and which spectrum would you never have needed?
+= {C5H10} 在质子谱*和*碳谱里都只有一条线。它是什么？哪张谱图你根本不需要？
+
+One unsaturation, but no C=C that would leave all H equal. A ring with five equal {CH2}: **cyclopentane**. The IR spectrum adds nothing here.
+= 一个不饱和度，但没有哪个 C=C 能使所有 H 都相同。是有五个相同 {CH2} 的环：**环戊烷**。这里 IR 谱没有增加任何信息。
+
+// ---------- Shape from spectra ----------
+
+Shape from spectra
+= 由谱图看形状
+
+Honors · enantiomers, diastereomers and labels
+= 荣誉 · 对映体、非对映体和标记
+
+Two enantiomers in one tube
+= 一支管子里的两个对映体
+
+In an ordinary solvent two enantiomers have the same NMR spectrum, just as they have the same boiling point. To see them apart you need something chiral, as always (Chem 220, Chapter 5). The classic way is to turn them into diastereomers with a chiral reagent that is itself one pure enantiomer.
+= 在普通溶剂里，两个对映体的 NMR 谱相同，就像它们的沸点相同一样。要把它们分开来看，和往常一样，你需要某种手性的东西（Chem 220 第 5 章）。经典的办法是用一种手性试剂把它们变成非对映体，而这种试剂自己是单一的纯对映体。
+
+**Mosher’s acid chloride** was made for this. It reacts with an alcohol and forms an ester. If the alcohol is a mixture of *R* and *S*, you get two esters (only one is drawn). One chiral center is the same in both, the other one differs. They are diastereomers, so their signals differ.
+= **Mosher 酰氯**就是为此设计的。它与醇反应生成酯。如果醇是 *R* 和 *S* 的混合物，你就得到两种酯（图中只画了一种）。一个手性中心在两者中相同，另一个不同。它们是非对映体，所以信号不同。
+
+alcohol, R + S
+= 醇，R + S
+
+pure (R)-Mosher chloride
+= 纯的 (R)-Mosher 酰氯
+
+the ester of the R alcohol
+= R 醇的酯
+
+area 1
+= 面积 1
+
+area 9
+= 面积 9
+
+The {OCH3} region of the two esters.
+= 两种酯的 {OCH3} 区域。
+
+The rest is counting. Here the areas are 1 : 9, so 10% of one enantiomer and 90% of the other: an enantiomeric excess of **80%**. The three fluorine atoms are useful as well. The {^{19}F} spectrum shows one sharp line for each ester and nothing else.
+= 剩下的就是数数。这里面积是 1 : 9，所以一个对映体占 10%，另一个占 90%：对映体过量是 **80%**。三个氟原子也很有用。{^{19}F} 谱里每种酯只有一条尖锐的线，没有别的。
+
+There is a quicker version without a reaction. Add a chiral compound that forms hydrogen bonds with your molecule. The two pairs that form are diastereomeric for the short time they exist, and that is enough to separate some signals.
+= 还有一种不用反应的更快的版本。加入一种能和你的分子形成氢键的手性化合物。形成的两种结合体在它们存在的短时间里是非对映的，这就足以分开一些信号。
+
+Two conditions must hold. The reagent must be enantiomerically pure. And it must react completely, or else the faster enantiomer is counted too high.
+= 有两个条件必须满足。试剂必须是对映体纯的。而且必须反应完全，否则反应较快的对映体会被多算。
+
+Meso or racemic?
+= 内消旋还是外消旋？
+
+Diastereomers can often be told apart by symmetry alone, without any reference. Take the two diastereomers of 2,4-pentanediol:
+= 非对映体常常单靠对称性就能区分，不需要任何参考。取 2,4-戊二醇的两种非对映体：
+
+meso (R,S)
+= 内消旋 (R,S)
+
+one of the (R,R) / (S,S) pair
+= (R,R) / (S,S) 这一对中的一个
+
+Look at the {CH2} in the middle. In the (*R*,*R*) isomer a turn by 180° swaps the two halves *and* the two H of the {CH2}. They are homotopic: one shift, one simple triplet. In the *meso* isomer a mirror plane swaps the two halves, but it runs right through the {CH2}. Each of its H stays on its own side: one on the side of the OH groups (in the zigzag drawing), one opposite. They are **diastereotopic** and give two signals.
+= 看中间的 {CH2}。在 (*R*,*R*) 异构体里，转 180° 使两半互换，*也*使 {CH2} 的两个 H 互换。它们是等位的：一个位移，一个简单的三重峰。在*内消旋*异构体里，镜面使两半互换，但镜面正好穿过 {CH2}。它的两个 H 各待在自己的一侧：一个在 OH 的那一侧（锯齿形的画法），一个在对面。它们是**非对映异位**的，给出两个信号。
+
+So the isomer with the *more complicated* {CH2} is the meso compound. No sample of the other one is needed.
+= 所以 {CH2} *更复杂*的那个异构体是内消旋化合物。不需要另一个的样品。
+
+Three-membered rings and *J*
+= 三元环和 *J*
+
+In small rings the bond angles are fixed, and *J* separates *cis* from *trans*. But the order is the reverse of what you know from alkenes. In a three-membered ring *cis* hydrogens are eclipsed (0°), *trans* hydrogens are near 145°:
+= 小环的键角是固定的，*J* 能区分 *cis* 和 *trans*。但次序与你在烯烃里学到的相反。在三元环里，*cis* 氢是重叠的（0°），*trans* 氢接近 145°：
+
+**Epoxides:** *cis* 4 to 5 Hz, *trans* 2 to 3 Hz.
+= **环氧化物：** *cis* 4 到 5 Hz，*trans* 2 到 3 Hz。
+
+**Cyclopropanes:** *cis* 8 to 9, *trans* 5 to 6.
+= **环丙烷：** *cis* 8 到 9，*trans* 5 到 6。
+
+You will use this in Chapter 11, where the shape of the epoxide tells you which alkene it came from.
+= 你会在第 11 章用到它，在那里环氧化物的形状告诉你它来自哪个烯烃。
+
+Deuterium as a spy
+= 用氘作间谍
+
+Replace one hydrogen by deuterium, and it disappears from the proton spectrum. This is how chemists find out where an atom goes in a reaction. The label leaves traces in every spectrum:
+= 把一个氢换成氘，它就从质子谱里消失。化学家就这样查出反应中某个原子去了哪里。这个标记在每张谱图里都留下痕迹：
+
+**Proton NMR:** the signal of this H is gone or loses area. Its neighbors have one neighbor less. (H and D do couple, but only by about 1 Hz, because *J* is 6.5 times smaller.)
+= **质子 NMR：** 这个 H 的信号消失，或者面积减小。它的邻居少了一个邻居。（H 和 D 确实有耦合，但只有约 1 Hz，因为 *J* 小 6.5 倍。）
+
+**Carbon NMR:** the carbon that carries D becomes a small 1 : 1 : 1 triplet.
+= **碳 NMR：** 带有 D 的碳变成一个小的 1 : 1 : 1 三重峰。
+
+**Mass:** M is one unit higher.
+= **质谱：** M 高一个单位。
+
+**IR:** the C–D stretch lies near 2100 to 2200 cm^−1 instead of 2900 to 3000, because D is twice as heavy.
+= **IR：** C–D 伸缩振动在 2100 到 2200 cm^−1 附近，而不是 2900 到 3000，因为 D 重一倍。
+
+Did the deuterium go in?
+= 氘进去了吗？
+
+1-Hexyne is treated with {NaNH2} and then with {D2O}. How do you see that the reaction has worked?
+= 1-己炔先用 {NaNH2} 处理，再用 {D2O} 处理。你怎样看出反应成功了？
+
+The triplet of the alkyne H at 1.9 is gone. The {CH2} next to the triple bond was a triplet of doublets (7 and 2.6 Hz) and is now a plain triplet. The line of the terminal carbon at 68 has become a weak triplet. M has risen from 82 to 83, and the sharp IR band at 3300 has moved to about 2600.
+= 1.9 处炔 H 的三重峰不见了。紧挨三键的 {CH2} 原来是三双重峰（7 和 2.6 Hz），现在是普通的三重峰。68 处末端碳的谱线变成了弱的三重峰。M 从 82 升到 83，3300 处尖锐的 IR 谱带移到了约 2600。
+
+**"The NMR of a racemate shows two sets of signals."** Only in a chiral surrounding. In {CDCl3} it shows one.
+= **“外消旋体的 NMR 显示两组信号。”** 只有在手性环境里才是。在 {CDCl3} 里显示一组。
+
+**"Two sets of signals mean impurities."** They may be diastereomers. Look whether the ratio is the same everywhere.
+= **“两组信号就是有杂质。”** 它们可能是非对映体。看看各处的比例是否相同。
+
+**"*Trans* always has the larger *J*."** True for alkenes, false for three-membered rings.
+= **“*trans* 的 *J* 总是更大。”** 对烯烃成立，对三元环不成立。
+
+**Forgetting that D still counts in the mass and in {^{13}C} splitting.** It is only invisible in the proton spectrum.
+= **忘记 D 在质量里和 {^{13}C} 的裂分里仍然算数。** 它只是在质子谱里看不见。
+
+Enantiomers
+= 对映体
+
+Pure chiral reagent turns *R* and *S* into diastereomers.
+= 纯的手性试剂把 *R* 和 *S* 变成非对映体。
+
+Two signals of one group, for example {OCH3} or {CF3}.
+= 同一个基团给出两个信号，例如 {OCH3} 或 {CF3}。
+
+Ratio of areas gives the ee: 9 : 1 is 80%.
+= 面积比给出 ee：9 : 1 就是 80%。
+
+Meso or not?
+= 是不是内消旋？
+
+meso: CH_2 gives 2 signals
+= 内消旋：CH_2 给出 2 个信号
+
+chiral: CH_2 gives 1
+= 手性：CH_2 给出 1 个
+
+Small rings
+= 小环
+
+epoxide
+= 环氧化物
+
+cyclopropane
+= 环丙烷
+
+The Mosher esters of an alcohol show two {CF3} lines with areas 97 and 3. What is the ee?
+= 一个醇的 Mosher 酯显示两条 {CF3} 谱线，面积 97 和 3。ee 是多少？
+
+Your Mosher reagent was only 95 : 5 pure. How does that change the result for an alcohol that is in truth enantiomerically pure?
+= 你的 Mosher 试剂只有 95 : 5 的纯度。对一个实际上对映体纯的醇，结果会怎样改变？
+
+The impure reagent gives 5% of the ester with the wrong reagent center. This ester is the *enantiomer* of the one that the other alcohol would give, so its signals fall on the same place. You would read 95 : 5, an ee of **90%** instead of 100%.
+= 不纯的试剂给出 5% 试剂中心错误的酯。这个酯是另一种醇会给出的酯的*对映体*，所以它的信号落在同一个地方。你会读出 95 : 5，即 ee 为 **90%**，而不是 100%。
+
+Two diastereomers of 1,3-dimethylcyclohexane: which one gives the more complicated signal for the {CH2} between the two CH groups (C2)?
+= 1,3-二甲基环己烷有两种非对映体：哪一种在两个 CH 之间的 {CH2}（C2）给出更复杂的信号？
+
+In the *cis* isomer both {CH3} are equatorial, and a mirror plane runs through C2 and its two H. One H is axial, one equatorial: **diastereotopic, two signals**. In the *trans* isomer the ring flip exchanges the two H of C2, so they give **one** signal.
+= 在 *cis* 异构体里，两个 {CH3} 都是平伏的，有一个镜面穿过 C2 和它的两个 H。一个 H 直立，一个平伏：**非对映异位，两个信号**。在 *trans* 异构体里，环翻转使 C2 的两个 H 互换，所以给出**一个**信号。
+
+An epoxide {C4H8O} has two equal {CH3} doublets and a CH signal. The CH carbons show *J*(H,H) = 2.1 Hz in a satellite spectrum. Did it come from *cis*- or *trans*-2-butene?
+= 环氧化物 {C4H8O} 有两个相同的 {CH3} 二重峰和一个 CH 信号。在伴峰谱里，两个 CH 显示 *J*(H,H) = 2.1 Hz。它来自 *cis*-2-丁烯还是 *trans*-2-丁烯？
+
+2.1 Hz is *trans*. The epoxide keeps the geometry of the alkene (Chapter 11), so it came from ***trans*-2-butene**.
+= 2.1 Hz 是 *trans*。环氧化物保持烯烃的几何（第 11 章），所以它来自 ***trans*-2-丁烯**。
+
+// ---------- Exam-style problems ----------
+
+new problems, modelled on the textbook
+= 新题，仿照教材编写
+
+You have not given me an exam of this course yet. So each problem has the form of an end-of-chapter problem in Solomons, whose number stands beside the answer button (**S9.41** is problem 9.41), but with a different compound. Give yourself eight to ten minutes for each unknown and write down the steps. On an exam the reasoning earns most of the points.
+= 你还没有给我这门课的考卷。所以每道题都采用 Solomons 章末某道题的形式，题号在答案按钮旁边（**S9.41** 就是题 9.41），但化合物不同。每个未知物给自己八到十分钟，把步骤写下来。考试时，推理过程占大部分分数。
+
+An unknown
+= 一个未知物
+
+Formula and degrees of unsaturation, with the calculation.
+= 分子式和不饱和度，写出计算。
+
+One line for each IR band you use, also for missing ones.
+= 用到的每条 IR 谱带写一行，没有出现的也写。
+
+A table: signal, area, pattern, which piece.
+= 一张表：信号、面积、图样、对应哪个碎片。
+
+The structure with a letter on every kind of H.
+= 给结构里每一种 H 标上字母。
+
+Base peak and one more fragment, with structures.
+= 基峰和另一个碎片，画出结构。
+
+A fragmentation
+= 一次碎裂
+
+arrows
+= 箭头
+
+half arrows, three for an α-cleavage
+= 半箭头，α-断裂用三个
+
+charge
+= 电荷
+
+only one piece carries it
+= 只在一块上
+
+mass
+= 质量
+
+M minus the lost piece
+= M 减去失去的部分
+
+Two unbranched ketones have the formula {C7H14O}. A has peaks at 114, 71 and 43 and no even peak at 58. B has peaks at 114, 99, 58 and 43. Name both and draw the ions at 71 and 58.
+= 两种没有支链的酮，分子式都是 {C7H14O}。A 的峰在 114、71 和 43，58 处没有偶数峰。B 的峰在 114、99、58 和 43。写出两者的名称，画出 71 和 58 处的离子。
+
+like S9.30 and S9.31
+= 仿 S9.30 和 S9.31
+
+B has 43 and 99: a {CH3} on the C=O, and 58, the McLafferty ion of a methyl ketone: **2-heptanone**. A gives only one acylium ion, 71 = {C3H7CO^+}, because both sides are the same: **4-heptanone**. Its 43 is the propyl cation, 71 − 28.
+= B 有 43 和 99：C=O 上有 {CH3}；还有 58，即甲基酮的 McLafferty 离子：**2-庚酮**。A 只给出一种酰基正离子，71 = {C3H7CO^+}，因为两侧相同：**4-庚酮**。它的 43 是丙基正离子，71 − 28。
+
+The mass spectrum below belongs to a compound that shows only three proton signals. Find the structure.
+= 下面的质谱图属于一个只显示三个质子信号的化合物。求结构。
+
+like S9.32 and S9.33
+= 仿 S9.32 和 S9.33
+
+2H, quint
+= 2H，五重
+
+156, 158, 160 as 3 : 4 : 1: one Br and one Cl. 156 − 79 − 35 = 42: {C3H6}. No unsaturation. Two triplets (2H each) and a quintet (2H): a chain X–{CH2CH2CH2}–Y. **1-Bromo-3-chloropropane.**
+= 156、158、160 为 3 : 4 : 1：一个 Br 和一个 Cl。156 − 79 − 35 = 42：{C3H6}。没有不饱和度。两个三重峰（各 2H）和一个五重峰（2H）：链 X–{CH2CH2CH2}–Y。**1-溴-3-氯丙烷。**
+
+77 and 79 as 3 : 1 is M − Br and still contains Cl. 41 has lost HCl from it: the allyl cation.
+= 77 和 79 为 3 : 1，是 M − Br，仍含有 Cl。41 是它再失去 HCl：烯丙基正离子。
+
+IR: 1685 cm^−1. Find the structure and explain the pairs of peaks at 183/185 and 155/157.
+= IR：1685 cm^−1。求结构，并解释 183/185 和 155/157 处成对的峰。
+
+like S9.41
+= 仿 S9.41
+
+212 and 214 as 1 : 1: one Br. 212 − 79 = 133. Loss of 29 to 183/185 (still 1 : 1, so Br is in it), then loss of 28 (CO) to 155/157. Two doublets of 2H: a 1,4-ring. A quartet at 2.97 and a triplet: an ethyl group next to a C=O that is conjugated with the ring (1685). {C9H9BrO}: **4′-bromopropiophenone**.
+= 212 和 214 为 1 : 1：一个 Br。212 − 79 = 133。失去 29 得到 183/185（仍是 1 : 1，所以 Br 还在里面），再失去 28（CO）得到 155/157。两个 2H 的二重峰：1,4-取代的环。2.97 处的四重峰和一个三重峰：乙基，紧挨与环共轭的 C=O（1685）。{C9H9BrO}：**4′-溴苯丙酮**。
+
+183 and 185
+= 183 和 185
+
+IR: one sharp band at 3410 cm^−1, no C=O. The signal at 3.53 disappears with {D2O}. Find the structure and explain the base peak.
+= IR：3410 cm^−1 处一条尖锐的谱带，没有 C=O。3.53 的信号加 {D2O} 后消失。求结构，并解释基峰。
+
+like S9.35
+= 仿 S9.35
+
+1H, br
+= 1H，宽
+
+M = 121 is odd: one N. 2H + 1H + 2H in the aromatic region, shifted far to the right (6.60): a ring with one group that pushes electrons in. An ethyl group at 3.15, on nitrogen, and one N–H. One band at 3410 means N–H, not {NH2}, which shows two. {C8H11N}: **N-ethylaniline**.
+= M = 121 是奇数：一个 N。芳香区 2H + 1H + 2H，而且明显移向右边（6.60）：环上有一个推电子的基团。3.15 处的乙基，连在氮上，还有一个 N–H。3410 处只有一条谱带，说明是 N–H，而不是显示两条的 {NH2}。{C8H11N}：**N-乙基苯胺**。
+
+lost, 15
+= 失去，15
+
+{C9H8O}. IR: 2820, 2740 and 1680 cm^−1. Carbon: 193.6, 152.7, 134.0, 131.2, 129.1, 128.5, 128.4. Find the structure with its geometry.
+= {C9H8O}。IR：2820、2740 和 1680 cm^−1。碳谱：193.6，152.7，134.0，131.2，129.1，128.5，128.4。求结构及其几何构型。
+
+like S9.42
+= 仿 S9.42
+
+1H, dd, 16, 7.7
+= 1H，dd，16，7.7
+
+Six degrees: a ring (4), C=C and C=O. 2740 and 2820 with 1680: a conjugated aldehyde. 9.70 is a doublet (7.7 Hz), so the CHO has one neighbor. That neighbor, 6.71, is a dd: 7.7 to the CHO and 16 to the other alkene H, which hides among the ring protons. 16 Hz is *trans*: **(*E*)-3-phenylpropenal**, cinnamaldehyde.
+= 六个不饱和度：环（4）、C=C 和 C=O。2740 和 2820，加上 1680：共轭的醛。9.70 是二重峰（7.7 Hz），所以 CHO 有一个邻居。这个邻居在 6.71，是 dd：与 CHO 为 7.7，与另一个烯烃 H 为 16，后者藏在环上质子当中。16 Hz 是 *trans*：**(*E*)-3-苯基丙烯醛**，肉桂醛。
+
+9.70 is the H on this C=O
+= 9.70 是这个 C=O 上的 H
+
+A liquid that smells of bananas shows no molecular ion in EI, but [M + H]^{+} at 131 in a gentle method. Its EI spectrum has peaks at 43 (base peak), 55 and 70. IR: 1743 and 1240 cm^−1. Find the structure and explain the peak at 70.
+= 一种有香蕉气味的液体，在 EI 里看不到分子离子，但用温和的方法在 131 处显示 [M + H]^{+}。它的 EI 谱有 43（基峰）、55 和 70 处的峰。IR：1743 和 1240 cm^−1。求结构，并解释 70 处的峰。
+
+M = 130, IR of an ester: {C7H14O2}, one unsaturation. 2.04 (s, 3H): acetyl, and 43 fits. 4.09 (t, 2H): {CH2} on oxygen, next to a {CH2} (1.52), then a CH (1.69) with two {CH3} (0.92, d, 6H): **3-methylbutyl acetate**.
+= M = 130，IR 是酯：{C7H14O2}，一个不饱和度。2.04（s，3H）：乙酰基，43 也符合。4.09（t，2H）：氧上的 {CH2}，紧挨一个 {CH2}（1.52），然后是 CH（1.69），带两个 {CH3}（0.92，d，6H）：**乙酸 3-甲基丁酯**。
+
+70 is even: 130 − 60. The ion has lost a whole molecule of acetic acid, {CH3COOH}, and an alkene ion {C5H10^+} remains.
+= 70 是偶数：130 − 60。离子失去了一个完整的乙酸分子 {CH3COOH}，剩下烯烃离子 {C5H10^+}。
+
+Two isomers {C6H10O4} have only three carbon lines each. A: 172.7, 51.8, 28.9, and two proton singlets, 3.69 and 2.63. B: 157.9, 63.0, 13.9, and a quartet at 4.35 and a triplet at 1.38. Name them and give the areas.
+= 两个异构体 {C6H10O4} 都只有三条碳谱线。A：172.7，51.8，28.9，以及两个质子单峰，3.69 和 2.63。B：157.9，63.0，13.9，以及 4.35 的四重峰和 1.38 的三重峰。写出名称，并给出面积。
+
+like S9.24
+= 仿 S9.24
+
+Two degrees, two ester groups, and symmetry halves everything. A: 3.69 is {OCH3}, area 6, and 2.63 is {CH2}, area 4. The four {CH2} hydrogens are all equal, so they are not split: **dimethyl butanedioate** (succinate). B: two O-ethyl groups, areas 4 and 6, and two C=O with nothing between them: **diethyl ethanedioate** (oxalate).
+= 两个不饱和度，两个酯基，对称性使一切减半。A：3.69 是 {OCH3}，面积 6；2.63 是 {CH2}，面积 4。四个 {CH2} 氢都相同，所以不裂分：**丁二酸二甲酯**（琥珀酸二甲酯）。B：两个 O-乙基，面积 4 和 6，两个 C=O 之间什么也没有：**乙二酸二乙酯**（草酸二乙酯）。
+
+A compound shows 196 and 198 (small, 1 : 1) and a single base peak at 117. Proton: 7.4–7.2 (5H), 6.64 (d, 15.6 Hz, 1H), 6.39 (dt, 15.6, 7.8 Hz, 1H), 4.16 (d, 7.8 Hz, 2H). Find the structure. Why is 117 so strong?
+= 一个化合物显示 196 和 198（小，1 : 1），以及 117 处的单个基峰。质子谱：7.4–7.2（5H），6.64（d，15.6 Hz，1H），6.39（dt，15.6，7.8 Hz，1H），4.16（d，7.8 Hz，2H）。求结构。117 为什么这么强？
+
+like S9.40
+= 仿 S9.40
+
+One Br. 196 − 79 = 117 = {C9H9}. Phenyl, a *trans* CH=CH (15.6 Hz), and a {CH2} at 4.16 next to Br and to the C=C: **(*E*)-3-bromo-1-phenylpropene**, cinnamyl bromide. The loss of Br leaves a cation that is allylic *and* benzylic. It no longer contains Br, so it is a single peak.
+= 一个 Br。196 − 79 = 117 = {C9H9}。苯基，*trans* CH=CH（15.6 Hz），以及 4.16 处紧挨 Br 和 C=C 的 {CH2}：**(*E*)-3-溴-1-苯基丙烯**，肉桂基溴。失去 Br 后留下的正离子既是烯丙型，*又*是苄型。它不再含有 Br，所以是单个峰。
+
+{C5H8O}, two degrees of unsaturation, but no signal of an alkene H and no alkene carbon. IR: 1700 cm^−1. Carbon: 208.5 (C), 30.0 ({CH3}), 21.0 (CH), 10.7 ({CH2}). Proton: 2.24 (s, 3H), 1.92 (m, 1H), 1.01 (m, 2H), 0.87 (m, 2H).
+= {C5H8O} 有两个不饱和度，但没有烯烃 H 的信号，也没有烯烃碳。IR：1700 cm^−1。碳谱：208.5（C），30.0（{CH3}），21.0（CH），10.7（{CH2}）。质子谱：2.24（s，3H），1.92（m，1H），1.01（m，2H），0.87（m，2H）。
+
+C=O uses one degree, so the other one is a ring. Four lines for five carbons: two {CH2} are the same. The very small shifts of the {CH2} groups (10.7 and near 1 ppm) are typical of a three-membered ring: **cyclopropyl methyl ketone**. The two H on each {CH2} are *cis* or *trans* to the acetyl group, so they are diastereotopic and give two signals.
+= C=O 用掉一个不饱和度，所以另一个是环。五个碳有四条线：两个 {CH2} 相同。{CH2} 的位移很小（10.7，和 1 ppm 附近），这是三元环的特征：**环丙基甲基酮**。每个 {CH2} 的两个 H，一个与乙酰基 *cis*，一个 *trans*，所以它们非对映异位，给出两个信号。
+
+Solomons 13e, sections 9.9–9.15. The spectra are drawn from standard reference data, rounded and with the small peaks left out. The Honors cards (reading fragments in depth, multiply charged ions, Mosher esters) use general knowledge of the field.
+= Solomons 13e，第 9.9–9.15 节。谱图根据标准参考数据绘制，经过取整，并省去了小峰。“荣誉”卡片（深入读碎片、多电荷离子、Mosher 酯）用的是这个领域的一般知识。
