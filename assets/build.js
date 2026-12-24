@@ -221,7 +221,6 @@ window.noteBuild = (root) => {
       }
       if (++count % 8 === 0) await new Promise((next) => setTimeout(next)); // let the page breathe
     }
-    drawFigure.save();
     sizes(document);
   }
   /** On a phone a wide drawing scrolls sideways instead of shrinking until its labels cannot be read. */

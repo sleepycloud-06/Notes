@@ -15,6 +15,7 @@ import zh as chinese   # tools/zh.py: the Chinese of the notes
 try:
     from rdkit import Chem, RDLogger
     RDLogger.DisableLog("rdApp.*")
+    import layouts   # tools/layouts.py: how a structure lies
     import stereo   # tools/stereo.py: does the stereochemistry hold together?
 except ImportError:
     Chem = None
@@ -127,6 +128,7 @@ def check_scheme(text):
         elif head != "+":
             size = None
             sides[-1].append(head)
+            STRUCTURES.add(head)
             if Chem:
                 params = Chem.SmilesParserParams()
                 params.removeHs = False
@@ -228,7 +230,7 @@ def read_note(path, add):
     return info, lines[marks[1] + 1:]
 
 
-PARTS, SAMPLE = set(), set()   # section files that a note uses, and the template's own sentences
+PARTS, SAMPLE, STRUCTURES = set(), set(), set()   # section files that a note uses, the template's own sentences, and every structure in a drawing
 
 
 def check_note(path, add, course=None, entry=None):
@@ -601,6 +603,20 @@ def write_outline(courses, tables):
     return points
 
 
+# ---------- structures.json: how every structure lies, so that no page has to load RDKit ----------
+def write_structures():
+    """One that stands there stays as it is, so a drawing never moves because RDKit has changed. One that no note uses leaves."""
+    file = ROOT / "structures.json"
+    known = json.loads(file.read_text(encoding="utf-8")) if file.is_file() else {}
+    if not Chem:
+        if missing := len(STRUCTURES - known.keys()):
+            HINTS.append(f"structures.json: {missing} new structure(s) are not in it, because that needs RDKit (pip install rdkit); until then their pages work them out themselves, slowly")
+        return
+    found = {smiles: known.get(smiles) or layouts.layout(smiles) for smiles in sorted(STRUCTURES)}
+    pack = lambda value: json.dumps(value, ensure_ascii=False, separators=(",", ":"))
+    write("structures.json", "{\n" + ",\n".join(f"{pack(smiles)}:{pack(places)}" for smiles, places in found.items() if places) + "\n}\n")
+
+
 # ---------- links.js: the connections between courses ----------
 def check_links(points, add):
     """Every connection has a reason and two ends that exist, in two different courses."""
@@ -678,6 +694,7 @@ def main():
     try:
         check_links(write_outline(courses, write_titles(courses, add)), add)
         check_chinese(courses, add)
+        write_structures()
     except (OSError, AttributeError, KeyError, IndexError) as e:   # the problem itself is already in the list
         print(f"outline.js, points.js and titles.js were not updated: {e}")
     for where, errors in problems.items():

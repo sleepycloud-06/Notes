@@ -1,6 +1,6 @@
 /* Drawings from one line of text: structures and mechanisms, Newman projections, chairs, energy diagrams,
    IR spectra and orbitals. AGENTS.md explains how to write them. note.js loads this file when a note has drawings.
-   Layouts come from RDKit (downloaded once, then remembered); everything is drawn here, in the style's colors. */
+   How a structure lies stands in structures.json; everything is drawn here, in the style's colors. */
 (() => {
   const RDKIT = 'https://cdn.jsdelivr.net/npm/@rdkit/rdkit@2026.9.3/dist/';
   const BOND = 28, GAP = 14, TEXT = 12.3, LINE = 14.5, SMALL = 11.5, LABEL = 14;
@@ -64,50 +64,48 @@
   /** A label that is read from its right end, as it stands on the left of a structure: Ph3P, R3SiO, OHC, CH3O2C. */
   const backwards = (tail) => { const parts = tail.match(/(?:TBS|TMS|CH_\d|[A-Z][a-z]?[′″]*)(?:_\d+)?/g) ?? []; return parts.join('') === tail ? parts.reverse().join('') : tail; };
   const carbon = (el) => el === 'C' || /^(?:R|Ar|Ph|Me|Et|C[A-Z])/.test(el);
-  let layouts = {}, fresh = false, engine;
-  try { layouts = JSON.parse(localStorage.getItem('notes-molecules')) ?? {}; } catch { /* no storage: lay out again next time */ }
-  const save = () => {
-    if (!fresh) return;
-    fresh = false;
-    try { const s = JSON.stringify(layouts); localStorage.setItem('notes-molecules', s.length < 1.5e6 ? s : '{}'); } catch { /* full or blocked */ }
-  };
+  /* tools/check.py has worked out how every structure of the notes lies: [atoms, bonds], as tools/layouts.py describes. One that does not
+     stand there yet, because nobody has run the check, is laid out here, but for that the page has to load RDKit. */
+  const known = fetch(new URL('../structures.json', document.currentScript.src)).then((r) => r.json()).catch(() => ({}));
+  try { localStorage.removeItem('notes-molecules'); } catch { /* until December 2026 they were kept there, where the marks of the reader need the room */ }
+  let engine;
   const rdkit = () => (engine ??= new Promise((done, no) => {
     const script = Object.assign(document.createElement('script'), { src: RDKIT + 'RDKit_minimal.js' });
     script.onload = () => initRDKitModule({ locateFile: (name) => RDKIT + name }).then(done, no);
-    script.onerror = () => no(new Error('the structures need an internet connection the first time'));
+    script.onerror = () => no(new Error('this structure is new, and laying it out needs an internet connection'));
     document.head.append(script);
   }));
-  async function molecule(smiles) {
-    if (!layouts[smiles]) {
-      const groups = [];
-      const readable = smiles.replace(/\[([A-Z][\w′″]*)([+−-]?)(•?)\]/g, (all, name, charge, single) => {
-        if (!group(name)) return all;
-        let k = groups.findIndex((g) => g.all === all);
-        if (k < 0) k = groups.push({ all, name, single }) - 1;
-        return `[${METALS[k]}${charge.replace('−', '-')}]`;
-      });
-      const mol = (await rdkit()).get_mol(readable, '{"removeHs":false}');
-      if (!mol) fail(`cannot read the structure ${smiles}`);
-      mol.set_new_coords(true);
-      const L = mol.get_molblock().split('\n');
-      mol.delete();
-      const n = +L[3].slice(0, 3), m = +L[3].slice(3, 6);
-      const atoms = L.slice(4, 4 + n).map((l) => [l.slice(31, 34).trim(), +l.slice(0, 10), -l.slice(10, 20), 0, 0]);
-      const bonds = L.slice(4 + n, 4 + n + m).map((l) => [+l.slice(0, 3) - 1, +l.slice(3, 6) - 1, +l.slice(6, 9), +l.slice(9, 12) || 0]);
-      for (const l of L) {
-        if (l.startsWith('M  ISO')) for (let i = 9; i + 8 <= l.length + 1; i += 8) if (+l.slice(i + 4, i + 8) === 2) atoms[+l.slice(i, i + 4) - 1][0] = 'D'; // deuterium
-        const k = { 'M  CHG': 3, 'M  RAD': 4 }[l.slice(0, 6)];
-        if (k) for (let i = 9; i + 8 <= l.length + 1; i += 8) if (l.slice(i, i + 4).trim()) atoms[+l.slice(i, i + 4) - 1][k] = +l.slice(i + 4, i + 8);
-      }
-      const size = bonds.length ? bonds.reduce((s, [a, b]) => s + hypot(atoms[a][1] - atoms[b][1], atoms[a][2] - atoms[b][2]), 0) / bonds.length : 1;
-      if (n === 1) atoms[0][1] = atoms[0][2] = 0; // a lone H+ has no layout of its own
-      if (/^\[(?:F|Cl|Br|I)\]$/.test(smiles)) atoms[0][4] = 2; // RDKit does not name the single electron of a lone halogen
-      for (const a of atoms) if (groups[METALS.indexOf(a[0])]) { const { name, single } = groups[METALS.indexOf(a[0])]; a[0] = name; if (single) a[4] = 2; }
-      for (const a of atoms) { a[1] = +(a[1] / size).toFixed(3); a[2] = +(a[2] / size).toFixed(3); }
-      layouts[smiles] = { atoms, bonds };
-      fresh = true;
+  async function layOut(smiles) {
+    const groups = [];
+    const readable = smiles.replace(/\[([A-Z][\w′″]*)([+−-]?)(•?)\]/g, (all, name, charge, single) => {
+      if (!group(name)) return all;
+      let k = groups.findIndex((g) => g.all === all);
+      if (k < 0) k = groups.push({ all, name, single }) - 1;
+      return `[${METALS[k]}${charge.replace('−', '-')}]`;
+    });
+    const mol = (await rdkit()).get_mol(readable, '{"removeHs":false}');
+    if (!mol) fail(`cannot read the structure ${smiles}`);
+    mol.set_new_coords(true);
+    const L = mol.get_molblock().split('\n');
+    mol.delete();
+    const n = +L[3].slice(0, 3), m = +L[3].slice(3, 6);
+    const atoms = L.slice(4, 4 + n).map((l) => [l.slice(31, 34).trim(), +l.slice(0, 10), -l.slice(10, 20), 0, 0]);
+    const bonds = L.slice(4 + n, 4 + n + m).map((l) => [+l.slice(0, 3) - 1, +l.slice(3, 6) - 1, +l.slice(6, 9), +l.slice(9, 12) || 0]);
+    for (const l of L) {
+      if (l.startsWith('M  ISO')) for (let i = 9; i + 8 <= l.length + 1; i += 8) if (+l.slice(i + 4, i + 8) === 2) atoms[+l.slice(i, i + 4) - 1][0] = 'D'; // deuterium
+      const k = { 'M  CHG': 3, 'M  RAD': 4 }[l.slice(0, 6)];
+      if (k) for (let i = 9; i + 8 <= l.length + 1; i += 8) if (l.slice(i, i + 4).trim()) atoms[+l.slice(i, i + 4) - 1][k] = +l.slice(i + 4, i + 8);
     }
-    return structuredClone(layouts[smiles]);
+    const size = bonds.length ? bonds.reduce((s, [a, b]) => s + hypot(atoms[a][1] - atoms[b][1], atoms[a][2] - atoms[b][2]), 0) / bonds.length : 1;
+    if (n === 1) atoms[0][1] = atoms[0][2] = 0; // a lone H+ has no layout of its own
+    if (/^\[(?:F|Cl|Br|I)\]$/.test(smiles)) atoms[0][4] = 2; // RDKit does not name the single electron of a lone halogen
+    for (const a of atoms) if (groups[METALS.indexOf(a[0])]) { const { name, single } = groups[METALS.indexOf(a[0])]; a[0] = name; if (single) a[4] = 2; }
+    for (const a of atoms) { a[1] = +(a[1] / size).toFixed(3); a[2] = +(a[2] / size).toFixed(3); }
+    return [atoms, bonds];
+  }
+  async function molecule(smiles) {
+    const all = await known, [atoms, bonds] = (all[smiles] ??= await layOut(smiles));
+    return { atoms: atoms.map(([el, x, y, charge = 0, single = 0]) => [el, x, y, charge, single]), bonds: bonds.map(([a, b, order = 1, stereo = 0]) => [a, b, order, stereo]) };
   }
 
   // ---------- wedges and hashes ----------
@@ -775,7 +773,6 @@
     const kind = { newman, chair, energy, ir, orbital }[text.split(/\s/, 1)[0]];
     return kind ? kind(text) : scheme(text, figure);
   };
-  window.drawFigure.save = save;
   /** What a structure looks like before it is drawn, for tests: its atoms, places and bonds. */
   window.drawFigure.look = async (smiles) => { const mol = await molecule(smiles), centers = centersOf(mol); if (centers.size && open(mol)) flat(mol, centers); return wedges(mol, centers); };
 })();

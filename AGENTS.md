@@ -22,10 +22,10 @@ If the owner asks for a new style instead of a note, go to "Adding a style".
 | `courses/<course-id>/zh/<note>.txt` | The Chinese of a note, text by text (see "English and Chinese") |
 | `catalog.js` | The courses and notes the homepage lists, in this order. The format is explained at the top of the file. |
 | `links.js` | What belongs together in different courses, and why (see "The knowledge map") |
-| `outline.js`, `points.js`, `titles.js` | The sections of every note for the progress squares on the homepage, its cards for the knowledge map, and the Chinese of all titles. `tools/check.py` writes them. Never edit them by hand. |
-| `tools/check.py` | Checks every note and its Chinese, the catalog, the connections, the styles and the Chinese words of the site, and updates the three files above (Python; also checks structures if RDKit is installed) |
+| `outline.js`, `points.js`, `titles.js`, `structures.json` | The sections of every note for the progress squares on the homepage, its cards for the knowledge map, the Chinese of all titles, and how every structure lies. `tools/check.py` writes them. Never edit them by hand. |
+| `tools/check.py` | Checks every note and its Chinese, the catalog, the connections, the styles and the Chinese words of the site, and updates the four files above (Python; structures need RDKit: `pip install rdkit`) |
 | `tools/zh.py` | Lists the texts of a note that have no Chinese yet, ready to be filled in |
-| `tools/stereo.py` | Part of the check: whether R, S, *cis*, *trans*, *meso* and the wedges of a scheme are true |
+| `tools/stereo.py`, `tools/layouts.py` | Parts of the check: whether R, S, *cis*, *trans*, *meso* and the wedges of a scheme are true, and where the atoms of a structure lie |
 | `tools/cage.py` | Gives the places for a cage such as norbornene, which is drawn in perspective |
 | `tools/structures.py` | The older way to draw a scheme, which gives an SVG file. Notes use `!draw` now. |
 | `labs/<course-id>/` | Programs that belong to a course, and in `expected/` what they printed (so far for Computational Chemistry) |
@@ -54,7 +54,7 @@ A new note in one of these courses follows the same book, the same codes and the
 6. Connect the note with the other courses in `links.js` (see "The knowledge map").
 7. When the English is finished and checked, write the Chinese of the note (see "English and Chinese").
 8. Run `python3 tools/check.py` and look at the page in both languages, on a wide screen and on a phone. For this, start `python3 -m http.server` in the repo and open `http://localhost:8000/courses/<course-id>/<note>.html`. Opened as a file, a page does not find its section files. In a browser that you control, the choices are in `localStorage`: `notes-lang` is `zh` or `en`, `notes-theme` is `dark` or `light`, and `notes-style` is the id of a style. If you cannot run code, use the checklist at the end.
-9. Commit the note, its Chinese, `catalog.js`, `links.js`, `outline.js`, `points.js` and `titles.js` together: `Add <course>: <title>`. If you cannot run code, leave the last three as they are; the site still works, and the next check brings them up to date. Then `git pull --rebase`, run the check again if something came in, and push to `main`. GitHub builds the site from it in about a minute.
+9. Commit the note, its Chinese, `catalog.js`, `links.js`, `outline.js`, `points.js`, `titles.js` and `structures.json` together: `Add <course>: <title>`. If you cannot run code, leave the last four as they are; the site still works, and the next check brings them up to date. Then `git pull --rebase`, run the check again if something came in, and push to `main`. GitHub builds the site from it in about a minute.
 10. Tell the owner what the note covers, what you left out, and anything in the materials that looked wrong or unclear. Say "checked" only about what you really checked.
 
 In a big job, such as a whole course, finish, check and push one note after the other. Then the owner can already read the first ones, and nothing is lost if your session ends.

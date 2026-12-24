@@ -6,7 +6,7 @@
 window.reader = (() => {
   const el = (tag, props = {}, ...kids) => { const node = Object.assign(document.createElement(tag), props); node.append(...kids); return node; };
   const aria = (node, roles) => { for (const [k, v] of Object.entries(roles)) node.setAttribute(k === 'role' ? k : `aria-${k}`, v); return node; };
-  const KATEX = 'https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/', RDKIT = 'https://cdn.jsdelivr.net/npm/@rdkit/rdkit@2026.9.3/dist/'; // formulas and structures
+  const KATEX = 'https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/'; // draws the formulas
   const button = (label, onclick, className = '') => el('button', { type: 'button', className, onclick }, label);
   const picture = (shape) => el('span', { className: 'ico', innerHTML: `<svg viewBox="0 0 24 24" aria-hidden="true">${shape}</svg>` });
 
@@ -691,6 +691,6 @@ window.reader = (() => {
       find: (card, words) => [...blocks.values()].filter((node) => card.contains(node)).map((node) => ({ node, n: words.filter((w) => node.textContent.toLowerCase().includes(w)).length })).reduce((a, b) => (b.n > a.n ? b : a), { node: null, n: 0 }).node };
   }
 
-  const api = { KATEX, RDKIT, BLOCKS, wordsOf, toast, trim, el, aria, button, picture, inline, title, seal, cover, tint, settings, ask, likest, annotate, download, change, place, take, clean, both, watch, saved, backup, synced, date, clock, folded, gear, hash, bring, close, popup: open, rate, follow, due, next, day, study, again, get mine() { return mine; } };
+  const api = { KATEX, BLOCKS, wordsOf, toast, trim, el, aria, button, picture, inline, title, seal, cover, tint, settings, ask, likest, annotate, download, change, place, take, clean, both, watch, saved, backup, synced, date, clock, folded, gear, hash, bring, close, popup: open, rate, follow, due, next, day, study, again, get mine() { return mine; } };
   return api;
 })();
