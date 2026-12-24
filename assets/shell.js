@@ -3,7 +3,10 @@
 window.shell = (() => {
   const { el, aria, button, picture, seal, cover, title, watch, due, saved, backup, synced, gear } = window.reader;
   const root = new URL('../', document.currentScript.src).href;
-  if (window.CHINESE) for (const c of window.CATALOG?.courses ?? []) if (c.zh) Object.assign(c, { name: c.zh, english: c.name }); // a course may have a Chinese name as well
+  if (window.CHINESE) for (const c of window.CATALOG?.courses ?? []) {
+    if (c.zh) Object.assign(c, { name: c.zh, english: c.name, term: c.termZh ?? c.term }); // a course has a Chinese name as well
+    for (const note of c.notes) if (note.zh) (window.TITLES ??= {})[note.covers] = note.zh; // and a note says in Chinese what it covers
+  }
   const ICONS = {
     home: '<path d="M4 11l8-7 8 7M6 9.5V20h12V9.5M10 20v-6h4v6"/>',
     keys: '<path d="M6 3h12v18l-6-4.5L6 21z"/>',

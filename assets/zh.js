@@ -1,7 +1,7 @@
 /* The site in Chinese: every word of its menus, buttons and messages. theme.js loads this file when Chinese is chosen in the settings.
    On the left stands the English exactly as the scripts say it, with {names} for what is filled in; tools/check.py finds what is
-   missing here. The text of the notes is not in this file: a note stays in the language it was written in. Only the headings that
-   all notes share, such as Check yourself, have a Chinese name: here they have a # in front. */
+   missing here. The text of the notes is not in this file: every note has its Chinese in courses/<course>/zh. Only the headings that
+   all notes share, such as Check yourself, stand here, with a # in front. */
 window.CHINESE = {
 " ": "",
 ", ": "，",
@@ -351,8 +351,12 @@ window.CHINESE = {
 "The file {name} is missing.": "缺少文件 {name}。",
 "Long notes only work on the website, not when the file is opened directly.": "长笔记只能在网站上看，直接打开文件是看不到的。",
 "This drawing did not work: {why}. ({code})": "这张图没有画出来：{why}。（{code}）",
+"wavenumber": "波数",
+"energy": "能量",
+"reaction progress": "反应进程",
 
 "# Example": "例",
+"# Honors": "荣誉",
 "# Worked example": "例题",
 "# Before you start": "开始之前",
 "# In your notebook": "记到本子上",

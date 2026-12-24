@@ -1,4 +1,4 @@
-/* The look of every page: which style it wears, light or dark, and the language of its menus and buttons.
+/* The look of every page: which style it wears, light or dark, and its language.
    To add a style, put its file in styles/ and add it here: its name, and the picture it wants from plates.js, if any.
    The first one is the default. */
 const STYLES = {
@@ -37,17 +37,18 @@ const STYLES = {
     try { value ? localStorage.setItem(key, value) : localStorage.removeItem(key); } catch { /* as above */ }
   };
 
-  // ---------- the language: English stands in the scripts, and Chinese in zh.js, which only loads when it is chosen ----------
+  // ---------- the language: English stands in the scripts and in the notes. The Chinese only loads when it is chosen: zh.js for the
+  // site itself, titles.js and bilingual.js for the notes ----------
   let lang = 'en';
   try { if (localStorage.getItem('notes-lang') === 'zh') lang = 'zh'; } catch { /* English */ }
   root.dataset.lang = lang;
   /** Words of the site in the chosen language. A {name} in them is filled in from `fill`. say(' ') is the space between two sentences, which Chinese does not have. */
   window.say = (words, fill) => { const said = window.CHINESE?.[words] ?? words; return fill ? said.replace(/\{(\w+)\}/g, (_, name) => fill[name]) : said; };
-  /** A heading of a note. Those that all notes share, such as Check yourself, stand in zh.js with a # in front. The Chinese beside
-      an English one, as in "Wave equation · 波动方程", shows only while the site is in Chinese. `aside` is what stands next to a
-      heading, and may be nothing but Chinese. */
+  /** A heading of a note. Those that all notes share, such as Check yourself, stand in zh.js with a # in front, the others in titles.js.
+      The Chinese beside an English one, as in "Wave equation · 波动方程", shows only while the site is in Chinese. `aside` is what
+      stands next to a heading, and may be nothing but Chinese. */
   window.sayTitle = (words, aside = false) => {
-    if (window.CHINESE) return window.CHINESE[`# ${words}`] ?? words;
+    if (window.CHINESE) return window.CHINESE[`# ${words}`] ?? window.TITLES?.[words] ?? words;
     const english = words.split(' · ').filter((part) => !/[\u3400-\u9fff]/.test(part)).join(' · ');
     return english || (aside ? '' : words);
   };
@@ -121,7 +122,7 @@ const STYLES = {
   put();
   document.write(`<link rel="stylesheet" class="style-sheet" href="${sheet(style)}">`); // written, not added, so the page waits for it
   loaded.set(style, Promise.resolve());
-  if (lang === 'zh') { root.lang = 'zh-CN'; document.write(`<script src="${beside('zh.js')}"><\/script>`); }
+  if (lang === 'zh') { root.lang = 'zh-CN'; for (const name of ['zh.js', '../titles.js', 'bilingual.js']) document.write(`<script src="${beside(name)}"><\/script>`); }
 
   const refresh = () => { recall(); shade(); fit(); wear(); };
   system.addEventListener('change', shade);

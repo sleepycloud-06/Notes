@@ -1,0 +1,1422 @@
+// The Chinese of phys-142/unit10-maxwell-and-waves.html: a text of the note, and below it its Chinese. See AGENTS.md, “English and Chinese”.
+
+Phys 142 · Study note · Purcell chapter 9
+= Phys 142 · 学习笔记 · Purcell 第 9 章
+
+Unit 10: Maxwell's Equations and Electromagnetic Waves
+= 第 10 单元：麦克斯韦方程组和电磁波
+
+One term is still missing. Maxwell found it with pencil and paper: a changing electric field makes a magnetic field, just as a changing magnetic field makes an electric one. With this term the laws of electricity and magnetism are complete, and they contain a surprise. The two fields can keep each other going, leave their charges behind, and travel through empty space at 300,000 kilometers per second. This is light.
+= 还缺一项。麦克斯韦用纸和笔找到了它：变化的电场产生磁场，正如变化的磁场产生电场。有了这一项，电磁学的定律就完整了，而且里面藏着一个意外。两种场能互相维持，离开产生它们的电荷，以每秒 300,000 公里穿过真空。这就是光。
+
+Built from Purcell and Morin, *Electricity and Magnetism*, 3rd ed., and Schey, *Div, Grad, Curl, and All That*, 4th ed. A tag such as **Purcell 9.7** is a section of the book. The blocks marked 讲解 explain each idea once more in Chinese.
+= 根据 Purcell 和 Morin 的 *Electricity and Magnetism*（第 3 版）以及 Schey 的 *Div, Grad, Curl, and All That*（第 4 版）编写。像 **Purcell 9.7** 这样的标记是书里的小节号。标着“讲解”的方框会把每个概念再讲一遍。
+
+**You need** the continuity equation (Unit 5, section 1), Ampère's law (Unit 6, section 5), Faraday's law and the energy of the fields (Unit 8, sections 2, 4 and 8), and div and curl (Unit 2, sections 5 and 8).
+= **你需要**连续性方程（第 5 单元第 1 节）、安培定律（第 6 单元第 5 节）、法拉第定律和场的能量（第 8 单元第 2、4、8 节），以及散度和旋度（第 2 单元第 5、8 节）。
+
+**By the end** you can say what was wrong with Ampère's law, write down all four of Maxwell's equations and explain each one, show that they lead to waves with the speed of light, and calculate the fields, the energy and the pressure of light.
+= **学完之后**，你能说出安培定律错在哪里，写出麦克斯韦的四个方程并逐一解释，证明它们给出以光速传播的波，并计算光的场、能量和压强。
+
+**The idea in one line:** a changing \(\mathbf{B}\) makes a curled \(\mathbf{E}\), and a changing \(\mathbf{E}\) makes a curled \(\mathbf{B}\). Together they make a wave.
+= **一句话概括：** 变化的 \(\mathbf{B}\) 产生有旋的 \(\mathbf{E}\)，变化的 \(\mathbf{E}\) 产生有旋的 \(\mathbf{B}\)。合在一起就是波。
+
+**Read alongside:** Purcell 9.1–9.8 and 10.13–10.15. In Schey, Problems III-20, III-21, IV-15 and IV-27 derive the main results of this unit once more. Plan about two days: sections 1–4, then 5–7.
+= **配合阅读：** Purcell 9.1–9.8 和 10.13–10.15。Schey 的题 III-20、III-21、IV-15 和 IV-27 把这个单元的主要结果又推导了一遍。大约安排两天：第 1–4 节，然后 5–7 节。
+
+**Notation:** \(\Phi_E\) is the flux of \(\mathbf{E}\). \(\mathbf{S}\) is the flow of energy per area and time. \(k=2\pi/\lambda\) is the wave number, not the constant of Coulomb's law. \(c\) is the speed of light, with \(\mu_0\epsilon_0=1/c^2\).
+= **记号：** \(\Phi_E\) 是 \(\mathbf{E}\) 的通量。\(\mathbf{S}\) 是单位面积、单位时间流过的能量。\(k=2\pi/\lambda\) 是波数，不是库仑定律里的常数。\(c\) 是光速，\(\mu_0\epsilon_0=1/c^2\)。
+
+**More practice with full solutions in the book,** easiest first: Purcell 9.2, 9.8, 9.1, 9.7, 9.9, 9.3, 9.4, 9.11, 9.10, 9.6, 9.12, 9.5.
+= **书里有完整解答的练习，** 由易到难：Purcell 9.2, 9.8, 9.1, 9.7, 9.9, 9.3, 9.4, 9.11, 9.10, 9.6, 9.12, 9.5.
+
+Part 1 · Purcell 9.1–9.3
+= 第 1 部分 · Purcell 9.1–9.3
+
+The last piece
+= 最后一块
+
+// ---------- The missing term ----------
+
+The missing term
+= 缺少的一项
+
+Purcell 9.1 and 9.2 · a changing electric field makes a magnetic field
+= Purcell 9.1 和 9.2 · 变化的电场产生磁场
+
+One loop, two answers
+= 一个回路，两个答案
+
+A current \(I\) charges a capacitor. Walk once around the wire and ask for \(\oint\mathbf{B}\cdot d\mathbf{l}\). Ampère's law says: take a surface that has this loop as its edge, and count the current through it. It should not matter which surface you take.
+= 电流 \(I\) 给电容器充电。绕导线走一圈，问 \(\oint\mathbf{B}\cdot d\mathbf{l}\) 是多少。安培定律说：取一个以这个回路为边的面，数一数穿过它的电流。取哪个面不应该有关系。
+
+flat surface
+= 平面
+
+surface like a bag
+= 像口袋的面
+
+**The flat surface** is crossed by the wire. The answer is \(\mu_0I\).
+= **平面**被导线穿过。答案是 \(\mu_0I\)。
+
+**The surface like a bag** has the same edge, but it passes between the plates. No current goes through it. The answer is zero.
+= **像口袋的面**有同样的边，却从两块极板之间经过。没有电流穿过它。答案是零。
+
+One loop cannot have two answers. So something is missing in the law.
+= 一个回路不可能有两个答案。所以这条定律里缺了什么。
+
+The form for a point says the same. The divergence of a curl is always zero. So \(\nabla\times\mathbf{B}=\mu_0\mathbf{J}\) demands that \(\nabla\cdot\mathbf{J}=0\). But charge piles up on the plates, and there \[\nabla\cdot\mathbf{J}=-\frac{\partial\rho}{\partial t}\] is not zero (Unit 5, section 1). Ampère's law holds only for steady currents.
+= 逐点的形式说的是同一件事。旋度的散度永远是零。所以 \(\nabla\times\mathbf{B}=\mu_0\mathbf{J}\) 要求 \(\nabla\cdot\mathbf{J}=0\)。但电荷在极板上堆积，那里 \[\nabla\cdot\mathbf{J}=-\frac{\partial\rho}{\partial t}\] 不为零（第 5 单元第 1 节）。安培定律只对稳恒电流成立。
+
+What sits between the plates
+= 两板之间有什么
+
+No current runs between the plates. But there is something else, and it is changing: the electric field.
+= 两板之间没有电流。但那里有别的东西，而且它在变化：电场。
+
+<tspan font-weight="700">E</tspan> grows: <tspan font-style="italic">ε</tspan><tspan dy="0.28em" font-size="75%">0</tspan><tspan dy="-0.21em"> </tspan><tspan font-style="italic">d</tspan>Φ<tspan dy="0.28em" font-size="75%">E</tspan><tspan dy="-0.21em">/</tspan><tspan font-style="italic">dt</tspan> = <tspan font-style="italic">I</tspan>
+= <tspan font-weight="700">E</tspan> 增大：<tspan font-style="italic">ε</tspan><tspan dy="0.28em" font-size="75%">0</tspan><tspan dy="-0.21em"> </tspan><tspan font-style="italic">d</tspan>Φ<tspan dy="0.28em" font-size="75%">E</tspan><tspan dy="-0.21em">/</tspan><tspan font-style="italic">dt</tspan> = <tspan font-style="italic">I</tspan>
+
+**The field** between plates of the area \(A\) is \[E=\frac{Q}{\epsilon_0A}\] So its flux is \[\Phi_E=EA=\frac{Q}{\epsilon_0}\]
+= 面积 \(A\) 的极板之间的**场**是 \[E=\frac{Q}{\epsilon_0A}\] 所以它的通量是 \[\Phi_E=EA=\frac{Q}{\epsilon_0}\]
+
+**It grows with the charge:** \[\epsilon_0\,\frac{d\Phi_E}{dt}=\frac{dQ}{dt}=I\]
+= **它随电荷增大：** \[\epsilon_0\,\frac{d\Phi_E}{dt}=\frac{dQ}{dt}=I\]
+
+**So this quantity takes over** exactly where the current stops. Add it to the current, and both surfaces give the same answer.
+= **所以电流停下的地方，正好由这个量接替。** 把它加到电流上，两个面就给出同样的答案。
+
+Maxwell called \(\epsilon_0\,d\Phi_E/dt\) the **displacement current**. The name is old and a little misleading, because no charge moves there. What the term says is this: *a changing electric field makes a magnetic field around it,* just as a current does.
+= 麦克斯韦把 \(\epsilon_0\,d\Phi_E/dt\) 叫作**位移电流**（displacement current）。这个名字很老，也有点误导，因为那里并没有电荷在移动。这一项说的是：*变化的电场在自己周围产生磁场，* 就像电流一样。
+
+Check the second form. Take the divergence of both sides. The left side is zero. With \(\epsilon_0\nabla\cdot\mathbf{E}=\rho\) the right side is \(\mu_0\left(\nabla\cdot\mathbf{J}+\partial\rho/\partial t\right)\). This is zero too, because charge is conserved.
+= 检验第二种形式。两边取散度。左边是零。用 \(\epsilon_0\nabla\cdot\mathbf{E}=\rho\)，右边是 \(\mu_0\left(\nabla\cdot\mathbf{J}+\partial\rho/\partial t\right)\)。它也是零，因为电荷守恒。
+
+The magnetic field in a capacitor
+= 电容器里的磁场
+
+<tspan font-weight="700">E</tspan> grows
+= <tspan font-weight="700">E</tspan> 增大
+
+A current of 2.0 A charges two round plates with the radius \(b=5.0\,\mathrm{cm}\). How strong is the magnetic field between them?
+= 2.0 A 的电流给两块半径 \(b=5.0\,\mathrm{cm}\) 的圆板充电。它们之间的磁场有多强？
+
+Walk along a circle of radius \(r\) between the plates. It contains the part \(r^2/b^2\) of the displacement current: \[B\cdot2\pi r=\mu_0I\,\frac{r^2}{b^2}\] So \(B=\mu_0Ir/2\pi b^2\). At the edge this is \[\frac{({2\times10^{-7}})(2.0)}{0.050}={8.0\times10^{-6}}\,\mathrm{T}\]
+= 沿两板之间半径 \(r\) 的圆走一圈。它包含位移电流的 \(r^2/b^2\)：\[B\cdot2\pi r=\mu_0I\,\frac{r^2}{b^2}\] 所以 \(B=\mu_0Ir/2\pi b^2\)。在边缘处是 \[\frac{({2\times10^{-7}})(2.0)}{0.050}={8.0\times10^{-6}}\,\mathrm{T}\]
+
+This is the same as for a thick wire (Unit 6, section 5). From outside, you cannot tell that the wire is interrupted.
+= 这和粗导线一样（第 6 单元第 5 节）。从外面看，你看不出导线是断开的。
+
+Why nobody had seen it
+= 为什么从来没有人看到它
+
+Compare the two curl laws in empty space, where there is no current:
+= 比较真空中的两条旋度定律，那里没有电流：
+
+They are almost mirror images. The difference is the factor \(1/c^2\), about 10^-17 in SI units. It makes the new effect tiny, unless the electric field changes extremely fast. So Faraday had no chance to find it in an experiment. Maxwell found it in the 1860s because he wanted a theory without contradictions. In 1887 Heinrich Hertz showed that he was right, with currents that swing about 10^9 times per second.
+= 它们几乎互为镜像。差别是因子 \(1/c^2\)，在 SI 单位里约为 10^-17。除非电场变化得极快，它使新效应微乎其微。所以法拉第没有机会在实验里发现它。麦克斯韦在 1860 年代找到了它，因为他想要一个没有矛盾的理论。1887 年，海因里希·赫兹用每秒摆动约 10^9 次的电流证明他是对的。
+
+Displacement current in a copper wire
+= 铜导线里的位移电流
+
+Inside a wire there is an electric field as well, \(E=J/\sigma\). At 60 Hz it changes at most by \(\omega E\) per second. Compare the displacement current with the real one: \[\frac{\epsilon_0\omega E}{\sigma E}=\frac{({8.9\times10^{-12}})(377)}{5.9\times10^7}={6\times10^{-17}}\]
+= 导线里面也有电场，\(E=J/\sigma\)。60 Hz 时，它每秒最多变化 \(\omega E\)。把位移电流和真实电流比较：\[\frac{\epsilon_0\omega E}{\sigma E}=\frac{({8.9\times10^{-12}})(377)}{5.9\times10^7}={6\times10^{-17}}\]
+
+In a good conductor you can always forget it. In a vacuum it is all there is.
+= 在良导体里，你总可以忽略它。在真空中，只有它。
+
+**“Charge jumps across the gap.”** No charge crosses it. The field grows there, and this has the same magnetic effect as a current.
+= **“电荷跳过了缝隙。”** 没有电荷穿过。那里的场在增大，它的磁效应和电流一样。
+
+**“The displacement current makes heat, like any current.”** It does not. In a vacuum there is nothing that could get warm.
+= **“位移电流和任何电流一样会发热。”** 不会。真空里没有什么东西能变热。
+
+**“Ampère's law was wrong.”** It is right for steady currents, and for all of the circuits in Units 5 to 9 it is an excellent approximation.
+= **“安培定律是错的。”** 对稳恒电流它是对的，对第 5 到 9 单元的所有电路，它是极好的近似。
+
+**“A strong electric field makes a magnetic field.”** Only a *changing* one does.
+= **“强电场产生磁场。”** 只有*变化*的才会。
+
+Two surfaces
+= 两个面
+
+problem
+= 问题
+
+flat: \(\mu_0I\), bag: 0
+= 平面：\(\mu_0I\)，口袋：0
+
+reason
+= 原因
+
+\(\nabla\cdot\mathbf{J}\ne0\) where charge piles up
+= 电荷堆积的地方 \(\nabla\cdot\mathbf{J}\ne0\)
+
+The new term
+= 新的一项
+
+loop
+= 回路
+
+meaning
+= 含义
+
+a changing \(\mathbf{E}\) makes a curled \(\mathbf{B}\)
+= 变化的 \(\mathbf{E}\) 产生有旋的 \(\mathbf{B}\)
+
+size
+= 大小
+
+factor \(1/c^2\): only fast changes count
+= 因子 \(1/c^2\)：只有快的变化才算数
+
+Two plates with an area of 100 cm^2 are being charged. The field between them grows by 1.0 × 10^12 V/m per second. (a) How large is the displacement current? (b) How large is the current in the wire?
+= 面积 100 cm^2 的两块极板正在充电。它们之间的场每秒增大 1.0 × 10^12 V/m。(a) 位移电流有多大？(b) 导线里的电流有多大？
+
+size of the new term
+= 新的一项有多大
+
+(a) It is \(\epsilon_0A\,dE/dt\). With \(\epsilon_0A={8.9\times10^{-14}}\) in SI units this is 0.089 A.
+= (a) 它是 \(\epsilon_0A\,dE/dt\)。用 SI 单位，\(\epsilon_0A={8.9\times10^{-14}}\)，得 0.089 A。
+
+(b) The same, 0.089 A. The displacement current continues the current of the wire.
+= (b) 一样，0.089 A。位移电流接续了导线里的电流。
+
+Take the capacitor of the example (2.0 A, \(b=5.0\,\mathrm{cm}\)). Find the magnetic field at the distances (a) 2.5 cm and (b) 10 cm from the axis, halfway between the plates.
+= 取例子里的电容器（2.0 A，\(b=5.0\,\mathrm{cm}\)）。求两板正中间、离轴 (a) 2.5 cm 和 (b) 10 cm 处的磁场。
+
+Purcell 9.15, inside a capacitor
+= Purcell 9.15，电容器里面
+
+(a) Inside: \[B=\frac{\mu_0Ir}{2\pi b^2}=({2\times10^{-7}})\frac{(2.0)(0.025)}{(0.050)^2}={4.0\times10^{-6}}\,\mathrm{T}\]
+= (a) 里面：\[B=\frac{\mu_0Ir}{2\pi b^2}=({2\times10^{-7}})\frac{(2.0)(0.025)}{(0.050)^2}={4.0\times10^{-6}}\,\mathrm{T}\]
+
+(b) Outside, the circle contains all of the displacement current: \[B=\frac{\mu_0I}{2\pi r}={4.0\times10^{-6}}\,\mathrm{T}\] Half the radius and twice the radius give the same field again.
+= (b) 外面，圆包含全部位移电流：\[B=\frac{\mu_0I}{2\pi r}={4.0\times10^{-6}}\,\mathrm{T}\] 半径的一半处和两倍处又给出同样的场。
+
+A charged ball sits in a large tank with a conducting liquid. Its charge \(Q\) runs out evenly in all directions. (a) Find the current density at the distance \(r\). (b) Find \(\epsilon_0\,\partial E/\partial t\) there. (c) How large is the magnetic field?
+= 一个带电小球放在一大槽导电液体里。它的电荷 \(Q\) 均匀地向四面八方流走。(a) 求距离 \(r\) 处的电流密度。(b) 求那里的 \(\epsilon_0\,\partial E/\partial t\)。(c) 磁场有多大？
+
+Purcell 9.2, a current in all directions
+= Purcell 9.2，向四面八方的电流
+
+(a) \(J=I/(4\pi r^2)\) outward, with \(I=-dQ/dt\).
+= (a) \(J=I/(4\pi r^2)\)，指向外，其中 \(I=-dQ/dt\)。
+
+(b) \(E=Q/(4\pi\epsilon_0r^2)\), so \[\epsilon_0\,\frac{\partial E}{\partial t}=\frac{1}{4\pi r^2}\,\frac{dQ}{dt}=-\frac{I}{4\pi r^2}\]
+= (b) \(E=Q/(4\pi\epsilon_0r^2)\)，所以 \[\epsilon_0\,\frac{\partial E}{\partial t}=\frac{1}{4\pi r^2}\,\frac{dQ}{dt}=-\frac{I}{4\pi r^2}\]
+
+(c) The two cancel at every point, so nothing is left that could make a magnetic field. It is zero, as it has to be: by symmetry, no direction for \(\mathbf{B}\) is possible.
+= (c) 两者在每一点都抵消，所以没有剩下什么能产生磁场。磁场为零，也必须为零：由对称性，\(\mathbf{B}\) 没有任何可能的方向。
+
+A long straight wire comes from far left and ends at a small ball. The current \(I\) piles up charge \(q\) on the ball. Take a circle of radius \(b\) around the wire. Seen from the ball, its edge is at the angle \(\theta\) from the wire. Find \(\oint\mathbf{B}\cdot d\mathbf{l}\) with a surface that the wire does not cross.
+= 一根长直导线从左边很远处过来，终止在一个小球上。电流 \(I\) 使电荷 \(q\) 堆积在球上。取一个绕着导线、半径 \(b\) 的圆。从小球看，它的边缘与导线成 \(\theta\) 角。用一个导线不穿过的面求 \(\oint\mathbf{B}\cdot d\mathbf{l}\)。
+
+Purcell 9.3, a wire that ends · harder
+= Purcell 9.3，终止的导线 · 较难
+
+Take a sphere around the ball, but without the cap that the wire enters. Its edge is the circle.
+= 取一个包住小球的球面，但去掉导线进入的那个球冠。它的边就是这个圆。
+
+The field lines of the ball spread evenly. The cap has the part \(\frac12(1-\cos\theta)\) of a full sphere, so the rest has the part \(\frac12(1+\cos\theta)\). The flux through it is \[\Phi_E=\frac{q}{2\epsilon_0}(1+\cos\theta)\]
+= 小球的电场线均匀散开。球冠占整个球面的 \(\frac12(1-\cos\theta)\)，所以其余部分占 \(\frac12(1+\cos\theta)\)。穿过它的通量是 \[\Phi_E=\frac{q}{2\epsilon_0}(1+\cos\theta)\]
+
+With \(dq/dt=I\): \[\oint\mathbf{B}\cdot d\mathbf{l}=\mu_0\epsilon_0\frac{d\Phi_E}{dt}=\frac{\mu_0I}{2}(1+\cos\theta)\] Check: far back along the wire \(\theta\to0\), and it is \(\mu_0I\), as for an endless wire. The formula for a finite piece of wire in Unit 6, section 6, gives the same result.
+= 用 \(dq/dt=I\)：\[\oint\mathbf{B}\cdot d\mathbf{l}=\mu_0\epsilon_0\frac{d\Phi_E}{dt}=\frac{\mu_0I}{2}(1+\cos\theta)\] 检验：沿导线往回很远处 \(\theta\to0\)，它是 \(\mu_0I\)，和无限长导线一样。第 6 单元第 6 节有限长导线的公式给出同样的结果。
+
+// ---------- The four equations ----------
+
+The four equations
+= 四个方程
+
+Purcell 9.3 · everything on one page
+= Purcell 9.3 · 一页写下全部
+
+Maxwell's equations
+= 麦克斯韦方程组
+
+Now everything is there. Four equations, together with the force \(\mathbf{F}=q(\mathbf{E}+\mathbf{v}\times\mathbf{B})\), contain the whole course.
+= 现在全都齐了。四个方程，加上力 \(\mathbf{F}=q(\mathbf{E}+\mathbf{v}\times\mathbf{B})\)，就包含了整门课。
+
+<strong>Gauss.</strong> Charges are the sources of \(\mathbf{E}\).
+= <strong>高斯。</strong>电荷是 \(\mathbf{E}\) 的源。
+
+<strong>No magnetic charges.</strong> Lines of \(\mathbf{B}\) never end.
+= <strong>没有磁荷。</strong>\(\mathbf{B}\) 的线从不终止。
+
+<tspan font-weight="700">B</tspan> grows
+= <tspan font-weight="700">B</tspan> 增大
+
+<strong>Faraday.</strong> A changing \(\mathbf{B}\) makes a curled \(\mathbf{E}\).
+= <strong>法拉第。</strong>变化的 \(\mathbf{B}\) 产生有旋的 \(\mathbf{E}\)。
+
+or <tspan font-style="italic">I</tspan>
+= 或 <tspan font-style="italic">I</tspan>
+
+<strong>Ampère and Maxwell.</strong> Currents and a changing \(\mathbf{E}\) make a curled \(\mathbf{B}\).
+= <strong>安培和麦克斯韦。</strong>电流和变化的 \(\mathbf{E}\) 产生有旋的 \(\mathbf{B}\)。
+
+Around a surface or a loop
+= 绕一个面或一个回路
+
+At every point
+= 在每一点
+
+Gauss
+= 高斯
+
+No magnetic charges
+= 没有磁荷
+
+Faraday
+= 法拉第
+
+Ampère and Maxwell
+= 安培和麦克斯韦
+
+The first two say where field lines begin and end. The last two say how they curl. Unit 2 promised that its table of laws would grow. This is the complete version.
+= 前两个说明场线从哪里开始、到哪里结束。后两个说明它们怎样打转。第 2 单元说过，那张定律表会继续增长。这就是完整的版本。
+
+Where you have met them
+= 你在哪里见过它们
+
+Units 1 to 10
+= 第 1 到 10 单元
+
+Every law of the earlier units is a special case.
+= 前面各单元的每条定律都是特殊情形。
+
+**Nothing moves** (Units 1–4). Then \(\nabla\times\mathbf{E}=0\), there is a potential, and the first equation is Coulomb's law.
+= **什么都不动**（第 1–4 单元）。那时 \(\nabla\times\mathbf{E}=0\)，存在电势，第一个方程就是库仑定律。
+
+**Steady currents** (Units 5–7). The two terms with \(\partial/\partial t\) are zero. The fourth equation is the old law of Ampère, and Biot–Savart follows from it.
+= **稳恒电流**（第 5–7 单元）。带 \(\partial/\partial t\) 的两项为零。第四个方程就是原来的安培定律，由它得出毕奥–萨伐尔定律。
+
+**Slow changes** (Units 8 and 9). Faraday's term counts, and Maxwell's term is too small to notice. This is the world of coils and circuits.
+= **慢的变化**（第 8 和 9 单元）。法拉第的那一项算数，麦克斯韦的那一项小得察觉不到。这是线圈和电路的世界。
+
+**Fast changes** (this unit). Both terms count, and something new appears: waves.
+= **快的变化**（这个单元）。两项都算数，出现了新的东西：波。
+
+The conservation of charge is not a separate law. It is hidden in the first and the last equation (practice 2.2).
+= 电荷守恒不是另一条定律。它藏在第一个和最后一个方程里（练习 2.2）。
+
+Is this field possible?
+= 这个场可能存在吗？
+
+Somebody claims that this field exists in empty space: \(\mathbf{E}=E_0\cos(kx-\omega t)\,\hat{\mathbf{x}}\). It points in the direction in which it changes.
+= 有人声称真空中存在这样的场：\(\mathbf{E}=E_0\cos(kx-\omega t)\,\hat{\mathbf{x}}\)。它指向自己变化的方向。
+
+Check the first equation: \[\nabla\cdot\mathbf{E}=\frac{\partial E_x}{\partial x}=-kE_0\sin(kx-\omega t)\] This is not zero, so there would have to be charge. In empty space the field is impossible. A wave in empty space cannot swing *along* its own direction, as sound does. It has to swing across.
+= 检验第一个方程：\[\nabla\cdot\mathbf{E}=\frac{\partial E_x}{\partial x}=-kE_0\sin(kx-\omega t)\] 它不为零，所以必须有电荷。在真空中这个场不可能存在。真空中的波不能像声音那样*沿着*自己的方向摆动，只能横着摆动。
+
+**“\(\nabla\cdot\mathbf{B}=0\) means that there is no magnetic field.”** It means that its lines have no beginning and no end. The field itself can be as strong as you like.
+= **“\(\nabla\cdot\mathbf{B}=0\) 表示没有磁场。”** 它表示磁感线没有起点也没有终点。场本身可以任意强。
+
+**“Maxwell discovered all four.”** He found one term, and he saw that the four belong together. This one term changed everything.
+= **“四个方程都是麦克斯韦发现的。”** 他找到了一项，并且看出这四个属于一个整体。就是这一项改变了一切。
+
+**“The minus sign in Faraday's law is a convention.”** It is Lenz's law. With a plus sign, currents would grow by themselves.
+= **“法拉第定律里的负号只是约定。”** 它就是楞次定律。如果是正号，电流会自己不断增大。
+
+**“The left column and the right column are different laws.”** They are the same laws, for a region and for a point.
+= **“左栏和右栏是不同的定律。”** 它们是同样的定律，一个对区域说，一个对点说。
+
+Sources
+= 源
+
+magnetic
+= 磁
+
+\(\nabla\cdot\mathbf{B}=0\), no charges
+= \(\nabla\cdot\mathbf{B}=0\)，没有磁荷
+
+Curls
+= 旋度
+
+Maxwell
+= 麦克斯韦
+
+force
+= 力
+
+Which of the four equations explains each fact? (a) A magnet that is cut in two has two poles again. (b) A generator makes a voltage. (c) There is no field in a closed metal box without charges inside. (d) A compass needle turns next to a wire with a current.
+= 下列每个事实由四个方程中的哪一个来解释？(a) 切成两半的磁铁又有两个极。(b) 发电机产生电压。(c) 封闭的金属盒里没有电荷时，里面没有场。(d) 指南针在通电导线旁边转动。
+
+four facts
+= 四个事实
+
+(a) No magnetic charges. A single pole would be the end of field lines.
+= (a) 没有磁荷。单独一个极会是磁感线的终点。
+
+(b) Faraday's law: the flux through the turning coil changes.
+= (b) 法拉第定律：穿过转动线圈的通量在变化。
+
+(c) Gauss's law, together with \(\oint\mathbf{E}\cdot d\mathbf{l}=0\) (Unit 3, section 2).
+= (c) 高斯定律，加上 \(\oint\mathbf{E}\cdot d\mathbf{l}=0\)（第 3 单元第 2 节）。
+
+(d) The law of Ampère and Maxwell, with the current term.
+= (d) 安培和麦克斯韦的定律，电流那一项。
+
+Show that the conservation of charge follows from the equations. Take the divergence of the last one.
+= 证明电荷守恒可由这些方程得出。对最后一个取散度。
+
+Purcell 9.1, a hidden law
+= Purcell 9.1，隐藏的定律
+
+The divergence of a curl is zero: \[0=\mu_0\nabla\cdot\mathbf{J}+\mu_0\epsilon_0\,\frac{\partial}{\partial t}(\nabla\cdot\mathbf{E})\]
+= 旋度的散度是零：\[0=\mu_0\nabla\cdot\mathbf{J}+\mu_0\epsilon_0\,\frac{\partial}{\partial t}(\nabla\cdot\mathbf{E})\]
+
+Put in Gauss's law, \(\nabla\cdot\mathbf{E}=\rho/\epsilon_0\): \[\nabla\cdot\mathbf{J}=-\frac{\partial\rho}{\partial t}\] This is the continuity equation. Without Maxwell's term it would not come out.
+= 代入高斯定律 \(\nabla\cdot\mathbf{E}=\rho/\epsilon_0\)：\[\nabla\cdot\mathbf{J}=-\frac{\partial\rho}{\partial t}\] 这就是连续性方程。没有麦克斯韦的那一项，就得不到它。
+
+In empty space \(E_y=E_0\sin kx\cos\omega t\), and the other parts of \(\mathbf{E}\) are zero. (a) Use \[\frac{\partial B_z}{\partial t}=-\frac{\partial E_y}{\partial x}\] to find \(B_z\). (b) The last equation says here \[\frac{\partial B_z}{\partial x}=-\frac1{c^2}\,\frac{\partial E_y}{\partial t}\] What follows for \(\omega\) and \(k\)?
+= 真空中 \(E_y=E_0\sin kx\cos\omega t\)，\(\mathbf{E}\) 的其他分量为零。(a) 用 \[\frac{\partial B_z}{\partial t}=-\frac{\partial E_y}{\partial x}\] 求 \(B_z\)。(b) 最后一个方程在这里是 \[\frac{\partial B_z}{\partial x}=-\frac1{c^2}\,\frac{\partial E_y}{\partial t}\] 由此可知 \(\omega\) 和 \(k\) 有什么关系？
+
+from one field to the other
+= 从一个场到另一个场
+
+Add up over time: \[B_z=-\frac k\omega E_0\cos kx\sin\omega t\]
+= 对时间加起来：\[B_z=-\frac k\omega E_0\cos kx\sin\omega t\]
+
+(b) Left: \((k^2/\omega)E_0\sin kx\sin\omega t\). Right: \((\omega/c^2)E_0\sin kx\sin\omega t\). They are equal only if \(\omega=ck\).
+= (b) 左边：\((k^2/\omega)E_0\sin kx\sin\omega t\)。右边：\((\omega/c^2)E_0\sin kx\sin\omega t\)。只有 \(\omega=ck\) 时两者才相等。
+
+Imagine that somebody finds magnetic charges, with the density \(\rho_m\), so that \(\nabla\cdot\mathbf{B}=\mu_0\rho_m\). (a) Show that Faraday's law then has a contradiction. (b) Repair it as Maxwell did, with a current \(\mathbf{J}_m\) of magnetic charges.
+= 设想有人发现了密度为 \(\rho_m\) 的磁荷，于是 \(\nabla\cdot\mathbf{B}=\mu_0\rho_m\)。(a) 证明这时法拉第定律自相矛盾。(b) 仿照麦克斯韦的做法，用磁荷的电流 \(\mathbf{J}_m\) 来修补它。
+
+the same trick once more · harder
+= 再用一次同样的技巧 · 较难
+
+(a) Take the divergence of \[\nabla\times\mathbf{E}=-\frac{\partial\mathbf{B}}{\partial t}\] The left side is zero, and the right side is \(-\mu_0\,\partial\rho_m/\partial t\). This is wrong as soon as magnetic charge piles up somewhere.
+= (a) 对 \[\nabla\times\mathbf{E}=-\frac{\partial\mathbf{B}}{\partial t}\] 取散度。左边是零，右边是 \(-\mu_0\,\partial\rho_m/\partial t\)。只要磁荷在某处堆积，这就错了。
+
+(b) Magnetic charge is conserved as well: \[\nabla\cdot\mathbf{J}_m=-\frac{\partial\rho_m}{\partial t}\] So the missing term is a current: \[\nabla\times\mathbf{E}=-\frac{\partial\mathbf{B}}{\partial t}-\mu_0\mathbf{J}_m\] Now the four equations would be a perfect mirror. Nobody has ever found such a charge.
+= (b) 磁荷也守恒：\[\nabla\cdot\mathbf{J}_m=-\frac{\partial\rho_m}{\partial t}\] 所以缺少的一项是电流：\[\nabla\times\mathbf{E}=-\frac{\partial\mathbf{B}}{\partial t}-\mu_0\mathbf{J}_m\] 这时四个方程就是完美的镜像。从来没有人发现过这样的磁荷。
+
+Part 2 · Purcell 9.4–9.7 and 10.13–10.15
+= 第 2 部分 · Purcell 9.4–9.7 和 10.13–10.15
+
+Light
+= 光
+
+// ---------- A wave in empty space ----------
+
+A wave in empty space
+= 真空中的波
+
+Purcell 9.4, 9.5 and 9.7 · fields that carry each other
+= Purcell 9.4、9.5 和 9.7 · 互相维持的场
+
+The fields carry each other
+= 两种场互相维持
+
+Take a region without any charge or current. Can there be fields? The equations say yes, as long as the fields change.
+= 取一个没有电荷也没有电流的区域。那里能有场吗？方程说可以，只要场在变化。
+
+Try the simplest kind. \(\mathbf{E}\) points along \(y\), \(\mathbf{B}\) points along \(z\), and both depend only on \(x\) and on time. Apply the two curl laws to two small loops with the width \(dx\) and the height \(h\).
+= 试试最简单的一种。\(\mathbf{E}\) 沿 \(y\)，\(\mathbf{B}\) 沿 \(z\)，两者都只取决于 \(x\) 和时间。把两条旋度定律用在两个小回路上，宽 \(dx\)，高 \(h\)。
+
+<tspan font-style="italic">x</tspan> + <tspan font-style="italic">dx</tspan>
+= <tspan font-style="italic">x</tspan> + <tspan font-style="italic">dx</tspan>
+
+<tspan font-weight="700">B</tspan> out
+= <tspan font-weight="700">B</tspan> 穿出
+
+seen from the front
+= 从正面看
+
+<tspan font-weight="700">E</tspan> out
+= <tspan font-weight="700">E</tspan> 穿出
+
+seen from above
+= 从上面看
+
+**Faraday,** left loop: \[(E'-E)\,h=-\frac{\partial B}{\partial t}\,h\,dx\] So \[\frac{\partial E}{\partial x}=-\frac{\partial B}{\partial t}\]
+= **法拉第，** 左边的回路：\[(E'-E)\,h=-\frac{\partial B}{\partial t}\,h\,dx\] 所以 \[\frac{\partial E}{\partial x}=-\frac{\partial B}{\partial t}\]
+
+**Maxwell,** right loop: \[(B-B')\,h=\mu_0\epsilon_0\,\frac{\partial E}{\partial t}\,h\,dx\] So \[\frac{\partial B}{\partial x}=-\mu_0\epsilon_0\,\frac{\partial E}{\partial t}\]
+= **麦克斯韦，** 右边的回路：\[(B-B')\,h=\mu_0\epsilon_0\,\frac{\partial E}{\partial t}\,h\,dx\] 所以 \[\frac{\partial B}{\partial x}=-\mu_0\epsilon_0\,\frac{\partial E}{\partial t}\]
+
+**Combine them.** Take \(\partial/\partial x\) of the first, and put in the second:
+= **把它们合起来。** 对第一个取 \(\partial/\partial x\)，再代入第二个：
+
+Wave equation: \(\frac{\partial^2E}{\partial x^2}=\mu_0\epsilon_0\,\frac{\partial^2E}{\partial t^2}\)
+= 波动方程：\(\frac{\partial^2E}{\partial x^2}=\mu_0\epsilon_0\,\frac{\partial^2E}{\partial t^2}\)
+
+Strings and sound have the same equation. Its solutions are shapes that travel without changing: \(E=f(x-vt)\). Put this in: \(f''=\mu_0\epsilon_0v^2f''\). So the speed is
+= 弦和声音也有同样的方程。它的解是形状不变、向前移动的波形：\(E=f(x-vt)\)。代进去：\(f''=\mu_0\epsilon_0v^2f''\)。所以速度是
+
+Both constants come from laboratory measurements, with capacitors and with coils. Nobody was thinking of light. And out comes the speed of light. Maxwell concluded that light *is* a wave of electric and magnetic fields.
+= 两个常数都来自实验室测量，用的是电容器和线圈。没有人想到光。结果出来的却是光速。麦克斯韦由此断定，光*就是*电场和磁场的波。
+
+The magnetic field obeys the same equation. In three dimensions the second derivative becomes the Laplacian (Schey, Problem IV-15).
+= 磁场服从同样的方程。在三维空间里，二阶导数变成拉普拉斯算符（Schey 题 IV-15）。
+
+What the wave looks like
+= 波的样子
+
+The two relations also say how the fields fit together.
+= 这两个关系还说明两种场怎样配合。
+
+**Across.** \(\mathbf{E}\), \(\mathbf{B}\) and the direction of travel are all perpendicular to each other. The wave moves in the direction of \(\mathbf{E}\times\mathbf{B}\).
+= **横向。** \(\mathbf{E}\)、\(\mathbf{B}\) 和传播方向互相垂直。波沿 \(\mathbf{E}\times\mathbf{B}\) 的方向前进。
+
+**In step.** Both fields are largest at the same place and at the same time.
+= **同步。** 两种场在同一地点、同一时刻达到最大。
+
+**Fixed ratio.** For a shape \(f(x-ct)\) the first relation gives \(E=cB\), at every point and at every moment.
+= **固定的比值。** 对波形 \(f(x-ct)\)，第一个关系给出 \(E=cB\)，在每一点、每一刻都成立。
+
+In empty space: \(E=cB\)
+= 真空中：\(E=cB\)
+
+The shape can be anything, also a single short pulse. Light of one color is a sine wave:
+= 波形可以是任何样子，也可以是单独一个短脉冲。单色光是正弦波：
+
+\(E=E_0\cos(kx-\omega t)\) with \(\omega=ck\)
+= \(E=E_0\cos(kx-\omega t)\)，其中 \(\omega=ck\)
+
+\(k=\frac{2\pi}{\lambda}\), \(\omega=2\pi f\), so \(c=\lambda f\)
+= \(k=\frac{2\pi}{\lambda}\)，\(\omega=2\pi f\)，所以 \(c=\lambda f\)
+
+A radio station
+= 广播电台
+
+A station sends at 100 MHz. The wavelength is \[\lambda=\frac cf=\frac{3.0\times10^8}{1.0\times10^8}=3.0\,\mathrm{m}\] An antenna of a similar size catches it well.
+= 电台以 100 MHz 发射。波长是 \[\lambda=\frac cf=\frac{3.0\times10^8}{1.0\times10^8}=3.0\,\mathrm{m}\] 大小相近的天线能很好地接收它。
+
+At your home the electric field has the amplitude 1.0 mV/m. The magnetic field has \[\frac{1.0\times10^{-3}}{3.0\times10^8}={3.3\times10^{-12}}\,\mathrm{T}\] This is more than ten million times weaker than the field of the Earth, and still the radio picks the signal out, with a resonant circuit (Unit 9, section 5).
+= 在你家里，电场的振幅是 1.0 mV/m。磁场是 \[\frac{1.0\times10^{-3}}{3.0\times10^8}={3.3\times10^{-12}}\,\mathrm{T}\] 这比地磁场弱一千多万倍，收音机仍然能用共振电路把信号挑出来（第 9 单元第 5 节）。
+
+One wave, many names
+= 一种波，许多名字
+
+Purcell 9.8; the examples are not from Purcell
+= Purcell 9.8；例子不来自 Purcell
+
+Radio waves, light and X-rays are all the same thing. Only the wavelength is different. A chemist uses almost all of them, because each one reaches a different part of a molecule.
+= 无线电波、光和 X 射线都是同一种东西，只是波长不同。化学家几乎全都用，因为每一种触及分子的不同部分。
+
+Wave, \(\lambda\)
+= 波，\(\lambda\)
+
+What it moves
+= 它使什么动起来
+
+Radio, 1 m
+= 无线电波，1 m
+
+charge in antennas; nuclear spins in NMR
+= 天线里的电荷；NMR 中的核自旋
+
+Microwaves, 1 cm
+= 微波，1 cm
+
+whole molecules, which turn
+= 整个分子，使它转动
+
+Infrared, 5 μm
+= 红外，5 μm
+
+bonds, which swing
+= 化学键，使它摆动
+
+Visible light, 0.4–0.7 μm
+= 可见光，0.4–0.7 μm
+
+loosely bound electrons: this is color
+= 束缚较松的电子：这就是颜色
+
+Ultraviolet, 0.2 μm
+= 紫外，0.2 μm
+
+electrons in bonds; it can break them
+= 化学键里的电子；能把键打断
+
+X-rays, 0.1 nm
+= X 射线，0.1 nm
+
+inner electrons
+= 内层电子
+
+Gamma rays, 0.001 nm
+= γ 射线，0.001 nm
+
+nuclei
+= 原子核
+
+X-rays and crystals
+= X 射线与晶体
+
+An X-ray tube with copper sends out the wavelength 0.154 nm. This is just the length of a C–C bond. So the waves that are scattered by neighboring atoms are clearly out of step with each other, and from the pattern one can work out where the atoms are.
+= 铜靶 X 射线管发出波长 0.154 nm 的射线。这恰好是 C–C 键的长度。所以相邻原子散射的波明显不同步，从得到的图样就能算出原子在哪里。
+
+Visible light cannot do this. Its waves are about 3000 times longer than a bond. The frequency of the X-rays is \[\frac{3.0\times10^8}{1.54\times10^{-10}}={1.9\times10^{18}}\,\mathrm{Hz}\]
+= 可见光做不到这一点。它的波长约是键长的 3000 倍。这种 X 射线的频率是 \[\frac{3.0\times10^8}{1.54\times10^{-10}}={1.9\times10^{18}}\,\mathrm{Hz}\]
+
+Can you catch up with light?
+= 你能追上光吗？
+
+Einstein asked himself this question when he was sixteen. What do you see when you fly after a wave, faster and faster?
+= 爱因斯坦十六岁时问过自己这个问题。如果你追着波飞，越飞越快，会看到什么？
+
+Unit 6, section 4, showed how the fields change for a moving observer: \(E'=\gamma(E+\mathbf{v}\times\mathbf{B})\) for the parts across the motion. Here \(\mathbf{v}\times\mathbf{B}\) points against \(\mathbf{E}\) and has the size \(vB=vE/c\). So \[E'=\gamma E\left(1-\frac vc\right)\] and with \(\gamma=1/\sqrt{1-v^2/c^2}\):
+= 第 6 单元第 4 节说明了对运动的观察者来说场怎样变化：垂直于运动的部分 \(E'=\gamma(E+\mathbf{v}\times\mathbf{B})\)。这里 \(\mathbf{v}\times\mathbf{B}\) 与 \(\mathbf{E}\) 方向相反，大小是 \(vB=vE/c\)。所以 \[E'=\gamma E\left(1-\frac vc\right)\] 用 \(\gamma=1/\sqrt{1-v^2/c^2}\)：
+
+Flying after the wave: \(E'=E\,\sqrt{\frac{1-v/c}{1+v/c}}\)
+= 追着波飞：\(E'=E\,\sqrt{\frac{1-v/c}{1+v/c}}\)
+
+The wave gets weaker, and its frequency falls by the same factor. But it still passes you with the speed \(c\), and still \(E'=cB'\). As \(v\) comes close to \(c\), the wave fades away. You never see a wave that stands still next to you. The equations have no such solution.
+= 波变弱，它的频率也按同样的倍数降低。但它仍以速度 \(c\) 从你身边经过，而且仍然 \(E'=cB'\)。\(v\) 接近 \(c\) 时，波逐渐消失。你永远看不到一个静止在你身旁的波。方程没有这样的解。
+
+At 60% of the speed of light
+= 以光速的 60% 飞行
+
+With \(v/c=0.60\) the factor is \(\sqrt{0.40/1.60}=0.50\). Both fields are half as strong, and the frequency is half as high. Green light of 530 nm becomes infrared light of 1060 nm. Its speed is still \(c\).
+= \(v/c=0.60\) 时因子是 \(\sqrt{0.40/1.60}=0.50\)。两种场都减半，频率也减半。530 nm 的绿光变成 1060 nm 的红外光。它的速度仍然是 \(c\)。
+
+**“The electric field is much stronger than the magnetic one, because \(E=cB\).”** The two have different units. Their energies are exactly equal (section 5).
+= **“因为 \(E=cB\)，电场比磁场强得多。”** 两者单位不同。它们的能量恰好相等（第 5 节）。
+
+**“The wave needs something to travel in, like sound in air.”** It does not. The changing fields make each other.
+= **“波需要某种东西来传播，就像声音在空气里。”** 不需要。变化的场互相产生。
+
+**“The arrows in the picture are something that moves up and down in space.”** Nothing moves sideways. The arrows show how strong the field is *at points on the axis*. The same field fills the whole plane across it.
+= **“图里的箭头是在空间里上下移动的东西。”** 没有什么横着移动。箭头表示*轴上各点*的场有多强。同样的场充满与轴垂直的整个平面。
+
+**“When \(E\) is zero, \(B\) is largest.”** This is true in a standing wave (section 4), but not here. In a traveling wave both are zero together.
+= **“\(E\) 为零时，\(B\) 最大。”** 对驻波是这样（第 4 节），但这里不是。在行波里两者同时为零。
+
+The wave
+= 波
+
+fields
+= 场
+
+\(\mathbf{E}\perp\mathbf{B}\), in step, \(E=cB\)
+= \(\mathbf{E}\perp\mathbf{B}\)，同步，\(E=cB\)
+
+direction
+= 方向
+
+along \(\mathbf{E}\times\mathbf{B}\)
+= 沿 \(\mathbf{E}\times\mathbf{B}\)
+
+sine wave
+= 正弦波
+
+length
+= 长度
+
+Where it comes from
+= 它从哪里来
+
+Faraday: \(\displaystyle \frac{\partial E}{\partial x}=-\frac{\partial B}{\partial t}\)
+= 法拉第：\(\displaystyle \frac{\partial E}{\partial x}=-\frac{\partial B}{\partial t}\)
+
+Maxwell: \(\displaystyle \frac{\partial B}{\partial x}=-\frac1{c^2}\,\frac{\partial E}{\partial t}\)
+= 麦克斯韦：\(\displaystyle \frac{\partial B}{\partial x}=-\frac1{c^2}\,\frac{\partial E}{\partial t}\)
+
+Together: speed \(\displaystyle \frac1{\sqrt{\mu_0\epsilon_0}}=c\)
+= 合起来：速度 \(\displaystyle \frac1{\sqrt{\mu_0\epsilon_0}}=c\)
+
+A Wi-Fi signal has the frequency 5.0 GHz, and its electric field has the amplitude 0.30 V/m. Find the wavelength and the amplitude of the magnetic field.
+= 一个 Wi-Fi 信号的频率是 5.0 GHz，电场振幅 0.30 V/m。求波长和磁场的振幅。
+
+\(\displaystyle \lambda=\frac{3.0\times10^8}{5.0\times10^9}=0.060\,\mathrm{m}\), or 6.0 cm.
+= \(\displaystyle \lambda=\frac{3.0\times10^8}{5.0\times10^9}=0.060\,\mathrm{m}\)，即 6.0 cm。
+
+A wave travels along \(+y\). Its frequency is 100 MHz, and \(\mathbf{E}\) points along \(z\) with the amplitude \(E_0\). (a) Write down \(\mathbf{E}\). (b) In which direction does \(\mathbf{B}\) point when \(\mathbf{E}\) points along \(+z\)? (c) Write down \(\mathbf{B}\).
+= 一个波沿 \(+y\) 传播。频率是 100 MHz，\(\mathbf{E}\) 沿 \(z\)，振幅 \(E_0\)。(a) 写出 \(\mathbf{E}\)。(b) \(\mathbf{E}\) 沿 \(+z\) 时，\(\mathbf{B}\) 指向哪个方向？(c) 写出 \(\mathbf{B}\)。
+
+Purcell 9.19, writing down a wave
+= Purcell 9.19，写出一个波
+
+(a) \(\mathbf{E}=\hat{\mathbf{z}}\,E_0\cos(ky-\omega t)\) with \(\omega=2\pi\times10^8\,\mathrm{s^{-1}}\) and \(k=\omega/c=2.1\,\mathrm{m^{-1}}\).
+= (a) \(\mathbf{E}=\hat{\mathbf{z}}\,E_0\cos(ky-\omega t)\)，其中 \(\omega=2\pi\times10^8\,\mathrm{s^{-1}}\)，\(k=\omega/c=2.1\,\mathrm{m^{-1}}\)。
+
+(b) \(\mathbf{E}\times\mathbf{B}\) must point along \(+y\). Since \(\hat{\mathbf{z}}\times\hat{\mathbf{x}}=\hat{\mathbf{y}}\), \(\mathbf{B}\) points along \(+x\).
+= (b) \(\mathbf{E}\times\mathbf{B}\) 必须沿 \(+y\)。因为 \(\hat{\mathbf{z}}\times\hat{\mathbf{x}}=\hat{\mathbf{y}}\)，所以 \(\mathbf{B}\) 沿 \(+x\)。
+
+(c) \(\displaystyle \mathbf{B}=\hat{\mathbf{x}}\,\frac{E_0}{c}\cos(ky-\omega t)\). It is the same cosine, because the fields are in step.
+= (c) \(\displaystyle \mathbf{B}=\hat{\mathbf{x}}\,\frac{E_0}{c}\cos(ky-\omega t)\)。是同样的余弦，因为两种场同步。
+
+A short pulse with a field of 1.0 × 10^5 V/m passes a proton that is at rest. The pulse lasts 1.0 ns. (a) Which speed does the proton get? (b) Why may you forget the magnetic force?
+= 场强 1.0 × 10^5 V/m 的短脉冲经过一个静止的质子。脉冲持续 1.0 ns。(a) 质子得到多大的速度？(b) 为什么可以忽略磁力？
+
+Purcell 9.20, kicked by a wave
+= Purcell 9.20，被波踢了一下
+
+(a) Momentum is force times time: \(eEt={1.6\times10^{-23}}\,\mathrm{kg{\cdot}m/s}\). Divided by the mass this is 9.6 × 10^3 m/s.
+= (a) 动量是力乘时间：\(eEt={1.6\times10^{-23}}\,\mathrm{kg{\cdot}m/s}\)。除以质量，得 9.6 × 10^3 m/s。
+
+(b) The magnetic force is \[evB=eE\,\frac vc\] It is smaller by the factor \(v/c\), which is at most 3 × 10^-5.
+= (b) 磁力是 \[evB=eE\,\frac vc\] 它要小一个因子 \(v/c\)，最多是 3 × 10^-5。
+
+A slab with a uniform \(\mathbf{E}\) (up) and a uniform \(\mathbf{B}\) (out of the page) moves to the right with the speed \(v\). Outside the slab there is no field. A fixed loop of height \(h\) is partly inside. (a) Use Faraday's law on it to show that \(E=vB\). (b) A loop that lies flat gives \(B=\mu_0\epsilon_0vE\) in the same way. Find \(v\).
+= 一个有均匀 \(\mathbf{E}\)（向上）和均匀 \(\mathbf{B}\)（穿出纸面）的平板状区域以速度 \(v\) 向右移动。平板外面没有场。一个高 \(h\) 的固定回路有一部分在里面。(a) 对它用法拉第定律，证明 \(E=vB\)。(b) 平放的回路同样给出 \(B=\mu_0\epsilon_0vE\)。求 \(v\)。
+
+Purcell 9.22, the simplest pulse · harder
+= Purcell 9.22，最简单的脉冲 · 较难
+
+the fields fill this slab
+= 场充满这个平板
+
+fixed loop
+= 固定的回路
+
+(a) Only the left side of the loop is in the field. Walk counterclockwise: on the left side you go down, against \(\mathbf{E}\), so \(\oint\mathbf{E}\cdot d\mathbf{l}=-Eh\). The flux out of the page grows by \(B\,hv\) per second. So \(-Eh=-Bhv\), and \(E=vB\).
+= (a) 只有回路的左边在场中。沿逆时针走：在左边你向下走，逆着 \(\mathbf{E}\)，所以 \(\oint\mathbf{E}\cdot d\mathbf{l}=-Eh\)。穿出纸面的通量每秒增大 \(B\,hv\)。所以 \(-Eh=-Bhv\)，\(E=vB\)。
+
+(b) Put one into the other: \(E=v\cdot\mu_0\epsilon_0vE\), so \[v^2=\frac1{\mu_0\epsilon_0}\] The slab must move with the speed of light. No other speed is possible.
+= (b) 把一个代入另一个：\(E=v\cdot\mu_0\epsilon_0vE\)，所以 \[v^2=\frac1{\mu_0\epsilon_0}\] 平板必须以光速移动。没有别的速度是可能的。
+
+// ---------- Waves that meet ----------
+
+Waves that meet
+= 相遇的波
+
+Purcell 9.5 · mirrors, standing waves and polarization
+= Purcell 9.5 · 镜子、驻波和偏振
+
+Two waves in opposite directions
+= 方向相反的两个波
+
+Maxwell's equations are linear. So two waves can pass through each other, and their fields simply add. The most important case is a wave that meets its own reflection in a mirror.
+= 麦克斯韦方程组是线性的。所以两个波可以互相穿过，它们的场直接相加。最重要的情形是波遇到自己从镜子反射回来的波。
+
+In a perfect conductor there is no electric field along the surface. So the mirror has to send back a wave whose \(\mathbf{E}\) cancels that of the first one at the surface. Add the two: \(\cos(kx-\omega t)-\cos(kx+\omega t)=2\sin kx\sin\omega t\). For the wave that comes back, \(\mathbf{B}\) has the other sign relative to \(\mathbf{E}\), so there the two cosines are added.
+= 在理想导体里，沿表面没有电场。所以镜子必须送回一个波，它的 \(\mathbf{E}\) 在表面处与第一个波的抵消。把两者相加：\(\cos(kx-\omega t)-\cos(kx+\omega t)=2\sin kx\sin\omega t\)。对返回的波，\(\mathbf{B}\) 相对于 \(\mathbf{E}\) 的符号相反，所以那里两个余弦相加。
+
+mirror
+= 镜子
+
+The curves show the fields at several moments.
+= 曲线表示几个时刻的场。
+
+This is a **standing wave**. It does not travel. At the mirror and at every half wavelength from it, \(E\) is zero *all the time*. These places are called nodes. There the magnetic field is largest. In between it is the other way around.
+= 这是**驻波**（standing wave）。它不传播。在镜子处以及离它每隔半个波长的地方，\(E\) *始终*为零。这些地方叫作波节。那里磁场最大。在它们之间正好相反。
+
+Hot spots in a microwave oven
+= 微波炉里的热点
+
+The metal walls of an oven make standing waves. At 2.45 GHz, \[\lambda=\frac{3.0\times10^8}{2.45\times10^9}=12.2\,\mathrm{cm}\] The places with the strongest electric field are half a wavelength apart, 6.1 cm. This is why the plate has to turn.
+= 炉子的金属壁形成驻波。2.45 GHz 时，\[\lambda=\frac{3.0\times10^8}{2.45\times10^9}=12.2\,\mathrm{cm}\] 电场最强的地方相隔半个波长，6.1 cm。所以盘子必须转动。
+
+You can also do it backward. Melt a bar of chocolate without turning it, measure the distance between the melted spots, and you have measured the speed of light. (Not in Purcell.)
+= 也可以倒过来做。不转动，让一块巧克力融化，量出融化点之间的距离，你就测出了光速。（不在 Purcell 里。）
+
+Waves in a box
+= 盒子里的波
+
+Put a second mirror opposite the first. Now \(E\) must be zero at both ends. This is possible only if a whole number of half waves fits in between.
+= 在第一面镜子对面放第二面。现在 \(E\) 在两端都必须为零。只有两面镜子之间恰好放得下整数个半波时，这才可能。
+
+Between two mirrors: \(L=n\,\frac\lambda2\) with \(n=1,2,3,\dots\)
+= 两面镜子之间：\(L=n\,\frac\lambda2\)，其中 \(n=1,2,3,\dots\)
+
+Only certain wavelengths can live in the box, like the tones of a guitar string. A laser uses this: light runs back and forth between two mirrors. An electron in a small box is described by the same mathematics in quantum mechanics, and this is why its energies come in steps.
+= 只有某些波长能留在盒子里，就像吉他弦的音。激光器利用这一点：光在两面镜子之间来回跑。在量子力学里，小盒子里的电子用同样的数学来描述，所以它的能量是一级一级的。
+
+How many half waves are in a laser?
+= 激光器里有多少个半波？
+
+A laser with red light, 633 nm, has mirrors 30 cm apart. \[n=\frac{2L}{\lambda}=\frac{0.60}{6.33\times10^{-7}}={9.5\times10^{5}}\] Almost a million half waves fit in.
+= 红光（633 nm）激光器的两面镜子相距 30 cm。\[n=\frac{2L}{\lambda}=\frac{0.60}{6.33\times10^{-7}}={9.5\times10^{5}}\] 里面放得下将近一百万个半波。
+
+The next possible frequency is higher by \[\frac{c}{2L}={5.0\times10^{8}}\,\mathrm{Hz}\] This is only one part in a million of the frequency of the light. (The numbers are not from Purcell.)
+= 下一个可能的频率高出 \[\frac{c}{2L}={5.0\times10^{8}}\,\mathrm{Hz}\] 这只是光的频率的百万分之一。（这些数字不来自 Purcell。）
+
+The direction of \(\mathbf{E}\): polarization
+= \(\mathbf{E}\) 的方向：偏振
+
+not in Purcell
+= 不在 Purcell 里
+
+\(\mathbf{E}\) has to be perpendicular to the direction of travel, but this still leaves a choice. If it always swings along the same line, the light is **linearly polarized**. Two such waves of the same strength, at right angles and a quarter of a cycle apart, make an \(\mathbf{E}\) that turns like the hand of a clock. This is **circularly polarized** light. Ordinary light is a random mixture.
+= \(\mathbf{E}\) 必须垂直于传播方向，但仍有选择的余地。如果它总是沿同一条直线摆动，光就是**线偏振**的（linearly polarized）。两个强度相同、互成直角、相差四分之一周期的这种波，合成一个像钟表指针那样转动的 \(\mathbf{E}\)。这是**圆偏振**光（circularly polarized）。普通的光是杂乱的混合。
+
+filter
+= 偏振片
+
+circular light
+= 圆偏振光
+
+A polarizing filter has an axis. It lets only the part \(E\cos\theta\) along this axis pass. The intensity goes with the square of the field:
+= 偏振片有一根轴。它只让沿这根轴的分量 \(E\cos\theta\) 通过。强度与场的平方成正比：
+
+Behind a filter: intensity \(=I_0\cos^2\theta\)
+= 通过偏振片之后：强度 \(=I_0\cos^2\theta\)
+
+Chemists use this to study chiral molecules. A chiral molecule treats the two kinds of circular light, left and right, a little differently. Linear light is the sum of the two. So behind the sample its direction has turned, and a polarimeter measures the angle.
+= 化学家用它来研究手性分子。手性分子对左旋和右旋两种圆偏振光的作用稍有不同。线偏振光是两者之和。所以通过样品之后，它的方向转了一个角度，旋光仪测量的就是这个角度。
+
+A third filter that helps
+= 第三块有帮助的偏振片
+
+Two filters whose axes are at right angles let nothing pass. Now push a third one between them, at 45°.
+= 两块轴互相垂直的偏振片不让任何光通过。现在在它们之间以 45° 插入第三块。
+
+The light behind the first filter has the intensity \(I_0\). Behind the second it is \(I_0\cos^2\,45^\circ=\frac12I_0\), and it now swings along the new axis. Behind the third it is \(\frac12\cdot\frac12I_0=\frac14I_0\). An extra filter makes it brighter, because each filter also turns the direction of the light.
+= 第一块后面的光强度是 \(I_0\)。第二块后面是 \(I_0\cos^2\,45^\circ=\frac12I_0\)，而且现在沿新的轴摆动。第三块后面是 \(\frac12\cdot\frac12I_0=\frac14I_0\)。多一块偏振片反而更亮，因为每块偏振片也会转动光的方向。
+
+**“Where two waves meet, they disturb each other.”** They pass through each other unchanged. Only the sum at each point is different.
+= **“两个波相遇时会互相干扰。”** 它们互相穿过，毫无改变。只是每一点的总和不同。
+
+**“At a node of \(E\) there is no energy.”** The magnetic field is largest there.
+= **“在 \(E\) 的波节处没有能量。”** 那里磁场最大。
+
+**“A filter at 45° lets half of the field pass.”** It lets \(\cos45^\circ=71\%\) of the field pass, and half of the intensity.
+= **“45° 的偏振片让一半的场通过。”** 它让场的 \(\cos45^\circ=71\%\) 通过，强度则通过一半。
+
+**“Sound can be polarized too.”** Sound in air swings along its direction. There is no choice left, so there is no polarization.
+= **“声音也能偏振。”** 空气中的声音沿着自己的方向摆动。没有选择的余地，所以没有偏振。
+
+Standing wave
+= 驻波
+
+at the mirror
+= 在镜子处
+
+\(E=0\), \(B\) largest
+= \(E=0\)，\(B\) 最大
+
+nodes
+= 波节
+
+every \(\lambda/2\)
+= 每隔 \(\lambda/2\)
+
+two mirrors
+= 两面镜子
+
+Polarization
+= 偏振
+
+linear
+= 线偏振
+
+\(\mathbf{E}\) along one line
+= \(\mathbf{E}\) 沿一条直线
+
+circular
+= 圆偏振
+
+\(\mathbf{E}\) turns
+= \(\mathbf{E}\) 转动
+
+intensity \(I_0\cos^2\theta\)
+= 强度 \(I_0\cos^2\theta\)
+
+A radar wave of 3.0 GHz hits a metal wall straight on. (a) At which distances from the wall is the electric field always zero? (b) Where is the magnetic field always zero?
+= 3.0 GHz 的雷达波垂直射到金属墙上。(a) 离墙多远的地方，电场始终为零？(b) 磁场在哪里始终为零？
+
+Purcell 9.5, in front of a mirror
+= Purcell 9.5，镜子前面
+
+(a) At the wall and at 5.0 cm, 10 cm, 15 cm, and so on.
+= (a) 在墙处，以及 5.0 cm、10 cm、15 cm 等处。
+
+(b) In the middle between these places: at 2.5 cm, 7.5 cm, 12.5 cm, and so on.
+= (b) 在这些地方的正中间：2.5 cm、7.5 cm、12.5 cm 等处。
+
+Check that the two fields of the standing wave obey Faraday's law, \[\frac{\partial E}{\partial x}=-\frac{\partial B}{\partial t}\]
+= 检验驻波的两种场服从法拉第定律，\[\frac{\partial E}{\partial x}=-\frac{\partial B}{\partial t}\]
+
+Purcell 9.7, checking a solution
+= Purcell 9.7，检验一个解
+
+Left: \[\frac{\partial}{\partial x}\left(2E_0\sin kx\sin\omega t\right)=2kE_0\cos kx\sin\omega t\]
+= 左边：\[\frac{\partial}{\partial x}\left(2E_0\sin kx\sin\omega t\right)=2kE_0\cos kx\sin\omega t\]
+
+Right: the derivative of \(\cos\omega t\) is \(-\omega\sin\omega t\), and the two minus signs cancel. This leaves \((2\omega E_0/c)\cos kx\sin\omega t\).
+= 右边：\(\cos\omega t\) 的导数是 \(-\omega\sin\omega t\)，两个负号抵消。剩下 \((2\omega E_0/c)\cos kx\sin\omega t\)。
+
+The two are equal, because \(\omega=ck\).
+= 两者相等，因为 \(\omega=ck\)。
+
+A surface reflects only half of the *energy* of a wave. In front of it the two waves add. Find the ratio of the largest to the smallest amplitude of the electric field that you can measure there.
+= 一个表面只反射波的一半*能量*。在它前面，两个波相加。求那里能测到的电场最大振幅与最小振幅之比。
+
+Purcell 9.27, a poor mirror
+= Purcell 9.27，一面差的镜子
+
+Energy goes with the square of the field. So the reflected wave has the amplitude \(\sqrt{0.50}=0.71\) of the first one.
+= 能量与场的平方成正比。所以反射波的振幅是第一个波的 \(\sqrt{0.50}=0.71\)。
+
+Where the two swing together, the amplitude is \(1+0.71\). Where they swing against each other, it is \(1-0.71\). The ratio is \(1.707/0.293=5.8\).
+= 两者同步摆动的地方，振幅是 \(1+0.71\)。两者反向摆动的地方，是 \(1-0.71\)。比值是 \(1.707/0.293=5.8\)。
+
+Polarized light has to be turned by 90°. You use \(N\) filters, and each one is turned by \(90^\circ/N\) against the one before. (a) Which part of the intensity passes, for \(N=1\), 2, 3 and 10? (b) What happens for very many filters?
+= 要把偏振光转 90°。你用 \(N\) 块偏振片，每一块相对前一块转 \(90^\circ/N\)。(a) 对 \(N=1\)、2、3 和 10，通过的强度占几分之几？(b) 偏振片非常多时会怎样？
+
+turning light with filters · harder
+= 用偏振片转动光 · 较难
+
+(a) Each filter lets \(\cos^2(90^\circ/N)\) pass, so together it is \(\left[\cos^2(90^\circ/N)\right]^N\). This gives 0, 0.25, 0.42 and 0.78.
+= (a) 每块偏振片让 \(\cos^2(90^\circ/N)\) 通过，所以合起来是 \(\left[\cos^2(90^\circ/N)\right]^N\)。由此得 0、0.25、0.42 和 0.78。
+
+(b) For a small angle \(\cos^2\alpha\approx1-\alpha^2\). With \(\alpha=\pi/(2N)\) the loss is about \[N\alpha^2=\frac{\pi^2}{4N}\] and it goes to zero. In the end all of the light passes, turned by 90°.
+= (b) 角度很小时 \(\cos^2\alpha\approx1-\alpha^2\)。用 \(\alpha=\pi/(2N)\)，损失约为 \[N\alpha^2=\frac{\pi^2}{4N}\] 它趋于零。最后所有的光都通过，并转了 90°。
+
+// ---------- Energy and pressure of light ----------
+
+Energy and pressure of light
+= 光的能量和压强
+
+Purcell 9.6 and Problem 9.11 · what a wave delivers
+= Purcell 9.6 和题 9.11 · 波带来什么
+
+How much energy does it carry?
+= 它带着多少能量？
+
+Sunlight has traveled through 150 million kilometers of empty space, and still it warms your skin. The energy was in the fields all the way.
+= 阳光穿过 1.5 亿公里的真空，仍然能温暖你的皮肤。一路上能量都在场里。
+
+**Energy per volume** (Unit 8, section 8): \(\frac12\epsilon_0E^2+B^2/(2\mu_0)\). With \(B=E/c\) the two parts are equal, so together \(\epsilon_0E^2\).
+= **单位体积的能量**（第 8 单元第 8 节）：\(\frac12\epsilon_0E^2+B^2/(2\mu_0)\)。用 \(B=E/c\)，两部分相等，所以合起来是 \(\epsilon_0E^2\)。
+
+**All of it moves with \(c\).** In the time \(dt\), everything in a column of the length \(c\,dt\) passes through the window.
+= **它全部以 \(c\) 移动。** 在时间 \(dt\) 内，长 \(c\,dt\) 的柱体里的一切都穿过窗口。
+
+**So the energy per area and time** is \(S=\epsilon_0cE^2\). For a sine wave, use the rms value of \(E\) to get the average.
+= **所以单位面积、单位时间的能量**是 \(S=\epsilon_0cE^2\)。对正弦波，用 \(E\) 的有效值就得到平均值。
+
+<tspan font-style="italic">c dt</tspan>
+= <tspan font-style="italic">c dt</tspan>
+
+window,
+= 窗口，
+
+Intensity: \(\bar S=\epsilon_0c\,E_{\text{rms}}^2=\frac{E_{\text{rms}}^2}{377\,\Omega}\)
+= 强度：\(\bar S=\epsilon_0c\,E_{\text{rms}}^2=\frac{E_{\text{rms}}^2}{377\,\Omega}\)
+
+The 377 Ω is \(\sqrt{\mu_0/\epsilon_0}\), which happens to be a resistance. So the formula looks like \(V^2/R\). The unit of intensity is the watt per square meter.
+= 377 Ω 就是 \(\sqrt{\mu_0/\epsilon_0}\)，它恰好是一个电阻。所以公式看起来像 \(V^2/R\)。强度的单位是瓦每平方米。
+
+Fields in sunlight
+= 阳光里的场
+
+On a clear day the sun delivers about 1000 W/m^2. So \(E_{\text{rms}}=\sqrt{(377)(1000)}=610\,\mathrm{V/m}\) and \(B_{\text{rms}}=E_{\text{rms}}/c={2.0\times10^{-6}}\,\mathrm{T}\).
+= 晴天时太阳送来约 1000 W/m^2。所以 \(E_{\text{rms}}=\sqrt{(377)(1000)}=610\,\mathrm{V/m}\)，\(B_{\text{rms}}=E_{\text{rms}}/c={2.0\times10^{-6}}\,\mathrm{T}\)。
+
+The electric field is several times larger than the field of the atmosphere on a quiet day. You do not feel it, because it changes its direction 10^15 times per second. (Purcell Problem 9.8 has the same numbers.)
+= 这个电场比平静日子里大气的电场大好几倍。你感觉不到它，因为它每秒改变方向 10^15 次。（Purcell 题 9.8 用同样的数字。）
+
+Far from the source
+= 离源很远处
+
+A lamp sends out the same power in all directions. At the distance \(r\) this power is spread over a sphere.
+= 一盏灯向各个方向发出同样的功率。在距离 \(r\) 处，这个功率分布在一个球面上。
+
+Without a preferred direction: \(\bar S=\frac{P}{4\pi r^2}\), so \(E\propto\frac1r\)
+= 没有特别的方向时：\(\bar S=\frac{P}{4\pi r^2}\)，所以 \(E\propto\frac1r\)
+
+Look at the electric field. The field of a charge at rest falls like \(1/r^2\), and that of a dipole even faster. But the field of a *wave* falls only like \(1/r\). At a large distance, only the wave is left. This is why we can see stars, but do not feel the static fields of their charges.
+= 看看电场。静止电荷的场按 \(1/r^2\) 减小，偶极子的更快。但*波*的场只按 \(1/r\) 减小。在很远处，只剩下波。所以我们能看见星星，却感觉不到它们电荷的静态场。
+
+A phone and its tower
+= 手机和基站
+
+A phone sends 0.50 W. The tower is 5.0 km away. \[\bar S=\frac{0.50}{4\pi(5000)^2}={1.6\times10^{-9}}\,\mathrm{W/m^2}\] and \(E_{\text{rms}}=\sqrt{(377)({1.6\times10^{-9}})}={7.7\times10^{-4}}\,\mathrm{V/m}\). Less than a millivolt per meter is enough. (The numbers are not from Purcell.)
+= 手机发出 0.50 W。基站在 5.0 km 外。\[\bar S=\frac{0.50}{4\pi(5000)^2}={1.6\times10^{-9}}\,\mathrm{W/m^2}\]，\(E_{\text{rms}}=\sqrt{(377)({1.6\times10^{-9}})}={7.7\times10^{-4}}\,\mathrm{V/m}\)。每米不到一毫伏就够了。（这些数字不来自 Purcell。）
+
+Light pushes
+= 光会推东西
+
+Purcell 9.8 and Problem 9.11
+= Purcell 9.8 和题 9.11
+
+Hold a charge in the path of a light wave. The electric field moves it sideways. As soon as it moves, the magnetic field acts too. And this force points *forward*, along the light.
+= 把一个电荷放在光波的路上。电场使它横着运动。它一动，磁场也起作用。而这个力指向*前方*，沿着光的方向。
+
+light
+= 光
+
+Compare the two. The electric field does work at the rate \(qE\,v\). The forward force is \[qvB=\frac{qE\,v}{c}\] So for every joule that the charge takes from the light, it also gets a push:
+= 把两者比较。电场做功的功率是 \(qE\,v\)。向前的力是 \[qvB=\frac{qE\,v}{c}\] 所以电荷每从光里取得一焦耳，同时也被推了一下：
+
+Light with the energy \(U\) has the momentum \(\frac Uc\)
+= 能量为 \(U\) 的光有动量 \(\frac Uc\)
+
+Pressure of light: \(\frac Sc\) if absorbed, \(\frac{2S}{c}\) if reflected
+= 光的压强：被吸收时 \(\frac Sc\)，被反射时 \(\frac{2S}{c}\)
+
+A mirror gets twice the push, because the light is turned around. The pressure is small. But the dust in the tail of a comet is blown away from the sun by it.
+= 镜子受到的推力是两倍，因为光被掉了头。这个压强很小。但彗星尾巴里的尘埃就是被它吹离太阳的。
+
+A solar sail
+= 太阳帆
+
+Near the Earth, outside the atmosphere, sunlight has 1360 W/m^2. On a mirror the pressure is \[\frac{2(1360)}{3.0\times10^8}={9.1\times10^{-6}}\,\mathrm{N/m^2}\]
+= 在地球附近、大气层外，阳光是 1360 W/m^2。对镜子的压强是 \[\frac{2(1360)}{3.0\times10^8}={9.1\times10^{-6}}\,\mathrm{N/m^2}\]
+
+A sail of 100 m by 100 m gets 0.091 N. A spacecraft of 100 kg speeds up by only 0.91 mm/s^2. But after a day it is 78 m/s faster, and it has used no fuel.
+= 100 m 乘 100 m 的帆受到 0.091 N。100 kg 的飞船加速度只有 0.91 mm/s^2。但一天之后它就快了 78 m/s，而且没有消耗燃料。
+
+**“Twice the field means twice the energy.”** Four times. The energy goes with the square.
+= **“场加倍，能量就加倍。”** 是四倍。能量与平方成正比。
+
+**“Nearly all of the energy is electric, because \(E\) is so much larger than \(B\).”** Each has exactly one half.
+= **“因为 \(E\) 比 \(B\) 大得多，几乎全部能量都是电的。”** 各占恰好一半。
+
+**“Light has no mass, so it cannot push.”** It has momentum, \(U/c\), and it gives this to whatever it hits.
+= **“光没有质量，所以不能推东西。”** 它有动量 \(U/c\)，并把它交给碰到的东西。
+
+**“The field of a wave falls like \(1/r^2\).”** The *intensity* does. The field falls like \(1/r\).
+= **“波的场按 \(1/r^2\) 减小。”** 那是*强度*。场按 \(1/r\) 减小。
+
+Energy
+= 能量
+
+per volume
+= 单位体积
+
+\(\epsilon_0E^2\), half electric, half magnetic
+= \(\epsilon_0E^2\)，一半是电的，一半是磁的
+
+intensity
+= 强度
+
+distance
+= 距离
+
+\(P/4\pi r^2\), so \(E\propto1/r\)
+= \(P/4\pi r^2\)，所以 \(E\propto1/r\)
+
+Pressure
+= 压强
+
+momentum
+= 动量
+
+absorbed
+= 被吸收
+
+reflected
+= 被反射
+
+A laser pointer has 5.0 mW and a beam with the area 2.0 mm^2. Find (a) the intensity, (b) the rms electric field, (c) the force on a black surface.
+= 激光笔的功率是 5.0 mW，光束面积 2.0 mm^2。求 (a) 强度，(b) 电场的有效值，(c) 对黑色表面的力。
+
+a laser pointer
+= 激光笔
+
+(a) \(\displaystyle \frac{5.0\times10^{-3}}{2.0\times10^{-6}}=2500\,\mathrm{W/m^2}\), more than sunlight.
+= (a) \(\displaystyle \frac{5.0\times10^{-3}}{2.0\times10^{-6}}=2500\,\mathrm{W/m^2}\)，比阳光还强。
+
+(c) The power divided by \(c\): \[\frac{5.0\times10^{-3}}{3.0\times10^8}={1.7\times10^{-11}}\,\mathrm{N}\] You will not feel it.
+= (c) 功率除以 \(c\)：\[\frac{5.0\times10^{-3}}{3.0\times10^8}={1.7\times10^{-11}}\,\mathrm{N}\] 你不会感觉到它。
+
+A satellite sends 8.0 kW toward the Earth. The beam covers a circle with a diameter of 1500 km. How strong is the electric field (rms) at a receiver?
+= 一颗卫星向地球发射 8.0 kW。波束覆盖直径 1500 km 的圆。接收器处的电场（有效值）有多强？
+
+Purcell 9.24, a signal from space
+= Purcell 9.24，来自太空的信号
+
+The area is \(\pi({7.5\times10^{5}})^2={1.8\times10^{12}}\,\mathrm{m^2}\), so \(\bar S={4.5\times10^{-9}}\,\mathrm{W/m^2}\).
+= 面积是 \(\pi({7.5\times10^{5}})^2={1.8\times10^{12}}\,\mathrm{m^2}\)，所以 \(\bar S={4.5\times10^{-9}}\,\mathrm{W/m^2}\)。
+
+The whole universe is filled with weak microwaves that are left over from its beginning. They hold 4 × 10^-14 J/m^3. (a) Find the rms electric field. (b) At which distance from a radio transmitter of 1.0 kW, which sends in all directions, is the intensity about \(c\) times this energy density?
+= 整个宇宙充满宇宙之初留下来的微弱微波。它们的能量密度是 4 × 10^-14 J/m^3。(a) 求电场的有效值。(b) 离一台向四面八方发射、功率 1.0 kW 的无线电发射机多远处，强度约为 \(c\) 乘以这个能量密度？
+
+Purcell 9.25, the oldest light
+= Purcell 9.25，最古老的光
+
+(a) \(\epsilon_0E_{\text{rms}}^2={4\times10^{-14}}\) gives \(E_{\text{rms}}=0.067\,\mathrm{V/m}\).
+= (a) 由 \(\epsilon_0E_{\text{rms}}^2={4\times10^{-14}}\) 得 \(E_{\text{rms}}=0.067\,\mathrm{V/m}\)。
+
+(b) \(\bar S=({4\times10^{-14}})({3.0\times10^{8}})={1.2\times10^{-5}}\,\mathrm{W/m^2}\). Then \[r=\sqrt{\frac{1000}{4\pi({1.2\times10^{-5}})}}=2600\,\mathrm{m}\]
+= (b) \(\bar S=({4\times10^{-14}})({3.0\times10^{8}})={1.2\times10^{-5}}\,\mathrm{W/m^2}\)。于是 \[r=\sqrt{\frac{1000}{4\pi({1.2\times10^{-5}})}}=2600\,\mathrm{m}\]
+
+A grain of dust near the sun is a small black ball with the radius \(a\) and the density 2000 kg/m^3. The sun has the power 3.8 × 10^26 W and \(GM={1.33\times10^{20}}\,\mathrm{m^3/s^2}\). (a) Show that the ratio of the push of the light to the pull of gravity does not depend on the distance. (b) For which radius are they equal? What happens to smaller grains?
+= 太阳附近的一粒尘埃是半径 \(a\)、密度 2000 kg/m^3 的小黑球。太阳的功率是 3.8 × 10^26 W，\(GM={1.33\times10^{20}}\,\mathrm{m^3/s^2}\)。(a) 证明光的推力与引力之比与距离无关。(b) 半径多大时两者相等？更小的尘粒会怎样？
+
+why comets have tails · harder
+= 彗星为什么有尾巴 · 较难
+
+(a) The push of the light and the pull of gravity are \[F_{\text{light}}=\frac{P}{4\pi r^2c}\,\pi a^2,\qquad F_{\text{grav}}=\frac{GM}{r^2}\cdot\frac43\pi a^3\rho\] Both go like \(1/r^2\), so the distance cancels.
+= (a) 光的推力和引力是 \[F_{\text{光}}=\frac{P}{4\pi r^2c}\,\pi a^2,\qquad F_{\text{引}}=\frac{GM}{r^2}\cdot\frac43\pi a^3\rho\] 两者都与 \(1/r^2\) 成正比，所以距离约掉了。
+
+(b) The ratio is \(3P/(16\pi c\,GM\rho\,a)\). It is 1 for \[a=\frac{3P}{16\pi c\,GM\rho}={2.8\times10^{-7}}\,\mathrm{m}\] Smaller grains are pushed away from the sun. They make the dust tail of a comet.
+= (b) 比值是 \(3P/(16\pi c\,GM\rho\,a)\)。当 \[a=\frac{3P}{16\pi c\,GM\rho}={2.8\times10^{-7}}\,\mathrm{m}\] 时它等于 1。更小的尘粒被推离太阳。它们形成彗星的尘埃尾。
+
+// ---------- Where the energy flows ----------
+
+Where the energy flows
+= 能量往哪里流
+
+Purcell 9.6 · the Poynting vector
+= Purcell 9.6 · 坡印廷矢量
+
+A current of energy
+= 能量的流动
+
+In a wave the energy moves along \(\mathbf{E}\times\mathbf{B}\). The same is true for every electric and magnetic field, not only in a wave. The flow of energy per area and time is the **Poynting vector**:
+= 在波里，能量沿 \(\mathbf{E}\times\mathbf{B}\) 移动。对每一个电场和磁场都是如此，不只是波。单位面积、单位时间的能流是**坡印廷矢量**（Poynting vector）：
+
+Flow of energy: \(\mathbf{S}=\frac{\mathbf{E}\times\mathbf{B}}{\mu_0}\)
+= 能流：\(\mathbf{S}=\frac{\mathbf{E}\times\mathbf{B}}{\mu_0}\)
+
+Its direction shows where the energy goes, and its size says how many watts pass through a square meter. Here is the proof for a region without currents:
+= 它的方向说明能量往哪里去，它的大小说明每平方米通过多少瓦。下面是对没有电流的区域的证明：
+
+**The energy per volume** \[u=\frac{\epsilon_0}2E^2+\frac{B^2}{2\mu_0}\] changes at the rate \[\frac{\partial u}{\partial t}=\epsilon_0\mathbf{E}\cdot\frac{\partial\mathbf{E}}{\partial t}+\frac1{\mu_0}\mathbf{B}\cdot\frac{\partial\mathbf{B}}{\partial t}\]
+= **单位体积的能量** \[u=\frac{\epsilon_0}2E^2+\frac{B^2}{2\mu_0}\] 的变化率是 \[\frac{\partial u}{\partial t}=\epsilon_0\mathbf{E}\cdot\frac{\partial\mathbf{E}}{\partial t}+\frac1{\mu_0}\mathbf{B}\cdot\frac{\partial\mathbf{B}}{\partial t}\]
+
+**Replace the time derivatives** with Maxwell's two curl equations. The sum is \(1/\mu_0\) times \(\mathbf{E}\cdot(\nabla\times\mathbf{B})-\mathbf{B}\cdot(\nabla\times\mathbf{E})\).
+= 用麦克斯韦的两个旋度方程**换掉时间导数**。总和是 \(1/\mu_0\) 乘以 \(\mathbf{E}\cdot(\nabla\times\mathbf{B})-\mathbf{B}\cdot(\nabla\times\mathbf{E})\)。
+
+**This difference is** \(-\nabla\cdot(\mathbf{E}\times\mathbf{B})\), by the product rule for the divergence.
+= 由散度的乘积规则，**这个差就是** \(-\nabla\cdot(\mathbf{E}\times\mathbf{B})\)。
+
+Balance: \(\frac{\partial u}{\partial t}=-\nabla\cdot\mathbf{S}\)
+= 收支平衡：\(\frac{\partial u}{\partial t}=-\nabla\cdot\mathbf{S}\)
+
+You know this form. It is the continuity equation of Unit 5, now for energy instead of charge. Energy cannot vanish here and appear somewhere else. It has to flow. (If there are currents, the fields also do the work \(\mathbf{J}\cdot\mathbf{E}\) per volume and second on the charges. This term is then subtracted on the right. See Schey, Problem III-21.)
+= 你认识这种形式。它就是第 5 单元的连续性方程，只是现在说的是能量而不是电荷。能量不能在这里消失，又在别处出现。它必须流过去。（如果有电流，场每秒还对单位体积里的电荷做功 \(\mathbf{J}\cdot\mathbf{E}\)。这一项要在右边减去。见 Schey 题 III-21。）
+
+Energy enters a capacitor from the side
+= 能量从侧面进入电容器
+
+Charge a capacitor. Energy collects in the field between the plates. How does it get there? You might think that it comes through the wires.
+= 给电容器充电。能量聚集在两板之间的场里。它是怎么到那里的？你可能以为它是从导线来的。
+
+**The electric field** points up and grows. So there is a magnetic field in circles ([section 1](#s1)): at the edge, \[B=\frac{\mu_0\epsilon_0b}{2}\,\frac{dE}{dt}\]
+= **电场**指向上，而且在增大。所以有绕圈的磁场（[第 1 节](#s1)）：在边缘处，\[B=\frac{\mu_0\epsilon_0b}{2}\,\frac{dE}{dt}\]
+
+**The Poynting vector** points inward, from all sides. Its size at the edge is \[S=\frac{EB}{\mu_0}=\frac{\epsilon_0b}{2}E\,\frac{dE}{dt}\]
+= **坡印廷矢量**从四面八方指向里。它在边缘处的大小是 \[S=\frac{EB}{\mu_0}=\frac{\epsilon_0b}{2}E\,\frac{dE}{dt}\]
+
+**Multiply by the open side,** \(2\pi b\,h\). The power is \(\pi b^2h\,\epsilon_0E\,dE/dt\). This is the time derivative of \(\frac12\epsilon_0E^2\), times the volume.
+= **乘以敞开的侧面积** \(2\pi b\,h\)。功率是 \(\pi b^2h\,\epsilon_0E\,dE/dt\)。这就是 \(\frac12\epsilon_0E^2\) 对时间的导数乘以体积。
+
+So exactly the right energy comes in, and it comes through the *open sides*, out of the space around the capacitor. Nothing at all enters through the plates.
+= 所以进来的能量不多不少，而且是从*敞开的侧面*进来的，来自电容器周围的空间。没有一点是从极板进来的。
+
+A wire gets its heat from outside
+= 导线的热来自外面
+
+It gets stranger. Look at an ordinary wire that carries a current and gets warm.
+= 还有更奇怪的。看一根普通的导线，它通着电流，正在变热。
+
+There is an electric field along the wire, \(E=V/L\), inside and right beside it. The magnetic field at the surface is \[B=\frac{\mu_0I}{2\pi a}\] So \(\mathbf{S}\) points *into* the wire from all sides. Multiply it by the surface \(2\pi aL\): \[\frac{1}{\mu_0}\cdot\frac VL\cdot\frac{\mu_0I}{2\pi a}\cdot2\pi aL=VI\] This is all of the heat.
+= 沿着导线有电场 \(E=V/L\)，在里面和紧挨着它的外面都有。表面处的磁场是 \[B=\frac{\mu_0I}{2\pi a}\] 所以 \(\mathbf{S}\) 从四面八方指向导线*里面*。乘以表面积 \(2\pi aL\)：\[\frac{1}{\mu_0}\cdot\frac VL\cdot\frac{\mu_0I}{2\pi a}\cdot2\pi aL=VI\] 这就是全部的热。
+
+So the energy for a lamp does not travel inside the wire. The electrons there crawl along at a fraction of a millimeter per second (Unit 5, section 3). The energy runs through the space around the wires, close to the speed of light. The wires only guide it.
+= 所以给灯的能量并不在导线里面传送。那里的电子以每秒不到一毫米的速度爬行（第 5 单元第 3 节）。能量以接近光速的速度穿过导线周围的空间。导线只是引导它。
+
+A heating wire
+= 一根电热丝
+
+A wire of 2.0 m length and 0.50 mm radius carries 10 A at 120 V. Then \(E=60\,\mathrm{V/m}\), and at the surface \[B=\frac{({2\times10^{-7}})(10)}{5.0\times10^{-4}}={4.0\times10^{-3}}\,\mathrm{T}\]
+= 一根长 2.0 m、半径 0.50 mm 的导线在 120 V 下通过 10 A。则 \(E=60\,\mathrm{V/m}\)，表面处 \[B=\frac{({2\times10^{-7}})(10)}{5.0\times10^{-4}}={4.0\times10^{-3}}\,\mathrm{T}\]
+
+The surface is \(2\pi({5.0\times10^{-4}})(2.0)={6.3\times10^{-3}}\,\mathrm{m^2}\). The product is 1200 W, the same as \(VI\).
+= 表面积是 \(2\pi({5.0\times10^{-4}})(2.0)={6.3\times10^{-3}}\,\mathrm{m^2}\)。乘积是 1200 W，和 \(VI\) 一样。
+
+**“The electrons carry the energy to the lamp.”** They move far too slowly. The energy flows through the field around the wires.
+= **“电子把能量带给灯。”** 它们移动得太慢了。能量通过导线周围的场流动。
+
+**“\(\mathbf{S}\) is not zero only when there is a wave.”** Every place with an electric and a magnetic field that are not parallel has a flow of energy.
+= **“只有在有波的时候 \(\mathbf{S}\) 才不为零。”** 凡是有互不平行的电场和磁场的地方，都有能流。
+
+**“Where \(\mathbf{S}\) is not zero, the energy changes.”** Only if more flows in than out. In a steady flow the energy at every place stays the same.
+= **“\(\mathbf{S}\) 不为零的地方，能量就在变化。”** 只有流进来的比流出去的多时才变化。在稳定的流动里，每处的能量都不变。
+
+**“The energy enters a capacitor through the plates.”** It enters from the side. Along the axis there is no flow at all.
+= **“能量通过极板进入电容器。”** 它从侧面进来。沿轴方向完全没有能流。
+
+Into a capacitor
+= 进入电容器
+
+flow
+= 能流
+
+balance
+= 收支平衡
+
+way in
+= 入口
+
+through the open sides
+= 从敞开的侧面
+
+Into a wire
+= 进入导线
+
+surface
+= 表面
+
+power
+= 功率
+
+the energy travels outside the wire
+= 能量在导线外面传送
+
+In which direction does the energy flow (a) in a sunbeam, (b) between the plates of a capacitor that is being *discharged*, (c) next to a wire with a current?
+= 能量往哪个方向流：(a) 在阳光束里，(b) 在正在*放电*的电容器两板之间，(c) 在通电导线旁边？
+
+reading \(\mathbf{E}\times\mathbf{B}\)
+= 读懂 \(\mathbf{E}\times\mathbf{B}\)
+
+(a) Along the beam.
+= (a) 沿着光束。
+
+(b) Outward. \(\mathbf{E}\) still points the same way, but it gets smaller, so \(\mathbf{B}\) and also \(\mathbf{S}\) turn around.
+= (b) 向外。\(\mathbf{E}\) 的方向没有变，但在变小，所以 \(\mathbf{B}\) 反向，\(\mathbf{S}\) 也随之反向。
+
+(c) Into the wire, from all sides. If a battery drives the current, look at the battery too: there the energy flows out.
+= (c) 从四面八方流进导线。如果是电池驱动电流，也看看电池：在那里能量流出来。
+
+A coaxial cable has the voltage \(V\) between its wire (radius \(a\)) and its tube (radius \(b\)), and it carries the current \(I\). The fields between them are \[E=\frac{V}{r\ln(b/a)},\qquad B=\frac{\mu_0I}{2\pi r}\] (a) Which way does the energy flow? (b) Show that the whole flow is \(VI\).
+= 同轴电缆的导线（半径 \(a\)）和外管（半径 \(b\)）之间有电压 \(V\)，通过电流 \(I\)。两者之间的场是 \[E=\frac{V}{r\ln(b/a)},\qquad B=\frac{\mu_0I}{2\pi r}\] (a) 能量往哪个方向流？(b) 证明总的能流是 \(VI\)。
+
+energy in a cable
+= 电缆里的能量
+
+the energy runs between the wire and the tube
+= 能量在导线和外管之间流动
+
+(a) \(\mathbf{E}\) points from the wire to the tube, and \(\mathbf{B}\) runs around the wire. \(\mathbf{E}\times\mathbf{B}\) points along the cable, from the source to the lamp.
+= (a) \(\mathbf{E}\) 从导线指向外管，\(\mathbf{B}\) 绕着导线。\(\mathbf{E}\times\mathbf{B}\) 沿着电缆，从电源指向灯。
+
+Add up thin rings with the area \(2\pi r\,dr\): \[\frac{VI}{\ln(b/a)}\int_a^b\frac{dr}{r}=VI\]
+= 把面积 \(2\pi r\,dr\) 的细圆环加起来：\[\frac{VI}{\ln(b/a)}\int_a^b\frac{dr}{r}=VI\]
+
+A long coil with the radius \(R\) and the length \(l\) is switched on, and its field \(B\) grows. (a) Find \(E\) at the winding. (b) In which direction does the energy flow there? (c) Show that the flow is equal to the growth of the energy \[U=\frac{B^2}{2\mu_0}\cdot\pi R^2l\]
+= 接通一个半径 \(R\)、长 \(l\) 的长线圈，它的场 \(B\) 增大。(a) 求绕组处的 \(E\)。(b) 那里能量往哪个方向流？(c) 证明能流等于能量 \[U=\frac{B^2}{2\mu_0}\cdot\pi R^2l\] 的增长。
+
+energy enters a coil
+= 能量进入线圈
+
+(a) From Unit 8, section 4: \[E=\frac R2\,\frac{dB}{dt}\] in circles, against the direction of the current.
+= (a) 由第 8 单元第 4 节：\[E=\frac R2\,\frac{dB}{dt}\] 绕着圈，与电流方向相反。
+
+(b) Inward, from the winding toward the axis. The source of the current pays, and the winding passes the energy on to the field.
+= (b) 向里，从绕组流向轴。付出能量的是电流的电源，绕组把能量传给场。
+
+This is the time derivative of \(U\).
+= 这就是 \(U\) 对时间的导数。
+
+Two long tubes with the charges \(+Q\) (radius \(a\)) and \(-Q\) (radius \(b\)) stand inside a long coil with the field \(B\). Everything has the length \(l\) and is at rest. (a) Show that the energy between the tubes runs around in circles. (b) The momentum per volume of a field is \(S/c^2\). Show that the field has the angular momentum \(\frac12QB(b^2-a^2)\). (c) The field \(B\) is switched off. What happens to the tubes?
+= 两根长管，电荷分别是 \(+Q\)（半径 \(a\)）和 \(-Q\)（半径 \(b\)），放在场为 \(B\) 的长线圈里面。它们都长 \(l\)，都静止不动。(a) 证明两管之间的能量在绕圈流动。(b) 场的单位体积动量是 \(S/c^2\)。证明场有角动量 \(\frac12QB(b^2-a^2)\)。(c) 关掉场 \(B\)。两根管子会怎样？
+
+Purcell 9.12, spin in a field at rest · harder
+= Purcell 9.12，静止的场里的转动 · 较难
+
+coil: <tspan font-weight="700">B</tspan> out
+= 线圈：<tspan font-weight="700">B</tspan> 穿出
+
+outer tube, −<tspan font-style="italic">Q</tspan>
+= 外管，−<tspan font-style="italic">Q</tspan>
+
+inner tube, +<tspan font-style="italic">Q</tspan>
+= 内管，+<tspan font-style="italic">Q</tspan>
+
+<tspan font-weight="700">S</tspan> runs around
+= <tspan font-weight="700">S</tspan> 绕圈
+
+(a) \(\mathbf{E}\) points outward, and \(\mathbf{B}\) points along the axis. So \(\mathbf{E}\times\mathbf{B}\) runs around the axis, in closed circles. Nothing changes anywhere.
+= (a) \(\mathbf{E}\) 指向外，\(\mathbf{B}\) 沿着轴。所以 \(\mathbf{E}\times\mathbf{B}\) 绕着轴，沿闭合的圆。任何地方都没有变化。
+
+(b) \(E=Q/(2\pi\epsilon_0lr)\), so \[\frac{S}{c^2}=\epsilon_0EB=\frac{QB}{2\pi lr}\] Times \(r\), and added up over rings of the volume \(2\pi rl\,dr\): \[\int_a^bQB\,r\,dr=\frac12QB(b^2-a^2)\]
+= (b) \(E=Q/(2\pi\epsilon_0lr)\)，所以 \[\frac{S}{c^2}=\epsilon_0EB=\frac{QB}{2\pi lr}\] 乘以 \(r\)，再对体积为 \(2\pi rl\,dr\) 的圆环加起来：\[\int_a^bQB\,r\,dr=\frac12QB(b^2-a^2)\]
+
+(c) The dying field makes an electric field in circles. As in Unit 8, practice 4.3, the tubes get the angular momenta \(\frac12QBa^2\) and \(-\frac12QBb^2\). They begin to turn. The second one is larger, so together they have the size \(\frac12QB(b^2-a^2)\), in the direction in which the energy was running. This is exactly what the field had before. So the fields at rest really did carry it.
+= (c) 逐渐消失的场产生绕圈的电场。和第 8 单元练习 4.3 一样，两根管子得到角动量 \(\frac12QBa^2\) 和 \(-\frac12QBb^2\)。它们开始转动。第二个更大，所以合起来的大小是 \(\frac12QB(b^2-a^2)\)，方向就是能量原来绕行的方向。这正是场原先所有的。所以静止的场真的带有角动量。
+
+// ---------- Light in matter ----------
+
+Light in matter
+= 物质中的光
+
+Purcell 10.13–10.15 · why glass slows light down
+= Purcell 10.13–10.15 · 玻璃为什么使光变慢
+
+Slower by the root of κ
+= 慢了 κ 的平方根倍
+
+Let the wave enter an insulator. Its electric field moves the bound charge back and forth. This is a real current: when the polarization \(\mathbf{P}\) changes, the current density is \(\partial\mathbf{P}/\partial t\). Like every current it makes a magnetic field.
+= 让波进入绝缘体。它的电场使束缚电荷来回移动。这是真实的电流：极化强度 \(\mathbf{P}\) 变化时，电流密度是 \(\partial\mathbf{P}/\partial t\)。和每个电流一样，它产生磁场。
+
+Add it to Maxwell's term: \(\epsilon_0\,\partial\mathbf{E}/\partial t+\partial\mathbf{P}/\partial t\). In Unit 4 the sum \(\epsilon_0\mathbf{E}+\mathbf{P}\) was \(\kappa\epsilon_0\mathbf{E}\). So in the whole calculation only one thing changes. \(\epsilon_0\) becomes \(\kappa\epsilon_0\):
+= 把它加到麦克斯韦的那一项上：\(\epsilon_0\,\partial\mathbf{E}/\partial t+\partial\mathbf{P}/\partial t\)。在第 4 单元，\(\epsilon_0\mathbf{E}+\mathbf{P}\) 这个和就是 \(\kappa\epsilon_0\mathbf{E}\)。所以整个计算里只有一处改变：\(\epsilon_0\) 变成 \(\kappa\epsilon_0\)：
+
+Speed in matter: \(v=\frac{c}{\sqrt\kappa}=\frac cn\) with \(n=\sqrt\kappa\)
+= 物质中的速度：\(v=\frac{c}{\sqrt\kappa}=\frac cn\)，其中 \(n=\sqrt\kappa\)
+
+\(n\) is the **index of refraction**, which you know from lenses and from the lab. So a number from optics is the root of a number from capacitors.
+= \(n\) 是**折射率**（index of refraction），你在透镜和实验课上见过它。所以光学里的一个数，是电容器里一个数的平方根。
+
+vacuum: speed <tspan font-style="italic">c</tspan>
+= 真空：速度 <tspan font-style="italic">c</tspan>
+
+glass: speed <tspan font-style="italic">c</tspan>/<tspan font-style="italic">n</tspan>
+= 玻璃：速度 <tspan font-style="italic">c</tspan>/<tspan font-style="italic">n</tspan>
+
+The frequency stays the same, because the electrons in the glass swing in step with the wave. But the wave is slower, so the wavelength is shorter, \(\lambda/n\). This difference in speed is what bends light at the surface of a lens.
+= 频率不变，因为玻璃里的电子跟着波同步摆动。但波变慢了，所以波长变短，\(\lambda/n\)。正是这种速度差使光在透镜表面弯折。
+
+Orange light in glass
+= 玻璃里的橙光
+
+Glass has \(n=1.5\). Light of 600 nm travels in it with \[\frac{3.0\times10^8}{1.5}={2.0\times10^{8}}\,\mathrm{m/s}\] and its wavelength is 400 nm. It still looks orange, because the frequency has not changed. For light, this glass has \(\kappa=n^2=2.25\).
+= 玻璃的 \(n=1.5\)。600 nm 的光在里面的速度是 \[\frac{3.0\times10^8}{1.5}={2.0\times10^{8}}\,\mathrm{m/s}\] 波长是 400 nm。它看起来仍是橙色，因为频率没有变。对光来说，这种玻璃的 \(\kappa=n^2=2.25\)。
+
+Water: 80 or 1.77?
+= 水：80 还是 1.77？
+
+Now try it with water. From Unit 4, \(\kappa=80\). So \(n\) should be about 9. But every chemist knows that water has \(n=1.33\), and this means \(\kappa=1.77\). What is wrong?
+= 现在用水来试。由第 4 单元，\(\kappa=80\)。所以 \(n\) 应该约为 9。但每个化学家都知道水的 \(n=1.33\)，这意味着 \(\kappa=1.77\)。哪里错了？
+
+<tspan font-style="italic">κ</tspan> of water
+= 水的 <tspan font-style="italic">κ</tspan>
+
+frequency in Hz
+= 频率（Hz）
+
+microwave
+= 微波炉
+
+oven
+= 频率
+
+light:
+= 光：
+
+Simplified, after Purcell Figure 10.29.
+= 简化图，仿 Purcell 图 10.29。
+
+Nothing. \(\kappa\) depends on the frequency. In a steady field the water molecules turn along the field, and this gives the large value of 80. But a molecule needs about 10^-11 s to turn. In visible light the field changes its direction 10^15 times per second. The heavy molecules do not even begin to move. Only the light electrons can follow, and they give 1.77.
+= 哪里都没错。\(\kappa\) 取决于频率。在稳恒的场里，水分子转向场的方向，这给出很大的值 80。但分子转动约需 10^-11 s。在可见光里，场每秒改变方向 10^15 次。沉重的分子还来不及开始动。只有很轻的电子跟得上，它们给出 1.77。
+
+A nonpolar substance has no such difference. Its electrons follow slow and fast fields equally well.
+= 非极性物质没有这种差别。它的电子对慢的场和快的场跟得一样好。
+
+Near the border something else happens. At 2.45 GHz the molecules still turn with the field, but they lag behind a little, as if they were stirring honey. This friction takes energy from the wave and heats the water. It is how a microwave oven works. (This last part is not in Purcell.)
+= 在分界附近还会发生别的事。在 2.45 GHz，分子仍跟着场转动，但稍稍落后，就像在搅蜂蜜。这种摩擦从波里取走能量，使水变热。微波炉就是这样工作的。（最后这部分不在 Purcell 里。）
+
+Radio waves under water
+= 水下的无线电波
+
+At 100 MHz the molecules follow easily, so \(\kappa=80\). The wave travels with \[\frac{c}{\sqrt{80}}={3.4\times10^{7}}\,\mathrm{m/s}\] and its wavelength is 34 cm instead of 3.0 m.
+= 在 100 MHz，分子很容易跟上，所以 \(\kappa=80\)。波的速度是 \[\frac{c}{\sqrt{80}}={3.4\times10^{7}}\,\mathrm{m/s}\] 波长是 34 cm，而不是 3.0 m。
+
+Clear, colored or shiny
+= 透明、有色或发亮
+
+Purcell 9.6; the first part is not in Purcell
+= Purcell 9.6；第一部分不在 Purcell 里
+
+Why can you look through glass, but not through a leaf or a spoon? It depends on what the electrons do with the wave.
+= 为什么你能看穿玻璃，却看不穿树叶或勺子？这取决于电子怎样对待波。
+
+**Clear.** The electrons in glass or water have their resonances in the ultraviolet (compare Unit 9, section 5). Visible light is far below them. The electrons swing along a little, slow the wave down, and give all of the energy back.
+= **透明。** 玻璃或水里的电子，共振在紫外（比较第 9 单元第 5 节）。可见光的频率远低于它。电子稍微跟着摆动，使波变慢，再把能量全部还回来。
+
+**Colored.** A dye has a resonance in the visible range. Light of this frequency is absorbed, and you see the rest. A leaf takes red and blue light and leaves the green.
+= **有色。** 染料在可见光范围里有共振。这个频率的光被吸收，你看到其余的。树叶取走红光和蓝光，留下绿光。
+
+**Shiny.** The free electrons of a metal follow the field at once. Their currents send out a wave of their own. Backward it is the reflection. Forward it cancels the light, so that nothing gets deeper than a thin skin.
+= **发亮。** 金属的自由电子马上就跟随场。它们的电流发出自己的波。向后的就是反射。向前的抵消了原来的光，所以光只能进入薄薄的一层表皮。
+
+**“Light gets another color in glass, because its wavelength changes.”** The frequency stays the same, and the eye reacts to the frequency.
+= **“光在玻璃里颜色会变，因为波长变了。”** 频率不变，而眼睛感受的是频率。
+
+**“\(n=\sqrt\kappa\) is wrong, because it fails for water.”** You have to take \(\kappa\) at the frequency of the light.
+= **“\(n=\sqrt\kappa\) 是错的，因为它对水不成立。”** 你必须用光的频率下的 \(\kappa\)。
+
+**“Light is slower in glass because it bumps into the atoms.”** The electrons swing with the wave and send out waves of their own. The sum of all these waves moves more slowly.
+= **“光在玻璃里变慢，是因为撞上了原子。”** 电子跟着波摆动，发出自己的波。所有这些波的总和移动得更慢。
+
+**“A metal is shiny because its surface is smooth.”** A smooth surface makes a clear mirror image. But the reflection itself comes from the free electrons.
+= **“金属发亮是因为表面光滑。”** 光滑的表面使镜像清晰。但反射本身来自自由电子。
+
+In an insulator
+= 在绝缘体里
+
+speed
+= 速度
+
+\(c/n\) with \(n=\sqrt\kappa\)
+= \(c/n\)，其中 \(n=\sqrt\kappa\)
+
+same
+= 不变
+
+the frequency
+= 频率
+
+shorter
+= 变短
+
+the wavelength, \(\lambda/n\)
+= 波长，\(\lambda/n\)
+
+Water
+= 水
+
+slow fields
+= 慢的场
+
+molecules turn: \(\kappa=80\)
+= 分子转动：\(\kappa=80\)
+
+only electrons follow: \(\kappa=1.77\), \(n=1.33\)
+= 只有电子跟得上：\(\kappa=1.77\)，\(n=1.33\)
+
+Diamond has \(n=2.42\). Find (a) the speed of light in it, (b) the wavelength of yellow light (589 nm in a vacuum), (c) its dielectric constant for light.
+= 金刚石的 \(n=2.42\)。求 (a) 光在里面的速度，(b) 黄光（真空中 589 nm）的波长，(c) 它对光的介电常数。
+
+light in diamond
+= 金刚石里的光
+
+The space between the wire and the tube of a coaxial cable is filled with plastic, \(\kappa=2.25\). How fast does a signal travel, and how long does it take for one meter? (Compare Unit 8, practice 6.4.)
+= 同轴电缆的导线和外管之间填满塑料，\(\kappa=2.25\)。信号传播得多快？走一米需要多长时间？（比较第 8 单元练习 6.4。）
+
+signals in a cable
+= 电缆里的信号
+
+The capacitance per meter is \(\kappa\) times larger, and the inductance stays the same. So \[\frac1{\sqrt{L'C'}}=\frac{c}{\sqrt\kappa}={2.0\times10^{8}}\,\mathrm{m/s}\]
+= 每米的电容大 \(\kappa\) 倍，电感不变。所以 \[\frac1{\sqrt{L'C'}}=\frac{c}{\sqrt\kappa}={2.0\times10^{8}}\,\mathrm{m/s}\]
+
+One meter takes 5.0 ns. The signal is a wave in the plastic, and the metal only guides it.
+= 一米需要 5.0 ns。信号是塑料里的波，金属只是引导它。
+
+In matter \(E=vB\) takes the place of \(E=cB\). (a) Show that the intensity is \(\bar S=n\,\epsilon_0c\,E_{\text{rms}}^2\). (b) Light with the same intensity travels in a vacuum and in glass (\(n=1.5\)). Compare the electric fields.
+= 在物质里，\(E=vB\) 取代了 \(E=cB\)。(a) 证明强度是 \(\bar S=n\,\epsilon_0c\,E_{\text{rms}}^2\)。(b) 强度相同的光在真空里和在玻璃（\(n=1.5\)）里传播。比较两者的电场。
+
+Purcell 10.15, intensity in glass
+= Purcell 10.15，玻璃中的强度
+
+(a) With \(B=E/v\) and \(v=c/n\) \[S=\frac{EB}{\mu_0}=\frac{E^2}{\mu_0v}=\frac{nE^2}{\mu_0c}\] and \(1/(\mu_0c)=\epsilon_0c\).
+= (a) 用 \(B=E/v\) 和 \(v=c/n\)，\[S=\frac{EB}{\mu_0}=\frac{E^2}{\mu_0v}=\frac{nE^2}{\mu_0c}\] 以及 \(1/(\mu_0c)=\epsilon_0c\)。
+
+(b) The product \(nE^2\) is the same. So in the glass the field is smaller by the factor \(1/\sqrt{1.5}=0.82\). The magnetic field is larger by \(\sqrt{1.5}=1.22\).
+= (b) 乘积 \(nE^2\) 相同。所以玻璃里的电场小一个因子 \(1/\sqrt{1.5}=0.82\)。磁场大一个因子 \(\sqrt{1.5}=1.22\)。
+
+In a metal the current \(\mathbf{J}=\sigma\mathbf{E}\) is much larger than Maxwell's term, and the fields obey \[\frac{\partial^2E}{\partial x^2}=\mu_0\sigma\,\frac{\partial E}{\partial t}\] (a) Try \(E=e^{i(qx-\omega t)}\) and find \(q\). (b) Show that the wave dies away like \(e^{-x/\delta}\). (c) Find the depth \(\delta\) in copper (\(\sigma={5.9\times10^{7}}\,\Omega^{-1}\mathrm{m^{-1}}\)) at 60 Hz and at 100 MHz.
+= 在金属里，电流 \(\mathbf{J}=\sigma\mathbf{E}\) 远大于麦克斯韦的那一项，场服从 \[\frac{\partial^2E}{\partial x^2}=\mu_0\sigma\,\frac{\partial E}{\partial t}\] (a) 试一试 \(E=e^{i(qx-\omega t)}\)，求 \(q\)。(b) 证明波按 \(e^{-x/\delta}\) 消失。(c) 求 60 Hz 和 100 MHz 时在铜（\(\sigma={5.9\times10^{7}}\,\Omega^{-1}\mathrm{m^{-1}}\)）里的深度 \(\delta\)。
+
+how deep does a wave go into copper? · harder
+= 波能进入铜多深？· 较难
+
+metal
+= 金属
+
+wave
+= 波
+
+(a) \(-q^2=-i\omega\mu_0\sigma\), so \(q^2=i\mu_0\sigma\omega\). The root of \(i\) has the length 1 and the angle 45°: \[\sqrt i=\frac{1+i}{\sqrt2}\] (Unit 9, section 2). So \(q=(1+i)/\delta\) with \[\delta=\sqrt{\frac{2}{\mu_0\sigma\omega}}\]
+= (a) \(-q^2=-i\omega\mu_0\sigma\)，所以 \(q^2=i\mu_0\sigma\omega\)。\(i\) 的平方根长度是 1，角度是 45°：\[\sqrt i=\frac{1+i}{\sqrt2}\]（第 9 单元第 2 节）。所以 \(q=(1+i)/\delta\)，其中 \[\delta=\sqrt{\frac{2}{\mu_0\sigma\omega}}\]
+
+(b) \(e^{iqx}=e^{ix/\delta}\,e^{-x/\delta}\). The first factor is a wave, and the second one makes it die away.
+= (b) \(e^{iqx}=e^{ix/\delta}\,e^{-x/\delta}\)。第一个因子是波，第二个使它消失。
+
+(c) At 60 Hz: 8.5 mm. At 100 MHz: 6.6 μm. So a thin foil is enough to keep radio waves out. And at high frequencies a current runs only in the outer skin of a wire.
+= (c) 60 Hz：8.5 mm。100 MHz：6.6 μm。所以薄薄的箔就足以挡住无线电波。高频时，电流只在导线外层的表皮里流动。
+
+E. M. Purcell and D. J. Morin, *Electricity and Magnetism*, 3rd ed., chapter 9 and sections 10.13 to 10.15, with values from its Figure 10.29; H. M. Schey, *Div, Grad, Curl, and All That*, 4th ed., Problems III-20, III-21, IV-15 and IV-27. The explanations, drawings and answers were written for these notes. A question marked with a Purcell number follows the idea of that problem.
+= E. M. Purcell 和 D. J. Morin，*Electricity and Magnetism*，第 3 版，第 9 章和 10.13 至 10.15 节，数值取自书中图 10.29；H. M. Schey，*Div, Grad, Curl, and All That*，第 4 版，题 III-20、III-21、IV-15 和 IV-27。讲解、图和答案都是为这些笔记写的。标有 Purcell 题号的题沿用了那道题的思路。

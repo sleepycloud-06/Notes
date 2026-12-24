@@ -1,0 +1,1255 @@
+// The Chinese of phys-142/unit7-magnetism-in-matter.html: a text of the note, and below it its Chinese. See AGENTS.md, “English and Chinese”.
+
+Phys 142 · Study note · Purcell chapter 11
+= Phys 142 · 学习笔记 · Purcell 第 11 章
+
+Unit 7: Magnetic Dipoles and Magnetic Materials
+= 第 7 单元：磁偶极子和磁性材料
+
+A small loop of current is the magnetic version of the electric dipole. It turns in a field, it is pulled when the field changes from place to place, and from far away its own field looks like that of a dipole. Atoms are full of such loops. This unit starts with one loop and ends with iron: why most things hardly react to a magnet, why a few are pulled in, and what a permanent magnet is.
+= 一个小电流回路就是磁学版的电偶极子。它在场中会转动，场随位置变化时会被拉动，从远处看，它自己的场就像偶极子的场。原子里充满了这样的回路。这个单元从一个回路开始，到铁结束：为什么大多数东西对磁铁几乎没有反应，为什么少数会被吸进去，以及永磁体是什么。
+
+Built from Purcell and Morin, *Electricity and Magnetism*, 3rd ed. A tag such as **Purcell 11.7** is a section of the book. The blocks marked 讲解 explain each idea once more in Chinese.
+= 根据 Purcell 和 Morin 的 *Electricity and Magnetism*（第 3 版）编写。像 **Purcell 11.7** 这样的标记是书里的小节号。标着“讲解”的方框会把每个概念再讲一遍。
+
+**You need** the electric dipole and polarization (Unit 4, sections 2–5), and forces on wires, rings and coils (Unit 6, sections 3, 6 and 7).
+= **你需要**电偶极子和极化（第 4 单元第 2–5 节），以及导线、圆环和线圈（第 6 单元第 3、6、7 节）。
+
+**By the end** you can find the torque and the force on a loop, explain the three kinds of magnetism, replace a magnet by a current on its surface, and use the field \(\mathbf{H}\) for coils with an iron core.
+= **学完之后**，你能求出回路受的力矩和力，解释三类磁性，用表面的电流代替磁铁，并用场 \(\mathbf{H}\) 处理带铁芯的线圈。
+
+**The idea in one line:** matter is full of small current loops with a moment \(\mathbf{m}\). When they line up, their currents cancel inside and add up to one current around the outside, and this current makes the field of the magnet.
+= **一句话概括：** 物质里充满了小电流回路，各有磁矩 \(\mathbf{m}\)。它们排整齐时，里面的电流互相抵消，合成一个绕着外边的电流，磁铁的场就由这个电流产生。
+
+**Compare Unit 4.** Almost every step here has a twin there: \(\mathbf{p}\) and \(\mathbf{m}\), \(\mathbf{P}\) and \(\mathbf{M}\), bound charge and bound current, \(\mathbf{D}\) and \(\mathbf{H}\). Watch for the places where the two differ.
+= **和第 4 单元比较。** 这里几乎每一步在那里都有孪生的一步：\(\mathbf{p}\) 和 \(\mathbf{m}\)，\(\mathbf{P}\) 和 \(\mathbf{M}\)，束缚电荷和束缚电流，\(\mathbf{D}\) 和 \(\mathbf{H}\)。留意两者不同的地方。
+
+**Read alongside:** Purcell 11.1–11.11, and Exercise 6.34 for the torque. There is nothing to read in Schey. Plan about one day: sections 1–3, then 4–6.
+= **配合阅读：** Purcell 11.1–11.11，力矩看习题 6.34。Schey 没有相应内容。大约安排一天：第 1–3 节，然后 4–6 节。
+
+**Notation:** \(\mathbf{m}\) is the moment of one loop, \(\mathbf{M}\) the moment per volume. \(\mathbf{N}\) is a torque, as in Purcell. \(\chi_m\) is defined with \(\mathbf{H}\), as in most books. (Purcell starts with another definition and changes to this one in 11.10.)
+= **记号：** \(\mathbf{m}\) 是一个回路的磁矩，\(\mathbf{M}\) 是单位体积的磁矩。\(\mathbf{N}\) 是力矩，和 Purcell 一样。\(\chi_m\) 用 \(\mathbf{H}\) 来定义，和大多数书一样。（Purcell 先用另一种定义，在 11.10 改成这一种。）
+
+**More practice with full solutions in the book,** easiest first: Purcell 11.10, 11.2, 11.6, 11.4, 11.3, 11.7, 11.8, 11.9, 11.1.
+= **书里有完整解答的练习，** 由易到难：Purcell 11.10, 11.2, 11.6, 11.4, 11.3, 11.7, 11.8, 11.9, 11.1。
+
+Part 1 · Purcell 11.1–11.7
+= 第 1 部分 · Purcell 11.1–11.7
+
+Loops, atoms and three kinds of magnetism
+= 回路、原子和三类磁性
+
+// ---------- A loop in a magnetic field ----------
+
+A loop in a magnetic field
+= 磁场中的回路
+
+Purcell 11.3 and 11.6 · torque, energy and the field of a loop
+= Purcell 11.3 和 11.6 · 回路的力矩、能量和场
+
+A loop that turns
+= 会转动的回路
+
+Purcell 11.6 and Exercise 6.34
+= Purcell 11.6 和习题 6.34
+
+Unit 6 showed that a closed loop feels no net force in a uniform field. But hold it at an angle to the field, and it turns. Every electric motor works because of this.
+= 第 6 单元证明，闭合回路在均匀场中受的合力为零。但让它与场成一个角度，它就会转。每台电动机都靠这一点工作。
+
+A rectangular loop, seen from the side. \(\mathbf{m}\) is perpendicular to it.
+= 从侧面看一个矩形回路。\(\mathbf{m}\) 垂直于它。
+
+**Two sides feel a useful force.** They stand perpendicular to the page and have the length \(b\). The forces on them are \(IbB\), in opposite directions.
+= **有两条边受到有用的力。** 它们垂直于纸面，长 \(b\)。受的力是 \(IbB\)，方向相反。
+
+**The forces act along different lines.** Each has the lever arm \(\frac12a\sin\theta\), so the torque is \(N=2\cdot IbB\cdot\frac12a\sin\theta=IabB\sin\theta\).
+= **两个力作用在不同的直线上。** 每个的力臂是 \(\frac12a\sin\theta\)，所以力矩是 \(N=2\cdot IbB\cdot\frac12a\sin\theta=IabB\sin\theta\)。
+
+**The other two sides** are pulled along the axis of the turn, in opposite directions. They do nothing.
+= **另外两条边**沿转轴方向被拉，方向相反。它们不起作用。
+
+Only the current and the area \(ab\) are left. So one vector is enough to describe the loop, its **magnetic moment** \(\mathbf{m}\). Its size is current times area, and it is perpendicular to the loop, on the side of your right thumb when the fingers follow the current. A coil of \(N\) turns has \(N\) times as much. The shape does not matter: a flat loop of any shape can be cut into small rectangles, and the currents along the inner cuts cancel.
+= 剩下的只有电流和面积 \(ab\)。所以一个矢量就足以描述回路，即它的**磁矩**（magnetic moment）\(\mathbf{m}\)。大小是电流乘面积，方向垂直于回路，四指顺着电流时在右手拇指那一侧。\(N\) 匝的线圈有 \(N\) 倍。形状无关紧要：任何形状的平面回路都可以切成小矩形，沿内部切口的电流互相抵消。
+
+Magnetic moment: \(\mathbf{m}=I\mathbf{A}\)
+= 磁矩：\(\mathbf{m}=I\mathbf{A}\)
+
+\(\mathbf{N}=\mathbf{m}\times\mathbf{B}\) and \(U=-\mathbf{m}\cdot\mathbf{B}\)
+= \(\mathbf{N}=\mathbf{m}\times\mathbf{B}\)，\(U=-\mathbf{m}\cdot\mathbf{B}\)
+
+You know these formulas. They are those of the electric dipole (Unit 4, section 2), with \(\mathbf{m}\) for \(\mathbf{p}\) and \(\mathbf{B}\) for \(\mathbf{E}\). The loop turns until \(\mathbf{m}\) points along the field. A compass needle does the same.
+= 这些公式你认识。它们就是电偶极子的公式（第 4 单元第 2 节），用 \(\mathbf{m}\) 换掉 \(\mathbf{p}\)，用 \(\mathbf{B}\) 换掉 \(\mathbf{E}\)。回路一直转到 \(\mathbf{m}\) 沿着场为止。指南针的指针也是这样。
+
+The coil of a small motor
+= 小电动机的线圈
+
+A coil of 100 turns measures 2.0 cm by 3.0 cm and carries 1.5 A in a field of 0.20 T. Its moment is \(m=NIA=(100)(1.5)({6.0\times10^{-4}})=0.090\,\mathrm{A{\cdot}m^2}\).
+= 100 匝的线圈，2.0 cm 乘 3.0 cm，在 0.20 T 的场中通过 1.5 A。它的磁矩是 \(m=NIA=(100)(1.5)({6.0\times10^{-4}})=0.090\,\mathrm{A{\cdot}m^2}\)。
+
+The torque is largest when \(\mathbf{m}\) is perpendicular to the field: \(mB=0.018\,\mathrm{N{\cdot}m}\). When \(\mathbf{m}\) points along the field, the torque is zero. A motor would stop there, so at this moment it reverses the current.
+= \(\mathbf{m}\) 垂直于场时力矩最大：\(mB=0.018\,\mathrm{N{\cdot}m}\)。\(\mathbf{m}\) 沿着场时，力矩为零。电动机会停在那里，所以它在这一刻把电流反向。
+
+Its own field is a dipole field
+= 它自己的场是偶极子的场
+
+In Unit 6 the field on the axis of a ring, far away, was \(\mu_0Ib^2/2z^3\). Write it with the moment \(m=I\pi b^2\), and compare it with the electric dipole on its axis:
+= 在第 6 单元，圆环在轴线上很远处的场是 \(\mu_0Ib^2/2z^3\)。用磁矩 \(m=I\pi b^2\) 来写，并和电偶极子轴线上的场比较：
+
+\(B=\frac{\mu_0}{4\pi}\,\frac{2m}{z^3}\), just like \(E=\frac{1}{4\pi\epsilon_0}\,\frac{2p}{z^3}\)
+= \(B=\frac{\mu_0}{4\pi}\,\frac{2m}{z^3}\)，正如 \(E=\frac{1}{4\pi\epsilon_0}\,\frac{2p}{z^3}\)
+
+The two agree in all other directions as well. From the vector potential of a small loop, \[\mathbf{A}=\frac{\mu_0}{4\pi}\,\frac{\mathbf{m}\times\hat{\mathbf{r}}}{r^2}\] one finds
+= 两者在所有其他方向上也一致。由小回路的矢势 \[\mathbf{A}=\frac{\mu_0}{4\pi}\,\frac{\mathbf{m}\times\hat{\mathbf{r}}}{r^2}\] 可以得到
+
+From far away you cannot tell a loop of current from a pair of magnetic charges. Close up you can:
+= 从远处你分不清电流回路和一对磁荷。靠近了就能：
+
+<strong>Two charges.</strong> Between them \(\mathbf{E}\) points <i>against</i> \(\mathbf{p}\).
+= <strong>两个电荷。</strong>它们之间 \(\mathbf{E}\) 与 \(\mathbf{p}\) <i>相反</i>。
+
+<strong>A ring.</strong> In its middle \(\mathbf{B}\) points <i>along</i> \(\mathbf{m}\).
+= <strong>一个圆环。</strong>在它中间 \(\mathbf{B}\) <i>沿着</i> \(\mathbf{m}\)。
+
+The electric lines end on the charges. The magnetic lines never end. They go through the ring and close. This small difference decides what happens inside a magnet ([section 4](#s4)).
+= 电场线终止在电荷上。磁感线从不终止。它们穿过圆环再闭合。这个小小的差别决定了磁铁里面发生什么（[第 4 节](#s4)）。
+
+How strong is a magnet, a hand away?
+= 一手之外的磁铁有多强？
+
+A small magnet has the moment 0.14 A·m^2. On its axis at a distance of 10 cm its field is \[(10^{-7})\,\frac{2(0.14)}{(0.10)^3}={2.8\times10^{-5}}\,\mathrm{T}\] about half as strong as the field of the Earth. At 20 cm it is eight times weaker, and a compass hardly notices it.
+= 一块小磁铁的磁矩是 0.14 A·m^2。在它的轴线上 10 cm 处，场是 \[(10^{-7})\,\frac{2(0.14)}{(0.10)^3}={2.8\times10^{-5}}\,\mathrm{T}\] 大约是地磁场的一半。在 20 cm 处弱八倍，指南针几乎察觉不到。
+
+**“The torque is largest when the loop faces the field.”** Then \(\mathbf{m}\) points along \(\mathbf{B}\), and the torque is zero. It is largest when the plane of the loop contains the field.
+= **“回路正对着场时力矩最大。”** 那时 \(\mathbf{m}\) 沿着 \(\mathbf{B}\)，力矩为零。回路的平面包含场的方向时力矩最大。
+
+**“\(\mathbf{m}\) lies in the plane of the loop.”** It is perpendicular to it, like the normal of an area.
+= **“\(\mathbf{m}\) 在回路的平面里。”** 它垂直于平面，就像面积的法线。
+
+**“No net force means nothing happens.”** The two forces act along different lines, so the loop turns.
+= **“合力为零就什么都不发生。”** 两个力作用在不同的直线上，所以回路会转。
+
+**“The field of a loop is a dipole field everywhere.”** Only far away. Close to the wire it is the field of a wire.
+= **“回路的场处处都是偶极子场。”** 只有很远处才是。靠近导线处，它是导线的场。
+
+A loop in a field
+= 场中的回路
+
+moment
+= 磁矩
+
+\(\mathbf{m}=I\mathbf{A}\), right hand; \(N\) turns: times \(N\)
+= \(\mathbf{m}=I\mathbf{A}\)，右手；\(N\) 匝：乘以 \(N\)
+
+torque
+= 力矩
+
+energy
+= 能量
+
+\(-\mathbf{m}\cdot\mathbf{B}\), lowest along the field
+= \(-\mathbf{m}\cdot\mathbf{B}\)，沿着场时最低
+
+net force
+= 合力
+
+zero in a uniform field
+= 在均匀场中为零
+
+Its own field
+= 它自己的场
+
+far away
+= 很远处
+
+dipole: \(\displaystyle \frac{\mu_0}{4\pi}\,\frac{2m}{z^3}\) on the axis
+= 偶极子：轴线上 \(\displaystyle \frac{\mu_0}{4\pi}\,\frac{2m}{z^3}\)
+
+inside
+= 在里面
+
+\(\mathbf{B}\) along \(\mathbf{m}\) (for charges: against \(\mathbf{p}\))
+= \(\mathbf{B}\) 沿着 \(\mathbf{m}\)（对电荷：与 \(\mathbf{p}\) 相反）
+
+A flat round coil has 50 turns, a radius of 3.0 cm and a current of 2.0 A. It is in a field of 0.10 T. (a) Find its magnetic moment. (b) How large is the torque when \(\mathbf{m}\) makes an angle of 30° with the field? (c) How much work does it take to turn the coil from along the field to against it?
+= 一个扁圆线圈有 50 匝，半径 3.0 cm，电流 2.0 A，处在 0.10 T 的场中。(a) 求它的磁矩。(b) \(\mathbf{m}\) 与场成 30° 时力矩有多大？(c) 把线圈从沿着场转到逆着场，要做多少功？
+
+torque and energy
+= 力矩和能量
+
+(c) The energy goes from \(-mB\) to \(+mB\), so the work is \(2mB=0.057\,\mathrm{J}\).
+= (c) 能量从 \(-mB\) 变到 \(+mB\)，所以功是 \(2mB=0.057\,\mathrm{J}\)。
+
+In the simplest picture of the hydrogen atom, the electron is a current of 1.06 mA on a circle of radius 0.53 × 10^-10 m (Unit 5, practice 1.3). Find its magnetic moment.
+= 在氢原子最简单的图像里，电子是半径 0.53 × 10^-10 m 的圆上 1.06 mA 的电流（第 5 单元练习 1.3）。求它的磁矩。
+
+the moment of an atom
+= 原子的磁矩
+
+Current times area: \(m=I\pi r^2={9.4\times10^{-24}}\,\mathrm{A{\cdot}m^2}\).
+= 电流乘面积：\(m=I\pi r^2={9.4\times10^{-24}}\,\mathrm{A{\cdot}m^2}\)。
+
+[Section 3](#s3) shows that this number, the Bohr magneton, is the natural unit for all atomic moments.
+= [第 3 节](#s3)会说明，这个数，即玻尔磁子，是所有原子磁矩的自然单位。
+
+At the magnetic pole of the Earth the field is vertical, with a strength of 6.2 × 10^-5 T. Treat the Earth as a dipole at its center (radius 6.37 × 10^6 m). (a) How large is its moment? (b) If the source were a ring of current around the liquid core, with a radius of 3000 km, how large would the current be?
+= 在地球的磁极，磁场是竖直的，强度 6.2 × 10^-5 T。把地球当作位于中心的偶极子（半径 6.37 × 10^6 m）。(a) 它的磁矩有多大？(b) 如果来源是绕着液态地核、半径 3000 km 的环形电流，电流会有多大？
+
+Purcell 11.12, the Earth as a magnet
+= Purcell 11.12，作为磁铁的地球
+
+(a) On the axis \[B=\frac{\mu_0}{4\pi}\,\frac{2m}{r^3}\] so \[m=\frac{Br^3}{2\times10^{-7}}={8.0\times10^{22}}\,\mathrm{A{\cdot}m^2}\]
+= (a) 在轴线上 \[B=\frac{\mu_0}{4\pi}\,\frac{2m}{r^3}\] 所以 \[m=\frac{Br^3}{2\times10^{-7}}={8.0\times10^{22}}\,\mathrm{A{\cdot}m^2}\]
+
+(b) The ring has the area \(\pi r^2={2.8\times10^{13}}\,\mathrm{m^2}\), so \(I=m/\pi r^2={2.8\times10^{9}}\,\mathrm{A}\). Three billion amperes, but spread over a huge cross-section.
+= (b) 环的面积是 \(\pi r^2={2.8\times10^{13}}\,\mathrm{m^2}\)，所以 \(I=m/\pi r^2={2.8\times10^{9}}\,\mathrm{A}\)。三十亿安培，不过分散在巨大的截面上。
+
+A compass needle with the moment \(m\) and the moment of inertia \(J\) swings around the direction of the field. (a) Show that for small angles one swing takes \(T=2\pi\sqrt{J/mB}\). (b) In a field of 2.0 × 10^-5 T one swing takes 2.0 s, and near a magnet 0.50 s. How strong is the field there?
+= 磁矩 \(m\)、转动惯量 \(J\) 的指南针指针绕着场的方向摆动。(a) 证明角度很小时，摆动一次需要 \(T=2\pi\sqrt{J/mB}\)。(b) 在 2.0 × 10^-5 T 的场中摆动一次需要 2.0 s，在一块磁铁附近是 0.50 s。那里的场有多强？
+
+measuring a field with a clock · harder
+= 用钟表测量磁场 · 较难
+
+(a) The torque pulls the needle back: \(J\ddot\theta=-mB\sin\theta\approx-mB\,\theta\). This is the equation of a pendulum with \(\omega^2=mB/J\), so \(T=2\pi/\omega=2\pi\sqrt{J/mB}\).
+= (a) 力矩把指针拉回来：\(J\ddot\theta=-mB\sin\theta\approx-mB\,\theta\)。这就是 \(\omega^2=mB/J\) 的摆的方程，所以 \(T=2\pi/\omega=2\pi\sqrt{J/mB}\)。
+
+(b) \(B\) is proportional to \(1/T^2\). Four times as fast means a field 16 times as strong: 3.2 × 10^-4 T.
+= (b) \(B\) 与 \(1/T^2\) 成正比。快四倍意味着场强 16 倍：3.2 × 10^-4 T。
+
+// ---------- The pull on a dipole ----------
+
+The pull on a dipole
+= 偶极子受的拉力
+
+Purcell 11.1 and 11.4 · why magnets attract some things
+= Purcell 11.1 和 11.4 · 磁铁为什么能吸引某些东西
+
+A changing field is needed
+= 需要变化的场
+
+The Earth's field turns a compass needle, but it does not drag it north. A nail, on the other hand, jumps to a magnet. The difference is that the field of the magnet changes from place to place.
+= 地磁场使指南针的指针转动，却不会把它拖向北方。而铁钉会跳向磁铁。区别在于磁铁的场随位置变化。
+
+strong field
+= 强场
+
+weak field
+= 弱场
+
+A ring in a field that spreads upward. Because of the part \(B_r\), both sides are pushed down.
+= 向上散开的场中的圆环。因为有 \(B_r\) 这个分量，两边都被向下推。
+
+**The lines spread,** so at the wire the field has a part \(B_r\) that points outward.
+= **磁感线散开，** 所以在导线处，场有一个指向外的分量 \(B_r\)。
+
+**This part pushes every piece of the ring down.** Added up around the ring: \(F=2\pi r\,IB_r\).
+= **这个分量把圆环的每一小段都向下推。** 沿圆环加起来：\(F=2\pi r\,IB_r\)。
+
+**\(B_r\) is not free,** because \(\nabla\cdot\mathbf{B}=0\). In a flat cylinder of radius \(r\) and height \(\Delta z\), what leaves through the side is missing at the top: \(2\pi r\,\Delta z\,B_r=-\pi r^2\,\Delta B_z\).
+= **\(B_r\) 不是随便取的，** 因为 \(\nabla\cdot\mathbf{B}=0\)。在半径 \(r\)、高 \(\Delta z\) 的扁圆柱里，从侧面出去多少，上面就少多少：\(2\pi r\,\Delta z\,B_r=-\pi r^2\,\Delta B_z\)。
+
+**Put it together,** counting up as positive: \[F=\pi r^2I\,\frac{dB_z}{dz}=m\,\frac{dB_z}{dz}\]
+= **合起来，** 向上算正：\[F=\pi r^2I\,\frac{dB_z}{dz}=m\,\frac{dB_z}{dz}\]
+
+\(F=m\,\frac{dB_z}{dz}\); in general \(\mathbf{F}=\nabla(\mathbf{m}\cdot\mathbf{B})\)
+= \(F=m\,\frac{dB_z}{dz}\)；一般地 \(\mathbf{F}=\nabla(\mathbf{m}\cdot\mathbf{B})\)
+
+So a moment *along* the field is pulled toward the stronger field, and a moment *against* the field is pushed toward the weaker one. The energy \(-\mathbf{m}\cdot\mathbf{B}\) says the same: a moment along the field has less energy where the field is stronger. What counts is not how strong the field is, but how fast it changes.
+= 所以*沿着*场的磁矩被拉向较强的场，*逆着*场的磁矩被推向较弱的场。能量 \(-\mathbf{m}\cdot\mathbf{B}\) 说的是同一件事：沿着场的磁矩，在场更强的地方能量更低。算数的不是场有多强，而是它变化得多快。
+
+Lifting a small magnet
+= 托起一块小磁铁
+
+A small disk magnet has the moment 0.14 A·m^2 and a mass of 7.0 g. To hold it in the air, the force must equal its weight: \[m\,\frac{dB_z}{dz}=0.069\,\mathrm{N}\] So the field has to change by 0.49 T per meter, or 5 mT per centimeter. Close to another magnet this is easy to get.
+= 一块圆片小磁铁的磁矩是 0.14 A·m^2，质量 7.0 g。要让它悬在空中，力必须等于它的重量：\[m\,\frac{dB_z}{dz}=0.069\,\mathrm{N}\] 所以场每米要变化 0.49 T，即每厘米 5 mT。靠近另一块磁铁时很容易做到。
+
+Three kinds of matter
+= 三类物质
+
+Hold a sample near the end of a strong coil, where the field is 1.8 T and changes by 17 T per meter. How strongly is it pulled or pushed? Purcell lists the force on one kilogram:
+= 把样品放在一个强线圈的端口附近，那里的场是 1.8 T，每米变化 17 T。它被拉或推得有多厉害？Purcell 列出了一千克物质受的力：
+
+**Pushed out, weakly:** water 0.22 N, table salt 0.15 N, diamond 0.16 N, copper 0.026 N. These are **diamagnetic**, and so is almost everything.
+= **微弱地被推出：** 水 0.22 N，食盐 0.15 N，金刚石 0.16 N，铜 0.026 N。它们是**抗磁性的**（diamagnetic），几乎所有东西都是。
+
+**Pulled in, weakly:** aluminum 0.17 N, copper chloride 2.8 N, liquid oxygen 75 N. These are **paramagnetic**.
+= **微弱地被吸入：** 铝 0.17 N，氯化铜 2.8 N，液氧 75 N。它们是**顺磁性的**（paramagnetic）。
+
+**Pulled in, strongly:** iron 4000 N. It is **ferromagnetic**.
+= **强烈地被吸入：** 铁 4000 N。它是**铁磁性的**（ferromagnetic）。
+
+diamagnetic
+= 抗磁性
+
+paramagnetic
+= 顺磁性
+
+ferromagnetic
+= 铁磁性
+
+Top: without a field. Bottom: in a field that points to the right.
+= 上：没有场。下：在指向右的场中。
+
+Being pulled in means that the moments of the sample point along the field. Being pushed out means that they point against it.
+= 被吸入意味着样品的磁矩沿着场。被推出意味着它们逆着场。
+
+There is one more clue. If you make the coil half as strong, the force on the first two groups falls to a quarter, but that on iron only to a half. In the first two groups the field first has to *make* the moment, or line it up, and then it pulls on it. Both steps get weaker. In iron the moments are complete already.
+= 还有一条线索。如果让线圈弱一半，前两组受的力降到四分之一，而铁只降到一半。在前两组里，场先要*产生*磁矩或把它排整齐，然后再去拉它。两步都变弱了。在铁里，磁矩早已完整。
+
+Electricity knows no diamagnetism. A charged balloon attracts every neutral thing (Unit 4, section 2), and never pushes it away. So something new must be going on in these atoms. The next section shows what.
+= 电学里没有抗磁性这回事。带电的气球吸引每一样中性的东西（第 4 单元第 2 节），从不推开它。所以这些原子里一定有新的东西在起作用。下一节说明是什么。
+
+Water that floats
+= 会悬浮的水
+
+The push on one kilogram of water is 0.22 N, but its weight is 9.8 N, 45 times as much. The force is proportional to \(B\,dB/dz\), which is \(1.8\cdot17=31\,\mathrm{T^2/m}\) in this coil. To make water float, it would have to be 45 times larger, about 1400 T^2/m.
+= 一千克水受的推力是 0.22 N，而它的重量是 9.8 N，是推力的 45 倍。力与 \(B\,dB/dz\) 成正比，在这个线圈里它是 \(1.8\cdot17=31\,\mathrm{T^2/m}\)。要让水悬浮，它必须大 45 倍，约 1400 T^2/m。
+
+Some coils reach this, for example with 14 T that change by 100 T per meter. In such a coil drops of water float, and once even a living frog did. (The frog is not in Purcell.)
+= 有些线圈能做到，例如 14 T、每米变化 100 T。在这样的线圈里水滴会悬浮，有一次甚至浮起了一只活青蛙。（青蛙不在 Purcell 里。）
+
+**“The stronger the field, the stronger the pull.”** In the middle of a coil the field is strongest, but it is uniform there, and the pull is zero. The pull is strongest near the ends.
+= **“场越强，拉力越大。”** 线圈中间的场最强，但那里是均匀的，拉力为零。拉力在两端附近最大。
+
+**“Magnets attract metals.”** They attract iron, nickel and cobalt. Copper is even pushed away, only too weakly to notice.
+= **“磁铁吸引金属。”** 它吸引铁、镍和钴。铜甚至被推开，只是弱得察觉不到。
+
+**“Water does not react to magnets at all.”** It does, very weakly, and it moves away from them.
+= **“水对磁铁毫无反应。”** 有反应，非常弱，而且是躲开磁铁。
+
+**“The north pole attracts, the south pole repels.”** An ordinary piece of iron is attracted by both. The field first makes the moments point along itself, whichever way it runs.
+= **“北极吸引，南极排斥。”** 一块普通的铁被两极吸引。场先使磁矩沿着自己，不管它朝哪边。
+
+Force
+= 力
+
+rule
+= 规则
+
+moment along the field
+= 磁矩沿着场
+
+toward the stronger field
+= 朝向较强的场
+
+moment against it
+= 磁矩逆着场
+
+toward the weaker field
+= 朝向较弱的场
+
+why
+= 为什么
+
+the spreading part \(B_r\) pushes all sides the same way
+= 散开的分量 \(B_r\) 把各边都推向同一个方向
+
+Three kinds
+= 三类
+
+almost all matter; weak; pushed out
+= 几乎所有物质；弱；被推出
+
+some; weak; pulled in
+= 一部分；弱；被吸入
+
+iron, nickel, cobalt; very strong
+= 铁、镍、钴；非常强
+
+Two small coils stand on one axis, and their moments point in the same direction. Do they attract or repel? Explain it in two ways.
+= 两个小线圈在同一根轴上，磁矩方向相同。它们相吸还是相斥？用两种方法解释。
+
+dipoles on one axis
+= 同一根轴上的偶极子
+
+**With the force on a dipole:** on the axis the field of the first coil points along its moment, and so along the moment of the second. A moment along the field is pulled toward the stronger field, which is toward the first coil. They attract.
+= **用偶极子受的力：** 在轴线上，第一个线圈的场沿着它的磁矩，所以也沿着第二个的磁矩。沿着场的磁矩被拉向较强的场，也就是朝向第一个线圈。它们相吸。
+
+**With currents:** both coils carry their currents in the same sense. Parallel currents attract.
+= **用电流：** 两个线圈的电流绕向相同。平行的同向电流相吸。
+
+Two small magnets with the moments \(m_1\) and \(m_2\) point along the same axis, at the distance \(z\). (a) Show that the force between them is \[F=\frac{3\mu_0}{2\pi}\,\frac{m_1m_2}{z^4}\] (b) Find it for two magnets of 0.14 A·m^2 at a distance of 3.0 cm.
+= 磁矩为 \(m_1\) 和 \(m_2\) 的两块小磁铁沿同一根轴、方向相同，相距 \(z\)。(a) 证明它们之间的力是 \[F=\frac{3\mu_0}{2\pi}\,\frac{m_1m_2}{z^4}\] (b) 对两块 0.14 A·m^2 的磁铁，相距 3.0 cm，求这个力。
+
+force between two magnets
+= 两块磁铁之间的力
+
+(a) The field of the first is \[B=\frac{\mu_0m_1}{2\pi z^3}\] Its slope has the size \[\frac{dB}{dz}=\frac{3\mu_0m_1}{2\pi z^4}\] Times \(m_2\) this is the force.
+= (a) 第一块的场是 \[B=\frac{\mu_0m_1}{2\pi z^3}\] 它的坡度大小是 \[\frac{dB}{dz}=\frac{3\mu_0m_1}{2\pi z^4}\] 乘以 \(m_2\) 就是力。
+
+(b) \(F=({6\times10^{-7}})(0.14)^2/(0.030)^4=0.015\,\mathrm{N}\). At half the distance it would be 16 times larger. This is why magnets snap together at the end.
+= (b) \(F=({6\times10^{-7}})(0.14)^2/(0.030)^4=0.015\,\mathrm{N}\)。距离减半，力会大 16 倍。这就是磁铁最后会啪地吸在一起的原因。
+
+One kilogram of liquid oxygen (90 K) is pulled with 75 N where the field is 1.8 T and changes by 17 T/m. (a) What moment does this kilogram have? (b) A molecule of {O2} has two electron spins that are free to turn, each with a moment of 9.3 × 10^-24 A·m^2. What fraction of the spins is lined up, on balance? (The molar mass is 32 g.)
+= 一千克液氧（90 K）在 1.8 T、每米变化 17 T 的地方受到 75 N 的拉力。(a) 这一千克的磁矩是多少？(b) 一个 {O2} 分子有两个可以自由转动的电子自旋，每个磁矩 9.3 × 10^-24 A·m^2。净排整齐的自旋占多少？（摩尔质量是 32 g。）
+
+Purcell 11.6, liquid oxygen
+= Purcell 11.6，液氧
+
+(b) One kilogram holds 1.9 × 10^25 molecules, with 3.8 × 10^25 free spins. All together they could give 350 A·m^2. So only 1.3% are lined up, on balance. Heat keeps the others in disorder.
+= (b) 一千克有 1.9 × 10^25 个分子，3.8 × 10^25 个自由自旋。全部合起来能给出 350 A·m^2。所以净排整齐的只有 1.3%。热运动使其余的保持混乱。
+
+The field \(\mathbf{B}\) points out of the page and grows to the right: \(B=cx\). A small square loop with the side \(a\) and a counterclockwise current \(I\) lies in the page. Find the force by adding up its four sides, and compare it with \(\nabla(\mathbf{m}\cdot\mathbf{B})\).
+= 场 \(\mathbf{B}\) 穿出纸面，向右增强：\(B=cx\)。边长 \(a\) 的小正方形回路放在纸面上，电流 \(I\) 逆时针。把四条边受的力加起来求合力，并和 \(\nabla(\mathbf{m}\cdot\mathbf{B})\) 比较。
+
+Purcell 11.4 · harder
+= Purcell 11.4 · 较难
+
+**Upper and lower side:** at every \(x\) the two currents run in opposite directions in the same field. Their forces cancel.
+= **上边和下边：** 在每个 \(x\) 处，两个电流在同样的场中方向相反。它们受的力抵消。
+
+**Right side,** at \(x+a\): the current runs up, and up crossed with out of the page gives right. The force is \(Iac(x+a)\). **Left side,** at \(x\): the current runs down, and the force is \(Iacx\) to the left. The rest is \(F=Ia^2c\), to the right.
+= **右边，** 在 \(x+a\)：电流向上，向上叉乘穿出纸面得到向右。力是 \(Iac(x+a)\)。**左边，** 在 \(x\)：电流向下，力是 \(Iacx\)，向左。剩下 \(F=Ia^2c\)，向右。
+
+**The formula:** \(\mathbf{m}\) points out of the page, with \(m=Ia^2\). So \(\mathbf{m}\cdot\mathbf{B}=Ia^2cx\), and its gradient is \(Ia^2c\) along \(x\). The same.
+= **公式：** \(\mathbf{m}\) 穿出纸面，\(m=Ia^2\)。所以 \(\mathbf{m}\cdot\mathbf{B}=Ia^2cx\)，它的梯度是 \(Ia^2c\)，沿 \(x\)。结果相同。
+
+// ---------- Where the moments come from ----------
+
+Where the moments come from
+= 磁矩从哪里来
+
+Purcell 11.5–11.7 · orbits, spins, and the fight against heat
+= Purcell 11.5–11.7 · 轨道、自旋，以及与热运动的较量
+
+Electrons are small magnets
+= 电子就是小磁铁
+
+An electron that runs around a nucleus is a ring of current. How large is its magnetic moment?
+= 绕着原子核跑的电子是一个环形电流。它的磁矩有多大？
+
+current <tspan font-style="italic">I</tspan> runs against <tspan font-weight="700">v</tspan>
+= 电流 <tspan font-style="italic">I</tspan> 与 <tspan font-weight="700">v</tspan> 方向相反
+
+**The current** is one charge per turn: \[I=\frac{ev}{2\pi r}\]
+= **电流**是每圈一个电荷：\[I=\frac{ev}{2\pi r}\]
+
+**The moment** is current times area: \[m=\frac{ev}{2\pi r}\cdot\pi r^2=\frac{evr}{2}\]
+= **磁矩**是电流乘面积：\[m=\frac{ev}{2\pi r}\cdot\pi r^2=\frac{evr}{2}\]
+
+**Compare with the angular momentum** \(L=m_evr\): the ratio is always \(e/2m_e\), whatever the orbit. The electron is negative, so \(\mathbf{m}\) points against \(\mathbf{L}\).
+= **与角动量** \(L=m_evr\) **比较**：不管什么轨道，比值总是 \(e/2m_e\)。电子是负的，所以 \(\mathbf{m}\) 与 \(\mathbf{L}\) 相反。
+
+For every orbit \(\mathbf{m}=-\frac{e}{2m_e}\,\mathbf{L}\)
+= 对每个轨道 \(\mathbf{m}=-\frac{e}{2m_e}\,\mathbf{L}\)
+
+In quantum mechanics angular momentum comes in portions of \(\hbar={1.05\times10^{-34}}\,\mathrm{J{\cdot}s}\). One portion gives the moment \[\frac{e\hbar}{2m_e}={9.3\times10^{-24}}\,\mathrm{A{\cdot}m^2}\] the **Bohr magneton**.
+= 在量子力学里，角动量是一份一份的，每份 \(\hbar={1.05\times10^{-34}}\,\mathrm{J{\cdot}s}\)。一份给出的磁矩是 \[\frac{e\hbar}{2m_e}={9.3\times10^{-24}}\,\mathrm{A{\cdot}m^2}\] 即**玻尔磁子**（Bohr magneton）。
+
+Besides its orbit, every electron has a moment of its own, of just this size. It is called **spin**, because the electron behaves as if it were a small ball of charge that spins. But this is only a picture. The spin cannot be sped up, slowed down or switched off. It can only point in different directions.
+= 除了轨道，每个电子还有自己的磁矩，大小正好就是这么多。它叫作**自旋**（spin），因为电子表现得好像一个自转的带电小球。但这只是一幅图像。自旋不能加快、减慢，也不能关掉，只能指向不同的方向。
+
+Electrons in pairs: diamagnetism
+= 成对的电子：抗磁性
+
+In most molecules every electron has a partner with the opposite spin. The moments of a pair cancel, and those of the orbits cancel as well. Without a field nothing is left. But then the field is switched on.
+= 在大多数分子里，每个电子都有一个自旋相反的搭档。一对电子的磁矩抵消，轨道的磁矩也抵消。没有场时什么都不剩。然后把场打开。
+
+faster
+= 变快
+
+Δ<tspan font-weight="700">m</tspan> into the page
+= Δ<tspan font-weight="700">m</tspan> 穿进纸面
+
+slower
+= 变慢
+
+The field points out of the page. It speeds up one electron and slows down the other.
+= 场穿出纸面。它使一个电子变快，使另一个变慢。
+
+**The field adds a force** \(evB\), toward the nucleus for one direction of the orbit and away from it for the other.
+= **场增加了一个力** \(evB\)，轨道朝一个方向转时指向原子核，朝另一个方向转时背离原子核。
+
+**The orbit keeps its radius.** (Purcell shows why.) So the speed has to change until the force fits again: \[\frac{2m_ev\,\Delta v}{r}=evB\] which gives \[\Delta v=\frac{eBr}{2m_e}\]
+= **轨道半径不变。**（Purcell 说明了原因。）所以速度必须改变，直到力重新合适：\[\frac{2m_ev\,\Delta v}{r}=evB\] 由此得 \[\Delta v=\frac{eBr}{2m_e}\]
+
+**The moment** \(\frac12evr\) changes by \(e^2r^2B/(4m_e)\). In both orbits this change points *against* the field.
+= **磁矩** \(\frac12evr\) 改变了 \(e^2r^2B/(4m_e)\)。在两种轨道里，这个变化都*逆着*场。
+
+Each electron adds \(\Delta\mathbf{m}=-\frac{e^2r^2}{4m_e}\,\mathbf{B}\)
+= 每个电子贡献 \(\Delta\mathbf{m}=-\frac{e^2r^2}{4m_e}\,\mathbf{B}\)
+
+This is **diamagnetism**. All matter has it, because all matter has electrons in orbits. It hardly depends on the temperature. It is small, and it pushes things toward the weaker field. The deeper reason is a general rule of Unit 8: a change always sets up currents that work against it.
+= 这就是**抗磁性**（diamagnetism）。所有物质都有，因为所有物质都有在轨道上的电子。它几乎与温度无关。它很弱，把东西推向较弱的场。更深的原因是第 8 单元的一条普遍规则：变化总会激起抵抗它的电流。
+
+How large is the change?
+= 变化有多大？
+
+Take the hydrogen orbit, with \(r={0.53\times10^{-10}}\,\mathrm{m}\) and \(v={2.2\times10^{6}}\,\mathrm{m/s}\), in 1.8 T. \[\Delta v=\frac{eBr}{2m_e}=8.4\,\mathrm{m/s}\] Compared with \(v\) this is four parts in a million. The effect is as weak as it could be, and still it can lift a frog.
+= 取氢的轨道，\(r={0.53\times10^{-10}}\,\mathrm{m}\)，\(v={2.2\times10^{6}}\,\mathrm{m/s}\)，放在 1.8 T 中。\[\Delta v=\frac{eBr}{2m_e}=8.4\,\mathrm{m/s}\] 和 \(v\) 相比，这只是百万分之四。这个效应弱得不能再弱，却仍能托起一只青蛙。
+
+Electrons without a partner: paramagnetism
+= 没有搭档的电子：顺磁性
+
+Some molecules have electrons without a partner. NO has an odd number of electrons, so one must be left over. {O2} has two single ones. So do many ions of the transition metals, such as {Cu^2+} and {Ni^2+}. Each lonely spin is a small compass needle.
+= 有些分子里有没有搭档的电子。NO 的电子数是奇数，所以必定剩下一个。{O2} 有两个单电子。许多过渡金属离子也是这样，如 {Cu^2+} 和 {Ni^2+}。每个孤单的自旋就是一根小小的指南针。
+
+no field: 10 up, 10 down
+= 没有场：上 10，下 10
+
+in a field: a few more up
+= 在场中：向上的多几个
+
+A field wants to turn these needles along itself, and heat mixes them up again. It is the same contest as for polar molecules in Unit 4, section 3. A spin has only two positions, along the field or against it, and the two differ in energy by \(2mB\). Since \(mB\) is much smaller than \(kT\), only a small surplus points along the field. The average moment is \(m\cdot mB/(kT)\).
+= 场想把这些小针转向自己，热运动又把它们打乱。这和第 4 单元第 3 节极性分子的较量一样。自旋只有两种取向，沿着场或逆着场，两者能量相差 \(2mB\)。因为 \(mB\) 远小于 \(kT\)，沿着场的只多出一点点。平均磁矩是 \(m\cdot mB/(kT)\)。
+
+This is **paramagnetism**. The colder the sample, the stronger it is. In molecules with single electrons it is usually much stronger than diamagnetism, and it hides it.
+= 这就是**顺磁性**（paramagnetism）。样品越冷，它越强。在有单电子的分子里，它通常比抗磁性强得多，把抗磁性盖住。
+
+\(N\) spins per volume: moment per volume \(\approx\frac{Nm^2}{kT}\,B\)
+= 单位体积 \(N\) 个自旋：单位体积的磁矩 \(\approx\frac{Nm^2}{kT}\,B\)
+
+Ten thousand spins
+= 一万个自旋
+
+At 300 K in a field of 1.0 T, \[\frac{mB}{kT}=\frac{9.3\times10^{-24}}{4.14\times10^{-21}}=0.0022\] So of 10,000 spins about 5011 point along the field and 4989 against it. A surplus of 22 makes the whole effect.
+= 在 300 K、1.0 T 的场中，\[\frac{mB}{kT}=\frac{9.3\times10^{-24}}{4.14\times10^{-21}}=0.0022\] 所以 10,000 个自旋里约有 5011 个沿着场，4989 个逆着场。全部效应就来自多出来的 22 个。
+
+Chemists use this to count electrons. The pull on a sample tells how many single electrons each ion has. (This is not in Purcell.)
+= 化学家用它来数电子。样品受的拉力能说明每个离子有多少单电子。（不在 Purcell 里。）
+
+**“Diamagnetic atoms have their moments turned against the field.”** They have no moments of their own. The field *makes* small ones, and these point against it.
+= **“抗磁性原子的磁矩转到了逆着场的方向。”** 它们自己没有磁矩。是场*产生*了小磁矩，而这些磁矩逆着场。
+
+**“In a field all the spins line up.”** At room temperature fewer than 1 in 100 more point along it than against it.
+= **“在场中所有自旋都排整齐。”** 在室温下，沿着场的比逆着场的多不到 100 分之 1。
+
+**“The electron is a spinning ball.”** A helpful picture, but a wrong one. Its surface would have to move faster than light.
+= **“电子是一个自转的小球。”** 有帮助的图像，但是错的。那样它的表面得比光还快。
+
+**“Paramagnetic matter has no diamagnetism.”** It has, like all matter. The stronger effect hides the weaker one.
+= **“顺磁性物质没有抗磁性。”** 有，和所有物质一样。只是强的效应盖住了弱的。
+
+Moments of an electron
+= 电子的磁矩
+
+orbit
+= 轨道
+
+unit
+= 单位
+
+Bohr magneton, 9.3 × 10^-24 A·m^2
+= 玻尔磁子，9.3 × 10^-24 A·m^2
+
+spin
+= 自旋
+
+one Bohr magneton, always there
+= 一个玻尔磁子，一直都在
+
+Paired
+= 成对的
+
+response
+= 响应
+
+\(\displaystyle -\frac{e^2r^2}{4m_e}\mathbf{B}\), against the field
+= \(\displaystyle -\frac{e^2r^2}{4m_e}\mathbf{B}\)，逆着场
+
+found in
+= 存在于
+
+all matter
+= 所有物质
+
+temperature
+= 温度
+
+does not matter
+= 没有影响
+
+Unpaired
+= 未成对的
+
+\(\displaystyle \frac{Nm^2}{kT}B\), along the field
+= \(\displaystyle \frac{Nm^2}{kT}B\)，沿着场
+
+NO, {O2}, many metal ions
+= NO、{O2}、许多金属离子
+
+colder is stronger
+= 越冷越强
+
+Which of these are pulled into a strong magnet, and which are pushed out: {N2}, NO, {O2}, NaCl, {CuSO4} (with {Cu^2+}), methane? Give the reason in one sentence.
+= 下列哪些会被吸进强磁铁，哪些会被推出：{N2}、NO、{O2}、NaCl、{CuSO4}（含 {Cu^2+}）、甲烷？用一句话说明理由。
+
+single electrons
+= 单电子
+
+Pulled in are the ones with single electrons: NO (an odd number of electrons), {O2} (two single ones) and {CuSO4} ({Cu^2+} has one).
+= 被吸入的是有单电子的：NO（电子数是奇数）、{O2}（两个单电子）和 {CuSO4}（{Cu^2+} 有一个）。
+
+{N2}, NaCl and methane have only pairs. They are pushed out, weakly.
+= {N2}、NaCl 和甲烷只有成对的电子。它们被微弱地推出。
+
+Electron spins (\(m={9.3\times10^{-24}}\,\mathrm{A{\cdot}m^2}\)) are in a field of 3.0 T, as in an MRI scanner. (a) How large is \(mB/kT\) at 300 K? What percentage of the spins points along the field? (b) And at 4.0 K? There the exact average is \(m\tanh(mB/kT)\).
+= 电子自旋（\(m={9.3\times10^{-24}}\,\mathrm{A{\cdot}m^2}\)）处在 3.0 T 的场中，和 MRI 扫描仪里一样。(a) 300 K 时 \(mB/kT\) 有多大？沿着场的自旋占百分之几？(b) 4.0 K 时呢？那时精确的平均值是 \(m\tanh(mB/kT)\)。
+
+field against heat
+= 场对抗热运动
+
+(a) \(mB={2.8\times10^{-23}}\,\mathrm{J}\) and \(kT={4.1\times10^{-21}}\,\mathrm{J}\), so the ratio is 0.0067. The part along the field is \(\frac12(1+0.0067)=50.3\%\).
+= (a) \(mB={2.8\times10^{-23}}\,\mathrm{J}\)，\(kT={4.1\times10^{-21}}\,\mathrm{J}\)，所以比值是 0.0067。沿着场的占 \(\frac12(1+0.0067)=50.3\%\)。
+
+(b) At 4.0 K, \(kT={5.5\times10^{-23}}\,\mathrm{J}\) and the ratio is 0.50. Then \(\tanh0.50=0.47\), and 73% of the spins point along the field.
+= (b) 在 4.0 K，\(kT={5.5\times10^{-23}}\,\mathrm{J}\)，比值是 0.50。于是 \(\tanh0.50=0.47\)，73% 的自旋沿着场。
+
+Liquid oxygen at 90 K has two single electrons per molecule. Estimate which fraction of the spins is lined up, on balance, in a field of 1.8 T. Compare it with what the measured force gave in practice 2.3.
+= 90 K 的液氧每个分子有两个单电子。估计在 1.8 T 的场中净排整齐的自旋占多少。和练习 2.3 里由测得的力算出的结果比较。
+
+theory meets experiment
+= 理论遇上实验
+
+\(\displaystyle \frac{mB}{kT}=\frac{({9.3\times10^{-24}})(1.8)}{({1.38\times10^{-23}})(90)}=0.013\), so 1.3%.
+= \(\displaystyle \frac{mB}{kT}=\frac{({9.3\times10^{-24}})(1.8)}{({1.38\times10^{-23}})(90)}=0.013\)，即 1.3%。
+
+The force on one kilogram gave the same 1.3%. Such a simple model rarely works so well.
+= 一千克受的力给出同样的 1.3%。这么简单的模型很少有这么准的。
+
+Water has 3.3 × 10^29 electrons per m³, all in pairs. Take \(r^2\) as the square of the Bohr radius, \(({0.53\times10^{-10}}\,\mathrm{m})^2\). (a) Find the moment per volume \(M\) that a field \(B\) induces, and the pure number \(\chi_m=\mu_0M/B\). (b) The measured value is −9.0 × 10^-6. Is the model any good?
+= 水每 m³ 有 3.3 × 10^29 个电子，全部成对。取 \(r^2\) 为玻尔半径的平方，\(({0.53\times10^{-10}}\,\mathrm{m})^2\)。(a) 求场 \(B\) 感应出的单位体积磁矩 \(M\)，以及纯数 \(\chi_m=\mu_0M/B\)。(b) 测量值是 −9.0 × 10^-6。这个模型好不好？
+
+Purcell 11.27, diamagnetism of water · harder
+= Purcell 11.27，水的抗磁性 · 较难
+
+Multiply by \(\mu_0/B\), and you have \(\chi_m\). In SI units the factor \(e^2r^2/4m_e\) is 2.0 × 10^-29. Times \(\mu_0N={4.1\times10^{23}}\) this is \(\chi_m=-{8.2\times10^{-6}}\).
+= 乘以 \(\mu_0/B\) 就得到 \(\chi_m\)。用 SI 单位，因子 \(e^2r^2/4m_e\) 是 2.0 × 10^-29。乘以 \(\mu_0N={4.1\times10^{23}}\)，得 \(\chi_m=-{8.2\times10^{-6}}\)。
+
+(b) Very good, for a model of circling electrons. The size of the orbits hardly differs from atom to atom, so all diamagnetic solids and liquids have values close to this one.
+= (b) 对一个绕圈电子的模型来说，非常好。各种原子的轨道大小相差不大，所以所有抗磁性固体和液体的值都接近这个数。
+
+Part 2 · Purcell 11.8–11.11
+= 第 2 部分 · Purcell 11.8–11.11
+
+Magnetized matter
+= 磁化了的物质
+
+// ---------- A magnet is a current around the edge ----------
+
+A magnet is a current around the edge
+= 磁铁就是绕着边缘的电流
+
+Purcell 11.8–11.9 · magnetization and bound currents
+= Purcell 11.8–11.9 · 磁化强度和束缚电流
+
+What the small loops add up to
+= 小回路加起来是什么
+
+You cannot follow every atom. As with polarization, use an average: the **magnetization** \(\mathbf{M}\) is the magnetic moment per volume. Its unit is A/m. What field does a magnetized block make?
+= 你没法跟踪每个原子。和极化一样，用平均值：**磁化强度**（magnetization）\(\mathbf{M}\) 是单位体积的磁矩。它的单位是 A/m。一块磁化了的物体产生什么场？
+
+atomic loops
+= 原子的回路
+
+one current around the edge
+= 一个绕着边缘的电流
+
+A thin slice, seen along \(\mathbf{M}\). Every inner edge has two currents that cancel.
+= 沿着 \(\mathbf{M}\) 看的一个薄片。每条内边上有两个互相抵消的电流。
+
+**Cut out a thin slice** of the thickness \(dz\), perpendicular to \(\mathbf{M}\), and divide it into small tiles. A tile of the area \(da\) has the moment \(M\,da\,dz\).
+= **切出一个薄片，** 厚 \(dz\)，垂直于 \(\mathbf{M}\)，再把它分成小方块。面积 \(da\) 的小方块的磁矩是 \(M\,da\,dz\)。
+
+**Replace each tile by a loop.** A current \(M\,dz\) around its edge has the same moment: current times area.
+= **把每个小方块换成一个回路。** 绕着边缘的电流 \(M\,dz\) 有同样的磁矩：电流乘面积。
+
+**Look at the inner edges.** Two neighbors run past each other in opposite directions and cancel.
+= **看内边。** 两个邻居的电流擦肩而过，方向相反，互相抵消。
+
+**Only the outer edge is left.** Around each slice runs the current \(M\,dz\). For the whole block this is a current per width of \(\mathcal J=M\) on its sides.
+= **只剩外边。** 绕着每个薄片流着电流 \(M\,dz\)。对整块物体，这就是侧面上单位宽度 \(\mathcal J=M\) 的电流。
+
+This is a **bound current**. No electron travels around the magnet. It is what remains of many small loops. But its field is that of a real current. If \(\mathbf{M}\) changes from place to place, neighbors do not cancel exactly, and there are bound currents inside as well: \(\mathbf{J}_b=\nabla\times\mathbf{M}\).
+= 这是**束缚电流**（bound current）。没有哪个电子绕着磁铁跑一圈。它是许多小回路剩下的部分。但它的场就是真实电流的场。如果 \(\mathbf{M}\) 随位置变化，邻居不能完全抵消，里面也有束缚电流：\(\mathbf{J}_b=\nabla\times\mathbf{M}\)。
+
+On the surface \(\mathcal J=M\) (more generally \(\mathbf{M}\times\hat{\mathbf{n}}\))
+= 在表面 \(\mathcal J=M\)（更一般地是 \(\mathbf{M}\times\hat{\mathbf{n}}\)）
+
+Inside: \(\mathbf{J}_b=\nabla\times\mathbf{M}\)
+= 在里面：\(\mathbf{J}_b=\nabla\times\mathbf{M}\)
+
+How many amperes are in a small magnet?
+= 一块小磁铁里有多少安培？
+
+A round magnet of a modern alloy has the radius 5.0 mm, the height 5.0 mm and \(M={1.0\times10^{6}}\,\mathrm{A/m}\). (This value is not from Purcell.) The current around its side is \(M\) times the height: 5000 A. No battery, no heat.
+= 一块现代合金的圆磁铁，半径 5.0 mm，高 5.0 mm，\(M={1.0\times10^{6}}\,\mathrm{A/m}\)。（这个值不来自 Purcell。）绕着侧面的电流是 \(M\) 乘以高度：5000 A。没有电池，也不发热。
+
+Its moment is \(M\) times the volume, 0.39 A·m^2. In the middle of its end face the field is that of a short coil (Unit 6, section 7): \(\frac12\mu_0M\cos\theta\) with \(\cos\theta=5/\sqrt{5^2+5^2}=0.71\), which gives 0.44 T.
+= 它的磁矩是 \(M\) 乘以体积，0.39 A·m^2。在端面的中央，场和短线圈的一样（第 6 单元第 7 节）：\(\frac12\mu_0M\cos\theta\)，\(\cos\theta=5/\sqrt{5^2+5^2}=0.71\)，得 0.44 T。
+
+A magnet and its electric twin
+= 磁铁和它的电学孪生兄弟
+
+Take two rods of the same shape. One has a frozen polarization \(\mathbf{P}\), the other a frozen magnetization \(\mathbf{M}\). How do their fields compare?
+= 取两根形状相同的棒。一根有固定的极化 \(\mathbf{P}\)，另一根有固定的磁化 \(\mathbf{M}\)。它们的场相比如何？
+
+<strong>\(\mathbf{E}\) of a polarized rod.</strong> Its sources are the charges on the two end faces.
+= <strong>极化棒的 \(\mathbf{E}\)。</strong>它的源是两个端面上的电荷。
+
+<strong>\(\mathbf{B}\) of a magnet.</strong> Its source is the current around its side.
+= <strong>磁铁的 \(\mathbf{B}\)。</strong>它的源是绕着侧面的电流。
+
+Outside, the two pictures are the same. This is why people long believed in magnetic charges at the ends of a magnet. The end where the lines come out is called the **north pole** and the other the **south pole**. For the field outside you may even calculate with such charges.
+= 在外面，两张图一样。所以人们很久以来都相信磁铁两端有磁荷。磁感线出来的一端叫**北极**（north pole），另一端叫**南极**（south pole）。要求外面的场，你甚至可以用这样的磁荷来算。
+
+Inside, the pictures are opposite. \(\mathbf{E}\) runs from the positive face to the negative one, *against* \(\mathbf{P}\). \(\mathbf{B}\) runs *along* \(\mathbf{M}\), and its lines go through and close. The poles are only the places where many lines leave the magnet. If you break the rod, each half again has a current around its side, and so it has two poles of its own.
+= 在里面，两张图正好相反。\(\mathbf{E}\) 从正的端面到负的端面，*逆着* \(\mathbf{P}\)。\(\mathbf{B}\) *沿着* \(\mathbf{M}\)，它的线穿过去再闭合。两极只是许多磁感线离开磁铁的地方。把棒折断，每一半的侧面又都有电流绕着，所以又有自己的两个极。
+
+Long rod: \(B=\mu_0M\) in the middle, half of it at the ends
+= 长棒：中间 \(B=\mu_0M\)，两端是它的一半
+
+A long bar magnet
+= 一根长条形磁铁
+
+With \(M={1.0\times10^{6}}\,\mathrm{A/m}\), a long rod has \(B=\mu_0M=1.26\,\mathrm{T}\) in its middle, just like a long coil with \(nI=M\). In the middle of an end face it is half as much, 0.63 T.
+= 用 \(M={1.0\times10^{6}}\,\mathrm{A/m}\)，长棒中间有 \(B=\mu_0M=1.26\,\mathrm{T}\)，正如 \(nI=M\) 的长线圈。在端面中央是一半，0.63 T。
+
+The electric twin behaves differently. In the middle of a long polarized rod \(\mathbf{E}\) is almost zero, because the charged faces are far away.
+= 它的电学孪生兄弟则不同。在长的极化棒中间，\(\mathbf{E}\) 几乎为零，因为带电的端面离得很远。
+
+**“The poles of a magnet carry magnetic charge.”** From outside it looks like that. But the lines go on inside, and a broken magnet has poles again.
+= **“磁铁的两极带有磁荷。”** 从外面看是这样。但磁感线在里面继续走，折断的磁铁又有两极。
+
+**“Bound current sits on the end faces.”** That is where bound *charge* sits. Bound current runs on the sides, parallel to \(\mathbf{M}\).
+= **“束缚电流在端面上。”** 那是束缚*电荷*所在的地方。束缚电流在侧面流动，平行于 \(\mathbf{M}\) 的那些面。
+
+**“The current around a magnet should make it hot and die out.”** It is the sum of atomic moments. Nothing flows through a resistance.
+= **“绕着磁铁的电流应该使它发热，然后消失。”** 它是原子磁矩的总和。没有什么流过电阻。
+
+**“A larger magnet has a stronger field inside.”** Only the shape and \(\mathbf{M}\) matter. A magnet twice as large in every direction has the same field at its surface, but it reaches farther.
+= **“更大的磁铁里面的场更强。”** 只有形状和 \(\mathbf{M}\) 重要。每个方向都大一倍的磁铁，表面的场一样，只是伸得更远。
+
+Bound current
+= 束缚电流
+
+magnetization
+= 磁化强度
+
+\(\mathbf{M}\) = moment per volume, in A/m
+= \(\mathbf{M}\) = 单位体积的磁矩，单位 A/m
+
+on the sides
+= 在侧面上
+
+\(\mathbf{J}_b=\nabla\times\mathbf{M}\), zero if \(\mathbf{M}\) is uniform
+= \(\mathbf{J}_b=\nabla\times\mathbf{M}\)，如果 \(\mathbf{M}\) 均匀就为零
+
+neighboring loops cancel, the outer edge remains
+= 相邻的回路抵消，剩下外边
+
+Bar magnet
+= 条形磁铁
+
+a coil with \(nI=M\)
+= \(nI=M\) 的线圈
+
+\(\mathbf{B}\) along \(\mathbf{M}\); \(\mu_0M\) if long
+= \(\mathbf{B}\) 沿着 \(\mathbf{M}\)；很长时是 \(\mu_0M\)
+
+outside
+= 在外面
+
+the same as the polarized rod
+= 和极化棒一样
+
+poles
+= 两极
+
+where the lines come out; no magnetic charge
+= 磁感线出来的地方；没有磁荷
+
+Magnetized as strongly as possible, iron has about \(M={1.8\times10^{6}}\,\mathrm{A/m}\). You want to replace a long iron rod by a coil with one layer of wire, 1.0 mm thick. Which current would the wire have to carry?
+= 铁磁化到最强时大约有 \(M={1.8\times10^{6}}\,\mathrm{A/m}\)。你想用一层 1.0 mm 粗的导线绕成的线圈代替一根长铁棒。导线要通过多大的电流？
+
+a magnet as a coil
+= 把磁铁当作线圈
+
+The coil has \(n=1000\) turns per meter, and \(nI\) must equal \(M\). So \(I=1800\,\mathrm{A}\). The wire would melt at once. This is why motors and transformers use iron.
+= 线圈每米有 \(n=1000\) 匝，而 \(nI\) 必须等于 \(M\)。所以 \(I=1800\,\mathrm{A}\)。导线会马上熔化。所以电动机和变压器都用铁。
+
+Break a long bar magnet in the middle, perpendicular to \(\mathbf{M}\), and pull the halves a little apart. (a) How strong is the field in the narrow gap? (b) Do the halves attract or repel? (c) What is different if you cut the magnet lengthwise, parallel to \(\mathbf{M}\)?
+= 把一根长条形磁铁从中间垂直于 \(\mathbf{M}\) 折断，再把两半稍稍拉开。(a) 狭缝里的场有多强？(b) 两半相吸还是相斥？(c) 如果沿着长度方向，平行于 \(\mathbf{M}\) 切开，有什么不同？
+
+thinking with bound currents
+= 用束缚电流来思考
+
+(a) The current around the sides hardly changes, so \(\mathbf{B}\) in the narrow gap is the same as before inside: \(\mu_0M\).
+= (a) 绕着侧面的电流几乎不变，所以狭缝里的 \(\mathbf{B}\) 和原来里面一样：\(\mu_0M\)。
+
+(b) The currents around the two halves run in the same sense, and parallel currents attract. The halves pull together.
+= (b) 绕着两半的电流绕向相同，而平行的同向电流相吸。两半互相拉拢。
+
+(c) At the cut the two bound currents run in opposite directions. The halves repel each other and try to turn around.
+= (c) 在切口处，两个束缚电流方向相反。两半互相排斥，并且想要转过来。
+
+A very large, thin plate is magnetized perpendicular to its surface. Find \(\mathbf{B}\) inside the plate and outside. What is \(\mathbf{E}\) in a plate that is polarized in the same way?
+= 一块很大的薄板垂直于表面磁化。求板里面和外面的 \(\mathbf{B}\)。以同样方式极化的板里，\(\mathbf{E}\) 是什么？
+
+the same shape, two answers
+= 同样的形状，两个答案
+
+The bound current runs only around the far edge of the plate. In the middle, far from the edge, its field is almost zero, inside and outside: \(\mathbf{B}=0\).
+= 束缚电流只绕着远处板的边缘流。在离边缘很远的中间，它的场在里面和外面都几乎为零：\(\mathbf{B}=0\)。
+
+The polarized plate has bound charge on both faces, right next to you. Inside, \(\mathbf{E}=-\mathbf{P}/\epsilon_0\), and outside it is zero.
+= 极化的板两个面上都有束缚电荷，就在你旁边。里面 \(\mathbf{E}=-\mathbf{P}/\epsilon_0\)，外面为零。
+
+A long cylinder of radius \(R\) is magnetized along its axis, most strongly in the middle: \(M(r)=M_0(1-r^2/R^2)\). (a) Find the bound currents on the surface and inside. (b) Show that \(B=\mu_0M(r)\) at every point inside.
+= 半径 \(R\) 的长圆柱沿轴磁化，中间最强：\(M(r)=M_0(1-r^2/R^2)\)。(a) 求表面和内部的束缚电流。(b) 证明内部每一点 \(B=\mu_0M(r)\)。
+
+changing magnetization · harder
+= 变化的磁化强度 · 较难
+
+(a) At the surface \(M=0\), so there is no surface current. Inside, \(\nabla\times\mathbf{M}\) runs in circles, with \[J=-\frac{dM}{dr}=\frac{2M_0r}{R^2}\]
+= (a) 在表面 \(M=0\)，所以没有面电流。在里面，\(\nabla\times\mathbf{M}\) 绕圈，\[J=-\frac{dM}{dr}=\frac{2M_0r}{R^2}\]
+
+(b) Think of the cylinder as many thin coils, one inside the other. A coil of radius \(r'\) and thickness \(dr'\) has the current per length \(J\,dr'\), and it makes a field only inside itself. So at \(r\) only the coils with \(r'>r\) count: \[B=\mu_0\int_r^R J\,dr'=-\mu_0\int_r^R\frac{dM}{dr'}\,dr'=\mu_0M(r)\]
+= (b) 把圆柱想成许多薄线圈，一个套着一个。半径 \(r'\)、厚 \(dr'\) 的线圈，单位长度的电流是 \(J\,dr'\)，它只在自己里面产生场。所以在 \(r\) 处，只有 \(r'>r\) 的线圈算数：\[B=\mu_0\int_r^R J\,dr'=-\mu_0\int_r^R\frac{dM}{dr'}\,dr'=\mu_0M(r)\]
+
+// ---------- The field H ----------
+
+The field H
+= 场 H
+
+Purcell 11.10 · counting only the currents you control
+= Purcell 11.10 · 只算你能控制的电流
+
+Leaving out the bound currents
+= 略去束缚电流
+
+Put an iron core into a coil. You know the current in your wire, because an ammeter shows it. You do not know the bound current in the iron. It would be good to have a form of Ampère's law that contains only the first one.
+= 把铁芯放进线圈。你知道导线里的电流，因为电流表显示它。你不知道铁里的束缚电流。如果安培定律有一种只含前者的写法就好了。
+
+**Start with all currents,** free and bound: \(\nabla\times\mathbf{B}=\mu_0(\mathbf{J}_f+\nabla\times\mathbf{M})\).
+= **从全部电流开始，** 自由的和束缚的：\(\nabla\times\mathbf{B}=\mu_0(\mathbf{J}_f+\nabla\times\mathbf{M})\)。
+
+**Move \(\mathbf{M}\) to the left side:** \[\nabla\times\left(\frac{\mathbf{B}}{\mu_0}-\mathbf{M}\right)=\mathbf{J}_f\]
+= **把 \(\mathbf{M}\) 移到左边：** \[\nabla\times\left(\frac{\mathbf{B}}{\mu_0}-\mathbf{M}\right)=\mathbf{J}_f\]
+
+**Give the bracket a name:** \[\mathbf{H}=\frac{\mathbf{B}}{\mu_0}-\mathbf{M}\] Then \(\nabla\times\mathbf{H}=\mathbf{J}_f\).
+= **给括号里的量起个名字：** \[\mathbf{H}=\frac{\mathbf{B}}{\mu_0}-\mathbf{M}\] 于是 \(\nabla\times\mathbf{H}=\mathbf{J}_f\)。
+
+Definition: \(\mathbf{H}=\frac{\mathbf{B}}{\mu_0}-\mathbf{M}\)
+= 定义：\(\mathbf{H}=\frac{\mathbf{B}}{\mu_0}-\mathbf{M}\)
+
+\(\oint\mathbf{H}\cdot d\mathbf{l}=I_{\text{free}}\) enclosed
+= \(\oint\mathbf{H}\cdot d\mathbf{l}=I_{\text{自由}}\)，回路包住的
+
+You have seen this move before. In Unit 4 the field \(\mathbf{D}\) left out the bound charge in the same way. \(\mathbf{H}\) is the more useful of the two, because in the laboratory free currents are easy to control, while free charges are not.
+= 你见过这一步。在第 4 单元，场 \(\mathbf{D}\) 用同样的方式略去了束缚电荷。两者中 \(\mathbf{H}\) 更有用，因为实验室里自由电流容易控制，自由电荷则不然。
+
+counts only the coil,
+= 只算线圈，
+
+not the iron
+= 不算铁
+
+An iron ring
+= 一个铁环
+
+A ring of iron with the radius 10 cm has 400 turns of wire that carry 0.47 A. A circle inside the iron gives \(H\cdot2\pi r=NI\), so \[H=\frac{(400)(0.47)}{2\pi(0.10)}=300\,\mathrm{A/m}\] This is true for any material.
+= 半径 10 cm 的铁环上绕 400 匝导线，通过 0.47 A。铁里面的圆给出 \(H\cdot2\pi r=NI\)，所以 \[H=\frac{(400)(0.47)}{2\pi(0.10)}=300\,\mathrm{A/m}\] 这对任何材料都成立。
+
+Without iron the field would be \(\mu_0H={3.8\times10^{-4}}\,\mathrm{T}\). For fairly pure iron, Purcell Figure 11.32 shows a little more than 1 T at this \(H\). The iron makes the field about 3000 times stronger. Almost all of it comes from the bound currents.
+= 没有铁时，场是 \(\mu_0H={3.8\times10^{-4}}\,\mathrm{T}\)。对相当纯的铁，Purcell 图 11.32 显示在这个 \(H\) 时略高于 1 T。铁使场增强了约 3000 倍。几乎全部来自束缚电流。
+
+Linear materials
+= 线性材料
+
+What decides how large \(\mathbf{M}\) is? For diamagnetic and paramagnetic matter it is proportional to the field: \(\mathbf{M}=\chi_m\mathbf{H}\). The pure number \(\chi_m\) is the **magnetic susceptibility**.
+= \(\mathbf{M}\) 有多大由什么决定？对抗磁性和顺磁性物质，它与场成正比：\(\mathbf{M}=\chi_m\mathbf{H}\)。纯数 \(\chi_m\) 是**磁化率**（magnetic susceptibility）。
+
+Put this into the definition of \(\mathbf{H}\): \(\mathbf{B}=\mu_0(\mathbf{H}+\mathbf{M})=\mu_0(1+\chi_m)\mathbf{H}\). The factor is called the **permeability** \(\mu\). It plays the part that \(\kappa\epsilon_0\) played in Unit 4.
+= 把它代入 \(\mathbf{H}\) 的定义：\(\mathbf{B}=\mu_0(\mathbf{H}+\mathbf{M})=\mu_0(1+\chi_m)\mathbf{H}\)。这个因子叫作**磁导率**（permeability）\(\mu\)。它的角色相当于第 4 单元里的 \(\kappa\epsilon_0\)。
+
+\(\mathbf{M}=\chi_m\mathbf{H}\) and \(\mathbf{B}=\mu\mathbf{H}\) with \(\mu=\mu_0(1+\chi_m)\)
+= \(\mathbf{M}=\chi_m\mathbf{H}\)，\(\mathbf{B}=\mu\mathbf{H}\)，其中 \(\mu=\mu_0(1+\chi_m)\)
+
+**Diamagnetic** matter has \(\chi_m\) around −10^-5, water for example −0.9 × 10^-5.
+= **抗磁性**物质的 \(\chi_m\) 约为 −10^-5，例如水是 −0.9 × 10^-5。
+
+**Paramagnetic** matter has \(\chi_m\) from about 10^-5 to 10^-2. It grows when the sample gets colder.
+= **顺磁性**物质的 \(\chi_m\) 从约 10^-5 到 10^-2。样品越冷它越大。
+
+**Iron** is not linear. If you still use \(\mu\), then \(\mu/\mu_0\) is in the thousands, and it changes with the field.
+= **铁**不是线性的。如果仍然用 \(\mu\)，那么 \(\mu/\mu_0\) 有几千，而且随场变化。
+
+Here is a difference from dielectrics. \(\kappa\) is always larger than 1, but \(\mu/\mu_0\) is a tiny bit *smaller* than 1 for most substances. For everything except iron and its relatives you may simply take \(\mu=\mu_0\).
+= 这里和电介质不同。\(\kappa\) 总是大于 1，而对大多数物质 \(\mu/\mu_0\) 比 1 *小*一点点。除了铁和它的近亲，都可以直接取 \(\mu=\mu_0\)。
+
+A coil with three different cores
+= 一个线圈，三种芯
+
+A long coil has 2000 turns per meter and carries 0.50 A. So \(H=nI=1000\,\mathrm{A/m}\), whatever is inside.
+= 长线圈每米 2000 匝，通过 0.50 A。所以不管里面是什么，\(H=nI=1000\,\mathrm{A/m}\)。
+
+**Empty:** \(B=\mu_0H={1.26\times10^{-3}}\,\mathrm{T}\). **Aluminum** (\(\chi_m={2\times10^{-5}}\)): more by 2 parts in 100,000, which you will hardly be able to measure. **Iron** with \(\mu/\mu_0=1000\): \(B=1.26\,\mathrm{T}\).
+= **空的：** \(B=\mu_0H={1.26\times10^{-3}}\,\mathrm{T}\)。**铝**（\(\chi_m={2\times10^{-5}}\)）：多出 100,000 分之 2，几乎测不出来。**铁**，\(\mu/\mu_0=1000\)：\(B=1.26\,\mathrm{T}\)。
+
+At a boundary
+= 在分界上
+
+Purcell 11.10 and Exercise 11.31
+= Purcell 11.10 和习题 11.31
+
+What happens to the field when it enters iron? The two laws tell you, just as in Unit 4, section 5.
+= 场进入铁时会怎样？和第 4 单元第 5 节一样，两条定律给出答案。
+
+air
+= 空气
+
+iron
+= 铁
+
+<tspan font-style="italic">B</tspan><tspan dy="0.28em" font-size="75%">⊥</tspan><tspan dy="-0.21em"> the same</tspan>
+= <tspan font-style="italic">B</tspan><tspan dy="0.28em" font-size="75%">⊥</tspan><tspan dy="-0.21em"> 相同</tspan>
+
+<tspan font-style="italic">H</tspan><tspan dy="0.28em" font-size="75%">∥</tspan><tspan dy="-0.21em"> the same</tspan>
+= <tspan font-style="italic">H</tspan><tspan dy="0.28em" font-size="75%">∥</tspan><tspan dy="-0.21em"> 相同</tspan>
+
+A flat box across the boundary uses \(\nabla\cdot\mathbf{B}=0\): the part of \(\mathbf{B}\) *perpendicular* to the surface is the same on both sides. A thin rectangle uses \(\oint\mathbf{H}\cdot d\mathbf{l}=I_{\text{free}}\): without free current on the surface, the part of \(\mathbf{H}\) *along* it is the same.
+= 跨过分界的扁盒子用的是 \(\nabla\cdot\mathbf{B}=0\)：\(\mathbf{B}\) *垂直*于表面的分量在两侧相同。细长的矩形用的是 \(\oint\mathbf{H}\cdot d\mathbf{l}=I_{\text{自由}}\)：表面上没有自由电流时，\(\mathbf{H}\) *沿着*表面的分量相同。
+
+Now follow a field line from air into iron. Its perpendicular part goes on unchanged. But its parallel part grows by the factor \(\mu/\mu_0\), because \(\mathbf{B}=\mu\mathbf{H}\). So in the iron the line runs almost parallel to the surface. Iron collects field lines and leads them, like a pipe leads water. A hollow piece of iron protects its inside:
+= 现在跟着一条磁感线从空气进入铁。它的垂直分量不变地继续。但平行分量增大 \(\mu/\mu_0\) 倍，因为 \(\mathbf{B}=\mu\mathbf{H}\)。所以在铁里，磁感线几乎平行于表面。铁把磁感线收集起来，引导它们，就像水管引导水。空心的铁能保护里面：
+
+An iron tube in a uniform field (calculated for a permeability 60 times that of empty space).
+= 均匀场中的铁管（按磁导率是真空的 60 倍计算）。
+
+\(B_\perp\) and \(H_\parallel\) are the same on both sides
+= \(B_\perp\) 和 \(H_\parallel\) 在两侧相同
+
+A small gap costs a lot
+= 小小的缝隙代价很大
+
+gap <tspan font-style="italic">g</tspan>
+= 缝隙 <tspan font-style="italic">g</tspan>
+
+iron: large <tspan font-style="italic">μ</tspan>, small <tspan font-style="italic">H</tspan>
+= 铁：<tspan font-style="italic">μ</tspan> 大，<tspan font-style="italic">H</tspan> 小
+
+gap: <tspan font-style="italic">H</tspan> = <tspan font-style="italic">B</tspan>/<tspan font-style="italic">μ</tspan><tspan dy="0.28em" font-size="75%">0</tspan><tspan dy="-0.21em">, large</tspan>
+= 缝隙：<tspan font-style="italic">H</tspan> = <tspan font-style="italic">B</tspan>/<tspan font-style="italic">μ</tspan><tspan dy="0.28em" font-size="75%">0</tspan><tspan dy="-0.21em">，大</tspan>
+
+An iron ring is \(l=60\,\mathrm{cm}\) long, with \(\mu/\mu_0=3000\), and has a gap of \(g=1.0\,\mathrm{mm}\). A coil gives \(NI=1000\,\mathrm{A}\). How strong is the field in the gap?
+= 铁环长 \(l=60\,\mathrm{cm}\)，\(\mu/\mu_0=3000\)，有一个 \(g=1.0\,\mathrm{mm}\) 的缝隙。线圈给出 \(NI=1000\,\mathrm{A}\)。缝隙里的场有多强？
+
+\(B\) is the same in the iron and in the gap. So \(H=B/\mu\) in the iron and \(B/\mu_0\) in the gap. Once around: \[\frac{B}{\mu}\,l+\frac{B}{\mu_0}\,g=NI\] and \[B=\frac{\mu_0NI}{l\mu_0/\mu+g}=\frac{1.26\times10^{-3}}{(0.2+1.0)\times10^{-3}}=1.05\,\mathrm{T}\]
+= \(B\) 在铁里和缝隙里相同。所以铁里 \(H=B/\mu\)，缝隙里是 \(B/\mu_0\)。绕一圈：\[\frac{B}{\mu}\,l+\frac{B}{\mu_0}\,g=NI\]，\[B=\frac{\mu_0NI}{l\mu_0/\mu+g}=\frac{1.26\times10^{-3}}{(0.2+1.0)\times10^{-3}}=1.05\,\mathrm{T}\]
+
+60 cm of iron count like 0.2 mm of air. The gap of 1 mm needs five times as much current as all the iron.
+= 60 cm 的铁只相当于 0.2 mm 的空气。1 mm 的缝隙需要的电流是全部铁的五倍。
+
+**“\(\mathbf{H}\) is the field of the free currents.”** Its curl depends only on them. But \(\mathbf{H}\) also has a divergence, wherever \(\mathbf{M}\) begins or ends. A bar magnet has an \(\mathbf{H}\) without any free current.
+= **“\(\mathbf{H}\) 是自由电流的场。”** 它的旋度只取决于自由电流。但凡是 \(\mathbf{M}\) 开始或结束的地方，\(\mathbf{H}\) 还有散度。条形磁铁没有任何自由电流，也有 \(\mathbf{H}\)。
+
+**“Inside a magnet \(\mathbf{H}\) and \(\mathbf{B}\) point the same way.”** In a bar magnet \(\mathbf{B}\) points along \(\mathbf{M}\) and \(\mathbf{H}\) against it (practice 5.2).
+= **“在磁铁里面，\(\mathbf{H}\) 和 \(\mathbf{B}\) 方向相同。”** 在条形磁铁里，\(\mathbf{B}\) 沿着 \(\mathbf{M}\)，而 \(\mathbf{H}\) 与它相反（练习 5.2）。
+
+**“An iron core changes \(\mathbf{H}\) in a long coil.”** \(H=nI\) stays. What changes is \(\mathbf{B}\).
+= **“铁芯改变长线圈里的 \(\mathbf{H}\)。”** \(H=nI\) 不变。变的是 \(\mathbf{B}\)。
+
+**“A thin gap in an iron ring hardly matters.”** It can matter more than all the iron together.
+= **“铁环上一道细缝没什么关系。”** 它的影响可能比全部铁加起来还大。
+
+The field \(\mathbf{H}\)
+= 场 \(\mathbf{H}\)
+
+definition
+= 定义
+
+law
+= 定律
+
+\(\oint\mathbf{H}\cdot d\mathbf{l}=I_{\text{free}}\)
+= \(\oint\mathbf{H}\cdot d\mathbf{l}=I_{\text{自由}}\)
+
+use
+= 用法
+
+free current gives \(\mathbf{H}\), the material gives \(\mathbf{B}\)
+= 自由电流给出 \(\mathbf{H}\)，材料给出 \(\mathbf{B}\)
+
+linear
+= 线性
+
+Boundary
+= 分界
+
+same on both sides
+= 两侧相同
+
+\(B_\perp\) and \(H_\parallel\)
+= \(B_\perp\) 和 \(H_\parallel\)
+
+into iron
+= 进入铁
+
+the line turns almost parallel to the surface
+= 磁感线几乎转到与表面平行
+
+Iron with a gap
+= 有缝隙的铁
+
+same
+= 不变
+
+\(B\) in iron and gap
+= 铁里和缝隙里的 \(B\)
+
+once around
+= 绕一圈
+
+A ring coil has 600 turns, a mean radius of 8.0 cm and a current of 0.25 A. (a) Find \(H\). (b) Find \(B\) with an empty core and with an iron core of \(\mu/\mu_0=2500\). (c) How large is \(M\) in the iron?
+= 环形线圈有 600 匝，平均半径 8.0 cm，电流 0.25 A。(a) 求 \(H\)。(b) 求空心时和铁芯 \(\mu/\mu_0=2500\) 时的 \(B\)。(c) 铁里的 \(M\) 有多大？
+
+from \(H\) to \(B\) to \(M\)
+= 从 \(H\) 到 \(B\) 再到 \(M\)
+
+(b) Empty: \(\mu_0H={3.75\times10^{-4}}\,\mathrm{T}\). With iron 2500 times as much: 0.94 T.
+= (b) 空心：\(\mu_0H={3.75\times10^{-4}}\,\mathrm{T}\)。有铁芯时是它的 2500 倍：0.94 T。
+
+(c) \(\displaystyle M=\frac{B}{\mu_0}-H={7.5\times10^{5}}\,\mathrm{A/m}\). Compared with this, \(H\) is tiny. In iron nearly all of \(B\) comes from \(M\).
+= (c) \(\displaystyle M=\frac{B}{\mu_0}-H={7.5\times10^{5}}\,\mathrm{A/m}\)。和它相比，\(H\) 微不足道。在铁里，\(B\) 几乎全部来自 \(M\)。
+
+A bar magnet lies there without any current in a wire. Use \(\oint\mathbf{H}\cdot d\mathbf{l}=0\) along a closed field line of \(\mathbf{B}\) to show that inside the magnet \(\mathbf{H}\) points against \(\mathbf{B}\).
+= 一根条形磁铁放在那里，没有任何导线电流。沿 \(\mathbf{B}\) 的一条闭合磁感线用 \(\oint\mathbf{H}\cdot d\mathbf{l}=0\)，证明在磁铁里面 \(\mathbf{H}\) 与 \(\mathbf{B}\) 方向相反。
+
+\(\mathbf{H}\) in a magnet
+= 磁铁里的 \(\mathbf{H}\)
+
+Follow a line of \(\mathbf{B}\). Outside, \(\mathbf{M}=0\) and \(\mathbf{H}=\mathbf{B}/\mu_0\) points along the line, so this part of the sum is positive.
+= 跟着一条 \(\mathbf{B}\) 的线走。在外面，\(\mathbf{M}=0\)，\(\mathbf{H}=\mathbf{B}/\mu_0\) 沿着这条线，所以总和的这一部分是正的。
+
+There is no free current, so the whole sum is zero. The part inside the magnet must be negative, and there \(\mathbf{H}\) points against the line, which means against \(\mathbf{B}\) and \(\mathbf{M}\).
+= 没有自由电流，所以总和为零。磁铁里面的那一部分必须是负的，所以那里 \(\mathbf{H}\) 逆着这条线，也就是与 \(\mathbf{B}\) 和 \(\mathbf{M}\) 相反。
+
+The lines of \(\mathbf{H}\) look exactly like the lines of \(\mathbf{E}\) around the polarized rod in [section 4](#s4).
+= \(\mathbf{H}\) 的线看起来和[第 4 节](#s4)里极化棒周围 \(\mathbf{E}\) 的线一模一样。
+
+A long straight wire with the current \(I\) runs through a large tank of a paramagnetic liquid with the susceptibility \(\chi_m\). Find \(\mathbf{H}\), \(\mathbf{B}\) and the bound current at the inner surface of the liquid, right next to the wire.
+= 一根长直导线通过电流 \(I\)，穿过一大槽磁化率为 \(\chi_m\) 的顺磁性液体。求 \(\mathbf{H}\)、\(\mathbf{B}\)，以及紧挨导线的液体内表面上的束缚电流。
+
+like a charge in a dielectric
+= 就像电介质中的电荷
+
+A circle around the wire gives \(H=I/2\pi r\), as without the liquid. Then \[B=\mu H=\mu_0(1+\chi_m)\frac{I}{2\pi r}\]
+= 绕导线的圆给出 \(H=I/2\pi r\)，和没有液体时一样。于是 \[B=\mu H=\mu_0(1+\chi_m)\frac{I}{2\pi r}\]
+
+\(M=\chi_mH\), and at the inner surface (radius \(a\)) the bound current per width is \[M(a)=\chi_m\frac{I}{2\pi a}\] Around the whole wire this is \(\chi_mI\), in the same direction as \(I\). So from outside it looks as if the wire carried \((1+\chi_m)I\).
+= \(M=\chi_mH\)，在内表面（半径 \(a\)），单位宽度的束缚电流是 \[M(a)=\chi_m\frac{I}{2\pi a}\] 绕整根导线一圈就是 \(\chi_mI\)，方向与 \(I\) 相同。所以从外面看，导线好像通过 \((1+\chi_m)I\)。
+
+Without free currents, \(\mathbf{H}\) and \(\mathbf{B}\) obey the same laws and the same boundary conditions as \(\mathbf{E}\) and \(\mathbf{D}\) without free charge. Use the results for balls from Unit 4, section 6. (a) An iron ball with \(\mu\gg\mu_0\) is in a uniform field \(\mathbf{B}_0\). How strong is \(\mathbf{B}\) inside? (b) A ball has a frozen, uniform \(\mathbf{M}\). Find \(\mathbf{B}\) inside.
+= 没有自由电流时，\(\mathbf{H}\) 和 \(\mathbf{B}\) 遵守的定律和边界条件，与没有自由电荷时的 \(\mathbf{E}\) 和 \(\mathbf{D}\) 相同。用第 4 单元第 6 节关于球的结果。(a) \(\mu\gg\mu_0\) 的铁球处在均匀场 \(\mathbf{B}_0\) 中。里面的 \(\mathbf{B}\) 有多强？(b) 一个球有固定的、均匀的 \(\mathbf{M}\)。求里面的 \(\mathbf{B}\)。
+
+Purcell 11.8, the magnetized sphere · harder
+= Purcell 11.8，磁化的球 · 较难
+
+(a) In a dielectric ball \[E=\frac{3E_0}{\kappa+2}\] Exchange the letters: \[H=\frac{3H_0}{\mu/\mu_0+2}\] Then \[B=\mu H=\frac{3(\mu/\mu_0)}{\mu/\mu_0+2}\,B_0\] and for iron this is close to \(3B_0\). Not thousands, only three. For an iron ball the shape sets the limit, not the material.
+= (a) 在介质球里 \[E=\frac{3E_0}{\kappa+2}\] 换掉字母：\[H=\frac{3H_0}{\mu/\mu_0+2}\] 于是 \[B=\mu H=\frac{3(\mu/\mu_0)}{\mu/\mu_0+2}\,B_0\] 对铁，它接近 \(3B_0\)。不是几千，只有三倍。对铁球来说，设定上限的是形状，而不是材料。
+
+(b) In a ball with a uniform \(\mathbf{P}\) the field is \(-\mathbf{P}/3\epsilon_0\). Here \(\mathbf{H}=-\frac13\mathbf{M}\), and so \(\mathbf{B}=\mu_0(\mathbf{H}+\mathbf{M})=\frac23\mu_0\mathbf{M}\).
+= (b) 在均匀 \(\mathbf{P}\) 的球里，场是 \(-\mathbf{P}/3\epsilon_0\)。这里 \(\mathbf{H}=-\frac13\mathbf{M}\)，所以 \(\mathbf{B}=\mu_0(\mathbf{H}+\mathbf{M})=\frac23\mu_0\mathbf{M}\)。
+
+// ---------- Iron ----------
+
+Iron
+= 铁
+
+Purcell 11.11 · magnets that stay magnets
+= Purcell 11.11 · 一直是磁铁的磁铁
+
+Moments that line up by themselves
+= 自己排整齐的磁矩
+
+In paramagnetic matter each spin is on its own, and heat wins easily. In iron the spins of neighboring atoms hold each other in the same direction. Whole regions line up, even without a field. This is **ferromagnetism**.
+= 在顺磁性物质里，每个自旋各顾各的，热运动轻易取胜。在铁里，相邻原子的自旋互相拉住，朝着同一个方向。整片区域都排整齐，甚至不需要场。这就是**铁磁性**（ferromagnetism）。
+
+The force that does this is not magnetic. Two neighboring atomic magnets would be far too weak to resist the heat. It comes from quantum mechanics and from the electric repulsion of the electrons, and it is thousands of times stronger. Still, heat wins in the end. Above 770 °C, the **Curie temperature** of iron, the order breaks down suddenly, and iron becomes an ordinary paramagnet.
+= 造成这一点的力不是磁力。相邻的两个原子磁铁太弱，远远抵挡不住热运动。它来自量子力学和电子之间的电排斥，要强几千倍。不过最后热运动还是会赢。高于 770 °C，即铁的**居里温度**（Curie temperature），秩序突然瓦解，铁变成普通的顺磁体。
+
+Then why is a nail not a magnet? Because it consists of many small regions, called **domains**. Inside each one all the spins agree, but different domains point in different directions, and together they cancel. A single large domain would have a strong field all around it, and this would cost more energy.
+= 那么铁钉为什么不是磁铁？因为它由许多小区域组成，叫作**磁畴**（domain）。每个磁畴里所有自旋一致，但不同的磁畴指向不同方向，合起来就抵消了。单独一个大磁畴会在四周产生很强的场，那要付出更多能量。
+
+no field
+= 没有场
+
+In a field, the domains that point the right way grow at the expense of the others. The boundaries between them move. This needs only a weak field, because the spins were lined up already. When every spin points along the field, nothing more can be gained. The iron is **saturated**.
+= 在场中，方向对的磁畴会长大，挤占其他磁畴。它们之间的边界在移动。这只需要很弱的场，因为自旋早就排好了。当每个自旋都沿着场时，就再也没有什么可增加的。铁**饱和**（saturated）了。
+
+How many spins per atom?
+= 每个原子有几个自旋？
+
+In the experiment of [section 2](#s2), one kilogram of iron was pulled with 4000 N where the field changes by 17 T/m. So it had the moment \(4000/17=235\,\mathrm{A{\cdot}m^2}\). With 7800 kg per m³ this is \(M={1.8\times10^{6}}\,\mathrm{A/m}\), and \(\mu_0M=2.3\,\mathrm{T}\).
+= 在[第 2 节](#s2)的实验里，一千克铁在场每米变化 17 T 的地方受到 4000 N 的拉力。所以它的磁矩是 \(4000/17=235\,\mathrm{A{\cdot}m^2}\)。用每 m³ 7800 kg，得 \(M={1.8\times10^{6}}\,\mathrm{A/m}\)，\(\mu_0M=2.3\,\mathrm{T}\)。
+
+Divide by 9.3 × 10^-24 A·m^2: 2.0 × 10^29 spins per m³. Iron has 8.4 × 10^28 atoms per m³. So about two spins of each atom are lined up. That is all an iron atom can offer.
+= 除以 9.3 × 10^-24 A·m^2：每 m³ 2.0 × 10^29 个自旋。铁每 m³ 有 8.4 × 10^28 个原子。所以每个原子大约有两个自旋排整齐。铁原子能拿出来的就这么多。
+
+Iron remembers
+= 铁有记忆
+
+Magnetize a piece of iron with a coil, and then switch off the current. The iron does not go back to where it was. It stays magnetized.
+= 用线圈把一块铁磁化，再切断电流。铁并不回到原来的状态。它保持磁化。
+
+stays magnetized
+= 保持磁化
+
+needs a
+= 需要一个
+
+reverse field
+= 反向的场
+
+first time
+= 第一次
+
+\(\mathbf{B}\) in the iron against \(\mathbf{H}\) from the coil, once around a full cycle.
+= 铁里的 \(\mathbf{B}\) 随线圈的 \(\mathbf{H}\) 变化，走完一整圈。
+
+The boundaries of the domains get caught at impurities and flaws of the crystal. They do not slide back by themselves. So the state of the iron depends on its history. To bring the magnetization back to zero, you need a field in the opposite direction. This behavior is called **hysteresis**, and the curve is the hysteresis loop.
+= 磁畴的边界会被杂质和晶体缺陷卡住，不会自己滑回去。所以铁的状态取决于它的历史。要使磁化回到零，需要反方向的场。这种行为叫作**磁滞**（hysteresis），这条曲线就是磁滞回线。
+
+Pulling the boundaries back and forth costs energy, which becomes heat. In each cycle, the heat per volume is the *area* of the loop. (Unit 8 shows why.)
+= 来回拉动边界要消耗能量，这些能量变成热。每走一圈，单位体积的热量就是回线的*面积*。（第 8 单元说明原因。）
+
+**Soft** iron has a narrow loop. It is easy to magnetize and easy to turn around, and it loses little energy. It is used in transformers and motors. **Hard** materials have a wide loop. They are difficult to magnetize, but they stay magnetized. They make permanent magnets, and they store data on a hard disk.
+= **软**铁的回线很窄。它容易磁化，也容易反转，损失的能量很少，用在变压器和电动机里。**硬**磁材料的回线很宽。它们难以磁化，但能保持磁化，用来做永磁体，也用来在硬盘上存储数据。
+
+Heat per volume in each cycle = area of the loop \(=\oint H\,dB\)
+= 每走一圈单位体积的热量 = 回线的面积 \(=\oint H\,dB\)
+
+Soft against hard
+= 软的对硬的
+
+Take the loop as a rectangle that reaches up to \(B=\pm1.0\,\mathrm{T}\) and out to \(H=\pm H_c\). Its area is \(4BH_c\).
+= 把回线当作矩形，高到 \(B=\pm1.0\,\mathrm{T}\)，宽到 \(H=\pm H_c\)。它的面积是 \(4BH_c\)。
+
+For soft iron with \(H_c=50\,\mathrm{A/m}\) this is 200 J per cubic meter and cycle. A small transformer with 2.0 × 10^-4 m^3 of iron, on 60 cycles per second, loses 2.4 W. With hard steel, \(H_c=5000\,\mathrm{A/m}\), it would be 240 W, and the transformer would burn.
+= 对 \(H_c=50\,\mathrm{A/m}\) 的软铁，每立方米每圈是 200 J。一个小变压器用 2.0 × 10^-4 m^3 的铁，每秒 60 圈，损失 2.4 W。换成硬钢，\(H_c=5000\,\mathrm{A/m}\)，就是 240 W，变压器会烧掉。
+
+**“In iron the field creates the magnetic moments.”** They are there all the time. The field only decides which domains win.
+= **“在铁里，是场产生了磁矩。”** 磁矩一直都在。场只决定哪些磁畴获胜。
+
+**“The spins hold each other by magnetic forces.”** These would be thousands of times too weak. It is a quantum effect.
+= **“自旋靠磁力互相拉住。”** 磁力弱了几千倍，远远不够。这是量子效应。
+
+**“Twice the current in the coil gives twice the field in the iron.”** Only for a weak current. Near saturation even ten times the current adds little.
+= **“线圈电流加倍，铁里的场也加倍。”** 只在电流很弱时才是。接近饱和时，电流大十倍也增加不了多少。
+
+**“\(\mu\) of iron is a fixed number.”** It depends on the field and on the history. Tables give a typical or a largest value.
+= **“铁的 \(\mu\) 是固定的数。”** 它取决于场和历史。表格给的是典型值或最大值。
+
+Domains
+= 磁畴
+
+inside a domain
+= 磁畴里面
+
+all spins agree, without a field
+= 所有自旋一致，不需要场
+
+unmagnetized
+= 未磁化
+
+the domains cancel
+= 磁畴互相抵消
+
+in a field
+= 在场中
+
+the right domains grow, until saturation near 2 T
+= 方向对的磁畴长大，直到约 2 T 时饱和
+
+above 770 °C
+= 高于 770 °C
+
+order lost, paramagnetic
+= 失去秩序，变成顺磁性
+
+Hysteresis
+= 磁滞
+
+memory
+= 记忆
+
+\(B\) stays when \(H\) goes to zero
+= \(H\) 降到零时，\(B\) 仍然在
+
+domain walls get caught
+= 畴壁被卡住
+
+area
+= 面积
+
+heat per volume and cycle
+= 每圈单位体积的热量
+
+narrow
+= 窄
+
+transformers
+= 变压器
+
+wide
+= 宽
+
+permanent magnets
+= 永磁体
+
+Explain with domains: (a) A magnet loses its strength when you hammer it or heat it. (b) A nail that touches a magnet can lift another nail. (c) Either end of a magnet attracts the nail.
+= 用磁畴解释：(a) 敲打或加热磁铁，它会失去磁性。(b) 贴着磁铁的铁钉能吸起另一枚铁钉。(c) 磁铁的两端都能吸引铁钉。
+
+domains at work
+= 磁畴在起作用
+
+(a) Blows and heat shake the domain walls loose, and the domains go back to pointing in all directions.
+= (a) 敲打和加热把畴壁震松，磁畴又重新指向各个方向。
+
+(b) The field of the magnet lets the right domains in the nail grow. The nail becomes a magnet itself, as long as it is in the field.
+= (b) 磁铁的场使铁钉里方向对的磁畴长大。只要还在场中，铁钉自己就是磁铁。
+
+(c) The domains that point along the field always win, whichever way the field runs. So the moment of the nail points along the field and is pulled toward the stronger field.
+= (c) 不管场朝哪边，总是沿着场的磁畴获胜。所以铁钉的磁矩沿着场，被拉向较强的场。
+
+An electromagnet has a closed iron core. With 1.0 A it reaches 1.0 T, with 4.0 A 1.6 T. Somebody wants 3 T and suggests 10 A. Will it work?
+= 一个电磁铁有闭合的铁芯。1.0 A 时达到 1.0 T，4.0 A 时 1.6 T。有人想要 3 T，建议用 10 A。行得通吗？
+
+saturation
+= 饱和
+
+No. The iron is almost saturated. Its own part, \(\mu_0M\), cannot rise above about 2.3 T.
+= 不行。铁几乎饱和了。它自己的那部分 \(\mu_0M\) 不可能超过约 2.3 T。
+
+From there on only the coil itself adds something, \(\mu_0H\), as if the iron were not there. In the first step 1 A gave 1 T together with the iron. Without the help of the iron, 1 A gives about a thousandth of a tesla. For 3 T one uses coils without iron, usually superconducting ones.
+= 再往后只有线圈自己增加一点 \(\mu_0H\)，就像没有铁一样。在第一步，1 A 和铁一起给出 1 T。没有铁帮忙，1 A 大约只给出千分之一特斯拉。要得到 3 T，就用没有铁的线圈，通常是超导的。
+
+Nickel is saturated at \(M={4.9\times10^{5}}\,\mathrm{A/m}\). It has the density 8900 kg/m³ and the molar mass 58.7 g. How many lined-up spins does each atom contribute? (The value of \(M\) is not from Purcell.)
+= 镍在 \(M={4.9\times10^{5}}\,\mathrm{A/m}\) 时饱和。它的密度是 8900 kg/m³，摩尔质量 58.7 g。每个原子贡献几个排整齐的自旋？（\(M\) 的值不来自 Purcell。）
+
+spins per atom
+= 每个原子的自旋
+
+A cubic meter holds \(8900/0.0587\) moles, and that is 9.1 × 10^28 atoms per m³, and \(({4.9\times10^{5}})/({9.3\times10^{-24}})={5.3\times10^{28}}\) spins per m³. That is 0.58 per atom.
+= 一立方米有 \(8900/0.0587\) 摩尔，即每 m³ 9.1 × 10^28 个原子，以及每 m³ \(({4.9\times10^{5}})/({9.3\times10^{-24}})={5.3\times10^{28}}\) 个自旋。也就是每个原子 0.58 个。
+
+It is not a whole number. In a metal the outer electrons belong to the whole crystal and not to single atoms, so an average like 0.6 is possible.
+= 它不是整数。在金属里，外层电子属于整块晶体，而不属于单个原子，所以像 0.6 这样的平均值是可能的。
+
+A long iron rod is magnetized along its length to \(M={1.0\times10^{6}}\,\mathrm{A/m}\), and a flat iron disk is magnetized to the same \(M\) perpendicular to its face. (a) Compare \(\mathbf{H}\) inside the two, in the middle. (b) Which of them loses its magnetization more easily? Use the hysteresis loop.
+= 一根长铁棒沿长度方向磁化到 \(M={1.0\times10^{6}}\,\mathrm{A/m}\)，一块扁铁盘垂直于盘面磁化到同样的 \(M\)。(a) 比较两者内部中央的 \(\mathbf{H}\)。(b) 哪一个更容易失去磁性？用磁滞回线说明。
+
+why bar magnets are long · harder
+= 条形磁铁为什么要长 · 较难
+
+(a) **Long rod:** \(\mathbf{B}=\mu_0\mathbf{M}\) in the middle, so \(\mathbf{H}=\mathbf{B}/\mu_0-\mathbf{M}=0\). **Flat disk:** the bound current runs around the far edge, \(\mathbf{B}\approx0\), so \(\mathbf{H}\approx-\mathbf{M}\).
+= (a) **长棒：** 中间 \(\mathbf{B}=\mu_0\mathbf{M}\)，所以 \(\mathbf{H}=\mathbf{B}/\mu_0-\mathbf{M}=0\)。**扁盘：** 束缚电流绕着远处的边缘流，\(\mathbf{B}\approx0\)，所以 \(\mathbf{H}\approx-\mathbf{M}\)。
+
+(b) In the disk \(\mathbf{H}\) points against \(\mathbf{M}\), with full strength. This is just the reverse field that pushes the iron back along the loop. The disk demagnetizes itself, unless its material is very hard. In the long rod there is no such field.
+= (b) 在盘里，\(\mathbf{H}\) 与 \(\mathbf{M}\) 方向相反，而且强度十足。这正是沿回线把铁推回去的反向场。除非材料很硬，否则盘会使自己退磁。在长棒里没有这样的场。
+
+This is why old magnets of steel had to be long bars or horseshoes, and why flat magnets appeared only with modern hard materials.
+= 所以旧式的钢磁铁必须做成长条或马蹄形，而扁平磁铁要等到现代的硬磁材料才出现。
+
+E. M. Purcell and D. J. Morin, *Electricity and Magnetism*, 3rd ed., chapter 11 without section 11.12, with values from its Table 11.1 and Figure 11.32. The explanations, drawings and answers were written for these notes. A question marked with a Purcell number follows the idea of that problem.
+= E. M. Purcell 和 D. J. Morin，*Electricity and Magnetism*，第 3 版，第 11 章（不含 11.12 节），数值取自书中表 11.1 和图 11.32。讲解、图和答案都是为这些笔记写的。标有 Purcell 题号的题沿用了那道题的思路。

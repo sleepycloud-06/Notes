@@ -36,7 +36,9 @@ Styles are separate from the notes, so a new one never changes a note. To get on
 
 ## Chinese or English
 
-Open **Settings** on any page and choose **English** or **中文**. This changes the menus, buttons and messages, and the headings that all notes share. The text of a note stays in the language it was written in. The Chinese name beside an English heading shows only in Chinese.
+Open **Settings** on any page and choose **English** or **中文**. This changes everything: the menus, the notes with their questions and answers, and the words in the drawings. Marks, notes of your own, finished sections and answers belong to the paragraph, so they are there in both languages. The search finds words of both.
+
+The Chinese of every note is a file of its own, `courses/<course>/zh/<note>.txt`. If a sentence sounds wrong, change it there, or tell an AI which one it is.
 
 ## The same marks and notes on every device
 
@@ -60,8 +62,8 @@ After that it works by itself. What you change goes out after a few seconds, and
 | `map.html` | The knowledge map |
 | `catalog.js` | The list behind the homepage |
 | `links.js` | The connections between the courses, each with its reason |
-| `outline.js`, `points.js` | The sections and cards of every note, written by `tools/check.py` |
-| `courses/` | One folder per course, plus `_template/note.html`, the page every note starts from |
+| `outline.js`, `points.js`, `titles.js` | The sections and cards of every note, and their Chinese titles, written by `tools/check.py` |
+| `courses/` | One folder per course, plus `_template/note.html`, the page every note starts from. The Chinese of the notes is in the folders called `zh`. |
 | `labs/` | Programs that belong to a course, to download and run (so far for Computational Chemistry) |
 | `AGENTS.md` | The instructions the AI follows |
 | `assets/styles/` | The styles: one small file each, with letters, colors and background. Their pictures are drawn by `assets/plates.js`. |
@@ -69,4 +71,4 @@ After that it works by itself. What you change goes out after a few seconds, and
 | `assets/sync.js` | Keeps marks, notes and progress the same on all devices |
 | `assets/help.js` | The intro under Help in the settings |
 | `assets/` | The site itself: layout, index, and the scripts that draw structures from text |
-| `tools/check.py` | Checks the notes, the catalog, the connections, the styles and the Chinese words, and updates `outline.js` and `points.js` |
+| `tools/check.py` | Checks the notes and their Chinese, the catalog, the connections and the styles, and updates `outline.js`, `points.js` and `titles.js` |

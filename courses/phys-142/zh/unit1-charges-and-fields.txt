@@ -1,0 +1,1748 @@
+// The Chinese of phys-142/unit1-charges-and-fields.html: a text of the note, and below it its Chinese. See AGENTS.md, “English and Chinese”.
+
+Phys 142 · Study note · Purcell chapter 1
+= Phys 142 · 学习笔记 · Purcell 第 1 章
+
+Unit 1: Charges, Fields and Gauss's Law
+= 第 1 单元：电荷、电场和高斯定律
+
+What charge does, how forces and fields add up, and how Gauss's law turns a symmetric charge into one line of algebra. Start here if electricity is new to you, or if you have forgotten most of it; each section builds on the one before.
+= 电荷会做什么，力和场怎样相加，以及高斯定律怎样把对称的电荷变成一行代数。如果你没学过电学，或者忘了大半，就从这里开始；每一节都建立在前一节之上。
+
+Built from Purcell and Morin, *Electricity and Magnetism*, 3rd ed., and Schey, *Div, Grad, Curl, and All That*, 4th ed. A tag such as **Purcell 1.7** is a section of the book. The blocks marked 讲解 explain each idea once more in Chinese.
+= 根据 Purcell 和 Morin 的 *Electricity and Magnetism*（第 3 版）以及 Schey 的 *Div, Grad, Curl, and All That*（第 4 版）编写。像 **Purcell 1.7** 这样的标记是书里的小节号。标着“讲解”的方框会把每个概念再讲一遍。
+
+**You need** vectors, simple integrals and Newton's laws. The rest of the math is in [section 1](#s1).
+= **你需要**矢量、简单的积分和牛顿定律。其余的数学在[第 1 节](#s1)。
+
+**By the end** you can add up the forces and fields of a few charges, set up the field of a rod, a ring or a disk as an integral, and use Gauss's law to get the field of a symmetric charge in one line.
+= **学完之后**，你能把几个电荷的力和场加起来，能把杆、环、圆盘的场写成积分，还能用高斯定律一行求出对称电荷的场。
+
+**The idea in one line:** charge makes a field, fields add as vectors, the flux out of a closed surface counts the charge inside, and the field itself stores energy.
+= **一句话概括：** 电荷产生场，场按矢量相加，穿出闭合面的通量数出里面的电荷，而场本身储存能量。
+
+**Read alongside:** Purcell 1.1–1.15 (1.16 is optional); Schey chapter I and pages 11–37. Plan about three days: sections 1–4, then 5–7, then 8 and the harder questions.
+= **配合阅读：** Purcell 1.1–1.15（1.16 选读）；Schey 第 I 章和第 11–37 页。大约安排三天：第 1–4 节，然后 5–7 节，最后第 8 节和较难的题。
+
+**Constants:** \(k={8.99\times10^{9}}\,\mathrm{N{\cdot}m^2}/\mathrm{C^2}\) and \(\epsilon_0={8.85\times10^{-12}}\,\mathrm{C^2}/(\mathrm{N{\cdot}m^2})\), with \(k=1/(4\pi\epsilon_0)\). The charge of a proton is \(e={1.602\times10^{-19}}\,\mathrm{C}\). The electron has the mass 9.11 × 10^{-31} kg and the proton 1.673 × 10^{-27} kg.
+= **常数：** \(k={8.99\times10^{9}}\,\mathrm{N{\cdot}m^2}/\mathrm{C^2}\) 和 \(\epsilon_0={8.85\times10^{-12}}\,\mathrm{C^2}/(\mathrm{N{\cdot}m^2})\)，其中 \(k=1/(4\pi\epsilon_0)\)。质子的电荷是 \(e={1.602\times10^{-19}}\,\mathrm{C}\)。电子的质量是 9.11 × 10^{-31} kg，质子的是 1.673 × 10^{-27} kg。
+
+**Notation:** a bold letter is a vector, \(\mathbf{E}\); the same letter in italics is its size, \(E\); a hat marks a unit vector, \(\hat{\mathbf{r}}\). Here and in Purcell \(\theta\) is measured from the \(z\) axis and \(\phi\) goes around it. Schey uses the two letters the other way round.
+= **记号：** 粗体字母是矢量，\(\mathbf{E}\)；同一个字母用斜体表示它的大小，\(E\)；带帽子的是单位矢量，\(\hat{\mathbf{r}}\)。这里和 Purcell 一样，\(\theta\) 从 \(z\) 轴量起，\(\phi\) 绕着这根轴转。Schey 的用法正好相反。
+
+**More practice with full solutions in the book,** easiest first: Purcell 1.2, 1.9, 1.15, 1.17, 1.14, 1.22, 1.27, 1.30, 1.32.
+= **书里有完整解答的练习，** 由易到难：Purcell 1.2, 1.9, 1.15, 1.17, 1.14, 1.22, 1.27, 1.30, 1.32。
+
+Part 1 · Purcell 1.1–1.6
+= 第 1 部分 · Purcell 1.1–1.6
+
+Charges and forces
+= 电荷和力
+
+// ---------- The math you need first ----------
+
+The math you need first
+= 先备好的数学
+
+Purcell 1.4 and 1.8 · Schey chapter I · used in every section after this one
+= Purcell 1.4 和 1.8 · Schey 第 I 章 · 后面每一节都要用
+
+From the source to the field point
+= 从源点到场点
+
+When you give someone directions, you say where to start and where to end. A field formula does the same. The charge sits at the **source point** \(\mathbf{r}'\). You stand at the **field point** \(\mathbf{r}\) and ask what the charge does there.
+= 给别人指路时，你会说从哪里出发、到哪里结束。场的公式也一样。电荷在**源点**（source point）\(\mathbf{r}'\)。你站在**场点**（field point）\(\mathbf{r}\)，问电荷在那里起什么作用。
+
+source
+= 源点
+
+field point
+= 场点
+
+The charge sits at the source point \(\mathbf{r}'\). You want the field at the field point \(\mathbf{r}\).
+= 电荷在源点 \(\mathbf{r}'\)。你想知道场点 \(\mathbf{r}\) 处的场。
+
+The arrow between them is the **separation vector**, field point minus source point: \(\mathbf{r}-\mathbf{r}'\). Its length is the distance between the two. Divide the arrow by its own length and you get a **unit vector** \(\hat{\mathbf{r}}\), which has length 1 and keeps only the direction. In a field formula \(r\) always means this distance, and \(\hat{\mathbf{r}}\) points from the source to the field point.
+= 两点之间的箭头是**间隔矢量**（separation vector），等于场点减源点：\(\mathbf{r}-\mathbf{r}'\)。它的长度就是两点的距离。用它自己的长度去除这个箭头，就得到**单位矢量**（unit vector）\(\hat{\mathbf{r}}\)，长度为 1，只留下方向。在场的公式里，\(r\) 总是指这个距离，\(\hat{\mathbf{r}}\) 从源点指向场点。
+
+Two ways to multiply vectors come up again and again. The **dot product** \(\mathbf{A}\cdot\mathbf{B}=AB\cos\theta=A_xB_x+A_yB_y+A_zB_z\) is a number. With a unit vector it tells you how much of \(\mathbf{A}\) lies along that direction, and this is what flux needs in [section 6](#s6). The **cross product** has the size \(AB\sin\theta\) and a direction given by the right hand. You can forget it until Unit 6.
+= 有两种矢量乘法会反复出现。**点积**（dot product）\(\mathbf{A}\cdot\mathbf{B}=AB\cos\theta=A_xB_x+A_yB_y+A_zB_z\) 是一个数。和单位矢量点乘，就知道 \(\mathbf{A}\) 沿那个方向有多少，[第 6 节](#s6)的通量正需要这个。**叉积**（cross product）的大小是 \(AB\sin\theta\)，方向由右手给出。第 6 单元之前可以先不管它。
+
+Source at (1, 2, 0) m, field point at (4, 6, 0) m
+= 源点在 (1, 2, 0) m，场点在 (4, 6, 0) m
+
+Subtract component by component, field point minus source point: \((4-1,\ 6-2,\ 0)=(3,4,0)\,\mathrm{m}\).
+= 逐个分量相减，场点减源点：\((4-1,\ 6-2,\ 0)=(3,4,0)\,\mathrm{m}\)。
+
+The length is \(\sqrt{3^2+4^2}=5\,\mathrm{m}\). Divide by it: \(\hat{\mathbf{r}}=(0.6,\,0.8,\,0)\). Its length is \(\sqrt{0.36+0.64}=1\), as it should be.
+= 长度是 \(\sqrt{3^2+4^2}=5\,\mathrm{m}\)。用它去除：\(\hat{\mathbf{r}}=(0.6,\,0.8,\,0)\)。它的长度是 \(\sqrt{0.36+0.64}=1\)，正该如此。
+
+Cutting a charge into pieces
+= 把电荷切成小块
+
+Coulomb's law is about points, but real charge is spread over rods, plates and balls. The way out is to cut the body into pieces so small that each one counts as a point, and to add them up. The art lies in choosing the cut.
+= 库仑定律讲的是点电荷，但真实的电荷分布在杆、板和球上。办法是把物体切成很小的块，小到每一块都能当作一个点，然后全部加起来。关键在于怎么切。
+
+thin shell
+= 薄球壳
+
+flat ring
+= 扁平圆环
+
+band on a sphere
+= 球面上的窄带
+
+Choose a slice whose points are all equally far from the center or from the axis.
+= 选这样的切片：上面每一点离球心或离轴都一样远。
+
+First you need names for how densely charge is spread: \(\lambda\) is charge per length, \(\sigma\) charge per area and \(\rho\) charge per volume. A small piece then carries \(dq=\lambda\,dl\), \(\sigma\,dA\) or \(\rho\,dV\).
+= 先给电荷的疏密起名字：\(\lambda\) 是单位长度的电荷，\(\sigma\) 是单位面积的电荷，\(\rho\) 是单位体积的电荷。于是一小块带的电荷是 \(dq=\lambda\,dl\)、\(\sigma\,dA\) 或 \(\rho\,dV\)。
+
+Then let the symmetry pick the slice. If the density is the same everywhere on a slice, you can treat the whole slice at once. One variable is left, and the integral is an ordinary one. The size of a slice is always its area times its thickness. A thin shell of a ball, for example, has the area \(4\pi r^2\) and the thickness \(dr\).
+= 然后让对称性来选切片。如果切片上密度处处相同，就可以把整个切片一次处理。这样只剩一个变量，积分就是普通的积分。切片的大小总是面积乘厚度。例如球里的一层薄壳，面积是 \(4\pi r^2\)，厚度是 \(dr\)。
+
+Slice
+= 切片
+
+Use it for
+= 用于
+
+Size
+= 大小
+
+Slices that follow the symmetry
+= 顺着对称性的切片
+
+a ball
+= 球
+
+a disk
+= 圆盘
+
+band
+= 窄带
+
+a sphere of radius \(R\)
+= 半径为 \(R\) 的球面
+
+thin tube
+= 薄圆筒
+
+a cylinder of length \(L\)
+= 长度为 \(L\) 的圆柱
+
+General pieces
+= 一般的小块
+
+Cartesian
+= 直角坐标
+
+cylindrical
+= 柱坐标
+
+\(r,\ \phi,\ z\), with \(r\) from the axis
+= \(r,\ \phi,\ z\)，其中 \(r\) 从轴量起
+
+spherical
+= 球坐标
+
+\(r,\ \theta,\ \phi\), with \(r\) from the center
+= \(r,\ \theta,\ \phi\)，其中 \(r\) 从球心量起
+
+The total charge of a ball of radius \(R\) with \(\rho=\rho_0r/R\)
+= 半径为 \(R\) 的球，\(\rho=\rho_0r/R\)，求总电荷
+
+The density depends only on \(r\), so it is the same everywhere on a thin shell. Such a shell has the volume \(4\pi r^2\,dr\). Add the shells from the center to the surface: \[Q=\int_0^R\rho_0\frac{r}{R}\,4\pi r^2\,dr=\frac{4\pi\rho_0}{R}\cdot\frac{R^4}{4}=\pi\rho_0R^3\]
+= 密度只跟 \(r\) 有关，所以在一层薄壳上处处相同。这样一层壳的体积是 \(4\pi r^2\,dr\)。从球心加到表面：\[Q=\int_0^R\rho_0\frac{r}{R}\,4\pi r^2\,dr=\frac{4\pi\rho_0}{R}\cdot\frac{R^4}{4}=\pi\rho_0R^3\]
+
+Is that sensible? A ball with the density \(\rho_0\) everywhere would have \(\frac43\pi\rho_0R^3\). This one has three quarters of that, because its density is lower inside.
+= 这合理吗？如果密度处处是 \(\rho_0\)，球的总电荷会是 \(\frac43\pi\rho_0R^3\)。这个球只有它的四分之三，因为里面的密度比较小。
+
+Approximate, then check the limits
+= 先近似，再检查极限
+
+math
+= 数学
+
+A formula for a complicated charge is hard to judge by looking at it. But from far away every charged body looks like a point, so you know what the formula must turn into. To see whether it does, you need one approximation.
+= 复杂电荷的公式，光看很难判断对不对。但从很远的地方看，任何带电体都像一个点，所以你知道公式必须变成什么。要看它是不是真的变成那样，需要一个近似。
+
+good only while |<tspan font-style="italic">x</tspan>| is small
+= 只在 |<tspan font-style="italic">x</tspan>| 很小时成立
+
+Near \(x=0\) the curve and its straight-line approximation agree. That is all the approximation claims.
+= 在 \(x=0\) 附近，曲线和它的直线近似重合。近似所说的就只有这些。
+
+For small \(x\), \((1+x)^n\approx1+nx\). This is the **binomial approximation**. So \((1+x)^{-1/2}\approx1-\frac12x\) and \((1+x)^{-2}\approx1-2x\). It works only when the bracket reads 1 plus something small. So take the large quantity out of the bracket first, and expand afterwards.
+= 当 \(x\) 很小时，\((1+x)^n\approx1+nx\)。这就是**二项式近似**（binomial approximation）。所以 \((1+x)^{-1/2}\approx1-\frac12x\)，\((1+x)^{-2}\approx1-2x\)。只有当括号里是 1 加一个小量时它才成立。所以先把大的量提到括号外，再展开。
+
+Make a habit of testing two limits. Far away, any finite charge \(Q\) must give \(E\to kQ/r^2\). Close to something very long or very wide, the field must become that of an infinite line or an infinite sheet. And the units must come out in N/C.
+= 养成检查两个极限的习惯。在很远处，任何有限的电荷 \(Q\) 都必须给出 \(E\to kQ/r^2\)。紧挨着很长或很宽的东西时，场必须变成无限长线或无限大平面的场。单位也必须是 N/C。
+
+\((1+x)^n\approx1+nx\) for \(|x|\ll1\)
+= \((1+x)^n\approx1+nx\)，当 \(|x|\ll1\)
+
+\(1/(z-l/2)^2-1/(z+l/2)^2\) for \(z\gg l\)
+= \(z\gg l\) 时的 \(1/(z-l/2)^2-1/(z+l/2)^2\)
+
+Factor out \(1/z^2\) and expand each bracket: \[\frac{1}{z^2}\left[\left(1-\frac{l}{2z}\right)^{-2}-\left(1+\frac{l}{2z}\right)^{-2}\right] \approx\frac{1}{z^2}\left[\left(1+\frac lz\right)-\left(1-\frac lz\right)\right]=\frac{2l}{z^3}\]
+= 提出 \(1/z^2\)，把每个括号展开：\[\frac{1}{z^2}\left[\left(1-\frac{l}{2z}\right)^{-2}-\left(1+\frac{l}{2z}\right)^{-2}\right] \approx\frac{1}{z^2}\left[\left(1+\frac lz\right)-\left(1-\frac lz\right)\right]=\frac{2l}{z^3}\]
+
+The two large terms cancel. What is left falls one power faster, as \(1/z^3\). The dipole in [section 4](#s4) uses this.
+= 两个大的项抵消了。剩下的按 \(1/z^3\) 减小，快了一个幂次。[第 4 节](#s4)的偶极子会用到这个结果。
+
+**“The separation is source minus field point.”** You think of the charge first, so you write it first. But then every field points the wrong way. You want the arrow that ends where you stand.
+= **“间隔矢量是源点减场点。”** 你先想到电荷，所以先写它。但这样每个场都指反了。你要的是终点在你所站位置的那个箭头。
+
+**“A small volume is \(dr\,d\theta\,d\phi\).”** Angles are not lengths. A step \(d\theta\) covers the length \(r\,d\theta\), and a step \(d\phi\) covers \(r\sin\theta\,d\phi\). This is where the \(r^2\sin\theta\) comes from.
+= **“小体积是 \(dr\,d\theta\,d\phi\)。”** 角度不是长度。转过 \(d\theta\) 走过的长度是 \(r\,d\theta\)，转过 \(d\phi\) 走过的是 \(r\sin\theta\,d\phi\)。\(r^2\sin\theta\) 就是这么来的。
+
+**“It is small, so set it to zero.”** Often the large terms cancel exactly, and then the small ones are all that is left. Expand first, cancel, and only then drop what is left over.
+= **“它很小，就当作零。”** 大的项常常恰好抵消，这时剩下的只有小的项。先展开，再抵消，最后才舍去剩下的小量。
+
+**“Expand \((z+a)^{-2}\) directly.”** The rule needs 1 plus something small. Write \(z^{-2}(1+a/z)^{-2}\) first.
+= **“直接展开 \((z+a)^{-2}\)。”** 这个规则要求是 1 加一个小量。先写成 \(z^{-2}(1+a/z)^{-2}\)。
+
+Source to field point
+= 从源点到场点
+
+vector
+= 矢量
+
+\(\mathbf{r}-\mathbf{r}'\) = field point − source point
+= \(\mathbf{r}-\mathbf{r}'\) = 场点 − 源点
+
+distance
+= 距离
+
+its length, written \(r\) in field formulas
+= 它的长度，场的公式里写作 \(r\)
+
+direction
+= 方向
+
+\(\hat{\mathbf{r}}\), from the source outward
+= \(\hat{\mathbf{r}}\)，从源点指向外
+
+why
+= 为什么
+
+a field formula always asks: from which charge, to which point?
+= 场的公式总是问：从哪个电荷，到哪个点？
+
+Slices
+= 切片
+
+shell
+= 球壳
+
+ring
+= 圆环
+
+tube
+= 圆筒
+
+area times thickness, and the density is constant on the slice
+= 面积乘厚度，而且切片上密度不变
+
+Approximations and limits
+= 近似和极限
+
+rule
+= 规则
+
+how
+= 怎么做
+
+factor out the large quantity, then expand
+= 提出大的量，再展开
+
+far away
+= 很远处
+
+very large
+= 非常大
+
+the infinite line or the infinite sheet
+= 无限长线或无限大平面
+
+A charge sits at \((2,0,1)\,\mathrm{m}\). For the field point \((2,3,5)\,\mathrm{m}\), find the separation vector, the distance and the unit vector \(\hat{\mathbf{r}}\).
+= 一个电荷在 \((2,0,1)\,\mathrm{m}\)。对场点 \((2,3,5)\,\mathrm{m}\)，求间隔矢量、距离和单位矢量 \(\hat{\mathbf{r}}\)。
+
+the worked example of this section
+= 这一节的例题
+
+Field point minus source point: \((2,3,5)-(2,0,1)=(0,3,4)\,\mathrm{m}\). The distance is \(\sqrt{0+9+16}=5\,\mathrm{m}\).
+= 场点减源点：\((2,3,5)-(2,0,1)=(0,3,4)\,\mathrm{m}\)。距离是 \(\sqrt{0+9+16}=5\,\mathrm{m}\)。
+
+Divide by the length: \(\hat{\mathbf{r}}=(0,\,0.6,\,0.8)\). Check: \(0.6^2+0.8^2=1\).
+= 除以长度：\(\hat{\mathbf{r}}=(0,\,0.6,\,0.8)\)。检验：\(0.6^2+0.8^2=1\)。
+
+A disk of radius \(R\) has surface charge density \(\sigma=\sigma_0(1-r/R)\). Find its total charge. What fraction is this of a uniform disk with density \(\sigma_0\)?
+= 半径为 \(R\) 的圆盘，面电荷密度是 \(\sigma=\sigma_0(1-r/R)\)。求它的总电荷。它是密度为 \(\sigma_0\) 的均匀圆盘的几分之几？
+
+the ball in this section, one dimension down
+= 这一节的球，降低一个维度
+
+The density depends only on \(r\), so use flat rings, \(dA=2\pi r\,dr\): \[Q=\int_0^R\sigma_0\left(1-\frac rR\right)2\pi r\,dr=2\pi\sigma_0\left(\frac{R^2}{2}-\frac{R^2}{3}\right)=\frac{\pi\sigma_0R^2}{3}\]
+= 密度只跟 \(r\) 有关，所以用扁平圆环，\(dA=2\pi r\,dr\)：\[Q=\int_0^R\sigma_0\left(1-\frac rR\right)2\pi r\,dr=2\pi\sigma_0\left(\frac{R^2}{2}-\frac{R^2}{3}\right)=\frac{\pi\sigma_0R^2}{3}\]
+
+A uniform disk would carry \(\pi\sigma_0R^2\), so this is **one third** of it. That is sensible: most of the area lies near the rim, where the density is small.
+= 均匀圆盘的电荷是 \(\pi\sigma_0R^2\)，所以这里是它的**三分之一**。这很合理：大部分面积在边缘附近，而那里密度很小。
+
+On its axis a charged ring has the field \(kQz/(z^2+R^2)^{3/2}\) (section 5). Show that for \(z\gg R\) it is \((kQ/z^2)(1-3R^2/(2z^2))\). How far away is the point-charge formula good to 1%?
+= 带电圆环在轴上的场是 \(kQz/(z^2+R^2)^{3/2}\)（第 5 节）。证明当 \(z\gg R\) 时它变成 \((kQ/z^2)(1-3R^2/(2z^2))\)。要离多远，点电荷公式才能准到 1%？
+
+the binomial approximation
+= 二项式近似
+
+Factor \(z^2\) out of the bracket: \((z^2+R^2)^{3/2}=z^3(1+R^2/z^2)^{3/2}\). The field becomes \[\frac{kQ}{z^2}\left(1+\frac{R^2}{z^2}\right)^{-3/2} \approx\frac{kQ}{z^2}\left(1-\frac{3R^2}{2z^2}\right)\]
+= 从括号里提出 \(z^2\)：\((z^2+R^2)^{3/2}=z^3(1+R^2/z^2)^{3/2}\)。场变成 \[\frac{kQ}{z^2}\left(1+\frac{R^2}{z^2}\right)^{-3/2} \approx\frac{kQ}{z^2}\left(1-\frac{3R^2}{2z^2}\right)\]
+
+The correction is 1% when \(3R^2/(2z^2)=0.01\), that is \(z=\sqrt{150}\,R\approx12\,R\). Check with the exact formula at \(z=12.2R\): it is 0.990 of the point-charge value.
+= 当 \(3R^2/(2z^2)=0.01\) 时修正是 1%，也就是 \(z=\sqrt{150}\,R\approx12\,R\)。用精确公式检验：在 \(z=12.2R\) 处，它是点电荷值的 0.990 倍。
+
+// ---------- Charge and Coulomb's law ----------
+
+Charge and Coulomb's law
+= 电荷和库仑定律
+
+Purcell 1.1–1.4 · the force between two charges, and among many
+= Purcell 1.1–1.4 · 两个电荷之间的力，以及许多电荷之间的力
+
+Facts about charge
+= 关于电荷的事实
+
+Mass is always positive, and gravity only pulls. Electric charge is different: it comes in two kinds, and so matter can be held together by strong forces and still look neutral from outside. These facts about charge are used throughout the course.
+= 质量总是正的，引力只会吸引。电荷不同：它有两种，所以物质可以靠很强的力结合在一起，从外面看却仍是中性。下面这些关于电荷的事实，整门课都会用到。
+
+**Two kinds,** called + and −. Like charges repel and unlike charges attract.
+= **两种电荷，** 叫作 + 和 −。同种电荷相斥，异种电荷相吸。
+
+**Conserved:** the total charge of an isolated system never changes. A photon can turn into an electron and a positron, but \(-e+e=0\).
+= **守恒：** 孤立系统的总电荷永远不变。一个光子可以变成一个电子和一个正电子，但 \(-e+e=0\)。
+
+**Quantized:** every free charge is a whole number of \(e={1.602\times10^{-19}}\,\mathrm{C}\). A proton has \(+e\), an electron \(-e\).
+= **量子化：** 每个自由电荷都是 \(e={1.602\times10^{-19}}\,\mathrm{C}\) 的整数倍。质子是 \(+e\)，电子是 \(-e\)。
+
+**Invariant:** a particle has the same charge however fast it moves. Unit 6 builds magnetism on this.
+= **不变：** 粒子不管跑多快，电荷都一样。第 6 单元就在这一点上建立磁学。
+
+**The unit** is the coulomb: \(1\,\mathrm{C}\approx{6.24\times10^{18}}\,e\). Everyday static charges are nanocoulombs to microcoulombs.
+= **单位**是库仑：\(1\,\mathrm{C}\approx{6.24\times10^{18}}\,e\)。日常的静电是纳库到微库的量级。
+
+**Conductors and insulators:** in a metal some electrons move freely; in an insulator charge stays where it is put.
+= **导体和绝缘体：** 在金属里，一部分电子可以自由移动；在绝缘体里，电荷放在哪里就留在哪里。
+
+Coulomb's law
+= 库仑定律
+
+Rub a balloon on your hair and it pulls the hair along. Rub two balloons and they push each other away. **Coulomb's law** says how strongly: the force grows with each charge and falls with the square of the distance.
+= 拿气球在头发上摩擦，它会把头发吸过来。摩擦两个气球，它们会互相推开。**库仑定律**（Coulomb's law）说的是力有多大：力随每个电荷增大，随距离的平方减小。
+
+Like charges. The force on \(q_2\) points along \(\hat{\mathbf{r}}_{12}\), away from \(q_1\).
+= 同种电荷。\(q_2\) 受的力沿着 \(\hat{\mathbf{r}}_{12}\)，背离 \(q_1\)。
+
+Read the symbols in the formula carefully, because the directions are hidden there. \(\mathbf{F}_2\) is the force on \(q_2\). The unit vector \(\hat{\mathbf{r}}_{12}\) points from \(q_1\), the source, to \(q_2\), where the force acts.
+= 仔细读公式里的符号，方向就藏在那里。\(\mathbf{F}_2\) 是 \(q_2\) 受的力。单位矢量 \(\hat{\mathbf{r}}_{12}\) 从源电荷 \(q_1\) 指向受力的 \(q_2\)。
+
+If you put the charges in with their signs, the direction takes care of itself. Equal signs make \(q_1q_2\) positive, and the force points along \(\hat{\mathbf{r}}_{12}\): the charges repel. Opposite signs turn it around: they attract. The force on \(q_1\) is equal and opposite, \(\mathbf{F}_1=-\mathbf{F}_2\), however unequal the charges are.
+= 如果把电荷连同正负号一起代入，方向就自动对了。同号使 \(q_1q_2\) 为正，力沿着 \(\hat{\mathbf{r}}_{12}\)：电荷相斥。异号使它反过来：电荷相吸。\(q_1\) 受的力大小相等、方向相反，\(\mathbf{F}_1=-\mathbf{F}_2\)，不管两个电荷相差多大。
+
+\(\mathbf{F}_2=k\,\frac{q_1q_2}{r_{12}^2}\,\hat{\mathbf{r}}_{12}\) with \(k=\frac{1}{4\pi\epsilon_0}={8.99\times10^{9}}\,\mathrm{N{\cdot}m^2/C^2}\)
+= \(\mathbf{F}_2=k\,\frac{q_1q_2}{r_{12}^2}\,\hat{\mathbf{r}}_{12}\)，其中 \(k=\frac{1}{4\pi\epsilon_0}={8.99\times10^{9}}\,\mathrm{N{\cdot}m^2/C^2}\)
+
+How strong is the electric force? Compare it with gravity for two protons.
+= 电力有多强？拿两个质子和引力比一比。
+
+Both forces fall as \(1/r^2\), so the distance cancels: \[\frac{F_e}{F_g}=\frac{ke^2}{Gm_p^2}=\frac{({8.99\times10^{9}})({1.602\times10^{-19}})^2}{({6.67\times10^{-11}})({1.673\times10^{-27}})^2}\approx{1.2\times10^{36}}\]
+= 两个力都按 \(1/r^2\) 减小，所以距离约掉：\[\frac{F_e}{F_g}=\frac{ke^2}{Gm_p^2}=\frac{({8.99\times10^{9}})({1.602\times10^{-19}})^2}{({6.67\times10^{-11}})({1.673\times10^{-27}})^2}\approx{1.2\times10^{36}}\]
+
+You rarely notice this, because matter is almost exactly neutral and the pushes and pulls cancel.
+= 你很少注意到这一点，因为物质几乎完全是中性的，推和拉互相抵消。
+
+Superposition
+= 叠加
+
+With three or more charges you might worry that they disturb one another. They do not. The force between two charges is the same whether or not others are nearby. This is the principle of **superposition**. It is a fact of experiment, not of logic.
+= 有三个或更多电荷时，你也许担心它们会互相干扰。不会。两个电荷之间的力，不管旁边有没有别的电荷都一样。这就是**叠加原理**（superposition）。它是实验事实，不是逻辑推出来的。
+
+The two attractions are mirror images, so their sideways parts cancel.
+= 两个吸引力互为镜像，所以它们的横向分量抵消。
+
+So the total force is the vector sum of the separate forces. Before you add anything, look for symmetry. Parts that must cancel never need to be computed.
+= 所以总的力是各个力的矢量和。在开始相加之前，先找对称性。必定抵消的分量根本不用算。
+
+Charges \(+q\) at two corners of an equilateral triangle of side \(a\), and \(-q\) at the third. Find the force on \(-q\).
+= 边长为 \(a\) 的等边三角形，两个顶点上是 \(+q\)，第三个顶点上是 \(-q\)。求 \(-q\) 受的力。
+
+Each force is an attraction of size \(kq^2/a^2\) along a side. The horizontal parts cancel by symmetry. Each vertical part is \((\sqrt3/2)\,kq^2/a^2\).
+= 每个力都是沿着一条边的吸引力，大小是 \(kq^2/a^2\)。水平分量由对称性抵消。每个竖直分量是 \((\sqrt3/2)\,kq^2/a^2\)。
+
+So \(\displaystyle F=\sqrt3\,\frac{kq^2}{a^2}\), straight down toward the middle of the base.
+= 所以 \(\displaystyle F=\sqrt3\,\frac{kq^2}{a^2}\)，竖直向下，指向底边的中点。
+
+**“Add the sizes of the forces.”** This is right only if they point the same way. Two forces of 3 N can add up to 6 N, to nothing, or to anything in between. Add components.
+= **“把力的大小加起来。”** 只有力的方向相同时才对。两个 3 N 的力，可以加成 6 N，可以加成零，也可以是中间任何一个值。要把分量相加。
+
+**“Twice as far means half the force.”** The law has \(r^2\), so twice as far means a quarter.
+= **“距离加倍，力减半。”** 定律里是 \(r^2\)，所以距离加倍，力变成四分之一。
+
+**“The larger charge pushes harder.”** It feels natural, but both forces contain the same product \(q_1q_2\). They are equal and opposite. What can differ is the acceleration, if the masses differ.
+= **“电荷大的推得更用力。”** 感觉很自然，但两个力里是同一个乘积 \(q_1q_2\)。它们大小相等、方向相反。能不同的是加速度，如果质量不同的话。
+
+**“\(\hat{\mathbf{r}}_{12}\) points toward the source.”** It runs from the source to the charge that feels the force.
+= **“\(\hat{\mathbf{r}}_{12}\) 指向源电荷。”** 它从源电荷指向受力的电荷。
+
+signs
+= 正负号
+
+same sign: push; opposite: pull
+= 同号：推开；异号：吸引
+
+\(\hat{\mathbf{r}}_{12}\) runs from the source \(q_1\) to \(q_2\)
+= \(\hat{\mathbf{r}}_{12}\) 从源电荷 \(q_1\) 指向 \(q_2\)
+
+pair
+= 一对力
+
+\(\mathbf{F}_1=-\mathbf{F}_2\) always
+= 总有 \(\mathbf{F}_1=-\mathbf{F}_2\)
+
+Adding forces
+= 把力相加
+
+Draw each force. The signs say push or pull.
+= 画出每个力。正负号告诉你是推还是拉。
+
+Cross out the components that cancel by symmetry.
+= 划掉由对称性抵消的分量。
+
+Add what is left, component by component.
+= 剩下的逐个分量相加。
+
+Compare the direction with your drawing.
+= 把方向和你的图对照一下。
+
+conserved
+= 守恒
+
+total charge of an isolated system never changes
+= 孤立系统的总电荷永远不变
+
+quantized
+= 量子化
+
+in units of \(e={1.602\times10^{-19}}\,\mathrm{C}\)
+= 以 \(e={1.602\times10^{-19}}\,\mathrm{C}\) 为单位
+
+invariant
+= 不变
+
+the same at any speed
+= 不管速度多大都一样
+
+Charges of +3.0 nC and −5.0 nC are 2.0 cm apart. Find the force on each. What does it become if the distance is doubled?
+= +3.0 nC 和 −5.0 nC 的两个电荷相距 2.0 cm。求每个电荷受的力。距离加倍后力变成多少？
+
+Coulomb's law with numbers
+= 代数字用库仑定律
+
+\(F=k|q_1q_2|/r^2\) with \(|q_1q_2|={1.5\times10^{-17}}\,\mathrm{C^2}\) and \(r^2={4.0\times10^{-4}}\,\mathrm{m^2}\), so \(F={3.4\times10^{-4}}\,\mathrm{N}\). The signs are opposite, so each charge is pulled toward the other, with the same size of force on both.
+= \(F=k|q_1q_2|/r^2\)，其中 \(|q_1q_2|={1.5\times10^{-17}}\,\mathrm{C^2}\)，\(r^2={4.0\times10^{-4}}\,\mathrm{m^2}\)，所以 \(F={3.4\times10^{-4}}\,\mathrm{N}\)。符号相反，所以两个电荷互相吸引，受的力大小相同。
+
+Twice the distance gives one quarter of the force: 8.4 × 10^-5 N.
+= 距离变成两倍，力变成四分之一：8.4 × 10^-5 N。
+
+A charge \(q\) sits at the origin, \(2q\) at \((a,0)\) and \(-q\) at \((0,a)\), with \(q>0\). Find the net force on the charge at the origin: components, size and direction.
+= 原点有电荷 \(q\)，\(2q\) 在 \((a,0)\)，\(-q\) 在 \((0,a)\)，\(q>0\)。求原点电荷受的合力：分量、大小和方向。
+
+superposition without symmetry
+= 没有对称性的叠加
+
+The charge \(2q\) repels \(q\) and pushes it away from \((a,0)\), toward \(-x\): \[\mathbf{F}_1=-\frac{2kq^2}{a^2}\,\hat{\mathbf{x}}\] The charge \(-q\) attracts it toward \((0,a)\), toward \(+y\): \[\mathbf{F}_2=+\frac{kq^2}{a^2}\,\hat{\mathbf{y}}\]
+= 电荷 \(2q\) 排斥 \(q\)，把它从 \((a,0)\) 推开，推向 \(-x\)：\[\mathbf{F}_1=-\frac{2kq^2}{a^2}\,\hat{\mathbf{x}}\] 电荷 \(-q\) 把它吸向 \((0,a)\)，也就是 \(+y\) 方向：\[\mathbf{F}_2=+\frac{kq^2}{a^2}\,\hat{\mathbf{y}}\]
+
+Add the two: \[\mathbf{F}=\frac{kq^2}{a^2}\,(-2,\,1)\] Its size is \(\sqrt5\,kq^2/a^2=2.24\,kq^2/a^2\). It points up and to the left, at 153° from the \(+x\) axis.
+= 两者相加：\[\mathbf{F}=\frac{kq^2}{a^2}\,(-2,\,1)\] 大小是 \(\sqrt5\,kq^2/a^2=2.24\,kq^2/a^2\)。它指向左上方，与 \(+x\) 轴成 153°。
+
+Two small balls of mass \(m\) hang from one point on threads of length \(L\) and carry equal charges \(q\). They settle with each thread at angle \(\theta\) to the vertical. Find \(q\). Evaluate it for \(m=1.0\,\mathrm{g}\), \(L=50\,\mathrm{cm}\), \(\theta=10^\circ\).
+= 两个质量为 \(m\) 的小球，用长 \(L\) 的线挂在同一点上，带相等的电荷 \(q\)。平衡时每根线与竖直方向成 \(\theta\) 角。求 \(q\)。代入 \(m=1.0\,\mathrm{g}\)，\(L=50\,\mathrm{cm}\)，\(\theta=10^\circ\)。
+
+a balance of forces
+= 力的平衡
+
+Three forces act on each ball: gravity \(mg\) down, the tension along the thread, and the repulsion \(F\) sideways. Vertical: \(T\cos\theta=mg\). Horizontal: \(T\sin\theta=F\). Divide: \(F=mg\tan\theta\).
+= 每个球受三个力：向下的重力 \(mg\)，沿线的张力，以及水平的斥力 \(F\)。竖直方向：\(T\cos\theta=mg\)。水平方向：\(T\sin\theta=F\)。相除：\(F=mg\tan\theta\)。
+
+The balls are \(r=2L\sin\theta\) apart, and \(F=kq^2/r^2\), so \[q=2L\sin\theta\,\sqrt{\frac{mg\tan\theta}{k}}\]
+= 两球相距 \(r=2L\sin\theta\)，而 \(F=kq^2/r^2\)，所以 \[q=2L\sin\theta\,\sqrt{\frac{mg\tan\theta}{k}}\]
+
+Numbers: \(r=0.174\,\mathrm{m}\) and \(F={1.73\times10^{-3}}\,\mathrm{N}\), so \(q={7.6\times10^{-8}}\,\mathrm{C}\), or **76 nC**.
+= 代数字：\(r=0.174\,\mathrm{m}\)，\(F={1.73\times10^{-3}}\,\mathrm{N}\)，所以 \(q={7.6\times10^{-8}}\,\mathrm{C}\)，即 **76 nC**。
+
+// ---------- The energy of a set of charges ----------
+
+The energy of a set of charges
+= 一组电荷的能量
+
+Purcell 1.5–1.6 · the work it takes to bring charges together
+= Purcell 1.5–1.6 · 把电荷聚到一起要做的功
+
+Assembling charges takes work
+= 聚集电荷要做功
+
+Pushing two charges of the same sign together is like compressing a spring. The work you do is not lost. It is stored, and it comes back when you let go. This stored work is the **potential energy** \(U\) of the arrangement.
+= 把两个同种电荷推到一起，就像压缩弹簧。你做的功没有消失，它储存起来，一松手就还回来。这份储存的功就是这个排列的**势能**（potential energy）\(U\)。
+
+4 sides
+= 4 条边
+
+2 diagonals
+= 2 条对角线
+
+Four charges make six pairs: four sides and two diagonals.
+= 四个电荷组成六对：四条边和两条对角线。
+
+To find it, bring the charges in from far away, one at a time. The first costs nothing, because there is nothing to push against. Moving \(q_2\) in against \(q_1\) takes the work \[W=-\int_\infty^{r_{12}}\frac{kq_1q_2}{r^2}\,dr=\frac{kq_1q_2}{r_{12}}\] Every further charge is pushed against all those already in place. In the end there is one term for each pair, whatever the order was. \(N\) charges make \(N(N-1)/2\) pairs.
+= 要算它，就把电荷从很远处一个一个搬进来。第一个不费力，因为还没有东西推它。把 \(q_2\) 顶着 \(q_1\) 搬进来，要做功 \[W=-\int_\infty^{r_{12}}\frac{kq_1q_2}{r^2}\,dr=\frac{kq_1q_2}{r_{12}}\] 之后每个电荷都受到所有已经就位的电荷的推力。最后每一对电荷贡献一项，和搬的顺序无关。\(N\) 个电荷有 \(N(N-1)/2\) 对。
+
+The sign tells you what happens when you let go. If \(U>0\) the set flies apart. If \(U<0\) it is **bound**, and you must supply \(|U|\) to pull it to pieces.
+= 正负号告诉你松手后会怎样。如果 \(U>0\)，这组电荷会飞散。如果 \(U<0\)，它是**束缚的**（bound），要拆开它，你必须提供 \(|U|\)。
+
+\(U=\sum_{\text{pairs}}\frac{kq_iq_j}{r_{ij}}=\frac12\sum_i\sum_{j\ne i}\frac{kq_iq_j}{r_{ij}}\)
+= \(U=\sum_{\text{各对}}\frac{kq_iq_j}{r_{ij}}=\frac12\sum_i\sum_{j\ne i}\frac{kq_iq_j}{r_{ij}}\)
+
+Four charges \(+q\) at the corners of a square of side \(a\)
+= 边长为 \(a\) 的正方形，四个角上各有 \(+q\)
+
+Count the pairs first: four sides of length \(a\) and two diagonals of length \(\sqrt2\,a\). Each pair gives \(kq^2\) divided by its distance: \[U=\frac{kq^2}{a}\left(4+\frac{2}{\sqrt2}\right)=(4+\sqrt2)\frac{kq^2}{a}\approx5.41\,\frac{kq^2}{a}\]
+= 先数有几对：四条边长 \(a\)，两条对角线长 \(\sqrt2\,a\)。每一对贡献 \(kq^2\) 除以距离：\[U=\frac{kq^2}{a}\left(4+\frac{2}{\sqrt2}\right)=(4+\sqrt2)\frac{kq^2}{a}\approx5.41\,\frac{kq^2}{a}\]
+
+The energy is positive. Let go, and the four charges fly apart.
+= 能量是正的。一松手，四个电荷就飞散。
+
+A one-dimensional ionic crystal
+= 一维离子晶体
+
+A salt crystal holds together, although half of the ions around any ion repel it. A row of alternating charges shows why. The row has far too many pairs to list. But every ion sees the same surroundings, so it is enough to study one of them.
+= 盐的晶体很牢固，虽然任何一个离子周围有一半的离子在排斥它。一排正负相间的电荷就能说明原因。这一排里的对数多得列不完。但每个离子看到的环境都一样，所以研究其中一个就够了。
+
+Every ion sees the same surroundings, so it is enough to add up the terms for one of them.
+= 每个离子看到的环境都一样，所以只要把其中一个的各项加起来。
+
+**Pick one ion.** Its neighbors at distance \(na\), one on each side, have the sign \((-1)^n\) relative to it.
+= **选一个离子。** 距离 \(na\) 处的邻居左右各一个，相对于它的符号是 \((-1)^n\)。
+
+**Add their terms:** \[\frac{2ke^2}{a}\left(-1+\frac12-\frac13+\cdots\right) =-2\ln2\,\frac{ke^2}{a}\]
+= **把它们的项相加：** \[\frac{2ke^2}{a}\left(-1+\frac12-\frac13+\cdots\right) =-2\ln2\,\frac{ke^2}{a}\]
+
+**Multiply by \(N\) and halve,** because every pair was counted from both ends: \[U=-N\ln2\,\frac{ke^2}{a}\approx-0.693\,N\,\frac{ke^2}{a}\]
+= **乘以 \(N\) 再除以二，** 因为每一对都从两头各数了一次：\[U=-N\ln2\,\frac{ke^2}{a}\approx-0.693\,N\,\frac{ke^2}{a}\]
+
+**Check the sign.** It is negative, so the chain is bound. For the real three-dimensional NaCl lattice Purcell finds \(-0.874\,N\,ke^2/a\).
+= **检查符号。** 结果是负的，所以这条链是束缚的。对真实的三维 NaCl 晶格，Purcell 得到 \(-0.874\,N\,ke^2/a\)。
+
+**“A square of charges has four pairs.”** The four sides are easy to see, but the two diagonals are pairs as well. Four charges make six pairs.
+= **“正方形上的电荷有四对。”** 四条边很容易看到，但两条对角线也是电荷对。四个电荷有六对。
+
+**“Sum over all \(i\) and all \(j\).”** Then you meet every pair twice, once from each end. Divide by 2, or list each pair once.
+= **“对所有 \(i\) 和所有 \(j\) 求和。”** 这样每一对会碰到两次，两头各一次。要么除以 2，要么每一对只列一次。
+
+**“Energy goes as \(1/r^2\), like the force.”** Energy is force added up along a path, and the integral of \(1/r^2\) is \(1/r\).
+= **“能量和力一样，按 \(1/r^2\) 变化。”** 能量是力沿路径的累加，而 \(1/r^2\) 的积分是 \(1/r\)。
+
+**“Energy is positive.”** Two opposite charges have negative energy: you have to pay to separate them. Keep the signs of the charges.
+= **“能量是正的。”** 两个异种电荷的能量是负的：要付出代价才能把它们分开。要保留电荷的正负号。
+
+Energy of a set of charges
+= 一组电荷的能量
+
+\(\displaystyle U=\sum_{\text{pairs}}\frac{kq_iq_j}{r_{ij}}\), each pair once
+= \(\displaystyle U=\sum_{\text{各对}}\frac{kq_iq_j}{r_{ij}}\)，每一对只算一次
+
+pairs
+= 对数
+
+\(N(N-1)/2\); a square has 4 sides and 2 diagonals
+= \(N(N-1)/2\)；正方形有 4 条边和 2 条对角线
+
+sign
+= 符号
+
+\(U>0\) pushed together; \(U<0\) bound
+= \(U>0\) 是硬推到一起的；\(U<0\) 是束缚的
+
+it is the work to bring the charges in from infinity
+= 它是把电荷从无穷远搬来所做的功
+
+Crystal
+= 晶体
+
+one ion
+= 一个离子
+
+\(\displaystyle -2\ln2\,\frac{ke^2}{a}\) (alternating signs, both sides)
+= \(\displaystyle -2\ln2\,\frac{ke^2}{a}\)（正负相间，两边都算）
+
+all
+= 全部
+
+\(U=\frac12N\times\) (one ion) \(\displaystyle =-N\ln2\,\frac{ke^2}{a}\)
+= \(U=\frac12N\times\)（一个离子）\(\displaystyle =-N\ln2\,\frac{ke^2}{a}\)
+
+why ½
+= 为什么有 ½
+
+each pair belongs to two ions
+= 每一对属于两个离子
+
+Charges \(+q\), \(+q\) and \(-q\) sit at the corners of an equilateral triangle of side \(a\). Find the energy. Does it take work to pull the set apart?
+= 电荷 \(+q\)、\(+q\) 和 \(-q\) 位于边长为 \(a\) 的等边三角形的顶点。求能量。把它们拆开要做功吗？
+
+the sum over pairs
+= 对电荷对求和
+
+Three pairs, all at distance \(a\): one \((+,+)\) gives \(+kq^2/a\) and two \((+,-)\) give \(-2kq^2/a\). So \[U=-\frac{kq^2}{a}\]
+= 有三对，距离都是 \(a\)：一对 \((+,+)\) 贡献 \(+kq^2/a\)，两对 \((+,-)\) 贡献 \(-2kq^2/a\)。所以 \[U=-\frac{kq^2}{a}\]
+
+It is negative, so the set is bound: you must supply \(kq^2/a\) to take it apart completely.
+= 它是负的，所以这组电荷是束缚的：要把它完全拆开，必须提供 \(kq^2/a\)。
+
+Four charges of size \(q\) sit at the corners of a square of side \(a\), with signs alternating around the square: \(+,-,+,-\). Find the energy and compare it with four charges \(+q\).
+= 大小为 \(q\) 的四个电荷位于边长为 \(a\) 的正方形的四个角，绕正方形一圈正负相间：\(+,-,+,-\)。求能量，并和四个 \(+q\) 的情况比较。
+
+the worked example with signs
+= 带正负号的例题
+
+The four sides join opposite charges: \(-4kq^2/a\). The two diagonals join equal charges: \(+2kq^2/(\sqrt2a)\). So \[U=(-4+\sqrt2)\frac{kq^2}{a}=-2.59\,\frac{kq^2}{a}\]
+= 四条边连接异种电荷：\(-4kq^2/a\)。两条对角线连接同种电荷：\(+2kq^2/(\sqrt2a)\)。所以 \[U=(-4+\sqrt2)\frac{kq^2}{a}=-2.59\,\frac{kq^2}{a}\]
+
+With four \(+q\) it was \(+5.41\,kq^2/a\). Alternating signs put opposite charges next to each other, which is why ionic crystals hold together.
+= 四个 \(+q\) 时是 \(+5.41\,kq^2/a\)。正负相间让异种电荷紧挨在一起，离子晶体就是这样结合起来的。
+
+In a simple picture of the hydrogen atom the electron is 0.53 × 10^-10 m from the proton. How much energy, in joules and in electron volts (\(1\,\mathrm{eV}={1.602\times10^{-19}}\,\mathrm{J}\)), does it take to pull the two charges apart, starting and ending at rest?
+= 在氢原子的简单图像里，电子离质子 0.53 × 10^-10 m。把两个电荷拉开，开始和结束时都静止，需要多少能量？分别用焦耳和电子伏特（\(1\,\mathrm{eV}={1.602\times10^{-19}}\,\mathrm{J}\)）表示。
+
+one pair, with numbers
+= 一对电荷，代数字
+
+\(|U|=ke^2/r\) with \(ke^2={2.31\times10^{-28}}\,\mathrm{J{\cdot}m}\), so \[|U|=\frac{2.31\times10^{-28}}{0.53\times10^{-10}}={4.35\times10^{-18}}\,\mathrm{J}=27.2\,\mathrm{eV}\]
+= \(|U|=ke^2/r\)，其中 \(ke^2={2.31\times10^{-28}}\,\mathrm{J{\cdot}m}\)，所以 \[|U|=\frac{2.31\times10^{-28}}{0.53\times10^{-10}}={4.35\times10^{-18}}\,\mathrm{J}=27.2\,\mathrm{eV}\]
+
+The measured ionization energy is 13.6 eV, half of this. In the real atom the electron already has 13.6 eV of kinetic energy, so only half has to be supplied. (This goes beyond Purcell chapter 1.)
+= 测得的电离能是 13.6 eV，只有它的一半。在真实的原子里，电子已经有 13.6 eV 的动能，所以只需再提供一半。（这超出了 Purcell 第 1 章。）
+
+Part 2 · Purcell 1.7–1.8
+= 第 2 部分 · Purcell 1.7–1.8
+
+The electric field
+= 电场
+
+// ---------- The electric field and the dipole ----------
+
+The electric field and the dipole
+= 电场和偶极子
+
+Purcell 1.7 · Schey chapter I · point charges, field lines, and two opposite charges close together
+= Purcell 1.7 · Schey 第 I 章 · 点电荷、电场线，以及靠得很近的两个异种电荷
+
+Force per unit charge
+= 单位电荷受的力
+
+A weather map shows the wind at every point, whether or not a sailboat is there. The **electric field** \(\mathbf{E}\) is a map of this kind. At every point it tells you the force that a charge would feel there, per unit of charge.
+= 天气图标出每一点的风，不管那里有没有帆船。**电场**（electric field）\(\mathbf{E}\) 就是这样一张图。它告诉你，如果在某一点放上电荷，每单位电荷会受多大的力。
+
+\(\mathbf{E}\) points away from a positive charge and toward a negative one.
+= \(\mathbf{E}\) 背离正电荷，指向负电荷。
+
+To measure it, put a small test charge \(q\) at the point and divide: \(\mathbf{E}=\mathbf{F}/q\), in N/C. (This is the same unit as V/m.) One point charge makes the field \(E=kq/r^2\) along the line from the charge, outward if \(q\) is positive and inward if it is negative. For many charges, add the vectors.
+= 要测量它，就在那一点放一个很小的试探电荷 \(q\)，再相除：\(\mathbf{E}=\mathbf{F}/q\)，单位是 N/C。（和 V/m 是同一个单位。）一个点电荷产生的场是 \(E=kq/r^2\)，沿着从电荷出发的直线：\(q\) 为正时向外，为负时向内。电荷很多时，把矢量相加。
+
+Once you have the field you can forget the charges that made it. Any charge \(Q\) placed there feels \(\mathbf{F}=Q\mathbf{E}\). A positive charge is pushed along \(\mathbf{E}\), a negative one against it.
+= 一旦有了场，就可以忘掉产生它的电荷。放在那里的任何电荷 \(Q\) 受力 \(\mathbf{F}=Q\mathbf{E}\)。正电荷被推向 \(\mathbf{E}\) 的方向，负电荷被推向相反的方向。
+
+\(\mathbf{E}=\sum_i\frac{kq_i}{r_i^2}\,\hat{\mathbf{r}}_i\) and \(\mathbf{F}=Q\,\mathbf{E}\)
+= \(\mathbf{E}=\sum_i\frac{kq_i}{r_i^2}\,\hat{\mathbf{r}}_i\)，\(\mathbf{F}=Q\,\mathbf{E}\)
+
+The field 0.10 m from a 2.0 nC charge, and the force on an electron placed there
+= 离 2.0 nC 的电荷 0.10 m 处的场，以及放在那里的电子受的力
+
+First the field, without the electron: \[E=\frac{kq}{r^2}=\frac{({8.99\times10^{9}})({2.0\times10^{-9}})}{(0.10)^2}={1.80\times10^{3}}\,\mathrm{N/C}\] The charge is positive, so the field points away from it.
+= 先求没有电子时的场：\[E=\frac{kq}{r^2}=\frac{({8.99\times10^{9}})({2.0\times10^{-9}})}{(0.10)^2}={1.80\times10^{3}}\,\mathrm{N/C}\] 电荷是正的，所以场背离它。
+
+Now put in the electron. The force has the size \(eE={2.9\times10^{-16}}\,\mathrm{N}\). The electron is negative, so the force is against the field, toward the charge.
+= 现在放上电子。力的大小是 \(eE={2.9\times10^{-16}}\,\mathrm{N}\)。电子带负电，所以力和场的方向相反，指向电荷。
+
+Field lines
+= 电场线
+
+A field is an arrow at every point, and that is hard to draw. **Field lines** make a better picture: curves that follow the arrows.
+= 场在每一点都是一个箭头，这很难画。**电场线**（field lines）是更好的图：顺着箭头走的曲线。
+
+<strong>+q, +q:</strong> the field is zero midway
+= <strong>+q, +q：</strong>正中间场为零
+
+<strong>+q, −q:</strong> a dipole; lines run from + to −
+= <strong>+q, −q：</strong>偶极子；线从 + 到 −
+
+<strong>+q, −2q:</strong> half of the lines into −2q come from far away
+= <strong>+q, −2q：</strong>进入 −2q 的线有一半来自远处
+
+<strong>+q, +2q:</strong> the zero lies nearer the smaller charge
+= <strong>+q, +2q：</strong>零点更靠近较小的电荷
+
+The charges are at \(x=-d\) and \(x=+d\). An open circle marks a point where \(E=0\).
+= 电荷在 \(x=-d\) 和 \(x=+d\)。空心圆标出 \(E=0\) 的点。
+
+Four rules let you read them. The tangent to a line gives the direction of \(\mathbf{E}\). The number of lines on a charge is proportional to the charge, so crowded lines mean a strong field. Lines start on positive charges and end on negative ones, or run off to infinity. And lines never cross, because the field has only one direction at each point.
+= 有四条规则帮你读图。线的切线给出 \(\mathbf{E}\) 的方向。连在一个电荷上的线数和电荷成正比，所以线密的地方场强。线从正电荷出发，到负电荷结束，或者伸向无穷远。而且线从不相交，因为每一点的场只有一个方向。
+
+Look at the open circles. There the fields of the two charges are equally strong and point in opposite directions. Where that happens depends on the signs. For two charges of the same sign it is between them. For opposite signs and different sizes it is outside, on the side of the smaller one.
+= 看那些空心圆。在那里，两个电荷的场一样强，方向相反。这种点出现在哪里，取决于正负号。同号的两个电荷，它在两者之间。异号而大小不同时，它在外侧，在较小电荷的那一边。
+
+The electric dipole
+= 电偶极子
+
+Put \(+q\) and \(-q\) close together. The total charge is zero, so from far away you might expect no field at all. But the two charges are not at the same place, and their fields do not quite cancel. What is left is the field of a **dipole**. Many molecules are dipoles, water among them, so this case matters far beyond this unit.
+= 把 \(+q\) 和 \(-q\) 靠近放。总电荷是零，所以你可能以为从远处看根本没有场。但两个电荷不在同一个位置，它们的场没有完全抵消。剩下的就是**偶极子**（dipole）的场。许多分子都是偶极子，水就是其中之一，所以这种情形的用处远远超出这个单元。
+
+Far away, the field at A points along \(\mathbf{p}\) and the field at B points against it.
+= 在远处，A 点的场沿着 \(\mathbf{p}\)，B 点的场与它相反。
+
+The **dipole moment** \(\mathbf{p}=q\mathbf{l}\) measures how strong the dipole is: charge times separation, as a vector that points from \(-q\) to \(+q\).
+= **偶极矩**（dipole moment）\(\mathbf{p}=q\mathbf{l}\) 衡量偶极子有多强：电荷乘以间距，是一个从 \(-q\) 指向 \(+q\) 的矢量。
+
+On the axis, at A, both fields lie along the axis, and one is a little stronger because its charge is closer. With the expansion of [section 1](#s1), \[E_A=\frac{kq}{(z-l/2)^2}-\frac{kq}{(z+l/2)^2}\approx\frac{2kp}{z^3}\]
+= 在轴线上的 A 点，两个场都沿着轴，其中一个稍强，因为它的电荷更近。用[第 1 节](#s1)的展开，\[E_A=\frac{kq}{(z-l/2)^2}-\frac{kq}{(z+l/2)^2}\approx\frac{2kp}{z^3}\]
+
+On the bisector, at B, both charges are equally far away. The parts along the bisector cancel, and the parts along the axis add: \[E_B=2\cdot\frac{kq}{r^2+l^2/4}\cdot\frac{l/2}{\sqrt{r^2+l^2/4}}\approx\frac{kp}{r^3}\]
+= 在中垂线上的 B 点，两个电荷离得一样远。沿中垂线的分量抵消，沿轴的分量相加：\[E_B=2\cdot\frac{kq}{r^2+l^2/4}\cdot\frac{l/2}{\sqrt{r^2+l^2/4}}\approx\frac{kp}{r^3}\]
+
+Both fall as \(1/r^3\), one power faster than the field of a point charge. That is what the near cancellation costs.
+= 两者都按 \(1/r^3\) 减小，比点电荷的场快一个幂次。这就是几乎抵消的代价。
+
+Far from a dipole \(E=\frac{2kp}{r^3}\) on the axis, along \(\mathbf{p}\), and \(E=\frac{kp}{r^3}\) on the bisector, against \(\mathbf{p}\)
+= 离偶极子很远时，轴线上 \(E=\frac{2kp}{r^3}\)，沿着 \(\mathbf{p}\)；中垂线上 \(E=\frac{kp}{r^3}\)，与 \(\mathbf{p}\) 相反
+
+**“Every root of \(E=0\) is a point without field.”** The algebra does not know directions. Where both fields point the same way they cannot cancel, so a root there is false. Decide which region is possible before you solve.
+= **“\(E=0\) 的每个根都是场为零的点。”** 代数不懂方向。在两个场方向相同的地方，它们不可能抵消，所以那里的根是假的。求解之前先判断哪个区域有可能。
+
+**“An electron moves along \(\mathbf{E}\).”** The field is defined with a positive charge. An electron is pushed the other way.
+= **“电子沿着 \(\mathbf{E}\) 运动。”** 场是用正电荷定义的。电子被推向相反的方向。
+
+**“A dipole is made of charges, so its field falls as \(1/r^2\).”** Each of the two fields does. But they nearly cancel, and what is left falls as \(1/r^3\).
+= **“偶极子是由电荷组成的，所以它的场按 \(1/r^2\) 减小。”** 两个场各自是这样。但它们几乎抵消，剩下的按 \(1/r^3\) 减小。
+
+**“Field lines are the paths that charges follow.”** They show the direction of the force, not of the motion. A charge that is already moving sideways crosses them.
+= **“电场线是电荷走的路径。”** 它们表示力的方向，不是运动的方向。一个已经在横向运动的电荷会穿过电场线。
+
+The field
+= 电场
+
+definition
+= 定义
+
+\(\mathbf{E}=\mathbf{F}/q\), in N/C
+= \(\mathbf{E}=\mathbf{F}/q\)，单位 N/C
+
+point charge
+= 点电荷
+
+\(E=kq/r^2\), out of +, into −
+= \(E=kq/r^2\)，从 + 出来，进入 −
+
+many
+= 许多电荷
+
+add the vectors
+= 把矢量相加
+
+use
+= 用法
+
+\(\mathbf{F}=Q\mathbf{E}\); a negative charge goes against \(\mathbf{E}\)
+= \(\mathbf{F}=Q\mathbf{E}\)；负电荷逆着 \(\mathbf{E}\) 走
+
+tangent
+= 切线
+
+the direction of \(\mathbf{E}\)
+= \(\mathbf{E}\) 的方向
+
+crowded
+= 线密
+
+strong field
+= 强场
+
+ends
+= 端点
+
+from + to −, or to infinity
+= 从 + 到 −，或到无穷远
+
+never
+= 从不
+
+cross, or stop in empty space
+= 相交，或在空处中断
+
+Dipole
+= 偶极子
+
+moment
+= 偶极矩
+
+\(\mathbf{p}=q\mathbf{l}\), from − to +
+= \(\mathbf{p}=q\mathbf{l}\)，从 − 到 +
+
+axis
+= 轴线上
+
+\(2kp/r^3\), along \(\mathbf{p}\)
+= \(2kp/r^3\)，沿着 \(\mathbf{p}\)
+
+bisector
+= 中垂线上
+
+\(kp/r^3\), against \(\mathbf{p}\)
+= \(kp/r^3\)，与 \(\mathbf{p}\) 相反
+
+the two fields nearly cancel, so one more power of \(1/r\)
+= 两个场几乎抵消，所以多一个 \(1/r\) 的幂次
+
+Where is \(\mathbf{E}=0\)?
+= 哪里 \(\mathbf{E}=0\)？
+
+same signs
+= 同号
+
+between the charges, nearer the smaller one
+= 在两个电荷之间，靠近较小的一个
+
+opposite
+= 异号
+
+outside, on the side of the smaller one
+= 在外侧，较小电荷的那一边
+
+directions first, then set the two sizes equal
+= 先看方向，再让两个大小相等
+
+(a) Charges \(+q\) at \(x=0\) and \(+4q\) at \(x=d\). Where on the \(x\) axis is \(E=0\)? (b) Same, with \(-4q\) at \(x=d\).
+= (a) 电荷 \(+q\) 在 \(x=0\)，\(+4q\) 在 \(x=d\)。\(x\) 轴上哪里 \(E=0\)？(b) 同样的问题，但 \(-4q\) 在 \(x=d\)。
+
+the +q, +2q and +q, −2q drawings
+= +q, +2q 和 +q, −2q 的那两张图
+
+(a) The two fields point in opposite directions only between the charges, so only there can they cancel. Set the sizes equal: \[\frac{kq}{x^2}=\frac{4kq}{(d-x)^2}\] Take the root: \(d-x=2x\), so \(x=d/3\). The point is closer to the smaller charge.
+= (a) 两个场只在两个电荷之间方向相反，所以只有在那里才能抵消。让大小相等：\[\frac{kq}{x^2}=\frac{4kq}{(d-x)^2}\] 开方：\(d-x=2x\)，所以 \(x=d/3\)。这一点更靠近较小的电荷。
+
+(b) Now both fields between the charges point toward \(+x\), so there is no such point there. To the right of \(-4q\), the larger charge is also the closer one and always wins. That leaves the left side of \(+q\), at \(x=-s\): \[\frac{kq}{s^2}=\frac{4kq}{(d+s)^2}\] This gives \(d+s=2s\), so \(s=d\). The point is \(x=-d\).
+= (b) 现在两个电荷之间的场都指向 \(+x\)，所以那里没有这样的点。在 \(-4q\) 的右边，较大的电荷同时也离得更近，它总是占上风。剩下的就是 \(+q\) 的左边，在 \(x=-s\)：\[\frac{kq}{s^2}=\frac{4kq}{(d+s)^2}\] 得到 \(d+s=2s\)，所以 \(s=d\)。这一点是 \(x=-d\)。
+
+A proton starts from rest in a uniform field of 2.0 × 10^4 N/C. Find its acceleration and its speed after 1.0 cm. What would an electron do?
+= 一个质子在 2.0 × 10^4 N/C 的均匀电场中从静止开始运动。求它的加速度，以及走过 1.0 cm 后的速度。换成电子会怎样？
+
+\(\mathbf{F}=Q\mathbf{E}\) and motion with constant acceleration
+= \(\mathbf{F}=Q\mathbf{E}\) 和匀加速运动
+
+The force is \(eE={3.2\times10^{-15}}\,\mathrm{N}\) along \(\mathbf{E}\), so \[a=\frac{eE}{m_p}=\frac{3.2\times10^{-15}}{1.673\times10^{-27}}={1.9\times10^{12}}\,\mathrm{m/s^2}\] Then \(v=\sqrt{2ad}=\sqrt{2({1.9\times10^{12}})(0.010)}={2.0\times10^{5}}\,\mathrm{m/s}\).
+= 力是 \(eE={3.2\times10^{-15}}\,\mathrm{N}\)，沿着 \(\mathbf{E}\)，所以 \[a=\frac{eE}{m_p}=\frac{3.2\times10^{-15}}{1.673\times10^{-27}}={1.9\times10^{12}}\,\mathrm{m/s^2}\] 于是 \(v=\sqrt{2ad}=\sqrt{2({1.9\times10^{12}})(0.010)}={2.0\times10^{5}}\,\mathrm{m/s}\)。
+
+An electron feels a force of the same size against \(\mathbf{E}\). Its mass is 1836 times smaller, so its acceleration is 1836 times larger, 3.5 × 10^15 m/s^2.
+= 电子受的力大小相同，方向与 \(\mathbf{E}\) 相反。它的质量小 1836 倍，所以加速度大 1836 倍，是 3.5 × 10^15 m/s^2。
+
+Charges \(+q\), \(-2q\) and \(+q\) sit on the \(z\) axis at \(z=-a\), \(0\) and \(a\). Show that far out on the axis \[E\approx\frac{6kqa^2}{z^4}\] You need one more term of the expansion: \((1+x)^{-2}\approx1-2x+3x^2\).
+= 电荷 \(+q\)、\(-2q\) 和 \(+q\) 位于 \(z\) 轴上的 \(z=-a\)、\(0\) 和 \(a\)。证明在轴线上很远处 \[E\approx\frac{6kqa^2}{z^4}\] 需要多展开一项：\((1+x)^{-2}\approx1-2x+3x^2\)。
+
+two dipoles back to back · harder
+= 两个背靠背的偶极子 · 较难
+
+Add the three fields on the axis: \[E=kq\left[\frac{1}{(z-a)^2}+\frac{1}{(z+a)^2} -\frac{2}{z^2}\right]\] Factor out \(1/z^2\): \[E=\frac{kq}{z^2}\left[\left(1-\frac az\right)^{-2} +\left(1+\frac az\right)^{-2}-2\right]\]
+= 把轴线上的三个场相加：\[E=kq\left[\frac{1}{(z-a)^2}+\frac{1}{(z+a)^2} -\frac{2}{z^2}\right]\] 提出 \(1/z^2\)：\[E=\frac{kq}{z^2}\left[\left(1-\frac az\right)^{-2} +\left(1+\frac az\right)^{-2}-2\right]\]
+
+Expand with \(x=\mp a/z\). The constants add to \(2-2=0\), the terms in \(a/z\) cancel, and the squares add up to \(3a^2/z^2+3a^2/z^2=6a^2/z^2\). So \(E\approx6kqa^2/z^4\).
+= 用 \(x=\mp a/z\) 展开。常数项加起来是 \(2-2=0\)，\(a/z\) 的项抵消，平方项加起来是 \(3a^2/z^2+3a^2/z^2=6a^2/z^2\)。所以 \(E\approx6kqa^2/z^4\)。
+
+The set is two dipoles pointing in opposite directions. Each falls as \(1/z^3\) and they nearly cancel, which costs one more power.
+= 这组电荷是两个方向相反的偶极子。每个都按 \(1/z^3\) 减小，而它们又几乎抵消，这就再多一个幂次。
+
+// ---------- Continuous charge distributions ----------
+
+Continuous charge distributions
+= 连续分布的电荷
+
+Purcell 1.8 · the rod, the ring and the disk
+= Purcell 1.8 · 杆、圆环和圆盘
+
+A charged rod is just a great many point charges in a row. Superposition still holds, and the sum becomes an integral. One thing makes it harder than an ordinary integral: you are adding arrows, and arrows can cancel.
+= 带电的杆不过是排成一列的许许多多点电荷。叠加原理仍然成立，求和变成了积分。它只有一点比普通积分难：你加的是箭头，而箭头会互相抵消。
+
+\(\mathbf{E}=\int\frac{k\,dq}{r^2}\,\hat{\mathbf{r}}\), with \(r\) and \(\hat{\mathbf{r}}\) from the piece \(dq\) to the field point
+= \(\mathbf{E}=\int\frac{k\,dq}{r^2}\,\hat{\mathbf{r}}\)，其中 \(r\) 和 \(\hat{\mathbf{r}}\) 从小块 \(dq\) 指向场点
+
+**Choose \(dq\):** \(\lambda\,dx\), \(\sigma\,dA\) or \(\rho\,dV\), in coordinates that fit the shape.
+= **选 \(dq\)：** \(\lambda\,dx\)、\(\sigma\,dA\) 或 \(\rho\,dV\)，用适合这个形状的坐标。
+
+**Write the distance** from \(dq\) to the field point, and the components of \(\hat{\mathbf{r}}\).
+= **写出**从 \(dq\) 到场点的**距离**，以及 \(\hat{\mathbf{r}}\) 的分量。
+
+**Use symmetry** to see which components cancel.
+= **用对称性**看哪些分量抵消。
+
+**Integrate only the component that survives.**
+= **只对留下来的分量积分。**
+
+**Check the limits:** far away, and very large.
+= **检查极限：** 很远处，以及物体非常大时。
+
+Two integrals come up so often that it pays to have them ready: \[\int\frac{dx}{(x^2+b^2)^{3/2}}=\frac{x}{b^2\sqrt{x^2+b^2}}\] \[\int\frac{x\,dx}{(x^2+b^2)^{3/2}}=-\frac{1}{\sqrt{x^2+b^2}}\]
+= 有两个积分经常出现，值得随时备好：\[\int\frac{dx}{(x^2+b^2)^{3/2}}=\frac{x}{b^2\sqrt{x^2+b^2}}\] \[\int\frac{x\,dx}{(x^2+b^2)^{3/2}}=-\frac{1}{\sqrt{x^2+b^2}}\]
+
+A finite rod, on its perpendicular bisector
+= 有限长的杆，在它的中垂线上
+
+The rod shows all five steps at work. The field point sits beside its middle, at the distance \(y\).
+= 杆能把五个步骤都演示一遍。场点在杆的中点旁边，距离是 \(y\)。
+
+charge per length <tspan font-style="italic">λ</tspan>
+= 单位长度电荷 <tspan font-style="italic">λ</tspan>
+
+Pieces at \(x\) and \(-x\) pair up: their \(x\) components cancel, so only \(E_y\) survives.
+= \(x\) 和 \(-x\) 处的小块配成一对：它们的 \(x\) 分量抵消，只剩 \(E_y\)。
+
+Pair the piece at \(x\) with the piece at \(-x\). Their sideways parts cancel, and only the part pointing away from the rod is left. One piece gives \[dE_y=\frac{k\lambda\,dx}{x^2+y^2}\cdot\frac{y}{\sqrt{x^2+y^2}}\] The second factor is the cosine that picks out this part. Integrating from \(-a\) to \(a\), with the first formula above: \[E=\frac{2k\lambda a}{y\sqrt{y^2+a^2}}\]
+= 把 \(x\) 处的小块和 \(-x\) 处的小块配对。它们的横向分量抵消，只剩背离杆的分量。一个小块贡献 \[dE_y=\frac{k\lambda\,dx}{x^2+y^2}\cdot\frac{y}{\sqrt{x^2+y^2}}\] 第二个因子就是取出这个分量的余弦。从 \(-a\) 积到 \(a\)，用上面第一个公式：\[E=\frac{2k\lambda a}{y\sqrt{y^2+a^2}}\]
+
+Now test it. Make the rod very long, \(a\to\infty\), and \(E\to2k\lambda/y=\lambda/2\pi\epsilon_0y\). This is the **infinite line**, whose field falls only as \(1/y\). Go far away instead, \(y\gg a\), and \(E\to2k\lambda a/y^2=kQ/y^2\) with \(Q=2\lambda a\): a point charge. Both limits are as they should be.
+= 现在来检验。让杆变得很长，\(a\to\infty\)，则 \(E\to2k\lambda/y=\lambda/2\pi\epsilon_0y\)。这就是**无限长线**（infinite line），它的场只按 \(1/y\) 减小。反过来走到很远处，\(y\gg a\)，则 \(E\to2k\lambda a/y^2=kQ/y^2\)，其中 \(Q=2\lambda a\)：点电荷。两个极限都对。
+
+A ring, on its axis
+= 圆环，在它的轴线上
+
+The ring looks harder than the rod, but it is easier, because every piece of it is equally far from a point on the axis.
+= 圆环看起来比杆难，其实更简单，因为它的每一小块到轴上一点的距离都相等。
+
+total charge <tspan font-style="italic">Q</tspan>
+= 总电荷 <tspan font-style="italic">Q</tspan>
+
+Every piece of the ring is the same distance from P and makes the same angle with the axis.
+= 圆环的每一小块到 P 的距离都相同，与轴的夹角也相同。
+
+Nothing varies from piece to piece, so there is nothing to integrate. Each piece adds the same axial part, \[\frac{k\,dq}{z^2+R^2}\cdot\frac{z}{\sqrt{z^2+R^2}}\] and \(\int dq=Q\) finishes the job. The sideways parts cancel between opposite pieces.
+= 各个小块之间没有任何差别，所以没有什么要积分的。每块贡献相同的轴向分量 \[\frac{k\,dq}{z^2+R^2}\cdot\frac{z}{\sqrt{z^2+R^2}}\]，再用 \(\int dq=Q\) 就完成了。横向分量在相对的小块之间抵消。
+
+Look at the result in the box below. At the center the field is zero, because opposite pieces cancel completely. Far away it is \(kQ/z^2\). So there must be a peak in between. Setting the derivative to zero puts it at \(z=R/\sqrt2\), where \(E\approx0.385\,kQ/R^2\).
+= 看下面框里的结果。在中心，场是零，因为相对的小块完全抵消。很远处它是 \(kQ/z^2\)。所以中间一定有一个峰。令导数为零，峰在 \(z=R/\sqrt2\)，那里 \(E\approx0.385\,kQ/R^2\)。
+
+Ring on its axis: \(E_z=\frac{kQz}{(z^2+R^2)^{3/2}}\)
+= 圆环在轴线上：\(E_z=\frac{kQz}{(z^2+R^2)^{3/2}}\)
+
+A disk, built from rings
+= 圆盘，由圆环组成
+
+You do not have to start from points every time. A disk is a set of rings, and the ring you already know.
+= 不必每次都从点开始。圆盘是一组圆环，而圆环你已经会了。
+
+<tspan font-style="italic">E</tspan> in <tspan font-style="italic">kQ</tspan>/<tspan font-style="italic">R</tspan>²
+= <tspan font-style="italic">E</tspan>，单位 <tspan font-style="italic">kQ</tspan>/<tspan font-style="italic">R</tspan>²
+
+disk
+= 圆盘
+
+The same total charge \(Q\) as a point, a disk and a ring of radius \(R\): the field on the axis.
+= 同样的总电荷 \(Q\)，分别是点、圆盘和半径为 \(R\) 的圆环：轴线上的场。
+
+A ring of radius \(s\) and width \(ds\) carries \(dq=\sigma\,2\pi s\,ds\). Put it into the ring formula and add up, using \(2\pi k=1/(2\epsilon_0)\): \[E_z=2\pi k\sigma z\int_0^R\frac{s\,ds}{(z^2+s^2)^{3/2}}=\frac{\sigma}{2\epsilon_0}\left(1-\frac{z}{\sqrt{z^2+R^2}}\right)\]
+= 半径 \(s\)、宽 \(ds\) 的圆环带电 \(dq=\sigma\,2\pi s\,ds\)。代入圆环公式再相加，用 \(2\pi k=1/(2\epsilon_0)\)：\[E_z=2\pi k\sigma z\int_0^R\frac{s\,ds}{(z^2+s^2)^{3/2}}=\frac{\sigma}{2\epsilon_0}\left(1-\frac{z}{\sqrt{z^2+R^2}}\right)\]
+
+Close to the disk, \(z\ll R\), the fraction disappears and \(E\to\sigma/2\epsilon_0\). This is the field of an **infinite sheet**, and it does not depend on the distance at all. Far away, \(z\gg R\), the bracket is about \(R^2/2z^2\), and the field becomes \(kQ/z^2\) once more.
+= 靠近圆盘时，\(z\ll R\)，分数项消失，\(E\to\sigma/2\epsilon_0\)。这是**无限大平面**（infinite sheet）的场，它完全不随距离变化。很远处，\(z\gg R\)，括号约为 \(R^2/2z^2\)，场又变成 \(kQ/z^2\)。
+
+Disk on its axis: \(E_z=\frac{\sigma}{2\epsilon_0}\left(1-\frac{z}{\sqrt{z^2+R^2}}\right)\). Infinite sheet: \(E=\frac{\sigma}{2\epsilon_0}\)
+= 圆盘在轴线上：\(E_z=\frac{\sigma}{2\epsilon_0}\left(1-\frac{z}{\sqrt{z^2+R^2}}\right)\)。无限大平面：\(E=\frac{\sigma}{2\epsilon_0}\)
+
+How close must you be for a disk to look infinite?
+= 要离多近，圆盘才看起来像无限大？
+
+Take a disk of radius 10 cm and ask what fraction of \(\sigma/2\epsilon_0\) is left at the distance \(z\). The bracket gives it: \(1-z/\sqrt{z^2+R^2}\).
+= 取一个半径 10 cm 的圆盘，问在距离 \(z\) 处还剩下 \(\sigma/2\epsilon_0\) 的几分之几。括号就给出答案：\(1-z/\sqrt{z^2+R^2}\)。
+
+At 1.0 mm the fraction is 0.99, at 1.0 cm it is 0.90, and at 10 cm only 0.29. So “infinite” means that you are much closer to the sheet than to its edge.
+= 在 1.0 mm 处是 0.99，在 1.0 cm 处是 0.90，在 10 cm 处只有 0.29。所以“无限大”的意思是：你离平面的距离远小于离它边缘的距离。
+
+**“Integrate the size of \(d\mathbf{E}\).”** The small arrows point in different directions, and part of them cancels. Integrate one component.
+= **“对 \(d\mathbf{E}\) 的大小积分。”** 这些小箭头方向不同，有一部分会抵消。要对一个分量积分。
+
+**“A ring has a strong field at its center, because the charge is all around.”** For the same reason the field there is zero: every piece has an opposite one that cancels it.
+= **“圆环中心的场很强，因为四周都是电荷。”** 正是因为四周都是电荷，那里的场是零：每一小块都有对面的一块和它抵消。
+
+**“The formula on the axis is good enough nearby.”** It was built on the fact that all pieces are equally far away. Off the axis they are not.
+= **“轴线上的公式，在附近也够用。”** 它的前提是所有小块离得一样远。离开轴线就不是这样了。
+
+**“The field of an infinite sheet must get weaker with distance.”** Each piece does get weaker as you step back. But more of the sheet then pushes you nearly straight away, and the two effects cancel exactly.
+= **“无限大平面的场一定随距离减弱。”** 你后退时，每一小块的场确实变弱。但这时有更多的平面几乎正对着你推，两个效应恰好抵消。
+
+Recipe
+= 步骤
+
+Choose \(dq\).
+= 选 \(dq\)。
+
+Write the distance and the components of \(\hat{\mathbf{r}}\).
+= 写出距离和 \(\hat{\mathbf{r}}\) 的分量。
+
+Symmetry: what cancels?
+= 对称性：什么会抵消？
+
+Integrate what survives.
+= 对剩下的积分。
+
+Check far away and very large.
+= 检查很远处和非常大的情况。
+
+\(d\mathbf{E}\) is a vector, so you add components, never sizes
+= \(d\mathbf{E}\) 是矢量，所以加的是分量，永远不是大小
+
+Rod
+= 杆
+
+survives
+= 留下的
+
+\(E_y\); the \(x\) parts cancel in pairs
+= \(E_y\)；\(x\) 分量成对抵消
+
+result
+= 结果
+
+long
+= 很长
+
+far
+= 很远
+
+Ring
+= 圆环
+
+center
+= 中心
+
+largest
+= 最大
+
+at \(z=R/\sqrt2\)
+= 在 \(z=R/\sqrt2\)
+
+all pieces equally far and at the same angle
+= 所有小块一样远，角度也相同
+
+Disk
+= 圆盘
+
+build
+= 怎么拼
+
+rings, \(dq=\sigma\,2\pi s\,ds\)
+= 圆环，\(dq=\sigma\,2\pi s\,ds\)
+
+close
+= 很近
+
+\(\sigma/2\epsilon_0\), at any distance
+= \(\sigma/2\epsilon_0\)，与距离无关
+
+A rod of length \(L\) carries charge \(Q\) uniformly. Find \(E\) on the rod's axis, a distance \(d\) beyond one end. Check the limit \(d\gg L\).
+= 长 \(L\) 的杆均匀带电 \(Q\)。求杆的轴线上、一端外侧距离 \(d\) 处的 \(E\)。检查极限 \(d\gg L\)。
+
+the rod, seen end-on
+= 从端点方向看的杆
+
+Put the field point at \(x=0\) and the rod on \(d\le x\le d+L\). The fields of all pieces lie along the same line, so nothing cancels, and you can add their sizes: \[E=\int_d^{d+L}\frac{k\lambda\,dx}{x^2}=k\lambda\left(\frac1d-\frac1{d+L}\right)=\frac{kQ}{d(d+L)}\] The field points away from the rod if \(Q>0\).
+= 把场点放在 \(x=0\)，杆在 \(d\le x\le d+L\)。所有小块的场都在同一条直线上，所以没有东西抵消，可以直接把大小相加：\[E=\int_d^{d+L}\frac{k\lambda\,dx}{x^2}=k\lambda\left(\frac1d-\frac1{d+L}\right)=\frac{kQ}{d(d+L)}\] 如果 \(Q>0\)，场背离杆。
+
+For \(d\gg L\) the length \(L\) no longer matters, and \(E\to kQ/d^2\), as for a point charge.
+= 当 \(d\gg L\) 时，长度 \(L\) 不再重要，\(E\to kQ/d^2\)，和点电荷一样。
+
+Charge \(Q\) is spread uniformly over a semicircle of radius \(R\). Find \(E\) at the center of the circle.
+= 电荷 \(Q\) 均匀分布在半径为 \(R\) 的半圆上。求圆心处的 \(E\)。
+
+the ring recipe, on half a circle
+= 圆环的步骤，用在半个圆上
+
+The arc has the length \(\pi R\), so \(\lambda=Q/\pi R\). Measure the angle \(\theta\) from the symmetry axis, from \(-\pi/2\) to \(\pi/2\). A piece \(dq=\lambda R\,d\theta\) is at the distance \(R\) from the center.
+= 弧长是 \(\pi R\)，所以 \(\lambda=Q/\pi R\)。角度 \(\theta\) 从对称轴量起，从 \(-\pi/2\) 到 \(\pi/2\)。小块 \(dq=\lambda R\,d\theta\) 到圆心的距离是 \(R\)。
+
+Pieces at \(+\theta\) and \(-\theta\) cancel sideways. What is left is the part along the axis: \[E=\int_{-\pi/2}^{\pi/2}\frac{k\lambda R\,d\theta}{R^2}\cos\theta=\frac{2k\lambda}{R}=\frac{2kQ}{\pi R^2}\] This is \(0.64\,kQ/R^2\). It points away from the arc if \(Q>0\).
+= \(+\theta\) 和 \(-\theta\) 处的小块横向抵消。留下的是沿对称轴的分量：\[E=\int_{-\pi/2}^{\pi/2}\frac{k\lambda R\,d\theta}{R^2}\cos\theta=\frac{2k\lambda}{R}=\frac{2kQ}{\pi R^2}\] 也就是 \(0.64\,kQ/R^2\)。如果 \(Q>0\)，它背离圆弧。
+
+(a) A thin hemispherical shell of radius \(R\) carries uniform \(\sigma\). Find \(E\) at the center of its flat opening. (b) Use (a) to find \(E\) at the center of the flat face of a solid hemisphere with uniform \(\rho\).
+= (a) 半径为 \(R\) 的薄半球壳，面电荷密度 \(\sigma\) 均匀。求它平整开口中心处的 \(E\)。(b) 用 (a) 求实心半球平面中心处的 \(E\)，体电荷密度 \(\rho\) 均匀。
+
+Purcell 1.12 and 1.50 · harder
+= Purcell 1.12 和 1.50 · 较难
+
+(a) Slice the shell into rings. The ring at the angle \(\theta\) from the symmetry axis carries \(dq=\sigma\,2\pi R^2\sin\theta\,d\theta\), and all of it is at the distance \(R\) from the center. The part of its field along the axis is \(k\,dq\cos\theta/R^2\), so \[E=\int_0^{\pi/2}2\pi k\sigma\sin\theta\cos\theta\,d\theta=\pi k\sigma=\frac{\sigma}{4\epsilon_0}\]
+= (a) 把球壳切成圆环。与对称轴成 \(\theta\) 角的圆环带电 \(dq=\sigma\,2\pi R^2\sin\theta\,d\theta\)，它的每一处到中心的距离都是 \(R\)。它的场沿轴的分量是 \(k\,dq\cos\theta/R^2\)，所以 \[E=\int_0^{\pi/2}2\pi k\sigma\sin\theta\cos\theta\,d\theta=\pi k\sigma=\frac{\sigma}{4\epsilon_0}\]
+
+(b) The solid hemisphere is a stack of such shells. The one with radius \(r\) and thickness \(dr\) has \(\sigma=\rho\,dr\). By (a) it adds \(\rho\,dr/4\epsilon_0\), whatever its radius. So \[E=\int_0^R\frac{\rho\,dr}{4\epsilon_0}=\frac{\rho R}{4\epsilon_0}\]
+= (b) 实心半球是由这样的壳叠成的。半径 \(r\)、厚 \(dr\) 的那一层有 \(\sigma=\rho\,dr\)。由 (a)，不管半径多大，它都贡献 \(\rho\,dr/4\epsilon_0\)。所以 \[E=\int_0^R\frac{\rho\,dr}{4\epsilon_0}=\frac{\rho R}{4\epsilon_0}\]
+
+Both fields point along the axis, away from the dome if the charge is positive.
+= 两个场都沿着轴，电荷为正时背离穹顶。
+
+Part 3 · Purcell 1.9–1.15
+= 第 3 部分 · Purcell 1.9–1.15
+
+Gauss's law and field energy
+= 高斯定律和场的能量
+
+// ---------- Flux ----------
+
+Flux
+= 通量
+
+Purcell 1.9–1.10 · Schey pages 11–37 · how much field passes through a surface
+= Purcell 1.9–1.10 · Schey 第 11–37 页 · 有多少场穿过一个面
+
+Flux through a surface
+= 穿过一个面的通量
+
+Hold a hoop in a stream. How much water passes through depends on the speed, on the size of the hoop, and on how you tilt it. **Flux** is the same idea for the electric field, although nothing really flows.
+= 把一个圈放进溪流里。穿过它的水有多少，取决于流速、圈的大小，以及圈怎样倾斜。**通量**（flux）对电场来说是同一个想法，虽然并没有东西真的在流动。
+
+area <tspan font-style="italic">A</tspan>
+= 面积 <tspan font-style="italic">A</tspan>
+
+Only the part of \(\mathbf{E}\) along \(\hat{\mathbf{n}}\), \(E\cos\theta\), carries field through the patch.
+= 只有 \(\mathbf{E}\) 沿 \(\hat{\mathbf{n}}\) 的分量 \(E\cos\theta\)，才让场穿过这一小片面。
+
+The tilt is measured by the **normal** \(\hat{\mathbf{n}}\), the direction straight out of the surface. Only the part of \(\mathbf{E}\) along the normal, \(E\cos\theta\), passes through. It is convenient to give area a direction too: \(d\mathbf{A}=\hat{\mathbf{n}}\,dA\). The flux is then \(\int\mathbf{E}\cdot d\mathbf{A}\). For a uniform field and a flat patch it is simply \(EA\cos\theta\).
+= 倾斜的程度用**法线**（normal）\(\hat{\mathbf{n}}\) 来量，也就是垂直于面向外的方向。只有 \(\mathbf{E}\) 沿法线的分量 \(E\cos\theta\) 穿过去。给面积也规定一个方向会很方便：\(d\mathbf{A}=\hat{\mathbf{n}}\,dA\)。于是通量是 \(\int\mathbf{E}\cdot d\mathbf{A}\)。对均匀的场和平面，它就是 \(EA\cos\theta\)。
+
+A **closed** surface is one that has an inside, such as a sphere or a box. Its normal always points outward, so lines that leave count as positive and lines that enter as negative. In pictures, the flux is the number of field lines through the surface.
+= **闭合面**（closed surface）是有内部的面，比如球面或盒子。它的法线总是向外，所以穿出的线算正，穿入的线算负。在图上，通量就是穿过这个面的电场线数目。
+
+\(\Phi=\int_S\mathbf{E}\cdot d\mathbf{A}\); uniform field, flat patch: \(\Phi=EA\cos\theta\)
+= \(\Phi=\int_S\mathbf{E}\cdot d\mathbf{A}\)；均匀的场、平面：\(\Phi=EA\cos\theta\)
+
+\(E=300\,\mathrm{N/C}\) through a 0.20 m × 0.10 m patch whose normal is 60° from \(\mathbf{E}\)
+= \(E=300\,\mathrm{N/C}\) 穿过 0.20 m × 0.10 m 的一片面，法线与 \(\mathbf{E}\) 成 60°
+
+The field is uniform and the patch is flat, so \(\Phi=EA\cos\theta\). The area is \(0.20\times0.10=0.020\,\mathrm{m^2}\), and the angle is already measured from the normal. So \(\Phi=(300)(0.020)\cos60^\circ=3.0\,\mathrm{N{\cdot}m^2/C}\).
+= 场是均匀的，面是平的，所以 \(\Phi=EA\cos\theta\)。面积是 \(0.20\times0.10=0.020\,\mathrm{m^2}\)，角度已经是从法线量起的。所以 \(\Phi=(300)(0.020)\cos60^\circ=3.0\,\mathrm{N{\cdot}m^2/C}\)。
+
+A patch that faces the field squarely would catch twice as much.
+= 正对着场的一片面会接到两倍的通量。
+
+The flux of a point charge
+= 点电荷的通量
+
+The rest of this unit rests on one surprising fact. Wrap a point charge in a closed surface of any size and shape, and the flux is always the same.
+= 这个单元余下的内容都建立在一个惊人的事实上。用任何大小、任何形状的闭合面把点电荷包起来，通量总是一样。
+
+area ∝ <tspan font-style="italic">r</tspan>²
+= 面积 ∝ <tspan font-style="italic">r</tspan>²
+
+tilted: larger area,
+= 倾斜：面积更大，
+
+but only <tspan font-style="italic">E</tspan> cos <tspan font-style="italic">θ</tspan> counts
+= 但只有 <tspan font-style="italic">E</tspan> cos <tspan font-style="italic">θ</tspan> 起作用
+
+A thin cone of field lines passes through every surface that cuts it, near or far, straight or tilted.
+= 一细锥电场线会穿过每个截住它的面，不管远近，不管正对还是倾斜。
+
+Start with a sphere centered on the charge. The field has the same size everywhere on it, so \[\Phi=\frac{kq}{r^2}\cdot4\pi r^2=4\pi kq=\frac{q}{\epsilon_0}\] The radius has canceled.
+= 先取以电荷为中心的球面。球面上场的大小处处相同，所以 \[\Phi=\frac{kq}{r^2}\cdot4\pi r^2=4\pi kq=\frac{q}{\epsilon_0}\] 半径约掉了。
+
+For any other shape, split space into thin cones that start at the charge. Farther out a cone covers a larger area, growing as \(r^2\), while the field falls as \(1/r^2\). A tilted cut is larger by \(1/\cos\theta\), but it catches only \(E\cos\theta\). So a cone carries the same flux through every surface that cuts it.
+= 对其他任何形状，把空间分成许多从电荷出发的细锥。越往外，锥覆盖的面积越大，按 \(r^2\) 增大，而场按 \(1/r^2\) 减小。倾斜的截面大了 \(1/\cos\theta\) 倍，但它只接到 \(E\cos\theta\)。所以一个锥穿过每个截住它的面时，通量都相同。
+
+If the charge is outside, every line that enters also leaves, and the net flux is zero. All of this depends on the exact power 2 in Coulomb's law. With any other power the radius would not cancel.
+= 如果电荷在外面，每条进来的线也会出去，净通量为零。这一切都取决于库仑定律里的幂次恰好是 2。换成别的幂次，半径就约不掉。
+
+\(\oint\mathbf{E}\cdot d\mathbf{A}=\frac{q}{\epsilon_0}\) if \(q\) is inside, and \(0\) if it is outside
+= \(\oint\mathbf{E}\cdot d\mathbf{A}=\frac{q}{\epsilon_0}\)，如果 \(q\) 在里面；\(0\)，如果它在外面
+
+A charge of 1.0 nC inside a closed surface of any shape
+= 1.0 nC 的电荷在任意形状的闭合面里
+
+You do not need the shape. The flux is \[\Phi=\frac{q}{\epsilon_0}=\frac{1.0\times10^{-9}}{8.85\times10^{-12}}=113\,\mathrm{N{\cdot}m^2/C}\]
+= 不需要知道形状。通量是 \[\Phi=\frac{q}{\epsilon_0}=\frac{1.0\times10^{-9}}{8.85\times10^{-12}}=113\,\mathrm{N{\cdot}m^2/C}\]
+
+A second charge outside the surface would change the field on it, but not this number.
+= 面外的第二个电荷会改变面上的场，但不会改变这个数。
+
+**“\(\theta\) is the angle between the field and the surface.”** It is the angle with the normal. A field that grazes the surface has \(\theta=90^\circ\) and no flux.
+= **“\(\theta\) 是场和面之间的夹角。”** 它是场和法线的夹角。贴着面掠过的场有 \(\theta=90^\circ\)，没有通量。
+
+**“Zero flux means zero field.”** It means that as much comes in as goes out. A box in a uniform field has zero flux and a field everywhere.
+= **“通量为零就是场为零。”** 它的意思是进来多少就出去多少。均匀场里的盒子通量为零，但处处有场。
+
+**“A bigger surface catches more flux.”** The field on it is weaker in the same proportion. Only the charge inside counts.
+= **“更大的面接到更多通量。”** 面上的场按同样的比例变弱。只有里面的电荷算数。
+
+**“A charge outside does nothing to the surface.”** It does change the field on the surface. Only its *net* flux is zero.
+= **“外面的电荷对这个面没有影响。”** 它会改变面上的场。为零的只是它的*净*通量。
+
+\(\displaystyle \Phi=\int\mathbf{E}\cdot d\mathbf{A}\); flat patch: \(EA\cos\theta\)
+= \(\displaystyle \Phi=\int\mathbf{E}\cdot d\mathbf{A}\)；平面：\(EA\cos\theta\)
+
+angle
+= 角度
+
+between \(\mathbf{E}\) and the normal
+= \(\mathbf{E}\) 与法线之间
+
+closed
+= 闭合面
+
+normal outward; out is +, in is −
+= 法线向外；出是 +，入是 −
+
+means
+= 含义
+
+how many field lines pass through
+= 有多少电场线穿过
+
+Point charge
+= 点电荷
+
+inside
+= 在里面
+
+\(q/\epsilon_0\), any shape, any size
+= \(q/\epsilon_0\)，任何形状，任何大小
+
+outside
+= 在外面
+
+0; what goes in comes out
+= 0；进来的都会出去
+
+area grows as \(r^2\), field falls as \(1/r^2\)
+= 面积按 \(r^2\) 增大，场按 \(1/r^2\) 减小
+
+A uniform field of 500 N/C points along \(+x\). Find the flux through (a) a 0.20 m × 0.20 m square lying in the \(yz\) plane; (b) the same square turned until its normal makes 40° with \(x\); (c) a closed cube of side 0.20 m.
+= 500 N/C 的均匀场沿 \(+x\) 方向。求穿过下列面的通量：(a) 位于 \(yz\) 平面内、0.20 m × 0.20 m 的正方形；(b) 同一个正方形，转到法线与 \(x\) 成 40°；(c) 边长 0.20 m 的闭合立方体。
+
+the flat patch
+= 平面
+
+(a) The normal is along \(\mathbf{E}\): \(\Phi=(500)(0.040)=20\,\mathrm{N{\cdot}m^2/C}\).
+= (a) 法线沿着 \(\mathbf{E}\)：\(\Phi=(500)(0.040)=20\,\mathrm{N{\cdot}m^2/C}\)。
+
+(c) **0.** What enters one face leaves through the opposite one, and there is no charge inside. The field itself is not zero.
+= (c) **0。** 从一个面进来的，从对面出去，里面没有电荷。场本身并不是零。
+
+(a) A charge \(q\) sits at the center of a cube. What is the flux through one face? (b) Now \(q\) sits at one corner of the cube. What is the flux through the whole cube, and through each face?
+= (a) 电荷 \(q\) 在立方体的中心。穿过一个面的通量是多少？(b) 现在 \(q\) 在立方体的一个角上。穿过整个立方体的通量是多少？穿过每个面的呢？
+
+flux and symmetry
+= 通量和对称性
+
+(a) The whole cube catches \(q/\epsilon_0\). Its six faces are alike, so each one gets \(q/(6\epsilon_0)\).
+= (a) 整个立方体接到 \(q/\epsilon_0\)。六个面都一样，所以每个面得到 \(q/(6\epsilon_0)\)。
+
+(b) Stack eight equal cubes around that corner. Now \(q\) is at the center of a cube twice as large, and the eight small cubes share \(q/\epsilon_0\) equally. So our cube gets \(q/(8\epsilon_0)\).
+= (b) 在这个角周围堆八个相同的立方体。现在 \(q\) 在一个大一倍的立方体的中心，八个小立方体平分 \(q/\epsilon_0\)。所以我们的立方体得到 \(q/(8\epsilon_0)\)。
+
+The three faces that meet at the corner contain the field lines from \(q\). The field runs along them, so their flux is 0. The three far faces share the rest equally, \(q/(24\epsilon_0)\) each.
+= 在那个角相交的三个面里就包含从 \(q\) 出发的电场线。场沿着这些面走，所以它们的通量是 0。较远的三个面平分其余的通量，每个是 \(q/(24\epsilon_0)\)。
+
+A charge \(q\) sits on the axis of a disk of radius \(R\), a distance \(d\) from its center. Show that the flux through the disk is \[\frac{q}{2\epsilon_0}\left(1-\frac{d}{\sqrt{d^2+R^2}}\right)\] and check \(R\to\infty\).
+= 电荷 \(q\) 在半径为 \(R\) 的圆盘的轴线上，离圆心 \(d\)。证明穿过圆盘的通量是 \[\frac{q}{2\epsilon_0}\left(1-\frac{d}{\sqrt{d^2+R^2}}\right)\]，并检查 \(R\to\infty\)。
+
+Purcell 1.15 · harder
+= Purcell 1.15 · 较难
+
+At distance \(s\) from the center of the disk the field is \(kq/(d^2+s^2)\), and the cosine of its angle with the normal is \(d/\sqrt{d^2+s^2}\). Add up flat rings: \[\Phi=\int_0^R\frac{kq\,d}{(d^2+s^2)^{3/2}}\,2\pi s\,ds=2\pi kq\,d\left[-\frac{1}{\sqrt{d^2+s^2}}\right]_0^R\]
+= 离圆盘中心 \(s\) 处，场是 \(kq/(d^2+s^2)\)，它与法线夹角的余弦是 \(d/\sqrt{d^2+s^2}\)。把扁平圆环加起来：\[\Phi=\int_0^R\frac{kq\,d}{(d^2+s^2)^{3/2}}\,2\pi s\,ds=2\pi kq\,d\left[-\frac{1}{\sqrt{d^2+s^2}}\right]_0^R\]
+
+With \(2\pi k=1/(2\epsilon_0)\) this is \[\Phi=\frac{q}{2\epsilon_0}\left(1-\frac{d}{\sqrt{d^2+R^2}}\right)\]
+= 用 \(2\pi k=1/(2\epsilon_0)\)，这就是 \[\Phi=\frac{q}{2\epsilon_0}\left(1-\frac{d}{\sqrt{d^2+R^2}}\right)\]
+
+For \(R\to\infty\) it is \(q/2\epsilon_0\): an infinite plane catches exactly half of the lines, as it must.
+= 当 \(R\to\infty\) 时它是 \(q/2\epsilon_0\)：无限大平面正好接到一半的电场线，也只能如此。
+
+// ---------- Gauss's law ----------
+
+Gauss's law
+= 高斯定律
+
+Purcell 1.10–1.13 · spheres, long lines and wide sheets
+= Purcell 1.10–1.13 · 球、长线和宽平面
+
+The law, and how to use it
+= 这条定律，以及怎样用它
+
+[Section 6](#s6) said that a charge inside a closed surface adds \(q/\epsilon_0\) to the flux, and a charge outside adds nothing. Many charges simply add. That is **Gauss's law**.
+= [第 6 节](#s6)说过，闭合面里的电荷给通量贡献 \(q/\epsilon_0\)，外面的电荷没有贡献。许多电荷的贡献直接相加。这就是**高斯定律**（Gauss's law）。
+
+\(\oint_S\mathbf{E}\cdot d\mathbf{A}=\frac{Q_{\mathrm{enc}}}{\epsilon_0}\) for every closed surface \(S\)
+= \(\oint_S\mathbf{E}\cdot d\mathbf{A}=\frac{Q_{\mathrm{enc}}}{\epsilon_0}\)，对每个闭合面 \(S\) 都成立
+
+It holds for every closed surface, always. But it *gives you* \(E\) only when you can take \(E\) out of the integral, and this needs a lot of symmetry: a sphere, an infinitely long cylinder, or an infinite plane. For a cube or a short rod the law is still true, but it tells you only the total flux, not the field at a point.
+= 它对每个闭合面都成立，永远成立。但只有当你能把 \(E\) 提到积分外面时，它才能*给出* \(E\)，而这需要很高的对称性：球、无限长圆柱或无限大平面。对立方体或短杆，定律仍然正确，但它只告诉你总通量，不告诉你某一点的场。
+
+When the symmetry is there, five moves give the field:
+= 有了对称性，五步就能求出场：
+
+**Symmetry:** state the direction of \(\mathbf{E}\) and what it can depend on.
+= **对称性：** 说清 \(\mathbf{E}\) 的方向，以及它可能跟什么有关。
+
+**Gaussian surface:** choose one on which \(\mathbf{E}\) is perpendicular with a constant size, or parallel to the surface.
+= **高斯面：** 选一个面，让 \(\mathbf{E}\) 在上面要么垂直且大小不变，要么与面平行。
+
+**Flux:** \(E\) times the area where \(\mathbf{E}\) is perpendicular; zero where it is parallel.
+= **通量：** \(E\) 乘以 \(\mathbf{E}\) 垂直穿过的面积；平行的地方为零。
+
+**Enclosed charge:** only what is inside \(S\).
+= **包住的电荷：** 只算 \(S\) 里面的。
+
+**Solve for \(E\).**
+= **解出 \(E\)。**
+
+The argument
+= 论证
+
+Why must the field of a spherically symmetric charge be radial, and depend only on \(r\)?
+= 为什么球对称电荷的场必定沿径向，而且只跟 \(r\) 有关？
+
+Suppose \(\mathbf{E}\) had a sideways part at some point P. Rotate the whole charge about the line from the center through P. The charge looks exactly the same afterwards, so the field must be the same too. But the sideways part has turned with it. Both can be true only if the sideways part is zero.
+= 假设 \(\mathbf{E}\) 在某点 P 有横向分量。让整个电荷绕着从球心穿过 P 的直线转动。转完后电荷看起来完全一样，所以场也必须一样。但横向分量已经跟着转了。只有横向分量为零，两者才能同时成立。
+
+Rotations about the center also carry any point of a sphere to any other point of it without changing the charge. So \(E\) has the same size everywhere on the sphere: it depends only on \(r\).
+= 绕球心的转动还能把球面上任何一点带到另外任何一点，而不改变电荷。所以 \(E\) 在球面上处处大小相同：它只跟 \(r\) 有关。
+
+Spherical symmetry
+= 球对称
+
+Take any charge that looks the same from every direction: a ball, a shell, or a ball whose density depends only on the distance from the center. The surface to choose is a sphere of radius \(r\) around the same center.
+= 取任何从各个方向看都一样的电荷：球、球壳，或者密度只跟到球心的距离有关的球。要选的面是绕同一个球心、半径为 \(r\) 的球面。
+
+Gaussian
+= 高斯
+
+sphere
+= 球面
+
+Only the charge inside the dashed sphere counts.
+= 只有虚线球面里的电荷算数。
+
+uniform ball
+= 均匀球
+
+thin shell: 0 inside
+= 薄壳：里面为 0
+
+all three: <tspan font-style="italic">kQ</tspan>/<tspan font-style="italic">r</tspan>²
+= 三种都是：<tspan font-style="italic">kQ</tspan>/<tspan font-style="italic">r</tspan>²
+
+Three balls or shells with the same \(Q\) and \(R\).
+= 三个 \(Q\) 和 \(R\) 都相同的球或球壳。
+
+On it the field is perpendicular and has one size, so \(E\cdot4\pi r^2=Q_{\mathrm{enc}}/\epsilon_0\), or \[E(r)=\frac{kQ_{\mathrm{enc}}(r)}{r^2}\]
+= 在它上面场是垂直的，大小只有一个，所以 \(E\cdot4\pi r^2=Q_{\mathrm{enc}}/\epsilon_0\)，即 \[E(r)=\frac{kQ_{\mathrm{enc}}(r)}{r^2}\]
+
+Outside, all of the charge is enclosed, and it acts as if it sat at the center. That is why a charged ball can be treated as a point. Inside, only the charge closer to the center than you are counts. In a hollow shell there is none, so the field there is zero.
+= 在外面，全部电荷都被包住，它的作用就像集中在球心一样。所以带电球可以当作一个点。在里面，只有比你更靠近球心的电荷算数。空心球壳里没有电荷，所以那里场为零。
+
+Charge \(Q\), radius \(R\)
+= 电荷 \(Q\)，半径 \(R\)
+
+\(Q_{\mathrm{enc}}\) for \(r<R\)
+= \(r<R\) 时的 \(Q_{\mathrm{enc}}\)
+
+Field inside
+= 内部的场
+
+Field outside
+= 外部的场
+
+A long line of charge
+= 一条长长的带电线
+
+In [section 5](#s5) the infinite line took an integral and a limit. Now it takes one line.
+= 在[第 5 节](#s5)里，求无限长线的场要一个积分和一个极限。现在只要一行。
+
+The field crosses only the curved side of the cylinder. Through the two ends the flux is zero.
+= 场只穿过圆柱的侧面。穿过两个端面的通量为零。
+
+By symmetry \(\mathbf{E}\) points straight away from the line and depends only on the distance \(r\). So choose a cylinder around the line, with radius \(r\) and any length \(L\). Nothing passes through its flat ends, because there the field runs along the surface. The curved side gives \(E\cdot2\pi rL=\lambda L/\epsilon_0\). The length \(L\) cancels, as it must, because you made it up.
+= 由对称性，\(\mathbf{E}\) 垂直背离这条线，只跟距离 \(r\) 有关。所以选一个绕着线的圆柱，半径 \(r\)，长度 \(L\) 随意。没有场穿过它的平端面，因为那里场沿着面走。侧面给出 \(E\cdot2\pi rL=\lambda L/\epsilon_0\)。长度 \(L\) 约掉了，也必须约掉，因为它是你随便取的。
+
+Infinite line: \(E=\frac{\lambda}{2\pi\epsilon_0r}=\frac{2k\lambda}{r}\)
+= 无限长线：\(E=\frac{\lambda}{2\pi\epsilon_0r}=\frac{2k\lambda}{r}\)
+
+\(\lambda=2.0\,\mathrm{nC/m}\), at \(r=5.0\,\mathrm{cm}\)
+= \(\lambda=2.0\,\mathrm{nC/m}\)，在 \(r=5.0\,\mathrm{cm}\) 处
+
+If the wire is much longer than 5.0 cm, you can treat it as infinite: \[E=\frac{2k\lambda}{r}=\frac{2({8.99\times10^{9}})({2.0\times10^{-9}})}{0.050}={7.2\times10^{2}}\,\mathrm{N/C}\] The field points away from the wire.
+= 如果导线比 5.0 cm 长得多，就可以当作无限长：\[E=\frac{2k\lambda}{r}=\frac{2({8.99\times10^{9}})({2.0\times10^{-9}})}{0.050}={7.2\times10^{2}}\,\mathrm{N/C}\] 场背离导线。
+
+At 10 cm it is half as strong, not a quarter, because the field of a line falls only as \(1/r\).
+= 在 10 cm 处它是一半，而不是四分之一，因为线的场只按 \(1/r\) 减小。
+
+A sheet, two sheets, and the jump
+= 一个平面、两个平面和跳变
+
+For a wide flat sheet the surface to choose is a **pillbox**, a flat can that sticks out on both sides.
+= 对很大的平面，要选的面是一个**扁盒子**（pillbox），一个两边都伸出来的扁圆盒。
+
+cap <tspan font-style="italic">A</tspan>
+= 端面 <tspan font-style="italic">A</tspan>
+
+One sheet: flux leaves through both caps of the pillbox.
+= 一个平面：通量从扁盒子的两个端面穿出。
+
+Two sheets: the fields add between them and cancel outside.
+= 两个平面：场在它们之间相加，在外面抵消。
+
+The field leaves through both caps, so \(2EA=\sigma A/\epsilon_0\) and \(E=\sigma/2\epsilon_0\) on each side. The height of the can plays no role, so the field is the same at every distance. The disk already suggested this.
+= 场从两个端面穿出，所以 \(2EA=\sigma A/\epsilon_0\)，每一侧 \(E=\sigma/2\epsilon_0\)。盒子的高度不起作用，所以不管距离多远，场都一样。圆盘的结果已经暗示了这一点。
+
+Put a second sheet with \(-\sigma\) next to the first. Between them the two fields point the same way and add up to \(\sigma/\epsilon_0\). Outside they cancel. This is the capacitor of Unit 3.
+= 在第一个平面旁边放上第二个，面电荷密度 \(-\sigma\)。两者之间，两个场方向相同，加起来是 \(\sigma/\epsilon_0\)。外面则抵消。这就是第 3 单元的电容器。
+
+The pillbox holds one more result. Shrink its height to zero at *any* charged surface, flat or curved. The sides drop out, and you find that the normal part of \(\mathbf{E}\) **jumps** by \(\sigma/\epsilon_0\) from one side to the other.
+= 扁盒子还藏着一个结果。在*任何*带电面上，不管平的还是弯的，把它的高度缩到零。侧面的贡献消失，于是你发现 \(\mathbf{E}\) 的法向分量从一侧到另一侧**跳变**（jump）了 \(\sigma/\epsilon_0\)。
+
+Sheet: \(E=\frac{\sigma}{2\epsilon_0}\). Across any charged surface: \(E_{\perp,\text{above}}-E_{\perp,\text{below}}=\frac{\sigma}{\epsilon_0}\)
+= 平面：\(E=\frac{\sigma}{2\epsilon_0}\)。穿过任何带电面：\(E_{\perp,\text{上}}-E_{\perp,\text{下}}=\frac{\sigma}{\epsilon_0}\)
+
+**“Start with \(E\cdot4\pi r^2\).”** This step is allowed only after the symmetry argument. Without it you do not know that \(E\) has one size on the sphere.
+= **“一上来就写 \(E\cdot4\pi r^2\)。”** 只有做完对称性论证，才可以走这一步。没有它，你就不知道 \(E\) 在球面上大小处处相同。
+
+**“Gauss's law gives the field of a cube.”** The law holds for a cube, but \(E\) varies over every surface you could choose, and you cannot take it out of the integral.
+= **“高斯定律能给出立方体的场。”** 定律对立方体成立，但在你能选的每个面上 \(E\) 都在变，没法把它提到积分外面。
+
+**“Inside the ball, all of \(Q\) counts.”** Only the charge inside your sphere of radius \(r\) does. The rest cancels.
+= **“在球里面，\(Q\) 全部算数。”** 只有半径为 \(r\) 的球面里的电荷算数。其余的互相抵消。
+
+**“A sheet has the field \(\sigma/\epsilon_0\).”** Two sheets do, and so does the surface of a metal (Unit 3). The flux of a single sheet leaves through two caps, so each side gets half.
+= **“一个平面的场是 \(\sigma/\epsilon_0\)。”** 两个平面才是，金属表面也是（第 3 单元）。单个平面的通量从两个端面出去，所以每一侧只得一半。
+
+**“No net charge inside, so no field on the surface.”** Only the total flux is zero.
+= **“里面没有净电荷，所以面上没有场。”** 为零的只是总通量。
+
+Gauss's law in five moves
+= 高斯定律五步走
+
+Symmetry: direction, and what \(E\) depends on.
+= 对称性：方向，以及 \(E\) 跟什么有关。
+
+Gaussian surface to match.
+= 选相配的高斯面。
+
+Flux = \(E\) × (area where it is perpendicular).
+= 通量 = \(E\) ×（场垂直穿过的面积）。
+
+\(Q_{\mathrm{enc}}\): only what is inside.
+= \(Q_{\mathrm{enc}}\)：只算里面的。
+
+Solve.
+= 求解。
+
+law
+= 定律
+
+works for
+= 适用于
+
+sphere, infinite cylinder, infinite plane
+= 球、无限长圆柱、无限大平面
+
+Sphere
+= 球
+
+ball
+= 实心球
+
+inside \(kQr/R^3\), outside \(kQ/r^2\)
+= 里面 \(kQr/R^3\)，外面 \(kQ/r^2\)
+
+inside 0
+= 里面为 0
+
+the charge outside \(r\) cancels out
+= \(r\) 以外的电荷互相抵消
+
+Line
+= 线
+
+surface
+= 选的面
+
+coaxial cylinder; the ends give 0
+= 同轴圆柱；端面贡献 0
+
+Sheet and jump
+= 平面和跳变
+
+pillbox through the sheet, two caps
+= 穿过平面的扁盒子，两个端面
+
+sheet
+= 一个平面
+
+two sheets
+= 两个平面
+
+\(\sigma/\epsilon_0\) between, 0 outside
+= 之间 \(\sigma/\epsilon_0\)，外面 0
+
+jump
+= 跳变
+
+\(E_\perp\) changes by \(\sigma/\epsilon_0\)
+= \(E_\perp\) 改变 \(\sigma/\epsilon_0\)
+
+Fields to know by heart
+= 要背下来的场
+
+infinite line
+= 无限长线
+
+infinite sheet
+= 无限大平面
+
+uniform ball, inside
+= 均匀球，里面
+
+thin shell, inside
+= 薄壳，里面
+
+ring, on the axis
+= 圆环，轴线上
+
+disk, on the axis
+= 圆盘，轴线上
+
+dipole, far away
+= 偶极子，很远处
+
+\(2kp/r^3\) on the axis, \(kp/r^3\) on the bisector
+= 轴线上 \(2kp/r^3\)，中垂线上 \(kp/r^3\)
+
+A long straight wire with charge \(\lambda>0\) per length runs along the axis of a long thin cylindrical shell of radius \(b\) carrying \(-\lambda\) per length. Find \(E\) inside and outside the shell.
+= 一根长直导线，单位长度电荷 \(\lambda>0\)，沿着一个半径为 \(b\) 的长薄圆筒的轴线放置，圆筒单位长度带电 \(-\lambda\)。求圆筒内外的 \(E\)。
+
+the line, with a second conductor
+= 线的例子，再加一个导体
+
+Use a cylinder of radius \(r\) and length \(L\), as for a single line.
+= 用半径 \(r\)、长 \(L\) 的圆柱，和单根线时一样。
+
+For \(r<b\) it encloses only the wire, so \[E=\frac{\lambda}{2\pi\epsilon_0r}\] pointing outward. For \(r>b\) it encloses \(\lambda L-\lambda L=0\), so \(E=0\).
+= 当 \(r<b\) 时，它只包住导线，所以 \[E=\frac{\lambda}{2\pi\epsilon_0r}\]，方向向外。当 \(r>b\) 时，它包住 \(\lambda L-\lambda L=0\)，所以 \(E=0\)。
+
+Check with the jump at the shell. Its density is \(\sigma=-\lambda/2\pi b\), and the field drops there from \(\lambda/(2\pi\epsilon_0b)\) to 0. The change is exactly \(\sigma/\epsilon_0\).
+= 用圆筒处的跳变来检验。它的面密度是 \(\sigma=-\lambda/2\pi b\)，场在那里从 \(\lambda/(2\pi\epsilon_0b)\) 降到 0。变化量正好是 \(\sigma/\epsilon_0\)。
+
+An infinite slab fills \(-a<x<a\) with uniform charge density \(\rho\). Find \(E(x)\) everywhere.
+= 一块无限大的平板占据 \(-a<x<a\)，体电荷密度 \(\rho\) 均匀。求各处的 \(E(x)\)。
+
+the pillbox, inside and outside a slab
+= 扁盒子，在平板里面和外面
+
+By symmetry \(\mathbf{E}\) points along \(x\), away from the middle plane, and in the middle plane it is zero. Take a pillbox from \(-x\) to \(+x\) with caps of area \(A\). The flux through it is \(2E(x)A\).
+= 由对称性，\(\mathbf{E}\) 沿 \(x\) 方向，背离中间平面，而在中间平面上为零。取一个从 \(-x\) 到 \(+x\) 的扁盒子，端面积 \(A\)。穿过它的通量是 \(2E(x)A\)。
+
+Inside the slab the box encloses \(\rho\cdot2|x|A\), so \[E=\frac{\rho|x|}{\epsilon_0}\] Outside it encloses \(\rho\cdot2aA\), so \[E=\frac{\rho a}{\epsilon_0}\] the same at every distance.
+= 在平板里面，盒子包住 \(\rho\cdot2|x|A\)，所以 \[E=\frac{\rho|x|}{\epsilon_0}\] 在外面，它包住 \(\rho\cdot2aA\)，所以 \[E=\frac{\rho a}{\epsilon_0}\] 不管多远都一样。
+
+Check: from outside, the slab looks like a sheet with \(\sigma=2a\rho\), and \(\sigma/2\epsilon_0=\rho a/\epsilon_0\).
+= 检验：从外面看，平板就像一个 \(\sigma=2a\rho\) 的平面，而 \(\sigma/2\epsilon_0=\rho a/\epsilon_0\)。
+
+A ball of radius \(R\) has \(\rho=\rho_0(1-r/R)\). (a) Find its total charge. (b) Find \(E(r)\) inside. (c) Where inside is \(E\) largest, and how large is it?
+= 半径为 \(R\) 的球有 \(\rho=\rho_0(1-r/R)\)。(a) 求总电荷。(b) 求内部的 \(E(r)\)。(c) 内部哪里 \(E\) 最大，有多大？
+
+the ball, with a density that varies
+= 球的例子，但密度会变
+
+(a) Thin shells: \[Q=\int_0^R\rho_0\left(1-\frac rR\right)4\pi r^2\,dr=4\pi\rho_0\left(\frac{R^3}{3}-\frac{R^3}{4}\right)=\frac{\pi\rho_0R^3}{3}\]
+= (a) 薄壳：\[Q=\int_0^R\rho_0\left(1-\frac rR\right)4\pi r^2\,dr=4\pi\rho_0\left(\frac{R^3}{3}-\frac{R^3}{4}\right)=\frac{\pi\rho_0R^3}{3}\]
+
+(b) The same integral up to \(r\) gives \[Q_{\mathrm{enc}}=4\pi\rho_0\left(\frac{r^3}{3}-\frac{r^4}{4R}\right)\] so \[E(r)=\frac{Q_{\mathrm{enc}}}{4\pi\epsilon_0r^2}=\frac{\rho_0}{\epsilon_0}\left(\frac r3-\frac{r^2}{4R}\right)\]
+= (b) 同一个积分只积到 \(r\)，得 \[Q_{\mathrm{enc}}=4\pi\rho_0\left(\frac{r^3}{3}-\frac{r^4}{4R}\right)\] 所以 \[E(r)=\frac{Q_{\mathrm{enc}}}{4\pi\epsilon_0r^2}=\frac{\rho_0}{\epsilon_0}\left(\frac r3-\frac{r^2}{4R}\right)\]
+
+(c) \(dE/dr=0\) gives \(\frac13=r/2R\), so \(r=2R/3\). There \(E_{\max}=\rho_0R/9\epsilon_0\).
+= (c) \(dE/dr=0\) 给出 \(\frac13=r/2R\)，所以 \(r=2R/3\)。那里 \(E_{\max}=\rho_0R/9\epsilon_0\)。
+
+Check at the surface: \(E(R)=\rho_0R/12\epsilon_0\), which equals \(kQ/R^2\) with the \(Q\) of part (a).
+= 在表面检验：\(E(R)=\rho_0R/12\epsilon_0\)，它等于用 (a) 的 \(Q\) 算出的 \(kQ/R^2\)。
+
+(a) An infinitely long solid cylinder of radius \(R\) has uniform charge density \(\rho\). Find \(\mathbf{E}\) inside it as a vector. (b) Now a long cylindrical hole is drilled parallel to the axis; the axis of the hole is displaced from the axis of the cylinder by the vector \(\mathbf{d}\). Show that the field inside the hole is uniform.
+= (a) 一个无限长实心圆柱，半径 \(R\)，体电荷密度 \(\rho\) 均匀。求内部的 \(\mathbf{E}\)，写成矢量。(b) 现在平行于轴钻一个长圆柱孔；孔的轴相对圆柱的轴偏移矢量 \(\mathbf{d}\)。证明孔里的场是均匀的。
+
+Purcell 1.27, with cylinders instead of spheres · harder
+= Purcell 1.27，把球换成圆柱 · 较难
+
+(a) Take a coaxial cylinder of radius \(r<R\) and length \(L\): \(E\cdot2\pi rL=\rho\pi r^2L/\epsilon_0\), so \[E=\frac{\rho r}{2\epsilon_0}\] As a vector, \[\mathbf{E}=\frac{\rho}{2\epsilon_0}\,\mathbf{r}_\perp\] where \(\mathbf{r}_\perp\) runs from the axis straight to the point.
+= (a) 取半径 \(r<R\)、长 \(L\) 的同轴圆柱：\(E\cdot2\pi rL=\rho\pi r^2L/\epsilon_0\)，所以 \[E=\frac{\rho r}{2\epsilon_0}\] 写成矢量，\[\mathbf{E}=\frac{\rho}{2\epsilon_0}\,\mathbf{r}_\perp\] 其中 \(\mathbf{r}_\perp\) 从轴垂直指向该点。
+
+(b) The object is a full cylinder of density \(+\rho\) plus a cylinder of density \(-\rho\) that fills the hole. At a point inside the hole the two axes are \(\mathbf{r}_\perp\) and \(\mathbf{r}_\perp-\mathbf{d}\) away: \[\mathbf{E}=\frac{\rho}{2\epsilon_0}\,\mathbf{r}_\perp-\frac{\rho}{2\epsilon_0}\,(\mathbf{r}_\perp-\mathbf{d})=\frac{\rho}{2\epsilon_0}\,\mathbf{d}\]
+= (b) 这个物体等于一个密度 \(+\rho\) 的完整圆柱，加上一个填满孔的、密度 \(-\rho\) 的圆柱。对孔里的一点，从两根轴量起的矢量分别是 \(\mathbf{r}_\perp\) 和 \(\mathbf{r}_\perp-\mathbf{d}\)：\[\mathbf{E}=\frac{\rho}{2\epsilon_0}\,\mathbf{r}_\perp-\frac{\rho}{2\epsilon_0}\,(\mathbf{r}_\perp-\mathbf{d})=\frac{\rho}{2\epsilon_0}\,\mathbf{d}\]
+
+The point has dropped out, so the field is the same everywhere in the hole. For \(\rho>0\) it points from the axis of the cylinder toward the axis of the hole.
+= 该点的位置消失了，所以孔里的场处处相同。当 \(\rho>0\) 时，它从圆柱的轴指向孔的轴。
+
+// ---------- The force on a charged surface, and the energy in the field ----------
+
+The force on a charged surface, and the energy in the field
+= 带电面受的力，以及场里的能量
+
+The force on a layer of charge
+= 一层电荷受的力
+
+A charged shell has no field inside and \(\sigma/\epsilon_0\) just outside. Its own charges sit exactly on the border. Which of the two fields do they feel?
+= 带电球壳里面没有场，紧贴外面是 \(\sigma/\epsilon_0\)。它自己的电荷恰好坐在分界上。它们感受到的是哪一个场？
+
+layer of charge <tspan font-style="italic">σ</tspan>
+= 一层电荷 <tspan font-style="italic">σ</tspan>
+
+average ½(<tspan font-style="italic">E</tspan><tspan dy="0.28em" font-size="75%">1</tspan><tspan dy="-0.21em"> + </tspan><tspan font-style="italic">E</tspan><tspan dy="0.28em" font-size="75%">2</tspan><tspan dy="-0.21em">)</tspan>
+= 平均值 ½(<tspan font-style="italic">E</tspan><tspan dy="0.28em" font-size="75%">1</tspan><tspan dy="-0.21em"> + </tspan><tspan font-style="italic">E</tspan><tspan dy="0.28em" font-size="75%">2</tspan><tspan dy="-0.21em">)</tspan>
+
+Give the layer a little thickness. Across it the field rises steadily from \(E_1\) to \(E_2\).
+= 给这一层一点厚度。穿过它时，场从 \(E_1\) 稳稳地升到 \(E_2\)。
+
+Neither. No layer is infinitely thin. Give it a little thickness, and the field rises steadily from \(E_1\) on one side to \(E_2\) on the other. The charge in the layer feels every value in between, and on average \(\frac12(E_1+E_2)\). The force per area is \(\sigma\) times this average.
+= 都不是。没有哪一层是无限薄的。给它一点厚度，场就从一侧的 \(E_1\) 稳稳地升到另一侧的 \(E_2\)。这一层里的电荷感受到中间的每一个值，平均是 \(\frac12(E_1+E_2)\)。单位面积的力是 \(\sigma\) 乘以这个平均值。
+
+The jump is \(E_2-E_1=\sigma/\epsilon_0\), so the force per area can also be written \(\frac12\epsilon_0(E_2^2-E_1^2)\). For a shell, \(E_1=0\) and \(E_2=\sigma/\epsilon_0\), which gives an outward pressure \(\sigma^2/2\epsilon_0\). The sign of the charge does not matter. The parts of the shell always push each other apart.
+= 跳变是 \(E_2-E_1=\sigma/\epsilon_0\)，所以单位面积的力也可以写成 \(\frac12\epsilon_0(E_2^2-E_1^2)\)。对球壳，\(E_1=0\)，\(E_2=\sigma/\epsilon_0\)，得到向外的压强 \(\sigma^2/2\epsilon_0\)。电荷的正负无关紧要。球壳的各部分总是互相推开。
+
+Force per area on a charged layer: \(f=\sigma\cdot\frac{E_1+E_2}{2}\). On a shell: \(\frac{\sigma^2}{2\epsilon_0}\), outward
+= 带电层单位面积的力：\(f=\sigma\cdot\frac{E_1+E_2}{2}\)。球壳上：\(\frac{\sigma^2}{2\epsilon_0}\)，向外
+
+A shell of radius 0.10 m carrying 1.0 μC
+= 半径 0.10 m、带电 1.0 μC 的球壳
+
+First the density: \(\sigma=Q/4\pi R^2={7.96\times10^{-6}}\,\mathrm{C/m^2}\). Then the force per area: \(f=\sigma^2/2\epsilon_0=3.6\,\mathrm{N/m^2}\), outward.
+= 先求面密度：\(\sigma=Q/4\pi R^2={7.96\times10^{-6}}\,\mathrm{C/m^2}\)。再求单位面积的力：\(f=\sigma^2/2\epsilon_0=3.6\,\mathrm{N/m^2}\)，向外。
+
+This is tiny next to the pressure of the air, 10^5 N/m^2. The shell does not burst.
+= 和大气压 10^5 N/m^2 比起来微不足道。球壳不会炸开。
+
+Energy stored in the field
+= 储存在场里的能量
+
+[Section 3](#s3) counted the energy pair by pair. There is another way to see where it is stored.
+= [第 3 节](#s3)是一对一对地数能量。还有另一种看法，可以看出能量存在哪里。
+
+new field in this
+= 新的场出现在
+
+thin region:
+= 这个薄层：
+
+push inward
+= 向里推
+
+Squeezing the shell changes the field in one place only: the thin region it has just left.
+= 压缩球壳只在一个地方改变了场：它刚刚离开的那个薄层。
+
+Squeeze a charged shell from the radius \(R\) to \(R-dR\). You work against the pressure \(\sigma^2/2\epsilon_0\), so this takes \[dW=\frac{\sigma^2}{2\epsilon_0}\cdot4\pi R^2\,dR\]
+= 把带电球壳从半径 \(R\) 压到 \(R-dR\)。你要顶着压强 \(\sigma^2/2\epsilon_0\) 做功，所以需要 \[dW=\frac{\sigma^2}{2\epsilon_0}\cdot4\pi R^2\,dR\]
+
+What has changed? Outside \(R\) the field is the same as before. Inside the smaller shell there is still none. The only difference is the thin region that the shell has just left. It had no field, and now it has \(E=\sigma/\epsilon_0\). So give the energy to that new field. Written with \(E\), the work is \(\frac12\epsilon_0E^2\) times the volume of the region.
+= 什么变了？\(R\) 以外的场和以前一样。更小的球壳里仍然没有场。唯一的差别是球壳刚刚离开的那个薄层。那里原来没有场，现在有 \(E=\sigma/\epsilon_0\)。所以把能量归给这个新的场。用 \(E\) 来写，这个功就是 \(\frac12\epsilon_0E^2\) 乘以该区域的体积。
+
+The result holds for every static field: wherever there is a field, there is the energy \(\frac12\epsilon_0E^2\) per unit volume.
+= 这个结果对每个静电场都成立：哪里有场，哪里就有能量，每单位体积 \(\frac12\epsilon_0E^2\)。
+
+\(U=\frac{\epsilon_0}{2}\int_{\text{all space}}E^2\,dV\)
+= \(U=\frac{\epsilon_0}{2}\int_{\text{全空间}}E^2\,dV\)
+
+The energy of a uniformly charged ball, two ways
+= 均匀带电球的能量，两种算法
+
+**From the field.** Outside: \[\int_R^\infty\frac{\epsilon_0}{2}\left(\frac{kQ}{r^2}\right)^2\,4\pi r^2\,dr=\frac{kQ^2}{2R}\] This alone is the energy of a thin shell. Inside: \[\int_0^R\frac{\epsilon_0}{2}\left(\frac{kQr}{R^3}\right)^2\,4\pi r^2\,dr=\frac{kQ^2}{10R}\] The sum is \[U=\frac{3kQ^2}{5R}\]
+= **从场来算。** 外面：\[\int_R^\infty\frac{\epsilon_0}{2}\left(\frac{kQ}{r^2}\right)^2\,4\pi r^2\,dr=\frac{kQ^2}{2R}\] 单是这一项就是薄球壳的能量。里面：\[\int_0^R\frac{\epsilon_0}{2}\left(\frac{kQr}{R^3}\right)^2\,4\pi r^2\,dr=\frac{kQ^2}{10R}\] 总和是 \[U=\frac{3kQ^2}{5R}\]
+
+**By assembling it.** When the ball has grown to radius \(r\) it holds \(q=Q\,r^3/R^3\). Adding the next shell, \(dq=3Q\,r^2\,dr/R^3\), takes \(kq\,dq/r\): \[U=\int_0^R\frac{3kQ^2}{R^6}\,r^4\,dr=\frac{3kQ^2}{5R}\] The two agree.
+= **一层层组装。** 球长到半径 \(r\) 时，含有 \(q=Q\,r^3/R^3\)。再加下一层 \(dq=3Q\,r^2\,dr/R^3\)，需要 \(kq\,dq/r\)：\[U=\int_0^R\frac{3kQ^2}{R^6}\,r^4\,dr=\frac{3kQ^2}{5R}\] 两者一致。
+
+**“A shell feels the field just outside it.”** Half of that field is made by the piece itself, and nothing can push itself along. The piece feels the average, \(\sigma/2\epsilon_0\).
+= **“球壳感受到的是它外面紧贴处的场。”** 那个场有一半是这一小块自己产生的，而没有东西能推动自己。这一小块感受到的是平均值 \(\sigma/2\epsilon_0\)。
+
+**“The energy of a charged ball is in the field around it.”** Most of it is. But there is a field inside too, and it holds one sixth of the energy.
+= **“带电球的能量在它周围的场里。”** 大部分是。但里面也有场，它占能量的六分之一。
+
+**“Add the energy of the charges and the energy of the field.”** They are the same energy, counted in two ways. Use one of them.
+= **“把电荷的能量和场的能量加起来。”** 它们是同一份能量，用两种方法来数。只用其中一种。
+
+**“A negative shell is pulled inward.”** The pressure depends on \(\sigma^2\). Equal charges repel, whatever their sign.
+= **“带负电的球壳会被拉向里。”** 压强取决于 \(\sigma^2\)。同种电荷总是相斥，不管正负。
+
+Force on a layer
+= 一层电荷受的力
+
+\(\sigma^2/2\epsilon_0\), always outward
+= \(\sigma^2/2\epsilon_0\)，总是向外
+
+the field rises from \(E_1\) to \(E_2\) across the layer
+= 穿过这一层，场从 \(E_1\) 升到 \(E_2\)
+
+Field energy
+= 场的能量
+
+\(\displaystyle U=\frac{\epsilon_0}{2}\int E^2\,dV\) over all space
+= \(\displaystyle U=\frac{\epsilon_0}{2}\int E^2\,dV\) 对全空间
+
+\(3kQ^2/5R\) (outside \(\frac12\), inside \(\frac1{10}\))
+= \(3kQ^2/5R\)（外面 \(\frac12\)，里面 \(\frac1{10}\)）
+
+work done = energy of the new field
+= 做的功 = 新的场的能量
+
+A thin spherical shell of radius 10 cm is charged until the field at its surface is 3.0 × 10^6 N/C, about the most that air can stand. (a) Find its charge and its energy. (b) What fraction of the energy lies between \(r=R\) and \(r=2R\)?
+= 给半径 10 cm 的薄球壳充电，直到表面的场达到 3.0 × 10^6 N/C，这大约是空气能承受的上限。(a) 求它的电荷和能量。(b) 在 \(r=R\) 和 \(r=2R\) 之间的能量占多少？
+
+the energy of a shell, with numbers
+= 球壳的能量，代数字
+
+(a) From \(E=kQ/R^2\): \[Q=\frac{ER^2}{k}=\frac{({3.0\times10^{6}})(0.10)^2}{8.99\times10^9}=3.3\,\mu\mathrm{C}\] and \(U=kQ^2/2R=0.50\,\mathrm{J}\).
+= (a) 由 \(E=kQ/R^2\)：\[Q=\frac{ER^2}{k}=\frac{({3.0\times10^{6}})(0.10)^2}{8.99\times10^9}=3.3\,\mu\mathrm{C}\] 而 \(U=kQ^2/2R=0.50\,\mathrm{J}\)。
+
+(b) Outside a radius \(r\) the energy is \[\int_r^\infty\frac{\epsilon_0}{2}E^2\,4\pi r^2\,dr=\frac{kQ^2}{2r}\] Beyond \(2R\) that is half of the total, so the other **half** lies between \(R\) and \(2R\).
+= (b) 半径 \(r\) 以外的能量是 \[\int_r^\infty\frac{\epsilon_0}{2}E^2\,4\pi r^2\,dr=\frac{kQ^2}{2r}\] 在 \(2R\) 以外的是总量的一半，所以另外**一半**在 \(R\) 和 \(2R\) 之间。
+
+A thin spherical shell of radius \(R\) carries charge \(Q\). How much work does it take to shrink it to radius \(R/2\)? Explain the answer in terms of field energy.
+= 半径为 \(R\) 的薄球壳带电 \(Q\)。把它缩小到半径 \(R/2\) 要做多少功？用场的能量解释答案。
+
+squeezing a shell, all the way
+= 压缩球壳，一直压下去
+
+A shell of radius \(R\) has the energy \(kQ^2/2R\). With half the radius it has twice as much. The difference is your work: \[W=\frac{kQ^2}{2R}\]
+= 半径为 \(R\) 的球壳有能量 \(kQ^2/2R\)。半径减半，能量加倍。差值就是你做的功：\[W=\frac{kQ^2}{2R}\]
+
+In terms of the field: outside \(R\) nothing changes. Between \(R/2\) and \(R\) there was no field, and now there is \(E=kQ/r^2\). A shell of thickness \(dr\) there holds the energy \[\frac{\epsilon_0}{2}E^2\cdot4\pi r^2\,dr=\frac{kQ^2}{2r^2}\,dr\] Together this is \[\int_{R/2}^{R}\frac{kQ^2}{2r^2}\,dr =\frac{kQ^2}{2}\left(\frac2R-\frac1R\right)=\frac{kQ^2}{2R}\] So your work is exactly the energy of the new field.
+= 从场来看：\(R\) 以外什么都没变。在 \(R/2\) 和 \(R\) 之间原来没有场，现在有 \(E=kQ/r^2\)。那里厚 \(dr\) 的一层储存的能量是 \[\frac{\epsilon_0}{2}E^2\cdot4\pi r^2\,dr=\frac{kQ^2}{2r^2}\,dr\] 加起来是 \[\int_{R/2}^{R}\frac{kQ^2}{2r^2}\,dr =\frac{kQ^2}{2}\left(\frac2R-\frac1R\right)=\frac{kQ^2}{2R}\] 所以你做的功正好是新的场的能量。
+
+A thin spherical shell of radius \(R\) carries total charge \(Q\). With what force does one hemisphere push on the other?
+= 半径为 \(R\) 的薄球壳带总电荷 \(Q\)。一个半球推另一个半球的力有多大？
+
+the pressure on a shell · harder
+= 球壳上的压强 · 较难
+
+The charges of the northern hemisphere push on each other in pairs that cancel (Newton's third law). So the net force on it comes from the southern hemisphere alone.
+= 北半球的电荷互相推，这些力成对抵消（牛顿第三定律）。所以它受的合力只来自南半球。
+
+Every patch feels the outward pressure \(f=\sigma^2/2\epsilon_0\), and by symmetry only the \(z\) components add up. Slice into bands, \(dA=2\pi R^2\sin\theta\,d\theta\), and use \(\int_0^{\pi/2}\!\!\sin\theta\cos\theta\,d\theta=\frac12\): \[F=\int f\cos\theta\,dA=2\pi R^2f\cdot\frac12=f\,\pi R^2\]
+= 每一小片都受到向外的压强 \(f=\sigma^2/2\epsilon_0\)，由对称性，只有 \(z\) 分量累加起来。切成窄带 \(dA=2\pi R^2\sin\theta\,d\theta\)，并用 \(\int_0^{\pi/2}\!\!\sin\theta\cos\theta\,d\theta=\frac12\)：\[F=\int f\cos\theta\,dA=2\pi R^2f\cdot\frac12=f\,\pi R^2\]
+
+With \(\sigma=Q/4\pi R^2\): \[F=\frac{Q^2}{16\pi^2R^4}\cdot\frac{1}{2\epsilon_0}\cdot\pi R^2=\frac{Q^2}{32\pi\epsilon_0R^2}=\frac{kQ^2}{8R^2}\]
+= 代入 \(\sigma=Q/4\pi R^2\)：\[F=\frac{Q^2}{16\pi^2R^4}\cdot\frac{1}{2\epsilon_0}\cdot\pi R^2=\frac{Q^2}{32\pi\epsilon_0R^2}=\frac{kQ^2}{8R^2}\]
+
+The halves push each other apart, whatever the sign of the charge.
+= 两半互相推开，不管电荷是正是负。
+
+E. M. Purcell and D. J. Morin, *Electricity and Magnetism*, 3rd ed., chapter 1; H. M. Schey, *Div, Grad, Curl, and All That*, 4th ed., chapters I and II. The explanations, drawings and answers were written for these notes. A question marked with a Purcell number follows the idea of that problem.
+= E. M. Purcell 和 D. J. Morin，*Electricity and Magnetism*，第 3 版，第 1 章；H. M. Schey，*Div, Grad, Curl, and All That*，第 4 版，第 I 和 II 章。讲解、图和答案都是为这些笔记写的。标有 Purcell 题号的题沿用了那道题的思路。

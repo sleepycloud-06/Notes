@@ -11,7 +11,7 @@
 
   // ---------- text ----------
   const plain = (s) => s.replace(/[_^]\{([^}]*)\}/g, '$1').replace(/[_^](?=\S)/g, '').replace(/\*/g, '');
-  const wide = (s, size = TEXT) => size * [...plain(s)].reduce((w, c) => w + (/[A-ZΔ]/.test(c) ? 0.68 : /[ .,;:'|!il()[\]]/.test(c) ? 0.3 : /\d/.test(c) ? 0.46 : 0.56), 0);
+  const wide = (s, size = TEXT) => size * [...plain(s)].reduce((w, c) => w + (/[\u3000-\u9fff\uff00-\uffef]/.test(c) ? 1 : /[A-ZΔ]/.test(c) ? 0.68 : /[ .,;:'|!il()[\]]/.test(c) ? 0.3 : /\d/.test(c) ? 0.46 : 0.56), 0);
   const shift = (how, s) => `<tspan baseline-shift="${how}" font-size="72%">${s}</tspan>`;
   /** H3O+, CH2Cl2, pK_a, 10^6 with real sub- and superscripts. Names such as SN2, E1 and TS1 stay as they are. */
   const rich = (s, auto = true) => {
@@ -382,8 +382,8 @@
     }
     const floor = max(14, ...sheet.ys) + 8, right = max(...sheet.xs) + 4;
     sheet.line(4, floor, 4, min(...sheet.ys) - 6); sheet.line(4, floor, right, floor);
-    sheet.put(`<text fill="var(--muted)" font-size="${SMALL}" text-anchor="middle" transform="translate(-5 ${f((floor - H) / 2)}) rotate(-90)">energy</text>`, [-16, 0]);
-    sheet.text((4 + right) / 2, floor + 16, caption || 'reaction progress', { size: SMALL, color: 'muted', auto: false });
+    sheet.put(`<text fill="var(--muted)" font-size="${SMALL}" text-anchor="middle" transform="translate(-5 ${f((floor - H) / 2)}) rotate(-90)">${say('energy')}</text>`, [-16, 0]);
+    sheet.text((4 + right) / 2, floor + 16, caption || say('reaction progress'), { size: SMALL, color: 'muted', auto: false });
     return sheet.svg(`Energy diagram: ${curves[0].map(([v, s]) => `${s.replace('\\', ' ')} ${v}`).join(', ')}. ${caption}`);
   }
 
@@ -399,7 +399,7 @@
     sheet.line(0, base, W, base); sheet.line(0, 0, 0, base);
     for (const v of [4000, 3500, 3000, 2500, 2000, 1500, 1000, 500]) { sheet.line(X(v), base, X(v), base + 4); sheet.text(X(v), base + 17, String(v), { size: 11, color: 'muted' }); }
     for (const b of bands) if (b.label) { sheet.text(X(b.v), T(b.v) * H + 14, b.label, { size: SMALL, auto: false }); sheet.text(X(b.v), T(b.v) * H + 27, String(b.v), { size: 10.5, color: 'muted' }); }
-    sheet.text(W / 2, base + 34, 'wavenumber (cm^{−1})', { size: SMALL, color: 'muted', auto: false });
+    sheet.text(W / 2, base + 34, `${say('wavenumber')} (cm^{−1})`, { size: SMALL, color: 'muted', auto: false });
     if (caption) sheet.text(W / 2, -8, caption, { size: 13, bold: true, auto: false });
     return sheet.svg(`IR spectrum. ${bands.map((b) => `${b.v} ${b.label}`).join(', ')}. ${caption}`);
   }

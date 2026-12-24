@@ -53,8 +53,10 @@ Friedel–Crafts cannot join two aryl rings, because aryl cations do not form. P
 ## [copy] In your notebook
 ### Naphthalene (wide)
 !draw c1ccc2ccccc2c1 ->{80 °C: SO3H to C1} O=S(=O)(O)c1cccc2ccccc12
-C1 :: kinetic; C2 :: thermodynamic ({SO3H}, 160 °C)
-donor :: same ring; acceptor :: other ring
+C1 :: kinetic
+C2 :: thermodynamic ({SO3H}, 160 °C)
+donor :: same ring
+acceptor :: other ring
 ### Heterocycles
 speed :: pyrrole > furan > thiophene > benzene >> pyridine
 places :: pyrrole, furan, thiophene C2; indole C3; pyridine C3

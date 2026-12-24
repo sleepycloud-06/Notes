@@ -1,0 +1,2115 @@
+// The Chinese of chem-221/ch9-nmr.html: a text of the note, and below it its Chinese. See AGENTS.md, “English and Chinese”.
+
+Chem 221 / 231 · Study note · Chapter 9, part 1
+= Chem 221 / 231 · 学习笔记 · 第 9 章，第 1 部分
+
+NMR Spectroscopy
+= 核磁共振谱
+
+A strong magnet and a radio pulse, and a molecule tells you how its atoms are connected. NMR is the method chemists trust most when they ask what they have made. This note teaches you to read it line by line, down to the shape of the molecule.
+= 一块强磁铁加上一个射频脉冲，分子就会告诉你它的原子是怎样连接的。化学家想知道自己做出了什么时，最信任的方法就是 NMR。这篇笔记教你逐行读谱，直到读出分子的形状。
+
+Built from Solomons, Organic Chemistry, 13e, sections 9.1–9.8. Cards marked Honors go beyond the book.
+= 根据 Solomons, Organic Chemistry, 13e 第 9.1–9.8 节编写。标着“荣誉”的卡片超出了教材。
+
+**You need** the kinds of isomers and R and S (Chem 220, Chapter 5), Newman projections and chairs (Chapter 4), and degrees of unsaturation (Chapter 1).
+= **你需要**各类异构体以及 R 和 S（Chem 220 第 5 章）、纽曼投影式和椅式（第 4 章），以及不饱和度（第 1 章）。
+
+**By the end** you can predict the spectrum of a molecule you know, and read constitution, *cis* or *trans*, and even the conformation of a ring out of a spectrum you do not know.
+= **学完之后**，你能预测已知分子的谱图，也能从未知物的谱图里读出原子的连接方式、*cis* 还是 *trans*，甚至环的构象。
+
+**Honors** marks what goes beyond the book. If you are short of time, read those cards last, but do read them for Chem 231.
+= **荣誉**标出超出教材的内容。时间不够时，这些卡片最后再读，但上 Chem 231 的话一定要读。
+
+**Next:** [Mass Spectra and Solving Structures](https://sleepycloud-06.github.io/Notes/courses/chem-221/ch9-structures.html) puts all the methods together.
+= **接下来：** [质谱与结构解析](https://sleepycloud-06.github.io/Notes/courses/chem-221/ch9-structures.html)把所有方法合在一起用。
+
+// ---------- Nuclei as small magnets ----------
+
+Nuclei as small magnets
+= 原子核是小磁铁
+
+Solomons 9.1–9.2 · where the signal comes from
+= Solomons 9.1–9.2 · 信号从哪里来
+
+What each method can tell you
+= 每种方法能告诉你什么
+
+You know one kind of spectroscopy already. Infrared light makes bonds vibrate, and so it tells you which functional groups are there (Chem 220, Chapter 2). It says little about the rest of the molecule. Two more methods fill the gap. **Mass spectrometry** weighs the molecule and its pieces. **Nuclear magnetic resonance**, NMR for short, looks at single atoms: it tells you, for every hydrogen and every carbon, what surrounds it.
+= 你已经认识一种光谱了。红外光使化学键振动，所以它告诉你有哪些官能团（Chem 220 第 2 章）。它对分子的其余部分说得很少。另外两种方法补上这个空缺。**质谱**（mass spectrometry）称量分子和它的碎片。**核磁共振**（nuclear magnetic resonance，简称 NMR）看的是一个一个的原子：它告诉你每个氢、每个碳周围是什么。
+
+Think of a class photo without names. IR tells you that there are glasses and hats in it. MS tells you how much the whole class weighs. NMR goes from person to person and asks: who is standing next to you?
+= 想象一张没有名字的全班合影。IR 告诉你照片里有眼镜和帽子。MS 告诉你全班有多重。NMR 则一个人一个人地问：谁站在你旁边？
+
+Spin in a magnetic field
+= 磁场中的自旋
+
+Some nuclei behave like tiny bar magnets. They have **spin**. The two that matter most here are {^1H}, the ordinary hydrogen nucleus or proton, and {^{13}C}. The common carbon {^{12}C} and oxygen {^{16}O} have no spin, so NMR does not see them at all.
+= 有些原子核像微小的条形磁铁。它们有**自旋**（spin）。这里最重要的两种是 {^1H}，即普通的氢核或质子，以及 {^{13}C}。常见的碳 {^{12}C} 和氧 {^{16}O} 没有自旋，所以 NMR 根本看不见它们。
+
+Without a field, the small magnets point anywhere. In a strong field **B**_0 they have only two choices: with the field (called α, a little lower in energy) or against it (β, a little higher). The stronger the field, the larger the gap between the two.
+= 没有磁场时，这些小磁铁随便指向哪里。在强磁场 **B**_0 中，它们只有两种选择：顺着磁场（叫作 α，能量稍低）或逆着磁场（β，稍高）。磁场越强，两者的能量差越大。
+
+magnetic field B<tspan dy="3.1" font-size="8.9">0</tspan>
+= 磁场 B<tspan dy="3.1" font-size="8.9">0</tspan>
+
+β: against
+= β：逆着
+
+the field
+= 磁场
+
+α: with
+= α：顺着
+
+no field:
+= 没有磁场：
+
+one energy
+= 能量相同
+
+The gap grows with the field. A radio wave that fits the gap exactly flips the nucleus from α to β.
+= 能量差随磁场增大。能量恰好等于它的无线电波使原子核从 α 翻转到 β。
+
+A photon whose energy equals the gap can flip a nucleus from α to β. That is **resonance**. For a proton in the magnets that chemists use, it takes a radio frequency of 300 to 600 MHz, and that number gives the instrument its name: a "400 MHz spectrometer" is one whose magnet makes protons absorb at 400 MHz. A carbon-13 nucleus is a weaker magnet. In the same field it needs only a quarter of the frequency, about 100 MHz.
+= 能量等于这个能量差的光子能使原子核从 α 翻转到 β。这就是**共振**（resonance）。在化学家使用的磁铁里，质子需要 300 到 600 MHz 的射频，仪器也由此得名：“400 MHz 谱仪”就是磁铁使质子在 400 MHz 吸收的仪器。碳-13 核是较弱的磁铁。在同样的磁场中，它只需要四分之一的频率，约 100 MHz。
+
+From a pulse to a spectrum
+= 从脉冲到谱图
+
+A modern instrument does not search one frequency after another. It sends one short radio pulse that hits all protons at once, like a hand across all strings of a guitar. Afterwards every kind of proton rings at its own frequency while the sound fades away. A computer sorts the mixture into its separate tones. This step is called a **Fourier transform**, and the list of tones, drawn along an axis, is the spectrum.
+= 现代仪器并不是一个频率一个频率地找。它发出一个短的射频脉冲，同时打到所有质子上，就像手一下扫过吉他的所有琴弦。之后每种质子都以自己的频率鸣响，声音逐渐消失。计算机把混在一起的声音分成一个个单独的音。这一步叫作**傅里叶变换**（Fourier transform），把这些音沿一根轴画出来，就是谱图。
+
+The sample is dissolved in a solvent without ordinary hydrogen, usually {CDCl3}. Deuterium, D, resonates at a quite different frequency, so the solvent does not cover your signals.
+= 样品溶解在没有普通氢的溶剂里，通常是 {CDCl3}。氘 D 的共振频率完全不同，所以溶剂不会盖住你的信号。
+
+The δ scale
+= δ 标度
+
+Protons in different places of a molecule feel slightly different fields, because the electrons around them get in the way (next section). So they resonate at slightly different frequencies. The differences are tiny: a few hundred or thousand hertz out of 400 million.
+= 分子中不同位置的质子感受到的磁场稍有不同，因为它们周围的电子会造成影响（下一节）。所以它们的共振频率也稍有不同。差别很小：在四亿赫兹里只差几百或几千赫兹。
+
+Such numbers are awkward, and they depend on the magnet. So we compare with a standard, **tetramethylsilane** or **TMS**, {(CH3)4Si}, and divide by the frequency of the instrument:
+= 这样的数字用起来不方便，而且还跟磁铁有关。所以我们和一个标准物比较，即**四甲基硅烷**（tetramethylsilane，**TMS**）{(CH3)4Si}，再除以仪器的频率：
+
+δ = (distance from TMS in Hz) ÷ (frequency of the instrument in MHz)
+= δ =（与 TMS 相差的 Hz）÷（仪器的频率，MHz）
+
+The result is the **chemical shift** δ in parts per million, ppm. TMS itself is 0. Almost all protons lie between 0 and 12.
+= 得到的就是**化学位移**（chemical shift）δ，单位是百万分之一，ppm。TMS 自己是 0。几乎所有质子都在 0 到 12 之间。
+
+less shielded, higher frequency
+= 屏蔽较弱，频率较高
+
+more shielded, lower frequency
+= 屏蔽较强，频率较低
+
+The scale runs from right to left. Older books call the left side "downfield" and the right side "upfield".
+= 标度从右往左增大。老书把左边叫作“低场”，右边叫作“高场”。
+
+One proton, two instruments
+= 一个质子，两台仪器
+
+On a 300 MHz instrument a proton absorbs 2,175 Hz away from TMS. What is δ, and where does it appear on a 500 MHz instrument?
+= 在 300 MHz 的仪器上，一个质子在离 TMS 2,175 Hz 处吸收。δ 是多少？在 500 MHz 的仪器上它出现在哪里？
+
+δ = 2175 ÷ 300 = **7.25 ppm**. The value of δ belongs to the molecule, so it is 7.25 on every instrument. In hertz the distance grows with the magnet: 7.25 × 500 = **3,625 Hz**. This is why a stronger magnet gives a clearer spectrum. The signals stand further apart, but each one is no wider than before.
+= δ = 2175 ÷ 300 = **7.25 ppm**。δ 的值属于分子，所以在每台仪器上都是 7.25。以赫兹计的距离随磁铁增大：7.25 × 500 = **3,625 Hz**。所以磁铁越强，谱图越清楚：信号彼此离得更远，而每个信号并没有变宽。
+
+Four things to read
+= 要读的四样东西
+
+A proton spectrum answers four questions at once. Here is a simple one, with all four answers written on it:
+= 一张质子谱同时回答四个问题。下面是一张简单的谱图，四个答案都写在上面：
+
+methyl propanoate
+= 丙酸甲酯
+
+Methyl propanoate
+= 丙酸甲酯
+
+The spectrum of methyl propanoate. The splitting is drawn wider than to scale here and in all spectra of this note.
+= 丙酸甲酯的谱图。在这里以及这篇笔记的所有谱图里，裂分都画得比实际比例宽。
+
+**How many signals?** As many as there are kinds of protons. Here three.
+= **有几个信号？** 有几种质子就有几个。这里是三个。
+
+**Where?** The position δ tells what is near: the {OCH3} group lies furthest to the left, because oxygen pulls electrons away.
+= **在哪里？** 位置 δ 说明附近有什么：{OCH3} 在最左边，因为氧把电子拉走。
+
+**How large?** The *area* of a signal is proportional to the number of protons in it: 3 : 2 : 3.
+= **有多大？** 信号的*面积*与其中的质子数成正比：3 : 2 : 3。
+
+**Split into how many peaks?** This counts the hydrogens *next door*. The {CH2} is a quartet, because its neighbor {CH3} has three H.
+= **裂分成几个峰？** 这数的是*隔壁*的氢。{CH2} 是四重峰，因为它的邻居 {CH3} 有三个 H。
+
+The next sections take these questions one by one.
+= 下面各节逐个回答这些问题。
+
+Why the signal is so weak
+= 信号为什么这么弱
+
+Honors · populations
+= 荣誉 · 布居数
+
+You need milligrams for an NMR spectrum, although micrograms are enough for a mass spectrum. The reason is the size of the gap. At 400 MHz it is about 0.00004 kcal/mol, while the thermal energy at room temperature is about 0.6. Heat shakes the nuclei so hard that α and β are almost equally full. The excess in α is
+= NMR 谱需要几毫克样品，而质谱只要几微克就够。原因在于能量差的大小。在 400 MHz，它约为 0.00004 kcal/mol，而室温下的热能约为 0.6。热运动把原子核晃得太厉害，α 和 β 几乎一样满。α 多出来的部分是
+
+Only about 30 protons in a million make the signal, because the pulse sends α up and β down, and only the difference counts. A stronger magnet helps twice: the excess is larger, and each flip is a larger event.
+= 一百万个质子里只有约 30 个产生信号，因为脉冲使 α 上去，也使 β 下来，只有差额算数。更强的磁铁有双重帮助：多出来的部分更大，每次翻转也是更大的事件。
+
+Carbon is far worse off. Only 1.1% of all carbon is {^{13}C}, and its magnet is four times weaker. The signal grows roughly with the third power of that strength, so (1/4)^3 × 0.011 leaves about 1/6000 of a proton’s signal. That is why a proton spectrum takes a minute, and a carbon spectrum the length of a coffee break: the instrument adds up hundreds of pulses.
+= 碳的处境更糟。全部碳里只有 1.1% 是 {^{13}C}，而且它的磁性弱四倍。信号大致与这个强度的三次方成正比，所以 (1/4)^3 × 0.011，只剩下质子信号的约 1/6000。所以质子谱只要一分钟，碳谱却要一杯咖啡的时间：仪器要把几百次脉冲累加起来。
+
+**Mixing up signal and peak.** A signal belongs to one kind of proton. It may be split into several peaks. A quartet is *one* signal with four peaks.
+= **把信号和峰混为一谈。** 一个信号属于一种质子，它可以裂分成几个峰。四重峰是*一个*有四个峰的信号。
+
+**"The tallest peak has the most hydrogens."** Area counts, not height. A signal split into many peaks looks low, although its area is full.
+= **“最高的峰氢最多。”** 算数的是面积，不是高度。裂分成许多峰的信号看起来矮，面积却不少。
+
+**"Left means lower frequency."** It is the reverse. The left side has the higher frequency and the larger δ.
+= **“左边表示频率低。”** 正好相反。左边频率更高，δ 更大。
+
+**"A bigger magnet changes δ."** It changes the distance in hertz. δ stays the same.
+= **“更强的磁铁会改变 δ。”** 它改变的是以赫兹计的距离。δ 不变。
+
+The four questions
+= 四个问题
+
+number
+= 个数
+
+how many kinds of protons
+= 有几种质子
+
+position δ
+= 位置 δ
+
+what is near them: electron-poor on the left
+= 附近有什么：缺电子的在左边
+
+area
+= 面积
+
+how many protons, as a ratio
+= 有几个质子，以比值表示
+
+splitting
+= 裂分
+
+how many hydrogens next door (n + 1 peaks)
+= 隔壁有几个氢（n + 1 个峰）
+
+The scale
+= 标度
+
+δ = Hz from TMS ÷ MHz of the instrument
+= δ = 与 TMS 相差的 Hz ÷ 仪器的 MHz
+
+why ppm
+= 为什么用 ppm
+
+Hz grow with the magnet; δ belongs to the molecule
+= Hz 随磁铁增大；δ 属于分子
+
+solvent
+= 溶剂
+
+{CDCl3}, because D does not show up
+= {CDCl3}，因为 D 不出现
+
+Which of these nuclei can give an NMR signal: {^1H}, {^{12}C}, {^{13}C}, {^{16}O}, {^{19}F}?
+= 下列哪些原子核能给出 NMR 信号：{^1H}、{^{12}C}、{^{13}C}、{^{16}O}、{^{19}F}？
+
+{^1H}, {^{13}C} and {^{19}F}. A nucleus with an even number of protons *and* an even number of neutrons, such as {^{12}C} or {^{16}O}, has no spin.
+= {^1H}、{^{13}C} 和 {^{19}F}。质子数*和*中子数都是偶数的核，如 {^{12}C} 或 {^{16}O}，没有自旋。
+
+Two signals are 0.30 ppm apart. How far apart are they in hertz at 300 MHz and at 600 MHz?
+= 两个信号相距 0.30 ppm。在 300 MHz 和 600 MHz，它们相距多少赫兹？
+
+0.30 × 300 = **90 Hz** and 0.30 × 600 = **180 Hz**. The distance in ppm is the same.
+= 0.30 × 300 = **90 Hz**，0.30 × 600 = **180 Hz**。以 ppm 计的距离相同。
+
+A student says: "This signal has three peaks, so there are three kinds of protons." What went wrong?
+= 一个学生说：“这个信号有三个峰，所以有三种质子。”错在哪里？
+
+Three peaks are one signal. They tell about the neighbors: a triplet means two H next door. The number of *signals* counts the kinds of protons.
+= 三个峰是一个信号。它们说的是邻居：三重峰表示隔壁有两个 H。数质子种类的是*信号*的个数。
+
+A 500 MHz instrument is used for carbon. At about which frequency does it send its pulse?
+= 用 500 MHz 的仪器测碳谱。它的脉冲大约是多少频率？
+
+About **125 MHz**, a quarter of 500, because the {^{13}C} nucleus is a magnet about four times weaker.
+= 约 **125 MHz**，是 500 的四分之一，因为 {^{13}C} 核的磁性大约弱四倍。
+
+The excess in the lower state is hν/2kT. What happens to it if you cool the sample from 300 K to 150 K, and if you go from a 200 MHz to an 800 MHz instrument?
+= 低能态多出来的部分是 hν/2kT。把样品从 300 K 冷却到 150 K，它怎样变化？从 200 MHz 的仪器换到 800 MHz 呢？
+
+Cooling to half the temperature doubles it. Four times the frequency makes it four times larger. Both help the signal, but a frozen sample gives no sharp lines, so chemists buy stronger magnets instead.
+= 温度减半，它加倍。频率四倍，它变成四倍。两者都使信号更强，但冻住的样品给不出尖锐的谱线，所以化学家宁愿买更强的磁铁。
+
+// ---------- Chemical shift: how well is the proton shielded? ----------
+
+Chemical shift: how well is the proton shielded?
+= 化学位移：质子被屏蔽得多好？
+
+Solomons 9.2A, 9.4 · what δ says about the surroundings
+= Solomons 9.2A、9.4 · δ 说明周围环境
+
+Electrons are a shield
+= 电子是一层屏障
+
+Electrons move when a magnetic field is switched on, and their motion makes a small magnetic field of its own, against the big one. So a proton wrapped in many electrons feels a little less than the full field. It is **shielded**. It resonates at a lower frequency and shows up on the right, at small δ.
+= 打开磁场时，电子会运动，它们的运动产生自己的小磁场，与大磁场相反。所以被许多电子包围的质子感受到的磁场比全部磁场小一点。它被**屏蔽**（shielded）了。它的共振频率较低，出现在右边，δ 较小。
+
+Take electrons away and the shield gets thinner. The proton is **deshielded** and moves to the left. The simplest way to take electrons away is an electronegative neighbor:
+= 把电子拿走，屏障就变薄。质子被**去屏蔽**（deshielded），移向左边。拿走电子最简单的办法，是旁边有一个电负性的邻居：
+
+Shift of the {CH3} protons in ppm. The harder the neighbor pulls, the larger δ.
+= {CH3} 质子的位移，单位 ppm。邻居拉得越用力，δ 越大。
+
+Two more things follow from this picture:
+= 由这幅图像还能得出两件事：
+
+**The effect adds up.** {CH3Cl} 3.1, {CH2Cl2} 5.3, {CHCl3} 7.3.
+= **效应可以累加。** {CH3Cl} 3.1，{CH2Cl2} 5.3，{CHCl3} 7.3。
+
+**It fades quickly along the chain.** In 1-bromopropane, the {CH2} next to bromine is at 3.4, the next one at 1.9, and the {CH3} at 1.0. Three bonds away almost nothing is left.
+= **它沿着链很快减弱。** 在 1-溴丙烷里，紧挨溴的 {CH2} 在 3.4，下一个在 1.9，{CH3} 在 1.0。隔三根键几乎就没有影响了。
+
+π electrons make a field of their own
+= π 电子有自己的磁场
+
+Electronegativity cannot explain everything. The hydrogens of benzene lie at 7.3, far to the left, although no electronegative atom is in sight. The hydrogen at the end of an alkyne lies at only 2 to 3, although *sp* carbon pulls harder than *sp*^2 carbon.
+= 电负性不能解释一切。苯的氢在 7.3，远在左边，虽然附近看不到电负性原子。炔烃末端的氢只在 2 到 3，虽然 *sp* 碳比 *sp*^2 碳拉得更用力。
+
+The reason is that π electrons can circle. In benzene they run around the whole ring, all six of them, and act like a small coil:
+= 原因是 π 电子能够绕圈。在苯里，六个 π 电子绕着整个环跑，就像一个小线圈：
+
+π electrons circle in the ring
+= π 电子在环里绕圈
+
+(blue) and make a small
+= （蓝色），产生自己的
+
+field of their own (green).
+= 小磁场（绿色）。
+
+At the H atoms it points the
+= 在 H 原子处，它与
+
+same way as <tspan font-weight="700">B</tspan><tspan dy="3.2" font-size="9.2">0</tspan><tspan dy="-3.2">: they feel</tspan>
+= <tspan font-weight="700">B</tspan><tspan dy="3.2" font-size="9.2">0</tspan><tspan dy="-3.2"> 方向相同：H 感受</tspan>
+
+<tspan font-style="italic">more</tspan> field. δ = 7.3
+= <tspan font-style="italic">更多</tspan>磁场。δ = 7.3
+
+Above the ring it points the
+= 在环的上方，它方向
+
+other way: less field, small δ
+= 相反：磁场较小，δ 小
+
+The ring current of benzene, seen from the side.
+= 从侧面看苯的环电流。
+
+This is called **anisotropy**: the effect depends on *where* the proton sits. On the rim of the ring the field of the coil adds to the big field, so the protons are deshielded. A proton held right above the ring would be shielded. The same happens, more weakly, around a C=C double bond (δ 4.6–6.5) and around C=O. An aldehyde proton gets it twice, once from the π electrons and once from the oxygen that pulls, and lands at 9.5 to 10.5, a region almost all of its own.
+= 这叫作**各向异性**（anisotropy）：效应取决于质子在*哪里*。在环的边缘，线圈的磁场加到大磁场上，所以质子去屏蔽。如果有质子正好处在环的上方，它就会被屏蔽。C=C 双键周围（δ 4.6–6.5）和 C=O 周围也有同样的效应，只是较弱。醛的质子受到双重影响，一次来自 π 电子，一次来自拉电子的氧，落在 9.5 到 10.5，这个区域几乎由它独占。
+
+In an alkyne the π electrons form a tube around the axis, and now the proton sits *on* the axis:
+= 在炔烃里，π 电子绕着轴形成一个圆筒，而这时质子正好*在*轴上：
+
+The π electrons form a tube and
+= π 电子形成圆筒，
+
+circle around the axis. The H sits
+= 绕着轴转圈。H 就在
+
+on the axis, where their field points
+= 轴上，那里它们的磁场
+
+<tspan font-style="italic">against</tspan> <tspan font-weight="700">B</tspan><tspan dy="3.2" font-size="9.2">0</tspan><tspan dy="-3.2">: it is shielded.</tspan>
+= 与 <tspan font-weight="700">B</tspan><tspan dy="3.2" font-size="9.2">0</tspan> <tspan font-style="italic">相反</tspan><tspan dy="-3.2">：H 被屏蔽。</tspan>
+
+δ = 1.7–3, not 5–6
+= δ = 1.7–3，而不是 5–6
+
+A map worth knowing
+= 值得记住的一张地图
+
+Solomons, Table 9.1 and Figure 9.2
+= Solomons，表 9.1 和图 9.2
+
+You do not need every number. Learn the regions, and learn why they lie where they do.
+= 你不需要记住每个数字。记住各个区域，并且弄懂它们为什么在那里。
+
+O=C–H of an aldehyde
+= 醛的 O=C–H
+
+H on a benzene ring
+= 苯环上的 H
+
+H on C=C
+= C=C 上的 H
+
+H–C–O (next to O; esters at the left end)
+= H–C–O（紧挨 O；酯在左端）
+
+H–C–halogen
+= H–C–卤素
+
+H–C–C=O and H–C–Ar
+= H–C–C=O 和 H–C–Ar
+
+O–H of alcohols, N–H
+= 醇的 O–H，N–H
+
+Typical proton shifts. Two effects on the same proton push it further: ArCH_2O– is near 4.5, not 2.3 or 3.5.
+= 常见的质子位移。同一个质子受到两种影响时移得更远：ArCH_2O– 在 4.5 附近，而不是 2.3 或 3.5。
+
+Some useful rules inside these regions:
+= 在这些区域里有几条有用的规则：
+
+{CH3} < {CH2} < CH, by about 0.3 to 0.4 ppm each time.
+= {CH3} < {CH2} < CH，每次约差 0.3 到 0.4 ppm。
+
+An ester has two sides. On the oxygen side, O–{CH2} is at 4.1. On the carbon side, {CH2}–C=O is at 2.3.
+= 酯有两侧。氧那一侧的 O–{CH2} 在 4.1。碳那一侧的 {CH2}–C=O 在 2.3。
+
+Benzylic and allylic hydrogens are moved by only about 1 ppm. A neighboring O or halogen moves them by 2 to 3.
+= 苄位和烯丙位的氢只移动约 1 ppm。旁边的 O 或卤素使它们移动 2 到 3。
+
+Hydrogens on O and N move around
+= O 和 N 上的氢位置不固定
+
+The O–H of an alcohol may be anywhere from 0.5 to 6 ppm, because its position depends on hydrogen bonds, and these depend on concentration, temperature and solvent. More hydrogen bonding means fewer electrons around the proton, so it moves left. In a carboxylic acid the hydrogen bonds are so strong that the proton appears at 10 to 13. O–H and N–H signals are often broad, and usually they are not split. Section 7 explains why.
+= 醇的 O–H 可以在 0.5 到 6 ppm 之间的任何地方，因为它的位置取决于氢键，而氢键取决于浓度、温度和溶剂。氢键越多，质子周围的电子越少，所以它向左移。在羧酸里氢键特别强，质子出现在 10 到 13。O–H 和 N–H 的信号常常很宽，通常也不裂分。第 7 节解释原因。
+
+Assign the spectrum of benzyl acetate
+= 指认乙酸苄酯的谱图
+
+Three kinds of protons: 2.1 (3H), 5.1 (2H) and 7.3 (5H). The five ring protons are aromatic, so **c** = 7.3. The {CH3} has only a C=O next to it, so **a** = 2.1. The {CH2} is next to an ester oxygen *and* to a ring. Oxygen alone would give about 4.1, and the ring adds about 1: **b** = 5.1.
+= 三种质子：2.1（3H）、5.1（2H）和 7.3（5H）。五个环上的质子是芳香质子，所以 **c** = 7.3。{CH3} 旁边只有一个 C=O，所以 **a** = 2.1。{CH2} 既紧挨酯的氧，*又*紧挨苯环。单是氧会给出约 4.1，环再加约 1：**b** = 5.1。
+
+Adding up the shifts
+= 把位移加起来
+
+Honors · Shoolery’s rule
+= 荣誉 · Shoolery 规则
+
+For a {CH2} or CH between two or three groups you can calculate the shift quite well. Start from methane, 0.23, and add a number for each neighbor:
+= 对两个或三个基团之间的 {CH2} 或 CH，位移可以算得相当准。从甲烷的 0.23 出发，每个邻居加上一个数：
+
+Neighbor
+= 邻居
+
+Try it on benzyl acetate: 0.23 + 1.9 + 3.1 = 5.2, and 5.1 is found. The rule is good to about 0.3 ppm for {CH2}, and less good for CH with three groups.
+= 用乙酸苄酯试试：0.23 + 1.9 + 3.1 = 5.2，实测 5.1。这条规则对 {CH2} 约准到 0.3 ppm，对连着三个基团的 CH 差一些。
+
+Resonance moves electrons too
+= 共振也会移动电子
+
+Alkene protons spread over a wide range, and resonance tells you why. In an unsaturated ketone the C=O pulls electrons out of the double bond, and the *far* carbon (β) carries the positive charge. In an enol ether the oxygen pushes electrons in, and again it is the β carbon that feels it:
+= 烯烃质子的范围很宽，共振告诉你原因。在不饱和酮里，C=O 把电子从双键里拉出来，带正电荷的是*较远*的碳（β）。在烯醇醚里，氧把电子推进去，感受到它的又是 β 碳：
+
+In 2-cyclohexenone Hβ is at 7.0 and Hα at 6.0. In methyl vinyl ether it is the other way round: Hα, next to oxygen, is at 6.5, and the two Hβ are near 4.0, far to the right of a normal alkene proton.
+= 在 2-环己烯酮里，Hβ 在 7.0，Hα 在 6.0。在甲基乙烯基醚里正好相反：紧挨氧的 Hα 在 6.5，两个 Hβ 在 4.0 附近，远在普通烯烃质子的右边。
+
+**"Next to C=O means 4 ppm."** That is for a neighboring *oxygen*. Next to the carbon of a C=O it is only 2 to 2.6.
+= **“C=O 旁边就是 4 ppm。”** 那是旁边有*氧*的情形。紧挨 C=O 的碳时只有 2 到 2.6。
+
+**"Alkyne hydrogens must lie left of alkene hydrogens, because *sp* is more electronegative."** The circling π electrons win: 2 to 3 ppm.
+= **“炔烃的氢一定在烯烃氢的左边，因为 *sp* 电负性更大。”** 绕圈的 π 电子占上风：2 到 3 ppm。
+
+**Using δ as a proof for one group.** Regions overlap. A signal at 3.5 may be H–C–O or H–C–Cl. Let the formula and the other spectra decide.
+= **把 δ 当作某个基团的证明。** 区域会重叠。3.5 处的信号可以是 H–C–O，也可以是 H–C–Cl。让分子式和其他谱图来决定。
+
+**Expecting O–H at a fixed place.** It wanders. Shake with {D2O} and see whether it disappears.
+= **以为 O–H 有固定位置。** 它会移动。用 {D2O} 摇一摇，看它是否消失。
+
+The map
+= 地图
+
+Why a proton moves left
+= 质子为什么向左移
+
+An electronegative neighbor pulls electrons away. It adds up and fades with distance.
+= 电负性的邻居把电子拉走。效应可以累加，并随距离减弱。
+
+It sits on the rim of a π system: benzene 7.3, C=C 5–6, O=C–H about 10.
+= 它在 π 体系的边缘：苯 7.3，C=C 5–6，O=C–H 约 10。
+
+Hydrogen bonds: COOH 10–13.
+= 氢键：COOH 10–13。
+
+The exception
+= 例外
+
+alkyne H
+= 炔烃的 H
+
+on the axis of the π tube, shielded: 2–3
+= 在 π 圆筒的轴上，被屏蔽：2–3
+
+Put the {CH2} groups in order of increasing δ: {CH3CH2I}, {CH3CH2OCH3}, {CH3CH2COCH3}, {CH3CH2CH3}.
+= 把 {CH2} 按 δ 从小到大排列：{CH3CH2I}、{CH3CH2OCH3}、{CH3CH2COCH3}、{CH3CH2CH3}。
+
+{CH3CH2CH3} (1.3) < {CH3CH2COCH3} (2.4) < {CH3CH2I} (3.2) < {CH3CH2OCH3} (3.5). Nothing pulls in propane, C=O pulls a little, iodine more, and oxygen most.
+= {CH3CH2CH3}（1.3）< {CH3CH2COCH3}（2.4）< {CH3CH2I}（3.2）< {CH3CH2OCH3}（3.5）。丙烷里没有什么在拉，C=O 拉一点，碘更多，氧最多。
+
+*tert*-Butyl methyl ether shows two singlets, at 1.2 and 3.2. Which is which, and what is the ratio of the areas?
+= *叔*丁基甲基醚有两个单峰，在 1.2 和 3.2。各是哪一个？面积比是多少？
+
+The {OCH3} is next to oxygen: 3.2, area 3. The nine H of the *tert*-butyl group are one carbon further away: 1.2, area 9. The ratio is 1 : 3.
+= {OCH3} 紧挨氧：3.2，面积 3。*叔*丁基的九个 H 远一个碳：1.2，面积 9。比是 1 : 3。
+
+[18]Annulene is a flat ring of 18 carbons with 9 double bonds and a ring current like benzene. Twelve of its hydrogens point outward and six inward. Where would you look for the inner ones?
+= [18]轮烯（annulene）是有 9 个双键的 18 碳平面环，和苯一样有环电流。它有十二个氢指向外，六个指向内。你会在哪里寻找里面的氢？
+
+Inside the ring the field of the coil points *against* the big field. The inner hydrogens are strongly shielded and appear to the right of TMS, at about **−3 ppm**. The outer ones are near 9. Chapter 14 returns to this.
+= 在环里面，线圈的磁场与大磁场*相反*。里面的氢被强烈屏蔽，出现在 TMS 的右边，约 **−3 ppm**。外面的在 9 附近。第 14 章会再讲到它。
+
+Estimate δ for the {CH2} of {BrCH2CO2CH3} and of {CH3OCH2C6H5}.
+= 估计 {BrCH2CO2CH3} 和 {CH3OCH2C6H5} 中 {CH2} 的 δ。
+
+0.23 + 2.3 + 1.6 = **4.1** (found 3.9), and 0.23 + 2.4 + 1.9 = **4.5** (found 4.5).
+= 0.23 + 2.3 + 1.6 = **4.1**（实测 3.9），0.23 + 2.4 + 1.9 = **4.5**（实测 4.5）。
+
+In {CH3OCH=CHCOCH3} the two alkene protons are at 5.6 and 7.6. Assign them.
+= 在 {CH3OCH=CHCOCH3} 里，两个烯烃质子在 5.6 和 7.6。指认它们。
+
+Oxygen pushes electrons onto the carbon next to C=O, and C=O pulls them there as well. Both effects make that carbon electron-rich, so its proton is at **5.6**. The proton next to {OCH3} is β to the C=O and also next to oxygen: **7.6**. Such an alkene is called push–pull.
+= 氧把电子推到紧挨 C=O 的碳上，C=O 也把电子拉向那里。两种效应都使这个碳富电子，所以它的质子在 **5.6**。紧挨 {OCH3} 的质子处在 C=O 的 β 位，又紧挨氧：**7.6**。这样的烯烃叫作推–拉烯烃。
+
+// ---------- Which protons are the same? ----------
+
+Which protons are the same?
+= 哪些质子是相同的？
+
+Solomons 9.2B, 9.5 · counting signals and comparing areas
+= Solomons 9.2B、9.5 · 数信号，比面积
+
+The replacement test
+= 替换测试
+
+The number of signals equals the number of *different* protons. Often you see at once that two protons are the same: the three H of a spinning {CH3} group, or the two halves of a symmetric molecule. When you are not sure, there is a test that always works. Replace one of the two H by another atom, for example Cl. Go back, and replace the other one instead. Then compare the two products.
+= 信号的个数等于*不同*质子的种数。你常常一眼就能看出两个质子相同：旋转的 {CH3} 的三个 H，或者对称分子的两半。不确定时，有一个总是管用的测试。把两个 H 中的一个换成别的原子，例如 Cl。退回来，改换另一个。然后比较两个产物。
+
+propane: test the CH_2
+= 丙烷：测试 CH_2
+
+either H
+= 任一个 H
+
+to Cl
+= 换成 Cl
+
+the same compound
+= 同一种化合物
+
+butane: test one CH_2
+= 丁烷：测试一个 CH_2
+
+one H, or
+= 一个 H，或者
+
+the other
+= 另一个
+
+enantiomers
+= 对映体
+
+2-chlorobutane: its CH_2
+= 2-氯丁烷：它的 CH_2
+
+meso
+= 内消旋
+
+chiral: diastereomers
+= 手性：非对映体
+
+The two products are
+= 两个产物是
+
+The two protons are
+= 两个质子是
+
+You see
+= 你看到
+
+homotopic
+= 等位的（homotopic）
+
+one signal
+= 一个信号
+
+enantiotopic
+= 对映异位的（enantiotopic）
+
+diastereomers
+= 非对映体
+
+diastereotopic
+= 非对映异位的（diastereotopic）
+
+two signals
+= 两个信号
+
+constitutional isomers
+= 构造异构体
+
+heterotopic
+= 异位的（heterotopic）
+
+Why does it work? Enantiomers have the same properties in every ordinary surrounding, and so do the places that lead to them. Diastereomers are different compounds with different properties. So the two places are different too, and protons in different places have different shifts.
+= 为什么管用？对映体在每一种普通环境里性质都相同，通向它们的两个位置也是如此。非对映体是不同的化合物，性质不同。所以那两个位置也不同，而处在不同位置的质子位移不同。
+
+"But the bond can rotate!"
+= “可是键能旋转啊！”
+
+Two hydrogens on one carbon, and yet two signals: this is hard to believe at first. Surely rotation makes them the same, as in a {CH3} group? Look along the C2–C3 bond of 2-chlorobutane, with H_a and H_b in front:
+= 同一个碳上的两个氢，却有两个信号：这一开始很难相信。旋转不是会使它们变得相同吗，就像在 {CH3} 里那样？沿 2-氯丁烷的 C2–C3 键看，H_a 和 H_b 在前面：
+
+In I, H_a sits between Cl and {CH3}. In II, it is H_b that sits between Cl and {CH3}. But now look at the front {CH3}. In I it is next to H and Cl, in II next to {CH3} and H. So the surroundings of H_a in I are *not* the surroundings of H_b in II. No rotation ever puts H_b into exactly the place that H_a had. Averaging does not help either, because the three conformers have different energies and are not equally populated.
+= 在 I 里，H_a 夹在 Cl 和 {CH3} 之间。在 II 里，夹在 Cl 和 {CH3} 之间的是 H_b。但现在看前面的 {CH3}。在 I 里它挨着 H 和 Cl，在 II 里挨着 {CH3} 和 H。所以 H_a 在 I 里的环境*不是* H_b 在 II 里的环境。没有任何旋转能把 H_b 放到 H_a 原来的位置上。取平均也没有用，因为三个构象能量不同，所占的比例也不同。
+
+In a {CH3} group, by contrast, a turn by 120° puts each H exactly where another one was.
+= 而在 {CH3} 里，每转 120°，每个 H 就恰好到了另一个 H 原来的位置。
+
+Shortcuts
+= 捷径
+
+what to look for
+= 看什么
+
+**The H of one {CH3}** are always the same.
+= **同一个 {CH3} 的 H** 总是相同的。
+
+**A mirror plane or a rotation of the molecule** that swaps two protons makes them one signal.
+= 能使两个质子互换的**镜面或分子的旋转**，使它们成为一个信号。
+
+**A chiral center anywhere in the molecule** makes every {CH2} group diastereotopic. The difference may be too small to see if the center is far away.
+= **分子里任何地方有手性中心，** 就使每个 {CH2} 的两个 H 非对映异位。如果中心离得很远，差别可能小得看不出来。
+
+**The two {CH3} of an isopropyl group** also become different next to a chiral center. 3-Methyl-2-butanol shows two {CH3} doublets there, not one.
+= **异丙基的两个 {CH3}** 在手性中心旁边也变得不同。3-甲基-2-丁醇在那里显示两个 {CH3} 二重峰，而不是一个。
+
+**={CH2} at the end of a double bond:** one H is *cis* to a group and the other *trans*. They are diastereotopic if the other carbon carries two different groups.
+= **双键末端的 ={CH2}：** 一个 H 与某个基团 *cis*，另一个 *trans*。如果另一个碳上带两个不同的基团，它们就是非对映异位的。
+
+**Rings:** the two H of a ring {CH2} point to different faces. If the faces differ, so do the H.
+= **环：** 环上 {CH2} 的两个 H 指向不同的面。如果两个面不同，这两个 H 也不同。
+
+*cis* and *trans* told apart by counting
+= 靠数信号区分 *cis* 和 *trans*
+
+How many proton signals do the two 1,2-dichlorocyclopropanes give?
+= 两种 1,2-二氯环丙烷各给出几个质子信号？
+
+In the *cis* isomer both Cl are on the same face. One H of the {CH2} is on the side of the chlorines, the other on the empty side, so they are diastereotopic. With the two equal CHCl protons this makes **three signals**.
+= 在 *cis* 异构体里，两个 Cl 在同一面。{CH2} 的一个 H 在氯的那一侧，另一个在空的那一侧，所以它们是非对映异位的。加上两个相同的 CHCl 质子，共**三个信号**。
+
+The *trans* isomer has one Cl on each face. Turn it by 180° around the axis through the {CH2}, and the two H change places. They are homotopic, so there are only **two signals**. The spectrum decides between the isomers without any reference sample.
+= *trans* 异构体每一面各有一个 Cl。绕穿过 {CH2} 的轴转 180°，两个 H 互换位置。它们是等位的，所以只有**两个信号**。不需要任何参考样品，谱图就能区分两种异构体。
+
+Areas count hydrogens
+= 面积数的是氢
+
+The area of a signal is proportional to the number of protons in it. The instrument prints it as a number or as a step above the signal. The numbers are only a *ratio*. Divide by the smallest and look for whole numbers, then use the molecular formula to get the real counts.
+= 信号的面积与其中的质子数成正比。仪器把它写成数字，或者画成信号上方的台阶。这些数字只是一个*比值*。除以最小的那个，找出整数，再用分子式得到真实的个数。
+
+Two singlets
+= 两个单峰
+
+A compound {C6H12O2} shows two singlets with areas 1.0 and 3.0. The small one is at 3.7 ppm. What is it?
+= 化合物 {C6H12O2} 显示两个单峰，面积 1.0 和 3.0。小的在 3.7 ppm。它是什么？
+
+Twelve hydrogens in the ratio 1 : 3 are 3 and 9. Nine equal hydrogens are a *tert*-butyl group, and three are a {CH3}. The formula has one degree of unsaturation and two oxygens: an ester. Two esters fit:
+= 十二个氢按 1 : 3 分，是 3 和 9。九个相同的氢是*叔*丁基，三个是 {CH3}。分子式有一个不饱和度和两个氧：是酯。有两种酯符合：
+
+methyl pivalate
+= 特戊酸甲酯
+
+tert-butyl acetate
+= 乙酸叔丁酯
+
+A {CH3} on oxygen lies near 3.7, a {CH3} on C=O near 2.0. So it is **methyl pivalate**. The areas alone could not decide. The shift did.
+= 氧上的 {CH3} 在 3.7 附近，C=O 上的 {CH3} 在 2.0 附近。所以它是**特戊酸甲酯**。单靠面积决定不了，起决定作用的是位移。
+
+Measuring a mixture
+= 测量混合物
+
+Areas also compare *different* molecules in the same tube, as long as you divide by the number of protons behind each signal. Chemists use this every day to read the ratio of two products from the crude mixture.
+= 面积也能比较同一支管子里*不同*的分子，只要你把每个信号除以它背后的质子数。化学家每天都用这个办法，从粗产物里读出两种产物的比例。
+
+Suppose a reduction gives two alcohols. The CHOH proton of one appears at 4.03 with area 0.45, that of the other at 3.52 with area 4.05. Each stands for one H, so the ratio is 0.45 : 4.05 = **10 : 90**. If the first signal had been a {CH3}, you would divide its area by 3 first.
+= 设一个还原反应给出两种醇。一种的 CHOH 质子出现在 4.03，面积 0.45，另一种在 3.52，面积 4.05。每个都代表一个 H，所以比例是 0.45 : 4.05 = **10 : 90**。如果第一个信号是 {CH3}，你要先把它的面积除以 3。
+
+What NMR cannot do is tell two *enantiomers* apart. In {CDCl3} they give the same spectrum, line for line. They differ only in a chiral surrounding, for example in a chiral solvent, or after they have been turned into diastereomers with a chiral reagent. The [next note](https://sleepycloud-06.github.io/Notes/courses/chem-221/ch9-structures.html) shows how.
+= NMR 做不到的，是区分两个*对映体*。在 {CDCl3} 里它们给出完全相同的谱图。只有在手性的环境里它们才不同，例如在手性溶剂里，或者先用手性试剂把它们变成非对映体。[下一篇笔记](https://sleepycloud-06.github.io/Notes/courses/chem-221/ch9-structures.html)说明怎样做。
+
+**"Same carbon, same signal."** Not when the two H are diastereotopic. Look for a chiral center, a ring or an unsymmetrical C=C.
+= **“同一个碳，同一个信号。”** 两个 H 非对映异位时就不是。注意找手性中心、环或不对称的 C=C。
+
+**"Free rotation makes everything equal."** It does for a {CH3}. For a {CH2} next to a chiral center it does not, whatever the speed.
+= **“自由旋转使一切都相同。”** 对 {CH3} 是这样。对手性中心旁边的 {CH2} 不是，不管转得多快。
+
+**Counting groups instead of kinds.** Diethyl ether has four carbon groups, but only two kinds of protons.
+= **数基团，而不是数种类。** 乙醚有四个含碳基团，但只有两种质子。
+
+**Reading areas as numbers of H.** They are ratios. 1 : 3 can mean 1 and 3, or 3 and 9.
+= **把面积当作 H 的个数。** 它们是比值。1 : 3 可以是 1 和 3，也可以是 3 和 9。
+
+Same or different?
+= 相同还是不同？
+
+2-chlorobutane
+= 2-氯丁烷
+
+replace one H
+= 换掉一个 H
+
+or the other
+= 或者另一个
+
+diastereomers: two signals
+= 非对映体：两个信号
+
+same compound
+= 同一种化合物
+
+homotopic, one signal
+= 等位的，一个信号
+
+enantiotopic, one signal
+= 对映异位的，一个信号
+
+diastereotopic, two signals
+= 非对映异位的，两个信号
+
+where to look
+= 看哪里
+
+{CH2} or C{(CH3)2} in a molecule with a chiral center; ring {CH2}; ={CH2}
+= 有手性中心的分子里的 {CH2} 或 C{(CH3)2}；环上的 {CH2}；={CH2}
+
+Areas
+= 面积
+
+rule
+= 规则
+
+ratio of the numbers of H; divide by the smallest
+= H 的个数之比；除以最小的
+
+mixtures
+= 混合物
+
+divide each area by its number of H first
+= 先把每个面积除以它的 H 数
+
+How many proton signals does each compound give? (a) diisopropyl ether (b) 1-bromo-4-*tert*-butylbenzene (c) 2,3-dimethyl-2-butene (d) cyclohexanone
+= 下列每个化合物给出几个质子信号？(a) 二异丙基醚 (b) 1-溴-4-*叔*丁基苯 (c) 2,3-二甲基-2-丁烯 (d) 环己酮
+
+(a) **2**: twelve equal {CH3} hydrogens and two CH. (b) **3**: the nine H of *tert*-butyl, and two kinds of ring H. (c) **1**. (d) **3**: the {CH2} groups next to C=O, the next ones, and the one opposite. The ring flips fast, so the two H of each {CH2} are averaged.
+= (a) **2**：十二个相同的 {CH3} 氢和两个 CH。(b) **3**：*叔*丁基的九个 H，和两种环上的 H。(c) **1**。(d) **3**：紧挨 C=O 的 {CH2}，再下一个，以及对面的那个。环翻转很快，所以每个 {CH2} 的两个 H 被平均了。
+
+Are the two {CH2} hydrogens homotopic, enantiotopic or diastereotopic? (a) in ethanol (b) in {CH2Cl2} (c) in 1,2-dibromopropane
+= 下列 {CH2} 的两个氢是等位的、对映异位的还是非对映异位的？(a) 乙醇中 (b) {CH2Cl2} 中 (c) 1,2-二溴丙烷中
+
+(a) **Enantiotopic**: replacing one or the other gives mirror images. (b) **Homotopic**: {CHCl3} both times. (c) **Diastereotopic**: C2 is a chiral center, so the products are diastereomers. 1,2-Dibromopropane shows two separate signals for its {CH2}.
+= (a) **对映异位**：换掉其中一个或另一个，得到互为镜像的产物。(b) **等位**：两次都得到 {CHCl3}。(c) **非对映异位**：C2 是手性中心，所以产物是非对映体。1,2-二溴丙烷的 {CH2} 显示两个分开的信号。
+
+How many signals do you expect for the {CH3} groups of 2-methyl-3-pentanol, and why?
+= 2-甲基-3-戊醇的 {CH3} 会给出几个信号？为什么？
+
+**Three.** The {CH3} of the ethyl group is one. The two {CH3} groups of the isopropyl part sit next to a chiral center (C3), so they are diastereotopic and count twice.
+= **三个。** 乙基的 {CH3} 是一个。异丙基部分的两个 {CH3} 在手性中心（C3）旁边，所以非对映异位，算两个。
+
+*cis*-1,3-Dibromocyclobutane and its *trans* isomer: how many signals for the {CH2} hydrogens in each?
+= *cis*-1,3-二溴环丁烷和它的 *trans* 异构体：各自的 {CH2} 氢有几个信号？
+
+***cis*:** each {CH2} has one H on the side of the bromines and one on the other side: **two** signals. ***trans*:** a turn by 180° around the axis through both {CH2} carbons exchanges the faces, so all four are the same: **one** signal.
+= ***cis*：** 每个 {CH2} 有一个 H 在溴的那一侧，一个在另一侧：**两个**信号。***trans*：** 绕穿过两个 {CH2} 碳的轴转 180°，两个面互换，所以四个 H 都相同：**一个**信号。
+
+A crude product shows a {CH3} singlet at 2.10 with area 6.0 (compound A) and a one-proton signal at 5.40 with area 0.50 (compound B). What is the ratio A : B?
+= 一个粗产物在 2.10 显示 {CH3} 单峰，面积 6.0（化合物 A），在 5.40 显示一个质子的信号，面积 0.50（化合物 B）。A : B 是多少？
+
+Per proton, A has 6.0 ÷ 3 = 2.0 and B has 0.50 ÷ 1 = 0.50. The ratio is **4 : 1**, or 80 : 20.
+= 按每个质子算，A 是 6.0 ÷ 3 = 2.0，B 是 0.50 ÷ 1 = 0.50。比例是 **4 : 1**，即 80 : 20。
+
+// ---------- Splitting: counting the neighbors ----------
+
+Splitting: counting the neighbors
+= 裂分：数一数邻居
+
+Solomons 9.2C, 9.6A · the n + 1 rule and where it comes from
+= Solomons 9.2C、9.6A · n + 1 规则以及它从哪里来
+
+Your neighbor is a small magnet too
+= 你的邻居也是一块小磁铁
+
+Take a proton H_a with one hydrogen H_b on the next carbon. H_b is a small magnet as well. In about half of all molecules it points with the big field, in the other half against it. So half of the H_a protons feel a slightly stronger field than the rest, and the signal of H_a splits into two peaks of equal height, a **doublet**.
+= 取一个质子 H_a，隔壁的碳上有一个氢 H_b。H_b 也是一块小磁铁。大约一半分子里它顺着大磁场，另一半里逆着。所以一半的 H_a 感受到的磁场比其余的稍强，H_a 的信号就裂分成两个等高的峰，即**二重峰**（doublet）。
+
+With two neighbors there are more possibilities. Both can point with the field, both against it, or one each way. The last case can happen in two ways, so the middle peak is twice as high: a **triplet**, 1 : 2 : 1. Three neighbors give a **quartet**, 1 : 3 : 3 : 1.
+= 有两个邻居时，可能性更多。两个都顺着磁场，两个都逆着，或者一顺一逆。最后一种有两种方式，所以中间的峰是两倍高：**三重峰**（triplet），1 : 2 : 1。三个邻居给出**四重峰**（quartet），1 : 3 : 3 : 1。
+
+1 neighbor
+= 1 个邻居
+
+2 neighbors
+= 2 个邻居
+
+3 neighbors
+= 3 个邻居
+
+Every arrangement of the neighbors gives a slightly different field. Count the arrangements, and you have the heights.
+= 邻居的每一种排列都给出稍微不同的磁场。数一数有几种排列，就得到峰的高度。
+
+This effect is called **spin–spin coupling**. It does not jump through space. The bonding electrons carry it from one nucleus to the next, and so it fades quickly with the number of bonds.
+= 这种效应叫作**自旋–自旋耦合**（spin–spin coupling）。它不是隔空传过去的，而是由成键电子从一个核传到下一个核，所以隔的键越多，减弱得越快。
+
+The n + 1 rule
+= n + 1 规则
+
+**n equal neighbors split a signal into n + 1 peaks**
+= **n 个相同的邻居把信号裂分成 n + 1 个峰**
+
+Neighbors
+= 邻居
+
+Name
+= 名称
+
+Heights
+= 高度
+
+singlet (s)
+= 单峰（s）
+
+doublet (d)
+= 二重峰（d）
+
+triplet (t)
+= 三重峰（t）
+
+quartet (q)
+= 四重峰（q）
+
+quintet
+= 五重峰
+
+septet
+= 七重峰
+
+Four details decide whether you count right:
+= 数得对不对，取决于四个细节：
+
+**Neighbors are the H on the *next* atom,** three bonds away: H–C–C–H. Hydrogens further away usually do not count.
+= **邻居是*隔壁*原子上的 H，** 隔三根键：H–C–C–H。更远的氢通常不算。
+
+**Protons of the same kind do not split each other.** The six H of ethane give one single line, although each has three neighbors.
+= **同一种质子不互相裂分。** 乙烷的六个 H 给出一条线，虽然每个 H 都有三个邻居。
+
+**O–H and N–H usually do not take part.** They jump from molecule to molecule too fast (section 7).
+= **O–H 和 N–H 通常不参加。** 它们从一个分子跳到另一个分子，跳得太快（第 7 节）。
+
+**It is mutual.** If H_a splits H_b, then H_b splits H_a, and the peaks are the same distance apart in both signals. This distance is the **coupling constant** *J*, in hertz.
+= **它是相互的。** 如果 H_a 裂分 H_b，H_b 就裂分 H_a，两个信号里峰与峰的距离相同。这个距离就是**耦合常数**（coupling constant）*J*，单位赫兹。
+
+Four patterns to know at sight
+= 四种要一眼认出的图样
+
+**Ethyl:** a quartet for 2H and a triplet for 3H. You saw it in methyl propanoate.
+= **乙基：** 2H 的四重峰和 3H 的三重峰。你在丙酸甲酯里见过。
+
+**Isopropyl:** a septet for 1H and a doublet for 6H. The outer peaks of a septet are so low (1/20 of the middle) that they are easily overlooked.
+= **异丙基：** 1H 的七重峰和 6H 的二重峰。七重峰最外面的峰很矮（只有中间的 1/20），容易被忽略。
+
+Isopropyl acetate
+= 乙酸异丙酯
+
+1H, sept
+= 1H，七重
+
+***tert*-Butyl:** a tall singlet for 9H near 1.
+= ***叔*丁基：** 1 附近一个 9H 的高单峰。
+
+**A chain in the middle:** what if a {CH2} has neighbors on both sides?
+= **链的中间：** 如果 {CH2} 两边都有邻居，会怎样？
+
+1-Iodopropane
+= 1-碘丙烷
+
+2H, sext
+= 2H，六重
+
+The middle {CH2} of 1-iodopropane has two H on one side and three on the other. In a flexible chain all these couplings are about 7 Hz, so it does not matter which side they come from. Count them together: 2 + 3 = 5 neighbors, 6 peaks, a **sextet**. This works only as long as the *J* values are equal. Section 6 shows what happens when they are not.
+= 1-碘丙烷中间的 {CH2}，一边有两个 H，另一边有三个。在柔性的链里，所有这些耦合都约为 7 Hz，所以它们来自哪一边没有关系。合起来数：2 + 3 = 5 个邻居，6 个峰，**六重峰**（sextet）。只有当各个 *J* 相等时才能这样数。不相等时会怎样，见第 6 节。
+
+A spectrum from a structure
+= 从结构到谱图
+
+Predict the spectrum of butanone.
+= 预测丁酮的谱图。
+
+Three kinds of protons. **a**, the {CH3} next to C=O: no H on the next atom, so a singlet, 3H, near 2.1. **b**, the {CH2} next to C=O: three neighbors, so a quartet, 2H, near 2.4. **c**, the other {CH3}: two neighbors, so a triplet, 3H, near 1.0. Found: 2.14, 2.45 and 1.06.
+= 三种质子。**a** 是紧挨 C=O 的 {CH3}：隔壁原子上没有 H，所以是单峰，3H，约 2.1。**b** 是紧挨 C=O 的 {CH2}：三个邻居，所以是四重峰，2H，约 2.4。**c** 是另一个 {CH3}：两个邻居，所以是三重峰，3H，约 1.0。实测：2.14、2.45 和 1.06。
+
+A structure from a spectrum
+= 从谱图到结构
+
+{C3H6Cl2} shows a quintet (2H) at 2.2 and a triplet (4H) at 3.7. What is it?
+= {C3H6Cl2} 在 2.2 显示五重峰（2H），在 3.7 显示三重峰（4H）。它是什么？
+
+A quintet means four neighbors, and a triplet means two. So a {CH2} stands between two equal {CH2} groups, each of which has nothing else to couple with: Cl–{CH2}–{CH2}–{CH2}–Cl, **1,3-dichloropropane**. The shift agrees: 3.7 is right for {CH2} next to chlorine.
+= 五重峰表示四个邻居，三重峰表示两个。所以一个 {CH2} 夹在两个相同的 {CH2} 之间，而那两个没有别的可耦合：Cl–{CH2}–{CH2}–{CH2}–Cl，**1,3-二氯丙烷**。位移也吻合：3.7 正是紧挨氯的 {CH2}。
+
+Why equal protons do not split each other
+= 相同的质子为什么不互相裂分
+
+The {CH3} protons of ethane do feel each other. Then why is there only one line? The energy levels do shift, but the light can only connect certain pairs of levels: it cannot change a state where all spins are arranged symmetrically into one where they are not. All *allowed* jumps happen to have the same energy, and so they fall on one line.
+= 乙烷的 {CH3} 质子确实互相感受到对方。那么为什么只有一条线？能级确实移动了，但光只能连接某些成对的能级：它不能把所有自旋对称排列的状态，变成不对称的状态。所有*允许*的跃迁恰好能量相同，所以都落在一条线上。
+
+The rule for heights, 1 : 2 : 1 and so on, also rests on a condition: the two signals must be far apart compared with *J*. When they come close, the heights change and extra lines appear. Section 6 returns to this.
+= 峰高的规则 1 : 2 : 1 等等，也有一个前提：两个信号的距离要比 *J* 大得多。它们靠近时，高度会改变，还会出现多余的线。第 6 节会再讲到。
+
+**Counting your own hydrogens.** The number of peaks tells about the *neighbors*, the area about the group itself. A {CH3} doublet has one neighbor, not two hydrogens.
+= **数自己的氢。** 峰的个数说的是*邻居*，面积说的才是这个基团自己。{CH3} 的二重峰表示有一个邻居，而不是有两个氢。
+
+**Counting across an oxygen or a C=O.** In {CH3OCH2CH3} the {OCH3} is a singlet: four bonds lie between it and the {CH2}.
+= **隔着氧或 C=O 数。** 在 {CH3OCH2CH3} 里，{OCH3} 是单峰：它和 {CH2} 之间隔着四根键。
+
+**"Two signals close together are a doublet."** A doublet has the two peaks at the distance *J*, and the partner signal shows the same distance.
+= **“两个靠得很近的信号是二重峰。”** 二重峰的两个峰相距 *J*，而且伙伴的信号显示同样的距离。
+
+**Adding up neighbors with different *J*.** n + 1 needs equal couplings.
+= **把 *J* 不同的邻居加在一起。** n + 1 要求耦合相等。
+
+Splitting
+= 裂分
+
+n equal neighbors, n + 1 peaks
+= n 个相同的邻居，n + 1 个峰
+
+where
+= 在哪里
+
+H on the next atom, three bonds away
+= 隔壁原子上的 H，隔三根键
+
+not
+= 不算
+
+equal protons among themselves; O–H and N–H; across O or C=O
+= 相同的质子之间；O–H 和 N–H；隔着 O 或 C=O
+
+mutual
+= 相互
+
+both partners show the same *J*
+= 两个伙伴显示同样的 *J*
+
+At sight
+= 一眼认出
+
+ethyl
+= 乙基
+
+isopropyl
+= 异丙基
+
+septet (1H) + d (6H)
+= 七重峰（1H）+ d（6H）
+
+*tert*-butyl
+= *叔*丁基
+
+What does each signal look like in (a) 1,1-dichloroethane (b) 1-chloro-2-methoxyethane (c) 2,2-dimethyl-1-propanol?
+= 下列化合物的每个信号是什么样子？(a) 1,1-二氯乙烷 (b) 1-氯-2-甲氧基乙烷 (c) 2,2-二甲基-1-丙醇
+
+(a) CH: quartet, 1H. {CH3}: doublet, 3H. (b) {OCH3}: singlet, 3H. The two {CH2} groups: two triplets, 2H each. (c) *tert*-Butyl: singlet, 9H. {CH2}: singlet, 2H. OH: broad singlet, 1H.
+= (a) CH：四重峰，1H。{CH3}：二重峰，3H。(b) {OCH3}：单峰，3H。两个 {CH2}：两个三重峰，各 2H。(c) *叔*丁基：单峰，9H。{CH2}：单峰，2H。OH：宽单峰，1H。
+
+{C3H7Br} has a doublet (6H) at 1.7 and a septet (1H) at 4.3. Which isomer is it, and what would the other one show?
+= {C3H7Br} 在 1.7 有二重峰（6H），在 4.3 有七重峰（1H）。它是哪个异构体？另一个会显示什么？
+
+**2-Bromopropane.** 1-Bromopropane would show three signals: a triplet near 3.4, a sextet near 1.9 and a triplet near 1.0.
+= **2-溴丙烷。** 1-溴丙烷会显示三个信号：3.4 附近的三重峰、1.9 附近的六重峰和 1.0 附近的三重峰。
+
+The spectrum of an unknown contains a quartet with a distance of 7.1 Hz and three triplets with 6.2, 7.1 and 7.6 Hz. Which triplet belongs to the same ethyl group?
+= 一个未知物的谱图里有一个间距 7.1 Hz 的四重峰，和三个间距 6.2、7.1、7.6 Hz 的三重峰。哪个三重峰和它属于同一个乙基？
+
+The one with **7.1 Hz**. Coupled partners show the same *J*.
+= 间距 **7.1 Hz** 的那个。互相耦合的伙伴显示同样的 *J*。
+
+In a sample of pure, dry ethanol the OH appears as a triplet. In ordinary ethanol it is a broad singlet. What does the triplet tell you, and what happens to the {CH2} signal at the same time?
+= 在纯净干燥的乙醇样品里，OH 是三重峰。在普通乙醇里，它是宽单峰。三重峰说明什么？同时 {CH2} 的信号会怎样？
+
+In the dry sample the proton stays on its oxygen long enough to feel its two neighbors: a triplet. The coupling is mutual, so the {CH2} is now split by the {CH3} *and* by the OH, and shows more peaks than a quartet.
+= 在干燥的样品里，质子在自己的氧上待得够久，能感受到两个邻居：三重峰。耦合是相互的，所以 {CH2} 现在被 {CH3} *和* OH 一起裂分，峰比四重峰更多。
+
+{C4H8O2} shows a triplet (3H) at 1.25, a singlet (3H) at 2.0 and a quartet (2H) at 4.1. An isomer shows a triplet (3H) at 1.15, a quartet (2H) at 2.3 and a singlet (3H) at 3.7. Name both.
+= {C4H8O2} 在 1.25 有三重峰（3H），2.0 有单峰（3H），4.1 有四重峰（2H）。它的一个异构体在 1.15 有三重峰（3H），2.3 有四重峰（2H），3.7 有单峰（3H）。写出两者的名称。
+
+The quartet at 4.1 sits on oxygen: **ethyl acetate**. In the isomer the {CH2} is next to C=O (2.3) and the {CH3} is on oxygen (3.7): **methyl propanoate**.
+= 4.1 的四重峰连在氧上：**乙酸乙酯**。在异构体里，{CH2} 紧挨 C=O（2.3），{CH3} 连在氧上（3.7）：**丙酸甲酯**。
+
+// ---------- Coupling constants: *J* sees the shape ----------
+
+Coupling constants: *J* sees the shape
+= 耦合常数：*J* 看得见形状
+
+Solomons 9.6B–C · hertz, not ppm
+= Solomons 9.6B–C · 赫兹，不是 ppm
+
+What J measures
+= J 量的是什么
+
+The distance between the peaks of a multiplet, in hertz, is the coupling constant *J*. The neighbor causes it, not the big magnet. So *J* is the same on every instrument, while the distance between two *signals* in hertz grows with the magnet. That gives you a test: if two lines move apart in hertz on a stronger instrument, they are two signals. If their distance stays the same, they are one split signal.
+= 多重峰里峰与峰的距离，以赫兹计，就是耦合常数 *J*。造成它的是邻居，不是大磁铁。所以 *J* 在每台仪器上都相同，而两个*信号*之间以赫兹计的距离随磁铁增大。这给了你一个测试：如果换到更强的仪器上，两条线以赫兹计离得更远，它们是两个信号；如果距离不变，它们是一个裂分的信号。
+
+To get *J* from a list of peaks, take the difference in ppm and multiply by the frequency of the instrument.
+= 要从峰表得到 *J*，就取 ppm 之差，再乘以仪器的频率。
+
+From ppm to hertz
+= 从 ppm 到赫兹
+
+A doublet has peaks at 6.412 and 6.372 ppm on a 400 MHz instrument. The difference is 0.040 ppm, and 0.040 × 400 = **16 Hz**. A value that large means one thing for an alkene: the two hydrogens are *trans*.
+= 一个二重峰在 400 MHz 的仪器上，两个峰在 6.412 和 6.372 ppm。差是 0.040 ppm，0.040 × 400 = **16 Hz**。对烯烃来说，这么大的值只意味着一件事：两个氢是 *trans*。
+
+The values worth knowing
+= 值得记住的数值
+
+*J* depends on how well the electrons connect the two nuclei: how many bonds lie between them, and at which angle.
+= *J* 取决于电子把两个核连接得有多好：中间隔几根键，成什么角度。
+
+Protons
+= 质子
+
+Typical
+= 典型值
+
+On neighboring atoms
+= 在相邻的原子上
+
+H–C–C–H, free rotation
+= H–C–C–H，自由旋转
+
+benzene, *ortho*
+= 苯，*邻*位
+
+cyclohexane, axial–axial
+= 环己烷，直立–直立
+
+cyclohexane, axial–equatorial or equatorial–equatorial
+= 环己烷，直立–平伏或平伏–平伏
+
+On the same carbon, if they differ
+= 在同一个碳上，如果不同
+
+{CH2} in a ring or near a chiral center
+= 环上或手性中心附近的 {CH2}
+
+Further apart
+= 更远
+
+benzene, *meta*
+= 苯，*间*位
+
+H–C–C=C–H (allylic)
+= H–C–C=C–H（烯丙型）
+
+The most useful line is the second one against the third. *Trans* is always larger than *cis* in the same kind of alkene. This single number tells you which isomer you have made.
+= 最有用的是把第二行和第三行对比。同一类烯烃里，*trans* 总是比 *cis* 大。单凭这一个数字，就知道你做出的是哪个异构体。
+
+The two methyl 2-butenoates. The coupling between the alkene hydrogens gives them away.
+= 两种 2-丁烯酸甲酯。烯烃氢之间的耦合暴露了它们的身份。
+
+The angle decides: the Karplus curve
+= 角度说了算：Karplus 曲线
+
+Why is *trans* larger than *cis*? The coupling travels through the bonds, and it is passed on best when the two C–H bonds lie in one plane, so that their orbitals overlap. That is the case at a dihedral angle of 0° and, best of all, at 180°. At 90° the orbitals do not see each other, and the coupling almost disappears. This relationship is the **Karplus curve**:
+= 为什么 *trans* 比 *cis* 大？耦合通过化学键传递，两根 C–H 键在同一平面上、轨道能够重叠时传得最好。二面角为 0° 时就是这样，180° 时最好。90° 时轨道互相看不见，耦合几乎消失。这个关系就是 **Karplus 曲线**：
+
+angle between the two C–H bonds
+= 两根 C–H 键之间的角度
+
+gauche: 2–5
+= 邻交叉：2–5
+
+Read it like this: a large *J* means an angle near 180° (or 0°), a small one means about 60° to 90°.
+= 这样来读：*J* 大表示角度接近 180°（或 0°），小表示约 60° 到 90°。
+
+In an open chain, rotation runs through all angles, and you see the average: 7 Hz. In a ring the angles are fixed, and *J* becomes a ruler for the shape. In a chair, two axial hydrogens on neighboring carbons are anti, 180° apart: *J* is about 11 Hz. Every other pair is gauche, 60°: about 3 Hz.
+= 在开链里，旋转经过所有角度，你看到的是平均值：7 Hz。在环里角度是固定的，*J* 就成了测量形状的尺子。在椅式里，相邻碳上的两个直立氢是反式的，相差 180°：*J* 约 11 Hz。其他每一对都是邻交叉，60°：约 3 Hz。
+
+Is the OH axial or equatorial?
+= OH 是直立的还是平伏的？
+
+4-*tert*-Butylcyclohexanol exists as two isomers. The bulky *tert*-butyl group holds each ring in one chair. In isomer A the CHOH proton is a wide signal at 3.52, with *J* = 11, 11, 4 and 4 Hz. In isomer B it is a narrow signal at 4.03, and all *J* are about 3 Hz.
+= 4-*叔*丁基环己醇有两种异构体。体积大的*叔*丁基把每个环固定在一种椅式。在异构体 A 里，CHOH 质子在 3.52 是一个宽信号，*J* = 11、11、4、4 Hz。在异构体 B 里，它在 4.03 是一个窄信号，所有 *J* 都约为 3 Hz。
+
+Look at the CHOH hydrogen. If it is axial, it is anti to the two axial neighbors (two large *J*) and gauche to the two equatorial ones (two small *J*). If it is equatorial, it is gauche to all four.
+= 看 CHOH 的氢。如果它是直立的，它与两个直立的邻居反式（两个大的 *J*），与两个平伏的邻居邻交叉（两个小的 *J*）。如果它是平伏的，它与四个邻居都是邻交叉。
+
+H axial: about 30 Hz wide
+= H 直立：约 30 Hz 宽
+
+triplet of triplets, <tspan font-style="italic">J</tspan> = 11 and 4
+= 三重峰的三重峰，<tspan font-style="italic">J</tspan> = 11 和 4
+
+H equatorial: about 11 Hz wide
+= H 平伏：约 11 Hz 宽
+
+all <tspan font-style="italic">J</tspan> about 3
+= 所有 <tspan font-style="italic">J</tspan> 都约为 3
+
+Same number of neighbors, very different width.
+= 邻居的个数相同，宽度却很不一样。
+
+So in A the hydrogen is axial and the OH **equatorial**: with the equatorial *tert*-butyl group this is the ***trans*** isomer. B has its OH **axial**, and is ***cis***.
+= 所以在 A 里氢是直立的，OH 是**平伏**的：*叔*丁基也平伏，所以这是 ***trans*** 异构体。B 的 OH 是**直立**的，是 ***cis***。
+
+**A,** *trans*: H axial, wide signal
+= **A，** *trans*：H 直立，信号宽
+
+**B,** *cis*: H equatorial, narrow signal
+= **B，** *cis*：H 平伏，信号窄
+
+You do not even need to resolve the peaks. An axial hydrogen gives a signal about 30 Hz wide, an equatorial one about 11 Hz.
+= 你甚至不需要分辨出每个峰。直立氢给出约 30 Hz 宽的信号，平伏氢约 11 Hz。
+
+There is a second clue: the equatorial hydrogen is at larger δ (4.03 against 3.52). This holds for most cyclohexanes. The ring’s own C–C bonds deshield the equatorial position by about 0.5 ppm.
+= 还有第二条线索：平伏氢的 δ 更大（4.03 对 3.52）。对大多数环己烷都成立。环自己的 C–C 键使平伏位置去屏蔽约 0.5 ppm。
+
+Coupling over four bonds
+= 隔四根键的耦合
+
+Usually coupling ends after three bonds. There are exceptions, and they are useful because they are rare:
+= 耦合通常隔三根键就结束了。例外是有的，正因为少见，所以很有用：
+
+**Through a double bond:** H–C–C=C–H, about 1 to 2 Hz. Such peaks often look only slightly broadened.
+= **穿过双键：** H–C–C=C–H，约 1 到 2 Hz。这样的峰往往看起来只是稍微变宽。
+
+**Across a benzene ring:** *meta* protons, about 2 Hz.
+= **穿过苯环：** *间*位质子，约 2 Hz。
+
+**Along a rigid W:** if the four bonds H–C–C–C–H lie in one plane in the shape of the letter W, as in small bicyclic molecules, *J* can reach 1 to 7 Hz. The small lobes at the back of the bonds touch.
+= **沿着刚性的 W：** 如果 H–C–C–C–H 的四根键在同一平面上，排成字母 W 的形状，如在小的双环分子里，*J* 可以达到 1 到 7 Hz。这时键背面的小瓣互相碰到。
+
+**Through a triple bond:** H–C–C≡C–H, 2 to 3 Hz.
+= **穿过三键：** H–C–C≡C–H，2 到 3 Hz。
+
+What else changes J
+= 还有什么会改变 J
+
+The Karplus curve gives the shape of the dependence, not exact numbers. Two other things move *J*. An electronegative group on H–C–C–H makes it smaller. A larger angle H–C=C makes it smaller too: the *cis* coupling of an alkene is about 10 Hz in cyclohexene, 5 to 7 in cyclopentene, and only 1 to 2 in cyclopropene. So "10 Hz means *cis*" holds for open chains and six-membered rings, not for small rings.
+= Karplus 曲线给出的是变化的形状，不是精确的数字。另外两件事也影响 *J*。H–C–C–H 上的电负性基团使它变小。H–C=C 的角度变大也使它变小：烯烃的 *cis* 耦合在环己烯里约 10 Hz，在环戊烯里 5 到 7，在环丙烯里只有 1 到 2。所以“10 Hz 就是 *cis*”对开链和六元环成立，对小环不成立。
+
+**Reading *J* in ppm.** *J* is always in hertz. Multiply the difference in ppm by the instrument’s frequency.
+= **用 ppm 读 *J*。** *J* 总是以赫兹计。把 ppm 之差乘以仪器的频率。
+
+**"8 Hz, so it must be *cis*."** On a benzene ring 8 Hz is *ortho*. First decide what kind of protons you have.
+= **“8 Hz，所以一定是 *cis*。”** 在苯环上，8 Hz 是*邻*位。先判断是哪一种质子。
+
+**"The equatorial H has larger couplings, because it is closer to its neighbors."** The angle counts, not the distance. Only axial–axial pairs are anti.
+= **“平伏的 H 耦合更大，因为它离邻居更近。”** 算数的是角度，不是距离。只有直立–直立这一对是反式的。
+
+**Forgetting that open chains average.** A *J* of 7 Hz says nothing about the shape. It is the mean over all conformers.
+= **忘记开链会取平均。** 7 Hz 的 *J* 说明不了形状。它是所有构象的平均值。
+
+The angle decides
+= 角度说了算
+
+Values
+= 数值
+
+alkene
+= 烯烃
+
+benzene
+= 苯
+
+chair
+= 椅式
+
+ax–ax 11, all others 3
+= 直立–直立 11，其他都是 3
+
+open chain
+= 开链
+
+Axial or equatorial H?
+= H 直立还是平伏？
+
+axial H: wide, about 30 Hz
+= 直立 H：宽，约 30 Hz
+
+equatorial H: narrow, about 11 Hz
+= 平伏 H：窄，约 11 Hz
+
+On a 300 MHz instrument two peaks lie at 5.92 and 5.88 ppm. They could be a doublet or two singlets. On a 600 MHz instrument they lie at 5.91 and 5.89. Which is it?
+= 在 300 MHz 的仪器上，两个峰在 5.92 和 5.88 ppm。它们可能是一个二重峰，也可能是两个单峰。在 600 MHz 的仪器上，它们在 5.91 和 5.89。是哪一种？
+
+At 300 MHz the distance is 0.04 × 300 = 12 Hz, at 600 MHz it is 0.02 × 600 = 12 Hz. The distance in hertz stayed the same, so it is *one* signal, a **doublet with *J* = 12 Hz**. Two singlets would have kept their distance in ppm.
+= 在 300 MHz，距离是 0.04 × 300 = 12 Hz，在 600 MHz 是 0.02 × 600 = 12 Hz。以赫兹计的距离不变，所以是*一个*信号，**二重峰，*J* = 12 Hz**。两个单峰则会保持以 ppm 计的距离。
+
+You reduce 1-phenylpropyne to 1-phenylpropene. The alkene protons of the product show *J* = 11.6 Hz. Did you use Lindlar’s catalyst or sodium in ammonia?
+= 你把 1-苯基丙炔还原成 1-苯基丙烯。产物的烯烃质子显示 *J* = 11.6 Hz。你用的是 Lindlar 催化剂，还是液氨中的钠？
+
+11.6 Hz is a *cis* coupling, so it was **{H2} with Lindlar’s catalyst**. Na/{NH3} gives the *trans* alkene, with about 16 Hz.
+= 11.6 Hz 是 *cis* 耦合，所以用的是 **{H2} 和 Lindlar 催化剂**。Na/{NH3} 给出 *trans* 烯烃，约 16 Hz。
+
+Two chairs of *trans*-1,2-dibromocyclohexane exist side by side. Which *J* between H1 and H2 would you expect in the diequatorial chair, and which in the diaxial one?
+= *trans*-1,2-二溴环己烷有两种并存的椅式。在双平伏的椅式里，你预计 H1 和 H2 之间的 *J* 是多少？在双直立的椅式里呢？
+
+In the diequatorial chair both hydrogens are axial and anti: about **11 Hz**. In the diaxial chair both hydrogens are equatorial and gauche: about **3 Hz**. The real spectrum shows a value in between, and from it one can calculate how much of each chair there is.
+= 在双平伏的椅式里，两个氢都是直立的，互为反式：约 **11 Hz**。在双直立的椅式里，两个氢都是平伏的，邻交叉：约 **3 Hz**。真实的谱图给出介于两者之间的值，由它可以算出每种椅式占多少。
+
+The proton H1 of a glucose derivative shows *J* = 7.8 Hz with H2, that of its isomer at C1 shows 3.6 Hz. H2 is axial in both. Which isomer has H1 axial?
+= 一个葡萄糖衍生物的 H1 与 H2 的 *J* = 7.8 Hz，它在 C1 处的异构体是 3.6 Hz。两者的 H2 都是直立的。哪个异构体的 H1 是直立的？
+
+The one with **7.8 Hz**. H1 and H2 are then both axial, 180° apart. (It is a little smaller than 11, because there is an oxygen on both carbons.) This is how chemists tell β from α sugars.
+= **7.8 Hz** 的那个。这时 H1 和 H2 都是直立的，相差 180°。（它比 11 小一些，因为两个碳上都有氧。）化学家就是这样区分 β 糖和 α 糖的。
+
+A rigid molecule has two hydrogens on neighboring carbons with a dihedral angle of 90°. What does the splitting look like, and why is this a trap?
+= 一个刚性分子的相邻碳上有两个氢，二面角 90°。裂分是什么样子？为什么这是个陷阱？
+
+*J* is almost zero, so the protons show **no splitting** of each other, as if they were not neighbors at all. The trap: the absence of coupling does not prove that two CH groups are far apart. In *exo*- and *endo*-substituted norbornanes this happens for real.
+= *J* 几乎为零，所以这两个质子**互不裂分**，好像根本不是邻居。陷阱在于：没有耦合并不能证明两个 CH 离得远。在*外型*和*内型*取代的降冰片烷里，这种情况真的会发生。
+
+// ---------- Beyond n + 1: neighbors that differ ----------
+
+Beyond n + 1: neighbors that differ
+= 超出 n + 1：不同的邻居
+
+Solomons 9.6B, 9.7 · splitting trees and ring patterns
+= Solomons 9.6B、9.7 · 裂分树和苯环的图样
+
+One neighbor at a time
+= 一次一个邻居
+
+The n + 1 rule assumes that all neighbors split with the same *J*. In a flexible chain that is true. At a double bond, in a ring or next to a chiral center it is not. Then you let the neighbors act one after another. Begin with a single line. The neighbor with the largest *J* splits it into two. The next neighbor splits *each* of these again. The drawing you get is a **splitting tree**.
+= n + 1 规则假定所有邻居以同样的 *J* 裂分。在柔性的链里确实如此。在双键上、环里或手性中心旁边就不是了。这时你让邻居一个接一个地起作用。从一条线开始。*J* 最大的邻居把它裂成两条。下一个邻居再把这两条*各自*裂分。这样画出来的图叫作**裂分树**（splitting tree）。
+
+The vinyl group is the best example. In vinyl acetate each of the three alkene hydrogens has two neighbors, and all three couplings differ: *trans* 14, *cis* 6, geminal 1.6 Hz.
+= 乙烯基是最好的例子。在乙酸乙烯酯里，三个烯烃氢各有两个邻居，三个耦合都不同：*trans* 14，*cis* 6，同碳 1.6 Hz。
+
+vinyl acetate
+= 乙酸乙烯酯
+
+1.6 Hz (gem)
+= 1.6 Hz（同碳）
+
+Three hydrogens, three doublets of doublets. Each value of *J* turns up in exactly two of them.
+= 三个氢，三个双二重峰。每个 *J* 值恰好出现在其中两个里。
+
+A **doublet of doublets**, **dd**, has four lines of about equal height. Do not confuse it with a quartet:
+= **双二重峰**（doublet of doublets，**dd**）有四条高度差不多的线。不要和四重峰混淆：
+
+quartet
+= 四重峰
+
+1 : 3 : 3 : 1, equal gaps
+= 1 : 3 : 3 : 1，间距相等
+
+dd
+= dd
+
+dt
+= dt
+
+two triplets
+= 两个三重峰
+
+td
+= td
+
+three doublets
+= 三个二重峰
+
+**Reading the two values from a dd:**
+= **从 dd 读出两个数值：**
+
+**Small *J*:** the distance from line 1 to line 2 (or 3 to 4).
+= **小的 *J*：** 第 1 条线到第 2 条线的距离（或第 3 到第 4）。
+
+**Large *J*:** the distance from line 1 to line 3 (or 2 to 4).
+= **大的 *J*：** 第 1 条线到第 3 条线的距离（或第 2 到第 4）。
+
+**Check:** the whole width, line 1 to line 4, is the sum of both.
+= **检验：** 全宽，即第 1 条线到第 4 条线，是两者之和。
+
+This last check works for every such pattern: the full width of a multiplet is the sum of *all* its couplings. So a triplet with *J* = 7 is 14 Hz wide, and an axial H with 11, 11, 4 and 4 is 30 Hz wide.
+= 最后这个检验对每一种这样的图样都管用：多重峰的全宽等于*所有*耦合之和。所以 *J* = 7 的三重峰宽 14 Hz，耦合为 11、11、4、4 的直立 H 宽 30 Hz。
+
+Name the pattern
+= 说出图样的名称
+
+A proton has one neighbor with *J* = 16 Hz and two equal neighbors with *J* = 6 Hz. What does its signal look like?
+= 一个质子有一个 *J* = 16 Hz 的邻居，和两个相同的、*J* = 6 Hz 的邻居。它的信号是什么样子？
+
+Largest first: a doublet with 16 Hz. Each of its lines becomes a triplet with 6 Hz. The result is a **doublet of triplets**, **dt**, *J* = 16, 6 Hz. Six lines, 1 : 2 : 1 twice, and 16 + 6 + 6 = 28 Hz wide. This is the signal of the inner alkene hydrogen in R–CH=CH–{CH2}–X with a *trans* double bond.
+= 先看最大的：16 Hz 的二重峰。它的每条线变成 6 Hz 的三重峰。结果是**双三重峰**（doublet of triplets，**dt**），*J* = 16，6 Hz。六条线，两组 1 : 2 : 1，宽 16 + 6 + 6 = 28 Hz。这是带 *trans* 双键的 R–CH=CH–{CH2}–X 里面那个烯烃氢的信号。
+
+By custom the larger *J* is named first: dt 16, 6 is not the same as td 11, 4.
+= 习惯上先说较大的 *J*：dt 16，6 和 td 11，4 不是一回事。
+
+The benzene patterns
+= 苯环的图样
+
+On a benzene ring you mostly see the *ortho* coupling of 8 Hz. The *meta* coupling of 2 Hz shows as a fine extra splitting, and the *para* coupling is too small to see. So count the *ortho* neighbors of each hydrogen first:
+= 在苯环上，你主要看到 8 Hz 的*邻*位耦合。2 Hz 的*间*位耦合表现为细小的额外裂分，*对*位耦合则小得看不出来。所以先数每个氢的*邻*位邻居：
+
+1,4 (<tspan font-style="italic">para</tspan>): two doublets, 2H each
+= 1,4（<tspan font-style="italic">对</tspan>位）：两个二重峰，各 2H
+
+1,3 (<tspan font-style="italic">meta</tspan>): narrow s, d, d, t
+= 1,3（<tspan font-style="italic">间</tspan>位）：窄 s，d，d，t
+
+Chloroacetophenones. The pattern tells you where the two groups are.
+= 氯代苯乙酮。图样告诉你两个基团在哪里。
+
+**Two doublets, 2H each:** 1,4-disubstituted with two different groups. This is the easiest pattern of all.
+= **两个二重峰，各 2H：** 带两个不同基团的 1,4-二取代。这是最简单的图样。
+
+**A narrow singlet for 1H:** a hydrogen between two groups, as in 1,3-disubstituted rings.
+= **1H 的窄单峰：** 两个基团之间的氢，如 1,3-二取代的环。
+
+**d (8), dd (8, 2), d (2), 1H each:** a 1,2,4-trisubstituted ring. You will meet it often.
+= **d (8)，dd (8, 2)，d (2)，各 1H：** 1,2,4-三取代的环。你会经常遇到它。
+
+**5H in a heap near 7.3:** a phenyl group with an alkyl chain. If the group pulls or pushes strongly, the heap separates into 2H, 2H and 1H.
+= **7.3 附近一堆 5H：** 带烷基链的苯基。如果基团强烈地拉或推电子，这一堆会分成 2H、2H 和 1H。
+
+When signals come close: the roof
+= 信号靠近时：屋顶效应
+
+Honors · second-order spectra
+= 荣誉 · 二级谱
+
+All rules so far assume that two coupled signals are far apart compared with *J*. Write Δν for their distance in hertz. When Δν falls below about 10 *J*, the inner lines grow and the outer lines shrink. The two doublets lean toward each other like the two sides of a roof:
+= 到目前为止，所有规则都假定两个耦合的信号相距比 *J* 大得多。用 Δν 表示它们以赫兹计的距离。当 Δν 小于约 10 *J* 时，里面的线变高，外面的线变矮。两个二重峰互相倾斜，像屋顶的两面：
+
+Two coupled protons whose shifts come closer and closer. At Δν = 0 only one line would be left.
+= 两个耦合的质子，位移越来越近。Δν = 0 时只剩下一条线。
+
+**It helps.** The roof points to the partner. If a doublet is higher on its right side, look for its partner on the right.
+= **它有帮助。** 屋顶指向伙伴。如果一个二重峰右边较高，就到右边去找它的伙伴。
+
+**An AB quartet** is not a quartet. It is two leaning doublets, for example from the two diastereotopic hydrogens of an isolated {CH2}.
+= **AB 四重峰**并不是四重峰。它是两个倾斜的二重峰，例如来自一个孤立 {CH2} 的两个非对映异位的氢。
+
+**A stronger magnet cures it.** Δν in hertz grows with the field, *J* does not. At 60 MHz many spectra were a tangle. At 600 MHz the same molecules give clean multiplets.
+= **更强的磁铁能治好它。** 以赫兹计的 Δν 随磁场增大，*J* 不会。在 60 MHz，许多谱图是一团乱麻。在 600 MHz，同样的分子给出清楚的多重峰。
+
+Same shift, yet not the same
+= 位移相同，却并不相同
+
+Honors · magnetic equivalence
+= 荣誉 · 磁等价
+
+Look closely at a 1,4-disubstituted ring with groups A and B. The two hydrogens next to A have the same shift. But one of them has a certain neighbor *ortho* to it, while for the other the same neighbor is *para*. So they do not couple in the same way to a third proton. They are **chemically** equivalent, but not **magnetically** equivalent. The pattern is called AA′BB′. It looks like two doublets, but under a magnifying glass it has small extra lines between the peaks. The same happens in X–{CH2}{CH2}–Y chains held in one shape. If you see such extra lines, the compound is not impure.
+= 仔细看带有基团 A 和 B 的 1,4-二取代环。紧挨 A 的两个氢位移相同。但对其中一个来说某个邻居在它的*邻*位，对另一个来说同一个邻居在*对*位。所以它们与第三个质子的耦合并不相同。它们是**化学**等价的，但不是**磁**等价的。这种图样叫作 AA′BB′。它看起来像两个二重峰，但放大来看，峰与峰之间还有小的多余的线。固定在一种形状的 X–{CH2}{CH2}–Y 链也是这样。看到这些多余的线，并不说明化合物不纯。
+
+**Calling every four-line signal a quartet.** Look at the heights and the gaps. 1 : 3 : 3 : 1 with equal gaps is a quartet. Four equal lines are a dd.
+= **把每个四条线的信号都叫作四重峰。** 看高度和间距。1 : 3 : 3 : 1、间距相等的是四重峰。四条等高的线是 dd。
+
+**Calling the signal of an AB pair a "quartet, 2H".** The four lines are two protons that differ, each split by the other.
+= **把 AB 对的信号叫作“四重峰，2H”。** 这四条线是两个不同的质子，各被对方裂分。
+
+**Counting too many aromatic lines.** Look for the 8 Hz gaps first. Everything smaller is *meta* coupling.
+= **数出太多芳香区的线。** 先找 8 Hz 的间距。更小的都是*间*位耦合。
+
+**"Triplet of doublets and doublet of triplets are the same."** They have the same number of lines, but the first has its large splitting in the triplet.
+= **“三双重峰和双三重峰是一回事。”** 线数相同，但前者的大裂分在三重峰里。
+
+The tree
+= 裂分树
+
+largest *J* first
+= 先用最大的 *J*
+
+then split every line again
+= 然后再把每条线裂分
+
+small *J* = line 1 to 2, large *J* = line 1 to 3
+= 小的 *J* = 第 1 条线到第 2 条，大的 *J* = 第 1 条线到第 3 条
+
+width
+= 宽度
+
+the sum of all couplings
+= 所有耦合之和
+
+Benzene rings
+= 苯环
+
+1,4 with two groups
+= 1,4 位有两个基团
+
+d + d, 2H each
+= d + d，各 2H
+
+a narrow s, d, d, t
+= 窄 s，d，d，t
+
+d (8), dd (8, 2), d (2)
+= d (8)，dd (8, 2)，d (2)
+
+Roof
+= 屋顶
+
+leaning doublets
+= 倾斜的二重峰
+
+they point to each other; common when Δν is below 10 *J*
+= 它们互相指向对方；Δν 小于 10 *J* 时常见
+
+A signal has lines at 2408, 2402, 2392 and 2386 Hz, all of the same height. Name the pattern, give the *J* values and the shift on a 400 MHz instrument.
+= 一个信号有四条等高的线，在 2408、2402、2392 和 2386 Hz。说出图样的名称，给出 *J* 值，以及在 400 MHz 仪器上的位移。
+
+Four equal lines: **dd**. Small *J* = 2408 − 2402 = **6 Hz**, large *J* = 2408 − 2392 = **16 Hz**. Check: 6 + 16 = 22 = 2408 − 2386. The center is at 2397 Hz, so δ = 2397 ÷ 400 = **5.99**.
+= 四条等高的线：**dd**。小的 *J* = 2408 − 2402 = **6 Hz**，大的 *J* = 2408 − 2392 = **16 Hz**。检验：6 + 16 = 22 = 2408 − 2386。中心在 2397 Hz，所以 δ = 2397 ÷ 400 = **5.99**。
+
+Styrene, {C6H5CH=CH2}, shows three alkene signals: 6.7 (dd, 17.6, 10.9), 5.7 (dd, 17.6, 0.9) and 5.2 (dd, 10.9, 0.9). Assign them.
+= 苯乙烯 {C6H5CH=CH2} 显示三个烯烃信号：6.7（dd，17.6，10.9）、5.7（dd，17.6，0.9）和 5.2（dd，10.9，0.9）。指认它们。
+
+17.6 is *trans*, 10.9 *cis* and 0.9 geminal. The signal at **6.7** has both *cis* and *trans* couplings but no geminal one: the CH next to the ring. **5.7** has the *trans* coupling: the H *trans* to that CH, on the same side as the ring. **5.2** has the *cis* coupling: the H on the other side.
+= 17.6 是 *trans*，10.9 是 *cis*，0.9 是同碳。**6.7** 的信号有 *cis* 和 *trans* 耦合，但没有同碳耦合：紧挨苯环的 CH。**5.7** 有 *trans* 耦合：与那个 CH 处于 *trans* 的 H，和苯环在同一侧。**5.2** 有 *cis* 耦合：另一侧的 H。
+
+Two isomers of {C8H9NO2} are nitro compounds with an ethyl group on a benzene ring. One shows 8.1 (d, 2H) and 7.3 (d, 2H). The other has four different aromatic signals, one of them a narrow singlet at 8.1. Name both.
+= {C8H9NO2} 的两个异构体都是苯环上带乙基的硝基化合物。一个显示 8.1（d，2H）和 7.3（d，2H）。另一个有四个不同的芳香信号，其中一个是 8.1 处的窄单峰。写出两者的名称。
+
+Two doublets of 2H: **1-ethyl-4-nitrobenzene**. Four signals with a narrow singlet, the H between the two groups: **1-ethyl-3-nitrobenzene**.
+= 两个 2H 的二重峰：**1-乙基-4-硝基苯**。四个信号，其中一个是窄单峰，即两个基团之间的 H：**1-乙基-3-硝基苯**。
+
+In (*E*)-5-methyl-2-hexene the proton on C3 has one neighbor on the double bond (15 Hz) and two on C4 (7 Hz). Name the pattern and its width.
+= 在 (*E*)-5-甲基-2-己烯里，C3 上的质子有一个双键上的邻居（15 Hz）和两个 C4 上的邻居（7 Hz）。说出图样的名称和它的宽度。
+
+A doublet of triplets, **dt, *J* = 15, 7 Hz**, width 15 + 7 + 7 = **29 Hz**.
+= 双三重峰，**dt，*J* = 15，7 Hz**，宽 15 + 7 + 7 = **29 Hz**。
+
+The {CH2} hydrogens of a compound {C6H5CH(OH)CH2COOH} do not give the simple doublet you might expect, but eight lines. Why?
+= 化合物 {C6H5CH(OH)CH2COOH} 的 {CH2} 氢并不给出你可能预期的简单二重峰，而是八条线。为什么？
+
+The CHOH carbon is a chiral center, so the two H of the {CH2} are diastereotopic: two signals. Each is split by the other (about 16 Hz) and by the CHOH proton, with a different *J* for each. That makes two dd, **eight lines**, and they lean toward each other.
+= CHOH 的碳是手性中心，所以 {CH2} 的两个 H 是非对映异位的：两个信号。每个都被另一个（约 16 Hz）和 CHOH 质子裂分，而且与后者的 *J* 各不相同。于是有两个 dd，**八条线**，而且互相倾斜。
+
+// ---------- Molecules in motion ----------
+
+Molecules in motion
+= 运动中的分子
+
+Solomons 9.7 · why O–H is broad and cyclohexane has one line
+= Solomons 9.7 · 为什么 O–H 很宽，环己烷只有一条线
+
+NMR is a slow camera
+= NMR 是一台慢相机
+
+Photograph a bicycle wheel with a long exposure. You do not see the spokes, only a gray disk. NMR is a camera with a long exposure too. If a proton changes between two places *faster* than the instrument can tell them apart, you get one signal at the average. If it changes slowly, you get two signals, one for each place.
+= 用长时间曝光给转动的自行车轮拍照。你看不到辐条，只看到一个灰色的圆盘。NMR 也是一台长时间曝光的相机。如果一个质子在两个位置之间变换得*太快*，仪器来不及分辨，你就得到一个处在平均位置的信号。如果变换得慢，你就得到两个信号，每个位置一个。
+
+How fast is fast? Two signals that are 100 Hz apart need about 1/100 of a second to be told apart. Compared with the motion of molecules this is an eternity. Bond rotations and ring flips happen thousands to billions of times per second, so usually you see only averages. That is why the three H of a {CH3} are one signal, and why open chains show *J* = 7.
+= 多快才算快？两个相距 100 Hz 的信号，大约需要 1/100 秒才能分辨。和分子的运动相比，这长得像永恒。键的旋转和环的翻转每秒发生几千到几十亿次，所以你通常只看到平均值。这就是为什么 {CH3} 的三个 H 是一个信号，也是为什么开链的 *J* = 7。
+
+Protons that jump: O–H and N–H
+= 会跳的质子：O–H 和 N–H
+
+The O–H proton of an alcohol does not stay with its oxygen. A trace of acid or base is enough to pass it from one molecule to the next, many times per second:
+= 醇的 O–H 质子不会一直待在自己的氧上。只要有一点点酸或碱，它就会从一个分子传到另一个分子，每秒许多次：
+
+A given {CH2} group sees now an O–H with spin up, now one with spin down. It averages to nothing. So three things follow, and the book asks you to know them all:
+= 某个 {CH2} 看到的 O–H 一会儿自旋向上，一会儿自旋向下，平均下来什么都没有。由此得出三件事，书上要求你全都知道：
+
+**O–H does not split its neighbors, and they do not split it.** Ethanol shows t, q and a broad singlet.
+= **O–H 不裂分它的邻居，邻居也不裂分它。** 乙醇显示 t、q 和一个宽单峰。
+
+**The signal is often broad,** and its position changes with concentration.
+= **信号常常很宽，** 而且位置随浓度变化。
+
+**It disappears with {D2O}.** Shake the sample with a drop of {D2O}. Every O–H, N–H and COOH becomes O–D, N–D and COOD, and D does not show up. This is the simplest way to find out which signal is the O–H.
+= **加 {D2O} 后它就消失。** 往样品里加一滴 {D2O} 摇一摇。每个 O–H、N–H 和 COOH 都变成 O–D、N–D 和 COOD，而 D 不出现在谱图上。这是找出哪个信号是 O–H 的最简单的办法。
+
+Finding the OH
+= 找到 OH
+
+An alcohol {C4H10O} shows 3.40 (d, 2H), 1.8 (m, 1H), 1.6 (s, 1H) and 0.92 (d, 6H). After shaking with {D2O} the signal at 1.6 is gone. What is it?
+= 醇 {C4H10O} 显示 3.40（d，2H）、1.8（m，1H）、1.6（s，1H）和 0.92（d，6H）。加 {D2O} 摇过之后，1.6 的信号不见了。它是什么？
+
+The lost signal is the OH. 0.92 (d, 6H) is two {CH3} groups with one common neighbor, an isopropyl group. The {CH2} at 3.40 is on oxygen and has one neighbor. **2-Methyl-1-propanol**, {(CH3)2CHCH2OH}. The {CH2} does not feel the OH: it is a doublet, not more.
+= 消失的信号是 OH。0.92（d，6H）是两个有同一个邻居的 {CH3}，即异丙基。3.40 的 {CH2} 连在氧上，有一个邻居。**2-甲基-1-丙醇**，{(CH3)2CHCH2OH}。{CH2} 感受不到 OH：它是二重峰，没有更多。
+
+Cyclohexane in the cold
+= 低温下的环己烷
+
+The twelve hydrogens of cyclohexane are of two kinds, six axial and six equatorial. Yet the spectrum at room temperature is a single sharp line at 1.44 ppm. The ring flips about 100,000 times per second and exchanges the two kinds (Chem 220, Chapter 4). Cool the sample, and the flip slows down:
+= 环己烷的十二个氢有两种，六个直立，六个平伏。可是室温下的谱图只有一条尖锐的线，在 1.44 ppm。环每秒翻转约 100,000 次，使两种氢互换（Chem 220 第 4 章）。把样品冷却，翻转就变慢：
+
+fast: one averaged line, 1.44
+= 快：一条平均的线，1.44
+
+coalescence: one broad hump
+= 融合：一个宽包
+
+slow: axial 1.1, equatorial 1.6
+= 慢：直立 1.1，平伏 1.6
+
+The region of cyclohexane at three temperatures, one ring hydrogen at a time (the others replaced by D, to remove the splitting).
+= 三个温度下的环己烷区域，每次只看环上的一个氢（其余换成 D，以去掉裂分）。
+
+At −100 °C a ring flips only about once per second. The camera is now fast enough, and both kinds appear: axial at 1.1, equatorial at 1.6.
+= 在 −100 °C，环每秒大约只翻转一次。这时相机够快了，两种氢都出现：直立在 1.1，平伏在 1.6。
+
+From the temperature to the barrier
+= 由温度求能垒
+
+Honors · coalescence
+= 荣誉 · 融合
+
+The point where two lines just melt into one is the **coalescence temperature** T_c. At this point the rate is known exactly:
+= 两条线刚好合成一条的温度，是**融合温度**（coalescence temperature）T_c。在这一点，速率可以精确知道：
+
+k at T_c = π Δν ÷ √2 = **2.22 Δν**
+= T_c 时的 k = π Δν ÷ √2 = **2.22 Δν**
+
+Δν is the distance between the two lines in the cold, in hertz. (Two equal, uncoupled signals are assumed.) From k and T_c the height of the barrier follows with the Eyring equation, which connects a rate constant with ΔG^‡:
+= Δν 是低温下两条线之间的距离，以赫兹计。（这里假定是两个相同大小、互不耦合的信号。）由 k 和 T_c，用艾林方程（Eyring equation）就能得到能垒的高度，这个方程把速率常数和 ΔG^‡ 联系起来：
+
+How stiff is an amide?
+= 酰胺有多硬？
+
+The two N–{CH3} groups of an amide show separate signals 44 Hz apart in the cold. They merge at 390 K. How high is the barrier?
+= 酰胺的两个 N–{CH3} 在低温下给出两个分开的信号，相距 44 Hz。它们在 390 K 合并。能垒有多高？
+
+k = 2.22 × 44 = 98 s^−1. Then 2.08 × 10^{10} × 390 ÷ 98 = 8.3 × 10^{10}, whose natural logarithm is 25.1. With R = 0.001987 kcal/(mol·K): ΔG^‡ = 0.001987 × 390 × 25.1 = **19.5 kcal/mol**.
+= k = 2.22 × 44 = 98 s^−1。于是 2.08 × 10^{10} × 390 ÷ 98 = 8.3 × 10^{10}，它的自然对数是 25.1。用 R = 0.001987 kcal/(mol·K)：ΔG^‡ = 0.001987 × 390 × 25.1 = **19.5 kcal/mol**。
+
+An ordinary C–N single bond turns with 3 to 4 kcal/mol. The large barrier is the proof that the amide bond has much double-bond character, as the second resonance form says.
+= 普通的 C–N 单键旋转只需 3 到 4 kcal/mol。这么高的能垒证明，酰胺键有很强的双键性质，正如第二个共振式所说。
+
+The same physics in a hospital
+= 医院里的同一种物理
+
+Solomons 9.8, box
+= Solomons 9.8，专栏
+
+Magnetic resonance imaging, **MRI**, is proton NMR of a patient. The signal comes mostly from the hydrogens of water. The magnetic field is made a little stronger from head to foot and from left to right, so the frequency of a proton tells *where* it is. A picture shows more than the amount of water. After the pulse the nuclei need some time to fall back, the **relaxation time**, and this time depends on how freely the water moves. It differs between fat, muscle and a tumor, and so they appear in different shades. No radiation that can break bonds is involved. The word "nuclear" was left out of the name so as not to frighten anyone.
+= 磁共振成像（**MRI**）就是给病人做的质子 NMR。信号主要来自水的氢。磁场从头到脚、从左到右稍稍加强，所以质子的频率说明它在*哪里*。图像显示的不只是水的多少。脉冲之后，原子核需要一些时间才能落回去，即**弛豫时间**（relaxation time），而这个时间取决于水移动得有多自由。脂肪、肌肉和肿瘤各不相同，所以显出不同的明暗。这里没有用到能打断化学键的辐射。名称里省去了“核”这个字，以免吓到人。
+
+**"O–H has a neighbor, so it must be split."** Exchange wipes the coupling out, unless the sample is very pure and dry or dissolved in DMSO.
+= **“O–H 有邻居，所以一定裂分。”** 交换抹掉了耦合，除非样品非常纯净干燥，或者溶在 DMSO 里。
+
+**"In cyclohexane there are two signals, axial and equatorial."** In the cold, yes. At room temperature the flip averages them.
+= **“环己烷有两个信号，直立和平伏。”** 低温下是的。室温下翻转使它们平均。
+
+**"A frozen average is the middle of two signals."** Only if both forms are equally populated. A substituted ring spends most of its time in the better chair, so its average lies close to that chair.
+= **“平均值就是两个信号的正中间。”** 只有两种形式一样多时才是。取代的环大部分时间处在较好的椅式，所以它的平均值接近那种椅式。
+
+**{D2O} removes only H on O, N or S.** Hydrogens on carbon stay.
+= **{D2O} 只除去 O、N 或 S 上的 H。** 碳上的氢留着。
+
+Fast or slow
+= 快还是慢
+
+fast exchange
+= 快交换
+
+one signal at the average
+= 一个处在平均位置的信号
+
+slow exchange
+= 慢交换
+
+one signal for each place
+= 每个位置一个信号
+
+O–H and N–H
+= O–H 和 N–H
+
+the O–H signal is gone
+= O–H 信号消失了
+
+looks
+= 样子
+
+broad, not split, position varies
+= 宽，不裂分，位置会变
+
+k at T_c = 2.22 Δν
+= T_c 时的 k = 2.22 Δν
+
+Which signals disappear when each compound is shaken with {D2O}? (a) {CH3CH(OH)CH3} (b) {CH3CONHCH3} (c) {HOCH2CH2COOH}
+= 下列化合物与 {D2O} 一起摇动时，哪些信号消失？(a) {CH3CH(OH)CH3} (b) {CH3CONHCH3} (c) {HOCH2CH2COOH}
+
+(a) The OH. (b) The NH. (c) Both the OH and the COOH proton. In water they exchange with each other so fast that they appear as *one* broad signal to begin with.
+= (a) OH。(b) NH。(c) OH 和 COOH 的质子都消失。在水中它们互相交换得很快，本来就只显示为*一个*宽信号。
+
+In dry DMSO the OH of benzyl alcohol is a triplet. Why there, and not in {CDCl3}?
+= 在干燥的 DMSO 里，苄醇的 OH 是三重峰。为什么在那里是，在 {CDCl3} 里不是？
+
+DMSO holds the O–H proton in a strong hydrogen bond, so it stays on its oxygen long enough to feel the two {CH2} neighbors. That gives n + 1 = 3 lines. In {CDCl3} it jumps from molecule to molecule.
+= DMSO 用强氢键拉住 O–H 质子，所以它在自己的氧上待得够久，能感受到两个 {CH2} 邻居。于是有 n + 1 = 3 条线。在 {CDCl3} 里，它从一个分子跳到另一个分子。
+
+Bromocyclohexane shows one CHBr signal at 25 °C and two at −80 °C, in the ratio 4.6 : 1. What are the two signals?
+= 溴代环己烷在 25 °C 显示一个 CHBr 信号，在 −80 °C 显示两个，比例 4.6 : 1。这两个信号是什么？
+
+The two chairs. The larger one belongs to the chair with **equatorial Br** (its CHBr hydrogen is axial), the smaller one to the chair with axial Br. In the cold the ring flip is too slow to average them.
+= 两种椅式。较大的属于 **Br 平伏**的椅式（它的 CHBr 氢是直立的），较小的属于 Br 直立的椅式。低温下环翻转太慢，不能使它们平均。
+
+How large is the free energy difference between the two chairs in the last question, at 193 K?
+= 上一题里，两种椅式在 193 K 的自由能差有多大？
+
+ΔG° = −RT ln K = −0.001987 × 193 × ln 4.6 = **−0.59 kcal/mol** in favor of equatorial. This is the A value of bromine, about 0.5, measured directly by comparing areas.
+= ΔG° = −RT ln K = −0.001987 × 193 × ln 4.6 = **−0.59 kcal/mol**，有利于平伏。这就是溴的 A 值，约 0.5，直接由比较面积测得。
+
+Two signals 60 Hz apart merge at 223 K. Find k and ΔG^‡.
+= 两个相距 60 Hz 的信号在 223 K 合并。求 k 和 ΔG^‡。
+
+k = 2.22 × 60 = **133 s^−1**. 2.08 × 10^{10} × 223 ÷ 133 = 3.49 × 10^{10}, ln = 24.3. ΔG^‡ = 0.001987 × 223 × 24.3 = **10.8 kcal/mol**, the size of a ring flip.
+= k = 2.22 × 60 = **133 s^−1**。2.08 × 10^{10} × 223 ÷ 133 = 3.49 × 10^{10}，ln = 24.3。ΔG^‡ = 0.001987 × 223 × 24.3 = **10.8 kcal/mol**，正是环翻转的大小。
+
+// ---------- Carbon-13 NMR ----------
+
+Carbon-13 NMR
+= 碳-13 NMR
+
+Solomons 9.8 · one line for every kind of carbon
+= Solomons 9.8 · 每种碳一条线
+
+A simpler spectrum
+= 更简单的谱图
+
+The carbon spectrum looks at the skeleton directly. It is easier to read than the proton spectrum, for one reason: every kind of carbon gives **one single line**. Three facts make it so.
+= 碳谱直接看骨架。它比质子谱容易读，原因只有一个：每种碳只给出**一条线**。这要归功于三件事。
+
+**Only 1.1% of carbon is {^{13}C}.** The chance that a {^{13}C} has another {^{13}C} next to it is one in a hundred. So carbons do not split each other.
+= **只有 1.1% 的碳是 {^{13}C}。** 一个 {^{13}C} 旁边又是 {^{13}C} 的机会只有百分之一。所以碳不互相裂分。
+
+**The hydrogens are switched off.** They *would* split the carbon lines, strongly, by more than 100 Hz. The instrument irradiates all protons during the measurement, and the coupling averages to nothing. This is called **broadband decoupling**.
+= **氢被关掉了。** 它们*本来会*裂分碳的谱线，而且很强，超过 100 Hz。仪器在测量时照射所有质子，使耦合平均为零。这叫作**宽带去耦**（broadband decoupling）。
+
+**The scale is wide.** It runs from 0 to 220 ppm instead of 0 to 12. Two lines almost never fall on top of each other.
+= **标度很宽。** 从 0 到 220 ppm，而不是 0 到 12。两条线几乎从不重叠。
+
+There is a price. The *heights and areas mean nothing* in an ordinary carbon spectrum. Carbons with hydrogens give tall lines, carbons without hydrogens give low ones. So you can count kinds of carbon, but not carbons.
+= 这是有代价的。在普通碳谱里，*高度和面积没有意义*。带氢的碳给出高的线，不带氢的碳给出矮的线。所以你能数碳的种类，却不能数碳的个数。
+
+One more line belongs to the solvent. {CDCl3} shows three small lines at 77 ppm. Leave them out.
+= 还有一条线属于溶剂。{CDCl3} 在 77 ppm 显示三条小线。不要算进去。
+
+Counting by symmetry
+= 靠对称性来数
+
+The number of lines is a sharp test for symmetry, sharper than the proton spectrum.
+= 谱线的条数能灵敏地检验对称性，比质子谱更灵敏。
+
+Three trimethylbenzenes
+= 三种三甲苯
+
+1,2,3: 6 lines
+= 1,2,3：6 条线
+
+1,2,4: 9 lines
+= 1,2,4：9 条线
+
+1,3,5: 3 lines
+= 1,3,5：3 条线
+
+The 1,3,5-isomer has only {CH3}, C–{CH3} and C–H: three lines. The 1,2,4-isomer has no symmetry at all: nine carbons, nine lines. The 1,2,3-isomer has a mirror plane through C2 and C5: two kinds of {CH3} and four kinds of ring carbon, six lines. One look at the carbon spectrum tells the three apart.
+= 1,3,5-异构体只有 {CH3}、C–{CH3} 和 C–H：三条线。1,2,4-异构体完全没有对称性：九个碳，九条线。1,2,3-异构体有一个穿过 C2 和 C5 的镜面：两种 {CH3} 和四种环上的碳，六条线。看一眼碳谱，就能把三者分开。
+
+Where the lines are
+= 谱线在哪里
+
+Solomons 9.8C, Table 9.2
+= Solomons 9.8C，表 9.2
+
+The same ideas hold as for protons: electronegative neighbors move a line to the left, and *sp*^2 carbons lie left of *sp*^3 carbons.
+= 和质子一样的道理：电负性的邻居使谱线向左移，*sp*^2 碳在 *sp*^3 碳的左边。
+
+C=O of aldehydes and ketones
+= 醛和酮的 C=O
+
+C=O of acids, esters, amides
+= 酸、酯、酰胺的 C=O
+
+C=C and benzene rings
+= C=C 和苯环
+
+plain C–C: CH<tspan dy="3.1" font-size="8.9">3</tspan><tspan dy="-3.1"> &lt; CH</tspan><tspan dy="3.1" font-size="8.9">2</tspan><tspan dy="-3.1"> &lt; CH</tspan>
+= 普通 C–C：CH<tspan dy="3.1" font-size="8.9">3</tspan><tspan dy="-3.1"> &lt; CH</tspan><tspan dy="3.1" font-size="8.9">2</tspan><tspan dy="-3.1"> &lt; CH</tspan>
+
+Typical carbon shifts. A rough rule: multiply the proton shift by 20.
+= 典型的碳位移。一条粗略的规则：把质子的位移乘以 20。
+
+Learn four borders: **50** (left of it, a C is usually attached to O), **100** (here *sp*^2 carbon begins), **160 to 185** (C=O with an O or N attached), and **above 190** (aldehyde or ketone).
+= 记住四条界线：**50**（它的左边，C 通常连着 O），**100**（*sp*^2 碳从这里开始），**160 到 185**（连着 O 或 N 的 C=O），以及**高于 190**（醛或酮）。
+
+Why is the C=O of an ester at 170 and that of a ketone at 210, although an ester has *more* oxygen? The second oxygen pushes electrons into the C=O carbon by resonance. The carbon of a ketone gets no such help, is poorer in electrons, and lies further to the left. You will meet the same argument again in Chapter 16, where it explains why ketones are more reactive than esters.
+= 酯的氧*更多*，为什么酯的 C=O 在 170，酮的却在 210？第二个氧通过共振把电子推进 C=O 的碳。酮的碳得不到这种帮助，更缺电子，所以更靠左。在第 16 章你会再遇到同样的论证，它在那里解释为什么酮比酯活泼。
+
+DEPT: how many H on each carbon?
+= DEPT：每个碳上有几个 H？
+
+Decoupling throws away the information about attached hydrogens. A set of experiments called **DEPT** brings it back:
+= 去耦丢掉了关于所连氢的信息。一组叫作 **DEPT** 的实验把它找回来：
+
+3-methyl-3-buten-2-ol
+= 3-甲基-3-丁烯-2-醇
+
+all carbons
+= 所有的碳
+
+DEPT-90: only CH
+= DEPT-90：只有 CH
+
+CH, CH<tspan dy="3.1" font-size="8.9">3</tspan><tspan dy="-3.1"> up</tspan>
+= CH、CH<tspan dy="3.1" font-size="8.9">3</tspan><tspan dy="-3.1"> 向上</tspan>
+
+CH<tspan dy="3.1" font-size="8.9">2</tspan><tspan dy="-3.1"> down, C gone</tspan>
+= CH<tspan dy="3.1" font-size="8.9">2</tspan><tspan dy="-3.1"> 向下，C 消失</tspan>
+
+Three spectra of one compound.
+= 同一种化合物的三张谱图。
+
+All carbons
+= 所有的碳
+
+up
+= 向上
+
+up, low
+= 向上，矮
+
+**down**
+= **向下**
+
+gone
+= 消失
+
+**up**
+= **向上**
+
+So a line that is down in DEPT-135 is {CH2}. A line that is up in both is CH. A line that is up in DEPT-135 but gone in DEPT-90 is {CH3}. A line that is only in the first spectrum has no H at all. Your book often writes the answer directly over each line. An older method, **APT**, shows CH and {CH3} on one side and {CH2} and C on the other.
+= 所以，在 DEPT-135 里向下的线是 {CH2}。两张里都向上的是 CH。在 DEPT-135 里向上、在 DEPT-90 里消失的是 {CH3}。只在第一张谱图里出现的线完全没有 H。你的教材常常把答案直接写在每条线上方。更老的方法 **APT** 把 CH 和 {CH3} 放在一侧，把 {CH2} 和 C 放在另一侧。
+
+From lines to a structure
+= 从谱线到结构
+
+{C5H10O} has lines at 212.6 (C), 41.6 (CH), 27.5 ({CH3}) and 18.2 ({CH3}). What is it?
+= {C5H10O} 的谱线在 212.6（C）、41.6（CH）、27.5（{CH3}）和 18.2（{CH3}）。它是什么？
+
+212.6 is a ketone. There are four lines for five carbons, so two carbons are the same. A CH and two equal {CH3} groups make an isopropyl group. The other {CH3}, at 27.5, sits on the C=O. **3-Methyl-2-butanone:**
+= 212.6 是酮。五个碳有四条线，所以有两个碳相同。一个 CH 和两个相同的 {CH3} 组成异丙基。另一个在 27.5 的 {CH3} 连在 C=O 上。**3-甲基-2-丁酮：**
+
+Count the hydrogens as a check: 3 + 1 + 6 = 10.
+= 用氢的个数来检验：3 + 1 + 6 = 10。
+
+When carbon lines are split after all
+= 碳的谱线也会裂分的时候
+
+Broadband decoupling removes the protons and nothing else. Other nuclei with spin still split the carbon lines:
+= 宽带去耦只去掉质子的影响。其他有自旋的核仍会裂分碳的谱线：
+
+CF<tspan dy="3.2" font-size="9.2">3</tspan><tspan dy="-3.2">, about 125 ppm</tspan>
+= CF<tspan dy="3.2" font-size="9.2">3</tspan><tspan dy="-3.2">，约 125 ppm</tspan>
+
+1 : 3 : 3 : 1, <tspan font-style="italic">J</tspan> about 270 Hz
+= 1 : 3 : 3 : 1，<tspan font-style="italic">J</tspan> 约 270 Hz
+
+**{CDCl3}:** deuterium has spin 1, so it has *three* orientations in the field instead of two. The general rule is 2nI + 1 lines for n neighbors of spin I. With n = 1 and I = 1 this makes three lines, and all three are equally likely: 1 : 1 : 1. In deuterated DMSO each carbon carries three D: 2 · 3 · 1 + 1 = 7 lines.
+= **{CDCl3}：** 氘的自旋是 1，所以它在磁场中有*三种*取向，而不是两种。一般规则是：n 个自旋为 I 的邻居给出 2nI + 1 条线。n = 1、I = 1 时是三条线，而且三条机会均等：1 : 1 : 1。在氘代 DMSO 里，每个碳带三个 D：2 · 3 · 1 + 1 = 7 条线。
+
+**Fluorine and phosphorus** (spin 1/2) split like protons, over two or three bonds as well.
+= **氟和磷**（自旋 1/2）像质子一样裂分，隔两三根键也可以。
+
+If you measure without decoupling, the one-bond coupling between C and H tells you the hybridization, because it grows with the *s* character of the carbon orbital:
+= 如果不去耦来测，C 和 H 之间隔一根键的耦合会告诉你杂化方式，因为它随碳轨道的 *s* 成分增大：
+
+*J*_{CH} ≈ 5 × (% *s*): *sp*^3 125 Hz, *sp*^2 160 Hz, *sp* 250 Hz
+= *J*_{CH} ≈ 5 ×（% *s*）：*sp*^3 125 Hz，*sp*^2 160 Hz，*sp* 250 Hz
+
+The hydrogens of cyclopropane show 161 Hz. So its C–H bonds have 32% *s* character, almost like an alkene. That fits what you know about small rings: their C–C bonds use more *p* character to bend, and the *s* character is left for the C–H bonds.
+= 环丙烷的氢显示 161 Hz。所以它的 C–H 键有 32% 的 *s* 成分，几乎和烯烃一样。这符合你对小环的了解：它们的 C–C 键为了弯曲用了更多的 *p* 成分，*s* 成分就留给了 C–H 键。
+
+**Reading areas in a carbon spectrum.** A low line may stand for one carbon or for four.
+= **在碳谱里读面积。** 一条矮线可以代表一个碳，也可以代表四个。
+
+**Counting the three lines at 77 as signals.** They are the solvent.
+= **把 77 处的三条线算作信号。** 那是溶剂。
+
+**"CH and {CH2} point in the same direction in DEPT-135."** Only the {CH2} points down.
+= **“在 DEPT-135 里，CH 和 {CH2} 方向相同。”** 只有 {CH2} 向下。
+
+**Mixing up ester and ketone.** Above 190 there is no O or N on the C=O carbon.
+= **把酯和酮混淆。** 高于 190 时，C=O 的碳上没有 O 或 N。
+
+Regions
+= 各个区域
+
+Why it is simple
+= 它为什么简单
+
+one line
+= 一条线
+
+per kind of carbon, no splitting
+= 每种碳一条，不裂分
+
+heights
+= 高度
+
+mean nothing; C without H is low
+= 没有意义；不带 H 的 C 很矮
+
+three lines at 77
+= 77 处的三条线
+
+DEPT-135: CH and {CH3} up, {CH2} down, C gone
+= DEPT-135：CH 和 {CH3} 向上，{CH2} 向下，C 消失
+
+only CH
+= 只有 CH
+
+How many carbon lines does each give? (a) *para*-dichlorobenzene (b) *tert*-butylbenzene (c) methylcyclohexane (d) *cis*-1,2-dimethylcyclohexane
+= 下列化合物各给出几条碳谱线？(a) *对*二氯苯 (b) *叔*丁基苯 (c) 甲基环己烷 (d) *cis*-1,2-二甲基环己烷
+
+(a) **2.** (b) **6**: {CH3}, the quaternary C, and four kinds of ring carbon. (c) **5**: {CH3}, C1, C2/C6, C3/C5, C4. (d) **4**: the ring flip makes the two halves equal on average.
+= (a) **2。** (b) **6**：{CH3}、季碳和四种环上的碳。(c) **5**：{CH3}、C1、C2/C6、C3/C5、C4。(d) **4**：环翻转使两半平均后相同。
+
+{C6H12O} has lines at 214 (C), 44 (C), 26 ({CH3}) and 25 ({CH3}). Name it. Why are there only four lines for six carbons?
+= {C6H12O} 的谱线在 214（C）、44（C）、26（{CH3}）和 25（{CH3}）。写出名称。六个碳为什么只有四条线？
+
+214 is a ketone. The carbon at 44 has no H, so it carries four carbon groups. The answer is **3,3-dimethyl-2-butanone**. The three {CH3} groups of the *tert*-butyl part are the same and give one line.
+= 214 是酮。44 处的碳没有 H，所以它连着四个含碳基团。答案是 **3,3-二甲基-2-丁酮**。*叔*丁基部分的三个 {CH3} 相同，给出一条线。
+
+Two isomers {C4H8O2} show C=O lines at 171 and at 180. One dissolves in {NaHCO3} solution, the other smells of fruit. Which is which?
+= 两个异构体 {C4H8O2} 的 C=O 谱线分别在 171 和 180。一个溶于 {NaHCO3} 溶液，另一个有水果香味。各是哪一个？
+
+Both values belong to a C=O with a second O. **180** is the acid, butanoic or 2-methylpropanoic acid, which reacts with {NaHCO3}. **171** is an ester such as ethyl acetate.
+= 两个数值都属于带第二个 O 的 C=O。**180** 是酸，丁酸或 2-甲基丙酸，它与 {NaHCO3} 反应。**171** 是酯，如乙酸乙酯。
+
+{C7H14O} is an alcohol without a double bond. In DEPT-135 one line at 70 points up, and three lines point down. There are no {CH3} lines. Propose a structure.
+= {C7H14O} 是没有双键的醇。在 DEPT-135 里，70 处一条线向上，另有三条线向下。没有 {CH3} 的谱线。提出一个结构。
+
+One degree of unsaturation, no C=C: a ring. One CH–OH (70, up) and only {CH2} groups besides. Seven carbons with three kinds of {CH2}: **cycloheptanol**, whose ring has the pairs C2/C7, C3/C6 and C4/C5.
+= 一个不饱和度，没有 C=C：有环。一个 CH–OH（70，向上），此外只有 {CH2}。七个碳，三种 {CH2}：**环庚醇**，它的环上 C2/C7、C3/C6、C4/C5 成对。
+
+Why does {CDCl3} give three lines of equal height, although {CHCl3} would give two without decoupling?
+= 为什么 {CDCl3} 给出三条等高的线，而 {CHCl3} 不去耦时会给出两条？
+
+H has spin 1/2, so 2 · 1 · 1/2 + 1 = 2 orientations. D has spin 1, so 2 · 1 · 1 + 1 = **3**, all equally likely. The decoupler is tuned to protons, so it does not remove the coupling to D.
+= H 的自旋是 1/2，所以有 2 · 1 · 1/2 + 1 = 2 种取向。D 的自旋是 1，所以有 2 · 1 · 1 + 1 = **3** 种，机会均等。去耦器调在质子的频率上，所以去不掉与 D 的耦合。
+
+The C–H coupling of an unknown ring is 170 Hz. What does this say about the carbon, and which kinds of rings fit?
+= 一个未知环的 C–H 耦合是 170 Hz。这说明碳怎样？哪几种环符合？
+
+170 ÷ 5 = 34% *s* character: *sp*^2, or an *sp*^3 carbon in a **three-membered ring**. An epoxide (about 175 Hz) fits as well as an alkene or a benzene ring. The shift decides: about 50 ppm for the epoxide, above 100 for the others.
+= 170 ÷ 5 = 34% 的 *s* 成分：*sp*^2，或者**三元环**里的 *sp*^3 碳。环氧化物（约 175 Hz）、烯烃和苯环都符合。由位移来决定：环氧化物约 50 ppm，其他的高于 100。
+
+// ---------- Two-dimensional NMR ----------
+
+Two-dimensional NMR
+= 二维 NMR
+
+Honors · COSY, HSQC, HMBC and NOE
+= 荣誉 · COSY、HSQC、HMBC 和 NOE
+
+Two axes instead of one
+= 两根轴，而不是一根
+
+Honors · Solomons Special Topic B (online)
+= 荣誉 · Solomons 专题 B（在线）
+
+So far every spectrum was a line of signals, and *you* had to find out which belong together. A two-dimensional experiment does this work for you. It has a frequency scale on both sides of a square. A spot in the square says: *the signal above and the signal at the side have something to do with each other.* What "something" means depends on the experiment.
+= 到目前为止，每张谱图都是一排信号，哪些信号属于一起，要由*你*来找。二维实验替你做这件事。它在正方形的两边各有一根频率标度。正方形里的一个斑点说的是：*上面的信号和旁边的信号彼此有关系。* 是什么关系，取决于做的是哪种实验。
+
+Experiment
+= 实验
+
+A spot connects
+= 斑点连接的是
+
+Question it answers
+= 它回答的问题
+
+H with H, through 2–3 bonds
+= H 和 H，隔 2–3 根键
+
+which protons are neighbors?
+= 哪些质子是邻居？
+
+HSQC (or HETCOR)
+= HSQC（或 HETCOR）
+
+H with the C it sits on
+= H 和它所在的 C
+
+which H is on which C?
+= 哪个 H 在哪个 C 上？
+
+H with C, 2–3 bonds away
+= H 和隔 2–3 根键的 C
+
+what comes after a C without H, an O or an N?
+= 不带 H 的 C、O 或 N 后面是什么？
+
+H with H, close in *space*
+= H 和*空间*上靠近的 H
+
+which side? *cis* or *trans*?
+= 在哪一侧？*cis* 还是 *trans*？
+
+COSY: walking along the chain
+= COSY：沿着链走
+
+A COSY spectrum has the proton spectrum on both axes. Every signal gives a spot with itself, and these spots form the diagonal. They tell nothing new. The spots *off* the diagonal count: they mark pairs of protons that couple. Each pair gives two of them, one on each side of the diagonal.
+= COSY 谱的两根轴上都是质子谱。每个信号都和自己给出一个斑点，这些斑点组成对角线，它们不告诉你新东西。算数的是对角线*以外*的斑点：它们标出互相耦合的质子对。每一对给出两个，对角线两侧各一个。
+
+2-pentanone
+= 2-戊酮
+
+Walk from e to the diagonal, to d, to the diagonal, to c.
+= 从 e 走到对角线，到 d，到对角线，到 c。
+
+Begin at the {CH3} triplet **e** at 0.93. It has a spot with **d** at 1.60. From **d** there is another spot, with **c** at 2.42. There the walk ends, because the next carbon is a C=O without H. The singlet **a** has no spot at all: it has no neighbors. So the pieces are {CH3CH2CH2}– and {CH3}–, and only C=O is left to join them.
+= 从 0.93 处的 {CH3} 三重峰 **e** 开始。它和 1.60 处的 **d** 有一个斑点。从 **d** 又有一个斑点，通到 2.42 处的 **c**。到这里就走完了，因为下一个碳是不带 H 的 C=O。单峰 **a** 完全没有斑点：它没有邻居。所以碎片是 {CH3CH2CH2}– 和 {CH3}–，只剩下 C=O 来连接它们。
+
+HSQC and HMBC: from protons to carbons
+= HSQC 和 HMBC：从质子到碳
+
+**HSQC** has protons on one axis and carbons on the other. A spot means "this H sits on this C". It assigns the carbon lines in one step. It also uncovers diastereotopic protons: a carbon with *two* spots at different δ_H carries two hydrogens that are not the same.
+= **HSQC** 的一根轴是质子，另一根是碳。一个斑点的意思是“这个 H 在这个 C 上”。它一步就能指认碳的谱线。它还能发现非对映异位的质子：一个碳在不同的 δ_H 处有*两个*斑点，就说明它带有两个不相同的氢。
+
+**HMBC** is the most powerful of the four. It connects an H with carbons two or three bonds away, and it does not care what lies between. So it jumps over C=O, over oxygen, nitrogen, and carbons without H, exactly where COSY has to stop.
+= **HMBC** 是四种里最强大的。它把 H 和隔两三根键的碳连起来，不管中间是什么。所以它能跨过 C=O、氧、氮和不带 H 的碳，而这些正是 COSY 走不过去的地方。
+
+Which ester is it?
+= 是哪一种酯？
+
+An ester has two halves. The proton spectrum shows a 4-methylphenyl group and a phenyl group. Is it phenyl 4-methylbenzoate or 4-methylphenyl benzoate?
+= 酯有两半。质子谱显示一个 4-甲基苯基和一个苯基。它是 4-甲基苯甲酸苯酯，还是苯甲酸 4-甲基苯酯？
+
+In HMBC the C=O carbon at 165 shows spots with ring protons three bonds away, H–C–C–C=O. Those are the protons of the ring *on the carbon side*. If the spots lead to the doublet of the {CH3}-bearing ring, the answer is **A**. If they lead to the phenyl group, it is **B**. In the other ring four bonds lie between H and C=O, and there is no spot.
+= 在 HMBC 里，165 处的 C=O 碳与隔三根键的环上质子 H–C–C–C=O 有斑点。那是*碳那一侧*的环上的质子。如果斑点通向带 {CH3} 的环的二重峰，答案是 **A**。如果通向苯基，就是 **B**。在另一个环里，H 和 C=O 之间隔四根键，没有斑点。
+
+NOE: near in space
+= NOE：空间上靠近
+
+All of these experiments follow bonds. The **nuclear Overhauser effect** does not. If you disturb one proton, others within about 5 Å change their signal, whether they are bonded in any way or not. It answers the questions that bonds cannot: which face, *cis* or *trans*, which conformer?
+= 以上实验都沿着化学键走。**核奥弗豪泽效应**（nuclear Overhauser effect，NOE）则不是。如果你扰动一个质子，约 5 Å 之内的其他质子信号就会改变，不管它们之间有没有键相连。它回答化学键回答不了的问题：在哪一面，*cis* 还是 *trans*，哪种构象？
+
+A trisubstituted alkene
+= 一个三取代的烯烃
+
+Is the alkene *E* or *Z*? It has only one alkene hydrogen, so there is no *J* to look at.
+= 这个烯烃是 *E* 还是 *Z*？它只有一个烯烃氢，所以没有 *J* 可看。
+
+Irradiate the alkene hydrogen. In one isomer the {CH2OH} group is on its side of the double bond, in the other one the {CH3} group. The signal that grows tells you which. In the *E* isomer the {CH2OH} and the ring are on opposite sides, so the alkene H is next to {CH2OH}: that signal grows.
+= 照射烯烃氢。在一个异构体里，{CH2OH} 和它在双键的同一侧，在另一个里则是 {CH3}。哪个信号增强，就告诉你是哪一个。在 *E* 异构体里，{CH2OH} 和苯环在两侧，所以烯烃 H 挨着 {CH2OH}：增强的是这个信号。
+
+**Reading the diagonal.** It only repeats the ordinary spectrum.
+= **读对角线。** 它只是重复普通的谱图。
+
+**Taking a missing COSY spot as proof.** If *J* is near zero (90°), neighbors give no spot.
+= **把缺少 COSY 斑点当作证明。** 如果 *J* 接近零（90°），邻居之间也没有斑点。
+
+**"HMBC shows neighbors."** It shows two *and* three bonds, and does not say which.
+= **“HMBC 显示邻居。”** 它显示隔两根*和*三根键的，而且不说明是哪一种。
+
+**"No NOE, so they are far apart."** A spot proves that two protons are close. A missing one proves nothing.
+= **“没有 NOE，所以离得远。”** 有斑点证明两个质子靠近。没有斑点什么也证明不了。
+
+Which experiment?
+= 用哪种实验？
+
+H–C–C–H, walk along the chain
+= H–C–C–H，沿着链走
+
+H on its own C
+= H 在自己的 C 上
+
+H to C over 2–3 bonds, jumps over C=O, O, N
+= H 到隔 2–3 根键的 C，能跨过 C=O、O、N
+
+near in space (below 5 Å), *cis* or *trans*, faces of a ring
+= 空间上靠近（小于 5 Å），*cis* 或 *trans*，环的哪一面
+
+Sketch the COSY spots of ethyl propanoate, {CH3CH2COOCH2CH3}. How many separate chains do you find?
+= 画出丙酸乙酯 {CH3CH2COOCH2CH3} 的 COSY 斑点草图。你找到几条分开的链？
+
+Two pairs of spots: {CH3} (1.1) with {CH2} (2.3), and {CH3} (1.25) with {CH2} (4.1). **Two chains** that do not touch, because C=O and O stand between them.
+= 两对斑点：{CH3}（1.1）和 {CH2}（2.3），{CH3}（1.25）和 {CH2}（4.1）。**两条链**，互不相连，因为中间隔着 C=O 和 O。
+
+Which experiment would you choose? (a) to find the two carbons on either side of an ether oxygen (b) to decide between *cis*- and *trans*-1,2-disubstituted cyclopropanes (c) to find out which proton signal belongs to the carbon at 62 ppm
+= 你会选哪种实验？(a) 找出醚的氧两侧的两个碳 (b) 判断 1,2-二取代环丙烷是 *cis* 还是 *trans* (c) 找出哪个质子信号属于 62 ppm 处的碳
+
+(a) **HMBC**: the H on one side sees the C on the other side, three bonds away. (b) **NOE**, or simply *J*: in cyclopropanes *cis* (8–9 Hz) is larger than *trans* (5–6 Hz). (c) **HSQC**.
+= (a) **HMBC**：一侧的 H 能看到另一侧隔三根键的 C。(b) **NOE**，或者直接用 *J*：在环丙烷里 *cis*（8–9 Hz）比 *trans*（5–6 Hz）大。(c) **HSQC**。
+
+In the HSQC spectrum of a chiral alcohol the carbon at 41 shows two spots, at 1.45 and 1.72. What kind of carbon is it?
+= 在一个手性醇的 HSQC 谱里，41 处的碳有两个斑点，在 1.45 和 1.72。它是哪一种碳？
+
+A **{CH2}** whose two hydrogens are diastereotopic. A CH or {CH3} gives one spot only.
+= 是两个氢非对映异位的 **{CH2}**。CH 或 {CH3} 只给出一个斑点。
+
+1,3-Dimethylpyrazole and 1,5-dimethylpyrazole both have an N–{CH3} and a C–{CH3} group. Which NOE tells them apart?
+= 1,3-二甲基吡唑和 1,5-二甲基吡唑都有一个 N–{CH3} 和一个 C–{CH3}。哪个 NOE 能区分它们？
+
+In the 1,5-isomer the two {CH3} groups are neighbors in space: irradiating N–{CH3} makes the C–{CH3} grow. In the 1,3-isomer N–{CH3} is close to the ring hydrogen on C5 instead, so *that* signal grows.
+= 在 1,5-异构体里，两个 {CH3} 空间上相邻：照射 N–{CH3}，C–{CH3} 就增强。在 1,3-异构体里，N–{CH3} 靠近的是 C5 上的环氢，所以增强的是*那个*信号。
+
+// ---------- Exam-style problems ----------
+
+new problems, modelled on the textbook
+= 新题，仿照教材编写
+
+You have not given me an exam of this course yet, so each problem follows the type, length and traps of an end-of-chapter problem in Solomons. The code beside the answer button names it: **S9.35** is problem 9.35. The compounds and numbers are new. Work on paper, with the shift charts beside you: such charts are usually printed on the exam. Problems about whole unknowns, with IR and mass spectra, are in the [next note](https://sleepycloud-06.github.io/Notes/courses/chem-221/ch9-structures.html).
+= 你还没有给我这门课的考卷，所以每道题都按照 Solomons 章末某道题的类型、长度和陷阱来编。答案按钮旁边的代号说明是哪一道：**S9.35** 就是题 9.35。化合物和数字都是新的。在纸上做，把位移表放在旁边：考试时通常会印上这样的表。结合 IR 和质谱解析完整未知物的题，在[下一篇笔记](https://sleepycloud-06.github.io/Notes/courses/chem-221/ch9-structures.html)里。
+
+Predicting a spectrum
+= 预测谱图
+
+A letter on every kind of H in the structure.
+= 给结构里每一种 H 标上字母。
+
+For each letter: δ, number of H, pattern, and *J* if it is not 7.
+= 对每个字母：δ、H 的个数、图样，以及不是 7 时的 *J*。
+
+Explaining a spectrum
+= 解释谱图
+
+number of signals
+= 信号的个数
+
+symmetry, diastereotopic protons
+= 对称性，非对映异位的质子
+
+name the neighbor that pulls
+= 说出拉电子的邻居
+
+pattern
+= 图样
+
+name the neighbors that split
+= 说出造成裂分的邻居
+
+say what it proves: *cis* or *trans*, axial or equatorial
+= 说明它证明了什么：*cis* 或 *trans*，直立或平伏
+
+Always
+= 总是要做
+
+check
+= 检验
+
+the numbers of H must add up to the formula
+= H 的个数加起来必须等于分子式
+
+How many {^1H} signals and how many {^{13}C} lines does each compound give? (a) 1,4-dioxane (b) 4-methylanisole (c) 2-bromobutane (d) isopropyl propenoate (e) norbornane
+= 下列每个化合物给出几个 {^1H} 信号、几条 {^{13}C} 谱线？(a) 1,4-二氧六环 (b) 4-甲基苯甲醚 (c) 2-溴丁烷 (d) 丙烯酸异丙酯 (e) 降冰片烷
+
+like S9.20 and S9.21
+= 仿 S9.20 和 S9.21
+
+(a) **1 and 1.** All eight H and all four C are the same. (b) **4 and 6.** H: {CH3}, {OCH3}, two kinds of ring H. C: {CH3}, {OCH3}, four kinds of ring C. (c) **5 and 4.** C2 is a chiral center, so the two H of the {CH2} are diastereotopic. The number of carbons does not change. (d) **5 and 5.** Three alkene H that all differ, the CH, and the two equal {CH3}. C: C=O, two alkene C, OCH, {CH3}. (e) **4 and 3.** H: the two bridgeheads, the four *exo* H, the four *endo* H, and the two H of the one-carbon bridge. C: bridgeheads, the four {CH2}, the bridge.
+= (a) **1 和 1。** 八个 H 都相同，四个 C 也都相同。(b) **4 和 6。** H：{CH3}、{OCH3}、两种环上的 H。C：{CH3}、{OCH3}、四种环上的 C。(c) **5 和 4。** C2 是手性中心，所以 {CH2} 的两个 H 非对映异位。碳的数目不变。(d) **5 和 5。** 三个互不相同的烯烃 H、CH，以及两个相同的 {CH3}。C：C=O、两个烯烃 C、OCH、{CH3}。(e) **4 和 3。** H：两个桥头 H、四个*外型* H、四个*内型* H，和一碳桥上的两个 H。C：桥头碳、四个 {CH2}、桥碳。
+
+Predict the proton spectrum of methyl (*E*)-3-(4-chlorophenyl)propenoate: δ, number of H, pattern and *J* for every signal.
+= 预测 (*E*)-3-(4-氯苯基)丙烯酸甲酯的质子谱：每个信号的 δ、H 的个数、图样和 *J*。
+
+like S9.40
+= 仿 S9.40
+
+**a** 3.8 (s, 3H), on oxygen. **b** 6.4 (d, *J* = 16 Hz, 1H), next to C=O. **c** 7.65 (d, *J* = 16 Hz, 1H), β to the C=O and next to the ring, so far to the left. **d** and **e** 7.45 and 7.35 (two d, *J* = 8.5 Hz, 2H each), the 1,4-pattern. Total: 3 + 1 + 1 + 2 + 2 = 9 H.
+= **a** 3.8（s，3H），在氧上。**b** 6.4（d，*J* = 16 Hz，1H），紧挨 C=O。**c** 7.65（d，*J* = 16 Hz，1H），处在 C=O 的 β 位，又紧挨苯环，所以远在左边。**d** 和 **e** 7.45 和 7.35（两个 d，*J* = 8.5 Hz，各 2H），1,4-图样。总计：3 + 1 + 1 + 2 + 2 = 9 H。
+
+Four isomers {C5H10O2} are esters. Name them. A: 4.99 (septet, 1H), 2.02 (s, 3H), 1.23 (d, 6H). B: 3.67 (s, 3H), 2.55 (septet, 1H), 1.17 (d, 6H). C: 4.12 (q, 2H), 2.31 (q, 2H), 1.26 (t, 3H), 1.14 (t, 3H). D: 4.02 (t, 2H), 2.05 (s, 3H), 1.65 (sextet, 2H), 0.94 (t, 3H).
+= {C5H10O2} 的四个异构体都是酯。写出名称。A：4.99（七重峰，1H），2.02（s，3H），1.23（d，6H）。B：3.67（s，3H），2.55（七重峰，1H），1.17（d，6H）。C：4.12（q，2H），2.31（q，2H），1.26（t，3H），1.14（t，3H）。D：4.02（t，2H），2.05（s，3H），1.65（六重峰，2H），0.94（t，3H）。
+
+like S9.35
+= 仿 S9.35
+
+Look first at what sits on oxygen (3.6–5.0).
+= 先看连在氧上的是什么（3.6–5.0）。
+
+A: CH on oxygen, with six neighbors. B: {CH3} on oxygen, and the CH next to C=O. C: two ethyl groups, one on oxygen (4.12), one on C=O (2.31). D: {CH2} on oxygen with two neighbors, and an acetyl singlet.
+= A：氧上是 CH，有六个邻居。B：氧上是 {CH3}，CH 紧挨 C=O。C：两个乙基，一个在氧上（4.12），一个在 C=O 上（2.31）。D：氧上是有两个邻居的 {CH2}，还有一个乙酰基单峰。
+
+{C5H8O2} shows 6.40 (dd, 17.3, 1.5 Hz, 1H), 6.12 (dd, 17.3, 10.4 Hz, 1H), 5.82 (dd, 10.4, 1.5 Hz, 1H), 4.21 (q, 7.1 Hz, 2H) and 1.30 (t, 7.1 Hz, 3H). Find the structure and assign the three alkene protons.
+= {C5H8O2} 显示 6.40（dd，17.3，1.5 Hz，1H）、6.12（dd，17.3，10.4 Hz，1H）、5.82（dd，10.4，1.5 Hz，1H）、4.21（q，7.1 Hz，2H）和 1.30（t，7.1 Hz，3H）。求结构，并指认三个烯烃质子。
+
+Three alkene H with *trans* (17), *cis* (10) and geminal (1.5) couplings are a vinyl group, –CH={CH2}. An ethyl group on oxygen and the remaining {CO2}: **ethyl propenoate**.
+= 三个烯烃 H，耦合分别是 *trans*（17）、*cis*（10）和同碳（1.5），这是乙烯基 –CH={CH2}。氧上有一个乙基，再加上剩下的 {CO2}：**丙烯酸乙酯**。
+
+6.12 has no geminal coupling: the CH next to C=O. 6.40 has the *trans* coupling and the geminal one: the H *trans* to that CH. 5.82 has the *cis* coupling: the other H.
+= 6.12 没有同碳耦合：紧挨 C=O 的 CH。6.40 有 *trans* 耦合和同碳耦合：与那个 CH 处于 *trans* 的 H。5.82 有 *cis* 耦合：另一个 H。
+
+*cis*- and *trans*-1-Bromo-3-*tert*-butylcyclohexane differ in the shape and the place of their CHBr signal. Predict both, with chairs.
+= *cis*- 和 *trans*-1-溴-3-*叔*丁基环己烷的 CHBr 信号，形状和位置都不同。用椅式预测两者。
+
+like S9.37
+= 仿 S9.37
+
+The *tert*-butyl group is equatorial in both. For 1,3 positions, *cis* means both equatorial.
+= 两者的*叔*丁基都是平伏的。对 1,3 位来说，*cis* 表示两个都平伏。
+
+***cis*:** Br equatorial, H axial
+= ***cis*：** Br 平伏，H 直立
+
+***trans*:** Br axial, H equatorial
+= ***trans*：** Br 直立，H 平伏
+
+*cis*: the H is axial, with two large (about 12) and two small (about 4) couplings: a **wide** signal, about 32 Hz, near 4.0. *trans*: the H is equatorial, all couplings about 3: a **narrow** signal, about 12 Hz, further left, near 4.6.
+= *cis*：H 直立，有两个大的（约 12）和两个小的（约 4）耦合：**宽**信号，约 32 Hz，在 4.0 附近。*trans*：H 平伏，所有耦合约 3：**窄**信号，约 12 Hz，更靠左，在 4.6 附近。
+
+You have the three methylcyclohexanones (2-, 3- and 4-) in unlabeled bottles, and only a carbon instrument with DEPT. How do you tell them apart?
+= 你有三种甲基环己酮（2-、3- 和 4-），瓶子上没有标签，只有一台带 DEPT 的碳谱仪器。怎样区分它们？
+
+like S9.24 and S9.26
+= 仿 S9.24 和 S9.26
+
+2-methyl: 7 lines
+= 2-甲基：7 条线
+
+3-methyl: 7 lines
+= 3-甲基：7 条线
+
+4-methyl: 5 lines
+= 4-甲基：5 条线
+
+The 4-isomer has a mirror plane and gives only **5 lines**. The other two both give 7. In DEPT-90 only the CH remains. In the 2-isomer it is next to the C=O and lies at about **45**. In the 3-isomer it is one carbon further away, near **34**. So one number decides.
+= 4-异构体有镜面，只给出 **5 条线**。另外两个都给出 7 条。在 DEPT-90 里只剩下 CH。在 2-异构体里它紧挨 C=O，在约 **45** 处。在 3-异构体里它远一个碳，在 **34** 附近。所以一个数字就能决定。
+
+Methyl 3-phenylpropynoate can be reduced to methyl (*Z*)- or (*E*)-3-phenylpropenoate. A student gets one of them. On a 400 MHz instrument one alkene doublet of the product has its lines at 5.972 and 5.940 ppm. Which isomer is it, and which reagent was used?
+= 3-苯基丙炔酸甲酯可以还原成 (*Z*)- 或 (*E*)-3-苯基丙烯酸甲酯。一个学生得到其中一个。在 400 MHz 的仪器上，产物的一个烯烃二重峰的两条线在 5.972 和 5.940 ppm。它是哪个异构体？用的是什么试剂？
+
+like S9.26
+= 仿 S9.26
+
+0.032 × 400 = **12.8 Hz**. That is a *cis* coupling, so the product is the (*Z*) isomer, made with **{H2} and Lindlar’s catalyst**.
+= 0.032 × 400 = **12.8 Hz**。这是 *cis* 耦合，所以产物是 (*Z*) 异构体，用 **{H2} 和 Lindlar 催化剂**制得。
+
+Lindlar
+= Lindlar
+
+{C7H12O3} shows: 4.13 (q, 2H), 2.75 (t, 2H), 2.56 (t, 2H), 2.19 (s, 3H), 1.25 (t, 3H). Carbon: 206.7, 172.7, 60.6, 37.9, 29.9, 28.0, 14.2. COSY: 4.13 with 1.25, and 2.75 with 2.56. HMBC: 206.7 with 2.19, 2.75 and 2.56; 172.7 with 4.13, 2.75 and 2.56. Find the structure.
+= {C7H12O3} 显示：4.13（q，2H），2.75（t，2H），2.56（t，2H），2.19（s，3H），1.25（t，3H）。碳谱：206.7，172.7，60.6，37.9，29.9，28.0，14.2。COSY：4.13 与 1.25，2.75 与 2.56。HMBC：206.7 与 2.19、2.75 和 2.56；172.7 与 4.13、2.75 和 2.56。求结构。
+
+Honors, like S9.42
+= 荣誉，仿 S9.42
+
+COSY gives two pieces: O–{CH2}–{CH3} and –{CH2}–{CH2}–. 206.7 is a ketone, 172.7 an ester. HMBC joins them: the {CH3} singlet and both {CH2} see the ketone, and the ethoxy group and both {CH2} see the ester. So the {CH2}–{CH2} unit stands between the two C=O groups: **ethyl 4-oxopentanoate**.
+= COSY 给出两个碎片：O–{CH2}–{CH3} 和 –{CH2}–{CH2}–。206.7 是酮，172.7 是酯。HMBC 把它们连起来：{CH3} 单峰和两个 {CH2} 都能看到酮，乙氧基和两个 {CH2} 都能看到酯。所以 {CH2}–{CH2} 单元夹在两个 C=O 之间：**4-氧代戊酸乙酯**。
+
+On a 200 MHz instrument the two chairs of a compound give two signals that merge at 215 K. Will the same sample merge at a higher or a lower temperature on a 600 MHz instrument? Does the barrier change?
+= 在 200 MHz 的仪器上，某化合物的两种椅式给出两个信号，它们在 215 K 合并。在 600 MHz 的仪器上，同一个样品会在更高还是更低的温度合并？能垒会变吗？
+
+Δν in hertz is three times larger at 600 MHz, so the exchange must be three times faster before the lines merge (k = 2.22 Δν). A faster flip needs a **higher temperature**. The barrier belongs to the molecule and **does not change**. The faster camera only sees more.
+= 在 600 MHz，以赫兹计的 Δν 大三倍，所以交换必须快三倍，谱线才会合并（k = 2.22 Δν）。更快的翻转需要**更高的温度**。能垒属于分子，**不会改变**。只是更快的相机看得更多。
+
+Solomons 13e, sections 9.1–9.8. Shifts and coupling constants of the example compounds are measured values from standard reference data, rounded. The Honors cards (additive shifts, second-order patterns, coalescence, two-dimensional NMR) use general knowledge of the field, because the book leaves them out or keeps them online.
+= Solomons 13e，第 9.1–9.8 节。例子中各化合物的位移和耦合常数是标准参考数据里的测量值，经过取整。“荣誉”卡片（位移加和、二级图样、融合、二维 NMR）用的是这个领域的一般知识，因为教材没有讲，或只放在网上。

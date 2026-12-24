@@ -10,6 +10,8 @@ If the owner asks for a new style instead of a note, go to "Adding a style".
 
 **The owner writes in these notes.** Stars, highlights, written notes and renamed titles are kept in the owner's browsers, never in this repo, and are tied to the words of each paragraph, heading and drawing. So do not reword, split or merge existing text without a reason. A small correction is fine, because the mark follows it.
 
+**Every note is in English and in Chinese.** The owner changes the language in the settings, and the whole note changes with it. So a new note needs its Chinese, and when you change a text, its Chinese has to follow (see "English and Chinese").
+
 ## Files
 
 | Path | What it is |
@@ -17,10 +19,12 @@ If the owner asks for a new style instead of a note, go to "Adding a style".
 | `courses/_template/note.html` | The page to copy. It shows every feature once. |
 | `courses/<course-id>/<note>.html` | The notes |
 | `courses/<course-id>/<folder>/*.md` | The sections of a long note, one file each (see "Long notes") |
+| `courses/<course-id>/zh/<note>.txt` | The Chinese of a note, text by text (see "English and Chinese") |
 | `catalog.js` | The courses and notes the homepage lists, in this order. The format is explained at the top of the file. |
 | `links.js` | What belongs together in different courses, and why (see "The knowledge map") |
-| `outline.js`, `points.js` | The sections of every note for the progress squares on the homepage, and its cards for the knowledge map. `tools/check.py` writes both. Never edit them by hand. |
-| `tools/check.py` | Checks every note, the catalog, the connections, the styles and the Chinese words of the site, and updates `outline.js` and `points.js` (Python; also checks structures if RDKit is installed) |
+| `outline.js`, `points.js`, `titles.js` | The sections of every note for the progress squares on the homepage, its cards for the knowledge map, and the Chinese of all titles. `tools/check.py` writes them. Never edit them by hand. |
+| `tools/check.py` | Checks every note and its Chinese, the catalog, the connections, the styles and the Chinese words of the site, and updates the three files above (Python; also checks structures if RDKit is installed) |
+| `tools/zh.py` | Lists the texts of a note that have no Chinese yet, ready to be filled in |
 | `assets/`, `index.html`, `study.html`, `map.html` | The site itself. Do not change these while adding a note. |
 
 ## Steps
@@ -31,9 +35,10 @@ If the owner asks for a new style instead of a note, go to "Adding a style".
 4. Copy the template to `courses/<course-id>/<note>.html`, with a lowercase name such as `ch3-acids.html`. Set `data-seal` and `<title>`, and replace all of the text.
 5. Add the note to `catalog.js`, where it belongs in the course. When you change a note, update its `updated` date.
 6. Connect the note with the other courses in `links.js` (see "The knowledge map").
-7. Run `python3 tools/check.py` and look at the page. If you cannot run code, use the checklist at the end.
-8. Commit the note, `catalog.js`, `links.js`, `outline.js` and `points.js` together: `Add <course>: <title>`. If you cannot run code, leave `outline.js` and `points.js` as they are; the site still works, and the next check brings them up to date.
-9. Tell the owner what the note covers, what you left out, and anything in the materials that looked wrong or unclear.
+7. When the English is finished and checked, write the Chinese of the note (see "English and Chinese").
+8. Run `python3 tools/check.py` and look at the page in both languages. If you cannot run code, use the checklist at the end.
+9. Commit the note, its Chinese, `catalog.js`, `links.js`, `outline.js`, `points.js` and `titles.js` together: `Add <course>: <title>`. If you cannot run code, leave the last three as they are; the site still works, and the next check brings them up to date.
+10. Tell the owner what the note covers, what you left out, and anything in the materials that looked wrong or unclear.
 
 ## Two kinds of notes
 
@@ -136,7 +141,7 @@ Always look at the finished drawings, and check the chemistry: wedges, charges, 
 
 - **The materials come first.** Use the course's order, notation and conventions. If you add something the materials do not cover, say so.
 - **Get it right.** Work out every answer yourself and check it a second way. Recalculate all numbers, with units.
-- **Write plainly.** Short sentences, everyday words, one idea at a time. Say why, not only what. No filler. Use the language of the materials unless the owner asks for another.
+- **Write plainly.** Short sentences, everyday words, one idea at a time. Say why, not only what. No filler. Write the note in English, whatever the language of the materials, and then its Chinese.
 - **Exams and homework are welcome as a source.** Build on them as closely as you like (see "Exam-style problems"). For the textbook and slides, explain in your own words and redraw the figures instead of copying them.
 - **Do not commit the uploaded files themselves,** and leave out names, grades and student numbers.
 
@@ -160,12 +165,14 @@ To connect a new note, go through its cards and ask of each one: does the owner 
 ```
   { "from": "chem-221/ch14-aromaticity.html | Hückel’s rule: aromatic, antiaromatic, neither | Why antiaromatic molecules deform",
     "to": "chem-201/unit9-d-electrons.html | Other shapes, other splittings | The Jahn–Teller effect",
-    "why": "If equal orbitals are filled unevenly, the molecule changes its shape until they are no longer equal. So cyclobutadiene becomes a rectangle, and {Cu^2+} stretches its octahedron." }
+    "why": "If equal orbitals are filled unevenly, the molecule changes its shape until they are no longer equal. So cyclobutadiene becomes a rectangle, and {Cu^2+} stretches its octahedron.",
+    "zh": "能量相同的轨道如果填得不均匀，分子就会改变形状，直到它们不再相同。所以环丁二烯变成矩形，{Cu^2+} 把它的八面体拉长。" }
 ```
 
 - **The two ends** are `note | section | card`, with the titles exactly as they stand in the notes, without the source. They are in different courses. Choose the card that says it, not a whole section, and never an exam-style problem or a card that every section has.
 - **The reason** says in one to three short sentences what one of them does for the other: the same equation, the cause behind a rule, the way to measure something. "Both are about acids" is no reason. Keep it under 200 characters. It can use everything of "Inside text"; in TeX, write each backslash twice.
 - **It is read from both sides.** So it has to be true and clear on either of them. Do not write "here", "there", "later" or "as you will see"; name the thing instead.
+- **`zh`** is the same reason in Chinese. The titles of the two ends stay English in this file; the site shows their Chinese by itself.
 - **Connect only what helps.** A chapter has about 10 to 20 good ones, a very long one up to 30. If the reason needs a long explanation, leave it out.
 - If you change the title of a section or a card, change it in `links.js` as well. `tools/check.py` names every end that does not exist.
 
@@ -194,16 +201,46 @@ To change an existing style, edit only its file. To remove one, delete its file 
 
 ## English and Chinese
 
-The owner can switch the site between English and Chinese in the settings. This changes its menus, buttons and messages. The text of a note stays in the language it was written in.
+The owner switches between English and Chinese in the settings. This changes everything: the menus, the titles, the text of the notes, their questions and answers, and the words in the drawings.
 
-- The headings that all notes share have a Chinese name, such as "Check yourself", "In your notebook", "Common confusions", "Exam-style problems" and "Worked example". Write them exactly like this, as the template does. Otherwise they stay English.
-- **One label, one language.** No button, title or remark of the site mixes the two. If a heading of an English note should also give its Chinese name, write it after ` · `, as in `### Wave equation · 波动方程` or `# The wave equation | Lecture 17 · 波动方程`. It shows only while the site is in Chinese. A block that explains something in Chinese (`### 讲解: 标题`) is Chinese throughout.
+**The English note is the original.** It alone decides what a page has: its sections, its formulas, its drawings, the ids that the marks of the owner are tied to. The Chinese stands beside it, in `courses/<course-id>/zh/<note>.txt`, as pairs: a text exactly as the note has it, and below it, after `= `, its Chinese.
+
+```
+A **Brønsted acid** gives away a proton.
+= **布朗斯特酸**（Brønsted acid）给出一个质子。
+```
+
+A text is a title, the remark beside a title, a paragraph (its lines joined by spaces), an item of a list, a cell of a table, each half of a `label :: text` line, a question, a formula line with words in it, or a word in a drawing: a caption, a label, what stands on an arrow. The same text stands in the file only once. Lines that start with `//` are remarks.
+
+1. Run `python3 tools/zh.py <course-id>/<note>.html`. It writes every text that has no Chinese yet into the file, with an empty `= ` below it. If you cannot run code, write the pairs by hand.
+2. Fill them in. Do not change the English lines.
+3. Give the note a `"zh"` line in `catalog.js`, the Chinese of `covers`. A new course also needs `"zh"` and `"termZh"`.
+4. Run `python3 tools/check.py`. It says what is still empty, and where a formula or a link is not the same as in the English.
+
+**When you change an English text, change it in the pair as well,** and see whether its Chinese is still right. A text whose pair no longer fits falls back to English on the page. `tools/zh.py` puts pairs that no longer belong to anything at the end of the file, so you can copy from them.
+
+How the Chinese should read:
+
+- **Translate the meaning, not the words.** Write the way a good Chinese textbook speaks to one student: short sentences, "你", no translated idioms. A reader should not notice that there was an English version first.
+- **Formulas, numbers, units, links and codes stay exactly as they are,** and so does the bold. A word inside a formula is translated: `\text{enclosed}` becomes `\text{包住}`. `like E1-26 4b` becomes `仿 E1-26 4b`.
+- **A defined term gives its English once,** in brackets behind the bold: `**亲核试剂**（nucleophile）`. The exams are in English, so the owner needs both. After that, use only the Chinese.
+- **Use one word for one thing,** the same as in the other notes of the course. Look in their files first. Rules and reactions named after chemists keep the name (Zaitsev 规则, Diels–Alder 反应); laws of physics and mathematics have their usual Chinese name (高斯定律, 傅里叶级数).
+- Chinese punctuation, quotation marks “ ”, and a space between Chinese and Latin letters or numbers.
+- Labels in drawings have little room: keep them as short as the English ones, and look at the drawing.
+- "Unit 3: Symmetry" becomes "第 3 单元：对称性", with this colon, because lists cut the number off. "Unit 3, section 7" becomes "第 3 单元第 7 节", and "practice 4.3" becomes "练习 4.3".
+
+Besides:
+
+- The headings that all notes share have their Chinese in `assets/zh.js`, such as "Check yourself", "In your notebook", "Common confusions", "Exam-style problems" and "Worked example". Write them exactly like this, as the template does, and they need no pair.
+- **One label, one language.** No button, title or remark mixes the two. Some notes have blocks that explain an idea once more in Chinese (`### 讲解: 标题`). They are Chinese throughout, stand in both versions, and need no pair.
 - If you change the site itself, write every word that it says as `say('English words')`, with `{names}` for what is filled in, and `plural(n, 'question')` for a number of things. Add the Chinese to `assets/zh.js`. `tools/check.py` finds what is missing.
 - The intro under Help in the settings (`assets/help.js`) tells how to study a chapter and what each page is for. If you change one of these things, change its words there as well.
 
 ## What the owner adds, and sync
 
 Everything the owner adds is one object, `mine` in `assets/reader.js`: titles, icons, colors, marks, connections and points of the knowledge map, finished sections, answers, places and days. The browser keeps it. With sync, it also stands in `notes.json` in a private repository of the owner, `notes-sync`, and `assets/sync.js` joins what the devices changed. None of it goes into this repo, which is public.
+
+Marks and answers belong to the English words of a paragraph or question, also while the page is Chinese. So they stand at the same place in both languages.
 
 Write to `mine` only through `change()`. If you change what it holds:
 
@@ -221,4 +258,5 @@ Style, dark mode, text size and language belong to each device and are not synce
 - [ ] Every section has a `[copy]` card and a `[practice]` card, and every `?` has a `: ` answer
 - [ ] The last section has exam-style problems, each with the code of the real problem it is modelled on
 - [ ] Every brace is closed, and no drawing shows an error on the page
+- [ ] Every text has its Chinese, with the same formulas and links, and `catalog.js` and `links.js` have their `zh`
 - [ ] Every number and every structure has been checked

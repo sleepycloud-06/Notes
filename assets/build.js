@@ -10,8 +10,9 @@ window.noteBuild = (root) => {
      for the index, for screen readers and to be renamed. Words of its own beside it, such as "the five numbers to know by heart", become
      the title. The ones below say nothing more, and are left out. A number stays, because other cards refer to it. */
   const PLAIN = /^(in your notebook|review notes)$/i, SAID = /(^| · )(drawings first, then the why|what to write down by hand|the lecture in short|the steps|the record of this lab|the rules behind these questions)$/i;
-  function compose(source, here) {
-    const times = {};
+  /** `said`: the Chinese of the note, by its English (see bilingual.js). What decides how the page is built is always the English. */
+  function compose(source, here, said) {
+    const times = {}, tr = (s) => said?.get(s) ?? s, put = (s) => inline(tr(s));
     /** A heading the reader can rename. The rest of the page finds it by its original text. `shown` is what stands there instead. */
     const heading = (tag, className, src, key, shown = src) => {
       const n = (times[src] = (times[src] ?? 0) + 1); // "Common confusions" stands in every section: each one is renamed by itself
@@ -37,21 +38,22 @@ window.noteBuild = (root) => {
 
     const list = (rows, tag) => {
       const node = make(tag, answer || question ? '' : tag === 'ol' ? (block ? 'mini' : 'steps') : kind === 'traps' ? 'traps' : 'rules');
-      for (const row of rows) {
+      const items = rows.reduce((got, row) => { if (got.length && !/^(\s*- |\d+\. )/.test(row)) got.push(`${got.pop()} ${row.trim()}`); else got.push(row); return got; }, []); // an item may go on in the next line
+      for (const row of items) {
         if (/^\s+- /.test(row)) { // one level deeper
           const li = node.lastChild.querySelector('div') ?? node.lastChild;
-          (li.querySelector('ul') ?? li.appendChild(make('ul'))).append(make('li', '', inline(row.trim().slice(2))));
-        } else if (/^(- |\d+\. )/.test(row)) {
-          const html = inline(row.replace(/^(- |\d+\. )/, ''));
+          (li.querySelector('ul') ?? li.appendChild(make('ul'))).append(make('li', '', put(row.trim().slice(2))));
+        } else {
+          const html = put(row.replace(/^(- |\d+\. )/, ''));
           node.append(make('li', '', node.className === 'steps' ? `<div>${html}</div>` : html));
-        } else node.lastChild.innerHTML += ' ' + inline(row.trim());
+        }
       }
       return node;
     };
     const table = (rows) => {
-      const cells = (row) => row.trim().replace(/^\||\|$/g, '').split(/(?<!\\)\|/).map((c) => inline(c.trim().replace(/\\\|/g, '|')));
+      const cells = (row) => row.trim().replace(/^\||\|$/g, '').split(/(?<!\\)\|/).map((c) => put(c.trim().replace(/\\\|/g, '|')));
       const [head, , ...body] = rows, n = cells(head).length;
-      const group = (r) => `<tr><th colspan="${n}" scope="rowgroup">${inline(r.replace(/^\|\s*# |\|\s*$/g, '').trim())}</th></tr>`;
+      const group = (r) => `<tr><th colspan="${n}" scope="rowgroup">${put(r.replace(/^\|\s*# |\|\s*$/g, '').trim())}</th></tr>`;
       const html = body.map((r) => (/^\|\s*# /.test(r.trim()) ? group(r.trim()) : `<tr>${cells(r).map((c) => `<td>${c}</td>`).join('')}</tr>`)).join('');
       return make('div', `tablewrap ${n > 3 ? 'ttable' : 'dtable'}`, `<table><thead><tr>${cells(head).map((c) => `<th>${c}</th>`).join('')}</tr></thead><tbody>${html}</tbody></table>`);
     };
@@ -62,12 +64,12 @@ window.noteBuild = (root) => {
       const inner = question ? node : node.appendChild(make('div', grid ? 'figgrid' : 'rows'));
       rows.forEach((r, k) => {
         const cell = inner.appendChild(make('div', grid ? 'cell' : question ? 'row' : ''));
-        const spot = cell.appendChild(make('div', 'draw', drawn ? '' : r));
+        const spot = cell.appendChild(make('div', 'draw', drawn ? '' : said ? window.bilingual.labels(r, tr) : r));
         if (!drawn && greek) spot.querySelectorAll('svg').forEach((svg) => { svg.dataset.greek = greek; });
-        if (drawn) { spot.dataset.draw = r.replace(/\s\/\/\s.*$/, ''); spot.style.cssText = 'max-width:100%;min-height:40px'; }
-        if (labels[k]) cell.append(make('div', 'lab', inline(labels[k])));
+        if (drawn) { const code = r.replace(/\s\/\/\s.*$/, ''); spot.dataset.draw = said ? window.bilingual.drawing(code, tr) : code; spot.style.cssText = 'max-width:100%;min-height:40px'; }
+        if (labels[k]) cell.append(make('div', 'lab', put(labels[k])));
       });
-      if (/^\s*!cap /.test(lines[i + 1] ?? '')) node.append(make('figcaption', '', inline(lines[++i].trim().slice(5))));
+      if (/^\s*!cap /.test(lines[i + 1] ?? '')) node.append(make('figcaption', '', put(lines[++i].trim().slice(5))));
       return node;
     };
 
@@ -110,7 +112,7 @@ window.noteBuild = (root) => {
         const [, label = 'Example', name] = /^(?:([^:]+):\s+)?(.+)$/.exec(title);
         example = undefined;
         const zh = label.startsWith('讲解');
-        const box = el('div', { className: zh ? 'ex zh' : 'ex' }, el('div', { className: 'ex-head' }, make('span', 'ex-n', inline(sayTitle(label))), heading('h3', '', name), note ? make('span', 'ref', inline(note)) : ''));
+        const box = el('div', { className: zh ? 'ex zh' : 'ex' }, el('div', { className: 'ex-head' }, make('span', 'ex-n', inline(sayTitle(label))), heading('h3', '', name), note ? make('span', 'ref', put(note)) : ''));
         place(box);
         box.append(example = make('div', 'ex-body'));
         if (zh) {
@@ -127,33 +129,44 @@ window.noteBuild = (root) => {
       } else if (mark === '?') {
         answer = undefined;
         const q = make('div', 'q', `<span class="q-n">${sections}.${++questions}</span>`);
-        q.append(question = make('div', 'q-body', `<div class="prose"><p>${inline(title)}</p></div>`));
+        q.append(question = make('div', 'q-body', `<div class="prose"><p>${put(title)}</p></div>`));
         question.dataset.source = note;
         card.lastChild.append(q);
       } else if (mark === ':') {
-        question.append(make('div', 'qfoot', `<button type="button" class="reveal"></button><span class="src-q">${inline(question.dataset.source)}</span>`));
+        question.append(make('div', 'qfoot', `<button type="button" class="reveal"></button><span class="src-q">${put(question.dataset.source)}</span>`));
         question.append(answer = make('div', 'ans'));
         answer.hidden = true;
         lines[i--] = rest; // the rest of the line is read again, as the start of the answer
       } else if (mark === '!draw') place(figure(run((l) => /^\s*!draw /.test(l)).map((l) => l.trim().slice(6)), true));
       else if (line.startsWith('<svg')) place(figure([run((l) => l.trim() && !/^\s*!cap /.test(l)).join('\n')], false));
-      else if (mark === '!eq') place(make('p', 'eq', inline(large(rest))));
-      else if (mark === '!copy' && rest) place(make('p', 'eq copy', inline(large(rest))));
+      else if (mark === '!eq') place(make('p', 'eq', inline(large(tr(rest)))));
+      else if (mark === '!copy' && rest) place(make('p', 'eq copy', inline(large(tr(rest)))));
       else if (mark === '!copy') { i++; const box = make('div', 'copybox copy'); box.append(table(tableRows())); place(box); }
       else if (line.startsWith('|')) place(table(tableRows()));
       else if (line.startsWith('- ')) place(list(run((l) => /^(\s*- |\s{2,}\S)/.test(l)), 'ul'));
       else if (/^\d+\. /.test(line)) place(list(run((l) => /^(\d+\. |\s{2,}\S)/.test(l)), 'ol'));
       else if (/^\S.*? :: /.test(line)) {
-        const rows = run((l) => / :: /.test(l)).map((l) => { const k = l.indexOf(' :: '); return `<dt>${inline(l.slice(0, k).trim())}</dt><dd>${inline(l.slice(k + 4).trim())}</dd>`; });
+        const rows = run((l) => / :: /.test(l)).map((l) => { const k = l.indexOf(' :: '); return `<dt>${put(l.slice(0, k).trim())}</dt><dd>${put(l.slice(k + 4).trim())}</dd>`; });
         place(make('dl', '', rows.join('')));
-      } else if (line.startsWith('<')) place(make('div', '', run((l) => l.trim()).join('\n')));
+      } else if (line.startsWith('<')) { const html = run((l) => l.trim()).join('\n'); place(make('div', '', said ? window.bilingual.labels(html, tr) : html)); }
       else {
         const start = i, words = run((l) => l.trim() && (i === start || !special.test(l.trim()))).map((l) => l.trim()).join(' ');
-        place(make('p', example ? '' : 'prose', inline(words)));
+        place(make('p', example ? '' : 'prose', put(words)));
       }
     }
-    if (info.sources) page.push(make('footer', '', `<p>${say('Sources:')}${say(' ')}${inline(info.sources)}</p>`));
-    return { page, about, title: info.title ?? '' };
+    if (info.sources) page.push(make('footer', '', `<p>${say('Sources:')}${say(' ')}${put(info.sources)}</p>`));
+    return { page, about: tr(about), title: info.title ?? '' };
+  }
+  /** The page of a note in the language of the site. In Chinese it is built twice, because everything the reader adds is tied to the
+      English words: every paragraph and every question of the Chinese page knows them from the English one. */
+  async function pageOf(source, here) {
+    const said = await window.bilingual?.of(here), made = compose(source, here, said);
+    if (!said) return made;
+    const { BLOCKS, wordsOf } = window.reader, all = (page, what) => page.flatMap((n) => [...n.querySelectorAll(what)]), twin = compose(source, here).page;
+    const [blocks, questions] = [BLOCKS, '.q'].map((what) => all(twin, what));
+    all(made.page, BLOCKS).forEach((n, i) => { n.english = wordsOf(blocks[i]); });
+    all(made.page, '.q').forEach((q, i) => Object.assign(q.dataset, { shown: text(q.querySelector('.prose')), asked: text(questions[i].querySelector('.prose')) }));
+    return made;
   }
   // ---------- answers ----------
   const answers = (main, here) => {
@@ -168,7 +181,7 @@ window.noteBuild = (root) => {
     q.dataset.page = here;
     answer.id ||= `answer-${here.replace(/\W/g, '')}-${n + 1}`;
     reveal.setAttribute('aria-controls', answer.id);
-    const asked = text(q.querySelector('.prose')), id = `q${hash(asked)}`;
+    const asked = q.dataset.asked ?? text(q.querySelector('.prose')), id = `q${hash(asked)}`;
     q.id ||= id;
     Object.assign(q.dataset, { try: id, asked, section: parseInt(text(q.querySelector('.q-n')), 10) || 0 });
     asks.set(id, { text: asked, section: +q.dataset.section });
@@ -330,8 +343,8 @@ window.noteBuild = (root) => {
   const ready = new Map();
   const whole = (page, href) => {
     if (!ready.has(page)) {
-      ready.set(page, load(page).then((text) => {
-        const box = el('div', {}, ...compose(text, page).page);
+      ready.set(page, load(page).then((text) => pageOf(text, page)).then((made) => {
+        const box = el('div', {}, ...made.page);
         answers(box, page);
         box.querySelectorAll('a[href^="#"]').forEach((a) => { a.href = href + a.getAttribute('href'); });
         box.querySelectorAll('section, .rcard').forEach((n) => { n.dataset.spot = n.id; n.removeAttribute('id'); }); // the same ids stand in every note
@@ -341,5 +354,5 @@ window.noteBuild = (root) => {
     }
     return ready.get(page);
   };
-  return { compose, answers, draw, sizes, math, load, whole };
+  return { pageOf, answers, draw, sizes, math, load, whole };
 };

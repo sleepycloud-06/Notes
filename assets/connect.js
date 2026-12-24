@@ -33,16 +33,16 @@ window.connect = (root = '', local = {}) => {
       });
     }
     const said = new Set(); // where a connection leads to one card, a sentence that only names the whole note adds nothing
-    for (const { from, to, why } of window.LINKS ?? []) {
+    for (const { from, to, why, zh } of window.LINKS ?? []) {
       const ends = [know(from), know(to)];
       if (window.POINTS && !ends.every((id) => spots.has(id))) continue;
-      add(...ends, why, 'written');
+      add(...ends, (window.CHINESE && zh) || why, 'written');
       for (const [a, b] of [[from, to], [to, from]]) b.split(' | ').forEach((_, i, parts) => i && said.add(pair(address(a), address(parts.slice(0, i).join(' | ')))));
     }
     const at = (page, s, c) => { const [title, exam, cards] = window.POINTS[page]?.[s - 1] ?? []; return exam ? null : !s ? page : title === undefined ? null : address([page, title, ...(cards[c - 1] ? [cards[c - 1]] : [])].join(' | ')); };
-    for (const [page, list] of Object.entries(window.REFERENCES ?? {})) for (const [s, c, other, s2, c2, words = ''] of list) {
+    for (const [page, list] of Object.entries(window.REFERENCES ?? {})) for (const [s, c, other, s2, c2, words = '', zh = ''] of list) {
       const from = at(page, s, c), to = file.has(other) && at(other, s2, c2);
-      if (from && to && !said.has(pair(from, to))) add(from, to, words, 'named');
+      if (from && to && !said.has(pair(from, to))) add(from, to, (window.CHINESE && zh) || words, 'named');
     }
   };
 
@@ -90,7 +90,7 @@ window.connect = (root = '', local = {}) => {
   const title = (id) => { const name = nameOf(id); if (name === null) return ''; const [page, ...titles] = name.split(' | '); return isMine(id) ? name : titles.length ? mine().titles[`${page}|${titles.at(-1)}`] ?? sayTitle(titles.at(-1)) : noteName(page); };
   const noteName = (page) => { const own = mine().titles[`title:${page}`]; return own ?? sayTitle(file.get(page)?.note.title ?? page); };
   /** The same without the number in front, where it already stands in a disc beside it. */
-  const bare = (html) => html.replace(/^(?:Unit|Chapter|Week|Lecture|Honors) \d+: /, ''), short = (id) => (id.includes('~') ? title(id) : bare(title(id)));
+  const bare = (html) => html.replace(/^(?:(?:Unit|Chapter|Week|Lecture|Honors) \d+: |第 \d+ (?:单元|章|周|讲)：|荣誉 \d+：)/, ''), short = (id) => (id.includes('~') ? title(id) : bare(title(id)));
   const courseOf = (id) => (isMine(id) ? null : file.get(id.split('~')[0])?.course ?? null);
   const courseName = (course) => mine().titles[`name:${course.id}`] ?? course.name;
   const pageOf = (id) => id.split('~')[0];

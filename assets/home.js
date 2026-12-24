@@ -20,7 +20,7 @@
   }));
   const byPage = new Map(all.map((x) => [x.page, x]));
   const number = (note) => { const [, kind, no] = /^(ch|chapter|unit|week|lecture|honors)-?0*(\d+)/i.exec(note.file) ?? []; return !no ? '' : kind === 'honors' ? `H${no}` : no; };
-  const short = (html) => html.replace(/^(?:Unit|Chapter|Week|Lecture|Honors) \d+: /, ''); // the number already stands beside it
+  const short = (html) => html.replace(/^(?:(?:Unit|Chapter|Week|Lecture|Honors) \d+: |第 \d+ (?:单元|章|周|讲)：|荣誉 \d+：)/, ''); // the number already stands beside it
   const newest = (mine) => Object.entries(mine.places).filter(([page, x]) => byPage.has(page) && x.at).sort(([, a], [, b]) => b.at - a.at)[0];
   /** How far a note is: its sections, which are done, and which have a question to ask again. */
   const state = (mine, x) => {
@@ -117,7 +117,7 @@
     watch((mine) => {
       const states = notes.map((x) => state(mine, x)), last = Math.max(...states.map((s) => (s.here && s.seen.at) || 0)), done = states.filter((s) => s.finished).length, total = states.reduce((n, s) => n + s.sections.length, 0), some = states.reduce((n, s) => n + s.done, 0);
       sum.textContent = done ? say('{n} of {notes} finished', { n: done, notes: plural(notes.length, 'note') }) : some ? say('{n} of {all} sections done', { n: some, all: total }) : plural(notes.length, 'note');
-      chart.replaceChildren(...notes.map((x, i) => el('div', { className: 'pile' }, aria(el('a', { className: 'no', href: x.href, tabIndex: i ? -1 : 0, title: x.note.title }, number(x.note) || '–'), { label: plain(x.note.title) }), cells(states[i], !states[i].finished && states[i].seen?.at === last, x.href))));
+      chart.replaceChildren(...notes.map((x, i) => el('div', { className: 'pile' }, aria(el('a', { className: 'no', href: x.href, tabIndex: i ? -1 : 0, title: plain(sayTitle(x.note.title)) }, number(x.note) || '–'), { label: plain(sayTitle(x.note.title)) }), cells(states[i], !states[i].finished && states[i].seen?.at === last, x.href))));
     });
     books.append(cover(el('section', { className: notes.length > 12 ? 'book wide' : 'book' }, el('a', { className: 'book-head', href: `#${course.id}` }, seal(el('span', { className: 'seal' }), course.id, course.seal), title(el('h2'), `name:${course.id}`, course.name, false), sum), chart), course.id));
   }

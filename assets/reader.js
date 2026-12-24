@@ -394,14 +394,15 @@ window.reader = (() => {
   // ---------- stars, highlights and notes on paragraphs ----------
   const BLOCKS = '.rcard p, .rcard li, .rcard dd, .rcard figure, .rcard .tablewrap, .rulesbox p, .rulesbox li';
   const tidy = (s) => s.replace(/\s+/g, ' ').trim();
+  /** The words by which a paragraph is known. A drawing is known by its description. */
+  const wordsOf = (node) => tidy((node.matches('figure') && [...node.querySelectorAll('[data-draw]')].map((d) => d.dataset.draw).join(' ')) || node.textContent || node.querySelector('svg')?.getAttribute('aria-label') || '');
   const hash = (s) => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.codePointAt(0), 16777619); return (h >>> 0).toString(36); };
   /** Lets the reader mark the paragraphs of a page. `list` is the place in the index that shows all marks. `more` is one more thing
       to do with a paragraph: [picture, words, action]. */
   function annotate(main, here, list, more = null) {
     const blocks = new Map(), texts = new Map(), labels = new Map(), owner = new Map(), times = {};
     for (const node of main.querySelectorAll(BLOCKS)) {
-      const drawn = node.matches('figure') && [...node.querySelectorAll('[data-draw]')].map((d) => d.dataset.draw).join(' ');
-      const words = tidy(drawn || node.textContent || node.querySelector('svg')?.getAttribute('aria-label') || '');
+      const words = node.english ?? wordsOf(node); // on a Chinese page build.js has left the English here, so a mark stands on both pages
       if (!words) continue;
       const h = 'p' + hash(words), id = (times[h] = (times[h] ?? 0) + 1) > 1 ? `${h}-${times[h]}` : h;
       node.dataset.p = id;
@@ -409,7 +410,7 @@ window.reader = (() => {
       blocks.set(id, node);
       texts.set(id, words);
       const title = () => tidy(node.closest('.ex, .rv, .rcard').querySelector('h3, h4')?.textContent ?? '');
-      labels.set(id, node.matches('figure') ? say('Drawing in “{title}”', { title: title() }) : node.matches('.tablewrap') ? say('Table in “{title}”', { title: title() }) : words);
+      labels.set(id, node.matches('figure') ? say('Drawing in “{title}”', { title: title() }) : node.matches('.tablewrap') ? say('Table in “{title}”', { title: title() }) : tidy(node.textContent));
     }
     const jump = (node) => {
       dispatchEvent(new CustomEvent('show-node', { detail: node }));
@@ -676,6 +677,6 @@ window.reader = (() => {
       find: (card, words) => [...blocks.values()].filter((node) => card.contains(node)).map((node) => ({ node, n: words.filter((w) => node.textContent.toLowerCase().includes(w)).length })).reduce((a, b) => (b.n > a.n ? b : a), { node: null, n: 0 }).node };
   }
 
-  const api = { KATEX, RDKIT, toast, trim, el, aria, button, picture, inline, title, seal, cover, tint, settings, ask, likest, annotate, download, change, place, take, clean, both, watch, saved, backup, synced, date, clock, folded, gear, hash, close, popup: open, rate, follow, due, next, day, study, again, get mine() { return mine; } };
+  const api = { KATEX, RDKIT, BLOCKS, wordsOf, toast, trim, el, aria, button, picture, inline, title, seal, cover, tint, settings, ask, likest, annotate, download, change, place, take, clean, both, watch, saved, backup, synced, date, clock, folded, gear, hash, close, popup: open, rate, follow, due, next, day, study, again, get mine() { return mine; } };
   return api;
 })();

@@ -18,23 +18,30 @@ window.noteSearch = ({ input, out, root = '', first = '', busy = () => {} }) => 
   const plain = (s) => s.replace(/\\[([](.*?)\\[)\]]/g, (_, t) => tex(t)).replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
     .replace(/<-?=?>/g, '↔').replace(/->/g, '→').replace(/\*\*?|[`{}]/g, '').replace(/[_^](?=\S)/g, '').replace(/\s+/g, ' ').trim();
 
-  /** Cuts a note into lines, each with the card it stands in. Sections and cards are counted the way note.js counts them. */
-  function cut(source) {
-    const found = [];
+  /** Cuts a note into lines, each with the card it stands in. Sections and cards are counted the way note.js counts them.
+      `said`: its Chinese. Then a line shows that, and is found by the words of both languages. */
+  function cut(source, said) {
+    const found = [], tr = (s) => (said ? said.get(s) ?? sayTitle(s) : s);
     let sec = 0, card = 0, section = '', name = '', dashes = 0, markup = false;
-    const add = (text, head = 0) => { const p = plain(text); if (p) found.push({ id: card ? `s${sec}-c${card}` : sec ? `s${sec}` : '', section, name, text: p, low: lower(p), head }); };
-    for (const raw of source.split(/\r?\n/)) {
+    /** `join` puts the texts of a line together, such as the cells of a table. */
+    const add = (texts, head = 0, join = '') => {
+      const [english, p] = [texts, texts.map(tr)].map((list) => plain(list.join(join)));
+      if (p) found.push({ id: card ? `s${sec}-c${card}` : sec ? `s${sec}` : '', section, name, text: p, low: lower(p === english ? p : `${p} ${english}`), head });
+    };
+    for (const raw of said?.size ? window.bilingual.lines(source) : source.split(/\r?\n/)) {
       const line = raw.trim();
       if (dashes < 2) { if (line === '---') dashes++; continue; }
       markup = line !== '' && (markup || line.startsWith('<')); // a drawing or a program runs to the next empty line
       if (markup) continue;
       const [, mark, rest = ''] = /^(#{1,3}|===|\?|:|!\w+)(?:\s+(.*))?$/.exec(line) ?? [];
-      const title = plain(rest.split(' | ')[0]);
-      if (mark === '#') { sec++; card = 0; section = title; name = ''; add(rest.split(' | ')[0], 2); }
-      else if (mark === '##') { if (sec) card++; name = title.replace(/^\[\w+\]\s*/, ''); add(name, 1); }
+      const title = rest.split(' | ')[0].trim();
+      if (mark === '#') { sec++; card = 0; section = plain(tr(title)); name = ''; add([title], 2); }
+      else if (mark === '##') { if (sec) card++; const called = title.replace(/^\[\w+\]\s*/, ''); name = plain(tr(called)); add([called], 1); }
       else if (mark === '!draw' || mark === '===' || /^\|?\s*:?-{3}/.test(line)) continue;
-      else if (line.startsWith('|')) add(line.replace(/^\||\|$/g, '').replace(/\\\|/g, '¦').split('|').map((c) => c.trim().replace(/^# /, '')).join('   '));
-      else add(mark ? rest.split(' | ')[0] : line.replace(/^(- |\d+\. )/, '').replace(' :: ', ': '));
+      else if (line.startsWith('|')) add(line.replace(/^\||\|$/g, '').split(/(?<!\\)\|/).map((c) => c.trim().replace(/^# /, '').replace(/\\\|/g, '|')), 0, '   ');
+      else if (!mark && / :: /.test(line)) { const k = line.indexOf(' :: '); add([line.slice(0, k).trim(), line.slice(k + 4).trim()], 0, ': '); }
+      else if (mark === '###') add(title.replace(/ \(wide\)$/, '').split(/(?<=^[^:]+): +/), 0, ': '); // "Worked example" and its title
+      else add([mark ? (mark === '?' ? title : rest) : line.replace(/^(- |\d+\. )/, '')]);
     }
     const cards = new Map();
     for (const line of found) { if (!cards.has(line.id)) cards.set(line.id, []); cards.get(line.id).push(line); }
@@ -48,7 +55,7 @@ window.noteSearch = ({ input, out, root = '', first = '', busy = () => {} }) => 
       const base = `${root}courses/${item.course.id}/`, page = await text(base + item.note.file);
       const [, parts = '', own = ''] = /<script type="text\/note"(?: data-parts="([^"]*)")?[^>]*>([\s\S]*?)<\/script>/.exec(page) ?? [];
       const files = await Promise.all(parts.split(/\s+/).filter(Boolean).map((name) => text(base + name)));
-      item.cards = cut([own, ...files].join('\n'));
+      item.cards = cut([own, ...files].join('\n'), await window.bilingual?.of(item.page));
     } catch { item.cards = []; }
     loaded++;
     clearTimeout(timer);
@@ -67,7 +74,7 @@ window.noteSearch = ({ input, out, root = '', first = '', busy = () => {} }) => 
     const { low, map } = fold(t), hits = [];
     for (const w of words) for (let k = low.indexOf(w); k >= 0; k = low.indexOf(w, k + w.length)) hits.push([map[k], map[k + w.length - 1] + 1]);
     hits.sort((a, b) => a[0] - b[0]);
-    const at = hits[0]?.[0] ?? 0, from = at > 70 ? t.indexOf(' ', at - 60) + 1 : 0, end = Math.min(t.length, from + 190), node = el('span', { className: 'bit' }, from ? '… ' : '');
+    const at = hits[0]?.[0] ?? 0, gap = t.indexOf(' ', at - 60), from = at > 70 ? (gap >= 0 && gap < at ? gap + 1 : at - 40) : 0, end = Math.min(t.length, from + 190), node = el('span', { className: 'bit' }, from ? '… ' : '');
     let last = from;
     for (const [x, y] of hits) { if (x < last || y > end) continue; node.append(t.slice(last, x), el('mark', {}, t.slice(x, y))); last = y; }
     node.append(t.slice(last, end), end < t.length ? ' …' : '');
@@ -102,7 +109,7 @@ window.noteSearch = ({ input, out, root = '', first = '', busy = () => {} }) => 
   function gather(words, least) {
     const mine = window.reader.mine, groups = [], count = (text) => words.filter((w) => text.includes(w)).length;
     for (const item of notes) {
-      const name = mine.titles[`title:${item.page}`] ?? item.note.title;
+      const name = mine.titles[`title:${item.page}`] ?? sayTitle(item.note.title);
       const about = lower([plain(name), item.note.title, item.note.covers, ...(item.note.topics ?? []), item.course.name, item.course.english, item.course.code].join(' '));
       const inTitle = count(lower(`${plain(name)} ${item.note.title}`)) >= least, inAbout = count(about) >= least;
       // a card counts if it has enough of the words somewhere, and it is shown by the line that has most of them
@@ -129,7 +136,7 @@ window.noteSearch = ({ input, out, root = '', first = '', busy = () => {} }) => 
     groups.sort((a, b) => b.score - a.score);
     const total = groups.reduce((n, g) => n + g.best.length, 0), few = all ? Infinity : 3;
     out.replaceChildren(
-      el('p', { className: 'found-count', role: 'status' }, hint && hint + say(' '), total ? say('{places} in {notes}', { places: plural(total, 'place'), notes: plural(groups.length, 'note') }) : groups.length ? say('{notes} about this', { notes: plural(groups.length, 'note') }) : '', loaded < notes.length ? say('. Still reading: {n} of {all} notes', { n: loaded, all: notes.length }) : ''),
+      el('p', { className: 'found-count', role: 'status' }, hint && hint + say(' '), total ? say('{places} in {notes}', { places: plural(total, 'place'), notes: plural(groups.length, 'note') }) : groups.length ? say('{notes} about this', { notes: plural(groups.length, 'note') }) : '', loaded < notes.length ? say('. Still reading: {n} of {all} notes', { n: loaded, all: notes.length }).replace(hint || groups.length ? '' : /^[.。]\s*/, '') : ''),
       ...groups.slice(0, all ? 60 : 10).map(({ item, name, best }) => el('section', { className: 'hit-note' },
         el('a', { className: 'hit-title', href: `${root}courses/${item.page}` }, el('b', { innerHTML: inline(name) }), el('span', {}, mine.titles[`name:${item.course.id}`] ?? item.course.name)),
         el('ul', {}, best.length ? '' : el('li', {}, el('span', { className: 'more' }, say('Found in the title or topics of this note.'))), ...best.slice(0, few).map(({ line }) => el('li', {}, el('a', { className: 'hit', href: `${root}courses/${item.page}#${line.id}`, onclick: () => { try { sessionStorage.setItem('notes-find', input.value); } catch { /* the card still opens */ } } },

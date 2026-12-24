@@ -16,6 +16,12 @@
   const { start } = window.practiceRoom({ root, build });
 
   const get = (x) => build.whole(x.page, x.href);
+  /** Fills a node with the beginning of a question or paragraph. The reader's data has it in English; in Chinese it follows in a moment. */
+  const inTongue = (node, page, words, most) => {
+    node.innerHTML = inline(trim(words, most));
+    window.bilingual?.recall(page, words).then((chinese) => { if (chinese) { node.innerHTML = inline(trim(chinese, most)); build.math(node); } });
+    return node;
+  };
   /** While notes load, the button says so. */
   const busy = async (b, work) => {
     const was = b.textContent;
@@ -114,7 +120,7 @@
       list.replaceChildren(...(n ? groups.map(([x, qs]) => {
         const only = button(say('Only these'), () => run(only, [x]), 'plain');
         return cover(el('section', { className: 'group' }, el('div', { className: 'group-head' }, el('h2', {}, el('a', { href: x.href }, name(x))), groups.length > 1 ? only : ''),
-          el('ul', {}, ...qs.map(([id, t]) => el('li', {}, el('a', { href: `${x.href}#${id}`, innerHTML: inline(trim(t.t ?? '', 130)) }))))), x.course.id);
+          el('ul', {}, ...qs.map(([id, t]) => el('li', {}, inTongue(el('a', { href: `${x.href}#${id}` }), x.page, t.t ?? '', 130))))), x.course.id);
       }) : [el('p', { className: 'empty' }, waits.length ? say('Nothing is due today.') : say('After you answer a question, say how it went. “Not yet” puts it here at once, and “I had it” brings it back after 1, 3, 7, 16 and 35 days.'))]));
       build.math(list);
     });
@@ -186,7 +192,7 @@
         el('ul', {}, ...ms.map(([id, m]) => {
           const words = !m.c && !m.s && m.h?.length ? m.h.map((p) => p.q).join(' … ') : m.t ?? '';
           const signs = aria(el('span', { className: 'signs' }, m.s ? '★' : '', ...[...new Set([m.c, ...(m.h ?? []).map((p) => p.c)])].filter(Boolean).map((c) => el('i', { className: `dot ${c}` }))), { hidden: true });
-          return el('li', { className: 'marked' }, signs, el('a', { href: `${x.href}#${id}` }, el('span', { innerHTML: inline(trim(words, 170)) }), m.n ? el('span', { className: 'mine', innerHTML: inline(m.n) }) : ''));
+          return el('li', { className: 'marked' }, signs, el('a', { href: `${x.href}#${id}` }, inTongue(el('span'), x.page, words, 170), m.n ? el('span', { className: 'mine', innerHTML: inline(m.n) }) : ''));
         }))), x.course.id)) : [el('p', { className: 'empty' }, any ? say('No marks of this kind.') : say('Nothing marked yet. In a note, point at a paragraph (or tap it on a phone) to star it, highlight it or write next to it.'))]));
       build.math(list);
     };

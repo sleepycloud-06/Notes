@@ -29,9 +29,10 @@
     const parts = await Promise.all(files.map((name) => fetch(name)
       .then((r) => (r.ok ? r.text() : missing(name, say('The file {name} is missing.', { name }))))
       .catch(() => missing(name, say('Long notes only work on the website, not when the file is opened directly.')))));
-    const made = build.compose([written.textContent, ...parts].join('\n'), here);
+    const made = await build.pageOf([written.textContent, ...parts].join('\n'), here);
     about = made.about;
     main.replaceChildren(...made.page);
+    if (window.CHINESE) document.title = sayTitle(made.title);
   }
   const hero = main.querySelector('.hero');
   build.answers(main, here);
@@ -253,7 +254,7 @@
     const open = Object.entries(mine.tries[here] ?? {}).filter(([, x]) => due(x)).map(([id, x]) => ({ node: document.getElementById(id), x })).filter(({ node }) => node);
     again.hidden = !open.length;
     again.replaceChildren(el('summary', {}, say('To review ({n})', { n: open.length })), el('ol', { className: 'toc' }, ...open.map(({ node, x }) =>
-      el('li', {}, el('a', { href: `#${node.id}` }, el('span', { className: 'qn' }, text(node.querySelector('.q-n'))), el('span', { innerHTML: inline(trim(x.t, 90)) }))))));
+      el('li', {}, el('a', { href: `#${node.id}` }, el('span', { className: 'qn' }, text(node.querySelector('.q-n'))), el('span', { innerHTML: inline(trim(node.dataset.shown ?? x.t, 90)) }))))));
     window.reader.math?.(again);
   });
 

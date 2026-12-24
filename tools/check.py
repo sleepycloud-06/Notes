@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Checks every note, catalog.js, links.js and the styles, and brings outline.js and points.js up to date. Run it before committing: python3 tools/check.py
+"""Checks every note and its Chinese, catalog.js, links.js and the styles, and brings outline.js, points.js and titles.js up to date. Run it before committing: python3 tools/check.py
 Notes are read the way assets/note.js reads them. With RDKit installed (pip install rdkit), structures are checked too."""
 import difflib
 import json
@@ -9,6 +9,8 @@ import xml.etree.ElementTree as ET
 from datetime import date
 from html.parser import HTMLParser
 from pathlib import Path
+
+import zh as chinese   # tools/zh.py: the Chinese of the notes
 
 try:
     from rdkit import Chem, RDLogger
@@ -459,8 +461,23 @@ def sentence(line, start, end):
     return words if len(re.findall(r"[A-Za-z]{2,}|[\u3400-\u9fff]{2}", said)) > 5 and len(words) <= 300 else ""
 
 
-def references(page, sections, pages, codes):
-    """What a note refers to: [section, card, page, section, card, the sentence that does it], where 0 stands for the whole section or note."""
+def in_chinese(words, link, numbers, table):
+    """The Chinese of a sentence of a note that refers to something, or "": the sentence that has the same link or names the same number."""
+    for english, zh in table.items():
+        if zh and words in (plain := LINK.sub(r"\1", english)) or zh and words == plain.replace("**", ""):
+            break
+    else:
+        return ""
+    parts = [s for s in re.split(r"(?<=[。！？])(?![”’）])|(?<=[。！？][”）])", zh) if s.strip()]
+    named = re.compile("|".join(rf"(?<!\d){n}(?!\d)" for n in numbers)) if numbers else None
+    best = [s for s in parts if link and link in s] or [s for s in parts if named and named.search(LINK.sub(r"\1", s)) and re.search("单元|章|荣誉", s)] or (parts if len(zh) <= 140 else [])
+    said = LINK.sub(r"\1", (best[0] if len(best) == 1 or link else "".join(best)).strip())
+    return (said.replace("**", "") if said.count("**") % 2 else said) if len(said) <= 200 else ""
+
+
+def references(page, sections, pages, codes, table):
+    """What a note refers to: [section, card, page, section, card, the sentence that does it, and its Chinese], where 0 stands for the whole
+    section or note."""
     found, numbers = {}, {(other.split("/")[0], m[1] == "honors", int(m[2])): other for other in pages if (m := re.search(r"/(unit|ch|chapter|week|lecture|honors)-?(\d+)", other))}
     for s, (_, _, cards, own) in enumerate(sections, 1):
         for c, line in ((c, line) for c, text in enumerate([own] + [card[1] for card in cards]) for line in text.splitlines()):
@@ -479,9 +496,9 @@ def references(page, sections, pages, codes):
             for where, *to in targets:
                 if to != [page, s, c] and to != [page, s, 0]:
                     key, words = (s, c, *to), sentence(line, *where.span())
-                    if not found.get(key) or (words and re.search(r"[\u3400-\u9fff]", found[key])):   # English, if there is a choice
-                        found[key] = words
-    return [[*key, *([words] if words else [])] for key, words in sorted(found.items())]
+                    if not found.get(key) or (words and re.search(r"[\u3400-\u9fff]", found[key][0])):   # English, if there is a choice
+                        found[key] = (words, in_chinese(words, where[2] if where.re is LINK else "", re.findall(r"\d+", where[3]) if where.re is MENTION else [], table) if words else "")
+    return [[*key, *(words[:1] if words[0] and not words[1] else words if words[0] else [])] for key, words in sorted(found.items())]
 
 
 def write(name, text):
@@ -491,7 +508,38 @@ def write(name, text):
         print(f"{name} was brought up to date: commit it together with the note.")
 
 
-def write_outline(courses):
+def write_titles(courses, add):
+    """titles.js: the Chinese of every title of a note, a section or a card, for the pages that show titles of other notes."""
+    titles, tables = {}, {}
+    for page in (f"{c['id']}/{n['file']}" for c in courses for n in c["notes"]):
+        tables[page] = table = chinese.read(chinese.file_of(page))
+        for what, text in chinese.texts(page):
+            if what in ("title", "part", "section", "card") and table.get(text):
+                if titles.setdefault(text, table[text]) != table[text]:
+                    add(chinese.file_of(page).relative_to(ROOT), [f"the title “{text}” is {table[text]} here, but {titles[text]} in another note"])
+    write("titles.js", "/* The Chinese titles of all notes, sections and cards, for the homepage, the knowledge map and the links between notes. It only loads\n"
+          "   while the site is in Chinese. tools/check.py writes this file from the files in courses/<course>/zh. Do not edit it by hand. */\n"
+          f"window.TITLES = {{\n" + ",\n".join(f"{json.dumps(k, ensure_ascii=False)}: {json.dumps(v, ensure_ascii=False)}" for k, v in titles.items()) + "\n};\n")
+    return tables
+
+
+def check_chinese(courses, add):
+    """Every text of a note has its Chinese, with the same formulas and links, and so has what catalog.js says about it."""
+    for c in courses:
+        empty = {}
+        for n in c["notes"]:
+            errors, missing = chinese.check(page := f"{c['id']}/{n['file']}")
+            add(chinese.file_of(page).relative_to(ROOT), errors)
+            if missing:
+                empty[page] = missing
+        if empty:
+            HINTS.append(f"courses/{c['id']}/zh: {sum(empty.values())} text(s) have no Chinese yet, in " + ", ".join(p.split("/")[1] for p in empty)
+                         + f" (python3 tools/zh.py {next(iter(empty))} lists those of one note)")
+        if without := [n["file"] for n in c["notes"] if not n.get("zh")] + ([] if c.get("zh") and (c.get("termZh") or not c.get("term")) else ["the course itself"]):
+            HINTS.append(f"catalog.js, {c['id']}: the Chinese (“zh”, “termZh”) is missing for " + ", ".join(without))
+
+
+def write_outline(courses, tables):
     pages = {f"{c['id']}/{n['file']}": sections_of(ROOT / "courses" / c["id"] / n["file"]) for c in courses for n in c["notes"]}
     codes = {c.get("code", "").split(" / ")[0]: c["id"] for c in courses}   # "Chem 220, Chapter 5" in a note of another course
     table = lambda rows: ",\n".join(f"{json.dumps(page)}: {json.dumps(found, ensure_ascii=False, separators=(',', ':'))}" for page, found in rows.items())
@@ -500,9 +548,9 @@ def write_outline(courses):
           f"window.OUTLINE = {{\n{table({page: [[title, n, exam(title)] for title, n, _, _ in found] for page, found in pages.items()})}\n}};\n")
     points = {page: [[title, exam(title), ["" if SHARED.match(card) else card for card, _ in cards]] for title, _, cards, _ in found] for page, found in pages.items()}
     write("points.js", "/* For the map. POINTS: the sections of every note with 1 for exam-style problems, and the titles of their cards (\"\" for one that every\n"
-          "   section has). REFERENCES: which of them name each other, as section, card, note, section, card, and the sentence; 0 stands for all of it.\n"
+          "   section has). REFERENCES: which of them name each other, as section, card, note, section, card, and the sentence, also in Chinese; 0 stands for all of it.\n"
           "   tools/check.py writes this file. Do not edit it by hand. */\n"
-          f"window.POINTS = {{\n{table(points)}\n}};\nwindow.REFERENCES = {{\n{table({page: references(page, found, pages, codes) for page, found in pages.items()})}\n}};\n")
+          f"window.POINTS = {{\n{table(points)}\n}};\nwindow.REFERENCES = {{\n{table({page: references(page, found, pages, codes, tables[page]) for page, found in pages.items()})}\n}};\n")
     return points
 
 
@@ -529,6 +577,9 @@ def check_links(points, add):
             errors.append(f"{ends[0]} and {ends[1]} are connected twice")
         seen.add(tuple(sorted(ends)))
         errors += check_text(link.get("why", "")) if link.get("why", "").strip() else [f"{ends[0]} and {ends[1]}: say why they belong together"]
+        errors += [f"{ends[0]} and {ends[1]}: {e}" for e in chinese.compare(link.get("why", ""), link["zh"])] if link.get("zh") else []
+    if missing := sum(not link.get("zh") for link in links):
+        HINTS.append(f"links.js: {missing} connection(s) need “zh”, the reason in Chinese")
     add("links.js", errors)
 
 
@@ -571,14 +622,17 @@ def main():
             add(path.relative_to(ROOT), ["not listed in catalog.js"])
             check_note(path, add)
     for path in sorted((ROOT / "courses").glob("**/*")):   # after the notes, which say what section files they use
+        if path.parent.name == "zh" and path.with_suffix(".html").name in {p.name for p in path.parent.parent.glob("*.html")}:
+            continue
         if path.is_file() and path != TEMPLATE and path not in PARTS and not (path.suffix == ".html" and path.parent.parent.name == "courses"):
             add(path.relative_to(ROOT), ["no note uses this file; keep course materials out of this public repo"])
     styles = check_styles(add)
     check_words(add)
     try:
-        check_links(write_outline(courses), add)
+        check_links(write_outline(courses, write_titles(courses, add)), add)
+        check_chinese(courses, add)
     except (OSError, AttributeError, KeyError, IndexError) as e:   # the problem itself is already in the list
-        print(f"outline.js and points.js were not updated: {e}")
+        print(f"outline.js, points.js and titles.js were not updated: {e}")
     for where, errors in problems.items():
         print(where, *(f"  - {e}" for e in errors), sep="\n")
     if HINTS:

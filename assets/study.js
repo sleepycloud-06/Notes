@@ -5,14 +5,15 @@
 window.keepOffline = async (root, courses, tell) => {
   if (!('caches' in window)) return tell(say('This browser cannot keep pages for offline reading.'));
   const cache = await caches.open('notes-1'), text = (url) => fetch(url).then((r) => (r.ok ? r.text() : ''));
-  const list = ['', 'index.html', 'study.html', 'map.html', 'catalog.js', 'outline.js', 'points.js', 'links.js', 'icon.svg', 'manifest.webmanifest', ...['theme', 'note', 'reader', 'home', 'search', 'study', 'draw', 'build', 'shell', 'study-page', 'tools', 'data', 'zh', 'sync', 'help', 'connect', 'looks', 'why', 'map'].map((f) => `assets/${f}.js`), ...['note', 'reader', 'home', 'study', 'tools', 'map'].map((f) => `assets/${f}.css`)].map((f) => root + f);
+  const list = ['', 'index.html', 'study.html', 'map.html', 'catalog.js', 'outline.js', 'points.js', 'links.js', 'titles.js', 'icon.svg', 'manifest.webmanifest', ...['theme', 'note', 'reader', 'home', 'search', 'study', 'draw', 'build', 'shell', 'study-page', 'tools', 'data', 'zh', 'bilingual', 'sync', 'help', 'connect', 'looks', 'why', 'map'].map((f) => `assets/${f}.js`), ...['note', 'reader', 'home', 'study', 'tools', 'map'].map((f) => `assets/${f}.css`)].map((f) => root + f);
   const styles = window.styleFiles();
   list.push(...styles.all);
   list.push(...performance.getEntriesByType('resource').map((r) => r.name).filter((u) => /jsdelivr|googleapis|gstatic/.test(u))); // fonts, formulas, structures
   tell(say('Collecting the pages…'));
   for (const course of courses) {
     for (const note of course.notes) {
-      const page = `${root}courses/${course.id}/${note.file}`, parts = /data-parts="([^"]*)"/.exec(await text(page))?.[1] ?? '';
+      const page = `${root}courses/${course.id}/${note.file}`, chinese = `${root}courses/${course.id}/zh/${note.file.replace(/\.html$/, '.txt')}`, parts = /data-parts="([^"]*)"/.exec(await text(page))?.[1] ?? '';
+      if (await text(chinese)) list.push(chinese);
       list.push(page, ...parts.split(/\s+/).filter(Boolean).map((p) => `${root}courses/${course.id}/${p}`));
     }
   }
@@ -32,7 +33,7 @@ window.keepOffline = async (root, courses, tell) => {
 /** A session: the questions leave the page for a while and stand alone on a stage, one at a time. They may come from many notes. */
 window.practiceRoom = ({ root, build }) => {
   const { el, aria, button, inline, rate, due } = window.reader;
-  const name = (page) => { const [id, file] = page.split('/'), c = window.CATALOG?.courses.find((x) => x.id === id), n = c?.notes.find((x) => x.file === file); return { course: c?.name ?? '', note: n?.title ?? '' }; };
+  const name = (page) => { const [id, file] = page.split('/'), c = window.CATALOG?.courses.find((x) => x.id === id), n = c?.notes.find((x) => x.file === file); return { course: c?.name ?? '', note: sayTitle(n?.title ?? '') }; };
   const stage = el('div', { className: 'stage', tabIndex: -1 }), count = el('p', { className: 'count' }), line = el('div', { className: 'line' }, el('i')), clock = aria(el('p', { className: 'clock', hidden: true }), { role: 'timer' });
   const from = el('p', { className: 'from' }), foot = el('div', { className: 'foot' });
   const session = aria(el('dialog', { className: 'session' }, el('div', { className: 'head' }, count, line, clock, button(say('Close'), () => leave(), 'plain')), stage, foot), { label: say('Practice') });

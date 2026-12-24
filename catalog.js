@@ -4,15 +4,17 @@
    {
      "id": "chem-220",                  folder name under courses/: lowercase, digits, hyphens
      "name": "Organic Chemistry I",
-     "zh": "有机化学 I",                its name when the site is in Chinese; may be left out
+     "zh": "有机化学 I",                its name when the site is in Chinese
      "code": "Chem 220",                or "" if there is none
      "term": "Fall 2026",               or "" if not known
+     "termZh": "2026 年秋季",           the same in Chinese
      "seal": "化",                      one character for the course's stamp; each course has its own (see AGENTS.md)
      "notes": [
        {
          "file": "final-review.html",   inside courses/<id>/
          "title": "Final Review",       same as the note's <h1>
          "covers": "Chapters 1–8: structure, stereochemistry, substitution, elimination, additions.",
+         "zh": "第 1–8 章：结构、立体化学、取代、消除、加成。",   the covers line in Chinese (the title has its Chinese in zh/<note>.txt)
          "topics": ["SN1", "SN2", "E1", "E2"],
          "updated": "2026-12-22"        YYYY-MM-DD
        }
@@ -27,6 +29,7 @@ window.CATALOG = {
       "zh": "有机化学 I",
       "code": "Chem 220",
       "term": "Fall 2026",
+      "termZh": "2026 年秋季",
       "seal": "化",
       "notes": [
         {
@@ -128,12 +131,14 @@ window.CATALOG = {
       "zh": "荣誉电磁学",
       "code": "Phys 142",
       "term": "Self-study, winter break 2026",
+      "termZh": "自学，2026 年寒假",
       "seal": "物",
       "notes": [
         {
           "file": "unit1-charges-and-fields.html",
           "title": "Unit 1: Charges, Fields and Gauss's Law",
           "covers": "Purcell chapter 1: Coulomb's law, the energy of charges, the electric field, dipoles, rods, rings and disks, flux, Gauss's law, and the energy in the field.",
+          "zh": "Purcell 第 1 章：库仑定律、电荷的能量、电场、偶极子、带电棒、圆环和圆盘、通量、高斯定律，以及场中的能量。",
           "topics": ["Coulomb's law", "superposition", "electric field", "field lines", "dipole", "flux", "Gauss's law", "field energy", "库仑定律", "电场", "高斯定律"],
           "updated": "2026-12-23"
         },
@@ -141,6 +146,7 @@ window.CATALOG = {
           "file": "unit2-potential-and-curl.html",
           "title": "Unit 2: Potential, Divergence and Curl",
           "covers": "Purcell chapter 2: line integrals, the potential, the gradient, the potential and energy of charged bodies, the dipole, divergence, Gauss's theorem, Poisson's and Laplace's equations, curl and Stokes' theorem.",
+          "zh": "Purcell 第 2 章：线积分、电势、梯度、带电体的电势和能量、偶极子、散度、高斯定理、泊松方程和拉普拉斯方程、旋度和斯托克斯定理。",
           "topics": ["potential", "equipotentials", "gradient", "divergence", "curl", "Gauss's theorem", "Stokes' theorem", "Poisson's equation", "Laplace's equation", "Earnshaw's theorem", "电势", "梯度", "散度", "旋度"],
           "updated": "2026-12-23"
         },
@@ -148,6 +154,7 @@ window.CATALOG = {
           "file": "unit3-conductors-and-capacitors.html",
           "title": "Unit 3: Conductors and Capacitors",
           "covers": "Purcell chapter 3: conductors at rest, cavities, shielding, grounding, the uniqueness theorem, image charges, capacitance, series and parallel, and the energy and forces in capacitors.",
+          "zh": "Purcell 第 3 章：静电平衡的导体、空腔、屏蔽、接地、唯一性定理、镜像电荷、电容、串联和并联，以及电容器中的能量和力。",
           "topics": ["conductors", "surface charge", "shielding", "grounding", "uniqueness theorem", "image charges", "capacitance", "capacitors in series", "capacitors in parallel", "stored energy", "导体", "镜像电荷", "电容"],
           "updated": "2026-12-23"
         },
@@ -155,6 +162,7 @@ window.CATALOG = {
           "file": "unit4-dielectrics.html",
           "title": "Unit 4: Dielectrics and Polarization",
           "covers": "Purcell 10.1–10.11: the dielectric constant, dipoles in a field, induced and permanent dipoles, polarization, bound charge, the displacement D, boundaries, polarized spheres, and energy and forces with dielectrics.",
+          "zh": "Purcell 10.1–10.11：介电常数、场中的偶极子、感应偶极子和固有偶极子、极化、束缚电荷、电位移 D、分界面、极化的球，以及有电介质时的能量和力。",
           "topics": ["dielectric constant", "dipole in a field", "polarizability", "polar molecules", "polarization", "bound charge", "displacement D", "dielectric sphere", "electric susceptibility", "电介质", "极化", "束缚电荷"],
           "updated": "2026-12-23"
         },
@@ -162,6 +170,7 @@ window.CATALOG = {
           "file": "unit5-currents-and-circuits.html",
           "title": "Unit 5: Currents and Circuits",
           "covers": "Purcell chapter 4: current density, charge conservation, Ohm's law and why it works, resistors in series and parallel, batteries and power, Kirchhoff's rules, Thévenin's theorem, and RC circuits.",
+          "zh": "Purcell 第 4 章：电流密度、电荷守恒、欧姆定律及其原因、电阻的串联和并联、电池和功率、基尔霍夫规则、戴维南定理和 RC 电路。",
           "topics": ["current density", "continuity equation", "Ohm's law", "resistivity", "drift velocity", "series and parallel", "electromotive force", "internal resistance", "Kirchhoff's rules", "Thévenin's theorem", "RC circuit", "电流", "欧姆定律", "基尔霍夫"],
           "updated": "2026-12-23"
         },
@@ -169,6 +178,7 @@ window.CATALOG = {
           "file": "unit6-magnetic-field.html",
           "title": "Unit 6: The Magnetic Field",
           "covers": "Purcell chapters 5 and 6: the Lorentz force, circles in a magnetic field, forces on wires, the Hall effect, magnetism as a relativistic effect, Ampère's law, the Biot–Savart law, coils and current sheets, and the vector potential.",
+          "zh": "Purcell 第 5 和 6 章：洛伦兹力、磁场中的圆周运动、导线受的力、霍尔效应、作为相对论效应的磁、安培定律、毕奥–萨伐尔定律、线圈和面电流，以及矢势。",
           "topics": ["Lorentz force", "cross product", "cyclotron frequency", "mass spectrometer", "Hall effect", "relativity", "Ampère's law", "Biot–Savart law", "solenoid", "toroid", "current sheet", "vector potential", "磁场", "安培定律", "洛伦兹力", "螺线管"],
           "updated": "2026-12-23"
         },
@@ -176,6 +186,7 @@ window.CATALOG = {
           "file": "unit7-magnetism-in-matter.html",
           "title": "Unit 7: Magnetic Dipoles and Magnetic Materials",
           "covers": "Purcell chapter 11: torque and force on a current loop, the dipole field, diamagnetism, paramagnetism and electron spin, magnetization and bound currents, permanent magnets, the field H, and ferromagnetism.",
+          "zh": "Purcell 第 11 章：电流回路受的力矩和力、偶极子的场、抗磁性、顺磁性和电子自旋、磁化和束缚电流、永磁体、场 H 和铁磁性。",
           "topics": ["magnetic moment", "torque on a loop", "diamagnetism", "paramagnetism", "ferromagnetism", "electron spin", "magnetization", "bound currents", "field H", "permeability", "hysteresis", "magnetic domains", "磁矩", "磁化", "铁磁", "磁滞"],
           "updated": "2026-12-23"
         },
@@ -183,6 +194,7 @@ window.CATALOG = {
           "file": "unit8-induction.html",
           "title": "Unit 8: Electromagnetic Induction",
           "covers": "Purcell chapter 7: motional emf, Faraday's law and Lenz's law, generators and eddy currents, the induced electric field, mutual inductance and transformers, self-inductance, RL circuits, and the energy of the magnetic field.",
+          "zh": "Purcell 第 7 章：动生电动势、法拉第定律和楞次定律、发电机和涡流、感应电场、互感和变压器、自感、RL 电路，以及磁场的能量。",
           "topics": ["electromagnetic induction", "motional emf", "Faraday's law", "Lenz's law", "generator", "back emf", "eddy currents", "induced electric field", "mutual inductance", "transformer", "self-inductance", "RL circuit", "magnetic energy", "电磁感应", "楞次定律", "自感", "互感", "变压器"],
           "updated": "2026-12-23"
         },
@@ -190,6 +202,7 @@ window.CATALOG = {
           "file": "unit9-ac-circuits.html",
           "title": "Unit 9: Alternating-Current Circuits",
           "covers": "Purcell chapter 8: LC oscillations, complex numbers, damping and the quality factor, impedance, resonance, networks and filters, and power in alternating-current circuits.",
+          "zh": "Purcell 第 8 章：LC 振荡、复数、阻尼和品质因数、阻抗、共振、网络和滤波器，以及交流电路的功率。",
           "topics": ["LC circuit", "oscillation", "complex numbers", "phasor", "damping", "quality factor", "impedance", "reactance", "resonance", "RLC circuit", "low-pass filter", "rms value", "power factor", "three-phase power", "交流电路", "阻抗", "共振", "滤波器", "复数"],
           "updated": "2026-12-23"
         },
@@ -197,6 +210,7 @@ window.CATALOG = {
           "file": "unit10-maxwell-and-waves.html",
           "title": "Unit 10: Maxwell's Equations and Electromagnetic Waves",
           "covers": "Purcell chapter 9 and sections 10.13–10.15: the displacement current, Maxwell's equations, electromagnetic waves and the speed of light, standing waves and polarization, energy and pressure of light, the Poynting vector, and light in matter.",
+          "zh": "Purcell 第 9 章和 10.13–10.15 节：位移电流、麦克斯韦方程组、电磁波和光速、驻波和偏振、光的能量和压强、坡印廷矢量，以及物质中的光。",
           "topics": ["Maxwell's equations", "displacement current", "electromagnetic wave", "speed of light", "electromagnetic spectrum", "standing wave", "polarization", "intensity of light", "radiation pressure", "Poynting vector", "index of refraction", "skin depth", "麦克斯韦方程组", "电磁波", "位移电流", "坡印廷矢量", "偏振", "折射率"],
           "updated": "2026-12-23"
         }
@@ -208,6 +222,7 @@ window.CATALOG = {
       "zh": "无机化学",
       "code": "Chem 201",
       "term": "Self-study, winter break 2026",
+      "termZh": "自学，2026 年寒假",
       "seal": "晶",
       "notes": [
         {
@@ -393,6 +408,7 @@ window.CATALOG = {
       "zh": "物理科学中的数学方法 III",
       "code": "Math 185",
       "term": "Fall 2026",
+      "termZh": "2026 年秋季",
       "seal": "数",
       "notes": [
         {
@@ -466,6 +482,7 @@ window.CATALOG = {
       "zh": "计算化学与密度泛函理论",
       "code": "Comp Chem",
       "term": "Self-study, winter 2026–27",
+      "termZh": "自学，2026–27 年冬",
       "seal": "计",
       "notes": [
         {
@@ -602,12 +619,14 @@ window.CATALOG = {
       "zh": "有机化学 II",
       "code": "Chem 221 / 231",
       "term": "Winter 2027",
+      "termZh": "2027 年冬季",
       "seal": "药",
       "notes": [
         {
           "file": "start.html",
           "title": "Start here",
           "covers": "How to use these notes, what the Honors mark means, what you need to bring from Orgo I with a self-check, how the chapters hang together, and a plan for the ten weeks of the quarter.",
+          "zh": "怎样使用这些笔记、“荣誉”标记是什么意思、你需要从 Orgo I 带来什么（附自测）、各章怎样连在一起，以及这个学期十周的计划。",
           "topics": ["how to use", "honors", "review", "self-check", "study plan", "course map", "prerequisites", "学习计划", "复习", "荣誉课程"],
           "updated": "2026-12-23"
         },
@@ -615,6 +634,7 @@ window.CATALOG = {
           "file": "ch9-nmr.html",
           "title": "NMR Spectroscopy",
           "covers": "Solomons chapter 9, first half: chemical shift, equivalent protons, splitting and coupling constants, exchange and ring flips, carbon-13, DEPT and two-dimensional NMR.",
+          "zh": "Solomons 第 9 章前半：化学位移、等价质子、裂分和耦合常数、交换和环翻转、碳-13、DEPT 和二维 NMR。",
           "topics": ["NMR", "chemical shift", "shielding", "integration", "homotopic", "enantiotopic", "diastereotopic", "n + 1 rule", "coupling constants", "Karplus curve", "second-order spectra", "dynamic NMR", "carbon-13 NMR", "DEPT", "COSY", "HSQC", "HMBC", "NOE", "核磁共振", "化学位移", "耦合常数"],
           "updated": "2026-12-23"
         },

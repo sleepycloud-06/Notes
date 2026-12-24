@@ -41,7 +41,8 @@ If one of these is shaky, repair it now. In Chapter 13 you will draw resonance s
 
 ## [copy] In your notebook | the five landmarks
 p*K*_a :: acid 5, phenol 10, water 16, alcohol 17, alkyne 25, {NH3} 38
-nucleophile :: wants carbon; base :: wants H
+nucleophile :: wants carbon
+base :: wants H
 S_N2 :: inversion, 1° and 2°
 E2 :: H and X *anti*
 cation :: 3° > 2° > 1°; shifts to get better

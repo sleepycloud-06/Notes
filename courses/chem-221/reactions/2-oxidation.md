@@ -63,7 +63,8 @@ Hydrating a terminal alkyne ({H2O}, Hg^{2+}) also ends at a ketone, but it is **
 PCC, Swern :: 1° alcohol -> aldehyde (no water)
 {H2CrO4} :: 1° alcohol -> acid
 DIBAL, −78 °C :: ester or nitrile -> aldehyde
-{NaBH4} :: C=O only; {LiAlH4} :: everything
+{NaBH4} :: C=O only
+{LiAlH4} :: everything
 ### C=O to {CH2}
 acid :: Clemmensen
 base :: Wolff–Kishner
