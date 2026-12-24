@@ -529,7 +529,7 @@ expensive part small
 = 昂贵的部分小
 
 MP2 is cheap, so it can be calculated with very large basis sets and extrapolated (Unit 4). It has the slow part of the convergence in it. The step from MP2 to CCSD(T) is expensive, but it converges much faster with the basis set. The program `lab09_reference.py` does exactly this. It takes the last step with two medium basis sets and extrapolates it as well. For the 20 small molecules of the lab it needed about two hours.
-= MP2 便宜，所以可以用很大的基组来算，再外推（第 4 单元）。收敛慢的那部分就在它里面。从 MP2 到 CCSD(T) 的那一步很贵，但它随基组收敛得快得多。程序 `lab09_reference.py` 做的正是这件事。最后这一步，它用两个中等基组来算，也作外推。对实验里的 20 个小分子，它用了大约两个小时。
+= MP2 便宜，所以可以用很大的基组来算，再外推（第 4 单元）。收敛慢的那部分就在它里面。从 MP2 到 CCSD(T) 的那一步很贵，但它随基组收敛得快得多。程序 `lab09_reference.py` 做的正是这件事。最后这一步，它用两个中等基组来算，也作外推。对实验 9 里的 20 个小分子，它用了大约两个小时。
 
 Is the recipe good enough? For three reactions you can compare it with measured heats of formation, if you take the zero-point energies out of them:
 = 这个配方够好吗？有三个反应可以和实测的生成焓比较，只要先把零点能从里面扣掉：
@@ -648,7 +648,7 @@ your own numbers
 = 你自己算出的数字
 
 The lab compares seven methods for eleven reactions of small molecules: eight reaction energies and three barriers. The reference values are those of section 3. Each number is the calculated energy minus the reference:
-= 实验用十一个小分子反应比较七种方法：八个反应能和三个能垒。参考值就是第 3 节的那些。表里的每个数字，都是算出的能量减去参考值：
+= 实验 9 用十一个小分子反应比较七种方法：八个反应能和三个能垒。参考值就是第 3 节的那些。表里的每个数字，都是算出的能量减去参考值：
 
 Error (kcal/mol)
 = 误差（kcal/mol）

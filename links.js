@@ -485,7 +485,7 @@ window.LINKS = [
   { "from": "chem-220/ch4-shapes.html | Rotation around single bonds | Butane: the size of the groups matters",
     "to": "comp-chem/unit7-structures-energies.html | Lab 7: Test your calculations against measurements | Program 3: butane",
     "why": "A lab in which you calculate the two valleys of butane yourself.",
-    "zh": "在这个实验里，你自己算出丁烷的两个山谷。" },
+    "zh": "在这个上机实验里，你自己算出丁烷的两个山谷。" },
   { "from": "chem-220/ch3-acids.html | Energy: how far and how fast | Favorable is not the same as fast",
     "to": "comp-chem/unit8-reactions.html | From a barrier to a rate | The pass decides",
     "why": "The height of the hill decides how fast a reaction is. Transition state theory turns this height into a rate.",
