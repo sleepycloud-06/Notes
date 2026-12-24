@@ -1,4 +1,4 @@
-# Bond energies: the price list | Solomons 10.2 · what a step costs before you try it
+# Bond energies: the price list | Solomons 10.2 · What a step costs before you try it
 
 ## The number behind every step | Solomons 10.2
 The energy needed to break a bond into two radicals is its **homolytic bond dissociation energy**, written *DH*° (or BDE). You get the same amount back when the bond forms. With a table of these numbers you can calculate whether a step goes downhill, without any experiment:
@@ -12,9 +12,9 @@ The energy needed to break a bond into two radicals is its **homolytic bond diss
 | F–F | 159 | 38 | 1° C–H | 421 | 101 |
 | Cl–Cl | 243 | 58 | 2° C–H | 413 | 99 |
 | Br–Br | 193 | 46 | 3° C–H | 400 | 96 |
-| I–I | 151 | 36 | allylic C–H | 369 | 88 |
-| H–F | 570 | 136 | benzylic C–H | 375 | 90 |
-| H–Cl | 432 | 103 | vinylic C–H | 465 | 111 |
+| I–I | 151 | 36 | Allylic C–H | 369 | 88 |
+| H–F | 570 | 136 | Benzylic C–H | 375 | 90 |
+| H–Cl | 432 | 103 | Vinylic C–H | 465 | 111 |
 | H–Br | 366 | 87 | {C6H5}–H | 474 | 113 |
 | H–I | 298 | 71 | HC≡C–H | 547 | 131 |
 | RO–OR | 157 | 38 | {CH3}–Cl | 352 | 84 |
@@ -29,10 +29,10 @@ Do not learn the table. Learn the *order* of the C–H bonds, and that O–O and
 ## A weak C–H bond means a stable radical | Solomons 10.2A
 Break a C–H bond in ethane, propane and isobutane. Each time you get a hydrogen atom and a carbon radical. The hydrogen atom is always the same. So if one bond is cheaper to break, the *radical* must be more stable:
 
-!draw C[CH2]{1°: 421} + C[CH]C{2°: 413} + C[C](C)C{3°: 400} + C=C[CH2]{allylic: 369} + [CH2]c1ccccc1{benzylic: 375}
+!draw C[CH2]{1°: 421} + C[CH]C{2°: 413} + C[C](C)C{3°: 400} + C=C[CH2]{Allylic: 369} + [CH2]c1ccccc1{Benzylic: 375}
 !cap *DH*° of the C–H bond that gives this radical, in kJ/mol. The smaller the number, the more stable the radical.
 
-!copy **radical stability: allylic, benzylic > 3° > 2° > 1° > {CH3} > vinylic, phenyl**
+!copy **Radical stability: allylic, benzylic > 3° > 2° > 1° > {CH3} > vinylic, phenyl**
 
 It is the order of the carbocations, for the same two reasons:
 
@@ -45,7 +45,7 @@ There is one difference, and it is important. The steps are *smaller*. From prim
 
 At the bottom of the list are vinyl and phenyl radicals. Their single electron sits in an *sp*^2 orbital in the plane of the molecule. It cannot overlap with the π system, so there is no resonance, and a C–H bond with 33% *s* character is strong to begin with.
 
-## Which atom can take which? | method
+## Which atom can take which? | Method
 A radical can take an H only if the new bond is at least about as strong as the old one. So compare two numbers from the table:
 
 - Cl^{•} makes H–Cl, 432. It can take H from *every* alkane: 440 is almost the same, all others are less.
@@ -65,7 +65,7 @@ So for radicals, donors *and* acceptors help. For cations only donors help, for 
 ### Worked example: Where does oxygen attack diisopropyl ether?
 All C–H bonds in question: twelve primary ones (about 101) and two that are tertiary *and* next to oxygen (about 91). The second kind is by far the weakest. So radicals form there, and section 9 shows the dangerous result: ether peroxides.
 
-## Common confusions | why each one is tempting
+## Common confusions | Why each one is tempting
 - **Formed minus broken.** Breaking costs energy: broken minus formed. Check the sign with something you know, such as burning methane.
 - **"A strong bond means a stable radical."** The reverse. A bond is weak *because* its radical is stable.
 - **"Vinyl radicals are stabilized by the double bond next door."** The electron is on the double bond itself, in the plane. *Allyl*, one carbon further, has the resonance.
@@ -73,15 +73,15 @@ All C–H bonds in question: twelve primary ones (about 101) and two that are te
 
 ## [copy] In your notebook
 ### Stability of radicals (wide)
-!draw C=C[CH2]{allylic, benzylic} + C[C](C)C{3°} + C[CH]C{2°} + C[CH2]{1°}
-order :: weak C–H bond = stable radical: allylic, benzylic > 3° > 2° > 1° > vinylic
-why :: resonance, then hyperconjugation; steps smaller than for cations
+!draw C=C[CH2]{Allylic, benzylic} + C[C](C)C{3°} + C[CH]C{2°} + C[CH2]{1°}
+Order :: Weak C–H bond = stable radical: allylic, benzylic > 3° > 2° > 1° > vinylic
+Why :: Resonance, then hyperconjugation; steps smaller than for cations
 ### Calculate a step
 !copy Δ*H*° = bonds broken − bonds formed
-strong :: H–F, H–O, H–Cl
-weak :: O–O, I–I, Br–Br, Cl–Cl
+Strong :: H–F, H–O, H–Cl
+Weak :: O–O, I–I, Br–Br, Cl–Cl
 
-## [practice] Check yourself | try first, then open the answer
+## [practice] Check yourself | Try first, then open the answer
 ? Calculate Δ*H*° for {CH3^{•} + Br2} -> {CH3Br + Br^{•}}.
 : Broken: Br–Br, 193. Formed: {CH3}–Br, 293. 193 − 293 = **−100 kJ/mol**.
 ? Which hydrogen of 4-methylcyclohexene is easiest to remove as an atom, and why is it not the tertiary one?

@@ -1,4 +1,4 @@
-# How long does it take? From barriers to times | builds on Solomons 3.9 · the Eyring equation without fear
+# How long does it take? From barriers to times | Builds on Solomons 3.9 · The Eyring equation without fear
 
 ## From a hill to a clock
 How many molecules make it over the hill in a second? Henry Eyring found the answer in 1935. Two factors decide: how often a molecule tries (about 6 × 10^{12} times per second at 25 °C), and which share of the tries has enough energy.
@@ -10,15 +10,15 @@ You know the 1.36 already: every 1.36 kcal/mol makes the reaction ten times slow
 !copy
 | ΔG^‡ (kcal/mol) | Half-life at 25 °C | Example |
 |---|---|---|
-| 5 | less than a billionth of a second | rotation in butane |
-| 11 | ten millionths of a second | ring flip of cyclohexane |
+| 5 | Less than a billionth of a second | Rotation in butane |
+| 11 | Ten millionths of a second | Ring flip of cyclohexane |
 | 15 | 0.01 s | |
 | 20 | 1 minute | |
 | 22 | 25 minutes | |
 | 24 | 12 hours | |
 | 26 | 2 weeks | |
 | 30 | 35 years | |
-| 63 | forever | rotation around C=C |
+| 63 | Forever | Rotation around C=C |
 
 **A rule for the lab:** reactions with a barrier of 20 to 25 kcal/mol run at room temperature within minutes to days. If two forms of a molecule are separated by *more than about 23*, you can keep them in two bottles. If less, they are one compound.
 
@@ -34,10 +34,10 @@ This also explains cooling. If a wanted reaction has a barrier of 12 and an unwa
 
 | Reaction | ΔS^‡, cal/(mol·K) | What it says |
 |---|---|---|
-| S_N2, E2 | −5 to −20 | two molecules must meet |
-| S_N1, E1 | near 0, or positive | one molecule stretches a bond |
-| Diels–Alder | −30 to −40 | two molecules, both ends at once |
-| closing a ring of 6 | −10 or so | the chain must curl up |
+| S_N2, E2 | −5 to −20 | Two molecules must meet |
+| S_N1, E1 | Near 0, or positive | One molecule stretches a bond |
+| Diels–Alder | −30 to −40 | Two molecules, both ends at once |
+| Closing a ring of 6 | −10 or so | The chain must curl up |
 
 So ΔS^‡ is a quick test for a mechanism. You find it by measuring the rate at several temperatures.
 
@@ -46,7 +46,7 @@ So ΔS^‡ is a quick test for a mechanism. You find it by measuring the rate at
 ## Selectivity is a difference of two hills
 If one starting material can go two ways, the ratio of the products is the ratio of the rates:
 
-!copy ratio of the products = 10^{ΔΔG^‡/1.36}
+!copy Ratio of the products = 10^{ΔΔG^‡/1.36}
 
 | ΔΔG^‡ (kcal/mol) | Ratio | If the products are enantiomers |
 |---|---|---|
@@ -62,7 +62,7 @@ Look how small these numbers are. A hydrogen bond in water is worth more. This i
 Biphenyls with four groups in *ortho* position cannot turn freely. For one of them the barrier is 21 kcal/mol, for another 28. Can you separate the two mirror-image shapes at room temperature?
 21: half-life below 5 minutes. No, they turn into each other while you try. 28: about a year. Yes. ([Honors 3](https://sleepycloud-06.github.io/Notes/courses/chem-220/honors-3-shapes.html#s4) shows such molecules.)
 
-## Common confusions | why each one is tempting
+## Common confusions | Why each one is tempting
 - **"ΔG^‡ = 25, so 25% of the molecules react."** The barrier is a height, not a share.
 - **Using 1.36 at other temperatures.** The factor is 0.00458 × T. At −78 °C it is 0.89.
 - **Second order and half-life.** The simple half-life holds for one molecule. For S_N2 the time also depends on the concentrations.
@@ -71,18 +71,18 @@ Biphenyls with four groups in *ortho* position cannot turn freely. For one of th
 ## [copy] In your notebook
 ### Barrier and time (wide)
 20 :: 1 minute
-22 :: half an hour
-24 :: half a day
-26 :: two weeks
-over 23 :: two bottles; under 20: one compound
+22 :: Half an hour
+24 :: Half a day
+26 :: Two weeks
+Over 23 :: Two bottles; under 20: one compound
 ### Heat
 + 10 °C :: 2 to 4 times faster
-cold :: larger selectivity
+Cold :: Larger selectivity
 ### Entropy of the hill
-two molecules meet :: ΔS^‡ negative
-one falls apart :: ΔS^‡ near 0 or positive
+Two molecules meet :: ΔS^‡ negative
+One falls apart :: ΔS^‡ near 0 or positive
 
-## [practice] Check yourself | try first, then open the answer
+## [practice] Check yourself | Try first, then open the answer
 ? A rearrangement has a half-life of 1 minute at 25 °C. Estimate ΔG^‡. What would the half-life be if a catalyst took 4 kcal/mol off?
 : About **20 kcal/mol**. 4 ÷ 1.36 = 2.9, a factor of about 900. The half-life drops to 60 s ÷ 900, about **0.07 s**.
 ? The amide bond of *N,N*-dimethylformamide turns with a barrier of about 21 kcal/mol. Do you see one or two {CH3} signals in its NMR spectrum at room temperature? Can you separate the two forms?

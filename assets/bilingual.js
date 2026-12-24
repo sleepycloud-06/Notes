@@ -66,8 +66,8 @@ window.bilingual = (() => {
   const spoken = new Map();
   /** The Chinese of a question or a paragraph that the reader's data knows by the beginning of its English, or nothing. */
   const recall = async (page, words) => {
-    const { el, inline } = window.reader, say = (s) => el('div', { innerHTML: inline(s) }).textContent.replace(/\s+/g, ' ').trim(), start = words.replace(/\s+/g, ' ').replace(/…$/, '').trim();
-    if (!spoken.has(page)) spoken.set(page, [...await of(page)].map(([english, chinese]) => [say(english), chinese]));
+    const { el, inline } = window.reader, say = (s) => el('div', { innerHTML: inline(s) }).textContent.replace(/\s+/g, ' ').trim(), start = words.replace(/\s+/g, ' ').replace(/…$/, '').trim().toLowerCase();
+    if (!spoken.has(page)) spoken.set(page, [...await of(page)].map(([english, chinese]) => [say(english).toLowerCase(), chinese]));
     return start.length > 1 ? spoken.get(page).find(([english]) => english.startsWith(start))?.[1] ?? '' : '';
   };
   return { of, labels, drawing, lines, recall };

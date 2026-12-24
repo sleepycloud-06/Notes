@@ -197,7 +197,7 @@ def texts(page):
 
 
 # ---------- which of them need Chinese ----------
-NAMES = set("""rms enc Solomons Purcell Weller Schey Griffiths Fryhle Snyder Chem Math Phys Honors like tert sec iso cis trans syn anti endo exo meta ortho para sin cos tan cot sinh cosh tanh
+NAMES = set("""rms enc Solomons Purcell Weller Schey Griffiths Fryhle Snyder Chem Math Phys Honors like tert sec iso cis trans syn anti endo exo meta ortho para Cis Trans Syn Anti Endo Exo Meta Ortho Para sin cos tan cot sinh cosh tanh
     ln log exp det mol min ppm pKa Boc Fmoc Mes Tol Bn Bu Pr Et Me Ph Ac Ar Ts Ms Tf py en bpy phen acac salen edta dppe dien dba cod nbd Cp pm nm eV kJ kcal kHz MHz GHz Hz
     Na Mg Al Si Cl Ca Ti Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr Rb Sr Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te Xe Cs Ba La Ce Nd Gd Dy Lu Hf Ta Re Os Ir Pt Au Hg Tl Pb Bi Th Pu Li Be He Ne""".split())
 try:

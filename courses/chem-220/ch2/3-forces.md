@@ -1,4 +1,4 @@
-# Forces between molecules | Solomons 2.13–2.14 · why things boil
+# Forces between molecules | Solomons 2.13–2.14 · Why things boil
 
 ## Boiling means pulling molecules apart | Solomons 2.13
 When water boils, no O–H bond breaks. Steam is still {H2O}. What breaks is the attraction *between* molecules. So a boiling point tells you how strongly the molecules hold on to each other. There are three kinds of attraction between neutral molecules.
@@ -9,8 +9,8 @@ When water boils, no O–H bond breaks. Steam is still {H2O}. What breaks is the
 
 **Hydrogen bonds** are the strongest of the three. A hydrogen on O, N or F has lost most of its electron density and has no inner electrons to hide behind, so it is an almost bare positive charge. It is drawn to a lone pair on an O, N or F of another molecule.
 
-!draw CCO[H]~O([H])CC{a hydrogen bond between two ethanol molecules; lp 2:2,4:2}
-!draw CC1=O~[H]OC(C)=O~[H]O1{acetic acid travels in pairs, held by two hydrogen bonds}
+!draw CCO[H]~O([H])CC{A hydrogen bond between two ethanol molecules; lp 2:2,4:2}
+!draw CC1=O~[H]OC(C)=O~[H]O1{Acetic acid travels in pairs, held by two hydrogen bonds}
 
 Notice what a hydrogen bond needs: a **donor** (O–H, N–H or F–H) *and* an **acceptor** (a lone pair on O, N or F). Acetone has an acceptor but no donor, so its molecules cannot hydrogen-bond to each other. They can to water, though.
 
@@ -19,16 +19,16 @@ Notice what a hydrogen bond needs: a **donor** (O–H, N–H or F–H) *and* an 
 | Compound | Boils at (°C) | What holds it together |
 |---|---|---|
 | # Dispersion only |
-| 2,2-dimethylpropane | 9.5 | a ball: little contact |
-| pentane | 36 | a chain: more contact |
+| 2,2-Dimethylpropane | 9.5 | A ball: little contact |
+| Pentane | 36 | A chain: more contact |
 | # With a dipole |
-| diethyl ether | 35 | a weak dipole |
-| butanal, 2-butanone | 75, 80 | a strong C=O dipole |
+| Diethyl ether | 35 | A weak dipole |
+| Butanal, 2-butanone | 75, 80 | A strong C=O dipole |
 | # With hydrogen bonds |
-| butylamine | 78 | N–H···N |
-| 1-butanol | 118 | O–H···O, stronger |
-| propanoic acid | 141 | pairs of molecules |
-| propanamide | 213 | several N–H bonds and a large dipole |
+| Butylamine | 78 | N–H···N |
+| 1-Butanol | 118 | O–H···O, stronger |
+| Propanoic acid | 141 | Pairs of molecules |
+| Propanamide | 213 | Several N–H bonds and a large dipole |
 
 All of these have nearly the same molar mass (72 to 74 g/mol), so the differences come from the forces alone. To compare any two compounds, ask in this order:
 
@@ -37,7 +37,7 @@ All of these have nearly the same molar mass (72 to 74 g/mol), so the difference
 3. **Which is larger?** Within the same family, a longer chain means more dispersion and a higher boiling point.
 4. **Which is less branched?** Branches make a molecule round, and round molecules touch each other less.
 
-!draw CCCCC{pentane, 36 °C} + CC(C)(C)C{2,2-dimethylpropane, 9.5 °C}
+!draw CCCCC{Pentane, 36 °C} + CC(C)(C)C{2,2-Dimethylpropane, 9.5 °C}
 
 ### Worked example: Order 1-propanol, butane, propanal and 2-methylpropane
 !draw CCCO + CCCC + CCC=O + CC(C)C
@@ -48,25 +48,25 @@ Melting depends on something else as well: how neatly the molecules stack in a c
 
 For solubility the old rule holds: **like dissolves like**. Water molecules cling to each other with hydrogen bonds. A guest is welcome only if it offers hydrogen bonds or charges in return. As a rough guide, one polar group carries three or four carbons into water. So 1-propanol mixes with water completely, while 1-hexanol hardly dissolves. A molecule with an ionic head and a long greasy tail, such as soap, does both: the tails hide together in the middle, the heads face the water, and the result is a **micelle** that carries grease away.
 
-## Common confusions | why each one is tempting
+## Common confusions | Why each one is tempting
 - **"Boiling breaks covalent bonds."** It only separates molecules.
 - **"Any H next to an O somewhere makes hydrogen bonds."** The H must be *on* O, N or F. The C–H hydrogens of an ether do not count.
 - **"The heavier compound boils higher."** Only within one family. 1-Butanol (74 g/mol) boils above bromoethane (109 g/mol, 38 °C).
 
-## [copy] In your notebook | drawings first, then the why
+## [copy] In your notebook | Drawings first, then the why
 ### Hydrogen bond
 !draw CCO[H]~O([H])CC{lp 2:2,4:2}
-donor :: H on O, N or F
-acceptor :: a lone pair on O, N or F
+Donor :: H on O, N or F
+Acceptor :: A lone pair on O, N or F
 ### Which boils higher?
 1. Strongest force: H-bond > dipole–dipole > dispersion.
 2. More hydrogen-bonding groups.
 3. Longer chain.
 4. Less branching.
 ### Water solubility
-rule :: about one polar group for every 3 to 4 carbons
+Rule :: About one polar group for every 3 to 4 carbons
 
-## [practice] Check yourself | try first, then open the answer
+## [practice] Check yourself | Try first, then open the answer
 ? Which boils higher, trimethylamine {(CH3)3N} or propylamine {CH3CH2CH2NH2}? Both are {C3H9N}.
 : Propylamine (48 °C against 3 °C). It has N–H bonds and can give hydrogen bonds. Trimethylamine has a lone pair but no H on nitrogen, so its molecules cannot bond to each other this way.
 ? Dimethyl ether and ethanol have the same formula. One boils at −24 °C and the other at 78 °C. Which mixes with water?

@@ -1,10 +1,10 @@
-# Two alcohols: acetals, a helmet for C=O | Solomons 16.7B–C · made in acid, broken by acid and water
+# Two alcohols: acetals, a helmet for C=O | Solomons 16.7B–C · Made in acid, broken by acid and water
 
 ## The second half | Solomons 16.7B
 With acid and more alcohol a hemiacetal goes on. Its OH takes a proton and leaves as water. What remains is a cation, but a good one, because the neighboring oxygen shares its lone pair:
 
 !draw CCC(O)OC{lp 3:2} ->{H^+} CCC([OH2+])OC{lp 4:2} <=> CC[CH+]OC{lp 3:2} <-> CCC=[O+]C{lp 3:1} | 1:4>1:2-4~-0.6 1:2-3>1:3
-!draw CO{lp 1:2} + CCC=[O+]C{lp 3:1; rot -60} <=> CCC(OC)[OH+]C ->{− H^+} CCC(OC)OC{an acetal} | 0:1>1:2 1:2-3>1:3
+!draw CO{lp 1:2} + CCC=[O+]C{lp 3:1; rot -60} <=> CCC(OC)[OH+]C ->{− H^+} CCC(OC)OC{An acetal} | 0:1>1:2 1:2-3>1:3
 
 The second form of the cation has a plus on oxygen, but every atom has its octet. This is the **oxocarbenium ion**. You will see it everywhere in sugar chemistry.
 
@@ -20,7 +20,7 @@ Every step is reversible, so you steer with the amounts:
 
 Aldehydes give acetals easily. Ketones do so badly with simple alcohols, because three molecules become two and the product is crowded. The cure is a **diol**. Then two molecules become two:
 
-!draw O=C1CCCCC1 + OCCO <=>{TsOH | − H2O} C1CCC2(CC1)OCCO2{a cyclic acetal}
+!draw O=C1CCCCC1 + OCCO <=>{TsOH | − H2O} C1CCC2(CC1)OCCO2{A cyclic acetal}
 
 1,2-Ethanediol gives a ring of five, 1,3-propanediol a ring of six.
 
@@ -29,15 +29,15 @@ A C=O is attacked by almost every nucleophile. If you want to work on another pa
 
 **Example.** Reduce only the *ester*, although the ketone is more reactive:
 
-!draw CC(=O)c1ccc(C(=O)OC)cc1 ->{HOCH2CH2OH | TsOH, − H2O} COC(=O)c1ccc(C2(C)OCCO2)cc1{helmet on}
+!draw CC(=O)c1ccc(C(=O)OC)cc1 ->{HOCH2CH2OH | TsOH, − H2O} COC(=O)c1ccc(C2(C)OCCO2)cc1{Helmet on}
 !draw COC(=O)c1ccc(C2(C)OCCO2)cc1 ->{1. LiAlH4 / 2. H2O} OCc1ccc(C2(C)OCCO2)cc1
-!draw OCc1ccc(C2(C)OCCO2)cc1 ->{H3O^+} CC(=O)c1ccc(CO)cc1{helmet off}
+!draw OCc1ccc(C2(C)OCCO2)cc1 ->{H3O^+} CC(=O)c1ccc(CO)cc1{Helmet off}
 
 | An acetal survives | An acetal breaks in |
 |---|---|
 | {LiAlH4}, {NaBH4} | {H3O+}, even dilute |
-| RMgX, RLi, NaH | acid and water of any kind |
-| {H2} and a catalyst, {HO−} and heat | (acid with a dry alcohol only exchanges the OR groups) |
+| RMgX, RLi, NaH | Acid and water of any kind |
+| {H2} and a catalyst, {HO−} and heat | (Acid with a dry alcohol only exchanges the OR groups) |
 
 THP and MOM ethers, the covers for alcohols in [Chapter 11](https://sleepycloud-06.github.io/Notes/courses/chem-221/ch11-alcohols.html#s6), are acetals, too. That is why acid takes them off.
 
@@ -56,19 +56,19 @@ The {H3O+} at the end does two jobs, the workup and the removal of the acetal. (
 - **Two C=O groups, one equivalent of diol:** the aldehyde takes it, the ketone stays free. It is the same order of reactivity as in section 1.
 - **Three OH groups, one C=O:** acetone prefers a ring of **five** from a 1,2-diol. The product is called an *acetonide*. Aldehydes such as benzaldehyde prefer a ring of **six** from a 1,3-diol. Why the difference? In a chair one group on the acetal carbon must be axial. For an aldehyde that is only H, for acetone it would be a {CH3}.
 
-!draw OCC(O)CCO + CC(C)=O ->{TsOH} CC1(C)OCC(CCO)O1{five}
-!draw OCC(O)CCO + O=Cc1ccccc1 ->{TsOH} OCC1CCOC(c2ccccc2)O1{six}
+!draw OCC(O)CCO + CC(C)=O ->{TsOH} CC1(C)OCC(CCO)O1{Five}
+!draw OCC(O)CCO + O=Cc1ccccc1 ->{TsOH} OCC1CCOC(c2ccccc2)O1{Six}
 
 - **On a ring** only *cis* neighbors (or two equatorial *trans* neighbors) can hold a ring of five. So acetone tells *cis*- from *trans*-1,2-cyclopentanediol: only the *cis* isomer reacts.
 
 ### Worked example: Take a natural acetal apart | Honors
 The olive fly attracts its partner with this molecule. What do you get with {H3O+}?
 
-!draw C1CCC2(OC1)CCCCO2{the pheromone of the olive fly; mark 3} ->{H3O^+} OCCCCC(=O)CCCCO
+!draw C1CCC2(OC1)CCCCO2{The pheromone of the olive fly; mark 3} ->{H3O^+} OCCCCC(=O)CCCCO
 
 Find the carbon with two oxygens. It is where the two rings meet. This was the C=O, and its two oxygens were the OH groups: 1,9-dihydroxy-5-nonanone. In the favored shape of this *spiroketal* each oxygen is axial on the other ring. The anomeric effect works twice.
 
-## Common confusions | why each one is tempting
+## Common confusions | Why each one is tempting
 - **Acetal with base.** No acid, no acetal. {RO−} gives only the hemiacetal.
 - **{H3O+} to *make* an acetal.** Too much water. Write TsOH, {H2SO4} (cat.) or dry HCl.
 - **"The acetal protects against everything."** Not against acid. Do the acid steps before the helmet goes on or after it comes off.
@@ -77,19 +77,19 @@ Find the carbon with two oxygens. It is where the two rings meet. This was the C
 
 ## [copy] In your notebook
 ### Acetal in acid: add, lose water, add again (wide)
-!draw CC(=O)C ->{CH3OH, H^+} CC(O)(C)OC{hemiacetal} ->{H^+ | − H2O} CC(C)=[O+]C{oxocarbenium}
-!draw CC(C)=[O+]C ->{CH3OH | − H^+} CC(C)(OC)OC{acetal}
+!draw CC(=O)C ->{CH3OH, H^+} CC(O)(C)OC{Hemiacetal} ->{H^+ | − H2O} CC(C)=[O+]C{Oxocarbenium}
+!draw CC(C)=[O+]C ->{CH3OH | − H^+} CC(C)(OC)OC{Acetal}
 ### Steering
-make it :: excess of alcohol or diol, take {H2O} away
-break it :: {H3O+}, much water
+Make it :: Excess of alcohol or diol, take {H2O} away
+Break it :: {H3O+}, much water
 ### The helmet (wide)
-survives :: {LiAlH4}, RMgX, RLi, NaH, {HO−}
-breaks :: any aqueous acid
+Survives :: {LiAlH4}, RMgX, RLi, NaH, {HO−}
+Breaks :: Any aqueous acid
 ### Honors
-acetone :: ring of 5 from a 1,2-diol
-benzaldehyde :: ring of 6 from a 1,3-diol
+Acetone :: Ring of 5 from a 1,2-diol
+Benzaldehyde :: Ring of 6 from a 1,3-diol
 
-## [practice] Check yourself | try first, then open the answer
+## [practice] Check yourself | Try first, then open the answer
 ? Give the products. (a) butanal + excess {CH3OH}, HCl (b) cyclopentanone + 1,3-propanediol, TsOH, − {H2O} (c) *cis*-1,2-cyclohexanediol + acetone, TsOH
 : The products:
 !draw CCCC(OC)OC // (a)
@@ -98,7 +98,7 @@ benzaldehyde :: ring of 6 from a 1,3-diol
 ? Draw the mechanism for the hydrolysis of 2,2-dimethoxypropane in aqueous acid.
 : It is the formation read backwards. One OR takes a proton and leaves, water adds, then the second OR leaves:
 !draw COC(C)(C)OC{lp 1:2} ->{H^+} C[OH+]C(C)(C)OC{lp 5:2} -> CC(C)=[O+]C{lp 3:1} + CO | 1:5>1:2-5~-0.6 1:1-2>1:1
-!draw CC(C)=[O+]C{lp 3:1} + O{lp 0:2} -> CC(C)([OH2+])OC{lp 4:2} ->{− H^+} CC(C)(O)OC{hemiacetal} | 1:0>0:1 0:1-3>0:3
+!draw CC(C)=[O+]C{lp 3:1} + O{lp 0:2} -> CC(C)([OH2+])OC{lp 4:2} ->{− H^+} CC(C)(O)OC{Hemiacetal} | 1:0>0:1 0:1-3>0:3
 !draw CC(C)(O)OC{lp 3:2} ->{H^+} CC(C)(O)[OH+]C{lp 3:2} ->{− CH3OH} CC(C)=[OH+] ->{− H^+} CC(C)=O | 1:3>1:1-3~-0.6 1:1-4>1:4
 ? Make 6-hydroxy-6-methyl-2-heptanone from 5-bromo-2-pentanone and acetone.
 : Protect the C=O first: 1. {HOCH2CH2OH}, TsOH. 2. Mg, ether. 3. Acetone. 4. {H3O+}, which also frees the ketone.

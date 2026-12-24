@@ -1,4 +1,4 @@
-# Molecules in motion | Solomons 9.7 · why O–H is broad and cyclohexane has one line
+# Molecules in motion | Solomons 9.7 · Why O–H is broad and cyclohexane has one line
 
 ## NMR is a slow camera | Solomons 9.7
 Photograph a bicycle wheel with a long exposure. You do not see the spokes, only a gray disk. NMR is a camera with a long exposure too. If a proton changes between two places *faster* than the instrument can tell them apart, you get one signal at the average. If it changes slowly, you get two signals, one for each place.
@@ -24,12 +24,12 @@ The lost signal is the OH. 0.92 (d, 6H) is two {CH3} groups with one common neig
 ## Cyclohexane in the cold | Solomons 9.7
 The twelve hydrogens of cyclohexane are of two kinds, six axial and six equatorial. Yet the spectrum at room temperature is a single sharp line at 1.44 ppm. The ring flips about 100,000 times per second and exchanges the two kinds (Chem 220, Chapter 4). Cool the sample, and the flip slows down:
 
-<svg xmlns="http://www.w3.org/2000/svg" width="420" height="226" viewBox="0 0 420 226" role="img" aria-label="Cyclohexane at three temperatures: one sharp line when the ring flips fast, one broad hump at the coalescence point, two lines when the flip is slow" font-size="12.5" fill="var(--ink)"><path d="M16.0 62.0L99.4 61.8L105.7 61.0L108.4 59.2L109.8 55.4L110.6 48.5L111.1 38.0L111.5 23.6L111.8 15.8L112.0 14.0L112.2 15.8L112.5 23.6L112.9 38.0L113.4 48.5L114.2 55.4L115.6 59.2L118.3 61.0L124.6 61.8L208.0 62.0" fill="none" stroke="var(--ink)" stroke-width="1.4"/><text x="226" y="42" font-weight="700">25 °C</text><text x="226" y="59">fast: one averaged line, 1.44</text><path d="M16.0 134.0L52.0 134.0L73.6 132.8L88.0 128.1L100.0 121.5L107.2 118.6L112.0 118.0L116.8 118.6L124.0 121.5L136.0 128.1L150.4 132.8L172.0 134.0L208.0 134.0" fill="none" stroke="var(--ink)" stroke-width="1.4"/><text x="226" y="114" font-weight="700">−60 °C</text><text x="226" y="131">coalescence: one broad hump</text><path d="M16.0 206.0L62.4 205.8L72.2 205.4L76.4 204.1L78.5 201.6L79.8 197.0L80.6 190.0L81.3 180.4L81.7 175.2L82.0 174.0L82.3 175.2L82.7 180.4L83.4 190.0L84.2 197.0L85.5 201.6L87.6 204.1L91.8 205.3L101.6 205.8L122.4 205.8L132.2 205.3L136.4 204.1L138.5 201.6L139.8 197.0L140.6 190.0L141.3 180.4L141.7 175.2L142.0 174.0L142.3 175.2L142.7 180.4L143.4 190.0L144.2 197.0L145.5 201.6L147.6 204.1L151.8 205.4L161.6 205.8L208.0 206.0" fill="none" stroke="var(--ink)" stroke-width="1.4"/><text x="226" y="186" font-weight="700">−100 °C</text><text x="226" y="203">slow: axial 1.1, equatorial 1.6</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="226" viewBox="0 0 420 226" role="img" aria-label="Cyclohexane at three temperatures: one sharp line when the ring flips fast, one broad hump at the coalescence point, two lines when the flip is slow" font-size="12.5" fill="var(--ink)"><path d="M16.0 62.0L99.4 61.8L105.7 61.0L108.4 59.2L109.8 55.4L110.6 48.5L111.1 38.0L111.5 23.6L111.8 15.8L112.0 14.0L112.2 15.8L112.5 23.6L112.9 38.0L113.4 48.5L114.2 55.4L115.6 59.2L118.3 61.0L124.6 61.8L208.0 62.0" fill="none" stroke="var(--ink)" stroke-width="1.4"/><text x="226" y="42" font-weight="700">25 °C</text><text x="226" y="59">Fast: one averaged line, 1.44</text><path d="M16.0 134.0L52.0 134.0L73.6 132.8L88.0 128.1L100.0 121.5L107.2 118.6L112.0 118.0L116.8 118.6L124.0 121.5L136.0 128.1L150.4 132.8L172.0 134.0L208.0 134.0" fill="none" stroke="var(--ink)" stroke-width="1.4"/><text x="226" y="114" font-weight="700">−60 °C</text><text x="226" y="131">Coalescence: one broad hump</text><path d="M16.0 206.0L62.4 205.8L72.2 205.4L76.4 204.1L78.5 201.6L79.8 197.0L80.6 190.0L81.3 180.4L81.7 175.2L82.0 174.0L82.3 175.2L82.7 180.4L83.4 190.0L84.2 197.0L85.5 201.6L87.6 204.1L91.8 205.3L101.6 205.8L122.4 205.8L132.2 205.3L136.4 204.1L138.5 201.6L139.8 197.0L140.6 190.0L141.3 180.4L141.7 175.2L142.0 174.0L142.3 175.2L142.7 180.4L143.4 190.0L144.2 197.0L145.5 201.6L147.6 204.1L151.8 205.4L161.6 205.8L208.0 206.0" fill="none" stroke="var(--ink)" stroke-width="1.4"/><text x="226" y="186" font-weight="700">−100 °C</text><text x="226" y="203">Slow: axial 1.1, equatorial 1.6</text></svg>
 !cap The region of cyclohexane at three temperatures, one ring hydrogen at a time (the others replaced by D, to remove the splitting).
 
 At −100 °C a ring flips only about once per second. The camera is now fast enough, and both kinds appear: axial at 1.1, equatorial at 1.6.
 
-## From the temperature to the barrier | Honors · coalescence
+## From the temperature to the barrier | Honors · Coalescence
 The point where two lines just melt into one is the **coalescence temperature** T_c. At this point the rate is known exactly:
 
 !copy k at T_c = π Δν ÷ √2 = **2.22 Δν**
@@ -50,7 +50,7 @@ An ordinary C–N single bond turns with 3 to 4 kcal/mol. The large barrier is t
 ## The same physics in a hospital | Solomons 9.8, box
 Magnetic resonance imaging, **MRI**, is proton NMR of a patient. The signal comes mostly from the hydrogens of water. The magnetic field is made a little stronger from head to foot and from left to right, so the frequency of a proton tells *where* it is. A picture shows more than the amount of water. After the pulse the nuclei need some time to fall back, the **relaxation time**, and this time depends on how freely the water moves. It differs between fat, muscle and a tumor, and so they appear in different shades. No radiation that can break bonds is involved. The word "nuclear" was left out of the name so as not to frighten anyone.
 
-## Common confusions | why each one is tempting
+## Common confusions | Why each one is tempting
 - **"O–H has a neighbor, so it must be split."** Exchange wipes the coupling out, unless the sample is very pure and dry or dissolved in DMSO.
 - **"In cyclohexane there are two signals, axial and equatorial."** In the cold, yes. At room temperature the flip averages them.
 - **"A frozen average is the middle of two signals."** Only if both forms are equally populated. A substituted ring spends most of its time in the better chair, so its average lies close to that chair.
@@ -58,17 +58,17 @@ Magnetic resonance imaging, **MRI**, is proton NMR of a patient. The signal come
 
 ## [copy] In your notebook
 ### Fast or slow
-<svg xmlns="http://www.w3.org/2000/svg" width="420" height="226" viewBox="0 0 420 226" role="img" aria-label="Cyclohexane at three temperatures: one sharp line when the ring flips fast, one broad hump at the coalescence point, two lines when the flip is slow" font-size="12.5" fill="var(--ink)"><path d="M16.0 62.0L99.4 61.8L105.7 61.0L108.4 59.2L109.8 55.4L110.6 48.5L111.1 38.0L111.5 23.6L111.8 15.8L112.0 14.0L112.2 15.8L112.5 23.6L112.9 38.0L113.4 48.5L114.2 55.4L115.6 59.2L118.3 61.0L124.6 61.8L208.0 62.0" fill="none" stroke="var(--ink)" stroke-width="1.4"/><text x="226" y="42" font-weight="700">25 °C</text><text x="226" y="59">fast: one averaged line, 1.44</text><path d="M16.0 134.0L52.0 134.0L73.6 132.8L88.0 128.1L100.0 121.5L107.2 118.6L112.0 118.0L116.8 118.6L124.0 121.5L136.0 128.1L150.4 132.8L172.0 134.0L208.0 134.0" fill="none" stroke="var(--ink)" stroke-width="1.4"/><text x="226" y="114" font-weight="700">−60 °C</text><text x="226" y="131">coalescence: one broad hump</text><path d="M16.0 206.0L62.4 205.8L72.2 205.4L76.4 204.1L78.5 201.6L79.8 197.0L80.6 190.0L81.3 180.4L81.7 175.2L82.0 174.0L82.3 175.2L82.7 180.4L83.4 190.0L84.2 197.0L85.5 201.6L87.6 204.1L91.8 205.3L101.6 205.8L122.4 205.8L132.2 205.3L136.4 204.1L138.5 201.6L139.8 197.0L140.6 190.0L141.3 180.4L141.7 175.2L142.0 174.0L142.3 175.2L142.7 180.4L143.4 190.0L144.2 197.0L145.5 201.6L147.6 204.1L151.8 205.4L161.6 205.8L208.0 206.0" fill="none" stroke="var(--ink)" stroke-width="1.4"/><text x="226" y="186" font-weight="700">−100 °C</text><text x="226" y="203">slow: axial 1.1, equatorial 1.6</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="226" viewBox="0 0 420 226" role="img" aria-label="Cyclohexane at three temperatures: one sharp line when the ring flips fast, one broad hump at the coalescence point, two lines when the flip is slow" font-size="12.5" fill="var(--ink)"><path d="M16.0 62.0L99.4 61.8L105.7 61.0L108.4 59.2L109.8 55.4L110.6 48.5L111.1 38.0L111.5 23.6L111.8 15.8L112.0 14.0L112.2 15.8L112.5 23.6L112.9 38.0L113.4 48.5L114.2 55.4L115.6 59.2L118.3 61.0L124.6 61.8L208.0 62.0" fill="none" stroke="var(--ink)" stroke-width="1.4"/><text x="226" y="42" font-weight="700">25 °C</text><text x="226" y="59">Fast: one averaged line, 1.44</text><path d="M16.0 134.0L52.0 134.0L73.6 132.8L88.0 128.1L100.0 121.5L107.2 118.6L112.0 118.0L116.8 118.6L124.0 121.5L136.0 128.1L150.4 132.8L172.0 134.0L208.0 134.0" fill="none" stroke="var(--ink)" stroke-width="1.4"/><text x="226" y="114" font-weight="700">−60 °C</text><text x="226" y="131">Coalescence: one broad hump</text><path d="M16.0 206.0L62.4 205.8L72.2 205.4L76.4 204.1L78.5 201.6L79.8 197.0L80.6 190.0L81.3 180.4L81.7 175.2L82.0 174.0L82.3 175.2L82.7 180.4L83.4 190.0L84.2 197.0L85.5 201.6L87.6 204.1L91.8 205.3L101.6 205.8L122.4 205.8L132.2 205.3L136.4 204.1L138.5 201.6L139.8 197.0L140.6 190.0L141.3 180.4L141.7 175.2L142.0 174.0L142.3 175.2L142.7 180.4L143.4 190.0L144.2 197.0L145.5 201.6L147.6 204.1L151.8 205.4L161.6 205.8L208.0 206.0" fill="none" stroke="var(--ink)" stroke-width="1.4"/><text x="226" y="186" font-weight="700">−100 °C</text><text x="226" y="203">Slow: axial 1.1, equatorial 1.6</text></svg>
 
-fast exchange :: one signal at the average
-slow exchange :: one signal for each place
+Fast exchange :: One signal at the average
+Slow exchange :: One signal for each place
 ### O–H and N–H
-!draw CCO ->{D_2O} CCO[2H]{the O–H signal is gone}
-looks :: broad, not split, position varies
+!draw CCO ->{D_2O} CCO[2H]{The O–H signal is gone}
+Looks :: Broad, not split, position varies
 ### Honors
 !eq k at T_c = 2.22 Δν
 
-## [practice] Check yourself | try first, then open the answer
+## [practice] Check yourself | Try first, then open the answer
 ? Which signals disappear when each compound is shaken with {D2O}? (a) {CH3CH(OH)CH3} (b) {CH3CONHCH3} (c) {HOCH2CH2COOH}
 : (a) The OH. (b) The NH. (c) Both the OH and the COOH proton. In water they exchange with each other so fast that they appear as *one* broad signal to begin with.
 ? In dry DMSO the OH of benzyl alcohol is a triplet. Why there, and not in {CDCl3}?

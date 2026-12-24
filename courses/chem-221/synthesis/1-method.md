@@ -1,4 +1,4 @@
-# The method | four questions, always the same order
+# The method | Four questions, always the same order
 
 ## Think backwards
 Chemists plan from the **target**, not from the starting material. Each step backwards is a **disconnection**: you cut a bond and ask which two pieces would make it. The symbol is a double arrow, =>, read as "can be made from".
@@ -12,12 +12,12 @@ Chemists plan from the **target**, not from the starting material. Each step bac
 
 | Group | Cut the bond | Pieces |
 |---|---|---|
-| C–OH | between the OH carbon and a neighbor | C=O + {R^−} |
-| C=O (aryl) | the bond to the ring | arene + RCOCl |
-| C=C | the double bond itself | C=O + ylide |
-| cyclohexene with centers | the two new σ bonds | diene + dienophile |
-| C–C next to C≡C | that bond | acetylide + R–X |
-| C–CN | that bond | halide + {CN^−} |
+| C–OH | Between the OH carbon and a neighbor | C=O + {R^−} |
+| C=O (aryl) | The bond to the ring | Arene + RCOCl |
+| C=C | The double bond itself | C=O + ylide |
+| Cyclohexene with centers | The two new σ bonds | Diene + dienophile |
+| C–C next to C≡C | That bond | Acetylide + R–X |
+| C–CN | That bond | Halide + {CN^−} |
 
 **3. Is the order right?** Two rules, and both are about things that get in the way:
 - *On a benzene ring:* the group that is there decides where the next one goes. Plan the order first, the reagents second.
@@ -45,21 +45,21 @@ Write the answer forwards, with numbered steps.
 4. **Say "racemic"** when it is.
 5. If two routes work, write one and name the other in a line.
 
-## Common confusions | why each one is tempting
+## Common confusions | Why each one is tempting
 - **Starting from the given material.** Then you only find reactions you remember. Start from the target.
 - **Cutting in the middle of a chain.** There is no reaction there. Cut next to a group.
 - **Forgetting to count.** Half of all wrong answers have the wrong number of carbons.
 - **One long step instead of three short ones.** Exams want three clean steps.
 - **Writing "oxidize" without a reagent.** Which oxidant? The one that stops where you want.
 
-## [copy] In your notebook | the method
-1 :: count the carbons
-2 :: cut next to a group; C–OH, C=C, aryl–CO, the ring of a Diels–Alder
-3 :: check the order (ring first, then reagents)
-4 :: check every other group in the molecule
-write :: => scheme, then 1. 2. 3. forwards, every structure drawn
+## [copy] In your notebook | The method
+1 :: Count the carbons
+2 :: Cut next to a group; C–OH, C=C, aryl–CO, the ring of a Diels–Alder
+3 :: Check the order (ring first, then reagents)
+4 :: Check every other group in the molecule
+Write :: => scheme, then 1. 2. 3. forwards, every structure drawn
 
-## [practice] Check yourself | try first, then open the answer
+## [practice] Check yourself | Try first, then open the answer
 ? 3-Methyl-3-pentanol from alcohols with three carbons or fewer. Give three cuts and choose one.
 : Cuts: ethyl + 2-butanone; methyl + 3-pentanone; or both ethyls at once + ethyl acetate. The first two need a ketone with four or five carbons, and such a ketone would have to come from an alcohol of the same length, which you may not use. **So take the ester route: 2 {CH3CH2MgBr} + ethyl acetate.** Ethanol gives the Grignard reagent (through bromoethane) and, oxidized to acetic acid, the ester as well.
 !draw CCOC(C)=O ->{1. 2 CH3CH2MgBr / 2. H3O^+} CCC(C)(O)CC

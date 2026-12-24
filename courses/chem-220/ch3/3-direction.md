@@ -1,4 +1,4 @@
-# Which way will it go? | Solomons 3.6 · predicting equilibria
+# Which way will it go? | Solomons 3.6 · Predicting equilibria
 
 ## Two acids compete for one proton | Solomons 3.6
 Every acid–base reaction has an acid on each side of the arrow. Think of it as a tug-of-war between the two bases for a single proton. The stronger base wins and keeps it. In other words:
@@ -31,22 +31,22 @@ Imagine an ether solution that contains benzoic acid, phenol and naphthalene. Al
 
 An amine can be pulled out in the opposite way, by shaking with dilute HCl: it takes a proton and leaves as {RNH3+}.
 
-## Common confusions | why each one is tempting
+## Common confusions | Why each one is tempting
 - **"The stronger acid wins."** It loses its proton. The equilibrium moves *away* from the stronger acid and the stronger base.
 - **Comparing the wrong things.** You need the two species that *carry* the proton, one on each side. Write both sides out before you look anything up.
 
-## [copy] In your notebook | what to write down by hand
+## [copy] In your notebook | What to write down by hand
 ### Direction of an acid–base reaction
 1. Write both sides and mark the acid on each side.
 2. Look up both pK_a values.
 3. It goes toward the higher pK_a, with K = 10^{difference}.
 ### Choosing a base
-rule :: its conjugate acid must have the higher pK_a
-{NaHCO3} :: takes protons from carboxylic acids only
-NaOH :: also from phenols
-{NaNH2} :: also from terminal alkynes
+Rule :: Its conjugate acid must have the higher pK_a
+{NaHCO3} :: Takes protons from carboxylic acids only
+NaOH :: Also from phenols
+{NaNH2} :: Also from terminal alkynes
 
-## [practice] Check yourself | try first, then open the answer
+## [practice] Check yourself | Try first, then open the answer
 ? Will acetate, {CH3CO2−}, deprotonate phenol to a useful extent? Estimate K.
 : Left acid: phenol (10). Right acid: acetic acid (4.8). ΔpK_a = 4.8 − 10 = −5.2, so K is about 10^{−5}. No.
 ? Which of these can fully deprotonate ethanol (16): {NaHCO3}, NaH, NaOH, {NaNH2}?

@@ -1,4 +1,4 @@
-# Rings closed by iodine | builds on Solomons 8.13 · halocyclization with stereochemistry
+# Rings closed by iodine | Builds on Solomons 8.13 · Halocyclization with stereochemistry
 
 ## A reaction with a plan
 In [Chapter 8](https://sleepycloud-06.github.io/Notes/courses/chem-220/ch8-additions.html#s4) you closed a ring with NBS or iodine: a bromonium or iodonium ion forms, and a group from inside opens it. Now look at what this reaction *guarantees*:
@@ -8,7 +8,7 @@ In [Chapter 8](https://sleepycloud-06.github.io/Notes/courses/chem-220/ch8-addit
 3. The nucleophile can only reach the face on which it stands. So one existing center decides about **two new ones**.
 
 ### Worked example: 3-Cyclohexenecarboxylic acid and {I2}
-!draw OC(=O)C1CC=CCC1 ->{I2 | NaHCO3} I[C@H]1CC[C@H]2C[C@@H]1OC2=O{iodolactone, racemic}
+!draw OC(=O)C1CC=CCC1 ->{I2 | NaHCO3} I[C@H]1CC[C@H]2C[C@@H]1OC2=O{Iodolactone, racemic}
 
 The base makes the carboxylate. The acid group must stand *axial* to reach the C=C. The iodonium ion on the opposite face is opened by the carboxylate oxygen from behind. Result: the lactone bridges *one* face of the ring, iodine stands on the *other*. From one center to three, and only one diastereomer.
 
@@ -25,7 +25,7 @@ The same works with OH (cyclic ethers), with amides (N or O attack) and with phe
 ## Two forces in a halohydrin
 In an open bridged ion the nucleophile goes to the *more substituted* carbon (more plus). In a cyclohexene ring a second rule comes in: the opening likes to run through a chair in which the two new groups are **both axial**. When the two rules disagree in a rigid ring, the shape wins. You know this *trans-diaxial* rule from epoxides ([Chapter 11](https://sleepycloud-06.github.io/Notes/courses/chem-221/ch11-alcohols.html#s8)).
 
-## Common confusions | why each one is tempting
+## Common confusions | Why each one is tempting
 - **I and O *cis*.** The iodonium ion is opened from behind, always.
 - **Forgetting the base.** The neutral acid is a weak nucleophile, and HI would open the lactone again.
 - **A *trans* bridge across a six-membered ring.** A bridge of one or two atoms between C1 and C3 must be *cis*. Check it on the chair.
@@ -34,11 +34,11 @@ In an open bridged ion the nucleophile goes to the *more substituted* carbon (mo
 ## [copy] In your notebook
 ### Iodolactonization (wide)
 !draw OC(=O)C1CC=CCC1 ->{I2 | NaHCO3} I[C@H]1CC[C@H]2C[C@@H]1OC2=O
-O and I :: *anti*
-the acid group :: chooses the face
-back again :: Zn
+O and I :: *Anti*
+The acid group :: Chooses the face
+Back again :: Zn
 
-## [practice] Check yourself | try first, then open the answer
+## [practice] Check yourself | Try first, then open the answer
 ? 4-Pentenoic acid is treated with {I2} and {NaHCO3}. Give the product and its ring size.
 : Oxygen attacks the inner carbon: a lactone of **five** atoms with a {CH2I} group. Racemic.
 !draw C=CCCC(=O)O ->{I2 | NaHCO3} ICC1CCC(=O)O1

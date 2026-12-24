@@ -1,4 +1,4 @@
-# S_N1 or S_N2, and what it is good for | Solomons 6.13–6.14 · from prediction to synthesis
+# S_N1 or S_N2, and what it is good for | Solomons 6.13–6.14 · From prediction to synthesis
 
 ## A way to decide
 1. **Look at the carbon.** Methyl or 1°: S_N2. 3°: S_N1. Vinylic or aryl: nothing happens. 2°, allylic or benzylic: read on.
@@ -21,15 +21,15 @@ S_N2 is the workhorse of synthesis, because one kind of starting material leads 
 !copy
 | To make | Nucleophile | From R–X |
 |---|---|---|
-| alcohol, R–OH | {HO−} | methyl, 1° |
-| ether, R–OR′ | {R′O−} | methyl, 1° |
-| thiol, R–SH | {HS−} | methyl, 1°, 2° |
-| thioether, R–SR′ | {R′S−} | methyl, 1°, 2° |
-| nitrile, R–CN | {CN−} | methyl, 1°, 2° |
-| azide, {R–N3} | {N3−} | methyl, 1°, 2° |
-| ester, {R–O2CR′} | {R′CO2−} | methyl, 1°, 2° |
-| longer alkyne, R–C≡C–R′ | {R′C≡C−} | methyl, 1° only |
-| iodide, R–I | {I−} in acetone | methyl, 1°, 2° |
+| Alcohol, R–OH | {HO−} | Methyl, 1° |
+| Ether, R–OR′ | {R′O−} | Methyl, 1° |
+| Thiol, R–SH | {HS−} | Methyl, 1°, 2° |
+| Thioether, R–SR′ | {R′S−} | Methyl, 1°, 2° |
+| Nitrile, R–CN | {CN−} | Methyl, 1°, 2° |
+| Azide, {R–N3} | {N3−} | Methyl, 1°, 2° |
+| Ester, {R–O2CR′} | {R′CO2−} | Methyl, 1°, 2° |
+| Longer alkyne, R–C≡C–R′ | {R′C≡C−} | Methyl, 1° only |
+| Iodide, R–I | {I−} in acetone | Methyl, 1°, 2° |
 
 The last column matters. {HO−}, {RO−} and alkynide ions are strong bases. With a secondary halide they mostly remove a proton instead of attacking carbon.
 
@@ -41,34 +41,34 @@ Two entries deserve a star, because they build **new C–C bonds**: cyanide adds
 If the nucleophile and the leaving group are in the same molecule, the chain can bite its own tail:
 
 !draw [O-]CCCCBr{lp 0:3,5:3} -> C1CCOC1{THF; lp 3:2} + [Br-]{lp 0:4} | 0:0>0:4 0:4-5>0:5
-!draw [O-]CCBr{lp 0:3,3:3} -> C1CO1{ethylene oxide; lp 2:2} + [Br-]{lp 0:4} | 0:0>0:2 0:2-3>0:3
+!draw [O-]CCBr{lp 0:3,3:3} -> C1CO1{Ethylene oxide; lp 2:2} + [Br-]{lp 0:4} | 0:0>0:2 0:2-3>0:3
 
 Five- and six-membered rings form most easily. They have little strain, and the two ends meet often. Even three-membered rings form well: they are strained, but the ends are never far apart.
 
 ### Worked example: Make {CH3CH2CH2OCH3} from an alkyl halide
 Cut the molecule at the oxygen. There are two ways: methoxide + 1-bromopropane, or propoxide + iodomethane. Both use an unhindered halide, so both work. Now try it for *tert*-butyl methyl ether. Methoxide + *tert*-butyl bromide fails, because S_N2 at a tertiary carbon is impossible and methoxide would cause elimination instead. *tert*-Butoxide + iodomethane works well. **The rule: put the leaving group on the less hindered side.**
 
-## Common confusions | why each one is tempting
+## Common confusions | Why each one is tempting
 - **"3° halide + NaCN gives the nitrile."** Not by S_N2. You will mostly get alkene.
 - **Using alkynides with secondary halides.** They are bases (pK_a 25) and cause elimination.
 - **Attacking with the N of cyanide.** The carbon end carries the reactive pair.
 
-## [copy] In your notebook | what to write down by hand
+## [copy] In your notebook | What to write down by hand
 ### S_N1 or S_N2?
 1. Carbon: methyl or 1° means S_N2; 3° means S_N1; vinylic or aryl means nothing.
 2. For 2°: strong nucleophile and aprotic solvent, S_N2; weak nucleophile and protic solvent, S_N1.
 3. S_N2 inverts. S_N1 gives both, maybe rearranged.
 ### New C–C bonds
 !draw CCCBr ->{NaCN / DMSO} CCCC#N
-{CN−} :: adds one carbon
-{RC≡C−} :: adds a chain; methyl and 1° halides only
-ethers :: leaving group on the less hindered side
+{CN−} :: Adds one carbon
+{RC≡C−} :: Adds a chain; methyl and 1° halides only
+Ethers :: Leaving group on the less hindered side
 
-## [practice] Check yourself | try first, then open the answer
+## [practice] Check yourself | Try first, then open the answer
 ? What is the product, and by which mechanism?
-!draw C[C@H]1CC[C@H](Br)CC1{trans} ->{NaN3 | DMF}
+!draw C[C@H]1CC[C@H](Br)CC1{Trans} ->{NaN3 | DMF}
 : Secondary halide, strong nucleophile that is a weak base, aprotic solvent: S_N2 with inversion. The *trans* bromide gives the ***cis* azide**.
-!draw C[C@H]1CC[C@@H](N=[N+]=[N-])CC1{cis}
+!draw C[C@H]1CC[C@@H](N=[N+]=[N-])CC1{Cis}
 ? Plan a synthesis of isopropyl methyl ether from an alkoxide and an alkyl halide.
 : Put the halide on the smaller side: isopropoxide + iodomethane. The other way round, methoxide would meet a secondary halide and give mostly propene.
 ? 5-Bromo-1-pentanol is treated with NaH. What forms?
@@ -76,4 +76,4 @@ ethers :: leaving group on the less hindered side
 !draw OCCCCCBr ->{NaH} C1CCOCC1
 ? From 1-bromobutane and anything else you need, make a compound with five carbons in a row and a functional group at the end.
 : Cyanide adds exactly one carbon.
-!draw CCCCBr ->{NaCN | DMSO} CCCCC#N{pentanenitrile}
+!draw CCCCBr ->{NaCN | DMSO} CCCCC#N{Pentanenitrile}

@@ -1,4 +1,4 @@
-# Exam-style problems | new problems, modelled on your exams and problem sets
+# Exam-style problems | New problems, modelled on your exams and problem sets
 
 ## How to use this section
 Each problem is new, but it has the form, the difficulty and the traps of a real one. The code beside the answer button names its model: **F25 2f** is the 2025 final, problem 2f. **E2** is Exam 2 and **PS** a problem set.
@@ -9,8 +9,8 @@ Each problem is new, but it has the form, the difficulty and the traps of a real
 2. Draw the product *with its shape*: S_N2 inverts, S_N1 gives both.
 3. Say "major", "minor", "1 : 1" or "no reaction".
 ### "Why" questions about solvents
-polar aprotic :: holds the metal cation, leaves the nucleophile bare: S_N2
-polar protic :: wraps the nucleophile, helps the leaving group go: S_N1
+Polar aprotic :: Holds the metal cation, leaves the nucleophile bare: S_N2
+Polar protic :: Wraps the nucleophile, helps the leaving group go: S_N1
 
 ## [practice] Problems
 ? Give the main product of each reaction and name the mechanism. (a) (S)-2-chloropentane + {NaN3}, acetone, low temperature. (b) 1-iodo-3-methylbutane + {NaSCH3}, DMF. (c) 3-bromo-3-ethylpentane + sodium acetate in warm acetic acid. (d) one enantiomer of 1-bromo-1-phenylethane in methanol. (e) bromobenzene + NaCN, DMSO. | like F25 1 and PS5-26 1
@@ -19,9 +19,9 @@ polar protic :: wraps the nucleophile, helps the leaving group go: S_N1
 (b) Primary and a strong nucleophile: **S_N2**.
 !draw CC(C)CCI ->{NaSCH3 | DMF} CC(C)CCSC
 (c) Tertiary and protic: **S_N1**, with some alkene from E1.
-!draw CCC(Br)(CC)CC ->{CH3CO2Na | CH3CO2H} CCC(CC)(CC)OC(C)=O{major} + CC=C(CC)CC{minor}
+!draw CCC(Br)(CC)CC ->{CH3CO2Na | CH3CO2H} CCC(CC)(CC)OC(C)=O{Major} + CC=C(CC)CC{Minor}
 (d) Benzylic, weak nucleophile, protic: **S_N1**, racemic.
-!draw CC(Br)c1ccccc1 ->{CH3OH} CC(OC)c1ccccc1{racemic}
+!draw CC(Br)c1ccccc1 ->{CH3OH} CC(OC)c1ccccc1{Racemic}
 (e) **No reaction.** The bromine sits on an sp^2 carbon.
 ? Rank by how readily they react by S_N1, 1 = fastest. | like PS5-26 6
 !draw CCC(C)Br{A} + CC(C)(Br)c1ccccc1{B} + C=C(Br)CC{C} + CCC(C)(C)Br{D} + CCCCBr{E}

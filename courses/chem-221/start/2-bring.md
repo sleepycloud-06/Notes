@@ -1,4 +1,4 @@
-# What you bring from Orgo I | a self-check in ten questions
+# What you bring from Orgo I | A self-check in ten questions
 
 ## The five things you really need
 Chem 221 does not start from zero. These five things come back in every chapter:
@@ -14,40 +14,40 @@ If one of these is shaky, repair it now. In Chapter 13 you will draw resonance s
 ## Reactions you must still be able to write
 | From | To | Reagents |
 |---|---|---|
-| alkene | Markovnikov alcohol | 1. {Hg(OAc)2}, {H2O} 2. {NaBH4} |
-| alkene | anti-Markovnikov alcohol | 1. {BH3}·THF 2. {H2O2}, {HO^−} |
-| alkene | *anti* dibromide | {Br2} |
-| alkene | *syn* diol | 1. {OsO4} 2. {NaHSO3} |
-| alkene | two C=O | 1. {O3} 2. {(CH3)2S} |
-| alkene | alkane | {H2}, Pd/C |
-| alkyne | *cis* alkene | {H2}, Lindlar |
-| alkyne | *trans* alkene | Na, {NH3} (l) |
-| terminal alkyne | longer chain | 1. {NaNH2} 2. R–X |
-| alkyne | methyl ketone | {H2O}, Hg^{2+}, {H2SO4} |
-| alkyl halide | ether, nitrile, azide … | the nucleophile, S_N2 |
-| alkyl halide | alkene | base, E2 |
-| alcohol | alkene | {H2SO4}, heat, or {POCl3}, pyridine |
+| Alkene | Markovnikov alcohol | 1. {Hg(OAc)2}, {H2O} 2. {NaBH4} |
+| Alkene | Anti-Markovnikov alcohol | 1. {BH3}·THF 2. {H2O2}, {HO^−} |
+| Alkene | *Anti* dibromide | {Br2} |
+| Alkene | *Syn* diol | 1. {OsO4} 2. {NaHSO3} |
+| Alkene | Two C=O | 1. {O3} 2. {(CH3)2S} |
+| Alkene | Alkane | {H2}, Pd/C |
+| Alkyne | *Cis* alkene | {H2}, Lindlar |
+| Alkyne | *Trans* alkene | Na, {NH3} (l) |
+| Terminal alkyne | Longer chain | 1. {NaNH2} 2. R–X |
+| Alkyne | Methyl ketone | {H2O}, Hg^{2+}, {H2SO4} |
+| Alkyl halide | Ether, nitrile, azide … | The nucleophile, S_N2 |
+| Alkyl halide | Alkene | Base, E2 |
+| Alcohol | Alkene | {H2SO4}, heat, or {POCl3}, pyridine |
 
 ## Where it comes back
 | From Orgo I | You need it in |
 |---|---|
-| resonance, allyl cation | [Chapter 13](https://sleepycloud-06.github.io/Notes/courses/chem-221/ch13-conjugation.html#s2), [Chapter 15](https://sleepycloud-06.github.io/Notes/courses/chem-221/ch15-aromatics.html#s4) |
-| carbocations and their shifts | [Chapter 15](https://sleepycloud-06.github.io/Notes/courses/chem-221/ch15-aromatics.html#s3), everywhere in acid |
+| Resonance, allyl cation | [Chapter 13](https://sleepycloud-06.github.io/Notes/courses/chem-221/ch13-conjugation.html#s2), [Chapter 15](https://sleepycloud-06.github.io/Notes/courses/chem-221/ch15-aromatics.html#s4) |
+| Carbocations and their shifts | [Chapter 15](https://sleepycloud-06.github.io/Notes/courses/chem-221/ch15-aromatics.html#s3), everywhere in acid |
 | S_N2 from behind | [Chapter 11](https://sleepycloud-06.github.io/Notes/courses/chem-221/ch11-alcohols.html#s8), [Chapter 16](https://sleepycloud-06.github.io/Notes/courses/chem-221/ch16-aldehydes.html#s5) |
 | E2 *anti* | [Chapter 11](https://sleepycloud-06.github.io/Notes/courses/chem-221/ch11-alcohols.html#s9) |
-| chairs, axial and equatorial | [Chapter 11](https://sleepycloud-06.github.io/Notes/courses/chem-221/ch11-alcohols.html#s8), [Chapter 12](https://sleepycloud-06.github.io/Notes/courses/chem-221/ch12-carbonyls.html#s3) |
-| alkyne chemistry | [Chapter 12](https://sleepycloud-06.github.io/Notes/courses/chem-221/ch12-carbonyls.html#s7) |
-| *syn* and *anti* additions | [Chapter 13](https://sleepycloud-06.github.io/Notes/courses/chem-221/ch13-conjugation.html#s8) |
+| Chairs, axial and equatorial | [Chapter 11](https://sleepycloud-06.github.io/Notes/courses/chem-221/ch11-alcohols.html#s8), [Chapter 12](https://sleepycloud-06.github.io/Notes/courses/chem-221/ch12-carbonyls.html#s3) |
+| Alkyne chemistry | [Chapter 12](https://sleepycloud-06.github.io/Notes/courses/chem-221/ch12-carbonyls.html#s7) |
+| *Syn* and *anti* additions | [Chapter 13](https://sleepycloud-06.github.io/Notes/courses/chem-221/ch13-conjugation.html#s8) |
 
-## [copy] In your notebook | the five landmarks
-p*K*_a :: acid 5, phenol 10, water 16, alcohol 17, alkyne 25, {NH3} 38
-nucleophile :: wants carbon
-base :: wants H
-S_N2 :: inversion, 1° and 2°
+## [copy] In your notebook | The five landmarks
+p*K*_a :: Acid 5, phenol 10, water 16, alcohol 17, alkyne 25, {NH3} 38
+Nucleophile :: Wants carbon
+Base :: Wants H
+S_N2 :: Inversion, 1° and 2°
 E2 :: H and X *anti*
-cation :: 3° > 2° > 1°; shifts to get better
+Cation :: 3° > 2° > 1°; shifts to get better
 
-## [practice] Check yourself | try first, then open the answer. If you miss more than three, read that chapter again.
+## [practice] Check yourself | Try first, then open the answer. If you miss more than three, read that chapter again.
 ? Draw the two main resonance structures of the allyl cation and say what they mean for the charge.
 : Both carbons at the ends carry half a plus. The real ion is one species, not two.
 !draw C=C[CH2+] <-> [CH2+]C=C | 0:0-1>0:1-2

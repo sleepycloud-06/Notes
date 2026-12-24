@@ -1,4 +1,4 @@
-# Following the electrons | Solomons 3.1–3.4 · curved arrows, acids and bases
+# Following the electrons | Solomons 3.1–3.4 · Curved arrows, acids and bases
 
 ## A reaction is electrons changing places | Solomons 3.1–3.2
 When a reaction happens, some bonds break and others form. Since a bond is a pair of electrons, a reaction is really a story about pairs of electrons moving from one place to another. A **mechanism** tells that story step by step, and its language is the **curved arrow** you already used for resonance.
@@ -40,22 +40,22 @@ An alkene has no lone pair, but it has a π bond, whose electrons are loosely he
 
 The arrow starts at the middle of the double bond. One carbon gets the hydrogen, and the other loses its share of the pair and becomes a carbocation. This is the first step of most reactions in Chapter 8.
 
-## Common confusions | why each one is tempting
+## Common confusions | Why each one is tempting
 - **Drawing the arrow from {H+} to the base.** It feels natural to say "the proton goes to the base". But arrows show electrons, not atoms, and the electrons travel the other way.
 - **Forgetting the second arrow.** If a hydrogen gets a new bond, its old one must break.
 - **"A base must be negative."** It only needs a pair to give. Water, ammonia and even ethene are bases.
 
-## [copy] In your notebook | drawings first, then the why
+## [copy] In your notebook | Drawings first, then the why
 ### Proton transfer (wide)
 !draw O{lp 0:2} + [H]Cl{lp 1:3} -> [OH3+]{lp 0:1} + [Cl-]{lp 0:4} | 0:0>1:0 1:0-1>1:1
-arrow 1 :: from the lone pair of the base to H
-arrow 2 :: from the H–A bond to A
-conjugate pair :: differs by one {H+}
+Arrow 1 :: From the lone pair of the base to H
+Arrow 2 :: From the H–A bond to A
+Conjugate pair :: Differs by one {H+}
 ### Words for the partners
-gives a pair :: Lewis base; called nucleophile when it attacks carbon
-takes a pair :: Lewis acid; called electrophile when it is carbon
+Gives a pair :: Lewis base; called nucleophile when it attacks carbon
+Takes a pair :: Lewis acid; called electrophile when it is carbon
 
-## [practice] Check yourself | try first, then open the answer
+## [practice] Check yourself | Try first, then open the answer
 ? Draw the reaction of methylamine, {CH3NH2}, with acetic acid. Show the arrows.
 : The lone pair on nitrogen takes the proton from the O–H, and that bond's electrons stay on oxygen. (The C–H hydrogens are not acidic enough to matter.)
 !draw CN{lp 1:1} + [H]OC(C)=O{lp 1:2} -> C[NH3+] + CC(=O)[O-]{lp 3:3} | 0:1>1:0 1:0-1>1:1

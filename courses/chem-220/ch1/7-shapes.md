@@ -12,11 +12,11 @@ The angles shrink from left to right because a lone pair is held by only one nuc
 !copy
 | Groups | Lone pairs | Shape | Examples |
 |---|---|---|---|
-| 4 | 0 | tetrahedral, 109.5° | {CH4}, {NH4+}, {BF4−} |
-| 4 | 1 | pyramid, about 107° | {NH3}, {H3O+}, {CH3−} |
-| 4 | 2 | bent, about 104.5° | {H2O}, alcohols, ethers |
-| 3 | 0 | flat triangle, 120° | {BF3}, {CH3+}, {CH2O} |
-| 2 | 0 | straight, 180° | {CO2}, HC≡CH, {N3−} |
+| 4 | 0 | Tetrahedral, 109.5° | {CH4}, {NH4+}, {BF4−} |
+| 4 | 1 | Pyramid, about 107° | {NH3}, {H3O+}, {CH3−} |
+| 4 | 2 | Bent, about 104.5° | {H2O}, alcohols, ethers |
+| 3 | 0 | Flat triangle, 120° | {BF3}, {CH3+}, {CH2O} |
+| 2 | 0 | Straight, 180° | {CO2}, HC≡CH, {N3−} |
 
 ## Two shapes to remember
 **A carbocation is flat.** It has three groups and an empty p orbital that stands out above and below. A molecule with a lone pair can come in from either side. That single fact explains half of Chapter 6.
@@ -24,23 +24,23 @@ The angles shrink from left to right because a lone pair is held by only one nuc
 **A carbanion is a pyramid,** because its lone pair is a fourth group.
 
 !draw orbital cation // {R3C+}: flat, with an empty p orbital
-!draw C[CH-]C{lp 1:1} // a carbanion: the lone pair needs room
+!draw C[CH-]C{lp 1:1} // A carbanion: the lone pair needs room
 
 ### Worked example: What shape is formaldehyde, {CH2O}, and what are its angles?
 Carbon has three neighbors and no lone pair, so three groups: flat, with angles near 120°. In detail, the double bond holds four electrons and pushes harder than the two single bonds. So H–C–O is a little more than 120° and H–C–H a little less.
 
-## Common confusions | why each one is tempting
+## Common confusions | Why each one is tempting
 - **Naming the shape after all the groups.** Water has four groups, but the *molecule* is bent, not tetrahedral.
 - **Forgetting lone pairs that the drawing leaves out.** Bond-line formulas rarely show them. Put them back before you predict a shape.
 
-## [copy] In your notebook | what to write down by hand
+## [copy] In your notebook | What to write down by hand
 ### Shapes
-rule :: Groups (neighbors + lone pairs) sit as far apart as possible: 4, 3, 2 give 109.5°, 120°, 180°.
-lone pairs :: take more room: {CH4} 109.5°, {NH3} 107°, {H2O} 104.5°
-{R3C+} :: flat, empty p orbital, open to attack from both sides
-{R3C−} :: pyramid with a lone pair
+Rule :: Groups (neighbors + lone pairs) sit as far apart as possible: 4, 3, 2 give 109.5°, 120°, 180°.
+Lone pairs :: Take more room: {CH4} 109.5°, {NH3} 107°, {H2O} 104.5°
+{R3C+} :: Flat, empty p orbital, open to attack from both sides
+{R3C−} :: Pyramid with a lone pair
 
-## [practice] Check yourself | try first, then open the answer
+## [practice] Check yourself | Try first, then open the answer
 ? Why is {BF3} flat but {NF3} a pyramid?
 : Boron has three groups and no lone pair, so they spread out in a plane. Nitrogen has three bonds *and* a lone pair, so four groups. The lone pair pushes the three N–F bonds down.
 ? Predict the C–O–C angle in dimethyl ether, {CH3OCH3}. Would you expect more or less than in water?

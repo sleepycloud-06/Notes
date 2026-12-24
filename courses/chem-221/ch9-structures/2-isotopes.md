@@ -1,9 +1,9 @@
-# Isotopes and exact masses | Solomons 9.13 · from peaks to a formula
+# Isotopes and exact masses | Solomons 9.13 · From peaks to a formula
 
 ## The peak next to M | Solomons 9.13
 Look closely at a molecular ion, and you find a small companion one unit higher, **M + 1**. It comes from molecules that contain one {^{13}C} atom. In nature 1.1% of all carbon is {^{13}C}. A molecule with one carbon has a 1.1% chance of containing one. With ten carbons there are ten chances: 11%.
 
-!copy number of C ≈ height of (M + 1) in % of M ÷ **1.1**
+!copy Number of C ≈ height of (M + 1) in % of M ÷ **1.1**
 
 ### Worked example: Counting carbons
 M at 100 has a height of 24%, M + 1 at 101 has 1.6%. How many carbons?
@@ -50,7 +50,7 @@ HRMS gives 112.0887. Is it {C8H16}, {C7H12O} or {C6H8O2}?
 
 A quick way to see it: hydrogen lies a little above a whole number and oxygen a little below. So a formula rich in H has a high decimal part, and a formula rich in O has a low one.
 
-## From mass to formula without HRMS | method
+## From mass to formula without HRMS | Method
 1. **Odd or even?** Decide about N.
 2. **M + 2:** decide about Cl, Br, S and subtract them.
 3. **M + 1:** estimate the number of C.
@@ -58,7 +58,7 @@ A quick way to see it: hydrogen lies a little above a whole number and oxygen a 
 5. **Make other candidates.** One O replaces {CH4} (both 16). {C10H8} -> {C9H20} (one C for twelve H) -> {C8H16O} -> {C7H12O2}.
 6. **Count the degrees of unsaturation** and compare with IR and NMR.
 
-## Common confusions | why each one is tempting
+## Common confusions | Why each one is tempting
 - **Dividing M + 1 by 1.1 directly.** First relate it to M, not to the base peak.
 - **"Average mass 35.5."** You will never see a peak at 35.5. You see 35 and 37.
 - **"HRMS identifies the compound."** It gives the formula. All isomers share it.
@@ -68,16 +68,16 @@ A quick way to see it: hydrogen lies a little above a whole number and oxygen a 
 ### Patterns (wide)
 <svg xmlns="http://www.w3.org/2000/svg" width="440" height="120" viewBox="0 0 440 120" role="img" aria-label="Isotope patterns: Cl; Br; Cl_2; Br_2; BrCl" font-size="12" fill="var(--ink)"><path d="M8.8 80L79.2 80" fill="none" stroke="var(--ink)" stroke-width="1.2"/><path d="M35 80L35 20" fill="none" stroke="var(--move)" stroke-width="3"/><path d="M53 80L53 60" fill="none" stroke="var(--move)" stroke-width="3"/><text x="44" y="97" text-anchor="middle" font-size="12.5" font-weight="700">Cl</text><text x="44" y="113" text-anchor="middle" font-size="11.5" fill="var(--muted)">3 : 1</text><path d="M96.8 80L167.2 80" fill="none" stroke="var(--ink)" stroke-width="1.2"/><path d="M123 80L123 20" fill="none" stroke="var(--move)" stroke-width="3"/><path d="M141 80L141 21.2" fill="none" stroke="var(--move)" stroke-width="3"/><text x="132" y="97" text-anchor="middle" font-size="12.5" font-weight="700">Br</text><text x="132" y="113" text-anchor="middle" font-size="11.5" fill="var(--muted)">1 : 1</text><path d="M184.8 80L255.2 80" fill="none" stroke="var(--ink)" stroke-width="1.2"/><path d="M202 80L202 20" fill="none" stroke="var(--move)" stroke-width="3"/><path d="M220 80L220 40" fill="none" stroke="var(--move)" stroke-width="3"/><path d="M238 80L238 73.3" fill="none" stroke="var(--move)" stroke-width="3"/><text x="220" y="97" text-anchor="middle" font-size="12.5" font-weight="700">Cl<tspan dy="3.2" font-size="9.2">2</tspan></text><text x="220" y="113" text-anchor="middle" font-size="11.5" fill="var(--muted)">9 : 6 : 1</text><path d="M272.8 80L343.2 80" fill="none" stroke="var(--ink)" stroke-width="1.2"/><path d="M290 80L290 50" fill="none" stroke="var(--move)" stroke-width="3"/><path d="M308 80L308 20" fill="none" stroke="var(--move)" stroke-width="3"/><path d="M326 80L326 50" fill="none" stroke="var(--move)" stroke-width="3"/><text x="308" y="97" text-anchor="middle" font-size="12.5" font-weight="700">Br<tspan dy="3.2" font-size="9.2">2</tspan></text><text x="308" y="113" text-anchor="middle" font-size="11.5" fill="var(--muted)">1 : 2 : 1</text><path d="M360.8 80L431.2 80" fill="none" stroke="var(--ink)" stroke-width="1.2"/><path d="M378 80L378 35" fill="none" stroke="var(--move)" stroke-width="3"/><path d="M396 80L396 20" fill="none" stroke="var(--move)" stroke-width="3"/><path d="M414 80L414 65" fill="none" stroke="var(--move)" stroke-width="3"/><text x="396" y="97" text-anchor="middle" font-size="12.5" font-weight="700">BrCl</text><text x="396" y="113" text-anchor="middle" font-size="11.5" fill="var(--muted)">3 : 4 : 1</text></svg>
 
-one Cl :: 3 : 1, one Br 1 : 1, two units apart
-one S :: M + 2 about 4.5%
-iodine :: single peak, loss of 127
+One Cl :: 3 : 1, one Br 1 : 1, two units apart
+One S :: M + 2 about 4.5%
+Iodine :: Single peak, loss of 127
 ### Counting carbon
-!copy number of C = (M + 1) ÷ M in % ÷ 1.1
+!copy Number of C = (M + 1) ÷ M in % ÷ 1.1
 ### Exact mass
-gives :: the formula, not the structure
-trend :: much H, high decimals; much O, low decimals
+Gives :: The formula, not the structure
+Trend :: Much H, high decimals; much O, low decimals
 
-## [practice] Check yourself | try first, then open the answer
+## [practice] Check yourself | Try first, then open the answer
 ? M = 150 (40%) and 151 (4.0%). Estimate the number of carbons and give a formula with C, H and O.
 : 4.0 ÷ 40 = 10%, ÷ 1.1 = 9.1: **nine carbons**, 108. The rest is 42: two O (32) and ten H: **{C9H10O2}**.
 ? Describe the molecular ion region of (a) 1-bromobutane (b) 1,2-dichloroethane (c) bromochloromethane.

@@ -1,4 +1,4 @@
-# Exam-style problems | new problems, modelled on your exams and problem sets
+# Exam-style problems | New problems, modelled on your exams and problem sets
 
 ## How to use this section
 Each problem is new, but it has the form, the difficulty and the traps of a real one. The code beside the answer button names its model: **E1-26 4b** is Exam 1, 2026, problem 4b. **F** is the final, **PE** a practice exam and **PS** a problem set. If a problem gives a table of strain values, use that table and nothing else.
@@ -10,9 +10,9 @@ Each problem is new, but it has the form, the difficulty and the traps of a real
 3. Add them up in writing.
 4. Turn the difference into a ratio: 1.36 kcal/mol is 10 to 1.
 ### Names
-every detail counts :: chain length, numbers, *cis* or *trans*, R or S
+Every detail counts :: Chain length, numbers, *cis* or *trans*, R or S
 ### "Why" questions about rings
-name both :: angle strain *and* eclipsed bonds; add a Newman projection
+Name both :: Angle strain *and* eclipsed bonds; add a Newman projection
 
 ## [practice] Problems
 ? Draw: (a) 5-isopropyl-2,2-dimethyloctane, (b) 2-chloro-4-methylcyclohexanone, (c) *trans*-3-hexen-1-ol, (d) *cis*-2-*trans*-5-octadiene. | like E1-26 2a
@@ -32,14 +32,14 @@ name both :: angle strain *and* eclipsed bonds; add a Newman projection
 | 180° | Cl/{CH3} 0.4 | **0.4** |
 | 240° | 1.4 + 1.4 + 1.1 | 3.9 |
 | 300° | {CH3}/{CH3} 0.9 | **0.9** |
-!draw energy 4.6:0° 1.3:60° 3.8:120° 0.4:180° 3.9:240° 0.9:300° 4.6:360° {angle between the two CH3 groups}
+!draw energy 4.6:0° 1.3:60° 3.8:120° 0.4:180° 3.9:240° 0.9:300° 4.6:360° {Angle between the two CH3 groups}
 !draw newman front=CH3,Cl,H back=CH3*,H,H turn=180 // 180°: 0.4
 !draw newman front=CH3,Cl,H back=CH3*,H,H turn=300 // 300°: 0.9
 The difference is 0.5, so the ratio is 10^{0.5/1.36} = **2.3 : 1**.
 ? A cyclohexane has Cl on C1 (up), {CH3} on C3 (up) and {CH3} on C4 (down). Draw both chairs, find the strain of each, and give the ratio at 25 °C. Values, 1,3-diaxial: {CH3}/H 0.9, Cl/H 0.3, Cl/{CH3} 1.2. Gauche: {CH3}/{CH3} 0.9. | like E1-26 4b
 : In one chair all three groups are axial, in the other all are equatorial.
-!draw chair 1u=Cl 3u=CH3 4d=CH3 // all axial: 4.2
-!draw chair flip 1u=Cl 3u=CH3 4d=CH3 // all equatorial: 0.9
+!draw chair 1u=Cl 3u=CH3 4d=CH3 // All axial: 4.2
+!draw chair flip 1u=Cl 3u=CH3 4d=CH3 // All equatorial: 0.9
 **All axial.** On the upper face Cl, the {CH3} of C3 and the H of C5 meet: Cl/{CH3} 1.2 + Cl/H 0.3 + {CH3}/H 0.9. On the lower face the {CH3} of C4 meets two H: 1.8. The two {CH3} groups are anti to each other. Total **4.2**.
 
 **All equatorial.** Only the neighbors on C3 and C4 are gauche: **0.9**.
@@ -51,10 +51,10 @@ The difference is 3.3, so the ratio is 10^{3.3/1.36}, about **270 : 1** for the 
 ? Draw a dimethylcyclohexane whose two chairs are present exactly 1 : 1. Then draw one in which the two chairs differ as much as possible. | like PE1-24 2f
 : **1 : 1:** any isomer with one axial and one equatorial {CH3} in each chair: *cis*-1,2, *trans*-1,3 or *cis*-1,4. **Largest difference:** *cis*-1,3. Both groups equatorial cost nothing, and both axial collide with each other: 3.7 + 0.9 + 0.9 = 5.5 kcal/mol.
 !draw chair 1u=CH3 4u=CH3 // *cis*-1,4: one axial, one equatorial
-!draw chair flip 1u=CH3 4u=CH3 // after the flip: the same again
+!draw chair flip 1u=CH3 4u=CH3 // After the flip: the same again
 ? Draw both chairs of *trans*-1-isopropyl-3-methylcyclohexane and circle the better one. | like E1-26 4a
 : *Trans*-1,3 always has one group axial. The larger isopropyl group takes the equatorial place, so the second chair is better.
-!draw chair 1u=CH(CH3)2 3d=CH3 // isopropyl axial
+!draw chair 1u=CH(CH3)2 3d=CH3 // Isopropyl axial
 !draw chair flip 1u=CH(CH3)2 3d=CH3 // {CH3} axial: **better**
 ? Cyclohexane has no ring strain, but cyclooctane has almost 10 kcal/mol, although an eight-membered ring could easily have angles of 109.5°. Where does the strain come from? | like E1-26 2h
 : Good angles are not enough. In the chair of cyclohexane every bond is also perfectly staggered. An eight-membered ring cannot have both at once: some bonds stay partly eclipsed, and hydrogens on opposite sides of the ring point inward and bump into each other.

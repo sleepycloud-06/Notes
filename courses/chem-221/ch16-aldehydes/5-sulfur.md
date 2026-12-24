@@ -1,9 +1,9 @@
-# Sulfur: a way to {CH2}, and a carbon turned inside out | Solomons 16.7D, Honors · thioacetals and dithianes
+# Sulfur: a way to {CH2}, and a carbon turned inside out | Solomons 16.7D, Honors · Thioacetals and dithianes
 
 ## Thioacetals | Solomons 16.7D
 A thiol, RSH, is the sulfur cousin of an alcohol and a better nucleophile. With acid (often the Lewis acid {BF3}) it does the same as an alcohol, and the result is a **thioacetal**. Dithiols are the usual choice:
 
-!draw O=C1CCCCC1 + SCCS ->{BF3} C1CCC2(CC1)SCCS2{a thioacetal}
+!draw O=C1CCCCC1 + SCCS ->{BF3} C1CCC2(CC1)SCCS2{A thioacetal}
 
 A thioacetal forms more easily than an acetal and is much harder to break. Even aqueous acid leaves it alone. So how do you get rid of the sulfur? There are two ways, and they lead to different places.
 
@@ -16,9 +16,9 @@ The sum of both steps is **C=O to {CH2}**. You know two other ways to do that. W
 !copy
 | Method | Reagents | Conditions | Do not use it with |
 |---|---|---|---|
-| Clemmensen | Zn(Hg), HCl, heat | strong acid | acetals, tertiary alcohols, alkenes that react with acid |
-| Wolff–Kishner | {NH2NH2}, KOH, heat | strong base | halides that eliminate, esters |
-| Thioacetal | 1. {HSCH2CH2SH}, {BF3} 2. Raney Ni | almost neutral | C=C and C≡C, which take up {H2} |
+| Clemmensen | Zn(Hg), HCl, heat | Strong acid | Acetals, tertiary alcohols, alkenes that react with acid |
+| Wolff–Kishner | {NH2NH2}, KOH, heat | Strong base | Halides that eliminate, esters |
+| Thioacetal | 1. {HSCH2CH2SH}, {BF3} 2. Raney Ni | Almost neutral | C=C and C≡C, which take up {H2} |
 
 **Way 2: back to the C=O.** Mercury loves sulfur even more. {HgCl2} in water pulls it out and leaves the C=O.
 
@@ -32,7 +32,7 @@ But suppose that your R′ is easy to get as an *electrophile*, as a primary bro
 
 With two sulfur atoms it works. The hydrogen between them has a p*K*_a of about 31, and butyllithium takes it:
 
-!draw C1CSCSC1{1,3-dithiane; mark 3} ->{BuLi | THF, −30 °C} [CH-]1SCCCS1{nucleophile; mark 0}
+!draw C1CSCSC1{1,3-Dithiane; mark 3} ->{BuLi | THF, −30 °C} [CH-]1SCCCS1{Nucleophile; mark 0}
 
 Sulfur is large, and its electrons are easy to move, so it calms a negative charge next door. The carbon that was once a positive C=O carbon is now a **nucleophile**. Elias Corey and Dieter Seebach, who found this in 1965, called it **umpolung**, German for "reversing the poles".
 
@@ -49,9 +49,9 @@ You have met such reversed carbons before without the name:
 
 | Reagent | Behaves like | Because later |
 |---|---|---|
-| {^−CN} | {^−CO2H} | a nitrile becomes an acid or an aldehyde |
-| {HC≡C^−} | {^−COCH3} | an alkyne and water (Hg^{2+}) give a methyl ketone |
-| dithiane anion | {^−CO–R} | {HgCl2} and water give a ketone |
+| {^−CN} | {^−CO2H} | A nitrile becomes an acid or an aldehyde |
+| {HC≡C^−} | {^−COCH3} | An alkyne and water (Hg^{2+}) give a methyl ketone |
+| Dithiane anion | {^−CO–R} | {HgCl2} and water give a ketone |
 
 ### Worked example: An OH next to a C=O | Honors
 Make 1-hydroxy-1-phenyl-2-butanone, {C6H5CH(OH)–CO–CH2CH3}.
@@ -63,7 +63,7 @@ Cut between the C–OH and the C=O. The C–OH carbon comes from benzaldehyde, s
 
 **A rule to remember:** number the carbons between two oxygen functions. If the distance is 1,3 or 1,5, normal polarity works (Chapters 18 and 19). If it is **1,2 or 1,4**, two positive carbons would have to meet, and one of them must be turned around.
 
-## Common confusions | why each one is tempting
+## Common confusions | Why each one is tempting
 - **Raney nickel gives back the ketone.** It gives {CH2}. The ketone needs {HgCl2} and water.
 - **Raney nickel with an alkene in the molecule.** The alkene is hydrogenated as well.
 - **Taking the H of an aldehyde with BuLi.** BuLi *adds* to the C=O.
@@ -72,16 +72,16 @@ Cut between the C–OH and the C=O. The C–OH carbon comes from benzaldehyde, s
 
 ## [copy] In your notebook
 ### C=O to {CH2}, three ways (wide)
-acid :: Clemmensen, Zn(Hg), HCl
-base :: Wolff–Kishner, {NH2NH2}, KOH, heat
-neutral :: {HSCH2CH2SH}, {BF3}; then Raney Ni
+Acid :: Clemmensen, Zn(Hg), HCl
+Base :: Wolff–Kishner, {NH2NH2}, KOH, heat
+Neutral :: {HSCH2CH2SH}, {BF3}; then Raney Ni
 ### Honors: the reversed carbon (wide)
 !draw C1CSCSC1 ->{1. BuLi / 2. CH3CH2Br} CCC1SCCCS1
 !draw CCC1SCCCS1 ->{1. BuLi / 2. CH3CH2Br} CCC1(CC)SCCCS1 ->{HgCl2 | H2O} CCC(=O)CC
-normal C=O :: carbon +, meets {R−}
-dithiane :: carbon −, meets {R+} (1° halide, epoxide, C=O)
+Normal C=O :: Carbon +, meets {R−}
+Dithiane :: Carbon −, meets {R+} (1° halide, epoxide, C=O)
 
-## [practice] Check yourself | try first, then open the answer
+## [practice] Check yourself | Try first, then open the answer
 ? What are the products? (a) acetophenone + {HSCH2CH2SH}, {BF3} (b) product of (a) + Raney Ni, {H2} (c) product of (a) + {HgCl2}, {H2O}
 : (a) The thioacetal, 2-methyl-2-phenyl-1,3-dithiolane. (b) **Ethylbenzene.** (c) **Acetophenone** again.
 !draw CC1(c2ccccc2)SCCS1 // (a)

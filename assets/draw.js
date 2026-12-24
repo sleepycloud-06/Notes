@@ -316,7 +316,7 @@
     return sheet.svg(text.replace(/\s\|\s\d+:.*$/, '').replace(/(->|<->|<=>|=>)\{([^}]*)\}/g, '$1 ($2)').replace(/\{([^}]*)\}/g, (_, s) => (options(s).caption ? ` (${options(s).caption})` : '')));
   }
 
-  // ---------- Newman projections: newman front=CH3,H,H back=CH3,H,H turn=180 {anti} ----------
+  // ---------- Newman projections: newman front=CH3,H,H back=CH3,H,H turn=180 {Anti} ----------
   const words = (text) => { const inner = /\{([^}]*)\}\s*$/.exec(text); return [text.replace(/\{[^}]*\}\s*$/, '').trim().split(/\s+/).slice(1), inner?.[1] ?? '']; };
   const around = (sheet, x, y, a, s) => { // text just outside the end of a line
     const hot = s.endsWith('*'), t = hot ? s.slice(0, -1) : s, side = cos(a);
@@ -382,12 +382,12 @@
     }
     const floor = max(14, ...sheet.ys) + 8, right = max(...sheet.xs) + 4;
     sheet.line(4, floor, 4, min(...sheet.ys) - 6); sheet.line(4, floor, right, floor);
-    sheet.put(`<text fill="var(--muted)" font-size="${SMALL}" text-anchor="middle" transform="translate(-5 ${f((floor - H) / 2)}) rotate(-90)">${say('energy')}</text>`, [-16, 0]);
-    sheet.text((4 + right) / 2, floor + 16, caption || say('reaction progress'), { size: SMALL, color: 'muted', auto: false });
+    sheet.put(`<text fill="var(--muted)" font-size="${SMALL}" text-anchor="middle" transform="translate(-5 ${f((floor - H) / 2)}) rotate(-90)">${say('Energy')}</text>`, [-16, 0]);
+    sheet.text((4 + right) / 2, floor + 16, caption || say('Reaction progress'), { size: SMALL, color: 'muted', auto: false });
     return sheet.svg(`Energy diagram: ${curves[0].map(([v, s]) => `${s.replace('\\', ' ')} ${v}`).join(', ')}. ${caption}`);
   }
 
-  // ---------- IR spectra: ir 3350 broad strong O–H; 1715 strong C=O {a carboxylic acid} ----------
+  // ---------- IR spectra: ir 3350 broad strong O–H; 1715 strong C=O {A carboxylic acid} ----------
   function ir(text) {
     const sheet = new Sheet(), caption = /\{([^}]*)\}\s*$/.exec(text)?.[1] ?? '', W = 520, H = 120, X = (v) => ((4000 - v) / 3500) * W;
     const bands = text.replace(/^ir\s*/, '').replace(/\{[^}]*\}\s*$/, '').split(';').map((s) => /^\s*(\d+)((?:\s+(?:broad|sharp|strong|medium|weak))*)\s*(.*?)\s*$/.exec(s) ?? fail(`cannot read the band ${s}`)).map((m) => ({ v: +m[1], wide: /broad/.test(m[2]) ? 170 : /sharp/.test(m[2]) ? 13 : 24, deep: /weak/.test(m[2]) ? 0.22 : /medium/.test(m[2]) ? 0.45 : 0.82, label: m[3] }));
@@ -399,7 +399,7 @@
     sheet.line(0, base, W, base); sheet.line(0, 0, 0, base);
     for (const v of [4000, 3500, 3000, 2500, 2000, 1500, 1000, 500]) { sheet.line(X(v), base, X(v), base + 4); sheet.text(X(v), base + 17, String(v), { size: 11, color: 'muted' }); }
     for (const b of bands) if (b.label) { sheet.text(X(b.v), T(b.v) * H + 14, b.label, { size: SMALL, auto: false }); sheet.text(X(b.v), T(b.v) * H + 27, String(b.v), { size: 10.5, color: 'muted' }); }
-    sheet.text(W / 2, base + 34, `${say('wavenumber')} (cm^{−1})`, { size: SMALL, color: 'muted', auto: false });
+    sheet.text(W / 2, base + 34, `${say('Wavenumber')} (cm^{−1})`, { size: SMALL, color: 'muted', auto: false });
     if (caption) sheet.text(W / 2, -8, caption, { size: 13, bold: true, auto: false });
     return sheet.svg(`IR spectrum. ${bands.map((b) => `${b.v} ${b.label}`).join(', ')}. ${caption}`);
   }

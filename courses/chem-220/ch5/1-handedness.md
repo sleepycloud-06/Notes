@@ -1,4 +1,4 @@
-# Left and right | Solomons 5.1–5.6 · what makes a molecule handed
+# Left and right | Solomons 5.1–5.6 · What makes a molecule handed
 
 ## Hands, screws and molecules | Solomons 5.1–5.3
 Hold your hands in front of you, palms facing each other. Each is the mirror image of the other. Now try to put one exactly on top of the other, both palms down. The thumbs point in opposite directions. Your hands are the same in every measurement, and yet they are not the same.
@@ -7,7 +7,7 @@ An object that differs from its mirror image is **chiral** (from the Greek word 
 
 Molecules can be chiral too. Take 2-butanol. Its C2 is bonded to four different things: OH, H, {CH3} and {CH2CH3}. There are exactly two ways to arrange four different things around a tetrahedron, and they are mirror images:
 
-!draw CC[C@@](C)([H])O{one 2-butanol; show 2} + CC[C@](C)([H])O{its mirror image; show 2}
+!draw CC[C@@](C)([H])O{One 2-butanol; show 2} + CC[C@](C)([H])O{Its mirror image; show 2}
 !cap Turn the right one however you like: you can never make all four groups match the left one.
 
 Two molecules that are mirror images but not identical are called **enantiomers**.
@@ -27,7 +27,7 @@ A carbon with four different groups is a **chiral center** (also called a stereo
 2. Cross out all sp^2 and sp carbons. They do not have four groups.
 3. Look at what is left, and compare the four groups *as whole pieces*, not just the first atom.
 
-!draw CC(C)O{no: two CH3 groups} + CCC(C)O{tag 2:*} + CC1CCCCC1{no: both ways around the ring are the same} + O=C1CCCC(C)C1{tag 5:*}
+!draw CC(C)O{No: two CH3 groups} + CCC(C)O{tag 2:*} + CC1CCCCC1{No: both ways around the ring are the same} + O=C1CCCC(C)C1{tag 5:*}
 !cap The asterisk marks the chiral center.
 
 Rings need a careful look. Start at the carbon and walk around the ring in both directions. If you meet the same things in the same order, the two ring paths count as identical groups. In methylcyclohexane they do. In 3-methylcyclohexanone one path reaches the C=O sooner than the other, so they differ.
@@ -40,29 +40,29 @@ If you can cut a molecule into two halves that mirror each other, it is achiral.
 ## Why it matters | Solomons 5.5
 Your body is built from chiral pieces, all of one hand. A glove fits only one hand, and in the same way a chiral receptor fits only one enantiomer well. Carvone is a harmless example. One enantiomer smells of spearmint, the other of caraway, the spice in rye bread:
 
-!draw CC(=C)[C@@H]1CC=C(C)C(=O)C1{spearmint} + CC(=C)[C@H]1CC=C(C)C(=O)C1{caraway}
+!draw CC(=C)[C@@H]1CC=C(C)C(=O)C1{Spearmint} + CC(=C)[C@H]1CC=C(C)C(=O)C1{Caraway}
 
 With medicines the difference can be serious. Often one enantiomer does the work, while the other does nothing or something unwanted.
 
-## Common confusions | why each one is tempting
+## Common confusions | Why each one is tempting
 - **"Enantiomers are the same molecule seen from behind."** If turning the drawing makes them match, they were never enantiomers. Enantiomers do not match in any orientation.
 - **Comparing only the first atoms.** C2 of 2-butanol has two carbons attached, {CH3} and {CH2CH3}. They are different groups.
 - **"A chiral molecule needs a chiral center."** Nearly always true in this course, but not quite. See the last card of section 5.
 
-## [copy] In your notebook | drawings first, then the why
+## [copy] In your notebook | Drawings first, then the why
 ### Enantiomers
-!draw CC[C@@](C)([H])O{show 2} + CC[C@](C)([H])O{mirror image; show 2}
-chiral :: not identical to its mirror image
-enantiomers :: a pair of such mirror images
-chiral center :: a carbon with four different groups
-never :: {CH3}, {CH2}, sp^2, sp, N with a lone pair
+!draw CC[C@@](C)([H])O{show 2} + CC[C@](C)([H])O{Mirror image; show 2}
+Chiral :: Not identical to its mirror image
+Enantiomers :: A pair of such mirror images
+Chiral center :: A carbon with four different groups
+Never :: {CH3}, {CH2}, sp^2, sp, N with a lone pair
 ### Tree
-constitutional isomers :: connected differently
-stereoisomers :: same connections, different in space
-– enantiomers :: mirror images
-– diastereomers :: not mirror images
+Constitutional isomers :: Connected differently
+Stereoisomers :: Same connections, different in space
+– enantiomers :: Mirror images
+– diastereomers :: Not mirror images
 
-## [practice] Check yourself | try first, then open the answer
+## [practice] Check yourself | Try first, then open the answer
 ? How many chiral centers does each have: 3-methylpentane, 3-methylhexane, 1-bromo-1-chloroethane?
 : 3-Methylpentane: none, because C3 has two ethyl groups. 3-Methylhexane: one, because C3 has H, {CH3}, ethyl and propyl. 1-Bromo-1-chloroethane: one, because C1 has H, {CH3}, Br and Cl.
 ? Find the chiral centers in menthol.

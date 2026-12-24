@@ -1,4 +1,4 @@
-# Grignard reagents and C=O: building alcohols | Solomons 12.7C–12.8 · count the H atoms on the carbonyl carbon
+# Grignard reagents and C=O: building alcohols | Solomons 12.7C–12.8 · Count the H atoms on the carbonyl carbon
 
 ## The reaction | Solomons 12.7C
 !draw C[Mg]Br + CC(C)=O{lp 3:2} -> CC(C)(C)[O-]{+MgBr ; lp 4:3} | 0:0-1>1:1 1:1-3>1:3
@@ -10,12 +10,12 @@ The electrons of the C–Mg bond attack the carbonyl carbon. Magnesium goes to o
 !copy
 | Carbonyl compound | H atoms on its C=O | Alcohol after {H3O+} |
 |---|---|---|
-| formaldehyde, {H2C=O} | 2 | **primary**, one C longer |
-| other aldehydes, RCHO | 1 | **secondary** |
-| ketones, {R2C=O} | 0 | **tertiary** |
-| esters, {RCO2R′} | – | **tertiary, with two equal groups** (2 RMgX) |
-| oxirane | – | primary, two C longer |
-| {CO2} | – | carboxylic acid, one C longer |
+| Formaldehyde, {H2C=O} | 2 | **Primary**, one C longer |
+| Other aldehydes, RCHO | 1 | **Secondary** |
+| Ketones, {R2C=O} | 0 | **Tertiary** |
+| Esters, {RCO2R′} | – | **Tertiary, with two equal groups** (2 RMgX) |
+| Oxirane | – | Primary, two C longer |
+| {CO2} | – | Carboxylic acid, one C longer |
 
 !draw Br[Mg]C1CCCCC1 + C=O ->{1. Et2O / 2. H3O^+} OCC1CCCCC1
 !draw C[Mg]Br + CCC=O ->{1. Et2O / 2. H3O^+} CCC(C)O
@@ -27,7 +27,7 @@ The last line of the table belongs to Chapter 17, but learn it now: solid carbon
 The story is the same as with {LiAlH4}. First an addition, then a leaving group goes, and the ketone that appears is *more* reactive than the ester:
 
 !draw C[Mg]Br + COC(=O)c1ccccc1{lp 3:2} -> COC(C)([O-])c1ccccc1{lp 4:3} ->{− CH3O^−} CC(=O)c1ccccc1 | 0:0-1>1:2 1:2-3>1:3 2:4>2:2-4 2:2-1>2:1
-!draw CC(=O)c1ccccc1{ketone, more reactive} ->{1. CH3MgBr / 2. H3O^+} CC(C)(O)c1ccccc1
+!draw CC(=O)c1ccccc1{Ketone, more reactive} ->{1. CH3MgBr / 2. H3O^+} CC(C)(O)c1ccccc1
 
 So write **2 equivalents (or excess) of RMgX** and draw *two* identical groups on the product. The {OR′} part of the ester leaves as an alcohol. A **lactone**, a ring ester, gives a diol, because its {OR′} part is still attached at the other end:
 
@@ -44,7 +44,7 @@ Real Grignard reagents work in teams. One magnesium sits on the oxygen as a *Lew
 
 This explains two things. Hindered ketones react slowly, because two bulky reagents must meet at one place. And cerium salts, which are strong Lewis acids and weak bases, help so much (section 8).
 
-## Common confusions | why each one is tempting
+## Common confusions | Why each one is tempting
 - **Stopping at the ketone with an ester.** The ketone is more reactive than the ester. It never survives.
 - **Three groups from an ester.** Two come from the reagent, one was there already.
 - **Losing the carbon of the C=O.** It becomes the C–OH carbon. Number it in your drawing.
@@ -58,12 +58,12 @@ This explains two things. Hindered ketones react slowly, because two bulky reage
 RCHO :: 2° alcohol
 {R2C=O} :: 3° alcohol
 {RCO2R′} :: 3° alcohol with two equal R; 2 equiv.
-oxirane :: 1° alcohol (+2 C)
+Oxirane :: 1° alcohol (+2 C)
 {CO2} :: {RCO2H}
 ### Ester (wide)
 !draw COC(=O)c1ccccc1 ->{CH3MgBr | − CH3O^−} CC(=O)c1ccccc1 ->{1. CH3MgBr / 2. H3O^+} CC(C)(O)c1ccccc1
 
-## [practice] Check yourself | try first, then open the answer
+## [practice] Check yourself | Try first, then open the answer
 ? Isobutylmagnesium bromide is treated with (a) formaldehyde (b) acetaldehyde (c) acetone (d) methyl acetate (excess of the Grignard reagent), each followed by {H3O+}. Name the class of the alcohol and draw it.
 : (a) 1°: 3-methyl-1-butanol. (b) 2°: 4-methyl-2-pentanol. (c) 3°: 2,4-dimethyl-2-pentanol. (d) 3°, with two isobutyl groups: 2,4,6-trimethyl-4-heptanol.
 !draw CC(C)CCO // (a)

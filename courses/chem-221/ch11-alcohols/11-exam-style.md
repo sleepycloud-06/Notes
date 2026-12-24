@@ -1,19 +1,19 @@
-# Exam-style problems | new problems, modelled on the textbook
+# Exam-style problems | New problems, modelled on the textbook
 
 ## How to use this section
 Each problem has the form of an end-of-chapter problem in Solomons, whose number stands beside the answer button (**S11.38** is problem 11.38). The compounds are new. Draw every product with wedges, and write "racemic" or "*meso*" where it belongs. In syntheses, put the reagents over the arrow and draw the product of every step.
 
 ## [copy] What a full answer contains
 ### Products
-configuration :: retained when O–H breaks, inverted when C–O breaks by S_N2
-epoxides :: say which carbon, and draw *trans*
-excess HBr :: every alkyl–O bond breaks, aryl–O never
+Configuration :: Retained when O–H breaks, inverted when C–O breaks by S_N2
+Epoxides :: Say which carbon, and draw *trans*
+Excess HBr :: Every alkyl–O bond breaks, aryl–O never
 ### Mechanisms
 1. In acid: no RO^−. In base: no {ROH2+}.
 2. Show the leaving group (water, TsO^−, phosphorus) before it leaves.
 3. Attack from behind, drawn from behind.
 ### Syntheses
-OH in the way? :: protect it, or make the alkoxide on purpose
+OH in the way? :: Protect it, or make the alkoxide on purpose
 
 ## [practice] Problems
 ? Give the product of (*S*)-2-pentanol with each set of reagents, with its configuration: (a) NaH, then {CH3CH2Br} (b) {PBr3} (c) TsCl, pyridine, then NaCN (d) {SOCl2}, pyridine (e) {POCl3}, pyridine. | like S11.38
@@ -44,7 +44,7 @@ OH in the way? :: protect it, or make the alkoxide on purpose
 For the other one use {Br2} and water, then NaOH: now bromine takes the convex face, and oxygen comes from inside.
 ? *trans*-2-(Ethylthio)cyclohexanol and {SOCl2} (no base) give *trans*-2-(ethylthio)cyclohexyl chloride. A normal S_N2 would give *cis*. Explain with a mechanism. | Honors, like S11.59
 : The OH becomes a chlorosulfite. Before chloride can attack, the sulfur next door pushes it out from behind. A bridged sulfonium ion forms (first inversion). Chloride opens it from the opposite side (second inversion): **net retention**.
-!draw CCS[C@H]1CCCC[C@@H]1O ->{SOCl2} CC[S+]1C2CCCCC12 ->{Cl^−} CCS[C@H]1CCCC[C@@H]1Cl{trans, racemic}
+!draw CCS[C@H]1CCCC[C@@H]1O ->{SOCl2} CC[S+]1C2CCCCC12 ->{Cl^−} CCS[C@H]1CCCC[C@@H]1Cl{Trans, racemic}
 ? Mephenesin, a muscle relaxant, is made in two steps from 2-methylphenol and epichlorohydrin, {ClCH2}–CH–{CH2} with an epoxide on the last two carbons. Step 1 is NaOH, step 2 is {H3O+}. Give both structures and say why step 1 gives an epoxide again. | like S11.43
 : The phenoxide opens the epoxide at its {CH2}. The alkoxide that forms sits next to {CH2Cl} and closes a new epoxide by pushing out chloride. Then acid and water open this epoxide to the diol.
 !draw Cc1ccccc1O + ClCC1CO1 ->{NaOH} Cc1ccccc1OCC1CO1

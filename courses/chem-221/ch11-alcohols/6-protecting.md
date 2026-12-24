@@ -1,4 +1,4 @@
-# Breaking ethers, and protecting groups | Solomons 11.12E–F, 11.13 · putting an OH to sleep
+# Breaking ethers, and protecting groups | Solomons 11.12E–F, 11.13 · Putting an OH to sleep
 
 ## Ethers are hard to break | Solomons 11.13
 Ethers survive bases, nucleophiles, oxidizing and reducing agents. That is why they make good solvents. Only one common reagent opens them: hot, concentrated **HBr or HI** (HCl is too weak a nucleophile).
@@ -38,18 +38,18 @@ And why can silicon be attacked at all, with four groups around it? It is a larg
 
 TBS prefers primary alcohols. A secondary one reacts more slowly, a tertiary one hardly at all. So you can often protect only one of two OH groups.
 
-## A set of keys | Honors · orthogonal protection
+## A set of keys | Honors · Orthogonal protection
 In a molecule with several OH groups you want different covers, each with its own key. If each can be removed without touching the others, the set is called **orthogonal**.
 
 !copy
 | Group | On with | Off with | Survives |
 |---|---|---|---|
-| TBS, –{Si(CH3)2C(CH3)3} | TBSCl, imidazole | {F−}, or acid | bases, RMgX, oxidants |
-| Benzyl, –{CH2C6H5} (Bn) | NaH, BnBr | {H2}, Pd/C | acids, bases, RMgX, {F−} |
-| THP | dihydropyran, acid | acid and water | bases, RMgX, {F−} |
-| MOM, –{CH2OCH3} | {CH3OCH2Cl}, base | strong acid | bases, RMgX, {F−}, {H2} |
-| *tert*-Butyl | isobutylene, acid | strong acid | bases, RMgX |
-| Acetyl, –{COCH3} | {Ac2O}, pyridine | {K2CO3}, {CH3OH} | mild acids, {H2}, oxidants |
+| TBS, –{Si(CH3)2C(CH3)3} | TBSCl, imidazole | {F−}, or acid | Bases, RMgX, oxidants |
+| Benzyl, –{CH2C6H5} (Bn) | NaH, BnBr | {H2}, Pd/C | Acids, bases, RMgX, {F−} |
+| THP | Dihydropyran, acid | Acid and water | Bases, RMgX, {F−} |
+| MOM, –{CH2OCH3} | {CH3OCH2Cl}, base | Strong acid | Bases, RMgX, {F−}, {H2} |
+| *tert*-Butyl | Isobutylene, acid | Strong acid | Bases, RMgX |
+| Acetyl, –{COCH3} | {Ac2O}, pyridine | {K2CO3}, {CH3OH} | Mild acids, {H2}, oxidants |
 
 THP and MOM are **acetals**, two ether oxygens on one carbon. Chapter 16 explains why acid opens them so easily while a normal ether survives.
 
@@ -64,7 +64,7 @@ A diol has a primary and a secondary OH. Oxidize only the secondary one to a ket
 
 Protect the less crowded OH, do the reaction on the other one, take the cover off. Three steps instead of one, but a single product.
 
-## Common confusions | why each one is tempting
+## Common confusions | Why each one is tempting
 - **Cleaving an ether with NaBr or NaOH.** Without strong acid nothing leaves.
 - **Phenol and a second equivalent of HBr giving bromobenzene.** The aryl–O bond does not break.
 - **Taking off a silyl group with chloride.** It must be fluoride (or acid).
@@ -76,14 +76,14 @@ Protect the less crowded OH, do the reaction on the other one, take the cover of
 !draw CC[OH+]CC + [Br-] -> CCBr + CCO
 {CH3}, 1° :: S_N2, less crowded carbon
 3°, benzylic :: S_N1, breaks first
-aryl–O :: never breaks, gives a phenol
+Aryl–O :: Never breaks, gives a phenol
 ### Protect an OH (wide)
 <svg xmlns="http://www.w3.org/2000/svg" width="489" height="49" viewBox="-6 -21.8 488.2 48" role="img" aria-label="CCCO -&gt; (TBSCl | imidazole) CCCOTBS -&gt; (Bu4N+ F−) CCCO"><path class="bond-0 atom-0 atom-1" d="M87.3,-10 L63.1,4" style="fill:none;stroke:var(--ink);stroke-width:1.5px;"></path><path class="bond-1 atom-1 atom-2" d="M63.1,4 L38.8,-10" style="fill:none;stroke:var(--ink);stroke-width:1.5px;"></path><path class="bond-2 atom-2 atom-3" d="M38.8,-10 L21.5,0" style="fill:none;stroke:var(--ink);stroke-width:1.5px;"></path><text class="atom-3" fill="var(--ink)" font-size="14" x="14.6" dx="-14.6" y="9">HO</text><path class="bond-3 atom-4 atom-5" d="M289.8,-10 L265.5,4" style="fill:none;stroke:var(--ink);stroke-width:1.5px;"></path><path class="bond-4 atom-5 atom-6" d="M265.5,4 L241.3,-10" style="fill:none;stroke:var(--ink);stroke-width:1.5px;"></path><path class="bond-5 atom-6 atom-7" d="M241.3,-10 L223.9,0" style="fill:none;stroke:var(--ink);stroke-width:1.5px;"></path><text class="atom-7" fill="var(--ink)" font-size="14" x="217" dx="-33.3" y="9">TBSO</text><path class="bond-6 atom-8 atom-9" d="M476.2,-10 L451.9,4" style="fill:none;stroke:var(--ink);stroke-width:1.5px;"></path><path class="bond-7 atom-9 atom-10" d="M451.9,4 L427.7,-10" style="fill:none;stroke:var(--ink);stroke-width:1.5px;"></path><path class="bond-8 atom-10 atom-11" d="M427.7,-10 L410.4,0" style="fill:none;stroke:var(--ink);stroke-width:1.5px;"></path><text class="atom-11" fill="var(--ink)" font-size="14" x="403.4" dx="-14.6" y="9">HO</text><line stroke="var(--ink)" stroke-width="1.25" x1="101.3" y1="0" x2="165.7" y2="0"></line><path d="M169.7,0 l-8,-3.4 l2,3.4 l-2,3.4 Z" fill="var(--ink)"></path><text fill="var(--ink)" font-size="12.3" text-anchor="middle" x="135.5" y="-6">TBSCl</text><text fill="var(--ink)" font-size="12.3" text-anchor="middle" x="135.5" y="16.5">imidazole</text><line stroke="var(--ink)" stroke-width="1.25" x1="303.8" y1="0" x2="370.9" y2="0"></line><path d="M374.9,0 l-8,-3.4 l2,3.4 l-2,3.4 Z" fill="var(--ink)"></path><text fill="var(--ink)" font-size="12.3" text-anchor="middle" x="339.3" y="-6">Bu<tspan baseline-shift="sub" font-size="72%">4</tspan>N<tspan baseline-shift="super" font-size="72%">+</tspan> F<tspan baseline-shift="super" font-size="72%">−</tspan></text></svg>
 
-when :: before strong bases, alkynides, RMgX
-why {F−} :: Si–F is extremely strong
+When :: Before strong bases, alkynides, RMgX
+Why {F−} :: Si–F is extremely strong
 
-## [practice] Check yourself | try first, then open the answer
+## [practice] Check yourself | Try first, then open the answer
 ? Predict the products with excess hot HBr: (a) dipropyl ether (b) anisole (c) tetrahydrofuran (d) benzyl phenyl ether.
 : (a) Two **1-bromopropane**. (b) **Bromomethane and phenol**. (c) The ring opens and both ends become bromides: **1,4-dibromobutane**. (d) **Benzyl bromide and phenol**.
 ? Turn 4-bromo-1-butanol into 5-hexyn-1-ol. Why does the direct reaction with sodium acetylide fail?

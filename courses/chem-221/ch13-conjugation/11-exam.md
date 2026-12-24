@@ -1,23 +1,23 @@
-# Exam-style problems | modelled on Solomons, Chapter 13 · resonance, 1,2/1,4, UV, Diels–Alder
+# Exam-style problems | Modelled on Solomons, Chapter 13 · Resonance, 1,2/1,4, UV, Diels–Alder
 
 ## How to use this section
 Each problem is new, but built like a problem at the end of Chapter 13. The code shows which one: `like S13.42` means problem 13.42. Work with a pencil: for a Diels–Alder product the drawing *is* the answer. Problem sets for Chem 221 that can be seen online ask for exactly these skills: HOMO and LUMO of a diene, the endo product, and barriers of rotation.
 
 ## [copy] What a full answer contains
 ### Diels–Alder
-s-cis :: draw the diene that way first
-wedges :: outside and endo on one face
-chirality :: "racemic" or "*meso*"
-regio :: "ortho" or "para", with a reason
+s-cis :: Draw the diene that way first
+Wedges :: Outside and endo on one face
+Chirality :: "racemic" or "*meso*"
+Regio :: "ortho" or "para", with a reason
 ### Addition to dienes
-cation :: both resonance forms, with arrows
-control :: say *kinetic* or *thermodynamic* and compare hills or products
+Cation :: Both resonance forms, with arrows
+Control :: Say *kinetic* or *thermodynamic* and compare hills or products
 ### Orbitals
-nodes :: ψ_k has k − 1; mark HOMO and LUMO
+Nodes :: ψ_k has k − 1; mark HOMO and LUMO
 
 ## [practice] Problems
 ? Draw the main product, with stereochemistry. (a) 2,3-dimethylbutadiene + dimethyl maleate (b) cyclopentadiene + dimethyl fumarate (c) (2*E*,4*E*)-2,4-hexadiene + dimethyl maleate (d) 1,3-cyclohexadiene + dimethyl acetylenedicarboxylate | like S13.42
-: (a) *cis*, *meso*. (b) One ester endo, one exo: *trans*, racemic. (c) All four groups on one face, *meso*. (d) A bicycle with two C=C.
+: (a) *Cis*, *meso*. (b) One ester endo, one exo: *trans*, racemic. (c) All four groups on one face, *meso*. (d) A bicycle with two C=C.
 !draw COC(=O)[C@H]1CC(C)=C(C)C[C@H]1C(=O)OC // (a)
 !draw COC(=O)[C@H]1[C@H](C(=O)OC)[C@H]2C=C[C@@H]1C2 // (b)
 !draw COC(=O)[C@@H]1[C@H](C(=O)OC)[C@H](C)C=C[C@@H]1C // (c)
@@ -30,7 +30,7 @@ nodes :: ψ_k has k − 1; mark HOMO and LUMO
 (b) −78 °C: Br on the tertiary carbon, next to the new H (1,2-product). 40 °C: the 1,4-product, whose C=C has three alkyl groups.
 !draw C=CC1(Br)CCCCC1{1,2: cold} + BrCC=C1CCCCC1{1,4: warm}
 (c) The cation in the middle. A lower hill to the 1,2-product, a higher hill to the deeper 1,4-product.
-<svg xmlns="http://www.w3.org/2000/svg" width="440" height="230" viewBox="0 0 440 230" role="img" aria-label="From the allylic cation in the middle, the hill to the 1,2-product on the left is lower, but the 1,4-product on the right lies deeper" font-size="12.5" fill="var(--ink)"><path d="M42 158H60C93.3 158 100.7 50 134 50C170 50 178 84 214 84H232" fill="none" stroke="var(--arrow)" stroke-width="2.2" stroke-linejoin="round"/><path d="M196 84H214C251.8 84 260.2 30 298 30C334.9 30 343.1 186 380 186H398" fill="none" stroke="var(--move)" stroke-width="2.2" stroke-linejoin="round"/><text x="214" y="104" text-anchor="middle" font-size="12" font-weight="700">allylic cation</text><text x="214" y="119" text-anchor="middle" font-size="12" font-weight="700">+ Br<tspan dy="-4.3" font-size="8.9">−</tspan></text><text x="60" y="178" text-anchor="middle" font-size="12" fill="var(--arrow)" font-weight="700">1,2-product</text><text x="60" y="193" text-anchor="middle" font-size="12" fill="var(--arrow)" font-weight="700">made faster</text><text x="380" y="206" text-anchor="middle" font-size="12" fill="var(--move)" font-weight="700">1,4-product</text><text x="380" y="221" text-anchor="middle" font-size="12" fill="var(--move)" font-weight="700">more stable</text><text x="134" y="40" text-anchor="middle" font-size="11.5" fill="var(--arrow)">lower hill</text><text x="298" y="20" text-anchor="middle" font-size="11.5" fill="var(--move)">higher hill</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="230" viewBox="0 0 440 230" role="img" aria-label="From the allylic cation in the middle, the hill to the 1,2-product on the left is lower, but the 1,4-product on the right lies deeper" font-size="12.5" fill="var(--ink)"><path d="M42 158H60C93.3 158 100.7 50 134 50C170 50 178 84 214 84H232" fill="none" stroke="var(--arrow)" stroke-width="2.2" stroke-linejoin="round"/><path d="M196 84H214C251.8 84 260.2 30 298 30C334.9 30 343.1 186 380 186H398" fill="none" stroke="var(--move)" stroke-width="2.2" stroke-linejoin="round"/><text x="214" y="104" text-anchor="middle" font-size="12" font-weight="700">Allylic cation</text><text x="214" y="119" text-anchor="middle" font-size="12" font-weight="700">+ Br<tspan dy="-4.3" font-size="8.9">−</tspan></text><text x="60" y="178" text-anchor="middle" font-size="12" fill="var(--arrow)" font-weight="700">1,2-Product</text><text x="60" y="193" text-anchor="middle" font-size="12" fill="var(--arrow)" font-weight="700">made faster</text><text x="380" y="206" text-anchor="middle" font-size="12" fill="var(--move)" font-weight="700">1,4-Product</text><text x="380" y="221" text-anchor="middle" font-size="12" fill="var(--move)" font-weight="700">more stable</text><text x="134" y="40" text-anchor="middle" font-size="11.5" fill="var(--arrow)">Lower hill</text><text x="298" y="20" text-anchor="middle" font-size="11.5" fill="var(--move)">Higher hill</text></svg>
 
 ? Order these dienes by speed with maleic anhydride and explain in one sentence each: 1,3-butadiene, 2-methoxybutadiene, cyclopentadiene, 3-methylenecyclohexene, (2*Z*,4*Z*)-2,4-hexadiene. | like S13.39
 : **Cyclopentadiene** (fixed s-cis) > **2-methoxybutadiene** (a donor lifts the HOMO) > **butadiene** > **(2*Z*,4*Z*)-hexadiene** (two {CH3} groups inside, almost no s-cis form) > **3-methylenecyclohexene** (fixed s-trans, cannot react).
@@ -39,7 +39,7 @@ nodes :: ψ_k has k − 1; mark HOMO and LUMO
 !draw C=CC1=CCCCC1{P} + C=CC1CCC=CC1{Q}
 ? (2*E*,4*E*)-1-Chloro-2,4-hexadiene is dissolved in warm water. (a) Draw all resonance structures of the cation. (b) Which is the best one? (c) Draw the three alcohols. Which one should be the main product after a long time in acid? | like S13.31, 13.57
 : (a) The charge can sit on C1, C3 and C5. (b) On C5 it is secondary and the two C=C are conjugated.
-!draw C/C=C/C=C/[CH2+] <-> C/C=C/[CH+]C=C <-> C[CH+]/C=C/C=C{best}
+!draw C/C=C/C=C/[CH2+] <-> C/C=C/[CH+]C=C <-> C[CH+]/C=C/C=C{Best}
 (c) Attack at C1, C3 or C5. After a long time (equilibrium) the *conjugated* dienes win. Of these, 2,4-hexadien-1-ol has the more substituted C=C bonds and is the main product.
 !draw C/C=C/C=C/CO{C1} + C/C=C/C(O)C=C{C3} + CC(O)/C=C/C=C{C5}
 ? Work backwards. (a) A diene A and ethyl acrylate give B. {O3}, then {(CH3)2S} turn B into {CH3COCH2CH(CO2C2H5)CH2CH2COCH3}. What are A and B? (b) A hydrocarbon D, {C9H14}, turns into its isomer C when it is heated alone. {H2} and a catalyst turn D into nonane. C takes up only one {H2}. Suggest D and C. | like S13.49 · (b) Honors

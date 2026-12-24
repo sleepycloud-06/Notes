@@ -1,4 +1,4 @@
-# Two ways to add, and a balance | Solomons 16.1–16.3, 16.6 · which nucleophile needs which conditions
+# Two ways to add, and a balance | Solomons 16.1–16.3, 16.6 · Which nucleophile needs which conditions
 
 ## What is new in this chapter | Solomons 16.6
 Hydride and Grignard reagents are so strong that they add once and for all. The nucleophiles of this chapter are weaker: water, alcohols, amines, cyanide. What can enter can also leave again. So most reactions here are **equilibria**, and you will often ask two questions: *what forms?* and *how do I push it to the end?*
@@ -9,14 +9,14 @@ The first step is always the same. The nucleophile makes a bond to the carbon, a
 | Nucleophile | First product | What happens next | In the end |
 |---|---|---|---|
 | # It stays |
-| {H−}, {R−} | alkoxide | takes {H+} | alcohol (Chapter 12) |
-| {^−CN} | alkoxide | takes {H+} | cyanohydrin |
+| {H−}, {R−} | Alkoxide | Takes {H+} | Alcohol (Chapter 12) |
+| {^−CN} | Alkoxide | Takes {H+} | Cyanohydrin |
 | # Water leaves |
-| ROH | hemiacetal | loses {H2O}, second ROH adds | acetal |
-| {RNH2} | amino alcohol | loses {H2O} | imine, C=N |
-| {R2NH} | amino alcohol | loses {H2O}, with an H from C | enamine, C=C–N |
+| ROH | Hemiacetal | Loses {H2O}, second ROH adds | Acetal |
+| {RNH2} | Amino alcohol | Loses {H2O} | Imine, C=N |
+| {R2NH} | Amino alcohol | Loses {H2O}, with an H from C | Enamine, C=C–N |
 | # The oxygen leaves with phosphorus |
-| {R2C=PPh3} | ring of four | loses {Ph3P=O} | alkene, C=C |
+| {R2C=PPh3} | Ring of four | Loses {Ph3P=O} | Alkene, C=C |
 
 Come back to this table after every section. It is the whole chapter.
 
@@ -27,12 +27,12 @@ Come back to this table after every section. It is the whole chapter.
 
 These old names are used every day:
 
-!draw [H]C([H])=O // formaldehyde
-!draw CC=O // acetaldehyde
-!draw O=Cc1ccccc1 // benzaldehyde
-!draw CC(C)=O // acetone
-!draw CC(=O)c1ccccc1 // acetophenone
-!draw O=C(c1ccccc1)c1ccccc1 // benzophenone
+!draw [H]C([H])=O // Formaldehyde
+!draw CC=O // Acetaldehyde
+!draw O=Cc1ccccc1 // Benzaldehyde
+!draw CC(C)=O // Acetone
+!draw CC(=O)c1ccccc1 // Acetophenone
+!draw O=C(c1ccccc1)c1ccccc1 // Benzophenone
 
 **Boiling points** lie in the middle: butane −0.5 °C, propanal 49 °C, acetone 56 °C, 1-propanol 97 °C. The C=O dipoles attract each other, but there is no O–H for hydrogen bonds. Water, however, can give its H to the oxygen, so small aldehydes and ketones mix with water.
 
@@ -55,11 +55,11 @@ You can measure this with the simplest nucleophile, water. It gives a **hydrate*
 
 | Compound | As hydrate | Why |
 |---|---|---|
-| acetone | 0.1% | two alkyl groups |
-| benzaldehyde | about 1% | the C=O is conjugated with the ring and would lose that |
-| acetaldehyde | about 50% | one alkyl group |
-| formaldehyde | 99.9% | none |
-| chloral, {CCl3CHO} | almost 100% | three Cl pull electrons away |
+| Acetone | 0.1% | Two alkyl groups |
+| Benzaldehyde | About 1% | The C=O is conjugated with the ring and would lose that |
+| Acetaldehyde | About 50% | One alkyl group |
+| Formaldehyde | 99.9% | None |
+| Chloral, {CCl3CHO} | Almost 100% | Three Cl pull electrons away |
 
 Usually a hydrate cannot be isolated: when the water goes, so does the hydrate. Chloral hydrate is an exception, a solid that you can hold in your hand.
 
@@ -70,12 +70,12 @@ The carbon of a C=O wants 120°, but the ring allows only 60°. After the additi
 ## An exchange you cannot see | Honors
 Put acetone into water that contains heavy oxygen, {H2^{18}O}, and add a drop of acid. Nothing seems to happen, and the NMR spectrum shows only acetone. But a mass spectrum tells another story: the molecular ion moves from 58 to 60.
 
-!draw CC(C)=O + O{heavy water; mark 0} <=>{H^+} CC(C)(O)O{hydrate; mark 4} <=>{H^+} CC(C)=O{mark 3} + O{normal water}
+!draw CC(C)=O + O{Heavy water; mark 0} <=>{H^+} CC(C)(O)O{Hydrate; mark 4} <=>{H^+} CC(C)=O{mark 3} + O{Normal water}
 !cap The marked oxygen is ^{18}O.
 
 The hydrate has two OH groups that are equal except for the label. When it falls apart, either one can leave. Only 0.1% of the ketone is hydrate at any moment, but every molecule has its turn. Remember this for later: *a species that you never see can still carry the whole reaction.*
 
-## Common confusions | why each one is tempting
+## Common confusions | Why each one is tempting
 - **"More acid is always faster."** Acid helps the C=O but also takes the lone pair of a basic nucleophile such as an amine. Section 6 shows the compromise.
 - **"More reactive means less product."** For alkenes and cations you learned that reactive species are unstable. Here the unstable partner is the *starting material*, so aldehydes win in speed and in yield.
 - **Benzaldehyde and phenylacetaldehyde.** The first has CHO directly on the ring, the second has a {CH2} in between.
@@ -87,14 +87,14 @@ The hydrate has two OH groups that are equal except for the label. When it falls
 ### Weak nucleophile: first {H+}, then Nu (wide)
 !draw CO{lp 1:2} + CC(C)=[OH+]{lp 3:1} -> CC(C)(O)[OH+]C{lp 3:2} ->{− H^+} CC(C)(O)OC | 0:1>1:1 1:1-3>1:3
 ### Who is more reactive?
-HCHO > RCHO > {R2C=O} :: room and electrons
-pulling groups ({CCl3}, {CF3}) :: more addition
-conjugation :: less addition
+HCHO > RCHO > {R2C=O} :: Room and electrons
+Pulling groups ({CCl3}, {CF3}) :: More addition
+Conjugation :: Less addition
 ### Never together
-in acid :: no {HO−}, no {RO−}
-in base :: no {H3O+}, no {OH2+} group
+In acid :: No {HO−}, no {RO−}
+In base :: No {H3O+}, no {OH2+} group
 
-## [practice] Check yourself | try first, then open the answer
+## [practice] Check yourself | Try first, then open the answer
 ? Name these compounds.
 !draw CCC(C)CC=O // (a)
 !draw O=CC1CCCC1 // (b)

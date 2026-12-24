@@ -343,7 +343,7 @@
   const goal = () => {
     const name = decodeURIComponent(location.hash.slice(1)), node = name[0] === '~' && standing(web.now(here + name));
     if (node) history.replaceState(null, '', `#${node.id}`);
-    return node || (name ? document.getElementById(name) : null);
+    return node || (name ? document.getElementById(name) ?? marking.where(name) ?? null : null);
   };
   // a page still grows while fonts, drawings and formulas arrive: the wanted line is held in place until the reader moves
   let hold = null;

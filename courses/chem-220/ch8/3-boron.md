@@ -1,15 +1,15 @@
-# Hydroboration: water the other way round | Solomons 8.6–8.10 · the anti-Markovnikov alcohol
+# Hydroboration: water the other way round | Solomons 8.6–8.10 · The anti-Markovnikov alcohol
 
 ## What we could not make so far | Solomons 8.6
 Both roads of the last section put OH on the *more* substituted carbon. What if you want 1-propanol from propene? Hydroboration–oxidation does it. H and OH are added in the opposite sense, and on top of that both come from the same side.
 
 !draw CC=C ->{1. BH3·THF / 2. H2O2, NaOH} CCCO
-!draw CC1=CCCCC1 ->{1. BH3·THF / 2. H2O2, NaOH} C[C@@H]1CCCC[C@H]1O{trans, racemic}
+!draw CC1=CCCCC1 ->{1. BH3·THF / 2. H2O2, NaOH} C[C@@H]1CCCC[C@H]1O{Trans, racemic}
 
 ## Step 1: boron and hydrogen arrive together | Solomons 8.7
 Borane, {BH3}, has only six electrons around boron. It is an electrophile, and the π bond attacks it. But in the same instant one hydrogen of the borane moves over to the other carbon. Four atoms take part in one step:
 
-!draw CC=C + [BH3] -> CC1~[H]~[BH2]~C1{ts} -> CCCB{propylborane}
+!draw CC=C + [BH3] -> CC1~[H]~[BH2]~C1{ts} -> CCCB{Propylborane}
 
 Three consequences follow from this picture.
 
@@ -43,28 +43,28 @@ H adds to the carbon with the {CH3}, and B to its neighbor, both from the same f
 !copy
 | Reagents | OH goes to | H and OH | Rearrangement |
 |---|---|---|---|
-| {H2O}, {H2SO4} | more substituted C | both sides | possible |
-| 1. {Hg(OAc)2}, {H2O} 2. {NaBH4} | more substituted C | not controlled | no |
-| 1. {BH3}·THF 2. {H2O2}, NaOH | less substituted C | same side (syn) | no |
+| {H2O}, {H2SO4} | More substituted C | Both sides | Possible |
+| 1. {Hg(OAc)2}, {H2O} 2. {NaBH4} | More substituted C | Not controlled | No |
+| 1. {BH3}·THF 2. {H2O2}, NaOH | Less substituted C | Same side (syn) | No |
 
 If you treat the alkylborane with acetic acid instead of peroxide, hydrogen takes the place of boron, and the result is an alkane. With deuterated reagents you can place D precisely.
 
-## Common confusions | why each one is tempting
+## Common confusions | Why each one is tempting
 - **Drawing a carbocation.** There is none. Everything in step 1 happens at once.
 - **"Syn addition gives a *cis* product."** The added H and OH are *cis*. The visible groups, {CH3} and OH, are then *trans*.
 - **Inverting the carbon in step 2.** The shift keeps the configuration.
 
-## [copy] In your notebook | drawings first, then the why
+## [copy] In your notebook | Drawings first, then the why
 ### Hydroboration–oxidation (wide)
-!draw CC1=CCCCC1 ->{1. BH3·THF / 2. H2O2, NaOH} C[C@@H]1CCCC[C@H]1O{trans, racemic}
+!draw CC1=CCCCC1 ->{1. BH3·THF / 2. H2O2, NaOH} C[C@@H]1CCCC[C@H]1O{Trans, racemic}
 !draw CC=C + [BH3] -> CC1~[H]~[BH2]~C1{ts} -> CCCB
-where :: OH on the less substituted carbon
-side :: H and OH from the same face
-skeleton :: never rearranges
-why :: B is the electrophile and takes the open end; H follows in the same step
-step 2 :: C moves from B to O and keeps its configuration
+Where :: OH on the less substituted carbon
+Side :: H and OH from the same face
+Skeleton :: Never rearranges
+Why :: B is the electrophile and takes the open end; H follows in the same step
+Step 2 :: C moves from B to O and keeps its configuration
 
-## [practice] Check yourself | try first, then open the answer
+## [practice] Check yourself | Try first, then open the answer
 ? How would you make 3-methyl-1-butanol from an alkene?
 : OH sits at the end of the chain, on the less substituted carbon: 3-methyl-1-butene, hydroboration–oxidation.
 !draw C=CC(C)C ->{1. BH3·THF / 2. H2O2, NaOH} OCCC(C)C

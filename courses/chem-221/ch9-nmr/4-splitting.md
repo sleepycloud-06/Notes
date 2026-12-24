@@ -1,4 +1,4 @@
-# Splitting: counting the neighbors | Solomons 9.2C, 9.6A · the n + 1 rule and where it comes from
+# Splitting: counting the neighbors | Solomons 9.2C, 9.6A · The n + 1 rule and where it comes from
 
 ## Your neighbor is a small magnet too | Solomons 9.2C
 Take a proton H_a with one hydrogen H_b on the next carbon. H_b is a small magnet as well. In about half of all molecules it points with the big field, in the other half against it. So half of the H_a protons feel a slightly stronger field than the rest, and the signal of H_a splits into two peaks of equal height, a **doublet**.
@@ -15,12 +15,12 @@ This effect is called **spin–spin coupling**. It does not jump through space. 
 
 | Neighbors | Name | Heights |
 |---|---|---|
-| 0 | singlet (s) | 1 |
-| 1 | doublet (d) | 1 : 1 |
-| 2 | triplet (t) | 1 : 2 : 1 |
-| 3 | quartet (q) | 1 : 3 : 3 : 1 |
-| 4 | quintet | 1 : 4 : 6 : 4 : 1 |
-| 6 | septet | 1 : 6 : 15 : 20 : 15 : 6 : 1 |
+| 0 | Singlet (s) | 1 |
+| 1 | Doublet (d) | 1 : 1 |
+| 2 | Triplet (t) | 1 : 2 : 1 |
+| 3 | Quartet (q) | 1 : 3 : 3 : 1 |
+| 4 | Quintet | 1 : 4 : 6 : 4 : 1 |
+| 6 | Septet | 1 : 6 : 15 : 20 : 15 : 6 : 1 |
 
 Four details decide whether you count right:
 
@@ -61,7 +61,7 @@ The {CH3} protons of ethane do feel each other. Then why is there only one line?
 
 The rule for heights, 1 : 2 : 1 and so on, also rests on a condition: the two signals must be far apart compared with *J*. When they come close, the heights change and extra lines appear. Section 6 returns to this.
 
-## Common confusions | why each one is tempting
+## Common confusions | Why each one is tempting
 - **Counting your own hydrogens.** The number of peaks tells about the *neighbors*, the area about the group itself. A {CH3} doublet has one neighbor, not two hydrogens.
 - **Counting across an oxygen or a C=O.** In {CH3OCH2CH3} the {OCH3} is a singlet: four bonds lie between it and the {CH2}.
 - **"Two signals close together are a doublet."** A doublet has the two peaks at the distance *J*, and the partner signal shows the same distance.
@@ -71,16 +71,16 @@ The rule for heights, 1 : 2 : 1 and so on, also rests on a condition: the two si
 ### Splitting (wide)
 <svg xmlns="http://www.w3.org/2000/svg" width="440" height="214" viewBox="0 0 440 214" role="img" aria-label="How one, two and three neighbors split a signal: one to one, one to two to one, one to three to three to one" font-size="12.5" fill="var(--ink)"><text x="66" y="14" text-anchor="middle" font-weight="700">1 neighbor</text><path d="M46 95.1V78.1M46 78.1l-3.2 6M46 78.1l3.2 6" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round"/><text x="46" y="206" text-anchor="middle" fill="var(--muted)">1</text><path d="M86 78.1V95.1M86 95.1l-3.2 -6M86 95.1l3.2 -6" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round"/><text x="86" y="206" text-anchor="middle" fill="var(--muted)">1</text><path d="M4.0 188.0L41.0 187.6L48.0 186.7L51.0 184.3L52.5 179.3L53.4 170.5L54.0 156.9L54.5 138.3L54.8 128.3L55.0 125.9L55.2 128.3L55.5 138.3L56.0 156.9L56.6 170.4L57.5 179.3L59.0 184.2L62.0 186.5L70.0 186.5L73.0 184.2L74.5 179.3L75.4 170.4L76.0 156.9L76.5 138.3L76.8 128.3L77.0 125.9L77.2 128.3L77.5 138.3L78.0 156.9L78.6 170.5L79.5 179.3L81.0 184.3L84.0 186.7L91.0 187.6L128.0 188.0" fill="none" stroke="var(--ink)" stroke-width="1.3"/><text x="206" y="14" text-anchor="middle" font-weight="700">2 neighbors</text><path d="M162.2 95.1V78.1M162.2 78.1l-3.2 6M162.2 78.1l3.2 6" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round"/><path d="M169.8 95.1V78.1M169.8 78.1l-3.2 6M169.8 78.1l3.2 6" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round"/><text x="166" y="206" text-anchor="middle" fill="var(--muted)">1</text><path d="M202.2 71.1V54.1M202.2 54.1l-3.2 6M202.2 54.1l3.2 6" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round"/><path d="M209.8 54.1V71.1M209.8 71.1l-3.2 -6M209.8 71.1l3.2 -6" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round"/><path d="M202.2 78.1V95.1M202.2 95.1l-3.2 -6M202.2 95.1l3.2 -6" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round"/><path d="M209.8 95.1V78.1M209.8 78.1l-3.2 6M209.8 78.1l3.2 6" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round"/><text x="206" y="206" text-anchor="middle" fill="var(--muted)">2</text><path d="M242.2 78.1V95.1M242.2 95.1l-3.2 -6M242.2 95.1l3.2 -6" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round"/><path d="M249.8 78.1V95.1M249.8 95.1l-3.2 -6M249.8 95.1l3.2 -6" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round"/><text x="246" y="206" text-anchor="middle" fill="var(--muted)">1</text><path d="M144.0 188.0L170.0 187.8L177.0 187.3L180.0 186.1L181.5 183.6L182.4 179.2L183.0 172.4L183.5 163.1L183.8 158.1L184.0 156.9L184.2 158.0L184.5 163.0L185.0 172.3L185.6 179.1L186.5 183.5L188.0 186.0L191.0 187.1L192.0 187.2L198.0 186.9L199.0 186.6L202.0 184.2L203.5 179.3L204.4 170.5L205.0 156.9L205.5 138.3L205.8 128.3L206.0 125.9L206.2 128.3L206.5 138.3L207.0 156.9L207.6 170.5L208.5 179.3L210.0 184.2L213.0 186.6L214.0 186.9L220.0 187.2L221.0 187.1L224.0 186.0L225.5 183.5L226.4 179.1L227.0 172.3L227.5 163.0L227.8 158.0L228.0 156.9L228.2 158.1L228.5 163.1L229.0 172.4L229.6 179.2L230.5 183.6L232.0 186.1L235.0 187.3L242.0 187.8L268.0 188.0" fill="none" stroke="var(--ink)" stroke-width="1.3"/><text x="362" y="14" text-anchor="middle" font-weight="700">3 neighbors</text><path d="M297.5 95.1V78.1M297.5 78.1l-3.2 6M297.5 78.1l3.2 6" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round"/><path d="M305 95.1V78.1M305 78.1l-3.2 6M305 78.1l3.2 6" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round"/><path d="M312.5 95.1V78.1M312.5 78.1l-3.2 6M312.5 78.1l3.2 6" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round"/><text x="305" y="206" text-anchor="middle" fill="var(--muted)">1</text><path d="M335.5 47.1V30.1M335.5 30.1l-3.2 6M335.5 30.1l3.2 6" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round"/><path d="M343 47.1V30.1M343 30.1l-3.2 6M343 30.1l3.2 6" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round"/><path d="M350.5 30.1V47.1M350.5 47.1l-3.2 -6M350.5 47.1l3.2 -6" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round"/><path d="M335.5 71.1V54.1M335.5 54.1l-3.2 6M335.5 54.1l3.2 6" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round"/><path d="M343 54.1V71.1M343 71.1l-3.2 -6M343 71.1l3.2 -6" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round"/><path d="M350.5 71.1V54.1M350.5 54.1l-3.2 6M350.5 54.1l3.2 6" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round"/><path d="M335.5 78.1V95.1M335.5 95.1l-3.2 -6M335.5 95.1l3.2 -6" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round"/><path d="M343 95.1V78.1M343 78.1l-3.2 6M343 78.1l3.2 6" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round"/><path d="M350.5 95.1V78.1M350.5 78.1l-3.2 6M350.5 78.1l3.2 6" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round"/><text x="343" y="206" text-anchor="middle" fill="var(--muted)">3</text><path d="M373.5 47.1V30.1M373.5 30.1l-3.2 6M373.5 30.1l3.2 6" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round"/><path d="M381 30.1V47.1M381 47.1l-3.2 -6M381 47.1l3.2 -6" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round"/><path d="M388.5 30.1V47.1M388.5 47.1l-3.2 -6M388.5 47.1l3.2 -6" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round"/><path d="M373.5 54.1V71.1M373.5 71.1l-3.2 -6M373.5 71.1l3.2 -6" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round"/><path d="M381 71.1V54.1M381 54.1l-3.2 6M381 54.1l3.2 6" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round"/><path d="M388.5 54.1V71.1M388.5 71.1l-3.2 -6M388.5 71.1l3.2 -6" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round"/><path d="M373.5 78.1V95.1M373.5 95.1l-3.2 -6M373.5 95.1l3.2 -6" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round"/><path d="M381 78.1V95.1M381 95.1l-3.2 -6M381 95.1l3.2 -6" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round"/><path d="M388.5 95.1V78.1M388.5 78.1l-3.2 6M388.5 78.1l3.2 6" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round"/><text x="381" y="206" text-anchor="middle" fill="var(--muted)">3</text><path d="M411.5 78.1V95.1M411.5 95.1l-3.2 -6M411.5 95.1l3.2 -6" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round"/><path d="M419 78.1V95.1M419 95.1l-3.2 -6M419 95.1l3.2 -6" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round"/><path d="M426.5 78.1V95.1M426.5 95.1l-3.2 -6M426.5 95.1l3.2 -6" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round"/><text x="419" y="206" text-anchor="middle" fill="var(--muted)">1</text><path d="M300.0 188.0L316.6 187.8L323.6 187.5L326.6 186.7L328.1 185.2L329.0 182.3L329.6 178.0L330.1 172.1L330.4 169.0L330.6 168.2L330.8 169.0L331.1 172.1L331.6 178.0L332.2 182.3L333.1 185.1L334.6 186.6L337.6 187.2L337.6 187.2L344.6 186.6L344.6 186.6L347.6 184.4L349.1 179.7L349.9 171.3L350.6 158.4L351.1 140.7L351.4 131.2L351.6 128.9L351.8 131.2L352.1 140.7L352.6 158.3L353.2 171.2L354.1 179.7L355.6 184.3L358.4 186.4L365.6 186.4L368.4 184.3L369.9 179.7L370.8 171.2L371.4 158.3L371.9 140.7L372.2 131.2L372.4 128.9L372.6 131.2L372.9 140.7L373.4 158.4L374.1 171.3L374.9 179.7L376.4 184.4L379.4 186.6L379.4 186.6L386.4 187.2L386.4 187.2L389.4 186.6L390.9 185.1L391.8 182.3L392.4 178.0L392.9 172.1L393.2 169.0L393.4 168.2L393.6 169.0L393.9 172.1L394.4 178.0L395.0 182.3L395.9 185.2L397.4 186.7L400.4 187.5L407.4 187.8L424.0 188.0" fill="none" stroke="var(--ink)" stroke-width="1.3"/></svg>
 
-rule :: n equal neighbors, n + 1 peaks
-where :: H on the next atom, three bonds away
-not :: equal protons among themselves; O–H and N–H; across O or C=O
-mutual :: both partners show the same *J*
+Rule :: n equal neighbors, n + 1 peaks
+Where :: H on the next atom, three bonds away
+Not :: Equal protons among themselves; O–H and N–H; across O or C=O
+Mutual :: Both partners show the same *J*
 ### At sight
-ethyl :: q (2H) + t (3H)
-isopropyl :: septet (1H) + d (6H)
-*tert*-butyl :: s (9H)
+Ethyl :: q (2H) + t (3H)
+Isopropyl :: Septet (1H) + d (6H)
+*tert*-Butyl :: s (9H)
 
-## [practice] Check yourself | try first, then open the answer
+## [practice] Check yourself | Try first, then open the answer
 ? What does each signal look like in (a) 1,1-dichloroethane (b) 1-chloro-2-methoxyethane (c) 2,2-dimethyl-1-propanol?
 : (a) CH: quartet, 1H. {CH3}: doublet, 3H. (b) {OCH3}: singlet, 3H. The two {CH2} groups: two triplets, 2H each. (c) *tert*-Butyl: singlet, 9H. {CH2}: singlet, 2H. OH: broad singlet, 1H.
 ? {C3H7Br} has a doublet (6H) at 1.7 and a septet (1H) at 4.3. Which isomer is it, and what would the other one show?

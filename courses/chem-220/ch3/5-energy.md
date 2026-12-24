@@ -29,28 +29,28 @@ log K = 1.7/1.36 = 1.25, so K = 10^1.25 = 18. There are about 18 molecules of th
 ## Favorable is not the same as fast
 Paper and oxygen are higher in energy than carbon dioxide and water, yet this page is not burning. Between start and end there is a hill. The top of the hill is the **transition state**, written ‡, and its height above the start is the **free energy of activation**, ΔG^‡.
 
-!draw energy 0:reactants 18:TS -6:products 0>1:ΔG^‡ 0>2:ΔG°
+!draw energy 0:Reactants 18:TS -6:Products 0>1:ΔG^‡ 0>2:ΔG°
 !cap ΔG° says where the reaction ends up. ΔG^‡ says how long it takes to get there.
 
 At the transition state, old bonds are half broken and new ones half formed. It exists for less than a trillionth of a second, and nobody can put it in a bottle. A **catalyst** makes a reaction faster by opening a path with a lower hill. It never changes ΔG°, so it cannot make an unfavorable reaction favorable.
 
-## Common confusions | why each one is tempting
+## Common confusions | Why each one is tempting
 - **"A negative ΔG° means a fast reaction."** It only says the products are favored. The hill decides the speed.
 - **Forgetting the temperature.** The number 1.36 is for 25 °C. At other temperatures use 2.303 RT = 0.00458 × T (in kelvin).
 
-## [copy] In your notebook | drawings first, then the why
+## [copy] In your notebook | Drawings first, then the why
 ### The energy diagram
-!draw energy 0:start 18:TS -6:end 0>1:ΔG^‡ 0>2:ΔG°
-ΔG° :: how far: K, the position of equilibrium
-ΔG^‡ :: how fast: the height of the hill
-catalyst :: lowers the hill, not the valleys
+!draw energy 0:Start 18:TS -6:End 0>1:ΔG^‡ 0>2:ΔG°
+ΔG° :: How far: K, the position of equilibrium
+ΔG^‡ :: How fast: the height of the hill
+Catalyst :: Lowers the hill, not the valleys
 ### Numbers
-formula :: ΔG° = −1.36 log K at 25 °C (kcal/mol)
-from pK_a :: ΔG° = −1.36 × ΔpK_a
-remember :: 1.36 is 10 : 1, 2.7 is 100 : 1, 4.1 is 1000 : 1
-parts :: ΔG° = ΔH° − TΔS°
+Formula :: ΔG° = −1.36 log K at 25 °C (kcal/mol)
+From pK_a :: ΔG° = −1.36 × ΔpK_a
+Remember :: 1.36 is 10 : 1, 2.7 is 100 : 1, 4.1 is 1000 : 1
+Parts :: ΔG° = ΔH° − TΔS°
 
-## [practice] Check yourself | try first, then open the answer
+## [practice] Check yourself | Try first, then open the answer
 ? Acetic acid (4.76) reacts with ammonia ({NH4+} 9.24). Find K and ΔG° at 25 °C.
 : ΔpK_a = 9.24 − 4.76 = 4.48, so K = 10^4.48, about 30,000. ΔG° = −1.36 × 4.48 = −6.1 kcal/mol.
 ? One molecule splits into two. Is that favored more at low or at high temperature?

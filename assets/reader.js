@@ -116,7 +116,8 @@ window.reader = (() => {
   const bag = (s) => new Set(s.replace(/\\[A-Za-z]+|\\[()[\]]|[{}_^]/g, '').toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? []); // its words, however a formula was written
   /** The one of `texts` (id → words) that is most like `was`, if any is. `length`: how much of a text was kept in `was`. */
   const likest = (was, texts, length) => {
-    const a = bag(was);
+    const a = bag(was), plain = was.toLowerCase();
+    for (const [id, words] of texts) if (words.toLowerCase() === plain) return id; // only a capital letter has changed
     let best = null, top = 0.5;
     for (const [id, words] of texts) { const b = bag(words.slice(0, length)), same = [...a].filter((w) => b.has(w)).length, score = same / (a.size + b.size - same || 1); if (score > top) [best, top] = [id, score]; }
     return best;
@@ -175,8 +176,10 @@ window.reader = (() => {
   const colorOf = (course) => { const c = mine.covers[course]; return COVERS.includes(c) ? c : OLDER[c] ?? own(course); };
   const CHARACTERS = [...'化生物数统计心经史文语哲医药法地天学书艺乐理工机电农政美'];
 
+  /** The key under which the reader's own title is kept, also if a small letter of the original has since become a capital. */
+  const kept = (key) => (key in mine.titles ? key : Object.keys(mine.titles).find((k) => k.toLowerCase() === key.toLowerCase()) ?? key);
   const paintTitle = (node) => {
-    const own = mine.titles[node.dataset.key], now = own ?? sayTitle(node.dataset.src, node.matches('.sub, .sec-tag'));
+    const own = mine.titles[kept(node.dataset.key)], now = own ?? sayTitle(node.dataset.src, node.matches('.sub, .sec-tag'));
     node.toggleAttribute('data-own', own !== undefined);
     if (node.dataset.now === now) return;
     node.dataset.now = now;
@@ -249,7 +252,7 @@ window.reader = (() => {
 
   // ---------- editing titles and icons ----------
   function editTitle(node) {
-    const { key, src } = node.dataset, put = (text) => change((m) => { if (text && text !== src && text !== sayTitle(src)) m.titles[key] = text; else delete m.titles[key]; });
+    const { src } = node.dataset, key = kept(node.dataset.key), put = (text) => change((m) => { if (text && text !== src && text !== sayTitle(src)) m.titles[key] = text; else delete m.titles[key]; });
     ask({
       near: node, label: say('Change this title'), value: mine.titles[key] ?? sayTitle(src), rows: src.length > 60 ? 4 : 1,
       hint: /[_^{\\*]/.test(src) ? say('S_N2 lowers the N, x^2 raises the 2, *word* is italic.') : '', save: put,
@@ -456,8 +459,8 @@ window.reader = (() => {
       phrases = [];
       for (const [at, id] of owner) for (const x of mine.marks[here]?.[id]?.h ?? []) {
         const { text, at: spot } = letters(blocks.get(at));
-        let k = -1;
-        for (let n = 0; n <= x.k; n++) { const found = text.indexOf(x.q, k + 1); if (found < 0) break; k = found; }
+        const place = (all, words) => { let k = -1; for (let n = 0; n <= x.k; n++) { const found = all.indexOf(words, k + 1); if (found < 0) break; k = found; } return k; };
+        const exact = place(text, x.q), k = exact < 0 ? place(text.toLowerCase(), x.q.toLowerCase()) : exact; // a small letter may have become a capital
         if (k < 0) continue; // the words are gone
         const range = new Range();
         range.setStart(...spot(k));
@@ -551,7 +554,8 @@ window.reader = (() => {
       main.querySelectorAll('.starred, [data-ink]').forEach((n) => { n.classList.remove('starred'); delete n.dataset.ink; });
       owner.clear();
       const rows = Object.entries(mine.marks[here] ?? {}).map(([id, x]) => {
-        const at = blocks.has(id) ? id : likest(x.t ?? '', texts, 200), node = blocks.get(at);
+        const near = blocks.has(id) ? id : likest(x.t ?? '', texts, 200), twin = near?.split('-')[0] + (/-\d+$/.exec(id)?.[0] ?? ''); // the second of two equal lines stays the second
+        const at = blocks.has(twin) ? twin : near, node = blocks.get(at);
         if (node) {
           owner.set(at, id);
           node.classList.toggle('starred', !!x.s);
@@ -674,6 +678,8 @@ window.reader = (() => {
     watch(paintMarks);
     return {
       jump,
+      /** Where a mark stands whose line was corrected since: the page of all marks still calls it by its old id. */
+      where: (id) => blocks.get([...owner].find(([, was]) => was === id)?.[0]),
       repaint: paintPhrases, // once formulas are drawn, the letters of a paragraph have moved
       /** The paragraph inside a card that has most of the words. */
       find: (card, words) => [...blocks.values()].filter((node) => card.contains(node)).map((node) => ({ node, n: words.filter((w) => node.textContent.toLowerCase().includes(w)).length })).reduce((a, b) => (b.n > a.n ? b : a), { node: null, n: 0 }).node };

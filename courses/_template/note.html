@@ -26,7 +26,7 @@ sources: lecture slides (weeks 9–10), problem set 6, and the course textbook, 
 
 === Part 1 · 14.1–14.4 | First-order reactions
 
-# First-order decay and half-life | Textbook 14.4 · the simplest rate law
+# First-order decay and half-life | Textbook 14.4 · The simplest rate law
 
 ## What first order means | Textbook 14.4
 Think of a crowd leaving a room where everyone has the same chance of leaving in the next minute. The fuller the room, the more people leave per minute. A **first-order** reaction works the same way: each molecule reacts on its own, so the rate follows the amount left.
@@ -34,7 +34,7 @@ Think of a crowd leaving a room where everyone has the same chance of leaving in
 <svg xmlns="http://www.w3.org/2000/svg" width="380" height="192" viewBox="0 0 380 192" role="img" aria-label="Amount left against time: 100, 50 and 25 percent after 0, 1 and 2 half-lives" font-size="12.5">
 <path d="M44,18 V150 H350" fill="none" stroke="var(--ink)" stroke-width="1.5"/><path d="M44,90 H116 V150 M44,120 H188 V150" fill="none" stroke="var(--muted)" stroke-dasharray="3 4"/>
 <path d="M44,30 C68,57.7 92,76.1 116,90 C140,103.9 164,113.1 188,120 C212,126.9 236,131.5 260,135 C284,138.5 308,140.8 332,142.5" fill="none" stroke="var(--move)" stroke-width="2.2"/>
-<g fill="var(--muted)" text-anchor="end"><text x="38" y="34">100%</text><text x="38" y="94">50%</text><text x="38" y="124">25%</text></g><g fill="var(--muted)" text-anchor="middle"><text x="116" y="167">1</text><text x="188" y="167">2</text><text x="197" y="187">half-lives</text></g></svg>
+<g fill="var(--muted)" text-anchor="end"><text x="38" y="34">100%</text><text x="38" y="94">50%</text><text x="38" y="124">25%</text></g><g fill="var(--muted)" text-anchor="middle"><text x="116" y="167">1</text><text x="188" y="167">2</text><text x="197" y="187">Half-lives</text></g></svg>
 !cap Each half-life removes half of what is left, so the curve never reaches zero.
 
 - **The rate falls as the reactant runs out:** rate = k[A].
@@ -45,27 +45,27 @@ Think of a crowd leaving a room where everyone has the same chance of leaving in
 ### Worked example: How old is a sample with 25% of its carbon-14 left? | Problem set 6
 25% is ½ × ½, so two half-lives have passed. The half-life is 5,730 years, so the age is 2 × 5,730 = **11,460 years**.
 
-## Solving a decay problem | method
+## Solving a decay problem | Method
 1. **Find the fraction left.** Turn "percent complete" into "percent left".
 2. **Count half-lives.** If the number is whole, halve that many times and stop.
 3. **Otherwise use the log equation,** with k = 0.693/t_{1/2}.
 
-## Common confusions | why each one is tempting
+## Common confusions | Why each one is tempting
 - **"Two half-lives finish the reaction."** They leave ½ × ½ = 25%.
 - **"A bigger k means a longer half-life."** It is the reverse: t_{1/2} = 0.693/k.
 
 ## [copy] In your notebook
 ### First-order decay
-rule :: rate = k[A]; ln([A]/[A]_0) = −kt
-half-life :: 0.693/k, always the same
-why :: Each molecule reacts on its own, so fewer molecules means a slower reaction.
+Rule :: Rate = k[A]; ln([A]/[A]_0) = −kt
+Half-life :: 0.693/k, always the same
+Why :: Each molecule reacts on its own, so fewer molecules means a slower reaction.
 ### Decay problem in three moves
 1. Fraction left, not fraction gone.
 2. Whole number of half-lives? Halve that many times.
 3. If not: k = 0.693/t_{1/2}, then the log equation.
 
-## [practice] Check yourself | try first, then open the answer
-? A drug has a first-order half-life of 6 h. What percentage is left after 24 h? | warm-up
+## [practice] Check yourself | Try first, then open the answer
+? A drug has a first-order half-life of 6 h. What percentage is left after 24 h? | Warm-up
 : 24 h is four half-lives: 100 -> 50 -> 25 -> 12.5 -> **6.25%**.
 ? A first-order reaction is 90% complete in 50 min. Find k and the half-life.
 : 90% complete means 10% is left: \[k=\frac{\ln 10}{50\,\mathrm{min}}=0.0461\,\mathrm{min^{-1}}\]
@@ -73,17 +73,17 @@ Then t_{1/2} = 0.693/k = **15 min**. Check: 50 min is a little over three half-l
 
 === Part 2 · 14.5–14.7 | Rates and mechanisms
 
-# From rate law to mechanism | Textbook 14.6 · why chemists measure rates
+# From rate law to mechanism | Textbook 14.6 · Why chemists measure rates
 
 ## The slowest step sets the rate | Textbook 14.6
 When {(CH3)3CBr} reacts with water, doubling the water changes nothing. So water is not in the slow step: the C–Br bond must break first, on its own.
 
 !draw CC(C)(C)Br{lp 4:3} ->{slow} C[C+](C)C{3° carbocation} + [Br-]{lp 0:4} | 0:1-4>0:4
-!draw energy 0:R–Br 22:TS1 13:R^+ 16:TS2 -7:R–OH 0>1:E_a {the first step is the hard one}
+!draw energy 0:R–Br 22:TS1 13:R^+ 16:TS2 -7:R–OH 0>1:E_a {The first step is the hard one}
 !cap The slow step has the highest barrier, and only the molecules in it appear in the rate law.
 
-!draw newman front=CH3,H,H back=CH3,H,H turn=180 // **anti:** groups far apart
-!draw chair 1u=CH3 3u=H 5u=H // **axial:** groups crowded
+!draw newman front=CH3,H,H back=CH3,H,H turn=180 // **Anti:** groups far apart
+!draw chair 1u=CH3 3u=H 5u=H // **Axial:** groups crowded
 !cap Shapes matter too: the same molecule can hold its groups far apart or close together.
 
 !copy
@@ -92,13 +92,13 @@ When {(CH3)3CBr} reacts with water, doubling the water changes nothing. So water
 | # Half-life stays the same |
 | First | k[A] | ln[A] against t | 0.693/k |
 | # Half-life changes as [A] falls |
-| Zero | k | [A] against t | gets shorter |
-| Second | k[A]^2 | 1/[A] against t | gets longer |
+| Zero | k | [A] against t | Gets shorter |
+| Second | k[A]^2 | 1/[A] against t | Gets longer |
 
 ## [copy] In your notebook
 ### Orders (wide)
-slow step :: Only what reacts in it appears in the rate law.
-graph :: ln[A] straight means first order; 1/[A] straight means second.
+Slow step :: Only what reacts in it appears in the rate law.
+Graph :: ln[A] straight means first order; 1/[A] straight means second.
 
 ## [practice] Check yourself
 ? The first three half-lives of a reaction are 10, 20 and 40 min. What is the order?

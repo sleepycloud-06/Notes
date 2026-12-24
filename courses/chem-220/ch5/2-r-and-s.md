@@ -1,4 +1,4 @@
-# Naming the two hands: R and S | Solomons 5.7 · a recipe that never fails
+# Naming the two hands: R and S | Solomons 5.7 · A recipe that never fails
 
 ## The recipe | Solomons 5.7
 We need labels, so that "the left one" means the same thing to everybody. The Cahn–Ingold–Prelog system gives each chiral center the letter **R** or **S** in three moves.
@@ -41,34 +41,34 @@ The size of a group does not matter at all. {–CH2Cl} outranks {–C(CH3)3} bec
 
 **Turn.** OH (top right) -> ethyl (left) -> methyl (right) is counterclockwise, which would be S. Reversed: **R**.
 
-## When group 4 lies in the plane | a trick
+## When group 4 lies in the plane | A trick
 If H is on a plain line, neither of these works directly. Then swap H with whatever sits on the hash. Read the direction in this new drawing, and reverse the answer, because one swap always turns a center into its mirror image.
 
-## Common confusions | why each one is tempting
+## Common confusions | Why each one is tempting
 - **Ranking by size.** Compare atom by atom, and stop at the first difference.
 - **Forgetting to reverse when H is on a wedge.** It is the most common slip of all. Look at H first.
 - **"R means it turns light to the right."** R and S are about a drawing. What the compound does to light must be measured, as the next section explains.
 
-## [copy] In your notebook | drawings first, then the why
+## [copy] In your notebook | Drawings first, then the why
 ### R or S
 !draw C[C@H](N)C(=O)O{S; tag 1:S}
 1. Rank by atomic number; tie: go outward to the first difference.
 2. Group 4 in the back.
 3. 1 -> 2 -> 3: clockwise R, counterclockwise S.
-H on a wedge :: read it, then reverse
-H in the plane :: swap it with the hashed group, read, reverse
+H on a wedge :: Read it, then reverse
+H in the plane :: Swap it with the hashed group, read, reverse
 ### Ranking
-atoms :: I > Br > Cl > S > F > O > N > C > H
-double bond :: counts twice: CHO is (O, O, H)
+Atoms :: I > Br > Cl > S > F > O > N > C > H
+Double bond :: Counts twice: CHO is (O, O, H)
 
-## [practice] Check yourself | try first, then open the answer
+## [practice] Check yourself | Try first, then open the answer
 ? Rank these groups: –CHO, {–CH2OH}, {–CH3}, –OH.
 : –OH (O) comes first. The other three are carbons: CHO is (O, O, H), {CH2OH} is (O, H, H) and {CH3} is (H, H, H). So OH > CHO > {CH2OH} > {CH3}.
 ? R or S?
 !draw C[C@@H](O)C=C
 : Ranks: OH 1, {CH=CH2} (C, C, H) 2, {CH3} 3, H 4. The {CH3} is on a hash, so H is on a wedge, toward us. OH (top) -> vinyl (left) -> {CH3} (right) is counterclockwise. H is in front, so reverse: **R**.
 ? R or S? This is the amino acid serine.
-!draw OC[C@H](N)C(=O)O{serine}
+!draw OC[C@H](N)C(=O)O{Serine}
 : N is 1. {CO2H} (O, O, O) is 2, {CH2OH} (O, H, H) is 3 and H is 4. Follow the recipe with the drawing in front of you: the answer is **S**. Nearly all natural amino acids are S.
 ? A molecule is changed from {–CH3} to {–CH2Br} at one arm of an R center, and nothing moves. Can the label change to S?
 : Yes. {CH2Br} ranks above groups that {CH3} ranked below, so the order 1, 2, 3 changes, and the direction may turn around. The label can change although the arrangement in space did not. That is why you always assign it from scratch.

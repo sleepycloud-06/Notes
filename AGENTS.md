@@ -109,13 +109,20 @@ The note sits inside `<script type="text/note">`. It starts with lines between `
 | `- item`, `1. step` | A list, or numbered steps |
 | `!eq text`, `!copy text` | A formula on its own line; the second is framed for copying |
 | A Markdown table | A table. `\| # Group \|` is a group row. A line `!copy` just before it frames it. |
-| `? question \| source`, then `: answer` | A practice question. Everything up to the next `?` belongs to the answer. What stands after the ` \| ` is shown beside the answer button: a code, a short hint such as `count the electrons`, or `harder`. |
+| `? question \| source`, then `: answer` | A practice question. Everything up to the next `?` belongs to the answer. What stands after the ` \| ` is shown beside the answer button: a code, a short hint such as `Count the electrons`, or `Harder`. |
 | `!draw …`, then `!cap caption` | A drawing (below). Several `!draw` lines make one figure. End each with ` // label` to put them side by side (in an answer they stand below each other). |
 | `<pre>…</pre>` | A program, or what it printed. It ends at the next empty line, so write `<!-- -->` for an empty line inside it, `&gt;` and `&lt;` for > and <, and `&#35;` for a # at the beginning of a line. |
 
 Inside text: `**bold**`, `*italic*`, `[link](#s2-c1)`, `->` `<->` `<=>` `=>` for arrows, `_` and `^` for sub- and superscripts (`pK_a`, `sp^3`, `t_{1/2}`, `S_N2`), braces for chemical formulas (`{H3O+}`, `{(CH3)3COH}`, `{SO4^2-}`), `` `code` `` for names of files and commands, and TeX between `\(` and `\)` for real math. A link to another note needs the whole address: `[Chapter 11](https://sleepycloud-06.github.io/Notes/courses/chem-221/ch11-alcohols.html#s8)`. The star of π^{∗} is ∗ and not *, because * begins italics.
 
-**Cards in a red frame.** The top of every note says that a red frame is worth writing down by hand. So the site does not show the title "In your notebook" or "Review notes" on the card, only in the index. Begin the card with a `### Heading`, which is then the first thing in the frame. If the card is about something of its own, say it after the ` | `, and it becomes the title: `## [copy] In your notebook | the five numbers to know by heart`. Do not write there what is true of every such card, such as "what to write down". In a sentence, call them "the red cards".
+**Capital letters.** Whatever stands by itself begins with a capital: a label and the text after its `::`, a cell of a table, an item of a list, a caption, a label in a drawing, a formula in words, and the remark after a ` | `.
+
+- What has its own way of writing keeps it: `pK_a`, `sp^3`, `mCPBA`, `ee`, and a code such as `like E1-26 4b`.
+- In a name, the prefix stays small and the name gets the capital: `*tert*-Butyl bromide`, `2-Pentanone`, `(*R*)-2-Butanol`. *Cis*, *trans*, *syn* and their like get it only where they are words of their own: `*Cis* alkene`.
+- What stands on an arrow stays small (`heat`), and so does the second line of a label in a drawing.
+- Organic Chemistry I and II follow this everywhere. Older notes of the other courses still have many small letters, but new ones should not.
+
+**Cards in a red frame.** The top of every note says that a red frame is worth writing down by hand. So the site does not show the title "In your notebook" or "Review notes" on the card, only in the index. Begin the card with a `### Heading`, which is then the first thing in the frame. If the card is about something of its own, say it after the ` | `, and it becomes the title: `## [copy] In your notebook | The five numbers to know by heart`. Do not write there what is true of every such card, such as "what to write down". In a sentence, call them "the red cards".
 
 **Formulas in TeX.** Set them the way LaTeX does, so that they all have one size and fit the text:
 
@@ -139,7 +146,7 @@ Each file starts with its `# Title` (or with `===` if a part begins there). `cou
 **Molecules and reactions** are written as SMILES, with details in braces:
 
 ```
-!draw C=CC{propene} + [H]Br{lp 1:3} ->{slow} C[CH+]C{2° carbocation} + [Br-]{lp 0:4} | 0:0-1>1:0 1:0-1>1:1
+!draw C=CC{Propene} + [H]Br{lp 1:3} ->{slow} C[CH+]C{2° carbocation} + [Br-]{lp 0:4} | 0:0-1>1:0 1:0-1>1:1
 ```
 
 - In braces after a molecule, separated by `;`: a caption, `lp 1:3` (atom 1 has 3 lone pairs), `tag 2:β` (a small label), `mark 2` (highlight an atom), `new 1-4` (highlight a bond), `show 0` (write out a carbon), `all` (write out every atom), `flip x`, `flip y`, `rot 30`, `ts` (transition state brackets).
@@ -150,10 +157,10 @@ Each file starts with its `# Title` (or with `===` if a part begins there). `cou
 **Other drawings:**
 
 ```
-!draw newman front=CH3,H,H back=CH3,H,H turn=180 {anti}
+!draw newman front=CH3,H,H back=CH3,H,H turn=180 {Anti}
 !draw chair 1u=CH3 3d=OH num
 !draw energy 0:R–Br 22:TS1 12:R^+ 16:TS2 -7:R–OH 0>1:E_a {S_N1}
-!draw ir 3300 broad strong O–H; 1715 strong C=O {a carboxylic acid}
+!draw ir 3300 broad strong O–H; 1715 strong C=O {A carboxylic acid}
 ```
 
 - `newman`: groups clockwise from the top; `turn` is the angle between the two first groups. `*` after a group highlights it.
@@ -265,7 +272,7 @@ How the Chinese should read:
 - **Names of compounds** are translated: 2-甲基丁烷. Where the name itself is the answer, it stays English, with the Chinese in brackets: `**3-ethyl-2-methylhexane**（2-甲基-3-乙基己烷）`. Names of complexes stay English.
 - Labels in drawings have little room: keep them as short as the English ones, and look at the drawing. If a label stands on two lines, each half is a text of its own, and the two have to read well one under the other.
 - "Unit 3: Symmetry" becomes "第 3 单元：对称性", with this colon, because lists cut the number off. "Unit 3, section 7" becomes "第 3 单元第 7 节", and "practice 4.3" becomes "练习 4.3".
-- What comes back in many notes is always the same: "Study note" 学习笔记, "You need" 你需要, "By the end you can" 学完之后，你能, "The idea in one line" 一句话说完, "How the unit hangs together" 这个单元怎样连起来, "Where it goes on" 往后去哪里, "harder" 较难, "measured" 测量值.
+- What comes back in many notes is always the same: "Study note" 学习笔记, "You need" 你需要, "By the end you can" 学完之后，你能, "The idea in one line" 一句话说完, "How the unit hangs together" 这个单元怎样连起来, "Where it goes on" 往后去哪里, "Harder" 较难, "Measured" 测量值.
 
 Besides:
 

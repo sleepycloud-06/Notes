@@ -1,15 +1,15 @@
-# Fused rings, and alkanes in practice | Solomons 4.7, 4.14–4.17 · from decalin to steroids
+# Fused rings, and alkanes in practice | Solomons 4.7, 4.14–4.17 · From decalin to steroids
 
 ## Rings that share atoms | Solomons 4.14
 Two rings can share a bond, as in **decalin**, or even more, as in **norbornane**. Such molecules are **bicyclic**. Their names count carbons on the bridges between the two shared corners, the **bridgeheads**:
 
-!draw C1CC2CCC1C2{bicyclo[2.2.1]heptane, norbornane} + C1CCC2CCCCC2C1{bicyclo[4.4.0]decane, decalin}
+!draw C1CC2CCC1C2{Bicyclo[2.2.1]heptane, norbornane} + C1CCC2CCCCC2C1{Bicyclo[4.4.0]decane, decalin}
 
 In norbornane, start at one bridgehead. Three paths lead to the other, over 2, 2 and 1 carbons. The whole molecule has seven carbons: bicyclo[2.2.1]heptane. In decalin the third path is just a bond, with 0 carbons.
 
 Decalin comes in two forms. The hydrogens at the shared carbons are either on opposite faces (*trans*) or on the same face (*cis*).
 
-!draw C1CC[C@@]2([H])CCCC[C@]2([H])C1{trans-decalin} + C1CC[C@]2([H])CCCC[C@]2([H])C1{cis-decalin}
+!draw C1CC[C@@]2([H])CCCC[C@]2([H])C1{trans-Decalin} + C1CC[C@]2([H])CCCC[C@]2([H])C1{cis-Decalin}
 
 <svg xmlns="http://www.w3.org/2000/svg" width="167" height="136" viewBox="0 0 139 113" role="img" aria-label="trans-Decalin: two chairs side by side that share a bond, with one axial hydrogen up and one down at the shared carbons" font-size="12">
 <path d="M14.0,63.9 L20.3,39.2 L49.7,49.5 L72.9,43.1 L66.6,67.8 L37.2,57.5 Z M66.6,67.8 L72.9,43.1 L102.3,53.4 L125.4,47.0 L119.2,71.7 L89.7,61.4 Z M72.9,43.1 V20 M66.6,67.8 V90.9" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linejoin="round"/>
@@ -39,23 +39,23 @@ The degree of unsaturation (Chapter 1) counts rings and π bonds together. Hydro
 ### Worked example: {C8H14} takes up one mole of {H2}. What do you know about it?
 DoU = (16 + 2 − 14)/2 = 2. One mole of {H2} means one π bond, so one double bond. The second unit remains, and it is a ring. The compound is a cycloalkene, or a ring with an alkene side chain, and the product is {C8H16}, for example ethylcyclohexane.
 
-## Common confusions | why each one is tempting
+## Common confusions | Why each one is tempting
 - **"All six-membered rings can flip."** Not if they are locked to another ring, as in *trans*-decalin and the steroids.
 - **"A ring takes up hydrogen."** An ordinary ring does not. Only π bonds react.
 - **Counting the bridgeheads as part of a bridge.** The numbers in bicyclo[2.2.1] count only the carbons in between. Add 2 for the bridgeheads: 2 + 2 + 1 + 2 = 7.
 
-## [copy] In your notebook | drawings first, then the why
+## [copy] In your notebook | Drawings first, then the why
 ### Fused rings
-!draw C1CC2CCC1C2{bicyclo[2.2.1]heptane} + C1CCC2CCCCC2C1{decalin}
-name :: bicyclo[carbons on each bridge, largest first] + name for all carbons
-*trans*-decalin :: rigid, no ring flip; like the steroids
-*cis*-decalin :: can flip; less stable
-two five-membered rings :: fused *cis*
+!draw C1CC2CCC1C2{Bicyclo[2.2.1]heptane} + C1CCC2CCCCC2C1{Decalin}
+Name :: Bicyclo[carbons on each bridge, largest first] + name for all carbons
+*trans*-Decalin :: Rigid, no ring flip; like the steroids
+*cis*-Decalin :: Can flip; less stable
+Two five-membered rings :: Fused *cis*
 ### Hydrogenation
 !draw C=CC ->{H2 | Pd, Pt or Ni} CCC
-clue :: 1 mol {H2} = 1 π bond; the rest of the DoU is rings
+Clue :: 1 mol {H2} = 1 π bond; the rest of the DoU is rings
 
-## [practice] Check yourself | try first, then open the answer
+## [practice] Check yourself | Try first, then open the answer
 ? Name this compound.
 !draw C1CC2CCC1CC2
 : Two bridgeheads, connected by three bridges of two carbons each. Eight carbons in all: **bicyclo[2.2.2]octane**.

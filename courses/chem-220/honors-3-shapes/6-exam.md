@@ -1,17 +1,17 @@
-# Exam-style problems | honors level · modelled on the challenge problems of Solomons and on common honors questions
+# Exam-style problems | Honors level · Modelled on the challenge problems of Solomons and on common honors questions
 
 ## How to use this section
 I have not seen an exam of the honors section. These problems follow the challenge problems of the textbook (code `S4.50` and so on) and questions that are common in honors courses. Use a model kit for problems 1 to 4. It is not cheating, it is how your eyes learn.
 
 ## [copy] What a full answer contains
 ### Shapes
-draw both :: the good and the bad form, with the contact that decides
-a number :: kcal/mol, then a ratio
+Draw both :: The good and the bad form, with the contact that decides
+A number :: kcal/mol, then a ratio
 ### Faces
-name the shape that reacts :: then the open face, then the product
-"racemic" :: if the start is racemic or achiral
+Name the shape that reacts :: Then the open face, then the product
+"racemic" :: If the start is racemic or achiral
 ### Labels
-*R*, *S*, *Re*, *Si*, *pro-R* :: write the ranking of the groups first
+*R*, *S*, *Re*, *Si*, *pro-R* :: Write the ranking of the groups first
 
 ## [practice] Problems
 ? Chair or twist-boat? Decide for each isomer and give a reason: (a) *cis*-1,3-di-*tert*-butylcyclohexane (b) *trans*-1,4-di-*tert*-butylcyclohexane (c) *cis*-1,4-di-*tert*-butylcyclohexane (d) *trans*-1-*tert*-butyl-3-methylcyclohexane. | like S4.50

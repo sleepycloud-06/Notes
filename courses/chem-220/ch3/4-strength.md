@@ -1,4 +1,4 @@
-# What makes an acid strong | Solomons 3.7, 3.10–3.11 · look at the conjugate base
+# What makes an acid strong | Solomons 3.7, 3.10–3.11 · Look at the conjugate base
 
 ## One question answers everything | Solomons 3.7
 Why does acetic acid give up its proton so much more willingly than ethanol? Staring at the acids will not tell you. Look at what remains. When HA loses {H+}, the pair of electrons that held it stays behind on A. If {A−} can live comfortably with that extra pair, the proton leaves easily.
@@ -19,8 +19,8 @@ So the method is always the same: draw both conjugate bases, compare how well ea
 ## 2. Resonance: can the charge spread out?
 Ethoxide has to keep its charge on one oxygen. Acetate can share it between two:
 
-!draw CC[O-]{ethoxide: stuck on one O; lp 2:3} // from ethanol, pK_a 16
-!draw CC(=O)[O-]{lp 2:2,3:3} <-> CC([O-])=O{lp 2:3,3:2} // from acetic acid, pK_a 4.8
+!draw CC[O-]{Ethoxide: stuck on one O; lp 2:3} // From ethanol, pK_a 16
+!draw CC(=O)[O-]{lp 2:2,3:3} <-> CC([O-])=O{lp 2:3,3:2} // From acetic acid, pK_a 4.8
 
 The same atom carries the charge in both, but sharing it is worth eleven powers of ten. Phenol (10) beats cyclohexanol (18) for the same reason: phenoxide spreads its charge into the ring. The effect is smaller there, because the charge moves onto carbon, which does not welcome it as oxygen does.
 
@@ -51,22 +51,22 @@ The surroundings play a part too. In water, small anions are wrapped in hydrogen
 ### Worked example: Which is the most acidic hydrogen in 4-hydroxybutanoic acid, {HOCH2CH2CH2CO2H}?
 There are three kinds. **C–H:** charge on carbon, no help: about 50, or roughly 25 next to the C=O. **Alcohol O–H:** charge on oxygen, but stuck there: about 16. **Acid O–H:** charge on oxygen and shared with a second oxygen: about 5. The acid proton leaves first, and by a huge margin. With one equivalent of base, only that one is removed.
 
-## Common confusions | why each one is tempting
+## Common confusions | Why each one is tempting
 - **Comparing the acids instead of their conjugate bases.** "The O–H bond is polar" is true for both ethanol and acetic acid, so it explains nothing.
 - **"Fluorine is the most electronegative, so HF is the strongest."** That works across a row, not down a column.
 - **Expecting induction to reach far.** A chlorine four carbons away might as well not be there.
 - **Drawing resonance that ends on a meta carbon.** It only reaches ortho and para.
 
-## [copy] In your notebook | drawings first, then the why
+## [copy] In your notebook | Drawings first, then the why
 ### ARIO: compare the conjugate bases (wide)
 !draw CC(=O)[O-]{lp 2:2,3:3} <-> CC([O-])=O{lp 2:3,3:2}
-A, atom :: down a column: bigger is better (HI > HF); across a row: more electronegative is better (HF > {H2O} > {NH3} > {CH4})
-R, resonance :: charge shared by several atoms, best on O: acid 5, phenol 10, alcohol 16
-I, induction :: electronegative atoms nearby pull; adds up, fades within three bonds
-O, orbital :: more s character: ≡C–H 25, =C–H 44, –C–H 50
-remember :: stable {A−} means strong HA
+A, atom :: Down a column: bigger is better (HI > HF); across a row: more electronegative is better (HF > {H2O} > {NH3} > {CH4})
+R, resonance :: Charge shared by several atoms, best on O: acid 5, phenol 10, alcohol 16
+I, induction :: Electronegative atoms nearby pull; adds up, fades within three bonds
+O, orbital :: More s character: ≡C–H 25, =C–H 44, –C–H 50
+Remember :: Stable {A−} means strong HA
 
-## [practice] Check yourself | try first, then open the answer
+## [practice] Check yourself | Try first, then open the answer
 ? Which is the stronger acid, {CH3CH2SH} or {CH3CH2OH}? Which factor decides?
 : The thiol (about 10.5 against 16). The charge sits on S or on O. They are in the same column, so size decides, and sulfur is larger.
 ? {CF3CH2OH} has a pK_a of 12.4, ethanol of 16. Explain.

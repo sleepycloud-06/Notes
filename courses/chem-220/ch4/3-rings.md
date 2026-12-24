@@ -1,4 +1,4 @@
-# Rings: strain and the chair | Solomons 4.10–4.11 · why six is the magic number
+# Rings: strain and the chair | Solomons 4.10–4.11 · Why six is the magic number
 
 ## What is wrong with small rings | Solomons 4.10
 Close a chain into a ring and it loses its freedom. The bonds may be forced into angles they do not like, and eclipsed bonds may have no way to turn apart. The price is **ring strain**. It is measured by how much more heat a ring gives off when burned than an unstrained molecule would.
@@ -17,8 +17,8 @@ Close a chain into a ring and it loses its freedom. The bonds may be forced into
 ## The chair | Solomons 4.11
 A flat hexagon would have angles of 120° and every bond eclipsed. But six carbons are just enough to fold into a shape where *every* angle is close to 109.5° and *every* bond is perfectly staggered. It looks like a reclining chair, and it is the most important shape in this course.
 
-!draw chair num // the carbon frame, numbered
-!draw chair H // with all twelve hydrogens
+!draw chair num // The carbon frame, numbered
+!draw chair H // With all twelve hydrogens
 
 The twelve hydrogens are of two kinds. Six point straight up or straight down, parallel to an imaginary axle through the ring. They are **axial**. The other six point outward around the rim and are **equatorial**. Each carbon has one of each. Going around the ring, the axial bonds alternate: up, down, up, down.
 
@@ -32,8 +32,8 @@ The twelve hydrogens are of two kinds. Six point straight up or straight down, p
 ## The ring flip | Solomons 4.11
 A chair is not frozen. Push one end down and pull the other end up, and it snaps into another chair. This **ring flip** happens about a hundred thousand times per second at room temperature. On the way it passes a **half-chair** (10.8 kcal/mol, the top of the hill) and the **twist-boat** (5.5). The **boat** itself lies at about 7: its bonds along the sides are eclipsed, and the hydrogens at bow and stern bump into each other.
 
-!draw chair 1u=A* 4d=B* // before
-!draw chair flip 1u=A* 4d=B* // after
+!draw chair 1u=A* 4d=B* // Before
+!draw chair flip 1u=A* 4d=B* // After
 !cap Follow A. It was axial and is now equatorial. But it pointed up before, and it still points up.
 
 This is the sentence to remember: **a ring flip exchanges axial and equatorial, but up stays up and down stays down.**
@@ -46,34 +46,34 @@ You can draw a Newman projection for a bond of a ring too. The ring then appears
 
 | Ring | Angle between neighboring groups | What it means |
 |---|---|---|
-| cyclopropane | 0° | fully eclipsed |
-| cyclobutane | 20° to 25° | slightly relieved |
-| cyclopentane | 30° to 45° | half-way |
-| cyclohexane | 60° | perfectly staggered |
+| Cyclopropane | 0° | Fully eclipsed |
+| Cyclobutane | 20° to 25° | Slightly relieved |
+| Cyclopentane | 30° to 45° | Half-way |
+| Cyclohexane | 60° | Perfectly staggered |
 
 This lets you estimate strain between neighbors. In *cis*-1,2-dimethylcyclopentane the two {CH3} groups are about 45° apart. That is between eclipsed (2.5) and gauche (0.9), so the interaction costs roughly 1.4 kcal/mol.
 
-## Common confusions | why each one is tempting
+## Common confusions | Why each one is tempting
 - **"Axial means up."** Axial bonds point up on three carbons and down on the other three.
 - **"A ring flip turns the molecule over."** Nothing changes sides. If a group moved from up to down, you have drawn a different compound.
 - **"Cyclohexane is strained because a hexagon has 120° angles."** Only a flat one would.
 
-## [copy] In your notebook | drawings first, then the why
+## [copy] In your notebook | Drawings first, then the why
 ### The chair
 !draw chair H
-axial :: straight up or down, alternating around the ring
-equatorial :: outward, around the rim
-ring flip :: axial becomes equatorial and the reverse; up stays up
-why no strain :: angles near 109.5° and every bond staggered
+Axial :: Straight up or down, alternating around the ring
+Equatorial :: Outward, around the rim
+Ring flip :: Axial becomes equatorial and the reverse; up stays up
+Why no strain :: Angles near 109.5° and every bond staggered
 ### Ring strain (kcal/mol)
 3 :: 27.5, angles and eclipsing
 4 :: 26.3, folded
 5 :: 6.2, envelope
 6 :: 0, chair
 7 :: 6.2
-three causes :: angle strain, torsional strain, atoms bumping across the ring
+Three causes :: Angle strain, torsional strain, atoms bumping across the ring
 
-## [practice] Check yourself | try first, then open the answer
+## [practice] Check yourself | Try first, then open the answer
 ? Cyclobutane has only slightly less total strain than cyclopropane. Is it also only slightly less strained *per {CH2}*?
 : No. 27.5/3 = 9.2 for each {CH2} of cyclopropane, and 26.3/4 = 6.6 for cyclobutane. Per carbon the four-membered ring is clearly better off.
 ? A chlorine is axial and points down. Describe it after a ring flip.

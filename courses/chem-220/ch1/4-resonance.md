@@ -1,6 +1,6 @@
 === Part 2 · 1.8 | When one drawing is not enough
 
-# Resonance | Solomons 1.8 · electrons that spread out
+# Resonance | Solomons 1.8 · Electrons that spread out
 
 ## One molecule, several drawings | Solomons 1.8
 Draw the acetate ion and you must decide which oxygen gets the double bond. A double bond is shorter than a single bond, so the two C–O bonds should differ. Measurements say they do not. Both have the same length, in between a single and a double bond.
@@ -66,24 +66,24 @@ The charge visits the two carbons next to C–O (called **ortho**) and the one o
 - **Reactivity.** The minor form of acetone says that the C=O carbon is short of electrons. Reactions happen exactly there.
 - **Shape.** The nitrogen of an amide is flat, not pyramidal, because its lone pair is busy forming part of a double bond.
 
-## Common confusions | why each one is tempting
+## Common confusions | Why each one is tempting
 - **"The molecule switches back and forth."** The double-headed arrow looks like motion. It is not. There is one structure.
 - **"A minor contributor is there for a small part of the time."** It is a small part of the description, all of the time.
 - **Five bonds on carbon.** This happens when you push a pair in and forget to push another out. Check the carbon the arrow points at.
 - **Jumping over an sp^3 carbon.** Delocalization needs neighbors in an unbroken row.
 
-## [copy] In your notebook | drawings first, then the why
+## [copy] In your notebook | Drawings first, then the why
 ### Resonance patterns (wide)
 !draw C=C(C)[O-]{lp 3:3} <-> [CH2-]C(C)=O{lp 0:1,3:2} | 0:3>0:1-3 0:0-1>0:0
 !draw C=C[CH2+] <-> [CH2+]C=C | 0:0-1>0:1-2
 !draw CO[CH2+]{lp 1:2} <-> C[O+]=C{lp 1:1} | 0:1>0:1-2
-what moves :: lone pairs and π electrons only; never atoms, never σ bonds
-arrow :: starts at a pair, ends at an atom or a bond
-ranking :: 1. full octets, 2. few charges, 3. negative charge on the electronegative atom
-meaning :: one real structure, the average of all contributors; more good contributors, more stable
-in a ring :: the charge reaches ortho and para, never meta
+What moves :: Lone pairs and π electrons only; never atoms, never σ bonds
+Arrow :: Starts at a pair, ends at an atom or a bond
+Ranking :: 1. full octets, 2. few charges, 3. negative charge on the electronegative atom
+Meaning :: One real structure, the average of all contributors; more good contributors, more stable
+In a ring :: The charge reaches ortho and para, never meta
 
-## [practice] Check yourself | try first, then open the answer
+## [practice] Check yourself | Try first, then open the answer
 ? Draw the second contributor of nitrite, {NO2−}, with arrows. What do you expect for the two N–O bonds?
 : Push a lone pair from O^− down to make N=O, and push the old N=O pair onto its oxygen. The two forms are equivalent, so both bonds have the same length.
 !draw [O-]N=O{lp 0:3,1:1,2:2} <-> O=N[O-]{lp 0:2,1:1,2:3} | 0:0>0:0-1 0:1-2>0:2

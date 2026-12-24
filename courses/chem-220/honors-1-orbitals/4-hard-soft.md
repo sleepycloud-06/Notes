@@ -1,4 +1,4 @@
-# Hard, soft, and nucleophiles with two ends | builds on Solomons 6.13 · why a good base is not always a good nucleophile
+# Hard, soft, and nucleophiles with two ends | Builds on Solomons 6.13 · Why a good base is not always a good nucleophile
 
 ## Two reasons to form a bond
 A nucleophile and an electrophile attract each other for two reasons:
@@ -26,25 +26,25 @@ Hard and soft say *who prefers whom*, not who is strong. {HO−} and {RS−} are
 
 **Copper and magnesium** ([Chapter 12](https://sleepycloud-06.github.io/Notes/courses/chem-221/ch12-carbonyls.html#s8)). The carbon in a Grignard reagent attacks the hard C=O. In a cuprate it is softer and prefers halides and the far end of an enone.
 
-## Nucleophiles with two ends | ambident nucleophiles, Solomons problem 6.38
+## Nucleophiles with two ends | Ambident nucleophiles, Solomons problem 6.38
 Some nucleophiles have two atoms that can attack. The anion of nitrous acid is one: its minus is on oxygen, but nitrogen has a lone pair, too.
 
-!draw O=N[O-]{nitrite; lp 1:1,2:3} <-> [O-]N=O{lp 0:3,1:1}
+!draw O=N[O-]{Nitrite; lp 1:1,2:3} <-> [O-]N=O{lp 0:3,1:1}
 
 With an alkyl halide two products are possible, a **nitro** compound (new bond to N) and a **nitrite ester** (new bond to O):
 
-!draw CCCCBr ->{NaNO2 | DMF} CCCC[N+](=O)[O-]{1-nitrobutane, main product} + CCCCON=O{butyl nitrite}
+!draw CCCCBr ->{NaNO2 | DMF} CCCC[N+](=O)[O-]{1-Nitrobutane, main product} + CCCCON=O{Butyl nitrite}
 
 Which end wins? The harder end (O, where the charge is) prefers the harder electrophile, the softer end (N) the softer one. A primary halide in S_N2 is soft: mostly **N**. A tertiary carbocation is harder: mostly **O**. This is known as *Kornblum’s rule*. It is a rule of thumb, and it has exceptions.
 
 !copy
 | Nucleophile | In S_N2 with R–X mainly at | Product |
 |---|---|---|
-| {CN−} | **C** | nitrile, R–C≡N |
-| {NO2−} | **N** | nitroalkane, {R–NO2} |
-| {SCN−} | **S** | thiocyanate, R–S–C≡N |
-| phenoxide | **O** | ether, Ar–O–R |
-| enolate (Chapter 18) | **C** | new C–C bond |
+| {CN−} | **C** | Nitrile, R–C≡N |
+| {NO2−} | **N** | Nitroalkane, {R–NO2} |
+| {SCN−} | **S** | Thiocyanate, R–S–C≡N |
+| Phenoxide | **O** | Ether, Ar–O–R |
+| Enolate (Chapter 18) | **C** | New C–C bond |
 
 ### Worked example: Cyanide, sodium or silver?
 {CH3CH2I} gives a *nitrile* with NaCN, but an **isonitrile**, {CH3CH2–N≡C}, with AgCN. Why?
@@ -54,7 +54,7 @@ Cyanide has a lone pair on each end. Carbon has the higher HOMO and usually atta
 ## The solvent takes sides, too
 Hydrogen bonds go to the hard end, where the charge is. In methanol or water the oxygen of a phenoxide or enolate is wrapped up, and attack through **carbon** gets a chance. In DMSO or DMF, which bind only cations, the hard end is naked and more reactive. So chemists steer an ambident nucleophile with three knobs: the leaving group, the counterion and the solvent.
 
-## Common confusions | why each one is tempting
+## Common confusions | Why each one is tempting
 - **"Soft means weak."** {CH3S−} is soft and an excellent nucleophile.
 - **"The end with the minus attacks."** Often it is the other one. The charge says where the *hard* end is.
 - **Using hard and soft before the simple things.** First look at charge, room, solvent and leaving group. Hard and soft decide between two otherwise equal ways.
@@ -62,18 +62,18 @@ Hydrogen bonds go to the hard end, where the charge is. In methanol or water the
 
 ## [copy] In your notebook
 ### Hard and soft (wide)
-hard :: small, charge on one spot: {HO−}, {RO−}, {F−}; {H+}, C=O, Si, Mg
-soft :: large, deformable: {RS−}, {I−}, {R3P}, {CN−}; {RCH2–X}, {Br2}, Ag, Hg
-rule :: hard with hard, soft with soft
+Hard :: Small, charge on one spot: {HO−}, {RO−}, {F−}; {H+}, C=O, Si, Mg
+Soft :: Large, deformable: {RS−}, {I−}, {R3P}, {CN−}; {RCH2–X}, {Br2}, Ag, Hg
+Rule :: Hard with hard, soft with soft
 ### Two ends (wide)
-!draw CCBr ->{NaCN} CCC#N{at C}
-!draw CCBr ->{NaNO2} CC[N+](=O)[O-]{at N}
-!draw CCBr ->{NaSCN} CCSC#N{at S}
+!draw CCBr ->{NaCN} CCC#N{At C}
+!draw CCBr ->{NaNO2} CC[N+](=O)[O-]{At N}
+!draw CCBr ->{NaSCN} CCSC#N{At S}
 ### Base or nucleophile?
-E2 :: looks for H, hard
-S_N2 :: looks for C, soft
+E2 :: Looks for H, hard
+S_N2 :: Looks for C, soft
 
-## [practice] Check yourself | try first, then open the answer
+## [practice] Check yourself | Try first, then open the answer
 ? Which is the better reagent for a clean S_N2 on 2-bromobutane, {CH3CH2ONa} or {CH3CH2SNa}? Explain with hard and soft.
 : **{CH3CH2SNa}.** Sulfur is soft and goes for carbon. The hard ethoxide is a strong base and goes for H. On a secondary carbon it gives mostly E2.
 ? Predict the main product of 1-bromopentane with (a) KSCN (b) {NaNO2} in DMF (c) {(C6H5)3P}.

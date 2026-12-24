@@ -1,4 +1,4 @@
-# Resonance structures, done properly | Solomons 13.4 · five moves, four tests
+# Resonance structures, done properly | Solomons 13.4 · Five moves, four tests
 
 ## What they are | Solomons 13.4A
 A Lewis structure can put a pair on one atom or between two atoms. It has no sign for "a pair spread over three". So we draw several structures and say: the truth is a mixture. The rules follow from this:
@@ -17,9 +17,9 @@ Almost every resonance structure in this course comes from one of these five pat
 **2. A positive carbon next to a π bond.** The π pair moves over.
 !draw C=C[CH+]C <-> [CH2+]C=CC | 0:0-1>0:1-2
 **3. A lone pair next to a positive carbon.** The pair makes a new π bond. Now everyone has an octet.
-!draw CO[CH2+]{lp 1:2} <-> C[O+]=C{larger share ; lp 1:1} | 0:1>0:1-2
+!draw CO[CH2+]{lp 1:2} <-> C[O+]=C{Larger share ; lp 1:1} | 0:1>0:1-2
 **4. A π bond between two unequal atoms.** The pair moves to the more electronegative one.
-!draw CC(C)=O{lp 3:2} <-> C[C+](C)[O-]{small share ; lp 3:3} | 0:1-3>0:3
+!draw CC(C)=O{lp 3:2} <-> C[C+](C)[O-]{Small share ; lp 3:3} | 0:1-3>0:3
 **5. A ring of alternating π bonds.** All pairs move one place on.
 !draw C1=CC=CC=C1 <-> C1C=CC=CC=1 | 0:0-1>0:1-2 0:2-3>0:3-4 0:4-5>0:5-0
 
@@ -34,7 +34,7 @@ Go through these tests *in this order*:
 4. If there must be charges: **minus on the more electronegative atom, plus on the less electronegative one.** Plus on a more substituted carbon is better than on a less substituted one.
 
 ### Worked example: Protonated acetone
-!draw CC(C)=[OH+]{octets everywhere: major} <-> C[C+](C)O{carbon has six electrons: minor} | 0:1-3>0:3
+!draw CC(C)=[OH+]{Octets everywhere: major} <-> C[C+](C)O{Carbon has six electrons: minor} | 0:1-3>0:3
 Test 1 decides. Most of the *structure* is on the left. But the right one tells you where a nucleophile attacks: at carbon. Minor structures are often the ones that explain the *reactions*.
 
 ### Worked example: An enamine
@@ -42,7 +42,7 @@ Test 1 decides. Most of the *structure* is on the left. But the right one tells 
 The left one is major: no charges. The right one says that the end carbon of an enamine is rich in electrons, and indeed it is a nucleophile (Chapter 18).
 
 ## Cross-conjugation: two systems share one atom | Honors
-!draw C=CC(=C)C=C{a cross-conjugated triene} + C=C/C=C/C=C{a linear triene}
+!draw C=CC(=C)C=C{A cross-conjugated triene} + C=C/C=C/C=C{A linear triene}
 In the left molecule you cannot walk from the first C=C to the last one by alternating single and double bonds. The middle C=C can work with one neighbor or with the other, but the two outer ones do not feel each other. Cross-conjugated systems absorb at shorter wavelengths than linear ones.
 
 The same happens in an ester next to a C=C on the *oxygen* side, or in phenyl benzoate. The lone pair of the oxygen is pulled from two sides, and each side gets less.
@@ -52,7 +52,7 @@ Each drawing puts the electrons into orbitals between *two* atoms. A molecular o
 
 Two warnings. A resonance arrow is not a motion, so there is no "speed of resonance". And two structures may only be mixed when they are different descriptions of *the same* arrangement of atoms. A classical cation and its rearranged form are two molecules with a barrier in between.
 
-## Common confusions | why each one is tempting
+## Common confusions | Why each one is tempting
 - **Moving a σ bond or an H.** Only π electrons and lone pairs move.
 - **Five bonds on carbon.** If a pair arrives at a carbon with four bonds, another pair must leave.
 - **"Resonance structure" for enol and ketone.** An H and a double bond have both changed place: tautomers.
@@ -64,20 +64,20 @@ Two warnings. A resonance arrow is not a motion, so there is no "speed of resona
 !draw [O-]C=C{lp 0:3} <-> O=C[CH2-]{lp 2:1} | 0:0>0:0-1 0:1-2>0:2
 !draw C=C[CH+]C <-> [CH2+]C=CC | 0:0-1>0:1-2
 !draw CO[CH2+]{lp 1:2} <-> C[O+]=C{lp 1:1} | 0:1>0:1-2
-4 :: polar π bond: the pair goes to the electronegative atom
-5 :: ring of π bonds: all move on
+4 :: Polar π bond: the pair goes to the electronegative atom
+5 :: Ring of π bonds: all move on
 ### Which counts most
-order :: 1. octets 2. more bonds 3. fewer charges 4. charges on the right atoms
-stop :: an *sp*^3 atom, a twisted bond
+Order :: 1. octets 2. more bonds 3. fewer charges 4. charges on the right atoms
+Stop :: An *sp*^3 atom, a twisted bond
 
-## [practice] Check yourself | try first, then open the answer
+## [practice] Check yourself | Try first, then open the answer
 ? Draw the other resonance structures and name the best one. (a) {CH3CH=CH–CH^+–OCH3} (b) {CH2=CH–C(=O)CH3} (c) the anion {CH2=CH–CH^−–CN}
 : (a) Three in all. The one with {C=O^+} is best, because every atom has an octet.
-!draw C/C=C/[CH+]OC <-> C[CH+]/C=C/OC <-> C/C=C/C=[O+]C{best}
+!draw C/C=C/[CH+]OC <-> C[CH+]/C=C/OC <-> C/C=C/C=[O+]C{Best}
 (b) The neutral one is best. The others put + on the carbonyl carbon and on the end carbon.
-!draw C=CC(C)=O{best} <-> C=C[C+](C)[O-] <-> [CH2+]C=C(C)[O-]
+!draw C=CC(C)=O{Best} <-> C=C[C+](C)[O-] <-> [CH2+]C=C(C)[O-]
 (c) Three in all. Best with the charge on nitrogen.
-!draw C=C[CH-]C#N <-> [CH2-]C=CC#N <-> C=CC=C=[N-]{best}
+!draw C=C[CH-]C#N <-> [CH2-]C=CC#N <-> C=CC=C=[N-]{Best}
 ? Are these pairs resonance structures or isomers? (a) {CH3–N=C=O} and {CH3–O–C≡N} (b) {CH3–C(=O)–NH2} and {CH3–C(O^−)=NH2^+} (c) cyclohexadienol and cyclohexenone
 : (a) Isomers: atoms have moved. (b) Resonance structures. (c) Isomers (tautomers).
 ? Which nitrogen of {CH3–C(=NH)–NH2} (acetamidine) takes the proton, and why is the product so stable?

@@ -1,4 +1,4 @@
-# Friedel–Crafts: carbon on the ring | Solomons 15.6–15.7 · alkylation is easy to write and hard to control
+# Friedel–Crafts: carbon on the ring | Solomons 15.6–15.7 · Alkylation is easy to write and hard to control
 
 ## Alkylation | Solomons 15.6A
 {AlCl3} pulls the halide away from an alkyl halide. The carbocation (or, for primary halides, the complex on the way to it) is the electrophile:
@@ -12,7 +12,7 @@ Anything that gives a carbocation will do: an **alkene and acid**, or an **alcoh
 3. **No reaction with a poor ring.** Nitrobenzene and other rings with a strong acceptor do not react. Neither do anilines: the N binds to {AlCl3} and becomes an acceptor itself.
 4. **No aryl or vinyl halides.** Their cations do not form.
 
-!draw c1ccccc1 + CC(C)(C)CCl ->{AlCl3} CCC(C)(C)c1ccccc1{rearranged}
+!draw c1ccccc1 + CC(C)(C)CCl ->{AlCl3} CCC(C)(C)c1ccccc1{Rearranged}
 
 ## Acylation solves the first two | Solomons 15.6B
 An acyl chloride (or an anhydride) and {AlCl3} give an **acylium ion**. It has a full octet in one of its forms, and it does *not* rearrange:
@@ -29,9 +29,9 @@ Now remove the oxygen, and you have a straight chain that alkylation could never
 !copy
 | Method | Reagents | Conditions |
 |---|---|---|
-| **Clemmensen** | Zn(Hg), HCl, heat | acidic |
-| **Wolff–Kishner** | {NH2NH2}, KOH, heat | basic |
-| (hydrogenolysis) | {H2}, Pd/C | only for C=O next to a ring |
+| **Clemmensen** | Zn(Hg), HCl, heat | Acidic |
+| **Wolff–Kishner** | {NH2NH2}, KOH, heat | Basic |
+| (Hydrogenolysis) | {H2}, Pd/C | Only for C=O next to a ring |
 
 !draw c1ccccc1 ->{CH3CH2COCl | AlCl3} CCC(=O)c1ccccc1 ->{Zn(Hg), HCl | heat} CCCc1ccccc1
 
@@ -44,7 +44,7 @@ Direct alkylation with 1-chlorobutane gives a mixture, mainly the rearranged pro
 A **cyclic anhydride** leaves an acid at the end of the chain. The acid can bite back:
 !draw c1ccccc1 ->{succinic anhydride | AlCl3} O=C(O)CCC(=O)c1ccccc1
 !draw O=C(O)CCC(=O)c1ccccc1 ->{Zn(Hg), HCl} O=C(O)CCCc1ccccc1
-!draw O=C(O)CCCc1ccccc1 ->{1. SOCl2 / 2. AlCl3} O=C1CCCc2ccccc12{alpha-tetralone}
+!draw O=C(O)CCCc1ccccc1 ->{1. SOCl2 / 2. AlCl3} O=C1CCCc2ccccc12{Alpha-tetralone}
 Rings of five and six close easily. From here the way to naphthalenes and to steroids is open.
 
 ## The mechanism of the Wolff–Kishner reduction | Honors
@@ -55,7 +55,7 @@ The ketone first becomes a *hydrazone*, C=N–{NH2} (Chapter 16). Then base take
 
 Why does a carbanion form under such mild pressure? {N2} pays for it.
 
-## Common confusions | why each one is tempting
+## Common confusions | Why each one is tempting
 - **Straight chains by alkylation.** They rearrange. Acylate and reduce.
 - **Catalytic {AlCl3} for acylation.** One equivalent or more.
 - **Friedel–Crafts on nitrobenzene.** It is even used as a *solvent* for these reactions, because it does not react.
@@ -66,16 +66,16 @@ Why does a carbanion form under such mild pressure? {N2} pays for it.
 ### Acylation (wide)
 !draw CC(=O)Cl ->{AlCl3} C[C+]=O <-> CC#[O+]
 !draw c1ccccc1 ->{CH3CH2COCl | AlCl3} CCC(=O)c1ccccc1 ->{Zn(Hg), HCl} CCCc1ccccc1
-alkylation :: rearranges, goes too far
-acylation :: no rearrangement, stops at one
-no reaction :: with {NO2}, C=O, CN, {SO3H}, {NH2} on the ring; ArX, vinyl-X as reagent
+Alkylation :: Rearranges, goes too far
+Acylation :: No rearrangement, stops at one
+No reaction :: With {NO2}, C=O, CN, {SO3H}, {NH2} on the ring; ArX, vinyl-X as reagent
 C=O to {CH2} :: Zn(Hg), HCl or {NH2NH2}, KOH, heat
 
-## [practice] Check yourself | try first, then open the answer
+## [practice] Check yourself | Try first, then open the answer
 ? Give the main product of benzene with (a) 2-chloro-2-methylpropane, {AlCl3} (b) 1-chloropropane, {AlCl3} (c) cyclohexene, {H2SO4} (d) benzoyl chloride, {AlCl3}.
 : The products:
 !draw CC(C)(C)c1ccccc1 // (a)
-!draw CC(C)c1ccccc1 // (b) mainly
+!draw CC(C)c1ccccc1 // (b) Mainly
 !draw c1ccc(C2CCCCC2)cc1 // (c)
 !draw O=C(c1ccccc1)c1ccccc1 // (d)
 ? Write the mechanism for benzene, propene and {H3PO4}. Why is the product isopropylbenzene?
