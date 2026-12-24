@@ -1,0 +1,1299 @@
+// The Chinese of comp-chem/unit5-dft.html: a text of the note, and below it its Chinese. See AGENTS.md, “English and Chinese”.
+
+Comp Chem · Study note · Unit 5
+= Comp Chem · 学习笔记 · 第 5 单元
+
+Unit 5: Density Functional Theory, the Idea
+= 第 5 单元：密度泛函理论的思想
+
+The wavefunction of a molecule depends on the positions of all its electrons. The density depends on three coordinates. This unit shows why the density is nevertheless enough, how Kohn and Sham turned this insight into a method that works, what the one unknown piece is, and what the orbitals of a DFT calculation mean. At the end you write a DFT program yourself.
+= 分子的波函数取决于所有电子的位置，密度却只取决于三个坐标。这个单元说明，为什么光有密度仍然够用，Kohn 和 Sham 怎样把这个认识变成一种行得通的方法，唯一未知的那部分是什么，以及 DFT 计算给出的轨道是什么意思。最后，你自己写一个 DFT 程序。
+
+The blocks marked 讲解 explain each idea once more in Chinese. The lab uses `lab05_helium.py` and `lab05_kohn_sham.py`. The Hartree potential connects to Poisson's equation in the notes on [electricity](https://sleepycloud-06.github.io/Notes/courses/phys-142/unit2-potential-and-curl.html#s7).
+= 标着“讲解”的方框会把每个概念再讲一遍。实验用到 `lab05_helium.py` 和 `lab05_kohn_sham.py`。Hartree 势和[电学](https://sleepycloud-06.github.io/Notes/courses/phys-142/unit2-potential-and-curl.html#s7)笔记里的泊松方程有联系。
+
+**You need** the self-consistent loop of [Unit 3](https://sleepycloud-06.github.io/Notes/courses/comp-chem/unit3-hartree-fock.html#s2) and the meaning of Coulomb, exchange and correlation.
+= **你需要**[第 3 单元](https://sleepycloud-06.github.io/Notes/courses/comp-chem/unit3-hartree-fock.html#s2)的自洽循环，并知道库仑、交换和相关是什么意思。
+
+**By the end** you can explain in plain words why DFT works, write down the Kohn–Sham equations and name every term, say what is exact in DFT and what is approximated, and read Kohn–Sham orbital energies with the right caution.
+= **学完之后**，你能用平白的话解释 DFT 为什么行得通，写出 Kohn–Sham 方程并说出每一项的名字，说清 DFT 里什么是精确的、什么是近似的，并能谨慎而恰当地解读 Kohn–Sham 轨道能量。
+
+**The idea in one line:** replace the real electrons by independent ones with the same density, and put everything you do not know into one small term, the exchange–correlation functional.
+= **一句话说完：** 用密度相同的独立电子代替真实的电子，把所有不知道的东西都放进一个小项里，它就是交换相关泛函。
+
+**Take your time here.** Sections 1, 2 and 5 answer the questions that people keep asking about DFT for years. Section 3 is the mathematics behind section 2; read it once slowly, or come back to it later.
+= **这里不要着急。** 关于 DFT，有些问题人们一问就是很多年，第 1、2、5 节给出回答。第 3 节是第 2 节背后的数学；慢慢读一遍，或者以后再回来看。
+
+// ---------- The density is enough ----------
+
+The density is enough
+= 有密度就够了
+
+why three coordinates can hold all the information
+= 为什么三个坐标就能装下全部信息
+
+What the density is
+= 密度是什么
+
+a cloud you can measure
+= 一团可以测量的云
+
+Take a small box at the point \(\mathbf r\) in a molecule and ask how many electrons are in it on average. Divide by the volume of the box, and you have the **electron density** \(\rho(\mathbf r)\). It is a simple function of three coordinates. If you add it up over all space, you get the number of electrons:
+= 在分子里的点 \(\mathbf r\) 处取一个小盒子，问里面平均有多少个电子。除以盒子的体积，就得到**电子密度**（electron density）\(\rho(\mathbf r)\)。它是三个坐标的简单函数。把它在整个空间里加起来，就得到电子数：
+
+The density is real in every sense. X-rays are scattered by it, and a crystal structure is nothing but a map of its peaks. The wavefunction, in contrast, lives in \(3N\) dimensions, and nobody has ever measured it.
+= 密度是实实在在的东西。X 射线被它散射，晶体结构无非就是一张标出密度峰的地图。波函数则相反，它存在于 \(3N\) 维空间里，从来没有人测量过它。
+
+along the axis of the CO molecule
+= 沿 CO 分子的轴
+
+electron density (electrons per bohr<tspan dy="-4.7" font-size="9.6">3</tspan><tspan dy="4.7">)</tspan>
+= 电子密度（每 bohr<tspan dy="-4.7" font-size="9.6">3</tspan><tspan dy="4.7"> 的电子数）</tspan>
+
+tip: here is a nucleus
+= 尖点：这里有原子核
+
+steeper: more protons
+= 更陡：质子更多
+
+the bond
+= 键
+
+all in all: 14 electrons
+= 合计：14 个电子
+
+Carbon monoxide, calculated. Note the logarithmic scale: at the nuclei the density is hundreds of times higher than in the bond.
+= 一氧化碳，计算结果。注意这是对数刻度：原子核处的密度比键里高几百倍。
+
+Read a molecule from its density
+= 从密度读出一个分子
+
+a simple argument
+= 一个简单的论证
+
+Suppose somebody gives you only the density of an unknown molecule. What can you find out?
+= 假设有人只给你一个未知分子的密度。你能查出什么？
+
+**The number of electrons.** Add up the density.
+= **电子数。** 把密度加起来。
+
+**Where the nuclei are.** At every nucleus the density has a sharp tip, and nowhere else.
+= **原子核在哪里。** 每个原子核处，密度都有一个尖点，别的地方没有。
+
+**Which elements they are.** The steepness of the tip is fixed by the nuclear charge: the density falls off as \(e^{-2Zr}\) close to a nucleus with the charge \(Z\).
+= **它们是什么元素。** 尖点有多陡，由核电荷决定：在电荷为 \(Z\) 的原子核附近，密度按 \(e^{-2Zr}\) 下降。
+
+So the density tells you the number of electrons, the places of the nuclei and their charges. These are exactly the three things that you need to write down the Hamiltonian. And the Hamiltonian determines everything else: the wavefunction, the energy, the spectrum. Therefore **the density alone determines everything**. The physicist E. Bright Wilson is said to have given this argument on the spot when he first heard of the theorem.
+= 所以密度告诉你电子数、原子核的位置和它们的电荷。写出哈密顿量，需要的正是这三样。而哈密顿量决定其余的一切：波函数、能量、光谱。因此，**单凭密度就决定了一切**。据说，物理化学家 E. Bright Wilson 第一次听到这个定理时，当场就给出了这个论证。
+
+The two theorems
+= 两个定理
+
+Hohenberg and Kohn, 1964
+= Hohenberg 和 Kohn，1964 年
+
+The argument above works for atoms and molecules. Hohenberg and Kohn proved the same for electrons in any external potential \(v(\mathbf r)\), without using tips.
+= 上面的论证适用于原子和分子。对任何外势 \(v(\mathbf r)\) 里的电子，Hohenberg 和 Kohn 证明了同样的结论，而且没有用到尖点。
+
+**First theorem: two different potentials can never have the same ground-state density.** The proof takes four lines, and it uses only the variational principle. Suppose that two potentials \(v_1\) and \(v_2\) had the same density \(\rho\), with the wavefunctions \(\psi_1\) and \(\psi_2\) and the energies \(E_1\) and \(E_2\). Use \(\psi_2\) as a guess for the first problem. A guess is always too high, so \[E_1<E_2+\int\rho\,(v_1-v_2)\,d\mathbf r\] Use \(\psi_1\) as a guess for the second problem: \[E_2<E_1+\int\rho\,(v_2-v_1)\,d\mathbf r\] Add the two lines. The integrals cancel, and what remains is \(E_1+E_2<E_1+E_2\), which is impossible. So the assumption was wrong.
+= **第一定理：两个不同的势，绝不可能有相同的基态密度。** 证明只要四行，而且只用到变分原理。假设两个势 \(v_1\) 和 \(v_2\) 有相同的密度 \(\rho\)，波函数是 \(\psi_1\) 和 \(\psi_2\)，能量是 \(E_1\) 和 \(E_2\)。拿 \(\psi_2\) 当第一个问题的猜测。猜测的能量总是偏高，所以 \[E_1<E_2+\int\rho\,(v_1-v_2)\,d\mathbf r\] 拿 \(\psi_1\) 当第二个问题的猜测：\[E_2<E_1+\int\rho\,(v_2-v_1)\,d\mathbf r\] 把两行相加。积分互相抵消，剩下 \(E_1+E_2<E_1+E_2\)，这不可能。所以假设是错的。
+
+**Second theorem: there is a functional \(E[\rho]\) of the density that has its lowest value at the true density, and this value is the exact energy.** A **functional** is a rule that takes a whole function and returns one number. So in principle you can search among densities instead of wavefunctions.
+= **第二定理：存在一个密度的泛函 \(E[\rho]\)，它在真实的密度处取最小值，这个最小值就是精确的能量。** **泛函**（functional）是一种规则：输入一整个函数，输出一个数。所以原则上，你可以在各种密度里搜索，而不必在各种波函数里搜索。
+
+The energy of the ground state is a functional of the density: \(E=E[\rho]\).
+= 基态的能量是密度的泛函：\(E=E[\rho]\)。
+
+There is one catch, and it is a large one. The theorems say that the functional exists. They do not say what it looks like.
+= 有一个问题，而且是个大问题。定理说这个泛函存在，却没有说它长什么样。
+
+Why the direct way fails
+= 直接的办法为什么失败
+
+a short history
+= 一段短短的历史
+
+Already in 1927 Thomas and Fermi wrote down a functional. They took the kinetic energy of a uniform gas of electrons, \(\propto\int\rho^{5/3}\), and added the classical attraction and repulsion. It is a beautiful theory with a fatal result: in it no molecule is stable. The error in the kinetic energy is about 10%, and because the kinetic energy is as large as the total energy, this error is dozens of times larger than the energy of a bond. Whoever wants to use the density must find a better way to the kinetic energy. This is what Kohn and Sham did.
+= 早在 1927 年，Thomas 和 Fermi 就写出了一个泛函。他们取均匀电子气的动能 \(\propto\int\rho^{5/3}\)，再加上经典的吸引和排斥。这是一个漂亮的理论，却有一个致命的结果：在它里面，没有一个分子是稳定的。动能的误差大约是 10%，而动能和总能量一样大，所以这个误差比一根键的能量大几十倍。谁想用密度，谁就必须找到更好的办法来算动能。Kohn 和 Sham 做的正是这件事。
+
+**“DFT is an approximation from the start.”** The theorems are exact. The approximation enters only when you choose a functional for a practical calculation.
+= **“DFT 从一开始就是近似。”** 定理是精确的。只有在实际计算中选定一个泛函时，近似才进来。
+
+**“The density of the atoms before the bond is formed is enough.”** It must be the density of the ground state of the system in question.
+= **“成键之前各个原子的密度就够了。”** 必须是所研究的那个体系的基态密度。
+
+**“A functional is the same as a function.”** A function takes a number and returns a number. A functional takes a whole function. The integral \(\int\rho\,d\mathbf r\) is a simple example.
+= **“泛函就是函数。”** 函数输入一个数，输出一个数。泛函输入的是一整个函数。积分 \(\int\rho\,d\mathbf r\) 就是一个简单的例子。
+
+**“The theorem also covers excited states.”** In this form only the ground state. Excited states need an extension (Unit 11).
+= **“这个定理也适用于激发态。”** 这种形式只管基态。激发态需要推广（第 11 单元）。
+
+What the density tells
+= 密度告诉你什么
+
+area
+= 积分
+
+number of electrons
+= 电子数
+
+tips
+= 尖点
+
+positions of the nuclei
+= 原子核的位置
+
+steepness
+= 陡峭程度
+
+nuclear charges
+= 核电荷
+
+so
+= 所以
+
+density -> Hamiltonian -> everything
+= 密度 -> 哈密顿量 -> 一切
+
+Hohenberg and Kohn
+= Hohenberg 和 Kohn
+
+one density belongs to one external potential
+= 一个密度对应一个外势
+
+\(E[\rho]\) is lowest at the true density
+= \(E[\rho]\) 在真实的密度处最低
+
+catch
+= 难处
+
+nobody knows the exact form of \(E[\rho]\)
+= 没有人知道 \(E[\rho]\) 的精确形式
+
+The density of a molecule adds up to 10 electrons and has three tips: one very steep, two flat and equal. Which molecule is it? What else would you measure to be sure?
+= 一个分子的密度加起来是 10 个电子，有三个尖点：一个很陡，两个平缓而且相同。这是什么分子？为了确定，你还会测什么？
+
+Water: one oxygen nucleus and two hydrogen nuclei, 8 + 1 + 1 = 10. To exclude an ion such as {NH2-}, which also has 10 electrons and three nuclei, look at the steepness of the large tip. Near oxygen the density falls as \(e^{-16r}\), near nitrogen as \(e^{-14r}\).
+= 水：一个氧核和两个氢核，8 + 1 + 1 = 10。{NH2-} 这样的离子也有 10 个电子和三个原子核。要排除它，就看那个大的尖点有多陡。在氧附近，密度按 \(e^{-16r}\) 下降，在氮附近按 \(e^{-14r}\) 下降。
+
+In the proof the variational principle is used with the sign “<” and not “≤”. Why is equality impossible?
+= 证明里用变分原理时，写的是“<”而不是“≤”。为什么不可能相等？
+
+Equality would mean that \(\psi_2\) is also a ground state of the first potential. But \(\psi_2\) solves the Schrödinger equation with \(v_2\). A function cannot solve both equations unless the potentials differ only by a constant, and then they count as the same potential.
+= 相等就意味着 \(\psi_2\) 也是第一个势的基态。但 \(\psi_2\) 满足的是含 \(v_2\) 的薛定谔方程。同一个函数不可能同时满足两个方程，除非两个势只差一个常数，而那样的话，它们就算同一个势。
+
+Which of these are functionals of the density? (a) \(\rho(0)\), the density at one point; (b) the number of electrons; (c) the exact energy of the ground state; (d) the density at the point \(\mathbf r\), as \(\mathbf r\) varies.
+= 下面哪些是密度的泛函？(a) \(\rho(0)\)，某一点的密度；(b) 电子数；(c) 基态的精确能量；(d) 点 \(\mathbf r\) 处的密度，\(\mathbf r\) 可以变化。
+
+(a), (b) and (c): each takes the whole density and returns one number. (c) is one because of the theorem, although no formula is known. (d) is the function itself.
+= (a)、(b) 和 (c)：它们都输入整个密度，输出一个数。(c) 是泛函，这由定理保证，虽然没有人知道公式。(d) 就是函数本身。
+
+// ---------- The Kohn–Sham trick ----------
+
+The Kohn–Sham trick
+= Kohn–Sham 的妙招
+
+calculate what you can, approximate the rest
+= 能算的就算，剩下的再近似
+
+Electrons without repulsion
+= 互不排斥的电子
+
+a fictitious twin system
+= 一个虚构的替身系统
+
+The kinetic energy is the problem. For independent electrons, however, it is no problem at all. They sit in orbitals, and each orbital has a kinetic energy that you can calculate exactly. In 1965 Kohn and Sham had a simple idea: **invent electrons that do not repel each other, but have exactly the same density as the real ones.**
+= 难题是动能。但对互相独立的电子，它根本不是难题。它们待在轨道里，每个轨道的动能都能精确算出。1965 年，Kohn 和 Sham 有了一个简单的想法：**虚构一群互不排斥的电子，让它们的密度和真实电子完全一样。**
+
+real electrons
+= 真实的电子
+
+Kohn–Sham electrons
+= Kohn–Sham 电子
+
+same
+= 相同的
+
+density
+= 密度
+
+all tied together: unsolvable
+= 全都牵连在一起：解不了
+
+independent: easy orbitals
+= 互相独立：轨道好算
+
+The price: a potential that contains everything we do not know.
+= 代价：一个势，里面装着我们不知道的一切。
+
+To give these fictitious electrons the right density, they must move in a special potential. It replaces, on average, everything that the other electrons do to them. Their orbitals are the **Kohn–Sham orbitals** \(\phi_i\), and the density is the sum of their squares: \[\rho(\mathbf r)=\sum_i^{\mathrm{occupied}}|\phi_i(\mathbf r)|^2\]
+= 为了让这些替身电子有正确的密度，它们必须在一个特殊的势里运动。这个势平均地代替了其他电子对它们的全部作用。它们的轨道就是 **Kohn–Sham 轨道**（Kohn–Sham orbital）\(\phi_i\)，密度是这些轨道的平方和：\[\rho(\mathbf r)=\sum_i^{\mathrm{occupied}}|\phi_i(\mathbf r)|^2\]
+
+So orbitals come back into a theory that wanted to get rid of them. The reward is large. The kinetic energy of the fictitious electrons, \(T_s\), is not exactly that of the real ones, but it comes very close. In water it is more than 99% of it.
+= 于是，一个本想摆脱轨道的理论，又把轨道请了回来。回报很大。替身电子的动能 \(T_s\) 不完全等于真实电子的动能，但非常接近。在水里，它占了 99% 以上。
+
+Four terms
+= 四项
+
+three known, one unknown
+= 三项已知，一项未知
+
+Now write down the energy, taking every part from where it is easiest to get:
+= 现在写出能量，每一部分都从最容易得到的地方取：
+
+\(T_s\) is the kinetic energy of the fictitious electrons, from their orbitals. **Exact.**
+= \(T_s\) 是替身电子的动能，由它们的轨道算出。**精确。**
+
+\(\int v_{ext}\rho\) is the attraction to the nuclei. **Exact.**
+= \(\int v_{ext}\rho\) 是原子核的吸引。**精确。**
+
+\(J[\rho]\) is the classical repulsion of the cloud with itself. **Exact**, for this definition.
+= \(J[\rho]\) 是电子云和自己的经典排斥。按这个定义，它是**精确**的。
+
+\(E_{xc}[\rho]\), the **exchange–correlation energy**, is everything else: the exchange between equal spins, the correlation, the correction for the false self-repulsion in \(J\), and the small difference between the real kinetic energy and \(T_s\).
+= \(E_{xc}[\rho]\)，即**交换相关能**（exchange–correlation energy），是其余的一切：相同自旋之间的交换，相关，对 \(J\) 里虚假的自排斥的校正，以及真实动能和 \(T_s\) 之间的小差别。
+
+attraction to the nuclei: −199.1
+= 原子核的吸引：−199.1
+
+kinetic energy <tspan font-style="italic">T</tspan><tspan dy="3.1" font-size="9.6">s</tspan><tspan dy="-3.1">: +76.0</tspan>
+= 动能 <tspan font-style="italic">T</tspan><tspan dy="3.1" font-size="9.6">s</tspan><tspan dy="-3.1">：+76.0</tspan>
+
+clouds repel, <tspan font-style="italic">J</tspan>: +46.8
+= 电子云排斥 <tspan font-style="italic">J</tspan>：+46.8
+
+nuclei repel: +9.2
+= 原子核排斥：+9.2
+
+exchange: −9.0
+= 交换：−9.0
+
+correlation: −0.4
+= 相关：−0.4
+
+water, in hartree: only the green parts are approximated
+= 水，单位 hartree：只有绿色部分是近似的
+
+The unknown part of water is only 9 of the 340 hartree in this figure. An error of 1% in it changes the total energy by 0.1%. In the theory of Thomas and Fermi the kinetic energy is approximated as well, and 10% of 76 hartree is an error of 8 hartree. This is why Kohn–Sham DFT works and Thomas–Fermi does not.
+= 在这张图的 340 hartree 里，水的未知部分只占 9。它就算有 1% 的误差，总能量也只变 0.1%。在 Thomas–Fermi 理论里，动能也是近似的，76 hartree 的 10% 就是 8 hartree 的误差。所以 Kohn–Sham DFT 行得通，而 Thomas–Fermi 理论不行。
+
+The equations
+= 方程
+
+the loop you already know
+= 你已经认识的循环
+
+Search for the orbitals with the lowest energy, and you get a one-electron equation for each of them: \[\left[-\tfrac12\nabla^2+v_{ext}(\mathbf r)+v_H(\mathbf r)+v_{xc}(\mathbf r)\right]\phi_i=\varepsilon_i\,\phi_i\]
+= 寻找能量最低的轨道，就为每个轨道得到一个单电子方程：\[\left[-\tfrac12\nabla^2+v_{ext}(\mathbf r)+v_H(\mathbf r)+v_{xc}(\mathbf r)\right]\phi_i=\varepsilon_i\,\phi_i\]
+
+\(v_H\) is the **Hartree potential**, the electrostatic potential of the electron cloud. \(v_{xc}\) is the **exchange–correlation potential**; it follows from \(E_{xc}\) by a kind of derivative (section 3). Both depend on the density, so the equations must be solved in a loop. It is the same loop as in Hartree–Fock, with one change.
+= \(v_H\) 是 **Hartree 势**（Hartree potential），即电子云的静电势。\(v_{xc}\) 是**交换相关势**（exchange–correlation potential）；它由 \(E_{xc}\) 经过一种求导得到（第 3 节）。两者都取决于密度，所以方程必须用循环来解。这和 Hartree–Fock 的循环一样，只改了一处。
+
+Hartree–Fock
+= Hartree–Fock
+
+Kohn–Sham DFT
+= Kohn–Sham DFT
+
+Fock matrix
+= Fock 矩阵
+
+The determinant is
+= 行列式是
+
+the approximate wavefunction
+= 近似的波函数
+
+the exact wavefunction of the fictitious electrons
+= 替身电子的精确波函数
+
+Exchange
+= 交换
+
+exact
+= 精确
+
+approximated
+= 近似
+
+Correlation
+= 相关
+
+missing
+= 缺失
+
+With perfect ingredients
+= 原料完美时
+
+still wrong
+= 仍然不对
+
+**exact**
+= **精确**
+
+The last line is the difference in spirit. Hartree–Fock is a clear approximation that cannot become exact. Kohn–Sham theory is exact in principle, and all practical errors come from the functional that somebody had to guess.
+= 最后一行是精神上的差别。Hartree–Fock 是一个明确的近似，永远不可能变得精确。Kohn–Sham 理论原则上是精确的，实际的误差全都来自那个只能靠人去猜的泛函。
+
+和 Hartree–Fock 只差一项
+= 和 Hartree–Fock 只差一项
+
+**“DFT has no orbitals, only the density.”** The theory could do without them. The practical method uses them for the kinetic energy.
+= **“DFT 没有轨道，只有密度。”** 理论本身可以不用轨道。实际的方法用它们来算动能。
+
+**“DFT neglects the interaction between electrons, because Kohn–Sham electrons are independent.”** The interaction is all there, in \(J\) and in \(E_{xc}\). Only the bookkeeping has changed.
+= **“DFT 忽略了电子之间的相互作用，因为 Kohn–Sham 电子是独立的。”** 相互作用全都在，就在 \(J\) 和 \(E_{xc}\) 里。变的只是记账的方式。
+
+**“DFT is semiempirical.”** Some functionals contain numbers that were fitted to data. Others, such as PBE, were built from theory alone.
+= **“DFT 是半经验的。”** 有些泛函含有对照数据拟合出来的数字。另一些，例如 PBE，完全由理论构造出来。
+
+**“DFT is a variational method, so a lower energy means a better functional.”** The principle holds for the exact functional. An approximate one can give energies below the exact value. For helium, exact exchange together with LDA correlation gives −2.97 hartree, and the exact energy is −2.90.
+= **“DFT 是变分方法，所以能量越低，泛函越好。”** 变分原理只对精确的泛函成立。近似的泛函可以给出低于精确值的能量。对氦原子，精确交换加上 LDA 相关得到 −2.97 hartree，而精确的能量是 −2.90。
+
+The trick
+= 妙招
+
+why
+= 为什么
+
+the kinetic energy of independent electrons can be calculated
+= 独立电子的动能可以算出来
+
+energy
+= 能量
+
+unknown
+= 未知
+
+only \(E_{xc}\): exchange, correlation, self-repulsion, rest of the kinetic energy
+= 只有 \(E_{xc}\)：交换、相关、自排斥、动能的剩余部分
+
+potential of the electron cloud
+= 电子云的势
+
+potential from \(E_{xc}\)
+= 由 \(E_{xc}\) 得到的势
+
+loop
+= 循环
+
+like Hartree–Fock, with \(\mathbf V_{xc}\) in place of \(-\frac12\mathbf K\)
+= 和 Hartree–Fock 一样，只是用 \(\mathbf V_{xc}\) 代替 \(-\frac12\mathbf K\)
+
+errors
+= 误差
+
+come from the functional alone, if basis set and grid are good
+= 只来自泛函，前提是基组和格点够好
+
+For helium the exact parts are: kinetic energy 2.90, attraction −6.75, classical repulsion \(J=2.05\), total −2.90 hartree. How large is \(E_{xc}\)? (The kinetic energy of the fictitious electrons is 2.87.)
+= 氦原子的精确值是：动能 2.90，吸引 −6.75，经典排斥 \(J=2.05\)，总能量 −2.90 hartree。\(E_{xc}\) 有多大？（替身电子的动能是 2.87。）
+
+\(E_{xc}=E-T_s-V_{ne}-J=-2.90-2.87+6.75-2.05=-1.07\) hartree. Most of it, −1.03, is exchange, which for two electrons only removes the false self-repulsion, one half of \(J\). The correlation part is −0.04.
+= \(E_{xc}=E-T_s-V_{ne}-J=-2.90-2.87+6.75-2.05=-1.07\) hartree。其中大部分是交换，−1.03；对两个电子来说，交换只是去掉虚假的自排斥，即 \(J\) 的一半。相关部分是 −0.04。
+
+Why is the classical repulsion \(J[\rho]\) of a hydrogen atom not zero, although there is only one electron? What must the exact \(E_{xc}\) do?
+= 氢原子只有一个电子，为什么它的经典排斥 \(J[\rho]\) 不是零？精确的 \(E_{xc}\) 必须做什么？
+
+\(J\) is the repulsion of the cloud with itself, and the formula does not know that the cloud is a single electron. It gives 0.3125 hartree. The exact \(E_{xc}\) must be exactly −0.3125 to cancel this. Approximate functionals manage it only roughly. The rest is the self-interaction error.
+= \(J\) 是电子云和自己的排斥，而公式并不知道这团云就是一个电子。它给出 0.3125 hartree。精确的 \(E_{xc}\) 必须恰好是 −0.3125，才能把它抵消。近似的泛函只能大致做到。剩下的就是自相互作用误差。
+
+In which sense is the Kohn–Sham determinant “exact”, although it has no correlation?
+= Kohn–Sham 行列式里没有相关，那么在什么意义上它是“精确”的？
+
+It is the exact wavefunction of the independent electrons, and it gives the exact density of the real ones if \(v_{xc}\) is exact. It is not the wavefunction of the molecule. Quantities that need the real wavefunction, such as \(\langle S^2\rangle\), are therefore only estimates in DFT.
+= 它是那些独立电子的精确波函数；如果 \(v_{xc}\) 是精确的，它就给出真实电子的精确密度。它不是分子的波函数。所以，凡是需要真实波函数的量，例如 \(\langle S^2\rangle\)，在 DFT 里都只是估计值。
+
+// ---------- From an energy to a potential ----------
+
+From an energy to a potential
+= 从能量到势
+
+functional derivatives without fear
+= 泛函导数并不可怕
+
+The slope of a functional
+= 泛函的斜率
+
+poke the density at one point
+= 在一点上戳一下密度
+
+A function of several variables, \(f(x_1,x_2,\dots)\), has one slope for each variable. Change \(x_1\) a little, see how much \(f\) changes, and divide. A functional depends on the density at every point in space, so it has **one slope for every point**. Add a very small amount of density close to the point \(\mathbf r\), see how much the energy changes, and divide by the number of electrons that you added:
+= 多变量函数 \(f(x_1,x_2,\dots)\) 对每个变量有一个斜率。把 \(x_1\) 改变一点，看 \(f\) 变了多少，再相除。泛函取决于空间每一点的密度，所以**每一点都有一个斜率**。在点 \(\mathbf r\) 附近加上极少量的密度，看能量变了多少，再除以你加进去的电子数：
+
+\(\displaystyle v(\mathbf r)=\frac{\delta E}{\delta\rho(\mathbf r)}\qquad\) the change of the energy per electron added at \(\mathbf r\)
+= \(\displaystyle v(\mathbf r)=\frac{\delta E}{\delta\rho(\mathbf r)}\qquad\) 在 \(\mathbf r\) 处加入密度，平均每个电子带来的能量变化
+
+position
+= 位置
+
+add a little density here:
+= 在这里加一点密度：
+
+how much does the energy change?
+= 能量变多少？
+
+This is the **functional derivative**. It gives one number for each point, so it is a function of \(\mathbf r\). And look at its meaning: the energy that an additional electron would have at this place. That is what we call a **potential**. So every part of the energy has its own potential, and the electrons move in the sum of all of them.
+= 这就是**泛函导数**（functional derivative）。它在每一点给出一个数，所以是 \(\mathbf r\) 的函数。再看它的含义：多放一个电子在这个位置，它会有多少能量。这正是我们所说的**势**（potential）。所以能量的每一部分都有自己的势，而电子就在所有这些势的总和里运动。
+
+Three examples
+= 三个例子
+
+all terms of the Kohn–Sham equation
+= Kohn–Sham 方程的所有项
+
+**The attraction to the nuclei,** \(\int v_{ext}\,\rho\,d\mathbf r\). An electron added at \(\mathbf r\) brings the energy \(v_{ext}(\mathbf r)\). So the derivative is \(v_{ext}\) itself.
+= **原子核的吸引，** \(\int v_{ext}\,\rho\,d\mathbf r\)。在 \(\mathbf r\) 处加入的电子带来能量 \(v_{ext}(\mathbf r)\)。所以导数就是 \(v_{ext}\) 本身。
+
+**A local functional,** \(\int f(\rho)\,d\mathbf r\), in which each point contributes on its own. The derivative at a point is the ordinary derivative of \(f\), taken with the density at this point: \(f'(\rho(\mathbf r))\).
+= **局域泛函**（local functional）\(\int f(\rho)\,d\mathbf r\)，其中每一点各自作贡献。某一点的导数就是 \(f\) 的普通导数，代入这一点的密度：\(f'(\rho(\mathbf r))\)。
+
+**The classical repulsion,** \(J=\frac12\iint\rho(\mathbf r)\rho(\mathbf r')/|\mathbf r-\mathbf r'|\,d\mathbf r\,d\mathbf r'\). The density appears twice, like in \(\frac12x^2\), whose derivative is \(x\). The factor ½ disappears: \[v_H(\mathbf r)=\int\frac{\rho(\mathbf r')}{|\mathbf r-\mathbf r'|}\,d\mathbf r'\] This is the electrostatic potential of the electron cloud, as in a physics course. It obeys [Poisson's equation](https://sleepycloud-06.github.io/Notes/courses/phys-142/unit2-potential-and-curl.html#s7), \(\nabla^2v_H=-4\pi\rho\) in atomic units, and for an atom you can get it from Gauss's law. The lab does exactly this.
+= **经典排斥，** \(J=\frac12\iint\rho(\mathbf r)\rho(\mathbf r')/|\mathbf r-\mathbf r'|\,d\mathbf r\,d\mathbf r'\)。密度出现了两次，就像 \(\frac12x^2\)，它的导数是 \(x\)。因子 ½ 消失了：\[v_H(\mathbf r)=\int\frac{\rho(\mathbf r')}{|\mathbf r-\mathbf r'|}\,d\mathbf r'\] 这就是电子云的静电势，和物理课上一样。它满足[泊松方程](https://sleepycloud-06.github.io/Notes/courses/phys-142/unit2-potential-and-curl.html#s7)，在原子单位里是 \(\nabla^2v_H=-4\pi\rho\)；对一个原子，可以用高斯定律求出它。实验 5 做的正是这个。
+
+The exchange potential of the uniform gas
+= 均匀电子气的交换势
+
+The exchange energy in the simplest approximation (section 4) is \(E_x=-C\int\rho^{4/3}\,d\mathbf r\) with \(C=0.7386\).
+= 在最简单的近似里（第 4 节），交换能是 \(E_x=-C\int\rho^{4/3}\,d\mathbf r\)，其中 \(C=0.7386\)。
+
+It is a local functional with \(f(\rho)=-C\rho^{4/3}\).
+= 它是局域泛函，\(f(\rho)=-C\rho^{4/3}\)。
+
+Its derivative is \(v_x=f'(\rho)=-\frac43C\,\rho^{1/3}=-0.985\,\rho^{1/3}\).
+= 它的导数是 \(v_x=f'(\rho)=-\frac43C\,\rho^{1/3}=-0.985\,\rho^{1/3}\)。
+
+Put in a number. In the bond of carbon monoxide the density is about 0.5 electrons per cubic bohr. So \(v_x=-0.985\times0.794=-0.78\) hartree, or −21 eV.
+= 代入一个数。在一氧化碳的键里，密度大约是每立方 bohr 0.5 个电子。所以 \(v_x=-0.985\times0.794=-0.78\) hartree，即 −21 eV。
+
+The energy per electron is \(-C\rho^{1/3}\), and the potential is \(\frac43\) of it. The two are not the same, because an added electron has exchange energy of its own and also changes that of the electrons around it.
+= 每个电子的能量是 \(-C\rho^{1/3}\)，势是它的 \(\frac43\) 倍。两者不同，因为加进来的电子不但自己有交换能，还改变了周围电子的交换能。
+
+Why the trick works
+= 妙招为什么行得通
+
+the Kohn–Sham equations in three lines
+= 三行推出 Kohn–Sham 方程
+
+At the minimum of the energy, moving a little density from one place to another must not change the energy. So the total slope is the same number \(\mu\) at every point. Write this condition down twice.
+= 在能量的最低点，把一点密度从一处搬到另一处，能量不应该变。所以总斜率在每一点都是同一个数 \(\mu\)。把这个条件写两遍。
+
+For the real molecule: \(\displaystyle\frac{\delta T_s}{\delta\rho}+v_{ext}+v_H+v_{xc}=\mu\).
+= 对真实的分子：\(\displaystyle\frac{\delta T_s}{\delta\rho}+v_{ext}+v_H+v_{xc}=\mu\)。
+
+For independent electrons in some potential \(v_s\): \(\displaystyle\frac{\delta T_s}{\delta\rho}+v_s=\mu\).
+= 对某个势 \(v_s\) 里的独立电子：\(\displaystyle\frac{\delta T_s}{\delta\rho}+v_s=\mu\)。
+
+The two conditions are the same if
+= 要让两个条件相同，只需
+
+Independent electrons in this potential have the density of the real molecule. And independent electrons are easy: one Schrödinger equation for one electron, whose lowest orbitals are filled. This is the whole derivation.
+= 在这个势里，独立电子的密度就是真实分子的密度。而独立电子很容易处理：解一个单电子的薛定谔方程，再填满最低的轨道。这就是全部的推导。
+
+三行推出 Kohn–Sham 方程
+= 三行推出 Kohn–Sham 方程
+
+The total energy
+= 总能量
+
+not the sum of the orbital energies
+= 不是轨道能量之和
+
+As in Hartree–Fock, the orbital energies do not simply add up. Each \(\varepsilon_i\) contains the full Hartree potential, so the sum counts the repulsion twice. It also contains the potential \(v_{xc}\), where the energy needs \(E_{xc}\). Both must be corrected: \[E=\sum_i^{\mathrm{electrons}}\varepsilon_i-J-\int v_{xc}\,\rho\,d\mathbf r+E_{xc}+\mathrm{(repulsion\ of\ the\ nuclei)}\]
+= 和 Hartree–Fock 一样，轨道能量不能简单地相加。每个 \(\varepsilon_i\) 都含有完整的 Hartree 势，所以相加时把排斥算了两次。它还含有势 \(v_{xc}\)，而能量需要的是 \(E_{xc}\)。两处都要校正：\[E=\sum_i^{\mathrm{electrons}}\varepsilon_i-J-\int v_{xc}\,\rho\,d\mathbf r+E_{xc}+\mathrm{(repulsion\ of\ the\ nuclei)}\]
+
+Helium, with the numbers of the lab
+= 氦，用实验 5 的数字
+
+Two electrons at \(\varepsilon=-0.5702\) make −1.1404. The other terms are \(J=1.9954\), \(\int v_{xc}\rho=-1.2739\) and \(E_{xc}=-0.9724\) hartree. So
+= 两个电子，每个 \(\varepsilon=-0.5702\)，合计 −1.1404。其他各项是 \(J=1.9954\)、\(\int v_{xc}\rho=-1.2739\) 和 \(E_{xc}=-0.9724\) hartree。所以
+
+\[E=-1.1404-1.9954+1.2739-0.9724=-2.8343\] This is the total energy that the program prints.
+= \[E=-1.1404-1.9954+1.2739-0.9724=-2.8343\] 这就是程序输出的总能量。
+
+**“\(v_{xc}\) is different for each orbital, like exchange in Hartree–Fock.”** In Kohn–Sham theory all electrons move in the same potential. In Hartree–Fock, an occupied orbital does not feel its own cloud, but an empty orbital feels the cloud of all \(N\) electrons. This difference will explain the gaps in section 5.
+= **“每个轨道的 \(v_{xc}\) 都不同，就像 Hartree–Fock 里的交换。”** 在 Kohn–Sham 理论里，所有电子都在同一个势里运动。在 Hartree–Fock 里，占据轨道感受不到自己的那团云，空轨道却感受到全部 \(N\) 个电子的云。第 5 节会用这个差别来解释能隙。
+
+**“The potential at a point depends only on the density at this point.”** True for \(v_x\) in the simplest approximation. The Hartree potential depends on the density everywhere.
+= **“某一点的势只取决于这一点的密度。”** 对最简单近似里的 \(v_x\) 是这样。Hartree 势取决于各处的密度。
+
+**“A lower potential means more exchange–correlation energy.”** Shift \(v_{xc}\) by a constant, and the density and the total energy stay the same. Only the shape matters.
+= **“势越低，交换相关能就越大。”** 把 \(v_{xc}\) 整体平移一个常数，密度和总能量都不变。要紧的只是它的形状。
+
+Poke the density
+= 戳一下密度
+
+meaning
+= 含义
+
+energy per electron added at \(\mathbf r\) = potential
+= 在 \(\mathbf r\) 处加入密度，平均每个电子的能量 = 势
+
+local functional
+= 局域泛函
+
+\(\int f(\rho)\) gives \(f'(\rho)\)
+= \(\int f(\rho)\) 给出 \(f'(\rho)\)
+
+repulsion
+= 排斥
+
+\(J\) gives \(v_H\), the electrostatic potential of the cloud
+= \(J\) 给出 \(v_H\)，即电子云的静电势
+
+exchange gas
+= 电子气的交换
+
+\(E_x=-C\int\rho^{4/3}\) gives \(v_x=-\frac43C\rho^{1/3}\), \(C=0.7386\)
+= \(E_x=-C\int\rho^{4/3}\) 给出 \(v_x=-\frac43C\rho^{1/3}\)，\(C=0.7386\)
+
+Two systems, one density
+= 两个系统，一个密度
+
+total energy
+= 总能量
+
+\(\sum\varepsilon_i-J-\int v_{xc}\rho+E_{xc}\), plus the nuclei
+= \(\sum\varepsilon_i-J-\int v_{xc}\rho+E_{xc}\)，再加上原子核的部分
+
+What is the functional derivative of the number of electrons, \(N=\int\rho\,d\mathbf r\)?
+= 电子数 \(N=\int\rho\,d\mathbf r\) 的泛函导数是什么？
+
+1 everywhere. Wherever you add an electron, \(N\) grows by 1.
+= 处处是 1。无论在哪里加一个电子，\(N\) 都增加 1。
+
+The kinetic energy in the theory of Thomas and Fermi is \(T=C_F\int\rho^{5/3}\,d\mathbf r\). Which potential belongs to it? Where in a molecule is it largest?
+= 在 Thomas–Fermi 理论里，动能是 \(T=C_F\int\rho^{5/3}\,d\mathbf r\)。它对应的势是什么？这个势在分子里哪里最大？
+
+\(\frac53C_F\,\rho^{2/3}\), by the rule for local functionals. It is positive and largest at the nuclei, where the density is highest. It costs energy to press more electrons into a place that is already crowded.
+= 按照局域泛函的规则，是 \(\frac53C_F\,\rho^{2/3}\)。它是正的，在原子核处最大，因为那里密度最高。往已经拥挤的地方再塞电子，是要花能量的。
+
+Someone writes a DFT program and uses \(\varepsilon_x\), the energy per electron, in the place of the potential \(v_x\). The loop still converges. How would you notice the mistake?
+= 有人写 DFT 程序时，在该用势 \(v_x\) 的地方，用了每个电子的能量 \(\varepsilon_x\)。循环照样收敛。你怎样发现这个错误？
+
+The orbitals are too loose, because the potential is too weak by a quarter, and the total energy is not the minimum. A comparison with a known program shows it at once. A program that converges is not necessarily correct, so test it against a known number.
+= 轨道会太松散，因为势弱了四分之一，总能量也不是最小值。和一个已知的程序一比，马上就能看出来。能收敛的程序不一定正确，所以要用一个已知的数字来检验它。
+
+In the formula for the total energy, why is \(J\) subtracted once and not twice?
+= 在总能量的公式里，为什么 \(J\) 减去一次，而不是两次？
+
+The sum of the orbital energies contains \(\int v_H\,\rho\,d\mathbf r=2J\). The energy needs \(J\). So one \(J\) must go.
+= 轨道能量之和里含有 \(\int v_H\,\rho\,d\mathbf r=2J\)。能量需要的是 \(J\)。所以要减掉一个 \(J\)。
+
+// ---------- Exchange and correlation, seen as a hole ----------
+
+Exchange and correlation, seen as a hole
+= 把交换和相关看成一个洞
+
+and the simplest functional
+= 以及最简单的泛函
+
+A hole around every electron
+= 每个电子周围的洞
+
+exactly one electron is missing
+= 恰好少了一个电子
+
+What does \(E_{xc}\) stand for physically? Sit on one electron and look around. The other electrons avoid you. Those with the same spin do it because of the Pauli principle, and all of them do it because of the repulsion. So the density that you see around you is lower than the average density of the molecule. The missing part travels with you like a shadow. It is called the **exchange–correlation hole**.
+= \(E_{xc}\) 在物理上代表什么？坐在一个电子上，向四周看。其他电子都躲着你。自旋相同的电子躲开，是因为泡利原理；而因为互相排斥，所有电子都会躲开。所以你在周围看到的密度，比分子的平均密度低。少掉的那部分像影子一样跟着你走。它叫作**交换相关洞**（exchange–correlation hole）。
+
+density of the others
+= 其他电子的密度
+
+average density
+= 平均密度
+
+the hole:
+= 洞：
+
+−1 electron
+= −1 个电子
+
+you are this electron
+= 你就是这个电子
+
+How large is the hole? You are one of the \(N\) electrons, and you see only the \(N-1\) others. So if you add up everything that is missing, you get **exactly one electron**, in every molecule and at every point.
+= 洞有多大？你是 \(N\) 个电子中的一个，只看得到另外 \(N-1\) 个。所以把少掉的全部加起来，得到的**恰好是一个电子**，在每个分子里、在每一点上都是如此。
+
+The hole has a positive charge compared to the average, so you are attracted by it. This attraction is the exchange–correlation energy:
+= 和平均密度相比，洞带正电，所以你被它吸引。这个吸引就是交换相关能：
+
+\(E_{xc}\): the energy of each electron in the field of its own hole. The hole holds exactly one missing electron.
+= \(E_{xc}\)：每个电子在自己的洞的场里的能量。洞里恰好少了一个电子。
+
+A deep and narrow hole close to the electron means a large negative \(E_{xc}\), a wide and shallow one means a small \(E_{xc}\). (The small part of the kinetic energy that is missing in \(T_s\) can be included in the hole, too.)
+= 洞又深又窄，紧挨着电子，\(E_{xc}\) 就很负；洞又宽又浅，\(E_{xc}\) 就很小。（\(T_s\) 里缺的那一小部分动能，也可以算进洞里。）
+
+Take the hole from a system you know
+= 从已知的体系借一个洞
+
+the local density approximation
+= 局域密度近似
+
+Nobody knows the hole of a molecule exactly. But there is one system for which it is known very well: the **uniform electron gas**, electrons at a constant density with a constant positive background. Kohn and Sham proposed to cut the molecule into tiny pieces and to treat each piece as if it belonged to a uniform gas with the density found there. This is the **local density approximation**, LDA:
+= 没有人精确地知道分子的洞。但有一个体系，它的洞已经了解得很清楚：**均匀电子气**（uniform electron gas），也就是密度处处相同的电子，加上均匀的正电背景。Kohn 和 Sham 提议，把分子切成极小的块，每一块都当作密度与该处相同的均匀电子气来处理。这就是**局域密度近似**（local density approximation，LDA）：
+
+position in the molecule
+= 分子里的位置
+
+each slice: a small piece of
+= 每一片：一小块
+
+uniform electron gas
+= 均匀电子气
+
+\(\varepsilon_{xc}(\rho)\) is the exchange–correlation energy per electron in a gas of the density \(\rho\). Its exchange part has a simple form, and the hole tells you why. The hole holds one electron, so in a gas with the density \(\rho\) its volume is about \(1/\rho\) and its radius about \(\rho^{-1/3}\). The energy of a charge in a hole goes as one over the radius. So \[\varepsilon_x(\rho)=-0.7386\,\rho^{1/3}\] The correlation part has no simple formula. In 1980 Ceperley and Alder calculated it for several densities with a statistical method, and others put smooth curves through their points. These curves have names that you meet in programs: VWN, PZ, PW92.
+= \(\varepsilon_{xc}(\rho)\) 是密度为 \(\rho\) 的电子气里每个电子的交换相关能。其中交换部分形式很简单，用洞就能说明原因。洞里少了一个电子，所以在密度为 \(\rho\) 的电子气里，它的体积大约是 \(1/\rho\)，半径大约是 \(\rho^{-1/3}\)。电荷在洞里的能量和半径成反比。所以 \[\varepsilon_x(\rho)=-0.7386\,\rho^{1/3}\] 相关部分没有简单的公式。1980 年，Ceperley 和 Alder 用一种统计的方法，算出了它在几个密度下的值，其他人再用光滑的曲线把这些点连起来。这些曲线的名字，你会在程序里遇到：VWN、PZ、PW92。
+
+Exchange in helium by hand
+= 手算氦的交换能
+
+Take the helium cloud of Unit 2, \(\rho=\frac{2\zeta^3}{\pi}e^{-2\zeta r}\) with \(\zeta=1.6875\).
+= 取第 2 单元里氦的电子云，\(\rho=\frac{2\zeta^3}{\pi}e^{-2\zeta r}\)，其中 \(\zeta=1.6875\)。
+
+**LDA.** The integral of \(\rho^{4/3}\) is again an integral of an exponential function. The result is \(E_x^{\mathrm{LDA}}=-0.7386\times0.7258\,\zeta=-0.536\,\zeta=-0.905\) hartree.
+= **LDA。** \(\rho^{4/3}\) 的积分仍然是指数函数的积分。结果是 \(E_x^{\mathrm{LDA}}=-0.7386\times0.7258\,\zeta=-0.536\,\zeta=-0.905\) hartree。
+
+**Exact.** For two electrons in one orbital, exchange only removes the self-repulsion, which is half of \(J=\frac54\zeta\). So \(E_x=-\frac58\zeta=-1.055\) hartree.
+= **精确值。** 两个电子在同一个轨道里时，交换只是去掉自排斥，也就是 \(J=\frac54\zeta\) 的一半。所以 \(E_x=-\frac58\zeta=-1.055\) hartree。
+
+**Compare.** LDA gives 86% of the exchange. For a method that treats the helium atom as pieces of a uniform gas, this is surprisingly good.
+= **比较。** LDA 给出了交换能的 86%。这种方法把氦原子当作一块块均匀电子气，能做到这样，好得出人意料。
+
+What LDA gets right
+= LDA 做对了什么
+
+and the luck behind it
+= 以及背后的运气
+
+For helium, solved with its own density, the lab prints these numbers:
+= 对氦原子，用 LDA 自己解出的密度，实验 5 输出这些数字：
+
+Helium, hartree
+= 氦（hartree）
+
+Exact
+= 精确值
+
+Error
+= 误差
+
+exchange
+= 交换
+
+16% too small
+= 小了 16%
+
+correlation
+= 相关
+
+more than twice too large
+= 大了一倍多
+
+sum
+= 总和
+
+9% too small
+= 小了 9%
+
+The two errors point in opposite directions and cancel in part. This is not only luck. The uniform gas is a real physical system, so its hole contains exactly one electron, as it should. The parts may be wrong, but the sum of the parts obeys an exact law. This lesson has guided the development of functionals ever since: **respect what you know exactly.**
+= 两个误差方向相反，部分抵消。这不全是运气。均匀电子气是真实的物理体系，所以它的洞里恰好少一个电子，理应如此。各个部分可能不对，但它们的总和服从一条精确的规律。从那以后，这条经验一直指导着泛函的发展：**尊重你确切知道的东西。**
+
+What does it mean for molecules?
+= 这对分子意味着什么？
+
+Bond length (Å)
+= 键长（Å）
+
+Measured
+= 测量值
+
+LDA bond lengths are good, often better than those of Hartree–Fock. Bond energies are not. LDA gives 267 kcal/mol for {N2} instead of 228.
+= LDA 的键长很好，常常比 Hartree–Fock 的好。键能却不行。对 {N2}，LDA 给出 267 kcal/mol，而应该是 228。
+
+error of the bond energy (kcal/mol)
+= 键能的误差（kcal/mol）
+
+Error of the bond energy, calculated with a large basis set. The next unit is about the way from the first line to the others.
+= 键能的误差，用大基组计算。下一单元讲怎样从第一行走到其他各行。
+
+Why does LDA make bonds too strong? The density of an atom changes quickly from the core to the tail. In a molecule the density between the atoms is more even, and so the molecule is more similar to a uniform gas. LDA describes the molecule better than the atoms, and the atoms come out too high in energy. The obvious repair is to tell the functional how quickly the density changes. This is the next step of the ladder in [Unit 6](https://sleepycloud-06.github.io/Notes/courses/comp-chem/unit6-functionals.html).
+= 为什么 LDA 让键太强？原子的密度从核心到尾部变化很快。在分子里，原子之间的密度比较均匀，所以分子更像均匀电子气。LDA 对分子的描述比对原子好，原子的能量就偏高。显而易见的补救，是告诉泛函密度变化得有多快。这就是[第 6 单元](https://sleepycloud-06.github.io/Notes/courses/comp-chem/unit6-functionals.html)里那架梯子的下一级。
+
+**“The hole is an empty bubble that moves through the molecule.”** It is a statistical statement: how much the density of the others is lowered, on average, when you find one electron at a given point.
+= **“洞是一个在分子里移动的空泡。”** 它是一种统计的说法：当你在某一点找到一个电子时，其他电子的密度平均降低了多少。
+
+**“LDA is only good for metals.”** It was made for slowly changing densities, and molecules are far from that. That it works for molecules at all is due to the exact rule for the hole.
+= **“LDA 只适合金属。”** 它是为变化缓慢的密度设计的，而分子远不是这样。它对分子居然也行得通，靠的是洞的那条精确规则。
+
+**“LDA correlation is wrong by 160%, so the method is useless.”** Correlation is the small part. The error of the sum counts, and in the end the error of energy differences.
+= **“LDA 的相关错了 160%，所以这种方法没用。”** 相关只是很小的一部分。要紧的是总和的误差，归根到底是能量差的误差。
+
+**“SVWN, LDA and LSDA are different methods.”** They are names for nearly the same thing: S for Slater exchange, VWN for one of the fits, and the S in LSDA for spin.
+= **“SVWN、LDA 和 LSDA 是不同的方法。”** 它们几乎是同一样东西的几个名字：S 代表 Slater 交换，VWN 代表其中一种拟合，LSDA 里的 S 代表自旋（spin）。
+
+The hole
+= 洞
+
+contents
+= 内容
+
+exactly one missing electron
+= 恰好少一个电子
+
+attraction between each electron and its hole
+= 每个电子和它的洞之间的吸引
+
+idea
+= 想法
+
+each small piece = uniform gas of the same density
+= 每一小块 = 同样密度的均匀电子气
+
+\(-0.7386\,\rho^{1/3}\), because the hole has the radius \(\sim\rho^{-1/3}\)
+= \(-0.7386\,\rho^{1/3}\)，因为洞的半径 \(\sim\rho^{-1/3}\)
+
+helium
+= 氦
+
+exchange 16% too small, correlation twice too large, sum 9% off
+= 交换小了 16%，相关大了一倍多，总和差 9%
+
+molecules
+= 分子
+
+good bond lengths, bonds too strong ({N2}: +39 kcal/mol)
+= 键长好，键太强（{N2}：+39 kcal/mol）
+
+What is the exchange–correlation hole in a hydrogen atom? What is \(E_{xc}\) for it, exactly?
+= 氢原子里的交换相关洞是什么？它的 \(E_{xc}\) 精确值是多少？
+
+You are the only electron, so nothing else may be seen anywhere. The hole is the whole density of the atom. It cancels the self-repulsion: \(E_{xc}=-J=-\frac5{16}=-0.3125\) hartree. LDA with spin gives −0.268 for exchange, which is again 86%.
+= 你是唯一的电子，所以任何地方都不该看到别的电子。洞就是原子的整个密度。它抵消自排斥：\(E_{xc}=-J=-\frac5{16}=-0.3125\) hartree。带自旋的 LDA 给出的交换能是 −0.268，又是 86%。
+
+By which factor does the exchange energy per electron change if the density becomes eight times as high?
+= 如果密度变成八倍，每个电子的交换能变成几倍？
+
+\(8^{1/3}=2\). The hole has one half of the radius.
+= \(8^{1/3}=2\)，变成两倍。洞的半径是原来的一半。
+
+Estimate the exchange energy with a simple model of the hole: a ball with sharp edges that contains one missing electron of the same spin. The density of one spin is \(\rho/2\). (The potential in the center of a uniform ball with the charge 1 and the radius \(R\) is \(\frac3{2R}\).)
+= 用一个简单的洞的模型来估计交换能：一个边界清晰的球，里面少了一个自旋相同的电子。一种自旋的密度是 \(\rho/2\)。（电荷为 1、半径为 \(R\) 的均匀球，中心的势是 \(\frac3{2R}\)。）
+
+The radius follows from \(\frac43\pi R^3\cdot\frac\rho2=1\), so \(R=0.782\,\rho^{-1/3}\). Each electron has the energy \(-\frac12\cdot\frac3{2R}=-0.96\,\rho^{1/3}\). The factor ½ is there because each pair is counted only once. The exact factor is 0.739. The real hole has soft edges and is less compact than a ball.
+= 半径由 \(\frac43\pi R^3\cdot\frac\rho2=1\) 得出，所以 \(R=0.782\,\rho^{-1/3}\)。每个电子的能量是 \(-\frac12\cdot\frac3{2R}=-0.96\,\rho^{1/3}\)。因子 ½ 是因为每一对只算一次。精确的系数是 0.739。真实的洞边缘是柔和的，不像球那么紧凑。
+
+Why is the error of LDA larger for {N2} (+39 kcal/mol) than for {H2} (+4 kcal/mol)?
+= 为什么 LDA 对 {N2} 的误差（+39 kcal/mol）比对 {H2} 的（+4 kcal/mol）大？
+
+{N2} has three bonds instead of one and more electrons in a small space. More important, nitrogen atoms have a dense core, a fast change of the density and three unpaired electrons, for which the gas model is poor. The error of the atoms counts twice in the bond energy.
+= {N2} 有三根键而不是一根，小小的空间里电子更多。更重要的是，氮原子有致密的内层，密度变化很快，还有三个未成对电子，电子气模型对这些都不行。在键能里，原子的误差要算两次。
+
+// ---------- What the orbitals of DFT mean ----------
+
+What the orbitals of DFT mean
+= DFT 的轨道是什么意思
+
+good shapes, shifted energies, and three different gaps
+= 形状好，能量整体偏移，还有三种不同的能隙
+
+The highest orbital has an exact meaning
+= 最高的轨道有精确的含义
+
+and no common functional gets it right
+= 而没有哪个常用泛函算得对
+
+The Kohn–Sham orbitals belong to fictitious electrons. Do their energies mean anything? For one orbital the answer is yes, and it is exact. Far away from a molecule, the density consists only of the electron that is easiest to remove, and the speed at which the density fades tells you how tightly this electron is held. The fictitious electrons have the same density, so they must fade at the same speed. It follows:
+= Kohn–Sham 轨道属于虚构的电子。它们的能量有意义吗？对其中一个轨道，答案是有，而且是精确的。离分子很远的地方，密度里只剩下最容易拿走的那个电子，而密度衰减得多快，说明这个电子被抓得多牢。替身电子的密度相同，所以它们必须衰减得一样快。由此得出：
+
+With the exact functional: \(\varepsilon_{\mathrm{HOMO}}=-I\), minus the ionization energy.
+= 用精确的泛函：\(\varepsilon_{\mathrm{HOMO}}=-I\)，即负的电离能。
+
+Now look at a real calculation. The ionization energy of water is 12.6 eV.
+= 现在看一次真实的计算。水的电离能是 12.6 eV。
+
+Water, eV
+= 水（eV）
+
+energy of the ion minus energy of the molecule
+= 离子的能量减去分子的能量
+
+The orbital energies of the usual functionals are too high by 3 to 5 eV. The second line, called ΔSCF, is good for all of them. So the total energies are fine and the orbital energies are not. The reason is the shape of the potential.
+= 常用泛函的轨道能量偏高 3 到 5 eV。第二行叫作 ΔSCF，对这些泛函，它的结果都不错。所以总能量没问题，轨道能量有问题。原因在于势的形状。
+
+distance from the nucleus (bohr)
+= 到原子核的距离（bohr）
+
+exchange potential (hartree)
+= 交换势（hartree）
+
+exact: −1/<tspan font-style="italic">r</tspan> far outside
+= 精确：远处是 −1/<tspan font-style="italic">r</tspan>
+
+LDA: gone too early
+= LDA：消失得太早
+
+Helium. “Exact” is the exact exchange potential; the correlation part is small.
+= 氦。“精确”指精确的交换势；相关部分很小。
+
+When an electron moves far out, it leaves a hole behind, and the hole should attract it like a charge of +1. So the exact potential falls off as \(-1/r\). In LDA and PBE the potential depends on the density at the same place, and the density disappears exponentially. Far out, the electron no longer feels its hole. It is held too weakly, and all orbital energies move up together.
+= 电子跑到远处时，身后留下一个洞，这个洞应该像 +1 的电荷那样吸引它。所以精确的势按 \(-1/r\) 衰减。在 LDA 和 PBE 里，势取决于同一位置的密度，而密度按指数消失。跑远之后，电子就感受不到自己的洞了。它被抓得太松，所有轨道能量一起上移。
+
+Shapes and order are useful
+= 形状和次序有用
+
+what you may read from the orbitals
+= 从轨道里可以读出什么
+
+The upward shift is nearly the same for all valence orbitals. So the shapes, the symmetry, the order and the differences between occupied orbitals are reasonable, and you may use Kohn–Sham orbitals for everything that chemists do with molecular orbitals: finding the lone pair, seeing which lobes overlap, comparing two similar molecules with the same functional. Do not compare energies of orbitals from two different functionals, and do not take them for measured energies.
+= 所有价轨道上移的量几乎相同。所以占据轨道的形状、对称性、次序和它们之间的能量差都是合理的，化学家用分子轨道做的事，你都可以用 Kohn–Sham 轨道来做：找孤对电子，看哪些瓣重叠，用同一个泛函比较两个相似的分子。不要比较两个不同泛函的轨道能量，也不要把它们当成实测的能量。
+
+A negative LUMO energy is a typical trap. PBE places the LUMO of benzene at −1.1 eV, as if an extra electron were bound. In reality benzene does not bind one. The whole ladder of levels has simply moved, and the LUMO with it.
+= 负的 LUMO 能量是典型的陷阱。PBE 把苯的 LUMO 放在 −1.1 eV，好像能结合一个额外的电子。实际上苯结合不了。只不过是整架能级的梯子都移动了，LUMO 也跟着移动。
+
+Three gaps
+= 三种能隙
+
+the most common mistake with orbital energies
+= 轨道能量最常见的误用
+
+“The gap” can mean three different things.
+= “能隙”可以指三样不同的东西。
+
+The **fundamental gap** is \(I-A\): the energy to remove an electron from one molecule, minus the energy that you gain when you add an electron to another one. Two experiments with ions.
+= **基本能隙**（fundamental gap）是 \(I-A\)：从一个分子拿走一个电子所需的能量，减去给另一个分子加上一个电子所得到的能量。这是两个涉及离子的实验。
+
+The **optical gap** is the energy of the lowest light that the molecule absorbs. The electron goes to a higher level but stays in the same molecule, close to the hole that it left. They attract each other, so the optical gap is smaller.
+= **光学能隙**（optical gap）是分子能吸收的能量最低的光的能量。电子去了更高的能级，但仍留在同一个分子里，靠近它留下的空穴。两者互相吸引，所以光学能隙更小。
+
+The **orbital gap** is \(\varepsilon_{\mathrm{LUMO}}-\varepsilon_{\mathrm{HOMO}}\). It is a property of the calculation, and it depends strongly on the functional.
+= **轨道能隙**（orbital gap）是 \(\varepsilon_{\mathrm{LUMO}}-\varepsilon_{\mathrm{HOMO}}\)。它是计算本身的性质，而且强烈依赖于泛函。
+
+energy (eV)
+= 能量（eV）
+
+measured
+= 测量值
+
+adding
+= 加上
+
+removing
+= 拿走
+
+light absorbed by benzene: 4.9 eV
+= 苯吸收的光：4.9 eV
+
+Benzene. Green: highest occupied orbital. Blue: lowest empty orbital. Black: measured energies for removing and adding an electron.
+= 苯。绿色：最高占据轨道。蓝色：最低空轨道。黑色：拿走和加上一个电子的实测能量。
+
+Hartree–Fock gives a large gap, since its empty orbitals feel all \(N\) electrons, as an additional electron would. In Kohn–Sham theory all orbitals feel the same potential, that of an electron inside the neutral molecule, so its gap is more like that of an electron that has only changed its orbital. With PBE the number is close to the optical gap, but do not rely on it. Hybrid functionals mix the two pictures, and the gap grows with the amount of exact exchange. For colors you need a method for excited states ([Unit 11](https://sleepycloud-06.github.io/Notes/courses/comp-chem/unit11-spectra.html)).
+= Hartree–Fock 给出很大的能隙，因为它的空轨道感受到全部 \(N\) 个电子，就像一个额外加入的电子那样。在 Kohn–Sham 理论里，所有轨道感受到同一个势，也就是中性分子内部一个电子感受到的势，所以它的能隙更像是一个电子只换了轨道的情形。用 PBE 时，这个数接近光学能隙，但不要依赖它。杂化泛函把两种图像混在一起，精确交换越多，能隙越大。要算颜色，需要处理激发态的方法（[第 11 单元](https://sleepycloud-06.github.io/Notes/courses/comp-chem/unit11-spectra.html)）。
+
+三种 gap 不要混
+= 三种能隙不要混
+
+**“Kohn–Sham orbitals have no meaning, because the electrons are fictitious.”** They give the density of the real molecule, and the highest one is linked to a measurable energy. They are as useful as any other orbitals, and orbitals are never observable.
+= **“Kohn–Sham 轨道没有意义，因为电子是虚构的。”** 它们给出真实分子的密度，最高的那个还和一个可以测量的能量相联系。它们和别的轨道一样有用，而任何轨道都是观测不到的。
+
+**“The HOMO–LUMO gap is the energy of the absorbed light.”** With PBE it may look like it. Change the functional, and it moves by several eV, while the molecule has not changed.
+= **“HOMO–LUMO 能隙就是吸收光的能量。”** 用 PBE 时看起来可能是这样。换一个泛函，它就移动好几 eV，而分子并没有变。
+
+**“\(-\varepsilon_{\mathrm{LUMO}}\) is the electron affinity.”** Not in Kohn–Sham theory, not even with the exact functional. Calculate the anion and subtract, with diffuse functions in the basis set.
+= **“\(-\varepsilon_{\mathrm{LUMO}}\) 就是电子亲和能。”** 在 Kohn–Sham 理论里不是，用精确的泛函也不是。要计算阴离子再相减，基组里还要有弥散函数。
+
+**“A functional with a better HOMO energy is a better functional.”** Hartree–Fock has the best number in the first line of the table and the worst in the second.
+= **“HOMO 能量更好的泛函就是更好的泛函。”** 在表的第一行，Hartree–Fock 的数字最好，在第二行却最差。
+
+The tail
+= 尾巴
+
+\(-1/r\), attraction to the hole left behind
+= \(-1/r\)，被留在身后的洞吸引
+
+vanishes with the density: all levels too high by 3 to 5 eV
+= 随密度消失：所有能级偏高 3 到 5 eV
+
+ionization energy
+= 电离能
+
+use ΔSCF, not \(-\varepsilon_{\mathrm{HOMO}}\)
+= 用 ΔSCF，不用 \(-\varepsilon_{\mathrm{HOMO}}\)
+
+fundamental
+= 基本能隙
+
+\(I-A\), ions
+= \(I-A\)，离子
+
+optical
+= 光学能隙
+
+absorbed light, smaller than \(I-A\)
+= 吸收的光，比 \(I-A\) 小
+
+orbital
+= 轨道能隙
+
+\(\varepsilon_{\mathrm{LUMO}}-\varepsilon_{\mathrm{HOMO}}\), depends on the functional
+= \(\varepsilon_{\mathrm{LUMO}}-\varepsilon_{\mathrm{HOMO}}\)，取决于泛函
+
+benzene
+= 苯
+
+5.2 (PBE), 7.1 (PBE0), 12.5 (HF); measured 10.4 and 4.9 eV
+= 5.2（PBE）、7.1（PBE0）、12.5（HF）；实测 10.4 和 4.9 eV
+
+A paper says: “The dye has a HOMO–LUMO gap of 2.1 eV (PBE), so it absorbs at 590 nm.” What is wrong, and what is right?
+= 一篇论文说：“这种染料的 HOMO–LUMO 能隙是 2.1 eV（PBE），所以它在 590 nm 处吸收。”哪里错了，哪里对？
+
+The conversion is right, 1240/2.1 = 590. The step from the orbital gap to the absorption is not justified. Another functional would give another gap, and the attraction between the electron and the hole is not treated. The authors should calculate the excitation, for example with TDDFT, and name the functional.
+= 换算是对的，1240/2.1 = 590。从轨道能隙跳到吸收，这一步没有依据。换一个泛函就会得到另一个能隙，而且电子和空穴之间的吸引也没有考虑。作者应该计算激发能，例如用 TDDFT，并注明泛函。
+
+For water, PBE0 gives −9.1 eV for the HOMO and 12.6 eV for ΔSCF. How can the same calculation contain a bad and a good ionization energy?
+= 对水，PBE0 给出的 HOMO 是 −9.1 eV，ΔSCF 是 12.6 eV。同一个计算里，怎么会既有差的电离能，又有好的电离能？
+
+ΔSCF compares two total energies. The errors of \(E_{xc}\) in the molecule and in the ion are similar and cancel. The orbital energy depends on the potential, and the potential of an approximate functional is poor far from the nuclei, although the energy is good.
+= ΔSCF 比较两个总能量。分子和离子里 \(E_{xc}\) 的误差相近，互相抵消。轨道能量取决于势，而在离原子核远的地方，近似泛函的势很差，尽管能量是好的。
+
+Why are differences between occupied orbital energies more reliable than the energies themselves?
+= 占据轨道能量之间的差，为什么比能量本身更可靠？
+
+The missing attraction acts mainly in the outer region and lifts all valence orbitals by nearly the same amount. The shift disappears in a difference.
+= 缺失的吸引主要作用在外围，把所有价轨道抬高几乎同样的量。相减时，这个偏移就消失了。
+
+Would you expect a larger or a smaller orbital gap if you replace PBE0 (25% exact exchange) by a functional with 50%?
+= 如果把 PBE0（25% 精确交换）换成含 50% 的泛函，你预期轨道能隙变大还是变小？
+
+Larger. The occupied orbitals move down and the empty ones up, in the direction of Hartree–Fock. For benzene BHandHLYP, with 50%, gives 8.9 eV.
+= 变大。占据轨道下移，空轨道上移，朝 Hartree–Fock 的方向走。对苯，含 50% 精确交换的 BHandHLYP 给出 8.9 eV。
+
+// ---------- The grid and the loop ----------
+
+The grid and the loop
+= 格点和循环
+
+what is special when a computer runs DFT
+= 计算机运行 DFT 时有什么特别
+
+Why DFT needs points in space
+= DFT 为什么要在空间里布点
+
+no formula for these integrals
+= 这些积分没有公式
+
+In Hartree–Fock all integrals over Gaussians have closed formulas. In DFT the program must integrate things like \(\rho^{4/3}\), where \(\rho\) is a sum of thousands of products of Gaussians. No formula exists. So the program measures the density at many points, multiplies each value with a **weight**, which is the volume that the point stands for, and adds up:
+= 在 Hartree–Fock 里，高斯函数的积分全都有现成的公式。在 DFT 里，程序要积分 \(\rho^{4/3}\) 这样的东西，其中 \(\rho\) 是成千上万个高斯函数乘积的和。这没有公式。所以程序在许多点上取密度的值，每个值乘以一个**权重**（weight），也就是这个点所代表的体积，然后加起来：
+
+shells around a nucleus,
+= 原子核周围的球壳，
+
+many points on a shell,
+= 每层球壳上许多点，
+
+each with a weight
+= 每个点一个权重
+
+fine near the tips,
+= 尖点附近密，
+
+coarse far outside
+= 远处稀
+
+Around each nucleus the points lie on spherical shells. Close to the nucleus, where the density changes quickly, the shells are dense. Between two atoms a smooth function decides which point belongs to whom, so that nothing is counted twice.
+= 在每个原子核周围，点分布在一层层球壳上。靠近原子核的地方，密度变化快，球壳就密。在两个原子之间，由一个光滑的函数决定哪个点归谁，这样什么都不会重复计算。
+
+The number of electrons is a free test of the grid, because it must come out as a whole number. ORCA prints this line in every DFT calculation (`N(Total)`). For water, with 10 electrons, your program in the lab finds:
+= 电子数是对格点的免费检验，因为它必须是整数。ORCA 在每次 DFT 计算里都会输出这一行（`N(Total)`）。水有 10 个电子，你在实验 5 里写的程序得到：
+
+Grid level (PySCF)
+= 格点等级（PySCF）
+
+Points
+= 点数
+
+Electrons found
+= 得到的电子数
+
+Error of the energy (kcal/mol)
+= 能量的误差（kcal/mol）
+
+What a coarse grid does
+= 粗格点会造成什么
+
+noise in the energy
+= 能量里的噪音
+
+A coarse grid does not simply shift all energies. It makes them noisy. Turn a molecule in space, and nothing should change. But the points of the grid now meet the density at other places. Here is methanol in seven random orientations:
+= 粗格点并不是简单地让所有能量平移。它给能量带来噪音。把分子在空间里转一下，什么都不该变。但格点现在落在密度的别的位置上。下面是甲醇在七个随机取向上的结果：
+
+Largest difference between orientations (kcal/mol)
+= 不同取向之间的最大差别（kcal/mol）
+
+level 0
+= 等级 0
+
+level 1
+= 等级 1
+
+level 3
+= 等级 3
+
+level 5
+= 等级 5
+
+Methanol is small, and the noise grows with the number of atoms. It does harm wherever small changes matter. An optimization may not settle, because the energy goes up and down between two steps. A soft vibration may come out as imaginary, although the structure is a minimum. The entropy of such a vibration is very sensitive to its frequency, and so are the free energies made from it. Bootsma and Wheeler (2019) found published reactions whose predicted selectivity changed completely when the molecules were only turned in space.
+= 甲醇很小，而噪音随原子数增大。凡是小变化要紧的地方，它都有害。优化可能停不下来，因为能量在两步之间忽上忽下。一个柔软的振动可能变成虚频，尽管结构确实是极小点。这种振动的熵对频率非常敏感，由它得到的自由能也一样。Bootsma 和 Wheeler（2019）发现，有些已发表的反应，只要把分子在空间里转一下，预测的选择性就完全变了。
+
+The last column shows a second lesson. Functionals with complicated formulas, above all the Minnesota functionals such as M06-2X, need many more points than PBE.
+= 最后一列给出第二个教训。公式复杂的泛函，尤其是明尼苏达系列（Minnesota functionals），例如 M06-2X，需要的点比 PBE 多得多。
+
+Use the default grid of a modern program or one level more. Compare energies only if they come from the same grid.
+= 用现代程序的默认格点，或者再高一级。只有来自同一套格点的能量才能比较。
+
+In ORCA, `DEFGRID2` is the default and `DEFGRID3` the finer choice. The helpers of this course use level 4 of PySCF.
+= 在 ORCA 里，`DEFGRID2` 是默认值，`DEFGRID3` 更细。这门课的辅助函数用 PySCF 的等级 4。
+
+The loop is harder than in Hartree–Fock
+= 循环比 Hartree–Fock 更难收敛
+
+small gaps
+= 能隙小
+
+In DFT the empty orbitals lie closer to the filled ones. When the gap is small, a small change of the potential can swap a filled and an empty orbital. In the next round they swap back, and the energy jumps forever. This happens most with metals, with stretched bonds and with functionals without exact exchange. The tools are the same as in [Unit 3](https://sleepycloud-06.github.io/Notes/courses/comp-chem/unit3-hartree-fock.html#s2): mix the old and the new density, use DIIS, push the empty orbitals up for a while (level shift), or start from the density of another functional. Unit 9 has a list in the order in which to try them.
+= 在 DFT 里，空轨道离填满的轨道更近。能隙小的时候，势的一点小变化就能让一个填满的轨道和一个空轨道对调。下一圈它们又换回来，能量就永远跳来跳去。这最常发生在金属、拉长的键，以及没有精确交换的泛函上。工具和[第 3 单元](https://sleepycloud-06.github.io/Notes/courses/comp-chem/unit3-hartree-fock.html#s2)一样：混合新旧密度，用 DIIS，暂时把空轨道往上推（能级上移，level shift），或者从另一个泛函的密度出发。第 9 单元有一张清单，按尝试的先后次序排列。
+
+What it costs
+= 它要花多少
+
+the price of exact exchange
+= 精确交换的代价
+
+Without exact exchange a DFT program needs only the potential of the density, not that of every pair of orbitals. Together with [density fitting](https://sleepycloud-06.github.io/Notes/courses/comp-chem/unit4-basis-sets.html#s5) this makes functionals such as PBE and r2SCAN very fast. Functionals with exact exchange, the hybrids, need the matrix \(\mathbf K\) as well, and they typically take several times as long. In a crystal the difference is even larger, a factor of 100 or more, and this is one reason why the physics of solids lives mostly on PBE.
+= 没有精确交换时，DFT 程序只需要密度的势，而不需要每一对轨道的势。再加上[密度拟合](https://sleepycloud-06.github.io/Notes/courses/comp-chem/unit4-basis-sets.html#s5)，PBE 和 r2SCAN 这样的泛函就非常快。含精确交换的泛函，也就是杂化泛函，还需要矩阵 \(\mathbf K\)，通常要花好几倍的时间。在晶体里差别更大，达到 100 倍甚至更多，这也是固体物理主要靠 PBE 的一个原因。
+
+Is my grid good enough?
+= 我的格点够好吗？
+
+You want the energy difference of two conformers, and you expect about 0.5 kcal/mol.
+= 你想知道两个构象的能量差，预期大约是 0.5 kcal/mol。
+
+Look at the number of electrons in the output. For 34 electrons it says 33.999991. The error, \(10^{-5}\), is fine.
+= 看输出里的电子数。34 个电子，它写的是 33.999991。误差 \(10^{-5}\)，没问题。
+
+Run both conformers again with the next finer grid. Not one of them, both.
+= 用再细一级的格点，把两个构象都重算一遍。不是只算一个，是两个都算。
+
+Compare the difference, not the total energies. It changes from 0.52 to 0.51. The grid is good enough for this question.
+= 比较能量差，而不是总能量。它从 0.52 变成 0.51。对这个问题，格点够好了。
+
+**“The grid is a kind of basis set.”** The basis set decides which shapes the orbitals can take. The grid only evaluates an integral. Improving one does not help the other.
+= **“格点是一种基组。”** 基组决定轨道可以有什么形状。格点只是用来求积分的值。改进其中一个，对另一个没有帮助。
+
+**“A finer grid lowers the energy.”** The variational principle does not hold for errors of integration. The energy can move in both directions.
+= **“更细的格点会降低能量。”** 变分原理管不到积分的误差。能量往两个方向都可能移动。
+
+**“An imaginary vibration of 15 cm^-1 means that the structure is wrong.”** Check it with a finer grid and a tighter optimization first. It may be noise.
+= **“有一个 15 cm^-1 的虚频，说明结构错了。”** 先用更细的格点和更严格的优化核对一下。它可能只是噪音。
+
+The grid
+= 格点
+
+no formulas for integrals of \(\rho^{4/3}\)
+= \(\rho^{4/3}\) 的积分没有公式
+
+test
+= 检验
+
+electrons found = whole number
+= 得到的电子数 = 整数
+
+too coarse
+= 太粗
+
+noise, false imaginary vibrations
+= 噪音、假的虚频
+
+rule
+= 规则
+
+same grid for all energies that you compare
+= 要比较的能量都用同一套格点
+
+The loop and the price
+= 循环和代价
+
+small gap
+= 能隙小
+
+orbitals swap, the energy jumps: mix, DIIS, level shift
+= 轨道对调，能量跳动：混合、DIIS、能级上移
+
+hybrids
+= 杂化泛函
+
+need \(\mathbf K\), several times slower
+= 需要 \(\mathbf K\)，慢好几倍
+
+A calculation on benzene (42 electrons) reports `N(Total) : 41.98`. What do you do?
+= 苯（42 个电子）的一次计算报告 `N(Total) : 41.98`。你怎么办？
+
+The grid misses 0.02 electrons, a sign that it is much too coarse or that something is wrong with the basis set. Use a finer grid. Energies from this run are off by many kcal/mol.
+= 格点漏掉了 0.02 个电子，说明它太粗了，或者基组出了问题。换更细的格点。这次运行得到的能量会差许多 kcal/mol。
+
+Methyl groups turn almost freely. Why do they often cause trouble with coarse grids?
+= 甲基几乎可以自由转动。为什么用粗格点时，它们常常惹麻烦？
+
+The barrier for the rotation is small, about 1 to 3 kcal/mol, and near the minimum the energy changes very little with the angle. If the noise is as large as these changes, the program sees false hills and valleys, and the optimization or the vibration goes wrong.
+= 转动的能垒很小，大约 1 到 3 kcal/mol，而且在极小点附近，能量随角度变化很小。如果噪音和这些变化一样大，程序就会看到假的山丘和山谷，优化或振动就会出错。
+
+You compare two isomers with PBE. One was calculated with the default grid, the other with a finer one. The difference is 0.3 kcal/mol. Can you use it?
+= 你用 PBE 比较两个异构体。一个用默认的格点计算，另一个用更细的格点。两者相差 0.3 kcal/mol。这个结果能用吗？
+
+No. The change of the grid alone could be of this size, and you cannot tell. Repeat one of the calculations. It costs a few minutes.
+= 不能。单是换了格点，就可能造成这么大的差别，而你分不出来。把其中一个重算一遍，只要几分钟。
+
+// ---------- Lab 5: Write your own DFT ----------
+
+Lab 5: Write your own DFT
+= 实验 5：自己写一个 DFT
+
+`lab05_helium.py` and `lab05_kohn_sham.py` · a few seconds of computing
+= `lab05_helium.py` 和 `lab05_kohn_sham.py` · 计算只要几秒钟
+
+First program: helium from nothing
+= 第一个程序：从零开始算氦
+
+no library, no basis set
+= 不用程序库，不用基组
+
+A closed-shell atom looks the same in all directions, so one coordinate is enough: the distance \(r\) from the nucleus. You can put the axis on a fine grid as in [Lab 2](https://sleepycloud-06.github.io/Notes/courses/comp-chem/unit2-quantum-mechanics.html#s7) and solve everything yourself. Here are the two new pieces, the potential of the cloud and the exchange of the uniform gas:
+= 闭壳层的原子从各个方向看都一样，所以一个坐标就够了：到原子核的距离 \(r\)。你可以像[实验 2](https://sleepycloud-06.github.io/Notes/courses/comp-chem/unit2-quantum-mechanics.html#s7) 那样，把这条轴放在细密的格点上，全部自己求解。下面是两段新的代码，电子云的势和均匀电子气的交换：
+
+`hartree` is Gauss's law in two lines. The charge inside the radius \(r\) acts as if it sat in the center. Each shell outside adds its charge divided by its own radius. `exchange` returns two things, the energy per electron and the potential, which is \(\frac43\) of it (section 3).
+= `hartree` 是两行写成的高斯定律。半径 \(r\) 以内的电荷，作用就像集中在中心。外面的每一层球壳，再加上它的电荷除以它自己的半径。`exchange` 返回两样东西：每个电子的能量，以及势，后者是前者的 \(\frac43\) 倍（第 3 节）。
+
+The loop itself is short:
+= 循环本身很短：
+
+Then the program calculates the energy, mixes half of the new density into the old one, and starts again.
+= 然后程序计算能量，把新旧密度各取一半混合，再从头来。
+
+four versions of the same atom
+= 同一个原子的四个版本
+
+Go through the lines from top to bottom.
+= 从上到下逐行看。
+
+Without exchange and correlation each electron also repels itself. The energy is far too high.
+= 没有交换和相关时，每个电子还排斥自己。能量高得太多。
+
+With exact exchange you get the Hartree–Fock result, \(-2.8617\). What remains to the exact value is the correlation energy, \(-0.042\).
+= 用精确交换，得到 Hartree–Fock 的结果 \(-2.8617\)。离精确值还差的，就是相关能 \(-0.042\)。
+
+LDA exchange is too weak (section 4), so the energy is higher than that of Hartree–Fock.
+= LDA 的交换太弱（第 4 节），所以能量比 Hartree–Fock 的高。
+
+LDA correlation is too strong and repairs more than half of the damage. The total is 2.4% too high, and the orbital energy, \(-0.570\) instead of \(-0.904\), is far off, because the potential fades too quickly (section 5).
+= LDA 的相关太强，补回了一多半的损失。总能量偏高 2.4%；轨道能量是 \(-0.570\)，而应该是 \(-0.904\)，差得很远，因为势衰减得太快（第 5 节）。
+
+Second program: molecules
+= 第二个程序：分子
+
+change one line of Lab 3
+= 改动实验 3 的一行
+
+Take your Hartree–Fock program and replace \(-\frac12\mathbf K\) by a new matrix \(\mathbf V\). Everything that is new stands in these lines:
+= 拿你的 Hartree–Fock 程序，把 \(-\frac12\mathbf K\) 换成一个新的矩阵 \(\mathbf V\)。所有新的东西都在这几行里：
+
+`chi` contains the value of every basis function at every point of the grid. The first line builds the density at each point, the second looks up the energy and the potential, the third integrates the potential between all pairs of basis functions.
+= `chi` 里是每个基函数在每个格点上的值。第一行算出每个点上的密度，第二行查出能量和势，第三行在每一对基函数之间对势积分。
+
+Your program agrees with PySCF to \(8\times10^{-10}\) hartree. You have written a DFT program for molecules.
+= 你的程序和 PySCF 只差 \(8\times10^{-10}\) hartree。你已经写出了一个能算分子的 DFT 程序。
+
+从 Hartree–Fock 到 DFT 只改一处
+= 从 Hartree–Fock 到 DFT 只改一处
+
+The same with a library
+= 用程序库做同样的事
+
+the short way
+= 简短的办法
+
+From now on you will let PySCF do this. The whole calculation then has five lines:
+= 从现在起，这些交给 PySCF 做。整个计算就只有五行：
+
+In ORCA it is `! LDA def2-SVP`, followed by the geometry. The energies differ in the third decimal, because ORCA uses another fit for the correlation energy of the gas (VWN).
+= 在 ORCA 里是 `! LDA def2-SVP`，后面跟着几何结构。能量在第三位小数上不同，因为 ORCA 对电子气的相关能用的是另一种拟合（VWN）。
+
+change one thing, predict first
+= 只改一处，先作预测
+
+In `helium`, start from a much wider cloud (replace `1.7` by `0.8` twice). Does the result change? Does the number of steps?
+= 在 `helium` 里，从一团宽得多的云开始（把两处 `1.7` 换成 `0.8`）。结果变吗？步数变吗？
+
+Set the mixing weight to 1, so that no old density is kept. Does the loop still settle?
+= 把混合的权重设为 1，不保留旧密度。循环还能稳定下来吗？
+
+Calculate the ion {Li+} by changing `-2 / r` to `-3 / r` in the two lines that begin with `v =`. The exact total energy is −7.2799 hartree. Is the relative error of LDA larger or smaller than for helium?
+= 计算离子 {Li+}：在以 `v =` 开头的两行里，把 `-2 / r` 改成 `-3 / r`。精确的总能量是 −7.2799 hartree。LDA 的相对误差比氦的大还是小？
+
+In the second program, multiply the exchange by 1.05 in both the energy and the potential. How far does the energy of water move? Compare with the strength of a bond.
+= 在第二个程序里，把能量和势里的交换都乘以 1.05。水的能量移动多少？和一根键的强度比较。
+
+The loop
+= 循环
+
+density -> Hartree potential and \(v_{xc}\)
+= 密度 -> Hartree 势和 \(v_{xc}\)
+
+solve for the lowest orbitals
+= 解出最低的轨道
+
+new density, mix with the old one
+= 新的密度，和旧的混合
+
+repeat until the energy is constant
+= 重复，直到能量不变
+
+Helium (hartree)
+= 氦（hartree）
+
+−2.8343, orbital −0.570
+= −2.8343，轨道 −0.570
+
+−2.9037, orbital −0.9036
+= −2.9037，轨道 −0.9036
+
+Water, LDA, def2-SVP
+= 水，LDA，def2-SVP
+
+my program
+= 我的程序
+
+−75.7907978, the same as PySCF
+= −75.7907978，和 PySCF 一样
+
+questions about your own numbers
+= 关于你自己算出的数字
+
+In the last line of the output for helium, the exact orbital energy is given as −0.9036. Where does this number come from, if nobody knows the exact functional?
+= 在氦的输出的最后一行，精确的轨道能量写作 −0.9036。既然没有人知道精确的泛函，这个数字从哪里来？
+
+From the theorem of section 5: the exact energy of the highest orbital is minus the ionization energy, which has been measured. 24.59 eV are 0.9036 hartree.
+= 来自第 5 节的定理：最高轨道的精确能量等于负的电离能，而电离能已经测出来了。24.59 eV 就是 0.9036 hartree。
+
+The exchange energies of the lines 2 and 4 are −1.0258 and −0.8615. Part of this difference comes from the formula and part from the density. How could you separate the two?
+= 第 2 行和第 4 行的交换能是 −1.0258 和 −0.8615。这个差别一部分来自公式，一部分来自密度。怎样把两者分开？
+
+Put the density of line 2, the Hartree–Fock density, into the LDA formula. This gives −0.884. So 0.142 of the difference comes from the formula and 0.022 from the density, which is too wide in LDA.
+= 把第 2 行的密度，也就是 Hartree–Fock 密度，代入 LDA 公式，得到 −0.884。所以差别里有 0.142 来自公式，0.022 来自密度，因为 LDA 的密度太宽。
+
+In your program for molecules, the density matrix is mixed half and half. Why does Lab 3 work without mixing, but DFT needs it more often?
+= 在你的分子程序里，密度矩阵是新旧各一半混合的。为什么实验 3 不混合也行，而 DFT 更常需要混合？
+
+In DFT the gap between filled and empty orbitals is smaller, so the density reacts more strongly to a change of the potential. Without mixing it overshoots. Mixing makes smaller steps.
+= 在 DFT 里，填满的轨道和空轨道之间的能隙更小，所以势一变，密度的反应就更强烈。不混合，它就会走过头。混合让步子小一些。
+
+P. Hohenberg and W. Kohn, *Phys. Rev.* 1964, 136, B864; W. Kohn and L. J. Sham, *Phys. Rev.* 1965, 140, A1133; W. Koch and M. C. Holthausen, *A Chemist's Guide to Density Functional Theory*, 2nd ed.; the correlation energy of the uniform gas in the form of J. P. Perdew and A. Zunger, *Phys. Rev. B* 1981, 23, 5048; A. N. Bootsma and S. E. Wheeler, *Popular Integration Grids Can Result in Large Errors in DFT-Computed Free Energies*, ChemRxiv 2019. All numbers were calculated for these notes.
+= P. Hohenberg 和 W. Kohn，*Phys. Rev.* 1964, 136, B864；W. Kohn 和 L. J. Sham，*Phys. Rev.* 1965, 140, A1133；W. Koch 和 M. C. Holthausen，*A Chemist's Guide to Density Functional Theory*，第 2 版；均匀电子气的相关能采用 J. P. Perdew 和 A. Zunger 的形式，*Phys. Rev. B* 1981, 23, 5048；A. N. Bootsma 和 S. E. Wheeler，*Popular Integration Grids Can Result in Large Errors in DFT-Computed Free Energies*，ChemRxiv 2019。所有数字都是为这份笔记计算的。

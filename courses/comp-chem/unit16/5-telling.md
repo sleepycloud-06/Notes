@@ -31,7 +31,7 @@ Your partners think in yields, colors and bands. Translate each result:
 |---|---|
 | \(\Delta\Delta G^\ddagger=1.5\) kcal/mol | “about 12 to 1 for this product, if nothing else happens” |
 | \(\Delta G^\ddagger=28\) | “hours at 100 °C, nothing at room temperature” |
-| a vibration that moves by −25 cm^-1 | “look for a band that shifts to the left when the ligand binds” |
+| a vibration that moves by −25 cm^-1 | “look for a band that shifts to lower wavenumbers when the ligand binds” |
 | two mechanisms within 1 kcal/mol | “the calculation cannot decide, but this experiment could” |
 
 The last line is the most valuable one. A calculation that suggests the deciding experiment is better than one that claims to have the answer.

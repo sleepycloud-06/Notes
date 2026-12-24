@@ -1,0 +1,837 @@
+// The Chinese of comp-chem/start.html: a text of the note, and below it its Chinese. See AGENTS.md, “English and Chinese”.
+
+Comp Chem · Study note · Start
+= Comp Chem · 学习笔记 · 开始
+
+Start Here: Course Map and Setup
+= 从这里开始：课程地图和安装
+
+What this course covers, in which order to take it, and how to get your computer ready. After this page you have working programs, a folder for your calculations, and a plan.
+= 这门课讲什么，按什么次序学，以及怎样把电脑准备好。读完这一页，你会有能用的程序、一个放计算的文件夹，还有一份计划。
+
+The blocks marked 讲解 explain each idea once more in Chinese. Every lab of the course is a small program in the folder [labs/comp-chem](https://github.com/sleepycloud-06/Notes/tree/main/labs/comp-chem) of this repo.
+= 标着“讲解”的方框会把每个概念再讲一遍。这门课的每个实验都是一个小程序，放在本仓库的 [labs/comp-chem](https://github.com/sleepycloud-06/Notes/tree/main/labs/comp-chem) 文件夹里。
+
+**You need** general chemistry, some organic chemistry, calculus and a first look at matrices. No quantum mechanics and no programming experience.
+= **你需要**普通化学、一点有机化学、微积分，以及对矩阵的初步了解。不需要学过量子力学，也不需要编程经验。
+
+**By the end of the course** you can take a chemical question about a system you have never seen, decide which calculation answers it, run it, check it, and say how far to trust the result.
+= **学完这门课之后**，拿到一个关于陌生体系的化学问题，你能决定用哪种计算来回答，运行它，检查它，并说出结果能信到什么程度。
+
+**The idea in one line:** a program that solves the equations of the electrons gives you the energy of any arrangement of atoms, and almost all of chemistry can be read from energies.
+= **一句话说完：** 一个求解电子方程的程序，能给出原子任意一种排列的能量；而几乎全部化学，都能从能量里读出来。
+
+**Today:** read section 1, do section 2 with your computer, and skim sections 3 and 4.
+= **今天：** 读第 1 节，对着电脑做第 2 节，再把第 3 和第 4 节浏览一遍。
+
+// ---------- What this course teaches ----------
+
+What this course teaches
+= 这门课教什么
+
+the map, the path through it, and the pace
+= 地图、路线和进度
+
+The question behind the course
+= 这门课背后的问题
+
+theory and practice together
+= 理论和实践一起学
+
+It takes ten minutes to learn how to start a DFT calculation on one molecule. You copy an input file, change the atoms and press return. The program always prints a number. The hard part comes after that. Is it the right molecule, the right shape, the right spin? Is this functional good for this kind of bond? Does the number mean what you think it means?
+= 学会对一个分子启动一次 DFT 计算，只要十分钟。抄一个输入文件，换掉原子，按回车。程序永远会给你一个数字。难的在后面。分子对吗，形状对吗，自旋对吗？这个泛函适合这类键吗？这个数字的意思，真的是你以为的那个意思吗？
+
+These questions have the same answers for a drug, a battery electrolyte and a metal surface, because the same few ideas are behind all of them. So this course teaches the ideas first in small systems, where you can check everything, and then takes them to larger ones. Every unit has the same three parts: **why the method works, where it breaks, and a lab** in which you see both on your own screen.
+= 对药物分子、电池电解液和金属表面，这些问题的答案是一样的，因为背后是同样的几个概念。所以这门课先在小体系里讲清概念，那里的一切你都能检查，然后再用到更大的体系上。每个单元都有同样的三部分：**方法为什么成立，在哪里会失败，再加一个实验**，让你在自己的屏幕上看到这两点。
+
+first run
+= 第一次运行
+
+quantum mechanics
+= 量子力学
+
+Hartree–Fock
+= Hartree–Fock
+
+basis sets
+= 基组
+
+DFT, the idea
+= DFT 的思想
+
+functionals
+= 泛函
+
+vibrations, reactions
+= 振动、反应
+
+getting it right
+= 把结果算对
+
+solvents
+= 溶剂
+
+spectra
+= 光谱
+
+metals
+= 金属
+
+solids
+= 固体
+
+surfaces
+= 表面
+
+motion
+= 运动
+
+your own study
+= 你自己的研究
+
+green: core, in this order · blue: branches, in any order
+= 绿色：主线，按这个次序 · 蓝色：分支，次序任意
+
+(only 14 needs another branch, 13)
+= （只有 14 要先学另一个分支：13）
+
+Read from top to bottom. The green boxes are the core. After Unit 9 you can take the branches in any order.
+= 从上往下读。绿框是主线。学完第 9 单元，各个分支可以按任意次序学。
+
+What each unit is for
+= 每个单元要解决什么
+
+sixteen units
+= 十六个单元
+
+Unit
+= 单元
+
+The question it answers
+= 它回答的问题
+
+Foundations
+= 基础
+
+1 First calculation
+= 1 第一个计算
+
+What goes in, what comes out, and how large is a kcal/mol?
+= 输入什么，输出什么，1 kcal/mol 有多大？
+
+2 Quantum mechanics
+= 2 量子力学
+
+What does the program solve?
+= 程序在求解什么？
+
+3 Hartree–Fock
+= 3 Hartree–Fock
+
+How do you solve it for many electrons, and what is left out?
+= 有许多电子时怎样求解，又漏掉了什么？
+
+4 Basis sets
+= 4 基组
+
+How finely do you describe the orbitals, and what does it cost?
+= 轨道要描述得多细，代价是什么？
+
+The heart of the course
+= 整门课的核心
+
+5 DFT, the idea
+= 5 DFT 的思想
+
+How can the density replace the wavefunction?
+= 密度怎么能代替波函数？
+
+6 Functionals
+= 6 泛函
+
+What do the names mean, and when does each one fail?
+= 这些名字是什么意思，每一个在什么时候失败？
+
+Using it
+= 应用
+
+7 Geometry and vibrations
+= 7 几何结构和振动
+
+What shape, which spectrum, how stable at room temperature?
+= 什么形状，什么光谱，室温下有多稳定？
+
+8 Reactions
+= 8 反应
+
+How high is the barrier, and how fast is the reaction?
+= 能垒有多高，反应有多快？
+
+9 Getting it right
+= 9 把结果算对
+
+Which method for my problem, and how do I know it worked?
+= 我的问题该用什么方法，怎么知道它成功了？
+
+Branches
+= 分支
+
+10 Weak forces, solvents
+= 10 弱相互作用、溶剂
+
+How do molecules hold together, and what does water change?
+= 分子之间靠什么结合，水又改变了什么？
+
+11 Spectra
+= 11 光谱
+
+What color, which NMR shift, where is the charge?
+= 什么颜色，NMR 化学位移是多少，电荷在哪里？
+
+12 Metals
+= 12 金属
+
+Which spin state, and why are metals harder?
+= 是哪个自旋态，金属为什么更难？
+
+13 Solids
+= 13 固体
+
+How do you calculate a crystal that never ends?
+= 晶体没有尽头，怎么算？
+
+14 Surfaces
+= 14 表面
+
+How strongly does a catalyst hold a molecule?
+= 催化剂把分子抓得多牢？
+
+15 Motion
+= 15 运动
+
+What happens at finite temperature and with thousands of atoms?
+= 在一定的温度下，有成千上万个原子时，会发生什么？
+
+16 Your own study
+= 16 你自己的研究
+
+How do you go from a question to a result others can trust?
+= 怎样从一个问题走到别人信得过的结果？
+
+A path and a pace
+= 路线和进度
+
+core first, then one branch at a time
+= 先学主线，再一次学一个分支
+
+A unit takes four to six hours with its lab. The core, Units 1 to 9, fits into twelve to fifteen sessions of two hours. If time is short, take the core in this shorter form and come back later for the rest.
+= 一个单元连同实验，要四到六个小时。主线是第 1 到第 9 单元，十二到十五次能学完，每次两小时。时间紧的话，就按下面这个精简的方式学主线，其余的以后再回来补。
+
+**Sessions 1 and 2:** this page and Unit 1, with the first calculation running.
+= **第 1 和第 2 次：** 这一页和第 1 单元，把第一个计算跑起来。
+
+**Sessions 3 and 4:** Unit 2, sections 1, 4, 5 and 6, and the lab.
+= **第 3 和第 4 次：** 第 2 单元的第 1、4、5、6 节，以及实验。
+
+**Sessions 5 to 7:** Unit 3, then Unit 4, with both labs. Writing the small Hartree–Fock program is worth every minute.
+= **第 5 到第 7 次：** 第 3 单元，再到第 4 单元，两个实验都做。自己写那个小小的 Hartree–Fock 程序，花的每一分钟都值得。
+
+**Sessions 8 to 10:** Units 5 and 6. This is the center of the course, so go slowly.
+= **第 8 到第 10 次：** 第 5 和第 6 单元。这是整门课的核心，要放慢。
+
+**Sessions 11 to 13:** Units 7 and 8, up to the S_N2 reaction.
+= **第 11 到第 13 次：** 第 7 和第 8 单元，学到 S_N2 反应为止。
+
+**Then** Unit 9, and one branch every week or two. Choose it by the kind of chemistry you want to work on.
+= **然后**是第 9 单元，再每一两周学一个分支。你想做哪种化学，就选哪个。
+
+**“Computational chemistry is programming.”** Most of the work is choosing a model and checking it. You need to read and change a short script, not to write large programs.
+= **“计算化学就是编程。”** 大部分工作是选一个模型，再检查它。你要能读懂、会修改一个短脚本，而不是写大程序。
+
+**“First all of quantum mechanics, then calculations.”** The theory is easier to understand when you have a number on the screen that you want to explain. This course goes back and forth.
+= **“先学完量子力学，再做计算。”** 屏幕上有一个你想解释的数字时，理论更容易懂。这门课在两者之间来回走。
+
+**“DFT gives the truth.”** It gives the answer of a model. A good model is right to one or two kcal/mol in cases that are like the ones it was tested on, and can be far off elsewhere.
+= **“DFT 给出真相。”** 它给出的是一个模型的答案。在和检验它的例子相似的情况下，好的模型能准到一两个 kcal/mol；换成别的情况，可能差得很远。
+
+**“A better computer makes better results.”** It lets you treat a larger system. The errors of a functional stay the same on every computer.
+= **“电脑越好，结果越好。”** 好电脑让你能算更大的体系。泛函的误差，在哪台电脑上都一样。
+
+The course on one page
+= 一页纸看完整门课
+
+The order
+= 次序
+
+core
+= 主线
+
+1 first run -> 2 quantum mechanics -> 3 Hartree–Fock -> 4 basis sets -> 5 DFT -> 6 functionals -> 7 vibrations -> 8 reactions -> 9 checking
+= 1 第一次运行 -> 2 量子力学 -> 3 Hartree–Fock -> 4 基组 -> 5 DFT -> 6 泛函 -> 7 振动 -> 8 反应 -> 9 检查
+
+branches
+= 分支
+
+10 solvents, 11 spectra, 12 metals, 13 solids, 14 surfaces, 15 motion
+= 10 溶剂，11 光谱，12 金属，13 固体，14 表面，15 运动
+
+last
+= 最后
+
+16 a study of your own
+= 16 你自己的研究
+
+Three questions for every method
+= 对每种方法都要问的三个问题
+
+Why does it work?
+= 它为什么成立？
+
+Where does it fail?
+= 它在哪里会失败？
+
+How would I notice?
+= 我怎样才能发现？
+
+A program finishes without an error and prints an energy. Name two things that could still make the number useless.
+= 一个程序没有报错就结束了，还输出了一个能量。说出两件仍然可能让这个数字毫无用处的事。
+
+The **model** may be wrong: another shape, charge or spin state than the real system. And the **method** may be wrong for this case: a functional that fails for this kind of bond, or a basis set that is too small. The program cannot notice either of them.
+= **模型**可能不对：形状、电荷或自旋态和真实的体系不一样。**方法**也可能不适合这个情况：泛函对这类键失效，或者基组太小。这两样，程序都发现不了。
+
+You want to know why a manganese complex is a better catalyst than an iron complex. Which units would you read after the core?
+= 你想知道，为什么一个锰配合物是比铁配合物更好的催化剂。学完主线之后，你会读哪些单元？
+
+Unit 12 for the metals and their spin states, and Unit 10 if the reaction runs in solution. Unit 8, on barriers and catalytic cycles, is already part of the core. If the catalyst were a solid surface, Units 13 and 14 would take the place of Unit 12.
+= 第 12 单元讲金属和它们的自旋态；如果反应在溶液里进行，再读第 10 单元。讲能垒和催化循环的第 8 单元已经在主线里了。如果催化剂是固体表面，就用第 13 和第 14 单元代替第 12 单元。
+
+// ---------- Install the tools ----------
+
+Install the tools
+= 安装工具
+
+a Mac with an Apple chip · about one hour, once
+= 一台苹果芯片的 Mac · 大约一小时，只做一次
+
+What you install, and why two programs
+= 要装什么，为什么装两个程序
+
+the toolbox
+= 工具箱
+
+No single program does everything. This course uses two for molecules, because each is good at something the other is not.
+= 没有哪个程序什么都能做。这门课用两个程序算分子，因为它们各有所长。
+
+Tool
+= 工具
+
+What it is for
+= 它是做什么的
+
+Quantum chemistry as a Python library. You see and change every step, so all labs are written for it.
+= 一个做量子化学的 Python 库。每一步你都看得见、改得动，所以所有实验都用它写。
+
+A complete program that many research groups use. You write a short input file and read a long output.
+= 许多课题组都在用的完整程序。你写一个短短的输入文件，读一份长长的输出。
+
+**Avogadro**
+= **Avogadro**
+
+Draw molecules, look at structures, vibrations and orbitals.
+= 画分子，看结构、振动和轨道。
+
+**xtb and CREST**
+= **xtb 和 CREST**
+
+Very fast approximate calculations, good for first structures and for finding conformers.
+= 非常快的近似计算，适合得到初步的结构，也适合寻找构象。
+
+Handles atoms, surfaces and files in Python, and connects the other programs.
+= 在 Python 里处理原子、表面和文件，并把其他程序连接起来。
+
+DFT for crystals and surfaces. You need it from Unit 13 on.
+= 用于晶体和表面的 DFT。从第 13 单元开始需要它。
+
+All of them are free for students. ORCA is free for academic use after you register; the others are open source.
+= 它们对学生都是免费的。ORCA 注册之后可以免费用于学术；其他的都是开源软件。
+
+Python, PySCF and friends
+= Python、PySCF 和它们的伙伴
+
+copy, paste, check
+= 复制、粘贴、检查
+
+Open the app **Terminal**. The commands below use **conda**, a program that installs scientific software into separate boxes, called environments. If typing `conda --version` prints a number, you already have it. If not, install Miniforge, the version of conda for this kind of work:
+= 打开应用**终端**（Terminal）。下面的命令用到 **conda**，它是一个安装科学软件的程序，把软件装进一个个独立的盒子，叫作环境（environment）。输入 `conda --version`，如果输出一个数字，说明你已经有它了。如果没有，就安装 Miniforge，这是适合这类工作的 conda 版本：
+
+Close the terminal, open it again, and check that conda works for your chip. This matters on a Mac: an old conda made for Intel chips still runs, but installs slow or broken versions.
+= 关掉终端，重新打开，检查 conda 适不适合你的芯片。在 Mac 上这很重要：为 Intel 芯片做的旧 conda 仍然能运行，但装上的版本要么很慢，要么是坏的。
+
+Now make the environment for the first twelve units. It downloads about 300 MB.
+= 现在为前十二个单元建一个环境。大约要下载 300 MB。
+
+Test it with the smallest possible calculation, two hydrogen atoms:
+= 用一个小得不能再小的计算来测试，两个氢原子：
+
+If the last line says `converged SCF energy = -1.1167…`, you have just done quantum chemistry. In Unit 3 you will calculate this number by hand.
+= 如果最后一行是 `converged SCF energy = -1.1167…`，你刚刚就做了一次量子化学计算。在第 3 单元，你会亲手算出这个数。
+
+conda 环境是什么
+= conda 环境是什么
+
+ORCA and Avogadro
+= ORCA 和 Avogadro
+
+register, download, one test
+= 注册、下载、测试一次
+
+**Register** at the [ORCA forum](https://orcaforum.kofo.mpg.de/) with your university address, and open the download area there.
+= 在 [ORCA 论坛](https://orcaforum.kofo.mpg.de/)用大学的邮箱地址**注册**，然后打开那里的下载区。
+
+**Download** the installer for macOS on arm64 (Apple silicon). Take version 7, or 6.1 if there is none for the Mac yet. For this course both do the same.
+= **下载** macOS arm64（苹果芯片）的安装程序。选第 7 版；如果 Mac 上还没有，就选 6.1。对这门课来说，两者都一样。
+
+**Run it** in the terminal, in the folder with the download: `chmod u+x orca*.run`, then `./orca*.run`. If macOS blocks a file because it comes from the internet, allow it in System Settings under Privacy & Security.
+= 在终端里进入下载所在的文件夹，**运行它**：先输入 `chmod u+x orca*.run`，再输入 `./orca*.run`。如果 macOS 因为文件来自互联网而拦住它，就到“系统设置”（System Settings）的“隐私与安全性”（Privacy & Security）里允许它。
+
+**Test it.** Open a new terminal window and type `command -v orca`. It must print a path.
+= **测试一下。** 打开一个新的终端窗口，输入 `command -v orca`。它必须输出一个路径。
+
+**Avogadro:** download the version for Apple silicon from [avogadro.cc](https://avogadro.cc).
+= **Avogadro：** 从 [avogadro.cc](https://avogadro.cc) 下载苹果芯片的版本。
+
+Run ORCA on one processor core at first. To use several cores, ORCA needs one exact version of a helper program, OpenMPI. The number of this version is part of the name of the ORCA file you downloaded. Small molecules do not need it.
+= 一开始，只用一个处理器核运行 ORCA。要用多个核，ORCA 需要一个辅助程序 OpenMPI，而且版本必须完全对应。版本号就写在你下载的 ORCA 文件的名字里。小分子用不到它。
+
+Start a job: `orca water.inp > water.out`
+= 启动任务：`orca water.inp > water.out`
+
+One trap: **do not install ORCA with conda.** There is a package with the name “orca”, but it is a different program that has nothing to do with chemistry.
+= 有一个坑：**不要用 conda 装 ORCA。** conda 里有一个名叫“orca”的包，但它是另一个程序，和化学没有关系。
+
+A second environment for solids
+= 给固体用的第二个环境
+
+only when you reach Unit 13
+= 学到第 13 单元再装
+
+Programs for crystals bring many parts of their own, so they get their own box:
+= 算晶体的程序自带很多部件，所以给它们一个单独的盒子：
+
+what usually goes wrong
+= 常出的问题
+
+**“No module named pyscf.”** The environment is not active in this window. Type `conda activate cc`.
+= **“No module named pyscf.”** 这个窗口里还没有激活环境。输入 `conda activate cc`。
+
+**“command not found: orca.”** The terminal does not know the folder of ORCA. Open a new window first. If it does not help, use the full path to the program.
+= **“command not found: orca.”** 终端不知道 ORCA 在哪个文件夹里。先打开一个新窗口。如果没用，就写出程序的完整路径。
+
+**“It worked yesterday.”** Do not add packages to a working environment one after another. Make a new one, and keep the command that made it.
+= **“昨天还好好的。”** 不要往一个能用的环境里一个接一个地加包。新建一个环境，并把建它的命令保存下来。
+
+**“More cores are faster.”** Not for a molecule with ten atoms. Starting and coordinating the cores takes longer than the work.
+= **“核越多越快。”** 十个原子的分子就不是这样。启动和协调这些核花的时间，比真正计算的时间还长。
+
+The commands you will use every day
+= 每天都要用的命令
+
+Every day
+= 每天
+
+enter the box
+= 进入盒子
+
+run a lab
+= 运行实验
+
+run ORCA
+= 运行 ORCA
+
+stop a job
+= 停止任务
+
+Ctrl and C
+= Ctrl 和 C
+
+When something is broken
+= 出了问题的时候
+
+Right environment? `conda env list` shows a star next to the active one.
+= 环境对吗？`conda env list` 会在激活的环境旁边显示一个星号。
+
+Right chip? `conda info` says osx-arm64.
+= 芯片对吗？`conda info` 里写的是 osx-arm64。
+
+Still broken: make a new environment.
+= 还是不行：新建一个环境。
+
+You open a new terminal window, type `python lab01_water.py`, and get “No module named pyscf”. What happened?
+= 你打开一个新的终端窗口，输入 `python lab01_water.py`，结果看到“No module named pyscf”。出了什么事？
+
+Every new window starts outside the environment. Type `conda activate cc` and try again. Nothing is broken, and nothing needs to be installed again.
+= 每个新窗口一开始都在环境外面。输入 `conda activate cc`，再试一次。什么都没坏，也不需要重新安装任何东西。
+
+A classmate runs `conda install orca`. It finishes without an error. Why can he still not run his input file?
+= 一个同学运行了 `conda install orca`，没有报错就结束了。为什么还是运行不了自己的输入文件？
+
+He installed another program with the same name. The quantum chemistry program ORCA has to be downloaded from its own forum after registration.
+= 装上的是另一个同名的程序。量子化学程序 ORCA 要从它自己的论坛下载，而且要先注册。
+
+Why is it useful to have two programs that can do the same calculation?
+= 有两个能做同样计算的程序，有什么好处？
+
+If both give the same energy for the same method, basis set and structure, the settings are understood and neither run is broken. If they differ, you have found a hidden setting. For water with PBE0/def2-TZVP, two programs agree to 0.00002 hartree, less than 0.02 kcal/mol.
+= 如果方法、基组和结构都相同，两个程序给出的能量也相同，就说明你弄懂了设置，两次运行也都没有出错。如果不同，你就发现了一个隐藏的设置。用 PBE0/def2-TZVP 算水，两个程序只差 0.00002 hartree，不到 0.02 kcal/mol。
+
+// ---------- The terminal, files and a little Python ----------
+
+The terminal, files and a little Python
+= 终端、文件和一点 Python
+
+everything the labs need, and not more
+= 实验要用的都讲，用不到的不讲
+
+Ten commands
+= 十个命令
+
+the terminal is a place, not a language
+= 终端是一个地方，不是一种语言
+
+The terminal always stands in one folder. Every command acts on that folder. If a file “is not there”, you are almost always standing in the wrong place.
+= 终端永远“站”在某一个文件夹里。每个命令都对这个文件夹起作用。如果某个文件“不存在”，几乎总是因为你站错了地方。
+
+Command
+= 命令
+
+What it does
+= 它做什么
+
+where am I?
+= 我在哪里？
+
+what is here?
+= 这里有什么？
+
+`cd labs` and `cd ..`
+= `cd labs` 和 `cd ..`
+
+go into a folder, and one level up
+= 进入一个文件夹；回到上一层
+
+make a folder
+= 新建文件夹
+
+copy a file
+= 复制文件
+
+rename or move a file
+= 给文件改名，或移动文件
+
+read a long file; `/word` searches, `q` leaves
+= 读长文件；`/word` 是搜索，`q` 是退出
+
+print only the lines with this word
+= 只输出含有这个词的行
+
+the last 20 lines
+= 最后 20 行
+
+run a Python program
+= 运行一个 Python 程序
+
+The key Tab completes names, and the arrow keys bring back earlier commands. These two save more time than all the others.
+= Tab 键自动补全名字，方向键调出以前的命令。这两样省下的时间，比其他所有命令加起来还多。
+
+Get the labs and run the first one
+= 下载实验，运行第一个
+
+The program needs less than a minute. Section 5 of [Unit 1](https://sleepycloud-06.github.io/Notes/courses/comp-chem/unit1-first-calculation.html#s5) explains what it prints.
+= 这个程序不到一分钟就能跑完。[第 1 单元](https://sleepycloud-06.github.io/Notes/courses/comp-chem/unit1-first-calculation.html#s5)的第 5 节解释它输出了什么。
+
+One folder for each calculation
+= 一个计算一个文件夹
+
+order from the first day
+= 从第一天起就有条理
+
+A project of a few weeks makes hundreds of files. Decide now where things go, and you will find them in a year.
+= 一个几星期的课题会产生几百个文件。现在就定好东西放在哪里，一年以后你还找得到。
+
+Three rules make the difference. **One job, one folder**, because programs overwrite files with the same name. **Never change an input after the run**; copy it and give the copy a new name. And **write down every number with its method**: an energy without functional and basis set cannot be compared with anything.
+= 关键是三条规矩。**一个任务一个文件夹**，因为程序会覆盖同名的文件。**算完的输入文件不要再改**；要改就复制一份，换个名字。还有，**每个数字都连同方法一起记下来**：没有写明泛函和基组的能量，和什么都没法比较。
+
+Just enough Python
+= 够用就好的 Python
+
+reading a script, changing a line
+= 读懂一个脚本，改动一行
+
+You do not need to write programs from nothing. You need to read a script and change it. This one has nearly everything that the labs use:
+= 你不需要从零写程序。你需要的是读懂一个脚本，再修改它。下面这个脚本几乎包含了实验要用的一切：
+
+Lines that belong together are indented by the same amount. Text stands in quotes. A `#` starts a remark for humans. In `f"..."` everything in braces is replaced by its value, and `:.6f` means six decimals.
+= 属于同一组的行，缩进一样多。文本写在引号里。`#` 后面是写给人看的注释。在 `f"..."` 里，花括号中的内容会被替换成它的值，`:.6f` 表示保留六位小数。
+
+The file `cctools.py` holds the small helpers of this course. Open it once. Every function is a few lines around PySCF, and nothing in it is hidden.
+= 文件 `cctools.py` 里是这门课的小工具。打开看一遍。每个函数都只是包着 PySCF 的几行代码，里面没有任何隐藏的东西。
+
+small things that cost an evening
+= 会耗掉你一个晚上的小事
+
+**A space in a folder name.** The terminal reads `My Files` as two words. Use `my_files`.
+= **文件夹名字里有空格。** 终端会把 `My Files` 读成两个词。用 `my_files`。
+
+**A result “changed by itself”.** You ran a second job in the same folder, and it overwrote the first.
+= **结果“自己变了”。** 你在同一个文件夹里运行了第二个任务，它把第一个覆盖了。
+
+**Copying numbers by hand.** Sooner or later a digit is wrong. Let a script write the table.
+= **手抄数字。** 迟早会抄错一位。让脚本来写表格。
+
+**Editing in a word processor.** It adds invisible formatting. Use a plain text editor, such as VS Code.
+= **用文字处理软件编辑。** 它会加进看不见的格式。用纯文本编辑器，例如 VS Code。
+
+Habits
+= 习惯
+
+In the terminal
+= 在终端里
+
+lost?
+= 迷路了？
+
+`pwd`, then `ls`
+= 先 `pwd`，再 `ls`
+
+long output
+= 输出很长
+
+`less file`, search with `/`
+= `less file`，用 `/` 搜索
+
+last command
+= 上一条命令
+
+arrow up; complete a name with Tab
+= 上箭头；用 Tab 补全名字
+
+In the project folder
+= 在课题文件夹里
+
+One job, one folder.
+= 一个任务一个文件夹。
+
+Inputs of finished jobs stay as they are.
+= 算完的任务，输入文件不再改动。
+
+Every number carries its method: functional, basis set, structure.
+= 每个数字都带上它的方法：泛函、基组、结构。
+
+You want the final energy from ten ORCA outputs that lie in ten folders below the present one. Which single command shows them all? The line in the output contains the words FINAL SINGLE POINT ENERGY.
+= 当前文件夹下面有十个文件夹，里面共有十个 ORCA 输出，你想要它们的最终能量。哪一个命令能一次全部显示出来？输出里的那一行含有 FINAL SINGLE POINT ENERGY 这几个词。
+
+`grep "FINAL SINGLE POINT ENERGY" */*.out`. The star stands for any name, so `*/*.out` means every output file in every folder. After a geometry optimization a file holds many such lines, one for each step, and the last one counts.
+= `grep "FINAL SINGLE POINT ENERGY" */*.out`。星号代表任意名字，所以 `*/*.out` 的意思是每个文件夹里的每个输出文件。做过几何优化之后，一个文件里会有很多这样的行，每一步一行，以最后一行为准。
+
+In the Python script above, what would you change to test a third basis set, def2-QZVP?
+= 在上面的 Python 脚本里，如果要再测试第三个基组 def2-QZVP，你会改哪里？
+
+Only the list: `names = ["def2-svp", "def2-tzvp", "def2-qzvp"]`. The loop runs once more, and nothing else has to change. This is the reason for writing loops instead of copying lines.
+= 只改那个列表：`names = ["def2-svp", "def2-tzvp", "def2-qzvp"]`。循环会多跑一次，别的都不用改。写循环而不复制代码行，道理就在这里。
+
+// ---------- How to study with these pages ----------
+
+How to study with these pages
+= 怎样用这些页面学习
+
+make every number yours
+= 让每个数字都成为你自己的
+
+Predict, run, compare, explain
+= 预测、运行、比较、解释
+
+four steps for every lab
+= 每个实验的四个步骤
+
+Running a script teaches little. What teaches is the moment when the number is not what you expected. To have this moment, you must expect something. So write down a guess before every run, even a rough one: “the bond gets longer”, “about 5 kcal/mol”, “B3LYP higher than PBE”.
+= 光是运行脚本，学不到多少东西。真正让你学到东西的，是数字和你预期的不一样的那一刻。要有这一刻，你必须先有预期。所以每次运行之前先写下一个猜测，哪怕很粗：“键会变长”，“大约 5 kcal/mol”，“B3LYP 比 PBE 高”。
+
+1 predict
+= 1 预测
+
+write a guess
+= 写下猜测
+
+2 run
+= 2 运行
+
+and check
+= 并检查
+
+3 compare
+= 3 比较
+
+surprised?
+= 意外吗？
+
+4 explain
+= 4 解释
+
+in one sentence
+= 用一句话
+
+change one thing and do it again
+= 改一处，再来一遍
+
+The third step is the important one. A surprise is either a mistake or something new to learn, and you have to find out which.
+= 第三步最重要。结果出乎意料，要么是出了错，要么是有新东西可学，你得弄清楚是哪一种。
+
+Then compare, and explain the difference in one sentence. If you cannot, you have found the next thing to read. After a few weeks your guesses become good. This feeling for sizes is what experienced people have, and it is the best protection against wrong results.
+= 然后比较，并用一句话解释差别。如果解释不了，你就知道接下来该读什么了。几个星期之后，你的猜测会变准。这种对大小的感觉，正是有经验的人所拥有的，也是防止错误结果的最好办法。
+
+The rule of the course
+= 这门课的规矩
+
+no check, no meaning
+= 不检查就没有意义
+
+Never interpret a number that has not passed its check. The checks are simple, and each unit adds one or two.
+= 没有通过检查的数字，绝不要解读。检查都很简单，每个单元会增加一两个。
+
+You calculated
+= 你算了
+
+Check before you believe it
+= 相信之前先检查
+
+any energy
+= 任何能量
+
+Did the program say it converged? Right charge and multiplicity?
+= 程序说它收敛了吗？电荷和多重度对吗？
+
+a structure
+= 一个结构
+
+Vibrations: no imaginary one for a stable molecule
+= 振动：稳定的分子没有虚频
+
+a transition state
+= 过渡态
+
+Exactly one imaginary vibration, and it moves the right atoms
+= 恰好一个虚频，而且动的是该动的原子
+
+an energy difference
+= 一个能量差
+
+Same functional, same basis set, same settings on both sides
+= 两边用同样的泛函、同样的基组、同样的设置
+
+anything new
+= 任何新东西
+
+A similar case with a known answer, calculated in the same way
+= 用同样的方法，算一个已知答案的类似例子
+
+**Which numbers in these pages are real?** Tables, figures and labs contain measured values, or calculations that were run for these notes. Worked examples about a compound without a name, such as “a dye” or “a catalyst”, are practice cases. Their numbers are invented, but have a realistic size.
+= **这些页面里，哪些数字是真的？** 表格、图和实验里，都是测量值，或者是为这份笔记实际运行过的计算。例题里的化合物如果没有名字，例如“一种染料”或“一种催化剂”，那就是练习用的。这些数字是编的，但大小符合实际。
+
+Good company
+= 好伙伴
+
+a few sources that are worth your time
+= 几份值得花时间的资料
+
+You will meet questions that these pages do not answer. A few sources are better than a long list.
+= 你会遇到这些页面回答不了的问题。几份好资料，胜过一张长长的清单。
+
+**For ORCA:** the [official tutorials](https://www.faccts.de/docs/orca/7.0/tutorials/). They are written by the developers and go from the first water molecule to transition states.
+= **学 ORCA：** [官方教程](https://www.faccts.de/docs/orca/7.0/tutorials/)。它由开发者编写，从第一个水分子一直讲到过渡态。
+
+**For choosing a method:** Bursch, Mewes, Hansen and Grimme, [Best-Practice DFT Protocols](https://doi.org/10.1002/anie.202205735), 2022, free to read. Read it after Unit 6; it will then be easy.
+= **选方法：** Bursch、Mewes、Hansen 和 Grimme 的 [Best-Practice DFT Protocols](https://doi.org/10.1002/anie.202205735)，2022 年，可以免费阅读。学完第 6 单元再读，那时就容易了。
+
+**In Chinese:** the blog of Sobereva (卢天), starting with [how to begin with quantum chemistry](http://sobereva.com/355). His forum, [计算化学公社](http://bbs.keinsci.com), has answers to almost every error message.
+= **中文资料：** Sobereva（卢天）的博客，从[怎样入门量子化学](http://sobereva.com/355)读起。几乎每一条报错信息，都能在他的论坛[计算化学公社](http://bbs.keinsci.com)里找到解答。
+
+**For Python:** the free [MolSSI course](https://education.molssi.org/resources.html) on scripting for molecular scientists.
+= **学 Python：** 免费的 [MolSSI 课程](https://education.molssi.org/resources.html)，教做分子科学的人写脚本。
+
+**For numbers to compare with:** the [NIST database CCCBDB](https://cccbdb.nist.gov) holds measured and calculated values for small molecules, and the [NIST WebBook](https://webbook.nist.gov/chemistry/) has heats of formation and spectra.
+= **找数值来比较：** [NIST 数据库 CCCBDB](https://cccbdb.nist.gov) 收有小分子的测量值和计算值，[NIST WebBook](https://webbook.nist.gov/chemistry/) 里有生成热和光谱。
+
+At the University of Chicago, CHEM 26100 (quantum mechanics) and CHEM 26800 (Quantum Molecular and Materials Modeling) lead further. These pages prepare you well for both.
+= 在芝加哥大学，CHEM 26100（量子力学）和 CHEM 26800（量子分子与材料建模，Quantum Molecular and Materials Modeling）会讲得更深。这些页面能为这两门课打好基础。
+
+about learning, not about chemistry
+= 讲的是学习，不是化学
+
+**“I understood the page, so I can do it.”** Close the page and do the example again on paper. This is where the gaps show.
+= **“这一页我看懂了，所以我会做。”** 合上这一页，在纸上把例题重做一遍。漏洞这时才会露出来。
+
+**“The lab worked, so I am done.”** Change one thing and predict what happens: another molecule, another basis set. This second run teaches more than the first.
+= **“实验跑通了，所以学完了。”** 改一处，再预测会发生什么：换个分子，或者换个基组。第二次运行教给你的，比第一次多。
+
+**“My result differs in the sixth decimal, so something is wrong.”** Different computers and versions differ there. Look at differences in kcal/mol, and worry above 0.1.
+= **“我的结果第六位小数不一样，所以出错了。”** 不同的电脑和版本，在那一位上本来就有差别。要看以 kcal/mol 计的差别，超过 0.1 再担心。
+
+A page for every lab
+= 每个实验记一页
+
+Head of the page
+= 这一页的开头
+
+question
+= 问题
+
+one sentence
+= 一句话
+
+guess
+= 猜测
+
+a number, or at least a direction
+= 一个数，或者至少一个方向
+
+method
+= 方法
+
+functional / basis set, charge, multiplicity
+= 泛函 / 基组，电荷，多重度
+
+After the run
+= 运行之后
+
+check
+= 检查
+
+converged? vibrations? right molecule?
+= 收敛了吗？振动呢？分子对吗？
+
+result
+= 结果
+
+with unit and method
+= 带上单位和方法
+
+because
+= 因为
+
+one sentence that explains it
+= 解释它的一句话
+
+You calculate the binding energy of a new host and guest and get −9 kcal/mol. There is no experiment. What gives you a reason to trust or doubt the number?
+= 你计算一对新的主体和客体的结合能，得到 −9 kcal/mol。没有实验数据。你凭什么相信或者怀疑这个数？
+
+A similar case with a known answer. Take a smaller complex with the same kind of attraction, for which a measured or very accurate value exists, and calculate it in exactly the same way. If you are 1 kcal/mol off there, expect an error of about that size here, or somewhat more, because the errors grow with the size of the contact.
+= 凭一个已知答案的类似例子。找一个较小的复合物，它的吸引方式相同，并且有测量值或非常准确的值，用完全一样的方法算它。如果在那里差 1 kcal/mol，那么在这里也要预期差不多大的误差，或者再大一些，因为接触面越大，误差越大。
+
+Why is it a bad idea to compare an energy from a paper with your own, when the functional is the same but the basis set is not?
+= 泛函相同而基组不同时，为什么不该拿论文里的能量和你自己的比较？
+
+Total energies depend strongly on the basis set. Between a small and a large basis set the energy of a single water molecule changes by about 70 kcal/mol, far more than any chemical effect. Only differences that were calculated with the same settings on both sides can be compared.
+= 总能量和基组的关系很大。小基组换成大基组，一个水分子的能量就会变大约 70 kcal/mol，远远大于任何化学效应。只有两边用同样的设置算出的能量差，才能拿来比较。
+
+installation pages of [ORCA](https://www.faccts.de/docs/orca/7.0/tutorials/first_steps/install.html), [PySCF](https://pyscf.org/user/install.html), [Miniforge](https://github.com/conda-forge/miniforge), and the package lists of conda-forge, checked on December 23, 2026. The explanations and drawings were written for these notes.
+= [ORCA](https://www.faccts.de/docs/orca/7.0/tutorials/first_steps/install.html)、[PySCF](https://pyscf.org/user/install.html)、[Miniforge](https://github.com/conda-forge/miniforge) 的安装页面，以及 conda-forge 的软件包列表，核对于 2026 年 12 月 23 日。解释和图是为这份笔记写的。

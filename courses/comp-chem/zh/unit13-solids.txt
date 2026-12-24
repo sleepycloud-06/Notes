@@ -1,0 +1,943 @@
+// The Chinese of comp-chem/unit13-solids.html: a text of the note, and below it its Chinese. See AGENTS.md, “English and Chinese”.
+
+Comp Chem · Study note · Unit 13
+= Comp Chem · 学习笔记 · 第 13 单元
+
+Unit 13: Crystals and Bands
+= 第 13 单元：晶体和能带
+
+A crystal contains more atoms than any computer can count, and yet it is often easier to calculate than a protein, because it repeats. This unit shows how repetition turns orbitals into bands, which three settings every solid needs, how to find the size of a crystal, and why DFT band gaps are too small.
+= 晶体里的原子多得任何计算机都数不过来，可它往往比蛋白质还好算，因为它不断重复。这个单元讲重复怎样把轨道变成能带，每个固体都需要哪三个设置，怎样求出晶体的大小，以及 DFT 的带隙为什么太小。
+
+The blocks marked 讲解 explain each idea once more in Chinese. The lab uses `lab13_silicon.py` and the environment “solids” from the [start page](https://sleepycloud-06.github.io/Notes/courses/comp-chem/start.html#s2).
+= 标着“讲解”的方框会把每个概念再讲一遍。实验用到 `lab13_silicon.py`，以及[从这里开始](https://sleepycloud-06.github.io/Notes/courses/comp-chem/start.html#s2)里建好的环境“solids”。
+
+**You need** molecular orbitals as sums of atomic orbitals, the Kohn–Sham idea (Unit 5) and the ladder of functionals (Unit 6). Hückel theory from organic chemistry helps.
+= **你需要**知道分子轨道是原子轨道的组合，还有 Kohn–Sham 的想法（第 5 单元）和泛函的梯子（第 6 单元）。有机化学里的 Hückel 方法也有帮助。
+
+**By the end** you can explain a band structure to a chemist, test the convergence of k-points and cutoff, find a lattice constant, and judge a calculated band gap.
+= **学完之后**，你能向一位化学家讲清楚一张能带图，检验 k 点和截断能是否收敛，求出晶格常数，并判断算出来的带隙可不可信。
+
+**The idea in one line:** a crystal is one very large ring of equal units, so each orbital becomes a band, and the position within the band is called k.
+= **一句话说完：** 晶体就是由相同单元组成的一个非常大的环，所以每个轨道都变成一条能带，而在能带里的位置就叫 k。
+
+// ---------- From a molecule to a crystal ----------
+
+From a molecule to a crystal
+= 从分子到晶体
+
+how levels become bands
+= 能级怎样变成能带
+
+A ring that grows
+= 变大的环
+
+hydrogen atoms in a circle
+= 围成一圈的氢原子
+
+Take hydrogen atoms at equal distances in a ring. Two atoms give two orbitals, bonding and antibonding. Six atoms give six orbitals, like the π orbitals of benzene. With more and more atoms the levels move closer together, but the lowest and the highest one hardly change any more. In the limit the levels fill an interval completely. This is a **band**.
+= 把氢原子等距离地排成一个环。两个原子给出两个轨道，成键和反键。六个原子给出六个轨道，就像苯的 π 轨道。原子越来越多，能级就越来越密，但最低和最高的那个几乎不再变。到了极限，能级把一个区间完全填满。这就是**能带**（band）。
+
+2 atoms
+= 2 个原子
+
+4 atoms
+= 4 个原子
+
+6 atoms
+= 6 个原子
+
+12 atoms
+= 12 个原子
+
+very many
+= 非常多
+
+band
+= 能带
+
+energy
+= 能量
+
+antibonding
+= 反键
+
+bonding
+= 成键
+
+Nothing new has happened. A band is a set of molecular orbitals of a very large molecule.
+= 并没有发生什么新鲜事。能带就是一个非常大的分子的一组分子轨道。
+
+Every orbital gets a number
+= 每个轨道得到一个数
+
+the meaning of k
+= k 的含义
+
+All atoms of the ring are equal, so each orbital must treat them equally. The only thing that can change from atom to atom is the **phase**, the sign or, in general, an angle:
+= 环上的原子全都一样，所以每个轨道必须同等对待它们。从一个原子到下一个原子，唯一能变的是**相位**（phase）：正负号，或者更一般地说，一个角度：
+
+\(\chi_n\) is the orbital of atom number \(n\), \(a\) is the distance of neighbors, and \(k\) tells how quickly the phase turns from one atom to the next. Two cases are easy to see:
+= \(\chi_n\) 是第 \(n\) 个原子的轨道，\(a\) 是相邻原子的距离，\(k\) 说明从一个原子到下一个原子，相位转得多快。有两种情况很容易看懂：
+
+all neighbors bonding: lowest energy
+= 相邻全是成键：能量最低
+
+all neighbors antibonding: highest energy
+= 相邻全是反键：能量最高
+
+\(k=0\): all orbitals have the same sign. All neighbors are bonding. Lowest energy.
+= \(k=0\)：所有轨道同号。相邻原子之间全是成键。能量最低。
+
+\(k=\pi/a\): the sign changes from atom to atom. All neighbors are antibonding. Highest energy.
+= \(k=\pi/a\)：符号逐个原子交替。相邻原子之间全是反键。能量最高。
+
+Everything else lies between them. For one orbital per atom, with the Hückel energies \(\alpha\) and \(\beta\): \[E(k)=\alpha+2\beta\cos(ka)\] This curve is a **band structure**, the most famous plot of solid state physics. Its width, \(4|\beta|\), tells how strongly the neighbors overlap: a wide band means good overlap and mobile electrons, a flat band means isolated atoms.
+= 其他的都在这两者之间。每个原子一个轨道时，用 Hückel 方法的能量 \(\alpha\) 和 \(\beta\)，得到 \[E(k)=\alpha+2\beta\cos(ka)\] 这条曲线就是**能带结构**（band structure），固体物理里最有名的图。它的宽度 \(4|\beta|\) 说明相邻原子重叠得多强：能带宽，说明重叠好，电子容易移动；能带平，说明原子彼此孤立。
+
+Bloch's theorem
+= 布洛赫定理
+
+why one cell is enough
+= 为什么一个晶胞就够了
+
+What is true for the chain is true for every crystal: an orbital is a function with the period of the crystal, multiplied by a phase \(e^{i\mathbf k\cdot\mathbf r}\). This is **Bloch's theorem**. Its consequence is wonderful. You need to calculate only **one unit cell**, once for each \(\mathbf k\). The infinite crystal is gone.
+= 对链成立的，对每一种晶体都成立：轨道是一个以晶体的周期为周期的函数，再乘上一个相位 \(e^{i\mathbf k\cdot\mathbf r}\)。这就是**布洛赫定理**（Bloch's theorem）。它的结论妙极了：你只需要算**一个晶胞**，对每个 \(\mathbf k\) 算一次。无穷大的晶体就这样消失了。
+
+In three dimensions \(\mathbf k\) is a vector. The values that are different from each other fill a small body in the space of \(\mathbf k\), the **Brillouin zone**. Its center is called Γ, and special points on its surface have names such as X and L.
+= 在三维里，\(\mathbf k\) 是一个矢量。互不相同的那些值，在 \(\mathbf k\) 空间里占满一个小小的多面体，叫作**布里渊区**（Brillouin zone）。它的中心叫 Γ，表面上的特殊点有 X、L 这样的名字。
+
+Filled and empty
+= 填满的和空的
+
+metals, semiconductors, insulators
+= 金属、半导体、绝缘体
+
+Each band can hold two electrons per unit cell. Fill the bands from the bottom.
+= 每条能带在每个晶胞里能容纳两个电子。从最低处开始往上填。
+
+Fermi level
+= 费米能级
+
+metal
+= 金属
+
+semiconductor
+= 半导体
+
+insulator
+= 绝缘体
+
+**A band is partly filled:** the electrons at the top have empty levels directly above them. The smallest field moves them. This is a **metal**. The energy of the last electron is the **Fermi level**.
+= **有一条能带只填了一部分：** 最上面的电子，正上方就有空的能级。再小的电场也能推动它们。这就是**金属**。最后一个电子的能量叫**费米能级**（Fermi level）。
+
+**All bands are full or empty:** a **band gap** separates them. If it is small (silicon, 1.1 eV), heat lifts a few electrons over it: a semiconductor. If it is large (diamond, 5.5 eV): an insulator.
+= **所有能带不是全满就是全空：** 它们之间隔着**带隙**（band gap）。带隙小（硅，1.1 eV），热能就会把少数电子送过去：这是半导体。带隙大（金刚石，5.5 eV）：这是绝缘体。
+
+Metal or insulator?
+= 金属还是绝缘体？
+
+Predict with the counting rule: an odd number of electrons per cell means a half-filled band, thus a metal.
+= 用数电子的规则来预测：每个晶胞的电子数是奇数，就有一条半满的能带，所以是金属。
+
+**Sodium:** one atom per cell, one valence electron. Half-filled band: a metal. Right.
+= **钠：** 每个晶胞一个原子，一个价电子。能带半满：金属。对。
+
+**Silicon:** two atoms per cell, eight valence electrons. Four full bands, a gap above them. Right.
+= **硅：** 每个晶胞两个原子，八个价电子。四条能带填满，上面是带隙。对。
+
+**Magnesium:** two valence electrons for each atom. One full band, so an insulator? Wrong, it is a metal. The s band and the p band overlap, so both are partly filled. The rule gives the possibility, the calculation gives the overlap.
+= **镁：** 每个原子两个价电子。一条能带填满，所以是绝缘体？错，它是金属。s 带和 p 带重叠，所以两条都只填了一部分。规则给出的是可能性，是否重叠要靠计算。
+
+**Hydrogen in a chain:** one electron per atom, so a metal. In reality the chain breaks up into {H2} pairs, which opens a gap and lowers the energy. This is **Peierls' theorem**. It is the reason why polyacetylene has alternating single and double bonds.
+= **氢原子链：** 每个原子一个电子，所以是金属。实际上，链会断成一对对的 {H2}，这样就打开一个带隙，能量也降低。这就是 **Peierls 定理**（Peierls' theorem）。聚乙炔里单键和双键交替出现，也是因为它。
+
+**“k is the position in the crystal.”** It labels an orbital, like the quantum number of the box in Unit 2. Every orbital extends over the whole crystal.
+= **“k 是晶体里的位置。”** 它是轨道的标号，就像第 2 单元里箱子的量子数。每个轨道都伸展到整个晶体。
+
+**“The band structure shows energy against distance.”** The horizontal axis is \(k\), a path through the Brillouin zone from one special point to another.
+= **“能带图画的是能量随距离的变化。”** 横轴是 \(k\)，是布里渊区里从一个特殊点走到另一个特殊点的一条路线。
+
+**“Bands are something for physicists.”** Look at the bottom and top of a band, draw the orbitals there, and ask whether they are bonding. This is chemistry.
+= **“能带是物理学家的事。”** 看看一条能带的底部和顶部，画出那里的轨道，再问它们是不是成键的。这就是化学。
+
+Levels become a band
+= 能级变成能带
+
+all in phase, bonding; \(k=\pi/a\): alternating, antibonding
+= 全部同相，成键；\(k=\pi/a\)：正负交替，反键
+
+\(E(k)=\alpha+2\beta\cos ka\), width \(4|\beta|\)
+= \(E(k)=\alpha+2\beta\cos ka\)，宽度 \(4|\beta|\)
+
+Filling
+= 填充
+
+partly filled
+= 部分填充
+
+metal; gap: semiconductor or insulator
+= 金属；有带隙：半导体或绝缘体
+
+one cell
+= 一个晶胞
+
+two electrons per band
+= 每条能带两个电子
+
+A chain of p orbitals that point along the chain (σ overlap): is \(k=0\) the bottom or the top of the band?
+= 一条由 p 轨道组成的链，轨道都沿着链的方向（σ 重叠）：\(k=0\) 是能带的底还是顶？
+
+The top. At \(k=0\) all orbitals have the same sign, so the positive lobe of one meets the negative lobe of the next. This is antibonding. At \(k=\pi/a\) the signs alternate and all neighbors are bonding.
+= 是顶。\(k=0\) 时所有轨道同号，所以一个轨道的正瓣碰上下一个轨道的负瓣。这是反键。\(k=\pi/a\) 时正负交替，相邻原子之间全是成键。
+
+The band of a molecular crystal is only 0.1 eV wide. What does this say about the molecules and the mobility of electrons?
+= 某种分子晶体的能带只有 0.1 eV 宽。关于这些分子，以及电子的移动能力，这说明了什么？
+
+The molecules hardly overlap. Each keeps its own orbitals, and electrons move slowly, hopping from molecule to molecule.
+= 分子之间几乎没有重叠。每个分子保持自己的轨道，电子移动得很慢，从一个分子跳到另一个分子。
+
+Why does a crystal calculation with one unit cell and only \(\mathbf k=\Gamma\) usually give a poor energy?
+= 为什么只用一个晶胞、只取 \(\mathbf k=\Gamma\) 的晶体计算，能量通常很差？
+
+It contains only the orbitals that are in phase from cell to cell, the most bonding ones at the bottom of an s band. The rest of the band is missing. The total energy needs an average over the whole Brillouin zone.
+= 它只包含在各个晶胞之间同相的那些轨道，对 s 带来说，就是带底成键最强的那些。能带的其余部分都漏掉了。总能量需要对整个布里渊区求平均。
+
+// ---------- Three settings of every solid ----------
+
+Three settings of every solid
+= 每个固体都有的三个设置
+
+k-points, cutoff, and the core
+= k 点、截断能和内层电子
+
+k-points
+= k 点
+
+how finely you sample the zone
+= 对布里渊区取样取得多细
+
+The total energy is an average over the Brillouin zone. The program calculates the orbitals at some points on a regular mesh, such as 6 × 6 × 6, and takes the average. How many are enough? Try it:
+= 总能量是对布里渊区求的平均。程序在规则网格的一些点上计算轨道，例如 6 × 6 × 6，然后取平均。多少个点才够？试一试：
+
+mesh of k-points
+= k 点网格
+
+error (meV per atom)
+= 误差（meV/原子）
+
+Silicon, energy per atom relative to a very fine mesh, from Lab 13.
+= 硅：每个原子的能量，以很密的网格为基准，来自实验 13。
+
+With a single point the energy is wrong by 8.5 eV per atom. This is more than the whole energy that holds the crystal together (4.6 eV). With 6 × 6 × 6 points the error has fallen to 10 meV, and most of it cancels when you compare two similar crystals.
+= 只用一个点，每个原子的能量就错 8.5 eV。这比把晶体结合在一起的全部能量（4.6 eV）还多。用 6 × 6 × 6 个点，误差降到 10 meV，而且比较两个相似的晶体时，其中大部分会抵消。
+
+Two rules help you to choose a start:
+= 有两条规则帮你选定起点：
+
+**The larger the cell, the fewer k-points.** Real space and k-space are inverse to each other. If you double the cell in one direction, half of the points in this direction give the same accuracy.
+= **晶胞越大，k 点越少。** 实空间和 k 空间互为倒易。晶胞在某个方向上加倍，这个方向上的点数减半，精度不变。
+
+**Metals need many more points than insulators,** because the Fermi level cuts through a band, and the edge between filled and empty must be found.
+= **金属需要的点比绝缘体多得多，** 因为费米能级从一条能带中间切过，必须找准填满和空着的分界。
+
+A useful number is the length of the cell times the number of points: about 25 to 30 Å for insulators, 40 to 60 Å for metals. For silicon with a primitive cell of 3.84 Å this gives 6 to 8.
+= 有个数很好用：晶胞的边长乘以点数，绝缘体大约 25 到 30 Å，金属 40 到 60 Å。硅的原胞边长 3.84 Å，于是得到 6 到 8。
+
+The cutoff
+= 截断能
+
+plane waves as a basis set
+= 用平面波作基组
+
+Molecules use Gaussians that sit on atoms. For crystals, waves are more natural: a **plane wave** \(e^{i\mathbf G\cdot\mathbf r}\) already has the period of the crystal. The orbital is a sum of such waves, from long ones to short ones. You stop at a maximum kinetic energy, the **cutoff**, for example 400 eV.
+= 分子用的是放在原子上的高斯函数。对晶体来说，波更自然：**平面波**（plane wave）\(e^{i\mathbf G\cdot\mathbf r}\) 本来就有晶体的周期。轨道是许多这样的波的和，从长波到短波。加到某个最大动能为止，这个动能就叫**截断能**（cutoff），例如 400 eV。
+
+long wave, low energy
+= 长波，能量低
+
+too short: above the cutoff
+= 太短：超过截断能
+
+cutoff, for example 400 eV
+= 截断能，例如 400 eV
+
+This basis set has three great advantages. One number controls its quality. It does not belong to any atom, so there are no borrowed functions and no counterpoise correction (Unit 4). And forces are simple. Its disadvantage: it also fills empty space, so a molecule in a large box is expensive.
+= 这种基组有三大优点。只用一个数就能控制它的质量。它不属于任何原子，所以没有借来的函数，也不需要 counterpoise 校正（第 4 单元）。力也容易算。缺点是，它连空的地方也填满，所以大盒子里的一个分子算起来很贵。
+
+Cutoff (eV)
+= 截断能（eV）
+
+Error for silicon (meV per atom)
+= 硅的误差（meV/原子）
+
+(Relative to 500 eV, from Lab 13.) Silicon is an easy case. Its orbitals are smooth, and 300 eV are enough. Oxygen, nitrogen and the 3d metals have orbitals with a sharp shape and need 400 to 600 eV.
+= （以 500 eV 为基准，来自实验 13。）硅是容易的情况。它的轨道平滑，300 eV 就够了。氧、氮和 3d 金属的轨道形状尖锐，需要 400 到 600 eV。
+
+The core
+= 内层电子
+
+why waves need help near a nucleus
+= 为什么在原子核附近，波需要帮手
+
+Near a nucleus the orbitals wiggle rapidly, and it would take a gigantic number of waves to describe them. But the core electrons do not take part in bonding. So they are removed or treated separately, in one of three ways:
+= 在原子核附近，轨道振荡得很厉害，要描述它们，需要的波多得惊人。但内层电子不参与成键。所以把它们去掉，或者单独处理，办法有三种：
+
+**Pseudopotentials** replace the nucleus and the core by a smooth potential, like the effective core potentials of Unit 4.
+= **赝势**（pseudopotential）用一个平滑的势代替原子核和内层电子，就像第 4 单元的有效核势。
+
+**PAW** (projector augmented waves) also uses smooth functions, but keeps the exact form near the nucleus in a small sphere and can restore it at any time. It is the standard in VASP and GPAW.
+= **PAW**（projector augmented waves，投影缀加平面波）也用平滑的函数，但在原子核附近的一个小球里保留着精确的形式，随时可以恢复。它是 VASP 和 GPAW 的标准做法。
+
+**All-electron methods** (LAPW, FHI-aims) treat everything. They are the reference.
+= **全电子方法**（all-electron method），例如 LAPW、FHI-aims，处理所有的电子。它们是参照标准。
+
+The files with these potentials belong to a functional. Do not use a potential made for LDA in a calculation with PBE, and use the same version in all calculations of a project.
+= 这些势的文件是为某个泛函配的。不要在 PBE 的计算里用为 LDA 做的势；同一个课题的所有计算，都要用同一个版本。
+
+Plan a convergence test
+= 规划一次收敛测试
+
+You start a project on titanium dioxide (rutile, 6 atoms per cell, 4.6 × 4.6 × 2.96 Å).
+= 你开始一个关于二氧化钛的课题（金红石，每个晶胞 6 个原子，4.6 × 4.6 × 2.96 Å）。
+
+**k-points:** \(30/4.6\approx6\) and \(30/2.96\approx10\), so 6 × 6 × 10. For the test go through 2 × 2 × 3, 4 × 4 × 6, 6 × 6 × 9 and 8 × 8 × 12.
+= **k 点：** \(30/4.6\approx6\)，\(30/2.96\approx10\)，所以取 6 × 6 × 10。测试时依次用 2 × 2 × 3、4 × 4 × 6、6 × 6 × 9 和 8 × 8 × 12。
+
+**Cutoff:** oxygen needs a high one. Test 300, 400, 500, 600 and 700 eV.
+= **截断能：** 氧需要高的。测试 300、400、500、600 和 700 eV。
+
+**What to watch:** not the total energy but the quantity that you need, for example the energy difference between rutile and anatase. It converges much earlier.
+= **看什么：** 不看总能量，而看你需要的那个量，例如金红石和锐钛矿的能量差。它收敛得早得多。
+
+**Choose** the cheapest setting within your limit (say 2 meV per formula unit), and use it for **all** calculations of the project.
+= **选定**误差在你允许范围内（比如每个化学式单元 2 meV）的最便宜的设置，并用于这个课题的**所有**计算。
+
+**“More k-points always lower the energy.”** No. It is a numerical integration, not a variational improvement. The energy can move up or down.
+= **“增加 k 点，能量总会降低。”** 不对。这是数值积分，不是变分意义上的改进。能量可能升，也可能降。
+
+**“The cutoff converges from above, like a basis set.”** With a fixed PAW potential, yes, nearly. A larger cutoff adds waves, and the energy goes down.
+= **“加大截断能，能量从上方收敛，和基组一样。”** PAW 势固定时，差不多是这样。截断能越大，波越多，能量就往下降。
+
+**“I found the settings in a paper about the same metal.”** Its unit cell may be ten times larger. Convert the k-mesh with the rule above.
+= **“我在一篇关于同一种金属的论文里找到了设置。”** 它的晶胞也许大十倍。用上面的规则换算 k 点网格。
+
+Convergence
+= 收敛
+
+length × number = 25 to 30 Å (insulator), 40 to 60 Å (metal)
+= 边长 × 点数 = 25 到 30 Å（绝缘体），40 到 60 Å（金属）
+
+cutoff
+= 截断能
+
+one number for the basis set; test 300 to 600 eV
+= 一个数决定基组；测试 300 到 600 eV
+
+no BSSE
+= 没有 BSSE
+
+plane waves do not belong to atoms
+= 平面波不属于原子
+
+smooth outside, exact near the nucleus
+= 外面平滑，原子核附近精确
+
+rule
+= 规则
+
+converge the difference that you need, then never change the settings
+= 让你需要的差值收敛，然后再也不改设置
+
+A primitive cell needs 8 × 8 × 8 k-points. You build a supercell of 2 × 2 × 2 cells. Which mesh do you take, and is the calculation cheaper or more expensive?
+= 一个原胞需要 8 × 8 × 8 个 k 点。你用 2 × 2 × 2 个原胞搭了一个超胞。该取什么网格？计算是更便宜还是更贵？
+
+4 × 4 × 4. The number of points falls by 8, but the number of electrons rises by 8, and the cost grows with the third power of the electrons. The calculation is much more expensive.
+= 4 × 4 × 4。点数除以 8，但电子数乘以 8，而计算量随电子数的三次方增长。所以这个计算贵得多。
+
+Why does a slab for a surface calculation need only one k-point in the direction perpendicular to the surface?
+= 计算表面用的平板，为什么在垂直于表面的方向上只需要一个 k 点？
+
+The empty space between the slabs separates them, so the orbitals do not overlap in this direction, and the band is flat. One point is enough to average a flat line.
+= 平板之间的真空把它们隔开，所以轨道在这个方向上不重叠，能带是平的。要对一条平线求平均，一个点就够了。
+
+Two groups calculate the same reaction on the same surface, with cutoffs of 300 and 500 eV. Total energies differ by 4 eV, adsorption energies by 0.03 eV. Is this a contradiction?
+= 两个课题组计算同一个表面上的同一个反应，截断能分别是 300 和 500 eV。总能量相差 4 eV，吸附能相差 0.03 eV。这矛盾吗？
+
+No. The error of a small cutoff is nearly the same with and without the adsorbed molecule. It cancels in the difference.
+= 不矛盾。有没有吸附的分子，截断能太小造成的误差几乎一样。相减时它就抵消了。
+
+// ---------- The size of a crystal ----------
+
+The size of a crystal
+= 晶体的大小
+
+lattice constants
+= 晶格常数
+
+Squeeze and stretch
+= 压缩和拉伸
+
+the equation of state
+= 状态方程
+
+A crystal has a size that you can choose freely in a calculation: the length of the unit cell. Calculate the energy for five to seven lengths around the experimental value, and you get a valley. Its bottom is the predicted **lattice constant**, and its curvature tells how hard it is to compress the crystal, the **bulk modulus** \(B\).
+= 晶体有一个尺寸，在计算里可以随意取：晶胞的边长。在实验值附近取五到七个边长计算能量，就得到一个山谷。谷底是预测的**晶格常数**（lattice constant），曲率则说明晶体有多难压缩，也就是**体弹模量**（bulk modulus）\(B\)。
+
+lattice constant (Å)
+= 晶格常数（Å）
+
+energy above the minimum (meV per cell)
+= 比最低点高出的能量（meV/晶胞）
+
+measured
+= 测量值
+
+The curve is not symmetric. Squeezing costs more than stretching, as for a bond. So fit a formula made for this purpose, the equation of Birch and Murnaghan, and not a parabola. The unit of \(B\) is a pressure: 100 GPa means that a pressure of 1 GPa (10,000 atm) reduces the volume by 1%.
+= 这条曲线不对称。和化学键一样，压缩比拉伸更费能量。所以要用专门的公式来拟合，也就是 Birch–Murnaghan 方程，而不是抛物线。\(B\) 的单位是压力的单位：100 GPa 的意思是，1 GPa（10,000 atm）的压力使体积减小 1%。
+
+Four functionals, one crystal
+= 四个泛函，一种晶体
+
+from the lab
+= 来自这个实验
+
+Silicon
+= 硅
+
+Lattice constant (Å)
+= 晶格常数（Å）
+
+Error
+= 误差
+
+Bulk modulus (GPa)
+= 体弹模量（GPa）
+
+PBEsol
+= PBEsol
+
+(The measured length was corrected for the vibrations at 0 K, which make the real crystal a little larger.)
+= （实测的长度已经扣除了 0 K 时振动的影响，振动会让真实的晶体稍大一点。）
+
+PBE makes the crystal 1% too large and therefore too soft. PBEsol and r2SCAN are in between. LDA is too small, but silicon is a lucky case for it. For most other solids its error is 1 to 2%. So as a general rule:
+= PBE 让晶体大了 1%，因此也太软。PBEsol 和 r2SCAN 居中。LDA 偏小，不过对它来说，硅是运气好的情况。对大多数其他固体，它的误差是 1% 到 2%。所以一般的规律是：
+
+LDA makes crystals too small, PBE too large, both by about 1%. PBEsol and r2SCAN are closer.
+= LDA 让晶体偏小，PBE 让晶体偏大，都差 1% 左右。PBEsol 和 r2SCAN 更接近。
+
+You know the reason from Unit 5. LDA binds too strongly. PBE corrects this with the gradient, and for solids it corrects too much. PBEsol is a version of PBE with a weaker gradient term, made for solids. It gives better lattice constants and worse energies of molecules.
+= 原因你在第 5 单元学过。LDA 结合得太强。PBE 用梯度来改正，对固体却改过了头。PBEsol 是 PBE 的一个版本，梯度项更弱，专为固体而做。它给出的晶格常数更好，分子的能量则更差。
+
+Let the program do it
+= 让程序来做
+
+cell optimization
+= 晶胞优化
+
+Programs can also relax the shape and the size of the cell together with the atoms, following the **stress** as they follow the forces. There is a trap. When the cell changes, the number of plane waves below the cutoff changes, too, and this creates a false pressure (**Pulay stress**). Use a cutoff that is 30% higher than normal for this step, or repeat the relaxation twice from the last structure.
+= 程序也能让晶胞的形状和大小跟原子一起弛豫：原子跟着力走，晶胞跟着**应力**（stress）走。这里有个陷阱。晶胞一变，截断能以下的平面波数目也跟着变，这就造成一个虚假的压力（**Pulay 应力**，Pulay stress）。做这一步时，截断能要比平时高 30%，或者从最后的结构出发，再重复弛豫两次。
+
+For crystals of molecules, porous crystals and layered materials, dispersion decides the size. PBE without a correction makes the distance of the layers in graphite far too large. With D3 or D4 it is right to 1 or 2%.
+= 对分子晶体、多孔晶体和层状材料来说，大小由色散决定。不加校正的 PBE 让石墨的层间距大得离谱。加上 D3 或 D4，就准到 1% 或 2%。
+
+From volume to pressure
+= 从体积到压力
+
+The bulk modulus of a porous crystal is 12 GPa, and that of silicon 99 GPa. By how much does each shrink at a pressure of 0.5 GPa?
+= 某种多孔晶体的体弹模量是 12 GPa，硅的是 99 GPa。在 0.5 GPa 的压力下，它们各缩小多少？
+
+For small changes \(\Delta V/V=-p/B\).
+= 变化很小时，\(\Delta V/V=-p/B\)。
+
+**Silicon:** \(-0.5/99=-0.5\%\).
+= **硅：** \(-0.5/99=-0.5\%\)。
+
+**Porous crystal:** \(-0.5/12=-4.2\%\). It is eight times softer.
+= **多孔晶体：** \(-0.5/12=-4.2\%\)。它比硅软八倍。
+
+The length changes by a third of this: 0.17% and 1.4%. Such a change can be seen with X-rays.
+= 长度的变化是它的三分之一：0.17% 和 1.4%。这样的变化用 X 射线就能看出来。
+
+Is the structure stable?
+= 这个结构稳定吗？
+
+vibrations of a crystal
+= 晶体的振动
+
+A crystal vibrates, too. Its normal modes are called **phonons**, and they are also labeled by \(\mathbf k\). If all phonons are real, the structure is a minimum. An imaginary phonon shows how the crystal wants to distort, as in a molecule (Unit 7). A structure from a prediction should never be published without this test.
+= 晶体也会振动。它的简正模式叫**声子**（phonon），同样用 \(\mathbf k\) 来标记。如果所有声子的频率都是实的，这个结构就是极小点。如果有虚频的声子，它就指出晶体想怎样畸变，和分子一样（第 7 单元）。预测出来的结构，没做过这个检验，就绝不该发表。
+
+Whether a compound can exist also depends on its competitors. Compare its energy with all other combinations of the same elements. If it lies above them, it wants to fall apart. The distance to the most stable combination is the **energy above the hull**. Up to about 0.05 eV per atom a compound can often be made anyway.
+= 一种化合物能不能存在，还要看它的竞争对手。把它的能量和由同样元素组成的所有其他组合比较。如果它更高，它就倾向于分解。它和最稳定组合之间的差距，叫**凸包以上的能量**（energy above the hull）。每个原子高出不超过大约 0.05 eV 的化合物，往往还是做得出来。
+
+**“I use the experimental lattice constant, because it is the right one.”** The functional has its own minimum. At the experimental length the crystal is under pressure in your calculation, and surfaces or defects relax in a wrong way.
+= **“我用实验的晶格常数，因为它才是对的。”** 泛函有它自己的最低点。取实验的长度时，晶体在你的计算里受着压力，表面或缺陷就会以错误的方式弛豫。
+
+**“An error of 1% is negligible.”** For the energy of a pressed crystal or the size of a pore it is not.
+= **“1% 的误差可以忽略。”** 对受压晶体的能量，或者对孔的大小，就不能忽略。
+
+**“The calculated value can be compared directly with the one measured at room temperature.”** Zero-point motion and thermal expansion make the real crystal larger by 0.1 to 0.5%.
+= **“计算值可以直接和室温下的测量值比较。”** 零点运动和热膨胀让真实的晶体大 0.1% 到 0.5%。
+
+Energy and volume
+= 能量和体积
+
+bottom
+= 谷底
+
+lattice constant; curvature: bulk modulus
+= 晶格常数；曲率：体弹模量
+
+PBEsol, r2SCAN between
+= PBEsol、r2SCAN 居中
+
+own lattice constant
+= 自己的晶格常数
+
+use it for surfaces and defects
+= 算表面和缺陷时用它
+
+phonons
+= 声子
+
+all real = stable structure
+= 全是实频 = 稳定的结构
+
+PBE gives 4.16 Å for gold, and the experiment 4.08. How large is the error of the volume?
+= PBE 给出金的晶格常数是 4.16 Å，实验值是 4.08。体积的误差有多大？
+
+\((4.16/4.08)^3=1.060\), so 6%. The error of the volume is three times that of the length.
+= \((4.16/4.08)^3=1.060\)，所以是 6%。体积的误差是长度误差的三倍。
+
+A calculated adsorption energy changes by 0.15 eV when you replace the PBE lattice constant by the experimental one. Which value is more useful?
+= 把 PBE 的晶格常数换成实验值，算出的吸附能就变了 0.15 eV。哪个值更有用？
+
+The one with the PBE lattice constant. With the other one the slab is compressed, and part of the adsorption energy comes from the release of this stress.
+= 用 PBE 晶格常数的那个。用另一个时，平板是被压缩的，吸附能里有一部分来自这种应力的释放。
+
+Why does PBE make the layers of graphite nearly fall apart?
+= 为什么 PBE 让石墨的层几乎散开？
+
+The layers are held together almost only by dispersion, which PBE does not contain (Unit 6). Inside the layers, where covalent bonds act, PBE is fine.
+= 层与层之间几乎只靠色散维系，而 PBE 不包含色散（第 6 单元）。在层内，起作用的是共价键，PBE 没问题。
+
+// ---------- Reading a band structure ----------
+
+Reading a band structure
+= 读懂能带图
+
+gaps and metals
+= 带隙和金属
+
+Silicon as an example
+= 以硅为例
+
+what the lines say
+= 这些线说明什么
+
+energy (eV)
+= 能量（eV）
+
+filled bands
+= 填满的能带
+
+empty bands
+= 空的能带
+
+gap 0.61 eV
+= 带隙 0.61 eV
+
+Band structure of silicon with PBE, from Lab 13. Energies relative to the top of the filled bands.
+= PBE 算出的硅的能带图，来自实验 13。能量以满带的顶为零点。
+
+Read the plot like this. The horizontal axis is a path through the Brillouin zone, from L over the center Γ to X. Four bands are filled, because the cell has eight valence electrons. Their highest point is at Γ. The lowest point of the empty bands is not at Γ but on the way to X. So the gap is **indirect**.
+= 这张图这样读。横轴是布里渊区里的一条路线，从 L 经过中心 Γ 到 X。四条能带是满的，因为晶胞有八个价电子。它们的最高点在 Γ。空带的最低点不在 Γ，而在去 X 的路上。所以这个带隙是**间接**（indirect）的。
+
+This has a practical meaning. Light has almost no momentum, so it can move an electron only vertically in this plot. An electron at Γ cannot jump to the minimum near X with light alone; it needs the help of a vibration. This is why silicon absorbs weakly and emits practically no light, and why light-emitting diodes are made of gallium nitride, whose gap is **direct**.
+= 这有实际的意义。光几乎没有动量，所以在这张图里，它只能让电子竖直地跃迁。Γ 处的电子单靠光跳不到 X 附近的最低点，还需要一个振动来帮忙。所以硅吸收弱，而且几乎不发光；也因此，发光二极管用氮化镓来做，它的带隙是**直接**（direct）的。
+
+The gap is too small
+= 带隙太小
+
+the most famous error of DFT
+= DFT 最有名的误差
+
+The lab finds 0.61 eV for silicon with PBE. The experiment gives 1.17. The shape of the bands is right, and even the place of the lowest empty point, 85% of the way from Γ to X. Only the distance between filled and empty bands is wrong, by a factor of two. This is not an accident:
+= 本单元的实验用 PBE 算出硅的带隙是 0.61 eV。实测是 1.17。能带的形状是对的，连空带最低点的位置也对：在从 Γ 到 X 的路上 85% 处。错的只有满带和空带之间的距离，差了两倍。这不是偶然：
+
+Gap in eV
+= 带隙（eV）
+
+Measured
+= 测量值
+
+silicon
+= 硅
+
+magnesium oxide
+= 氧化镁
+
+black phosphorus
+= 黑磷
+
+0 (a metal!)
+= 0（成了金属！）
+
+You know why from [Unit 5](https://sleepycloud-06.github.io/Notes/courses/comp-chem/unit5-dft.html#s5). The orbital gap is not the difference between removing and adding an electron, and the self-interaction error makes it still smaller. So a PBE gap is a lower limit: 30 to 50% too small. Materials with a small gap can even appear as metals.
+= 原因你在[第 5 单元](https://sleepycloud-06.github.io/Notes/courses/comp-chem/unit5-dft.html#s5)学过。轨道能隙并不等于拿走一个电子和加上一个电子的能量之差，自相互作用误差又让它更小。所以 PBE 的带隙是下限：偏小 30% 到 50%。带隙小的材料，甚至会被算成金属。
+
+Two ways lead to better gaps. A **screened hybrid** such as HSE06 adds 25% exact exchange at short range. It costs 100 times more than PBE and is right to about 0.3 eV for normal semiconductors. The **GW** method calculates the energies for removing and adding an electron directly. It is the reference, and it costs still more.
+= 有两条路能得到更好的带隙。**屏蔽杂化泛函**（screened hybrid），例如 HSE06，在短程加入 25% 的精确交换。它比 PBE 贵 100 倍，对普通的半导体准到大约 0.3 eV。**GW** 方法直接计算拿走和加上一个电子的能量。它是参照标准，也更贵。
+
+Density of states
+= 态密度
+
+the same information in another form
+= 同样的信息，换一种形式
+
+Count how many orbitals lie in each small interval of energy, for all \(\mathbf k\) together. This is the **density of states**, DOS. A flat band gives a high peak, a steep band a low plateau. Divided into contributions of the atoms and orbitals it shows chemistry: which atoms contribute to the top of the filled bands, where the d orbitals lie, which orbitals overlap.
+= 把所有 \(\mathbf k\) 放在一起，数一数每个小小的能量区间里有多少个轨道。这就是**态密度**（density of states，DOS）。平的能带给出高峰，陡的能带给出低平台。把它拆成各个原子和轨道的贡献，就能看出化学：满带的顶部由哪些原子贡献，d 轨道在哪里，哪些轨道互相重叠。
+
+Metals need a trick
+= 金属需要一个窍门
+
+smearing
+= 展宽
+
+In a metal the Fermi level cuts through a band. Orbitals at one k-point are filled, at the next one empty. In the SCF loop they change places, and the loop does not settle. The solution is to blur the edge: orbitals close to the Fermi level are partly filled, as they would be at a high temperature. This is **smearing**. A width of 0.05 to 0.1 eV is usual. The program corrects the energy back to zero width.
+= 在金属里，费米能级从一条能带中间切过。这个 k 点上的轨道是满的，下一个 k 点上就是空的。在 SCF 循环里它们互换位置，循环就稳定不下来。解决办法是把边界弄模糊：让靠近费米能级的轨道部分填充，就像在高温下那样。这叫**展宽**（smearing）。宽度通常取 0.05 到 0.1 eV。程序会把能量校正回零宽度。
+
+Which absorber for a solar cell?
+= 太阳能电池选哪种吸光材料？
+
+The sunlight is used best with a gap of 1.1 to 1.5 eV. A database gives PBE gaps for three new compounds: A 0.9 eV direct, B 1.3 eV indirect, C 0.2 eV direct.
+= 带隙在 1.1 到 1.5 eV 时，太阳光利用得最好。一个数据库给出三种新化合物的 PBE 带隙：A 0.9 eV，直接；B 1.3 eV，间接；C 0.2 eV，直接。
+
+**Correct the systematic error.** For such compounds the real gap is larger by about 0.6 to 1 eV: A about 1.6, B about 2.0, C about 0.9.
+= **改正系统误差。** 对这类化合物，真实的带隙大约大 0.6 到 1 eV：A 约 1.6，B 约 2.0，C 约 0.9。
+
+**Direct or indirect:** B would need a thick layer, because it absorbs weakly.
+= **直接还是间接：** B 需要很厚的一层，因为它吸收弱。
+
+**Candidates:** A and C, not B, although B had the “right” number in the database.
+= **候选：** A 和 C，不是 B，尽管在数据库里，B 的数字才是“对”的。
+
+**Next step:** HSE06 for A and C. Then stability (energy above the hull), and then how the bands look near the edges.
+= **下一步：** 对 A 和 C 做 HSE06。然后看稳定性（凸包以上的能量），再看带边附近的能带长什么样。
+
+**“The gap in the database is the gap of the material.”** Look at the functional. Most entries are PBE.
+= **“数据库里的带隙就是材料的带隙。”** 先看用的是什么泛函。大多数条目是 PBE。
+
+**“The error is always the same, so I add 0.6 eV.”** It is larger for large gaps, and much larger for oxides with d electrons.
+= **“误差总是一样的，所以我加 0.6 eV。”** 带隙越大，误差越大；对含 d 电子的氧化物，还要大得多。
+
+**“A zero gap means a metal.”** With PBE it can be a semiconductor with a small gap.
+= **“带隙为零就是金属。”** 用 PBE 时，它也可能是带隙小的半导体。
+
+indirect gap
+= 间接带隙
+
+maximum at Γ, minimum near X; weak absorption
+= 最高点在 Γ，最低点在 X 附近；吸收弱
+
+gaps 30 to 50% too small; HSE06: within 0.3 eV
+= 带隙偏小 30% 到 50%；HSE06：误差 0.3 eV 以内
+
+number of orbitals per energy; flat band = peak
+= 每个能量上的轨道数；平的能带 = 峰
+
+smearing 0.05 to 0.1 eV
+= 展宽 0.05 到 0.1 eV
+
+A band structure shows a completely flat band just below the Fermi level. What kind of orbital could it be?
+= 一张能带图里，费米能级稍下方有一条完全平的能带。它可能是哪种轨道？
+
+A localized one, for example 4f, or a 3d orbital in an oxide, or a defect. Its overlap with the neighbors is almost zero.
+= 定域的轨道，例如 4f，或者氧化物里的 3d 轨道，或者一个缺陷。它和相邻原子的重叠几乎为零。
+
+Why is it possible to see the direct gap of silicon in an absorption spectrum, although the smallest gap is indirect?
+= 硅最小的带隙是间接的，为什么在吸收光谱里还能看到它的直接带隙？
+
+At about 3.4 eV the absorption becomes very strong, because from there on electrons can jump vertically. Between 1.1 and 3.4 eV the absorption is weak and needs vibrations.
+= 在大约 3.4 eV 处，吸收变得很强，因为从那里开始，电子可以竖直跃迁。在 1.1 和 3.4 eV 之间，吸收很弱，而且需要振动帮忙。
+
+PBE gives gaps of 1.8, 2.1 and 2.6 eV for three similar oxides. The first has a measured gap of 3.0. Estimate the others.
+= PBE 给出三种相似氧化物的带隙是 1.8、2.1 和 2.6 eV。第一种的实测带隙是 3.0。估计另外两种。
+
+The ratio is 1.67, the difference 1.2. So the others are about 3.3 to 3.5 and 3.8 to 4.3 eV. Such a scaling works only within one family.
+= 比值是 1.67，差值是 1.2。所以另外两种大约是 3.3 到 3.5 和 3.8 到 4.3 eV。这样的换算只在同一类材料里有效。
+
+// ---------- Functionals for solids ----------
+
+Functionals for solids
+= 适合固体的泛函
+
+and the problem of d electrons
+= 以及 d 电子的难题
+
+What changes from molecule to crystal
+= 从分子到晶体，什么变了
+
+different priorities
+= 侧重点不同
+
+In solids the functionals without exact exchange are at home. They are fast with plane waves, they describe metals well, and the results have been tested on thousands of compounds. Exact exchange costs a factor of 100 there, and in metals it is even harmful, because the other electrons screen the interaction.
+= 在固体里，不含精确交换的泛函最拿手。它们配平面波算得快，描述金属也好，而且已经在几千种化合物上检验过。精确交换在这里要贵 100 倍，在金属里甚至有害，因为其他电子会屏蔽这种相互作用。
+
+Problem
+= 问题
+
+Functional
+= 泛函
+
+structures and energies in general
+= 一般的结构和能量
+
+lattice constants, phonons
+= 晶格常数、声子
+
+PBEsol, r2SCAN
+= PBEsol, r2SCAN
+
+layered and porous crystals, molecular crystals
+= 层状和多孔晶体、分子晶体
+
+PBE-D3, PBE-D4, r2SCAN + dispersion
+= PBE-D3、PBE-D4、r2SCAN + 色散
+
+adsorption on metals
+= 金属上的吸附
+
+RPBE, BEEF-vdW, PBE-D3 (Unit 14)
+= RPBE、BEEF-vdW、PBE-D3（第 14 单元）
+
+band gaps
+= 带隙
+
+oxides with 3d or 4f electrons
+= 含 3d 或 4f 电子的氧化物
+
+Electrons that stay at home
+= 待在家里的电子
+
+Nickel oxide is green and an insulator with a gap of about 4 eV. PBE calls it almost a metal. The 3d electrons of nickel belong to their atoms, but the delocalization error (Unit 6) spreads them out.
+= 氧化镍是绿色的，是带隙约 4 eV 的绝缘体。PBE 却说它近乎金属。镍的 3d 电子属于各自的原子，但离域误差（第 6 单元）把它们摊开了。
+
+A cheap repair adds a penalty for d orbitals that are partly filled: \[E_{\mathrm{DFT}+U}=E_{\mathrm{DFT}}+\frac U2\sum_m n_m(1-n_m)\] \(n_m\) is the filling of the d orbital number \(m\). The term is zero when an orbital is empty or full, and largest when it is half filled. It pushes the electrons to decide. This is the same idea as the straight line of Unit 6.
+= 一个便宜的补救办法，是对部分填充的 d 轨道加上惩罚： \[E_{\mathrm{DFT}+U}=E_{\mathrm{DFT}}+\frac U2\sum_m n_m(1-n_m)\] \(n_m\) 是第 \(m\) 个 d 轨道的填充数。轨道全空或全满时，这一项为零；半满时最大。它迫使电子做出选择。这和第 6 单元里的直线是同一个想法。
+
+filling of a d orbital, <tspan font-style="italic">n</tspan>
+= d 轨道的填充数 <tspan font-style="italic">n</tspan>
+
+extra energy
+= 额外的能量
+
+half filled: punished
+= 半满：受罚
+
+empty
+= 全空
+
+full
+= 全满
+
+The parameter \(U\) is typically 2 to 6 eV for 3d metals. Its value is the weak point: it depends on the element, the oxidation state and the program. It can be calculated or fitted to measured reaction energies. Report it always, and never compare energies with different values of \(U\).
+= 对 3d 金属，参数 \(U\) 通常是 2 到 6 eV。它的取值是弱点：它和元素、氧化态、程序都有关系。它可以计算出来，也可以用实测的反应能来拟合。一定要写明它，绝不要比较 \(U\) 值不同的能量。
+
+Magnets
+= 磁体
+
+several solutions again
+= 又是好几个解
+
+Oxides of iron, cobalt, nickel and manganese have unpaired electrons on each metal atom, and the spins can be ordered in different patterns: all parallel, alternating planes, and others. Each pattern is a solution of its own, and it may need a larger cell. As in Unit 12, start from several arrangements and keep the lowest one. If you forget the spins altogether, the lattice constant and the energies are wrong.
+= 铁、钴、镍和锰的氧化物，每个金属原子上都有未成对电子，这些自旋可以排成不同的花样：全部平行，逐层交替，还有别的。每一种排法都是一个独立的解，而且可能需要更大的晶胞。和第 12 单元一样，从几种排法出发，留下能量最低的那个。如果完全忘了自旋，晶格常数和能量都会错。
+
+Data for nothing
+= 免费的数据
+
+look before you calculate
+= 先查一查，再计算
+
+The **Materials Project**, **OQMD** and **AFLOW** contain structures, energies and band structures for more than 100,000 crystals, most of them with PBE or PBE+U. Before you calculate a known compound, look there. The entries are good starting structures, and they show the settings that work. Remember what you know about PBE gaps when you use them.
+= **Materials Project**、**OQMD** 和 **AFLOW** 收录了 100,000 多种晶体的结构、能量和能带结构，大多数是用 PBE 或 PBE+U 算的。计算一种已知的化合物之前，先去那里查一查。里面的条目是很好的起始结构，也告诉你哪些设置行得通。用到里面的带隙时，别忘了你对 PBE 带隙的了解。
+
+Choose the settings for a porous crystal with copper
+= 为一种含铜的多孔晶体选设置
+
+You want the structure and the {CO2} binding energy of a metal–organic framework with copper(II) pairs.
+= 你要算一种含成对 Cu(II) 的金属有机框架：它的结构，以及它和 {CO2} 的结合能。
+
+**Structure:** the experimental one from a database (CoRE MOF), without solvent molecules.
+= **结构：** 用数据库（CoRE MOF）里的实验结构，去掉溶剂分子。
+
+**Functional:** PBE-D3 or r2SCAN-D4. Dispersion is needed for the {CO2} and for the framework.
+= **泛函：** PBE-D3 或 r2SCAN-D4。{CO2} 和框架都需要色散。
+
+**Magnetism:** each Cu(II) has one unpaired electron. In a pair they couple antiferromagnetically. Set the starting spins to +1 and −1.
+= **磁性：** 每个 Cu(II) 有一个未成对电子。同一对里的两个反铁磁耦合。把初始自旋设为 +1 和 −1。
+
+**+U?** For copper(II) a \(U\) of about 4 eV localizes the d electrons better. Test whether the binding energy changes. If it does by less than 1 kcal/mol, leave it out.
+= **+U？** 对 Cu(II)，大约 4 eV 的 \(U\) 能让 d 电子更好地定域。试一试结合能变不变。如果变化不到 1 kcal/mol，就不加它。
+
+**k-points:** the cell is 26 Å long, so Γ alone is enough (\(1\times26\approx25\) to 30 Å).
+= **k 点：** 晶胞长 26 Å，所以只用 Γ 就够了（\(1\times26\approx25\) 到 30 Å）。
+
+**Check:** a cluster model with a hybrid functional for the binding site (Unit 16).
+= **检查：** 对结合位点取一个团簇模型，用杂化泛函核对（第 16 单元）。
+
+**“\(U\) repairs the band gap, so it is a method for band gaps.”** It moves only the d or f states. For a gap between s and p states it does nothing.
+= **“\(U\) 修好了带隙，所以它是算带隙的方法。”** 它只移动 d 或 f 态。对 s 态和 p 态之间的带隙，它什么作用也没有。
+
+**“With a large \(U\) the result becomes better and better.”** Beyond the right value the electrons are too localized, and reaction energies get worse.
+= **“\(U\) 越大，结果越好。”** 超过合适的值，电子就定域得过头，反应能反而变差。
+
+**“PBE is old, so it is obsolete.”** For solids it is still the common language. Its errors are known better than those of any other functional.
+= **“PBE 很老，所以过时了。”** 在固体领域，它仍然是通用语言。它的误差，人们了解得比任何其他泛函都清楚。
+
+term
+= 附加项
+
+\(\frac U2\sum n(1-n)\): punishes half-filled d orbitals
+= \(\frac U2\sum n(1-n)\)：惩罚半满的 d 轨道
+
+2 to 6 eV for 3d; same value in the whole project
+= 3d 用 2 到 6 eV；整个课题用同一个值
+
+Choice
+= 选择
+
+structure
+= 结构
+
+PBE-D3, r2SCAN; gap: HSE06; magnets: several spin patterns
+= PBE-D3、r2SCAN；带隙：HSE06；磁体：试几种自旋排法
+
+data
+= 数据
+
+Materials Project first
+= 先查 Materials Project
+
+Why does exact exchange cost so much more with plane waves than with Gaussians?
+= 为什么精确交换用平面波比用高斯函数贵得多？
+
+Exchange connects every pair of filled orbitals at every pair of k-points. With Gaussians the products of distant functions are zero and can be skipped. Plane waves extend over the whole crystal, so nothing can be skipped.
+= 交换把每一对占据轨道在每一对 k 点上都联系起来。用高斯函数时，相距很远的函数乘积为零，可以跳过。平面波伸展到整个晶体，所以什么都跳不过。
+
+Someone compares the energy of {Fe2O3} with \(U=4\) and that of metallic iron with \(U=0\) for a heat of formation. What is the problem?
+= 有人为了求生成热，拿 \(U=4\) 的 {Fe2O3} 的能量和 \(U=0\) 的金属铁的能量作比较。问题在哪里？
+
+The two energies come from different methods, so their difference is meaningless. Databases use fitted corrections for such mixed reactions. For your own work keep one value, or use a functional that needs no \(U\), such as r2SCAN.
+= 这两个能量来自不同的方法，所以它们的差没有意义。数据库对这种混合的反应使用拟合出来的校正。你自己做的时候，只用一个值，或者用不需要 \(U\) 的泛函，例如 r2SCAN。
+
+For which of these would you add +U: silicon, {CeO2} with an oxygen vacancy, aluminum, {MnO2}?
+= 下面哪些你会加上 +U：硅、带氧空位的 {CeO2}、铝、{MnO2}？
+
+{CeO2} with a vacancy (4f electrons) and {MnO2} (3d). Silicon and aluminum have only s and p valence electrons.
+= 带空位的 {CeO2}（4f 电子）和 {MnO2}（3d）。硅和铝只有 s 和 p 价电子。
+
+// ---------- Lab 13: Silicon ----------
+
+Lab 13: Silicon
+= 实验 13：硅
+
+`lab13_silicon.py` · about 10 minutes, environment “solids”
+= `lab13_silicon.py` · 大约 10 分钟，环境“solids”
+
+Build it in one line
+= 一行就搭好
+
+two atoms are enough
+= 两个原子就够了
+
+The function contains the three settings of section 2: the mode with its cutoff, the functional, and the k-points. Everything after it only calls this function with other numbers.
+= 这个函数包含第 2 节的三个设置：模式及其截断能、泛函和 k 点。后面的一切，都只是换些数字来调用它。
+
+four small studies
+= 四个小研究
+
+**k-points.** The error falls by a factor of 3 to 9 from line to line. A mesh of 6 × 6 × 6 is 10 meV per atom away from the limit.
+= **k 点。** 每往下一行，误差缩小 3 到 9 倍。6 × 6 × 6 的网格，离极限还差 10 meV/原子。
+
+**Cutoff.** From 300 eV on the energy changes by less than 1 meV. Notice that all errors are positive: a larger basis set can only lower the energy. For the k-points there is no such rule.
+= **截断能。** 从 300 eV 起，能量的变化不到 1 meV。注意所有误差都是正的：更大的基组只会让能量降低。k 点就没有这样的规律。
+
+**Lattice constant.** PBE is 1% too long. A crystal that is too large is also too soft, 89 instead of 99 GPa.
+= **晶格常数。** PBE 长了 1%。晶体太大，也就太软：是 89 GPa，而不是 99 GPa。
+
+**Bands.** The gap is indirect and has half of the measured size. Light alone needs 2.55 eV in this calculation (3.4 in reality).
+= **能带。** 带隙是间接的，大小只有实测的一半。单靠光，在这个计算里需要 2.55 eV（实际是 3.4）。
+
+The last part writes the band energies to `silicon_bands.txt`. Plot the eight columns, and you get the figure of section 4.
+= 最后一部分把能带的能量写进 `silicon_bands.txt`。把八列画出来，就得到第 4 节的那张图。
+
+The same with Quantum ESPRESSO
+= 用 Quantum ESPRESSO 做同样的计算
+
+input, not run for these notes
+= 输入文件，写这份笔记时没有运行
+
+Quantum ESPRESSO is a widely used free program for solids. A calculation needs an input file and a file with the pseudopotential:
+= Quantum ESPRESSO 是计算固体常用的免费程序。一次计算需要一个输入文件和一个赝势文件：
+
+Here `celldm(1)` is the lattice constant in bohr and `ecutwfc` the cutoff in rydberg (1 Ry = 13.6 eV, so 40 Ry = 544 eV).
+= 这里 `celldm(1)` 是晶格常数，以 bohr 为单位；`ecutwfc` 是截断能，以 rydberg 为单位（1 Ry = 13.6 eV，所以 40 Ry = 544 eV）。
+
+change one thing, predict first
+= 只改一处，先作预测
+
+Replace silicon by diamond (`"C"`, 3.57 Å). Does it need a higher or a lower cutoff? How large is the gap?
+= 把硅换成金刚石（`"C"`，3.57 Å）。它需要更高还是更低的截断能？带隙有多大？
+
+Calculate aluminum (`bulk("Al", "fcc", a=4.04)`) with 4, 8, 12 and 16 k-points in each direction. Compare the convergence with that of silicon.
+= 计算铝（`bulk("Al", "fcc", a=4.04)`），每个方向取 4、8、12 和 16 个 k 点。和硅比较，看收敛得快还是慢。
+
+Calculate the bands with `xc="r2SCAN"`. Is the gap closer to the experiment than with PBE?
+= 用 `xc="r2SCAN"` 计算能带。带隙比 PBE 的更接近实验吗？
+
+Silicon with PBE
+= 用 PBE 算硅
+
+6 × 6 × 6: 10 meV per atom from the limit
+= 6 × 6 × 6：离极限 10 meV/原子
+
+300 eV: 1 meV per atom from the limit
+= 300 eV：离极限 1 meV/原子
+
+lattice constant
+= 晶格常数
+
+LDA 5.408, PBE 5.477, PBEsol 5.442, r2SCAN 5.451 Å; measured 5.421
+= LDA 5.408、PBE 5.477、PBEsol 5.442、r2SCAN 5.451 Å；实测 5.421
+
+gap
+= 带隙
+
+0.61 eV, indirect; measured 1.17
+= 0.61 eV，间接；实测 1.17
+
+questions about your own numbers
+= 关于你自己算出的数字
+
+The energy converges quickly with the number of k-points. Would you use the same mesh for a cell of silicon with 64 atoms?
+= 能量随 k 点数收敛得很快。对一个有 64 个原子的硅晶胞，你会用同样的网格吗？
+
+No. The cell with 64 atoms is about four times as long in each direction as the primitive one, so 2 × 2 × 2 points are enough.
+= 不会。64 个原子的晶胞，每个方向上的长度大约是原胞的三倍，所以 2 × 2 × 2 个点就够了。
+
+Why does the program compare with a measured lattice constant “without zero-point effects”?
+= 为什么程序拿来比较的，是“不含零点效应”的实测晶格常数？
+
+The calculation gives the bottom of the valley for nuclei that stand still. Real atoms vibrate even at 0 K, and the crystal is a little larger because of it. The measured 5.431 Å was corrected to 5.421 to make the comparison fair.
+= 计算给出的是原子核静止不动时的谷底。真实的原子在 0 K 也会振动，晶体因此稍大一点。为了公平比较，实测的 5.431 Å 被校正为 5.421。
+
+The calculated gap is only half of the measured one. Is the density of silicon wrong as well?
+= 算出的带隙只有实测的一半。硅的电子密度也错了吗？
+
+No. The density, the lattice constant and the shape of the bands are good. The gap is a quantity for which the theory with a simple functional is not made (Unit 5).
+= 没有。电子密度、晶格常数和能带的形状都很好。带隙这个量，用简单泛函的理论本来就不是为它而建的（第 5 单元）。
+
+D. S. Sholl and J. A. Steckel, *Density Functional Theory: A Practical Introduction*; R. Hoffmann, *Angew. Chem. Int. Ed. Engl.* 1987, 26, 846 (how chemistry and physics meet in the solid state); P. E. Blöchl, *Phys. Rev. B* 1994, 50, 17953 (PAW); J. Heyd, G. E. Scuseria and M. Ernzerhof, *J. Chem. Phys.* 2003, 118, 8207 (HSE); the band gaps of MgO and black phosphorus from arXiv:2012.08960 and arXiv:2604.26108. The numbers for silicon were calculated for these notes with GPAW.
+= D. S. Sholl 和 J. A. Steckel，*Density Functional Theory: A Practical Introduction*；R. Hoffmann，*Angew. Chem. Int. Ed. Engl.* 1987, 26, 846（化学和物理怎样在固体里相遇）；P. E. Blöchl，*Phys. Rev. B* 1994, 50, 17953（PAW）；J. Heyd、G. E. Scuseria 和 M. Ernzerhof，*J. Chem. Phys.* 2003, 118, 8207（HSE）；MgO 和黑磷的带隙取自 arXiv:2012.08960 和 arXiv:2604.26108。硅的数字是为这份笔记用 GPAW 算出的。

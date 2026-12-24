@@ -1,0 +1,1009 @@
+// The Chinese of comp-chem/unit10-solvents.html: a text of the note, and below it its Chinese. See AGENTS.md, “English and Chinese”.
+
+Comp Chem · Study note · Unit 10
+= Comp Chem · 学习笔记 · 第 10 单元
+
+Unit 10: Molecules Together and in Solution
+= 第 10 单元：分子之间和溶液里
+
+Until now every molecule was alone in a vacuum. In a flask it is surrounded by others, and for ions the surroundings are worth more than any chemical bond. This unit explains the forces between molecules, how well DFT describes them, how a solvent can be replaced by a simple medium, when it cannot, and how to calculate acid constants and electrode potentials.
+= 到现在为止，每个分子都独自待在真空里。在烧瓶里，它被别的分子包围；对离子来说，周围环境的作用比任何化学键都大。这个单元讲分子之间有哪些力，DFT 把它们描述得有多好，怎样用一种简单的介质代替溶剂，什么时候不能代替，以及怎样计算酸常数和电极电势。
+
+The blocks marked 讲解 explain each idea once more in Chinese. The lab uses `lab10_dimers.py` and `lab10_solvent.py`.
+= 标着“讲解”的方框会把每个概念再讲一遍。实验用到 `lab10_dimers.py` 和 `lab10_solvent.py`。
+
+**You need** dispersion from [Unit 6](https://sleepycloud-06.github.io/Notes/courses/comp-chem/unit6-functionals.html#s4), borrowed functions from Unit 4, and free energies from Unit 7. The electric field of charges is in the notes on [electricity](https://sleepycloud-06.github.io/Notes/courses/phys-142/).
+= **你需要**[第 6 单元](https://sleepycloud-06.github.io/Notes/courses/comp-chem/unit6-functionals.html#s4)的色散、第 4 单元里“借来的函数”和第 7 单元的自由能。电荷的电场在[电学](https://sleepycloud-06.github.io/Notes/courses/phys-142/)笔记里。
+
+**By the end** you can say which force holds two molecules together, choose a functional and a basis set for weak interactions, decide whether a continuum is enough for your solvent, and calculate a relative acid constant.
+= **学完之后**，你能说出是哪种力把两个分子拉在一起，为弱相互作用选择泛函和基组，判断你的溶剂用连续介质够不够，还能计算相对的酸常数。
+
+**The idea in one line:** neutral molecules feel their surroundings a little, ions feel them enormously, and hydrogen bonds to a reacting atom must be real.
+= **一句话说完：** 中性分子只受周围环境一点点影响，离子受到的影响却极大；而连到反应原子上的氢键，必须用真实的分子来算。
+
+// ---------- Four forces between molecules ----------
+
+Four forces between molecules
+= 分子之间的四种力
+
+and how large each one is
+= 以及每一种有多大
+
+Take the attraction apart
+= 把吸引力拆开
+
+a useful accounting
+= 一笔有用的账
+
+When two molecules come together without forming a bond, the energy changes by a few kcal/mol. This number can be divided into four parts, each with its own physics:
+= 两个分子靠在一起而不成键时，能量改变几 kcal/mol。这个数可以分成四份，每一份都有自己的物理原因：
+
+**Electrostatics.** The fixed charge clouds and nuclei attract or repel each other. A positive hydrogen atom looks for a negative oxygen atom.
+= **静电**（electrostatics）。固定的电荷云和原子核互相吸引或排斥。带正电的氢原子会去找带负电的氧原子。
+
+**Exchange repulsion.** Where the clouds overlap, electrons of equal spin get in each other's way. This is why molecules have a size.
+= **交换排斥**（exchange repulsion）。在电子云重叠的地方，自旋相同的电子互相妨碍。分子之所以有大小，就是因为它。
+
+**Induction.** The field of one molecule shifts the electrons of the other, which creates a dipole and an attraction. Part of it is a small transfer of charge.
+= **诱导**（induction）。一个分子的电场推动另一个分子的电子，产生偶极，也就产生吸引。其中一部分是少量的电荷转移。
+
+**Dispersion.** Chance dipoles that induce each other ([Unit 6](https://sleepycloud-06.github.io/Notes/courses/comp-chem/unit6-functionals.html#s4)).
+= **色散**（dispersion）。偶然出现的偶极互相诱导（[第 6 单元](https://sleepycloud-06.github.io/Notes/courses/comp-chem/unit6-functionals.html#s4)）。
+
+A method called **SAPT** (symmetry-adapted perturbation theory) calculates these parts one by one. Here they are for six pairs of molecules:
+= 有一种方法叫 **SAPT**（symmetry-adapted perturbation theory，对称性匹配微扰理论），能把这几份一项一项算出来。下面是六对分子的结果：
+
+Electrostatics
+= 静电
+
+Repulsion
+= 排斥
+
+Induction
+= 诱导
+
+Dispersion
+= 色散
+
+Sum
+= 总和
+
+Accurate
+= 精确值
+
+water dimer
+= 水二聚体
+
+ammonia dimer
+= 氨二聚体
+
+formic acid dimer
+= 甲酸二聚体
+
+benzene and water
+= 苯和水
+
+methane dimer
+= 甲烷二聚体
+
+benzene dimer, stacked
+= 苯二聚体，堆积
+
+electrostatics
+= 静电
+
+repulsion
+= 排斥
+
+induction
+= 诱导
+
+dispersion
+= 色散
+
+benzene, stacked
+= 苯，堆积
+
+In the **water dimer** the electrostatic part is the largest attraction, and the repulsion takes most of it away. Dispersion is small, but it is still a quarter of the sum. In the **methane dimer** nothing but dispersion is left. In the **stack** of two benzene molecules dispersion is almost three times as large as the electrostatic part.
+= 在**水二聚体**里，静电部分是最大的吸引，排斥又抵消掉其中的大部分。色散不大，但仍占总和的四分之一。在**甲烷二聚体**里，剩下的只有色散。在两个苯分子的**堆积**里，色散几乎是静电部分的三倍。
+
+(These numbers come from the simplest version of the method, SAPT0. The sums agree with accurate values to 0.4 kcal/mol, except for the very strong pair of formic acid.)
+= （这些数字来自这种方法最简单的版本 SAPT0。总和与精确值相差不超过 0.4 kcal/mol，只有结合得很强的那一对甲酸例外。）
+
+How far each force reaches
+= 每种力能伸多远
+
+powers of the distance
+= 距离的幂次
+
+Interaction
+= 相互作用
+
+Falls off as
+= 按什么衰减
+
+Example at 5 Å in vacuum
+= 真空中 5 Å 处的例子
+
+ion and ion
+= 离子和离子
+
+ion and dipole
+= 离子和偶极
+
+5 (ion and water)
+= 5（离子和水）
+
+dipole and dipole
+= 偶极和偶极
+
+0.8 (two water molecules in line)
+= 0.8（两个水分子排成一线）
+
+some tenths
+= 零点几
+
+exchange repulsion
+= 交换排斥
+
+exponential
+= 指数
+
+zero
+= 零
+
+Charges reach far. In a vacuum an ion pair still feels 66 kcal/mol at a distance of 5 Å, and 6.6 at 50 Å. In water the same force is weaker by a factor of 78. This is why salts dissolve, and why a calculation of ions in a vacuum has little to do with a solution.
+= 电荷的作用传得很远。真空中，一对离子相距 5 Å 时仍有 66 kcal/mol，相距 50 Å 时还有 6.6。在水里，同样的力只剩 1/78。盐能溶解，就是这个原因；真空中的离子计算和溶液没有多大关系，也是这个原因。
+
+An ion pair in a vacuum and in water
+= 真空中和水里的一对离子
+
+How strongly do {Na+} and {Cl-} attract each other at 2.8 Å?
+= {Na+} 和 {Cl-} 相距 2.8 Å 时，吸引有多强？
+
+**Coulomb's law** in handy units: \(E=\frac{332\,q_1q_2}{\varepsilon R}\) kcal/mol, with \(R\) in ångström.
+= **库仑定律**写成方便的单位：\(E=\frac{332\,q_1q_2}{\varepsilon R}\) kcal/mol，\(R\) 以 Å 为单位。
+
+**In a vacuum,** \(\varepsilon=1\): \(E=-332/2.8=-119\) kcal/mol, more than a C–H bond.
+= **真空中，** \(\varepsilon=1\)：\(E=-332/2.8=-119\) kcal/mol，比一根 C–H 键还强。
+
+**In water,** \(\varepsilon=78.4\): \(-1.5\) kcal/mol. The ions hardly notice each other.
+= **水里，** \(\varepsilon=78.4\)：\(-1.5\) kcal/mol。两个离子几乎察觉不到对方。
+
+**In a solvent such as toluene,** \(\varepsilon=2.4\): \(-49\) kcal/mol. Ions stay together as pairs.
+= **甲苯这样的溶剂里，** \(\varepsilon=2.4\)：\(-49\) kcal/mol。离子成对待在一起。
+
+So before any calculation with ions ask: in which solvent, and is the counterion attached or free?
+= 所以，计算任何含离子的体系之前先问：在什么溶剂里？反离子是贴着的，还是自由的？
+
+More than pairs
+= 不只是两两作用
+
+molecules influence each other
+= 分子会互相影响
+
+Three water molecules in a chain attract each other more strongly than three separate pairs would. The first hydrogen bond makes the middle molecule more polar, and this strengthens the second bond. This is called **cooperativity**. In liquid water it adds 15 to 20% to the binding energy. A force field with fixed charges cannot show it, except by using larger charges from the start.
+= 三个水分子排成一条链，它们之间的吸引比三对单独的水分子加起来更强。第一根氢键让中间那个分子的极性变大，第二根氢键也就更强。这叫**协同效应**（cooperativity）。在液态水里，它使结合能增加 15% 到 20%。电荷固定的力场表现不出这一点，除非一开始就用更大的电荷。
+
+**“A hydrogen bond is an electrostatic attraction between a plus and a minus.”** Mostly. But electrostatics and repulsion together give only a third of the binding of the water dimer. Induction and dispersion bring the rest.
+= **“氢键就是正负电荷之间的静电吸引。”** 大体上是。但静电和排斥合起来，只给出水二聚体结合能的三分之一。其余的来自诱导和色散。
+
+**“Benzene rings stack because π orbitals overlap.”** They stack because of dispersion between large flat clouds. The overlap of the π clouds is a repulsion.
+= **“苯环会堆积，是因为 π 轨道重叠。”** 它们堆积，靠的是又大又平的电子云之间的色散。π 电子云的重叠带来的是排斥。
+
+**“The four parts can be measured.”** Only their sum is real. The division is a way of thinking, and different methods divide a little differently.
+= **“这四份都能测出来。”** 只有它们的总和是真实的。拆分是一种思考方式，不同的方法拆得略有不同。
+
+Four parts
+= 四个部分
+
+electrostatics, exchange, induction, dispersion
+= 静电、交换、诱导、色散
+
+sum = binding energy
+= 总和 = 结合能
+
+hydrogen bond
+= 氢键
+
+electrostatics first, then the others
+= 首先是静电，然后是其他几份
+
+stack
+= 堆积
+
+Reach
+= 作用距离
+
+charges
+= 电荷
+
+\(332\,q_1q_2/(\varepsilon R)\) kcal/mol, R in Å
+= \(332\,q_1q_2/(\varepsilon R)\) kcal/mol，R 以 Å 为单位
+
+order
+= 次序
+
+\(1/R\), \(1/R^2\), \(1/R^3\), \(1/R^6\), exponential
+= \(1/R\)、\(1/R^2\)、\(1/R^3\)、\(1/R^6\)、指数
+
+Two methane molecules have no dipole moment. Which of the four parts hold them together?
+= 两个甲烷分子都没有偶极矩。四份里是哪些把它们拉在一起？
+
+Only dispersion. The electrostatic part is small and comes from the overlap of the clouds, and induction needs a permanent field, which is weak here.
+= 只有色散。静电部分很小，来自电子云的重叠；诱导需要一个固有的电场，而这里的电场很弱。
+
+At which distance do two unit charges in water have the energy \(RT\) (0.59 kcal/mol)?
+= 水里两个单位电荷相距多远时，能量等于 \(RT\)（0.59 kcal/mol）？
+
+\(R=332/(78.4\times0.59)=7.2\) Å. This is called the Bjerrum length. Closer than that, ions feel each other, farther away heat wins.
+= \(R=332/(78.4\times0.59)=7.2\) Å。这叫 Bjerrum 长度。比这近，离子能感觉到对方；比这远，热运动占上风。
+
+Why does a calculated binding energy of an ion with a neutral molecule in the gas phase say little about the same pair in water?
+= 为什么在气相中算出的离子和中性分子的结合能，几乎说明不了水里同一对的情况？
+
+In water the ion must first give up its own shell of water molecules, which is worth a large part of its solvation energy. The gas-phase number contains the gain and not the loss.
+= 在水里，离子必须先放弃自己的一层水分子，而这一层占它溶剂化能的很大一部分。气相的数字只算了得到的，没算失去的。
+
+// ---------- Hydrogen bonds and stacks ----------
+
+Hydrogen bonds and stacks
+= 氢键和堆积
+
+how well DFT does
+= DFT 做得有多好
+
+Nine pairs, six methods
+= 九对分子，六种方法
+
+a test that you run yourself
+= 你自己动手做的一个检验
+
+The test set S22 contains 22 pairs of molecules, from the water dimer to stacked DNA bases, with binding energies from coupled cluster theory. The lab calculates nine of them. All energies are in kcal/mol:
+= 测试集 S22 有 22 对分子，从水二聚体到堆积的 DNA 碱基，结合能来自耦合簇理论。这个单元的实验会算其中的九对。所有能量的单位都是 kcal/mol：
+
+Binding energy
+= 结合能
+
+Hydrogen bonds
+= 氢键
+
+water, 1 bond
+= 水，1 根键
+
+ammonia, 1 weak bond
+= 氨，1 根弱键
+
+formic acid, 2 bonds
+= 甲酸，2 根键
+
+Mixed
+= 混合型
+
+benzene, T-shaped
+= 苯，T 形
+
+methane
+= 甲烷
+
+ethylene
+= 乙烯
+
+benzene and methane
+= 苯和甲烷
+
+All nine
+= 全部九对
+
+mean abs. error
+= 平均绝对误差
+
+water
+= 水
+
+ammonia
+= 氨
+
+formic acid
+= 甲酸
+
+benzene, water
+= 苯–水
+
+benzene, methane
+= 苯–甲烷
+
+← bound too strongly
+= ← 结合过强
+
+too weakly →
+= 过弱 →
+
+Error of the binding energy for the nine pairs.
+= 九对分子的结合能误差。
+
+Read the numbers in three steps.
+= 分三步读这些数字。
+
+**Without dispersion** Hartree–Fock and B3LYP hold only the pairs with a hydrogen bond. For the others they give positive numbers: the molecules repel each other. In the stack of two benzene molecules the error is 8 and 6 kcal/mol.
+= **不带色散时，** Hartree–Fock 和 B3LYP 只留得住有氢键的那几对。对其余的，它们给出正数：分子互相排斥。对两个苯分子的堆积，误差分别是 8 和 6 kcal/mol。
+
+**With D4** the sign is right everywhere. The mean error of B3LYP falls from 1.9 to 0.6 kcal/mol, and even PBE, the cheapest functional, reaches 0.7.
+= **带上 D4，** 所有的符号都对了。B3LYP 的平均误差从 1.9 降到 0.6 kcal/mol，连最便宜的泛函 PBE 也达到 0.7。
+
+**What remains comes mostly from the basis set.** All four functionals with D4 make the hydrogen bonds too strong, by 0.5 to 1.9 kcal/mol, because the two molecules come close and borrow functions from each other (Unit 4). Where only dispersion acts, the error is 0.3 or less, except in the stack (0.3 to 0.9).
+= **剩下的误差主要来自基组。** 带 D4 的四个泛函都把氢键算得太强，多出 0.5 到 1.9 kcal/mol，因为两个分子靠得近，会互相借用函数（第 4 单元）。只有色散起作用的地方，误差不超过 0.3，堆积除外（0.3 到 0.9）。
+
+Three rules for weak interactions
+= 弱相互作用的三条规则
+
+what to use
+= 该用什么
+
+A functional **with dispersion**. The best common choice is ωB97M-V. r2SCAN-3c is nearly as good and very fast.
+= 用**带色散**的泛函。常用的泛函里，最好的是 ωB97M-V。r2SCAN-3c 几乎一样好，而且非常快。
+
+A basis set of at least **triple-ζ quality with diffuse or many polarization functions**, or a counterpoise correction, because borrowed functions make the pair look too strongly bound (Unit 4).
+= 基组至少是**三 ζ 的，并带弥散函数或很多极化函数**，或者做 counterpoise 校正，因为借来的函数会让这一对看起来结合得太牢（第 4 单元）。
+
+For a reference value, **coupled cluster at the basis set limit**. Do not trust MP2 for stacked rings: it makes the stack of two benzene molecules almost twice as strong as it is.
+= 要参考值，就用**基组极限的耦合簇**。对堆积的环，不要相信 MP2：它算出的两个苯分子的堆积，强度几乎是实际的两倍。
+
+Which shape is best?
+= 哪种形状最好？
+
+flat surfaces
+= 平坦的势能面
+
+Weakly bound pairs have many shapes with nearly the same energy. The two forms of the benzene dimer, one stacked and shifted and one like the letter T, differ by only 0.1 kcal/mol. At room temperature the pair changes between them all the time. So never optimize a complex from a single starting position. Start with at least five to ten, or let CREST place one molecule around the other (option `--nci`).
+= 结合得弱的一对分子，有许多能量几乎相同的形状。苯二聚体有两种形式，一种错开堆积，一种像字母 T，能量只差 0.1 kcal/mol。在室温下，它们不停地互相转变。所以优化一个复合物时，千万不要只从一个起始位置出发。至少从五到十个位置出发，或者让 CREST 把一个分子摆到另一个的周围（选项 `--nci`）。
+
+Does this drug bind to the ring or to the amide?
+= 这个药物结合在环上，还是酰胺上？
+
+You want to know where a small aromatic drug prefers to sit: on the face of a phenyl ring or at an amide group with a hydrogen bond.
+= 你想知道一个小的芳香药物更愿意待在哪里：贴在苯环的面上，还是靠氢键连在酰胺基上。
+
+**Models:** benzene for the ring, N-methylacetamide for the amide, the drug as it is.
+= **模型：** 用苯代表环，用 N-甲基乙酰胺代表酰胺，药物保持原样。
+
+**Search:** CREST with `--nci` for both pairs. Keep the best five of each.
+= **搜索：** 两种组合都用 CREST 加 `--nci`。各留下最好的五个。
+
+**Structures** with r2SCAN-3c, **energies** with ωB97M-V/def2-TZVPP.
+= **结构**用 r2SCAN-3c，**能量**用 ωB97M-V/def2-TZVPP。
+
+**Result (example):** −6.9 kcal/mol on the ring and −9.4 at the amide, in the gas phase.
+= **结果（举例）：** 气相中，在环上是 −6.9 kcal/mol，在酰胺处是 −9.4。
+
+**Think of water.** In water the amide and the drug already have hydrogen bonds to water, which must be broken. The stacking on the ring loses much less. With a solvent model the order may turn around. Without the solvent the answer is worthless for biology.
+= **想到水。** 在水里，酰胺和药物本来就和水有氢键，这些氢键必须先断开。环上的堆积损失小得多。加上溶剂模型，次序可能会反过来。没有溶剂，这个答案对生物学毫无价值。
+
+**“Hydrogen bonds are strong, so the functional does not matter.”** The errors in the table reach 1.4 kcal/mol for one bond and 1.9 for the two bonds of formic acid. A protein has thousands.
+= **“氢键很强，所以泛函无所谓。”** 表里的误差，一根氢键最多到 1.4 kcal/mol，甲酸的两根到 1.9。一个蛋白质有几千根氢键。
+
+**“The best gas-phase pair is the best pair in solution.”** The solvent competes for the same places.
+= **“气相里最好的一对，在溶液里也最好。”** 溶剂也在争夺同样的位置。
+
+**“An optimization found a structure, so the pair is bound.”** Look at the free energy. The entropy costs about 10 kcal/mol, and most pairs of small molecules do not exist at room temperature.
+= **“优化找到了一个结构，所以这一对是结合的。”** 要看自由能。熵要付出约 10 kcal/mol，两个小分子结成的对，大多在室温下并不存在。
+
+The test
+= 检验
+
+without dispersion
+= 不带色散
+
+hydrogen bonds fair, stacks repulsive
+= 氢键尚可，堆积变成排斥
+
+with -D4
+= 带 -D4
+
+mean error 0.5 to 0.7 kcal/mol, even for PBE
+= 平均误差 0.5 到 0.7 kcal/mol，PBE 也是
+
+stacks much too strong
+= 堆积算得太强
+
+Recipe
+= 配方
+
+functional with dispersion, triple-ζ or larger, several starts
+= 带色散的泛函，三 ζ 或更大的基组，多个起点
+
+then \(\Delta G\), then the solvent
+= 接着算 \(\Delta G\)，最后加溶剂
+
+B3LYP without dispersion says that two benzene molecules repel each other. What would such a calculation predict for a crystal of benzene?
+= 不带色散的 B3LYP 说，两个苯分子互相排斥。这样的计算会怎样预测苯的晶体？
+
+That it does not exist, or only at a much larger distance. In reality benzene melts at 5.5 °C and boils at 80 °C. The whole cohesion of the crystal comes from dispersion.
+= 它会预测晶体不存在，或者分子之间的距离大得多。实际上，苯在 5.5 °C 熔化，在 80 °C 沸腾。把晶体聚在一起的力全部来自色散。
+
+Why are the calculated binding energies of the hydrogen-bonded pairs in the table a little too large even with a good functional?
+= 为什么即使用好的泛函，表里有氢键的那几对，结合能也算得稍大？
+
+The basis set def2-TZVP has no diffuse functions, and no counterpoise correction was used. Each molecule borrows functions of its partner. Unit 4 found about 0.5 to 0.9 kcal/mol for the water dimer.
+= 基组 def2-TZVP 没有弥散函数，也没有做 counterpoise 校正。每个分子都借用对方的函数。第 4 单元算过，对水二聚体，这约有 0.5 到 0.9 kcal/mol。
+
+The formic acid dimer has −18.8 kcal/mol. How much is this for each hydrogen bond, and why is it more than for water?
+= 甲酸二聚体是 −18.8 kcal/mol。平均每根氢键是多少？为什么比水的大？
+
+9.4 for each of the two. The O–H group of the acid is more positive, and the two bonds help each other: one makes the C=O group more negative, which strengthens the other.
+= 两根各 9.4。酸的 O–H 带的正电更多，而且两根键互相帮助：一根让 C=O 更负，另一根也就更强。
+
+// ---------- Water as a continuum ----------
+
+Water as a continuum
+= 把水当作连续介质
+
+the cheapest solvent
+= 最便宜的溶剂
+
+A cavity in a medium
+= 介质里的一个空腔
+
+the idea
+= 基本想法
+
+A liquid contains billions of ways to arrange its molecules around yours. You want the average over all of them. A simple trick gives it at once: replace the solvent by a **continuous medium** that can be polarized, like the material between the plates of a capacitor. Your molecule sits in a cavity of this medium. Its charges polarize the medium, and the polarized medium acts back on the molecule.
+= 在液体里，溶剂分子围着你的分子，有数不清的排列方式。你要的是对所有方式的平均。有一个简单的办法，一步就能得到它：把溶剂换成一块可以极化的**连续介质**（continuous medium），就像电容器两块极板之间的材料。你的分子坐在介质的一个空腔里。分子的电荷使介质极化，极化了的介质反过来作用在分子上。
+
+medium with <tspan font-style="italic">ε</tspan> = 78:
+= 介质，<tspan font-style="italic">ε</tspan> = 78：
+
+positive charge gathers
+= 正电荷聚集在
+
+at the wall and holds
+= 空腔的壁上，
+
+the ion in place
+= 把离子稳住
+
+radius of the cavity:
+= 空腔的半径：
+
+The program calculates this inside the SCF, so the electrons of the molecule adapt as well: it becomes more polar in water. The extra cost is small.
+= 程序在 SCF 里面就完成这个计算，所以分子的电子也会跟着调整：在水里，分子的极性变大。额外的计算量很小。
+
+There are many names for variants of the same idea: PCM, C-PCM, COSMO. The model **SMD** adds small terms for making the cavity and for the contact with the solvent. It has parameters for almost 200 solvents, and it is a good standard choice. **COSMO-RS** goes one step further and is often the best for neutral molecules and mixtures.
+= 同一个想法有许多变体，名字也各不相同：PCM、C-PCM、COSMO。模型 **SMD** 再加上几个小项，描述空腔的形成和分子与溶剂的接触。它有将近 200 种溶剂的参数，是很好的标准选择。**COSMO-RS** 更进一步，对中性分子和混合物常常是最好的。
+
+Ions live from it
+= 离子全靠它
+
+Born's formula
+= 玻恩公式
+
+For an ion with the charge \(q\) in a ball with the radius \(R\) the energy can be calculated by hand:
+= 把电荷为 \(q\) 的离子看成一个半径为 \(R\) 的球，能量可以手算：
+
+\(\displaystyle\Delta G_{\mathrm{solv}}=-166\,\frac{q^2}{R}\left(1-\frac1\varepsilon\right)\ \mathrm{kcal/mol}\qquad R\ \text{in ångström}\)
+= \(\displaystyle\Delta G_{\mathrm{solv}}=-166\,\frac{q^2}{R}\left(1-\frac1\varepsilon\right)\ \mathrm{kcal/mol}\qquad R\ \text{以 Å 为单位}\)
+
+Look at the last bracket. For water it is 0.987, for methanol 0.97, for dichloromethane 0.89, and for hexane 0.47. All polar solvents are nearly the same for a free ion. The large step is between nonpolar and polar.
+= 看最后那个括号。水是 0.987，甲醇是 0.97，二氯甲烷是 0.89，己烷是 0.47。对自由的离子，所有极性溶剂都差不多。大的差别在非极性和极性之间。
+
+Chloride in water
+= 水里的氯离子
+
+The measured value is −74.5 kcal/mol. Which radius does it correspond to? \(R=166\times0.987/74.5=2.20\) Å. The radius of {Cl-} in crystals is 1.8 Å, and the oxygen atoms of water come to about 3.2 Å. So 2.2 is a sensible number for the edge of the cavity.
+= 测量值是 −74.5 kcal/mol。它对应多大的半径？\(R=166\times0.987/74.5=2.20\) Å。{Cl-} 在晶体里的半径是 1.8 Å，水的氧原子能靠近到约 3.2 Å。所以，2.2 作为空腔边界的半径很合理。
+
+An ion with two charges and the same radius would have four times as much: −298 kcal/mol.
+= 半径相同、带两个电荷的离子，能量是它的四倍：−298 kcal/mol。
+
+The effect is enormous compared with everything else in chemistry. An error of 5% in the solvation energy of an ion is 4 kcal/mol, more than the error of any good functional.
+= 和化学里的其他一切相比，这个效应极大。离子的溶剂化能只要错 5%，就是 4 kcal/mol，比任何一个好泛函的误差都大。
+
+How good is it?
+= 它有多准？
+
+from the lab
+= 来自这个实验
+
+Free energy of solvation in water (kcal/mol)
+= 在水中的溶剂化自由能（kcal/mol）
+
+Measured
+= 测量值
+
+Error
+= 误差
+
+methanol
+= 甲醇
+
+For neutral molecules the model is right to about 1 kcal/mol. For the ions the errors are 3, 10 and 12. Averaged over many ions, the authors of SMD found about 4 kcal/mol. Small anions are the worst case. Their charge is concentrated, and the nearest water molecules hold them with real hydrogen bonds, which a continuum does not contain. The next section shows what to do.
+= 对中性分子，模型准到约 1 kcal/mol。对离子，误差是 3、10 和 12。SMD 的作者对许多离子取平均，得到约 4 kcal/mol。小的阴离子是最坏的情形。它们的电荷集中，最近的水分子用真正的氢键抓住它们，而连续介质里没有氢键。下一节讲该怎么办。
+
+A reaction changes its face
+= 一个反应变了样子
+
+S_N2 in water
+= 水里的 S_N2
+
+In the gas phase the reaction {Cl-} + {CH3Cl} has a barrier of only about 3 kcal/mol above the separated molecules ([Unit 8](https://sleepycloud-06.github.io/Notes/courses/comp-chem/unit8-reactions.html#s4)). In water it is 26.6 kcal/mol in free energy, and the reaction is slower by a factor of about \(10^{14}\). The continuum model explains why.
+= 在气相中，反应 {Cl-} + {CH3Cl} 的山口只比分开的分子高约 3 kcal/mol（[第 8 单元](https://sleepycloud-06.github.io/Notes/courses/comp-chem/unit8-reactions.html#s4)）。在水里，自由能能垒是 26.6 kcal/mol，反应慢了约 \(10^{14}\) 倍。连续介质模型能说明原因。
+
+The lab calculates it with PBE0-D4 and SMD, relative to the separated molecules:
+= 实验用 PBE0-D4 和 SMD 计算它，能量相对于分开的分子：
+
+Complex
+= 复合物
+
+Transition state
+= 过渡态
+
+gas phase
+= 气相
+
+The solvation energies tell why. They are −64.8 kcal/mol for the free chloride ion, −55.0 for the complex, and only −48.8 for the transition state.
+= 原因在溶剂化能里。自由的氯离子是 −64.8 kcal/mol，复合物是 −55.0，过渡态只有 −48.8。
+
+The charge of the free chloride ion is concentrated on one atom, and water holds it tightly. In the transition state the same charge is spread over two chlorine atoms, and water holds it less. So water lowers the energy of the start more than that of the pass, and the barrier grows by 17 kcal/mol. Experiment and accurate theory together give 19 (7 in the gas phase and 26.6 in water, both as free energies for 1 mol/L). The complex, which was 11 kcal/mol deep, has disappeared.
+= 自由氯离子的电荷集中在一个原子上，水把它抓得很紧。在过渡态里，同样的电荷分散在两个氯原子上，水就抓得松一些。所以水把起点的能量降得比山口多，能垒升高了 17 kcal/mol。实验和精确的理论合起来给出 19（气相 7，水中 26.6，都是 1 mol/L 下的自由能）。原来深 11 kcal/mol 的复合物消失了。
+
+A solvent slows down a reaction that spreads charge, and speeds up a reaction that creates or concentrates it.
+= 反应如果分散电荷，溶剂就使它变慢；反应如果产生或集中电荷，溶剂就使它变快。
+
+**“The continuum contains hydrogen bonds.”** It contains only their average electrostatic effect. A hydrogen bond with a direction, to one special atom, is not in it.
+= **“连续介质里有氢键。”** 里面只有氢键的平均静电效应。有方向的、连到某个特定原子的氢键，不在里面。
+
+**“\(\varepsilon\) of the solvent is all that matters.”** Methanol and nitromethane have nearly the same \(\varepsilon\), but only methanol gives hydrogen bonds to anions. SMD knows a little about this, a simple PCM nothing.
+= **“溶剂只要看 \(\varepsilon\) 就够了。”** 甲醇和硝基甲烷的 \(\varepsilon\) 几乎一样，但只有甲醇能和阴离子形成氢键。这一点 SMD 知道一些，简单的 PCM 一无所知。
+
+**“I calculate everything in the gas phase and compare with the experiment in water, since the errors cancel.”** For a neutral reaction without a change of polarity often yes. As soon as an ion appears, no.
+= **“我全部在气相里算，再和水里的实验比较，反正误差会抵消。”** 对极性不变的中性反应，常常可以。一旦出现离子，就不行。
+
+The cavity
+= 空腔
+
+idea
+= 想法
+
+molecule polarizes the medium, the medium stabilizes the molecule
+= 分子使介质极化，介质稳定分子
+
+Born
+= 玻恩
+
+errors with SMD
+= SMD 的误差
+
+neutral about 1, ions about 4 on average, small anions 10 kcal/mol
+= 中性分子约 1，离子平均约 4，小的阴离子 10 kcal/mol
+
+gas
+= 气相
+
+barrier about 3 kcal/mol in energy; water: 26.6 in free energy
+= 能垒的能量约 3 kcal/mol；水中的自由能 26.6
+
+why
+= 为什么
+
+concentrated charge is held more tightly than spread charge
+= 集中的电荷比分散的电荷被抓得更紧
+
+How large is the solvation free energy of a doubly charged ion with \(R=1.8\) Å in water? And in hexane (\(\varepsilon=1.9\))?
+= 一个 \(R=1.8\) Å、带两个电荷的离子，在水里的溶剂化自由能是多少？在己烷里（\(\varepsilon=1.9\)）呢？
+
+Water: \(-166\times4/1.8\times0.987=-364\) kcal/mol. Hexane: \(-166\times4/1.8\times0.474=-175\). Even hexane polarizes, but the difference of 190 kcal/mol explains why salts do not dissolve in it.
+= 水：\(-166\times4/1.8\times0.987=-364\) kcal/mol。己烷：\(-166\times4/1.8\times0.474=-175\)。连己烷也会极化，但两者相差 190 kcal/mol，这就是盐不溶于己烷的原因。
+
+The Menshutkin reaction, {NH3} + {CH3Cl} -> {CH3NH3+} + {Cl-}, does not run in the gas phase but in polar solvents. Explain.
+= Menshutkin 反应 {NH3} + {CH3Cl} -> {CH3NH3+} + {Cl-} 在气相中不发生，在极性溶剂里却能发生。解释原因。
+
+It creates two ions from neutral molecules. In the gas phase this costs more than 100 kcal/mol. In a polar solvent the solvation of both ions pays for it. The transition state already has separated charges, so the barrier falls, too.
+= 它从中性分子产生两个离子。在气相中，这要付出 100 kcal/mol 以上。在极性溶剂里，两个离子的溶剂化补上了这笔代价。过渡态里电荷已经分开，所以能垒也降低。
+
+You calculate a neutral Diels–Alder reaction in toluene. How important is the solvent model?
+= 你在计算甲苯里的一个中性 Diels–Alder 反应。溶剂模型有多重要？
+
+The electrostatic effect is small, about 1 kcal/mol or less. The gas-phase value is a good first answer. Conformers and entropy matter more.
+= 静电效应很小，约 1 kcal/mol 或更少。气相的数值就是不错的初步答案。构象和熵更重要。
+
+// ---------- When the solvent takes part ----------
+
+When the solvent takes part
+= 溶剂亲自参与时
+
+explicit molecules
+= 显式的溶剂分子
+
+Three cases in which a continuum fails
+= 连续介质失效的三种情形
+
+be alert
+= 要警惕
+
+A continuum is an average. It fails when a single solvent molecule does something special.
+= 连续介质是平均的结果。如果某一个溶剂分子起特别的作用，它就不行了。
+
+**Strong hydrogen bonds to small ions.** {OH-}, {F-}, {H3O+} and metal ions hold their first water molecules like weak chemical bonds.
+= **与小离子的强氢键。** {OH-}、{F-}、{H3O+} 和金属离子抓住第一层水分子，就像弱的化学键。
+
+**The solvent is a reactant.** Hydrolysis, acid–base reactions, and all steps in which a proton moves.
+= **溶剂是反应物。** 水解、酸碱反应，以及一切有质子移动的步骤。
+
+**The solvent bridges.** A water or alcohol molecule passes a proton from one atom to another and turns a strained ring of four atoms into a comfortable one of six.
+= **溶剂当桥。** 一个水分子或醇分子把质子从一个原子递给另一个原子，把有张力的四元环变成舒服的六元环。
+
+alone: ring of 4
+= 没有水：四元环
+
+strained, high barrier
+= 有张力，能垒高
+
+with one water: ring of 6
+= 加一个水：六元环
+
+comfortable, low barrier
+= 很舒服，能垒低
+
+In these cases put one or a few real molecules into the model, and surround the whole with the continuum. This is called the **cluster–continuum** approach.
+= 遇到这些情形，把一个或几个真实的分子放进模型，再用连续介质把整体包起来。这叫**团簇–连续介质**（cluster–continuum）方法。
+
+How many?
+= 放几个？
+
+as few as possible
+= 越少越好
+
+Each molecule that you add brings many possible positions, and the number of conformers explodes. With five water molecules the search becomes a project of its own. So follow the chain of models:
+= 每加一个分子，就多出许多可能的位置，构象的数目急剧膨胀。加到五个水分子，搜索构象本身就成了一个课题。所以，沿着模型的链条一步一步来：
+
+Add one molecule at the place where chemistry says that it matters. Does the barrier change by more than 2 kcal/mol? Then it stays.
+= 在化学上看来要紧的地方加一个分子。能垒的变化超过 2 kcal/mol 吗？那就留下它。
+
+Add a second one. If nothing changes, stop.
+= 再加第二个。如果没有变化，就停下。
+
+If the result keeps changing with every molecule, the cluster approach is the wrong tool. Then you need a simulation with many solvent molecules (Unit 15).
+= 如果每加一个分子，结果都还在变，团簇方法就不是合适的工具。这时你需要含有许多溶剂分子的模拟（第 15 单元）。
+
+The price in free energy
+= 自由能上的代价
+
+do not forget what the solvent molecule loses
+= 别忘了溶剂分子失去了什么
+
+A water molecule that joins your complex loses its freedom. The calculation knows this and charges about 10 kcal/mol for it (at 1 atm). But in liquid water it was not free either. The correction is the standard state of the solvent: water in water has a concentration of 55.5 mol/L, not 1.
+= 加入复合物的水分子失去了自由。计算知道这一点，为此收取约 10 kcal/mol（在 1 atm 下）。但在液态水里，它本来也不自由。校正的办法是换用溶剂的标准态：水在水里的浓度是 55.5 mol/L，而不是 1。
+
+\(\displaystyle\Delta G^{*\to\mathrm{liquid}}=RT\ln55.5=2.4\ \mathrm{kcal/mol}\ \) for each water molecule that is taken from the liquid
+= \(\displaystyle\Delta G^{*\to\mathrm{liquid}}=RT\ln55.5=2.4\ \mathrm{kcal/mol}\ \)，从液体里每取出一个水分子都要算
+
+Is the water-assisted path better?
+= 有水帮忙的路径更好吗？
+
+A proton transfer has a barrier of 34.0 kcal/mol by itself. With one water molecule as a bridge, the transition state lies at 17.5 kcal/mol in **energy** (\(\Delta E\)) relative to the reactant and one free water.
+= 一个质子转移自己进行时，能垒是 34.0 kcal/mol。用一个水分子当桥，过渡态的**能量**（\(\Delta E\)）比反应物加一个自由水分子高 17.5 kcal/mol。
+
+**Thermal corrections** from the vibrations: +9.0 at 1 atm, because two molecules join. So \(\Delta G^\ddagger=26.5\) at 1 atm.
+= **热校正**由振动得到：1 atm 下是 +9.0，因为两个分子合在了一起。所以 1 atm 下 \(\Delta G^\ddagger=26.5\)。
+
+**From 1 atm to 1 mol/L:** two molecules become one, −1.9. Now 24.6.
+= **从 1 atm 到 1 mol/L：** 两个分子变成一个，−1.9。现在是 24.6。
+
+**Water is the solvent,** 55.5 mol/L and not 1: −2.4. Now 22.2.
+= **水是溶剂，** 浓度是 55.5 mol/L 而不是 1：−2.4。现在是 22.2。
+
+**Compare:** 22.2 with the bridge and 34.0 without. The bridge wins by 12 kcal/mol, a factor of \(10^9\).
+= **比较：** 有桥是 22.2，没有桥是 34.0。桥赢了 12 kcal/mol，相当于 \(10^9\) 倍。
+
+If you had compared \(\Delta E\) values, you would have found a difference of 16.5. If you had forgotten the last two steps, 7.5.
+= 如果你比较的是 \(\Delta E\)，得到的差别会是 16.5。如果忘了最后两步，就是 7.5。
+
+**“More explicit molecules are always better.”** Three badly placed molecules are worse than none. Each one must be in its best position, in all species of the reaction.
+= **“显式分子越多越好。”** 三个放错位置的分子，还不如一个都不放。反应里的每个物种，每个溶剂分子都必须处在自己最好的位置上。
+
+**“I add the water molecule only to the transition state.”** The reactant must also be calculated with it, or with a separate water molecule and the right standard state. Otherwise the two sides do not have the same atoms.
+= **“我只给过渡态加上水分子。”** 反应物也必须带着它计算，或者另外算一个单独的水分子，并用正确的标准态。否则两边的原子就不一样。
+
+**“With explicit molecules I do not need the continuum.”** The first shell is only a small part of the solvation of an ion.
+= **“有了显式分子，就不需要连续介质了。”** 第一层水分子只是离子溶剂化的一部分。
+
+The relay
+= 接力
+
+explicit
+= 显式
+
+small ions, solvent as a reactant, proton relays
+= 小离子、溶剂当反应物、质子接力
+
+how many
+= 多少个
+
+add one, look, stop when nothing changes
+= 加一个，看一看，不再变化就停
+
+price
+= 代价
+
+\(G\) of the complex, then −1.9 (1 mol/L), then −2.4 (liquid water)
+= 复合物的 \(G\)，然后 −1.9（1 mol/L），再 −2.4（液态水）
+
+Which of these need explicit solvent molecules? (a) A Diels–Alder reaction in toluene; (b) hydrolysis of an ester in basic water; (c) the acidity of phenol; (d) the UV spectrum of a nonpolar dye in hexane.
+= 下面哪些需要显式的溶剂分子？(a) 甲苯里的 Diels–Alder 反应；(b) 酯在碱性水溶液里的水解；(c) 苯酚的酸性；(d) 非极性染料在己烷里的紫外光谱。
+
+(b) certainly: {OH-} is a small ion, and water takes part. (c) perhaps: compare with a similar acid so that the error cancels (section 5). (a) and (d) not.
+= (b) 肯定需要：{OH-} 是小离子，水也参与反应。(c) 也许需要：可以和一个相似的酸比较，让误差抵消（第 5 节）。(a) 和 (d) 不需要。
+
+Your barrier is 25 kcal/mol without a water molecule, 21 with one, 20.5 with two and 20.7 with three. What do you report?
+= 你算出的能垒：不加水分子是 25 kcal/mol，加一个是 21，加两个是 20.5，加三个是 20.7。你会报告哪个结果？
+
+About 21 kcal/mol with one explicit water molecule. The second and third change nothing within the uncertainty.
+= 约 21 kcal/mol，带一个显式水分子。第二个和第三个带来的变化在不确定度以内。
+
+Why is the correction for the liquid 2.4 kcal/mol for water, but only 1.3 for toluene? (9.4 mol/L)
+= 液体的校正，为什么水是 2.4 kcal/mol，而甲苯只有 1.3？（9.4 mol/L）
+
+\(RT\ln9.4=1.33\) kcal/mol. Toluene molecules are larger, so fewer of them fit into one liter.
+= \(RT\ln9.4=1.33\) kcal/mol。甲苯分子更大，所以一升里装得下的更少。
+
+// ---------- Acids and electrode potentials ----------
+
+Acids and electrode potentials
+= 酸和电极电势
+
+two thermodynamic cycles
+= 两个热力学循环
+
+The direct way and its trap
+= 直接的算法和它的陷阱
+
+an acid in water
+= 水里的酸
+
+The acid constant follows from the free energy of the dissociation HA -> {A-} + {H+} in water:
+= 酸常数由水中解离 HA -> {A-} + {H+} 的自由能得出：
+
+\(\displaystyle\mathrm{p}K_a=\frac{\Delta G}{2.303\,RT}=\frac{\Delta G}{1.364}\ \) at 25 °C, in kcal/mol
+= \(\displaystyle\mathrm{p}K_a=\frac{\Delta G}{2.303\,RT}=\frac{\Delta G}{1.364}\ \)（25 °C，单位 kcal/mol）
+
+The free energy of the proton cannot be calculated, since it has no electron. It is taken from experiments: −6.3 kcal/mol in the gas phase (from its entropy) and −265.9 for the solvation. Then you need the solvation energies of HA and of the ion {A-}. The first is known to 1 kcal/mol, the second only to 3 to 5, for small anions even worse. So the error of the p\(K_a\) is **3 to 4 units**. A result of this kind cannot tell acetic acid from phenol.
+= 质子没有电子，所以它的自由能算不出来，要从实验得到：气相中是 −6.3 kcal/mol（来自它的熵），溶剂化是 −265.9。然后你还需要 HA 和离子 {A-} 的溶剂化能。前者准到 1 kcal/mol，后者只准到 3 到 5，小的阴离子更差。所以 p\(K_a\) 的误差有 **3 到 4 个单位**。这样的结果连乙酸和苯酚都分不清。
+
+The better way: exchange with a relative
+= 更好的办法：和同类交换质子
+
+the errors cancel
+= 误差互相抵消
+
+Let two similar acids compete for the proton, HA + {B-} -> {A-} + HB:
+= 让两个相似的酸争夺质子，HA + {B-} -> {A-} + HB：
+
+similar ions: errors cancel
+= 离子相似：误差抵消
+
+pK<tspan dy="3.1" font-size="9.6">a</tspan><tspan dy="-3.1"> of HB is known</tspan>
+= HB 的 pK<tspan dy="3.1" font-size="9.6">a</tspan><tspan dy="-3.1"> 已知</tspan>
+
+The proton has disappeared from the calculation, and there is one similar ion on each side. The errors of the solvent model cancel, and you reach 0.5 to 1 units. The reference acid HB must resemble HA: a carboxylic acid for a carboxylic acid, a phenol for a phenol.
+= 质子从计算里消失了，两边各有一个相似的离子。溶剂模型的误差互相抵消，你能准到 0.5 到 1 个单位。参考酸 HB 必须和 HA 相像：羧酸配羧酸，酚配酚。
+
+Chloroacetic acid
+= 氯乙酸
+
+Acetic acid has a p\(K_a\) of 4.76. How much stronger is chloroacetic acid, {ClCH2COOH}? The energies of all four molecules were calculated with PBE0-D4/def2-TZVPD, in the gas phase and with SMD in water. Vibrations were left out, since they hardly change in such an exchange.
+= 乙酸的 p\(K_a\) 是 4.76。氯乙酸 {ClCH2COOH} 比它强多少？四个分子的能量都用 PBE0-D4/def2-TZVPD 计算，一次在气相，一次用 SMD 放在水里。振动没有算进去，因为在这样的交换里它几乎不变。
+
+**In water** the exchange {ClCH2COOH} + {CH3COO-} -> {ClCH2COO-} + {CH3COOH} gives −2.89 kcal/mol.
+= **在水里，** 交换 {ClCH2COOH} + {CH3COO-} -> {ClCH2COO-} + {CH3COOH} 给出 −2.89 kcal/mol。
+
+**The result:** \(\mathrm{p}K_a=4.76-2.89/1.364=2.64\). The measured value is 2.87, which corresponds to −2.58 kcal/mol. The error is only 0.2 units.
+= **结果：** \(\mathrm{p}K_a=4.76-2.89/1.364=2.64\)。测量值是 2.87，对应 −2.58 kcal/mol。误差只有 0.2 个单位。
+
+**The sign:** a negative energy means that the proton prefers to sit on acetate. So chloroacetic acid gives it away more easily and is the stronger acid. The chlorine atom pulls electrons and stabilizes the anion.
+= **符号：** 能量为负，说明质子更愿意待在乙酸根上。所以氯乙酸更容易给出质子，是更强的酸。氯原子拉电子，稳定了阴离子。
+
+**In the gas phase** the same exchange gives −10.8 kcal/mol. Water weakens the effect of the chlorine atom by a factor of almost four, because it stabilizes the more concentrated charge of acetate better (−70.5 against −64.7 kcal/mol for chloroacetate).
+= **在气相中，** 同样的交换给出 −10.8 kcal/mol。水把氯原子的效应削弱到将近四分之一，因为乙酸根的电荷更集中，水对它的稳定作用更大（乙酸根 −70.5，氯乙酸根 −64.7 kcal/mol）。
+
+**What cancelled?** The measured value for the solvation of acetate is −77.6 kcal/mol, not −70.5. With the direct way this error of 7 kcal/mol alone would shift the p\(K_a\) by 5 units.
+= **抵消了什么？** 乙酸根溶剂化的测量值是 −77.6 kcal/mol，而不是 −70.5。用直接的算法，单是这 7 kcal/mol 的误差，就会让 p\(K_a\) 偏移 5 个单位。
+
+Electrode potentials
+= 电极电势
+
+the same with electrons
+= 换成电子，道理一样
+
+The potential of a reduction, Ox + \(n\,e^-\) -> Red, follows from its free energy in solution:
+= 还原反应 Ox + \(n\,e^-\) -> Red 的电势，由它在溶液中的自由能得出：
+
+The constant \(F=23.06\) kcal/(mol V) converts between the units. \(E_{\mathrm{ref}}\) is the absolute potential of the reference electrode. For the standard hydrogen electrode it is 4.28 V if you use −265.9 kcal/mol for the proton, and 4.44 V according to the recommendation of IUPAC. The difference of 0.16 V is a matter of convention, so state which one you used.
+= 常数 \(F=23.06\) kcal/(mol V) 用来换算单位。\(E_{\mathrm{ref}}\) 是参比电极的绝对电势。对标准氢电极，如果质子用的是 −265.9 kcal/mol，它就是 4.28 V；按照 IUPAC 的推荐，它是 4.44 V。相差的 0.16 V 只是约定不同，所以要写明你用的是哪一个。
+
+1 kcal/mol is 43 mV. A good calculation has an error of 0.1 to 0.2 V. Again a relative of known potential helps: calculate the difference to it, and the reference electrode disappears.
+= 1 kcal/mol 是 43 mV。好的计算，误差有 0.1 到 0.2 V。这里也可以请一个电势已知的同类来帮忙：只计算和它的差，参比电极就消失了。
+
+From an energy to a potential
+= 从能量到电势
+
+The reduction of a quinone by one electron has \(\Delta G=-96.2\) kcal/mol in acetonitrile.
+= 一种醌在乙腈里得到一个电子的还原反应，\(\Delta G=-96.2\) kcal/mol。
+
+\(-\Delta G/F=96.2/23.06=4.17\) V on the absolute scale.
+= 在绝对标度上，\(-\Delta G/F=96.2/23.06=4.17\) V。
+
+Against the standard hydrogen electrode: \(4.17-4.28=-0.11\) V.
+= 相对于标准氢电极：\(4.17-4.28=-0.11\) V。
+
+A similar quinone with a measured potential of −0.51 V was calculated as −0.38 V with the same method. So the method is too positive by 0.13 V for this family, and the corrected value is −0.24 V.
+= 有一种相似的醌，实测电势是 −0.51 V，用同样的方法算出 −0.38 V。所以对这一类化合物，这个方法偏正 0.13 V，校正后的值是 −0.24 V。
+
+**“The LUMO energy is the reduction potential.”** It often follows the trend within one family, since both depend on the same thing. But it is not the same quantity, and it depends on the functional (Unit 5).
+= **“LUMO 能量就是还原电势。”** 在同一类化合物里，LUMO 能量常常跟着还原电势走，因为两者取决于同样的因素。但它们不是同一个量，而且 LUMO 能量取决于泛函（第 5 单元）。
+
+**“My calculated p\(K_a\) of 9 instead of 5 shows that the functional is bad.”** 4 units are 5.5 kcal/mol, the normal error of the solvation of an ion. Use the exchange.
+= **“我算出的 p\(K_a\) 是 9 而不是 5，说明泛函不好。”** 4 个单位是 5.5 kcal/mol，正是离子溶剂化能的正常误差。要用质子交换。
+
+**“Protons and electrons always come one by one.”** Often they move together. Then neither step alone has the right energy, and you need the potential as a function of the pH.
+= **“质子和电子总是一个一个地来。”** 它们常常一起移动。这时单独哪一步的能量都不对，你需要电势随 pH 的变化。
+
+Exchange of a proton
+= 质子交换
+
+1 unit of p\(K_a\)
+= p\(K_a\) 的 1 个单位
+
+direct
+= 直接算
+
+error 3 to 4 units; exchange with a relative: 0.5 to 1
+= 误差 3 到 4 个单位；和同类交换：0.5 到 1
+
+Electrons
+= 电子
+
+\(-\Delta G/nF-4.28\) V (or 4.44, say which)
+= \(-\Delta G/nF-4.28\) V（或 4.44，要写明是哪个）
+
+calibrate
+= 校准
+
+with a known compound of the same family
+= 用同一类的已知化合物
+
+For phenol against acetic acid (4.76) you calculate \(\Delta G_{\mathrm{exchange}}=+8.9\) kcal/mol. What p\(K_a\) do you get? The measured value is 10.0. Comment on the error.
+= 用乙酸（4.76）作参考，你算出苯酚的 \(\Delta G_{\mathrm{exchange}}=+8.9\) kcal/mol。得到的 p\(K_a\) 是多少？测量值是 10.0。说说这个误差。
+
+\(4.76+8.9/1.364=11.3\). The error is 1.3 units, larger than usual, because a phenolate spreads its charge into the ring and a carboxylate does not. Another phenol would be a better reference.
+= \(4.76+8.9/1.364=11.3\)。误差是 1.3 个单位，比通常的大，因为苯氧负离子把电荷分散到环里，而羧酸根不会。换另一种酚作参考会更好。
+
+Why is the solvation energy of the neutral acid less critical than that of its anion?
+= 为什么中性酸的溶剂化能不像它的阴离子那样要紧？
+
+It is about −5 to −10 kcal/mol, and its error is below 1. The anion has about −70, with an error of several kcal/mol.
+= 它约是 −5 到 −10 kcal/mol，误差小于 1。阴离子约是 −70，误差有好几 kcal/mol。
+
+Convert: a potential changes by +0.25 V when a methyl group is replaced by {CF3}. How large is this in kcal/mol, and which form is stabilized?
+= 换算：甲基换成 {CF3}，电势改变了 +0.25 V。这是多少 kcal/mol？哪种形式变得更稳定？
+
+\(0.25\times23.06=5.8\) kcal/mol. A more positive potential means an easier reduction, so the reduced form (with the extra electron) is stabilized relative to the oxidized one. {CF3} pulls electrons.
+= \(0.25\times23.06=5.8\) kcal/mol。电势更正，意味着更容易还原，所以还原形式（多一个电子的）相对于氧化形式变得更稳定。{CF3} 拉电子。
+
+// ---------- Lab 10: Weak forces and strong solvents ----------
+
+Lab 10: Weak forces and strong solvents
+= 实验 10：弱的力和强的溶剂
+
+`lab10_dimers.py` and `lab10_solvent.py` · about 30 and 5 minutes
+= `lab10_dimers.py` 和 `lab10_solvent.py` · 分别约 30 和 5 分钟
+
+Program 1: nine pairs of molecules
+= 程序 1：九对分子
+
+structures and reference included
+= 结构和参考值都自带
+
+The package ASE contains the test set S22: the structures of all pairs and the accurate binding energies. So the program is short:
+= ASE 这个包里就有测试集 S22：所有分子对的结构，以及精确的结合能。所以程序很短：
+
+The dispersion correction does not change the orbitals. It is added after the SCF. For this reason B3LYP and B3LYP-D4 need only one calculation, and you see the correction as what it is, a separate number.
+= 色散校正不改变轨道，它是在 SCF 之后加上去的。所以 B3LYP 和 B3LYP-D4 只需要算一次，你也能看清这个校正的本来面目：一个单独的数。
+
+**The last two pairs.** Without dispersion B3LYP calls both forms of the benzene dimer unstable, with +0.7 and +3.4 kcal/mol. The D4 term, added after the SCF, brings −3.6 and −6.9. This is the whole attraction.
+= **最后两对。** 不带色散的 B3LYP 说，苯二聚体的两种形式都不稳定，分别是 +0.7 和 +3.4 kcal/mol。SCF 之后加上的 D4 项带来 −3.6 和 −6.9。全部的吸引都在这里。
+
+**The water dimer.** With D4 all functionals give about −6.2 instead of −5.0. Lab 4 has shown the cause: with this basis set the molecules borrow functions from each other.
+= **水二聚体。** 带 D4 的泛函都给出约 −6.2，而不是 −5.0。实验 4 已经说明了原因：用这个基组时，两个分子会互相借用函数。
+
+**The last line.** The mean error is 0.5 to 0.7 kcal/mol for all four functionals with D4. For weak interactions the dispersion correction matters more than the choice of the functional.
+= **最后一行。** 带 D4 的四个泛函，平均误差都是 0.5 到 0.7 kcal/mol。对弱相互作用，色散校正比选哪个泛函更重要。
+
+Program 2: the same molecules in water
+= 程序 2：同样的分子，放进水里
+
+Two extra words switch on the solvent: `.SMD()` for the model, and the name of the liquid.
+= 多写两个词就能打开溶剂：`.SMD()` 指定模型，另一个是液体的名字。
+
+The first part is the table of section 3. In the second part look at the last line. On the way to the pass the chloride ion loses 16 kcal/mol of its solvation (from −64.8 to −48.8), and {CH3Cl} its 0.9. Together this is 16.9, exactly the difference between the two barriers, 17.1 and 0.2.
+= 第一部分就是第 3 节的表。第二部分看最后一行。走向山口时，氯离子的溶剂化能少了 16 kcal/mol（从 −64.8 到 −48.8），{CH3Cl} 的 0.9 也没有了。合起来是 16.9，正好是两个能垒 17.1 和 0.2 的差。
+
+(Lab 8 gave 0.4 for the barrier in the gas phase. There the program used density fitting (Unit 4) to save time. For the free chloride ion with its diffuse electrons this approximation is wrong by 0.3 kcal/mol. Here it is not used.)
+= （实验 8 给出的气相能垒是 0.4。那里的程序为了省时间用了密度拟合（第 4 单元）。自由氯离子的电子很弥散，这个近似对它差了 0.3 kcal/mol。这里没有用它。）
+
+In ORCA
+= 在 ORCA 里
+
+input, not run for these notes
+= 输入文件，写这份笔记时没有运行
+
+Run the same input without the block `%cpcm`. The difference of the two final energies is the solvation free energy.
+= 去掉 `%cpcm` 这一块，把同一个输入文件再运行一次。两个最终能量之差就是溶剂化自由能。
+
+change one thing, predict first
+= 只改一处，先作预测
+
+In program 1, stretch the water dimer: use `create_s22_system` and move the second molecule away by 1, 2 and 4 Å. Which part of the attraction is still there at 4 Å?
+= 在程序 1 里，把水二聚体拉开：用 `create_s22_system`，把第二个分子移远 1、2 和 4 Å。到 4 Å 时，哪一部分吸引还在？
+
+In program 2, change `"water"` to `"toluene"` and to `"dichloromethane"`. How does the barrier of the S_N2 reaction change?
+= 在程序 2 里，把 `"water"` 换成 `"toluene"`，再换成 `"dichloromethane"`。S_N2 反应的能垒怎样变化？
+
+Calculate the free energy of solvation of acetate and formate, and with the energies of the acids the exchange of a proton between acetic and formic acid (p\(K_a\) 4.76 and 3.75). Do you find the right sign?
+= 计算乙酸根和甲酸根的溶剂化自由能，再结合两种酸的能量，算出乙酸和甲酸（p\(K_a\) 4.76 和 3.75）之间的质子交换。你得到的符号对吗？
+
+Benzene, stacked (reference −2.62 kcal/mol)
+= 苯，堆积（参考值 −2.62 kcal/mol）
+
+Hartree–Fock, B3LYP
+= Hartree–Fock、B3LYP
+
++5.1, +3.4: no binding without dispersion
+= +5.1、+3.4：没有色散就不结合
+
+Solvation in water (kcal/mol)
+= 在水中的溶剂化（kcal/mol）
+
+water, methanol, ammonia, methane
+= 水、甲醇、氨、甲烷
+
+right to about 1
+= 准到约 1
+
+too weak by 3, 10 and 12
+= 分别弱了 3、10 和 12
+
+S_N2 with a chloride ion
+= 和氯离子的 S_N2
+
+complex −10.9, pass 0.2 kcal/mol
+= 复合物 −10.9，山口 0.2 kcal/mol
+
+water (SMD)
+= 水（SMD）
+
+complex −0.3, pass 17.1 kcal/mol
+= 复合物 −0.3，山口 17.1 kcal/mol
+
+questions about your own numbers
+= 关于你自己算出的数字
+
+Why is the error of the hydrogen-bonded pairs so similar for all functionals with D4?
+= 为什么带 D4 的所有泛函，对有氢键的那几对误差都这么接近？
+
+The largest part of it does not come from the functional but from the basis set, which is the same for all. Each molecule borrows functions from its partner.
+= 误差的最大部分不是来自泛函，而是来自基组，而它们用的基组都一样。每个分子都借用对方的函数。
+
+The solvation energies of the ions are about 15 times as large as those of the neutral molecules. What does Born's formula say about the ratio for a molecule and an ion of the same size?
+= 离子的溶剂化能大约是中性分子的 15 倍。对大小相同的一个分子和一个离子，玻恩公式怎样解释这个比例？
+
+The formula contains the square of the charge. A neutral molecule has no net charge, and what remains is the smaller effect of its dipole. So the ratio is large and depends on the dipole moment.
+= 公式里有电荷的平方。中性分子没有净电荷，剩下的是它的偶极带来的较小的效应。所以比例很大，而且取决于偶极矩。
+
+The calculated barrier in water is an energy with solvation. The experimental 26.6 kcal/mol is a free energy for 1 mol/L. Which correction is missing, and what is its size?
+= 算出的水中能垒是包含溶剂化的能量。实验的 26.6 kcal/mol 是 1 mol/L 下的自由能。还缺哪个校正？它有多大？
+
+The entropy and heat of two molecules that become one transition state. Unit 8 found 9.3 kcal/mol for \(\Delta G^\ddagger\) at 1 atm and 2.8 for \(\Delta E^\ddagger\), so +6.5. The standard state brings −1.9. This gives \(17.1+6.5-1.9=21.7\). PBE0 also puts this pass 2.3 too low (Unit 8), so about 24. The rest, some 2.6 kcal/mol, is the error of the continuum.
+= 缺的是两个分子变成一个过渡态时的熵和热。第 8 单元算出，1 atm 下 \(\Delta G^\ddagger\) 是 9.3 kcal/mol，\(\Delta E^\ddagger\) 是 2.8，所以是 +6.5。标准态带来 −1.9。这样得到 \(17.1+6.5-1.9=21.7\)。PBE0 还把这个山口算低了 2.3（第 8 单元），所以约是 24。其余约 2.6 kcal/mol 是连续介质的误差。
+
+P. Jurečka, J. Šponer, J. Černý and P. Hobza, *Phys. Chem. Chem. Phys.* 2006, 8, 1985, with the revised energies of T. Takatani et al., *J. Chem. Phys.* 2010, 132, 144104 (test set S22); A. V. Marenich, C. J. Cramer and D. G. Truhlar, *J. Phys. Chem. B* 2009, 113, 6378 (SMD); C. P. Kelly, C. J. Cramer and D. G. Truhlar, *J. Phys. Chem. B* 2006, 110, 16066 (ions in water) and 2007, 111, 408 (electrode potential); J. Tirado-Rives and W. L. Jorgensen, *J. Phys. Chem. A* 2019 (the S_N2 reaction in water). All other numbers were calculated for these notes.
+= P. Jurečka、J. Šponer、J. Černý 和 P. Hobza，*Phys. Chem. Chem. Phys.* 2006, 8, 1985，能量用 T. Takatani 等人修订的值，*J. Chem. Phys.* 2010, 132, 144104（测试集 S22）；A. V. Marenich、C. J. Cramer 和 D. G. Truhlar，*J. Phys. Chem. B* 2009, 113, 6378（SMD）；C. P. Kelly、C. J. Cramer 和 D. G. Truhlar，*J. Phys. Chem. B* 2006, 110, 16066（水中的离子）和 2007, 111, 408（电极电势）；J. Tirado-Rives 和 W. L. Jorgensen，*J. Phys. Chem. A* 2019（水中的 S_N2 反应）。其他数字都是为这份笔记计算的。

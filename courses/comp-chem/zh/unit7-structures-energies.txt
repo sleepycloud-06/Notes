@@ -1,0 +1,1293 @@
+// The Chinese of comp-chem/unit7-structures-energies.html: a text of the note, and below it its Chinese. See AGENTS.md, “English and Chinese”.
+
+Comp Chem · Study note · Unit 7
+= Comp Chem · 学习笔记 · 第 7 单元
+
+Unit 7: Structures, Vibrations and Free Energies
+= 第 7 单元：结构、振动和自由能
+
+Everything before this unit gave you one number, the electronic energy at one structure. Chemistry happens at room temperature, with molecules that vibrate, rotate and change their shape. This unit takes you from the energy to things that you can measure: bond lengths, infrared bands, heats of reaction, equilibrium constants.
+= 前面的单元只给了你一个数：某个结构的电子能量。而化学发生在室温下，分子在振动、转动、改变形状。这个单元带你从能量走到能测量的东西：键长、红外谱带、反应热、平衡常数。
+
+The blocks marked 讲解 explain each idea once more in Chinese. The lab uses `lab07_formaldehyde.py`, `lab07_thermo.py`, `lab07_butane.py` and `lab07_butene.py`.
+= 标着“讲解”的方框会把每个概念再讲一遍。实验用到 `lab07_formaldehyde.py`、`lab07_thermo.py`、`lab07_butane.py` 和 `lab07_butene.py`。
+
+**You need** the energy surface of [Unit 1](https://sleepycloud-06.github.io/Notes/courses/comp-chem/unit1-first-calculation.html#s1), the quantum spring of [Unit 2](https://sleepycloud-06.github.io/Notes/courses/comp-chem/unit2-quantum-mechanics.html#s3), and some memory of entropy and equilibrium constants from general chemistry.
+= **你需要**[第 1 单元](https://sleepycloud-06.github.io/Notes/courses/comp-chem/unit1-first-calculation.html#s1)的势能面、[第 2 单元](https://sleepycloud-06.github.io/Notes/courses/comp-chem/unit2-quantum-mechanics.html#s3)的量子弹簧，还要记得一点普通化学里的熵和平衡常数。
+
+**By the end** you can optimize a structure and prove that it is a minimum, assign an infrared spectrum, build a free energy from its parts, treat molecules with several shapes, and set up a reaction whose errors cancel.
+= **学完之后**，你能优化一个结构并证明它是极小点，归属一张红外光谱，把自由能一部分一部分地拼出来，处理有多种形状的分子，还能设计误差互相抵消的反应。
+
+**The idea in one line:** the first derivative of the energy finds the structure, the second derivative gives the vibrations, and the vibrations give the free energy.
+= **一句话说完：** 能量的一阶导数找到结构，二阶导数给出振动，振动给出自由能。
+
+// ---------- Finding the valley ----------
+
+Finding the valley
+= 找到山谷
+
+geometry optimization
+= 几何优化
+
+Flat points
+= 平坦的点
+
+slope and curvature
+= 坡度和曲率
+
+The energy of a molecule is a landscape over all its coordinates. Structures that you can put in a bottle are the bottoms of its valleys. Transition states are its passes. At both, the ground is flat: the slope is zero in every direction. What tells them apart is the **curvature**.
+= 分子的能量是一片地形，随着它的全部坐标起伏。能装进瓶子的结构是谷底，过渡态是山口。在这两种地方，地面都是平的：每个方向的坡度都为零。区分它们的是**曲率**（curvature）。
+
+change of the structure
+= 结构的变化
+
+energy
+= 能量
+
+minimum
+= 极小点
+
+transition state
+= 过渡态
+
+Point
+= 点
+
+Slope (gradient)
+= 坡度（梯度）
+
+Curvature (second derivatives)
+= 曲率（二阶导数）
+
+minimum: a stable structure
+= 极小点：稳定的结构
+
+zero
+= 零
+
+upward in all directions
+= 所有方向都向上弯
+
+downward in exactly one direction, upward in all others
+= 恰好一个方向向下弯，其余都向上弯
+
+anything else
+= 其他任何地方
+
+not zero
+= 不为零
+
+the structure is still moving
+= 结构还在移动
+
+A molecule with \(N\) atoms has \(3N\) coordinates. Three of them move the whole molecule and three turn it, without any change of the energy. So \(3N-6\) directions remain, or \(3N-5\) for a linear molecule.
+= 有 \(N\) 个原子的分子有 \(3N\) 个坐标。其中三个移动整个分子，三个转动整个分子，能量都不变。所以剩下 \(3N-6\) 个方向；线形分子剩下 \(3N-5\) 个。
+
+Walking downhill
+= 往下坡走
+
+how an optimizer works
+= 优化器怎样工作
+
+At a given structure the program calculates the energy and its **gradient**, the slope in every direction. This costs only about twice as much as the energy alone. The negative gradient is the force on each atom. The simplest idea is to follow the force. In a long, narrow valley this leads to a zigzag, because the steepest way down points to the opposite wall and not along the valley.
+= 在给定的结构上，程序算出能量和它的**梯度**（gradient），也就是每个方向的坡度。花费只是单算能量的两倍左右。梯度的负值就是每个原子受的力。最简单的想法是跟着力走。但在狭长的山谷里，这样会走成之字形，因为最陡的下坡方向指着对面的谷壁，而不是沿着山谷。
+
+start
+= 起点
+
+steepest descent:
+= 最速下降：
+
+zigzag
+= 之字形
+
+with curvature:
+= 用上曲率：
+
+4 steps
+= 4 步
+
+lines of equal energy
+= 等能量线
+
+Good optimizers also use the curvature. They start with a rough estimate of the matrix of second derivatives, take a step, compare the new forces with the expected ones, and improve the estimate. This is called a **quasi-Newton** method. It also helps to walk in the natural coordinates of a molecule, bond lengths, angles and torsions, rather than in \(x\), \(y\) and \(z\). A molecule with 30 atoms then typically needs 10 to 40 steps.
+= 好的优化器还会用上曲率。它先粗略估计二阶导数的矩阵，走一步，把新的力和预期的力比较，再改进估计。这叫**准牛顿法**（quasi-Newton method）。另外，用分子的自然坐标（键长、键角和二面角）来走，也比用 \(x\)、\(y\) 和 \(z\) 好。这样，30 个原子的分子通常需要 10 到 40 步。
+
+When to stop
+= 什么时候停
+
+small forces, small steps
+= 力要小，步子也要小
+
+The program stops when the forces and the last step are below certain limits. The usual limits in ORCA are \(3\times10^{-4}\) hartree per bohr for the largest force and \(5\times10^{-6}\) hartree for the change of the energy. Are these small enough?
+= 当力和最后一步都小于某个限度时，程序就停下。ORCA 通常的限度是：最大的力 \(3\times10^{-4}\) hartree/bohr，能量的变化 \(5\times10^{-6}\) hartree。这够小吗？
+
+How far away is the bottom?
+= 离谷底还有多远？
+
+Treat the last bit of the way as a spring with the force constant \(k\). A remaining force \(g\) means a distance \(g/k\) from the bottom and an energy of \(g^2/2k\) above it.
+= 把最后一小段路看成一根弹簧，力常数为 \(k\)。剩余的力 \(g\) 意味着离谷底还有 \(g/k\) 远，能量比谷底高 \(g^2/2k\)。
+
+**A stiff bond,** \(k=0.5\) hartree/bohr². With \(g=3\times10^{-4}\) the distance is \(6\times10^{-4}\) bohr = 0.0003 Å. The energy error is \(9\times10^{-8}\) hartree, nothing.
+= **硬的键，** \(k=0.5\) hartree/bohr²。当 \(g=3\times10^{-4}\) 时，距离是 \(6\times10^{-4}\) bohr = 0.0003 Å。能量误差是 \(9\times10^{-8}\) hartree，等于没有。
+
+**A soft torsion,** \(k=0.005\). The distance is 0.06 bohr = 0.03 Å, and the energy error is \(9\times10^{-6}\) hartree = 0.006 kcal/mol.
+= **软的扭转，** \(k=0.005\)。距离是 0.06 bohr = 0.03 Å，能量误差是 \(9\times10^{-6}\) hartree = 0.006 kcal/mol。
+
+The energy is safe in both cases. The structure is not perfect in the soft direction, and this matters for the next section: soft vibrations need tight limits (`! TightOpt` in ORCA).
+= 两种情况下，能量都没有问题。但结构在软的方向上并不完美，这对下一节很要紧：低频振动需要更严的限度（ORCA 里的 `! TightOpt`）。
+
+Which valley?
+= 哪个山谷？
+
+the start decides
+= 由起点决定
+
+An optimizer walks to the bottom of the valley in which it starts. It never climbs over a pass to look for a deeper valley. If you start butane in the *gauche* shape, it stays *gauche*. If you start with a proton on the wrong atom, it stays there. So a converged optimization answers only the question “what is the nearest minimum?”. The search for the best one is your task (section 5).
+= 优化器从哪个山谷出发，就走到哪个山谷的谷底。它从不翻过山口去找更深的山谷。从邻交叉（*gauche*）形状的丁烷出发，它就停在邻交叉。质子一开始放错了原子，它就留在那里。所以，收敛的优化只回答一个问题：“最近的极小点在哪里？”寻找最好的那个，是你的任务（第 5 节）。
+
+**“The optimization has converged, so the structure is right.”** It is a flat point of this method. It may be a transition state, a higher conformer, or wrong because the method is wrong.
+= **“优化收敛了，所以结构是对的。”** 它只是这个方法的一个平坦的点。它可能是过渡态，可能是能量较高的构象，也可能因为方法不对而不对。
+
+**“The bond lengths must agree with the crystal structure to 0.001 Å.”** The calculation gives the bottom of the valley for one molecule without neighbors. X-rays see the average over vibrations in a crystal, and they find hydrogen atoms too close to their partners by about 0.1 Å. Agreement within 0.02 Å is good.
+= **“键长必须和晶体结构吻合到 0.001 Å。”** 计算给出的是一个没有邻居的分子的谷底。X 射线看到的是晶体里对振动的平均，而且它给出的氢原子离相连的原子近了约 0.1 Å。相差在 0.02 Å 以内就算好。
+
+**“More steps mean a better structure.”** Many steps usually mean a bad start or a flat surface.
+= **“步数越多，结构越好。”** 步数多，通常说明起点不好，或者势能面很平。
+
+slope 0, curvature up everywhere
+= 坡度为 0，所有方向都向上弯
+
+slope 0, down in one direction
+= 坡度为 0，一个方向向下弯
+
+directions
+= 方向
+
+\(3N-6\) (linear: \(3N-5\))
+= \(3N-6\)（线形：\(3N-5\)）
+
+Optimizing
+= 优化
+
+force
+= 力
+
+minus the gradient
+= 梯度的负值
+
+quasi-Newton
+= 准牛顿法
+
+learns the curvature on the way, no zigzag
+= 边走边学曲率，不走之字形
+
+decides the valley
+= 决定是哪个山谷
+
+How many internal directions do water, carbon dioxide and benzene have?
+= 水、二氧化碳和苯各有多少个内部方向？
+
+Water \(3\cdot3-6=3\). Carbon dioxide is linear: \(3\cdot3-5=4\). Benzene \(3\cdot12-6=30\).
+= 水 \(3\cdot3-6=3\)。二氧化碳是线形的：\(3\cdot3-5=4\)。苯 \(3\cdot12-6=30\)。
+
+You optimize ammonia from a perfectly flat starting structure. The program stops after a few steps with a flat molecule. Why, and what do you do?
+= 你从一个完全平面的起始结构优化氨。几步之后程序停下，分子还是平面的。为什么？你怎么办？
+
+In a flat structure the force on nitrogen perpendicular to the plane is zero because of symmetry, so the optimizer never leaves the plane. It has found a flat point, but it is the transition state of the inversion. Push the nitrogen atom out of the plane by 0.1 Å and start again.
+= 在平面结构里，由于对称性，氮受到的垂直于平面的力为零，所以优化器永远离不开这个平面。它找到的确实是坡度为零的点，但那是氨翻转的过渡态。把氮原子推出平面 0.1 Å，再重新开始。
+
+An optimization jumps between two energies and does not converge. Name three possible causes.
+= 一次优化在两个能量之间来回跳，不收敛。说出三种可能的原因。
+
+The surface is very flat, so tiny errors of the forces decide the direction. The integration grid is too coarse (Unit 5), so the energy is noisy. Or the SCF switches between two electronic states from step to step.
+= 势能面非常平，力的微小误差就决定了方向。积分格点太粗（第 5 单元），能量带有噪音。或者 SCF 每走一步都在两个电子态之间切换。
+
+// ---------- The shape of the valley ----------
+
+The shape of the valley
+= 山谷的形状
+
+vibrations from second derivatives
+= 从二阶导数得到振动
+
+A matrix of springs
+= 弹簧的矩阵
+
+the Hessian
+= Hessian 矩阵
+
+Move one atom a little and look at the force on another one. The answer is a second derivative of the energy. All of them together form a matrix with \(3N\) rows and columns, the **Hessian**. It is the complete list of springs between all atoms.
+= 把一个原子移动一点，看另一个原子受的力怎样变。答案是能量的一个二阶导数。所有这些导数排成一个矩阵，行数和列数都是 \(3N\)，叫作 **Hessian**。它就是所有原子之间全部弹簧的清单。
+
+Divide by the masses, because heavy atoms react slowly, and calculate the eigenvectors, as for any symmetric matrix. Each eigenvector is a **normal mode**, a motion in which all atoms swing with the same frequency and pass through the middle at the same time. The eigenvalue gives the wavenumber, with the formula of a single spring:
+= 重的原子反应慢，所以要除以质量；然后像对任何对称矩阵那样，求出特征向量。每个特征向量是一个**简正模式**（normal mode）：在这种运动里，所有原子以同样的频率摆动，并且同时经过中点。特征值给出波数，用的就是一根弹簧的公式：
+
+bend
+= 弯曲
+
+1623 cm<tspan dy="-4.7" font-size="9.6">−1</tspan>
+= 1623 cm<tspan dy="-4.7" font-size="9.6">−1</tspan>
+
+symmetric stretch
+= 对称伸缩
+
+3852 cm<tspan dy="-4.7" font-size="9.6">−1</tspan>
+= 3852 cm<tspan dy="-4.7" font-size="9.6">−1</tspan>
+
+antisymmetric stretch
+= 反对称伸缩
+
+3960 cm<tspan dy="-4.7" font-size="9.6">−1</tspan>
+= 3960 cm<tspan dy="-4.7" font-size="9.6">−1</tspan>
+
+The three modes of water, calculated with PBE0-D4 (measured bands: 1595, 3657 and 3756 cm^-1).
+= 水的三个模式，用 PBE0-D4 计算（实测谱带：1595、3657 和 3756 cm^-1）。
+
+Water has three modes. In the bend, both hydrogen atoms move toward each other. In the two stretches the bonds become longer together, or one after the other.
+= 水有三个模式。弯曲时，两个氢原子互相靠近。在两个伸缩里，两根键要么一起变长，要么轮流变长。
+
+A vibration from three energies
+= 从三个能量得到一个振动
+
+For a diatomic molecule you can do it by hand. PBE0-D4 gives for {N2}:
+= 双原子分子可以手算。对 {N2}，PBE0-D4 给出：
+
+Distance (Å)
+= 距离（Å）
+
+Energy (hartree)
+= 能量（hartree）
+
+**The step in bohr:** \(d=0.0200/0.52918=0.03779\).
+= **以 bohr 为单位的步长：** \(d=0.0200/0.52918=0.03779\)。
+
+**The second derivative** from the difference of the slopes on both sides: \[k=\frac{E_1-2E_2+E_3}{d^2}=\frac{0.002338}{0.001428}=1.637\ \mathrm{hartree/bohr^2}\] In the usual units these are 2549 N/m, a triple bond.
+= **二阶导数**由两侧坡度之差得到：\[k=\frac{E_1-2E_2+E_3}{d^2}=\frac{0.002338}{0.001428}=1.637\ \mathrm{hartree/bohr^2}\] 换成常用单位是 2549 N/m，这是一根三键。
+
+**The reduced mass** is 14.003/2 = 7.0015 u, or 12,763 electron masses.
+= **约化质量**是 14.003/2 = 7.0015 u，也就是 12,763 个电子质量。
+
+**The wavenumber:** \(\sqrt{1.637/12763}=0.01133\) hartree, times 219,475 is **2486 cm^-1**.
+= **波数：** \(\sqrt{1.637/12763}=0.01133\) hartree，乘以 219,475 得 **2486 cm^-1**。
+
+The full calculation with a Hessian gives 2484. The measured harmonic value is 2359.
+= 用 Hessian 的完整计算给出 2484。实测的谐振值是 2359。
+
+An imaginary vibration
+= 虚频
+
+a hill instead of a valley
+= 是山，不是谷
+
+If the energy goes down in some direction, the force constant is negative, and the square root becomes imaginary. Programs print such a vibration as a negative number, for example `-450.3 cm**-1`. It is not a vibration at all. It says: in this direction the structure does not want to stay.
+= 如果沿某个方向能量下降，力常数就是负的，开根号就得到虚数。这样的振动叫作虚频（imaginary frequency），程序把它打印成负数，例如 `-450.3 cm**-1`。它根本不是振动。它说的是：在这个方向上，结构不想待在这里。
+
+Imaginary vibrations
+= 虚频
+
+Meaning
+= 含义
+
+What to do
+= 怎么办
+
+none
+= 没有
+
+go on
+= 继续
+
+one, large (200i to 2000i)
+= 一个，很大（200i 到 2000i）
+
+look at the motion: is it your reaction?
+= 看它的运动：是不是你要的反应？
+
+one or more, 20i to 100i, not wanted
+= 一个或几个，20i 到 100i，不想要的
+
+often noise or a methyl group that wants to turn
+= 常常是噪音，或者有个甲基想转动
+
+tighter optimization, finer grid; or push the atoms along the motion and optimize again
+= 更严的优化，更细的格点；或者把原子沿这个运动推一下，再优化一次
+
+two or more large ones
+= 两个或更多，都很大
+
+a hilltop
+= 山顶
+
+start again from a structure of lower symmetry
+= 从对称性更低的结构重新开始
+
+The program can do nothing about it by itself. You must look at this list in every single calculation.
+= 程序自己对此无能为力。每一次计算，你都必须看这张清单。
+
+No structure without a frequency calculation. No frequency calculation without a look at the first line.
+= 有结构，就要算频率。算了频率，就要看第一行。
+
+Three conditions
+= 三个条件
+
+when the result is valid
+= 结果什么时候有效
+
+The formula assumes that the slope is zero. So a frequency calculation makes sense only
+= 公式假设坡度为零。所以频率计算要满足下面的条件才有意义：
+
+at an **optimized** structure,
+= 在**优化好**的结构上，
+
+with exactly the **same method and basis set** that was used for the optimization,
+= 用和优化时完全**相同的方法和基组**，
+
+with a grid and an SCF that are tight enough for second derivatives.
+= 格点和 SCF 足够严，经得起求二阶导数。
+
+A Hessian costs about as much as \(3N\) energies, sometimes much more. For large molecules it is the most expensive step of a project, and it is a good reason to use a cheap method such as r2SCAN-3c for structures and vibrations.
+= 一个 Hessian 的花费大约相当于 \(3N\) 次能量计算，有时还要多得多。对大分子来说，它是一个课题里最贵的一步，所以结构和振动很适合用便宜的方法，例如 r2SCAN-3c。
+
+**“One imaginary vibration proves that I found the transition state of my reaction.”** It proves that you found *a* pass. Which valleys it connects is another question (Unit 8).
+= **“有一个虚频，就证明我找到了这个反应的过渡态。”** 它只证明你找到了*某一个*山口。它连接哪两个山谷，是另一个问题（第 8 单元）。
+
+**“I optimized with a small basis set and calculated the vibrations with a large one, to be more accurate.”** The structure is not flat for the large basis set, so the result is meaningless.
+= **“我用小基组优化，再用大基组算振动，这样更准确。”** 对大基组来说，这个结构并不平坦，所以结果没有意义。
+
+**“Each vibration belongs to one bond.”** Normal modes are motions of the whole molecule. Some are concentrated in one bond, such as O–H and C≡N stretches. Those below 1500 cm^-1 are often mixtures.
+= **“每个振动属于一根键。”** 简正模式是整个分子的运动。有些集中在一根键上，例如 O–H 和 C≡N 的伸缩。1500 cm^-1 以下的常常是混合的。
+
+Normal modes
+= 简正模式
+
+Hessian
+= Hessian
+
+matrix of second derivatives, all springs between all atoms
+= 二阶导数的矩阵，所有原子之间的全部弹簧
+
+mode
+= 模式
+
+eigenvector, after division by the masses
+= 除以质量之后的特征向量
+
+wavenumber
+= 波数
+
+Reading the list
+= 读懂这张清单
+
+0 imaginary
+= 0 个虚频
+
+1 large imaginary
+= 1 个大虚频
+
+small unwanted ones
+= 不想要的小虚频
+
+grid, tighter optimization, push and repeat
+= 格点、更严的优化，推一下再来
+
+conditions
+= 条件
+
+optimized structure, same method, tight settings
+= 优化好的结构，同样的方法，严格的设置
+
+What happens to the three energies in the worked example if you take the slightly wrong middle distance of 1.10 Å? Does the formula still give a useful number?
+= 在例题里，如果中间的距离取得稍有偏差，是 1.10 Å，三个能量会怎样？公式还能给出有用的数吗？
+
+The curvature at 1.10 Å can still be calculated, but there the slope is not zero. For a diatomic molecule the number changes only a little, because the curvature falls slowly with the distance. In a larger molecule rotations and vibrations mix when forces remain, and the soft modes become wrong.
+= 1.10 Å 处的曲率仍然能算，但那里的坡度不为零。对双原子分子，这个数只变一点点，因为曲率随距离下降得很慢。在更大的分子里，只要还有剩余的力，转动和振动就会混在一起，低频模式就会出错。
+
+A frequency calculation for a product gives −38, 21 and 45 cm^-1 as the lowest values. Is the structure usable?
+= 某个产物的频率计算给出的最低几个值是 −38、21 和 45 cm^-1。这个结构能用吗？
+
+Probably it is close to a minimum on a very flat surface. Repeat the optimization with tighter limits and a finer grid. If the value stays, push the atoms along this motion and optimize again. Do not take the free energy from this run, because the entropy depends strongly on such modes.
+= 它很可能在一个非常平的势能面上，离极小点不远。用更严的限度和更细的格点重新优化。如果这个值还在，就把原子沿这个运动推一下，再优化一次。不要用这次运行给出的自由能，因为熵强烈依赖于这样的模式。
+
+Why does D2O have the same Hessian as {H2O} but other wavenumbers?
+= 为什么 D2O 的 Hessian 和 {H2O} 相同，波数却不同？
+
+The Hessian contains only the electronic energy, and the electrons do not see the mass of the nuclei. The masses come in afterwards. So one Hessian is enough for all isotopes of a molecule.
+= Hessian 里只有电子能量，而电子感觉不到原子核的质量。质量是后来才放进去的。所以不管换成哪种同位素，一个分子有一个 Hessian 就够了。
+
+// ---------- Compare with infrared ----------
+
+Compare with infrared
+= 和红外光谱比较
+
+scaling, intensities, and honest errors
+= 校正、强度，以及诚实的误差
+
+A calculated spectrum
+= 一张算出来的光谱
+
+formaldehyde
+= 甲醛
+
+Here is the first test of a calculation that you can do with an instrument in your building. Formaldehyde has four atoms, so it has six vibrations, and all six absorb infrared light.
+= 这是第一个你能用楼里的仪器来检验的计算。甲醛有四个原子，所以有六个振动，六个都吸收红外光。
+
+Vibration
+= 振动
+
+Calculated
+= 计算值
+
+Measured
+= 测量值
+
+Intensity (km/mol)
+= 强度（km/mol）
+
+C–H out of plane
+= C–H 面外弯曲
+
+{CH2} rock
+= {CH2} 面内摇摆
+
+{CH2} scissor
+= {CH2} 剪式弯曲
+
+C=O stretch
+= C=O 伸缩
+
+{CH2} symmetric stretch
+= {CH2} 对称伸缩
+
+{CH2} antisymmetric stretch
+= {CH2} 反对称伸缩
+
+Every calculated number is too high, by 1.4 to 6%. And they are too high in a similar way. So multiply all of them by one **scale factor**. The best factor for this list is 0.963, and the average error falls from 72 to 19 cm^-1.
+= 每个计算值都偏高，高 1.4% 到 6%。而且它们偏高的程度差不多。所以把它们全部乘以同一个**校正因子**（scale factor）。对这张表，最好的因子是 0.963，平均误差从 72 降到 19 cm^-1。
+
+wavenumber (cm<tspan dy="-4.7" font-size="9.6">−1</tspan><tspan dy="4.7">)</tspan>
+= 波数（cm<tspan dy="-4.7" font-size="9.6">−1</tspan><tspan dy="4.7">）</tspan>
+
+absorption
+= 吸收
+
+measured positions
+= 实测的位置
+
+scaled by 0.963
+= 乘以 0.963
+
+not scaled
+= 未校正
+
+Why too high?
+= 为什么偏高？
+
+two reasons
+= 两个原因
+
+**The spring is not perfect.** The calculation uses the curvature at the bottom of the valley. A real bond becomes softer when it is stretched ([Unit 2](https://sleepycloud-06.github.io/Notes/courses/comp-chem/unit2-quantum-mechanics.html#s3)), and the first step of the ladder is smaller than that of a perfect spring. For stretches of hydrogen this alone makes 4 to 5%.
+= **弹簧并不理想。** 计算用的是谷底的曲率。真实的键拉长时会变软（[第 2 单元](https://sleepycloud-06.github.io/Notes/courses/comp-chem/unit2-quantum-mechanics.html#s3)），能级阶梯的第一级比理想弹簧的小。对含氢的伸缩，光这一点就有 4% 到 5%。
+
+**The functional is not perfect.** Exact exchange makes bonds stiffer. Hartree–Fock is too high by 10 to 12%, PBE0 by 4 to 5%, and PBE is close to the measured values without any scaling, because its bonds are a little too soft and the two errors cancel.
+= **泛函并不完美。** 精确交换让键变硬。Hartree–Fock 偏高 10% 到 12%，PBE0 偏高 4% 到 5%；PBE 不用校正就接近测量值，因为它的键稍微偏软，两个误差互相抵消。
+
+So a scale factor belongs to a method **and** a basis set. Published lists give 0.89 to 0.91 for Hartree–Fock, about 0.96 for hybrids and 0.99 for PBE. Use the factor of your own method, and say that you did.
+= 所以校正因子属于一种方法**加上**一个基组。发表过的数据表给出：Hartree–Fock 0.89 到 0.91，杂化泛函约 0.96，PBE 0.99。要用你自己那种方法的因子，并且写明你用了。
+
+Height of the bands
+= 谱带的高度
+
+what absorbs
+= 什么会吸收
+
+Light can only be absorbed by a vibration that **changes the dipole moment**. The C=O stretch moves a strongly charged bond, so its band is strong. In {N2} or in the symmetric stretch of {CO2} the dipole moment stays zero, and there is no band. Such vibrations appear in the Raman spectrum instead, if they change the polarizability.
+= 只有**改变偶极矩**的振动才能吸收光。C=O 伸缩移动的是一根极性很强的键，所以谱带很强。在 {N2} 里，或者在 {CO2} 的对称伸缩里，偶极矩始终为零，就没有谱带。这样的振动如果改变极化率，就会出现在拉曼光谱里。
+
+Calculated intensities are less reliable than positions. An error of 30% is normal. They are good enough to tell strong bands from weak ones.
+= 算出的强度不如位置可靠。误差 30% 很正常。但要把强谱带和弱谱带分开，已经够用。
+
+How chemists use it
+= 化学家怎样用它
+
+identify a compound
+= 鉴定化合物
+
+A calculated spectrum is most useful for a decision between a few candidates. Calculate all of them with the same method, scale all with the same factor, and look for bands that exist in one candidate only.
+= 要在几个候选结构之间作决定时，计算光谱最有用。把它们全部用同一种方法计算，乘以同一个因子，再找只有某一个候选结构才有的谱带。
+
+Aldehyde or alcohol?
+= 是醛还是醇？
+
+After an oxidation you find a strong band at 1731 cm^-1 and nothing between 3200 and 3600. The candidates are the aldehyde, the starting alcohol and the acid.
+= 一次氧化之后，你在 1731 cm^-1 看到一条强谱带，3200 到 3600 之间什么也没有。候选结构是醛、作为原料的醇和酸。
+
+The calculation gives a strong band at 1810 for the aldehyde. Scaled by 0.963 it is **1743 cm^-1**, within the usual error of 20 to 30.
+= 对醛，计算给出 1810 处的一条强谱带。乘以 0.963 得 **1743 cm^-1**，在通常 20 到 30 的误差之内。
+
+The alcohol has no strong band near 1700, but an O–H stretch near 3700 after scaling. It is excluded twice.
+= 醇在 1700 附近没有强谱带，校正之后却有一个 3700 附近的 O–H 伸缩。两条理由都排除它。
+
+The acid has a band near 1780 and an O–H stretch. In the liquid it forms pairs by hydrogen bonds, which moves the bands strongly. The missing O–H band excludes it.
+= 酸在 1780 附近有一条谱带，还有 O–H 伸缩。在液体里，它靠氢键成对，谱带会移动很多。谱里没有 O–H 谱带，就把它排除了。
+
+The aldehyde fits. Notice that the decision did not need an accuracy of 1 cm^-1. It needed the right candidates.
+= 醛符合。注意，作这个决定并不需要 1 cm^-1 的准确度。需要的是选对候选结构。
+
+**“I scale each band so that it fits.”** Then the calculation proves nothing. One factor for all bands, chosen before the comparison.
+= **“我给每条谱带各乘一个因子，让它对上。”** 那样，计算就什么也证明不了。所有谱带用一个因子，而且在比较之前就定好。
+
+**“A better functional needs no scaling.”** Even exact electronic energies give harmonic wavenumbers that are too high.
+= **“更好的泛函就不用校正。”** 即使电子能量完全精确，得到的谐振波数也偏高。
+
+**“The calculated O–H band is at 3850 and the measured one at 3300, so the structure is wrong.”** Look for a hydrogen bond. In a liquid or a solid it lowers this band by hundreds of cm^-1. Calculate the pair, not the single molecule.
+= **“算出的 O–H 谱带在 3850，实测在 3300，所以结构错了。”** 找找有没有氢键。在液体或固体里，氢键会把这条谱带降低几百 cm^-1。要算成对的分子，而不是单个分子。
+
+Formaldehyde
+= 甲醛
+
+too high
+= 偏高
+
+real bonds soften when stretched; hybrids make bonds stiff
+= 真实的键拉长时变软；杂化泛函让键变硬
+
+scale factor
+= 校正因子
+
+PBE0 0.96, PBE 0.99, Hartree–Fock 0.90; one for all bands
+= PBE0 0.96，PBE 0.99，Hartree–Fock 0.90；所有谱带用一个
+
+result
+= 结果
+
+mean error 72 -> 19 cm^-1
+= 平均误差 72 -> 19 cm^-1
+
+Intensity
+= 强度
+
+rule
+= 规则
+
+the vibration must change the dipole moment
+= 振动必须改变偶极矩
+
+use
+= 用途
+
+compare candidates, look for bands that only one of them has
+= 比较候选结构，找只有其中一个才有的谱带
+
+The measured C=O band of a ketone is at 1715. Your calculation with the method of this unit gives 1798. Is this a good or a bad result?
+= 某个酮的 C=O 谱带实测在 1715。你用这个单元的方法算出 1798。这个结果是好还是坏？
+
+\(1798\times0.963=1731\). The error is 16 cm^-1, which is typical. It is a good result.
+= \(1798\times0.963=1731\)。误差是 16 cm^-1，很典型。这是一个好结果。
+
+Which vibrations of {CO2} absorb infrared light? It has 4 modes: a symmetric stretch, an antisymmetric stretch and a bend that counts twice.
+= {CO2} 的哪些振动吸收红外光？它有 4 个模式：一个对称伸缩、一个反对称伸缩，以及算作两个的弯曲。
+
+The antisymmetric stretch and the bend, because they move the carbon atom away from the center of charge and create a dipole moment. In the symmetric stretch the dipole moment stays zero. This is why {CO2} is a greenhouse gas although it has no permanent dipole.
+= 反对称伸缩和弯曲，因为它们让碳原子离开电荷中心，产生偶极矩。对称伸缩时，偶极矩始终为零。这就是为什么 {CO2} 没有固有偶极矩，却是温室气体。
+
+With the scale factor 0.963 the C–H out-of-plane band comes out at 1162 (measured 1167) and the C=O stretch at 1784 (measured 1746). Why does one factor not repair both?
+= 用校正因子 0.963，C–H 面外弯曲的谱带是 1162（实测 1167），C=O 伸缩是 1784（实测 1746）。为什么一个因子不能把两条都修好？
+
+A single factor removes only the common part of the error. The bend was too high by 3%, the C=O stretch by 6%, because PBE0 makes the C=O bond too short and too stiff. Special factors for each type of bond exist, but they need more reference data.
+= 一个因子只能去掉误差里共同的部分。弯曲偏高 3%，C=O 伸缩偏高 6%，因为 PBE0 让 C=O 键太短、太硬。也有针对每一类键的专用因子，但它们需要更多的参考数据。
+
+// ---------- From energy to free energy ----------
+
+From energy to free energy
+= 从能量到自由能
+
+what happens at 25 °C
+= 25 °C 时发生什么
+
+Four steps
+= 四步
+
+what each one adds
+= 每一步加上什么
+
+The electronic energy \(E\) belongs to nuclei that stand still. A flask contains about \(10^{23}\) molecules that move. The way from one to the other has four steps:
+= 电子能量 \(E\) 属于静止不动的原子核。而烧瓶里有约 \(10^{23}\) 个运动着的分子。从一个走到另一个，有四步：
+
+Step
+= 步骤
+
+What is added
+= 加上什么
+
+Typical size
+= 典型大小
+
+the electronic energy at the optimized structure
+= 优化好的结构的电子能量
+
+the zero-point energy, \(\frac12\sum h\nu_i\)
+= 零点能，\(\frac12\sum h\nu_i\)
+
+0 to 5 kcal/mol in a reaction
+= 在反应里 0 到 5 kcal/mol
+
+the heat needed to warm it up to 25 °C, and \(pV=RT\)
+= 升温到 25 °C 所需的热，以及 \(pV=RT\)
+
+0 to 2
+= 0 到 2
+
+the entropy
+= 熵
+
+0 to 1 if the number of molecules stays the same, about 10 if two become one
+= 分子数不变时 0 到 1，两个变一个时约 10
+
+Compare with the right quantity. Heats of reaction are differences of \(H\). Equilibrium constants and rates belong to \(G\):
+= 要和对的量比较。反应热是 \(H\) 的差。平衡常数和速率属于 \(G\)：
+
+\(\displaystyle K=e^{-\Delta G^\circ/RT}\qquad\) at 25 °C: 1.36 kcal/mol for each factor of 10
+= \(\displaystyle K=e^{-\Delta G^\circ/RT}\qquad\) 25 °C 时：每 1.36 kcal/mol 就是 10 倍
+
+Where the entropy comes from
+= 熵从哪里来
+
+count the accessible states
+= 数一数能到达的状态
+
+Entropy measures over how many states a molecule spreads at a given temperature. Three simple models are enough.
+= 熵衡量的是：在给定温度下，一个分子分布在多少个状态上。三个简单的模型就够了。
+
+**Translation:** a particle in a box, the size of the volume per molecule. It depends on the mass and on the pressure.
+= **平动：** 箱子里的粒子，箱子的大小是每个分子分到的体积。它取决于质量和压强。
+
+**Rotation:** a rigid body with the shape of the molecule. A symmetric molecule has fewer distinguishable positions.
+= **转动：** 一个刚体，形状和分子一样。对称的分子，可以区分的取向更少。
+
+**Vibration:** the harmonic oscillators of the last sections. Stiff ones are frozen in their lowest state and contribute nothing, soft ones contribute a lot.
+= **振动：** 前几节的谐振子。硬的冻结在最低的状态，没有贡献；软的贡献很大。
+
+In the lab you write these formulas out and get:
+= 在实验里，你会把这些公式写出来，得到：
+
+Entropy at 25 °C, J/(mol K)
+= 25 °C 的熵，J/(mol K)
+
+Translation
+= 平动
+
+Rotation
+= 转动
+
+Sum
+= 总和
+
+Three textbook formulas and one optimized structure reproduce the tables of thermodynamics to 0.3 J/(mol K). For small, stiff molecules the entropy from a calculation is as good as a measured one.
+= 三个教科书公式加一个优化好的结构，就重现了热力学数据表，误差 0.3 J/(mol K)。对又小又硬的分子，算出的熵和测出的一样好。
+
+Two become one
+= 两个变一个
+
+the price of a meeting
+= 见面的代价
+
+When two molecules join, three translations and three rotations disappear. Six soft vibrations take their place, and they hold much less entropy.
+= 两个分子结合时，三个平动和三个转动消失了。六个低频振动取代它们，但所含的熵少得多。
+
+6 translations
+= 6 个平动
+
+6 rotations
+= 6 个转动
+
+3 translations
+= 3 个平动
+
+3 rotations
+= 3 个转动
+
++ 6 soft vibrations
+= + 6 个低频振动
+
+cost at 25 °C: about 10 kcal/mol of free energy
+= 25 °C 时的代价：约 10 kcal/mol 的自由能
+
+(1 atm; about 8 in a solution of 1 mol/L)
+= （1 atm；在 1 mol/L 的溶液里约 8）
+
+Why is there almost no dimer in water vapor?
+= 为什么水蒸气里几乎没有二聚体？
+
+Two water molecules attract each other. The calculation with PBE0-D4 gives, in kcal/mol:
+= 两个水分子互相吸引。用 PBE0-D4 计算，得到（单位是 kcal/mol）：
+
+\(\Delta G\) (1 atm)
+= \(\Delta G\)（1 atm）
+
+**Zero-point energy.** Six new vibrations appear between the two molecules, and each has a zero-point energy. This costs 2.2 kcal/mol.
+= **零点能。** 两个分子之间出现六个新的振动，每个都有零点能。这要付出 2.2 kcal/mol。
+
+**Entropy.** The difference between \(\Delta G\) and \(\Delta H\) is the entropy term, about 6.2 kcal/mol at 25 °C. Larger molecules lose more, up to about 12, because they had more rotational entropy.
+= **熵。** \(\Delta G\) 和 \(\Delta H\) 之差就是熵项，25 °C 时约 6.2 kcal/mol。更大的分子损失更多，最多约 12，因为它们原来的转动熵更大。
+
+**The result is positive.** \(K=e^{-2.53/0.5925}=0.014\) per atm. The vapor above water at 25 °C has a pressure of 0.03 atm, so only about one molecule in a thousand is part of a pair.
+= **结果是正的。** 平衡常数是每 atm \(K=e^{-2.53/0.5925}=0.014\)。25 °C 时，水面上蒸气的压强是 0.03 atm，所以大约一千个分子里才有一个是成对的。
+
+The bond exists, and still the pairs do not form, because there are so many more ways to be apart.
+= 键是存在的，分子却还是不成对，因为分开的方式多得多。
+
+Which standard state?
+= 哪个标准态？
+
+1.9 kcal/mol that people forget
+= 常被忘掉的 1.9 kcal/mol
+
+Programs calculate \(G\) for an ideal gas at 1 atm, which is one molecule in a volume of 24.5 L/mol. Reactions in solution are described with 1 mol/L. Squeezing the gas into the smaller volume costs entropy:
+= 程序算的是 1 atm 下理想气体的 \(G\)，那里分子占的体积是 24.5 L/mol。溶液里的反应则用 1 mol/L 来描述。把气体挤进更小的体积，要付出熵：
+
+\(\displaystyle\Delta G_{1\,\mathrm{atm}\to1\,\mathrm{M}}=RT\ln24.5=+1.89\ \mathrm{kcal/mol}\ \) for each mole of molecules at 25 °C
+= \(\displaystyle\Delta G_{1\,\mathrm{atm}\to1\,\mathrm{M}}=RT\ln24.5=+1.89\ \mathrm{kcal/mol}\ \) （25 °C，每摩尔分子）
+
+If the number of molecules stays the same, the corrections cancel. For A + B -> AB two molecules disappear and one appears, so \(\Delta G\) becomes more favorable by 1.89 kcal/mol. A rate constant that is off by a factor of 24 is often nothing but this forgotten step.
+= 如果分子数不变，这些校正互相抵消。对 A + B -> AB，两个分子消失，一个出现，所以 \(\Delta G\) 变得更有利，低 1.89 kcal/mol。速率常数差了 24 倍，常常不过是忘了这一步。
+
+**“Entropy effects are small corrections.”** For a reaction that changes the number of molecules they are as large as the difference between a fast reaction and none.
+= **“熵效应只是小校正。”** 对分子数改变的反应，它大到能决定反应是很快，还是根本不发生。
+
+**“\(\Delta G\) is more accurate than \(\Delta E\), because it contains more physics.”** It contains more approximations. When a calculation disagrees with the experiment, look at \(\Delta E\) and at the entropy separately.
+= **“\(\Delta G\) 比 \(\Delta E\) 更准，因为它包含更多的物理。”** 它包含的是更多的近似。计算和实验不符时，要把 \(\Delta E\) 和熵分开来看。
+
+**“The program prints G, so it is the G of my solution.”** It is the G of an ideal gas at 1 atm. The solvent and the standard state are your task (Unit 10).
+= **“程序输出了 G，所以它就是我的溶液的 G。”** 它是 1 atm 下理想气体的 G。溶剂和标准态要你自己处理（第 10 单元）。
+
+still nuclei
+= 原子核静止
+
++ heat to 25 °C + \(RT\); compare with heats of reaction
+= + 升温到 25 °C 的热 + \(RT\)；和反应热比较
+
+\(-TS\); compare with \(K\) and rates
+= \(-TS\)；和 \(K\)、速率比较
+
+standard state
+= 标准态
+
+1 atm -> 1 mol/L: +1.89 kcal/mol per molecule
+= 1 atm -> 1 mol/L：每个分子 +1.89 kcal/mol
+
+Check the translational entropy of {N2}, 150.3 J/(mol K), against that of {CH2O}, 151.2. The formula contains the mass as \(\frac32R\ln m\).
+= 拿 {N2} 的平动熵 150.3 J/(mol K) 和 {CH2O} 的 151.2 核对一下。公式里，质量以 \(\frac32R\ln m\) 的形式出现。
+
+\(\frac32\times8.314\times\ln(30.03/28.01)=0.87\) J/(mol K). The difference of the two numbers is 0.9. The volume and the temperature are the same.
+= \(\frac32\times8.314\times\ln(30.03/28.01)=0.87\) J/(mol K)。两个数之差是 0.9。体积和温度都相同。
+
+A ring closes inside one molecule. Will the entropy term be 10 kcal/mol, as for two molecules?
+= 一个分子内部关环。熵项会像两个分子结合那样，是 10 kcal/mol 吗？
+
+No. The number of molecules stays the same, so translation and overall rotation hardly change. Only internal rotations are lost, about 1 kcal/mol for each bond that can no longer turn. This is why intramolecular reactions are often fast.
+= 不会。分子数不变，所以平动和整体的转动几乎不变。失去的只是内部的转动，每根不能再转的键约 1 kcal/mol。所以分子内反应常常很快。
+
+For A + B -> AB a program gives \(\Delta G=+1.0\) kcal/mol at 1 atm and 25 °C. How large is \(\Delta G\) for 1 mol/L, and is the equilibrium on the side of AB?
+= 对 A + B -> AB，某个程序给出 1 atm、25 °C 时 \(\Delta G=+1.0\) kcal/mol。1 mol/L 时 \(\Delta G\) 是多少？平衡在 AB 那一边吗？
+
+\(1.0-1.89=-0.9\) kcal/mol. So \(K=e^{0.9/0.592}=4.6\) L/mol, on the side of AB if both concentrations are around 1 mol/L. At 1 atm it was on the other side. The chemistry is the same. Only the crowd has changed.
+= \(1.0-1.89=-0.9\) kcal/mol。所以 \(K=e^{0.9/0.592}=4.6\) L/mol；如果两者的浓度都在 1 mol/L 左右，平衡就在 AB 那一边。1 atm 时，它在另一边。化学没有变，变的只是拥挤的程度。
+
+Why do {N2} and {H2O} have no vibrational entropy at 25 °C?
+= 为什么 25 °C 时 {N2} 和 {H2O} 没有振动熵？
+
+Their lowest vibrations lie at 2330 and 1595 cm^-1, and the thermal energy corresponds to 207 cm^-1. Practically all molecules are in the lowest vibrational state, and one state means no entropy.
+= 它们最低的振动在 2330 和 1595 cm^-1，而热能相当于 207 cm^-1。几乎所有的分子都在最低的振动态；只有一个状态，就没有熵。
+
+// ---------- Soft vibrations and many shapes ----------
+
+Soft vibrations and many shapes
+= 柔软的振动和多种形状
+
+where free energies go wrong
+= 自由能在哪里出错
+
+A vibration that runs away
+= 失控的振动
+
+the harmonic formula at its limit
+= 谐振公式的极限
+
+The softer a vibration, the more entropy it has. The harmonic formula has no limit: when the wavenumber goes to zero, the entropy grows without end.
+= 振动越软，熵越大。谐振公式没有限度：波数趋于零时，熵无止境地增大。
+
+−<tspan font-style="italic">TS</tspan> of one vibration (kcal/mol)
+= 一个振动的 −<tspan font-style="italic">TS</tspan>（kcal/mol）
+
+harmonic: no limit
+= 谐振：没有限度
+
+with a rotor below 100
+= 100 以下用转子
+
+Real molecules do not do this. A very soft motion is not a small vibration around a point. It is a large-scale movement, like a methyl group that turns around completely, and it has a limited number of places to be. In addition, the numbers themselves are uncertain. A mode at 20 instead of 40 cm^-1 changes the free energy by 0.4 kcal/mol, and an error of 20 cm^-1 is normal.
+= 真实的分子不是这样。非常软的运动不是绕着某一点的小振动，而是大范围的运动，就像甲基整个转一圈，它能待的位置是有限的。另外，这些数字本身就不确定。一个模式在 20 而不是 40 cm^-1，自由能就变 0.4 kcal/mol，而 20 cm^-1 的误差很正常。
+
+Grimme proposed in 2012 to go over smoothly from the oscillator to a free rotor below 100 cm^-1. This is the green line. The method is called **quasi-RRHO**, and ORCA uses it by default. In other programs look for an option, or for the script GoodVibes. When you compare free energies from two papers, check whether both did it in the same way.
+= Grimme 在 2012 年提出：在 100 cm^-1 以下，从谐振子平滑地过渡到自由转子。图里的绿线就是这样。这个方法叫 **quasi-RRHO**，ORCA 默认使用。在别的程序里，找找有没有这个选项，或者用脚本 GoodVibes。比较两篇论文的自由能时，先看它们是不是用同样的方式处理的。
+
+One molecule, many shapes
+= 一个分子，多种形状
+
+conformers
+= 构象
+
+Turn the central bond of butane, and the energy goes up and down:
+= 转动丁烷中间的那根键，能量就上上下下：
+
+angle C–C–C–C (degrees)
+= C–C–C–C 二面角（度）
+
+energy (kcal/mol)
+= 能量（kcal/mol）
+
+gauche
+= 邻交叉
+
+anti
+= 对位交叉
+
+Calculated with PBE0-D4 in steps of 15°, with the program of Lab 15.
+= 用 PBE0-D4 每隔 15° 计算一次，用的是实验 15 的程序。
+
+There are three valleys: one *anti* and two *gauche* forms, which are mirror images of each other. At room temperature the barriers of 3 to 5 kcal/mol are crossed billions of times per second. So a sample of butane is always a mixture, and a measured property is an average over it. The shares follow from Boltzmann's law:
+= 有三个山谷：一个对位交叉（*anti*）形式和两个邻交叉形式，后两个互为镜像。在室温下，3 到 5 kcal/mol 的能垒每秒被翻过几十亿次。所以丁烷样品永远是混合物，测到的性质是对混合物的平均。各占多少，由玻尔兹曼定律给出：
+
+where \(g_i\) counts equivalent forms.
+= 其中 \(g_i\) 是等价形式的个数。
+
+How much of butane is *gauche*?
+= 丁烷里有多少是邻交叉？
+
+The lab gives \(G_{gauche}-G_{anti}=0.71\) kcal/mol at 25 °C.
+= 实验给出：25 °C 时 \(G_{gauche}-G_{anti}=0.71\) kcal/mol。
+
+The Boltzmann factor of one *gauche* form is \(e^{-0.71/0.592}=0.301\).
+= 一个邻交叉形式的玻尔兹曼因子是 \(e^{-0.71/0.592}=0.301\)。
+
+There are two of them, so the ratio *gauche* : *anti* is 0.60 : 1.
+= 这样的形式有两个，所以邻交叉 : 对位交叉是 0.60 : 1。
+
+The shares are \(0.60/1.60=38\%\) *gauche* and 62% *anti*. Measurements in the gas phase give between 30 and 40% *gauche*.
+= 占比是邻交叉 \(0.60/1.60=38\%\)，对位交叉 62%。气相测量给出的邻交叉在 30% 到 40% 之间。
+
+Finding all of them
+= 把它们全部找到
+
+from a hand search to CREST
+= 从手工搜索到 CREST
+
+Butane has one bond that can turn, and three valleys. A molecule with six such bonds has up to \(3^6=729\). Nobody does this by hand. The program **CREST** starts many short simulations with the fast method GFN2-xTB, collects the structures, removes the duplicates and sorts them by energy:
+= 丁烷有一根能转的键，三个山谷。有六根这种键的分子，最多有 \(3^6=729\) 个。没有人手工做这件事。程序 **CREST** 用快速方法 GFN2-xTB 启动许多短时间的模拟，收集结构，去掉重复的，再按能量排序：
+
+A good routine for a flexible molecule has three levels:
+= 对柔性分子，一套好的流程有三级：
+
+**CREST** finds all shapes within 6 kcal/mol, with an error of 1 to 2 kcal/mol each.
+= **CREST** 找出 6 kcal/mol 以内的所有形状，每个的误差是 1 到 2 kcal/mol。
+
+**r2SCAN-3c** optimizes those within about 3 to 4 kcal/mol again and calculates their vibrations.
+= **r2SCAN-3c** 把大约 3 到 4 kcal/mol 以内的再优化一次，并计算它们的振动。
+
+**A better functional** gives the final energies of the few that remain.
+= **更好的泛函**给出剩下那几个的最终能量。
+
+Skipping this step is one of the most common mistakes in published work. If you compare the best conformer of the reactant with a poor conformer of the product, the error of the reaction energy is easily 2 to 5 kcal/mol, more than the error of any good functional.
+= 跳过这一步，是已发表的工作里最常见的错误之一。如果拿反应物最好的构象和产物较差的构象比较，反应能的误差轻易就有 2 到 5 kcal/mol，比任何好泛函的误差都大。
+
+For a flexible molecule the search for conformers matters more than the choice of the functional.
+= 对柔性分子，搜索构象比选择泛函更重要。
+
+**“The structure from my drawing program is good enough as a start.”** It is one of many shapes, chosen by the program's drawing rules.
+= **“画图程序给的结构，当作起点就够好了。”** 它只是许多形状中的一个，由程序的画图规则选出。
+
+**“The lowest energy is the most populated form.”** Several slightly higher forms together can outnumber it, and entropy may prefer another one.
+= **“能量最低的形式占得最多。”** 几个稍高的形式合起来可能比它多，熵也可能偏向另一个。
+
+**“The crystal structure shows the shape in solution.”** In a crystal the neighbors decide. It is a good starting point, not the answer.
+= **“晶体结构显示的就是溶液里的形状。”** 在晶体里，由邻居决定。它是很好的起点，但不是答案。
+
+Soft modes
+= 低频模式
+
+below 100 cm^-1
+= 100 cm^-1 以下
+
+harmonic entropy is wrong, use quasi-RRHO
+= 谐振的熵不对，用 quasi-RRHO
+
+Shapes
+= 形状
+
+population
+= 占比
+
+\(g_ie^{-G_i/RT}\), normalized
+= \(g_ie^{-G_i/RT}\)，再归一化
+
+butane
+= 丁烷
+
+62% *anti*, 38% *gauche* at 25 °C
+= 25 °C 时 62% 对位交叉，38% 邻交叉
+
+search
+= 搜索
+
+CREST -> r2SCAN-3c -> better energies
+= CREST -> r2SCAN-3c -> 更好的能量
+
+Two conformers differ by 1.0 kcal/mol in \(G\), and the higher one exists in three equivalent forms. What are the shares at 25 °C?
+= 两种构象的 \(G\) 相差 1.0 kcal/mol，较高的那种有三个等价的形式。25 °C 时各占多少？
+
+\(3e^{-1.0/0.592}=3\times0.185=0.55\). So \(1/1.55=64\%\) of the lower and 36% of the higher form.
+= \(3e^{-1.0/0.592}=3\times0.185=0.55\)。所以较低的占 \(1/1.55=64\%\)，较高的占 36%。
+
+A reaction energy changes by 4 kcal/mol when you optimize the product again from another starting shape. What does this tell you about your first result?
+= 你从另一个起始形状重新优化产物，反应能变了 4 kcal/mol。关于你第一次的结果，这说明了什么？
+
+The first structure was not the best conformer. You cannot trust the new one either, before you have searched. Run CREST on all species.
+= 第一次的结构不是最好的构象。在搜索之前，新的这个也不能相信。对所有物种都运行 CREST。
+
+Your complex has a mode at 12 cm^-1. By how much does its contribution to −TS change if you use the green line of the drawing instead of the brown one?
+= 你的配合物有一个 12 cm^-1 的模式。如果用图里的绿线代替棕线，它对 −TS 的贡献改变多少？
+
+From the plot, about −2.3 kcal/mol for the harmonic formula and −1.5 with the rotor. So the free energy rises by about 0.8 kcal/mol.
+= 从图上读出，谐振公式约 −2.3 kcal/mol，用转子约 −1.5。所以自由能升高约 0.8 kcal/mol。
+
+// ---------- Reaction energies you can trust ----------
+
+Reaction energies you can trust
+= 信得过的反应能
+
+let the errors cancel
+= 让误差互相抵消
+
+Keep the bonds the same
+= 让键保持不变
+
+the most useful trick of thermochemistry
+= 热化学里最有用的窍门
+
+An error of a functional belongs to a kind of bond. If a reaction breaks two C–H bonds and makes two C–H bonds, their errors disappear from the difference. If it turns a C=C bond into C–C bonds, they do not. So before you calculate, count the bonds on both sides.
+= 泛函的误差跟着键的种类走。如果一个反应断开两根 C–H 键，又生成两根 C–H 键，它们的误差就从差值里消失。如果它把 C=C 键变成 C–C 键，误差就不会消失。所以计算之前，先数一数两边的键。
+
+Type of reaction
+= 反应的类型
+
+What stays the same
+= 什么保持不变
+
+Typical error of a hybrid functional
+= 杂化泛函的典型误差
+
+atomization, {CH4} -> C + 4 H
+= 原子化，{CH4} -> C + 4 H
+
+nothing
+= 什么都没有
+
+3 to 10 kcal/mol, grows with the size
+= 3 到 10 kcal/mol，分子越大越大
+
+ordinary reaction
+= 普通反应
+
+some bonds
+= 一部分键
+
+1 to 4
+= 1 到 4
+
+**isodesmic**: same number of each kind of bond
+= **等键反应**（isodesmic）：每一类键的数目都相同
+
+bond types
+= 键的类型
+
+0.5 to 2
+= 0.5 到 2
+
+homodesmotic: also the same neighbors
+= 同键反应（homodesmotic）：连邻居也相同
+
+bonds and their surroundings
+= 键和它们的环境
+
+below 1
+= 小于 1
+
+How strained is cyclopropane?
+= 环丙烷的张力有多大？
+
+The three C–C bonds of cyclopropane are bent. How much energy is stored in the ring? Compare it with an open chain, in a reaction that has equal kinds of bonds on both sides:
+= 环丙烷的三根 C–C 键是弯的。环里储存了多少能量？拿它和开链比较，用一个两边键的种类相同的反应：
+
+cyclopropane + 3 ethane -> 3 propane
+= 环丙烷 + 3 乙烷 -> 3 丙烷
+
+Six C–C bonds on the left, six on the right. The number of {CH2} and {CH3} groups is also the same. All that differs is the strain.
+= 左边六根 C–C 键，右边也是六根。{CH2} 和 {CH3} 的数目也相同。唯一的不同就是张力。
+
+Ring strain (kcal/mol)
+= 环张力（kcal/mol）
+
+Hartree–Fock
+= Hartree–Fock
+
+cyclopropane
+= 环丙烷
+
+cyclobutane
+= 环丁烷
+
+cyclopentane
+= 环戊烷
+
+cyclohexane
+= 环己烷
+
+(Heats of reaction at 25 °C with the sign turned around. Energies with def2-TZVP, vibrations and heat from PBE0-D4/def2-SVP. For a ring with \(n\) carbon atoms use \(n\) ethane and \(n\) propane. The last column comes from the measured heats of formation of all compounds and is uncertain by about 0.5.)
+= （25 °C 的反应热，符号反过来。能量用 def2-TZVP，振动和热用 PBE0-D4/def2-SVP。对有 \(n\) 个碳原子的环，用 \(n\) 个乙烷和 \(n\) 个丙烷。最后一列来自所有化合物的实测生成焓，不确定度约 0.5。）
+
+**The electronic energy** of the reaction for cyclopropane is −29.9 kcal/mol with PBE0-D4.
+= 环丙烷这个反应的**电子能量**，用 PBE0-D4 是 −29.9 kcal/mol。
+
+**Vibrations and heat** change it by +2.4, so \(\Delta H=-27.5\).
+= **振动和热**使它改变 +2.4，所以 \(\Delta H=-27.5\)。
+
+**The strain** is what the reaction releases: 27.5 kcal/mol. The measured heats of formation give 27.7.
+= **张力**就是反应放出的能量：27.5 kcal/mol。由实测生成焓得到 27.7。
+
+**All four rings** are right to 0.6 kcal/mol, and the famous step from 26 to 7 between the rings with four and five atoms is there.
+= **四个环**都准到 0.6 kcal/mol，四元环和五元环之间那个著名的台阶，从 26 到 7，也在里面。
+
+Even Hartree–Fock, which is wrong by 100 kcal/mol for the bond of {N2}, is within about 3 here. The errors were not removed. They were made equal on both sides.
+= 连 Hartree–Fock 在这里也只差 3 左右，而它算 {N2} 的键要错 100 kcal/mol。误差并没有去掉，只是在两边变得相等。
+
+Use what is known
+= 利用已知的数据
+
+a heat of formation without atoms
+= 不经过原子，也能得到生成焓
+
+An isodesmic reaction also gives heats of formation. Calculate \(\Delta H\) of a balanced reaction in which every compound but one has a measured value. Then solve for the unknown one. You combine a small calculated difference with accurate measured numbers.
+= 等键反应还能给出生成焓。取一个配平的反应，其中只有一个化合物没有测量值，算出反应的 \(\Delta H\)，再解出那个未知的值。这样，你把一个算出来的小差值和准确的实测数字结合起来。
+
+For example, the calculation above gives the reaction enthalpy, and the heats of formation of ethane (−20.0) and propane (−25.0 kcal/mol) are measured. So \[\Delta_fH(\mathrm{ring})=3(-25.0)-3(-20.0)-\Delta H=-15.0-\Delta H\] With \(\Delta H=-27.5\) this gives \(+12.5\) kcal/mol. The measured heat of formation of cyclopropane is \(+12.7\).
+= 例如，上面的计算给出了反应焓，而乙烷（−20.0）和丙烷（−25.0 kcal/mol）的生成焓是测过的。所以 \[\Delta_fH(\mathrm{ring})=3(-25.0)-3(-20.0)-\Delta H=-15.0-\Delta H\] 代入 \(\Delta H=-27.5\)，得 \(+12.5\) kcal/mol。环丙烷的实测生成焓是 \(+12.7\)。
+
+Two methods, one energy
+= 两种方法，一个能量
+
+the usual recipe
+= 通常的做法
+
+The free energy has a large part, the electronic energy, that needs a good method, and small parts from the vibrations that do not. So use two methods:
+= 自由能里有一大块，就是电子能量，它需要好的方法；还有来自振动的几小块，它们不需要。所以用两种方法：
+
+Optimize with the cheap method, and calculate the vibrations with it (for example r2SCAN-3c).
+= 用便宜的方法优化，并用它计算振动（例如 r2SCAN-3c）。
+
+Take from the output the difference between \(G\) and \(E\). ORCA prints it as `G-E(el)`.
+= 从输出里取出 \(G\) 和 \(E\) 的差。ORCA 把它印成 `G-E(el)`。
+
+Calculate only the electronic energy again, at the same structure, with the good method and a large basis set.
+= 在同一个结构上，用好的方法和大基组，只把电子能量重新算一次。
+
+Add the two.
+= 把两者相加。
+
+All species of a reaction must go through the same steps.
+= 一个反应里的所有物种，都必须走同样的步骤。
+
+A test against experiment
+= 和实验对照
+
+*cis*- and *trans*-2-butene
+= *cis*- 和 *trans*-2-丁烯
+
+Both isomers can be hydrogenated to butane. The reaction releases 28.6 kcal/mol for *cis* and 27.6 for *trans*, so *trans* is more stable by 1.0 kcal/mol. Nothing cancels better than isomers of one compound: the same atoms, the same bonds, the same groups. The lab finds:
+= 两种异构体都能氢化成丁烷。反应放出的热，*cis* 是 28.6 kcal/mol，*trans* 是 27.6，所以 *trans* 稳定 1.0 kcal/mol。没有什么比同一化合物的异构体抵消得更好：同样的原子、同样的键、同样的基团。本单元的实验得到：
+
+Measured, \(H\)
+= 实测，\(H\)
+
+PBE0-D4/def2-TZVP
+= PBE0-D4/def2-TZVP
+
+The calculation is right to 0.1 kcal/mol, although the same functional has an error of 3 kcal/mol for the bond of {N2}. The accuracy belongs to the reaction and not to the method.
+= 计算准到 0.1 kcal/mol，而同一个泛函算 {N2} 的键有 3 kcal/mol 的误差。准确度属于反应，不属于方法。
+
+**“My method has an error of 3 kcal/mol, so a difference of 1 means nothing.”** The average error is for all kinds of reactions. For two isomers it is much smaller. Judge the reaction, not only the method.
+= **“我的方法有 3 kcal/mol 的误差，所以 1 的差别毫无意义。”** 平均误差是对各种各样的反应说的。对两个异构体，它小得多。要判断的是反应，而不只是方法。
+
+**“A balanced equation is enough.”** Balanced atoms are needed for any energy at all. Balanced bonds make it accurate.
+= **“方程式配平就够了。”** 原子配平，能量才谈得上。键也配平，能量才准确。
+
+**“I corrected only the product with the better method, because it was the difficult one.”** Then the difference contains two different methods, and its error is enormous.
+= **“我只用更好的方法校正了产物，因为它是难算的那个。”** 那样，差值里就混着两种不同的方法，误差极大。
+
+Balance the bonds
+= 让键配平
+
+isodesmic
+= 等键反应
+
+equal numbers of each kind of bond on both sides
+= 两边每一类键的数目相等
+
+example
+= 例子
+
+ring + n ethane -> n propane: only the strain remains
+= 环 + n 乙烷 -> n 丙烷：只剩下张力
+
+heat of formation
+= 生成焓
+
+calculate \(\Delta H\), take the other values from tables
+= 算出 \(\Delta H\)，其他的值从表里查
+
+same steps for all species
+= 所有物种用同样的步骤
+
+Is this reaction isodesmic? {CH3F} + {CH3F} -> {CH2F2} + {CH4}
+= 这个反应是等键反应吗？{CH3F} + {CH3F} -> {CH2F2} + {CH4}
+
+Yes. On the left 6 C–H and 2 C–F bonds, on the right 2 + 4 = 6 C–H and 2 C–F bonds. Its energy (about −13 kcal/mol) measures how much two fluorine atoms on the same carbon stabilize each other.
+= 是。左边有 6 根 C–H 键和 2 根 C–F 键，右边有 2 + 4 = 6 根 C–H 键和 2 根 C–F 键。它的能量（约 −13 kcal/mol）衡量同一个碳上的两个氟原子互相稳定了多少。
+
+Construct a homodesmotic reaction for the strain of cyclobutane.
+= 为环丁烷的张力设计一个同键反应（homodesmotic）。
+
+Cyclobutane + 4 ethane -> 4 propane. In general a ring with \(n\) {CH2} groups needs \(n\) ethane and gives \(n\) propane.
+= 环丁烷 + 4 乙烷 -> 4 丙烷。一般来说，有 \(n\) 个 {CH2} 的环需要 \(n\) 个乙烷，得到 \(n\) 个丙烷。
+
+Someone reports the energy of a reaction with 20 atoms from atomization energies, with a functional whose average error is 5 kcal/mol for atomization. How large could the error of the reaction energy be?
+= 有人用原子化能得出了一个有 20 个原子的反应的能量，所用的泛函算原子化时平均误差是 5 kcal/mol。反应能的误差可能有多大？
+
+If the errors were independent, about \(5\sqrt2\) or more. In practice much of it cancels, but nobody knows how much. A direct calculation of the reaction makes the cancellation explicit, and a balanced one makes it large.
+= 如果误差互相独立，大约是 \(5\sqrt2\) 或更多。实际上，其中很多会抵消，但没人知道是多少。直接计算这个反应，抵消就看得见；把键也配平，抵消就很大。
+
+// ---------- Lab 7: Test your calculations against measurements ----------
+
+Lab 7: Test your calculations against measurements
+= 实验 7：用测量值检验你的计算
+
+four programs · from 2 to 20 minutes
+= 四个程序 · 2 到 20 分钟
+
+Program 1: the spectrum of formaldehyde
+= 程序 1：甲醛的光谱
+
+The program optimizes the structure, calculates the Hessian and the intensities, and fits one scale factor.
+= 这个程序优化结构，计算 Hessian 和强度，再拟合出一个校正因子。
+
+The bond lengths agree with experiment to 0.01 Å. The C=O bond is a little too short, and its vibration has the largest error in percent, 6% too high. Both have the same cause: PBE0 makes this bond too strong.
+= 键长和实验相差在 0.01 Å 以内。C=O 键稍微偏短，它的振动的百分误差也最大，偏高 6%。两者的原因相同：PBE0 把这根键算得太强。
+
+Program 2: entropy from three formulas
+= 程序 2：用三个公式算熵
+
+Here the thermodynamics is not hidden in a library. This function contains everything:
+= 在这里，热力学没有藏在程序库里。下面这个函数就是全部：
+
+The last line for each molecule shows how the parts add up. For {CH2O} the zero-point energy adds 16.8 kcal/mol, the heat 2.4, and the entropy takes 15.6 away. So \(G\) is 3.6 kcal/mol above \(E\).
+= 每个分子的最后一行显示各部分怎样加起来。对 {CH2O}，零点能加上 16.8 kcal/mol，热加上 2.4，熵减去 15.6。所以 \(G\) 比 \(E\) 高 3.6 kcal/mol。
+
+Program 3: butane
+= 程序 3：丁烷
+
+`lab07_butane.py`, about 20 minutes
+= `lab07_butane.py`，约 20 分钟
+
+These are the numbers of section 5. The mixture depends on a free energy difference of only 0.7 kcal/mol. If the functional were wrong by 0.5, you would find between 42 and 79% *anti*. Populations are a hard test for any method, because an energy error enters through an exponential.
+= 这些就是第 5 节的数字。混合物的组成取决于一个只有 0.7 kcal/mol 的自由能差。如果泛函错了 0.5，你得到的对位交叉会在 42% 到 79% 之间。构象的占比对任何方法都是严格的考验，因为能量的误差是在指数里的。
+
+Program 4: two isomers
+= 程序 4：两种异构体
+
+`lab07_butene.py`, about 20 minutes
+= `lab07_butene.py`，约 20 分钟
+
+The heats of hydrogenation give 1.0 kcal/mol for \(H\), and the calculation 1.12. In the *cis* form two methyl groups come close to each other. This costs energy, and it makes the lowest vibration, the turning of the methyl groups, softer: 127 instead of 180 cm^-1. A softer vibration means more entropy, so the difference in \(G\) is a little smaller than in \(H\).
+= 由氢化热得到的 \(H\) 之差是 1.0 kcal/mol，计算给出 1.12。在 *cis* 形式里，两个甲基靠得很近。这要付出能量，也让最低的振动，也就是甲基的转动，变得更软：127 而不是 180 cm^-1。振动更软，熵就更大，所以 \(G\) 之差比 \(H\) 之差小一点。
+
+In ORCA
+= 在 ORCA 里
+
+the same work in one job, not run for these notes
+= 同样的工作，一个任务完成；写这份笔记时没有运行
+
+At the end of the output you find a block with the title `GIBBS FREE ENERGY`. It lists the electronic energy, the thermal and entropy terms, the final \(G\), and `G-E(el)` for the recipe of section 6. First look at `VIBRATIONAL FREQUENCIES`, and make sure that no number is negative.
+= 在输出的末尾，你会找到标题是 `GIBBS FREE ENERGY` 的一块。它列出电子能量、热的项和熵的项、最后的 \(G\)，以及第 6 节的做法要用的 `G-E(el)`。先看 `VIBRATIONAL FREQUENCIES`，确认没有一个数是负的。
+
+change one thing, predict first
+= 只改一处，先作预测
+
+In program 1, use the functional `"pbe"` with `"d4"`. Which scale factor do you expect?
+= 在程序 1 里，把泛函换成 `"pbe"`，配 `"d4"`。你预期校正因子是多少？
+
+In program 1, make the hydrogen atoms twice as heavy: after the line with `relax`, add `mol.nucprop = {"H": {"mass": 2.014}}`. Which bands move, and by how much? The structure stays the same. Why?
+= 在程序 1 里，把氢原子加重一倍：在有 `relax` 的那一行后面，加上 `mol.nucprop = {"H": {"mass": 2.014}}`。哪些谱带会移动，移动多少？结构不变。为什么？
+
+In program 2, use a pressure of 24.5 atm. By how much does \(G\) change? Compare with section 4.
+= 在程序 2 里，把压强设为 24.5 atm。\(G\) 改变多少？和第 4 节比较。
+
+In program 3, calculate the shares at 373 K instead of 298 K. Does the amount of *gauche* grow or shrink?
+= 在程序 3 里，不用 298 K，改算 373 K 时的占比。邻交叉变多还是变少？
+
+Formaldehyde, PBE0-D4
+= 甲醛，PBE0-D4
+
+0.963, mean error 72 -> 19 cm^-1
+= 0.963，平均误差 72 -> 19 cm^-1
+
+Entropy (J/(mol K))
+= 熵（J/(mol K)）
+
+191.3, 188.6, 218.5; measured 191.6, 188.8, 218.8
+= 191.3、188.6、218.5；实测 191.6、188.8、218.8
+
+Butane at 25 °C
+= 25 °C 时的丁烷
+
+*gauche* − *anti*
+= 邻交叉 − 对位交叉
+
+2-Butene
+= 2-丁烯
+
+\(H\) 1.12, \(G\) 0.84 kcal/mol; measured \(H\) 1.0
+= \(H\) 1.12，\(G\) 0.84 kcal/mol；实测 \(H\) 1.0
+
+questions about your own numbers
+= 关于你自己算出的数字
+
+The rotational entropy of {N2} contains the symmetry number 2. What would you get without it, and how could you notice the mistake?
+= {N2} 的转动熵里含有对称数 2。不用它会得到什么？你怎样才能发现这个错误？
+
+The entropy would be larger by \(R\ln2=5.8\) J/(mol K), 197.1 instead of 191.3. The comparison with the measured 191.6 shows it. Without a measured value you would not notice, so check the symmetry number that a program has used.
+= 熵会大 \(R\ln2=5.8\) J/(mol K)，是 197.1 而不是 191.3。和实测的 191.6 一比，就看出来了。没有测量值，你就发现不了，所以要检查程序用了什么对称数。
+
+For butane, \(E\), \(H\) and \(G\) of the *gauche* form differ only by 0.1 kcal/mol from one to the next. Why are the corrections so small here?
+= 对丁烷，邻交叉形式的 \(E\)、\(H\) 和 \(G\) 依次只差 0.1 kcal/mol。为什么这里的校正这么小？
+
+Both forms have the same atoms, the same bonds and nearly the same vibrations. Translation is identical and rotation nearly so. The corrections cancel almost completely, as in any comparison of conformers without a hydrogen bond.
+= 两种形式有同样的原子、同样的键，振动也几乎相同。平动完全一样，转动几乎一样。校正几乎全部抵消；没有氢键的构象互相比较时，都是这样。
+
+Estimate from the butane numbers how large the share of *gauche* is at 373 K, if \(\Delta G\) stays about 0.7 kcal/mol.
+= 用丁烷的数字估计：如果 \(\Delta G\) 仍然约为 0.7 kcal/mol，373 K 时邻交叉的占比有多大？
+
+\(RT=0.741\) kcal/mol, so \(2e^{-0.71/0.741}=0.77\) and the share is \(0.77/1.77=43\%\). Heat favors the forms that exist more than once.
+= \(RT=0.741\) kcal/mol，所以 \(2e^{-0.71/0.741}=0.77\)，占比是 \(0.77/1.77=43\%\)。升温有利于不止一个的那种形式。
+
+S. Grimme, *Chem. Eur. J.* 2012, 18, 9955 (entropy of soft vibrations); P. Pracht, F. Bohle and S. Grimme, *Phys. Chem. Chem. Phys.* 2020, 22, 7169 (CREST); measured bands, entropies and heats of formation from the NIST Chemistry WebBook. All calculated numbers were made for these notes with PBE0-D4 and def2 basis sets.
+= S. Grimme, *Chem. Eur. J.* 2012, 18, 9955（低频振动的熵）；P. Pracht, F. Bohle, S. Grimme, *Phys. Chem. Chem. Phys.* 2020, 22, 7169（CREST）；实测的谱带、熵和生成焓来自 NIST Chemistry WebBook。所有计算数字都是为这份笔记用 PBE0-D4 和 def2 基组算出的。

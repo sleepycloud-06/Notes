@@ -1,0 +1,943 @@
+// The Chinese of comp-chem/unit4-basis-sets.html: a text of the note, and below it its Chinese. See AGENTS.md, “English and Chinese”.
+
+Comp Chem · Study note · Unit 4
+= Comp Chem · 学习笔记 · 第 4 单元
+
+Unit 4: Basis Sets
+= 第 4 单元：基组
+
+Orbitals have to be drawn with something. The set of functions that a program uses for this decides how good the drawing can be and how long it takes. This unit explains why Gaussians are used, how to read names such as def2-TZVPD, how fast results converge, and which mistakes come from a set that is too small or lacks the right functions.
+= 轨道总要用某种东西来画。程序为此使用的那一套函数，决定了能画得多好，要花多久。这个单元讲为什么用高斯函数，怎样读懂 def2-TZVPD 这样的名字，结果收敛得多快，以及基组太小或缺少合适的函数时会出什么错。
+
+The blocks marked 讲解 explain each idea once more in Chinese. The numbers come from `lab04_convergence.py` and `lab04_bsse.py` in [labs/comp-chem](https://github.com/sleepycloud-06/Notes/tree/main/labs/comp-chem).
+= 标着“讲解”的方框会把每个概念再讲一遍。数字来自 [labs/comp-chem](https://github.com/sleepycloud-06/Notes/tree/main/labs/comp-chem) 里的 `lab04_convergence.py` 和 `lab04_bsse.py`。
+
+**You need** the idea of a basis from [Unit 2, section 2](https://sleepycloud-06.github.io/Notes/courses/comp-chem/unit2-quantum-mechanics.html#s2), and the variational principle.
+= **你需要**[第 2 单元第 2 节](https://sleepycloud-06.github.io/Notes/courses/comp-chem/unit2-quantum-mechanics.html#s2)里基组的概念，以及变分原理。
+
+**By the end** you can read any basis set name, choose a set for a given task, notice when diffuse functions are missing, and correct an interaction energy for borrowed functions.
+= **学完之后**，你能读懂任何基组的名字，为给定的任务选基组，看出什么时候缺了弥散函数，并为借用的函数校正相互作用能。
+
+**The idea in one line:** a basis set is a box of building blocks; more blocks give a better picture, but the right kind of block matters more than the number.
+= **一句话说完：** 基组是一盒积木；积木越多，拼出的图越好，但种类对不对比数量更要紧。
+
+**If you want only the recipe:** read section 2 and the red card of section 3.
+= **如果只想要配方：** 读第 2 节和第 3 节的红框卡片。
+
+// ---------- Why Gaussians ----------
+
+Why Gaussians
+= 为什么用高斯函数
+
+the wrong shape that everybody uses
+= 人人都在用的错误形状
+
+The right shape is too slow
+= 对的形状算得太慢
+
+tips, tails and integrals
+= 尖点、尾巴和积分
+
+An orbital in a molecule has two features that you know from hydrogen: a sharp tip at every nucleus, and an exponential tail far outside. So the natural building block is \(e^{-\zeta r}\), a **Slater function**. It has both. But a program needs the repulsion integrals \((pq|rs)\) between up to four functions on four different atoms, millions of them, and with Slater functions these are slow.
+= 分子里的轨道有两个特点，你在氢原子那里见过：每个原子核处有一个尖点，远处有一条按指数衰减的尾巴。所以最自然的积木是 \(e^{-\zeta r}\)，也就是 **Slater 函数**（Slater function）。这两个特点它都有。但是程序要算排斥积分 \((pq|rs)\)，每个积分涉及四个函数，它们最多分布在四个不同的原子上。这样的积分有几百万个，而用 Slater 函数算起来很慢。
+
+A **Gaussian**, \(e^{-\alpha r^2}\), has neither the tip nor the right tail. But it has one wonderful property. The product of two Gaussians on two atoms is a single Gaussian on a point between them.
+= **高斯函数**（Gaussian）\(e^{-\alpha r^2}\) 既没有尖点，尾巴也不对。但它有一个绝妙的性质：两个原子上的两个高斯函数相乘，结果是它们之间某一点上的一个高斯函数。
+
+atom A
+= 原子 A
+
+atom B
+= 原子 B
+
+product
+= 乘积
+
+So an integral over four centers becomes one over two centers, and this one has a simple formula. A computer does millions of them in a second. This is why nearly all programs for molecules use Gaussians.
+= 于是四个中心的积分变成两个中心的积分，而后者有简单的公式。计算机一秒钟能算几百万个。所以几乎所有计算分子的程序都用高斯函数。
+
+Glue several together
+= 把几个粘在一起
+
+contraction
+= 收缩
+
+The bad shape is repaired by using several Gaussians for one Slater function: one narrow Gaussian for the region near the nucleus, one medium, one wide.
+= 形状不好，就用几个高斯函数合起来代替一个 Slater 函数：一个窄的管原子核附近，一个中等的，一个宽的。
+
+distance from the nucleus (bohr)
+= 到原子核的距离（bohr）
+
+wavefunction
+= 波函数
+
+exact: a tip
+= 精确：有尖点
+
+sum of three Gaussians
+= 三个高斯函数之和
+
+the three pieces
+= 三个组成部分
+
+The basis set STO-3G: “a Slater-type orbital from three Gaussians”. The sum follows the exact function everywhere but at the very tip.
+= 基组 STO-3G：“用三个高斯函数拼成的 Slater 型轨道”。除了最尖的那一点，它们的和处处贴合精确的函数。
+
+The program keeps the three in a fixed ratio and treats the sum as one single building block. This is called **contraction**. The pieces are **primitives**. In a calculation only the contracted functions count as basis functions, with one free coefficient each. So a set can have good shapes and still be small.
+= 程序让这三个函数保持固定的比例，把它们的和当作一块积木。这叫**收缩**（contraction）。组成它的各个函数叫**原始高斯函数**（primitive）。计算时，只有收缩后的函数才算基函数，每个有一个可以自由变化的系数。所以一个基组可以形状很好，同时仍然很小。
+
+For the inner electrons this is ideal. The 1s orbital of carbon looks the same in every compound, so one block with six primitives is enough. The outer electrons need more freedom, and this is what the next section is about.
+= 对内层电子，这样做很理想。碳的 1s 轨道在每个化合物里都一样，所以一块由六个原始高斯函数组成的积木就够了。外层电子需要更多自由度，这是下一节的内容。
+
+**“Gaussians are used because electrons are bell-shaped.”** They are used because their integrals are fast.
+= **“用高斯函数，是因为电子的分布像钟形。”** 用它们，是因为积分算得快。
+
+**“More primitives means a larger basis set.”** Primitives inside one contraction have no freedom of their own. What counts for the quality in a molecule is the number of contracted functions.
+= **“原始高斯函数越多，基组就越大。”** 收缩在一起的原始高斯函数没有各自的自由度。对分子来说，决定质量的是收缩后的函数有多少个。
+
+**“The missing tip ruins the energy.”** It costs energy, but nearly the same amount in every compound. It cancels in differences. For properties at the nucleus, such as some magnetic ones, you need special sets.
+= **“缺了尖点，能量就毁了。”** 它确实让能量偏高，但在每个化合物里，偏高的量几乎一样，相减时就抵消了。要算原子核处的性质，例如某些磁性质，就需要专门的基组。
+
+Three make one
+= 三个合成一个
+
+Slater
+= Slater 函数
+
+\(e^{-\zeta r}\): right shape, slow integrals
+= \(e^{-\zeta r}\)：形状对，积分慢
+
+Gaussian
+= 高斯函数
+
+\(e^{-\alpha r^2}\): wrong shape, fast integrals
+= \(e^{-\alpha r^2}\)：形状不对，积分快
+
+why fast
+= 为什么快
+
+product of two Gaussians = one Gaussian between them
+= 两个高斯函数的乘积 = 它们之间的一个高斯函数
+
+several primitives in a fixed ratio = one basis function
+= 几个比例固定的原始高斯函数 = 一个基函数
+
+Multiply \(e^{-ax^2}\) by \(e^{-b(x-R)^2}\) and show that the result is a constant times one Gaussian. Where is its center?
+= 把 \(e^{-ax^2}\) 乘以 \(e^{-b(x-R)^2}\)，证明结果是一个常数乘以一个高斯函数。它的中心在哪里？
+
+Add the exponents: \(ax^2+b(x-R)^2=(a+b)x^2-2bRx+bR^2\). Complete the square with \(P=\frac{bR}{a+b}\): this equals \((a+b)(x-P)^2+\frac{ab}{a+b}R^2\). So the product is \(e^{-\frac{ab}{a+b}R^2}\,e^{-(a+b)(x-P)^2}\). The center \(P\) lies between the atoms, closer to the narrower function. The factor in front falls off quickly with the distance \(R\), so functions on distant atoms have a product of practically zero. Programs skip these integrals.
+= 把指数相加：\(ax^2+b(x-R)^2=(a+b)x^2-2bRx+bR^2\)。令 \(P=\frac{bR}{a+b}\) 来配方，它等于 \((a+b)(x-P)^2+\frac{ab}{a+b}R^2\)。所以乘积是 \(e^{-\frac{ab}{a+b}R^2}\,e^{-(a+b)(x-P)^2}\)。中心 \(P\) 在两个原子之间，更靠近较窄的那个函数。前面的因子随距离 \(R\) 很快减小，所以相距很远的原子上的函数，乘积实际上为零。程序会跳过这些积分。
+
+STO-3G gives −0.4666 hartree for hydrogen, but three free Gaussians can reach −0.4970. Why the difference?
+= 对氢原子，STO-3G 给出 −0.4666 hartree，而三个自由的高斯函数可以达到 −0.4970。为什么有差别？
+
+In STO-3G the three Gaussians were chosen to look like the Slater function with \(\zeta=1.24\), which suits hydrogen in molecules, and their ratio is fixed. They were not optimized for the energy of the free atom. A basis set is always a compromise between many situations.
+= STO-3G 里的三个高斯函数，是照着 \(\zeta=1.24\) 的 Slater 函数的样子选的，这个值适合分子里的氢；而且它们的比例是固定的。它们没有针对自由原子的能量优化过。基组总是许多种情况之间的折中。
+
+// ---------- Reading the names ----------
+
+Reading the names
+= 读懂名字
+
+def2-TZVPD, cc-pVQZ, 6-311+G(d,p)
+= def2-TZVPD、cc-pVQZ、6-311+G(d,p)
+
+Splitting the valence shell
+= 价层分裂
+
+what ζ counts
+= ζ 数的是什么
+
+When carbon forms a bond, its 2p orbital gets tighter in one compound and wider in another. A set with one fixed 2p function cannot follow. With two functions, one tight and one wide, the program can mix them in any ratio. This is a **double-zeta** set, short DZ. With three it is **triple-zeta** (TZ), with four **quadruple-zeta** (QZ). Usually only the valence shell is split, because the inner shells do not change. The letter V in names such as SVP or TZVP stands for this “valence”.
+= 碳成键时，它的 2p 轨道在有的化合物里收紧，在有的化合物里放松。只有一个固定的 2p 函数的基组，跟不上这种变化。有了一紧一松两个函数，程序就能按任意比例混合它们。这叫**双 ζ**（double-zeta）基组，简称 DZ。三个函数是**三 ζ**（triple-zeta，TZ），四个是**四 ζ**（quadruple-zeta，QZ）。通常只分裂价层，因为内层不变。SVP 或 TZVP 这类名字里的字母 V，代表的就是“价层”（valence）。
+
+1s, inner shell
+= 1s，内层
+
+one function: it hardly changes in a bond
+= 一个函数：成键时几乎不变
+
+2s, valence
+= 2s，价层
+
+two: one tight, one wide
+= 两个：一紧一松
+
+2p, valence
+= 2p，价层
+
+two of each: 2 × 3 = 6
+= 各两个：2 × 3 = 6
+
+d, polarization
+= d，极化
+
+five: they let the p orbitals bend
+= 五个：让 p 轨道能弯曲
+
+carbon in def2-SVP: 1 + 2 + 6 + 5 = 14 functions
+= def2-SVP 里的碳：1 + 2 + 6 + 5 = 14 个函数
+
+Carbon in def2-SVP. Small and large dots stand for tight and wide functions.
+= def2-SVP 里的碳。小点和大点分别代表紧的和松的函数。
+
+Bending and reaching out
+= 弯曲和向外伸展
+
+polarization and diffuse functions
+= 极化函数和弥散函数
+
+Two more kinds of functions are needed, for different reasons.
+= 还需要两种函数，理由各不相同。
+
+polarization: the orbital bends toward the bond
+= 极化：轨道偏向成键方向
+
+diffuse: room far outside
+= 弥散：给远处留出空间
+
+**Polarization functions** have a higher angular momentum than the occupied orbitals: p functions on hydrogen, d functions on carbon. Mixed in, they shift the electron cloud to one side, toward the bond. Carbon does not “use its d orbitals”. The d functions only let the p orbitals bend. No serious calculation goes without them. In a name they hide in the letter **P** (as in TZV**P**), or in brackets, as in 6-31G(d,p).
+= **极化函数**（polarization function）的角动量比占据轨道更高：氢上加 p 函数，碳上加 d 函数。混进去之后，它们把电子云推向一侧，偏向成键方向。碳并没有“用上它的 d 轨道”。d 函数只是让 p 轨道能够弯曲。任何正经的计算都少不了它们。在名字里，它们藏在字母 **P** 里（例如 TZV**P**），或者写在括号里，例如 6-31G(d,p)。
+
+**Diffuse functions** are very wide. They are needed where electrons are held loosely: anions, lone pairs in weak interactions, excited states, and properties such as the dipole moment or the polarizability. In names they appear as a final **D** (def2-TZVP**D**), as **ma-** (ma-def2-TZVP), as **aug-** (aug-cc-pVTZ), or as a plus sign (6-31**+**G).
+= **弥散函数**（diffuse function）非常宽。凡是电子被抓得很松的地方，都需要它们：阴离子、弱相互作用中的孤对电子、激发态，以及偶极矩、极化率这样的性质。在名字里，它们是末尾的 **D**（def2-TZVP**D**）、**ma-**（ma-def2-TZVP）、**aug-**（aug-cc-pVTZ），或者一个加号（6-31**+**G）。
+
+Three families
+= 三大家族
+
+which name belongs to whom
+= 哪个名字属于哪一家
+
+Family
+= 系列
+
+Double ζ
+= 双 ζ
+
+Triple ζ
+= 三 ζ
+
+Quadruple ζ
+= 四 ζ
+
+With diffuse functions
+= 带弥散函数
+
+Ahlrichs (def2)
+= Ahlrichs（def2）
+
+def2-SVP
+= def2-SVP
+
+def2-TZVP
+= def2-TZVP
+
+def2-QZVP
+= def2-QZVP
+
+def2-TZVPD, ma-def2-TZVP
+= def2-TZVPD、ma-def2-TZVP
+
+Dunning (cc)
+= Dunning（cc）
+
+cc-pVDZ
+= cc-pVDZ
+
+cc-pVTZ
+= cc-pVTZ
+
+cc-pVQZ
+= cc-pVQZ
+
+aug-cc-pVTZ
+= aug-cc-pVTZ
+
+Pople
+= Pople
+
+**def2** sets were made for Hartree–Fock and DFT and cover the whole periodic table to radon. They are the best default for DFT. This course uses them.
+= **def2** 系列是为 Hartree–Fock 和 DFT 设计的，覆盖整个周期表，直到氡。做 DFT，它们是最好的默认选择。这门课就用它们。
+
+**Dunning** sets are “correlation consistent”: each step up adds all functions that bring about the same amount of correlation energy. Use them for coupled cluster and for extrapolation.
+= **Dunning** 系列是“相关一致”（correlation consistent）的：每升一级，就把对相关能贡献差不多大的函数全部加上。做耦合簇和外推时用它们。
+
+**Pople** sets, such as 6-31G(d), fill the older literature. Read “6-31G” as: six primitives for the core, a valence shell split into three and one. You should know them, but there are better choices of the same size today.
+= **Pople** 系列，例如 6-31G(d)，在老文献里到处都是。“6-31G”要这样读：内层用六个原始高斯函数，价层分成三个和一个。你要看得懂它们，但今天同样大小的基组有更好的选择。
+
+How many basis functions does benzene have in def2-TZVP?
+= 用 def2-TZVP，苯有多少个基函数？
+
+In def2-TZVP a carbon atom has 31 functions and a hydrogen atom 6. Benzene has 6 × 31 + 6 × 6 = **222** functions, for only 21 occupied orbitals. In def2-SVP it is 6 × 14 + 6 × 5 = 114, and in def2-QZVP 6 × 57 + 6 × 30 = 522.
+= 在 def2-TZVP 里，一个碳原子有 31 个函数，一个氢原子有 6 个。苯有 6 × 31 + 6 × 6 = **222** 个函数，而占据轨道只有 21 个。用 def2-SVP 是 6 × 14 + 6 × 5 = 114 个，用 def2-QZVP 是 6 × 57 + 6 × 30 = 522 个。
+
+**“The star in `6-31G*` and the plus in `6-31+G` mean the same: better.”** The star adds polarization, the plus adds diffuse functions. An anion needs the plus, a bond angle needs the star.
+= **“`6-31G*` 的星号和 `6-31+G` 的加号是一个意思：更好。”** 星号加的是极化函数，加号加的是弥散函数。阴离子需要加号，键角需要星号。
+
+**“def2-TZVP is always better than def2-SVPD.”** For a neutral reaction yes, for an anion no. See the next section.
+= **“def2-TZVP 总比 def2-SVPD 好。”** 对中性的反应是这样，对阴离子不是。见下一节。
+
+**“D at the end means dispersion.”** In a basis set name it means diffuse. Dispersion corrections are written as D3 or D4 and belong to the functional.
+= **“末尾的 D 表示色散（dispersion）。”** 在基组的名字里，它表示弥散（diffuse）。色散校正写作 D3 或 D4，属于泛函。
+
+Kinds of functions
+= 函数的种类
+
+2, 3, 4 sizes for each valence orbital
+= 每个价轨道有 2、3、4 种大小
+
+polarization: lets orbitals bend; always needed
+= 极化：让轨道能弯曲；总是需要
+
+D, ma-, aug-, +
+= D、ma-、aug-、+
+
+diffuse: room for loosely held electrons
+= 弥散：给抓得很松的电子留空间
+
+Default choices for DFT
+= DFT 的默认选择
+
+quick look, first structure
+= 先看一眼、初步结构
+
+standard
+= 标准
+
+near the limit
+= 接近极限
+
+anion, weak interaction, dipole, excited state
+= 阴离子、弱相互作用、偶极矩、激发态
+
+add diffuse functions: def2-TZVPD
+= 加弥散函数：def2-TZVPD
+
+Take these names apart: (a) aug-cc-pVQZ; (b) 6-311+G(2d,p); (c) def2-SVP.
+= 拆解这些名字：(a) aug-cc-pVQZ；(b) 6-311+G(2d,p)；(c) def2-SVP。
+
+(a) Dunning set, correlation consistent, polarized, valence quadruple-zeta, augmented with diffuse functions. (b) Pople set: six primitives for the core, valence split three ways (3, 1 and 1 primitives), diffuse functions on the heavy atoms, two sets of d functions on heavy atoms and one set of p on hydrogen. (c) Ahlrichs set, split valence (double-zeta) with polarization.
+= (a) Dunning 系列，相关一致，带极化函数，价层四 ζ，另加弥散函数。(b) Pople 系列：内层用六个原始高斯函数，价层分成三份（3、1 和 1 个原始高斯函数），重原子上有弥散函数，重原子上有两组 d 函数，氢上有一组 p 函数。(c) Ahlrichs 系列，价层分裂（双 ζ），带极化函数。
+
+Which extra functions matter most for each job? (a) the bond angle in water; (b) the electron affinity of chlorine; (c) the interaction of two methane molecules; (d) the energy of cis- and trans-2-butene.
+= 下面每项任务，哪种附加的函数最要紧？(a) 水的键角；(b) 氯的电子亲和能；(c) 两个甲烷分子的相互作用；(d) 顺-2-丁烯和反-2-丁烯的能量。
+
+(a) Polarization: d functions on oxygen and p functions on hydrogen. (b) Diffuse functions, since {Cl-} holds its last electron loosely. (c) Both: attraction between distant molecules needs room far outside. (d) A normal triple-zeta set with polarization is enough. The two molecules are neutral and similar, and most errors cancel.
+= (a) 极化函数：氧上的 d 函数和氢上的 p 函数。(b) 弥散函数，因为 {Cl-} 对最后一个电子抓得很松。(c) 两种都要：相距较远的分子要互相吸引，远处就得有空间。(d) 带极化函数的普通三 ζ 基组就够了。两个分子都是中性的，又很相似，大部分误差会抵消。
+
+How many functions does a glucose molecule, {C6H12O6}, have in def2-TZVP? Oxygen has 31 like carbon.
+= 用 def2-TZVP，葡萄糖分子 {C6H12O6} 有多少个函数？氧和碳一样，有 31 个。
+
+12 × 31 + 12 × 6 = **444**. A DFT energy of this size takes minutes on a laptop, a CCSD(T) energy would take weeks.
+= 12 × 31 + 12 × 6 = **444**。这样大小的 DFT 能量，笔记本电脑几分钟就能算完，CCSD(T) 能量则要几个星期。
+
+// ---------- How large is large enough ----------
+
+How large is large enough
+= 多大才够大
+
+convergence, cost, and the reaction that needs room
+= 收敛、代价，以及需要空间的反应
+
+Two speeds of convergence
+= 两种收敛速度
+
+Hartree–Fock and DFT fast, correlation slowly
+= Hartree–Fock 和 DFT 快，相关能慢
+
+Take water and enlarge the basis set step by step. The Hartree–Fock energy and the correlation energy behave very differently.
+= 拿水分子来，一步一步加大基组。Hartree–Fock 能量和相关能的表现很不一样。
+
+cc-pVDZ (24)
+= cc-pVDZ (24)
+
+cc-pVTZ (58)
+= cc-pVTZ (58)
+
+cc-pVQZ (115)
+= cc-pVQZ (115)
+
+basis set (number of functions for water)
+= 基组（水的函数个数）
+
+missing energy (kcal/mol)
+= 还差的能量（kcal/mol）
+
+correlation energy
+= 相关能
+
+Hartree–Fock energy
+= Hartree–Fock 能量
+
+`lab04_convergence.py`. The values are measured from the limit of an infinitely large basis set.
+= `lab04_convergence.py`。数值都从无限大基组的极限算起。
+
+The Hartree–Fock part is almost complete with quadruple-zeta. The correlation part still misses 9 kcal/mol there. The reason is a kink. Where two electrons meet, the exact wavefunction has a sharp dent, and products of smooth orbitals cannot form it. They need functions of higher and higher angular momentum to come close, and the error shrinks only as \(1/X^3\), where \(X=2,3,4\) for DZ, TZ, QZ.
+= 用四 ζ 时，Hartree–Fock 部分几乎已经完整，相关能部分却还差 9 kcal/mol。原因是一道折痕。两个电子相遇的地方，精确的波函数有一个尖锐的凹陷，光滑轨道的乘积拼不出它。要接近它，需要角动量越来越高的函数，而误差只按 \(1/X^3\) 减小，其中 DZ、TZ、QZ 对应 \(X=2,3,4\)。
+
+This slowness can be turned into a tool. If you know how the error falls, two calculations are enough to guess the limit:
+= 这种缓慢也可以变成工具。知道了误差怎样减小，两次计算就足以估出极限：
+
+\(E_\infty\approx\frac{X^3E_X-Y^3E_Y}{X^3-Y^3}\), for correlation energies, with neighboring sizes such as \(X=4\) and \(Y=3\)
+= \(E_\infty\approx\frac{X^3E_X-Y^3E_Y}{X^3-Y^3}\)，用于相关能，取相邻的两级，例如 \(X=4\) 和 \(Y=3\)
+
+DFT has no such problem. Its energy depends on the density, which is smooth between the electrons, and it converges as fast as Hartree–Fock. A triple-zeta set is therefore good enough for most DFT work, and a quadruple-zeta set is practically the limit.
+= DFT 没有这个问题。它的能量取决于密度，而密度在电子之间是光滑的，所以它收敛得和 Hartree–Fock 一样快。因此，三 ζ 基组对大多数 DFT 工作已经够好，四 ζ 基组实际上就是极限。
+
+Extrapolate the correlation energy of water
+= 外推水的相关能
+
+From the lab: −0.27507 hartree with cc-pVTZ and −0.29500 with cc-pVQZ. Then \[E_\infty=\frac{64(-0.29500)-27(-0.27507)}{64-27}=-0.3095\,\mathrm{hartree}\] The step from QZ to the limit is another 9 kcal/mol, for the price of a pocket calculator.
+= 实验 4 给出：cc-pVTZ 是 −0.27507 hartree，cc-pVQZ 是 −0.29500。于是 \[E_\infty=\frac{64(-0.29500)-27(-0.27507)}{64-27}=-0.3095\,\mathrm{hartree}\] 从 QZ 到极限还有 9 kcal/mol，而代价只是按几下计算器。
+
+Differences converge faster than totals
+= 差值比总能量收敛得快
+
+what a reaction energy needs
+= 反应能需要什么
+
+A total energy in a small set is wrong by dozens of kcal/mol. A reaction energy is not, because the errors cancel. This is PBE0 for adding hydrogen to ethylene, {C2H4} + {H2} -> {C2H6}:
+= 小基组算出的总能量会差几十 kcal/mol。反应能却不会，因为误差抵消了。下面是用 PBE0 算的乙烯加氢，{C2H4} + {H2} -> {C2H6}：
+
+Basis set
+= 基组
+
+Total energy of {C2H4} (hartree)
+= {C2H4} 的总能量（hartree）
+
+Reaction energy (kcal/mol)
+= 反应能（kcal/mol）
+
+From SVP to QZVP the total energy still falls by 58 kcal/mol, but the reaction energy changes by only 3. With TZVP it is converged. STO-3G is useless even for differences. Its functions are too stiff to follow the change from a double to a single bond.
+= 从 SVP 到 QZVP，总能量还要降 58 kcal/mol，反应能却只变 3。用 TZVP 它就收敛了。STO-3G 连算差值也没用。它的函数太死板，跟不上从双键到单键的变化。
+
+When the size does not help
+= 加大也没用的时候
+
+an anion in a tight box
+= 关在小盒子里的阴离子
+
+Now a reaction with anions: methanol gives its proton to hydroxide.
+= 现在看一个有阴离子的反应：甲醇把质子给氢氧根。
+
+def2-SVPD
+= def2-SVPD
+
+def2-TZVPD
+= def2-TZVPD
+
+converged value
+= 收敛值
+
+no diffuse functions
+= 不带弥散函数
+
+with diffuse functions
+= 带弥散函数
+
+CH<tspan dy="3.1" font-size="9.5">3</tspan><tspan dy="-3.1">OH + OH</tspan><tspan dy="-4.6" font-size="9.5">−</tspan><tspan dy="4.6"> → CH</tspan><tspan dy="3.1" font-size="9.5">3</tspan><tspan dy="-3.1">O</tspan><tspan dy="-4.6" font-size="9.5">−</tspan><tspan dy="4.6"> + H</tspan><tspan dy="3.1" font-size="9.5">2</tspan><tspan dy="-3.1">O, energy in kcal/mol (PBE0)</tspan>
+= CH<tspan dy="3.1" font-size="9.5">3</tspan><tspan dy="-3.1">OH + OH</tspan><tspan dy="-4.6" font-size="9.5">−</tspan><tspan dy="4.6"> → CH</tspan><tspan dy="3.1" font-size="9.5">3</tspan><tspan dy="-3.1">O</tspan><tspan dy="-4.6" font-size="9.5">−</tspan><tspan dy="4.6"> + H</tspan><tspan dy="3.1" font-size="9.5">2</tspan><tspan dy="-3.1">O，能量（kcal/mol，PBE0）</tspan>
+
+Without diffuse functions even the quadruple-zeta set is wrong by 5 kcal/mol. With them, the small set def2-SVPD is as good as converged. The hydroxide ion is small, and its extra electron needs a lot of room. A set without diffuse functions locks it into too small a space and makes {OH-} look much less stable than it is. So the reaction that removes it seems far too favorable. In {CH3O-} the charge can spread out more, so the error is smaller there, and nothing cancels.
+= 没有弥散函数，连四 ζ 基组也差 5 kcal/mol。有了它们，小基组 def2-SVPD 就几乎等于收敛了。氢氧根离子很小，多出来的那个电子需要很大的空间。没有弥散函数的基组把它关在太小的空间里，使 {OH-} 看起来远不如实际稳定。于是消耗它的反应显得过分有利。在 {CH3O-} 里，电荷可以散得更开，所以那里的误差较小，两边抵消不了。
+
+The lesson is worth more than any table: **ask what the electrons need, and then choose the functions.** More functions of the wrong kind do not help.
+= 这条教训比任何表格都有用：**先问电子需要什么，再选函数。** 种类不对的函数，加再多也没用。
+
+The price
+= 代价
+
+time against size
+= 时间和大小
+
+A larger set costs time in two ways: more integrals, and larger matrices. For the water molecule the CCSD(T) step from triple to quadruple zeta took ten times longer in the lab. For DFT the step from SVP to TZVP costs about a factor of 5, and from TZVP to QZVP another factor of 10.
+= 更大的基组从两方面多花时间：积分更多，矩阵也更大。在实验 4 里，水分子的 CCSD(T) 从三 ζ 换成四 ζ，要花十倍的时间。对 DFT，从 SVP 到 TZVP 大约是 5 倍，从 TZVP 到 QZVP 又是 10 倍。
+
+This suggests a division of labor that everybody uses. Structures are forgiving, so optimize them with a moderate set. Then calculate one final energy at this structure with a large one. This is written with two slashes, for example PBE0-D4/def2-QZVP//PBE0-D4/def2-TZVP, energy first, structure second.
+= 由此得出一种大家都用的分工。结构对基组不挑剔，所以用中等的基组来优化。然后在这个结构上，用大基组算一次最终的能量。写的时候用两条斜杠，例如 PBE0-D4/def2-QZVP//PBE0-D4/def2-TZVP，能量在前，结构在后。
+
+**“The energy got lower, so the result is better.”** The total energy always falls. Look at the difference you want.
+= **“能量更低了，所以结果更好。”** 总能量总是会降的。要看你关心的那个差值。
+
+**“I use quadruple zeta, so I need no diffuse functions.”** Look at the anion again.
+= **“我用了四 ζ，所以不需要弥散函数。”** 再看看那个阴离子。
+
+**“Diffuse functions are always good.”** In large molecules the wide functions of neighboring atoms become nearly the same, and the program has trouble telling them apart. The SCF then converges badly. Add them where they are needed.
+= **“弥散函数总是好的。”** 在大分子里，相邻原子上的宽函数变得几乎一样，程序很难把它们区分开。SCF 就收敛不好。只在需要的地方加。
+
+Convergence
+= 收敛
+
+HF and DFT
+= HF 和 DFT
+
+fast; TZ is good, QZ is the limit
+= 快；TZ 就好，QZ 是极限
+
+correlation
+= 相关能
+
+slow, error falls as \(1/X^3\); extrapolate
+= 慢，误差按 \(1/X^3\) 减小；要外推
+
+test
+= 检验
+
+does the **difference** still change?
+= **差值**还在变吗？
+
+The anion test
+= 阴离子检验
+
+rule
+= 规则
+
+anion in the reaction -> diffuse functions
+= 反应里有阴离子 -> 加弥散函数
+
+notation
+= 写法
+
+energy method // structure method
+= 能量的方法 // 结构的方法
+
+CCSD correlation energies of a molecule are −0.812 (cc-pVTZ) and −0.866 (cc-pVQZ) hartree. Estimate the limit, and say how much QZ still misses.
+= 某分子的 CCSD 相关能是 −0.812（cc-pVTZ）和 −0.866（cc-pVQZ）hartree。估计极限，并说出 QZ 还差多少。
+
+\(\frac{64(-0.866)-27(-0.812)}{37}=-0.9054\) hartree. QZ misses 0.039 hartree, or 25 kcal/mol. In a reaction energy only a small part of this remains, but it shows why coupled cluster results are always extrapolated.
+= \(\frac{64(-0.866)-27(-0.812)}{37}=-0.9054\) hartree。QZ 还差 0.039 hartree，即 25 kcal/mol。在反应能里，这只剩下一小部分，但它说明了耦合簇的结果为什么总要外推。
+
+The electron affinity of fluorine in the lab is 1.25 eV with def2-SVP, 2.66 with TZVP, 3.00 with QZVP and 3.36 with SVPD. The converged PBE0 value is 3.24 and the measured one 3.40. Which set gives the best agreement with experiment, and is it the best set?
+= 在实验 4 里，氟的电子亲和能用 def2-SVP 是 1.25 eV，用 TZVP 是 2.66，用 QZVP 是 3.00，用 SVPD 是 3.36。PBE0 的收敛值是 3.24，测量值是 3.40。哪个基组和测量值最吻合？它就是最好的基组吗？
+
+def2-SVPD is closest to experiment, but partly by luck. It lies 0.12 eV above the converged value, because the neutral atom is described less well than the ion. The honest result of PBE0 is 3.24. A basis set should be judged against the limit of the same method, not against experiment.
+= def2-SVPD 离测量值最近，但有一部分是运气。它比收敛值高 0.12 eV，因为中性原子描述得不如离子好。PBE0 真正的结果是 3.24。评判一个基组，要和同一种方法的极限比，而不是和测量值比。
+
+You compare two neutral isomers with 30 atoms each. A colleague insists on def2-QZVP for the optimization. What do you say?
+= 你比较两个中性的异构体，各有 30 个原子。一位同事坚持要用 def2-QZVP 优化。你怎么说？
+
+The structure hardly changes from TZVP to QZVP, and the optimization would take ten times longer. Optimize with def2-TZVP, or even with a good small set, and spend the time on one final energy with the large set.
+= 从 TZVP 到 QZVP，结构几乎不变，优化却要花十倍的时间。用 def2-TZVP 优化就行，甚至用一个好的小基组也行；把时间花在最后用大基组算的那一次能量上。
+
+// ---------- Borrowed functions ----------
+
+Borrowed functions
+= 借来的函数
+
+why weak interactions look too strong
+= 弱相互作用为什么看起来太强
+
+An unfair comparison
+= 不公平的比较
+
+basis set superposition error
+= 基组叠加误差
+
+You want to know how strongly two water molecules attract each other. The obvious way is to subtract: \[\Delta E=E(\mathrm{dimer})-2\,E(\mathrm{molecule})\]
+= 你想知道两个水分子互相吸引得有多强。最直接的办法是相减：\[\Delta E=E(\mathrm{dimer})-2\,E(\mathrm{molecule})\]
+
+There is a trap in it. In the dimer the electrons of the left molecule can also use the basis functions that sit on the right one. If the set is small, they gladly do so, because every additional function lowers the energy. The separate molecule does not have this help. So the dimer comes out too low, and the attraction too strong. This is the **basis set superposition error**, BSSE.
+= 这里有个陷阱。在二聚体里，左边分子的电子也能使用右边分子上的基函数。如果基组小，它们很乐意这样做，因为每多一个函数，能量就低一些。单独的分子没有这个帮助。于是二聚体的能量偏低，吸引显得太强。这就是**基组叠加误差**（basis set superposition error，BSSE）。
+
+dimer: both use
+= 二聚体：双方都用
+
+both sets
+= 两套函数
+
+one molecule alone:
+= 单独一个分子：
+
+fewer functions, unfair
+= 函数更少，不公平
+
+with ghost functions:
+= 加上鬼函数：
+
+fair
+= 公平
+
+The error is not a small detail. For the water dimer with def2-SVP the simple difference is −8.5 kcal/mol. The best value is −5.0.
+= 这个误差不是小事。水二聚体用 def2-SVP，直接相减得 −8.5 kcal/mol。最好的值是 −5.0。
+
+The repair
+= 补救办法
+
+counterpoise correction
+= counterpoise 校正
+
+The idea of Boys and Bernardi is simple: give each molecule the same help when you calculate it alone. Put the basis functions of the partner at their place, but without nuclei and electrons. These are called **ghost atoms**. Then subtract like from like:
+= Boys 和 Bernardi 的想法很简单：单独计算每个分子时，给它同样的帮助。把对方的基函数放在原来的位置，但不放原子核和电子。这叫**鬼原子**（ghost atom）。然后让条件相同的能量相减：
+
+The upper index says which basis functions are used: in all three calculations those of the whole dimer.
+= 上标说明用了哪些基函数：三次计算用的都是整个二聚体的基函数。
+
+def2 basis set
+= def2 基组
+
+interaction energy (kcal/mol)
+= 相互作用能（kcal/mol）
+
+as calculated
+= 未校正
+
+corrected
+= 校正后
+
+`lab04_bsse.py`, PBE0-D4 for the water dimer.
+= `lab04_bsse.py`，用 PBE0-D4 算水二聚体。
+
+The corrected values hardly depend on the basis set. The uncorrected ones slowly come to the same limit from below. For a DFT calculation with a quadruple-zeta set, or a triple-zeta set with diffuse functions, the error is only one or two tenths, and you may forget it. For a double-zeta set it is as large as the effect itself.
+= 校正后的值几乎不随基组变化。没校正的值从下方慢慢趋近同一个极限。DFT 用四 ζ 基组，或者用带弥散函数的三 ζ 基组，误差只有 0.1 到 0.2，可以不管。用双 ζ 基组，误差和效应本身差不多大。
+
+The same error inside a molecule
+= 分子内部的同一种误差
+
+hidden and harder to repair
+= 看不见，也更难补救
+
+Two parts of one large molecule can borrow from each other in the same way. A folded chain then looks more stable than a stretched one, only because in the folded form distant parts come close and share functions. There is no clean way to put in ghost atoms here. The remedy is a larger basis set, or a method with a built-in correction. The composite methods of the next section have one.
+= 一个大分子的两个部分也会这样互相借用。于是折叠的链看起来比伸展的更稳定，而原因只是折叠时相距很远的部分靠近了，共用了函数。这里没有干净的办法放进鬼原子。补救的办法是更大的基组，或者内置了校正的方法。下一节的复合方法就有这种校正。
+
+**“BSSE is an attraction.”** It is an artifact of the calculation. It disappears in a complete basis set.
+= **“BSSE 是一种吸引力。”** 它是计算造成的假象。在完备的基组里它就消失了。
+
+**“The corrected value is always closer to the truth.”** It removes one error. With a small set the interaction can then be too weak, because the functions are still poor. Compare MP2 with def2-SVP in the lab: −7.4 before, −4.3 after, and the limit is close to −5.
+= **“校正后的值总是更接近真值。”** 它只去掉一个误差。用小基组时，相互作用反而可能变得太弱，因为函数本身仍然不好。看实验 4 里用 def2-SVP 的 MP2：校正前 −7.4，校正后 −4.3，而极限接近 −5。
+
+**“I need it for every reaction.”** For breaking a covalent bond it is small compared with other errors. It matters when the energy itself is only a few kcal/mol.
+= **“每个反应都需要它。”** 断开共价键时，它比其他误差小。只有当能量本身只有几 kcal/mol 时，它才要紧。
+
+Borrowing
+= 借用
+
+error
+= 误差
+
+the dimer uses the functions of both, the single molecule does not
+= 二聚体用了双方的函数，单个分子没有
+
+effect
+= 影响
+
+attraction too strong, most of all in small sets
+= 吸引太强，小基组尤其严重
+
+repair
+= 补救
+
+calculate each molecule with the ghost functions of the other
+= 计算每个分子时，带上对方的鬼函数
+
+Water dimer, PBE0-D4
+= 水二聚体，PBE0-D4
+
+−8.5 raw, −5.7 corrected
+= 未校正 −8.5，校正后 −5.7
+
+−5.5 raw, −5.3 corrected
+= 未校正 −5.5，校正后 −5.3
+
+double-zeta: always correct; QZ or TZ with diffuse: may be ignored
+= 双 ζ：一定要校正；QZ，或 TZ 加弥散：可以不管
+
+How many single-point calculations does a counterpoise-corrected interaction energy need, and which basis functions does each one use?
+= 一个经 counterpoise 校正的相互作用能，需要几次单点计算？每次用哪些基函数？
+
+Three: the dimer, molecule A with the ghost functions of B, and molecule B with the ghost functions of A. All three have the same number of basis functions. If you also want to know how much energy it costs to bend the molecules into the shape they have in the dimer, you need two more for each molecule.
+= 三次：二聚体，带着 B 的鬼函数的分子 A，带着 A 的鬼函数的分子 B。三次的基函数个数相同。如果还想知道，把分子弯成它在二聚体里的形状要花多少能量，每个分子还要再算两次。
+
+In which direction does BSSE shift the calculated distance between two weakly bound molecules?
+= BSSE 会让算出的两个弱结合分子之间的距离往哪个方向偏？
+
+It makes the distance too short. Closer together the molecules can borrow more, so the error acts like an additional attraction that pulls them together.
+= 它使距离偏短。靠得越近，两个分子能借用的越多，所以这个误差就像一份额外的吸引力，把它们拉到一起。
+
+A paper reports the binding of a drug to a small model of its receptor, −32 kcal/mol, with B3LYP/6-31G(d) and no corrections. Name two errors and their directions.
+= 一篇论文报告，某药物和它受体的一个小模型的结合能是 −32 kcal/mol，用的是 B3LYP/6-31G(d)，没有任何校正。说出两个误差和它们的方向。
+
+BSSE makes the binding too strong in this small double-zeta set. The missing dispersion correction makes it too weak, because B3LYP knows nothing of this attraction (Unit 6). The two errors partly cancel, and nobody knows how well. This is a typical “right for the wrong reason” setup.
+= 在这个小的双 ζ 基组里，BSSE 使结合太强。缺少色散校正使结合太弱，因为 B3LYP 对这种吸引一无所知（第 6 单元）。两个误差部分抵消，抵消得怎样，没人知道。这是典型的“歪打正着”的做法。
+
+// ---------- Heavy atoms and shortcuts ----------
+
+Heavy atoms and shortcuts
+= 重原子和捷径
+
+doing less without losing much
+= 少算一些，又不损失多少
+
+Replace the core
+= 把内层换掉
+
+effective core potentials
+= 有效核势
+
+Platinum has 78 electrons, and 60 of them sit in inner shells that take no part in any chemistry. An **effective core potential** (ECP) replaces them. The nucleus and the inner electrons become one object with a fitted potential, and only the outer 18 electrons are calculated.
+= 铂有 78 个电子，其中 60 个在内层，不参与任何化学。**有效核势**（effective core potential，ECP）代替它们。原子核和内层电子合成一个整体，带着一个拟合出来的势，只计算外面的 18 个电子。
+
+all 78 electrons
+= 全部 78 个电子
+
+core
+= 有效
+
+potential
+= 核势
+
+only the outer 18
+= 只算外面的 18 个
+
+fewer electrons
+= 要处理的电子更少；
+
+to treat; relativity
+= 相对论效应
+
+is built in
+= 已包含在内
+
+This saves time, but it has a second advantage. The inner electrons of heavy atoms move at a good fraction of the speed of light, and this changes their orbitals and, through them, the outer ones. This is a **relativistic effect**. It makes gold yellow and mercury liquid. The potentials were fitted to relativistic calculations, so the effect is built in.
+= 这样省时间，但它还有第二个好处。重原子的内层电子跑得很快，和光速相比已经不小，这改变了它们的轨道，又通过它们改变了外层轨道。这叫**相对论效应**（relativistic effect）。金是黄色的，汞是液体，都是因为它。这些势是对照相对论计算拟合出来的，所以这个效应已经包含在内。
+
+The def2 sets use an ECP for all elements beyond krypton, from rubidium on. ORCA adds it automatically with the basis set. In PySCF you must ask for it with `ecp="def2-tzvp"`. If you forget it, the outer functions meet a bare nucleus, and the energy is nonsense.
+= 对氪之后的所有元素，也就是从铷开始，def2 基组都用 ECP。ORCA 会随基组自动加上它。在 PySCF 里，你必须用 `ecp="def2-tzvp"` 写明。忘了写，外层的函数就会面对一个赤裸的原子核，算出的能量毫无意义。
+
+Fit the density
+= 拟合密度
+
+RI, also called density fitting
+= RI，也叫密度拟合
+
+The slow part of a calculation are the integrals over four functions. The products \(\chi_p\chi_q\) in them are charge clouds, and most of these clouds look alike. So one describes them approximately with a second, helper set of functions, the **auxiliary basis**. Four-center integrals become three-center ones. This trick is called **density fitting** or **RI** (resolution of the identity). It is 5 to 50 times faster, and the error is about 0.01 to 0.1 kcal/mol in relative energies.
+= 计算里最慢的部分是四个函数的积分。其中的乘积 \(\chi_p\chi_q\) 是一团团电荷云，而这些云大多很相似。所以可以用第二套起辅助作用的函数近似地描述它们，这就是**辅助基组**（auxiliary basis）。四中心积分于是变成三中心积分。这个技巧叫**密度拟合**（density fitting）或 **RI**（resolution of the identity）。它快 5 到 50 倍，相对能量的误差约为 0.01 到 0.1 kcal/mol。
+
+You will see it in ORCA outputs, because recent versions use it by default: RI-J for functionals without exact exchange, and RIJCOSX for hybrids. The helper set is called `def2/J`. In PySCF you add `.density_fit()`. Two calculations should agree in this setting before you compare their energies. This is one of the small differences between programs that appear in the fifth decimal.
+= 你会在 ORCA 的输出里看到它，因为新版本默认就用：没有精确交换的泛函用 RI-J，杂化泛函用 RIJCOSX。辅助基组叫 `def2/J`。在 PySCF 里，要加上 `.density_fit()`。比较两次计算的能量之前，这个设置应该一致。不同程序之间出现在第五位小数上的那些小差别，有一个就来自这里。
+
+Packages that fit together
+= 配好的套餐
+
+composite methods
+= 复合方法
+
+A small basis set has errors, and many of them are systematic. One can take a modest set, adjust it to one functional, and add small corrections for what is left: one for dispersion, one for borrowed functions. Such a package is a **composite method**. Its name ends in **3c**, for three corrections.
+= 小基组有误差，而其中许多是系统性的。可以取一个中等大小的基组，针对一个泛函调好，再为剩下的误差加上小的校正：一个管色散，一个管借用的函数。这样一份套餐叫**复合方法**（composite method）。它的名字以 **3c** 结尾，意思是三个校正（three corrections）。
+
+Method
+= 方法
+
+Basis inside
+= 内置的基组
+
+Good for
+= 适用于
+
+triple-zeta, modified
+= 三 ζ，经过改良
+
+structures, reaction energies, up to a few hundred atoms; the best first choice
+= 结构、反应能，最多几百个原子；最好的首选
+
+the older relative, also good
+= 较老的同类，也不错
+
+small, with core potentials for all atoms
+= 小，所有原子都用核势
+
+barriers and weak interactions at low cost
+= 低成本地算能垒和弱相互作用
+
+very small
+= 非常小
+
+very large systems, first structures
+= 非常大的体系、初步结构
+
+You must not add a basis set or a D4 keyword to such a method. Everything is inside. This is also the reason why these methods are safe for beginners. There is less to get wrong.
+= 用这样的方法时，不要再加基组或 D4 关键词。一切都在里面了。这也是它们对初学者很安全的原因：能弄错的地方更少。
+
+**“An ECP is a cruder approximation, so all electrons are better.”** For chemistry the ECP is usually the better choice for heavy atoms, because a normal all-electron calculation leaves out relativity.
+= **“ECP 是更粗糙的近似，所以算全部电子更好。”** 对化学来说，重原子通常用 ECP 更好，因为普通的全电子计算没有考虑相对论效应。
+
+**“def2/J is a second, larger basis set for my molecule.”** It only fits charge clouds. The orbitals do not use it.
+= **“def2/J 是给我的分子用的第二个、更大的基组。”** 它只用来拟合电荷云。轨道不用它。
+
+**“r2SCAN-3c def2-QZVP must be better than r2SCAN-3c.”** The corrections were fitted to the built-in set. With another one they are wrong.
+= **“r2SCAN-3c def2-QZVP 一定比 r2SCAN-3c 好。”** 那些校正是针对内置的基组拟合的。换一个基组，它们就不对了。
+
+Heavy atoms
+= 重原子
+
+replaces core electrons; contains relativity
+= 代替内层电子；包含相对论效应
+
+def2
+= def2
+
+ECP from Rb on
+= 从 Rb 开始用 ECP
+
+write `ecp="def2-tzvp"` yourself
+= 要自己写上 `ecp="def2-tzvp"`
+
+Faster
+= 更快
+
+RI, density fitting
+= RI、密度拟合
+
+helper set fits charge clouds; 5 to 50 times faster
+= 辅助基组拟合电荷云；快 5 到 50 倍
+
+complete package: add nothing
+= 完整的套餐：什么都别加
+
+How many electrons are calculated for {PtCl4^2-} with def2-TZVP and its ECP? For how many of them does the program need orbitals?
+= {PtCl4^2-} 用 def2-TZVP 和它的 ECP，要计算多少个电子？程序需要多少个轨道来放它们？
+
+Platinum brings 18 electrons, four chlorine atoms bring 4 × 17 = 68, and the charge adds 2. That makes 88 electrons in 44 orbitals. Without the ECP there would be 148.
+= 铂带来 18 个电子，四个氯原子带来 4 × 17 = 68 个，电荷再加 2 个。一共 88 个电子，占 44 个轨道。不用 ECP 的话，就是 148 个。
+
+Iodine has 53 electrons and an ECP that replaces 28. Why is this better than replacing 46 and keeping only the seven valence electrons?
+= 碘有 53 个电子，它的 ECP 代替其中 28 个。为什么这比代替 46 个、只留下七个价电子更好？
+
+The shells just below the valence shell (4s, 4p, 4d of iodine) are close enough to feel what the valence electrons do. If they are frozen into the potential, bond lengths suffer. The small core keeps them in the calculation. The price is a few more electrons.
+= 紧挨在价层下面的壳层（碘的 4s、4p、4d）离得够近，感受得到价电子的变化。如果把它们冻结在势里，键长就会变差。代替得少一些，它们就留在计算里。代价是多几个电子。
+
+A friend writes `! r2SCAN-3c D4 def2-TZVP Opt`. What is wrong?
+= 一个朋友写了 `! r2SCAN-3c D4 def2-TZVP Opt`。错在哪里？
+
+The method already contains its own basis set and dispersion correction. The two additional words replace or double parts of a carefully balanced package. The right line is `! r2SCAN-3c Opt`.
+= 这个方法已经包含自己的基组和色散校正。它是一份精心平衡好的套餐，多写的两个词会替换或重复其中的某些部分。正确的写法是 `! r2SCAN-3c Opt`。
+
+// ---------- Lab 4: Watch the basis set work ----------
+
+Lab 4: Watch the basis set work
+= 实验 4：看基组怎样起作用
+
+`lab04_convergence.py` and `lab04_bsse.py` · 2 and 10 minutes
+= `lab04_convergence.py` 和 `lab04_bsse.py` · 2 分钟和 10 分钟
+
+The first program
+= 第一个程序
+
+energy, dipole moment, electron affinity
+= 能量、偶极矩、电子亲和能
+
+It asks three questions about basis sets, with water and fluorine as test cases. Write down a guess for each before you run it.
+= 它用水和氟做例子，问三个关于基组的问题。运行之前，先为每个问题写下一个猜测。
+
+How much energy does each step DZ, TZ, QZ bring, for Hartree–Fock and for the correlation energy?
+= DZ、TZ、QZ 每走一步，Hartree–Fock 能量和相关能各改善多少？
+
+In Lab 1 the dipole moment of water was 12% too large. Which functions repair it?
+= 在实验 1 里，水的偶极矩大了 12%。哪些函数能修好它？
+
+How well does each set hold the extra electron of {F-}?
+= 每个基组能把 {F-} 多出来的电子抓得多牢？
+
+**Question 1** is the figure of section 3. Look at the times too: CCSD(T) with QZ takes ten times longer than with TZ.
+= **问题 1** 就是第 3 节的图。也看看时间：CCSD(T) 用 QZ 花的时间是用 TZ 的十倍。
+
+**Question 2:** with the quadruple-zeta set the dipole moment improves from 2.08 to 1.91 D. With diffuse functions the small set def2-SVPD already gives 1.90, and def2-TZVPD gives 1.86. The measured value is 1.855. The lone pairs of oxygen reach far out, and a set without wide functions pulls them in the wrong way.
+= **问题 2：** 用四 ζ 基组，偶极矩从 2.08 改善到 1.91 D。有了弥散函数，小基组 def2-SVPD 就已经给出 1.90，def2-TZVPD 给出 1.86。测量值是 1.855。氧的孤对电子伸得很远，没有宽函数的基组会错误地把它们拉回来。
+
+**Question 3** is the most dramatic. With def2-SVP the electron affinity is only a third of the right value. A calculation of a reaction with fluoride in this set would be wrong by 50 kcal/mol.
+= **问题 3** 最惊人。用 def2-SVP，电子亲和能只有正确值的三分之一。用这个基组计算有氟离子参加的反应，会错 50 kcal/mol。
+
+The second program
+= 第二个程序
+
+the water dimer
+= 水二聚体
+
+Compare the columns for PBE0-D4 and MP2. For DFT the corrected value is right from the start. For MP2 it is not: with small sets it is too weak, because MP2 needs large sets for the correlation between the two molecules. This is the slow convergence of section 3 again.
+= 比较 PBE0-D4 和 MP2 的那几列。对 DFT，校正后的值从一开始就对。对 MP2 则不然：用小基组时太弱，因为要描述两个分子之间的相关，MP2 需要大基组。这又是第 3 节讲的缓慢收敛。
+
+The final PBE0-D4 value is −5.3 kcal/mol, and the best theoretical value is −5.0. The remaining 0.3 kcal/mol is the error of the functional. Now you may judge the functional, because the basis set no longer matters.
+= PBE0-D4 的最终值是 −5.3 kcal/mol，最好的理论值是 −5.0。剩下的 0.3 kcal/mol 是泛函的误差。现在你可以评判泛函了，因为基组已经没有影响。
+
+In ORCA
+= 在 ORCA 里
+
+the same jobs
+= 同样的任务
+
+The inputs are in the folder `orca`. For the dimer, ORCA marks a ghost atom with a colon after the symbol. So the first molecule with the functions of the second reads:
+= 输入文件在文件夹 `orca` 里。对二聚体，ORCA 在元素符号后面加一个冒号，来标记鬼原子。所以第一个分子带上第二个分子的函数，要这样写：
+
+As before, these inputs follow the manual, but were not run for these notes.
+= 和以前一样，这些输入文件按照手册编写，但写这份笔记时没有运行。
+
+change one thing, predict first
+= 只改一处，先作预测
+
+Add `"6-31g*"` to the list of the second program. How large is the borrowing error of this popular set?
+= 在第二个程序的列表里加上 `"6-31g*"`。这个很流行的基组，借用误差有多大？
+
+Replace fluorine by chlorine, which is larger. Does it need diffuse functions more or less?
+= 把氟换成更大的氯。它更需要弥散函数，还是更不需要？
+
+Extrapolate the electron affinity of fluorine with CCSD(T). You need `scf.UHF` for the atom and the formula of section 3.
+= 用 CCSD(T) 外推氟的电子亲和能。原子要用 `scf.UHF`，还要用第 3 节的公式。
+
+Water, PBE0
+= 水，PBE0
+
+dipole, def2-TZVP
+= 偶极矩，def2-TZVP
+
+dipole, def2-TZVPD
+= 偶极矩，def2-TZVPD
+
+1.86 D (measured 1.855)
+= 1.86 D（实测 1.855）
+
+Fluorine, electron affinity
+= 氟的电子亲和能
+
+def2-SVP, def2-TZVP
+= def2-SVP、def2-TZVP
+
+1.25 and 2.66 eV
+= 1.25 和 2.66 eV
+
+3.25 eV (measured 3.40)
+= 3.25 eV（实测 3.40）
+
+Water dimer
+= 水二聚体
+
+PBE0-D4, limit
+= PBE0-D4，极限
+
+−5.3 kcal/mol (best −5.0)
+= −5.3 kcal/mol（最好的值 −5.0）
+
+borrowing in def2-SVP
+= def2-SVP 的借用
+
+questions about your own numbers
+= 关于你自己算出的数字
+
+The table shows that def2-QZVPD has the lowest energy of water, and def2-TZVPD lies 3.9 kcal/mol higher. Is def2-TZVPD good enough for the dipole moment?
+= 表里显示，def2-QZVPD 算出的水的能量最低，def2-TZVPD 高出 3.9 kcal/mol。对偶极矩来说，def2-TZVPD 够好吗？
+
+Yes. The energy and the dipole moment ask for different things. The missing 3.9 kcal/mol sit mostly near the oxygen nucleus and cancel in any reaction. The dipole moment depends on the outer cloud and is converged to 0.003 D.
+= 够。能量和偶极矩的要求不同。差的那 3.9 kcal/mol 大多来自氧核附近，在任何反应里都会抵消。偶极矩取决于外层的电子云，已经收敛到 0.003 D。
+
+Why does the electron affinity with def2-SVPD (3.36 eV) lie above the converged value (3.24)?
+= 用 def2-SVPD 得到的电子亲和能（3.36 eV）为什么高于收敛值（3.24）？
+
+The diffuse functions help the ion a lot. The atom has only a double-zeta valence shell and is described less well. So the energy of the atom is relatively too high, and the difference too large. An unbalanced set can miss in both directions.
+= 弥散函数对离子帮助很大。原子只有双 ζ 的价层，描述得差一些。所以原子的能量相对偏高，差值就太大。不平衡的基组，两个方向都可能偏。
+
+How would you design a test to find out whether def2-TZVP is large enough for a reaction you care about?
+= 你怎样设计一个检验，看 def2-TZVP 对你关心的反应够不够大？
+
+Calculate the reaction energy at a fixed structure with def2-TZVP, with def2-TZVPD and with def2-QZVP. If the three agree within a few tenths of a kcal/mol, TZVP is enough. If the first differs from the second, you need diffuse functions. If the first two agree and the third differs, you need more zeta. If the molecules are large, do the test on a smaller model of the reaction.
+= 固定结构，分别用 def2-TZVP、def2-TZVPD 和 def2-QZVP 计算反应能。如果三者相差不到零点几 kcal/mol，TZVP 就够了。如果第一个和第二个不同，你需要弥散函数。如果前两个一致而第三个不同，你需要更多的 ζ。如果分子很大，就用这个反应的一个较小的模型来检验。
+
+the def2 basis sets are by F. Weigend and R. Ahlrichs, *Phys. Chem. Chem. Phys.* 2005, 7, 3297; the cc-pVXZ sets by T. H. Dunning, *J. Chem. Phys.* 1989, 90, 1007; the counterpoise correction by S. F. Boys and F. Bernardi, *Mol. Phys.* 1970, 19, 553. All numbers were calculated for these notes with PySCF 2.15.
+= def2 基组出自 F. Weigend 和 R. Ahlrichs，*Phys. Chem. Chem. Phys.* 2005, 7, 3297；cc-pVXZ 基组出自 T. H. Dunning，*J. Chem. Phys.* 1989, 90, 1007；counterpoise 校正出自 S. F. Boys 和 F. Bernardi，*Mol. Phys.* 1970, 19, 553。所有数字都是为这份笔记用 PySCF 2.15 算出的。
