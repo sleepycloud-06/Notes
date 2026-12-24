@@ -126,7 +126,7 @@ Expected \(\langle S^2\rangle=\frac52\cdot\frac72=8.75\). Check it in the output
 = 预期 \(\langle S^2\rangle=\frac52\cdot\frac72=8.75\)。在输出里核对。
 
 **“The complex is diamagnetic in the books, so I calculate only the singlet.”** Good, if the book is about this complex. For a reaction, intermediates can have other spins than the start.
-= **“书上说这个配合物是抗磁性的，所以我只算单重态。”** 如果书上讲的就是这个配合物，那没问题。但在反应里，中间体的自旋可以和起始物不同。
+= **“书上说这个配合物是抗磁性的，所以我只算单线态。”** 如果书上讲的就是这个配合物，那没问题。但在反应里，中间体的自旋可以和起始物不同。
 
 **“I compare the spin states at the crystal structure.”** The structure belongs to one state and favors it by 10 kcal/mol or more. Optimize each state.
 = **“我在晶体结构上比较各个自旋态。”** 这个结构属于其中一个态，会偏向它 10 kcal/mol 或更多。每个态都要优化。
@@ -165,10 +165,10 @@ A nickel(II) complex can be square planar or tetrahedral. Which spin do you expe
 = 镍(II) 配合物可以是平面四方形，也可以是四面体形。你预期它们各是什么自旋？
 
 Square planar: singlet, because one d orbital lies very high and stays empty. Tetrahedral: triplet, because the splitting is small. The geometry and the spin belong together, so start one optimization from each combination.
-= 平面四方形：单重态，因为有一个 d 轨道很高，一直空着。四面体形：三重态，因为分裂能小。几何构型和自旋是连在一起的，所以每种组合都要做一次优化。
+= 平面四方形：单线态，因为有一个 d 轨道很高，一直空着。四面体形：三线态，因为分裂能小。几何构型和自旋是连在一起的，所以每种组合都要做一次优化。
 
 The optimized Fe–N distances of a complex are 2.00 Å for the singlet and 2.20 Å for the quintet. An X-ray structure at 100 K shows 1.98 Å and at 300 K 2.17 Å. What happens?
-= 一个配合物优化后的 Fe–N 距离，单重态是 2.00 Å，五重态是 2.20 Å。X 射线结构在 100 K 时是 1.98 Å，在 300 K 时是 2.17 Å。发生了什么？
+= 一个配合物优化后的 Fe–N 距离，单线态是 2.00 Å，五重态是 2.20 Å。X 射线结构在 100 K 时是 1.98 Å，在 300 K 时是 2.17 Å。发生了什么？
 
 The complex is low spin when cold and high spin when warm. This is spin crossover. The high-spin state has longer, softer bonds and more spin orientations, so it has more entropy and wins at high temperature.
 = 这个配合物冷的时候是低自旋，热的时候是高自旋。这就是自旋交叉（spin crossover）。高自旋态的键更长、更软，自旋的取向也更多，所以熵更大，在高温下胜出。
@@ -305,7 +305,7 @@ experiment first, then multireference
 = 先看实验，再看多参考方法
 
 With PBE a complex has a singlet ground state, 14 kcal/mol below the quintet. With PBE0 the quintet is 8 below the singlet. At which share of exact exchange are they equal, if the change is linear?
-= 用 PBE 计算，一个配合物的基态是单重态，比五重态低 14 kcal/mol。用 PBE0，五重态比单重态低 8。如果变化是线性的，精确交换的比例是多少时两者相等？
+= 用 PBE 计算，一个配合物的基态是单线态，比五重态低 14 kcal/mol。用 PBE0，五重态比单线态低 8。如果变化是线性的，精确交换的比例是多少时两者相等？
 
 The difference moves by 22 kcal/mol for 25%. The zero lies at \(25\times14/22=16\%\). The complex is close to a balance, and only an experiment can decide.
 = 精确交换增加 25%，差值就移动 22 kcal/mol。零点在 \(25\times14/22=16\%\)。这个配合物接近平衡点，只有实验能判定。
@@ -349,7 +349,7 @@ The interaction is described by a single number, the coupling constant \(J\):
 = （有些作者写的是 \(-J\)，而不是 \(-2J\)。一定要看清用的是哪一种。）
 
 The true antiferromagnetic singlet is a mixture of “up on the left, down on the right” and “down on the left, up on the right”, with equal weight. One determinant cannot contain both. But it can contain one of them, and this is easy to calculate: put the spin-up electrons on one metal and the spin-down electrons on the other. This is the **broken-symmetry** state.
-= 真正的反铁磁单重态，是“左上右下”和“左下右上”以相同的权重混合。一个行列式容不下这两者，但容得下其中一个，而且很容易算：把自旋向上的电子放在一个金属上，自旋向下的电子放在另一个金属上。这就是**对称性破缺态**（broken-symmetry state）。
+= 真正的反铁磁单线态，是“左上右下”和“左下右上”以相同的权重混合。一个行列式容不下这两者，但容得下其中一个，而且很容易算：把自旋向上的电子放在一个金属上，自旋向下的电子放在另一个金属上。这就是**对称性破缺态**（broken-symmetry state）。
 
 metal A
 = 金属 A
@@ -403,19 +403,19 @@ For a copper dimer (one unpaired electron on each copper atom) the output says: 
 = \(J=-202/(2.005-1.003)=-202\) cm^-1。耦合是反铁磁的。
 
 The gap between singlet and triplet is \(-2J\), about 400 cm^-1 or 1.15 kcal/mol. At room temperature (207 cm^-1) the triplet is partly populated, so the compound is weakly magnetic, and it becomes nonmagnetic when it is cooled.
-= 单重态和三重态之间的能量差是 \(-2J\)，约 400 cm^-1，即 1.15 kcal/mol。在室温下（207 cm^-1），三重态也占一部分，所以这个化合物有弱磁性；冷却后，它就没有磁性了。
+= 单线态和三线态之间的能量差是 \(-2J\)，约 400 cm^-1，即 1.15 kcal/mol。在室温下（207 cm^-1），三线态也占一部分，所以这个化合物有弱磁性；冷却后，它就没有磁性了。
 
 Notice the size: these energies are tiny. The SCF must be converged to \(10^{-8}\) hartree, and both states need the same grid.
 = 注意数量级：这些能量小极了。SCF 必须收敛到 \(10^{-8}\) hartree，两个态要用同样的格点。
 
 **“The broken-symmetry state is the singlet.”** Its \(\langle S^2\rangle\) is about 1 for two electrons, not 0. Its energy lies between singlet and triplet.
-= **“对称性破缺态就是单重态。”** 对两个电子，它的 \(\langle S^2\rangle\) 约为 1，不是 0。它的能量在单重态和三重态之间。
+= **“对称性破缺态就是单线态。”** 对两个电子，它的 \(\langle S^2\rangle\) 约为 1，不是 0。它的能量在单线态和三线态之间。
 
 **“The spin densities on the metals, +4 and −4, are real.”** In the true singlet the spin density is zero everywhere. The picture shows only how the spins are arranged relative to each other.
-= **“金属上的自旋密度 +4 和 −4 是真实的。”** 在真正的单重态里，自旋密度处处为零。这幅图只表示自旋之间怎样相对排列。
+= **“金属上的自旋密度 +4 和 −4 是真实的。”** 在真正的单线态里，自旋密度处处为零。这幅图只表示自旋之间怎样相对排列。
 
 **“My program found a singlet with zero spin on both metals.”** This is the closed-shell state, usually much higher in energy. You must ask for the broken symmetry explicitly.
-= **“我的程序找到了一个单重态，两个金属上的自旋都是零。”** 这是闭壳层态，能量通常高得多。你必须明确地要求程序给出对称性破缺解。
+= **“我的程序找到了一个单线态，两个金属上的自旋都是零。”** 这是闭壳层态，能量通常高得多。你必须明确地要求程序给出对称性破缺解。
 
 Two centers
 = 两个中心
@@ -528,7 +528,7 @@ With an **all-electron method** such as ZORA, DKH2 or X2C and a matching basis s
 = 用**全电子方法**（all-electron method），例如 ZORA、DKH2 或 X2C，加上匹配的基组。原子核附近的性质需要它：重原子的 NMR、EPR、穆斯堡尔谱、X 射线谱。
 
 **Spin–orbit coupling** is the interaction of the spin of an electron with its own orbital motion. It mixes states of different spin. It matters when a heavy atom has unpaired p, d or f electrons, for the energy of iodine and lead compounds, for phosphorescence (light from a “forbidden” triplet state), and for the shifts of carbon atoms next to iodine.
-= **自旋–轨道耦合**（spin–orbit coupling）是电子的自旋和它自己的轨道运动之间的相互作用。它把自旋不同的态混合起来。在这些情形里它很重要：重原子有未成对的 p、d 或 f 电子，碘和铅的化合物的能量，磷光（从“禁阻”的三重态发出的光），以及和碘相邻的碳原子的化学位移。
+= **自旋–轨道耦合**（spin–orbit coupling）是电子的自旋和它自己的轨道运动之间的相互作用。它把自旋不同的态混合起来。在这些情形里它很重要：重原子有未成对的 p、d 或 f 电子，碘和铅的化合物的能量，磷光（从“禁阻”的三线态发出的光），以及和碘相邻的碳原子的化学位移。
 
 Scalar
 = 标量
@@ -812,10 +812,10 @@ Perhaps the solvent molecule or the anion that occupies the site in the resting 
 = 也许忘了静息态里占着这个位置的溶剂分子或阴离子。它必须在反应之前离开，而这要花能量。
 
 You find a quartet ground state for a cobalt(II) complex with PBE0 and a doublet with PBE. The measured magnetic moment is 1.9 Bohr magnetons. Which state is right?
-= 对一个钴(II) 配合物，用 PBE0 得到的基态是四重态，用 PBE 得到的是二重态。实测的磁矩是 1.9 玻尔磁子。哪个态是对的？
+= 对一个钴(II) 配合物，用 PBE0 得到的基态是四重态，用 PBE 得到的是双重态。实测的磁矩是 1.9 玻尔磁子。哪个态是对的？
 
 One unpaired electron gives \(\sqrt{1\times3}=1.73\), three give 3.87. The measured 1.9 means one unpaired electron: the doublet. For this family PBE0 favors high spin too much.
-= 一个未成对电子给出 \(\sqrt{1\times3}=1.73\)，三个给出 3.87。实测的 1.9 说明有一个未成对电子，是二重态。对这一类配合物，PBE0 太偏向高自旋。
+= 一个未成对电子给出 \(\sqrt{1\times3}=1.73\)，三个给出 3.87。实测的 1.9 说明有一个未成对电子，是双重态。对这一类配合物，PBE0 太偏向高自旋。
 
 // ---------- Lab 12: Metals put DFT to the test ----------
 
@@ -877,7 +877,7 @@ In program 1, replace {NH3} by {H2O}. Change `N` to `O` in two places, use two a
 = 在程序 1 里，把 {NH3} 换成 {H2O}。在两个地方把 `N` 改成 `O`，用两个角度 `[10, 190]` 代替三个，并把氢原子放在沿轴 `d + 0.59`、离轴 0.76 的位置。平衡会移向高自旋吗？
 
 Calculate the triplet of the iron complex (two unpaired electrons) with one functional. Is it ever the lowest state?
-= 用一个泛函计算铁配合物的三重态（两个未成对电子）。它会不会成为最低的态？
+= 用一个泛函计算铁配合物的三线态（两个未成对电子）。它会不会成为最低的态？
 
 In program 2, add \([\mathrm{Fe(CO)_6}]^{2+}\) to the list, `"Fe": (2, 1.92, 2204)`. Where will the band lie relative to free CO?
 = 在程序 2 里，把 \([\mathrm{Fe(CO)_6}]^{2+}\) 加进列表：`"Fe": (2, 1.92, 2204)`。相对于自由的 CO，谱带会在哪里？

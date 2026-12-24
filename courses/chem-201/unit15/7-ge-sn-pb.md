@@ -58,9 +58,9 @@ Both electrodes end as {PbSO4}. It sticks where it forms, so the cell can be cha
 Look at the two lines of energies (kJ/mol). A C=C bond is twice as strong as C–C. A Ge=Ge bond is *weaker* than Ge–Ge, because the halves are content on their own. The first Si=Si compound was made in 1981, with four mesityl groups as a fence.
 
 ### 讲解: 为什么重元素的“双键”会弯
-碳：两个 {CH2} 碎片是**三重态**（两个单电子），直接配对成 σ + π，平面。
+碳：两个 {CH2} 碎片是**三线态**（两个单电子），直接配对成 σ + π，平面。
 
-Ge、Sn、Pb：碎片 {R2E} 是**单重态**（一对孤对电子 + 一个空 p 轨道）。两个孤对电子正面相遇会排斥，所以错开，**各自把孤对电子给对方的空轨道** → 反式弯曲。
+Ge、Sn、Pb：碎片 {R2E} 是**单线态**（一对孤对电子 + 一个空 p 轨道）。两个孤对电子正面相遇会排斥，所以错开，**各自把孤对电子给对方的空轨道** → 反式弯曲。
 
 越往下 ns 电子越稳定 → 碎片越满足 → 键越弱、弯得越厉害；到 Pb，E=E 比 E–E 单键还长。
 

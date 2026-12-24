@@ -2056,7 +2056,7 @@ window.TITLES = {
 "Where TDDFT fails": "TDDFT 在哪里失败",
 "An electron that goes far away": "一个走得很远的电子",
 "Two electrons at once": "两个电子一起跳",
-"Triplets and small gaps": "三重态和小能隙",
+"Triplets and small gaps": "三线态和小能隙",
 "Other instruments": "其他仪器",
 "One table": "一张表",
 "Left or right?": "左还是右？",

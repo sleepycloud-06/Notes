@@ -55,11 +55,11 @@ The higher the charge of the metal, the fewer oxygen neighbors, the more covalen
 {O^2-} exists only in solids: the gas-phase ion would throw off its second electron (it costs 844 kJ/mol to add it). The lattice pays for it.
 
 ### 讲解: 为什么氧气“强而慢”
-**自旋**：{O2} 基态是三重态（两个平行的单电子），多数分子是单重态。直接反应生成单重态产物是**自旋禁阻**的。
+**自旋**：{O2} 基态是三线态（两个平行的单电子），多数分子是单线态。直接反应生成单线态产物是**自旋禁阻**的。
 
 **第一个电子**：{O2} → {O2-} 要爬坡（−0.33 V）。之后都是下坡，·OH 最凶（+2.31 V）。
 
-绕过的办法：加热引发自由基链；让有单电子的金属（Fe、Cu、Pt）先结合 {O2}；用光和染料变成**单重态氧**（亲电试剂，可以做 Diels–Alder 反应）。
+绕过的办法：加热引发自由基链；让有单电子的金属（Fe、Cu、Pt）先结合 {O2}；用光和染料变成**单线态氧**（亲电试剂，可以做 Diels–Alder 反应）。
 
 ## Common confusions | why each one is tempting
 - **“{O=O} is drawn with a double bond, so all electrons are paired.”** The Lewis structure cannot show the two single electrons.

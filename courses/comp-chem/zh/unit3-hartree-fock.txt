@@ -96,7 +96,7 @@ the energy formula at work
 = 能量公式的应用
 
 Put one electron of helium into 1s and one into 2s. With equal spins (triplet) the pair pays \(J-K\). With opposite spins in a proper singlet it pays \(J+K\). The gap between them is \(2K\), and it is measured to be 0.80 eV, so \(K=0.40\) eV.
-= 把氦的两个电子，一个放进 1s，一个放进 2s。自旋相同时（三重态），这一对付出 \(J-K\)。自旋相反、组成真正的单重态时，付出 \(J+K\)。两者相差 \(2K\)，实测是 0.80 eV，所以 \(K=0.40\) eV。
+= 把氦的两个电子，一个放进 1s，一个放进 2s。自旋相同时（三线态），这一对付出 \(J-K\)。自旋相反、组成真正的单线态时，付出 \(J+K\)。两者相差 \(2K\)，实测是 0.80 eV，所以 \(K=0.40\) eV。
 
 The same bookkeeping explains Hund's rule and the high-spin complexes of iron. Every pair of equal spins saves one \(K\). Five electrons with equal spins form ten such pairs, which is why the half-filled d shell is so stable.
 = 同样的记账方法，也解释了洪特规则和铁的高自旋配合物。每一对自旋相同的电子省下一个 \(K\)。五个自旋相同的电子组成十对，所以半满的 d 壳层特别稳定。
@@ -138,7 +138,7 @@ Examples
 = 例子
 
 triplet − singlet
-= 三重态 − 单重态
+= 三线态 − 单线态
 
 Write the energy of lithium, 1s^2 2s^1, in terms of \(h\), \(J\) and \(K\).
 = 用 \(h\)、\(J\) 和 \(K\) 写出锂（1s^2 2s^1）的能量。
@@ -689,10 +689,10 @@ Near the normal bond length this mixture is tolerable. Far apart it is nonsense.
 = 在正常键长附近，这种混合还过得去。拉远之后就很荒唐。两个中性原子不会有一半时间是 {H+} 和 {H-}。这个方法没有自由度，去不掉这些离子成分。
 
 UHF finds a way out. From 1.2 Å on, it lets the spin-up electron move to one atom and the spin-down electron to the other. The energy at long distance is now right. The price is \(\langle S^2\rangle\), which goes from 0 to 1. The wavefunction is half singlet and half triplet. The energy is good and the spin is wrong. This is called a **broken-symmetry** solution, and it comes back with magnetic metals in Unit 12.
-= UHF 找到了出路。从 1.2 Å 起，它让自旋向上的电子跑到一个原子上，自旋向下的跑到另一个原子上。远距离的能量现在对了。代价是 \(\langle S^2\rangle\)，它从 0 变到 1。波函数一半是单重态，一半是三重态。能量对，自旋错。这叫**对称性破缺**（broken-symmetry）解，第 12 单元讲磁性金属时，你还会遇到它。
+= UHF 找到了出路。从 1.2 Å 起，它让自旋向上的电子跑到一个原子上，自旋向下的跑到另一个原子上。远距离的能量现在对了。代价是 \(\langle S^2\rangle\)，它从 0 变到 1。波函数一半是单线态，一半是三线态。能量对，自旋错。这叫**对称性破缺**（broken-symmetry）解，第 12 单元讲磁性金属时，你还会遇到它。
 
 **“A singlet always needs the restricted method.”** Two electrons with opposite spins on two distant centers are a singlet too, a **diradical**. A restricted calculation gives far too high an energy, without any warning.
-= **“单重态总要用限制性方法。”** 两个自旋相反的电子待在两个相距很远的中心上，也是单重态，叫**双自由基**（diradical）。用限制性方法算，能量会高得离谱，而且没有任何警告。
+= **“单线态总要用限制性方法。”** 两个自旋相反的电子待在两个相距很远的中心上，也是单线态，叫**双自由基**（diradical）。用限制性方法算，能量会高得离谱，而且没有任何警告。
 
 **“UHF is always better, since its energy is lower or equal.”** Its spin may be wrong, and its curves have a kink at the point where the two solutions part.
 = **“UHF 的能量更低或者相等，所以它总是更好。”** 它的自旋可能是错的，而且在两个解分开的那一点，曲线上有一个折点。
@@ -722,7 +722,7 @@ doublet
 = 双重态
 
 triplet
-= 三重态
+= 三线态
 
 radical
 = 自由基
@@ -731,7 +731,7 @@ U method, chosen automatically
 = U 方法，自动选用
 
 diradical singlet
-= 双自由基单重态
+= 双自由基单线态
 
 ask for a broken-symmetry solution
 = 要求程序给出对称性破缺解
@@ -743,10 +743,10 @@ The DFT result. A clean doublet has 0.75, so 0.91 shows a clear mixture with the
 = DFT 的结果。干净的双重态是 0.75，所以 0.91 说明明显混进了四重态。在烯丙基里，未成对电子铺在两个碳原子上，UHF 夸大了自旋的分离。
 
 Show that the state “spin up on the left atom, spin down on the right” is a half-and-half mixture of a singlet and a triplet, and that this gives \(\langle S^2\rangle=1\).
-= 证明：“左边原子自旋向上，右边原子自旋向下”这个状态，是单重态和三重态各占一半的混合，并且由此得到 \(\langle S^2\rangle=1\)。
+= 证明：“左边原子自旋向上，右边原子自旋向下”这个状态，是单线态和三线态各占一半的混合，并且由此得到 \(\langle S^2\rangle=1\)。
 
 Write \(|\uparrow\downarrow\rangle=\frac{1}{2}(\uparrow\downarrow-\downarrow\uparrow)+\frac{1}{2}(\uparrow\downarrow+\downarrow\uparrow)\). The first bracket is the singlet with \(S(S+1)=0\), the second one component of the triplet with \(S(S+1)=2\). Both have the same weight, ½, so the average is ½ × 0 + ½ × 2 = 1.
-= 写成 \(|\uparrow\downarrow\rangle=\frac{1}{2}(\uparrow\downarrow-\downarrow\uparrow)+\frac{1}{2}(\uparrow\downarrow+\downarrow\uparrow)\)。第一个括号是单重态，\(S(S+1)=0\)；第二个括号是三重态的一个分量，\(S(S+1)=2\)。两者权重相同，都是 ½，所以平均值是 ½ × 0 + ½ × 2 = 1。
+= 写成 \(|\uparrow\downarrow\rangle=\frac{1}{2}(\uparrow\downarrow-\downarrow\uparrow)+\frac{1}{2}(\uparrow\downarrow+\downarrow\uparrow)\)。第一个括号是单线态，\(S(S+1)=0\)；第二个括号是三线态的一个分量，\(S(S+1)=2\)。两者权重相同，都是 ½，所以平均值是 ½ × 0 + ½ × 2 = 1。
 
 At what distance do RHF and UHF part for {H2}, and what does this tell you about ordinary bonds?
 = 对 {H2}，RHF 和 UHF 在什么距离分开？这对普通的键说明了什么？
