@@ -340,22 +340,25 @@ window.reader = (() => {
   };
   function panel() {
     const file = el('input', { type: 'file', accept: '.json,application/json', hidden: true, onchange: () => file.files[0] && restore(file.files[0]) });
+    const row = ([label, go]) => button(label, () => { close(); go(); }), help = ([, , where]) => where === 'help';
     open(el('div', { className: 'settings' }, el('b', {}, say('Style')), window.stylePicker?.() ?? '', window.themeSwitch?.() ?? '', window.textSize?.() ?? '', window.languageSwitch?.(leave) ?? '', chinese(),
-      button(say('Edit titles and icons'), () => { close(); editing(true); }),
-      ...extras.map(([label, go]) => button(label, () => { close(); go(); })),
+      row([say('Edit titles and icons'), () => editing(true)]), ...extras.filter((x) => !help(x)).map(row),
       el('b', {}, say('Your marks, notes and progress')), syncing(),
-      button(say('Back up my changes'), () => { close(); backup(); }), button(say('Load a backup'), () => file.click()), file,
-      el('p', {}, saved() ? say('Last backup: {day}.', { day: date(saved()) }) : say('You have not made a backup yet.'))), gear, say('Settings'));
+      row([say('Back up my changes'), backup]), button(say('Load a backup'), () => file.click()), file,
+      el('p', {}, saved() ? say('Last backup: {day}.', { day: date(saved()) }) : say('You have not made a backup yet.')),
+      el('b', {}, say('Help')), row([say('How this study base works'), () => guide()]), ...extras.filter(help).map(row)), gear, say('Settings'));
     gear.setAttribute('aria-expanded', true);
   }
   /** A day, such as December 23 or 12月23日, and a time of the day. */
   const date = (time) => new Date(time).toLocaleDateString(document.documentElement.lang, { day: 'numeric', month: 'long' });
   const clock = (time) => new Date(time).toLocaleTimeString(document.documentElement.lang, { hour: 'numeric', minute: '2-digit' });
 
+  /** A script beside this one that only some readers need. It loads once, when it is asked for; if that fails, it can be asked for again. */
+  const SELF = document.currentScript.src, brought = {};
+  const bring = (file, name) => (brought[file] ??= new Promise((ok, no) => document.head.append(el('script', { src: SELF.replace('reader.js', file), onload: () => ok(window[name]), onerror: () => { delete brought[file]; no(new Error(file)); } }))));
+
   // ---------- the same on every device: sync.js does the work. It only loads when that is set up, or about to be ----------
-  const SELF = document.currentScript.src, SYNC = 'notes-sync', SYNCED = 'notes-synced';
-  let machine;
-  const sync = () => (machine ??= new Promise((ok, no) => document.head.append(el('script', { src: SELF.replace('reader.js', 'sync.js'), onload: () => ok(window.notesSync), onerror: () => { machine = null; no(new Error('sync.js')); } }))));
+  const SYNC = 'notes-sync', SYNCED = 'notes-synced', sync = () => bring('sync.js', 'notesSync');
   const linked = () => { try { return !!JSON.parse(localStorage.getItem(SYNC))?.key; } catch { return false; } };
   /** Whether the other devices have what is here, so that a backup can wait. */
   const synced = () => { try { return linked() && Date.now() - localStorage.getItem(SYNCED) < 7 * 864e5; } catch { return false; } };
@@ -376,13 +379,16 @@ window.reader = (() => {
   addEventListener('hashchange', invited);
   if (linked()) sync().catch(() => { /* what is new here waits for the next page */ });
 
-  // ---------- another language: the page is built again, and comes back where it was, with the settings open ----------
+  // ---------- the intro of the study base: help.js ----------
+  const guide = (switched = false) => bring('help.js', 'notesHelp').then((h) => h.open(() => leave(true), switched)).catch(failed);
+
+  // ---------- another language: the page is built again, and comes back where it was, with the settings or the intro open ----------
   const STAY = 'notes-stay';
   let again = null; // what the page remembered before it was built again
   try { again = JSON.parse(sessionStorage.getItem(STAY)); sessionStorage.removeItem(STAY); if (again?.page !== location.pathname) again = null; } catch { /* starts at the top */ }
-  const leave = () => { try { sessionStorage.setItem(STAY, JSON.stringify({ page: location.pathname, ...api.spot?.() })); } catch { /* as above */ } };
-  if (again) { const show = () => { if (!gear.isConnected) return setTimeout(show, 50); panel(); pop.querySelector('.languages [aria-pressed="true"]')?.focus(); }; setTimeout(show); }
-  /** What a page adds to the settings: [label, action]. shell.js puts the button itself where it belongs. */
+  const leave = (help = false) => { try { sessionStorage.setItem(STAY, JSON.stringify({ page: location.pathname, help, ...api.spot?.() })); } catch { /* as above */ } };
+  if (again) { const show = () => { if (!gear.isConnected) return setTimeout(show, 50); if (again.help) return guide(true); panel(); pop.querySelector('.languages [aria-pressed="true"]')?.focus(); }; setTimeout(show); }
+  /** What a page adds to the settings: [label, action], and 'help' if it belongs there. shell.js puts the button itself where it belongs. */
   const settings = (...more) => { extras.push(...more); if (editbar.isConnected) return; document.body.append(editbar); };
 
   // ---------- stars, highlights and notes on paragraphs ----------

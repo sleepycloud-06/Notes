@@ -25,13 +25,14 @@
 .settings > :is(b, p, .look) { grid-column: 1 / -1; }
 .settings .theme { justify-content: space-between; width: 100%; }
 .settings > button:not(.theme) { text-align: left; }
+.settings > b + button:last-child { grid-column: 1 / -1; } /* alone under its heading */
 /* text size, language, and the colors a course can have */
 :is(.sizes, .languages) { display: flex; align-items: center; gap: 6px; }
 .pop .sizes button { min-width: 40px; padding: 4px 8px; font-size: 16px; }
 :is(.sizes, .languages) button:first-of-type { margin-left: auto; }
 .pop .sizes button:nth-of-type(1) { font-size: 13px; }
 .pop .sizes button:nth-of-type(3) { font-size: 20px; }
-.pop :is(.sizes, .languages) [aria-pressed="true"], .pop :is(.sizes, .languages) [aria-pressed="true"]:hover { color: var(--on); background: var(--fill); border-color: var(--fill); }
+:is(.pop, .kit) :is(.sizes, .languages) [aria-pressed="true"], :is(.pop, .kit) :is(.sizes, .languages) [aria-pressed="true"]:hover { color: var(--on); background: var(--fill); border-color: var(--fill); }
 .cloth { width: 40px; height: 40px; padding: 0; background: var(--hue-fill); border: 0; border-radius: var(--r); cursor: pointer; }
 .cloth:hover { opacity: .85; }
 .cloth[aria-pressed="true"] { outline: 2.5px solid var(--arrow); outline-offset: 2px; }
@@ -147,6 +148,55 @@ li.starred::after { left: -42px; }
 .qr { width: min(264px, 100%); }
 .qr svg { display: block; width: 100%; shape-rendering: crispEdges; border-radius: var(--r); }
 @media (max-width: 640px) { .kit { padding: 10px 14px 18px; } }
+
+/* ---------- the intro of the study base (help.js): words on the right, and on the left what they speak of. The steps stand beside a
+   page of a note in small, which is cut into four pieces, so that each piece keeps to its step ---------- */
+.guide { --left: 232px; gap: 16px; width: min(780px, calc(100% - 24px)); padding: 0 28px; }
+.guide::after { content: ""; position: sticky; bottom: 0; height: 44px; margin-top: -16px; background: linear-gradient(transparent, var(--surface)); pointer-events: none; } /* what goes on below fades out */
+.guide .kit-head { position: sticky; top: 0; z-index: 1; margin: 0 -28px; padding: 18px 20px 8px 28px; background: var(--surface); }
+.guide .languages { margin: 0 8px 0 auto; }
+.guide .about { font-size: var(--t-text); }
+.guide h3 { margin-top: 14px; font: var(--sub-w) var(--t-item)/1.3 var(--sub); }
+.guide .steps { max-width: none; }
+.guide .steps li { grid-template-columns: var(--left) minmax(0, 1fr); gap: 0 28px; padding: 0; border: 0; }
+.guide .steps li::before { display: none; }
+.guide .steps li > :first-child { grid-area: 1 / 2; align-self: center; padding: 9px 0; }
+.guide .steps li > :first-child b::before { content: counter(s); margin-right: 10px; color: var(--accent); }
+.piece { grid-area: 1 / 1; display: grid; gap: 8px; align-content: center; box-sizing: border-box; padding: 12px 20px; overflow: hidden; font-size: 14px; line-height: 1.5; background: var(--bg); border: solid var(--line); border-width: 0 1px; -webkit-user-select: none; user-select: none; }
+.reading { padding-top: 20px; border-top-width: 1px; border-radius: var(--r-m) var(--r-m) 0 0; }
+.finishing { grid-auto-flow: column; justify-content: space-between; align-items: center; padding-bottom: 20px; border-bottom-width: 1px; border-radius: 0 0 var(--r-m) var(--r-m); }
+.piece .art { height: 48px; margin: -20px -20px 6px; }
+html:not([data-plate]) .piece .art { display: none; }
+.piece > :is(b, i) { height: 5px; background: var(--line); border-radius: 3px; }
+.piece > b { width: 58%; height: 9px; margin-bottom: 3px; background: var(--ink); }
+.piece > div > svg { display: block; width: 100%; max-width: 190px; fill: none; stroke-width: 1.2; }
+.piece > div > svg text { font: italic 16px Georgia, "Times New Roman", serif; fill: var(--ink); }
+.piece .frame { display: flex; flex-wrap: wrap; gap: 0 26px; padding: 10px 14px; font: 20px/1.3 Georgia, "Times New Roman", serif; background: var(--copy-bg); border: 1.5px solid var(--copy); border-radius: var(--r-m); }
+.piece .answer { padding-top: 8px; border-top: 1px dashed var(--off); }
+.piece :is(.key-on, .key-off) { display: inline-block; padding: 2px 9px; font: 600 12.5px/1.5 var(--body); color: var(--accent); border: 1px solid var(--off); border-radius: var(--r-s); }
+.piece .key-on { color: var(--on); background: var(--fill); border-color: var(--fill); }
+.piece .key-off { margin-right: 6px; }
+.ways { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.ways li { display: grid; grid-template-columns: 20px calc(var(--left) - 32px) minmax(0, 1fr); gap: 0 12px; }
+.ways li > :last-child { margin-left: 16px; text-wrap: pretty; }
+.ways .ico { padding-top: .2em; color: var(--muted); }
+.ways :is(a, b, button) { justify-self: start; font-weight: 600; }
+.ways button { padding: 0; font: 600 1em/1.55 var(--body); color: var(--accent); text-decoration: underline; text-underline-offset: .18em; background: none; border: 0; cursor: pointer; }
+@media (max-width: 640px) { /* one below the other, and of the page only the parts to look for */
+  .guide { padding: 0 16px; }
+  .guide .kit-head { flex-wrap: wrap; gap: 6px 12px; margin: 0 -16px; padding: 14px 8px 8px 16px; }
+  .guide h2 { flex: 1 1 100%; }
+  .guide .languages { margin-left: 0; }
+  .guide .steps { gap: 18px; }
+  .guide .steps li { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .guide .steps li > :first-child { grid-area: auto; padding: 0; }
+  .piece { grid-area: auto; padding: 0; overflow: visible; background: none; border: 0; border-radius: 0; }
+  .reading { display: none; }
+  .asking { padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--r-m); }
+  .finishing { justify-content: start; column-gap: 14px; }
+  .ways li { grid-template-columns: 20px minmax(0, 1fr); }
+  .ways li > :last-child { grid-column: 2; margin: 0; }
+}
 
 /* ---------- points of the knowledge map, as rows: beside the map, in the window for a new connection, and in a note (connect.js) ---------- */
 .spot { position: relative; display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 0 10px; align-content: center; align-items: center; box-sizing: border-box; width: 100%; min-height: 44px; padding: 5px 0; font: var(--t-ui)/1.3 var(--body); text-align: left; color: var(--ink); background: none; border: 0; border-radius: var(--r); }
