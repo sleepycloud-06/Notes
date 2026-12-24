@@ -243,10 +243,9 @@ The owner switches styles in the settings of any page. A style changes the lette
 2. Set what else should differ from Clear: letters, corners, sizes. The names are at the top of `assets/note.css`, and `assets/styles/atlas.css` is an example. Load fonts with `@import` from Google Fonts, and end each list of fonts with Chinese ones. Drawings keep their own letters, because `draw.js` knows how wide those are.
 3. Draw a picture, if the style wants one: a function in `PICTURES` in `assets/plates.js` that returns SVG in the colors `--p0` to `--p6`. It is 1200 wide and 400 high, or 240 high in a low band, where it goes on to the left as far as `x0`. Titles stand on the left half, so keep that quiet. Every course gets its own version.
 4. Add the id, the name and the picture to the list at the top of `assets/theme.js`, and the Chinese name to `assets/zh.js`. The first style is the default, so add new ones at the end unless the owner wants a new default. The knowledge map takes the colors of the style by itself. If it should also have shapes of its own, give it brushes in `assets/looks.js`, under the name of the picture.
-5. Raise the number after `?v=` everywhere in `index.html`, `study.html` and `map.html`, so that browsers load the new files.
-6. Run `python3 tools/check.py`. It finds missing colors and text that is hard to read.
-7. Look at the homepage, the page of a course, `study.html#exam`, `map.html`, `courses/_template/note.html` and the settings, in light and in dark, on a wide screen and on a phone.
-8. Commit all of it together: `Add style: <name>`.
+5. Run `python3 tools/check.py`. It finds missing colors and text that is hard to read.
+6. Look at the homepage, the page of a course, `study.html#exam`, `map.html`, `courses/_template/note.html` and the settings, in light and in dark, on a wide screen and on a phone.
+7. Commit all of it together: `Add style: <name>`.
 
 The file of a style loads before those of the pages, so a rule that should win over one of theirs needs one more bracket: `[data-style="dusk"][data-plate] .cover`, not `[data-style="dusk"] .cover`.
 
@@ -302,7 +301,7 @@ Only do this when the owner asks for it. Nothing has to be built: GitHub shows t
 - Write every word that the site says as `say('English words')`, with `{names}` for what is filled in, and `plural(n, 'question')` for a number of things. Add the Chinese to `assets/zh.js`. `tools/check.py` finds what is missing.
 - The intro under Help in the settings (`assets/help.js`) tells how to study a chapter and what each page is for. If you change one of these things, change its words there as well.
 - The key points of a course can be printed (`study.html#print/<course-id>`). `assets/paper.js` fills every page itself, in two columns, because browsers cut through lines and drawings at the end of a page. The sizes are under `.paper` in `assets/study.css`. If you change them, or how a red card is built, print a whole course in Chrome and in Safari: every page must carry its own number at the top.
-- Raise the number after `?v=` everywhere in `index.html`, `study.html` and `map.html`, so that browsers load the new files.
+- `sw.js` stands between every page and the network. While nothing new is published, a visit asks GitHub only for the page itself, and the browser has the rest. After a push, the first click or reload brings everything new. So no file needs a number behind its name.
 - Add a new file to the list at the top of `assets/study.js` as well. It names what is kept for reading without a connection.
 - Look at the result in both languages, in light and in dark, on a wide screen and on a phone, and in more than one style.
 

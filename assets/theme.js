@@ -63,7 +63,7 @@ const STYLES = {
   };
 
   // ---------- styles: a stylesheet speaks only for the pages and pictures that wear its style, so those that were loaded stay ----------
-  const beside = (name) => new URL(name + new URL(file).search, file).href; // with the version of this file, if it has one
+  const beside = (name) => new URL(name, file).href;
   const sheet = (id) => beside(`styles/${id}.css`);
   const loaded = new Map();
   const load = (id) => {
