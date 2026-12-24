@@ -1,0 +1,1152 @@
+// The Chinese of comp-chem/unit15-dynamics.html: a text of the note, and below it its Chinese. See AGENTS.md, “English and Chinese”.
+
+Comp Chem · Study note · Unit 15
+= Comp Chem · 学习笔记 · 第 15 单元
+
+Unit 15: Molecules in Motion
+= 第 15 单元：运动中的分子
+
+So far the nuclei stood still at the bottom of a valley. A liquid has no single valley, a protein has millions of them, and a gas in a porous crystal moves all the time. This unit treats many atoms at a finite temperature: with force fields, with molecular dynamics, with machine-learned potentials, and with quantum chemistry only where it is needed.
+= 到目前为止，原子核都静静地待在一个山谷的谷底。可是液体没有唯一的山谷，蛋白质有几百万个山谷，多孔晶体里的气体则一直在动。这个单元研究一定温度下的大量原子：用力场，用分子动力学，用机器学习势，只在必要的地方才用量子化学。
+
+The blocks marked 讲解 explain each idea once more in Chinese. The lab uses `lab15_argon.py` and `lab15_methods.py`. Kinetic theory and heat are in the notes on physics.
+= 标着“讲解”的方框会把每个概念再讲一遍。实验用到 `lab15_argon.py` 和 `lab15_methods.py`。气体动理论和热学，见物理课的笔记。
+
+**You need** the energy surface (Unit 1), Boltzmann's law and free energy (Unit 7), and Newton's second law.
+= **你需要**势能面（第 1 单元）、玻尔兹曼定律和自由能（第 7 单元），以及牛顿第二定律。
+
+**By the end** you can say what a force field contains and what it cannot do, explain how a simulation works and what it measures, judge whether it ran long enough, and choose between a force field, a machine-learned potential, xTB and DFT.
+= **学完之后**，你能说出力场包含什么、做不到什么，讲清楚模拟怎样进行、能测出什么，判断它跑得够不够长，并在力场、机器学习势、xTB 和 DFT 之间作出选择。
+
+**The idea in one line:** a static calculation asks “how deep is this valley?”, a simulation asks “where do the molecules spend their time?”.
+= **一句话说完：** 静态计算问的是“这个山谷有多深？”，模拟问的是“分子把时间都花在哪里？”。
+
+// ---------- Force fields ----------
+
+Force fields
+= 力场
+
+atoms as balls, bonds as springs
+= 原子当球，键当弹簧
+
+Energy without electrons
+= 没有电子的能量
+
+a formula with parameters
+= 一个带参数的公式
+
+A DFT energy for 1000 atoms takes hours. A simulation needs millions of energies. So the electrons must go. A **force field** replaces them by a simple formula, a sum over springs and pairs:
+= 用 DFT 算 1000 个原子的一个能量，要几个小时。模拟却需要几百万个能量。所以只能把电子扔掉。**力场**（force field）用一个简单的公式代替它们，也就是对弹簧和原子对求和：
+
+bond
+= 键
+
+angle
+= 键角
+
+torsion
+= 二面角
+
+pairs
+= 原子对
+
+spring
+= 弹簧
+
+wave
+= 波
+
+LJ + charges
+= LJ + 电荷
+
+The first three sums hold a molecule together. The last one acts between atoms that are not bonded. It has two parts. The **Lennard-Jones** term contains the repulsion at short distance and the dispersion, \(-C_6/r^6\), that you know from Unit 6. The Coulomb term acts between partial charges on the atoms.
+= 前三个求和把分子连成一体。最后一个作用在不成键的原子之间，它有两部分。**Lennard-Jones** 项包含近距离的排斥，以及第 6 单元讲过的色散 \(-C_6/r^6\)。库仑项作用在原子所带的部分电荷之间。
+
+All the constants, thousands of them, were fitted to experiments and to quantum chemistry. Famous sets are AMBER and CHARMM for proteins, OPLS for organic liquids, GAFF for small molecules, UFF for almost everything, with low accuracy.
+= 所有的常数有好几千个，都是拟合实验和量子化学的结果得到的。有名的几套是：AMBER 和 CHARMM 用于蛋白质，OPLS 用于有机液体，GAFF 用于小分子，UFF 几乎什么都能算，但准确度低。
+
+What it cannot do
+= 它做不到什么
+
+no electrons, no chemistry
+= 没有电子，就没有化学
+
+**No bond can break.** The spring \(\frac12k(r-r_0)^2\) goes up forever. Reactions are impossible.
+= **键不能断。** 弹簧的能量 \(\frac12k(r-r_0)^2\) 会一直升上去，没有尽头。所以反应不可能发生。
+
+**The charges are fixed.** A real molecule reacts to its surroundings and becomes more polar in water. A normal force field takes an average.
+= **电荷是固定的。** 真实的分子会受周围影响，在水里极性变强。普通的力场只取一个平均值。
+
+**It knows only what it was fitted to.** For an unusual group or a metal the parameters are missing or poor, and the program may not warn you.
+= **它只认识拟合时用过的东西。** 遇到少见的基团或金属，参数会缺失或者很差，程序却不一定提醒你。
+
+How good is it?
+= 它有多准？
+
+one torsion, four methods
+= 一个二面角，四种方法
+
+Turn the central bond of butane, and compare a force field, the semiempirical method GFN2-xTB and DFT with accurate values:
+= 转动丁烷中间的那根键，把力场、半经验方法 GFN2-xTB 和 DFT 与精确值作比较：
+
+angle C–C–C–C (degrees)
+= C–C–C–C 二面角（度）
+
+energy (kcal/mol)
+= 能量（kcal/mol）
+
+force field MMFF94
+= 力场 MMFF94
+
+coupled cluster
+= 耦合簇
+
+Energy relative to *anti* (kcal/mol)
+= 相对对位交叉的能量（kcal/mol）
+
+Accurate
+= 精确值
+
+*gauche*, 60°
+= 邻交叉，60°
+
+barrier, 120°
+= 能垒，120°
+
+time for one energy
+= 算一个能量的时间
+
+2 ms
+= 2 ms
+
+(For each angle the rest of the molecule was relaxed with the force field.)
+= （对每个角度，分子的其余部分都用力场作了弛豫。）
+
+All three find the same shape: the lowest point at *anti*, a second valley at *gauche*, and the highest point where the two methyl groups meet. PBE0-D4 is right to 0.2 kcal/mol. The force field is good, too, because it was fitted to molecules like butane. Its largest error is 0.7 kcal/mol at the barrier. xTB makes the barrier too low by 0.6.
+= 三种方法得到的曲线形状相同：最低点在对位交叉（*anti*），第二个山谷在邻交叉（*gauche*），最高点在两个甲基相遇的地方。PBE0-D4 的误差不超过 0.2 kcal/mol。力场也很好，因为它就是用丁烷这样的分子拟合出来的。它最大的误差在能垒处，是 0.7 kcal/mol。xTB 把能垒算低了 0.6。
+
+Now look at the last line. xTB is 400 times faster than DFT, and the force field is faster still by a factor of 20. This is the reason why all three exist.
+= 再看最后一行。xTB 比 DFT 快 400 倍，力场又比 xTB 快 20 倍。三种方法并存，原因就在这里。
+
+How large is the attraction between two methane molecules in a force field?
+= 在力场里，两个甲烷分子之间的吸引有多强？
+
+OPLS treats {CH4} as one ball with \(\sigma=3.73\) Å and \(\varepsilon=0.294\) kcal/mol.
+= OPLS 把 {CH4} 当作一个球，\(\sigma=3.73\) Å，\(\varepsilon=0.294\) kcal/mol。
+
+**The best distance** of a Lennard-Jones pair is \(2^{1/6}\sigma=1.122\times3.73=4.19\) Å.
+= 按 Lennard-Jones 公式，**最佳距离**是 \(2^{1/6}\sigma=1.122\times3.73=4.19\) Å。
+
+**The energy there** is \(-\varepsilon=-0.29\) kcal/mol.
+= **那里的能量**是 \(-\varepsilon=-0.29\) kcal/mol。
+
+**Compare.** The best orientation of the methane dimer has −0.53 kcal/mol (coupled cluster, Unit 10). The ball gives an average over all orientations, and it was fitted to the liquid. So the smaller number is not an error. It is a parameter with a purpose.
+= **比较。** 甲烷二聚体在最佳取向时是 −0.53 kcal/mol（耦合簇，第 10 单元）。球给出的是对所有取向的平均，而且它是用液体拟合的。所以数值小一些并不是错误：这是一个有专门用途的参数。
+
+**“A force field is an approximation of DFT.”** It is a fit to selected data. It can be better than DFT for the density of a liquid, because this density was used in the fit, and useless for a molecule that was not.
+= **“力场是 DFT 的近似。”** 它是对选定数据的拟合。对液体的密度，它可以比 DFT 更好，因为拟合时就用了这个密度；对拟合时没有用过的分子，它可能毫无用处。
+
+**“Partial charges are a property of the molecule.”** They are parameters. Two force fields give different charges to the same atom and can both work.
+= **“部分电荷是分子的性质。”** 它们是参数。两个力场可以给同一个原子不同的电荷，而且都好用。
+
+**“The Lennard-Jones repulsion \(1/r^{12}\) has a physical reason.”** It was chosen because \((r^{-6})^2\) is fast to calculate. Real repulsion is closer to an exponential.
+= **“Lennard-Jones 的排斥项 \(1/r^{12}\) 有物理上的依据。”** 选它是因为 \((r^{-6})^2\) 算起来快。真实的排斥更接近指数函数。
+
+The terms
+= 各项
+
+bonds, angles
+= 键、键角
+
+springs
+= 弹簧
+
+torsions
+= 二面角
+
+waves with 1, 2 or 3 periods
+= 有 1、2 或 3 个周期的波
+
+Lennard-Jones and charges
+= Lennard-Jones 和电荷
+
+cannot
+= 做不到
+
+break bonds, change charges, go beyond its fit
+= 断开键，改变电荷，超出拟合的范围
+
+Lennard-Jones
+= Lennard-Jones 势
+
+best distance
+= 最佳距离
+
+depth
+= 深度
+
+Show that the minimum of the Lennard-Jones energy lies at \(2^{1/6}\sigma\).
+= 证明：Lennard-Jones 能量的最低点在 \(2^{1/6}\sigma\)。
+
+Write \(x=(\sigma/r)^6\). Then \(E=4\varepsilon(x^2-x)\), with the minimum at \(x=\frac12\). So \((\sigma/r)^6=\frac12\) and \(r=2^{1/6}\sigma\). The energy is \(4\varepsilon(\frac14-\frac12)=-\varepsilon\).
+= 设 \(x=(\sigma/r)^6\)，那么 \(E=4\varepsilon(x^2-x)\)，最低点在 \(x=\frac12\)。所以 \((\sigma/r)^6=\frac12\)，\(r=2^{1/6}\sigma\)。那里的能量是 \(4\varepsilon(\frac14-\frac12)=-\varepsilon\)。
+
+Which method do you choose for (a) the folding of a small protein in water, (b) the reaction of an enzyme, (c) the density of liquid hexane?
+= 下面的问题，你选哪种方法：(a) 小蛋白质在水里的折叠，(b) 酶的反应，(c) 液态己烷的密度？
+
+(a) A force field. The system is large, and no bond breaks. (b) Quantum chemistry for the reacting part, a force field for the rest (section 6). (c) A force field made for organic liquids.
+= (a) 力场。体系很大，而且没有键断开。(b) 反应的部分用量子化学，其余用力场（第 6 节）。(c) 为有机液体设计的力场。
+
+A force field gives the right boiling point for ethanol. May you use it for the dimer of ethanol in the gas phase?
+= 一个力场给出的乙醇沸点是对的。你能用它来算气相里的乙醇二聚体吗？
+
+With care. Its charges were adjusted to the polar liquid, so they are too large for two molecules in a vacuum. The dimer will probably be bound too strongly.
+= 要小心。它的电荷是按极性的液体调整的，对真空里的两个分子来说太大。二聚体多半会结合得太强。
+
+// ---------- Molecular dynamics ----------
+
+Molecular dynamics
+= 分子动力学
+
+Newton's law in very small steps
+= 一小步一小步地用牛顿定律
+
+The method in three lines
+= 三行就能写完的方法
+
+force, velocity, position
+= 力、速度、位置
+
+Give every atom a position and a velocity. Calculate the force on each atom from the energy surface. Then Newton's second law tells you where the atoms are a very short time later. Repeat this a million times, and you have a film of the molecules. This is **molecular dynamics**, MD.
+= 给每个原子一个位置和一个速度。从势能面算出每个原子受的力。然后，牛顿第二定律就会告诉你，极短的时间之后原子在哪里。这样重复一百万次，你就得到了分子运动的电影。这就是**分子动力学**（molecular dynamics，MD）。
+
+The usual recipe is called **velocity Verlet**: half a kick, a drift, half a kick.
+= 常用的配方叫作 **velocity Verlet**：踢半步，漂移一步，再踢半步。
+
+\(\mathbf r\leftarrow\mathbf r+\Delta t\,\mathbf v\), then new forces \(\mathbf F\)
+= \(\mathbf r\leftarrow\mathbf r+\Delta t\,\mathbf v\)，然后算新的力 \(\mathbf F\)
+
+It is simple, and it has a property that cleverer methods lack: the total energy does not drift away, even after millions of steps.
+= 它很简单，却有一个优点，是更精巧的方法没有的：哪怕走了几百万步，总能量也不会漂移。
+
+How long is a step?
+= 一步有多长？
+
+the fastest vibration decides
+= 由最快的振动决定
+
+A step must be short compared with the fastest motion. An O–H bond vibrates with about 3600 cm^-1, which is one period in 9 fs. You need at least 10 to 20 steps per period, so \(\Delta t\) is 0.5 to 1 fs. If the bonds to hydrogen are kept rigid, 2 fs are possible. For heavy atoms such as argon, 10 fs are fine.
+= 一步必须比最快的运动短得多。O–H 键的振动约为 3600 cm^-1，也就是说周期是 9 fs。每个周期至少要 10 到 20 步，所以 \(\Delta t\) 取 0.5 到 1 fs。如果把连着氢的键固定成刚性的，可以用 2 fs。对氩这样的重原子，10 fs 也没问题。
+
+This is the great problem of the method. A process that takes a microsecond needs a billion steps.
+= 这是这个方法最大的难题：历时一微秒的过程，要走十亿步。
+
+fs
+= fs
+
+ps
+= ps
+
+ns
+= ns
+
+ms
+= ms
+
+bond vibration
+= 键的振动
+
+water turns
+= 水分子转动
+
+side chain moves
+= 侧链移动
+
+protein folds
+= 蛋白质折叠
+
+learned potential
+= 机器学习势
+
+force field
+= 力场
+
+one step is 1 fs: a microsecond needs a billion steps
+= 一步是 1 fs：一微秒要走十亿步
+
+Is my time step short enough?
+= 我的时间步长够短吗？
+
+**The period of a vibration** with the wavenumber \(\tilde\nu\) is \(T=\frac1{c\tilde\nu}=\frac{33{,}356}{\tilde\nu}\) fs, with \(\tilde\nu\) in cm^-1.
+= 波数为 \(\tilde\nu\) 的振动，**周期**是 \(T=\frac1{c\tilde\nu}=\frac{33{,}356}{\tilde\nu}\) fs，其中 \(\tilde\nu\) 的单位是 cm^-1。
+
+**C–H stretch,** 3000 cm^-1: 11 fs. With \(\Delta t=0.5\) fs you have 22 steps per period. Good.
+= **C–H 伸缩：** 3000 cm^-1，周期 11 fs。取 \(\Delta t=0.5\) fs，每个周期有 22 步。很好。
+
+**C=O stretch,** 1750 cm^-1: 19 fs. If all hydrogens are rigid, 1 to 2 fs are enough.
+= **C=O 伸缩：** 1750 cm^-1，周期 19 fs。如果连着氢的键都固定成刚性的，取 1 到 2 fs 就够短了。
+
+**The test that always works:** run without a thermostat, and look at the total energy. It must stay constant. In the lab it changes by \(3\times10^{-5}\,\varepsilon\) per atom in 69 ps.
+= **总是管用的检验：** 不加恒温器跑一段，看总能量。它必须保持不变。在实验 15 里，69 ps 内每个原子只变了 \(3\times10^{-5}\,\varepsilon\)。
+
+A box without walls
+= 没有墙的盒子
+
+periodic boundaries
+= 周期边界
+
+A computer can treat perhaps 10,000 molecules. In a drop of this size a large part of them would sit at the surface. The trick is to repeat the box in all directions. A molecule that leaves on the right comes in again on the left, and each atom interacts with the nearest copy of every other atom. The box has no surface at all.
+= 计算机大约能处理 10,000 个分子。这么小的一滴液体，很大一部分分子都在表面上。办法是把盒子向各个方向重复。从右边出去的分子，又从左边进来；每个原子只和其他原子的最近镜像相互作用。这样的盒子根本没有表面。
+
+The box must be large enough that a molecule does not feel its own copy. As a rule, the cut-off for the forces is less than half of the box length.
+= 盒子必须足够大，使分子感觉不到自己的镜像。一般来说，力的截断距离要小于盒子边长的一半。
+
+Temperature and pressure
+= 温度和压力
+
+thermostats and barostats
+= 恒温器和恒压器
+
+Temperature is the average kinetic energy:
+= 温度就是平均动能：
+
+Newton's equations alone keep the total energy constant, not the temperature. In a real flask the surroundings hold the temperature. In a simulation a **thermostat** does it, by small corrections to the velocities. A **barostat** changes the size of the box to hold the pressure. The names on the first line of a paper tell you what was kept constant: NVE (energy), NVT (temperature), NPT (temperature and pressure).
+= 单靠牛顿方程，保持不变的是总能量，不是温度。在真实的烧瓶里，温度由周围的环境维持。在模拟里，这件事由**恒温器**（thermostat）来做：它对速度作微小的修正。**恒压器**（barostat）改变盒子的大小，以维持压力。论文一开头写的几个字母，会告诉你什么保持不变：NVE（能量），NVT（温度），NPT（温度和压力）。
+
+**“MD shows how a reaction happens.”** Only if the energy surface allows bonds to break. And a barrier of 20 kcal/mol is crossed about once per minute, a trillion times longer than a simulation with DFT.
+= **“MD 能显示反应是怎样发生的。”** 只有势能面允许键断开时才行。而且，20 kcal/mol 的能垒大约一分钟才翻过一次，这比一次 DFT 模拟的时间长一万亿倍。
+
+**“The temperature in a simulation must be exactly 300 K at every moment.”** For a small system it fluctuates by several percent, and it should. Only the average is fixed.
+= **“模拟里的温度每一刻都必须正好是 300 K。”** 体系小，温度就会有百分之几的涨落，而且本来就该这样。固定的只是平均值。
+
+**“A larger time step is a little less accurate.”** Beyond a limit the simulation explodes: atoms come too close, get enormous forces and fly away.
+= **“步长大一点，只是准确度差一点。”** 超过某个限度，模拟就会爆炸：原子靠得太近，受到巨大的力，飞了出去。
+
+One step
+= 一步
+
+velocity Verlet
+= velocity Verlet
+
+half a kick, drift, half a kick
+= 踢半步，漂移，再踢半步
+
+0.5 to 1 fs with hydrogen, 2 fs with rigid bonds
+= 有氢时 0.5 到 1 fs，键为刚性时 2 fs
+
+test
+= 检验
+
+total energy constant without a thermostat
+= 不加恒温器时，总能量不变
+
+Times
+= 时间尺度
+
+box
+= 盒子
+
+periodic, cut-off below half of its length
+= 周期性的，截断距离小于边长的一半
+
+what is kept constant
+= 什么保持不变
+
+How many steps of 1 fs do you need for 100 ns? If one step of a force field takes 1 ms, how long does the simulation run?
+= 模拟 100 ns，步长 1 fs，要走多少步？如果力场走一步要 1 ms，整个模拟要跑多久？
+
+\(10^{-7}/10^{-15}=10^8\) steps, so \(10^5\) s, a little more than one day. With DFT at 30 s per step it would be a hundred years.
+= \(10^{-7}/10^{-15}=10^8\) 步，所以是 \(10^5\) s，一天多一点。如果用 DFT，每步 30 s，就要一百年。
+
+A molecule of water has a mass of 18 u. What is its typical speed at 300 K?
+= 一个水分子的质量是 18 u。它在 300 K 时的典型速率是多少？
+
+From \(\frac12m\langle v^2\rangle=\frac32k_BT\): \(v=\sqrt{3k_BT/m}=\sqrt{3\times8.314\times300/0.018}=645\) m/s, or 6.5 Å in a picosecond.
+= 由 \(\frac12m\langle v^2\rangle=\frac32k_BT\) 得：\(v=\sqrt{3k_BT/m}=\sqrt{3\times8.314\times300/0.018}=645\) m/s，也就是一皮秒走 6.5 Å。
+
+The total energy in an NVE run rises steadily by 1% per picosecond. What is wrong?
+= 一次 NVE 模拟里，总能量每皮秒稳步上升 1%。哪里出了问题？
+
+The step is too long, or the forces are not exact derivatives of the energy, for example because of a sudden cut-off or a loose SCF. Shorten the step first and see whether the drift disappears.
+= 要么步长太大，要么力不是能量的精确导数，比如因为截断得太突然，或者 SCF 收敛得太松。先缩短步长，看看漂移会不会消失。
+
+// ---------- What to measure ----------
+
+What to measure
+= 测量什么
+
+averages, functions, and enough time
+= 平均值、函数和足够长的时间
+
+Averages over time
+= 对时间取平均
+
+why a film replaces a flask
+= 为什么一部电影能代替一个烧瓶
+
+In a flask you measure an average over \(10^{20}\) molecules at one moment. In a simulation you have a few hundred molecules for a long time. If the simulation is long enough that every molecule visits all kinds of situations, the two averages are the same. This assumption is called **ergodicity**, and everything depends on the words “long enough”.
+= 在烧瓶里，你测的是某一刻 \(10^{20}\) 个分子的平均。在模拟里，你只有几百个分子，但看它们很长时间。如果模拟足够长，每个分子都经历过各种各样的处境，这两种平均就相同。这个假设叫作**各态历经**（ergodicity），而一切都取决于“足够长”这三个字。
+
+The structure of a liquid
+= 液体的结构
+
+the function g(r)
+= 函数 g(r)
+
+Stand on one atom and count the others at the distance \(r\). Divide by the number that you would find if the liquid had no structure at all. This is the **pair distribution function** \(g(r)\):
+= 站在一个原子上，数一数距离 \(r\) 处有多少别的原子，再除以液体完全没有结构时该有的数目。这就是**径向分布函数**（pair distribution function）\(g(r)\)：
+
+distance <tspan font-style="italic">r</tspan> (Å)
+= 距离 <tspan font-style="italic">r</tspan>（Å）
+
+first shell: 12 neighbors
+= 第一层：12 个邻居
+
+second shell
+= 第二层
+
+no structure: <tspan font-style="italic">g</tspan> = 1
+= 没有结构：<tspan font-style="italic">g</tspan> = 1
+
+Liquid argon at 94 K, from the program of Lab 15 with 256 atoms.
+= 94 K 的液氩，用实验 15 的程序和 256 个原子算出。
+
+Read it from left to right. Below 3.2 Å there is nothing, because two atoms cannot overlap. The high peak at 3.7 Å is the first shell of neighbors. The second shell is broader. Far away \(g=1\): the atoms no longer know of each other. A crystal has sharp peaks at all distances, a gas has only one weak one.
+= 从左往右读。3.2 Å 以内什么也没有，因为两个原子不能重叠。3.7 Å 处的高峰是第一层邻居。第二层要宽一些。在远处 \(g=1\)：原子彼此已经没有关联。晶体在所有距离上都有尖锐的峰，气体只有一个弱峰。
+
+\(g(r)\) can be measured with X-rays or neutrons, so it is one of the best tests of a simulation. The area under the first peak gives the number of neighbors: \[N=4\pi\rho\int_0^{r_{\min}}g(r)\,r^2\,dr\] For liquid argon it is about 12 to 13, nearly as many as in the crystal.
+= \(g(r)\) 可以用 X 射线或中子测出来，所以它是对模拟最好的检验之一。第一个峰下的面积给出邻居的数目：\[N=4\pi\rho\int_0^{r_{\min}}g(r)\,r^2\,dr\] 液氩大约有 12 到 13 个，几乎和晶体里一样多。
+
+How fast molecules move
+= 分子移动得有多快
+
+diffusion
+= 扩散
+
+Follow one atom and note how far it has come after the time \(t\). On average the square of the distance grows linearly, and the slope is the **diffusion constant**:
+= 跟着一个原子，记下它在时间 \(t\) 之后走了多远。平均来说，距离的平方随时间线性增长，斜率给出**扩散系数**（diffusion constant）：
+
+The lab finds \(2.4\times10^{-5}\) cm²/s for argon at 94 K. Rahman found 2.43 in the first simulation of a real liquid in 1964, with 864 atoms on one of the largest computers of his time.
+= 实验 15 算出，94 K 的氩是 \(2.4\times10^{-5}\) cm²/s。1964 年，Rahman 第一次模拟了一种真实的液体，用了 864 个原子和当时最大的计算机之一，得到 2.43。
+
+Did it run long enough?
+= 它跑得够长吗？
+
+the most important question
+= 最重要的问题
+
+One long film is not a collection of independent snapshots. Two frames that follow each other closely are nearly the same, so they count as one. This is why the error of an average is larger than it looks. A simple and honest method is the **block average**: cut the run into 5 to 10 blocks, calculate the average of each block, and take the scatter between the blocks as the error.
+= 一部长电影，并不是一堆互相独立的快照。紧挨着的两帧几乎一样，只能算一帧。所以平均值的误差比看上去要大。一个简单又诚实的方法是**分块平均**（block average）：把整段运行切成 5 到 10 块，算出每一块的平均值，用块与块之间的离散程度作误差。
+
+Check
+= 检查什么
+
+What you want to see
+= 你希望看到什么
+
+start
+= 开头
+
+throw away the first part, until energy and density no longer drift
+= 丢掉最前面的一段，直到能量和密度不再漂移
+
+blocks
+= 分块
+
+the average of each block agrees with the others
+= 每一块的平均值都和其他块一致
+
+second run
+= 再跑一次
+
+another start gives the same result within the error
+= 换一个起点，在误差范围内得到同样的结果
+
+the slow motion
+= 慢的运动
+
+whatever you study has happened many times, not once
+= 你研究的过程发生过很多次，而不是一次
+
+One event is no statistics
+= 一次事件不算统计
+
+In a simulation of 200 ns a drug molecule leaves its pocket once, after 150 ns. What do you know about the lifetime of the complex?
+= 在 200 ns 的模拟里，一个药物分子只离开口袋一次，是在 150 ns 之后。关于这个复合物的寿命，你知道什么？
+
+It is probably of the order of \(10^{-7}\) s. But a process with a lifetime of 50 ns or of 1000 ns could also have given exactly one event.
+= 寿命大概在 \(10^{-7}\) s 的量级。但寿命为 50 ns 或 1000 ns 的过程，也可能恰好只给出一次事件。
+
+For random events the relative error is about \(1/\sqrt{n}\). With \(n=1\) it is 100%.
+= 对随机事件，相对误差约为 \(1/\sqrt{n}\)。\(n=1\) 时就是 100%。
+
+To know the lifetime to 20% you need about 25 events, so 5 to 10 µs of simulation, or a method of section 4.
+= 要把寿命测准到 20%，大约需要 25 次事件，也就是 5 到 10 µs 的模拟，或者用第 4 节的方法。
+
+**“The simulation is long: 100 ns.”** Long compared with what? For the rotation of water (picoseconds) it is endless, for the folding of a protein (microseconds) it is nothing.
+= **“这次模拟很长：100 ns。”** 和什么比算长？对水分子的转动（皮秒）来说，它长得不得了；对蛋白质的折叠（微秒）来说，它短得不值一提。
+
+**“The energy is constant, so the system is in equilibrium.”** Slow changes hardly show in the total energy. Look at the quantity that you want to know.
+= **“能量不变了，所以体系已经达到平衡。”** 缓慢的变化在总能量里几乎看不出来。要看你真正想知道的那个量。
+
+**“The film looks realistic.”** Every film looks realistic. Compare numbers.
+= **“这部电影看起来很真实。”** 每部电影看起来都很真实。要比较数字。
+
+Liquid argon
+= 液氩
+
+neighbors at the distance \(r\), compared with no structure
+= 距离 \(r\) 处的邻居数，与没有结构时相比
+
+first peak
+= 第一个峰
+
+first shell, 3.7 Å; area = 12 to 13 neighbors
+= 第一层，3.7 Å；面积 = 12 到 13 个邻居
+
+\(\langle r^2\rangle=6Dt\), \(D=2.4\times10^{-5}\) cm²/s
+= \(\langle r^2\rangle=6Dt\)，\(D=2.4\times10^{-5}\) cm²/s
+
+Trust
+= 可信度
+
+scatter between blocks = error
+= 块与块之间的离散 = 误差
+
+\(n\) events
+= \(n\) 次事件
+
+error \(1/\sqrt n\)
+= 误差 \(1/\sqrt n\)
+
+How far does an argon atom travel, on average, in 10 ps at 94 K? Use \(D=2.4\times10^{-5}\) cm²/s \(=0.24\) Å²/ps.
+= 94 K 时，一个氩原子在 10 ps 里平均走多远？用 \(D=2.4\times10^{-5}\) cm²/s \(=0.24\) Å²/ps。
+
+\(\sqrt{6\times0.24\times10}=3.8\) Å, about the size of one atom. In a liquid the atoms exchange their places slowly.
+= \(\sqrt{6\times0.24\times10}=3.8\) Å，大约是一个原子的大小。在液体里，原子交换位置是很慢的。
+
+What would \(g(r)\) look like for an ideal gas?
+= 理想气体的 \(g(r)\) 会是什么样子？
+
+1 at every distance. The atoms do not interact, so there is no structure.
+= 在每个距离上都是 1。原子之间没有相互作用，所以没有结构。
+
+Five blocks give a density of 0.781, 0.779, 0.790, 0.784 and 0.776 g/cm³. What do you report?
+= 五个块给出的密度是 0.781、0.779、0.790、0.784 和 0.776 g/cm³。你报告什么结果？
+
+The mean is 0.782. The scatter (standard deviation) is 0.0054, and the error of the mean is \(0.0054/\sqrt5=0.0024\). So 0.782 ± 0.002 g/cm³ for the statistics. The error of the force field is not contained in this number and is probably larger.
+= 平均值是 0.782。离散程度（标准差）是 0.0054，平均值的误差是 \(0.0054/\sqrt5=0.0024\)。所以就统计误差而言，结果是 0.782 ± 0.002 g/cm³。力场本身的误差不包含在这个数里，而且多半更大。
+
+// ---------- Free energy from simulations ----------
+
+Free energy from simulations
+= 从模拟得到自由能
+
+how to see rare events
+= 怎样看到罕见的事件
+
+The problem of the pass
+= 山口的难题
+
+a simulation that waits
+= 一直在等待的模拟
+
+A simulation spends its time in the valleys. If two valleys are separated by a pass of 10 kcal/mol, a simulation of a few hundred nanoseconds may never cross it. But the free energy difference between them is exactly what you want: bound or unbound, folded or unfolded, inside or outside a pore.
+= 模拟把时间都花在山谷里。如果两个山谷之间隔着 10 kcal/mol 的山口，几百纳秒的模拟可能一次也翻不过去。可是你想知道的，恰恰是它们之间的自由能差：结合还是分开，折叠还是展开，在孔里还是在孔外。
+
+In principle it is simple. If a coordinate \(\xi\) has the probability \(P(\xi)\), then
+= 原则上很简单。如果坐标 \(\xi\) 的概率是 \(P(\xi)\)，那么
+
+This is Boltzmann's law read backward. In practice the simulation never visits the places with a small \(P\), so you must help it.
+= 这就是倒过来读的玻尔兹曼定律。但实际上，模拟从来不去 \(P\) 很小的地方，所以你必须帮它一把。
+
+Three ways to help
+= 三种帮忙的办法
+
+hold, fill, or change
+= 拴住、填平或改变
+
+umbrella sampling
+= 伞形采样
+
+metadynamics
+= 元动力学
+
+alchemical change
+= 炼金术变换
+
+hold it with springs,
+= 用弹簧拴住，
+
+then join the pieces
+= 再拼起来
+
+fill the valley
+= 往山谷里填，
+
+until it overflows
+= 直到漫出来
+
+change A into B
+= 把 A 变成 B，
+
+in small steps
+= 一小步一小步地
+
+**Umbrella sampling: hold it there.** Run many separate simulations. In each one a spring holds the molecule near another value of \(\xi\). Each run explores its own neighborhood, and the neighborhoods overlap. Then the effect of the springs is removed by calculation, and the pieces are put together to a complete curve.
+= **伞形采样（umbrella sampling）：把它拴在那里。** 做很多个独立的模拟。每个模拟里都有一根弹簧，把分子拴在 \(\xi\) 的一个不同的值附近。每次运行探索自己周围的一小片，相邻的小片互相重叠。然后通过计算去掉弹簧的影响，把各片拼成一条完整的曲线。
+
+**Metadynamics: fill the valley.** During the simulation, drop a small pile of energy at the current place every few hundred steps. The valley slowly fills up, until the molecule flows over the pass into the next valley. When everything is flat, the sum of all piles is the free energy surface, upside down.
+= **元动力学（metadynamics）：把山谷填平。** 模拟时，每隔几百步就在当前的位置倒下一小堆能量。山谷慢慢被填满，直到分子漫过山口，流进下一个山谷。等到处处都平了，所有小堆加起来，倒过来看就是自由能面。
+
+**Alchemical change: turn A into B.** To compare two drug molecules, change one into the other in small steps inside the computer: the charge of an atom fades out, another one appears. This path does not exist in nature, but \(G\) depends only on the ends. The difference of the change in water and in the protein is the difference of the binding energies. This is the method of the pharmaceutical industry, with errors of about 1 kcal/mol for similar molecules.
+= **炼金术变换（alchemical change）：把 A 变成 B。** 要比较两个药物分子，就在计算机里一小步一小步地把一个变成另一个：一个原子的电荷渐渐消失，另一个渐渐出现。这条路在自然界并不存在，但 \(G\) 只取决于两端。同样的变换，在水里做一次，在蛋白质里做一次，两者之差就是结合能之差。制药工业用的就是这个方法，对相似的分子，误差约 1 kcal/mol。
+
+The choice of the coordinate
+= 坐标的选择
+
+where the methods fail
+= 这些方法在哪里失灵
+
+All methods except the third need a coordinate that describes the change. If you pull a molecule out of a pocket, the distance seems natural. But perhaps a side chain must turn first, or a water molecule must leave. If the coordinate does not know about this, the simulation is stuck in a hidden valley, and the result depends on the direction in which you pull. This is also the best test: **go forward and backward**. If the two curves differ, something slow is missing.
+= 除了第三种，所有的方法都需要一个描述变化的坐标。把分子从口袋里拉出来，用距离作坐标似乎很自然。但也许要先有一条侧链转开，或者先有一个水分子离开。如果坐标不知道这件事，模拟就会卡在一个隐藏的山谷里，结果就取决于你往哪个方向拉。这也正是最好的检验：**正着走一遍，再倒着走一遍**。如果两条曲线不同，就说明漏掉了某个慢的运动。
+
+From a histogram to a free energy
+= 从直方图到自由能
+
+In a simulation of butane at 298 K the central angle was found near *anti* in 6,200 frames and near *gauche* (both forms) in 3,800.
+= 在 298 K 的丁烷模拟里，中间的二面角有 6,200 帧在对位交叉附近，3,800 帧在邻交叉附近（两种形式合计）。
+
+\(\Delta G=-RT\ln\frac{P(gauche)}{P(anti)}=-0.5925\times\ln\frac{3800}{6200}=+0.29\) kcal/mol for the two *gauche* forms together.
+= 两个邻交叉形式合起来：\(\Delta G=-RT\ln\frac{P(gauche)}{P(anti)}=-0.5925\times\ln\frac{3800}{6200}=+0.29\) kcal/mol。
+
+For one of them: \(P\) is half as large, so \(\Delta G=0.29+0.5925\ln2=0.70\) kcal/mol. This is the number of Unit 7.
+= 只看其中一个：\(P\) 只有一半，所以 \(\Delta G=0.29+0.5925\ln2=0.70\) kcal/mol。这就是第 7 单元的那个数。
+
+The barrier: the frames between the valleys, near 120°, are rare. If only 8 frames of 10,000 lie in a window of the same width, \(\Delta G=0.5925\times\ln\frac{6200}{8}=3.9\) kcal/mol, but with an error of \(\frac1{\sqrt8}=35\%\) in the count, or 0.2 kcal/mol.
+= 能垒：在两个山谷之间、120° 附近的帧很少。如果同样宽的窗口里，10,000 帧中只有 8 帧，那么 \(\Delta G=0.5925\times\ln\frac{6200}{8}=3.9\) kcal/mol，但计数的误差是 \(\frac1{\sqrt8}=35\%\)，也就是 0.2 kcal/mol。
+
+**“A longer simulation always solves the problem.”** Ten times longer brings 1.4 kcal/mol higher passes. For a pass of 15 kcal/mol you would wait forever.
+= **“模拟再长一些，问题总能解决。”** 时间长十倍，能翻过的山口只高 1.4 kcal/mol。要翻过 15 kcal/mol 的山口，你得永远等下去。
+
+**“Pulling fast gives the free energy.”** It gives work, which contains friction. Only infinitely slow pulling gives \(\Delta G\), or many fast pulls with a special average (Jarzynski).
+= **“快速地拉，就能得到自由能。”** 得到的是功，里面包含了摩擦。只有无限慢地拉才给出 \(\Delta G\)，或者快速地拉很多次，再取一种特殊的平均（Jarzynski）。
+
+**“The path of an alchemical change must be realistic.”** \(G\) is a state function. Any path will do if each step is small enough.
+= **“炼金术变换的路径必须是真实的。”** \(G\) 是状态函数。只要每一步足够小，走哪条路都行。
+
+Three helpers
+= 三个帮手
+
+principle
+= 原理
+
+umbrella
+= 伞形采样
+
+hold with springs, combine the windows
+= 用弹簧拴住，再把各个窗口合起来
+
+fill the valleys
+= 填平山谷
+
+alchemical
+= 炼金术变换
+
+change A into B in small steps
+= 一小步一小步地把 A 变成 B
+
+forward and backward must agree
+= 正着走和倒着走，结果必须一致
+
+A state is populated to 0.1% at 298 K. How far does it lie above the main state?
+= 在 298 K，某个态的占比只有 0.1%。它比主要的态高多少？
+
+Which method would you choose to get the free energy profile of a {CO2} molecule through a narrow window in a porous crystal?
+= 一个 {CO2} 分子穿过多孔晶体里的一个窄口。要得到这个过程的自由能剖面图，你会选哪种方法？
+
+Umbrella sampling along the channel. The coordinate is obvious, the molecule is small, and the windows can run at the same time on many processors.
+= 沿着通道做伞形采样。坐标显而易见，分子又小，而且各个窗口可以同时在许多处理器上运行。
+
+Two umbrella windows do not overlap. Why is this a problem?
+= 伞形采样的两个窗口没有重叠。为什么这是个问题？
+
+The curves of the two windows can only be connected where both have data. Without overlap the height of one piece relative to the other is unknown. Add a window between them or use softer springs.
+= 两个窗口的曲线，只能在两边都有数据的地方接起来。没有重叠，就不知道一段相对另一段有多高。在它们之间加一个窗口，或者用软一些的弹簧。
+
+// ---------- Machine-learned potentials ----------
+
+Machine-learned potentials
+= 机器学习势
+
+quantum chemistry at the speed of a force field?
+= 以力场的速度做量子化学？
+
+Learn the surface from examples
+= 从例子里学会势能面
+
+the idea
+= 基本想法
+
+A force field has a simple formula, so it is fast and not accurate. DFT is accurate and slow. In between there is a third way: calculate the energies and forces of many structures with DFT, and let a flexible function learn the connection between structure and energy. A **machine-learned potential** has no springs and no fixed charges. It contains thousands to millions of parameters, and it looks at each atom together with its neighbors up to some distance.
+= 力场的公式简单，所以快，但不准确。DFT 准确，但慢。两者之间还有第三条路：用 DFT 算出许多结构的能量和力，再让一个灵活的函数去学习结构和能量之间的关系。**机器学习势**（machine-learned potential）没有弹簧，也没有固定的电荷。它有几千到几百万个参数，看的是每个原子，连同它一定距离以内的邻居。
+
+some 1000
+= 大约 1000
+
+structures
+= 个结构
+
+DFT:
+= DFT：
+
+energies, forces
+= 能量、力
+
+model learns
+= 模型学会
+
+the surface
+= 势能面
+
+simulate, collect new structures
+= 模拟，收集新的结构
+
+never better than its teacher, but thousands of times faster
+= 绝不会比老师更好，但快几千倍
+
+train once, then run millions of steps
+= 训练一次，然后跑几百万步
+
+Three ideas make it work:
+= 靠三个想法，它才行得通：
+
+**Local contributions.** The total energy is a sum of one contribution for each atom, which depends on its surroundings. So a model that was trained on small systems can be used for large ones.
+= **局部的贡献。** 总能量是一份份贡献的总和，每个原子一份，取决于它周围的环境。所以用小体系训练的模型，可以用在大体系上。
+
+**Symmetry is built in.** Turning the molecule, or exchanging two equal atoms, must not change the energy. Modern models such as MACE or NequIP contain this law in their structure, and they need far fewer examples.
+= **把对称性写进模型。** 转动分子，或者交换两个相同的原子，能量都不应该变。MACE 和 NequIP 这样的现代模型，结构里就包含这条规律，所以需要的例子少得多。
+
+**Forces.** Each DFT calculation gives one energy but \(3N\) forces. Learning from both makes every calculation count.
+= **力。** 每次 DFT 计算只给出一个能量，却给出 \(3N\) 个力。两者都学，才不浪费每一次计算。
+
+Big models for everybody
+= 人人可用的大模型
+
+since 2023
+= 2023 年以来
+
+At first, each group trained a small model for its own substance. Since 2023 there are models for nearly the whole periodic table, trained on millions of calculations that others have made. In May 2025 Meta and partners published **OMol25**, more than 100 million DFT calculations of molecules at the level ωB97M-V/def2-TZVPD, a good level even for a single study. Models trained on it give the energy of a molecule in a fraction of a second.
+= 起初，每个课题组都为自己的物质训练一个小模型。2023 年以来，有了几乎覆盖整个周期表的模型，它们是用别人做好的几百万次计算训练出来的。2025 年 5 月，Meta 和合作者公布了 **OMol25**：对分子的 1 亿多次 DFT 计算，理论水平是 ωB97M-V/def2-TZVPD，即使只做一项研究，这也是很好的水平。用它训练的模型，只要零点几秒就能给出一个分子的能量。
+
+You can use such a model like any other calculator in ASE:
+= 在 ASE 里，这样的模型和别的计算器用法一样：
+
+Where they break
+= 它们在哪里失灵
+
+the teacher and the edge of the map
+= 老师，和地图的边缘
+
+**The teacher's errors are learned, too.** A model trained on PBE has the self-interaction error of PBE.
+= **老师的错误也一起学会了。** 用 PBE 训练的模型，带着 PBE 的自相互作用误差。
+
+**Outside the training data the model invents.** It gives a number for a structure that it has never seen anything similar to, without a warning. Transition states, unusual oxidation states and charged species are typical gaps.
+= **超出训练数据，模型就会编造。** 碰到一个从没见过类似例子的结构，它照样给出一个数字，不作任何提醒。过渡态、少见的氧化态和带电的物种，是典型的空白。
+
+**Long-range forces.** A model that sees only 5 or 6 Å does not know about charges further away, unless they were added.
+= **长程的力。** 只看得到 5 或 6 Å 的模型，不知道更远处的电荷，除非把它们专门加进去。
+
+**Charge and spin.** Many models do not know how many electrons the molecule has. Ask before you use one for ions or radicals.
+= **电荷和自旋。** 许多模型不知道分子有多少个电子。要用于离子或自由基，先弄清楚这一点。
+
+Use a learned potential like a cheap method: check it against DFT for a few structures of your own system, above all at the points that decide the answer.
+= 把机器学习势当作一种便宜的方法来用：取你自己体系的几个结构，用 DFT 核对它，尤其是在决定答案的那些点上。
+
+Is the general model good enough for my reaction?
+= 通用模型对我的反应够好吗？
+
+You want to use a pretrained model to search for conformers and transition states of an organic reaction.
+= 你想用一个预训练的模型，搜索一个有机反应的构象和过渡态。
+
+Take 20 structures from your system: conformers, a few distorted ones, the approximate transition state.
+= 从你的体系里取 20 个结构：各种构象，几个变形的结构，还有近似的过渡态。
+
+Calculate each with DFT and with the model, and plot the relative energies against each other.
+= 每个结构都用 DFT 和模型各算一次，再以一种相对能量为横轴、另一种为纵轴作图。
+
+Suppose that the conformers agree within 0.5 kcal/mol, but the transition state is off by 6. Then use the model for the conformers and DFT for the transition state.
+= 假设各个构象的差别都在 0.5 kcal/mol 以内，过渡态却差了 6。那么构象用模型算，过渡态用 DFT 算。
+
+If you need thousands of structures near the transition state, calculate a few hundred with DFT and train the model further on them (**fine-tuning**). Then test again with structures that it has not seen.
+= 如果你需要过渡态附近的几千个结构，就用 DFT 算几百个，拿它们继续训练模型（**微调**，fine-tuning）。然后用它没见过的结构再检验一次。
+
+**“AI has replaced DFT.”** It repeats DFT quickly. New chemistry, spectra, charged states and the training data themselves still need the original.
+= **“AI 已经取代了 DFT。”** 它只是快速地复述 DFT。新的化学、光谱、带电的状态，还有训练数据本身，都仍然需要 DFT。
+
+**“The average error of the model is 1 kcal/mol, so my barrier is right to 1.”** The average is over structures similar to the training set. Your transition state may be a stranger there.
+= **“模型的平均误差是 1 kcal/mol，所以我的能垒也准到 1。”** 这个平均是对和训练集相似的结构取的。你的过渡态对它来说，也许完全陌生。
+
+**“The simulation was stable for a nanosecond, so the model is right.”** Stable and right are different things. Compare measurable quantities.
+= **“模拟稳定地跑了一纳秒，所以模型是对的。”** 稳定和正确是两回事。要比较能测量的量。
+
+Learning a surface
+= 学习势能面
+
+local
+= 局部
+
+sum of contributions from each atom and its neighbors
+= 每个原子连同它的邻居给出一份贡献，再求和
+
+symmetry
+= 对称性
+
+built in
+= 写进模型
+
+data
+= 数据
+
+energies and forces from DFT, never better than the teacher
+= DFT 的能量和力，绝不会比老师更好
+
+Before use
+= 使用之前
+
+20 structures of my own system, with the difficult ones
+= 我自己体系的 20 个结构，包括困难的那些
+
+gaps
+= 空白
+
+transition states, ions, radicals, long range
+= 过渡态、离子、自由基、长程作用
+
+Why can a model that was trained on molecules with up to 50 atoms be used for a liquid with 5000?
+= 用最多 50 个原子的分子训练出来的模型，为什么能用于有 5000 个原子的液体？
+
+The energy is a sum of contributions from atoms with their neighbors within a few ångström. The surroundings in the liquid resemble those in the training set. The cost grows only in proportion to the number of atoms.
+= 能量是各个原子的贡献之和，每一份只涉及几埃以内的邻居。液体里的环境和训练集里的相似。计算量只和原子数成正比地增长。
+
+A model was trained on PBE-D3 data. It gives a barrier for a hydrogen transfer that is 6 kcal/mol lower than the measured one. Is the model bad?
+= 一个模型是用 PBE-D3 的数据训练的。它给出的氢转移能垒比测量值低 6 kcal/mol。这个模型不好吗？
+
+Perhaps not. PBE itself makes such barriers too low. Compare the model with PBE-D3 first. If both agree, the teacher is the problem.
+= 不一定。PBE 本身就会把这类能垒算得太低。先把模型和 PBE-D3 作比较。如果两者一致，问题就出在老师身上。
+
+You train a model on structures from a simulation at 300 K. Why can it fail at 600 K?
+= 你用 300 K 模拟里的结构训练了一个模型。为什么它在 600 K 可能失灵？
+
+At the higher temperature the atoms come closer together and bonds stretch further. Such structures were not in the training set. Add configurations from hotter simulations.
+= 温度更高时，原子会靠得更近，键会伸得更长。训练集里没有这样的结构。要从更热的模拟里取一些构型加进去。
+
+// ---------- Two levels in one calculation ----------
+
+Two levels in one calculation
+= 一个计算，两个层次
+
+QM/MM, and which method when
+= QM/MM，以及什么时候用哪种方法
+
+Quantum chemistry where it is needed
+= 在需要的地方用量子化学
+
+In an enzyme a bond is broken by perhaps 50 atoms. The other 10,000 hold them in place, polarize them, and move. It would be a waste to treat all of them with DFT, and it would be impossible to treat the reaction with a force field. So divide the system:
+= 在酶里，参与断开一根键的，也许只有 50 个原子。另外 10,000 个原子把它们固定在适当的位置，使它们极化，自己也在运动。全部用 DFT 处理是浪费，而用力场处理反应又不可能。所以把体系分开：
+
+50 atoms, DFT
+= 50 个原子，DFT
+
+10,000 atoms,
+= 10,000 个原子，
+
+its charges pull on the
+= 它的电荷拉着
+
+electrons in the center
+= 中心的电子
+
+**QM region:** the substrate, the catalytic groups, the metal. DFT.
+= **QM 区域：** 底物、起催化作用的基团、金属。用 DFT。
+
+**MM region:** the rest of the protein and the water. A force field.
+= **MM 区域：** 蛋白质的其余部分和水。用力场。
+
+**The border:** the charges of the MM atoms act on the electrons of the QM region. If a bond is cut by the border, a hydrogen atom closes the open end.
+= **边界：** MM 原子的电荷作用在 QM 区域的电子上。如果边界切断了一根键，就用一个氢原子把断开的一端封住。
+
+This idea of Warshel, Levitt and Karplus from the 1970s received the Nobel Prize in 2013. It is also useful in chemistry: a reaction in a pore, on a surface, or in a solvent.
+= 这是 Warshel、Levitt 和 Karplus 在 20 世纪 70 年代提出的想法，2013 年获得了诺贝尔化学奖。它在化学里同样有用：孔里的反应，表面上的反应，溶剂里的反应。
+
+The ladder of methods for motion
+= 处理运动的方法：一架梯子
+
+what you can afford
+= 你负担得起什么
+
+Method
+= 方法
+
+Atoms
+= 原子数
+
+Time
+= 时间
+
+Bonds break?
+= 键可以断吗？
+
+Typical use
+= 典型用途
+
+10^4 to 10^6
+= 10^4 到 10^6
+
+ns to µs
+= ns 到 µs
+
+no
+= 不可以
+
+liquids, proteins, adsorption
+= 液体、蛋白质、吸附
+
+machine-learned potential
+= 机器学习势
+
+10^3 to 10^5
+= 10^3 到 10^5
+
+ps to ns
+= ps 到 ns
+
+yes, if trained
+= 可以，如果训练过
+
+materials, liquids, reactions
+= 材料、液体、反应
+
+10^2 to 10^3
+= 10^2 到 10^3
+
+yes, roughly
+= 可以，但粗略
+
+conformers, first ideas
+= 构象、初步想法
+
+DFT (ab initio MD)
+= DFT（从头算 MD）
+
+about 100
+= 约 100
+
+10 to 100 ps
+= 10 到 100 ps
+
+yes
+= 可以
+
+liquids with ions, hot surfaces
+= 含离子的液体、高温的表面
+
+QM/MM with DFT
+= 用 DFT 的 QM/MM
+
+100 + many
+= 100 + 很多
+
+in the center
+= 中心可以
+
+enzymes, solutions
+= 酶、溶液
+
+computer time for one energy (logarithmic)
+= 算一个能量的机时（对数）
+
+accuracy for new chemistry
+= 对新化学的准确度
+
+outside its data
+= 超出训练数据
+
+Choose for four questions
+= 为四个问题选方法
+
+**How much {CO2} fits into a porous crystal at 1 bar?** No bond breaks, many configurations are needed: a force field, with the Monte Carlo method of Unit 14.
+= **在 1 bar 下，多孔晶体能装下多少 {CO2}？** 没有键断开，又需要大量的构型：用力场，配合第 14 单元的蒙特卡洛方法。
+
+**Which conformers does a drug molecule have in water?** xTB with CREST, then DFT with a continuum solvent.
+= **一个药物分子在水里有哪些构象？** 先用 xTB 配合 CREST，再用 DFT 加连续介质溶剂。
+
+**How does a proton move through water?** Bonds break and form all the time. DFT-based dynamics or a potential learned from it.
+= **质子怎样在水里移动？** 键一直在断开和生成。用基于 DFT 的动力学，或者从它学来的机器学习势。
+
+**Why is a mutant enzyme 100 times slower?** QM/MM with free energies. The difference is only 2.7 kcal/mol, so many repeated runs are necessary, and the statistical error must be reported.
+= **为什么一种突变的酶慢了 100 倍？** 用 QM/MM 算自由能。差别只有 2.7 kcal/mol，所以必须重复运行很多次，还要报告统计误差。
+
+**“The larger the QM region, the better.”** Up to a point. A larger region costs so much that the simulation becomes too short, and the statistical error grows.
+= **“QM 区域越大越好。”** 只在一定限度内如此。区域再大，计算就太贵，只能跑很短的模拟，统计误差反而增大。
+
+**“A single snapshot of the protein is enough.”** The barrier depends on the snapshot. Take 10 or more, and look at the spread.
+= **“蛋白质的一张快照就够了。”** 能垒取决于选了哪张快照。取 10 张或更多，看看结果有多分散。
+
+**“Ab initio MD is the most accurate method.”** Its forces are good, but 20 ps can be too short for the average that you want. Accuracy has two parts, the energy surface and the sampling.
+= **“从头算 MD 是最准确的方法。”** 它的力很好，但对你想要的平均值来说，20 ps 可能太短。准确度有两部分：势能面和采样。
+
+A perfect energy surface with poor sampling is as wrong as a poor surface with perfect sampling.
+= 完美的势能面配上糟糕的采样，和糟糕的势能面配上完美的采样，错得一样厉害。
+
+Divide the system
+= 划分体系
+
+where bonds change
+= 键发生变化的地方
+
+surroundings, with charges that act on the QM electrons
+= 周围的环境，它的电荷作用在 QM 的电子上
+
+border
+= 边界
+
+cut C–C single bonds, close with hydrogen
+= 切在 C–C 单键上，用氢封端
+
+Choose
+= 选择方法
+
+no bond breaks, many atoms
+= 没有键断开，原子很多
+
+bonds break, 100 atoms
+= 有键断开，100 个原子
+
+DFT dynamics or a learned potential
+= DFT 动力学或机器学习势
+
+two errors
+= 两种误差
+
+energy surface and sampling
+= 势能面和采样
+
+Where would you cut the bonds for the QM region of an enzyme with a serine in the active site?
+= 一种酶的活性位点里有丝氨酸。划分 QM 区域时，你会在哪里切断键？
+
+Between Cα and Cβ of the side chain, a nonpolar C–C single bond. Not at the amide bond of the backbone, which is polar and conjugated.
+= 切在 Cα 和侧链的 Cβ 之间，那是一根非极性的 C–C 单键。不要切在主链的酰胺键上，它有极性，而且是共轭的。
+
+The barrier of an enzyme reaction is 14 kcal/mol with 60 QM atoms and 18 with 150. What do you conclude?
+= 一个酶反应的能垒，用 60 个 QM 原子算是 14 kcal/mol，用 150 个算是 18。你得出什么结论？
+
+The result is not converged with the size of the region. Something between 60 and 150 atoms matters, for example a charged group. Increase the region again, and find out which residue causes the change.
+= 结果对区域的大小还没有收敛。60 到 150 个原子之间，有某个东西起了作用，比如一个带电的基团。再扩大区域，找出是哪个残基引起了变化。
+
+Why is a difference of 2.7 kcal/mol equal to a factor of 100 in the rate?
+= 为什么 2.7 kcal/mol 的差别，相当于速率差 100 倍？
+
+\(1.36\times\log100=2.7\) at 25 °C.
+= 25 °C 时，\(1.36\times\log100=2.7\)。
+
+// ---------- Lab 15: A liquid on your laptop ----------
+
+Lab 15: A liquid on your laptop
+= 实验 15：笔记本电脑里的液体
+
+`lab15_argon.py` and `lab15_methods.py` · 1 and 4 minutes
+= `lab15_argon.py` 和 `lab15_methods.py` · 1 分钟和 4 分钟
+
+Program 1: liquid argon from scratch
+= 程序 1：从零开始模拟液氩
+
+80 lines, no simulation package
+= 80 行，不用任何模拟软件包
+
+You need only `numpy`. The forces are the heart of the program:
+= 你只需要 `numpy`。力的计算是整个程序的核心：
+
+The line with `np.round` finds the nearest copy of each neighbor in the periodic box. The next lines are the Lennard-Jones energy and its derivative. The loop is velocity Verlet:
+= 带 `np.round` 的那一行，在周期性的盒子里找出每个邻居的最近镜像。下面几行是 Lennard-Jones 能量和它的导数。循环用的是 velocity Verlet：
+
+The run starts from a perfect crystal. During the first third a thermostat holds the temperature while the crystal melts. Then it is switched off, and the measurement begins.
+= 模拟从一块完美的晶体开始。在前三分之一的时间里，恒温器维持温度，晶体熔化。然后关掉恒温器，开始测量。
+
+compare with 1964
+= 和 1964 年比较
+
+The first peak, the depth of the first valley and the diffusion constant agree with the work of Rahman, who used 864 atoms. Your laptop needs one minute.
+= 第一个峰、第一个谷的深度和扩散系数，都和 Rahman 的工作一致，那时用的是 864 个原子。你的笔记本电脑只要一分钟。
+
+Program 2: one torsion, three methods
+= 程序 2：一个二面角，三种方法
+
+These are the curves of section 1. At 120° MMFF94 is 0.7 kcal/mol too high and xTB 0.6 too low. The DFT value at 60° is 0.44, while Lab 7 found 0.61 for the *gauche* form. The functional is the same. The structures are not: here they come from the force field, there from PBE0-D4 itself. A difference of 0.2 kcal/mol is the usual price for structures from a cheaper method.
+= 这些就是第 1 节的曲线。在 120° 处，MMFF94 高了 0.7 kcal/mol，xTB 低了 0.6。60° 处的 DFT 值是 0.44，而实验 7 得到的邻交叉形式是 0.61。泛函是一样的，结构却不一样：这里的结构来自力场，那里的来自 PBE0-D4 本身。用便宜的方法得到的结构，代价通常就是相差 0.2 kcal/mol。
+
+change one thing, predict first
+= 只改一处，先作预测
+
+Set `dt = 0.02` in the first program. What happens to the energy? At which step length does the simulation explode?
+= 在第一个程序里设 `dt = 0.02`。能量会怎样？步长到多大时，模拟会爆炸？
+
+Heat the liquid to 300 K at the same density. How do the peaks of \(g(r)\) and the diffusion constant change?
+= 密度不变，把液体加热到 300 K。\(g(r)\) 的峰和扩散系数怎样变化？
+
+Lower the density to 0.05 of its value at 300 K. Now you have a gas. What does \(g(r)\) look like?
+= 在 300 K 下，把密度降到原来的 0.05。这时你得到的是气体。\(g(r)\) 是什么样子？
+
+In the second program, replace butane by 1,2-difluoroethane, `FCCF`, and ignore the last column, which belongs to butane. In reality the *gauche* form is more stable by about 0.8 kcal/mol. This surprise is called the *gauche* effect. Which of the three methods find it?
+= 在第二个程序里，把丁烷换成 1,2-二氟乙烷 `FCCF`，不用看最后一列，那是丁烷的。实际上邻交叉形式更稳定，低约 0.8 kcal/mol。这个出人意料的现象叫作邻交叉效应。三种方法里，哪些能算出它？
+
+Liquid argon at 94 K
+= 94 K 的液氩
+
+3.68 Å, height 2.84
+= 3.68 Å，高 2.84
+
+\(2.4\times10^{-5}\) cm²/s (Rahman: 2.43)
+= \(2.4\times10^{-5}\) cm²/s（Rahman：2.43）
+
+energy drift
+= 能量漂移
+
+\(3\times10^{-5}\,\varepsilon\) per atom
+= 每个原子 \(3\times10^{-5}\,\varepsilon\)
+
+Butane
+= 丁烷
+
+barrier at 120°
+= 120° 处的能垒
+
+MMFF94 4.0, GFN2-xTB 2.7, PBE0-D4 3.4; accurate 3.3 kcal/mol
+= MMFF94 4.0，GFN2-xTB 2.7，PBE0-D4 3.4；精确值 3.3 kcal/mol
+
+2 ms, 0.04 s, 16 s
+= 2 ms，0.04 s，16 s
+
+questions about your own numbers
+= 关于你自己算出的数字
+
+The peak at 3.68 Å is a little closer than the minimum of the Lennard-Jones potential, \(2^{1/6}\sigma=3.82\) Å. Why?
+= 峰在 3.68 Å，比 Lennard-Jones 势的最低点 \(2^{1/6}\sigma=3.82\) Å 近一点。为什么？
+
+Each atom has many neighbors that attract each other and press the shell together. The potential minimum is the best distance for two atoms alone.
+= 每个原子有许多邻居，它们互相吸引，把这一层压紧了。势能的最低点，只是两个原子单独在一起时的最佳距离。
+
+The temperature of the measured part is 93.1 K, although the thermostat was set to 94.4. Is this an error?
+= 测量那一段的温度是 93.1 K，恒温器设的却是 94.4。这是错误吗？
+
+No. Without a thermostat the total energy is constant, and the temperature settles at the value that belongs to it. When the thermostat was switched off, a little kinetic energy went into potential energy. For 256 atoms fluctuations of a few percent are normal.
+= 不是。没有恒温器时，总能量不变，温度会稳定在与它对应的值上。关掉恒温器之后，有一点动能变成了势能。对 256 个原子来说，百分之几的涨落是正常的。
+
+Why does the program throw away the first 4000 steps?
+= 程序为什么丢掉前 4000 步？
+
+They contain the melting of the crystal and the action of the thermostat. They belong to the preparation and not to the liquid in equilibrium.
+= 这些步里有晶体的熔化和恒温器的作用。它们属于准备阶段，不属于处在平衡的液体。
+
+A. Rahman, *Phys. Rev.* 1964, 136, A405 (liquid argon); D. Frenkel and B. Smit, *Understanding Molecular Simulation*, 3rd ed.; C. Bannwarth, S. Ehlert and S. Grimme, *J. Chem. Theory Comput.* 2019, 15, 1652 (GFN2-xTB); D. S. Levine et al., arXiv:2505.08762 (OMol25); A. Laio and M. Parrinello, *PNAS* 2002, 99, 12562 (metadynamics). The numbers for argon and butane were calculated for these notes.
+= A. Rahman，*Phys. Rev.* 1964, 136, A405（液氩）；D. Frenkel 和 B. Smit，*Understanding Molecular Simulation*，第 3 版；C. Bannwarth、S. Ehlert 和 S. Grimme，*J. Chem. Theory Comput.* 2019, 15, 1652（GFN2-xTB）；D. S. Levine 等人，arXiv:2505.08762（OMol25）；A. Laio 和 M. Parrinello，*PNAS* 2002, 99, 12562（元动力学）。氩和丁烷的数字是为这份笔记算出的。

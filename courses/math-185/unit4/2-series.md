@@ -106,7 +106,7 @@
 ## Power series to recognize | tool T10
 !copy **Know these by sight:** \[e^x=\sum_{n\ge0}\frac{x^n}{n!}\] \[\cos x=\sum_{n\ge0}\frac{(-1)^nx^{2n}}{(2n)!}\] \[\sin x=\sum_{n\ge0}\frac{(-1)^nx^{2n+1}}{(2n+1)!}\]
 
-- **Clues:** \(n!\) ⇒ exponential · even powers, \((2n)!\), alternating ⇒ \(\cos\) · odd powers, \((2n+1)!\) ⇒ \(\sin\)
+- **Clues:** \(n!\) ⇒ exponential · even powers, \((2n)!\), alternating ⇒ \(\cos\) · odd powers, \((2n+1)!\), alternating ⇒ \(\sin\)
 - **Facts:** \(y=\sum a_nx^n\) ⇒ \(a_0=y(0)\), \(a_1=y'(0)\)
 
 Used in [12.5](#s2-c7), [12.6](#s2-c8), [13.1](#s3-c2)

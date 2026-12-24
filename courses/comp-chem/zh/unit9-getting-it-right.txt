@@ -1,0 +1,1314 @@
+// The Chinese of comp-chem/unit9-getting-it-right.html: a text of the note, and below it its Chinese. See AGENTS.md, “English and Chinese”.
+
+Comp Chem · Study note · Unit 9
+= Comp Chem · 学习笔记 · 第 9 单元
+
+Unit 9: Getting It Right
+= 第 9 单元：把结果算对
+
+A program always gives an answer. It prints the same number of digits for a good calculation and for nonsense. This unit is about the difference: where errors come from, how to plan a study so that you notice them, how to get a reference value, what to do when a job fails, and how to report the result so that others can trust it.
+= 程序总会给出一个答案。好的计算也罢，毫无意义的计算也罢，它输出的位数都一样多。这个单元讲的就是两者的区别：误差从哪里来，怎样安排一项研究才能发现误差，怎样得到参考值，任务失败了怎么办，以及怎样报告结果，让别人信得过。
+
+The blocks marked 讲解 explain each idea once more in Chinese. The lab uses `lab09_benchmark.py` and, for reading, `lab09_reference.py`.
+= 标着“讲解”的方框会把每个概念再讲一遍。实验用到 `lab09_benchmark.py`，另外还有一个供你阅读的 `lab09_reference.py`。
+
+**You need** functionals (Unit 6), basis sets (Unit 4) and free energies (Unit 7).
+= **你需要**泛函（第 6 单元）、基组（第 4 单元）和自由能（第 7 单元）。
+
+**By the end** you can make an error budget, plan a study from structure to final energy, build your own benchmark, repair a job that does not converge, and write a methods section that another person can repeat.
+= **学完之后**，你能做误差预算，能安排一项从结构到最终能量的研究，能建立自己的基准测试，能修好不收敛的任务，还能写出别人可以照着重复的“计算方法”部分。
+
+**The idea in one line:** a result is a number with an error bar and a reason. Without the last two it is a guess.
+= **一句话说完：** 结果是一个带着误差范围和理由的数字。少了后两样，它只是一个猜测。
+
+// ---------- Four sources of error ----------
+
+Four sources of error
+= 误差的四个来源
+
+and how to test each of them
+= 以及怎样逐个检验
+
+Where can it go wrong?
+= 哪里会出错？
+
+make a list before you calculate
+= 计算之前先列一张清单
+
+When a calculation disagrees with an experiment, the first suspect is always the functional. Often it is innocent. There are four places where errors enter:
+= 计算和实验不一致时，第一个被怀疑的总是泛函。它常常是无辜的。误差会从四个地方进来：
+
+model
+= 模型
+
+wrong molecule?
+= 分子算错了？
+
+method
+= 方法
+
+functional
+= 泛函
+
+basis set
+= 基组
+
+too small?
+= 太小了？
+
+numbers
+= 数值
+
+grid, thresholds
+= 格点、阈值
+
+typical size of the error,
+= 误差的典型大小
+
+if nobody checks it
+= （没人检查时）
+
+**The model.** Did you calculate the right molecule? The right conformer, protonation state and spin state? With the solvent, the counterion, the neighbors that matter?
+= **模型。** 你算对分子了吗？构象对吗，质子化状态和自旋态呢？溶剂、反离子和有影响的邻近分子，都放进去了吗？
+
+**The method.** The functional and its known weaknesses: self-interaction, dispersion, static correlation.
+= **方法。** 泛函和它已知的弱点：自相互作用、色散、静态相关。
+
+**The basis set** and other cut-offs that can be made better systematically.
+= **基组**，以及其他可以系统改进的截断。
+
+**The numbers.** The grid, loose convergence, a wrong solution of the SCF, a typing error in the input.
+= **数值。** 格点、太松的收敛标准、SCF 收敛到错误的解、输入文件里的笔误。
+
+The order of the list is the order of the damage in published work. Wrong models are the most common serious error, and no functional can repair them.
+= 清单的次序，就是它们在已发表的工作里造成危害的次序。严重的错误里，最常见的是模型错误，而任何泛函都救不了它。
+
+An error budget
+= 误差预算
+
+how large, and how to find out
+= 有多大，怎样查出来
+
+For each source there is a test. Change this one thing, and see how much the answer moves:
+= 每个来源都可以检验。只改这一处，看答案变了多少：
+
+Source
+= 来源
+
+Test
+= 检验方法
+
+Typical effect on a reaction energy
+= 对反应能的典型影响
+
+conformer
+= 构象
+
+search with CREST, for all species
+= 用 CREST 搜索，所有物种都要
+
+0 to 5 kcal/mol
+= 0 到 5 kcal/mol
+
+protonation, spin state
+= 质子化状态、自旋态
+
+calculate the alternatives
+= 把其他可能也算一遍
+
+0 to 50
+= 0 到 50
+
+solvent
+= 溶剂
+
+with and without; add one or two real molecules
+= 有和没有各算一次；加一两个真实的溶剂分子
+
+1 to 10, for ions up to 100
+= 1 到 10，离子可达 100
+
+a second one from another school
+= 再用一个不同流派的泛函
+
+1 to 5
+= 1 到 5
+
+one step larger
+= 加大一级
+
+0.5 to 3 with a triple-ζ basis set
+= 用三 ζ 基组时 0.5 到 3
+
+entropy
+= 熵
+
+1 atm or 1 mol/L? soft modes?
+= 1 atm 还是 1 mol/L？有没有低频模式？
+
+1 to 3
+= 1 到 3
+
+one level finer
+= 加细一级
+
+below 0.2 if the defaults are modern
+= 默认设置够新时，低于 0.2
+
+You do not need to do every test for every molecule. Do them for one typical reaction of your study, write down how much each one changes the answer, and spend your computer time on the largest.
+= 不必对每个分子做每一项检验。挑这项研究里一个典型的反应来做，记下每一项让答案变了多少，然后把机时花在最大的那一项上。
+
+A budget for one barrier
+= 一个能垒的误差预算
+
+You calculated a barrier of 21.4 kcal/mol with PBE0-D4/def2-TZVPP and an implicit solvent, on r2SCAN-3c structures. The tests give:
+= 你在 r2SCAN-3c 的结构上，用 PBE0-D4/def2-TZVPP 和隐式溶剂模型算出一个能垒：21.4 kcal/mol。各项检验给出：
+
+New value
+= 新的值
+
+Change
+= 变化
+
+ωB97M-V in place of PBE0-D4
+= 用 ωB97M-V 代替 PBE0-D4
+
+def2-QZVPP
+= def2-QZVPP
+
+second conformer of the transition state
+= 过渡态的第二个构象
+
+one real water molecule at the oxygen atom
+= 氧原子旁放一个真实的水分子
+
+finer grid
+= 更细的格点
+
+**The largest change** comes from the water molecule. It takes part in the reaction, so it belongs in the model. This is not an uncertainty. It is a discovery.
+= **最大的变化**来自水分子。它参与了反应，所以它属于模型。这不是不确定度，这是一个发现。
+
+**Take the better model** and the better conformer: about 17.0.
+= **采用更好的模型**和更好的构象：约 17.0。
+
+**What remains** is the difference of the functionals, 1.5, and the usual error of the solvent model, about 2. Added as squares: \(\sqrt{1.5^2+2^2}=2.5\).
+= **剩下的**是两个泛函之间的差别 1.5，以及溶剂模型通常的误差，约 2。按平方相加：\(\sqrt{1.5^2+2^2}=2.5\)。
+
+**Report** “17 ± 3 kcal/mol, with one explicit water molecule”.
+= **报告：** “17 ± 3 kcal/mol，含一个显式水分子”。
+
+Accuracy and precision
+= 准确度和精密度
+
+the digits do not tell
+= 从位数看不出来
+
+A program prints −457.283914726 hartree. All digits are reproducible, and this is **precision**. Whether the reaction energy made from such numbers is right to 1 or 10 kcal/mol is **accuracy**, and the digits say nothing about it. In a paper give energies to 0.1 kcal/mol. The second decimal place is noise, and more digits only show that the author has not thought about the error.
+= 程序输出 −457.283914726 hartree。每一位都能重现，这是**精密度**（precision）。用这样的数字得到的反应能，究竟准到 1 还是 10 kcal/mol，这是**准确度**（accuracy），而位数对此什么也没说。在论文里，能量写到 0.1 kcal/mol。第二位小数是噪音，位数再多，只说明作者没有想过误差。
+
+**“The result agrees with experiment, so the calculation is right.”** Two errors may have cancelled. Test the parts: does the result survive a better basis set and another functional?
+= **“结果和实验一致，所以计算是对的。”** 可能是两个误差互相抵消了。要检验各个部分：换更好的基组，换另一个泛函，结果还站得住吗？
+
+**“I used a very good method, so the result is reliable.”** For the wrong conformer a perfect method gives a perfect wrong answer.
+= **“我用的方法非常好，所以结果可靠。”** 构象错了，完美的方法给出的就是完美的错误答案。
+
+**“The experiment is the truth.”** Experiments have errors too, and they often measure something slightly different: another temperature, a mixture, an apparent barrier. Read how the number was obtained.
+= **“实验就是标准答案。”** 实验也有误差，而且测的往往是稍微不同的东西：另一个温度、一种混合物、一个表观能垒。要读一读那个数是怎样得来的。
+
+Four sources
+= 四个来源
+
+conformer, protonation, spin, solvent
+= 构象、质子化状态、自旋、溶剂
+
+can be improved step by step
+= 可以一步一步改进
+
+grid, thresholds, typing errors
+= 格点、阈值、笔误
+
+Budget
+= 预算
+
+test
+= 检验
+
+change one thing, note the change
+= 只改一处，记下变化
+
+combine
+= 合并
+
+\(\sqrt{a^2+b^2+\ldots}\) for independent errors
+= 互相独立的误差用 \(\sqrt{a^2+b^2+\ldots}\)
+
+report
+= 报告
+
+0.1 kcal/mol, with an uncertainty and its reason
+= 写到 0.1 kcal/mol，附上不确定度和理由
+
+A calculated acidity is wrong by 12 kcal/mol. Your colleague wants to try five more functionals. What do you suggest?
+= 算出的酸性差了 12 kcal/mol。你的同事想再试五个泛函。你有什么建议？
+
+Functionals differ by a few kcal/mol for such a reaction, so none of them can explain 12. Suspect the model: ions in water need a good description of the solvent, often with explicit water molecules. Also check the standard state and the free energy of the proton.
+= 对这样的反应，各个泛函之间只差几 kcal/mol，所以没有一个能解释 12。应该怀疑模型：水里的离子需要把溶剂描述好，常常要加上显式水分子。还要检查标准态和质子的自由能。
+
+Two results: 14.2 kcal/mol with a double-ζ basis set and 16.9 with a triple-ζ one. Is 16.9 converged?
+= 两个结果：双 ζ 基组给出 14.2 kcal/mol，三 ζ 基组给出 16.9。16.9 收敛了吗？
+
+You cannot know from two numbers. The change of 2.7 is large. Go one step further. If the quadruple-ζ result is 17.4, the rest that is still missing is about 0.2 to 0.5.
+= 只凭两个数，没法知道。2.7 的变化很大。再加大一级。如果四 ζ 的结果是 17.4，那么还缺的部分大约是 0.2 到 0.5。
+
+Why should the uncertainties of the functional and of the solvent model be added as squares and not directly?
+= 泛函的不确定度和溶剂模型的不确定度，为什么应该按平方相加，而不是直接相加？
+
+They have different origins and are independent. It is unlikely that both have their largest value in the same direction. For independent errors the squares add. If two errors have the same cause, they must be added directly.
+= 它们来源不同，互相独立。两者同时取最大值，方向又相同，这不太可能。对互相独立的误差，是平方相加。如果两个误差出自同一个原因，就必须直接相加。
+
+// ---------- From the question to the number ----------
+
+From the question to the number
+= 从问题到数字
+
+a plan that works
+= 一个行得通的计划
+
+Seven steps
+= 七步
+
+the same for nearly every study of molecules
+= 几乎所有的分子研究都一样
+
+1 question
+= 1 问题
+
+which difference?
+= 哪个能量差？
+
+2 model
+= 2 模型
+
+which atoms, spin?
+= 哪些原子？自旋？
+
+3 shapes
+= 3 构象
+
+4 structures
+= 4 结构
+
+r2SCAN-3c, vibrations
+= r2SCAN-3c，振动
+
+5 energies
+= 5 能量
+
+hybrid, triple-ζ
+= 杂化泛函，三 ζ
+
+6 surroundings
+= 6 环境
+
+solvent, 1 mol/L
+= 溶剂，1 mol/L
+
+7 checks: error budget
+= 7 检验：误差预算
+
+one typical case
+= 一个典型例子
+
+not good enough?
+= 不够好？
+
+go back
+= 回到前面
+
+**Question.** Which energy difference answers it (Unit 1)? How accurate must it be?
+= **问题。** 哪个能量差能回答它（第 1 单元）？需要多准？
+
+**Model.** Which atoms, which charge, which spin states? Can a large group be replaced by a small one?
+= **模型。** 哪些原子，什么电荷，哪些自旋态？能不能用小基团代替大基团？
+
+**Shapes.** Search for conformers of every flexible species (Unit 7).
+= **构象。** 每个柔性的物种都要搜索构象（第 7 单元）。
+
+**Structures and vibrations** with a fast and robust method, such as r2SCAN-3c.
+= **结构和振动**，用又快又稳健的方法，例如 r2SCAN-3c。
+
+**Energies** with a better functional and a larger basis set at these structures.
+= **能量**，在这些结构上用更好的泛函和更大的基组。
+
+**Surroundings.** Solvent, standard state, temperature.
+= **环境。** 溶剂、标准态、温度。
+
+**Checks.** The error budget of section 1, for one typical case.
+= **检验。** 对一个典型例子，做一遍第 1 节的误差预算。
+
+Steps 2 and 3 take the most thinking and the least computer time. They decide whether the rest is worth anything.
+= 第 2 步和第 3 步最费思考，却最省机时。后面的一切有没有价值，就由它们决定。
+
+Three levels of effort
+= 投入的三个级别
+
+match the method to the question
+= 方法要和问题相配
+
+Level
+= 级别
+
+Structure
+= 结构
+
+Energy
+= 能量
+
+When
+= 什么时候用
+
+quick look
+= 先看一眼
+
+many candidates, first ideas
+= 候选很多，刚有想法时
+
+standard
+= 标准
+
+ωB97M-V or PBE0-D4 with def2-TZVPP
+= ωB97M-V 或 PBE0-D4，配 def2-TZVPP
+
+most projects
+= 大多数课题
+
+careful
+= 严格
+
+r2SCAN-3c or PBE0-D4/def2-TZVP
+= r2SCAN-3c 或 PBE0-D4/def2-TZVP
+
+DLPNO-CCSD(T) at the basis set limit
+= 基组极限的 DLPNO-CCSD(T)
+
+a few key numbers
+= 少数几个关键数字
+
+Begin every project with the quick look. It takes an hour, shows whether the mechanism is plausible, and finds errors in the model before they become expensive. Then go to the standard level for the species that matter.
+= 每个课题都从“先看一眼”开始。它只要一小时，却能看出机理说不说得通，还能趁早发现模型里的错误，免得以后付出大代价。然后，重要的物种改用标准级。
+
+Which of 40 ligands binds best?
+= 40 个配体里，哪个结合得最好？
+
+A colleague has a list of 40 bipyridine ligands and wants to know which ones to synthesize.
+= 一位同事列出了 40 个联吡啶配体，想知道该合成哪几个。
+
+**Question:** the ranking, not the absolute binding energy. Errors that are equal for all ligands do not matter.
+= **问题：** 要的是排序，不是结合能的绝对值。对所有配体都一样的误差无关紧要。
+
+**Model:** the metal with one ligand and two chlorides, for all 40 in the same way.
+= **模型：** 金属带一个配体和两个氯离子，40 个都用同样的做法。
+
+**Quick look:** GFN2-xTB structures and r2SCAN-3c energies for all 40, about one day on a workstation.
+= **先看一眼：** 40 个全部用 GFN2-xTB 的结构和 r2SCAN-3c 的能量，在工作站上大约一天。
+
+**Selection:** the best 8, plus 2 from the middle and 2 from the end of the list, as a test.
+= **选择：** 最好的 8 个，再加上清单中间的 2 个和末尾的 2 个，用来检验。
+
+**Standard level** for these 12. If the order stays roughly the same, the quick ranking is good enough for all.
+= **标准级**用在这 12 个上。如果次序大致不变，快速的排序对所有配体就都够用了。
+
+**Compare with experiment:** two or three ligands are already known. If their order comes out right, make a recommendation.
+= **和实验比较：** 有两三个配体是已知的。如果它们的次序算对了，就给出建议。
+
+Notice step 4. If you recalculate only the best ones, you can never find out that a good one was sorted out by mistake.
+= 注意第 4 步。如果只重算最好的几个，你就永远发现不了，有没有好的配体被误删。
+
+A pilot before the fleet
+= 先试算一个，再全面铺开
+
+do one complete example
+= 完整地做一个例子
+
+Before you start 100 jobs, take one molecule through all seven steps to the final number. You will find most problems there: a missing keyword, a file name that breaks a script, a transition state that needs a trick. The time you need for this one molecule, multiplied by the number of molecules, also tells you whether the plan is realistic.
+= 启动 100 个任务之前，先让一个分子走完全部七步，一直到最后的数字。大多数问题会在这里暴露：漏写的关键词、让脚本出错的文件名、要用点技巧才能找到的过渡态。这一个分子花的时间，乘以分子的个数，还能告诉你计划现不现实。
+
+**“I start with the best method, so I need not repeat anything.”** You will repeat it, because the model was wrong the first time. Make mistakes at the cheap level.
+= **“我一开始就用最好的方法，这样什么都不用重做。”** 你还是会重做，因为第一次的模型是错的。要犯错，就在便宜的级别上犯。
+
+**“The structure needs the same quality as the energy.”** Near the bottom of a valley the energy hardly changes with the structure. An error of 0.01 Å in a bond costs less than 0.1 kcal/mol, and it is nearly the same for all species.
+= **“算结构要和算能量一样精细。”** 在谷底附近，能量几乎不随结构变化。一根键错 0.01 Å，代价不到 0.1 kcal/mol，而且对所有物种几乎一样。
+
+**“r2SCAN-3c is good enough for the final energy, too.”** Often it is, for weak interactions and conformers. For barriers a functional without exact exchange is usually too low.
+= **“最后的能量用 r2SCAN-3c 也够了。”** 对弱相互作用和构象，常常是这样。对能垒，没有精确交换的泛函通常算得太低。
+
+The plan
+= 计划
+
+xTB structure, r2SCAN-3c energy
+= xTB 结构，r2SCAN-3c 能量
+
+r2SCAN-3c structure, hybrid with triple-ζ energy
+= r2SCAN-3c 结构，能量用杂化泛函配三 ζ
+
+DLPNO-CCSD(T) for key numbers
+= 关键数字用 DLPNO-CCSD(T)
+
+pilot
+= 试算
+
+one molecule through all steps first
+= 先让一个分子走完所有步骤
+
+The bond length of a molecule is wrong by 0.01 Å, and the force constant is 0.4 hartree/bohr². How large is the error of the energy?
+= 一个分子的键长错了 0.01 Å，力常数是 0.4 hartree/bohr²。能量的误差有多大？
+
+\(0.01\) Å \(=0.0189\) bohr. \(E=\frac12kx^2=\frac12\times0.4\times0.0189^2=7.1\times10^{-5}\) hartree = 0.045 kcal/mol. This is why single-point energies on structures from a cheaper method are fine.
+= \(0.01\) Å \(=0.0189\) bohr。\(E=\frac12kx^2=\frac12\times0.4\times0.0189^2=7.1\times10^{-5}\) hartree = 0.045 kcal/mol。所以，在较便宜的方法得到的结构上算单点能，是可以的。
+
+You need the barrier of a reaction with 80 atoms to 1 kcal/mol. Which level do you choose, and is the goal realistic?
+= 你需要一个 80 个原子的反应的能垒，准到 1 kcal/mol。你选哪个级别？这个目标现实吗？
+
+The careful level for the energy. Even then the solvent, the entropy and the conformers have uncertainties of about 1 kcal/mol each. So the electronic energy can be that good, but the free energy in solution hardly. Say so before you start.
+= 能量用严格级。即便如此，溶剂、熵和构象还各有约 1 kcal/mol 的不确定度。所以电子能量可以那么准，溶液中的自由能却很难做到。开始之前就要说清楚。
+
+Why does the plan put the solvent after the energies and not at the beginning?
+= 为什么计划把溶剂放在能量之后，而不是放在开头？
+
+For neutral molecules the structure changes little in a solvent, so its effect can be added as a correction. For ions, zwitterions and proton transfers this is not true. There the solvent model must already be used in the optimization.
+= 中性分子的结构在溶剂里变化很小，所以溶剂的影响可以作为校正加上去。对离子、两性离子和质子转移，就不是这样了。那里在优化时就必须用上溶剂模型。
+
+// ---------- A better answer to compare with ----------
+
+A better answer to compare with
+= 用来对照的更好答案
+
+reference methods
+= 参考方法
+
+Who judges the functionals?
+= 谁来评判泛函？
+
+the gold standard
+= 金标准
+
+To know whether a functional is right, you need a number that is better. Experiments are one source. But they contain vibrations, temperature and solvent, and for a transition state there is no direct measurement. The other source is a wavefunction method at the top of the ladder of [Unit 3](https://sleepycloud-06.github.io/Notes/courses/comp-chem/unit3-hartree-fock.html#s6): **CCSD(T) at the basis set limit**. For normal closed-shell molecules it is right to about 0.5 kcal/mol, often better.
+= 要知道一个泛函对不对，你需要一个更好的数字。实验是一个来源。但是实验里含有振动、温度和溶剂的影响，而过渡态根本没有直接的测量。另一个来源是[第 3 单元](https://sleepycloud-06.github.io/Notes/courses/comp-chem/unit3-hartree-fock.html#s6)那架梯子顶端的波函数方法：**基组极限的 CCSD(T)**。对普通的闭壳层分子，它准到约 0.5 kcal/mol，往往更好。
+
+The obstacle is the cost: \(N^7\), and very large basis sets. Two ideas make it possible for molecules of real size.
+= 障碍是代价：\(N^7\)，还要非常大的基组。有两个想法，让它对实际大小的分子也变得可行。
+
+First idea: divide the work
+= 第一个想法：把工作分块
+
+additive schemes
+= 分块计算
+
+Each part of the energy is calculated with the smallest basis set that is good enough for it:
+= 能量的每一部分，都用对它来说够用的最小基组来算：
+
+Hartree–Fock
+= Hartree–Fock
+
+QZ basis set
+= QZ 基组
+
++ MP2 correlation
+= + MP2 相关能
+
+TZ and QZ, extrapolated
+= TZ 和 QZ，外推
+
+medium basis sets
+= 中等基组
+
+cheap parts large,
+= 便宜的部分大
+
+expensive part small
+= 昂贵的部分小
+
+MP2 is cheap, so it can be calculated with very large basis sets and extrapolated (Unit 4). It has the slow part of the convergence in it. The step from MP2 to CCSD(T) is expensive, but it converges much faster with the basis set. The program `lab09_reference.py` does exactly this. It takes the last step with two medium basis sets and extrapolates it as well. For the 20 small molecules of the lab it needed about two hours.
+= MP2 便宜，所以可以用很大的基组来算，再外推（第 4 单元）。收敛慢的那部分就在它里面。从 MP2 到 CCSD(T) 的那一步很贵，但它随基组收敛得快得多。程序 `lab09_reference.py` 做的正是这件事。最后这一步，它用两个中等基组来算，也作外推。对实验 9 里的 20 个小分子，它用了大约两个小时。
+
+Is the recipe good enough? For three reactions you can compare it with measured heats of formation, if you take the zero-point energies out of them:
+= 这个配方够好吗？有三个反应可以和实测的生成焓比较，只要先把零点能从里面扣掉：
+
+Reaction energy (kcal/mol)
+= 反应能（kcal/mol）
+
+This recipe
+= 这个配方
+
+From measurements
+= 由测量得到
+
+The first two are right to about 1 kcal/mol. The third is off by 2. {F2} is the most difficult molecule of the set, and even CCSD(T) misses a part of the correlation in its weak bond. So a reference has an error, too. It must only be clearly smaller than the errors that you want to judge.
+= 前两个准到约 1 kcal/mol。第三个差了 2。{F2} 是这组分子里最难的一个，对它那根弱键，连 CCSD(T) 也漏掉了一部分相关能。所以参考值也有误差。只要它明显小于你想评判的误差就行。
+
+Second idea: use that electrons are local
+= 第二个想法：利用电子的局域性
+
+In normal coupled cluster each pair of electrons can jump into all empty orbitals of the molecule. For a pair in a bond on the left side, the empty orbitals on the right side are useless. **DLPNO-CCSD(T)** builds for each pair its own small set of important empty orbitals, and treats pairs that are far apart in a simplified way. The cost then grows almost in proportion to the size. Molecules with 50 to 100 atoms become possible on a workstation.
+= 在普通的耦合簇里，每一对电子都可以跳进分子的所有空轨道。对左边某根键里的一对电子，右边的空轨道毫无用处。**DLPNO-CCSD(T)** 为每一对电子单独造出一小组重要的空轨道，并对相距很远的电子对作简化处理。这样，代价几乎只和分子大小成正比。50 到 100 个原子的分子，在工作站上就能算了。
+
+Three things to know:
+= 要知道三件事：
+
+**`TightPNO`** is the setting for reaction energies and weak interactions. The default is faster and has an error of about 1 kcal/mol.
+= **`TightPNO`** 是用于反应能和弱相互作用的设置。默认设置更快，误差约 1 kcal/mol。
+
+**The basis set** is now the largest error. def2-TZVPP is the minimum. Better: two basis sets and an extrapolation.
+= **基组**现在是最大的误差来源。def2-TZVPP 是最低要求。更好的做法：两个基组加外推。
+
+**It fails where CCSD(T) fails:** static correlation. Look at the \(T_1\) diagnostic in the output. Above 0.02 for organic molecules, or 0.05 for metals, be careful.
+= **CCSD(T) 失效的地方，它也失效：** 静态相关。看输出里的 \(T_1\) 诊断值。有机分子高于 0.02，金属高于 0.05，就要小心。
+
+A sensible use of an expensive method
+= 合理使用昂贵的方法
+
+A reaction with 70 atoms has a key barrier. PBE0-D4 gives 17.8, ωB97M-V 20.4 kcal/mol, and the question needs 1 kcal/mol.
+= 一个 70 个原子的反应有一个关键的能垒。PBE0-D4 给出 17.8，ωB97M-V 给出 20.4 kcal/mol，而问题要求准到 1 kcal/mol。
+
+**Structures and vibrations** stay at r2SCAN-3c.
+= **结构和振动**仍用 r2SCAN-3c。
+
+**DLPNO-CCSD(T)/TightPNO** for the reactant and the transition state, with def2-TZVPP and def2-QZVPP, and the extrapolation. One night on a workstation for each.
+= **DLPNO-CCSD(T)/TightPNO** 算反应物和过渡态，用 def2-TZVPP 和 def2-QZVPP，再外推。每个在工作站上要一个晚上。
+
+**Result (example):** 19.9 kcal/mol, \(T_1=0.011\). The method is reliable here.
+= **结果（举例）：** 19.9 kcal/mol，\(T_1=0.011\)。在这里，这个方法是可靠的。
+
+**Use it twice.** The barrier itself is now known. And it shows that ωB97M-V is good for this kind of reaction. So use ωB97M-V for the 15 other substrates of the study.
+= **一份结果用两次。** 能垒本身现在知道了。它还说明，ωB97M-V 适合这类反应。所以，这项研究里另外 15 个底物都用 ωB97M-V。
+
+This is the best use of a reference: calibrate a cheap method once, and then use it many times.
+= 这是参考值最好的用法：用它把一个便宜的方法校准一次，然后反复使用这个方法。
+
+**“CCSD(T) is exact.”** It is the best affordable method for molecules with one dominant configuration. For stretched bonds and many 3d metals it can be worse than DFT.
+= **“CCSD(T) 是精确的。”** 对由一个组态主导的分子，它是负担得起的最好方法。对拉长的键和许多 3d 金属，它可能比 DFT 还差。
+
+**“CCSD(T) with a small basis set is better than DFT.”** With a double-ζ basis set its error is several kcal/mol. A good functional with a triple-ζ basis set is better.
+= **“小基组的 CCSD(T) 比 DFT 好。”** 用双 ζ 基组时，它的误差有好几 kcal/mol。好的泛函配三 ζ 基组更好。
+
+**“The experiment is always better than the calculation.”** For small molecules in the gas phase both are equally good today, and calculations have corrected several measured values.
+= **“实验总是比计算好。”** 对气相中的小分子，今天两者一样好，而且计算已经纠正过好几个测量值。
+
+Composite energy
+= 分块相加的能量
+
+HF large + MP2 limit + [CCSD(T) − MP2] medium
+= HF 大基组 + MP2 极限 + [CCSD(T) − MP2] 中等基组
+
+about 1 kcal/mol, {F2} worse
+= 约 1 kcal/mol，{F2} 更差
+
+`TightPNO`, triple-ζ or larger, up to about 100 atoms
+= `TightPNO`，三 ζ 或更大，最多约 100 个原子
+
+check
+= 检查
+
+best use
+= 最好的用法
+
+calibrate a functional once, then use it for the rest
+= 校准一个泛函一次，其余的都用它
+
+Why is the step from MP2 to CCSD(T) less dependent on the basis set than the correlation energy itself?
+= 从 MP2 到 CCSD(T) 的那一步，对基组的依赖为什么比相关能本身小？
+
+The slow part comes from electrons that are very close to each other (the cusp), which needs high angular momentum. MP2 and CCSD(T) treat this part nearly in the same way, so it cancels in the difference.
+= 收敛慢的部分，来自彼此靠得很近的电子（波函数在那里有一道折痕，cusp），描述它需要角动量很高的函数。MP2 和 CCSD(T) 对这部分的处理几乎相同，所以在差值里它抵消了。
+
+A paper gives a reference value from CCSD(T)/6-31G*. What do you think of it?
+= 一篇论文用 CCSD(T)/6-31G* 给出一个参考值。你怎么看？
+
+The basis set is much too small for a correlated method. The error can be 5 to 10 kcal/mol. It is not a reference.
+= 对考虑相关的方法来说，这个基组太小了。误差可能有 5 到 10 kcal/mol。它算不上参考值。
+
+The \(T_1\) diagnostic of your copper complex is 0.045. May you use the DLPNO result to judge the functionals?
+= 你的铜配合物的 \(T_1\) 诊断值是 0.045。可以用 DLPNO 的结果来评判泛函吗？
+
+With caution. For 3d metals values up to 0.05 are common. Compare with a second kind of evidence, such as an experiment, before you call it a reference.
+= 可以，但要谨慎。对 3d 金属，不超过 0.05 的值很常见。先和另一类证据（例如实验）对照，再把它叫作参考值。
+
+// ---------- Read and build a benchmark ----------
+
+Read and build a benchmark
+= 读懂并建立基准测试
+
+what an average hides
+= 平均值掩盖了什么
+
+One set, seven methods
+= 一组反应，七种方法
+
+your own numbers
+= 你自己算出的数字
+
+The lab compares seven methods for eleven reactions of small molecules: eight reaction energies and three barriers. The reference values are those of section 3. Each number is the calculated energy minus the reference:
+= 实验 9 用十一个小分子反应比较七种方法：八个反应能和三个能垒。参考值就是第 3 节的那些。表里的每个数字，都是算出的能量减去参考值：
+
+Error (kcal/mol)
+= 误差（kcal/mol）
+
+Ref.
+= 参考
+
+Reaction energies
+= 反应能
+
+Barriers
+= 能垒
+
+All eleven
+= 全部十一个
+
+mean abs. error
+= 平均绝对误差
+
+largest error
+= 最大误差
+
+(“Ref.” is the reference energy itself. PBE, r2SCAN, B3LYP and PBE0 with -D4, BHH stands for BHandHLYP. Basis set def2-TZVPPD.)
+= （“参考”一列是参考能量本身。PBE、r2SCAN、B3LYP 和 PBE0 都带 -D4，BHH 代表 BHandHLYP。基组是 def2-TZVPPD。）
+
+BHandHLYP
+= BHandHLYP
+
+error (kcal/mol)
+= 误差（kcal/mol）
+
+Each dot is the error of one reaction.
+= 每个点是一个反应的误差。
+
+First go down each column.
+= 先顺着每一列往下看。
+
+**Hartree–Fock** has the largest error, 18 kcal/mol. Barriers come out too high, because correlation is stronger at a pass, where bonds are stretched.
+= **Hartree–Fock** 的误差最大，18 kcal/mol。它的能垒太高，因为在山口上键被拉长，电子的相关更强。
+
+**PBE and r2SCAN** put all three barriers too low, by 5 to 7 kcal/mol on average. This is the self-interaction error of [Unit 6](https://sleepycloud-06.github.io/Notes/courses/comp-chem/unit6-functionals.html#s3).
+= **PBE 和 r2SCAN** 把三个能垒都算低了，平均低 5 到 7 kcal/mol。这就是[第 6 单元](https://sleepycloud-06.github.io/Notes/courses/comp-chem/unit6-functionals.html#s3)的自相互作用误差。
+
+**B3LYP and PBE0,** with 20 and 25% exact exchange, repair about a third of it. With 50% (BHandHLYP) the barriers are right on average.
+= **B3LYP 和 PBE0** 含 20% 和 25% 的精确交换，补回了大约三分之一。含 50% 时（BHandHLYP），能垒平均起来是对的。
+
+**ωB97M-V** is the best one here, with 1.6 kcal/mol on average and nothing worse than 3.6.
+= **ωB97M-V** 在这里最好，平均 1.6 kcal/mol，最差也不超过 3.6。
+
+Now go along the first row. PBE0 is wrong by 12 kcal/mol, more than anywhere else. The reason is a single molecule. PBE and PBE0 make the bond of {H2} 5 kcal/mol too weak (Unit 6), and this reaction uses up three of them. So an error does not belong to “reactions”. It belongs to a bond, and it is multiplied by the number of these bonds.
+= 现在横着看第一行。PBE0 错了 12 kcal/mol，比它在别处错得都多。原因只在一个分子。PBE 和 PBE0 把 {H2} 的键算弱了 5 kcal/mol（第 6 单元），而这个反应要用掉三个 {H2}。所以误差不属于“反应”。它属于某一种键，反应里有几根这样的键，就乘以几。
+
+Four numbers for one method
+= 四个数字描述一种方法
+
+what each one tells
+= 每一个说明什么
+
+Number
+= 数字
+
+Formula
+= 公式
+
+Question
+= 问题
+
+mean error (ME, bias)
+= 平均误差（ME，系统偏差）
+
+average of the errors with their signs
+= 误差带着符号取平均
+
+is it wrong in one direction?
+= 是不是总错在同一个方向？
+
+mean absolute error (MAE)
+= 平均绝对误差（MAE）
+
+average without signs
+= 去掉符号再取平均
+
+how large is a typical error?
+= 典型的误差有多大？
+
+standard deviation
+= 标准差
+
+scatter around the mean
+= 围绕平均值的离散程度
+
+how reliable is it after a correction?
+= 校正之后有多可靠？
+
+what is the worst case?
+= 最坏的情况是什么？
+
+A method with a large bias and a small scatter is a good method in disguise. The bias can be corrected. A method with no bias and a large scatter cannot be repaired.
+= 系统偏差大、离散小的方法，其实是个好方法，因为系统偏差可以校正。没有系统偏差、离散却很大的方法，没有办法补救。
+
+Build your own
+= 建一个自己的
+
+small and to the point
+= 小而有针对性
+
+A published benchmark is about average chemistry. Yours is not average. A small set made of your own molecules is worth more than a large one from the literature:
+= 已发表的基准测试针对的是一般的化学，而你的体系并不一般。用你自己的分子组成一个小集合，比文献里的大集合更有价值：
+
+**Choose 5 to 10 reactions** that contain the bonds and the charges of your project, with molecules cut down to 10 to 20 atoms. Include one barrier.
+= **选 5 到 10 个反应**，包含你课题里的那些键和电荷，分子裁剪到 10 到 20 个原子。其中要有一个能垒。
+
+**Get reference values:** DLPNO-CCSD(T) at the basis set limit, or good experiments.
+= **得到参考值：** 基组极限的 DLPNO-CCSD(T)，或者可靠的实验值。
+
+**Calculate them with 5 or 6 functionals** at the same structures.
+= **用 5 到 6 个泛函来算**，都在同样的结构上。
+
+**Look at the errors one by one,** not only at the average. Which bond change causes the large ones?
+= **逐个看误差**，不要只看平均值。大的误差是哪种键的变化引起的？
+
+**Choose** the functional, write down its error for this kind of reaction, and use it for everything else.
+= **选定**泛函，记下它对这类反应的误差，其余的都用它来算。
+
+Such a study takes two or three days, and it goes into the supporting information of the paper.
+= 这样一项研究要花两三天，结果放进论文的支持信息里。
+
+Two candidates
+= 两个候选
+
+For ten reactions of your project functional A has errors of +3.1, +2.8, +3.4, +2.9, +3.3, +3.0, +2.7, +3.2, +3.1 and +2.9 kcal/mol. Functional B has +0.4, −4.8, +2.2, −0.9, +5.1, −3.0, +1.1, −0.2, +3.9 and −3.6.
+= 对你课题里的十个反应，泛函 A 的误差是 +3.1、+2.8、+3.4、+2.9、+3.3、+3.0、+2.7、+3.2、+3.1 和 +2.9 kcal/mol。泛函 B 的误差是 +0.4、−4.8、+2.2、−0.9、+5.1、−3.0、+1.1、−0.2、+3.9 和 −3.6。
+
+**Mean absolute error:** A 3.04, B 2.52. B looks better.
+= **平均绝对误差：** A 3.04，B 2.52。看起来 B 更好。
+
+**Mean error:** A +3.04, B +0.02.
+= **平均误差：** A +3.04，B +0.02。
+
+**Standard deviation:** A 0.22, B 3.2.
+= **标准差：** A 0.22，B 3.2。
+
+**Decision:** A. Its error is almost constant, so it cancels when you compare two similar reactions, and it can be corrected. B is right on average and unreliable in each case.
+= **决定：** 选 A。它的误差几乎是个常数，所以比较两个相似的反应时会抵消，也可以校正。B 平均起来是对的，但在每个反应上都靠不住。
+
+**“The method with the smallest MAE wins.”** See the example.
+= **“MAE 最小的方法就是最好的。”** 看上面的例子。
+
+**“A benchmark with 1500 reactions is better than one with 10.”** For a general statement yes. For your question the ten most similar ones count.
+= **“1500 个反应的基准测试，比 10 个反应的好。”** 要下一般的结论，确实如此。对你的问题，算数的是最相似的那十个。
+
+**“I may adjust the functional to my set.”** If you change the share of exact exchange until your ten numbers fit, you have made a new functional with ten data points. Its next prediction is worth little.
+= **“我可以按我的这组数据来调泛函。”** 如果你改变精确交换的比例，直到你的十个数字都对上，你就用十个数据点造出了一个新泛函。它的下一个预测没有多少价值。
+
+Errors of seven methods
+= 七种方法的误差
+
+bias
+= 系统偏差
+
+can be corrected, cancels in comparisons
+= 可以校正，作比较时会抵消
+
+scatter
+= 离散
+
+cannot be corrected
+= 不能校正
+
+My own benchmark
+= 我自己的基准测试
+
+5 to 10 small reactions like mine, one barrier
+= 5 到 10 个类似我的小反应，含一个能垒
+
+reference, 5 functionals, look at each error
+= 参考值，5 个泛函，逐个看误差
+
+In the table, which two reactions are the most difficult ones for the functionals, on average? What is special about them?
+= 平均来说，表里哪两个反应对泛函最难？它们特别在哪里？
+
+The formation of ammonia and the reaction of {CO} with water, about 6 kcal/mol on average for the six functionals. The first one uses up three {H2} molecules, so the error of the H–H bond counts three times. In the second one the bonds of {CO} and {CO2} are so different that little cancels.
+= 氨的生成，以及 {CO} 和水的反应，六个泛函平均错约 6 kcal/mol。前者要用掉三个 {H2} 分子，所以 H–H 键的误差要算三次。后者里，{CO} 和 {CO2} 的键差别太大，几乎没有什么能抵消。
+
+A functional has a mean error of −4.2 and a standard deviation of 0.8 kcal/mol for barriers. You calculate two competing barriers with it, 12.1 and 14.0. What do you conclude about the selectivity?
+= 一个泛函对能垒的平均误差是 −4.2，标准差是 0.8 kcal/mol。你用它计算两个互相竞争的能垒，得到 12.1 和 14.0。关于选择性，你得出什么结论？
+
+The bias cancels in the difference, 1.9 kcal/mol, with an uncertainty of about \(0.8\sqrt2=1.1\). The first path is favored. The absolute barriers are probably near 16.3 and 18.2.
+= 在差值 1.9 kcal/mol 里，系统偏差抵消了，不确定度约为 \(0.8\sqrt2=1.1\)。第一条路径占优。能垒的绝对值大概接近 16.3 和 18.2。
+
+Why must all functionals be compared at the same structures?
+= 为什么所有泛函都必须在同样的结构上比较？
+
+Then the differences come only from the energies. If each functional used its own structures, two effects would be mixed.
+= 这样，差别就只来自能量。如果每个泛函用自己的结构，两种效应就混在一起了。
+
+// ---------- When a job fails ----------
+
+When a job fails
+= 任务失败时
+
+a list in the order in which to try things
+= 一张清单，按尝试的先后排好
+
+Read before you repeat
+= 先读，再重来
+
+the message is near the end
+= 错误信息在靠近末尾的地方
+
+A failed job is normal. The worst reaction is to start the same input again. Open the output and look at three places: the last 50 lines, the last SCF table, and the structure at the last step in a viewer. In nine of ten cases the cause is visible: two atoms on top of each other, a wrong charge, a molecule that has fallen apart.
+= 任务失败很正常。最糟糕的反应，是把同样的输入再跑一遍。打开输出，看三个地方：最后 50 行，最后一张 SCF 表，还有最后一步的结构（用分子查看程序打开）。十次有九次，原因一眼就能看到：两个原子叠在一起，电荷写错了，分子散了架。
+
+read the last 50 lines of the output
+= 读输出的最后 50 行
+
+input
+= 输入
+
+charge, multiplicity,
+= 电荷、多重度、
+
+coordinates, memory
+= 坐标、内存
+
+SlowConv, better start,
+= SlowConv、换起点、
+
+level shift, 2nd order
+= 能级上移、二阶算法
+
+optimization
+= 优化
+
+watch the film,
+= 看动画、
+
+grid, first Hessian
+= 格点、初始 Hessian
+
+still failing? the state or the model may be wrong
+= 还是失败？可能是电子态或模型错了
+
+The input was wrong
+= 输入写错了
+
+half of all cases
+= 占了一半
+
+Check these first, because they cost nothing:
+= 先检查这些，因为检查它们不花代价：
+
+**Charge and multiplicity.** Do they fit the number of electrons? A metal complex with the wrong oxidation state often shows up as an SCF that does not converge.
+= **电荷和多重度。** 它们和电子数相符吗？氧化态弄错的金属配合物，常常表现为 SCF 不收敛。
+
+**Coordinates.** Units in ångström? Hydrogen atoms present? No distance below 0.7 Å?
+= **坐标。** 单位是 Å 吗？氢原子都在吗？有没有小于 0.7 Å 的距离？
+
+**Keywords.** A typing error is sometimes ignored silently. Compare the list of settings that the program prints with what you wanted.
+= **关键词。** 打错的词有时会被悄悄忽略。把程序输出的设置清单和你想要的对照一下。
+
+**Memory and disk.** “Killed” or “segmentation fault” without a message usually means that the memory was full.
+= **内存和磁盘。** 只有“Killed”或“segmentation fault”，没有别的信息，通常说明内存用完了。
+
+The SCF does not converge
+= SCF 不收敛
+
+from gentle to strong
+= 从温和到强硬
+
+**More rounds and the slow mode:** `! SlowConv` in ORCA, or `VerySlowConv` for difficult metals.
+= **更多的圈数和慢收敛模式：** ORCA 里用 `! SlowConv`，难对付的金属用 `VerySlowConv`。
+
+**A better start:** converge first with a small basis set or with a functional without exact exchange (BP86, PBE), and read these orbitals with `! MORead`.
+= **更好的起点：** 先用小基组，或者用没有精确交换的泛函（BP86、PBE）算到收敛，再用 `! MORead` 读入这些轨道。
+
+**Move the empty orbitals up:** level shift 0.2 to 0.5 hartree.
+= **把空轨道往上抬：** 能级上移 0.2 到 0.5 hartree。
+
+**Another algorithm:** the second-order method. ORCA starts it on its own (TRAH), PySCF with `mf = mf.newton()`.
+= **换一种算法：** 二阶算法。ORCA 会自动启用它（TRAH），PySCF 里写 `mf = mf.newton()`。
+
+**Ask the molecule.** Is the gap very small? Is another spin state lower? Is the structure strange? An SCF that refuses to converge often tells you that the electronic state is not the one you think.
+= **问问分子。** 能隙是不是很小？另一个自旋态是不是更低？结构是不是很奇怪？SCF 怎么也不收敛，往往是在告诉你：电子态不是你以为的那一个。
+
+Do not simply loosen the convergence limit. The energy would look normal and be wrong.
+= 不要简单地放宽收敛标准。那样能量看上去正常，其实是错的。
+
+It converged, but to the wrong state
+= 收敛了，但收敛到错误的态
+
+the silent failure
+= 无声的失败
+
+The SCF stops at a stationary point, which is not always the lowest one. This happens with metals, radicals and stretched bonds. Two checks:
+= SCF 停在一个驻点上，而它不一定是最低的那个。金属、自由基和拉长的键会遇到这种情况。有两种检查：
+
+**Stability analysis.** The program looks for a direction that lowers the energy (`%scf STABPerform true end` in ORCA, `mf.stability()` in PySCF). If there is one, follow it and converge again.
+= **稳定性分析。** 程序寻找能让能量降低的方向（ORCA 里是 `%scf STABPerform true end`，PySCF 里是 `mf.stability()`）。如果有，就沿着它走，再收敛一次。
+
+**Several starts.** Begin from different guesses, for example from the orbitals of another spin state, and keep the lowest result.
+= **多个起点。** 从不同的初始猜测出发，例如从另一个自旋态的轨道出发，留下能量最低的结果。
+
+Look at the spin on each atom, too. If an iron(III) center shows a spin population of 1 where you expect about 4, you have another state.
+= 也要看每个原子上的自旋。如果一个铁(III) 中心的自旋布居是 1，而你预期约为 4，你得到的就是另一个态。
+
+The optimization does not finish
+= 优化停不下来
+
+look at the film
+= 看动画
+
+Load all steps in a viewer and watch them.
+= 用分子查看程序打开所有步骤，看一遍。
+
+**It wanders slowly:** the surface is flat. Tighter grid, `TightOpt`, or accept a structure whose energy no longer changes.
+= **它慢慢地游荡：** 势能面很平。用更细的格点、`TightOpt`，或者接受一个能量已经不再变化的结构。
+
+**It jumps back and forth:** noise from the grid or the SCF, or two electronic states. Tighten both.
+= **它来回跳：** 格点或 SCF 带来的噪音，或者有两个电子态。把格点和 SCF 都收紧。
+
+**Something flies away:** the complex is not bound at this level, or the start was bad. This can be a result and not a failure.
+= **有东西飞走了：** 复合物在这个理论水平下结合不住，或者起点不好。这可能是一个结果，而不是失败。
+
+**The transition state search slides into a valley:** the first Hessian or the guess was poor. Go back to the scan (Unit 8).
+= **过渡态搜索滑进了山谷：** 初始 Hessian 或最初的猜测不好。回到扫描（第 8 单元）。
+
+An iron complex that will not converge
+= 一个怎么也不收敛的铁配合物
+
+An iron(II) complex with two chlorides, input `* xyz 0 1`, PBE0. The energy jumps between two values for 125 rounds.
+= 一个带两个氯离子的铁(II) 配合物，输入写的是 `* xyz 0 1`，用 PBE0。能量在两个值之间来回跳了 125 圈。
+
+**The input:** Fe(II) has six 3d electrons. With weak ligands such as chloride the ground state should have four unpaired electrons, multiplicity 5. The input says 1.
+= **输入：** Fe(II) 有六个 3d 电子。配体是氯离子这样的弱配体时，基态应该有四个未成对电子，多重度是 5。输入写的却是 1。
+
+**Repair the model, not the algorithm.** With multiplicity 5 the job converges in 30 rounds.
+= **要修的是模型，不是算法。** 多重度改成 5，任务 30 圈就收敛。
+
+**Check:** \(\langle S^2\rangle=6.03\), expected 6.00. The spin on iron is 3.8. Good.
+= **检查：** \(\langle S^2\rangle=6.03\)，应为 6.00。铁上的自旋是 3.8。很好。
+
+**Then** calculate the singlet and the triplet as well, with `SlowConv`, to show that they are higher.
+= **然后**加上 `SlowConv`，把单重态和三重态也算出来，证明它们的能量更高。
+
+The convergence problem was a hint about the chemistry.
+= 不收敛，是化学在给你提示。
+
+**“The program is broken.”** It is almost never the program.
+= **“程序坏了。”** 问题几乎从来不在程序。
+
+**“I use looser settings until it works.”** You turn an honest failure into a hidden one.
+= **“我把设置一路放松，直到能跑通。”** 你把一个老实的失败，变成了一个隐藏的失败。
+
+**“ORCA TERMINATED NORMALLY means that the result is good.”** It means that the program reached its last line. Look for the optimization banner and the vibrations.
+= **“ORCA TERMINATED NORMALLY 说明结果是好的。”** 它只说明程序走到了最后一行。要去找优化收敛的提示，还要看振动。
+
+Where to look
+= 看哪里
+
+first
+= 首先
+
+charge, multiplicity, coordinates, memory
+= 电荷、多重度、坐标、内存
+
+SlowConv -> better start -> level shift -> second order -> think
+= SlowConv -> 更好的起点 -> 能级上移 -> 二阶算法 -> 想一想
+
+wrong state
+= 错误的态
+
+stability analysis, several guesses, spin on the atoms
+= 稳定性分析、几个初始猜测、原子上的自旋
+
+watch the film of all steps
+= 看所有步骤的动画
+
+A job for a neutral organic radical with multiplicity 1 stops at once with an error about electrons. Why?
+= 一个中性有机自由基的任务，多重度写的是 1，一启动就停下，报出一个关于电子的错误。为什么？
+
+A radical has an odd number of electrons. Multiplicity 1 needs an even number. Use 2.
+= 自由基有奇数个电子。多重度 1 要求电子数是偶数。应该用 2。
+
+The SCF of a zinc complex does not converge, and the output shows two atoms at a distance of 0.35 Å. What happened, and what do you do?
+= 一个锌配合物的 SCF 不收敛，输出显示有两个原子相距 0.35 Å。发生了什么？你怎么办？
+
+The starting structure is wrong, perhaps because two pieces were placed on top of each other in the drawing program. Clean the structure with a force field or xTB, and start again. No SCF setting would help.
+= 起始结构错了，也许是在画图程序里把两块碎片叠在了一起。用力场或 xTB 把结构整理好，再重新开始。任何 SCF 设置都帮不上忙。
+
+A stability analysis of a closed-shell calculation reports an instability toward a lower UHF solution. What does this say about the molecule?
+= 对一个闭壳层计算做稳定性分析，结果报告它不稳定，有一个更低的 UHF 解。关于这个分子，这说明什么？
+
+The electrons gain energy by separating, one spin here, the other there. The molecule has some biradical character. Continue with separate spins, look at \(\langle S^2\rangle\), and treat the result with the caution of Unit 6, section 5.
+= 电子分开就能降低能量：一种自旋在这里，另一种在那里。这个分子有一些双自由基的特征。继续用分开的自旋来算，看 \(\langle S^2\rangle\)，并像第 6 单元第 5 节说的那样，谨慎对待结果。
+
+// ---------- Reporting ----------
+
+Reporting
+= 写报告
+
+so that others can check, repeat and trust it
+= 让别人能检查、能重复、信得过
+
+What a reader needs
+= 读者需要什么
+
+the complete recipe
+= 完整的配方
+
+A measured number without its conditions is worthless, and so is a calculated one. Every report, also the one in your own notebook, needs:
+= 没有条件的测量值毫无价值，算出的数字也一样。每份报告，包括你自己笔记本里的那一份，都需要：
+
+Item
+= 项目
+
+program and version
+= 程序和版本
+
+structure: functional, dispersion, basis set
+= 结构：泛函、色散、基组
+
+energy: functional, dispersion, basis set
+= 能量：泛函、色散、基组
+
+ωB97M-V/def2-TZVPP
+= ωB97M-V/def2-TZVPP
+
+solvent model and solvent
+= 溶剂模型和溶剂
+
+SMD, water
+= SMD，水
+
+free energy: temperature, standard state, soft modes
+= 自由能：温度、标准态、低频模式
+
+298 K, 1 mol/L, quasi-RRHO
+= 298 K，1 mol/L，quasi-RRHO
+
+grid and thresholds, if not the defaults
+= 格点和阈值，如果不是默认值
+
+conformers: how searched, how many kept
+= 构象：怎样搜索，保留了几个
+
+CREST, all within 3 kcal/mol
+= CREST，3 kcal/mol 以内的全部
+
+check of the structures
+= 对结构的检查
+
+vibrations: none or one imaginary
+= 振动：没有虚频，或有一个
+
+coordinates and total energies of all species
+= 所有物种的坐标和总能量
+
+a file with xyz blocks
+= 一个文件，里面是 xyz 坐标块
+
+The last line is the most important. With coordinates and total energies anybody can repeat a calculation in an hour. Without them nobody can, and many older papers are lost in this way.
+= 最后一行最重要。有了坐标和总能量，任何人都能在一小时内重复一个计算。没有它们，谁也做不到，许多旧论文就这样失去了价值。
+
+A methods paragraph
+= 一段“计算方法”
+
+“Conformers were searched with CREST at the GFN2-xTB level, and all structures within 6 kcal/mol were optimized with r2SCAN-3c in ORCA 7.0. Vibrational frequencies at the same level confirmed minima (no imaginary mode) and transition states (one). Free energies at 298.15 K refer to 1 mol/L and use the quasi-RRHO model for modes below 100 cm^-1. Electronic energies were recalculated with ωB97M-V/def2-TZVPP and the SMD model for water. For the key barrier, PBE0-D4 gave the same value within 1.2 kcal/mol.”
+= “用 CREST 在 GFN2-xTB 水平上搜索构象，6 kcal/mol 以内的所有结构都在 ORCA 7.0 中用 r2SCAN-3c 优化。同一水平的振动频率确认了极小点（没有虚频）和过渡态（一个虚频）。自由能对应 298.15 K 和 1 mol/L，100 cm^-1 以下的模式采用 quasi-RRHO 模型。电子能量用 ωB97M-V/def2-TZVPP 和水的 SMD 模型重新计算。对关键的能垒，PBE0-D4 给出同样的值，相差不到 1.2 kcal/mol。”
+
+Six sentences, and everything is there. Write it while you do the work, not three months later.
+= 五句话，什么都交代了。边做边写，不要等到三个月以后。
+
+Honest numbers
+= 诚实的数字
+
+words that fit the evidence
+= 用词要配得上证据
+
+Give energies to **0.1 kcal/mol** and say what your uncertainty is.
+= 能量写到 **0.1 kcal/mol**，并说明你的不确定度。
+
+“**Suggests**” when the difference is as large as the error, “**shows**” when it is much larger.
+= 差别和误差一样大时，用“**提示**”（suggests）；远大于误差时，用“**表明**”（shows）。
+
+Report the calculations that did not fit. A third functional that disagrees is information.
+= 不吻合的计算也要报告。第三个泛函给出不同的结果，这也是信息。
+
+A mechanism is “**consistent with** the experiments”. It is not “proved”.
+= 说机理“**符合**实验”（consistent with the experiments），不要说它“被证明”（proved）了。
+
+Order for your future self
+= 为将来的自己整理好
+
+files
+= 文件
+
+A project grows to hundreds of files within weeks. The rules of the [start page](https://sleepycloud-06.github.io/Notes/courses/comp-chem/start.html#s3) pay off here: one folder for each calculation, names that say what is inside, a table with one line per calculation (species, method, energy, \(G-E\), lowest vibration, remarks). Let a script collect the numbers from the outputs. Copying by hand is the most common source of wrong numbers in tables.
+= 一个课题几个星期就会长到几百个文件。[从这里开始](https://sleepycloud-06.github.io/Notes/courses/comp-chem/start.html#s3)里讲过的规则，现在派上用场了：每个计算一个文件夹；名字说明里面是什么；一张表格，每个计算一行（物种、方法、能量、\(G-E\)、最低的振动、备注）。让脚本从输出里收集数字。表格里的数字出错，最常见的原因就是手抄。
+
+**“The methods section is a formality.”** It is the only part that lets others find your mistake, or build on your work.
+= **“‘计算方法’部分只是走个形式。”** 只有这一部分，能让别人发现你的错误，或者在你的工作上继续。
+
+**“More digits look more professional.”** They show that the author does not know the error.
+= **“位数越多，看起来越专业。”** 它们说明作者不知道误差有多大。
+
+**“Nobody needs my failed calculations.”** Your group does. They will otherwise repeat them.
+= **“没有人需要我失败的计算。”** 你的课题组需要。不然他们会把这些失败再重复一遍。
+
+What every record contains
+= 每份记录都要有什么
+
+For each calculation
+= 每个计算
+
+program, structure level, energy level
+= 程序，结构和能量各自的理论水平
+
+with versions
+= 写明版本
+
+solvent, temperature, standard state
+= 溶剂、温度、标准态
+
+with numbers
+= 写明数值
+
+number of imaginary vibrations
+= 虚频的个数
+
+coordinates and total energy
+= 坐标和总能量
+
+Words
+= 词汇
+
+never more digits
+= 不要更多的位数
+
+suggests / shows
+= 提示 / 表明
+
+compare the difference with the error
+= 拿差别和误差比较
+
+What is missing? “All calculations were performed with B3LYP/6-31G* in Gaussian. The barrier is 18.37 kcal/mol.”
+= 缺了什么？“所有计算都在 Gaussian 中用 B3LYP/6-31G* 完成。能垒是 18.37 kcal/mol。”
+
+The version of the program, dispersion, the solvent, the kind of energy (\(E\), \(H\) or \(G\)), temperature and standard state, the check of the vibrations, the conformers, the coordinates. And the number has one digit too many.
+= 程序的版本、色散、溶剂、能量的种类（\(E\)、\(H\) 还是 \(G\)）、温度和标准态、振动的检查、构象、坐标。另外，数字多了一位。
+
+Your calculation prefers mechanism A over B by 1.5 kcal/mol, with an uncertainty of 2. Write the sentence for the abstract.
+= 你的计算偏向机理 A，A 比 B 低 1.5 kcal/mol，不确定度是 2。请写出摘要里的那句话。
+
+For example: “The calculations slightly favor mechanism A, but the difference of 1.5 kcal/mol is within the uncertainty, and mechanism B cannot be excluded.”
+= 例如：“计算略微偏向机理 A，但 1.5 kcal/mol 的差别在不确定度之内，不能排除机理 B。”
+
+Why is a table made by a script better than a table typed by hand, even if you are careful?
+= 为什么由脚本生成的表格比手工录入的好，哪怕你很仔细？
+
+A script makes the same step for every file, can be repeated after a correction, and can be checked by others. Hand copying fails silently, about once in some hundred numbers.
+= 脚本对每个文件都做同样的步骤，改正之后可以重新运行，别人也可以检查。手抄会悄悄出错，大约每几百个数字错一个。
+
+// ---------- Lab 9: Your own benchmark ----------
+
+Lab 9: Your own benchmark
+= 实验 9：你自己的基准测试
+
+`lab09_benchmark.py` · about 25 minutes
+= `lab09_benchmark.py` · 约 25 分钟
+
+What is prepared for you
+= 已经为你准备好的
+
+reference energies in a file
+= 文件里的参考能量
+
+The file `lab09_reference.json` contains the structures of 20 small molecules and transition states and their reference energies. They were made with the program `lab09_reference.py`, which follows section 3. You do not have to run it (it takes about two hours), but read it once. These lines contain the whole idea:
+= 文件 `lab09_reference.json` 里有 20 个小分子和过渡态的结构，还有它们的参考能量。这些能量由程序 `lab09_reference.py` 算出，做法就是第 3 节讲的那样。你不必运行它（大约要两个小时），但请读一遍。下面这几行包含了全部的想法：
+
+The benchmark
+= 基准测试
+
+a dictionary of reactions
+= 一个装反应的字典
+
+Each reaction is a list of molecules with their numbers. A positive number means product, a negative one reactant:
+= 每个反应就是一串分子，各带一个数。正数表示产物，负数表示反应物：
+
+The rest is a loop over the methods, a sum, and a table.
+= 剩下的就是对各种方法循环、求和，再列成一张表。
+
+Compare the two lines at the bottom with the table above them.
+= 把最下面两行和上面的表比较一下。
+
+**Barriers.** The mean error shrinks as the share of exact exchange grows: −6.6 (PBE), −5.1 (r2SCAN), −3.6 (B3LYP, 20%), −3.3 (PBE0, 25%), +0.2 (BHandHLYP, 50%). Hartree–Fock overshoots with +8.8.
+= **能垒。** 精确交换的比例越大，平均误差越小：−6.6（PBE）、−5.1（r2SCAN）、−3.6（B3LYP，20%）、−3.3（PBE0，25%）、+0.2（BHandHLYP，50%）。Hartree–Fock 走过了头，是 +8.8。
+
+**The largest error.** Every method except ωB97M-V is wrong by more than 5 kcal/mol for at least one reaction, although the averages lie between 3 and 6. An average tells little about a single case.
+= **最大误差。** 除了 ωB97M-V，每种方法都至少在一个反应上错 5 kcal/mol 以上，尽管平均值在 3 到 6 之间。对单个例子，平均值说明不了多少。
+
+change one thing, predict first
+= 只改一处，先作预测
+
+Add `("PBE", "pbe", None)` to the methods. For which reaction does the dispersion correction matter most? Look at the water dimer.
+= 把 `("PBE", "pbe", None)` 加进方法里。色散校正对哪个反应最重要？看看水二聚体。
+
+Change the basis set to `def2-svp`. Which reactions become much worse? Think of the anion-like and hydrogen-bonded ones.
+= 把基组改成 `def2-svp`。哪些反应变差很多？想想类似阴离子的和有氢键的那几个。
+
+Add a reaction of your own from the 20 species, for example the methanation {CO} + 3 {H2} -> {CH4} + {H2O}. First guess which functional will do best.
+= 用那 20 个物种组成一个你自己的反应，例如甲烷化反应 {CO} + 3 {H2} -> {CH4} + {H2O}。先猜一猜，哪个泛函会表现最好。
+
+Calculate the mean error and the standard deviation for each method, and rank the methods as in section 4.
+= 计算每种方法的平均误差和标准差，并像第 4 节那样给各种方法排序。
+
+Mean absolute errors (kcal/mol, 11 reactions)
+= 平均绝对误差（kcal/mol，11 个反应）
+
+Hartree–Fock, PBE-D4, r2SCAN-D4
+= Hartree–Fock、PBE-D4、r2SCAN-D4
+
+PBE0-D4, BHandHLYP, B3LYP-D4
+= PBE0-D4、BHandHLYP、B3LYP-D4
+
+What I learned
+= 我学到了什么
+
+barriers
+= 能垒
+
+too low without exact exchange, too high with Hartree–Fock
+= 没有精确交换时太低，Hartree–Fock 太高
+
+best
+= 最好
+
+ωB97M-V, as in the large tests
+= ωB97M-V，和大型测试的结果一样
+
+questions about your own numbers
+= 关于你自己算出的数字
+
+Hartree–Fock is wrong by −12.5 kcal/mol for {H2O} + H -> OH + {H2}. An O–H bond breaks and an H–H bond forms. Explain the sign.
+= 对 {H2O} + H -> OH + {H2}，Hartree–Fock 错了 −12.5 kcal/mol。一根 O–H 键断开，一根 H–H 键形成。请解释这个符号。
+
+Hartree–Fock misses the correlation energy of every electron pair. In an O–H bond, with lone pairs next to it, this is more than in {H2}. So it makes the bond that breaks too weak by a larger amount than the bond that forms, and the reaction looks too favorable.
+= Hartree–Fock 漏掉了每一对电子的相关能。O–H 键旁边有孤对电子，漏掉的就比 {H2} 里多。所以断开的键被算弱得更多，形成的键被算弱得较少，反应看起来就过于有利。
+
+ωB97M-V was fitted to a large set of data that contains reactions like these. Is the comparison fair?
+= ωB97M-V 是用一大套数据拟合出来的，其中就有这样的反应。这个比较公平吗？
+
+It shows that the functional works inside the region for which it was made. For a really different kind of chemistry you must test again. PBE and r2SCAN, which were not fitted, give a more honest picture of what to expect elsewhere.
+= 它说明，在这个泛函当初针对的范围之内，它是管用的。对真正不同的化学，你必须重新检验。PBE 和 r2SCAN 没有经过拟合，所以更能如实反映在别处该有怎样的预期。
+
+For the water dimer all functionals are right to 0.4 kcal/mol. Does this mean that DFT is better for weak interactions?
+= 对水二聚体，所有泛函都准到 0.4 kcal/mol。这是不是说明 DFT 更擅长弱相互作用？
+
+No. The absolute errors are small because the energy is small, only 5 kcal/mol. Relative to the size, 0.4 is 8%, not better than for the other reactions.
+= 不是。绝对误差小，是因为能量本身小，只有 5 kcal/mol。相对于这个大小，0.4 是 8%，并不比其他反应好。
+
+M. Bursch, J.-M. Mewes, A. Hansen and S. Grimme, *Best-Practice DFT Protocols for Basic Molecular Computational Chemistry*, *Angew. Chem. Int. Ed.* 2022, 61, e202205735; F. Neese, A. Hansen and D. G. Liakos, *J. Chem. Phys.* 2009, 131, 064103, and C. Riplinger and F. Neese, *J. Chem. Phys.* 2013, 138, 034106 (DLPNO coupled cluster); K. Raghavachari, G. W. Trucks, J. A. Pople and M. Head-Gordon, *Chem. Phys. Lett.* 1989, 157, 479 (CCSD(T)). The reference energies of section 3 and all errors in section 4 were calculated for these notes.
+= M. Bursch, J.-M. Mewes, A. Hansen, S. Grimme, *Best-Practice DFT Protocols for Basic Molecular Computational Chemistry*, *Angew. Chem. Int. Ed.* 2022, 61, e202205735；F. Neese, A. Hansen, D. G. Liakos, *J. Chem. Phys.* 2009, 131, 064103；C. Riplinger, F. Neese, *J. Chem. Phys.* 2013, 138, 034106（DLPNO 耦合簇）；K. Raghavachari, G. W. Trucks, J. A. Pople, M. Head-Gordon, *Chem. Phys. Lett.* 1989, 157, 479（CCSD(T)）。第 3 节的参考能量和第 4 节的所有误差，都是为这份笔记计算的。

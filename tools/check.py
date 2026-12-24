@@ -446,6 +446,16 @@ MENTION = re.compile(r"\b(?:([A-Z][a-z]+ \w+), )?(Unit|Chapter|Honors)s? (\d+(?:
 EMPTY = re.compile(r"(used in|used for|go to|see|see also|more about|more problems|explained from|example|from|in)\b[^a-z]*", re.I)   # a sentence that says no more than where to look
 
 
+def whole(words):
+    """A sentence without a bracket at its start or its end whose partner stands in another sentence."""
+    for a, b in ("()", "（）"):
+        if words.startswith(a) and words.count(a) > words.count(b):
+            words = words[1:]
+        if words.endswith(b) and not words.endswith("\\)") and words.count(b) > words.count(a):
+            words = words[:-1]
+    return words
+
+
 def sentence(line, start, end):
     """The sentence of a line that holds a reference, without the marks of its links, if it says why the two belong together."""
     if line.startswith("|"):   # only this cell of the table
@@ -458,7 +468,7 @@ def sentence(line, start, end):
     if words.count("**") % 2:
         words = words.replace("**", "")
     said = MENTION.sub("", EMPTY.sub("", LINK.sub("", line[first:last])))
-    return words if len(re.findall(r"[A-Za-z]{2,}|[\u3400-\u9fff]{2}", said)) > 5 and len(words) <= 300 else ""
+    return whole(words) if len(re.findall(r"[A-Za-z]{2,}|[\u3400-\u9fff]{2}", said)) > 5 and len(words) <= 300 else ""
 
 
 def in_chinese(words, link, numbers, table):
@@ -468,11 +478,13 @@ def in_chinese(words, link, numbers, table):
             break
     else:
         return ""
-    parts = [s for s in re.split(r"(?<=[。！？])(?![”’）])|(?<=[。！？][”）])", zh) if s.strip()]
+    marked = lambda s: s.count("**") % 2 or s.replace("**", "").count("*") % 2   # bold or italics is still open
+    cuts = [m.end() for m in re.finditer(r"[。！？][”’）]*", zh) if not (zh.startswith("*", m.end()) and marked(zh[:m.end()]))]   # what is bold in front of a sentence stays with it, as in English
+    parts = [zh[a:b] for a, b in zip([0, *cuts], [*cuts, len(zh)]) if zh[a:b].strip()]
     named = re.compile("|".join(rf"(?<!\d){n}(?!\d)" for n in numbers)) if numbers else None
     best = [s for s in parts if link and link in s] or [s for s in parts if named and named.search(LINK.sub(r"\1", s)) and re.search("单元|章|荣誉", s)] or (parts if len(zh) <= 140 else [])
     said = LINK.sub(r"\1", (best[0] if len(best) == 1 or link else "".join(best)).strip())
-    return (said.replace("**", "") if said.count("**") % 2 else said) if len(said) <= 200 else ""
+    return whole(said.replace("**", "") if said.count("**") % 2 else said) if len(said) <= 200 else ""
 
 
 def references(page, sections, pages, codes, table):

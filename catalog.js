@@ -453,6 +453,7 @@ window.CATALOG = {
           "file": "unit1-first-order.html",
           "title": "Unit 1: First-Order Equations",
           "covers": "Lectures 1–3: what a solution is, slope fields, equilibria, separation of variables, the logistic equation and harvesting, the integrating factor, and mixing problems.",
+          "zh": "第 1–3 讲：什么是解、斜率场、平衡解、分离变量、逻辑斯谛方程和捕捞、积分因子，以及混合问题。",
           "topics": ["differential equations", "slope field", "equilibrium", "stability", "separation of variables", "logistic equation", "partial fractions", "integrating factor", "mixing problem", "微分方程", "斜率场", "平衡解", "分离变量", "积分因子"],
           "updated": "2026-12-23"
         },
@@ -460,34 +461,39 @@ window.CATALOG = {
           "file": "unit2-systems.html",
           "title": "Unit 2: Systems and Phase Portraits",
           "covers": "Lectures 4–6: linearity, systems with a 2×2 matrix, constant forcing, complex and repeated eigenvalues, and the phase portraits: node, saddle, spiral and center.",
+          "zh": "第 4–6 讲：线性、2×2 矩阵的方程组、常数外力、复特征值和重特征值，以及各种相图：结点、鞍点、螺旋点和中心。",
           "topics": ["linearity", "superposition", "systems of ODEs", "eigenvalues", "eigenvectors", "complex eigenvalues", "repeated eigenvalues", "phase portrait", "node", "saddle", "spiral", "center", "方程组", "特征值", "特征向量", "相图"],
-          "updated": "2026-12-23"
+          "updated": "2026-12-24"
         },
         {
           "file": "unit3-second-order.html",
           "title": "Unit 3: Second-Order Equations and Oscillations",
           "covers": "Lectures 7–10: the characteristic equation, the Wronskian, simple harmonic motion, amplitude and phase, damping, undetermined coefficients, superposition and resonance.",
+          "zh": "第 7–10 讲：特征方程、朗斯基行列式、简谐运动、振幅和相位、阻尼、待定系数法、叠加和共振。",
           "topics": ["second-order equations", "characteristic equation", "Wronskian", "harmonic motion", "amplitude and phase", "damping", "undetermined coefficients", "superposition", "resonance", "beats", "pendulum", "二阶方程", "简谐运动", "阻尼", "待定系数法", "共振"],
-          "updated": "2026-12-23"
+          "updated": "2026-12-24"
         },
         {
           "file": "unit4-variation-and-series.html",
           "title": "Unit 4: Variation of Parameters and Power Series",
           "covers": "Lectures 11–13: variation of parameters, Euler equations, a first look at Green's functions, power series and recursions, the Airy and Legendre equations.",
+          "zh": "第 11–13 讲：参数变易法、欧拉方程、初看格林函数、幂级数和递推、艾里方程和勒让德方程。",
           "topics": ["variation of parameters", "Wronskian", "Euler equation", "power series", "recursion", "reindexing", "Airy equation", "Legendre polynomials", "Hermite equation", "参数变易法", "欧拉方程", "幂级数", "递推", "勒让德"],
-          "updated": "2026-12-23"
+          "updated": "2026-12-24"
         },
         {
           "file": "unit5-fourier-series-heat-wave.html",
           "title": "Unit 5: Heat, Waves and Fourier Series",
           "covers": "Lectures 14–18: separation of variables, the heat equation with fixed, insulated and nonzero ends, Fourier series and convergence, sine and cosine series, the wave equation, and complex Fourier series.",
+          "zh": "第 14–18 讲：分离变量，两端固定、绝热或不为 0 的热方程，傅里叶级数和它的收敛，正弦级数和余弦级数，波动方程，以及复傅里叶级数。",
           "topics": ["heat equation", "separation of variables", "boundary conditions", "steady state", "Fourier series", "orthogonality", "even and odd functions", "sine series", "cosine series", "wave equation", "standing waves", "complex Fourier series", "热方程", "分离变量法", "傅里叶级数", "波动方程", "稳态"],
-          "updated": "2026-12-23"
+          "updated": "2026-12-24"
         },
         {
           "file": "unit6-fourier-transform.html",
           "title": "Unit 6: The Fourier Transform",
           "covers": "Lectures 19–21: the Fourier transform and its rules, the delta function, convolution, Gaussians, d'Alembert's formula for waves, and the heat kernel.",
+          "zh": "第 19–21 讲：傅里叶变换和它的规则、δ 函数、卷积、高斯函数、波的达朗贝尔公式，以及热核。",
           "topics": ["Fourier transform", "inverse transform", "delta function", "shift rule", "convolution", "Gaussian", "d'Alembert", "traveling waves", "heat kernel", "Poisson kernel", "傅里叶变换", "δ 函数", "卷积", "高斯函数", "达朗贝尔公式", "热核"],
           "updated": "2026-12-23"
         },
@@ -495,20 +501,23 @@ window.CATALOG = {
           "file": "unit7-laplace-green.html",
           "title": "Unit 7: The Laplace Transform and Green's Functions",
           "covers": "Lectures 22–25: the Laplace transform and its rules, initial value problems, partial fractions, step functions, impulses, Green's functions and convolution.",
+          "zh": "第 22–25 讲：拉普拉斯变换和它的规则、初值问题、部分分式、阶跃函数、冲激、格林函数和卷积。",
           "topics": ["Laplace transform", "initial value problems", "partial fractions", "s-shift", "Heaviside step function", "delta function", "impulse response", "Green's functions", "convolution", "拉普拉斯变换", "部分分式", "阶跃函数", "冲激响应", "格林函数", "卷积"],
-          "updated": "2026-12-23"
+          "updated": "2026-12-24"
         },
         {
           "file": "final-review.html",
           "title": "Final Review",
           "covers": "Twelve kinds of problems with steps, traps and model solutions, the official formula sheet line by line, two mock finals, and the last problem of the real final.",
+          "zh": "十二类题（步骤、易错点和示范解答）、逐行讲解的官方公式表、两套模拟期末，以及真正期末考试的最后一题。",
           "topics": ["final exam", "formula sheet", "mock final", "Fourier transform", "Laplace transform", "delta function", "complex Fourier series", "separation of variables", "power series", "resonance", "phase portraits", "期末复习", "公式表", "模拟期末"],
-          "updated": "2026-12-23"
+          "updated": "2026-12-24"
         },
         {
           "file": "reference.html",
           "title": "Formulas, Words and Corrections",
           "covers": "All formulas of lectures 1–25, English and Chinese words, and the mistakes in the lecture notes with page numbers.",
+          "zh": "第 1–25 讲的全部公式、中英文词汇，以及讲义里的错误和它们的页码。",
           "topics": ["formula sheet", "Laplace table", "Fourier pairs", "undetermined coefficients table", "glossary", "corrections", "公式总表", "术语表", "勘误"],
           "updated": "2026-12-23"
         }
@@ -527,13 +536,15 @@ window.CATALOG = {
           "file": "start.html",
           "title": "Start Here: Course Map and Setup",
           "covers": "The map of the course and a pace, installing Python, PySCF, ORCA and Avogadro on a Mac, ten terminal commands, reading a Python script, and how to study with the labs.",
+          "zh": "课程地图和进度，在 Mac 上安装 Python、PySCF、ORCA 和 Avogadro，十条终端命令，读懂一个 Python 脚本，以及怎样用这些实验来学习。",
           "topics": ["course map", "installation", "conda", "PySCF", "ORCA", "Avogadro", "terminal", "Python", "课程地图", "安装"],
-          "updated": "2026-12-23"
+          "updated": "2026-12-24"
         },
         {
           "file": "unit1-first-calculation.html",
           "title": "Unit 1: Your First Calculation",
           "covers": "The potential energy surface, four families of methods, hartree and kcal/mol, chemical accuracy, charge and multiplicity, input and output files, and water from start to finish.",
+          "zh": "势能面、四类方法、hartree 和 kcal/mol、化学精度、电荷和多重度、输入和输出文件，以及从头到尾算一个水分子。",
           "topics": ["potential energy surface", "hartree", "chemical accuracy", "error cancellation", "input file", "charge and multiplicity", "functional", "basis set", "SCF", "geometry optimization", "势能面", "多重度"],
           "updated": "2026-12-23"
         },
@@ -541,13 +552,15 @@ window.CATALOG = {
           "file": "unit2-quantum-mechanics.html",
           "title": "Unit 2: The Quantum Mechanics You Need",
           "covers": "Waves in a box, operators and matrices, vibrations and zero-point energy, the hydrogen atom, atomic units, the variational principle, the Born–Oppenheimer approximation, Slater determinants and exchange.",
+          "zh": "盒子里的波、算符和矩阵、振动和零点能、氢原子、原子单位、变分原理、玻恩–奥本海默近似、Slater 行列式和交换。",
           "topics": ["Schrödinger equation", "wavefunction", "particle in a box", "eigenvalues", "basis set", "harmonic oscillator", "zero-point energy", "Morse potential", "hydrogen atom", "atomic units", "variational principle", "Born–Oppenheimer", "Pauli principle", "Slater determinant", "exchange", "薛定谔方程", "变分原理", "零点能"],
-          "updated": "2026-12-23"
+          "updated": "2026-12-24"
         },
         {
           "file": "unit3-hartree-fock.html",
           "title": "Unit 3: Hartree–Fock and What It Misses",
           "covers": "The energy of a determinant, Coulomb and exchange, the self-consistent field, H2 by hand, orbital energies and ionization, open shells and broken bonds, correlation, and the ladder from MP2 to CCSD(T).",
+          "zh": "一个行列式的能量、库仑和交换、自洽场、手算 H2、轨道能量和电离、开壳层和断开的键、相关，以及从 MP2 到 CCSD(T) 的梯子。",
           "topics": ["Hartree–Fock", "SCF", "Fock matrix", "density matrix", "Coulomb integral", "exchange integral", "DIIS", "Koopmans' theorem", "HOMO and LUMO", "UHF", "spin contamination", "correlation energy", "MP2", "CCSD(T)", "static correlation", "自洽场", "电子相关"],
           "updated": "2026-12-23"
         },
@@ -555,6 +568,7 @@ window.CATALOG = {
           "file": "unit4-basis-sets.html",
           "title": "Unit 4: Basis Sets",
           "covers": "Why Gaussians, how to read names such as def2-TZVPD, polarization and diffuse functions, convergence and extrapolation, borrowed functions and the counterpoise correction, core potentials, density fitting and 3c methods.",
+          "zh": "为什么用高斯函数、怎样读懂 def2-TZVPD 这样的名字、极化函数和弥散函数、收敛和外推、借来的函数和 counterpoise 校正、有效核势、密度拟合和 3c 方法。",
           "topics": ["Gaussian functions", "contraction", "STO-3G", "def2-TZVP", "cc-pVTZ", "6-31G", "polarization functions", "diffuse functions", "basis set limit", "extrapolation", "BSSE", "counterpoise correction", "ghost atoms", "effective core potential", "density fitting", "r2SCAN-3c", "基组", "弥散函数", "基组叠加误差"],
           "updated": "2026-12-23"
         },
@@ -562,6 +576,7 @@ window.CATALOG = {
           "file": "unit5-dft.html",
           "title": "Unit 5: Density Functional Theory, the Idea",
           "covers": "Why the density is enough, the Kohn–Sham trick, functional derivatives and potentials, the exchange–correlation hole and LDA, what Kohn–Sham orbitals and gaps mean, integration grids, and a DFT program of your own.",
+          "zh": "为什么有密度就够了、Kohn–Sham 的妙招、泛函导数和势、交换相关洞和 LDA、Kohn–Sham 轨道和能隙的含义、积分格点，以及你自己写的 DFT 程序。",
           "topics": ["density functional theory", "electron density", "Hohenberg–Kohn theorem", "Kohn–Sham equations", "exchange–correlation", "functional derivative", "Hartree potential", "exchange–correlation hole", "uniform electron gas", "LDA", "HOMO energy", "HOMO–LUMO gap", "ΔSCF", "integration grid", "密度泛函理论", "交换相关", "交换相关洞", "轨道能隙"],
           "updated": "2026-12-23"
         },
@@ -569,6 +584,7 @@ window.CATALOG = {
           "file": "unit6-functionals.html",
           "title": "Unit 6: Functionals, a Field Guide",
           "covers": "Jacob's ladder from LDA to double hybrids, decoding names, the two versions of B3LYP, self-interaction and delocalization, range separation, dispersion and D3/D4, static correlation, benchmarks, and how to choose a functional.",
+          "zh": "从 LDA 到双杂化的雅各布天梯、读懂名字、B3LYP 的两个版本、自相互作用和离域、长程校正、色散和 D3/D4、静态相关、基准测试，以及怎样选择泛函。",
           "topics": ["Jacob's ladder", "GGA", "meta-GGA", "hybrid functional", "double hybrid", "PBE", "B3LYP", "PBE0", "r2SCAN", "ωB97M-V", "self-interaction error", "delocalization error", "range separation", "dispersion", "D3 and D4", "static correlation", "broken symmetry", "GMTKN55", "MOBH35", "泛函选择", "自相互作用误差", "色散校正", "静态相关"],
           "updated": "2026-12-23"
         },
@@ -576,6 +592,7 @@ window.CATALOG = {
           "file": "unit7-structures-energies.html",
           "title": "Unit 7: Structures, Vibrations and Free Energies",
           "covers": "Geometry optimization, normal modes and imaginary vibrations, infrared spectra and scale factors, zero-point energy, enthalpy, entropy and free energy, soft vibrations, conformers, isodesmic reactions and ring strain.",
+          "zh": "几何优化、简正模式和虚频、红外光谱和校正因子、零点能、焓、熵和自由能、柔软的振动、构象、等键反应和环张力。",
           "topics": ["geometry optimization", "gradient", "Hessian", "normal modes", "imaginary frequency", "scale factor", "zero-point energy", "entropy", "free energy", "standard state", "quasi-RRHO", "conformers", "Boltzmann distribution", "CREST", "isodesmic reaction", "ring strain", "几何优化", "虚频", "自由能", "构象"],
           "updated": "2026-12-23"
         },
@@ -583,6 +600,7 @@ window.CATALOG = {
           "file": "unit8-reactions.html",
           "title": "Unit 8: Reactions and Transition States",
           "covers": "The Eyring equation, tunneling, three ways to find a transition state (guess, scan, NEB), three tests to prove it, the SN2 reaction in the gas phase with eight functionals, selectivity, Curtin–Hammett, and the energetic span of catalytic cycles.",
+          "zh": "Eyring 方程、隧穿、寻找过渡态的三种办法（猜测、扫描、NEB）、证明它的三个检验、用八种泛函算气相 SN2 反应、选择性、Curtin–Hammett，以及催化循环的能量跨度。",
           "topics": ["transition state", "Eyring equation", "reaction barrier", "tunneling", "relaxed scan", "nudged elastic band", "IRC", "SN2 reaction", "selectivity", "Curtin–Hammett", "enantiomeric excess", "catalytic cycle", "energetic span", "过渡态", "能垒", "催化循环"],
           "updated": "2026-12-23"
         },
@@ -590,6 +608,7 @@ window.CATALOG = {
           "file": "unit9-getting-it-right.html",
           "title": "Unit 9: Getting It Right",
           "covers": "Four sources of error and an error budget, a plan from the question to the number, CCSD(T) and DLPNO references, reading and building benchmarks, failed SCF and optimization jobs, and how to report a calculation.",
+          "zh": "误差的四个来源和误差预算、从问题到数字的计划、CCSD(T) 和 DLPNO 参考值、读懂和建立基准测试、失败的 SCF 和优化任务，以及怎样报告一个计算。",
           "topics": ["error budget", "benchmark", "CCSD(T)", "DLPNO-CCSD(T)", "composite methods", "mean absolute error", "SCF convergence", "stability analysis", "computational protocol", "reporting", "误差分析", "基准测试", "收敛失败"],
           "updated": "2026-12-23"
         },
@@ -597,6 +616,7 @@ window.CATALOG = {
           "file": "unit10-solvents.html",
           "title": "Unit 10: Molecules Together and in Solution",
           "covers": "Electrostatics, repulsion, induction and dispersion, hydrogen bonds and stacking, continuum solvent models and Born's formula, explicit solvent molecules, acid constants by proton exchange, and electrode potentials.",
+          "zh": "静电、排斥、诱导和色散，氢键和堆积，连续介质溶剂模型和玻恩公式，显式溶剂分子，用质子交换算酸常数，以及电极电势。",
           "topics": ["intermolecular forces", "SAPT", "hydrogen bond", "pi stacking", "S22", "solvent model", "PCM", "SMD", "Born equation", "explicit solvent", "pKa", "redox potential", "thermodynamic cycle", "溶剂化", "分子间作用力", "氢键"],
           "updated": "2026-12-23"
         },
@@ -604,6 +624,7 @@ window.CATALOG = {
           "file": "unit11-spectra.html",
           "title": "Unit 11: Spectra and Properties",
           "covers": "Atomic charges, electrostatic potential and bond analysis, NMR shifts, excited states with TDDFT, charge-transfer failures and range-separated functionals, and what to calculate for other instruments.",
+          "zh": "原子电荷、静电势和键的分析、NMR 化学位移、用 TDDFT 算激发态、电荷转移的失败和长程校正泛函，以及为其他仪器算什么。",
           "topics": ["atomic charges", "Mulliken", "electrostatic potential", "sigma hole", "NBO", "NMR shift", "GIAO", "TDDFT", "excited states", "oscillator strength", "charge transfer", "UV/Vis", "circular dichroism", "XPS", "激发态", "化学位移", "电荷布居"],
           "updated": "2026-12-23"
         },
@@ -611,6 +632,7 @@ window.CATALOG = {
           "file": "unit12-metals.html",
           "title": "Unit 12: Transition Metals",
           "covers": "High spin and low spin, how exact exchange shifts spin states, broken symmetry and magnetic coupling, relativistic effects and core potentials, CO vibrations as a probe, and a protocol for a new complex.",
+          "zh": "高自旋和低自旋、精确交换怎样移动自旋态、对称性破缺和磁耦合、相对论效应和有效核势、作为探针的 CO 振动，以及新配合物的标准流程。",
           "topics": ["spin states", "high spin and low spin", "spin crossover", "exact exchange", "broken symmetry", "magnetic coupling", "relativity", "effective core potential", "spin–orbit coupling", "back-donation", "carbonyl complexes", "自旋态", "对称性破缺", "相对论效应"],
           "updated": "2026-12-23"
         },
@@ -618,13 +640,15 @@ window.CATALOG = {
           "file": "unit13-solids.html",
           "title": "Unit 13: Crystals and Bands",
           "covers": "From molecular orbitals to bands, Bloch's theorem, k-points, plane-wave cutoff and PAW, lattice constants and bulk modulus, band structures and the gap problem, smearing, and DFT+U.",
+          "zh": "从分子轨道到能带、布洛赫定理、k 点、平面波截断能和 PAW、晶格常数和体弹模量、能带结构和带隙问题、展宽，以及 DFT+U。",
           "topics": ["band structure", "Bloch theorem", "Brillouin zone", "k-points", "plane waves", "cutoff energy", "PAW", "lattice constant", "bulk modulus", "band gap", "HSE06", "density of states", "DFT+U", "silicon", "能带", "晶格常数", "带隙"],
-          "updated": "2026-12-23"
+          "updated": "2026-12-24"
         },
         {
           "file": "unit14-surfaces.html",
           "title": "Unit 14: Surfaces, Catalysts and Porous Solids",
           "covers": "Slab models and surface energy, adsorption energies, the d band model, scaling relations and volcano plots, the computational hydrogen electrode, and gas adsorption in porous crystals with Langmuir and GCMC.",
+          "zh": "平板模型和表面能、吸附能、d 带模型、标度关系和火山图、计算氢电极，以及用 Langmuir 和 GCMC 算多孔晶体的气体吸附。",
           "topics": ["slab model", "surface energy", "adsorption energy", "d-band center", "scaling relations", "volcano plot", "Sabatier principle", "hydrogen evolution", "oxygen evolution", "computational hydrogen electrode", "MOF", "CO2 capture", "Langmuir isotherm", "GCMC", "表面吸附", "火山图", "多孔材料"],
           "updated": "2026-12-23"
         },
@@ -632,6 +656,7 @@ window.CATALOG = {
           "file": "unit15-dynamics.html",
           "title": "Unit 15: Molecules in Motion",
           "covers": "Force fields, molecular dynamics with velocity Verlet, periodic boxes and thermostats, pair distribution function and diffusion, free energy methods, machine-learned potentials, and QM/MM.",
+          "zh": "力场、用 velocity Verlet 做分子动力学、周期性盒子和恒温器、径向分布函数和扩散、自由能方法、机器学习势，以及 QM/MM。",
           "topics": ["force field", "Lennard-Jones", "molecular dynamics", "velocity Verlet", "periodic boundary conditions", "thermostat", "radial distribution function", "diffusion", "umbrella sampling", "metadynamics", "machine-learned potential", "OMol25", "QM/MM", "分子动力学", "力场", "机器学习势"],
           "updated": "2026-12-23"
         },
@@ -639,13 +664,15 @@ window.CATALOG = {
           "file": "unit16-your-own-study.html",
           "title": "Unit 16: Your Own Study",
           "covers": "Turning a question into a calculation, cutting a model to size, planning computer time and using a cluster, reading computational papers critically, presenting results, and six projects for a laptop.",
+          "zh": "把问题变成计算、把模型裁到合适的大小、规划机时和使用集群、带着批判读计算论文、展示结果，以及六个用笔记本电脑就能做的课题。",
           "topics": ["research question", "model system", "cluster model", "computational cost", "SLURM", "reading papers", "energy profile", "projects", "研究选题", "读文献"],
-          "updated": "2026-12-23"
+          "updated": "2026-12-24"
         },
         {
           "file": "reference.html",
           "title": "Reference: Formulas, Keywords, Choices and Words",
           "covers": "Units and formulas, ORCA and PySCF keywords, which method for what, typical errors, an English–Chinese word list, and books, papers, tools and databases.",
+          "zh": "单位和公式、ORCA 和 PySCF 关键词、什么问题用什么方法、典型误差、中英文词汇，以及书、论文、工具和数据库。",
           "topics": ["formulas", "ORCA keywords", "PySCF", "unit conversion", "choice of method", "typical errors", "English–Chinese", "reading list", "速查表", "术语对照"],
           "updated": "2026-12-23"
         }

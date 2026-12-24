@@ -1,0 +1,2001 @@
+// The Chinese of math-185/final-review.html: a text of the note, and below it its Chinese. See AGENTS.md, “English and Chinese”.
+
+Math 185 · Exam review · The whole course
+= Math 185 · 考前复习 · 整门课
+
+Final Review
+= 期末复习
+
+Twelve kinds of problems cover the whole course. For each one: how it was asked, the steps, the traps and a model solution. After them come the official formula sheet explained line by line, two mock finals with full solutions, and the last problem of the real final.
+= 整门课可以归成十二类题。每一类都有：考过的形式、步骤、易错点和一份示范解答。后面是逐行讲解的官方公式表、两套附完整解答的模拟期末，以及真正期末考试的最后一题。
+
+Written in December 2026 for the final, from the homework, the two midterms and the official formula sheet. The blocks marked 讲解 explain in Chinese.
+= 2026 年 12 月为期末考试而写，依据是作业、两次期中考试和官方公式表。标着“讲解”的方框会把步骤和道理再讲一遍。
+
+**Stations 1–5** are what the formula sheet of the final covers. **Stations 6–12** are the earlier tools. The station numbers are the section numbers of this page.
+= **第 1–5 站**是期末公式表覆盖的内容。**第 6–12 站**是前面学过的工具。站号就是这一页的节号。
+
+**The codes:** **PS5-26 1** is problem 1 of the homework of week 5, 2026, and **PS8-26** is the last homework, called “Week 8&9”. **E1-26** and **E2-26** (期中一, 期中二) are the midterms, and **F26** is the final. “like” means a new problem with the same form.
+= **代号：** **PS5-26 1** 是 2026 年第 5 周作业的第 1 题，**PS8-26** 是最后一次作业，叫作“Week 8&9”。**E1-26** 和 **E2-26** 是两次期中考试（期中一、期中二），**F26** 是期末考试。代号前面有“仿”字的，是形式相同的新题。
+
+**Notation:** the Fourier transform is written \(\hat f(y)=\int f(x)\,e^{-ixy}dx\) here, as on the homework and the sheet. Unit 6 and the lecture notes call the same variable \(s\). In Laplace transforms the variable is always \(s\).
+= **记号：** 这里把傅里叶变换写作 \(\hat f(y)=\int f(x)\,e^{-ixy}dx\)，和作业、公式表一样。第 6 单元和讲义把同一个变量叫作 \(s\)。拉普拉斯变换里的变量始终是 \(s\)。
+
+**Short of time?** Read [the sheet](#s13), do [mock final 2](#s15), and go back to the stations where you lost points.
+= **时间不多？** 读[公式表](#s13)，做[模拟期末 2](#s15)，再回到丢分的那几站。
+
+Part 1 · the topics of the formula sheet
+= 第 1 部分 · 公式表上的内容
+
+Transforms, steps and complex series
+= 变换、阶跃和复级数
+
+// ---------- The Fourier transform ----------
+
+The Fourier transform
+= 傅里叶变换
+
+station 1 · 傅里叶变换
+= 第 1 站
+
+**PS8-26 1(1a):** \(f=1\) on \([-2,2]\), from the definition: \(\displaystyle \hat f(y)=\frac{2\sin2y}{y}\)
+= **PS8-26 1(1a)：** 在 \([-2,2]\) 上 \(f=1\)，按定义计算：\(\displaystyle \hat f(y)=\frac{2\sin2y}{y}\)
+
+**PS8-26 1(1b):** \(f'=\delta(x+2)-\delta(x-2)\), so \(\widehat{f'}=e^{2iy}-e^{-2iy}\) \(=2i\sin2y=iy\hat f\) ✓
+= **PS8-26 1(1b)：** \(f'=\delta(x+2)-\delta(x-2)\)，所以 \(\widehat{f'}=e^{2iy}-e^{-2iy}\) \(=2i\sin2y=iy\hat f\) ✓
+
+**PS8-26 4(4):** block on \(|x|\lt\frac\pi2\): \(\displaystyle \hat g(y)=\frac{2\sin(\pi y/2)}{y}\), and \(\displaystyle c_n=\frac{\hat g(n)}{2\pi}\) ([station 5](#s5))
+= **PS8-26 4(4)：** \(|x|\lt\frac\pi2\) 上的方块函数：\(\displaystyle \hat g(y)=\frac{2\sin(\pi y/2)}{y}\)，并且 \(\displaystyle c_n=\frac{\hat g(n)}{2\pi}\)（[第 5 站](#s5)）
+
+**Expect:** one transform from the definition, one rule used instead of an integral, one check
+= **预计会考：** 一个按定义计算的变换，一条用来代替积分的性质，一个检查
+
+Explained from the beginning: [Unit 6, section 1](https://sleepycloud-06.github.io/Notes/courses/math-185/unit6-fourier-transform.html#s1), [Unit 6, section 2](https://sleepycloud-06.github.io/Notes/courses/math-185/unit6-fourier-transform.html#s2). More problems of this kind: [Unit 6, section 4](https://sleepycloud-06.github.io/Notes/courses/math-185/unit6-fourier-transform.html#s4).
+= 从头讲起：[第 6 单元第 1 节](https://sleepycloud-06.github.io/Notes/courses/math-185/unit6-fourier-transform.html#s1)、[第 6 单元第 2 节](https://sleepycloud-06.github.io/Notes/courses/math-185/unit6-fourier-transform.html#s2)。更多这类题：[第 6 单元第 4 节](https://sleepycloud-06.github.io/Notes/courses/math-185/unit6-fourier-transform.html#s4)。
+
+The steps
+= 步骤
+
+① integrate over the support only
+= ① 只在函数不为 0 的范围上积分
+
+② use symmetry when you can
+= ② 能用对称性就用
+
+\[\text{even: }\hat f=2\int_0^\infty f\cos xy\,dx\]
+= \[\text{偶函数：}\hat f=2\int_0^\infty f\cos xy\,dx\]
+
+\[\text{odd: }\hat f=-2i\int_0^\infty f\sin xy\,dx\]
+= \[\text{奇函数：}\hat f=-2i\int_0^\infty f\sin xy\,dx\]
+
+③ antiderivative \(\displaystyle \frac{e^{-ixy}}{-iy}\); terms at \(\pm\infty\) vanish only because \(f\) decays (say so)
+= ③ 原函数是 \(\displaystyle \frac{e^{-ixy}}{-iy}\)；\(\pm\infty\) 处的项为 0，只是因为 \(f\) 衰减（要写出来）
+
+④ simplify: \(e^{i\theta}-e^{-i\theta}=2i\sin\theta\), \(e^{i\theta}+e^{-i\theta}=2\cos\theta\)
+= ④ 化简：\(e^{i\theta}-e^{-i\theta}=2i\sin\theta\)，\(e^{i\theta}+e^{-i\theta}=2\cos\theta\)
+
+⑤ find \(y=0\) separately: \(\hat f(0)=\int f\,dx\)
+= ⑤ 单独求 \(y=0\)：\(\hat f(0)=\int f\,dx\)
+
+Rules that replace an integral
+= 代替积分的性质
+
+Jump rule
+= 跳跃规则
+
+If \(f\) jumps by \(J\) at \(x=c\) (right value minus left value), then \(f'\) contains \(J\,\delta(x-c)\).
+= 如果 \(f\) 在 \(x=c\) 处跳了 \(J\)（右边的值减去左边的值），那么 \(f'\) 里就有 \(J\,\delta(x-c)\)。
+
+**Wrong:** \(\int e^{-ixy}dx=\frac{e^{-ixy}}{iy}\). **Right:** The antiderivative is \(\frac{e^{-ixy}}{-iy}\).
+= **错：** \(\int e^{-ixy}dx=\frac{e^{-ixy}}{iy}\)。**对：** 原函数是 \(\frac{e^{-ixy}}{-iy}\)。
+
+**Wrong:** \(f'=H(x+2)-H(x-2)\) for the box. **Right:** \(f'\) is zero except for \(\delta\) terms at the jumps.
+= **错：** 方块函数的导数写成 \(f'=H(x+2)-H(x-2)\)。**对：** \(f'\) 处处为 0，只在跳跃的地方有 \(\delta\) 项。
+
+**Wrong:** “\(\hat f(0)=0\) because \(\sin0=0\)”. **Right:** \(\frac{2\sin2y}y\to4\); compute \(\hat f(0)=\int f\,dx\).
+= **错：** “\(\hat f(0)=0\)，因为 \(\sin0=0\)”。**对：** \(\frac{2\sin2y}y\to4\)；要用 \(\hat f(0)=\int f\,dx\) 来算。
+
+**Wrong:** forgetting the factor \(i\) in \(x f\to i\hat f\,'\), or the minus sign in \(e^{-icy}\).
+= **错：** 漏掉 \(x f\to i\hat f\,'\) 里的因子 \(i\)，或者 \(e^{-icy}\) 里的负号。
+
+**Check:** even ⇒ real; odd ⇒ imaginary; \(\hat f(0)=\)area; \(|\hat f|\) unchanged by a shift
+= **检查：** 偶函数 ⇒ 实的；奇函数 ⇒ 纯虚的；\(\hat f(0)=\) 面积；平移不改变 \(|\hat f|\)
+
+\(f(x)=e^{-2|x|}\). (a) Find \(\hat f\) from the definition. (b) Find the transform of \(x\,e^{-2|x|}\). (c) Find the transform of \(e^{-2|x-3|}\).
+= \(f(x)=e^{-2|x|}\)。(a) 按定义求 \(\hat f\)。(b) 求 \(x\,e^{-2|x|}\) 的变换。(c) 求 \(e^{-2|x-3|}\) 的变换。
+
+like PS8-26 1(1a) · ★★
+= 仿 PS8-26 1(1a) · ★★
+
+(a) split at 0 (because \(|x|=-x\) for \(x\lt0\))
+= (a) 在 0 处拆成两段（因为 \(x\lt0\) 时 \(|x|=-x\)）
+
+(because \(|e^{(2-iy)x}|=e^{2x}\to0\) as \(x\to-\infty\), and \(|e^{-(2+iy)x}|=e^{-2x}\to0\) as \(x\to\infty\))
+= （因为 \(x\to-\infty\) 时 \(|e^{(2-iy)x}|=e^{2x}\to0\)，\(x\to\infty\) 时 \(|e^{-(2+iy)x}|=e^{-2x}\to0\)）
+
+**Check:** real and even (\(f\) even); \(\hat f(0)=1=\int e^{-2|x|}dx\)
+= **检查：** 是实的偶函数（\(f\) 是偶函数）；\(\hat f(0)=1=\int e^{-2|x|}dx\)
+
+(b) rule \(x f\to i\hat f\,'\), no new integral
+= (b) 用性质 \(x f\to i\hat f\,'\)，不用再积分
+
+**Check:** purely imaginary and odd, as \(x e^{-2|x|}\) is odd
+= **检查：** 是纯虚的奇函数，因为 \(x e^{-2|x|}\) 是奇函数
+
+(c) shift by \(c=3\)
+= (c) 平移 \(c=3\)
+
+\(f(x)=x\) for \(|x|\le1\), \(f=0\) otherwise. (a) Find \(\hat f\). (b) Write \(f'\) with \(\delta\) functions and check \(\widehat{f'}=iy\hat f\).
+= \(|x|\le1\) 时 \(f(x)=x\)，其他地方 \(f=0\)。(a) 求 \(\hat f\)。(b) 用 \(\delta\) 函数写出 \(f'\)，并验证 \(\widehat{f'}=iy\hat f\)。
+
+like PS8-26 1(1b) · ★★★
+= 仿 PS8-26 1(1b) · ★★★
+
+(a) odd ⇒ \(\hat f=-2i\int_0^1x\sin xy\,dx\); by parts:
+= (a) 奇函数 ⇒ \(\hat f=-2i\int_0^1x\sin xy\,dx\)；分部积分：
+
+and \(\hat f(0)=\int_{-1}^1x\,dx=0\).
+= 并且 \(\hat f(0)=\int_{-1}^1x\,dx=0\)。
+
+(b) jumps: at \(x=-1\) from 0 to \(-1\) (\(J=-1\)); at \(x=1\) from 1 to 0 (\(J=-1\))
+= (b) 跳跃：在 \(x=-1\) 处从 0 到 \(-1\)（\(J=-1\)）；在 \(x=1\) 处从 1 到 0（\(J=-1\)）
+
+// ---------- Heat and waves on the whole line ----------
+
+Heat and waves on the whole line
+= 整条直线上的热方程和波动方程
+
+station 2 · 整条直线上的 PDE
+= 第 2 站
+
+**(d):** \(u(0,t)=\frac1{\sqrt{1+t}}\) is half of \(u(0,0)\) at \(t=3\)
+= **(d)：** \(u(0,t)=\frac1{\sqrt{1+t}}\) 在 \(t=3\) 时是 \(u(0,0)\) 的一半
+
+**(e):** total heat \(\int u\,dx=\hat u(0,t)=2\sqrt\pi\), independent of \(t\)
+= **(e)：** 总热量 \(\int u\,dx=\hat u(0,t)=2\sqrt\pi\)，和 \(t\) 无关
+
+**(f):** box data: \(\displaystyle \hat u=\frac{2\sin2y}{y}e^{-y^2t}\), total heat \(\hat f(0)=4\)
+= **(f)：** 初值是方块函数：\(\displaystyle \hat u=\frac{2\sin2y}{y}e^{-y^2t}\)，总热量 \(\hat f(0)=4\)
+
+Explained from the beginning: [Unit 6, section 3](https://sleepycloud-06.github.io/Notes/courses/math-185/unit6-fourier-transform.html#s3). More problems of this kind: [Unit 6, section 4](https://sleepycloud-06.github.io/Notes/courses/math-185/unit6-fourier-transform.html#s4).
+= 从头讲起：[第 6 单元第 3 节](https://sleepycloud-06.github.io/Notes/courses/math-185/unit6-fourier-transform.html#s3)。更多这类题：[第 6 单元第 4 节](https://sleepycloud-06.github.io/Notes/courses/math-185/unit6-fourier-transform.html#s4)。
+
+Heat equation \(u_t=\alpha^2u_{xx}\) on \(\mathbb R\)
+= \(\mathbb R\) 上的热方程 \(u_t=\alpha^2u_{xx}\)
+
+① transform in \(x\) (\(t\) is a parameter): \(\widehat{u_{xx}}=(iy)^2\hat u\)
+= ① 对 \(x\) 做变换（\(t\) 是参数）：\(\widehat{u_{xx}}=(iy)^2\hat u\)
+
+② for each fixed \(y\) this is a first-order ODE in \(t\):
+= ② 对每个固定的 \(y\)，这是关于 \(t\) 的一阶 ODE：
+
+③ Gaussian data \(e^{-ax^2}\): \(\hat u(y,0)=\sqrt{\pi/a}\;e^{-y^2/4a}\), so the exponent becomes \(-y^2\big(\frac1{4a}+\alpha^2t\big)\)
+= ③ 初值是高斯函数 \(e^{-ax^2}\)：\(\hat u(y,0)=\sqrt{\pi/a}\;e^{-y^2/4a}\)，所以指数变成 \(-y^2\big(\frac1{4a}+\alpha^2t\big)\)
+
+④ choose \(b\) with \(\frac1{4b}=\frac1{4a}+\alpha^2t\) and match \(\widehat{e^{-bx^2}}=\sqrt{\pi/b}\;e^{-y^2/4b}\):
+= ④ 取 \(b\) 使 \(\frac1{4b}=\frac1{4a}+\alpha^2t\)，再和 \(\widehat{e^{-bx^2}}=\sqrt{\pi/b}\;e^{-y^2/4b}\) 对照：
+
+Result
+= 结果
+
+Then
+= 然后
+
+⑤ checks: \(t=0\) gives \(e^{-ax^2}\); total heat \(\int u\,dx=\hat u(0,t)=\hat u(0,0)\) is constant
+= ⑤ 检查：\(t=0\) 时得到 \(e^{-ax^2}\)；总热量 \(\int u\,dx=\hat u(0,t)=\hat u(0,0)\) 不变
+
+Wave equation \(u_{tt}=v^2u_{xx}\), \(u=f\), \(u_t=g\) at \(t=0\)
+= 波动方程 \(u_{tt}=v^2u_{xx}\)，在 \(t=0\) 时 \(u=f\)、\(u_t=g\)
+
+(because \(\hat u=\hat f\cos vyt+\hat g\,\frac{\sin vyt}{vy}\), and \(e^{\pm ivty}\hat f\) is the transform of \(f(x\pm vt)\))
+= （因为 \(\hat u=\hat f\cos vyt+\hat g\,\frac{\sin vyt}{vy}\)，而 \(e^{\pm ivty}\hat f\) 是 \(f(x\pm vt)\) 的变换）
+
+d'Alembert
+= 达朗贝尔公式
+
+**Wrong:** \(\hat u=Ce^{-y^2t}\) with a number \(C\). **Right:** \(\hat u=\hat u(y,0)e^{-y^2t}\): the constant depends on \(y\).
+= **错：** \(\hat u=Ce^{-y^2t}\)，把 \(C\) 当成一个数。**对：** \(\hat u=\hat u(y,0)e^{-y^2t}\)：这个“常数”和 \(y\) 有关。
+
+**Wrong:** inverting \(e^{-y^2(1+t)}\) with the old \(a\). **Right:** find the new \(b\) and fix the prefactor \(\sqrt{b/a}\).
+= **错：** 用原来的 \(a\) 求 \(e^{-y^2(1+t)}\) 的逆变换。**对：** 找到新的 \(b\)，再改好前面的系数 \(\sqrt{b/a}\)。
+
+**Wrong:** “total heat decreases because \(u(0,t)\) decreases”. **Right:** the peak drops but the width grows; \(\hat u(0,t)\) is constant.
+= **错：** “总热量在减少，因为 \(u(0,t)\) 在减小”。**对：** 峰值下降，但宽度变大；\(\hat u(0,t)\) 不变。
+
+**Check:** \(t=0\); \(u\gt0\); total heat \(=\int u(x,0)dx\); the width grows like \(\sqrt t\)
+= **检查：** \(t=0\)；\(u\gt0\)；总热量 \(=\int u(x,0)dx\)；宽度像 \(\sqrt t\) 那样增长
+
+\(u_t=2u_{xx}\) on \(\mathbb R\), \(u(x,0)=e^{-x^2}\). Find \(u\), the time when \(u(0,t)\) is half of \(u(0,0)\), and the total heat.
+= 在 \(\mathbb R\) 上 \(u_t=2u_{xx}\)，\(u(x,0)=e^{-x^2}\)。求 \(u\)，求 \(u(0,t)\) 降到 \(u(0,0)\) 一半的时刻，再求总热量。
+
+like PS8-26 1(2) · ★★
+= 仿 PS8-26 1(2) · ★★
+
+① transform: \(\partial_t\hat u=-2y^2\hat u\) ⇒ \(\hat u=\hat u(y,0)e^{-2y^2t}\)
+= ① 做变换：\(\partial_t\hat u=-2y^2\hat u\) ⇒ \(\hat u=\hat u(y,0)e^{-2y^2t}\)
+
+② Gaussian formula with \(a=1\): \(\hat u(y,0)=\sqrt\pi\,e^{-y^2/4}\)
+= ② 高斯公式，取 \(a=1\)：\(\hat u(y,0)=\sqrt\pi\,e^{-y^2/4}\)
+
+③ \(\frac1{4b}=\frac{1+8t}4\) ⇒ \(b=\frac1{1+8t}\); then \(\widehat{e^{-bx^2}}=\sqrt{\pi(1+8t)}\;e^{-y^2(1+8t)/4}\)
+= ③ \(\frac1{4b}=\frac{1+8t}4\) ⇒ \(b=\frac1{1+8t}\)；于是 \(\widehat{e^{-bx^2}}=\sqrt{\pi(1+8t)}\;e^{-y^2(1+8t)/4}\)
+
+**Answer:** \(u(x,t)=\frac{1}{\sqrt{1+8t}}\;e^{-x^2/(1+8t)}\)
+= **答案：** \(u(x,t)=\frac{1}{\sqrt{1+8t}}\;e^{-x^2/(1+8t)}\)
+
+**Check:** \(t=0\): \(e^{-x^2}\)
+= **检查：** \(t=0\)：\(e^{-x^2}\)
+
+⑤ \(\int u\,dx=\hat u(0,t)=\sqrt\pi\) for all \(t\)
+= ⑤ 对所有的 \(t\)，\(\int u\,dx=\hat u(0,t)=\sqrt\pi\)
+
+\(u_{tt}=4u_{xx}\) on \(\mathbb R\). (a) \(u=e^{-x^2}\), \(u_t=0\) at \(t=0\). (b) \(u=0\), \(u_t=\frac1{1+x^2}\) at \(t=0\).
+= 在 \(\mathbb R\) 上 \(u_{tt}=4u_{xx}\)。(a) \(t=0\) 时 \(u=e^{-x^2}\)、\(u_t=0\)。(b) \(t=0\) 时 \(u=0\)、\(u_t=\frac1{1+x^2}\)。
+
+like PS8-26 1 · ★★
+= 仿 PS8-26 1 · ★★
+
+Two bumps of height \(\frac12\) moving apart at speed 2.
+= 两个高 \(\frac12\) 的鼓包，各以速度 2 向左右分开。
+
+**Check:** \(u(x,0)=0\); \(u_t(x,0)=\frac14\cdot\frac{2+2}{1+x^2}=\frac1{1+x^2}\)
+= **检查：** \(u(x,0)=0\)；\(u_t(x,0)=\frac14\cdot\frac{2+2}{1+x^2}=\frac1{1+x^2}\)
+
+// ---------- Initial value problems with the Laplace transform ----------
+
+Initial value problems with the Laplace transform
+= 用拉普拉斯变换解初值问题
+
+station 3 · 拉普拉斯变换解初值问题
+= 第 3 站
+
+**Problem:** \(y''+4y'+8y=0\), \(y(0)=1\), \(y'(0)=0\), first with the characteristic equation, then with Laplace
+= **题目：** \(y''+4y'+8y=0\)，\(y(0)=1\)，\(y'(0)=0\)，先用特征方程，再用拉普拉斯变换
+
+**Transform:** \((s^2+4s+8)Y=s+4\)
+= **变换：** \((s^2+4s+8)Y=s+4\)
+
+**Split:** \[Y=\frac{s+2}{(s+2)^2+4}+\frac{2}{(s+2)^2+4}\]
+= **拆开：** \[Y=\frac{s+2}{(s+2)^2+4}+\frac{2}{(s+2)^2+4}\]
+
+**Answer:** \(y=e^{-2t}(\cos2t+\sin2t)\), the same as from \(r=-2\pm2i\)
+= **答案：** \(y=e^{-2t}(\cos2t+\sin2t)\)，和由 \(r=-2\pm2i\) 得到的一样
+
+Explained from the beginning: [Unit 7, section 1](https://sleepycloud-06.github.io/Notes/courses/math-185/unit7-laplace-green.html#s1), [Unit 7, section 2](https://sleepycloud-06.github.io/Notes/courses/math-185/unit7-laplace-green.html#s2). More problems of this kind: [Unit 7, section 5](https://sleepycloud-06.github.io/Notes/courses/math-185/unit7-laplace-green.html#s5).
+= 从头讲起：[第 7 单元第 1 节](https://sleepycloud-06.github.io/Notes/courses/math-185/unit7-laplace-green.html#s1)、[第 7 单元第 2 节](https://sleepycloud-06.github.io/Notes/courses/math-185/unit7-laplace-green.html#s2)。更多这类题：[第 7 单元第 5 节](https://sleepycloud-06.github.io/Notes/courses/math-185/unit7-laplace-green.html#s5)。
+
+① transform both sides, keeping the initial values:
+= ① 两边做变换，保留初值：
+
+② solve for \(Y\):
+= ② 解出 \(Y\)：
+
+\[Y=\frac{\text{initial-value terms}+\mathcal L[F]}{s^2+as+b}\]
+= \[Y=\frac{\text{初值项}+\mathcal L[F]}{s^2+as+b}\]
+
+③ split the fraction by the type of denominator:
+= ③ 按分母的类型拆开分式：
+
+denominator
+= 分母
+
+write \(Y\) as
+= \(Y\) 写成
+
+extra factor \(s\)
+= 多一个因子 \(s\)
+
+add \(\frac{C}{s}\)
+= 再加 \(\frac{C}{s}\)
+
+④ invert with the table and the \(s\)-shift: \(F(s-a)\leftrightarrow e^{at}f(t)\)
+= ④ 查表，配合 \(s\) 平移，求逆变换：\(F(s-a)\leftrightarrow e^{at}f(t)\)
+
+⑤ check \(y(0)\), \(y'(0)\); compare with the roots of \(r^2+ar+b=0\)
+= ⑤ 检查 \(y(0)\)、\(y'(0)\)；和 \(r^2+ar+b=0\) 的根对照
+
+**Wrong:** \(\mathcal L[y'']=s^2Y\). **Right:** \(s^2Y-sy(0)-y'(0)\).
+= **错：** \(\mathcal L[y'']=s^2Y\)。**对：** \(s^2Y-sy(0)-y'(0)\)。
+
+**Wrong:** \(\frac{1}{(s+2)^2+4}\leftrightarrow e^{-2t}\sin2t\). **Right:** \(\frac12e^{-2t}\sin2t\): the table has \(q\) on top.
+= **错：** \(\frac{1}{(s+2)^2+4}\leftrightarrow e^{-2t}\sin2t\)。**对：** \(\frac12e^{-2t}\sin2t\)：表里的分子是 \(q\)。
+
+**Wrong:** \(\frac{s}{(s+1)^2+4}\leftrightarrow e^{-t}\cos2t\). **Right:** write \(s=(s+1)-1\) first.
+= **错：** \(\frac{s}{(s+1)^2+4}\leftrightarrow e^{-t}\cos2t\)。**对：** 先写成 \(s=(s+1)-1\)。
+
+**Wrong:** \(\frac1{s+2}\leftrightarrow e^{2t}\). **Right:** \(e^{-2t}\).
+= **错：** \(\frac1{s+2}\leftrightarrow e^{2t}\)。**对：** \(e^{-2t}\)。
+
+**Check:** \(y(0)\), \(y'(0)\); exponents match the roots; long-time limit equals the equilibrium
+= **检查：** \(y(0)\)、\(y'(0)\)；指数和特征根一致；长期极限等于平衡解
+
+Solve \(y''-y'-6y=0\), \(y(0)=1\), \(y'(0)=2\) with the Laplace transform.
+= 用拉普拉斯变换解 \(y''-y'-6y=0\)，\(y(0)=1\)，\(y'(0)=2\)。
+
+like PS8-26 2(1b) · ★★
+= 仿 PS8-26 2(1b) · ★★
+
+① transform:
+= ① 做变换：
+
+② \(s^2-s-6=(s-3)(s+2)\); cover-up:
+= ② \(s^2-s-6=(s-3)(s+2)\)；遮盖法：
+
+(because \(A=\frac{3+1}{3+2}=\frac45\), \(B=\frac{-2+1}{-2-3}=\frac15\))
+= （因为 \(A=\frac{3+1}{3+2}=\frac45\)，\(B=\frac{-2+1}{-2-3}=\frac15\)）
+
+**Answer:** \(y=\tfrac45e^{3t}+\tfrac15e^{-2t}\)
+= **答案：** \(y=\tfrac45e^{3t}+\tfrac15e^{-2t}\)
+
+**Check:** \(y(0)=1\), \(y'(0)=\frac{12}5-\frac25=2\); roots \(3,-2\) of \(r^2-r-6\)
+= **检查：** \(y(0)=1\)，\(y'(0)=\frac{12}5-\frac25=2\)；\(3,-2\) 正是 \(r^2-r-6\) 的根
+
+Solve \(y''+2y'+5y=5\), \(y(0)=y'(0)=0\), and find \(\lim_{t\to\infty}y\).
+= 解 \(y''+2y'+5y=5\)，\(y(0)=y'(0)=0\)，并求 \(\lim_{t\to\infty}y\)。
+
+like PS8-26 2(1b)(2) · ★★★
+= 仿 PS8-26 2(1b)(2) · ★★★
+
+② partial fractions:
+= ② 部分分式：
+
+(because \(s=0\): \(A=1\); \(s^2\): \(A+B=0\), \(B=-1\); \(s\): \(2A+C=0\), \(C=-2\))
+= （因为 \(s=0\)：\(A=1\)；\(s^2\)：\(A+B=0\)，\(B=-1\)；\(s\)：\(2A+C=0\)，\(C=-2\)）
+
+③ complete the square and split the numerator:
+= ③ 配方，再拆开分子：
+
+**Answer:** \(y=1-e^{-t}\cos2t-\tfrac12e^{-t}\sin2t\)
+= **答案：** \(y=1-e^{-t}\cos2t-\tfrac12e^{-t}\sin2t\)
+
+**Check:** \(y(0)=0\); \(y'(0)=1-1=0\); \(y\to1\), and \(5y=5\) is the equilibrium
+= **检查：** \(y(0)=0\)；\(y'(0)=1-1=0\)；\(y\to1\)，而 \(5y=5\) 正是平衡解
+
+// ---------- Steps and impulses ----------
+
+Steps and impulses
+= 阶跃和冲激
+
+station 4 · 阶跃与冲激
+= 第 4 站
+
+PS8-26, \(y''+4y'+8y=F\), zero initial values
+= PS8-26，\(y''+4y'+8y=F\)，初值为 0
+
+**2(2) step:** \(F=H(t-2)\): \(\displaystyle Y=e^{-2s}\cdot\frac{1}{s\,((s+2)^2+4)}\); with \(h(t)=\frac18\big[1-e^{-2t}(\cos2t+\sin2t)\big]\), \(y=H(t-2)\,h(t-2)\); \(y=0\) for \(t\lt2\); \(y\to\frac18\)
+= **2(2) 阶跃：** \(F=H(t-2)\)：\(\displaystyle Y=e^{-2s}\cdot\frac{1}{s\,((s+2)^2+4)}\)；其中 \(h(t)=\frac18\big[1-e^{-2t}(\cos2t+\sin2t)\big]\)，\(y=H(t-2)\,h(t-2)\)；\(t\lt2\) 时 \(y=0\)；\(y\to\frac18\)
+
+**2(3) kick:** \(F=\delta(t-2)\): \(y=H(t-2)\cdot\frac12e^{-2(t-2)}\sin2(t-2)\); \(g(2)=0\), \(g'(2)=1\); \(g(t)=h'(t-2)\)
+= **2(3) 冲击：** \(F=\delta(t-2)\)：\(y=H(t-2)\cdot\frac12e^{-2(t-2)}\sin2(t-2)\)；\(g(2)=0\)，\(g'(2)=1\)；\(g(t)=h'(t-2)\)
+
+**3:** sketch \(H(t-2)\), \(1-H(t-2)\), \(H(t-1)-H(t-3)\); \(3\) on \([1,4)\) is \(3[H(t-1)-H(t-4)]\); \(\mathcal L[H(t-c)]=\frac{e^{-cs}}s\); \(\int(t^2+1)\delta(t-2)dt=5\); \(\int_0^t\delta(\tau-c)d\tau=H(t-c)\)
+= **3：** 画出 \(H(t-2)\)、\(1-H(t-2)\)、\(H(t-1)-H(t-3)\)；在 \([1,4)\) 上等于 \(3\) 的函数是 \(3[H(t-1)-H(t-4)]\)；\(\mathcal L[H(t-c)]=\frac{e^{-cs}}s\)；\(\int(t^2+1)\delta(t-2)dt=5\)；\(\int_0^t\delta(\tau-c)d\tau=H(t-c)\)
+
+step force H(t − 2)
+= 阶跃外力 H(t − 2)
+
+unit kick δ(t − 2)
+= 单位冲击 δ(t − 2)
+
+new equilibrium 1/8
+= 新的平衡位置 1/8
+
+\(y''+4y'+8y\) from rest. A step changes only the acceleration at \(t=2\). A kick makes \(y'\) jump by 1.
+= \(y''+4y'+8y\)，从静止开始。阶跃在 \(t=2\) 时只改变加速度。冲击让 \(y'\) 跳 1。
+
+**So:** a step keeps \(y\) and \(y'\) continuous; a kick keeps \(y\) continuous and makes \(y'\) jump by 1
+= **所以：** 阶跃时 \(y\) 和 \(y'\) 都连续；冲击时 \(y\) 连续，\(y'\) 跳 1
+
+Explained from the beginning: [Unit 7, section 3](https://sleepycloud-06.github.io/Notes/courses/math-185/unit7-laplace-green.html#s3). More problems of this kind: [Unit 7, section 5](https://sleepycloud-06.github.io/Notes/courses/math-185/unit7-laplace-green.html#s5).
+= 从头讲起：[第 7 单元第 3 节](https://sleepycloud-06.github.io/Notes/courses/math-185/unit7-laplace-green.html#s3)。更多这类题：[第 7 单元第 5 节](https://sleepycloud-06.github.io/Notes/courses/math-185/unit7-laplace-green.html#s5)。
+
+① write the force with \(H\):
+= ① 用 \(H\) 写出外力：
+
+\(A\) on \([a,b)\), 0 elsewhere: \(A\big[H(t-a)-H(t-b)\big]\)
+= 在 \([a,b)\) 上等于 \(A\)，其他地方为 0：\(A\big[H(t-a)-H(t-b)\big]\)
+
+\(f\) before \(c\), \(g\) from \(c\) on: \(f+H(t-c)\,(g-f)\)
+= \(c\) 之前是 \(f\)，从 \(c\) 起是 \(g\)：\(f+H(t-c)\,(g-f)\)
+
+② transform with the time shift (\(c\ge0\)):
+= ② 用时移公式做变换（\(c\ge0\)）：
+
+(for \(H(t-c)\,g(t)\), first write \(g(t)=g\big((t-c)+c\big)\) as a function of \(t-c\))
+= （遇到 \(H(t-c)\,g(t)\)，先把 \(g(t)=g\big((t-c)+c\big)\) 写成 \(t-c\) 的函数）
+
+③ solve for \(Y\); group the terms by \(e^{-cs}\)
+= ③ 解出 \(Y\)；按 \(e^{-cs}\) 给各项分组
+
+④ invert each group **without** \(e^{-cs}\) to get \(h(t)\); the group with \(e^{-cs}\) gives \(H(t-c)\,h(t-c)\)
+= ④ 每一组**先去掉** \(e^{-cs}\)，求逆变换得到 \(h(t)\)；带 \(e^{-cs}\) 的那一组给出 \(H(t-c)\,h(t-c)\)
+
+⑤ checks at \(t=c\) and as \(t\to\infty\):
+= ⑤ 检查 \(t=c\) 处和 \(t\to\infty\) 时：
+
+step \(H(t-c)\): \(y\) and \(y'\) continuous (only \(y''\) jumps)
+= 阶跃 \(H(t-c)\)：\(y\) 和 \(y'\) 连续（只有 \(y''\) 跳）
+
+kick \(k\,\delta(t-c)\) in \(my''+\dots\): \(y\) continuous, \(y'\) jumps by \(\frac km\)
+= 冲击 \(k\,\delta(t-c)\) 作用在 \(my''+\dots\) 上：\(y\) 连续，\(y'\) 跳 \(\frac km\)
+
+first order \(y'+ay=k\,\delta(t-c)\): \(y\) jumps by \(k\)
+= 一阶方程 \(y'+ay=k\,\delta(t-c)\)：\(y\) 跳 \(k\)
+
+**Wrong:** \(\mathcal L[H(t-2)\,t]=\frac{e^{-2s}}{s^2}\). **Right:** \(t=(t-2)+2\) gives \(e^{-2s}\big(\frac1{s^2}+\frac2s\big)\).
+= **错：** \(\mathcal L[H(t-2)\,t]=\frac{e^{-2s}}{s^2}\)。**对：** 由 \(t=(t-2)+2\) 得到 \(e^{-2s}\big(\frac1{s^2}+\frac2s\big)\)。
+
+**Wrong:** \(H(t-c)\,h(t)\). **Right:** \(H(t-c)\,h(t-c)\): every \(t\) in \(h\) is shifted, including in \(e^{-2t}\).
+= **错：** \(H(t-c)\,h(t)\)。**对：** \(H(t-c)\,h(t-c)\)：\(h\) 里的每个 \(t\) 都要平移，\(e^{-2t}\) 里的也一样。
+
+**Wrong:** partial fractions with \(e^{-cs}\) inside. **Right:** set \(e^{-cs}\) aside.
+= **错：** 带着 \(e^{-cs}\) 做部分分式。**对：** 先把 \(e^{-cs}\) 放在一边。
+
+**Wrong:** “\(y\) jumps at the kick”. **Right:** for second order, only \(y'\) jumps.
+= **错：** “冲击时 \(y\) 会跳”。**对：** 在二阶方程里，只有 \(y'\) 跳。
+
+**Check:** \(y\) before \(c\) is the solution without the force; jump conditions at \(c\); limit = equilibrium
+= **检查：** 在 \(c\) 之前，\(y\) 就是没有外力时的解；\(c\) 处的跳跃条件；极限 = 平衡解
+
+\(y''+4y=f(t)\), \(y(0)=y'(0)=0\), where \(f=1\) for \(0\le t\lt\frac\pi2\) and \(f=0\) for \(t\ge\frac\pi2\). Find \(y\) and describe the motion for \(t\ge\frac\pi2\).
+= \(y''+4y=f(t)\)，\(y(0)=y'(0)=0\)，其中 \(0\le t\lt\frac\pi2\) 时 \(f=1\)，\(t\ge\frac\pi2\) 时 \(f=0\)。求 \(y\)，并描述 \(t\ge\frac\pi2\) 时的运动。
+
+like PS8-26 2(2) · ★★★
+= 仿 PS8-26 2(2) · ★★★
+
+④ \(y=h(t)-H\big(t-\tfrac\pi2\big)\,h\big(t-\tfrac\pi2\big)\); since \(\cos(2t-\pi)=-\cos2t\):
+= ④ \(y=h(t)-H\big(t-\tfrac\pi2\big)\,h\big(t-\tfrac\pi2\big)\)；因为 \(\cos(2t-\pi)=-\cos2t\)：
+
+**Answer:** \[y=\begin{cases}\frac14(1-\cos2t),&0\le t\lt\frac\pi2\\-\frac12\cos2t,&t\ge\frac\pi2\end{cases}\]
+= **答案：** \[y=\begin{cases}\frac14(1-\cos2t),&0\le t\lt\frac\pi2\\-\frac12\cos2t,&t\ge\frac\pi2\end{cases}\]
+
+**Check:** at \(t=\frac\pi2\): both pieces give \(y=\frac12\) and \(y'=0\) (step ⇒ continuous)
+= **检查：** 在 \(t=\frac\pi2\)：两段都给出 \(y=\frac12\) 和 \(y'=0\)（阶跃 ⇒ 连续）
+
+**So:** after the force stops, free oscillation about 0 with amplitude \(\frac12\)
+= **所以：** 外力停止以后，绕 0 自由振动，振幅是 \(\frac12\)
+
+\(y''+2y'+2y=\delta(t-\pi)\), \(y(0)=1\), \(y'(0)=-1\). Find \(y\) and the jumps of \(y\), \(y'\) at \(t=\pi\).
+= \(y''+2y'+2y=\delta(t-\pi)\)，\(y(0)=1\)，\(y'(0)=-1\)。求 \(y\)，以及 \(t=\pi\) 处 \(y\)、\(y'\) 的跳跃。
+
+like PS8-26 2(3) · ★★★
+= 仿 PS8-26 2(3) · ★★★
+
+③ invert; the second term shifts \(e^{-t}\sin t\) by \(\pi\):
+= ③ 求逆变换；第二项是把 \(e^{-t}\sin t\) 平移 \(\pi\)：
+
+(because \(\sin(t-\pi)=-\sin t\): for \(t\gt\pi\), \(y=e^{-t}\cos t-e^{\pi-t}\sin t\))
+= （因为 \(\sin(t-\pi)=-\sin t\)：\(t\gt\pi\) 时 \(y=e^{-t}\cos t-e^{\pi-t}\sin t\)）
+
+④ at \(t=\pi\): \(y\) continuous (\(y(\pi)=-e^{-\pi}\)); \(y'\) jumps from \(e^{-\pi}\) to \(e^{-\pi}+1\)
+= ④ 在 \(t=\pi\)：\(y\) 连续（\(y(\pi)=-e^{-\pi}\)）；\(y'\) 从 \(e^{-\pi}\) 跳到 \(e^{-\pi}+1\)
+
+// ---------- Complex Fourier series ----------
+
+Complex Fourier series
+= 复傅里叶级数
+
+station 5 · 复傅里叶级数
+= 第 5 站
+
+PS8-26 4: \(f=1\) on \(|x|\lt\frac\pi2\), 0 elsewhere on \([-\pi,\pi]\)
+= PS8-26 4：在 \([-\pi,\pi]\) 上，\(|x|\lt\frac\pi2\) 时 \(f=1\)，其他地方为 0
+
+**(3):** \(c_{-n}=c_n\) ⇒ \(c_ne^{inx}+c_{-n}e^{-inx}=2c_n\cos nx\); at \(x=0\): \(1-\frac13+\frac15-\dots=\frac\pi4\)
+= **(3)：** \(c_{-n}=c_n\) ⇒ \(c_ne^{inx}+c_{-n}e^{-inx}=2c_n\cos nx\)；代入 \(x=0\)：\(1-\frac13+\frac15-\dots=\frac\pi4\)
+
+**(4):** the same block on all of \(\mathbb R\): \(\displaystyle c_n=\frac{\hat g(n)}{2\pi}\)
+= **(4)：** 同一个方块函数，放在整个 \(\mathbb R\) 上：\(\displaystyle c_n=\frac{\hat g(n)}{2\pi}\)
+
+**(5):** ring: \(u=\sum c_ne^{-n^2t}e^{inx}\to c_0=\frac12\); slowest term \(\frac2\pi e^{-t}\cos x\)
+= **(5)：** 环：\(u=\sum c_ne^{-n^2t}e^{inx}\to c_0=\frac12\)；衰减最慢的项是 \(\frac2\pi e^{-t}\cos x\)
+
+Explained from the beginning: [Unit 5, section 5](https://sleepycloud-06.github.io/Notes/courses/math-185/unit5-fourier-series-heat-wave.html#s5). More problems of this kind: [Unit 5, section 6](https://sleepycloud-06.github.io/Notes/courses/math-185/unit5-fourier-series-heat-wave.html#s6).
+= 从头讲起：[第 5 单元第 5 节](https://sleepycloud-06.github.io/Notes/courses/math-185/unit5-fourier-series-heat-wave.html#s5)。更多这类题：[第 5 单元第 6 节](https://sleepycloud-06.github.io/Notes/courses/math-185/unit5-fourier-series-heat-wave.html#s6)。
+
+① coefficients; \(c_0\) is the average
+= ① 系数；\(c_0\) 是平均值
+
+② tools: \(e^{\pm in\pi}=(-1)^n\), \(e^{in\pi/2}=i^n\), \(\displaystyle \int e^{(a-in)x}dx=\frac{e^{(a-in)x}}{a-in}\)
+= ② 工具：\(e^{\pm in\pi}=(-1)^n\)，\(e^{in\pi/2}=i^n\)，\(\displaystyle \int e^{(a-in)x}dx=\frac{e^{(a-in)x}}{a-in}\)
+
+③ real form (because real \(f\) ⇒ \(c_{-n}=\overline{c_n}\))
+= ③ 实数形式（因为 \(f\) 是实函数 ⇒ \(c_{-n}=\overline{c_n}\)）
+
+Conversion
+= 换算
+
+④ value at a point: \(f(x)\) where the periodic extension is continuous, the average of the two one-sided limits at a jump
+= ④ 某一点的值：周期延拓连续的地方是 \(f(x)\)，跳跃点是左右极限的平均值
+
+⑤ link to the transform: \(\displaystyle c_n=\frac{\hat g(n)}{2\pi}\), \(g=f\) on \((-\pi,\pi)\), \(g=0\) outside
+= ⑤ 和傅里叶变换的联系：\(\displaystyle c_n=\frac{\hat g(n)}{2\pi}\)，其中在 \((-\pi,\pi)\) 上 \(g=f\)，在外面 \(g=0\)
+
+⑥ ring \(u_t=u_{xx}\), periodic in \(x\): \(u=\sum c_ne^{-n^2t}e^{inx}\to c_0\)
+= ⑥ 环 \(u_t=u_{xx}\)，对 \(x\) 是周期的：\(u=\sum c_ne^{-n^2t}e^{inx}\to c_0\)
+
+**Check:** even \(f\) ⇒ \(c_n\) real; odd ⇒ imaginary; \(c_{-n}=\overline{c_n}\)
+= **检查：** \(f\) 是偶函数 ⇒ \(c_n\) 是实数；奇函数 ⇒ 纯虚数；\(c_{-n}=\overline{c_n}\)
+
+**Wrong:** using a formula with \(\frac1n\) at \(n=0\). **Right:** \(c_0=\)average, computed separately.
+= **错：** 把含 \(\frac1n\) 的公式用在 \(n=0\)。**对：** \(c_0=\) 平均值，单独算。
+
+**Wrong:** \(c_ne^{inx}+c_{-n}e^{-inx}=\mathrm{Re}(c_ne^{inx})\). **Right:** \(2\,\mathrm{Re}\).
+= **错：** \(c_ne^{inx}+c_{-n}e^{-inx}=\mathrm{Re}(c_ne^{inx})\)。**对：** \(2\,\mathrm{Re}\)。
+
+**Wrong:** \(b_n=2\,\mathrm{Im}\,c_n\). **Right:** \(b_n=-2\,\mathrm{Im}\,c_n\).
+= **错：** \(b_n=2\,\mathrm{Im}\,c_n\)。**对：** \(b_n=-2\,\mathrm{Im}\,c_n\)。
+
+**Wrong:** at a jump the series equals \(f\). **Right:** it equals the average of the two sides.
+= **错：** 在跳跃点，级数等于 \(f\)。**对：** 它等于两侧的平均值。
+
+**Check:** \(c_{-n}=\overline{c_n}\); even/odd; \(c_0=\)average; \(c_n=\hat g(n)/2\pi\)
+= **检查：** \(c_{-n}=\overline{c_n}\)；奇偶性；\(c_0=\) 平均值；\(c_n=\hat g(n)/2\pi\)
+
+\(f=e^x\) on \((-\pi,\pi)\), extended with period \(2\pi\). (a) Find \(c_n\). (b) Write the real series. (c) Use \(x=\pi\) to find \(\sum_{n\ge1}\frac1{1+n^2}\).
+= 在 \((-\pi,\pi)\) 上 \(f=e^x\)，按周期 \(2\pi\) 延拓。(a) 求 \(c_n\)。(b) 写出实级数。(c) 用 \(x=\pi\) 求 \(\sum_{n\ge1}\frac1{1+n^2}\)。
+
+like PS8-26 4(2)(3) · ★★★
+= 仿 PS8-26 4(2)(3) · ★★★
+
+(a) no \(\frac1n\) appears, so one formula covers \(n=0\)
+= (a) 没有出现 \(\frac1n\)，所以同一个公式也包括 \(n=0\)
+
+(c) at \(x=\pi\) the extension jumps from \(e^\pi\) to \(e^{-\pi}\); the series gives the average \(\cosh\pi\):
+= (c) 在 \(x=\pi\)，延拓从 \(e^\pi\) 跳到 \(e^{-\pi}\)；级数给出平均值 \(\cosh\pi\)：
+
+**Answer:** \[\sum_{n\ge1}\frac1{1+n^2}=\frac{\pi\coth\pi-1}{2}\] \(\approx1.077\)
+= **答案：** \[\sum_{n\ge1}\frac1{1+n^2}=\frac{\pi\coth\pi-1}{2}\] \(\approx1.077\)
+
+Ring \(-\pi\le x\le\pi\), \(u_t=u_{xx}\), \(u(x,0)=|x|\). Find \(u\), \(\lim_{t\to\infty}u\), and the slowest-decaying term.
+= 环 \(-\pi\le x\le\pi\)，\(u_t=u_{xx}\)，\(u(x,0)=|x|\)。求 \(u\)、\(\lim_{t\to\infty}u\) 和衰减最慢的项。
+
+like PS8-26 4(5) · ★★
+= 仿 PS8-26 4(5) · ★★
+
+① \(c_0=\frac1{2\pi}\int_{-\pi}^{\pi}|x|\,dx=\frac\pi2\); for \(n\ne0\), even ⇒
+= ① \(c_0=\frac1{2\pi}\int_{-\pi}^{\pi}|x|\,dx=\frac\pi2\)；\(n\ne0\) 时，由偶函数 ⇒
+
+so \(c_n=-\frac{2}{\pi n^2}\) for odd \(n\), and \(c_n=0\) for even \(n\ne0\).
+= 所以 \(n\) 为奇数时 \(c_n=-\frac{2}{\pi n^2}\)，\(n\ne0\) 且为偶数时 \(c_n=0\)。
+
+② real form \(2c_n\cos nx\), each mode times \(e^{-n^2t}\):
+= ② 实数形式是 \(2c_n\cos nx\)，每个模态乘 \(e^{-n^2t}\)：
+
+**Answer:** \[u=\frac\pi2-\frac4\pi\sum_{n\text{ odd}}\frac{e^{-n^2t}\cos nx}{n^2}\]
+= **答案：** \[u=\frac\pi2-\frac4\pi\sum_{n\text{ 为奇数}}\frac{e^{-n^2t}\cos nx}{n^2}\]
+
+③ \(u\to\frac\pi2\), the average of \(|x|\); the slowest term is \(-\frac4\pi e^{-t}\cos x\) (\(n=1\))
+= ③ \(u\to\frac\pi2\)，也就是 \(|x|\) 的平均值；衰减最慢的项是 \(-\frac4\pi e^{-t}\cos x\)（\(n=1\)）
+
+**Check:** \(x=0\), \(t=0\): \(0=\frac\pi2-\frac4\pi\sum_{\text{odd}}\frac1{n^2}\) ⇒ \(\sum_{\text{odd}}\frac1{n^2}=\frac{\pi^2}8\)
+= **检查：** \(x=0\)，\(t=0\)：\(0=\frac\pi2-\frac4\pi\sum_{\text{奇数}}\frac1{n^2}\) ⇒ \(\sum_{\text{奇数}}\frac1{n^2}=\frac{\pi^2}8\)
+
+Part 2 · the earlier tools
+= 第 2 部分 · 前面的工具
+
+Heat, waves and ordinary equations
+= 热、波和常微分方程
+
+// ---------- Separation of variables on an interval ----------
+
+Separation of variables on an interval
+= 区间上的分离变量
+
+station 6 · 区间上的分离变量
+= 第 6 站
+
+**E2-26 2(3):** \(u_{tt}=u_{xx}\), same ends, \(u_t(x,0)=0\): \(u=\cos t\sin x+\frac12\cos3t\sin3x\)
+= **E2-26 2(3)：** \(u_{tt}=u_{xx}\)，两端的条件相同，\(u_t(x,0)=0\)：\(u=\cos t\sin x+\frac12\cos3t\sin3x\)
+
+**PS5-26 1:** \(u_t=u_{xx}-u\), \(u(0)=1\), \(u(L)=0\): steady state \(\frac{\sinh(L-x)}{\sinh L}\) (below \(1-\frac xL\)); \(w=u-y\); \(T_n=e^{-(n^2\pi^2/L^2+1)t}\), so the loss makes the rod settle faster
+= **PS5-26 1：** \(u_t=u_{xx}-u\)，\(u(0)=1\)，\(u(L)=0\)：稳态 \(\frac{\sinh(L-x)}{\sinh L}\)（在 \(1-\frac xL\) 下方）；\(w=u-y\)；\(T_n=e^{-(n^2\pi^2/L^2+1)t}\)，所以热量的流失让杆更快达到稳态
+
+**PS6-26:** insulated ends: \(X_n=\cos nx\), \(n\ge0\); \(u(x,0)=x\) ⇒ \(u\to\frac\pi2\) (total heat conserved); wave: \(u=\frac12\big[F(x-t)+F(x+t)\big]\)
+= **PS6-26：** 两端绝热：\(X_n=\cos nx\)，\(n\ge0\)；\(u(x,0)=x\) ⇒ \(u\to\frac\pi2\)（总热量守恒）；波动方程：\(u=\frac12\big[F(x-t)+F(x+t)\big]\)
+
+Explained from the beginning: [Unit 5, section 1](https://sleepycloud-06.github.io/Notes/courses/math-185/unit5-fourier-series-heat-wave.html#s1), [Unit 5, section 4](https://sleepycloud-06.github.io/Notes/courses/math-185/unit5-fourier-series-heat-wave.html#s4). More problems of this kind: [Unit 5, section 6](https://sleepycloud-06.github.io/Notes/courses/math-185/unit5-fourier-series-heat-wave.html#s6).
+= 从头讲起：[第 5 单元第 1 节](https://sleepycloud-06.github.io/Notes/courses/math-185/unit5-fourier-series-heat-wave.html#s1)、[第 5 单元第 4 节](https://sleepycloud-06.github.io/Notes/courses/math-185/unit5-fourier-series-heat-wave.html#s4)。更多这类题：[第 5 单元第 6 节](https://sleepycloud-06.github.io/Notes/courses/math-185/unit5-fourier-series-heat-wave.html#s6)。
+
+① nonzero end values: find the steady state \(y(x)\) (set \(u_t=0\)), then \(w=u-y\) has zero end values
+= ① 两端的值不为 0：先求稳态 \(y(x)\)（令 \(u_t=0\)），这样 \(w=u-y\) 在两端的值就是 0
+
+(because the left side depends only on \(t\), the right only on \(x\) ⇒ both are constant)
+= （因为左边只和 \(t\) 有关，右边只和 \(x\) 有关 ⇒ 两边都是常数）
+
+③ the boundary conditions decide \(X_n\):
+= ③ 边界条件决定 \(X_n\)：
+
+ends
+= 两端
+
+\(k_n\) is the coefficient of \(x\) in \(X_n\).
+= \(k_n\) 是 \(X_n\) 里 \(x\) 的系数。
+
+④ time part: heat \(T_n=e^{-\alpha^2k_n^2t}\); wave \(u_{tt}=v^2u_{xx}\): \(T_n=a_n\cos vk_nt+b_n\sin vk_nt\)
+= ④ 时间部分：热方程 \(T_n=e^{-\alpha^2k_n^2t}\)；波动方程 \(u_{tt}=v^2u_{xx}\)：\(T_n=a_n\cos vk_nt+b_n\sin vk_nt\)
+
+⑤ superpose and match \(t=0\) with a sine or cosine series (read off if \(u(x,0)\) is already a finite sum)
+= ⑤ 叠加，再用正弦级数或余弦级数去满足 \(t=0\) 的条件（如果 \(u(x,0)\) 已经是有限项的和，直接读出系数）
+
+(wave: \(u_t(x,0)=\sum b_n\,vk_n\,X_n\), so match \(g\) with \(b_n\,vk_n\))
+= （波动方程：\(u_t(x,0)=\sum b_n\,vk_n\,X_n\)，所以 \(g\) 的系数对应的是 \(b_n\,vk_n\)）
+
+⑥ long time: heat → the steady state (fixed ends) or the average (insulated ends); wave → no limit (periodic)
+= ⑥ 长时间以后：热方程 → 稳态（两端温度固定）或平均值（两端绝热）；波动方程 → 没有极限（周期运动）
+
+**Wrong:** writing “\(k=n\)” without the reason. **Right:** “nonzero solution ⇒ \(B\ne0\) ⇒ \(\sin k\pi=0\) ⇒ \(k=n\)”.
+= **错：** 只写“\(k=n\)”，不写理由。**对：** “非零解 ⇒ \(B\ne0\) ⇒ \(\sin k\pi=0\) ⇒ \(k=n\)”。
+
+**Wrong:** insulated ends without the constant mode. **Right:** \(n=0\) gives \(X_0=1\), \(T_0=1\) (heat) or \(A+Bt\) (wave).
+= **错：** 两端绝热时漏掉常数模态。**对：** \(n=0\) 给出 \(X_0=1\)，\(T_0=1\)（热方程）或 \(A+Bt\)（波动方程）。
+
+**Wrong:** separating directly with \(u(0)=1\). **Right:** subtract the steady state first.
+= **错：** 有 \(u(0)=1\) 时直接分离变量。**对：** 先减去稳态。
+
+**Wrong:** on \([0,L]\) using \(e^{-n^2t}\). **Right:** \(e^{-\alpha^2(n\pi/L)^2t}\).
+= **错：** 在 \([0,L]\) 上用 \(e^{-n^2t}\)。**对：** \(e^{-\alpha^2(n\pi/L)^2t}\)。
+
+**Check:** boundary values; \(t=0\); limit = steady state or average; wave is periodic
+= **检查：** 边界上的值；\(t=0\)；极限 = 稳态或平均值；波动方程的解是周期的
+
+\(u_t=u_{xx}\), \(0\lt x\lt\pi\), \(u(0,t)=0\), \(u(\pi,t)=\pi\), \(u(x,0)=0\). Find \(u\) and its limit.
+= \(u_t=u_{xx}\)，\(0\lt x\lt\pi\)，\(u(0,t)=0\)，\(u(\pi,t)=\pi\)，\(u(x,0)=0\)。求 \(u\) 和它的极限。
+
+like PS5-26 1 · ★★★
+= 仿 PS5-26 1 · ★★★
+
+① steady state: \(y''=0\), \(y(0)=0\), \(y(\pi)=\pi\) ⇒ \(y=x\)
+= ① 稳态：\(y''=0\)，\(y(0)=0\)，\(y(\pi)=\pi\) ⇒ \(y=x\)
+
+③ separation as in E2-26 2(1): \(w=\sum_{n\ge1}b_ne^{-n^2t}\sin nx\)
+= ③ 像 E2-26 2(1) 那样分离变量：\(w=\sum_{n\ge1}b_ne^{-n^2t}\sin nx\)
+
+④ sine coefficients of \(-x\), using \(\int_0^\pi x\sin nx\,dx=\frac{\pi(-1)^{n+1}}n\):
+= ④ \(-x\) 的正弦系数，用到 \(\int_0^\pi x\sin nx\,dx=\frac{\pi(-1)^{n+1}}n\)：
+
+**Answer:** \[u=x+\sum_{n\ge1}\frac{2(-1)^n}{n}\,e^{-n^2t}\sin nx\]
+= **答案：** \[u=x+\sum_{n\ge1}\frac{2(-1)^n}{n}\,e^{-n^2t}\sin nx\]
+
+**Check:** \(t=0\): \(x+(-x)=0\); ends: \(u(0)=0\), \(u(\pi)=\pi\)
+= **检查：** \(t=0\)：\(x+(-x)=0\)；两端：\(u(0)=0\)，\(u(\pi)=\pi\)
+
+**So:** \(u\to x\); the slowest term is \(-2e^{-t}\sin x\)
+= **所以：** \(u\to x\)；衰减最慢的项是 \(-2e^{-t}\sin x\)
+
+like E2-26 2(3) · ★★
+= 仿 E2-26 2(3) · ★★
+
+② \(u(x,0)=\sum a_n\sin nx=\sin3x\) ⇒ \(a_3=1\), other \(a_n=0\)
+= ② \(u(x,0)=\sum a_n\sin nx=\sin3x\) ⇒ \(a_3=1\)，其他的 \(a_n=0\)
+
+**Answer:** \[\begin{aligned}u={}&\cos6t\,\sin3x+\tfrac12\sin2t\,\sin x\\&+\tfrac34\sin4t\,\sin2x\end{aligned}\]
+= **答案：** \[\begin{aligned}u={}&\cos6t\,\sin3x+\tfrac12\sin2t\,\sin x\\&+\tfrac34\sin4t\,\sin2x\end{aligned}\]
+
+**So:** every term has period dividing \(\pi\) in \(t\): \(u(x,t+\pi)=u(x,t)\); no limit
+= **所以：** 每一项关于 \(t\) 的周期都能整除 \(\pi\)：\(u(x,t+\pi)=u(x,t)\)；没有极限
+
+// ---------- Fourier series and extensions ----------
+
+Fourier series and extensions
+= 傅里叶级数和延拓
+
+station 7 · 傅里叶级数与奇偶延拓
+= 第 7 站
+
+**PS6-26 1(1):** \(f=x\) on \([0,\pi]\): \(F_e(x)=-x\), \(F_o(x)=x\) for \(x\lt0\), i.e. \(F_e=|x|\), \(F_o=x\)
+= **PS6-26 1(1)：** 在 \([0,\pi]\) 上 \(f=x\)：\(x\lt0\) 时 \(F_e(x)=-x\)，\(F_o(x)=x\)，也就是 \(F_e=|x|\)，\(F_o=x\)
+
+**PS6-26 1(2):** cosine: \(x=\frac\pi2-\frac4\pi\sum_{\text{odd}}\frac{\cos nx}{n^2}\) on all of \([0,\pi]\); sine: \(\sum\frac{2(-1)^{n+1}}{n}\sin nx\) equals \(x\) on \([0,\pi)\) but gives 0 at \(x=\pi\)
+= **PS6-26 1(2)：** 余弦级数：\(x=\frac\pi2-\frac4\pi\sum_{\text{奇数}}\frac{\cos nx}{n^2}\) 在整个 \([0,\pi]\) 上成立；正弦级数：\(\sum\frac{2(-1)^{n+1}}{n}\sin nx\) 在 \([0,\pi)\) 上等于 \(x\)，但在 \(x=\pi\) 处给出 0
+
+**E2-26 2(4):** \(f=\sin x+\frac12\sin3x\): \(F_o\) is the same formula (\(f\) is already odd); \(F_e=\sin|x|+\frac12\sin3|x|\)
+= **E2-26 2(4)：** \(f=\sin x+\frac12\sin3x\)：\(F_o\) 就是同一个公式（\(f\) 本来就是奇函数）；\(F_e=\sin|x|+\frac12\sin3|x|\)
+
+Explained from the beginning: [Unit 5, section 2](https://sleepycloud-06.github.io/Notes/courses/math-185/unit5-fourier-series-heat-wave.html#s2), [Unit 5, section 3](https://sleepycloud-06.github.io/Notes/courses/math-185/unit5-fourier-series-heat-wave.html#s3). More problems of this kind: [Unit 5, section 6](https://sleepycloud-06.github.io/Notes/courses/math-185/unit5-fourier-series-heat-wave.html#s6).
+= 从头讲起：[第 5 单元第 2 节](https://sleepycloud-06.github.io/Notes/courses/math-185/unit5-fourier-series-heat-wave.html#s2)、[第 5 单元第 3 节](https://sleepycloud-06.github.io/Notes/courses/math-185/unit5-fourier-series-heat-wave.html#s3)。更多这类题：[第 5 单元第 6 节](https://sleepycloud-06.github.io/Notes/courses/math-185/unit5-fourier-series-heat-wave.html#s6)。
+
+① period \(2L\):
+= ① 周期 \(2L\)：
+
+② even ⇒ only cosines, \(a_n=\frac2L\int_0^L\!f\cos\); odd ⇒ only sines, \(b_n=\frac2L\int_0^L\!f\sin\)
+= ② 偶函数 ⇒ 只有余弦，\(a_n=\frac2L\int_0^L\!f\cos\)；奇函数 ⇒ 只有正弦，\(b_n=\frac2L\int_0^L\!f\sin\)
+
+③ \(f\) on \([0,L]\): for \(-L\le x\lt0\), \(F_e(x)=f(-x)\), \(F_o(x)=-f(-x)\)
+= ③ \(f\) 定义在 \([0,L]\) 上：对 \(-L\le x\lt0\)，\(F_e(x)=f(-x)\)，\(F_o(x)=-f(-x)\)
+
+④ convergence: \(f(x)\) where the periodic extension is continuous; the average at a jump
+= ④ 收敛：周期延拓连续的地方收敛到 \(f(x)\)；跳跃点收敛到平均值
+
+⑤ integrals to know (\(n\ge1\)):
+= ⑤ 要记住的积分（\(n\ge1\)）：
+
+integral
+= 积分
+
+value
+= 值
+
+**Wrong:** taking the constant term as \(a_0\). **Right:** it is \(\frac{a_0}2\), the average of \(f\).
+= **错：** 把常数项写成 \(a_0\)。**对：** 常数项是 \(\frac{a_0}2\)，也就是 \(f\) 的平均值。
+
+**Wrong:** putting \(n=0\) into an \(a_n\) formula with \(\frac1{n^2}\). **Right:** integrate \(a_0\) separately.
+= **错：** 把 \(n=0\) 代进含 \(\frac1{n^2}\) 的 \(a_n\) 公式。**对：** 单独积分求 \(a_0\)。
+
+**Wrong:** “the sine series equals \(f(\pi)\) at \(x=\pi\)”. **Right:** it gives 0; check the extension for jumps.
+= **错：** “正弦级数在 \(x=\pi\) 处等于 \(f(\pi)\)”。**对：** 它给出 0；要检查延拓有没有跳跃。
+
+**Wrong:** \(\frac1\pi\int_0^\pi\) for a half-range series. **Right:** \(\frac2\pi\int_0^\pi\).
+= **错：** 半区间的级数用 \(\frac1\pi\int_0^\pi\)。**对：** \(\frac2\pi\int_0^\pi\)。
+
+**Check:** plug in a point where you know \(f\); odd \(n\) only when \(1-(-1)^n\) appears
+= **检查：** 代一个知道 \(f\) 的值的点；只有出现 \(1-(-1)^n\) 时，才能只写奇数的 \(n\)
+
+\(f=\pi-x\) on \([0,\pi]\). Find the sine series and the cosine series. Where does each equal \(f\)? Use one of them to find \(\sum_{n\text{ odd}}\frac1{n^2}\).
+= 在 \([0,\pi]\) 上 \(f=\pi-x\)。求正弦级数和余弦级数。它们各在哪里等于 \(f\)？用其中一个求 \(\sum_{n\text{ 为奇数}}\frac1{n^2}\)。
+
+like PS6-26 1(1)(2) · ★★★
+= 仿 PS6-26 1(1)(2) · ★★★
+
+① sine series (odd extension), with the table:
+= ① 正弦级数（奇延拓），查表：
+
+for \(0\lt x\le\pi\).
+= 对 \(0\lt x\le\pi\) 成立。
+
+(at \(x=0\) the odd extension jumps from \(-\pi\) to \(\pi\): the series gives 0, not \(\pi\))
+= （在 \(x=0\)，奇延拓从 \(-\pi\) 跳到 \(\pi\)：级数给出 0，不是 \(\pi\)）
+
+② cosine series (even extension); \(a_0\) separately:
+= ② 余弦级数（偶延拓）；\(a_0\) 单独算：
+
+\[a_0=\frac2\pi\int_0^\pi(\pi-x)\,dx=\pi\] \[\begin{aligned}a_n&=-\frac2\pi\int_0^\pi x\cos nx\,dx\\&=\frac{2(1-(-1)^n)}{\pi n^2}\end{aligned}\] \[\pi-x=\frac\pi2+\frac4\pi\sum_{n\text{ odd}}\frac{\cos nx}{n^2}\]
+= \[a_0=\frac2\pi\int_0^\pi(\pi-x)\,dx=\pi\] \[\begin{aligned}a_n&=-\frac2\pi\int_0^\pi x\cos nx\,dx\\&=\frac{2(1-(-1)^n)}{\pi n^2}\end{aligned}\] \[\pi-x=\frac\pi2+\frac4\pi\sum_{n\text{ 为奇数}}\frac{\cos nx}{n^2}\]
+
+for all \(0\le x\le\pi\).
+= 对所有的 \(0\le x\le\pi\) 成立。
+
+③ \(x=0\) in the cosine series: \(\pi=\frac\pi2+\frac4\pi\sum_{\text{odd}}\frac1{n^2}\)
+= ③ 在余弦级数里代入 \(x=0\)：\(\pi=\frac\pi2+\frac4\pi\sum_{\text{奇数}}\frac1{n^2}\)
+
+**Answer:** \(\sum_{n\text{ odd}}\frac1{n^2}=\frac{\pi^2}8\)
+= **答案：** \(\sum_{n\text{ 为奇数}}\frac1{n^2}=\frac{\pi^2}8\)
+
+// ---------- Power series solutions ----------
+
+Power series solutions
+= 幂级数解
+
+station 8 · 幂级数解
+= 第 8 站
+
+**E2-26 1:** \(y''+a^2y=0\), \(y(0)=1\), \(y'(0)=0\): \(\displaystyle c_{n+2}=-\frac{a^2c_n}{(n+2)(n+1)}\); odd \(c_n=0\); \(y=1-\frac{a^2x^2}{2}+\frac{a^4x^4}{24}-\dots=\cos ax\), the same as from \(r=\pm ia\)
+= **E2-26 1：** \(y''+a^2y=0\)，\(y(0)=1\)，\(y'(0)=0\)：\(\displaystyle c_{n+2}=-\frac{a^2c_n}{(n+2)(n+1)}\)；奇数项 \(c_n=0\)；\(y=1-\frac{a^2x^2}{2}+\frac{a^4x^4}{24}-\dots=\cos ax\)，和由 \(r=\pm ia\) 得到的一样
+
+**PS5-26 1(7):** \(y''-xy=0\): \(a_2=0\), \(\displaystyle a_{n+2}=\frac{a_{n-1}}{(n+1)(n+2)}\); \(y_1=1+\frac{x^3}6+\frac{x^6}{180}+\dots\), \(y_2=x+\frac{x^4}{12}+\frac{x^7}{504}+\dots\); \(y=y_1+cy_2\) with \(c=-\frac{y_1(L)}{y_2(L)}\approx-1.08\) for \(L=1\)
+= **PS5-26 1(7)：** \(y''-xy=0\)：\(a_2=0\)，\(\displaystyle a_{n+2}=\frac{a_{n-1}}{(n+1)(n+2)}\)；\(y_1=1+\frac{x^3}6+\frac{x^6}{180}+\dots\)，\(y_2=x+\frac{x^4}{12}+\frac{x^7}{504}+\dots\)；\(y=y_1+cy_2\)，\(L=1\) 时 \(c=-\frac{y_1(L)}{y_2(L)}\approx-1.08\)
+
+Explained from the beginning: [Unit 4, section 2](https://sleepycloud-06.github.io/Notes/courses/math-185/unit4-variation-and-series.html#s2), [Unit 4, section 3](https://sleepycloud-06.github.io/Notes/courses/math-185/unit4-variation-and-series.html#s3). More problems of this kind: [Unit 4, section 4](https://sleepycloud-06.github.io/Notes/courses/math-185/unit4-variation-and-series.html#s4).
+= 从头讲起：[第 4 单元第 2 节](https://sleepycloud-06.github.io/Notes/courses/math-185/unit4-variation-and-series.html#s2)、[第 4 单元第 3 节](https://sleepycloud-06.github.io/Notes/courses/math-185/unit4-variation-and-series.html#s3)。更多这类题：[第 4 单元第 4 节](https://sleepycloud-06.github.io/Notes/courses/math-185/unit4-variation-and-series.html#s4)。
+
+② rewrite every sum with \(x^n\):
+= ② 把每个和都改写成含 \(x^n\) 的形式：
+
+term
+= 项
+
+as a sum of \(x^n\)
+= 写成 \(x^n\) 的和
+
+③ powers where some sums have not started yet give separate equations (e.g. \(x^0\): \(2a_2=0\))
+= ③ 有些和还没开始的那几个幂次，要单独列方程（例如 \(x^0\)：\(2a_2=0\)）
+
+④ general \(n\): the recursion; \(a_0=y(0)\) and \(a_1=y'(0)\) are free
+= ④ 一般的 \(n\)：得到递推公式；\(a_0=y(0)\) 和 \(a_1=y'(0)\) 可以任取
+
+⑤ \(y_1\): \(a_0=1,a_1=0\); \(y_2\): \(a_0=0,a_1=1\); recognize \(e^x,\cos,\sin,\cosh,\sinh,e^{\pm x^2/2}\)
+= ⑤ \(y_1\)：\(a_0=1,a_1=0\)；\(y_2\)：\(a_0=0,a_1=1\)；认出 \(e^x,\cos,\sin,\cosh,\sinh,e^{\pm x^2/2}\)
+
+⑥ check by substituting the first few terms
+= ⑥ 把前几项代回方程检查
+
+**Wrong:** shifting \(xy=\sum a_kx^{k+1}\) to \(\sum a_{n-1}x^n\) but keeping the start at \(n=0\). **Right:** it starts at \(n=1\).
+= **错：** 把 \(xy=\sum a_kx^{k+1}\) 平移成 \(\sum a_{n-1}x^n\)，却仍从 \(n=0\) 开始。**对：** 从 \(n=1\) 开始。
+
+**Wrong:** forgetting the \(x^0\) equation (Airy: \(2a_2=0\)).
+= **错：** 漏掉 \(x^0\) 的方程（艾里方程：\(2a_2=0\)）。
+
+**Wrong:** mixing up \(y_1,y_2\). **Right:** \(a_0=y(0)\), \(a_1=y'(0)\).
+= **错：** 把 \(y_1,y_2\) 弄混。**对：** \(a_0=y(0)\)，\(a_1=y'(0)\)。
+
+**Check:** substitute the first terms; compare with the characteristic equation when the coefficients are constant
+= **检查：** 代入前几项；系数是常数时，再和特征方程的结果比较
+
+\(y''+xy'+y=0\). Find the recursion, \(y_1\) and \(y_2\) up to \(x^7\), and identify \(y_1\).
+= \(y''+xy'+y=0\)。求递推公式，写出 \(y_1\) 和 \(y_2\) 到 \(x^7\) 为止的各项，并认出 \(y_1\)。
+
+like PS5-26 1(7) · ★★★
+= 仿 PS5-26 1(7) · ★★★
+
+① by the table, the coefficient of \(x^n\) (all sums start at \(n=0\)):
+= ① 由上面的表，\(x^n\) 的系数是（所有的和都从 \(n=0\) 开始）：
+
+② \(a_0=1,a_1=0\): \(a_2=-\frac12\), \(a_4=\frac18\), \(a_6=-\frac1{48}\); odd terms 0
+= ② \(a_0=1,a_1=0\)：\(a_2=-\frac12\)，\(a_4=\frac18\)，\(a_6=-\frac1{48}\)；奇数项为 0
+
+**Check:** \(y=e^{-x^2/2}\): \(y'=-xy\), \(y''=(x^2-1)y\); so \(y''+xy'+y\) \(=(x^2-1-x^2+1)y=0\)
+= **检查：** \(y=e^{-x^2/2}\)：\(y'=-xy\)，\(y''=(x^2-1)y\)；所以 \(y''+xy'+y\) \(=(x^2-1-x^2+1)y=0\)
+
+// ---------- Variation of parameters and Euler equations ----------
+
+Variation of parameters and Euler equations
+= 参数变易法和欧拉方程
+
+station 9 · 参数变易法与欧拉方程
+= 第 9 站
+
+**(1):** \(\sec t\) is not a polynomial, exponential, sine or cosine (or a product of these), so there is no guess
+= **(1)：** \(\sec t\) 不是多项式、指数函数、正弦或余弦（也不是它们的乘积），所以没有现成的猜测
+
+**(4)(5):** \(y_p=\cos t\ln(\cos t)+t\sin t\); with \(y(0)=1\), \(y'(0)=0\): \(y=\cos t+\cos t\ln(\cos t)+t\sin t\)
+= **(4)(5)：** \(y_p=\cos t\ln(\cos t)+t\sin t\)；由 \(y(0)=1\)、\(y'(0)=0\)：\(y=\cos t+\cos t\ln(\cos t)+t\sin t\)
+
+**(6):** as \(t\to\frac\pi2^-\): \(y\to\frac\pi2\) (bounded, since \(s\ln s\to0\)) but \(y'\to+\infty\)
+= **(6)：** \(t\to\frac\pi2^-\) 时：\(y\to\frac\pi2\)（有界，因为 \(s\ln s\to0\)），但 \(y'\to+\infty\)
+
+Explained from the beginning: [Unit 4, section 1](https://sleepycloud-06.github.io/Notes/courses/math-185/unit4-variation-and-series.html#s1). More problems of this kind: [Unit 4, section 4](https://sleepycloud-06.github.io/Notes/courses/math-185/unit4-variation-and-series.html#s4).
+= 从头讲起：[第 4 单元第 1 节](https://sleepycloud-06.github.io/Notes/courses/math-185/unit4-variation-and-series.html#s1)。更多这类题：[第 4 单元第 4 节](https://sleepycloud-06.github.io/Notes/courses/math-185/unit4-variation-and-series.html#s4)。
+
+① standard form \(y''+p\,y'+q\,y=f\) (because the formulas assume the coefficient of \(y''\) is 1)
+= ① 标准形式 \(y''+p\,y'+q\,y=f\)（因为公式要求 \(y''\) 的系数是 1）
+
+② two independent homogeneous solutions and \(W=y_1y_2'-y_1'y_2\)
+= ② 两个线性无关的齐次解，以及 \(W=y_1y_2'-y_1'y_2\)
+
+③ the formulas:
+= ③ 公式：
+
+\(y_p=u_1y_1+u_2y_2\); integration constants only add homogeneous solutions.
+= \(y_p=u_1y_1+u_2y_2\)；积分常数只会多出齐次解。
+
+Euler equations \(t^2y''+aty'+by=0\), \(t\gt0\)
+= 欧拉方程 \(t^2y''+aty'+by=0\)，\(t\gt0\)
+
+④ try \(y=t^r\): \(r(r-1)+ar+b=0\)
+= ④ 试 \(y=t^r\)：\(r(r-1)+ar+b=0\)
+
+roots
+= 根
+
+solutions
+= 解
+
+\(r_1\ne r_2\) real
+= \(r_1\ne r_2\)，都是实根
+
+double \(r\)
+= 重根 \(r\)
+
+**Wrong:** using the right side before dividing by the coefficient of \(y''\).
+= **错：** 还没有除以 \(y''\) 的系数，就用方程的右边。
+
+**Wrong:** \(u_1=+\int\frac{y_2f}W\). **Right:** the minus sign belongs to \(u_1\).
+= **错：** \(u_1=+\int\frac{y_2f}W\)。**对：** 负号在 \(u_1\) 上。
+
+**Wrong:** Euler double root: \(t\cdot t^r\). **Right:** \(t^r\ln t\).
+= **错：** 欧拉方程重根时写 \(t\cdot t^r\)。**对：** \(t^r\ln t\)。
+
+**Check:** substitute \(y_p\) back; it must give \(f\) exactly
+= **检查：** 把 \(y_p\) 代回方程；必须正好得到 \(f\)
+
+Find the general solution of \(\displaystyle y''-2y'+y=\frac{e^t}{t}\), \(t\gt0\).
+= 求 \(\displaystyle y''-2y'+y=\frac{e^t}{t}\)，\(t\gt0\) 的通解。
+
+like PS5-26 2 · ★★★
+= 仿 PS5-26 2 · ★★★
+
+③ \(u_1=-t\), \(u_2=\ln t\): \(y_p=-te^t+te^t\ln t\); drop \(-te^t\) (because it is \(-y_2\))
+= ③ \(u_1=-t\)，\(u_2=\ln t\)：\(y_p=-te^t+te^t\ln t\)；去掉 \(-te^t\)（因为它就是 \(-y_2\)）
+
+**Answer:** \(y=(c_1+c_2t)\,e^t+t\,e^t\ln t\)
+= **答案：** \(y=(c_1+c_2t)\,e^t+t\,e^t\ln t\)
+
+Solve \(t^2y''-3ty'+4y=t^2\), \(t\gt0\).
+= 解 \(t^2y''-3ty'+4y=t^2\)，\(t\gt0\)。
+
+beyond PS5-26 2 · ★★★
+= 比 PS5-26 2 更进一步 · ★★★
+
+② divide by \(t^2\): \(f=1\); \(W=t^2(2t\ln t+t)-2t\cdot t^2\ln t\) \(=t^3\)
+= ② 除以 \(t^2\)：\(f=1\)；\(W=t^2(2t\ln t+t)-2t\cdot t^2\ln t\) \(=t^3\)
+
+**Answer:** \(y=c_1t^2+c_2t^2\ln t+\tfrac12t^2(\ln t)^2\)
+= **答案：** \(y=c_1t^2+c_2t^2\ln t+\tfrac12t^2(\ln t)^2\)
+
+// ---------- Constant coefficients, forcing and resonance ----------
+
+Constant coefficients, forcing and resonance
+= 常系数、外力和共振
+
+station 10 · 二阶常系数、外力与共振
+= 第 10 站
+
+**E1-26 2(1):** \(F'+F=\cos2t\), \(F(0)=\frac15\): \(F=\frac15\cos2t+\frac25\sin2t\) (integrating factor \(e^t\), [station 12](#s12))
+= **E1-26 2(1)：** \(F'+F=\cos2t\)，\(F(0)=\frac15\)：\(F=\frac15\cos2t+\frac25\sin2t\)（积分因子 \(e^t\)，[第 12 站](#s12)）
+
+**E1-26 2(2):** \(y''+4y=F\): the guess \(A\cos2t+B\sin2t\) gives \(y_p''+4y_p=0\), so it fails; reason: resonance, \(\pm2i\) are roots
+= **E1-26 2(2)：** \(y''+4y=F\)：猜测 \(A\cos2t+B\sin2t\) 给出 \(y_p''+4y_p=0\)，所以行不通；原因是共振，\(\pm2i\) 是特征根
+
+**E1-26 2(3):** \(y=\frac{1+t}{20}\sin2t-\frac t{10}\cos2t\); unbounded: \(y(n\pi)=-\frac{n\pi}{10}\to-\infty\); amplitude grows like \(\frac{\sqrt5}{20}t\)
+= **E1-26 2(3)：** \(y=\frac{1+t}{20}\sin2t-\frac t{10}\cos2t\)；无界：\(y(n\pi)=-\frac{n\pi}{10}\to-\infty\)；振幅像 \(\frac{\sqrt5}{20}t\) 那样增长
+
+**PS3-26:** distinct, double and complex roots; \(y''+2y'+5y=e^{-t}\): \(y_p=\frac14e^{-t}\); with \(F=5\): \(y\to1\)
+= **PS3-26：** 不同的实根、重根和复根；\(y''+2y'+5y=e^{-t}\)：\(y_p=\frac14e^{-t}\)；\(F=5\) 时：\(y\to1\)
+
+Explained from the beginning: [Unit 3, section 1](https://sleepycloud-06.github.io/Notes/courses/math-185/unit3-second-order.html#s1), [Unit 3, section 2](https://sleepycloud-06.github.io/Notes/courses/math-185/unit3-second-order.html#s2), [Unit 3, section 3](https://sleepycloud-06.github.io/Notes/courses/math-185/unit3-second-order.html#s3), [Unit 3, section 4](https://sleepycloud-06.github.io/Notes/courses/math-185/unit3-second-order.html#s4). More problems of this kind: [Unit 3, section 5](https://sleepycloud-06.github.io/Notes/courses/math-185/unit3-second-order.html#s5).
+= 从头讲起：[第 3 单元第 1 节](https://sleepycloud-06.github.io/Notes/courses/math-185/unit3-second-order.html#s1)、[第 3 单元第 2 节](https://sleepycloud-06.github.io/Notes/courses/math-185/unit3-second-order.html#s2)、[第 3 单元第 3 节](https://sleepycloud-06.github.io/Notes/courses/math-185/unit3-second-order.html#s3)、[第 3 单元第 4 节](https://sleepycloud-06.github.io/Notes/courses/math-185/unit3-second-order.html#s4)。更多这类题：[第 3 单元第 5 节](https://sleepycloud-06.github.io/Notes/courses/math-185/unit3-second-order.html#s5)。
+
+① roots of \(r^2+ar+b=0\):
+= ① \(r^2+ar+b=0\) 的根：
+
+basis of \(y_h\)
+= \(y_h\) 的基
+
+② guesses:
+= ② 猜测：
+
+polynomial of degree \(k\) → general polynomial of degree \(k\)
+= \(k\) 次多项式 → 一般的 \(k\) 次多项式
+
+\(\cos\omega t\) or \(\sin\omega t\) → \(A\cos\omega t+B\sin\omega t\)
+= \(\cos\omega t\) 或 \(\sin\omega t\) → \(A\cos\omega t+B\sin\omega t\)
+
+\(e^{\alpha t}\cos\beta t\) or \(e^{\alpha t}\sin\beta t\) → \(e^{\alpha t}(A\cos\beta t\) \(+B\sin\beta t)\)
+= \(e^{\alpha t}\cos\beta t\) 或 \(e^{\alpha t}\sin\beta t\) → \(e^{\alpha t}(A\cos\beta t\) \(+B\sin\beta t)\)
+
+③ overlap: if the guess solves the homogeneous equation, multiply by \(t\) (by \(t^2\) for a double root)
+= ③ 重叠：如果猜测是齐次方程的解，就乘 \(t\)（重根时乘 \(t^2\)）
+
+Resonance (no damping)
+= 共振（没有阻尼）
+
+\[y''+\omega^2y=F_0\cos\omega t\] \[\Rightarrow\ y_p=\frac{F_0}{2\omega}\,t\sin\omega t\] For \(F_0\sin\omega t\): \(y_p=-\frac{F_0}{2\omega}\,t\cos\omega t\).
+= \[y''+\omega^2y=F_0\cos\omega t\] \[\Rightarrow\ y_p=\frac{F_0}{2\omega}\,t\sin\omega t\] 外力是 \(F_0\sin\omega t\) 时：\(y_p=-\frac{F_0}{2\omega}\,t\cos\omega t\)。
+
+④ \(y=y_h+y_p\), **then** use the initial values
+= ④ \(y=y_h+y_p\)，**然后**才代初值
+
+⑥ \(my''+cy'+ky=0\): \(c^2\lt4mk\) underdamped (oscillates), \(=\) critical, \(\gt\) overdamped
+= ⑥ \(my''+cy'+ky=0\)：\(c^2\lt4mk\) 欠阻尼（会振动），\(=\) 临界阻尼，\(\gt\) 过阻尼
+
+**Wrong:** fitting the initial values to \(y_h\) alone. **Right:** fit them to \(y_h+y_p\).
+= **错：** 只用 \(y_h\) 去满足初值。**对：** 用 \(y_h+y_p\)。
+
+**Wrong:** forgetting the factor \(t\) when the guess overlaps.
+= **错：** 猜测和齐次解重叠时，忘了乘 \(t\)。
+
+**Wrong:** guessing only \(A\cos\omega t\) for a cosine force when there is a \(y'\) term.
+= **错：** 外力是余弦，方程里又有 \(y'\) 项，却只猜 \(A\cos\omega t\)。
+
+**Wrong:** calling a damped system resonant with unbounded growth. **Right:** with damping every solution stays bounded.
+= **错：** 说有阻尼的系统会共振，而且无限增长。**对：** 有阻尼时，每个解都有界。
+
+**Check:** substitute \(y_p\); \(y(0)\), \(y'(0)\); long-time behavior matches the roots
+= **检查：** 把 \(y_p\) 代回去；\(y(0)\)、\(y'(0)\)；长期行为和特征根一致
+
+(a) \(y''+9y=6\sin3t\), \(y(0)=y'(0)=0\): solve; is \(y\) bounded? (b) Find a particular solution of \(y''+2y'+9y=6\sin3t\) and the long-time behavior.
+= (a) \(y''+9y=6\sin3t\)，\(y(0)=y'(0)=0\)：求解；\(y\) 有界吗？(b) 求 \(y''+2y'+9y=6\sin3t\) 的一个特解，以及长期行为。
+
+like E1-26 2 · ★★★
+= 仿 E1-26 2 · ★★★
+
+(a) roots \(\pm3i\); the forcing frequency is 3 (resonance: \(A\cos3t+B\sin3t\) solves the homogeneous equation)
+= (a) 特征根是 \(\pm3i\)；外力的频率是 3（共振：\(A\cos3t+B\sin3t\) 是齐次方程的解）
+
+guess \(t(A\cos3t+B\sin3t)\):
+= 猜 \(t(A\cos3t+B\sin3t)\)：
+
+so \(A=-1\), \(B=0\)
+= 所以 \(A=-1\)，\(B=0\)
+
+**Answer (a):** \(y=\tfrac13\sin3t-t\cos3t\)
+= **答案 (a)：** \(y=\tfrac13\sin3t-t\cos3t\)
+
+**So:** unbounded: \(y\big(\frac{2\pi k}3\big)=-\frac{2\pi k}3\to-\infty\); the force pushes in phase every cycle
+= **所以：** 无界：\(y\big(\frac{2\pi k}3\big)=-\frac{2\pi k}3\to-\infty\)；外力在每个周期里都同相地推
+
+(b) roots \(-1\pm2\sqrt2\,i\); \(3i\) is not a root, so guess \(A\cos3t+B\sin3t\):
+= (b) 特征根是 \(-1\pm2\sqrt2\,i\)；\(3i\) 不是特征根，所以猜 \(A\cos3t+B\sin3t\)：
+
+**So:** \(y_p=-\cos3t\); \(y_h\) decays, so \(y\to-\cos3t\): bounded, amplitude 1
+= **所以：** \(y_p=-\cos3t\)；\(y_h\) 衰减，所以 \(y\to-\cos3t\)：有界，振幅是 1
+
+// ---------- Systems and phase portraits ----------
+
+Systems and phase portraits
+= 方程组和相图
+
+station 11 · 方程组与相图
+= 第 11 站
+
+**E1-26 1:** \(x''+x'-6x=0\) with \(v=x'\): \(A=\begin{pmatrix}0&1\\6&-1\end{pmatrix}\); \(\lambda=2\): \(\begin{pmatrix}1\\2\end{pmatrix}\), \(\lambda=-3\): \(\begin{pmatrix}1\\-3\end{pmatrix}\); saddle, unstable; \(x''+x'-6x=6\) ⇒ \(x_p=-1\), equilibrium \((-1,0)\), same portrait moved
+= **E1-26 1：** \(x''+x'-6x=0\)，\(v=x'\)：\(A=\begin{pmatrix}0&1\\6&-1\end{pmatrix}\)；\(\lambda=2\)：\(\begin{pmatrix}1\\2\end{pmatrix}\)，\(\lambda=-3\)：\(\begin{pmatrix}1\\-3\end{pmatrix}\)；鞍点，不稳定；\(x''+x'-6x=6\) ⇒ \(x_p=-1\)，平衡点 \((-1,0)\)，相图不变，只是整个移过去
+
+**PS2-26 1:** \(A=\begin{pmatrix}2&1\\1&2\end{pmatrix}\): \(\lambda=3\) \(\begin{pmatrix}1\\1\end{pmatrix}\), \(\lambda=1\) \(\begin{pmatrix}1\\-1\end{pmatrix}\); \(x=2e^{3t}+e^t\), \(y=2e^{3t}-e^t\), \(\frac yx\to1\); unstable node; with \(a\): \(\lambda=2\pm\sqrt a\): unstable spiral (\(a\lt0\)), unstable node (\(0\lt a\lt4\)), saddle (\(a\gt4\)), never stable
+= **PS2-26 1：** \(A=\begin{pmatrix}2&1\\1&2\end{pmatrix}\)：\(\lambda=3\) \(\begin{pmatrix}1\\1\end{pmatrix}\)，\(\lambda=1\) \(\begin{pmatrix}1\\-1\end{pmatrix}\)；\(x=2e^{3t}+e^t\)，\(y=2e^{3t}-e^t\)，\(\frac yx\to1\)；不稳定结点；矩阵里有 \(a\) 时：\(\lambda=2\pm\sqrt a\)：不稳定螺旋点（\(a\lt0\)）、不稳定结点（\(0\lt a\lt4\)）、鞍点（\(a\gt4\)），不可能稳定
+
+**PS2-26 2:** \(A=\begin{pmatrix}-1&1\\-4&3\end{pmatrix}\): \(\lambda=1\) double, \(\mathbf{v}=\begin{pmatrix}1\\2\end{pmatrix}\); \(\mathbf{x}_2=te^t\mathbf{v}+e^t\mathbf{w}\) with \((A-I)\mathbf{w}=\mathbf{v}\)
+= **PS2-26 2：** \(A=\begin{pmatrix}-1&1\\-4&3\end{pmatrix}\)：\(\lambda=1\) 是重根，\(\mathbf{v}=\begin{pmatrix}1\\2\end{pmatrix}\)；\(\mathbf{x}_2=te^t\mathbf{v}+e^t\mathbf{w}\)，其中 \((A-I)\mathbf{w}=\mathbf{v}\)
+
+**PS3-26 1:** in the \((y,y')\)-plane: (i) saddle, (ii) stable improper node, (iii) stable spiral
+= **PS3-26 1：** 在 \((y,y')\) 平面上：(i) 鞍点，(ii) 稳定退化结点，(iii) 稳定螺旋点
+
+stable
+= 稳定
+
+unstable
+= 不稳定
+
+spiral
+= 螺旋点
+
+node
+= 结点
+
+saddle
+= 鞍点
+
+center
+= 中心
+
+W3 ii
+= W3 ii
+
+W3 iii
+= W3 iii
+
+tr A
+= tr A
+
+det = ¼ tr² (double λ)
+= det = ¼ tr²（重根）
+
+centers (tr = 0)
+= 中心（tr = 0）
+
+matrices from the homework and midterm 1
+= 作业和期中一里的矩阵
+
+Trace and determinant alone decide the type. The dots are matrices from midterm 1 (E1-26) and the homework of weeks 2 and 3 (PS2-26, PS3-26).
+= 只看迹和行列式，就能定出类型。圆点是期中一（E1-26）和第 2、3 周作业（PS2-26、PS3-26）里的矩阵。
+
+Explained from the beginning: [Unit 2, section 1](https://sleepycloud-06.github.io/Notes/courses/math-185/unit2-systems.html#s1), [Unit 2, section 2](https://sleepycloud-06.github.io/Notes/courses/math-185/unit2-systems.html#s2), [Unit 2, section 3](https://sleepycloud-06.github.io/Notes/courses/math-185/unit2-systems.html#s3). More problems of this kind: [Unit 2, section 4](https://sleepycloud-06.github.io/Notes/courses/math-185/unit2-systems.html#s4).
+= 从头讲起：[第 2 单元第 1 节](https://sleepycloud-06.github.io/Notes/courses/math-185/unit2-systems.html#s1)、[第 2 单元第 2 节](https://sleepycloud-06.github.io/Notes/courses/math-185/unit2-systems.html#s2)、[第 2 单元第 3 节](https://sleepycloud-06.github.io/Notes/courses/math-185/unit2-systems.html#s3)。更多这类题：[第 2 单元第 4 节](https://sleepycloud-06.github.io/Notes/courses/math-185/unit2-systems.html#s4)。
+
+① characteristic equation:
+= ① 特征方程：
+
+② real \(\lambda_1\ne\lambda_2\): \(\mathbf{x}=c_1e^{\lambda_1t}\mathbf{v}_1+c_2e^{\lambda_2t}\mathbf{v}_2\)
+= ② 实特征值 \(\lambda_1\ne\lambda_2\)：\(\mathbf{x}=c_1e^{\lambda_1t}\mathbf{v}_1+c_2e^{\lambda_2t}\mathbf{v}_2\)
+
+③ complex \(\lambda=\alpha\pm i\beta\): \(\mathbf{x}=c_1\,\mathrm{Re}(e^{\lambda t}\mathbf{v})+c_2\,\mathrm{Im}(e^{\lambda t}\mathbf{v})\)
+= ③ 复特征值 \(\lambda=\alpha\pm i\beta\)：\(\mathbf{x}=c_1\,\mathrm{Re}(e^{\lambda t}\mathbf{v})+c_2\,\mathrm{Im}(e^{\lambda t}\mathbf{v})\)
+
+④ double \(\lambda\), one eigenvector: \(\mathbf{x}_2=te^{\lambda t}\mathbf{v}+e^{\lambda t}\mathbf{w}\), \((A-\lambda I)\mathbf{w}=\mathbf{v}\)
+= ④ 重特征值 \(\lambda\)，只有一个特征向量：\(\mathbf{x}_2=te^{\lambda t}\mathbf{v}+e^{\lambda t}\mathbf{w}\)，\((A-\lambda I)\mathbf{w}=\mathbf{v}\)
+
+⑤ classify:
+= ⑤ 分类：
+
+real, opposite signs → saddle (unstable)
+= 实数，异号 → 鞍点（不稳定）
+
+real, both \(\lt0\) → stable (proper) node; both \(\gt0\) → unstable (proper) node
+= 实数，都 \(\lt0\) → 稳定（正常）结点；都 \(\gt0\) → 不稳定（正常）结点
+
+\(\alpha\pm i\beta\): \(\alpha\lt0\) → stable spiral; \(\alpha\gt0\) → unstable spiral
+= \(\alpha\pm i\beta\)：\(\alpha\lt0\) → 稳定螺旋点；\(\alpha\gt0\) → 不稳定螺旋点
+
+\(\pm i\beta\) → center
+= \(\pm i\beta\) → 中心
+
+double, one eigenvector → improper node
+= 重根，只有一个特征向量 → 退化结点
+
+⑥ \(x''+px'+qx=0\) ⇔ \(A=\begin{pmatrix}0&1\\-q&-p\end{pmatrix}\), eigenvectors \(\begin{pmatrix}1\\\lambda\end{pmatrix}\)
+= ⑥ \(x''+px'+qx=0\) ⇔ \(A=\begin{pmatrix}0&1\\-q&-p\end{pmatrix}\)，特征向量是 \(\begin{pmatrix}1\\\lambda\end{pmatrix}\)
+
+⑦ \(\mathbf{x}'=A\mathbf{x}+\mathbf{b}\): equilibrium \(\mathbf{x}^*=-A^{-1}\mathbf{b}\); the portrait is the same, moved to \(\mathbf{x}^*\)
+= ⑦ \(\mathbf{x}'=A\mathbf{x}+\mathbf{b}\)：平衡点 \(\mathbf{x}^*=-A^{-1}\mathbf{b}\)；相图不变，只是移到 \(\mathbf{x}^*\)
+
+⑧ sketch: eigenlines with arrows (out if \(\lambda\gt0\), in if \(\lambda\lt0\)); for a spiral, find the direction from \(\mathbf{x}'\) at a point such as \((1,0)\)
+= ⑧ 画图：画出特征直线和箭头（\(\lambda\gt0\) 向外，\(\lambda\lt0\) 向内）；螺旋点的方向，由某一点（例如 \((1,0)\)）的 \(\mathbf{x}'\) 来定
+
+**Wrong:** classifying by the trace alone. **Right:** check \(\det\) first (\(\det\lt0\) is always a saddle).
+= **错：** 只看迹就分类。**对：** 先看 \(\det\)（\(\det\lt0\) 一定是鞍点）。
+
+**Wrong:** guessing the direction of a spiral. **Right:** compute \(\mathbf{x}'\) at one point.
+= **错：** 靠猜来定螺旋的方向。**对：** 在一个点上算出 \(\mathbf{x}'\)。
+
+**Wrong:** \(\mathbf{x}^*=A^{-1}\mathbf{b}\). **Right:** \(\mathbf{x}^*=-A^{-1}\mathbf{b}\) (solve \(A\mathbf{x}+\mathbf{b}=0\)).
+= **错：** \(\mathbf{x}^*=A^{-1}\mathbf{b}\)。**对：** \(\mathbf{x}^*=-A^{-1}\mathbf{b}\)（解 \(A\mathbf{x}+\mathbf{b}=0\)）。
+
+**Check:** \(\lambda_1+\lambda_2=\mathrm{tr}A\), \(\lambda_1\lambda_2=\det A\); \(A\mathbf{v}=\lambda\mathbf{v}\); initial value
+= **检查：** \(\lambda_1+\lambda_2=\mathrm{tr}A\)，\(\lambda_1\lambda_2=\det A\)；\(A\mathbf{v}=\lambda\mathbf{v}\)；初值
+
+\(\mathbf{x}'=A\mathbf{x}\), \(A=\begin{pmatrix}1&-5\\1&-3\end{pmatrix}\). Classify the origin, find the direction of rotation, and solve with \(\mathbf{x}(0)=\begin{pmatrix}1\\0\end{pmatrix}\).
+= \(\mathbf{x}'=A\mathbf{x}\)，\(A=\begin{pmatrix}1&-5\\1&-3\end{pmatrix}\)。给原点分类，求旋转方向，并求满足 \(\mathbf{x}(0)=\begin{pmatrix}1\\0\end{pmatrix}\) 的解。
+
+like E1-26 1(2)–(4) · ★★★
+= 仿 E1-26 1(2)–(4) · ★★★
+
+**So:** stable spiral (\(\alpha=-1\lt0\))
+= **所以：** 稳定螺旋点（\(\alpha=-1\lt0\)）
+
+② at \((1,0)\): \(\mathbf{x}'=A\begin{pmatrix}1\\0\end{pmatrix}=\begin{pmatrix}1\\1\end{pmatrix}\), moving up on the positive \(x\)-axis ⇒ counterclockwise
+= ② 在 \((1,0)\)：\(\mathbf{x}'=A\begin{pmatrix}1\\0\end{pmatrix}=\begin{pmatrix}1\\1\end{pmatrix}\)，在正 \(x\) 轴上向上走 ⇒ 逆时针
+
+③ \(\lambda=-1+i\): the second row of \(A-\lambda I\) is \(\big(1,\,-2-i\big)\) ⇒ \(\mathbf{v}=\begin{pmatrix}2+i\\1\end{pmatrix}\)
+= ③ \(\lambda=-1+i\)：\(A-\lambda I\) 的第二行是 \(\big(1,\,-2-i\big)\) ⇒ \(\mathbf{v}=\begin{pmatrix}2+i\\1\end{pmatrix}\)
+
+**Answer:** \[x=e^{-t}(\cos t+2\sin t)\] \[y=e^{-t}\sin t\]
+= **答案：** \[x=e^{-t}(\cos t+2\sin t)\] \[y=e^{-t}\sin t\]
+
+**Check:** \(\mathbf{x}(0)=(1,0)\); \(y'=x-3y\) holds; spirals into the origin counterclockwise
+= **检查：** \(\mathbf{x}(0)=(1,0)\)；\(y'=x-3y\) 成立；轨线逆时针螺旋着趋于原点
+
+\(x''+cx'+4x=0\), \(c\ge0\). Write the system and classify the origin for every \(c\).
+= \(x''+cx'+4x=0\)，\(c\ge0\)。写成方程组，并对每个 \(c\) 给原点分类。
+
+like PS2-26 1(5) · ★★
+= 仿 PS2-26 1(5) · ★★
+
+\(c=0\): \(\lambda=\pm2i\) → center
+= \(c=0\)：\(\lambda=\pm2i\) → 中心
+
+\(0\lt c\lt4\): complex, real part \(-\frac c2\lt0\) → stable spiral
+= \(0\lt c\lt4\)：复特征值，实部 \(-\frac c2\lt0\) → 稳定螺旋点
+
+\(c=4\): \(\lambda=-2\) double → stable improper node
+= \(c=4\)：\(\lambda=-2\) 是重根 → 稳定退化结点
+
+\(c\gt4\): two negative real roots → stable node
+= \(c\gt4\)：两个负实根 → 稳定结点
+
+**So:** underdamped ↔ spiral, critical ↔ improper node, overdamped ↔ proper node
+= **所以：** 欠阻尼 ↔ 螺旋点，临界阻尼 ↔ 退化结点，过阻尼 ↔ 正常结点
+
+// ---------- First-order equations ----------
+
+First-order equations
+= 一阶方程
+
+station 12 · 一阶方程
+= 第 12 站
+
+**PS1-26 1:** \(y'=4y-y^2\): equilibria 0 (unstable), 4 (stable); \(\displaystyle y=\frac4{1+ce^{-4x}}\); for \(c\lt0\) the denominator vanishes at \(x^*=\frac14\ln(-c)\): \(y\gt4\) for \(x\gt x^*\), \(y\lt0\) (no biological meaning) for \(x\lt x^*\)
+= **PS1-26 1：** \(y'=4y-y^2\)：平衡解是 0（不稳定）和 4（稳定）；\(\displaystyle y=\frac4{1+ce^{-4x}}\)；\(c\lt0\) 时，分母在 \(x^*=\frac14\ln(-c)\) 处为 0：\(x\gt x^*\) 时 \(y\gt4\)，\(x\lt x^*\) 时 \(y\lt0\)（没有生物学意义）
+
+**PS1-26 2:** \(T'=-k(T-R)\): \(T=R\) stable; with \(R=R_0+\epsilon t\), \(y=T-R\) gives \(y'=-ky-\epsilon\), stable at \(y^*=-\frac\epsilon k\): the coffee lags the room by \(\frac\epsilon k\)
+= **PS1-26 2：** \(T'=-k(T-R)\)：\(T=R\) 是稳定的；\(R=R_0+\epsilon t\) 时，\(y=T-R\) 满足 \(y'=-ky-\epsilon\)，稳定的平衡解是 \(y^*=-\frac\epsilon k\)：咖啡的温度比室温滞后 \(\frac\epsilon k\)
+
+Explained from the beginning: [Unit 1, section 2](https://sleepycloud-06.github.io/Notes/courses/math-185/unit1-first-order.html#s2), [Unit 1, section 3](https://sleepycloud-06.github.io/Notes/courses/math-185/unit1-first-order.html#s3). More problems of this kind: [Unit 1, section 4](https://sleepycloud-06.github.io/Notes/courses/math-185/unit1-first-order.html#s4).
+= 从头讲起：[第 1 单元第 2 节](https://sleepycloud-06.github.io/Notes/courses/math-185/unit1-first-order.html#s2)、[第 1 单元第 3 节](https://sleepycloud-06.github.io/Notes/courses/math-185/unit1-first-order.html#s3)。更多这类题：[第 1 单元第 4 节](https://sleepycloud-06.github.io/Notes/courses/math-185/unit1-first-order.html#s4)。
+
+① separable \(y'=g(x)h(y)\): constant solutions \(h(y_0)=0\) first, then \(\int\frac{dy}{h(y)}=\int g\,dx\)
+= ① 可分离方程 \(y'=g(x)h(y)\)：先找常数解 \(h(y_0)=0\)，再算 \(\int\frac{dy}{h(y)}=\int g\,dx\)
+
+② linear \(y'+p(x)y=q(x)\): \(\mu=e^{\int p}\), \((\mu y)'=\mu q\), \(y=\frac1\mu\big(\int\mu q\,dx+C\big)\)
+= ② 线性方程 \(y'+p(x)y=q(x)\)：\(\mu=e^{\int p}\)，\((\mu y)'=\mu q\)，\(y=\frac1\mu\big(\int\mu q\,dx+C\big)\)
+
+③ autonomous \(y'=f(y)\): equilibria \(f(y^*)=0\); stable if \(f'(y^*)\lt0\), unstable if \(f'(y^*)\gt0\)
+= ③ 自治方程 \(y'=f(y)\)：平衡解满足 \(f(y^*)=0\)；\(f'(y^*)\lt0\) 时稳定，\(f'(y^*)\gt0\) 时不稳定
+
+④ mixing: \(Q'=\text{rate in}-\text{rate out}\), with rate out \(=\frac QV\times\text{outflow}\)
+= ④ 混合问题：\(Q'=\text{流入速率}-\text{流出速率}\)，其中流出速率 \(=\frac QV\times\text{流出流量}\)
+
+**Wrong:** dividing by \(h(y)\) and stopping there. **Right:** put the constant solutions \(h(c)=0\) back in.
+= **错：** 除以 \(h(y)\) 就完了。**对：** 还要把常数解 \(h(c)=0\) 补回来。
+
+**Wrong:** reading off \(p(t)\) before the coefficient of \(y'\) is 1. **Right:** standard form first, then \(\mu=e^{\int p\,dt}\).
+= **错：** \(y'\) 的系数还不是 1，就读出 \(p(t)\)。**对：** 先化成标准形式，再算 \(\mu=e^{\int p\,dt}\)。
+
+**Wrong:** \(\mu y=\int\mu q\,dt\), and \(+C\) added at the end. **Right:** \(+C\) comes with the integral, so it is divided by \(\mu\) too.
+= **错：** 写 \(\mu y=\int\mu q\,dt\)，到最后才加 \(+C\)。**对：** \(+C\) 在积分时就加上，所以它也要除以 \(\mu\)。
+
+**Wrong:** \(\ln y\) without absolute value. **Right:** \(\ln|y|\); the initial value decides the sign.
+= **错：** \(\ln y\) 不带绝对值。**对：** \(\ln|y|\)；正负号由初值决定。
+
+**Check:** the initial value, and the limit for large \(t\) against the equilibria
+= **检查：** 初值；\(t\) 很大时的极限和平衡解是否一致
+
+(a) Solve \(y'+2y=4t\), \(y(0)=1\), and describe \(y\) for large \(t\). (b) Find the equilibria of \(y'=y(3-y)(y-1)\) and their stability.
+= (a) 解 \(y'+2y=4t\)，\(y(0)=1\)，并说明 \(t\) 很大时 \(y\) 怎样变化。(b) 求 \(y'=y(3-y)(y-1)\) 的平衡解，并判断稳定性。
+
+like PS1-26 · ★★
+= 仿 PS1-26 · ★★
+
+**Answer (a):** \(y=2t-1+2e^{-2t}\)
+= **答案 (a)：** \(y=2t-1+2e^{-2t}\)
+
+**So:** for large \(t\), \(y\approx2t-1\): it follows the ramp \(2t\) with a lag of 1
+= **所以：** \(t\) 很大时，\(y\approx2t-1\)：它跟着斜坡 \(2t\) 走，但滞后 1
+
+(b) \(f=y(3-y)(y-1)\): equilibria \(0,1,3\)
+= (b) \(f=y(3-y)(y-1)\)：平衡解是 \(0,1,3\)
+
+stability
+= 稳定性
+
+Part 3 · before the exam
+= 第 3 部分 · 考试之前
+
+The sheet, two mock finals, and the real last problem
+= 公式表、两套模拟期末和真题的最后一题
+
+// ---------- The formula sheet, and how to write ----------
+
+The formula sheet, and how to write
+= 公式表，以及怎样书写
+
+what is on it, what is not · 官方公式表
+= 表上有什么，没有什么
+
+What full marks look like
+= 满分写法
+
+from the two midterm keys
+= 来自两次期中的标准答案
+
+name the method and say **why** it applies
+= 说出方法，并说明**为什么**能用它
+
+show the transformed or separated equation before solving it
+= 求解之前，先写出变换后或分离后的方程
+
+justify the key logical step in words
+= 关键的逻辑步骤，用文字写出理由
+
+check: initial values, \(t=0\), \(\hat f(0)=\int f\), limits
+= 检查：初值、\(t=0\)、\(\hat f(0)=\int f\)、极限
+
+interpret in one sentence when asked
+= 题目要求解释时，用一句话说明含义
+
+**Rule 3:** E2-26 2(1): “for a nonzero solution \(B\ne0\), so \(\sin k\pi=0\) and \(k=n\)”
+= **第 3 条：** E2-26 2(1)：“for a nonzero solution \(B\ne0\), so \(\sin k\pi=0\) and \(k=n\)”（理由：要的是非零解）
+
+**Rule 3:** E1-26 2(2): “no such particular solution exists … the reason is resonance: \(\cos2t,\sin2t\) are already homogeneous solutions”
+= **第 3 条：** E1-26 2(2)：“no such particular solution exists … the reason is resonance: \(\cos2t,\sin2t\) are already homogeneous solutions”（理由：共振，这两个函数已经是齐次解）
+
+**Rule 4:** E1-26 2(1): “Check: \(F'+F=\dots=\cos2t\)”
+= **第 4 条：** E1-26 2(1)：“Check: \(F'+F=\dots=\cos2t\)”（代回方程检查）
+
+**Rule 5:** E2-26 2(2): “the rod cools to the temperature of its ends”
+= **第 5 条：** E2-26 2(2)：“the rod cools to the temperature of its ends”（杆会冷却到两端的温度）
+
+The sheet, line by line
+= 逐行读公式表
+
+What each line is for
+= 每一行有什么用
+
+**Euler:** \(e^{i\theta}=\cos\theta+i\sin\theta\); \(e^{in\pi}=e^{-in\pi}=(-1)^n\). *Use:* \(e^{i\theta}-e^{-i\theta}=2i\sin\theta\) and \(e^{i\theta}+e^{-i\theta}=2\cos\theta\) to simplify \(c_n\) and \(\hat f\)
+= **欧拉公式：** \(e^{i\theta}=\cos\theta+i\sin\theta\)；\(e^{in\pi}=e^{-in\pi}=(-1)^n\)。*用法：* 用 \(e^{i\theta}-e^{-i\theta}=2i\sin\theta\) 和 \(e^{i\theta}+e^{-i\theta}=2\cos\theta\) 化简 \(c_n\) 和 \(\hat f\)
+
+**Complex FS:** \(f=\sum_{n=-\infty}^{\infty}c_ne^{inx}\), \(c_n=\frac1{2\pi}\int_{-\pi}^{\pi}f\,e^{-inx}dx\). *Use:* \(c_0\) separately; pair \(\pm n\) into \(2\,\mathrm{Re}\); values at points; heat on a ring ([station 5](#s5))
+= **复傅里叶级数：** \(f=\sum_{n=-\infty}^{\infty}c_ne^{inx}\)，\(c_n=\frac1{2\pi}\int_{-\pi}^{\pi}f\,e^{-inx}dx\)。*用法：* \(c_0\) 单独算；把 \(\pm n\) 配对成 \(2\,\mathrm{Re}\)；代点求值；环上的热方程（[第 5 站](#s5)）
+
+**Laplace:** \(\mathcal L[\sin\omega t]=\frac{\omega}{s^2+\omega^2}\), \(\mathcal L[\cos\omega t]=\frac{s}{s^2+\omega^2}\), \(\mathcal L[\delta(t-c)]=e^{-cs}\); \(\mathcal L[y']\), \(\mathcal L[y'']\). *Use:* transform an IVP; with \(\omega=0\) the cosine line gives \(\mathcal L[1]=\frac1s\) ([station 3](#s3))
+= **拉普拉斯变换：** \(\mathcal L[\sin\omega t]=\frac{\omega}{s^2+\omega^2}\)，\(\mathcal L[\cos\omega t]=\frac{s}{s^2+\omega^2}\)，\(\mathcal L[\delta(t-c)]=e^{-cs}\)；\(\mathcal L[y']\)、\(\mathcal L[y'']\)。*用法：* 变换初值问题；在余弦那一行令 \(\omega=0\)，得到 \(\mathcal L[1]=\frac1s\)（[第 3 站](#s3)）
+
+**Shifts:** first: \(\mathcal L[e^{at}f]=\mathcal L[f](s-a)\); second: \(\mathcal L[H(t-c)f(t-c)]=e^{-cs}\mathcal L[f]\). *Use:* read right to left to invert: \((s+p)^2+q^2\) gives \(e^{-pt}\); a factor \(e^{-cs}\) gives \(H(t-c)\,h(t-c)\) ([station 4](#s4))
+= **平移：** 第一平移：\(\mathcal L[e^{at}f]=\mathcal L[f](s-a)\)；第二平移：\(\mathcal L[H(t-c)f(t-c)]=e^{-cs}\mathcal L[f]\)。*用法：* 求逆变换时从右往左读：\((s+p)^2+q^2\) 给出 \(e^{-pt}\)；因子 \(e^{-cs}\) 给出 \(H(t-c)\,h(t-c)\)（[第 4 站](#s4)）
+
+**Fourier:** \(\hat f(y)=\int f e^{-ixy}dx\); \(\widehat{f'}=iy\hat f\); \(\widehat{e^{-ax^2}}=\sqrt{\pi/a}\,e^{-y^2/(4a)}\). *Use:* \(\hat f\) from the definition; \(f'\) with \(\delta\)'s at jumps; heat on \(\mathbb R\): the derivative rule twice, then the Gaussian formula read backwards ([station 1](#s1), [station 2](#s2))
+= **傅里叶变换：** \(\hat f(y)=\int f e^{-ixy}dx\)；\(\widehat{f'}=iy\hat f\)；\(\widehat{e^{-ax^2}}=\sqrt{\pi/a}\,e^{-y^2/(4a)}\)。*用法：* 按定义求 \(\hat f\)；函数有跳跃时，\(f'\) 里写上 \(\delta\)；\(\mathbb R\) 上的热方程：求导规则用两次，再把高斯公式倒过来用（[第 1 站](#s1)、[第 2 站](#s2)）
+
+**Step and delta:** \(H(t-c)=1\) for \(t\ge c\); \(\int\delta(t-c)dt=1\), \(\int f(t)\delta(t-c)dt=f(c)\); \(\int_{-\infty}^t\delta(\tau-c)d\tau=H(t-c)\). *Use:* piecewise forces; \(\delta\) integrals; jumps; response to \(\delta\) = derivative of the response to \(H\) ([station 4](#s4))
+= **阶跃和 δ：** \(t\ge c\) 时 \(H(t-c)=1\)；\(\int\delta(t-c)dt=1\)，\(\int f(t)\delta(t-c)dt=f(c)\)；\(\int_{-\infty}^t\delta(\tau-c)d\tau=H(t-c)\)。*用法：* 分段的外力；含 \(\delta\) 的积分；跳跃；对 \(\delta\) 的响应 = 对 \(H\) 的响应的导数（[第 4 站](#s4)）
+
+How to use the lines
+= 这些行怎么用
+
+Not on the sheet: derive each in one line
+= 表上没有的：每条都能用一行推出来
+
+sixteen facts
+= 十六条
+
+**Laplace**
+= **拉普拉斯变换**
+
+**1.** \(\mathcal L[1]=\frac1s\) (\(\mathcal L[\cos\omega t]\) with \(\omega=0\))
+= **1.** \(\mathcal L[1]=\frac1s\)（在 \(\mathcal L[\cos\omega t]\) 里令 \(\omega=0\)）
+
+**2.** \(\mathcal L[e^{at}]=\frac1{s-a}\) (first shift with \(f=1\))
+= **2.** \(\mathcal L[e^{at}]=\frac1{s-a}\)（第一平移，取 \(f=1\)）
+
+**3.** \(\mathcal L[t]=\frac1{s^2}\) (\(\mathcal L[y']=s\mathcal L[y]-y(0)\) with \(y=t\): \(\frac1s=s\,\mathcal L[t]\))
+= **3.** \(\mathcal L[t]=\frac1{s^2}\)（在 \(\mathcal L[y']=s\mathcal L[y]-y(0)\) 里取 \(y=t\)：\(\frac1s=s\,\mathcal L[t]\)）
+
+**4.** \(\mathcal L[te^{at}]=\frac1{(s-a)^2}\) (first shift of 3)
+= **4.** \(\mathcal L[te^{at}]=\frac1{(s-a)^2}\)（对第 3 条用第一平移）
+
+**5.** \(\mathcal L[e^{-pt}\cos qt]=\frac{s+p}{(s+p)^2+q^2}\), \(\mathcal L[e^{-pt}\sin qt]=\frac{q}{(s+p)^2+q^2}\) (first shift, \(a=-p\))
+= **5.** \(\mathcal L[e^{-pt}\cos qt]=\frac{s+p}{(s+p)^2+q^2}\)，\(\mathcal L[e^{-pt}\sin qt]=\frac{q}{(s+p)^2+q^2}\)（第一平移，取 \(a=-p\)）
+
+**6.** \(\mathcal L[H(t-c)]=\frac{e^{-cs}}s\) (second shift with \(f=1\))
+= **6.** \(\mathcal L[H(t-c)]=\frac{e^{-cs}}s\)（第二平移，取 \(f=1\)）
+
+**7.** \(H(t-c)\,g(t)\): write \(g(t)=g\big((t-c)+c\big)\) first, e.g. \(t\,H(t-2)\) \(=H(t-2)\big[(t-2)+2\big]\)
+= **7.** \(H(t-c)\,g(t)\)：先写成 \(g(t)=g\big((t-c)+c\big)\)，例如 \(t\,H(t-2)\) \(=H(t-2)\big[(t-2)+2\big]\)
+
+**8.** partial fractions and completing the square
+= **8.** 部分分式和配方
+
+**Fourier**
+= **傅里叶变换**
+
+**9.** \(\delta(x-c)\to e^{-icy}\) (the \(\delta\) integral with \(f(x)=e^{-ixy}\))
+= **9.** \(\delta(x-c)\to e^{-icy}\)（在含 \(\delta\) 的积分里取 \(f(x)=e^{-ixy}\)）
+
+**10.** a jump \(J\) at \(c\) puts \(J\,\delta(x-c)\) into \(f'\) (because \(H'=\delta\))
+= **10.** \(c\) 处的跳跃 \(J\) 会在 \(f'\) 里产生一项 \(J\,\delta(x-c)\)（因为 \(H'=\delta\)）
+
+**11.** \(\hat f(0)=\int f\,dx\) (\(y=0\) in the definition)
+= **11.** \(\hat f(0)=\int f\,dx\)（在定义里令 \(y=0\)）
+
+**12.** heat \(u_t=\alpha^2u_{xx}\): \(\partial_t\hat u=-\alpha^2y^2\hat u\) (derivative rule twice)
+= **12.** 热方程 \(u_t=\alpha^2u_{xx}\)：\(\partial_t\hat u=-\alpha^2y^2\hat u\)（求导规则用两次）
+
+**Series and jumps**
+= **级数和跳跃**
+
+**13.** \(c_0=\)average; real \(f\): \(c_{-n}=\overline{c_n}\), pairs give \(2\,\mathrm{Re}(c_ne^{inx})\)
+= **13.** \(c_0=\) 平均值；\(f\) 是实函数时：\(c_{-n}=\overline{c_n}\)，配对得到 \(2\,\mathrm{Re}(c_ne^{inx})\)
+
+**14.** ring: \(u=\sum c_ne^{-n^2t}e^{inx}\) (because \((e^{inx})''=-n^2e^{inx}\))
+= **14.** 环：\(u=\sum c_ne^{-n^2t}e^{inx}\)（因为 \((e^{inx})''=-n^2e^{inx}\)）
+
+**15.** \(c_n=\hat g(n)/2\pi\) (the same integral)
+= **15.** \(c_n=\hat g(n)/2\pi\)（是同一个积分）
+
+**16.** kick \(k\,\delta(t-c)\) in \(my''+\dots\): \(y\) continuous, \(y'\) jumps by \(\frac km\) (integrate the equation across \(t=c\))
+= **16.** 冲击 \(k\,\delta(t-c)\) 作用在 \(my''+\dots\) 上：\(y\) 连续，\(y'\) 跳 \(\frac km\)（把方程从 \(t=c\) 的左边积分到右边）
+
+Fifteen ways to lose a point
+= 十五种丢分的方式
+
+the traps of all stations
+= 各站的易错点
+
+\(\int e^{-ixy}dx=\frac{e^{-ixy}}{-iy}\): sign of the denominator ([station 1](#s1))
+= \(\int e^{-ixy}dx=\frac{e^{-ixy}}{-iy}\)：分母的正负号（[第 1 站](#s1)）
+
+\(\hat f(0)\) computed as \(\int f\), not from \(\frac00\) ([station 1](#s1))
+= \(\hat f(0)\) 用 \(\int f\) 来算，不要从 \(\frac00\) 里求（[第 1 站](#s1)）
+
+jumps give \(\delta\)'s in the derivative, with the jump size ([station 1](#s1))
+= 跳跃在导数里变成 \(\delta\)，系数就是跳跃的大小（[第 1 站](#s1)）
+
+after inverting a Gaussian, fix the prefactor \(\sqrt{b/a}\) ([station 2](#s2))
+= 求出高斯函数的逆变换以后，改好前面的系数 \(\sqrt{b/a}\)（[第 2 站](#s2)）
+
+\(\mathcal L[y'']\) keeps \(-sy(0)-y'(0)\) ([station 3](#s3))
+= \(\mathcal L[y'']\) 里别丢了 \(-sy(0)-y'(0)\)（[第 3 站](#s3)）
+
+\(\frac1{s+p}\leftrightarrow e^{-pt}\); \(\sin\) needs \(q\) on top ([station 3](#s3))
+= \(\frac1{s+p}\leftrightarrow e^{-pt}\)；\(\sin\) 的分子要是 \(q\)（[第 3 站](#s3)）
+
+\(H(t-c)\,h(t-c)\): shift every \(t\), and rewrite \(g(t)\) as a function of \(t-c\) first ([station 4](#s4))
+= \(H(t-c)\,h(t-c)\)：每个 \(t\) 都要平移，而且先把 \(g(t)\) 改写成 \(t-c\) 的函数（[第 4 站](#s4)）
+
+kick in a second-order equation: \(y'\) jumps, \(y\) does not ([station 4](#s4))
+= 二阶方程里的冲击：\(y'\) 跳，\(y\) 不跳（[第 4 站](#s4)）
+
+\(c_0\) separately; \(b_n=-2\,\mathrm{Im}\,c_n\); \(2\,\mathrm{Re}\) when pairing ([station 5](#s5))
+= \(c_0\) 单独算；\(b_n=-2\,\mathrm{Im}\,c_n\)；配对时是 \(2\,\mathrm{Re}\)（[第 5 站](#s5)）
+
+“\(B\ne0\) for a nonzero solution, so \(\sin k\pi=0\)” ([station 6](#s6))
+= “要得到非零解，\(B\ne0\)，所以 \(\sin k\pi=0\)”（[第 6 站](#s6)）
+
+wave: \(u_t(x,0)\) matches \(b_n\,vk_n\); insulated ends include \(n=0\) ([station 6](#s6))
+= 波动方程：\(u_t(x,0)\) 对应的系数是 \(b_n\,vk_n\)；两端绝热时要包括 \(n=0\)（[第 6 站](#s6)）
+
+constant term \(\frac{a_0}2\); at a jump the series gives the average ([station 7](#s7))
+= 常数项是 \(\frac{a_0}2\)；在跳跃点，级数给出平均值（[第 7 站](#s7)）
+
+the \(x^0\) equation in power series ([station 8](#s8))
+= 幂级数里，别忘了 \(x^0\) 的方程（[第 8 站](#s8)）
+
+divide by the coefficient of \(y''\) before variation of parameters ([station 9](#s9))
+= 用参数变易法之前，先除以 \(y''\) 的系数（[第 9 站](#s9)）
+
+initial values go on \(y_h+y_p\); overlap ⇒ multiply by \(t\) ([station 10](#s10))
+= 初值代进 \(y_h+y_p\)；重叠 ⇒ 乘 \(t\)（[第 10 站](#s10)）
+
+Skills checklist
+= 能力清单
+
+**On the official sheet (stations 1–5)**
+= **公式表上的内容（第 1–5 站）**
+
+**Earlier tools, not on the sheet (stations 6–12)**
+= **前面的工具，表上没有（第 6–12 站）**
+
+In the exam room
+= 在考场上
+
+five habits
+= 五个习惯
+
+read every problem first; start with the one you are surest of
+= 先把所有题目读一遍；从最有把握的一道开始
+
+for each part: method and reason → transformed equation → solve → check
+= 每一问：方法和理由 → 变换后的方程 → 求解 → 检查
+
+keep exact answers (\(\pi\), \(e\), fractions); simplify with Euler's formula
+= 答案保留精确值（\(\pi\)、\(e\)、分数）；用欧拉公式化简
+
+stuck on a part? write “assume the answer to (a) is …” and continue: the later parts still show your method
+= 某一问卡住了？写一句“assume the answer to (a) is …”（假设 (a) 的结果是 …），然后继续：后面几问仍然能看出你会用方法
+
+last minutes: re-check initial values and limits, not new computations
+= 最后几分钟：再检查一遍初值和极限，不要开始新的计算
+
+without the sheet, then with it
+= 先不看公式表，再看着公式表
+
+Using only the lines of the sheet, derive \(\mathcal L[1]\), \(\mathcal L[e^{at}]\), \(\mathcal L[t]\) and \(\mathcal L[t\,e^{at}]\).
+= 只用公式表上的那几行，推出 \(\mathcal L[1]\)、\(\mathcal L[e^{at}]\)、\(\mathcal L[t]\) 和 \(\mathcal L[t\,e^{at}]\)。
+
+rules · ★
+= 性质 · ★
+
+\(\mathcal L[1]=\frac1s\): the cosine line with \(\omega=0\).
+= \(\mathcal L[1]=\frac1s\)：余弦那一行令 \(\omega=0\)。
+
+\(\mathcal L[e^{at}]=\frac1{s-a}\): the first shift with \(f=1\).
+= \(\mathcal L[e^{at}]=\frac1{s-a}\)：第一平移，取 \(f=1\)。
+
+\(\mathcal L[t]=\frac1{s^2}\): put \(y=t\) into \(\mathcal L[y']=s\mathcal L[y]-y(0)\). This gives \(\frac1s=s\,\mathcal L[t]\).
+= \(\mathcal L[t]=\frac1{s^2}\)：在 \(\mathcal L[y']=s\mathcal L[y]-y(0)\) 里代入 \(y=t\)，得到 \(\frac1s=s\,\mathcal L[t]\)。
+
+\(\mathcal L[t\,e^{at}]=\frac1{(s-a)^2}\): the first shift of the last line.
+= \(\mathcal L[t\,e^{at}]=\frac1{(s-a)^2}\)：对上一行用第一平移。
+
+\(\hat f(y)=\frac4{4+y^2}\). Without finding \(f\): what is \(\int f\,dx\)? What are the transforms of \(f(x-1)\) and \(f'\)?
+= \(\hat f(y)=\frac4{4+y^2}\)。不求出 \(f\)，直接回答：\(\int f\,dx\) 是多少？\(f(x-1)\) 和 \(f'\) 的变换是什么？
+
+\(\displaystyle f(x-1)\to\frac{4e^{-iy}}{4+y^2}\), and \(\displaystyle f'\to\frac{4iy}{4+y^2}\).
+= \(\displaystyle f(x-1)\to\frac{4e^{-iy}}{4+y^2}\)，\(\displaystyle f'\to\frac{4iy}{4+y^2}\)。
+
+(This \(f\) is \(e^{-2|x|}\), and indeed \(\int e^{-2|x|}dx=1\).)
+= （这个 \(f\) 就是 \(e^{-2|x|}\)，而且确实有 \(\int e^{-2|x|}dx=1\)。）
+
+\(2y''+8y=6\,\delta(t-1)\), \(y(0)=y'(0)=0\). By how much do \(y\) and \(y'\) jump at \(t=1\)? Write \(y\).
+= \(2y''+8y=6\,\delta(t-1)\)，\(y(0)=y'(0)=0\)。在 \(t=1\) 处，\(y\) 和 \(y'\) 各跳多少？写出 \(y\)。
+
+fact 16 · ★★
+= 第 16 条 · ★★
+
+Integrate the equation across \(t=1\): \(2\,\Delta y'=6\), so \(y'\) jumps by 3. \(y\) does not jump.
+= 把方程从 \(t=1\) 的左边积分到右边：\(2\,\Delta y'=6\)，所以 \(y'\) 跳 3。\(y\) 不跳。
+
+After the kick the motion is free with \(\omega=2\), \(y(1)=0\), \(y'(1)=3\):
+= 冲击之后是自由运动，\(\omega=2\)，\(y(1)=0\)，\(y'(1)=3\)：
+
+// ---------- Mock final 1: the whole course ----------
+
+Mock final 1: the whole course
+= 模拟期末 1：整门课
+
+50 points · 模拟期末 1
+= 50 分
+
+How to use this paper
+= 这份卷子怎么用
+
+written before the real final
+= 写于真正的期末考试之前
+
+The problems are new. Their form and their points follow the two midterms and the last homework. Give yourself the time of a real exam, write every step, and then open the answers. *(+1)* marks what earns a point.
+= 题目都是新的，形式和分值仿照两次期中考试和最后一次作业。按真实考试的时间来做，写出每一步，然后再打开答案。*(+1)* 标出得分的地方。
+
+The paper
+= 试卷
+
+**Problem 1 (10 points). Fourier transform and heat on a line** Let \(f(x)=e^{-|x|}\), and \(\hat f(y)=\int_{-\infty}^{\infty}f(x)e^{-ixy}dx\).
+= **第 1 题（10 分）。傅里叶变换和整条直线上的热方程** 设 \(f(x)=e^{-|x|}\)，\(\hat f(y)=\int_{-\infty}^{\infty}f(x)e^{-ixy}dx\)。
+
+10 points
+= 10 分
+
+**(a)** *(3)* Compute \(\hat f(y)\) from the definition.
+= **(a)** *(3)* 按定义计算 \(\hat f(y)\)。
+
+**(b)** *(2)* Show that \(f''=f-2\delta(x)\), and use \(\widehat{f''}=(iy)^2\hat f\) to check (a).
+= **(b)** *(2)* 证明 \(f''=f-2\delta(x)\)，并用 \(\widehat{f''}=(iy)^2\hat f\) 检查 (a)。
+
+**(c)** *(4)* Solve \(u_t=u_{xx}\) on \(\mathbb R\) with \(u(x,0)=e^{-x^2/2}\): find \(\hat u(y,t)\), then \(u(x,t)\). When is \(u(0,t)=\frac12u(0,0)\)?
+= **(c)** *(4)* 在 \(\mathbb R\) 上解 \(u_t=u_{xx}\)，\(u(x,0)=e^{-x^2/2}\)：先求 \(\hat u(y,t)\)，再求 \(u(x,t)\)。什么时候 \(u(0,t)=\frac12u(0,0)\)？
+
+**(d)** *(1)* Find \(\int_{-\infty}^{\infty}u(x,t)\,dx\) for this \(u\). Does it depend on \(t\)?
+= **(d)** *(1)* 对这个 \(u\)，求 \(\int_{-\infty}^{\infty}u(x,t)\,dx\)。它和 \(t\) 有关吗？
+
+(a) *(+1)* split at 0; *(+1)* both integrals with the reason the terms at \(\pm\infty\) vanish; *(+1)* combine
+= (a) *(+1)* 在 0 处拆开；*(+1)* 两个积分，并说明 \(\pm\infty\) 处的项为什么是 0；*(+1)* 合并
+
+(b) *(+1)* \(f'=-\mathrm{sgn}(x)e^{-|x|}\) jumps from \(+1\) to \(-1\) at 0 (\(J=-2\)), and \(f''=e^{-|x|}\) away from 0, so \(f''=f-2\delta\)
+= (b) *(+1)* \(f'=-\mathrm{sgn}(x)e^{-|x|}\) 在 0 处从 \(+1\) 跳到 \(-1\)（\(J=-2\)），在 0 以外 \(f''=e^{-|x|}\)，所以 \(f''=f-2\delta\)
+
+(d) *(+1)* \(\int u\,dx=\hat u(0,t)=\sqrt{2\pi}\), independent of \(t\)
+= (d) *(+1)* \(\int u\,dx=\hat u(0,t)=\sqrt{2\pi}\)，和 \(t\) 无关
+
+**Problem 2 (12 points). A damped oscillator, \(y''+2y'+5y=F(t)\)**
+= **第 2 题（12 分）。阻尼振子，\(y''+2y'+5y=F(t)\)**
+
+12 points
+= 12 分
+
+**(a)** *(3)* \(F=0\), \(y(0)=0\), \(y'(0)=2\): solve with the Laplace transform and compare with the characteristic equation.
+= **(a)** *(3)* \(F=0\)，\(y(0)=0\)，\(y'(0)=2\)：用拉普拉斯变换求解，并和特征方程的结果比较。
+
+**(b)** *(4)* \(F=5H(t-1)\), \(y(0)=y'(0)=0\): find \(y(t)\). What is \(y\) for \(t\lt1\)? Find \(\lim_{t\to\infty}y\) and check it against the equation.
+= **(b)** *(4)* \(F=5H(t-1)\)，\(y(0)=y'(0)=0\)：求 \(y(t)\)。\(t\lt1\) 时 \(y\) 是什么？求 \(\lim_{t\to\infty}y\)，并用方程检查。
+
+**(c)** *(3)* \(F=\delta(t-1)\), \(y(0)=y'(0)=0\): find \(y(t)\) and the jumps of \(y\) and \(y'\) at \(t=1\).
+= **(c)** *(3)* \(F=\delta(t-1)\)，\(y(0)=y'(0)=0\)：求 \(y(t)\)，以及 \(t=1\) 处 \(y\) 和 \(y'\) 的跳跃。
+
+**(d)** *(2)* Write \(r(t)=t\) for \(0\le t\lt2\), \(r(t)=2\) for \(t\ge2\) using \(H\), and find \(\mathcal L[r]\).
+= **(d)** *(2)* 当 \(0\le t\lt2\) 时 \(r(t)=t\)，当 \(t\ge2\) 时 \(r(t)=2\)。用 \(H\) 写出这个函数，并求 \(\mathcal L[r]\)。
+
+(a) *(+1)* \((s^2+2s+5)Y=2\); *(+1)* \(\displaystyle Y=\frac{2}{(s+1)^2+4}\) ⇒ \(y=e^{-t}\sin2t\); *(+1)* roots \(-1\pm2i\) give \(e^{-t}(c_1\cos2t+c_2\sin2t)\), and the initial values give the same \(y\)
+= (a) *(+1)* \((s^2+2s+5)Y=2\)；*(+1)* \(\displaystyle Y=\frac{2}{(s+1)^2+4}\) ⇒ \(y=e^{-t}\sin2t\)；*(+1)* 特征根 \(-1\pm2i\) 给出 \(e^{-t}(c_1\cos2t+c_2\sin2t)\)，代入初值得到同一个 \(y\)
+
+*(+1)* as in [problem 3.2](#s3-c5):
+= *(+1)* 和[练习 3.2](#s3-c5) 一样：
+
+*(+1)* \(y=H(t-1)\,h(t-1)\): \(y=0\) for \(t\lt1\)
+= *(+1)* \(y=H(t-1)\,h(t-1)\)：\(t\lt1\) 时 \(y=0\)
+
+*(+1)* \(y\to1\); check: \(y''=y'=0\) gives \(5y=5\)
+= *(+1)* \(y\to1\)；检查：令 \(y''=y'=0\)，得 \(5y=5\)
+
+(c) *(+1)* transform and split:
+= (c) *(+1)* 做变换，再拆开：
+
+*(+1)* \(g(t)=\frac12e^{-t}\sin2t\): \(g(0)=0\) ⇒ \(y\) continuous; *(+1)* \(g'(0)=1\) ⇒ \(y'\) jumps by 1
+= *(+1)* \(g(t)=\frac12e^{-t}\sin2t\)：\(g(0)=0\) ⇒ \(y\) 连续；*(+1)* \(g'(0)=1\) ⇒ \(y'\) 跳 1
+
+**Problem 3 (10 points). Complex Fourier series** Let \(f(x)=x^2\) on \([-\pi,\pi]\), extended with period \(2\pi\).
+= **第 3 题（10 分）。复傅里叶级数** 设在 \([-\pi,\pi]\) 上 \(f(x)=x^2\)，按周期 \(2\pi\) 延拓。
+
+**(a)** *(4)* Find \(c_0\) and \(c_n\) for \(n\ne0\).
+= **(a)** *(4)* 求 \(c_0\)，以及 \(n\ne0\) 时的 \(c_n\)。
+
+**(b)** *(3)* Write the series in real form, and use \(x=\pi\) to find \(\sum_{n\ge1}\frac1{n^2}\).
+= **(b)** *(3)* 把级数写成实数形式，再用 \(x=\pi\) 求 \(\sum_{n\ge1}\frac1{n^2}\)。
+
+**(c)** *(3)* On a ring, \(u_t=u_{xx}\) with \(u(x,0)=x^2\). Find \(u(x,t)\), \(\lim_{t\to\infty}u\), and the slowest-decaying term.
+= **(c)** *(3)* 在环上，\(u_t=u_{xx}\)，\(u(x,0)=x^2\)。求 \(u(x,t)\)、\(\lim_{t\to\infty}u\) 和衰减最慢的项。
+
+(a) *(+1)* \(c_0=\frac1{2\pi}\int_{-\pi}^{\pi}x^2dx=\frac{\pi^2}3\); *(+1)* even ⇒ \(c_n=\frac1\pi\int_0^\pi x^2\cos nx\,dx\)
+= (a) *(+1)* \(c_0=\frac1{2\pi}\int_{-\pi}^{\pi}x^2dx=\frac{\pi^2}3\)；*(+1)* 偶函数 ⇒ \(c_n=\frac1\pi\int_0^\pi x^2\cos nx\,dx\)
+
+*(+2)* by parts twice, \(\int_0^\pi x^2\cos nx\,dx=\frac{2\pi(-1)^n}{n^2}\):
+= *(+2)* 分部积分两次，\(\int_0^\pi x^2\cos nx\,dx=\frac{2\pi(-1)^n}{n^2}\)：
+
+(b) *(+1)* \(c_{-n}=c_n\) real ⇒ pair to \(2c_n\cos nx\):
+= (b) *(+1)* \(c_{-n}=c_n\) 是实数 ⇒ 配对得到 \(2c_n\cos nx\)：
+
+*(+1)* at \(x=\pi\) the extension is continuous (value \(\pi^2\)); *(+1)* \(\cos n\pi=(-1)^n\):
+= *(+1)* 在 \(x=\pi\)，延拓是连续的（值为 \(\pi^2\)）；*(+1)* \(\cos n\pi=(-1)^n\)：
+
+(c) *(+1)* each mode times \(e^{-n^2t}\):
+= (c) *(+1)* 每个模态乘 \(e^{-n^2t}\)：
+
+*(+1)* \(u\to\frac{\pi^2}3\), the average of \(x^2\); *(+1)* slowest: \(-4e^{-t}\cos x\)
+= *(+1)* \(u\to\frac{\pi^2}3\)，也就是 \(x^2\) 的平均值；*(+1)* 衰减最慢的项：\(-4e^{-t}\cos x\)
+
+**Problem 4 (8 points). Heat on an interval** \(u_t=4u_{xx}\), \(0\lt x\lt\pi\), \(u(0,t)=u(\pi,t)=0\), \(u(x,0)=1\).
+= **第 4 题（8 分）。区间上的热方程** \(u_t=4u_{xx}\)，\(0\lt x\lt\pi\)，\(u(0,t)=u(\pi,t)=0\)，\(u(x,0)=1\)。
+
+8 points
+= 8 分
+
+**(a)** *(3)* Separate variables and find \(X_n\), \(T_n\); justify the values of \(k\).
+= **(a)** *(3)* 分离变量，求出 \(X_n\)、\(T_n\)；说明 \(k\) 为什么只能取这些值。
+
+**(b)** *(3)* Find \(u(x,t)\).
+= **(b)** *(3)* 求 \(u(x,t)\)。
+
+**(c)** *(2)* Find \(\lim_{t\to\infty}u\) and approximate \(u(\frac\pi2,t)\) for large \(t\).
+= **(c)** *(2)* 求 \(\lim_{t\to\infty}u\)，并写出 \(u(\frac\pi2,t)\) 在 \(t\) 很大时的近似式。
+
+(a) *(+1)* \(u=XT\): \(\frac{T'}{4T}=\frac{X''}{X}=-k^2\) (each side depends on one variable only)
+= (a) *(+1)* \(u=XT\)：\(\frac{T'}{4T}=\frac{X''}{X}=-k^2\)（每一边只和一个变量有关）
+
+*(+1)* \(X=A\cos kx+B\sin kx\); \(X(0)=0\) ⇒ \(A=0\); \(X(\pi)=B\sin k\pi=0\) with \(B\ne0\) for a nonzero solution ⇒ \(k=n\)
+= *(+1)* \(X=A\cos kx+B\sin kx\)；\(X(0)=0\) ⇒ \(A=0\)；\(X(\pi)=B\sin k\pi=0\)，非零解要求 \(B\ne0\) ⇒ \(k=n\)
+
+*(+2)* \(b_n=\frac4{\pi n}\) for odd \(n\), 0 for even \(n\):
+= *(+2)* \(n\) 为奇数时 \(b_n=\frac4{\pi n}\)，\(n\) 为偶数时等于 0：
+
+\[u=\frac4\pi\sum_{n\text{ odd}}\frac{e^{-4n^2t}\sin nx}{n}\]
+= \[u=\frac4\pi\sum_{n\text{ 为奇数}}\frac{e^{-4n^2t}\sin nx}{n}\]
+
+(c) *(+1)* \(u\to0\), the temperature of the ends; *(+1)* \(u(\frac\pi2,t)\approx\frac4\pi e^{-4t}\) (the \(n=1\) term dominates)
+= (c) *(+1)* \(u\to0\)，也就是两端的温度；*(+1)* \(u(\frac\pi2,t)\approx\frac4\pi e^{-4t}\)（\(n=1\) 的项起主导作用）
+
+**Problem 5 (10 points). Systems and resonance**
+= **第 5 题（10 分）。方程组和共振**
+
+**(a)** *(2)* Write \(x''+2x'-3x=0\) as a system for \((x,v)\), \(v=x'\).
+= **(a)** *(2)* 把 \(x''+2x'-3x=0\) 写成关于 \((x,v)\) 的方程组，\(v=x'\)。
+
+**(b)** *(3)* Find the eigenvalues, eigenvectors and the general solution.
+= **(b)** *(3)* 求特征值、特征向量和通解。
+
+**(c)** *(2)* Classify the origin and describe the phase portrait.
+= **(c)** *(2)* 给原点分类，并描述相图。
+
+**(d)** *(1)* For \(x''+2x'-3x=3\), find the equilibrium in the \((x,v)\)-plane.
+= **(d)** *(1)* 对 \(x''+2x'-3x=3\)，求 \((x,v)\) 平面上的平衡点。
+
+**(e)** *(2)* Find a particular solution of \(y''+y=\cos t\). Are the solutions bounded?
+= **(e)** *(2)* 求 \(y''+y=\cos t\) 的一个特解。解有界吗？
+
+*(+1)* general solution:
+= *(+1)* 通解：
+
+(c) *(+1)* real eigenvalues of opposite sign ⇒ saddle, unstable; *(+1)* outward along \(v=x\), inward along \(v=-3x\); other trajectories come in parallel to \(v=-3x\) and leave parallel to \(v=x\); they move right where \(v\gt0\)
+= (c) *(+1)* 实特征值，异号 ⇒ 鞍点，不稳定；*(+1)* 沿 \(v=x\) 向外，沿 \(v=-3x\) 向内；其他轨线平行于 \(v=-3x\) 进来，平行于 \(v=x\) 离开；在 \(v\gt0\) 的地方向右走
+
+(d) *(+1)* constant \(x_p\): \(-3x_p=3\), \(x_p=-1\); equilibrium \((-1,0)\)
+= (d) *(+1)* 常数解 \(x_p\)：\(-3x_p=3\)，\(x_p=-1\)；平衡点是 \((-1,0)\)
+
+(e) *(+1)* resonance (\(\pm i\) are roots): \(y_p=\frac t2\sin t\); *(+1)* unbounded, since the amplitude \(\frac t2\) grows
+= (e) *(+1)* 共振（\(\pm i\) 是特征根）：\(y_p=\frac t2\sin t\)；*(+1)* 无界，因为振幅 \(\frac t2\) 一直增长
+
+Results worth keeping
+= 值得记住的结果
+
+after you have checked your answers
+= 对完答案以后再看
+
+Fourier and heat
+= 傅里叶和热方程
+
+\(\hat f=\frac2{1+y^2}\), and \(f''=f-2\delta(x)\)
+= \(\hat f=\frac2{1+y^2}\)，并且 \(f''=f-2\delta(x)\)
+
+heat from \(e^{-x^2/2}\)
+= 热方程，初值 \(e^{-x^2/2}\)
+
+\(x^2\) on \([-\pi,\pi]\)
+= \([-\pi,\pi]\) 上的 \(x^2\)
+
+\(c_0=\frac{\pi^2}3\), \(c_n=\frac{2(-1)^n}{n^2}\), and so \(\sum\frac1{n^2}=\frac{\pi^2}6\)
+= \(c_0=\frac{\pi^2}3\)，\(c_n=\frac{2(-1)^n}{n^2}\)，于是 \(\sum\frac1{n^2}=\frac{\pi^2}6\)
+
+rod that starts at 1, ends held at 0
+= 开始时温度为 1 的杆，两端保持 0
+
+\(\frac4\pi\sum\frac1n\,e^{-4n^2t}\sin nx\) over odd \(n\), for \(u_t=4u_{xx}\)
+= \(\frac4\pi\sum\frac1n\,e^{-4n^2t}\sin nx\)，对奇数 \(n\) 求和；方程是 \(u_t=4u_{xx}\)
+
+Oscillators
+= 振子
+
+step \(5H(t-1)\) into \(y''+2y'+5y\)
+= 阶跃 \(5H(t-1)\) 作用在 \(y''+2y'+5y\) 上
+
+\(h(t-1)\,H(t-1)\) with \(h=1-e^{-t}(\cos2t+\frac12\sin2t)\)
+= \(h(t-1)\,H(t-1)\)，其中 \(h=1-e^{-t}(\cos2t+\frac12\sin2t)\)
+
+kick \(\delta(t-1)\) into the same
+= 冲击 \(\delta(t-1)\) 作用在同一个振子上
+
+\(y_p=\frac t2\sin t\): resonance
+= \(y_p=\frac t2\sin t\)：共振
+
+// ---------- Mock final 2: the topics of the sheet ----------
+
+Mock final 2: the topics of the sheet
+= 模拟期末 2：公式表上的内容
+
+50 points · 模拟期末 2
+= 50 分
+
+**Problem 1 (10 points). Fourier transform and heat on a line** Let \(f(x)=e^{-x}\) for \(x\ge0\) and \(f(x)=0\) for \(x\lt0\).
+= **第 1 题（10 分）。傅里叶变换和整条直线上的热方程** 当 \(x\ge0\) 时 \(f(x)=e^{-x}\)，当 \(x\lt0\) 时 \(f(x)=0\)。
+
+**(b)** *(2)* Show that \(f'=-f+\delta(x)\), and use the derivative rule to check (a).
+= **(b)** *(2)* 证明 \(f'=-f+\delta(x)\)，并用求导规则检查 (a)。
+
+**(c)** *(4)* Solve \(u_t=2u_{xx}\) on \(\mathbb R\) with \(u(x,0)=e^{-x^2/4}\): find \(\hat u(y,t)\) and \(u(x,t)\). When is \(u(0,t)=\frac13\)?
+= **(c)** *(4)* 在 \(\mathbb R\) 上解 \(u_t=2u_{xx}\)，\(u(x,0)=e^{-x^2/4}\)：求 \(\hat u(y,t)\) 和 \(u(x,t)\)。什么时候 \(u(0,t)=\frac13\)？
+
+**(d)** *(1)* Find the total heat \(\int_{-\infty}^{\infty}u\,dx\).
+= **(d)** *(1)* 求总热量 \(\int_{-\infty}^{\infty}u\,dx\)。
+
+(a) *(+1)* \(\hat f=\int_0^\infty e^{-(1+iy)x}dx\); *(+1)* the term at \(\infty\) vanishes since \(|e^{-(1+iy)x}|=e^{-x}\); *(+1)* \(\displaystyle \hat f(y)=\frac1{1+iy}\)
+= (a) *(+1)* \(\hat f=\int_0^\infty e^{-(1+iy)x}dx\)；*(+1)* \(\infty\) 处的项为 0，因为 \(|e^{-(1+iy)x}|=e^{-x}\)；*(+1)* \(\displaystyle \hat f(y)=\frac1{1+iy}\)
+
+(b) *(+1)* \(f\) jumps by \(+1\) at 0 and \(f'=-e^{-x}\) for \(x\gt0\), so \(f'=-f+\delta(x)\)
+= (b) *(+1)* \(f\) 在 0 处跳 \(+1\)，\(x\gt0\) 时 \(f'=-e^{-x}\)，所以 \(f'=-f+\delta(x)\)
+
+(d) *(+1)* \(\int u\,dx=\hat u(0,t)=2\sqrt\pi\), constant in \(t\)
+= (d) *(+1)* \(\int u\,dx=\hat u(0,t)=2\sqrt\pi\)，不随 \(t\) 变
+
+**Problem 2 (10 points). The Laplace transform** Solve \(y''+3y'+2y=6e^t\), \(y(0)=y'(0)=0\).
+= **第 2 题（10 分）。拉普拉斯变换** 解 \(y''+3y'+2y=6e^t\)，\(y(0)=y'(0)=0\)。
+
+**(a)** *(2)* Derive \(\mathcal L[e^{at}]\) from the formula sheet.
+= **(a)** *(2)* 从公式表推出 \(\mathcal L[e^{at}]\)。
+
+**(b)** *(2)* Transform the equation and solve for \(\mathcal L[y]\).
+= **(b)** *(2)* 对方程做变换，解出 \(\mathcal L[y]\)。
+
+**(c)** *(4)* Use partial fractions to find \(y(t)\).
+= **(c)** *(4)* 用部分分式求 \(y(t)\)。
+
+**(d)** *(2)* Check: the initial values, and the particular solution \(Ae^t\) from undetermined coefficients.
+= **(d)** *(2)* 检查：初值，以及用待定系数法得到的特解 \(Ae^t\)。
+
+(a) *(+1)* \(\mathcal L[1]=\mathcal L[\cos0t]=\frac s{s^2}=\frac1s\); *(+1)* first shift with \(f=1\): \(\mathcal L[e^{at}]=\frac1{s-a}\)
+= (a) *(+1)* \(\mathcal L[1]=\mathcal L[\cos0t]=\frac s{s^2}=\frac1s\)；*(+1)* 第一平移，取 \(f=1\)：\(\mathcal L[e^{at}]=\frac1{s-a}\)
+
+(c) *(+2)* cover-up at \(s=1,-1,-2\): \(A=\frac6{2\cdot3}=1\), \(B=\frac6{(-2)(1)}=-3\), \(C=\frac6{(-3)(-1)}=2\)
+= (c) *(+2)* 在 \(s=1,-1,-2\) 处用遮盖法：\(A=\frac6{2\cdot3}=1\)，\(B=\frac6{(-2)(1)}=-3\)，\(C=\frac6{(-3)(-1)}=2\)
+
+*(+2)* by (a):
+= *(+2)* 由 (a)：
+
+**Answer:** \(y=e^t-3e^{-t}+2e^{-2t}\)
+= **答案：** \(y=e^t-3e^{-t}+2e^{-2t}\)
+
+(d) *(+1)* \(y(0)=1-3+2=0\), \(y'(0)=1+3-4=0\); *(+1)* \(Ae^t\): \(A(1+3+2)=6\), \(A=1\); the other two terms solve the homogeneous equation (roots \(-1,-2\))
+= (d) *(+1)* \(y(0)=1-3+2=0\)，\(y'(0)=1+3-4=0\)；*(+1)* \(Ae^t\)：\(A(1+3+2)=6\)，\(A=1\)；另外两项是齐次方程的解（特征根 \(-1,-2\)）
+
+**Problem 3 (12 points). A pulse and a kick** \(y''+2y'+10y=F(t)\), \(y(0)=y'(0)=0\).
+= **第 3 题（12 分）。一个脉冲和一次冲击** \(y''+2y'+10y=F(t)\)，\(y(0)=y'(0)=0\)。
+
+**(a)** *(5)* \(F=10\) for \(1\le t\lt2\), \(F=0\) otherwise. Write \(F\) with \(H\), find \(y\), and describe \(y\) on \([0,1)\), \([1,2)\) and \(t\ge2\).
+= **(a)** *(5)* 当 \(1\le t\lt2\) 时 \(F=10\)，其他时候 \(F=0\)。用 \(H\) 写出 \(F\)，求 \(y\)，并描述 \(y\) 在 \([0,1)\)、\([1,2)\) 和 \(t\ge2\) 上的变化。
+
+**(b)** *(4)* \(F=3\,\delta(t-1)\): find \(y\) and the jumps of \(y\) and \(y'\) at \(t=1\).
+= **(b)** *(4)* \(F=3\,\delta(t-1)\)：求 \(y\)，以及 \(t=1\) 处 \(y\) 和 \(y'\) 的跳跃。
+
+**(c)** *(3)* Use \(H'=\delta\) to explain why the answer to (b) is \(\frac3{10}h'(t-1)\,H(t-1)\), where \(H(t-1)\,h(t-1)\) is the response to \(10H(t-1)\) found in (a). Check it.
+= **(c)** *(3)* 用 \(H'=\delta\) 解释：为什么 (b) 的答案是 \(\frac3{10}h'(t-1)\,H(t-1)\)？这里 \(H(t-1)\,h(t-1)\) 是 (a) 里求出的对 \(10H(t-1)\) 的响应。再验证一下。
+
+(a) *(+1)* \(F=10\big[H(t-1)-H(t-2)\big]\); *(+1)* transform:
+= (a) *(+1)* \(F=10\big[H(t-1)-H(t-2)\big]\)；*(+1)* 做变换：
+
+*(+1)* partial fractions, completing the square:
+= *(+1)* 部分分式，配方：
+
+*(+1)* second shift:
+= *(+1)* 第二平移：
+
+*(+1)* \(y=0\) on \([0,1)\); on \([1,2)\) it rises toward 1 with a damped wiggle; for \(t\ge2\), \(y=h(t-1)-h(t-2)\to0\)
+= *(+1)* 在 \([0,1)\) 上 \(y=0\)；在 \([1,2)\) 上它升向 1，同时带着衰减的小振动；\(t\ge2\) 时 \(y=h(t-1)-h(t-2)\to0\)
+
+(b) *(+1)* \(\displaystyle \mathcal L[y]=e^{-s}\cdot\frac{3}{(s+1)^2+9}\); *(+1)* shifts:
+= (b) *(+1)* \(\displaystyle \mathcal L[y]=e^{-s}\cdot\frac{3}{(s+1)^2+9}\)；*(+1)* 用平移公式：
+
+*(+2)* at \(t=1\): \(y\) continuous (\(\sin0=0\)); \(y'\) jumps from 0 to 3, the kick divided by the coefficient 1 of \(y''\)
+= *(+2)* 在 \(t=1\)：\(y\) 连续（\(\sin0=0\)）；\(y'\) 从 0 跳到 3，也就是冲击的强度除以 \(y''\) 的系数 1
+
+(c) *(+1)* the equation is linear with constant coefficients and \(\delta(t-1)=\frac{d}{dt}H(t-1)\), so the response to \(3\delta\) is 3 times the derivative of the response to \(H(t-1)\), which is \(\frac1{10}H(t-1)\,h(t-1)\)
+= (c) *(+1)* 方程是线性的，系数是常数，而且 \(\delta(t-1)=\frac{d}{dt}H(t-1)\)。对 \(H(t-1)\) 的响应是 \(\frac1{10}H(t-1)\,h(t-1)\)，所以对 \(3\delta\) 的响应就是它的导数的 3 倍
+
+*(+2)* \(h'(t)=\frac{10}3e^{-t}\sin3t\), so \(\frac3{10}h'(t-1)=e^{-(t-1)}\sin3(t-1)\): the same as (b) ✓
+= *(+2)* \(h'(t)=\frac{10}3e^{-t}\sin3t\)，所以 \(\frac3{10}h'(t-1)=e^{-(t-1)}\sin3(t-1)\)：和 (b) 一样 ✓
+
+**Problem 4 (6 points). \(H\) and \(\delta\)**
+= **第 4 题（6 分）。\(H\) 和 \(\delta\)**
+
+6 points
+= 6 分
+
+**(a)** *(2)* Compute \(\int_{-\infty}^{\infty}(t^2+3t)\,\delta(t+1)\,dt\) and \(\int_0^5e^t\,\delta(t-7)\,dt\).
+= **(a)** *(2)* 计算 \(\int_{-\infty}^{\infty}(t^2+3t)\,\delta(t+1)\,dt\) 和 \(\int_0^5e^t\,\delta(t-7)\,dt\)。
+
+**(b)** *(2)* \(g=4\) for \(0\le t\lt3\), \(g=t+1\) for \(t\ge3\). Write \(g\) with \(H\) and find \(\mathcal L[g]\).
+= **(b)** *(2)* 当 \(0\le t\lt3\) 时 \(g=4\)，当 \(t\ge3\) 时 \(g=t+1\)。用 \(H\) 写出 \(g\)，并求 \(\mathcal L[g]\)。
+
+**(c)** *(2)* Compute \(\mathcal L[H(t-c)]\), \(c\ge0\), from the definition and check it with the second shift rule.
+= **(c)** *(2)* 设 \(c\ge0\)，按定义计算 \(\mathcal L[H(t-c)]\)，再用第二平移公式检查。
+
+(a) *(+1)* the spike is at \(t=-1\): \(1-3=-2\); *(+1)* the spike at 7 is outside \([0,5]\): \(0\)
+= (a) *(+1)* 尖峰在 \(t=-1\)：\(1-3=-2\)；*(+1)* 尖峰在 7，落在 \([0,5]\) 外面：\(0\)
+
+(b) *(+1)* add the difference from \(t=3\) on:
+= (b) *(+1)* 从 \(t=3\) 起加上差值：
+
+*(+1)* \(\displaystyle \mathcal L[g]=\frac4s+\frac{e^{-3s}}{s^2}\) (second shift with \(f=t\), \(\mathcal L[t]=\frac1{s^2}\))
+= *(+1)* \(\displaystyle \mathcal L[g]=\frac4s+\frac{e^{-3s}}{s^2}\)（第二平移，取 \(f=t\)，\(\mathcal L[t]=\frac1{s^2}\)）
+
+(c) *(+1)* \(\displaystyle \int_c^\infty e^{-st}dt=\frac{e^{-cs}}s\) for \(s\gt0\); *(+1)* second shift with \(f=1\): \(e^{-cs}\mathcal L[1]=\frac{e^{-cs}}s\) ✓
+= (c) *(+1)* \(s\gt0\) 时 \(\displaystyle \int_c^\infty e^{-st}dt=\frac{e^{-cs}}s\)；*(+1)* 第二平移，取 \(f=1\)：\(e^{-cs}\mathcal L[1]=\frac{e^{-cs}}s\) ✓
+
+**Problem 5 (12 points). Complex Fourier series** \(f=1\) for \(0\lt x\lt\pi\), \(f=0\) for \(-\pi\lt x\lt0\), period \(2\pi\).
+= **第 5 题（12 分）。复傅里叶级数** 当 \(0\lt x\lt\pi\) 时 \(f=1\)，当 \(-\pi\lt x\lt0\) 时 \(f=0\)，周期是 \(2\pi\)。
+
+**(b)** *(3)* Write the real series. What does it give at \(x=0\)? Use \(x=\frac\pi2\) to find \(1-\frac13+\frac15-\dots\)
+= **(b)** *(3)* 写出实级数。它在 \(x=0\) 处给出什么？用 \(x=\frac\pi2\) 求 \(1-\frac13+\frac15-\dots\)
+
+**(c)** *(2)* Let \(g=1\) on \((0,\pi)\) and \(g=0\) elsewhere on \(\mathbb R\). Find \(\hat g\) and check \(c_n=\hat g(n)/2\pi\).
+= **(c)** *(2)* 设在 \((0,\pi)\) 上 \(g=1\)，在 \(\mathbb R\) 的其他地方 \(g=0\)。求 \(\hat g\)，并验证 \(c_n=\hat g(n)/2\pi\)。
+
+**(d)** *(3)* On a ring, \(u_t=u_{xx}\) with \(u(x,0)=f\). Find \(u\), \(\lim_{t\to\infty}u\), and the slowest-decaying term.
+= **(d)** *(3)* 在环上，\(u_t=u_{xx}\)，\(u(x,0)=f\)。求 \(u\)、\(\lim_{t\to\infty}u\) 和衰减最慢的项。
+
+(a) *(+1)* \(c_0=\frac1{2\pi}\int_0^\pi dx=\frac12\); *(+1)* for \(n\ne0\):
+= (a) *(+1)* \(c_0=\frac1{2\pi}\int_0^\pi dx=\frac12\)；*(+1)* \(n\ne0\) 时：
+
+*(+1)* \(e^{-in\pi}=(-1)^n\): \(\displaystyle c_n=\frac{1-(-1)^n}{2\pi in}\); *(+1)* odd \(n\): \(\displaystyle c_n=\frac1{\pi in}=-\frac{i}{\pi n}\); even \(n\ne0\): \(c_n=0\)
+= *(+1)* \(e^{-in\pi}=(-1)^n\)：\(\displaystyle c_n=\frac{1-(-1)^n}{2\pi in}\)；*(+1)* \(n\) 为奇数：\(\displaystyle c_n=\frac1{\pi in}=-\frac{i}{\pi n}\)；\(n\ne0\) 且为偶数：\(c_n=0\)
+
+(b) *(+1)* for odd \(n\), \(\displaystyle 2\,\mathrm{Re}\big(c_ne^{inx}\big)=\frac{2\sin nx}{\pi n}\):
+= (b) *(+1)* \(n\) 为奇数时，\(\displaystyle 2\,\mathrm{Re}\big(c_ne^{inx}\big)=\frac{2\sin nx}{\pi n}\)：
+
+\[f=\frac12+\frac2\pi\sum_{n\text{ odd}}\frac{\sin nx}{n}\]
+= \[f=\frac12+\frac2\pi\sum_{n\text{ 为奇数}}\frac{\sin nx}{n}\]
+
+*(+1)* \(x=0\) is a jump from 0 to 1: the series gives \(\frac12\), the average
+= *(+1)* \(x=0\) 是跳跃点，从 0 跳到 1：级数给出平均值 \(\frac12\)
+
+*(+1)* \(x=\frac\pi2\): \(\sin\frac{n\pi}2=1,-1,1,\dots\) for \(n=1,3,5,\dots\):
+= *(+1)* \(x=\frac\pi2\)：\(n=1,3,5,\dots\) 时 \(\sin\frac{n\pi}2=1,-1,1,\dots\)：
+
+so \(1-\frac13+\frac15-\dots=\frac\pi4\).
+= 所以 \(1-\frac13+\frac15-\dots=\frac\pi4\)。
+
+\[u=\frac12+\frac2\pi\sum_{n\text{ odd}}\frac{e^{-n^2t}\sin nx}{n}\]
+= \[u=\frac12+\frac2\pi\sum_{n\text{ 为奇数}}\frac{e^{-n^2t}\sin nx}{n}\]
+
+*(+1)* \(u\to\frac12\), the average (heat is conserved on the ring); *(+1)* slowest: \(\frac2\pi e^{-t}\sin x\)
+= *(+1)* \(u\to\frac12\)，也就是平均值（环上的热量守恒）；*(+1)* 衰减最慢的项：\(\frac2\pi e^{-t}\sin x\)
+
+Fourier
+= 傅里叶
+
+\(e^{-x}\) for \(x\ge0\)
+= \(e^{-x}\)，\(x\ge0\)
+
+\(\hat f=\frac1{1+iy}\), and \(f'=-f+\delta(x)\)
+= \(\hat f=\frac1{1+iy}\)，并且 \(f'=-f+\delta(x)\)
+
+heat \(u_t=2u_{xx}\) from \(e^{-x^2/4}\)
+= 热方程 \(u_t=2u_{xx}\)，初值 \(e^{-x^2/4}\)
+
+block on \((0,\pi)\)
+= \((0,\pi)\) 上的方块函数
+
+\(c_0=\frac12\), \(c_n=\frac1{\pi in}\) for odd \(n\), and so \(1-\frac13+\frac15-\cdots=\frac\pi4\)
+= \(c_0=\frac12\)，\(n\) 为奇数时 \(c_n=\frac1{\pi in}\)，于是 \(1-\frac13+\frac15-\cdots=\frac\pi4\)
+
+Laplace
+= 拉普拉斯
+
+pulse from 1 to 2
+= 从 1 到 2 的脉冲
+
+two steps: \(h(t-1)H(t-1)-h(t-2)H(t-2)\)
+= 两个阶跃：\(h(t-1)H(t-1)-h(t-2)H(t-2)\)
+
+kick \(3\,\delta(t-1)\) into \(y''+2y'+10y\)
+= 冲击 \(3\,\delta(t-1)\) 作用在 \(y''+2y'+10y\) 上
+
+function that changes at 3
+= 在 3 处改变的函数
+
+first write it as \(4+H(t-3)\,(\dots)\), with \((\dots)\) in terms of \(t-3\)
+= 先写成 \(4+H(t-3)\,(\dots)\)，其中 \((\dots)\) 用 \(t-3\) 表示
+
+// ---------- The last problem of the real final ----------
+
+The last problem of the real final
+= 真正期末考试的最后一题
+
+December 2026 · 期末第 3 题
+= 2026 年 12 月 · 期末第 3 题
+
+Why this problem is worth keeping
+= 为什么这道题值得留下
+
+It uses half of the formula sheet in one line of thought: definition → derivative rule → heat equation → Gaussian formula twice → total heat. The homework had the same problem with other numbers (PS8-26 1), and station 2 has the recipe.
+= 一条思路就用上了公式表的一半：定义 → 求导规则 → 热方程 → 高斯公式用两次 → 总热量。作业里有同样的题，只是数字不同（PS8-26 1），第 2 站写了做法。
+
+Where the steps are explained: [Unit 6, section 3](https://sleepycloud-06.github.io/Notes/courses/math-185/unit6-fourier-transform.html#s3) and [station 2](#s2).
+= 步骤的讲解在这里：[第 6 单元第 3 节](https://sleepycloud-06.github.io/Notes/courses/math-185/unit6-fourier-transform.html#s3)和[第 2 站](#s2)。
+
+The five steps
+= 五个步骤
+
+Heat on the whole line
+= 整条直线上的热方程
+
+transform in \(x\): \(\partial_t\hat u=-y^2\hat u\)
+= 对 \(x\) 做变换：\(\partial_t\hat u=-y^2\hat u\)
+
+solve in \(t\) for fixed \(y\): \(\hat u=C(y)e^{-y^2t}\), and \(t=0\) gives \(C(y)=\hat u(y,0)\)
+= 固定 \(y\)，解关于 \(t\) 的方程：\(\hat u=C(y)e^{-y^2t}\)，令 \(t=0\) 得 \(C(y)=\hat u(y,0)\)
+
+put in the starting values
+= 代入初值
+
+invert: match the exponent to find \(a\), then repair the factor in front
+= 求逆变换：比较指数，找到 \(a\)，再改好前面的系数
+
+say: same transform, same function
+= 写一句：变换相同，函数就相同（same transform, same function）
+
+Total heat
+= 总热量
+
+\(\int u\,dx=\hat u(0,t)=\hat u(0,0)\): it never changes, because \(e^{-y^2t}=1\) at \(y=0\)
+= \(\int u\,dx=\hat u(0,t)=\hat u(0,0)\)：它永远不变，因为在 \(y=0\) 处 \(e^{-y^2t}=1\)
+
+The problem
+= 问题
+
+The last problem of the real final, retold. (22 points; the formula sheet was given.)
+= 真正期末考试的最后一题，重新叙述。（22 分；考试时发了公式表。）
+
+*(5)* \(f=1\) for \(-1\le x\lt1\) and 0 otherwise. (a) Compute \(\hat f(y)\) from the definition and write it without \(i\). (b) Compute \(\widehat{f'}\) from \(f'=\delta(x+1)-\delta(x-1)\) and compare with \(iy\hat f\).
+= *(5)* 当 \(-1\le x\lt1\) 时 \(f=1\)，其他地方为 0。(a) 按定义计算 \(\hat f(y)\)，写成不含 \(i\) 的形式。(b) 由 \(f'=\delta(x+1)-\delta(x-1)\) 计算 \(\widehat{f'}\)，并和 \(iy\hat f\) 比较。
+
+*(4)* For \(u_t=u_{xx}\) on the whole line, prove \(\hat u(y,t)=\hat u(y,0)\,e^{-y^2t}\).
+= *(4)* 对整条直线上的 \(u_t=u_{xx}\)，证明 \(\hat u(y,t)=\hat u(y,0)\,e^{-y^2t}\)。
+
+*(7)* Let \(u(x,0)=e^{-x^2}\). (a) Find \(\hat u(y,0)\) and \(\hat u(y,t)\). (b) Find the \(a\) for which \(e^{-y^2/4a}\) is the exponential in \(\hat u(y,t)\), and use the Gaussian formula again to find \(u(x,t)\). (c) Find \(u(0,t)\) and its limit.
+= *(7)* 设 \(u(x,0)=e^{-x^2}\)。(a) 求 \(\hat u(y,0)\) 和 \(\hat u(y,t)\)。(b) 求出 \(a\)，使 \(e^{-y^2/4a}\) 正好等于 \(\hat u(y,t)\) 里的指数函数；再用一次高斯公式，求出 \(u(x,t)\)。(c) 求 \(u(0,t)\) 和它的极限。
+
+*(3)* Find the total heat \(\int u\,dx=\hat u(0,t)\) for (3). Does it depend on \(t\)?
+= *(3)* 对 (3)，求总热量 \(\int u\,dx=\hat u(0,t)\)。它和 \(t\) 有关吗？
+
+*(3)* Now let \(u(x,0)=f(x)\) from (1). Write \(\hat u(y,t)\) and find the total heat.
+= *(3)* 现在改用 (1) 里的函数作初值：\(u(x,0)=f(x)\)。写出 \(\hat u(y,t)\)，并求总热量。
+
+**(1a)** Only \([-1,1)\) counts:
+= **(1a)** 只有 \([-1,1)\) 上的部分有贡献：
+
+and \(\hat f(0)=\int f\,dx=2\).
+= 并且 \(\hat f(0)=\int f\,dx=2\)。
+
+**(1b)** \(\int\delta(x-c)\,e^{-ixy}dx=e^{-icy}\), so
+= **(1b)** \(\int\delta(x-c)\,e^{-ixy}dx=e^{-icy}\)，所以
+
+**(2)** Transform both sides in \(x\). The time derivative comes out of the integral, and the derivative rule is used twice:
+= **(2)** 两边都对 \(x\) 做变换。对时间的导数可以提到积分外面，求导规则用两次：
+
+For each fixed \(y\) this is \(F'=-y^2F\), an ordinary equation in \(t\). Its solutions are \(\hat u(y,t)=C(y)\,e^{-y^2t}\). At \(t=0\) the exponential is 1, so \(C(y)=\hat u(y,0)\).
+= 对每个固定的 \(y\)，这就是 \(F'=-y^2F\)，一个关于 \(t\) 的 ODE。它的解是 \(\hat u(y,t)=C(y)\,e^{-y^2t}\)。\(t=0\) 时指数函数等于 1，所以 \(C(y)=\hat u(y,0)\)。
+
+**(3a)** The Gaussian formula with \(a=1\):
+= **(3a)** 高斯公式，取 \(a=1\)：
+
+**(3b)** Match the exponents: \(\frac1{4a}=\frac{1+4t}4\), so \(a=\frac1{1+4t}\). The formula for this \(a\) says
+= **(3b)** 比较指数：\(\frac1{4a}=\frac{1+4t}4\)，所以 \(a=\frac1{1+4t}\)。对这个 \(a\)，公式给出
+
+This is \(\sqrt{1+4t}\) times \(\hat u(y,t)\), so \(\hat u(y,t)\) is the transform of \(\frac1{\sqrt{1+4t}}e^{-x^2/(1+4t)}\). Two functions with the same transform are equal:
+= 它是 \(\hat u(y,t)\) 的 \(\sqrt{1+4t}\) 倍，所以 \(\hat u(y,t)\) 是 \(\frac1{\sqrt{1+4t}}e^{-x^2/(1+4t)}\) 的变换。变换相同的两个函数相等：
+
+**(4)** \(\hat u(0,t)=\sqrt\pi\), for every \(t\). The heat spreads out, but none is lost.
+= **(4)** 对每个 \(t\)，\(\hat u(0,t)=\sqrt\pi\)。热量散开了，但一点也没有流失。
+
+**(5)** By (2) with \(\hat u(y,0)=\hat f(y)\):
+= **(5)** 由 (2)，取 \(\hat u(y,0)=\hat f(y)\)：
+
+Total heat: \(\hat u(0,t)=\hat f(0)\cdot1=2\), for every \(t\).
+= 总热量：对每个 \(t\)，\(\hat u(0,t)=\hat f(0)\cdot1=2\)。
+
+The lecture notes, problem sets and midterm keys of MATH 18500, University of Chicago, fall 2026. The explanations, drawings and most answers were written for these notes; “lecture notes” beside a title marks an example from the lectures. Mistakes found in the lecture notes are corrected here and listed in the [reference sheet](https://sleepycloud-06.github.io/Notes/courses/math-185/reference.html#s5).
+= MATH 18500（University of Chicago，2026 年秋季）的讲义、作业和期中考试的标准答案。解释、图和大部分答案是为这份笔记写的；标题旁边的“讲义”表示例题来自课堂讲义。讲义里发现的错误，这里已经改正，并列在[参考页](https://sleepycloud-06.github.io/Notes/courses/math-185/reference.html#s5)里。

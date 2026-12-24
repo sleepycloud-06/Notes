@@ -206,6 +206,9 @@ except (OSError, IndexError, ValueError):   # check.py says what is wrong with i
     SITE = {}
 
 
+SHORT = re.compile(r"\b(?:So|If|It|Is|Or|To|We|By|On|Of)\b|^(?:As|At|In) +(?=$|\d|[A-Z]{2})")   # words of two letters; As, At and In can also be elements
+
+
 def needs(what, text):
     """Whether a text has English words that a Chinese reader should not find there. Formulas, codes and names stay as they are."""
     if what == "answer" or CJK.search(text) and what not in ("src", "sources", "section", "card", "heading", "aside") or f"# {text}" in SITE:
@@ -217,7 +220,7 @@ def needs(what, text):
         rest = re.sub(r"\b(?:Solomons|Purcell|Weller|Schey|Chem|Math|Phys|Honors|like|and|[A-Z]+\d*[a-z]?(?:-\d+)?|[a-z]|\d[\d.–-]*[A-Za-z]?)\b|[\W\d_]", "", text)
         if not rest:
             return bool(re.search(r"\b(like|Honors)\b", text))
-    return any(word not in NAMES for word in re.findall(r"[A-Za-zÀ-ž]*[a-zà-ž]{2,}[A-Za-zÀ-ž]*", text))
+    return any(word not in NAMES for word in re.findall(r"[A-Za-zÀ-ž]*[a-zà-ž]{2,}[A-Za-zÀ-ž]*", text)) or bool(SHORT.search(text))
 
 
 # ---------- the files ----------
@@ -263,7 +266,7 @@ def compare(english, chinese):
         errors.append("the formulas are not the same as in the English")
     if sorted(LINK.findall(english)) != sorted(LINK.findall(chinese)):
         errors.append("the links do not lead to the same places as in the English")
-    if len(re.findall(r"\*\*", TEX.sub("", chinese))) % 2 or chinese.count("{") != chinese.count("}"):
+    if len(re.findall(r"\*\*", re.sub(r"`[^`]*`", "", TEX.sub("", chinese)))) % 2 or chinese.count("{") != chinese.count("}"):   # ** in code is no bold
         errors.append("bold or a brace is not closed")
     return errors
 

@@ -204,7 +204,7 @@ To connect a new note, go through its cards and ask of each one: does the owner 
 - **The two ends** are `note | section | card`, with the titles exactly as they stand in the notes, without the source. They are in different courses. Choose the card that says it, not a whole section, and never an exam-style problem or a card that every section has.
 - **The reason** says in one to three short sentences what one of them does for the other: the same equation, the cause behind a rule, the way to measure something. "Both are about acids" is no reason. Keep it under 200 characters. It can use everything of "Inside text"; in TeX, write each backslash twice.
 - **It is read from both sides.** So it has to be true and clear on either of them. Do not write "here", "there", "later" or "as you will see"; name the thing instead.
-- **`zh`** is the same reason in Chinese. The titles of the two ends stay English in this file; the site shows their Chinese by itself. The first 468 connections have no `zh` yet, so their reasons are in English on every page. Give it to the ones you write.
+- **`zh`** is the same reason in Chinese. The titles of the two ends stay English in this file; the site shows their Chinese by itself. The connections of Math 185 and Computational Chemistry have it. 280 older ones, between Chem 201, Chem 220, Chem 221 and Phys 142, do not yet, so their reasons are in English on every page. Give it to the ones you write.
 - **Connect only what helps.** A chapter has about 10 to 20 good ones, a very long one up to 30. If the reason needs a long explanation, leave it out.
 - If you change the title of a section or a card, change it in `links.js` as well. `tools/check.py` names every end that does not exist.
 
@@ -235,7 +235,7 @@ To change an existing style, edit only its file. To remove one, delete its file 
 
 The owner switches between English and Chinese in the settings. This changes everything: the menus, the titles, the text of the notes, their questions and answers, and the words in the drawings.
 
-Every note of Chem 201, Chem 220, Chem 221 and Phys 142 has its Chinese. `tools/check.py` names what is missing as a hint, not as an error, and on the page a text without Chinese stays English.
+Every note of the six courses has its Chinese. `tools/check.py` names what is missing as a hint, not as an error, and on the page a text without Chinese stays English.
 
 **The English note is the original.** It alone decides what a page has: its sections, its formulas, its drawings, the ids that the marks of the owner are tied to. The Chinese stands beside it, in `courses/<course-id>/zh/<note>.txt`, as pairs: a text exactly as the note has it, and below it, after `= `, its Chinese.
 

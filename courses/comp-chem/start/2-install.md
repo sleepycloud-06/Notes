@@ -95,4 +95,4 @@ stop a job :: Ctrl and C
 ? A classmate runs `conda install orca`. It finishes without an error. Why can he still not run his input file?
 : He installed another program with the same name. The quantum chemistry program ORCA has to be downloaded from its own forum after registration.
 ? Why is it useful to have two programs that can do the same calculation?
-: If both give the same energy for the same method, basis set and structure, the settings are understood and neither run is broken. If they differ, you have found a hidden setting. For water with PBE0/def2-TZVP, two programs agree to 0.00002 hartree, or 0.02 kcal/mol.
+: If both give the same energy for the same method, basis set and structure, the settings are understood and neither run is broken. If they differ, you have found a hidden setting. For water with PBE0/def2-TZVP, two programs agree to 0.00002 hartree, less than 0.02 kcal/mol.

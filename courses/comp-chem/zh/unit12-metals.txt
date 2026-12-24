@@ -1,0 +1,925 @@
+// The Chinese of comp-chem/unit12-metals.html: a text of the note, and below it its Chinese. See AGENTS.md, “English and Chinese”.
+
+Comp Chem · Study note · Unit 12
+= Comp Chem · 学习笔记 · 第 12 单元
+
+Unit 12: Transition Metals
+= 第 12 单元：过渡金属
+
+A metal atom in a complex has d orbitals that lie close together, electrons that may be paired or not, and a nucleus so heavy that its electrons move at a good part of the speed of light. This is where DFT is needed most and where it is least reliable. This unit shows what is special, how the choice of the functional decides about spin states, and how to work with a complex step by step.
+= 配合物里的金属原子有几个能量彼此接近的 d 轨道，它的电子可以成对，也可以不成对；它的原子核又很重，电子的速度达到光速的相当一部分。这里最需要 DFT，DFT 在这里也最不可靠。这个单元讲金属有什么特别，泛函的选择怎样决定自旋态，以及怎样一步一步地研究一个配合物。
+
+The blocks marked 讲解 explain each idea once more in Chinese. The lab uses `lab12_spin_states.py` and `lab12_carbonyls.py`. Ligand fields and spectra of complexes are in the notes on [inorganic chemistry](https://sleepycloud-06.github.io/Notes/courses/chem-201/).
+= 标着“讲解”的方框会把每个概念再讲一遍。实验用到 `lab12_spin_states.py` 和 `lab12_carbonyls.py`。配体场和配合物的光谱，见[无机化学](https://sleepycloud-06.github.io/Notes/courses/chem-201/)的笔记。
+
+**You need** open shells from Unit 3, exact exchange and static correlation from Unit 6, and the splitting of d orbitals in an octahedral complex.
+= **你需要**第 3 单元的开壳层、第 6 单元的精确交换和静态相关，以及八面体配合物里 d 轨道的分裂。
+
+**By the end** you can list the spin states that you must check, predict how the share of exact exchange shifts them, set up a broken-symmetry calculation, say when relativity matters, and follow a protocol for a new complex.
+= **学完之后**，你能列出必须检查的自旋态，预测精确交换的比例怎样改变它们的高低，设置一个对称性破缺计算，说出什么时候要考虑相对论，并按标准流程研究一个新配合物。
+
+**The idea in one line:** for a metal, one spin state and one functional are never enough.
+= **一句话说完：** 对金属来说，只算一个自旋态、只用一个泛函，永远不够。
+
+// ---------- One complex, several states ----------
+
+One complex, several states
+= 一个配合物，几种状态
+
+high spin and low spin
+= 高自旋和低自旋
+
+Pair or spread?
+= 成对还是分散？
+
+a competition of two energies
+= 两种能量的竞争
+
+An iron(II) ion has six 3d electrons. In an octahedral complex the five d orbitals split into three lower ones, \(t_{2g}\), and two higher ones, \(e_g\). The electrons have a choice:
+= 铁(II) 离子有六个 3d 电子。在八面体配合物里，五个 d 轨道分裂成三个较低的 \(t_{2g}\) 和两个较高的 \(e_g\)。电子有两种选择：
+
+low spin
+= 低自旋
+
+strong ligands, short bonds
+= 强配体，短键
+
+high spin
+= 高自旋
+
+weak ligands, long bonds
+= 弱配体，长键
+
+**Low spin:** all six fill the lower orbitals in pairs. No unpaired electrons, multiplicity 1.
+= **低自旋：** 六个电子全部成对，填满较低的轨道。没有未成对电子，多重度是 1。
+
+**High spin:** they spread over all five orbitals. Four unpaired electrons, multiplicity 5.
+= **高自旋：** 电子分散到全部五个轨道。有四个未成对电子，多重度是 5。
+
+Two energies compete. The splitting \(\Delta\) between the levels favors the lower orbitals. The exchange energy favors many electrons with parallel spins ([Unit 3](https://sleepycloud-06.github.io/Notes/courses/comp-chem/unit3-hartree-fock.html#s1)). Strong ligands such as CO and {CN-} make \(\Delta\) large and give low spin. Weak ligands such as water and chloride give high spin. In between lie the most interesting complexes, whose spin changes with the temperature.
+= 两种能量在竞争。能级之间的分裂能 \(\Delta\) 让电子偏向较低的轨道。交换能则让电子偏向自旋平行，越多越好（[第 3 单元](https://sleepycloud-06.github.io/Notes/courses/comp-chem/unit3-hartree-fock.html#s1)）。强配体，例如 CO 和 {CN-}，使 \(\Delta\) 很大，得到低自旋。弱配体，例如水和氯离子，得到高自旋。最有意思的配合物处在两者之间，它们的自旋随温度改变。
+
+The structure follows the spin
+= 结构跟着自旋走
+
+the first check
+= 第一项检查
+
+In the high-spin state two electrons sit in the \(e_g\) orbitals, which point at the ligands and push them away. So the bonds are longer by 0.15 to 0.25 Å. This is a large effect, much larger than any error of a structure. It gives you a simple test against a crystal structure:
+= 在高自旋态里，有两个电子待在 \(e_g\) 轨道里。这些轨道正对着配体，把配体推开，所以键长了 0.15 到 0.25 Å。这个效应很大，远大于结构计算的任何误差。于是，和晶体结构对照就成了一个简单的检验：
+
+Complex type
+= 配合物类型
+
+Fe–N, low spin
+= Fe–N，低自旋
+
+Fe–N, high spin
+= Fe–N，高自旋
+
+iron(II) with nitrogen ligands
+= 铁(II)，氮配体
+
+1.95 to 2.00 Å
+= 1.95 到 2.00 Å
+
+2.15 to 2.25 Å
+= 2.15 到 2.25 Å
+
+If the calculated distance is 2.18 Å and the crystal says 1.97, you have calculated the wrong state.
+= 如果算出的距离是 2.18 Å，而晶体里是 1.97，说明你算错了自旋态。
+
+Which states do you have to check?
+= 必须检查哪些自旋态？
+
+a table
+= 一张表
+
+d electrons
+= d 电子
+
+Examples
+= 例子
+
+Multiplicities to calculate
+= 要计算的多重度
+
+For 4d and 5d metals such as ruthenium, palladium and platinum the splitting is much larger. They are almost always low spin, and one state is usually enough. The 3d metals from vanadium to nickel need the whole list.
+= 钌、钯、铂这样的 4d 和 5d 金属，分裂能大得多。它们几乎总是低自旋，通常算一个态就够了。从钒到镍的 3d 金属，则要把列出的态全部算一遍。
+
+Count for [Mn(H_2O)_6]^2+
+= 数一数 [Mn(H_2O)_6]^2+ 的电子
+
+Manganese has seven valence electrons. The charge +2 leaves five: d^5.
+= 锰有七个价电子。电荷是 +2，所以剩下五个：d^5。
+
+Water is a weak ligand. All five electrons spread over the five orbitals with parallel spins.
+= 水是弱配体。五个电子分散在五个轨道里，自旋全部平行。
+
+Five unpaired electrons, multiplicity \(5+1=6\).
+= 五个未成对电子，多重度是 \(5+1=6\)。
+
+The input has charge 2 and multiplicity 6: `* xyz 2 6`.
+= 输入里的电荷是 2，多重度是 6：`* xyz 2 6`。
+
+Expected \(\langle S^2\rangle=\frac52\cdot\frac72=8.75\). Check it in the output.
+= 预期 \(\langle S^2\rangle=\frac52\cdot\frac72=8.75\)。在输出里核对。
+
+**“The complex is diamagnetic in the books, so I calculate only the singlet.”** Good, if the book is about this complex. For a reaction, intermediates can have other spins than the start.
+= **“书上说这个配合物是抗磁性的，所以我只算单重态。”** 如果书上讲的就是这个配合物，那没问题。但在反应里，中间体的自旋可以和起始物不同。
+
+**“I compare the spin states at the crystal structure.”** The structure belongs to one state and favors it by 10 kcal/mol or more. Optimize each state.
+= **“我在晶体结构上比较各个自旋态。”** 这个结构属于其中一个态，会偏向它 10 kcal/mol 或更多。每个态都要优化。
+
+**“The spin on the metal must be a whole number.”** Some spin density moves to the ligands. A value of 3.7 for four unpaired electrons is normal.
+= **“金属上的自旋必须是整数。”** 一部分自旋密度会移到配体上。有四个未成对电子时，算出 3.7 是正常的。
+
+d^6 in an octahedral field
+= 八面体场里的 d^6
+
+strong ligands, large \(\Delta\), short bonds
+= 强配体，\(\Delta\) 大，键短
+
+weak ligands, exchange wins, bonds longer by 0.2 Å
+= 弱配体，交换能占上风，键长了 0.2 Å
+
+3d metals
+= 3d 金属
+
+check all spin states; 4d, 5d: usually low spin
+= 检查所有自旋态；4d、5d：通常是低自旋
+
+rule
+= 规则
+
+optimize each state separately
+= 每个态单独优化
+
+Which spin states do you calculate for a cobalt(II) complex with six nitrogen ligands? How many unpaired electrons do they have?
+= 一个钴(II) 配合物有六个氮配体。你要计算哪些自旋态？它们各有几个未成对电子？
+
+Co(II) is d^7. High spin has three unpaired electrons (multiplicity 4), low spin one (multiplicity 2).
+= Co(II) 是 d^7。高自旋有三个未成对电子（多重度 4），低自旋有一个（多重度 2）。
+
+A nickel(II) complex can be square planar or tetrahedral. Which spin do you expect for each?
+= 镍(II) 配合物可以是平面四方形，也可以是四面体形。你预期它们各是什么自旋？
+
+Square planar: singlet, because one d orbital lies very high and stays empty. Tetrahedral: triplet, because the splitting is small. The geometry and the spin belong together, so start one optimization from each combination.
+= 平面四方形：单重态，因为有一个 d 轨道很高，一直空着。四面体形：三重态，因为分裂能小。几何构型和自旋是连在一起的，所以每种组合都要做一次优化。
+
+The optimized Fe–N distances of a complex are 2.00 Å for the singlet and 2.20 Å for the quintet. An X-ray structure at 100 K shows 1.98 Å and at 300 K 2.17 Å. What happens?
+= 一个配合物优化后的 Fe–N 距离，单重态是 2.00 Å，五重态是 2.20 Å。X 射线结构在 100 K 时是 1.98 Å，在 300 K 时是 2.17 Å。发生了什么？
+
+The complex is low spin when cold and high spin when warm. This is spin crossover. The high-spin state has longer, softer bonds and more spin orientations, so it has more entropy and wins at high temperature.
+= 这个配合物冷的时候是低自旋，热的时候是高自旋。这就是自旋交叉（spin crossover）。高自旋态的键更长、更软，自旋的取向也更多，所以熵更大，在高温下胜出。
+
+// ---------- The functional decides ----------
+
+The functional decides
+= 由泛函决定
+
+why spin states are the hardest test
+= 为什么自旋态是最难的考验
+
+Exact exchange pays for parallel spins
+= 精确交换奖励平行的自旋
+
+a systematic shift
+= 有规律的偏移
+
+Exchange acts only between electrons of equal spin. A high-spin state has more such pairs than a low-spin state. So the more exact exchange a functional contains, the more it favors high spin. Functionals without exact exchange do the opposite: their self-interaction error spreads the d electrons over the ligands, and this favors the low-spin state, in which the bonds are more covalent.
+= 交换只在自旋相同的电子之间起作用。高自旋态里这样的电子对比低自旋态多。所以泛函含的精确交换越多，就越偏向高自旋。没有精确交换的泛函正好相反：它们的自相互作用误差把 d 电子摊到配体上，这有利于低自旋态，因为低自旋态的键共价性更强。
+
+The lab shows it for \([\mathrm{Fe(NH_3)_6}]^{2+}\). All Fe–N distances are changed together, and the energy of both spin states is plotted:
+= 实验 12 用 \([\mathrm{Fe(NH_3)_6}]^{2+}\) 展示了这一点。六个 Fe–N 距离一起改变，图上画的是两个自旋态的能量：
+
+PBE-D4: no exact exchange
+= PBE-D4：无精确交换
+
+PBE0-D4: 25%
+= PBE0-D4：25%
+
+Fe–N distance (Å)
+= Fe–N 距离（Å）
+
+green: low spin, blue: high spin
+= 绿：低自旋，蓝：高自旋
+
+Functional
+= 泛函
+
+Exact exchange
+= 精确交换
+
+**The distances** agree to 0.03 Å. The electrons in the \(e_g\) orbitals push the ligands away by 0.2 Å, whatever the functional.
+= **距离**是一致的，相差不超过 0.03 Å。不管用什么泛函，\(e_g\) 轨道里的电子都把配体推开 0.2 Å。
+
+**The energies** do not agree. PBE finds both states almost equal, and PBE0 prefers high spin by 22 kcal/mol. PBE and PBE0 have the same parts except for the 25% of exact exchange, so the whole difference of almost 20 kcal/mol comes from it.
+= **能量**却不一致。PBE 认为两个态几乎一样高，PBE0 则认为高自旋低 22 kcal/mol。除了那 25% 的精确交换，PBE 和 PBE0 的其他部分都相同，所以将近 20 kcal/mol 的差别全部来自它。
+
+The real complex is high spin. So every functional in the table names the right ground state, but they disagree about the energy by as much as the height of a reaction barrier. With a ligand somewhat stronger than ammonia, PBE would say low spin and PBE0 high spin.
+= 真实的配合物是高自旋。所以表里每个泛函都说对了基态，但它们对能量的分歧，有一个反应能垒那么大。如果配体比氨强一些，PBE 会说是低自旋，PBE0 会说是高自旋。
+
+More exact exchange favors high spin. As a rule of thumb, 10% more shifts the balance of an iron(II) complex by 5 to 8 kcal/mol.
+= 精确交换越多，越偏向高自旋。经验规则：每多 10%，铁(II) 配合物的平衡就移动 5 到 8 kcal/mol。
+
+So which functional?
+= 那该用哪个泛函？
+
+choose by a known relative
+= 用已知的同类来选
+
+There is no functional that is right for all complexes. Some have a good record: TPSSh with 10%, B3LYP in a version with 15%, and among those without exact exchange r2SCAN and OPBE. The best strategy is not to believe in one of them, but to calibrate:
+= 没有哪个泛函对所有配合物都对。有几个一向表现不错：含 10% 的 TPSSh、含 15% 的 B3LYP 版本，以及没有精确交换的 r2SCAN 和 OPBE。最好的策略不是相信其中某一个，而是校准：
+
+Take one or two complexes with the same metal, the same oxidation state and similar ligands, whose ground state is known.
+= 取一两个配合物，金属相同，氧化态相同，配体相似，而且基态已知。
+
+Calculate them with three functionals with 0, 10 and 20 to 25% exact exchange.
+= 用三个泛函计算它们，精确交换分别是 0、10% 和 20% 到 25%。
+
+Keep the functional that gets them right. Then calculate your complex, and report the results of the others as well.
+= 留下算对的那个泛函。然后计算你的配合物，并把其他泛函的结果也一起报告。
+
+If all three functionals give the same ground state for your complex, you are on safe ground.
+= 如果三个泛函对你的配合物都给出同一个基态，你就可以放心了。
+
+What about better methods?
+= 更好的方法呢？
+
+the reference is difficult, too
+= 参考值也不容易得到
+
+Coupled cluster with one determinant is not always reliable for 3d metals, since static correlation is often present. Multireference methods such as CASPT2 and NEVPT2 have errors of their own of 2 to 5 kcal/mol, and they need experience. For this reason experiments are the best judges here: magnetic moments, bond lengths, and the temperature of spin crossover.
+= 对 3d 金属，只用一个行列式的耦合簇并不总是可靠，因为常常有静态相关。CASPT2 和 NEVPT2 这样的多参考方法，自己也有 2 到 5 kcal/mol 的误差，而且需要经验。所以在这里，实验才是最好的裁判：磁矩、键长，以及自旋交叉的温度。
+
+Read a spin crossover experiment
+= 解读一个自旋交叉实验
+
+An iron(II) complex changes from low to high spin with the midpoint at \(T_{1/2}=220\) K. The measured entropy change is 13 cal/(mol K).
+= 一个铁(II) 配合物从低自旋变成高自旋，中点在 \(T_{1/2}=220\) K。实测的熵变是 13 cal/(mol K)。
+
+At the midpoint both states are equally populated, so \(\Delta G=0\) and \(\Delta H=T_{1/2}\,\Delta S=220\times13=2.9\) kcal/mol.
+= 在中点，两个态的占比相等，所以 \(\Delta G=0\)，\(\Delta H=T_{1/2}\,\Delta S=220\times13=2.9\) kcal/mol。
+
+The high-spin state has softer bonds and less zero-point energy, by about 2 kcal/mol. So the electronic difference is \(\Delta E\approx2.9+2=4.9\) kcal/mol in favor of low spin.
+= 高自旋态的键更软，零点能也小约 2 kcal/mol。所以电子能之差是 \(\Delta E\approx2.9+2=4.9\) kcal/mol，低自旋更低。
+
+This number is a perfect test for a functional. PBE may give 15 in favor of low spin, and a hybrid with 25% exact exchange 5 in favor of high spin. A functional with about 10 to 15% will come close.
+= 这个数是对泛函的绝好考验。PBE 可能算出低自旋低 15，而含 25% 精确交换的杂化泛函可能算出高自旋低 5。含约 10% 到 15% 的泛函会接近正确值。
+
+**“The functional that gives the best barriers for organic reactions is also the best here.”** ωB97M-V has 15% at short range and is reasonable, M06-2X with 54% is useless for 3d metals.
+= **“对有机反应的能垒最准的泛函，在这里也最好。”** ωB97M-V 在短程有 15%，还算合理；M06-2X 有 54%，对 3d 金属毫无用处。
+
+**“The difference between two functionals is 12 kcal/mol, so the average is right.”** An average of two wrong numbers proves nothing. Calibrate.
+= **“两个泛函相差 12 kcal/mol，所以平均值是对的。”** 两个错误数字的平均值什么也证明不了。要校准。
+
+**“I use the ground state of the starting complex for the whole reaction.”** The reaction can change to another spin surface on the way, if this lowers the barrier. This is called two-state reactivity, and it is common for iron.
+= **“整个反应我都用起始配合物的基态。”** 如果换一个自旋态能降低能垒，反应在途中就会转到那个自旋态的势能面上。这叫双态反应性（two-state reactivity），在铁的化学里很常见。
+
+Two spin states
+= 两个自旋态
+
+exact exchange
+= 精确交换
+
+favors high spin, 5 to 8 kcal/mol per 10%
+= 偏向高自旋，每 10% 为 5 到 8 kcal/mol
+
+no exact exchange
+= 无精确交换
+
+favors low spin
+= 偏向低自旋
+
+strategy
+= 策略
+
+calibrate with a known complex; 0, 10 and 20 to 25%
+= 用已知配合物校准；0、10% 和 20% 到 25%
+
+reference
+= 参考
+
+experiment first, then multireference
+= 先看实验，再看多参考方法
+
+With PBE a complex has a singlet ground state, 14 kcal/mol below the quintet. With PBE0 the quintet is 8 below the singlet. At which share of exact exchange are they equal, if the change is linear?
+= 用 PBE 计算，一个配合物的基态是单重态，比五重态低 14 kcal/mol。用 PBE0，五重态比单重态低 8。如果变化是线性的，精确交换的比例是多少时两者相等？
+
+The difference moves by 22 kcal/mol for 25%. The zero lies at \(25\times14/22=16\%\). The complex is close to a balance, and only an experiment can decide.
+= 精确交换增加 25%，差值就移动 22 kcal/mol。零点在 \(25\times14/22=16\%\)。这个配合物接近平衡点，只有实验能判定。
+
+Why does Hartree–Fock favor high spin so strongly?
+= 为什么 Hartree–Fock 这么强烈地偏向高自旋？
+
+It contains the full exchange between parallel spins, but no correlation between opposite spins. Paired electrons, which are frequent in the low-spin state, lack their correlation energy and appear too high.
+= 它包含平行自旋之间的全部交换，却没有相反自旋之间的相关。低自旋态里成对的电子多，缺了它们的相关能，能量就显得太高。
+
+Which result do you trust more: that ligand A gives a larger gap between the spin states than ligand B, or the size of each gap?
+= 你更相信哪个结果：“配体 A 的自旋态能量差比配体 B 的大”，还是每个能量差的具体数值？
+
+The comparison. The error of the functional is nearly the same for both ligands and cancels.
+= 前一个，也就是两者的比较。泛函的误差对两种配体几乎相同，会抵消。
+
+// ---------- Two metals that talk to each other ----------
+
+Two metals that talk to each other
+= 两个互相交流的金属
+
+broken symmetry
+= 对称性破缺
+
+Spins that point against each other
+= 方向相反的自旋
+
+a state that DFT cannot write down
+= DFT 写不出来的状态
+
+Many enzymes and molecular magnets contain two or more metal ions with unpaired electrons, connected by oxygen or sulfur atoms. The spins on the two centers can point in the same direction (**ferromagnetic**) or in opposite directions (**antiferromagnetic**). In the second case the total spin can be zero, although there are ten unpaired electrons in the molecule.
+= 许多酶和分子磁体含有两个或更多带未成对电子的金属离子，由氧原子或硫原子连接。两个中心上的自旋可以指向同一方向，这是**铁磁**的（ferromagnetic）；也可以指向相反方向，这是**反铁磁**的（antiferromagnetic）。在第二种情形里，总自旋可以是零，虽然分子里有十个未成对电子。
+
+The interaction is described by a single number, the coupling constant \(J\):
+= 这种相互作用只用一个数来描述，就是耦合常数 \(J\)：
+
+\(\hat H=-2J\,\hat{\mathbf S}_A\cdot\hat{\mathbf S}_B\qquad J<0\): antiferromagnetic, \(J>0\): ferromagnetic
+= \(\hat H=-2J\,\hat{\mathbf S}_A\cdot\hat{\mathbf S}_B\qquad J<0\)：反铁磁，\(J>0\)：铁磁
+
+(Some authors write \(-J\) in the place of \(-2J\). Always look at which one is used.)
+= （有些作者写的是 \(-J\)，而不是 \(-2J\)。一定要看清用的是哪一种。）
+
+The true antiferromagnetic singlet is a mixture of “up on the left, down on the right” and “down on the left, up on the right”, with equal weight. One determinant cannot contain both. But it can contain one of them, and this is easy to calculate: put the spin-up electrons on one metal and the spin-down electrons on the other. This is the **broken-symmetry** state.
+= 真正的反铁磁单重态，是“左上右下”和“左下右上”以相同的权重混合。一个行列式容不下这两者，但容得下其中一个，而且很容易算：把自旋向上的电子放在一个金属上，自旋向下的电子放在另一个金属上。这就是**对称性破缺态**（broken-symmetry state）。
+
+metal A
+= 金属 A
+
+metal B
+= 金属 B
+
+high-spin state
+= 高自旋态
+
+From two energies to J
+= 从两个能量到 J
+
+the formula of Yamaguchi
+= Yamaguchi 公式
+
+Calculate two states: the high-spin state (HS), all spins parallel, and the broken-symmetry state (BS). The energy difference gives \(J\), if you divide by the difference of \(\langle S^2\rangle\):
+= 计算两个态：高自旋态（HS），自旋全部平行；对称性破缺态（BS）。用它们的能量差求 \(J\)，要除以 \(\langle S^2\rangle\) 之差：
+
+\(J\) is usually given in cm^-1. In ORCA one line starts the calculation, for two centers with five unpaired electrons each:
+= \(J\) 的单位通常是 cm^-1。在 ORCA 里，一行就能启动这个计算，例如两个中心各有五个未成对电子：
+
+A test with an exact answer
+= 一个有精确答案的检验
+
+The smallest model of two spins that are coupled through an atom between them is a helium atom between two hydrogen atoms. It has only four electrons, so the exact answer in a given basis set can be calculated:
+= 两个自旋通过中间的一个原子耦合，最小的模型是两个氢原子夹着一个氦原子。它只有四个电子，所以在给定的基组里可以算出精确答案：
+
+Coupling *J* (cm^-1)
+= 耦合常数 *J*（cm^-1）
+
+Exact
+= 精确值
+
+BHandHLYP
+= BHandHLYP
+
+(Exact means full configuration interaction. All with cc-pVDZ.) Every method finds the right sign, and the right fall with the distance: 0.4 Å more make the coupling ten times weaker. Hartree–Fock is about 20% too weak. The functionals are too strong, by a factor of 1.3 to 2.2. Compare the relatives, PBE with PBE0 and B3LYP with BHandHLYP: in each pair more exact exchange brings the coupling closer to the truth.
+= （“精确”指完全组态相互作用。全部用 cc-pVDZ。）每种方法都得到正确的符号，随距离的衰减也对：距离每增加 0.4 Å，耦合就减弱到约十分之一。Hartree–Fock 弱了约 20%。泛函给出的太强，是精确值的 1.3 到 2.2 倍。把同类的两个放在一起比较，PBE 和 PBE0，B3LYP 和 BHandHLYP：在每一对里，都是精确交换越多，耦合越接近真实值。
+
+From an output to J
+= 从输出到 J
+
+For a copper dimer (one unpaired electron on each copper atom) the output says: \(E_{\mathrm{HS}}=-4016.318220\), \(E_{\mathrm{BS}}=-4016.319140\) hartree, \(\langle S^2\rangle=2.005\) and \(1.003\).
+= 对一个铜的二聚体（每个铜原子有一个未成对电子），输出里写着：\(E_{\mathrm{HS}}=-4016.318220\)、\(E_{\mathrm{BS}}=-4016.319140\) hartree，\(\langle S^2\rangle=2.005\) 和 \(1.003\)。
+
+\(E_{\mathrm{HS}}-E_{\mathrm{BS}}=0.000920\) hartree \(=0.000920\times219{,}475=202\) cm^-1.
+= \(E_{\mathrm{HS}}-E_{\mathrm{BS}}=0.000920\) hartree \(=0.000920\times219{,}475=202\) cm^-1。
+
+\(J=-202/(2.005-1.003)=-202\) cm^-1. The coupling is antiferromagnetic.
+= \(J=-202/(2.005-1.003)=-202\) cm^-1。耦合是反铁磁的。
+
+The gap between singlet and triplet is \(-2J\), about 400 cm^-1 or 1.15 kcal/mol. At room temperature (207 cm^-1) the triplet is partly populated, so the compound is weakly magnetic, and it becomes nonmagnetic when it is cooled.
+= 单重态和三重态之间的能量差是 \(-2J\)，约 400 cm^-1，即 1.15 kcal/mol。在室温下（207 cm^-1），三重态也占一部分，所以这个化合物有弱磁性；冷却后，它就没有磁性了。
+
+Notice the size: these energies are tiny. The SCF must be converged to \(10^{-8}\) hartree, and both states need the same grid.
+= 注意数量级：这些能量小极了。SCF 必须收敛到 \(10^{-8}\) hartree，两个态要用同样的格点。
+
+**“The broken-symmetry state is the singlet.”** Its \(\langle S^2\rangle\) is about 1 for two electrons, not 0. Its energy lies between singlet and triplet.
+= **“对称性破缺态就是单重态。”** 对两个电子，它的 \(\langle S^2\rangle\) 约为 1，不是 0。它的能量在单重态和三重态之间。
+
+**“The spin densities on the metals, +4 and −4, are real.”** In the true singlet the spin density is zero everywhere. The picture shows only how the spins are arranged relative to each other.
+= **“金属上的自旋密度 +4 和 −4 是真实的。”** 在真正的单重态里，自旋密度处处为零。这幅图只表示自旋之间怎样相对排列。
+
+**“My program found a singlet with zero spin on both metals.”** This is the closed-shell state, usually much higher in energy. You must ask for the broken symmetry explicitly.
+= **“我的程序找到了一个单重态，两个金属上的自旋都是零。”** 这是闭壳层态，能量通常高得多。你必须明确地要求程序给出对称性破缺解。
+
+Two centers
+= 两个中心
+
+all spins parallel; BS: up on one metal, down on the other
+= 自旋全部平行；BS：一个金属上向上，另一个金属上向下
+
+\(-(E_{\mathrm{HS}}-E_{\mathrm{BS}})/(\langle S^2\rangle_{\mathrm{HS}}-\langle S^2\rangle_{\mathrm{BS}})\), with \(\hat H=-2J\hat{\mathbf S}_A\hat{\mathbf S}_B\)
+= \(-(E_{\mathrm{HS}}-E_{\mathrm{BS}})/(\langle S^2\rangle_{\mathrm{HS}}-\langle S^2\rangle_{\mathrm{BS}})\)，其中 \(\hat H=-2J\hat{\mathbf S}_A\hat{\mathbf S}_B\)
+
+sign
+= 符号
+
+\(J<0\) antiferromagnetic
+= \(J<0\) 是反铁磁
+
+more exact exchange
+= 更多精确交换
+
+smaller \(|J|\)
+= \(|J|\) 更小
+
+What is \(\langle S^2\rangle\) for the high-spin state of two iron(III) ions, each with five unpaired electrons? And approximately for the broken-symmetry state?
+= 两个铁(III) 离子，各有五个未成对电子。高自旋态的 \(\langle S^2\rangle\) 是多少？对称性破缺态的大约是多少？
+
+High spin: \(S=5\), so \(5\times6=30\). Broken symmetry: \(S_z=0\), and \(\langle S^2\rangle\approx5\), half of the number of unpaired electrons.
+= 高自旋：\(S=5\)，所以是 \(5\times6=30\)。对称性破缺：\(S_z=0\)，\(\langle S^2\rangle\approx5\)，是未成对电子数的一半。
+
+Two groups report \(J=-90\) and \(J=-180\) cm^-1 for the same compound. What do you check first?
+= 对同一种化合物，两个研究组分别报告 \(J=-90\) 和 \(J=-180\) cm^-1。你先检查什么？
+
+Whether they use the same Hamiltonian. With \(-J\,\mathbf S_A\mathbf S_B\) the number is twice as large as with \(-2J\,\mathbf S_A\mathbf S_B\).
+= 他们用的是不是同一个哈密顿量。用 \(-J\,\mathbf S_A\mathbf S_B\) 时，这个数是用 \(-2J\,\mathbf S_A\mathbf S_B\) 时的两倍。
+
+Why does the share of exact exchange change \(J\)?
+= 为什么精确交换的比例会改变 \(J\)？
+
+The coupling runs through the atom between the metals. It depends on how far the unpaired electrons spread to this atom. Functionals without exact exchange spread them too much and give a coupling that is too strong.
+= 耦合是通过两个金属之间的那个原子传递的，它取决于未成对电子向这个原子延伸了多远。没有精确交换的泛函让它们延伸得太远，给出的耦合就太强。
+
+// ---------- Heavy atoms are fast ----------
+
+Heavy atoms are fast
+= 重原子里的电子很快
+
+relativity
+= 相对论
+
+Electrons near a heavy nucleus
+= 重原子核附近的电子
+
+when the speed of light matters
+= 光速什么时候起作用
+
+The 1s electron of an atom with the charge \(Z\) moves with a speed of about \(Z/137\) of the speed of light. For carbon this is 4%, for iron 19%, and for gold 58%. An electron at this speed is heavier, and its orbital becomes smaller. This is a **direct relativistic effect** for the inner s and p electrons.
+= 核电荷为 \(Z\) 的原子，1s 电子的速度约为光速的 \(Z/137\)。碳是 4%，铁是 19%，金是 58%。以这样的速度运动的电子更重，它的轨道因此变小。对内层的 s 和 p 电子，这是**直接的相对论效应**（direct relativistic effect）。
+
+The valence electrons feel it, too. The 6s orbital has a part close to the nucleus, so it also contracts and sinks in energy. The d and f orbitals never come close. They now see a nucleus that is better shielded by the shrunken inner shells, so they **expand** and rise.
+= 价电子也感受得到。6s 轨道有一部分靠近原子核，所以它也收缩，能量下降。d 和 f 轨道从不靠近原子核。内层缩小以后，原子核被屏蔽得更好，于是 d 和 f 轨道**膨胀**，能量上升。
+
+without relativity
+= 不含相对论
+
+with relativity
+= 含相对论
+
+orbital energy (eV)
+= 轨道能量（eV）
+
+How large is this? Here are the orbital energies of single atoms with PBE, calculated twice, with and without relativity:
+= 这个效应有多大？下面是用 PBE 算出的单个原子的轨道能量，各算两次，一次含相对论，一次不含：
+
+Atom
+= 原子
+
+Distance (eV)
+= 间距（eV）
+
+Radius of the s orbital (Å)
+= s 轨道的半径（Å）
+
+silver, with relativity
+= 银，含相对论
+
+gold, without relativity
+= 金，不含相对论
+
+gold, with relativity
+= 金，含相对论
+
+Without relativity gold would be a heavier copy of silver. With it the 6s orbital shrinks by 13% and sinks by 1.6 eV, and the 5d orbitals rise by 1.2 eV.
+= 没有相对论，金就只是更重的银。有了相对论，6s 轨道缩小 13%，下降 1.6 eV，5d 轨道上升 1.2 eV。
+
+This has visible consequences. Gold is yellow because the gap between 5d and 6s has become small enough to absorb blue light. Without relativity gold would look like silver. Mercury is a liquid because its contracted 6s pair hardly takes part in bonding. And the lead battery gets most of its voltage from relativity.
+= 后果是看得见的。金是黄色的，因为 5d 和 6s 之间的能隙小到能吸收蓝光。没有相对论，金看起来就和银一样。汞是液体，因为它收缩的 6s 电子对几乎不参与成键。铅酸电池的电压，大部分也来自相对论效应。
+
+Two kinds
+= 两类
+
+scalar effects and spin–orbit coupling
+= 标量效应和自旋–轨道耦合
+
+**Scalar effects** are the contraction and expansion above. They change structures and energies of all compounds beyond the third row of the d block, and they are easy to include:
+= **标量效应**（scalar effects）就是上面说的收缩和膨胀。从 4d 金属开始，所有重元素的化合物，结构和能量都会因此改变。把它考虑进去很容易：
+
+With an **effective core potential**, as in the def2 basis sets from rubidium on (Unit 4). The potential was fitted to relativistic atoms, so the effect is inside. You need not do anything.
+= 用**有效核势**（effective core potential），def2 基组从铷开始就是这样（第 4 单元）。这个势是对相对论性的原子拟合的，所以效应已经在里面，你什么都不用做。
+
+With an **all-electron method** such as ZORA, DKH2 or X2C and a matching basis set. Needed for properties near the nucleus: NMR of heavy atoms, EPR, Mössbauer, X-ray spectra.
+= 用**全电子方法**（all-electron method），例如 ZORA、DKH2 或 X2C，加上匹配的基组。原子核附近的性质需要它：重原子的 NMR、EPR、穆斯堡尔谱、X 射线谱。
+
+**Spin–orbit coupling** is the interaction of the spin of an electron with its own orbital motion. It mixes states of different spin. It matters when a heavy atom has unpaired p, d or f electrons, for the energy of iodine and lead compounds, for phosphorescence (light from a “forbidden” triplet state), and for the shifts of carbon atoms next to iodine.
+= **自旋–轨道耦合**（spin–orbit coupling）是电子的自旋和它自己的轨道运动之间的相互作用。它把自旋不同的态混合起来。在这些情形里它很重要：重原子有未成对的 p、d 或 f 电子，碘和铅的化合物的能量，磷光（从“禁阻”的三重态发出的光），以及和碘相邻的碳原子的化学位移。
+
+Scalar
+= 标量
+
+Spin–orbit
+= 自旋–轨道
+
+H to Ar
+= H 到 Ar
+
+negligible
+= 可以忽略
+
+3d metals, Br
+= 3d 金属、Br
+
+small, 1 to 2 kcal/mol
+= 小，1 到 2 kcal/mol
+
+for magnetic properties
+= 算磁性时需要
+
+4d metals, I
+= 4d 金属、I
+
+needed
+= 需要
+
+for spectra
+= 算光谱时需要
+
+5d metals, Pb, Bi
+= 5d 金属、Pb、Bi
+
+essential
+= 必不可少
+
+for spectra and often for energies
+= 算光谱时需要，算能量时常常也需要
+
+lanthanides, actinides
+= 镧系、锕系
+
+Do I need more than a core potential?
+= 只用有效核势够吗？
+
+**The barrier of a palladium-catalyzed coupling:** def2-TZVP with its core potential is enough.
+= **钯催化偶联的能垒：** 带有效核势的 def2-TZVP 就够了。
+
+**The 13C shift of a carbon atom bound to iodine:** the shift is dominated by spin–orbit coupling. Use ZORA with spin–orbit coupling and an all-electron basis set.
+= **和碘相连的碳原子的 13C 位移：** 这个位移主要由自旋–轨道耦合决定。用含自旋–轨道耦合的 ZORA 和全电子基组。
+
+**The color of an iridium complex in an OLED:** energies of the states with a core potential are fine. For the lifetime of the light emission, spin–orbit coupling is needed.
+= **OLED 里一种铱配合物的颜色：** 用有效核势计算各个态的能量就行。要算发光的寿命，就需要自旋–轨道耦合。
+
+**An iron complex, energies only:** normal all-electron def2 basis sets without relativity are good to about 1 kcal/mol, because the effect cancels in differences.
+= **铁配合物，只要能量：** 普通的全电子 def2 基组，不考虑相对论，也能准到约 1 kcal/mol，因为这个效应在相减时抵消。
+
+**“Relativity is only for physicists.”** Every calculation with palladium or iodine contains it, in the core potential.
+= **“相对论只和物理学家有关。”** 每个含钯或碘的计算都包含它，就在有效核势里。
+
+**“I switched on ZORA and kept the def2-TZVP basis set.”** The basis set must fit the method (ZORA-def2-TZVP). A mismatch causes large errors.
+= **“我打开了 ZORA，继续用 def2-TZVP 基组。”** 基组必须和方法匹配（ZORA-def2-TZVP）。不匹配会造成很大的误差。
+
+**“Core potentials are less accurate than all-electron methods.”** For structures and reaction energies the difference is about 0.1 to 0.5 kcal/mol.
+= **“有效核势不如全电子方法准。”** 对结构和反应能量，差别大约只有 0.1 到 0.5 kcal/mol。
+
+Gold
+= 金
+
+speed
+= 速度
+
+\(Z/137\) of the speed of light
+= 光速的 \(Z/137\)
+
+s and p
+= s 和 p
+
+contract, go down; d and f: expand, go up
+= 收缩，下降；d 和 f：膨胀，上升
+
+in practice
+= 实际计算
+
+def2 basis sets from Rb on contain it in the core potential
+= 从 Rb 开始，def2 基组的有效核势里已经包含它
+
+spin–orbit
+= 自旋–轨道
+
+heavy atoms with open shells, spectra, NMR next to I
+= 开壳层的重原子、光谱、与 I 相邻的原子的 NMR
+
+How fast is a 1s electron of platinum (\(Z=78\)) compared with light? By which factor does its mass increase?
+= 铂（\(Z=78\)）的 1s 电子和光相比有多快？它的质量变成原来的几倍？
+
+\(78/137=0.57\). The factor is \(1/\sqrt{1-0.57^2}=1.22\).
+= \(78/137=0.57\)。倍数是 \(1/\sqrt{1-0.57^2}=1.22\)。
+
+Silver and gold have atoms of nearly the same size, although gold has 32 electrons more. Why?
+= 银和金的原子几乎一样大，虽然金多了 32 个电子。为什么？
+
+The filled 4f shell shields the nucleus poorly (lanthanide contraction), and relativity contracts the 6s orbital. Each accounts for a part.
+= 填满的 4f 壳层对原子核屏蔽得很差（镧系收缩），而相对论又使 6s 轨道收缩。两者各占一部分。
+
+Your complex contains iodide as a leaving group. Which basis set do you choose, and what is special about it?
+= 你的配合物里有碘离子作离去基团。你选哪种基组？它有什么特别之处？
+
+def2-TZVP or def2-TZVPP. For iodine it contains a core potential for 28 electrons with the scalar relativistic effects. Do not mix it with an all-electron basis set for another heavy atom.
+= def2-TZVP 或 def2-TZVPP。对碘，它们用有效核势代替 28 个电子，标量相对论效应也包含在内。不要把它们和另一个重原子的全电子基组混用。
+
+// ---------- A protocol for a new complex ----------
+
+A protocol for a new complex
+= 新配合物的标准流程
+
+step by step
+= 一步一步来
+
+Ten steps
+= 十个步骤
+
+from the drawing to a number
+= 从结构式到数字
+
+**Count electrons:** oxidation state, d electrons, charge of the whole complex.
+= **数电子：** 氧化态、d 电子、整个配合物的电荷。
+
+**List the spin states** (table in section 1) and the possible geometries.
+= **列出自旋态**（第 1 节的表）和可能的几何构型。
+
+**Find a starting structure** in a crystal database. Metals are hard for drawing programs.
+= 到晶体数据库里**找一个起始结构**。画图程序处理不好金属。
+
+**Quick optimization** of all combinations with r2SCAN-3c. Look for the conformers of the ligands.
+= **快速优化**所有组合，用 r2SCAN-3c。别忘了配体的各种构象。
+
+**Check each one:** \(\langle S^2\rangle\), spin on the metal, bond lengths against crystal structures.
+= **逐个检查：** \(\langle S^2\rangle\)、金属上的自旋，再拿键长和晶体结构对照。
+
+**Vibrations** for the ones that survive.
+= 给留下来的那些**计算振动**。
+
+**Energies** with two or three functionals with different shares of exact exchange, def2-TZVPP.
+= **能量**用两三个精确交换比例不同的泛函来算，基组用 def2-TZVPP。
+
+**Stability** of the wavefunction, and several starting guesses for the difficult ones.
+= 检查波函数的**稳定性**，对难算的要试几个不同的初始猜测。
+
+**Solvent,** and counterions if the solvent is not polar.
+= 加上**溶剂**；如果溶剂不是极性的，还要加上反离子。
+
+**Compare** at least one number with an experiment before you use the method for predictions.
+= 用这个方法做预测之前，至少拿一个数和实验**比较**。
+
+A probe that you can measure
+= 一个可以测量的探针
+
+the CO vibration
+= CO 的振动
+
+Carbon monoxide is a perfect reporter for the electrons on a metal. It binds with its lone pair, and the metal gives electrons back into the empty π* orbitals of CO. These are antibonding, so the C–O bond becomes weaker and its vibration moves to lower wavenumbers. The more electrons the metal can give, the lower the band.
+= 一氧化碳是最好的探针，它能告诉你金属上有多少电子。它用孤对电子和金属结合，金属又把电子送回 CO 空的 π* 轨道。这些轨道是反键的，所以 C–O 键变弱，它的振动移到更低的波数。金属能给出的电子越多，谱带就越低。
+
+CO gives its lone pair
+= CO 给出孤对电子
+
+C–O bond: hardly changed
+= C–O 键：几乎不变
+
+metal gives back into π*
+= 金属反馈到 π*
+
+C–O bond weaker, band lower
+= C–O 键变弱，谱带降低
+
+The lab calculates three complexes with the same number of electrons and different charges:
+= 实验 12 计算三个配合物，它们的电子数相同，电荷不同：
+
+Complex
+= 配合物
+
+CO band, calculated (cm^-1)
+= CO 谱带，计算值（cm^-1）
+
+Measured
+= 测量值
+
+free CO
+= 自由的 CO
+
+(PBE-D4/def2-SVP. All bands were multiplied by 0.993, so that free CO is right.) Read the table from bottom to top.
+= （PBE-D4/def2-SVP。所有谱带都乘了 0.993，使自由的 CO 正好对上。）请从下往上读这张表。
+
+**From free CO to the vanadium complex** the C–O bond becomes longer, from 1.142 to 1.173 Å, and its band falls. Each negative charge gives the metal more electrons to push into the π* orbitals of CO. In the manganese complex, with its positive charge, the bond is almost that of free CO.
+= **从自由的 CO 到钒的配合物**，C–O 键变长，从 1.142 到 1.173 Å，谱带下降。每多一个负电荷，金属就有更多电子可以推进 CO 的 π* 轨道。锰的配合物带正电荷，它的键几乎和自由的 CO 一样。
+
+**The order is right,** and each charge moves the band by about 100 cm^-1 (measured: 141 and 95). For the question “how rich in electrons is this metal?” this is all you need.
+= **次序是对的，** 每个电荷使谱带移动约 100 cm^-1（实测：141 和 95）。要回答“这个金属有多富电子？”，知道这些就够了。
+
+**The largest error** belongs to the anion, 56 cm^-1. Two causes can be tested. With diffuse functions for its extra electron (def2-SVPD) the band falls by 16 cm^-1. And the measured ion was in a solution, but the calculated one is alone. A solvent lowers such bands: that of \(\mathrm{Cr(CO)_6}\) lies at 2000 in the gas phase and near 1985 in cyclohexane.
+= **最大的误差**在阴离子上，56 cm^-1。有两个原因可以检验。给多出的电子加上弥散函数（def2-SVPD），谱带下降 16 cm^-1。另外，实测的离子在溶液里，计算的却是孤立的。溶剂会使这类谱带降低：\(\mathrm{Cr(CO)_6}\) 的谱带在气相里是 2000，在环己烷里约为 1985。
+
+Do I need the whole ligand?
+= 需要整个配体吗？
+
+and other shortcuts
+= 以及其他捷径
+
+**Phosphines:** {PMe3} in the place of {PPh3} for a first look. For the final numbers use the real one, since bulk and dispersion are important.
+= **膦：** 先用 {PMe3} 代替 {PPh3} 看个大概。最终的数字要用真正的配体，因为位阻和色散很重要。
+
+**Tert-butyl groups** far away from the metal may become methyl groups.
+= 远离金属的**叔丁基**可以换成甲基。
+
+**Counterions** such as {BF4-} can be left out in polar solvents. In dichloromethane or toluene check one case with the ion.
+= {BF4-} 这样的**反离子**，在极性溶剂里可以不算。在二氯甲烷或甲苯里，要挑一个例子，加上离子检查一下。
+
+**Solvent molecules at the metal:** an empty place at a metal is rarely empty. Water, acetonitrile or THF binds there. Calculate the complex with one of them, or your resting state is wrong.
+= **金属上的溶剂分子：** 金属上的空位很少真的空着。水、乙腈或 THF 会结合上去。要计算带着一个溶剂分子的配合物，否则你的静息态就是错的。
+
+Assign the active species
+= 确定活性物种
+
+A nickel catalyst with a chelating phosphine shows a band at 1950 cm^-1 after CO is added. Is it Ni(0)–CO or Ni(II)–CO?
+= 一种镍催化剂带有螯合膦，加入 CO 后，在 1950 cm^-1 出现一条谱带。它是 Ni(0)–CO 还是 Ni(II)–CO？
+
+**Calculate** \([\mathrm{(PP)Ni(CO)}]\), \([\mathrm{(PP)Ni(CO)_2}]\) and \([\mathrm{(PP)Ni(CO)Cl}]^+\) with the same functional.
+= 用同一个泛函**计算** \([\mathrm{(PP)Ni(CO)}]\)、\([\mathrm{(PP)Ni(CO)_2}]\) 和 \([\mathrm{(PP)Ni(CO)Cl}]^+\)。
+
+**Scale** with the factor for free CO (measured 2143).
+= 用自由 CO 的校正因子来**校正**（实测 2143）。
+
+**Results (example):** 1955 for Ni(0) with one CO, 2003 and 1945 for the one with two, 2098 for Ni(II).
+= **结果（举例）：** 带一个 CO 的 Ni(0) 是 1955，带两个的是 2003 和 1945，Ni(II) 是 2098。
+
+**Decision:** Ni(II) is excluded, because a positive metal gives little back and leaves the band near that of free CO. Two CO ligands would give two bands. One band at 1950 fits Ni(0) with one CO.
+= **判断：** 排除 Ni(II)，因为带正电的金属反馈很少，谱带会留在自由的 CO 附近。两个 CO 配体会给出两条谱带。只有一条，又在 1950，符合带一个 CO 的 Ni(0)。
+
+**“The metal charge from the calculation tells the oxidation state.”** The spin density and the CO band are better guides.
+= **“算出的金属电荷就说明了氧化态。”** 自旋密度和 CO 谱带是更好的依据。
+
+**“The optimized structure has an empty coordination site, so the catalyst is ready.”** In the flask the solvent sits there.
+= **“优化后的结构有一个空的配位点，所以催化剂已经准备好了。”** 在烧瓶里，那个位置被溶剂占着。
+
+**“The largest system that my computer can handle is the best one.”** With 150 atoms you will not be able to check all spin states and conformers. Start small.
+= **“我的计算机能算的最大体系就是最好的。”** 有 150 个原子时，你不可能检查所有的自旋态和构象。从小的开始。
+
+CO as a reporter
+= 用 CO 作探针
+
+more electrons on the metal
+= 金属上的电子更多
+
+more back-donation, weaker C–O bond, lower band
+= 反馈更多，C–O 键更弱，谱带更低
+
+2143 cm^-1; \(\mathrm{Cr(CO)_6}\) 2000
+= 2143 cm^-1；\(\mathrm{Cr(CO)_6}\) 2000
+
+Protocol in short
+= 流程简述
+
+count, list spins, crystal structure, optimize all, check \(\langle S^2\rangle\), three functionals, experiment
+= 数电子，列自旋态，晶体结构，全部优化，检查 \(\langle S^2\rangle\)，三个泛函，实验
+
+in this order
+= 按这个次序
+
+Order by the CO vibration: \([\mathrm{Fe(CO)_6}]^{2+}\), \(\mathrm{Cr(CO)_6}\), \([\mathrm{Ti(CO)_6}]^{2-}\).
+= 按 CO 振动的波数排序：\([\mathrm{Fe(CO)_6}]^{2+}\)、\(\mathrm{Cr(CO)_6}\)、\([\mathrm{Ti(CO)_6}]^{2-}\)。
+
+Ti(2−) lowest (1748), Cr (2000), Fe(2+) highest (2204). A negative charge pushes electrons into the π* orbitals of CO. In the iron complex there is almost no back-donation, and the band even lies above that of free CO.
+= Ti(2−) 最低（1748），然后是 Cr（2000），Fe(2+) 最高（2204）。负电荷把电子推进 CO 的 π* 轨道。铁的配合物里几乎没有反馈，谱带甚至高于自由的 CO。
+
+An optimization of a square-planar palladium complex with an empty site gives a barrier that is 6 kcal/mol lower than expected. What did you forget?
+= 你优化了一个平面四方形的钯配合物，它有一个空位，得到的能垒比预期低 6 kcal/mol。你忘了什么？
+
+Perhaps the solvent molecule or the anion that occupies the site in the resting state. It must leave before the reaction, and this costs energy.
+= 也许忘了静息态里占着这个位置的溶剂分子或阴离子。它必须在反应之前离开，而这要花能量。
+
+You find a quartet ground state for a cobalt(II) complex with PBE0 and a doublet with PBE. The measured magnetic moment is 1.9 Bohr magnetons. Which state is right?
+= 对一个钴(II) 配合物，用 PBE0 得到的基态是四重态，用 PBE 得到的是二重态。实测的磁矩是 1.9 玻尔磁子。哪个态是对的？
+
+One unpaired electron gives \(\sqrt{1\times3}=1.73\), three give 3.87. The measured 1.9 means one unpaired electron: the doublet. For this family PBE0 favors high spin too much.
+= 一个未成对电子给出 \(\sqrt{1\times3}=1.73\)，三个给出 3.87。实测的 1.9 说明有一个未成对电子，是二重态。对这一类配合物，PBE0 太偏向高自旋。
+
+// ---------- Lab 12: Metals put DFT to the test ----------
+
+Lab 12: Metals put DFT to the test
+= 实验 12：金属考验 DFT
+
+`lab12_spin_states.py` and `lab12_carbonyls.py` · about 30 and 25 minutes
+= `lab12_spin_states.py` 和 `lab12_carbonyls.py` · 分别约 30 和 25 分钟
+
+Program 1: low spin or high spin?
+= 程序 1：低自旋还是高自旋？
+
+The program builds the complex with six equal Fe–N distances. It calculates each spin state at three distances around the bottom of its valley and puts a parabola through them. The SCF of an iron complex needs help, and you can see the tools of Unit 9 at work:
+= 程序搭出六个 Fe–N 距离都相等的配合物。对每个自旋态，它在谷底附近取三个距离来计算，再作一条通过这三点的抛物线。铁配合物的 SCF 需要帮忙，你可以看到第 9 单元的工具在起作用：
+
+First the empty orbitals are pushed up by 0.2 hartree (level shift), until the energy hardly changes. Then the loop finishes without the push. And each calculation starts from the density of a similar one: PBE helps the other functionals, and each distance helps the next. So the loop stays in the same electronic state.
+= 先把空轨道抬高 0.2 hartree（能级上移），直到能量几乎不再变化。然后撤掉这个上移，让循环走完。另外，每次计算都从一个相近计算的密度出发：PBE 帮助其他泛函，每个距离帮助下一个。这样，循环就一直留在同一个电子态里。
+
+**Distances.** The high-spin complex is larger by 0.2 Å in every line. The functional does not matter.
+= **距离。** 在每一行里，高自旋配合物都大 0.2 Å。和泛函无关。
+
+**Energies.** Go down the last column of the first table: from −2 to −22 kcal/mol, in the order of the exact exchange.
+= **能量。** 顺着第一张表的最后一列往下看：从 −2 到 −22 kcal/mol，次序就是精确交换的次序。
+
+**One structure is not enough.** Look at PBE in the lower table. At 2.15 Å the low-spin state is lower, 5.5 against 9.3. But when each state may choose its own distance, high spin wins. If you calculate both states at the same structure, you can get the wrong ground state.
+= **一个结构不够。** 看下面那张表里的 PBE。在 2.15 Å 处，低自旋态更低，5.5 对 9.3。但如果每个态都可以选自己的距离，高自旋就赢了。在同一个结构上计算两个态，可能得到错误的基态。
+
+Program 2: a reporter for electrons
+= 程序 2：电子的探针
+
+CO vibrations of three complexes
+= 三个配合物的 CO 振动
+
+The complete Hessian of \(\mathrm{M(CO)_6}\) has 39 rows and takes hours. Symmetry makes it small. In the vibrations that absorb infrared light, atoms of the same kind move together along one axis. There are only five such groups: the metal, C and O on the axis, C and O beside it. So the program moves one group after the other a little, reads the forces, and solves a matrix of 5 × 5:
+= \(\mathrm{M(CO)_6}\) 的完整 Hessian 有 39 行，要算几个小时。利用对称性，它可以变小。在吸收红外光的振动里，同类的原子沿着一根轴一起运动。这样的组只有五个：金属、轴上的 C 和 O、轴旁边的 C 和 O。所以程序把这些组逐个稍微移动一下，读出力，然后解一个 5 × 5 的矩阵：
+
+**The five numbers in the middle** are the vibrations of the small matrix. The first one is the motion of the whole molecule. It must be 0, and −1 is close enough. This is a test of the program. The others are, for \(\mathrm{Cr(CO)_6}\), 103, 472, 709 and 2032 cm^-1, and the measured ones are 98, 441, 668 and 2000. (The vibration at 98 bends C–Cr–C, the one at 441 is mostly the Cr–C stretch, and the one at 668 mostly bends Cr–C–O.)
+= **中间的五个数**是这个小矩阵的振动。第一个是整个分子的平动。它必须是 0，−1 已经够接近了。这是对程序的检验。对 \(\mathrm{Cr(CO)_6}\)，其余几个是 103、472、709 和 2032 cm^-1，测量值是 98、441、668 和 2000。（98 的振动是 C–Cr–C 弯曲，441 的主要是 Cr–C 伸缩，668 的主要是 Cr–C–O 弯曲。）
+
+**The CO stretch** falls from manganese to vanadium, as in the experiment. Section 5 discusses the differences.
+= **CO 伸缩振动**从锰到钒依次降低，和测量的次序一样。第 5 节讨论了其中的差别。
+
+**The bond lengths** tell the same story: where the band is low, the C–O bond is long.
+= **键长**说的是同一件事：谱带低的地方，C–O 键就长。
+
+In ORCA
+= 在 ORCA 里
+
+input, not run for these notes
+= 输入文件，写这份笔记时没有运行
+
+After it has converged, look for the block `UHF SPIN CONTAMINATION` and for the spin on iron in the Löwdin or Mulliken table.
+= 收敛以后，找 `UHF SPIN CONTAMINATION` 这一段，再到 Löwdin 或 Mulliken 的表里找铁上的自旋。
+
+change one thing, predict first
+= 只改一处，先作预测
+
+In program 1, replace {NH3} by {H2O}. Change `N` to `O` in two places, use two angles, `[10, 190]`, instead of three, and put the hydrogen atoms at `d + 0.59` along the axis and 0.76 beside it. Does the balance shift toward high spin?
+= 在程序 1 里，把 {NH3} 换成 {H2O}。在两个地方把 `N` 改成 `O`，用两个角度 `[10, 190]` 代替三个，并把氢原子放在沿轴 `d + 0.59`、离轴 0.76 的位置。平衡会移向高自旋吗？
+
+Calculate the triplet of the iron complex (two unpaired electrons) with one functional. Is it ever the lowest state?
+= 用一个泛函计算铁配合物的三重态（两个未成对电子）。它会不会成为最低的态？
+
+In program 2, add \([\mathrm{Fe(CO)_6}]^{2+}\) to the list, `"Fe": (2, 1.92, 2204)`. Where will the band lie relative to free CO?
+= 在程序 2 里，把 \([\mathrm{Fe(CO)_6}]^{2+}\) 加进列表：`"Fe": (2, 1.92, 2204)`。相对于自由的 CO，谱带会在哪里？
+
+Hexaammine iron(II)
+= 六氨合铁(II)
+
+low spin 2.1 Å, high spin 2.3 Å, with every functional
+= 低自旋 2.1 Å，高自旋 2.3 Å，每个泛函都是如此
+
+each spin state at its own structure
+= 每个自旋态用各自的结构
+
+CO stretch, scaled (measured)
+= CO 伸缩，校正后（测量值）
+
+1915 (1859) cm^-1
+= 1915 (1859) cm^-1
+
+about 100 cm^-1 for each charge on the complex
+= 配合物的电荷每差一个，约移动 100 cm^-1
+
+questions about your own numbers
+= 关于你自己算出的数字
+
+The best Fe–N distances hardly depend on the functional, but the energies do. What is the practical consequence?
+= 最佳的 Fe–N 距离几乎不取决于泛函，能量却取决于它。这在实践中意味着什么？
+
+Structures of metal complexes can be optimized with a fast functional for each spin state. The effort belongs into the energies, with several functionals or a calibration.
+= 金属配合物的结构，可以用一个快的泛函来优化，每个自旋态各优化一次。力气要花在能量上：用几个泛函，或者做校准。
+
+The complex is high spin in reality. Which of the functionals of the table are then excluded for iron(II) with nitrogen ligands?
+= 这个配合物实际上是高自旋。那么对氮配体的铁(II)，表里的哪些泛函被排除了？
+
+None. All four find high spin, although their energies differ by almost 20 kcal/mol. A test can separate functionals only where they disagree about the answer. For this you need a complex close to the balance, such as one with spin crossover (worked example in section 2).
+= 一个也没有。四个泛函都得到高自旋，虽然它们的能量相差将近 20 kcal/mol。只有在泛函给出不同答案的地方，检验才能把它们区分开。为此你需要一个接近平衡点的配合物，例如有自旋交叉的配合物（第 2 节的例题）。
+
+Why are only three of the six CO stretching vibrations active in the infrared?
+= 六个 CO 伸缩振动里，为什么只有三个有红外活性？
+
+The complex has a center of symmetry. Only vibrations that change the dipole moment absorb: the three \(T_{1u}\) modes, in which opposite CO groups move out of phase. In the other three (\(A_{1g}\) and \(E_g\)) the changes cancel.
+= 这个配合物有对称中心。只有改变偶极矩的振动才吸收：三个 \(T_{1u}\) 模式，其中相对的 CO 基团反相运动。在另外三个（\(A_{1g}\) 和 \(E_g\)）里，变化互相抵消。
+
+J. N. Harvey, *Annu. Rep. Prog. Chem., Sect. C* 2006, 102, 203 (spin states); M. Swart, *J. Chem. Theory Comput.* 2008, 4, 2057; L. Noodleman, *J. Chem. Phys.* 1981, 74, 5737 (broken symmetry); P. Pyykkö, *Annu. Rev. Phys. Chem.* 2012, 63, 45 (relativity); M. A. Iron and T. Janes, *J. Phys. Chem. A* 2019, 123, 3761. Measured CO bands from textbooks of inorganic chemistry. All calculated numbers were made for these notes.
+= J. N. Harvey，*Annu. Rep. Prog. Chem., Sect. C* 2006, 102, 203（自旋态）；M. Swart，*J. Chem. Theory Comput.* 2008, 4, 2057；L. Noodleman，*J. Chem. Phys.* 1981, 74, 5737（对称性破缺）；P. Pyykkö，*Annu. Rev. Phys. Chem.* 2012, 63, 45（相对论）；M. A. Iron 和 T. Janes，*J. Phys. Chem. A* 2019, 123, 3761。实测的 CO 谱带取自无机化学教科书。所有计算数字都是为这份笔记算的。

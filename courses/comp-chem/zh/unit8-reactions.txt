@@ -1,0 +1,1095 @@
+// The Chinese of comp-chem/unit8-reactions.html: a text of the note, and below it its Chinese. See AGENTS.md, “English and Chinese”.
+
+Comp Chem · Study note · Unit 8
+= Comp Chem · 学习笔记 · 第 8 单元
+
+Unit 8: Reactions and Transition States
+= 第 8 单元：反应和过渡态
+
+A stable molecule can be isolated and measured. A transition state exists for less than a billionth of a second, and no spectrum shows it directly. Calculations are the best way to see one. This unit shows how to get from a barrier to a rate, how to find a transition state, how to prove that it is the right one, and how to read a whole catalytic cycle.
+= 稳定的分子可以分离出来，可以测量。过渡态存在的时间不到十亿分之一秒，没有光谱能直接看到它。计算是看见它的最好办法。这个单元讲怎样从能垒得到速率，怎样找到过渡态，怎样证明找对了，以及怎样读懂一整个催化循环。
+
+The blocks marked 讲解 explain each idea once more in Chinese. The lab uses `lab08_sn2.py` and `lab08_ccsdt.py`. The organic chemistry of the example is in the notes on [substitution](https://sleepycloud-06.github.io/Notes/courses/chem-220/).
+= 标着“讲解”的方框会把每个概念再讲一遍。实验用到 `lab08_sn2.py` 和 `lab08_ccsdt.py`。例子里的有机化学，见[取代反应](https://sleepycloud-06.github.io/Notes/courses/chem-220/)的笔记。
+
+**You need** optimization, vibrations and free energies from [Unit 7](https://sleepycloud-06.github.io/Notes/courses/comp-chem/unit7-structures-energies.html).
+= **你需要**[第 7 单元](https://sleepycloud-06.github.io/Notes/courses/comp-chem/unit7-structures-energies.html)的优化、振动和自由能。
+
+**By the end** you can turn a barrier into a rate and back, find a transition state in three ways, prove it with three tests, predict a product ratio, and find the step that limits a catalytic cycle.
+= **学完之后**，你能把能垒换算成速率，也能反过来算；能用三种办法找到过渡态，用三个检验证明它；能预测产物的比例，还能找出限制催化循环的那一步。
+
+**The idea in one line:** a rate depends on the highest pass between two valleys, measured from the lowest valley before it, and exponentially.
+= **一句话说完：** 速率取决于两个山谷之间最高的山口，高度从它前面最低的山谷算起，而且是指数关系。
+
+// ---------- From a barrier to a rate ----------
+
+From a barrier to a rate
+= 从能垒到速率
+
+transition state theory
+= 过渡态理论
+
+The pass decides
+= 由山口决定
+
+why only the highest point counts
+= 为什么只有最高点算数
+
+Molecules in a flask push and shake each other all the time. Now and then one of them collects enough energy to cross a pass. How often this happens depends on the height of the pass, not on the depth of the valley behind it. **Transition state theory** treats the molecules at the top of the pass as if they were in equilibrium with the reactants. Then the number of molecules at the top follows from a free energy, and each of them crosses with the same universal frequency:
+= 烧瓶里的分子时时刻刻互相推挤、碰撞。偶尔有一个分子攒够能量，翻过山口。这种事多久发生一次，取决于山口的高度，而不取决于山口后面的山谷有多深。**过渡态理论**（transition state theory）把山口上的分子当作和反应物处于平衡。这样，山口上有多少分子就由一个自由能给出，而每个分子都以同一个普适的频率翻过去：
+
+\(\displaystyle k=\frac{k_BT}{h}\,e^{-\Delta G^\ddagger/RT}\qquad\frac{k_BT}{h}=6.2\times10^{12}\ \mathrm{s^{-1}}\ \) at 25 °C
+= \(\displaystyle k=\frac{k_BT}{h}\,e^{-\Delta G^\ddagger/RT}\qquad\frac{k_BT}{h}=6.2\times10^{12}\ \mathrm{s^{-1}}\ \) （25 °C）
+
+This is the **Eyring equation**. \(\Delta G^\ddagger\) is the free energy of the transition state minus that of the reactants.
+= 这就是 **Eyring 方程**（Eyring equation）。\(\Delta G^\ddagger\) 是过渡态的自由能减去反应物的自由能。
+
+reactants
+= 反应物
+
+transition state
+= 过渡态
+
+products
+= 产物
+
+Δ<tspan font-style="italic">G</tspan><tspan dy="-4.9" font-size="10">‡</tspan><tspan dy="4.9">: speed</tspan>
+= Δ<tspan font-style="italic">G</tspan><tspan dy="-4.9" font-size="10">‡</tspan><tspan dy="4.9">：快慢</tspan>
+
+Δ<tspan font-style="italic">G</tspan>: equilibrium
+= Δ<tspan font-style="italic">G</tspan>：平衡
+
+\(k\) at 25 °C
+= 25 °C 时的 \(k\)
+
+Half-life
+= 半衰期
+
+2.9 × 10^5 per second
+= 每秒 2.9 × 10^5
+
+microseconds
+= 几微秒
+
+11 milliseconds
+= 11 毫秒
+
+51 seconds
+= 51 秒
+
+2.7 days
+= 2.7 天
+
+35 years
+= 35 年
+
+A useful rule: a reaction that runs overnight at room temperature has a barrier of about 24 kcal/mol, and heating to 100 °C allows about 30.
+= 一条有用的经验：在室温下过夜能完成的反应，能垒约为 24 kcal/mol；加热到 100 °C，约 30 也行。
+
+Which barrier fits this experiment?
+= 这个实验对应多高的能垒？
+
+A substitution needs 6 hours at 60 °C to reach 95% conversion. How high is the barrier?
+= 一个取代反应在 60 °C 下要 6 小时，转化率才达到 95%。能垒有多高？
+
+**The rate constant.** For a first-order reaction 95% means \(kt=\ln20=3.0\). With \(t=21{,}600\) s you get \(k=1.4\times10^{-4}\) per second.
+= **速率常数。** 对一级反应，95% 意味着 \(kt=\ln20=3.0\)。代入 \(t=21{,}600\) s，得到每秒 \(k=1.4\times10^{-4}\)。
+
+**Solve for the barrier** at \(T=333\) K, with \(k_BT/h=6.94\times10^{12}\) and \(RT=0.662\) kcal/mol: \[\Delta G^\ddagger=RT\ln\frac{k_BT/h}{k}=0.662\times\ln(5.0\times10^{16})=0.662\times38.45=25.5\ \mathrm{kcal/mol}\]
+= **解出能垒。** \(T=333\) K 时，\(k_BT/h=6.94\times10^{12}\)，\(RT=0.662\) kcal/mol：\[\Delta G^\ddagger=RT\ln\frac{k_BT/h}{k}=0.662\times\ln(5.0\times10^{16})=0.662\times38.45=25.5\ \mathrm{kcal/mol}\]
+
+**Compare** this number with a calculation, not the calculated rate with the measured one. An error of 2 kcal/mol is a good calculation, but the rates differ by a factor of 20.
+= **比较**时，要拿这个数和计算值比，而不是拿算出的速率和实测的速率比。误差 2 kcal/mol 就是一次好的计算，但速率已经差了 20 倍。
+
+An exponential is unforgiving
+= 指数不留情面
+
+what accuracy means here
+= 准确度在这里意味着什么
+
+An error of 1.36 kcal/mol in the barrier changes the rate by a factor of 10. A good functional has an error of 2 to 3 kcal/mol for barriers. So absolute rates from DFT are uncertain by a factor of 30 to 100. This is no reason to give up. Most questions are about **comparisons**: which of two paths, which of two catalysts, which substituent. There the errors cancel, as in Unit 7, and trends are often right to 0.5 to 1 kcal/mol.
+= 能垒错 1.36 kcal/mol，速率就差 10 倍。好的泛函算能垒，误差是 2 到 3 kcal/mol。所以 DFT 给出的绝对速率，不确定度有 30 到 100 倍。这不是放弃的理由。大多数问题问的是**比较**：两条路走哪条，两个催化剂选哪个，用哪个取代基。这时误差会抵消，就像第 7 单元那样，趋势常常能准到 0.5 到 1 kcal/mol。
+
+Two molecules must meet
+= 两个分子必须相遇
+
+bimolecular reactions
+= 双分子反应
+
+For A + B the barrier contains the price of the meeting. Two molecules become one transition state, and about 8 to 10 kcal/mol of entropy are lost ([Unit 7](https://sleepycloud-06.github.io/Notes/courses/comp-chem/unit7-structures-energies.html#s4)). Therefore a reaction can have an energy barrier \(\Delta E^\ddagger\) near zero and still be slow. Remember the standard state: for a rate constant in L/(mol s) the free energies must belong to 1 mol/L, which lowers a bimolecular barrier by 1.9 kcal/mol compared with 1 atm.
+= 对 A + B，能垒里包含见面的代价。两个分子变成一个过渡态，熵的损失约为 8 到 10 kcal/mol（[第 7 单元](https://sleepycloud-06.github.io/Notes/courses/comp-chem/unit7-structures-energies.html#s4)）。所以即使能垒 \(\Delta E^\ddagger\) 接近零，反应也可能很慢。别忘了标准态：速率常数以 L/(mol s) 为单位时，自由能必须属于 1 mol/L；和 1 atm 相比，双分子反应的能垒因此低 1.9 kcal/mol。
+
+Through the wall instead of over it
+= 穿墙，而不是翻墙
+
+tunneling
+= 隧穿
+
+Atoms are waves, and light ones leak through a thin barrier. This is called **tunneling**. It matters for hydrogen atoms, protons and hydrides, and hardly for heavier atoms. A simple correction uses the imaginary wavenumber of the transition state, which tells how thin the barrier is at the top: \[\kappa\approx1+\frac1{24}\left(\frac{h\nu^\ddagger}{k_BT}\right)^2\] For a hydrogen transfer with \(1500i\) cm^-1 this gives \(\kappa=1+\frac{(1500/207)^2}{24}=3.2\) at 25 °C. The formula, due to Wigner, is only good for small corrections. When it gives more than about 3, a better theory is needed.
+= 原子是波，轻的原子会从薄的势垒里漏过去。这叫**隧穿**（tunneling）。它对氢原子、质子和氢负离子很重要，对更重的原子几乎没有影响。有一个简单的修正，用的是过渡态的虚频，它说明势垒的顶端有多薄：\[\kappa\approx1+\frac1{24}\left(\frac{h\nu^\ddagger}{k_BT}\right)^2\] 对虚频为 \(1500i\) cm^-1 的氢转移，25 °C 时得到 \(\kappa=1+\frac{(1500/207)^2}{24}=3.2\)。这个公式来自 Wigner，只适用于小的修正。如果它给出的值超过 3 左右，就需要更好的理论。
+
+**“The more stable the product, the faster the reaction.”** Stability decides the equilibrium, the pass decides the speed. Diamond is less stable than graphite and does not care.
+= **“产物越稳定，反应越快。”** 稳定性决定平衡，山口决定快慢。金刚石不如石墨稳定，却安然无事。
+
+**“The barrier is the energy of the transition state above the last intermediate.”** It is measured from the lowest point before it, which may be an earlier intermediate (section 6).
+= **“能垒就是过渡态比前一个中间体高出的能量。”** 能垒要从它前面最低的点算起，而那可能是更早的一个中间体（第 6 节）。
+
+**“I can compare \(\Delta E^\ddagger\) with the activation energy from an Arrhenius plot.”** \(E_a\) belongs to \(\Delta H^\ddagger\): \(E_a=\Delta H^\ddagger+RT\) for one molecule in solution. \(\Delta E^\ddagger\) is without vibrations and heat.
+= **“我可以拿 \(\Delta E^\ddagger\) 和 Arrhenius 图得出的活化能比较。”** \(E_a\) 属于 \(\Delta H^\ddagger\)：对溶液里的单分子反应，\(E_a=\Delta H^\ddagger+RT\)。\(\Delta E^\ddagger\) 不含振动和热。
+
+Over the pass
+= 翻过山口
+
+Eyring
+= Eyring
+
+prefactor
+= 指前因子
+
+\(6.2\times10^{12}\) per second at 25 °C
+= 25 °C 时每秒 \(6.2\times10^{12}\)
+
+factor of 10
+= 10 倍
+
+overnight
+= 过夜
+
+24 at room temperature, 30 at 100 °C
+= 室温下 24，100 °C 时 30
+
+Extras
+= 补充
+
+price of the meeting 8 to 10 kcal/mol
+= 见面的代价 8 到 10 kcal/mol
+
+hydrogen
+= 氢
+
+tunneling, \(\kappa\approx1+\frac1{24}(h\nu^\ddagger/k_BT)^2\)
+= 隧穿，\(\kappa\approx1+\frac1{24}(h\nu^\ddagger/k_BT)^2\)
+
+A reaction has \(\Delta G^\ddagger=22\) kcal/mol. What is its half-life at 25 °C, and at 50 °C if \(\Delta G^\ddagger\) stays the same?
+= 一个反应的 \(\Delta G^\ddagger=22\) kcal/mol。25 °C 时它的半衰期是多少？如果 \(\Delta G^\ddagger\) 不变，50 °C 时是多少？
+
+At 25 °C: \(k=6.2\times10^{12}\,e^{-22/0.5925}=4.6\times10^{-4}\) per second, so \(t_{1/2}=0.693/k=1500\) s, about 25 minutes. At 50 °C: \(RT=0.642\), \(k=6.73\times10^{12}\,e^{-34.3}=8.9\times10^{-3}\) per second, and the half-life is 78 s.
+= 25 °C 时：每秒 \(k=6.2\times10^{12}\,e^{-22/0.5925}=4.6\times10^{-4}\)，所以 \(t_{1/2}=0.693/k=1500\) s，约 25 分钟。50 °C 时：\(RT=0.642\)，每秒 \(k=6.73\times10^{12}\,e^{-34.3}=8.9\times10^{-3}\)，半衰期是 78 s。
+
+A calculation gives a rate that is 50 times too slow. How large is the error of the barrier? Would you throw the calculation away?
+= 某个计算给出的速率慢了 50 倍。能垒的误差有多大？你会扔掉这个计算吗？
+
+\(1.36\times\log50=2.3\) kcal/mol. This is within the normal error of a good functional, so no. Use the calculation for comparisons, not for the absolute rate.
+= \(1.36\times\log50=2.3\) kcal/mol。这在好泛函的正常误差之内，所以不用扔。用这个计算来作比较，不要用它给出绝对速率。
+
+For A + B you find \(\Delta E^\ddagger=+3\) kcal/mol. Estimate \(\Delta G^\ddagger\) at 25 °C for 1 mol/L. Is the reaction fast?
+= 对 A + B，你算出 \(\Delta E^\ddagger=+3\) kcal/mol。估计 25 °C、1 mol/L 时的 \(\Delta G^\ddagger\)。反应快吗？
+
+Add about 10 for the entropy at 1 atm, and subtract 1.9 for the standard state: about 11 to 12 kcal/mol. The rate constant is about \(10^4\) to \(10^5\) L/(mol s). It is fast, but far from the limit set by diffusion.
+= 1 atm 时的熵加上约 10，标准态减去 1.9：约 11 到 12 kcal/mol。速率常数约为 \(10^4\) 到 \(10^5\) L/(mol s)。反应很快，但离扩散决定的极限还很远。
+
+// ---------- Finding a pass ----------
+
+Finding a pass
+= 找到山口
+
+three ways into the mountains
+= 进山的三条路
+
+Why it is harder than finding a valley
+= 为什么比找山谷难
+
+up in one direction, down in all others
+= 一个方向往上，其余都往下
+
+An optimizer for a minimum follows the force, and every step downhill is a good step. At a transition state you must go **up** in one direction and down in all others. If the program does not know which direction is the right one, it climbs the wrong mountain. So the work is in the starting structure. A good start and a good first Hessian find the pass in ten steps. A bad start never does.
+= 找极小点的优化器跟着力走，每一步下坡都是好的一步。找过渡态时，你必须在一个方向上往**上**走，在其余方向上都往下走。如果程序不知道哪个方向是对的，它就会爬错山。所以功夫在起始结构上。好的起点加上好的初始 Hessian，十步就找到山口。不好的起点，永远找不到。
+
+First way: guess it
+= 第一种办法：猜
+
+when you know the reaction
+= 当你熟悉这个反应时
+
+Chemical knowledge is often enough. Bonds that are being formed or broken are stretched by a typical amount at the transition state:
+= 有化学知识往往就够了。在过渡态里，正在形成或断裂的键都拉长到典型的长度：
+
+Bond in the transition state
+= 过渡态里的键
+
+Typical length (Å)
+= 典型长度（Å）
+
+C···C being formed (Diels–Alder, addition)
+= 正在形成的 C···C（Diels–Alder、加成）
+
+2.0 to 2.3
+= 2.0 到 2.3
+
+C···O, C···N being formed
+= 正在形成的 C···O、C···N
+
+1.8 to 2.2
+= 1.8 到 2.2
+
+C···Cl, C···Br in S_N2
+= S_N2 里的 C···Cl、C···Br
+
+C···H···X, hydrogen transfer
+= C···H···X，氢转移
+
+1.2 to 1.4 on both sides
+= 两边都是 1.2 到 1.4
+
+H–H in an oxidative addition
+= 氧化加成里的 H–H
+
+0.9 to 1.1
+= 0.9 到 1.1
+
+Build the structure with these distances in Avogadro. Freeze them, and optimize everything else. Then remove the constraint and start the search for the transition state, with a calculated Hessian:
+= 在 Avogadro 里用这些距离搭出结构。冻住它们，优化其他的一切。然后去掉约束，用算出来的 Hessian 开始搜索过渡态：
+
+Second way: walk and look
+= 第二种办法：边走边看
+
+a scan
+= 扫描
+
+If you know which bond changes but not where the top is, change it in steps. At each step the bond is fixed and all other coordinates relax. The energy goes up and then down, and the highest point is your guess:
+= 如果你知道哪根键在变，但不知道最高点在哪里，就一步一步地改变它。每一步固定这根键，让其他坐标都松弛。能量先升后降，最高点就是你的猜测：
+
+bond that you push together (Å)
+= 你推近的那根键（Å）
+
+energy (kcal/mol)
+= 能量（kcal/mol）
+
+start the search here
+= 从这里开始搜索
+
+direction of the scan
+= 扫描的方向
+
+A scan has a weakness. If two bonds change at the same time, and you push only one of them, the other one may stay behind and then jump. The curve then has a sudden drop, and its highest point is not near the pass. In this case scan another coordinate, or use the third way.
+= 扫描有一个弱点。如果两根键同时改变，而你只推其中一根，另一根可能落在后面，然后突然一跳。曲线上就会出现骤降，它的最高点并不在山口附近。这时要扫描另一个坐标，或者用第三种办法。
+
+Third way: a rope between two valleys
+= 第三种办法：两个山谷之间的一根绳子
+
+Give the program the reactant and the product, with the atoms in the same order. It places a chain of structures, called images, between them, connects them with springs, and lets the whole rope sink into the pass. The highest image climbs to the top. The method is called **nudged elastic band**:
+= 把反应物和产物交给程序，原子的顺序要相同。程序在两者之间放上一串结构，叫作映像（image），用弹簧把它们连起来，让整根绳子沉到山口里。最高的映像爬到顶点。这个方法叫**微动弹性带**（nudged elastic band）：
+
+highest image climbs
+= 最高的映像往上爬
+
+reactant
+= 反应物
+
+product
+= 产物
+
+first guess
+= 最初的猜测
+
+hill
+= 山头
+
+`NEB-TS` starts a transition state search from the highest image automatically. NEB needs no idea of the mechanism, and it is the best choice for beginners and for complicated motions. It costs more, because 8 or more structures are optimized at once. A cheap method such as `XTB` is often good enough for the rope, and the real functional only for the final search.
+= `NEB-TS` 会自动从最高的映像开始搜索过渡态。NEB 不需要你对机理有任何想法，对初学者和复杂的运动，它是最好的选择。它更贵，因为要同时优化 8 个或更多的结构。拉绳子这一步，用 `XTB` 这样便宜的方法往往就够了，真正的泛函只用在最后的搜索里。
+
+Plan the search for a proton transfer
+= 规划一次质子转移的搜索
+
+You want the transition state for the change of a hydroxypyridine into its tautomer, a pyridone. The hydrogen atom moves from O to N in the same molecule.
+= 你要找羟基吡啶变成它的互变异构体吡啶酮的过渡态。氢原子在同一个分子里从 O 移到 N。
+
+**Think first.** O, H and N form a very bent triangle with a ring of four atoms. This will be a high barrier. In reality a second molecule, or water, passes the proton along in a larger ring.
+= **先想一想。** O、H 和 N 排成很弯的三角形，处在一个四元环里。能垒会很高。实际上，是第二个分子或水，在一个更大的环里把质子传过去。
+
+**Guess.** H between O and N, at 1.3 Å from each. Freeze both distances and relax the rest.
+= **猜测。** H 在 O 和 N 之间，离两者各 1.3 Å。冻住这两个距离，让其余部分松弛。
+
+**Search** with `OptTS` and a calculated Hessian. Expect one imaginary vibration near \(1800i\), mostly motion of H.
+= **搜索**用 `OptTS` 和算出来的 Hessian。预期有一个虚频，在 \(1800i\) 附近，主要是 H 的运动。
+
+**Second model:** add one water molecule. Now two protons move at the same time. Here a scan of one O–H bond is risky, and NEB is better.
+= **第二个模型：** 加一个水分子。这时两个质子同时移动。只扫描一根 O–H 键很冒险，NEB 更好。
+
+**Compare** the two barriers. A difference of 20 kcal/mol or more tells you which mechanism is real.
+= **比较**两个能垒。相差 20 kcal/mol 或更多，就告诉你哪个机理是真的。
+
+**“The top of my scan is the transition state.”** It is a guess. Without the final search and a frequency calculation it has no meaning.
+= **“扫描的最高点就是过渡态。”** 它只是一个猜测。没有最后的搜索和频率计算，它没有意义。
+
+**“The search failed, so there is no transition state.”** Usually the guess was poor. For some reactions there really is none: two radicals combine without a barrier.
+= **“搜索失败了，所以没有过渡态。”** 通常是猜得不好。有些反应确实没有过渡态：两个自由基结合，不用翻越能垒。
+
+**“NEB failed with a crazy path.”** Check the order of the atoms. If atom 7 is a hydrogen of the methyl group in one file and of the OH group in the other, the program moves it across the molecule.
+= **“NEB 失败了，路径乱七八糟。”** 检查原子的顺序。如果 7 号原子在一个文件里是甲基的氢，在另一个文件里是 OH 的氢，程序就会让它横穿整个分子。
+
+Three ways
+= 三种办法
+
+guess
+= 猜测
+
+stretched bonds 30 to 50% longer; freeze, relax, release
+= 把键拉长 30% 到 50%；冻住，松弛，放开
+
+scan
+= 扫描
+
+change one bond in steps, take the highest point
+= 一步步改变一根键，取最高点
+
+rope between two valleys; same order of atoms
+= 两个山谷之间的绳子；原子的顺序相同
+
+Then always
+= 然后一定要
+
+search
+= 搜索
+
+`OptTS` with `Calc_Hess true`
+= `OptTS` 加 `Calc_Hess true`
+
+check
+= 检查
+
+`Freq`: exactly one imaginary vibration
+= `Freq`：恰好一个虚频
+
+In a scan the energy rises to 35 kcal/mol, then drops by 20 kcal/mol in a single step. What happened, and what do you do?
+= 一次扫描里，能量升到 35 kcal/mol，然后一步就降了 20 kcal/mol。出了什么事？你怎么办？
+
+A second coordinate was dragged behind and suddenly jumped into the product valley. The real pass is lower and lies to the side. Look at the structures before and after the drop, find the coordinate that jumped, and use NEB or a scan of this coordinate.
+= 有第二个坐标被拖在后面，然后突然跳进了产物的山谷。真正的山口更低，在旁边。看看骤降前后的结构，找出跳动的那个坐标，用 NEB，或者扫描这个坐标。
+
+Which method would you choose for (a) the Diels–Alder reaction of butadiene and ethylene, (b) a rearrangement in which three bonds change, (c) the rotation of an amide bond?
+= 下面各用哪种办法：(a) 丁二烯和乙烯的 Diels–Alder 反应，(b) 有三根键改变的重排，(c) 酰胺键的转动？
+
+(a) A guess: both C···C distances at 2.2 Å. (b) NEB, because no single coordinate describes the motion. (c) A scan of the torsion angle. Its top, near 90°, is a very good guess.
+= (a) 猜：两个 C···C 距离都取 2.2 Å。(b) NEB，因为没有哪个单一的坐标能描述这个运动。(c) 扫描二面角。它的最高点在 90° 附近，是很好的猜测。
+
+Why must the first Hessian be calculated and not estimated for a transition state, while an estimate is enough for a minimum?
+= 为什么找过渡态时，初始 Hessian 必须算出来，不能估计，而找极小点时估计就够了？
+
+For a minimum the estimate only needs positive curvature, and the optimizer corrects the rest on the way. For a transition state the program needs to know the one direction with negative curvature from the beginning. A general estimate has none.
+= 找极小点时，估计只要有正的曲率就行，其余的由优化器边走边改正。找过渡态时，程序从一开始就要知道那个曲率为负的方向。一般的估计里没有这样的方向。
+
+// ---------- Prove it ----------
+
+Prove it
+= 证明它
+
+three tests for a transition state
+= 过渡态的三个检验
+
+First test: exactly one imaginary vibration
+= 第一个检验：恰好一个虚频
+
+a pass, not a slope and not a summit
+= 是山口，不是山坡，也不是山顶
+
+Calculate the vibrations at the structure that the search has found. A transition state has exactly one imaginary vibration ([Unit 7](https://sleepycloud-06.github.io/Notes/courses/comp-chem/unit7-structures-energies.html#s2)). None means that you have a minimum. Two or more mean that you stand on a higher point, and a lower pass exists nearby.
+= 在搜索找到的结构上计算振动。过渡态恰好有一个虚频（[第 7 单元](https://sleepycloud-06.github.io/Notes/courses/comp-chem/unit7-structures-energies.html#s2)）。没有虚频，说明你得到的是极小点。有两个或更多，说明你站在更高的地方，附近还有更低的山口。
+
+For the reaction {Cl-} + {CH3Cl} the lab finds these values, in cm^-1:
+= 对反应 {Cl-} + {CH3Cl}，实验 8 得到这些值，单位是 cm^-1：
+
+Structure
+= 结构
+
+Vibrations (cm^-1)
+= 振动（cm^-1）
+
+complex
+= 复合物
+
+74, 75, 120, 644, 976, 983, 1310, … (all real)
+= 74, 75, 120, 644, 976, 983, 1310, …（都是实的）
+
+The complex is a minimum. The transition state has one imaginary vibration, 414i. The first test is passed.
+= 复合物是极小点。过渡态有一个虚频，414i。第一个检验通过。
+
+Second test: the right motion
+= 第二个检验：运动要对
+
+look at the film
+= 看动画
+
+The imaginary vibration must move the atoms along your reaction. Open it in a viewer such as Avogadro, and watch. In the example the program prints the motion of the three heavy atoms along the axis:
+= 虚频必须让原子沿着你的反应运动。用 Avogadro 这样的程序打开它，看一看。在这个例子里，程序输出了三个重原子沿轴的运动：
+
+carbon −0.267, both chlorine atoms +0.045. The carbon atom moves from one chlorine atom toward the other, and the heavy chlorine atoms move a little in the opposite direction. The three hydrogen atoms fold over like an umbrella in the wind. This is the S_N2 reaction. The second test is passed.
+= 碳 −0.267，两个氯原子都是 +0.045。碳原子从一个氯原子移向另一个，重的氯原子往反方向移动一点。三个氢原子翻过去，像被风吹翻的雨伞。这就是 S_N2 反应。第二个检验通过。
+
+the only imaginary vibration: 414i cm<tspan dy="-4.8" font-size="9.8">−1</tspan>
+= 唯一的虚频：414i cm<tspan dy="-4.8" font-size="9.8">−1</tspan>
+
+This test excludes a common mistake. A methyl group that turns also gives a transition state with one imaginary vibration, usually below 200i. It has nothing to do with your reaction.
+= 这个检验能排除一种常见的错误。甲基的转动也有一个过渡态，也恰好有一个虚频，通常低于 200i。它和你的反应毫无关系。
+
+Imaginary value
+= 虚频的大小
+
+Typical motion
+= 典型的运动
+
+20i to 200i
+= 20i 到 200i
+
+a group turns, two molecules slide past each other
+= 某个基团转动，两个分子互相滑过
+
+200i to 700i
+= 200i 到 700i
+
+heavy atoms move: C–C, C–O, C–X bonds
+= 重原子移动：C–C、C–O、C–X 键
+
+1000i to 2000i
+= 1000i 到 2000i
+
+a hydrogen atom moves
+= 氢原子移动
+
+Third test: walk down on both sides
+= 第三个检验：往两边走下去
+
+the IRC
+= IRC
+
+Start at the pass and take the steepest way down, first to one side, then to the other. This path is called the **intrinsic reaction coordinate**, IRC. The two valleys at its ends must be your reactant and your product.
+= 从山口出发，沿最陡的路往下走，先走一边，再走另一边。这条路叫**内禀反应坐标**（intrinsic reaction coordinate，IRC）。它两端的山谷必须是你的反应物和产物。
+
+Very often one of the ends is a surprise: another conformer, an intermediate that you did not expect, or a different reaction altogether. This is the most instructive calculation of the whole study. The end of an IRC is not exactly at the bottom, so optimize both ends afterwards.
+= 其中一端常常出人意料：另一个构象，一个没想到的中间体，甚至完全是另一个反应。整个研究里，这是最有启发的计算。IRC 的终点并不正好在谷底，所以之后要把两端都优化一次。
+
+A cheap version is often enough. Push the atoms a little along the imaginary motion, once in each direction, and start a normal optimization from both structures.
+= 便宜的做法常常就够了。把原子沿虚频的运动推一点，两个方向各推一次，再从这两个结构开始普通的优化。
+
+Did I find the right one?
+= 我找对了吗？
+
+A student looks for the transition state of an ester hydrolysis by {OH-}. The search converges, with one imaginary vibration of 145i.
+= 一个学生在找 {OH-} 水解酯的过渡态。搜索收敛了，有一个 145i 的虚频。
+
+**First test:** passed, one imaginary vibration.
+= **第一个检验：** 通过，一个虚频。
+
+**Size:** 145i is low for a reaction in which a C–O bond forms (typical 200i to 500i).
+= **大小：** 对形成 C–O 键的反应来说，145i 偏低（典型值是 200i 到 500i）。
+
+**Second test:** the film shows that the methoxy group turns around its C–O bond. The oxygen atom of {OH-} does not move.
+= **第二个检验：** 动画显示，甲氧基绕着它的 C–O 键转动。{OH-} 的氧原子没有动。
+
+**Conclusion:** this is the transition state between two conformers. Start again, with the distance C···OH closer to 2.0 Å and frozen for the first optimization.
+= **结论：** 这是两种构象之间的过渡态。重新开始，把 C···OH 的距离取得更接近 2.0 Å，第一次优化时冻住它。
+
+**“The energy is higher than that of the reactant and the product, so it must be the transition state.”** Every point on a slope is higher than the valley.
+= **“它的能量比反应物和产物都高，所以一定是过渡态。”** 山坡上的每一点都比山谷高。
+
+**“The IRC is optional.”** For the hundredth reaction of the same kind perhaps. For the first one of a kind never.
+= **“IRC 可做可不做。”** 同一类反应做到第一百个时，也许可以不做。对一类反应的第一个，绝不能省。
+
+**“The motion in the film looks unsymmetric, so something is wrong.”** Transition states are usually not in the middle. In an exothermic reaction the pass lies close to the reactants (Hammond's rule).
+= **“动画里的运动不对称，所以有问题。”** 过渡态通常不在正中间。在放热反应里，山口靠近反应物（Hammond 假说）。
+
+The motion
+= 运动
+
+test 1
+= 检验 1
+
+exactly one imaginary vibration
+= 恰好一个虚频
+
+test 2
+= 检验 2
+
+it moves the right atoms
+= 移动的是对的原子
+
+test 3
+= 检验 3
+
+IRC down to both sides, then optimize the ends
+= 用 IRC 往两边走下去，再优化两端
+
+size
+= 大小
+
+200i to 700i heavy atoms, 1000i to 2000i hydrogen
+= 重原子 200i 到 700i，氢 1000i 到 2000i
+
+A structure has imaginary vibrations of 412i and 35i. The first belongs to the reaction. What do you do about the second?
+= 一个结构有 412i 和 35i 两个虚频。第一个属于反应。第二个怎么处理？
+
+It is a small additional motion, often a methyl group or a solvent molecule. Push the structure along this motion, and search again with a finer grid and tighter limits. If it stays below about 30i after this, it may be noise, but say so in the report.
+= 这是一个小的附加运动，常常是甲基或溶剂分子的运动。把结构沿这个运动推一下，用更细的格点和更严的收敛标准再搜索一次。如果之后它还在，但低于 30i 左右，那可能是噪音，不过要在报告里写明。
+
+The IRC leads on both sides to the same molecule. What have you found?
+= IRC 往两边都走到同一个分子。你找到的是什么？
+
+A reaction that turns the molecule into itself, for example a conformational change or an exchange of two equal atoms. It is a real transition state, but not of the reaction that you want.
+= 一个把分子变回它自己的反应，例如构象变化，或者两个相同原子的交换。它是真正的过渡态，但不属于你要的那个反应。
+
+Why should the vibrations be calculated with the same method as the search?
+= 为什么计算振动要用和搜索相同的方法？
+
+Only for this method is the structure a flat point. With another method there are remaining forces, and the vibrations are not valid.
+= 只有对这个方法来说，这个结构才是平坦的点。换一种方法，就有剩余的力，振动就无效。
+
+// ---------- S_N2 without a solvent ----------
+
+S_N2 without a solvent
+= 没有溶剂的 S_N2
+
+two valleys and a low pass
+= 两个山谷和一个低矮的山口
+
+A curve that surprises chemists
+= 一条让化学家吃惊的曲线
+
+the double well
+= 双势阱
+
+Every organic textbook shows the S_N2 reaction as a single hill. In a vacuum it looks different. When the chloride ion comes close to {CH3Cl}, the negative ion and the dipole of the molecule attract each other, and a loose complex forms. Then comes the pass, in which carbon has five neighbors, and then the same complex on the other side.
+= 每本有机化学教科书都把 S_N2 反应画成一个山包。在真空里，它是另一个样子。氯离子靠近 {CH3Cl} 时，负离子和分子的偶极互相吸引，形成一个松散的复合物。接着是山口，那里的碳有五个邻居；然后在另一侧，又是同样的复合物。
+
+the same
+= 同样的
+
+measured, kcal/mol
+= 测量值，kcal/mol
+
+Three numbers describe the curve. They are easily mixed up, so keep the names:
+= 三个数描述这条曲线。它们很容易混淆，所以要记住各自的名字：
+
+**Complexation energy:** how deep the complex lies below the separated molecules.
+= **络合能**（complexation energy）：复合物比分开的分子低多少。
+
+**Overall barrier:** the pass above the separated molecules.
+= **总势垒**（overall barrier）：山口比分开的分子高多少。
+
+**Central barrier:** the pass above the complex. It is the sum of the other two.
+= **中心势垒**（central barrier）：山口比复合物高多少。它是另外两个数之和。
+
+The structures from the lab (PBE0-D4/def2-TZVPD): in {CH3Cl} the C–Cl bond is 1.774 Å long. In the complex it is 1.813 Å, and the chloride ion waits at 3.150 Å. In the transition state both distances are 2.303 Å, and the three hydrogen atoms lie in a plane.
+= 实验 8 得到的结构（PBE0-D4/def2-TZVPD）：{CH3Cl} 里的 C–Cl 键长 1.774 Å。在复合物里，它是 1.813 Å，氯离子停在 3.150 Å 处。在过渡态里，两个距离都是 2.303 Å，三个氢原子在一个平面上。
+
+Which functional gets it right?
+= 哪个泛函算得对？
+
+a hard test
+= 一场严格的考验
+
+Exact exchange
+= 精确交换
+
+Complexation
+= 络合能
+
+Overall barrier
+= 总势垒
+
+Central barrier
+= 中心势垒
+
+BHandHLYP
+= BHandHLYP
+
+17 to 100%
+= 17% 到 100%
+
+15 to 100%
+= 15% 到 100%
+
+PBE0-D4 without diffuse functions
+= 不带弥散函数的 PBE0-D4
+
+best theory (W2h)
+= 最好的理论（W2h）
+
+experiment
+= 实验
+
+Look first at the complexation energy. With diffuse functions all of them lie within 2 kcal/mol. The complex is held together by a charge and a dipole, and every functional can describe this.
+= 先看络合能。带弥散函数时，所有的值都在 2 kcal/mol 的范围之内。复合物靠一个电荷和一个偶极维系，这一点哪个泛函都能描述。
+
+Now the overall barrier. The values run from −4.1 to +4.5, and up to 50% they follow the share of exact exchange almost perfectly. With PBE the pass lies *below* the separated molecules. This is the self-interaction error at work: at the pass one negative charge is spread over two chlorine atoms, and functionals without exact exchange like this too much. The functionals with a large share, or with 100% at long distance, come close to the truth. ωB97M-V is right to 0.6 kcal/mol for all three numbers.
+= 再看总势垒。数值从 −4.1 到 +4.5；在 50% 以内，它们几乎完全跟着精确交换的比例走。用 PBE，山口竟然*低于*分开的分子。这就是自相互作用误差在起作用：在山口上，一个负电荷分散在两个氯原子上，不含精确交换的泛函过分偏爱这种情形。精确交换比例大的泛函，或者在长距离上是 100% 的泛函，都接近真实值。ωB97M-V 的三个数都准到 0.6 kcal/mol。
+
+Why is a reaction with such a low pass so slow?
+= 山口这么低，反应为什么这么慢？
+
+The overall barrier is below 3 kcal/mol. Still, in the gas phase only about one collision in 50,000 leads to the product. Why?
+= 总势垒不到 3 kcal/mol。可是在气相里，大约 50,000 次碰撞才有一次得到产物。为什么？
+
+The complex has much energy but little order. To reach the pass, the chloride ion must be exactly behind the carbon atom.
+= 复合物有很多能量，却没有什么秩序。要到达山口，氯离子必须正好在碳原子的背后。
+
+At the pass the motion is restricted. There are fewer states with the right energy than for the separated molecules. This is entropy.
+= 在山口上，运动受到限制。能量合适的状态，比分开的分子少。这就是熵。
+
+So \(\Delta G^\ddagger\) at 25 °C and 1 atm is about 9.3 kcal/mol, although \(\Delta E^\ddagger\) is only 2.7 to 2.9. The difference is the price of the meeting (section 1).
+= 所以 25 °C、1 atm 时 \(\Delta G^\ddagger\) 约为 9.3 kcal/mol，尽管 \(\Delta E^\ddagger\) 只有 2.7 到 2.9。相差的部分就是见面的代价（第 1 节）。
+
+**Check it against the measured rate.** With this barrier the Eyring equation gives 9 × 10^5 per second at 1 atm. There are 2.5 × 10^19 molecules in a cm^3, so one of them reacts with 3 to 5 × 10^-14 cm^3 per second. The measured value at 300 K is 3.5 × 10^-14. For comparison, the ion and the molecule meet with about 2 × 10^-9.
+= **和实测的速率核对。** 用这个能垒，Eyring 方程给出 1 atm 时每秒 9 × 10^5。每 cm^3 有 2.5 × 10^19 个分子，所以平均到一个分子，每秒是 3 到 5 × 10^-14 cm^3。300 K 时的测量值是 3.5 × 10^-14。作为比较，离子和分子相遇的速率约为 2 × 10^-9。
+
+Two lessons for other reactions
+= 对其他反应的两条启示
+
+beyond S_N2
+= 不只是 S_N2
+
+**Diffuse functions.** The reaction contains a small negative ion. Without diffuse functions the energy of the free chloride ion is too high, because its electrons do not have enough room (Unit 4). The table shows what this does to the complexation energy.
+= **弥散函数。** 这个反应里有一个小的负离子。没有弥散函数，自由氯离子的能量就太高，因为它的电子没有足够的空间（第 4 单元）。表里能看到这对络合能的影响。
+
+**The solvent changes the picture completely.** In water the valley of the complex disappears and the barrier grows to 26.6 kcal/mol. A calculation of an ionic reaction in the gas phase can therefore never explain an experiment in a flask. Unit 10 repairs this.
+= **溶剂让情况完全改变。** 在水里，复合物的山谷消失，能垒升到 26.6 kcal/mol。所以，离子反应的气相计算永远解释不了烧瓶里的实验。第 10 单元会补上这一点。
+
+**“A negative overall barrier means that there is no transition state.”** The pass exists, and it lies below the energy of the separated molecules but above the complex. The reaction can still be slow, because of entropy.
+= **“总势垒是负的，说明没有过渡态。”** 山口是存在的，它低于分开的分子，但高于复合物。由于熵，反应仍然可能很慢。
+
+**“The transition state is an intermediate with five bonds.”** For carbon it is the top of the pass. For silicon and phosphorus the same shape can be a real minimum.
+= **“这个过渡态是有五根键的中间体。”** 对碳来说，它是山口的顶点。对硅和磷，同样的形状可以是真正的极小点。
+
+**“The functional that gives the best bond energies also gives the best barriers.”** B3LYP is excellent for {N2} and {H2} and among the worst here.
+= **“键能算得最好的泛函，能垒也算得最好。”** B3LYP 算 {N2} 和 {H2} 非常好，在这里却属于最差的几个。
+
+The double well
+= 双势阱
+
+complexation
+= 络合能
+
+10.5 (experiment), overall 2.9, central 13.7 kcal/mol
+= 10.5（实验），总势垒 2.9，中心势垒 13.7 kcal/mol
+
+functionals
+= 泛函
+
+without exact exchange the pass is far too low
+= 没有精确交换，山口就低得太多
+
+diffuse functions
+= 弥散函数
+
+necessary for anions
+= 算阴离子必须有
+
+in water
+= 在水里
+
+one hill, 26.6 kcal/mol
+= 一个山包，26.6 kcal/mol
+
+With PBE the overall barrier is negative. What does this functional do wrong? Use the words of Unit 6.
+= 用 PBE，总势垒是负的。这个泛函错在哪里？用第 6 单元的词来回答。
+
+In the transition state the negative charge is shared by two chlorine atoms. The self-interaction error favors such spreading, so the pass is too low.
+= 在过渡态里，负电荷由两个氯原子分担。自相互作用误差偏爱这样的分散，所以山口太低。
+
+Why is the transition state of this reaction exactly symmetric?
+= 为什么这个反应的过渡态完全对称？
+
+Reactants and products are identical, so the path is a mirror image of itself. The pass must lie in the middle. For {Br-} + {CH3Cl} it does not.
+= 反应物和产物相同，所以这条路是它自己的镜像。山口必须在正中间。{Br-} + {CH3Cl} 就不是这样。
+
+The three numbers of a paper are 9.8, 1.9 and 11.7. Which is which?
+= 一篇论文里的三个数是 9.8、1.9 和 11.7。哪个是哪个？
+
+The central barrier is the largest and the sum of the others: 11.7. The complexation energy is 9.8, and the overall barrier 1.9.
+= 中心势垒最大，是另外两个数之和：11.7。络合能是 9.8，总势垒是 1.9。
+
+// ---------- Which product? ----------
+
+Which product?
+= 得到哪个产物？
+
+the difference of two barriers
+= 两个能垒之差
+
+Two passes from one valley
+= 一个山谷，两个山口
+
+ratios are more accurate than rates
+= 比例比速率更准
+
+Often a molecule can react in two ways: at two positions, to the left or to the right face, to *cis* or *trans*. If both paths start from the same valley, the ratio of the products depends only on the difference of the two barriers:
+= 一个分子常常有两种反应方式：在两个位置上，从左面或右面，生成 *cis* 或 *trans*。如果两条路从同一个山谷出发，产物的比例就只取决于两个能垒之差：
+
+lower pass
+= 较低的山口
+
+higher pass
+= 较高的山口
+
+P<tspan dy="3.1" font-size="9.6">1</tspan><tspan dy="-3.1">: main product</tspan>
+= P<tspan dy="3.1" font-size="9.6">1</tspan><tspan dy="-3.1">：主要产物</tspan>
+
+\(\Delta\Delta G^\ddagger\) (kcal/mol) at 25 °C
+= 25 °C 时的 \(\Delta\Delta G^\ddagger\)（kcal/mol）
+
+Ratio
+= 比例
+
+Enantiomeric excess
+= 对映体过量
+
+This is one of the places where calculations are most useful. The two transition states contain the same atoms and nearly the same bonds, so the errors cancel almost completely. Differences of 1 kcal/mol can often be trusted, although each barrier by itself is uncertain by 3.
+= 这是计算最有用的地方之一。两个过渡态有同样的原子和几乎同样的键，所以误差几乎完全抵消。1 kcal/mol 的差别往往可信，尽管每个能垒本身的不确定度有 3。
+
+It is also dangerous. A few tenths of a kcal/mol decide between 70:30 and 50:50. Everything that was a small error before is now of the same size as the answer: missing conformers, the grid, soft vibrations, the solvent.
+= 它也很危险。零点几 kcal/mol 就决定是 70:30 还是 50:50。以前算是小误差的东西，现在都和答案一样大：漏掉的构象、格点、低频振动、溶剂。
+
+The shapes before the pass do not matter
+= 山口之前的形状无关紧要
+
+Curtin and Hammett
+= Curtin 和 Hammett
+
+Suppose that the reactant has two conformers, A and B, and each leads to its own product. If the conformers interchange much faster than they react, they form one common pool. Then the ratio of A and B is irrelevant. Only the heights of the two passes count, both measured from the same zero. This is the **Curtin–Hammett principle**.
+= 假设反应物有两种构象 A 和 B，各自通向自己的产物。如果构象之间的互换比反应快得多，它们就合成一个共同的池子。这时 A 和 B 的比例无关紧要。算数的只有两个山口的高度，而且都从同一个零点量起。这就是 **Curtin–Hammett 原理**（Curtin–Hammett principle）。
+
+So it is a mistake to argue: “conformer A is more stable, therefore product A dominates.” The minor conformer can lead to the major product.
+= 所以这样推理是错的：“构象 A 更稳定，因此产物 A 占多数。”占少数的构象也可以通向主要的产物。
+
+Speed or stability
+= 看快慢，还是看稳定性
+
+kinetic and thermodynamic control
+= 动力学控制和热力学控制
+
+If the reaction is irreversible, the lower pass wins: **kinetic control**. If the products can go back, they exchange until the more stable one dominates: **thermodynamic control**. Then you must compare the free energies of the products and not the barriers. The temperature and the time decide which case you have. A calculation can tell you: look at the barrier of the way back. If it is below about 25 kcal/mol at the temperature of the experiment, the product can return.
+= 如果反应不可逆，较低的山口获胜：**动力学控制**（kinetic control）。如果产物能回头，它们就互相转化，直到更稳定的那个占多数：**热力学控制**（thermodynamic control）。这时你要比较的是产物的自由能，而不是能垒。温度和时间决定是哪种情况。计算能告诉你：看回头路的能垒。如果在实验的温度下，它低于 25 kcal/mol 左右，产物就能回去。
+
+Predict an enantiomeric excess
+= 预测对映体过量
+
+A chiral catalyst gives two transition states. For the (*R*) product you found conformers at 0.0 and 0.6 kcal/mol, for the (*S*) product at 1.4 and 1.5. Calculate the ratio at 25 °C, with \(RT=0.5925\).
+= 一个手性催化剂给出两个过渡态。对 (*R*) 产物，你找到的构象在 0.0 和 0.6 kcal/mol；对 (*S*) 产物，在 1.4 和 1.5。取 \(RT=0.5925\)，计算 25 °C 时的比例。
+
+**Add up all conformers of each path.** For *R*: \(1+e^{-0.6/0.5925}=1+0.363=1.363\). For *S*: \(e^{-1.4/0.5925}+e^{-1.5/0.5925}=0.094+0.080=0.174\).
+= **把每条路的所有构象加起来。** *R*：\(1+e^{-0.6/0.5925}=1+0.363=1.363\)。*S*：\(e^{-1.4/0.5925}+e^{-1.5/0.5925}=0.094+0.080=0.174\)。
+
+**The ratio** is \(1.363:0.174=7.8:1\), or 89 : 11.
+= **比例**是 \(1.363:0.174=7.8:1\)，即 89 : 11。
+
+**The enantiomeric excess** is \(89-11=77\%\) (without rounding in between).
+= **对映体过量**是 \(89-11=77\%\)（中间不四舍五入）。
+
+**The uncertainty.** An error of 0.5 kcal/mol in the difference leads to anything between 54 and 90%. So report “about 80%, *R* preferred”, and trust the direction more than the number.
+= **不确定度。** 差值里有 0.5 kcal/mol 的误差，结果就可能是 54% 到 90% 之间的任何一个值。所以要写“约 80%，*R* 占优”，并且更相信方向，而不是数字。
+
+**“The larger the difference in the stability of the products, the better the selectivity.”** Only under thermodynamic control.
+= **“产物的稳定性相差越大，选择性越好。”** 只有在热力学控制下才是这样。
+
+**“I found the best transition state for each product, and that is enough.”** Several conformers of similar energy add their rates. And have you really found the best one? Search with CREST, with the reacting bonds frozen.
+= **“每个产物我都找到了最好的过渡态，这就够了。”** 能量相近的几个构象，速率要相加。而且，你真的找到最好的那个了吗？用 CREST 搜索，把参与反应的键冻住。
+
+**“My calculation gives 95% ee and the experiment 80%, so the mechanism is wrong.”** The two correspond to 2.2 and 1.3 kcal/mol. The difference is 0.9, a small error.
+= **“我的计算给出 95% ee，实验是 80%，所以机理错了。”** 两者对应 2.2 和 1.3 kcal/mol。相差 0.9，是个小误差。
+
+Two passes
+= 两个山口
+
+ratio
+= 比例
+
+conformers
+= 构象
+
+add the rates of all of them on each path
+= 每条路上，把所有构象的速率相加
+
+Curtin–Hammett
+= Curtin–Hammett
+
+fast exchange before the pass: only the passes count
+= 山口之前互换很快：只有山口算数
+
+Control
+= 控制
+
+kinetic
+= 动力学
+
+no way back, compare barriers
+= 没有回头路，比较能垒
+
+thermodynamic
+= 热力学
+
+products exchange, compare products
+= 产物互相转化，比较产物
+
+An experiment gives 95 : 5 at −20 °C. How large is \(\Delta\Delta G^\ddagger\)? Which ratio do you expect at 25 °C, if it stays the same?
+= 一个实验在 −20 °C 给出 95 : 5。\(\Delta\Delta G^\ddagger\) 有多大？如果它不变，你预期 25 °C 时的比例是多少？
+
+\(RT=0.503\) at 253 K. \(\Delta\Delta G^\ddagger=0.503\ln19=1.48\) kcal/mol. At 25 °C: \(e^{1.48/0.5925}=12.2\), so 92 : 8. Cooling improves selectivity, because the same difference counts more.
+= 253 K 时 \(RT=0.503\)。\(\Delta\Delta G^\ddagger=0.503\ln19=1.48\) kcal/mol。25 °C 时：\(e^{1.48/0.5925}=12.2\)，即 92 : 8。降温使选择性更好，因为同样的差别分量更重。
+
+A diene exists to 97% in the *s-trans* form, which cannot react in a Diels–Alder reaction. Does this make the reaction 33 times slower? Does it change the *endo*/*exo* ratio?
+= 一个二烯有 97% 是 *s-trans* 形式，它不能进行 Diels–Alder 反应。这会让反应慢 33 倍吗？它会改变 *endo*/*exo* 的比例吗？
+
+The rate is lower, because the barrier must be counted from the stable *s-trans* form, about 2 kcal/mol lower than the *s-cis* form. This is a factor of about 30. The *endo*/*exo* ratio depends only on the two passes and does not change.
+= 速率会降低，因为能垒要从稳定的 *s-trans* 形式算起，它比 *s-cis* 形式低约 2 kcal/mol。这大约是 30 倍。*endo*/*exo* 的比例只取决于两个山口，不会改变。
+
+Two functionals agree that path 1 is favored, by 1.8 and by 2.3 kcal/mol. The individual barriers differ by 5 kcal/mol between the functionals. Is the prediction reliable?
+= 两个泛函都认为路径 1 占优，分别是 1.8 和 2.3 kcal/mol。但单看每个能垒，两个泛函相差 5 kcal/mol。这个预测可靠吗？
+
+The direction is quite reliable. The large common error cancels in the difference. The size lies between 95 : 5 and 98 : 2.
+= 方向相当可靠。共同的大误差在差值里抵消了。大小在 95 : 5 和 98 : 2 之间。
+
+// ---------- Catalytic cycles ----------
+
+Catalytic cycles
+= 催化循环
+
+which step really limits the rate
+= 真正限制速率的是哪一步
+
+A cycle has no beginning
+= 循环没有起点
+
+why the highest barrier may not matter
+= 为什么最高的能垒可能不要紧
+
+A catalyst goes around in a circle: it binds the substrate, changes it, releases the product, and starts again. If you draw the free energies along one turn, you see several valleys and several passes. Which one limits the rate? The common answer, “the step with the highest barrier”, is often wrong.
+= 催化剂在转圈：结合底物，改变它，放出产物，再从头开始。如果沿着一圈画出自由能，你会看到几个山谷和几个山口。哪一个限制了速率？常见的回答是“能垒最高的那一步”，而它常常是错的。
+
+I<tspan dy="3.1" font-size="9.6">1</tspan><tspan dy="-3.1"> (next turn)</tspan>
+= I<tspan dy="3.1" font-size="9.6">1</tspan><tspan dy="-3.1">（下一圈）</tspan>
+
+Look at the drawing. The last step has the highest barrier of its own, 15 kcal/mol. But the catalyst rests in a deeper valley further back, and from there it has to climb 19 to the top of the highest pass. This climb, over several steps, is what counts. Shaik and Kozuch call it the **energetic span** \(\delta E\):
+= 看这张图。单步能垒最高的是最后一步，15 kcal/mol。但催化剂停在更前面、更深的一个山谷里，从那里要爬 19 才到最高山口的顶上。算数的就是这段跨越好几步的爬升。Shaik 和 Kozuch 把它叫作**能量跨度**（energetic span），记作 \(\delta E\)：
+
+TOF is the turnover frequency, the number of turns per second for one catalyst molecule.
+= TOF 是转化频率（turnover frequency），即一个催化剂分子每秒转多少圈。
+
+If the transition state (T) comes **after** the resting intermediate (I): \(\delta E=G_T-G_I\).
+= 如果过渡态（T）在静息的中间体（I）**之后**：\(\delta E=G_T-G_I\)。
+
+If it comes **before** it, the way leads through the end of the cycle: \(\delta E=G_T-G_I+\Delta G_r\), where \(\Delta G_r\) is the reaction free energy of one turn, a negative number.
+= 如果在它**之前**，路就要绕过循环的终点：\(\delta E=G_T-G_I+\Delta G_r\)，其中 \(\Delta G_r\) 是转一圈的反应自由能，是个负数。
+
+Try all pairs of a transition state and an intermediate. The largest value is the span.
+= 把过渡态和中间体的所有组合都试一遍。最大的值就是跨度。
+
+Find the span
+= 找出跨度
+
+A cycle has the following free energies in kcal/mol, and one turn releases 15:
+= 一个循环有下面这些自由能，单位是 kcal/mol，转一圈放出 15：
+
+I_1 (next turn)
+= I_1（下一圈）
+
+**Barriers of the single steps:** 12, 14 and 15. If you look only at single steps, the last one limits the rate, with 15.
+= **单步的能垒：** 12、14 和 15。如果只看单步，限制速率的是最后一步，它是 15。
+
+**All pairs with the pass after the valley.** From I_1: 12, 8 and 13. From I_2: \(8-(-6)=14\) and \(13-(-6)=19\). From I_3: 15.
+= **山口在山谷之后的所有组合。** 从 I_1：12、8 和 13。从 I_2：\(8-(-6)=14\) 和 \(13-(-6)=19\)。从 I_3：15。
+
+**Pairs across the end of the cycle.** From I_2 to T_1 of the next turn: \(12+6-15=3\). From I_3 to T_1: \(12+2-15=-1\).
+= **跨过循环终点的组合。** 从 I_2 到下一圈的 T_1：\(12+6-15=3\)。从 I_3 到 T_1：\(12+2-15=-1\)。
+
+**The span is 19,** from I_2 over I_3 to T_3. No single step has this barrier. The catalyst rests as I_2, and T_3 is the highest pass that follows.
+= **跨度是 19，** 从 I_2 经过 I_3 到 T_3。没有哪个单步有这么高的能垒。催化剂停在 I_2，而 T_3 是它之后最高的山口。
+
+**Change one number.** Suppose that I_3 lies at −12, as a very stable complex with the product. Then the climb from I_3 to T_3 is 25. The catalyst rests as the product complex. This is called **product inhibition**.
+= **改一个数。** 假设 I_3 在 −12，是和产物形成的很稳定的配合物。那么从 I_3 到 T_3 要爬 25。催化剂停在产物配合物上。这叫**产物抑制**（product inhibition）。
+
+In the first case \(\mathrm{TOF}=6.2\times10^{12}\,e^{-19/0.5925}=0.07\) per second, in the second \(3\times10^{-6}\).
+= 第一种情况下，每秒 \(\mathrm{TOF}=6.2\times10^{12}\,e^{-19/0.5925}=0.07\)；第二种是 \(3\times10^{-6}\)。
+
+What a calculated cycle can tell you
+= 算出的循环能告诉你什么
+
+and what is easily forgotten
+= 以及容易忘记什么
+
+A complete cycle answers practical questions. What should you change on the catalyst? Not any barrier, but the two states that define the span. Everything else is without effect.
+= 一个完整的循环能回答实际的问题。催化剂该改哪里？不是随便哪个能垒，而是决定跨度的那两个状态。改其他的都没有用。
+
+Before you believe a cycle, check four things:
+= 相信一个循环之前，先查四件事：
+
+**States outside the cycle.** Dimers, complexes with a base or a solvent molecule, precipitated metal: if one of them is more stable than all states in the cycle, the catalyst rests there, and the real span is larger.
+= **循环之外的状态。** 二聚体、和碱或溶剂分子形成的配合物、沉淀出来的金属：如果其中一个比循环里所有的状态都稳定，催化剂就停在那里，真正的跨度就更大。
+
+**The end must fit the start.** One full turn must have the \(\Delta G\) of the reaction without a catalyst. If it does not, there is an error somewhere.
+= **首尾必须一致。** 转一整圈的 \(\Delta G\)，必须等于没有催化剂时这个反应的值。如果不等，就有地方错了。
+
+**Concentrations.** Steps that take up a molecule become faster at a higher concentration. A factor of 10 in the concentration is worth 1.36 kcal/mol.
+= **浓度。** 吸收一个分子的步骤，浓度越高就越快。浓度差 10 倍，相当于 1.36 kcal/mol。
+
+**The other cycle.** You have calculated one mechanism. There may be a better one that you did not think of. A calculation can exclude a mechanism whose span is much too high. It can never prove that a mechanism is the only one.
+= **另一个循环。** 你算的只是一个机理。也许还有一个更好的，你没有想到。计算能排除跨度过高的机理，但永远不能证明某个机理是唯一的。
+
+**“The rate-determining step is the one with the highest transition state.”** You need two states, the highest pass and the deepest valley before it.
+= **“决速步就是过渡态最高的那一步。”** 需要的是两个状态：最高的山口，和它前面最深的山谷。
+
+**“A very stable intermediate is good for the reaction.”** It is a trap. The best catalysts have flat profiles, in which no state is very stable.
+= **“很稳定的中间体对反应有利。”** 它是一个陷阱。最好的催化剂能量曲线平坦，没有哪个状态特别稳定。
+
+**“The barrier was 24, the experiment works at room temperature, so the mechanism is wrong.”** With an uncertainty of 3 kcal/mol a span of 24 is compatible with 21. A span of 35 is not.
+= **“能垒是 24，而实验在室温下就能做成，所以机理错了。”** 不确定度是 3 kcal/mol，24 的跨度和 21 并不矛盾。35 的跨度就不行了。
+
+The span
+= 跨度
+
+from the resting state to the highest pass that follows it, also across the end of the cycle
+= 从静息态到它之后最高的山口，也可以跨过循环的终点
+
+to improve
+= 要改进
+
+change only the two states that define the span
+= 只改决定跨度的两个状态
+
+Checks
+= 检查
+
+states outside, start = end, concentrations, other mechanisms
+= 循环外的状态、首尾一致、浓度、其他机理
+
+before you believe a cycle
+= 相信一个循环之前
+
+Why is a catalyst with a flat energy profile better than one with a very stable first complex?
+= 为什么能量曲线平坦的催化剂，比第一个配合物非常稳定的催化剂更好？
+
+The span contains the depth of the resting state. A very stable complex lowers the valley, and the climb to the next pass becomes longer. This is an old rule of Sabatier: a catalyst should bind neither too weakly nor too strongly (Unit 14).
+= 跨度里包含静息态的深度。很稳定的配合物让山谷更低，到下一个山口的爬升就更长。这是 Sabatier 的一条老规则：催化剂的结合既不能太弱，也不能太强（第 14 单元）。
+
+In the first cycle of the worked example you find a new ligand that lowers T_1 from 12 to 8. By how much does the reaction become faster?
+= 在例题的第一个循环里，你找到一种新配体，把 T_1 从 12 降到 8。反应会快多少？
+
+Not at all. The span lies between I_2 and T_3 and does not contain T_1.
+= 一点也不快。跨度在 I_2 和 T_3 之间，不包含 T_1。
+
+Your calculated cycle releases 15 kcal/mol per turn, but the reaction without the catalyst has \(\Delta G=-12\) at the same level of theory. What does this mean?
+= 你算出的循环每转一圈放出 15 kcal/mol，但在同样的理论水平下，没有催化剂的反应 \(\Delta G=-12\)。这说明什么？
+
+Something is wrong, because a catalyst cannot change \(\Delta G\) of the reaction. Look for a missing molecule, a wrong conformer of the catalyst at the end of the cycle, or a mixture of two standard states.
+= 有地方错了，因为催化剂不能改变反应的 \(\Delta G\)。找一找：是不是漏了一个分子，循环终点的催化剂是不是用错了构象，是不是混用了两种标准态。
+
+// ---------- Lab 8: One reaction from beginning to end ----------
+
+Lab 8: One reaction from beginning to end
+= 实验 8：从头到尾算一个反应
+
+`lab08_sn2.py` and `lab08_ccsdt.py` · about an hour together
+= `lab08_sn2.py` 和 `lab08_ccsdt.py` · 合起来约一小时
+
+Program 1: structures, proof, functionals
+= 程序 1：结构、证明、泛函
+
+The program does all steps of this unit for {Cl-} + {CH3Cl}. It optimizes the molecule and the complex. For the transition state it starts from a guess with both C–Cl distances at 2.3 Å and calls the search:
+= 这个程序对 {Cl-} + {CH3Cl} 走完这个单元的所有步骤。它优化分子和复合物。找过渡态时，它从两个 C–Cl 距离都是 2.3 Å 的猜测出发，调用搜索：
+
+`ts=True` calculates a Hessian first and then climbs along its lowest direction. Then the program prints the vibrations and calculates the three characteristic energies with eight functionals.
+= `ts=True` 先计算一个 Hessian，再沿它最低的方向往上爬。然后程序输出振动，并用八个泛函计算三个特征能量。
+
+Read the output in three steps.
+= 分三步读输出。
+
+**Structures.** The complex is loose: the ion is 3.15 Å away, and the C–Cl bond has become longer by only 0.04 Å. At the pass both distances are equal.
+= **结构。** 复合物很松散：离子在 3.15 Å 之外，C–Cl 键只变长了 0.04 Å。在山口上，两个距离相等。
+
+**Vibrations.** The complex has none that is imaginary, the transition state exactly one, 414i. The motion belongs to the reaction.
+= **振动。** 复合物没有虚频，过渡态恰好有一个，414i。这个运动属于反应。
+
+**The table.** Go down the column of the overall barrier. It rises from −4 to +4 with the share of exact exchange. The row “no diffuse” shows what happens without diffuse functions: the complex appears 2.3 kcal/mol too stable, and the overall barrier is 3.6 too low.
+= **表格。** 沿总势垒那一列往下看。它随着精确交换的比例从 −4 升到 +4。“no diffuse”那一行说明没有弥散函数会怎样：复合物看起来稳定过头 2.3 kcal/mol，总势垒低了 3.6。
+
+(To save time, the program uses density fitting (Unit 4). For the free chloride ion with its diffuse electrons this costs 0.3 kcal/mol, so without it all overall barriers would be 0.3 lower and all complexation energies 0.3 larger. The order of the functionals does not change.)
+= （为了省时间，程序使用密度拟合（第 4 单元）。自由氯离子的电子很弥散，这样做会带来 0.3 kcal/mol 的误差；如果不用，所有总势垒会低 0.3，所有络合能会大 0.3。泛函的次序不变。）
+
+Program 2: a better method for the same structures
+= 程序 2：同样的结构，更好的方法
+
+Read the table in three steps.
+= 分三步读表。
+
+**Hartree–Fock** puts the pass far too high, at 7.8 instead of 2.7 kcal/mol. It misses the correlation of the electrons, and at the pass, where five groups crowd around one carbon atom, there is more of it.
+= **Hartree–Fock** 把山口算得太高，是 7.8 而不是 2.7 kcal/mol。它漏掉了电子的相关，而在山口上，五个基团挤在一个碳原子周围，相关更多。
+
+**CCSD** brings the overall barrier down to 4.0, and the triple excitations, **(T)**, to 1.6. A step of 2.4 kcal/mol for the triples shows that CCSD alone is not enough.
+= **CCSD** 把总势垒降到 4.0，三激发 **(T)** 再降到 1.6。三激发这一步有 2.4 kcal/mol，说明只用 CCSD 不够。
+
+**The basis set.** From double-ζ to triple-ζ the overall barrier rises from 0.5 to 1.6. It has not arrived yet. The best theory, with much larger basis sets and an extrapolation, gives 2.7.
+= **基组。** 从双 ζ 到三 ζ，总势垒从 0.5 升到 1.6。它还没有到头。最好的理论用大得多的基组再加外推，给出 2.7。
+
+So even the gold standard is wrong by 1.1 kcal/mol here, because of the basis set and not because of the method. With a double-ζ basis set it is worse than ωB97M-V with a triple-ζ one. Unit 9 shows a way around this.
+= 所以连金标准在这里也错了 1.1 kcal/mol，原因是基组，不是方法。用双 ζ 基组时，它还不如用三 ζ 基组的 ωB97M-V。第 9 单元会讲怎样绕过这个问题。
+
+In ORCA
+= 在 ORCA 里
+
+input, not run for these notes
+= 输入文件，写这份笔记时没有运行
+
+In the output, look at `VIBRATIONAL FREQUENCIES`: the first value that is not zero must be the only negative one. Then open the file in Avogadro and animate it.
+= 在输出里看 `VIBRATIONAL FREQUENCIES`：第一个不为零的值，必须是唯一的负数。然后用 Avogadro 打开文件，播放动画。
+
+change one thing, predict first
+= 只改一处，先作预测
+
+Start the search from 2.0 and 2.6 Å in the place of 2.3 and 2.3. Does it find the same transition state? How many steps does it need?
+= 不从 2.3 和 2.3 Å，而从 2.0 和 2.6 开始搜索。它会找到同一个过渡态吗？要走多少步？
+
+Replace one chlorine atom by bromine (both as the leaving group and as the attacking ion). Which C–X distance is longer at the pass?
+= 把一个氯原子换成溴（作离去基团和作进攻的离子，都试一次）。在山口上，哪个 C–X 距离更长？
+
+Replace the carbon atom by silicon. Calculate the vibrations of the symmetric structure. Is it still a transition state?
+= 把碳原子换成硅。计算对称结构的振动。它还是过渡态吗？
+
+{Cl-} + {CH3Cl}, gas phase (kcal/mol)
+= {Cl-} + {CH3Cl}，气相（kcal/mol）
+
+complexation 10.5, overall 2.9, central 13.7
+= 络合能 10.5，总势垒 2.9，中心势垒 13.7
+
+Transition state
+= 过渡态
+
+2.303 Å on both sides
+= 两边都是 2.303 Å
+
+imaginary vibration
+= 虚频
+
+414i cm^-1
+= 414i cm^-1
+
+questions about your own numbers
+= 关于你自己算出的数字
+
+In all rows of the table the central barrier is the sum of the two other numbers. Is this a check of the calculation?
+= 在表的每一行里，中心势垒都是另外两个数之和。这能检验计算吗？
+
+No, it is true by definition, since all three come from the same four energies. It checks only the arithmetic.
+= 不能。按定义就是这样，因为三个数来自同样的四个能量。它只检验了算术。
+
+The row without diffuse functions has a larger complexation energy. Which molecule is responsible?
+= 没有弥散函数的那一行，络合能更大。是哪个分子造成的？
+
+The free chloride ion. Its energy is too high without diffuse functions. In the complex the chloride ion can borrow functions from its neighbor, so the complex looks too stable.
+= 自由的氯离子。没有弥散函数，它的能量太高。在复合物里，氯离子可以从邻居那里借用函数，所以复合物看起来太稳定。
+
+You want to study the same reaction with a larger molecule, for which coupled cluster is too expensive. Which functional do you choose from this table?
+= 你想用更大的分子研究同样的反应，耦合簇太贵了。从这张表里，你选哪个泛函？
+
+ωB97M-V. All three numbers are right to about 0.6 kcal/mol. M06-2X is also good here. PBE0-D4 has the right order but is 2.5 kcal/mol too low at the pass, which you could correct if all molecules of the study are similar.
+= ωB97M-V。三个数都准到约 0.6 kcal/mol。M06-2X 在这里也很好。PBE0-D4 的次序是对的，但山口低了 2.5 kcal/mol；如果研究的分子都相似，这可以校正。
+
+S. Parthiban, G. de Oliveira and J. M. L. Martin, *J. Phys. Chem. A* 2001, 105, 895 (accurate barriers of SN2 reactions, arXiv:physics/0011029); J. Tirado-Rives and W. L. Jorgensen, *J. Phys. Chem. A* 2019 (the reaction in solution); S. Kozuch and S. Shaik, *Acc. Chem. Res.* 2011, 44, 101 (energetic span). All other numbers were calculated for these notes.
+= S. Parthiban, G. de Oliveira, J. M. L. Martin, *J. Phys. Chem. A* 2001, 105, 895（SN2 反应的准确能垒，arXiv:physics/0011029）；J. Tirado-Rives, W. L. Jorgensen, *J. Phys. Chem. A* 2019（溶液里的反应）；S. Kozuch, S. Shaik, *Acc. Chem. Res.* 2011, 44, 101（能量跨度）。其他数字都是为这份笔记计算的。

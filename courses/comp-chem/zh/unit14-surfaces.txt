@@ -1,0 +1,898 @@
+// The Chinese of comp-chem/unit14-surfaces.html: a text of the note, and below it its Chinese. See AGENTS.md, “English and Chinese”.
+
+Comp Chem · Study note · Unit 14
+= Comp Chem · 学习笔记 · 第 14 单元
+
+Unit 14: Surfaces, Catalysts and Porous Solids
+= 第 14 单元：表面、催化剂和多孔固体
+
+Most chemistry of industry happens on surfaces, and a growing part of it at electrodes and in the pores of crystals. This unit shows how to build a surface in a computer, how to calculate the strength of adsorption, why the best catalyst binds neither too weakly nor too strongly, how to include the voltage of an electrode, and how gases fill a porous solid.
+= 工业上的化学大多发生在表面上，而且越来越多地发生在电极上和晶体的孔里。这个单元讲怎样在计算机里搭一个表面，怎样计算吸附有多强，为什么最好的催化剂结合得不太弱也不太强，怎样把电极的电压算进去，以及气体怎样填进多孔固体。
+
+The blocks marked 讲解 explain each idea once more in Chinese. The lab uses `lab14_hydrogen.py` and the environment “solids”.
+= 标着“讲解”的方框会把每个概念再讲一遍。实验用到 `lab14_hydrogen.py` 和环境“solids”。
+
+**You need** crystals, k-points and lattice constants from [Unit 13](https://sleepycloud-06.github.io/Notes/courses/comp-chem/unit13-solids.html), and free energies from Unit 7.
+= **你需要**[第 13 单元](https://sleepycloud-06.github.io/Notes/courses/comp-chem/unit13-solids.html)的晶体、k 点和晶格常数，以及第 7 单元的自由能。
+
+**By the end** you can set up a slab, define and correct an adsorption energy, explain a volcano plot, draw a free energy diagram for an electrode reaction at any voltage, and turn a binding energy in a pore into an amount of gas.
+= **学完之后**，你能搭一块平板，定义并校正吸附能，讲清楚火山图，画出电极反应在任意电压下的自由能图，并把孔里的结合能换算成气体的吸附量。
+
+**The idea in one line:** find the one binding energy that controls the reaction, and calculate it for many materials.
+= **一句话说完：** 找出控制反应的那一个结合能，然后对许多材料计算它。
+
+// ---------- Build a surface ----------
+
+Build a surface
+= 搭一个表面
+
+the slab
+= 平板模型
+
+A slice of a crystal
+= 晶体的一片
+
+periodic in two directions
+= 在两个方向上有周期性
+
+A crystal is periodic in three directions, a surface only in two. But the programs of Unit 13 know only periodic cells. The solution is a **slab**: a few layers of atoms, then a wide gap of vacuum, then the next slab.
+= 晶体在三个方向上有周期性，表面只在两个方向上有。但第 13 单元的程序只认识周期性的晶胞。解决办法是**平板**（slab）：几层原子，然后是宽宽的一段真空，再是下一块平板。
+
+free layers
+= 自由的层
+
+fixed layers, as in
+= 固定的层，位置
+
+the crystal
+= 和晶体里一样
+
+vacuum, 12 to 15 Å
+= 真空，12 到 15 Å
+
+the next slab
+= 下一块平板
+
+dashed: the cell
+= 虚线：晶胞
+
+Three numbers decide whether the slab behaves like a real surface:
+= 有三个数决定平板像不像真正的表面：
+
+Setting
+= 设置
+
+Typical value
+= 典型值
+
+Test
+= 检验方法
+
+layers
+= 层数
+
+4 to 5 for metals, more for oxides
+= 金属 4 到 5 层，氧化物更多
+
+does the adsorption energy change with one more?
+= 多加一层，吸附能变不变？
+
+fixed layers
+= 固定的层
+
+the lower two, at the positions of the crystal
+= 下面两层，放在晶体里的位置上
+
+vacuum
+= 真空
+
+12 to 15 Å
+= 12 到 15 Å
+
+the density must be zero in the middle
+= 正中间的密度必须为零
+
+Use the lattice constant of your own functional (Unit 13), or the slab is under stress from the beginning. Along the surface you need the same density of k-points as in the crystal, perpendicular to it one is enough.
+= 晶格常数要用你自己的泛函算出的值（第 13 单元），否则平板一开始就带着应力。沿着表面，k 点的密度要和晶体一样；垂直于表面，一个 k 点就够了。
+
+平板（slab）模型
+= 平板（slab）模型
+
+Which face?
+= 哪一面？
+
+Miller indices
+= Miller 指数
+
+Cut a crystal in different directions, and you get faces with different patterns. They are named by three numbers. For the common metals with the fcc structure:
+= 沿不同的方向切开晶体，得到的面，原子排列的图案也不同。这些面用三个数来命名。对 fcc 结构的常见金属：
+
+**(111):** hexagonal, the densest and most stable one. Each surface atom has 9 neighbors of the 12 in the crystal.
+= **(111)：** 六方排列，最密也最稳定。每个表面原子有 9 个邻居，在晶体内部则有 12 个。
+
+**(100):** square. 8 neighbors.
+= **(100)：** 正方排列。8 个邻居。
+
+**(110):** rows with grooves. 7 neighbors.
+= **(110)：** 一排排原子，中间有沟。7 个邻居。
+
+The fewer neighbors an atom has, the more it wants to bind something. Steps and corners, with 6 or 7 neighbors, are often the active places, although they are only a few percent of the surface. A calculation on a perfect (111) face can miss them completely.
+= 原子的邻居越少，就越想抓住点什么。台阶和拐角上的原子只有 6 或 7 个邻居，它们常常就是活性位点，尽管只占表面的百分之几。在完美的 (111) 面上做计算，可能会完全错过它们。
+
+The price of a surface
+= 表面的代价
+
+surface energy
+= 表面能
+
+To cut a crystal you must break bonds. The energy per area is the **surface energy**:
+= 切开晶体，就必须断开键。单位面积所需的能量就是**表面能**（surface energy）：
+
+\(N\) is the number of units in the slab, and the 2 counts its two sides. Low surface energy means a stable face. A crystal in equilibrium shows the faces with a low \(\gamma\). From the values for all faces you can construct its shape (Wulff construction).
+= \(N\) 是平板里的单元数，除以 2 是因为平板有两个面。表面能低，说明这个面稳定。处于平衡的晶体，露出的是 \(\gamma\) 低的面。有了所有面的数值，就能作图得出晶体的形状（Wulff 作图法）。
+
+A surface energy
+= 一个表面能
+
+A slab of platinum (111) with 5 layers and one atom per layer has an energy of −30.353 eV (PBE, GPAW). One atom in the crystal has −6.325 eV. The area per surface atom is 6.825 Å².
+= 一块铂 (111) 平板有 5 层，每层一个原子，能量是 −30.353 eV（PBE，GPAW）。晶体里一个原子是 −6.325 eV。每个表面原子的面积是 6.825 Å²。
+
+The cost of both surfaces: \(-30.353-5(-6.325)=1.272\) eV.
+= 两个面的代价：\(-30.353-5(-6.325)=1.272\) eV。
+
+Per side and area: \(1.272/(2\times6.825)=0.093\) eV/Å².
+= 每个面、每单位面积：\(1.272/(2\times6.825)=0.093\) eV/Å²。
+
+In other units: 1 eV/Å² is 16.02 J/m², so 1.49 J/m².
+= 换个单位：1 eV/Å² 是 16.02 J/m²，所以是 1.49 J/m²。
+
+**Is the slab thick enough?** With 4 layers the same calculation gives 1.44 J/m². One layer changes the result by 3%.
+= **平板够厚吗？** 用 4 层，同样的计算给出 1.44 J/m²。相差一层，结果变 3%。
+
+**Meaning:** this is a typical value for a metal. Water has 0.07 J/m², which is why water does not wet a clean plastic but spreads on a clean metal.
+= **含义：** 这是金属的典型值。水是 0.07 J/m²，所以水不润湿干净的塑料，却会在干净的金属上铺开。
+
+Oxides are harder
+= 氧化物更难
+
+charges on the surface
+= 表面上的电荷
+
+Cut an ionic crystal in the wrong direction, and one side of the slab is positive and the other negative. Such a **polar** surface has an electric field through the whole slab, and its energy grows with the thickness. In nature it changes its composition or takes up OH groups. In a calculation choose a cut without a dipole moment, or make the slab symmetric. In air and in water most oxide surfaces are covered with OH groups. A naked oxide surface is a model for a vacuum chamber only.
+= 离子晶体切错了方向，平板就一面带正电，另一面带负电。这样的**极性**（polar）表面，整块平板里都有电场，能量随厚度增长。在自然界，它会改变自己的组成，或者抓住 OH 基团。做计算时，要选没有偶极矩的切法，或者把平板做成对称的。在空气和水里，大多数氧化物表面都盖满了 OH 基团。光秃秃的氧化物表面，只能代表真空室里的情况。
+
+**“More vacuum is always better.”** Beyond 15 Å you only pay for more plane waves.
+= **“真空越厚越好。”** 超过 15 Å，你只是在为更多的平面波付出代价。
+
+**“The slab has two surfaces, so I put a molecule on both.”** You can, and it cancels a dipole moment. Usually one adsorbs on one side only and uses a correction for the dipole.
+= **“平板有两个面，所以我两面都放一个分子。”** 可以这样做，还能抵消偶极矩。不过通常只在一面吸附，再对偶极矩做校正。
+
+**“I calculate the most stable face, so I have described the catalyst.”** Its corners, steps and defects can do all the work.
+= **“我算了最稳定的面，所以已经描述了这种催化剂。”** 也许全部的活都是它的拐角、台阶和缺陷干的。
+
+The slab
+= 平板
+
+4 to 5, the lower two fixed
+= 4 到 5 层，下面两层固定
+
+12 to 15 Å; one k-point in this direction
+= 12 到 15 Å；这个方向一个 k 点
+
+fewer neighbors
+= 邻居更少
+
+stronger binding
+= 结合更强
+
+The adsorption energy of CO on a slab with 3, 4, 5 and 6 layers is −1.71, −1.58, −1.62 and −1.61 eV. How many layers do you use?
+= CO 在 3、4、5 和 6 层的平板上，吸附能分别是 −1.71、−1.58、−1.62 和 −1.61 eV。你用几层？
+
+4 or 5. From 4 layers on the changes are within 0.04 eV. For a study of trends 4 are enough.
+= 4 层或 5 层。从 4 层起，变化都在 0.04 eV 以内。如果只研究趋势，4 层就够了。
+
+Why are the lower layers fixed at the positions of the crystal?
+= 为什么要把下面几层固定在晶体里的位置上？
+
+They stand for the inside of the crystal, whose atoms do not move when something happens at the surface. If all layers could relax, the thin slab would behave like a thin foil.
+= 它们代表晶体的内部，那里的原子不会因为表面上发生了什么而移动。如果所有层都能弛豫，薄薄的平板就会像一张薄箔。
+
+How many neighbors does an atom in the (111) face lose? Estimate the surface energy of a metal with a cohesive energy of 5.8 eV by counting bonds.
+= (111) 面上的一个原子少了几个邻居？某种金属的内聚能是 5.8 eV，用数键的办法估计它的表面能。
+
+3 of 12. If the energy were proportional to the number of bonds, each surface atom would lose \(\frac3{12}\times5.8=1.45\) eV. The real value is about half of that, since the remaining bonds become stronger. (The worked example gives \(1.272/2=0.64\) eV for platinum, whose cohesive energy is 5.8 eV.)
+= 12 个里少了 3 个。如果能量和键的数目成正比，每个表面原子就损失 \(\frac3{12}\times5.8=1.45\) eV。真实的值大约只有一半，因为剩下的键变强了。（例题给出铂是 \(1.272/2=0.64\) eV，它的内聚能是 5.8 eV。）
+
+// ---------- Molecules on a surface ----------
+
+Molecules on a surface
+= 表面上的分子
+
+adsorption energies
+= 吸附能
+
+A simple difference
+= 一个简单的差
+
+and four questions
+= 以及四个问题
+
+Put a molecule on the slab and compare with the separated parts:
+= 把一个分子放到平板上，再和分开的各部分比较：
+
+Negative means bound. (Some authors use the opposite sign. Look at the definition first.) For hydrogen the reference is usually half of an {H2} molecule, because this is what is in the gas. Before you believe the number, answer four questions.
+= 负值表示吸附住了。（有些作者用相反的符号，先看清定义。）对氢来说，参考态通常是半个 {H2} 分子，因为气体里就是它。相信这个数字之前，先回答四个问题。
+
+**Where does it sit?** On an fcc(111) face there are four kinds of places: on top of an atom, on a bridge between two, and in two kinds of hollows between three atoms. Try them all.
+= **它待在哪里？** fcc(111) 面上有四种位置：一个原子的正上方，两个原子之间的桥上，以及三个原子之间的两种凹处，叫作空位。都要试一试。
+
+top
+= 顶位
+
+top: 1 neighbor
+= 顶位：1 个邻居
+
+bridge: 2
+= 桥位：2 个
+
+hollow: 3, with or
+= 空位：3 个，
+
+without an atom
+= 正下方有原子
+
+right below
+= 或没有原子
+
+**How crowded is it?** Because of the periodic cell, one molecule in a small cell means a dense layer. In a cell of 1 × 1 every surface atom has a neighbor with a molecule (coverage 1), in a cell of 2 × 2 one of four (coverage ¼). Molecules usually repel each other, so the binding is weaker at a high coverage.
+= **它有多挤？** 因为晶胞是周期性的，小晶胞里放一个分子，就等于铺了密密的一层。在 1 × 1 的晶胞里，每个表面原子都摊到一个分子（覆盖度 1）；在 2 × 2 的晶胞里，四个原子才摊到一个（覆盖度 ¼）。分子通常互相排斥，所以覆盖度高时，结合更弱。
+
+**Is it still the same molecule?** {H2} breaks into atoms on platinum. {O2} may stay as a molecule, stretch, or break. Start from different structures.
+= **它还是原来的分子吗？** {H2} 在铂上会断成原子。{O2} 可能保持分子，可能拉长，也可能断开。要从不同的结构出发。
+
+**Is dispersion included?** For a benzene ring on gold, dispersion is almost the whole binding.
+= **包含色散了吗？** 苯环吸附在金上，几乎全靠色散。
+
+How accurate is it?
+= 它有多准确？
+
+functionals for adsorption
+= 适合吸附的泛函
+
+PBE makes the bond between small molecules and metals too strong, by 0.2 to 0.5 eV for CO and O. **RPBE**, a version of PBE made for this purpose, is better for chemical bonds and has no dispersion. **BEEF-vdW** contains dispersion and gives an estimate of its own error. A good study has an error of 0.1 to 0.2 eV, or 2 to 5 kcal/mol. This is more than for molecules, and the reasons are the ones that you know: self-interaction, dispersion, and no better method to check it easily.
+= PBE 让小分子和金属之间的键太强，对 CO 和 O 强了 0.2 到 0.5 eV。**RPBE** 是专为此而做的 PBE 版本，算化学键更好，但没有色散。**BEEF-vdW** 含有色散，还会估计自己的误差。好的研究，误差是 0.1 到 0.2 eV，也就是 2 到 5 kcal/mol。这比分子的误差大，原因你都知道：自相互作用、色散，而且没有更好的方法能方便地核对。
+
+A famous puzzle: PBE puts CO on platinum (111) into the hollow, but experiments find it on top of an atom. The energy difference is small, and the functional has it the wrong way round, because it places the empty π* orbital of CO too low.
+= 一个有名的难题：PBE 把 CO 放进铂 (111) 面的空位，实验却发现它在原子的正上方。能量差很小，而泛函把次序弄反了，因为它把 CO 空的 π* 轨道放得太低。
+
+From energy to free energy
+= 从能量到自由能
+
+what the gas loses
+= 气体失去了什么
+
+A molecule in the gas has much entropy, and on the surface it has little. So \(\Delta G\) of adsorption is much less negative than \(E_{\mathrm{ads}}\):
+= 气体里的分子熵很大，到了表面上就很小。所以吸附的 \(\Delta G\) 远没有 \(E_{\mathrm{ads}}\) 那么负：
+
+For hydrogen atoms the corrections are nearly the same on all metals, and together they make **+0.24 eV** at room temperature.
+= 对氢原子来说，这些校正在所有金属上几乎一样，合起来在室温下是 **+0.24 eV**。
+
+At which temperature does CO leave?
+= CO 在什么温度离开？
+
+CO sits on a metal with \(E_{\mathrm{ads}}=-1.30\) eV. The entropy of CO gas is 198 J/(mol K), and on the surface about 40.
+= CO 吸附在一种金属上，\(E_{\mathrm{ads}}=-1.30\) eV。CO 气体的熵是 198 J/(mol K)，在表面上大约是 40。
+
+The change of the entropy: \(-158\) J/(mol K) \(=-1.64\times10^{-3}\) eV/K.
+= 熵的变化：\(-158\) J/(mol K) \(=-1.64\times10^{-3}\) eV/K。
+
+\(\Delta G=0\) at \(T=1.30/(1.64\times10^{-3})=790\) K, for a pressure of 1 bar.
+= 压力为 1 bar 时，要 \(\Delta G=0\)，温度是 \(T=1.30/(1.64\times10^{-3})=790\) K。
+
+At a pressure of \(10^{-9}\) bar, as in a vacuum chamber, the gas has more entropy: \(-R\ln10^{-9}=+172\) J/(mol K). Now \(\Delta S=-330\) J/(mol K) \(=-3.42\times10^{-3}\) eV/K, and \(T=380\) K.
+= 压力为 \(10^{-9}\) bar 时，就像在真空室里，气体的熵更大，多出 \(-R\ln10^{-9}=+172\) J/(mol K)。这时 \(\Delta S=-330\) J/(mol K) \(=-3.42\times10^{-3}\) eV/K，\(T=380\) K。
+
+So the same surface is covered in a reactor and clean in a vacuum at 500 K. Always ask for the pressure.
+= 所以同样是 500 K，同一个表面在反应器里盖满了分子，在真空里却是干净的。一定要问压力是多少。
+
+**“The strongest binding is the best.”** For a catalyst it is poison (section 3).
+= **“结合越强越好。”** 对催化剂来说，结合太强就是中毒（第 3 节）。
+
+**“\(E_{\mathrm{ads}}\) from my calculation should be equal to the measured heat of adsorption.”** Compare at the same coverage, and add the vibrations and the heat. The measured heat often falls with the coverage.
+= **“我算出的 \(E_{\mathrm{ads}}\) 应该等于实测的吸附热。”** 要在相同的覆盖度下比较，还要加上振动和热的贡献。实测的吸附热常常随覆盖度下降。
+
+**“The molecule stayed on the bridge site, so this is the best place.”** The optimizer found the nearest valley, as always.
+= **“分子留在了桥位上，所以这是最好的位置。”** 优化程序找到的只是最近的山谷，一向如此。
+
+Places on fcc(111)
+= fcc(111) 上的位置
+
+together − slab − molecule; negative = bound
+= 合在一起 − 平板 − 分子；负 = 吸附
+
+coverage
+= 覆盖度
+
+1 × 1 cell: 1; 2 × 2 cell: ¼
+= 1 × 1 晶胞：1；2 × 2 晶胞：¼
+
+error
+= 误差
+
+0.1 to 0.2 eV; PBE too strong, RPBE better for CO and O
+= 0.1 到 0.2 eV；PBE 太强，对 CO 和 O 用 RPBE 更好
+
+\(\Delta G\) of H
+= H 的 \(\Delta G\)
+
+Two papers report −0.45 and −0.33 eV for hydrogen on platinum (111). Give two harmless reasons.
+= 两篇论文报告氢在铂 (111) 上是 −0.45 和 −0.33 eV。举出两个无伤大雅的原因。
+
+Different coverage (¼ and 1), different functionals (PBE and RPBE), or a different number of layers. The definition of the reference could also differ.
+= 覆盖度不同（¼ 和 1），泛函不同（PBE 和 RPBE），或者层数不同。参考态的定义也可能不同。
+
+Convert an error of 0.15 eV into kcal/mol and into a factor of an equilibrium constant at 25 °C.
+= 把 0.15 eV 的误差换算成 kcal/mol，再换算成 25 °C 时平衡常数差多少倍。
+
+3.5 kcal/mol, or a factor of \(10^{3.5/1.36}\approx350\).
+= 3.5 kcal/mol，也就是 \(10^{3.5/1.36}\approx350\) 倍。
+
+Why does the adsorption energy of a long flat molecule on a metal say little about how fast it leaves the surface?
+= 又长又平的分子吸附在金属上，为什么它的吸附能说明不了它离开表面有多快？
+
+The rate also contains the entropy. A flat molecule can leave step by step, and its many soft motions on the surface matter. The energy alone overestimates the time.
+= 速率里还有熵。平躺的分子可以一步一步地离开，它在表面上的许多柔软运动也有影响。只看能量，会高估它停留的时间。
+
+// ---------- Neither too weak nor too strong ----------
+
+Neither too weak nor too strong
+= 不太弱，也不太强
+
+the volcano
+= 火山图
+
+Sabatier's principle
+= Sabatier 原理
+
+an idea from 1911
+= 1911 年的想法
+
+A catalyst must hold its reactants, or nothing happens. And it must let the products go, or its surface is blocked. So the best catalyst binds with a medium strength. If you plot the speed of a reaction for many metals against the strength of binding, you get a mountain, the **volcano plot**.
+= 催化剂必须抓住反应物，否则什么也不会发生。它又必须放走产物，否则表面就被堵住。所以最好的催化剂，结合的强度适中。把许多金属的反应速率对结合强度作图，就得到一座山，叫**火山图**（volcano plot）。
+
+The formation of hydrogen, 2 H^+ + 2 e^{-} -> {H2}, is the simplest example. A hydrogen atom sits on the surface between the two steps. The best metal should bind it so that \(\Delta G_H\) is close to zero. The lab calculates it for six metals. Compare it with the measured speed:
+= 最简单的例子是生成氢气，2 H^+ + 2 e^{-} -> {H2}。在两步之间，氢原子待在表面上。最好的金属，对它的结合应该恰好让 \(\Delta G_H\) 接近零。实验 14 对六种金属计算了它。和实测的速率比一比：
+
+calculated Δ<tspan font-style="italic">G</tspan><tspan dy="3.1" font-size="9.6">H</tspan><tspan dy="-3.1"> (eV)</tspan>
+= 计算的 Δ<tspan font-style="italic">G</tspan><tspan dy="3.1" font-size="9.6">H</tspan><tspan dy="-3.1">（eV）</tspan>
+
+measured speed, log<tspan dy="3.1" font-size="9.6">10</tspan><tspan dy="-3.1"> </tspan><tspan font-style="italic">i</tspan><tspan dy="3.1" font-size="9.6">0</tspan>
+= 实测的速率，log<tspan dy="3.1" font-size="9.6">10</tspan><tspan dy="-3.1"> </tspan><tspan font-style="italic">i</tspan><tspan dy="3.1" font-size="9.6">0</tspan>
+
+holds too strongly
+= 抓得太紧
+
+holds too weakly
+= 抓得太松
+
+Horizontal: calculated with PBE, one H for each surface atom. Vertical: measured exchange currents, a measure of the speed.
+= 横轴：用 PBE 计算，每个表面原子一个 H。纵轴：实测的交换电流，它衡量速率。
+
+Metal
+= 金属
+
+Measured, \(\log_{10}i_0\)
+= 测量值，\(\log_{10}i_0\)
+
+(The exchange current \(i_0\) is in A/cm²: −3 means one milliampere.)
+= （交换电流 \(i_0\) 的单位是 A/cm²：−3 就是 1 毫安。）
+
+Platinum lies closest to zero, and it is one of the two best metals. Copper, silver and gold hold the hydrogen atom too weakly. They are slower by a factor of 100 to 40,000. This is the right side of the mountain.
+= 铂离零最近，它是最好的两种金属之一。铜、银和金把氢原子抓得太松。它们慢了 100 到 40,000 倍。这是山的右坡。
+
+The left side is less tidy. Palladium and nickel have almost the same calculated value, but palladium is 160 times faster. One number cannot explain everything. Palladium fills itself with hydrogen during the reaction, and nickel forms an oxide in contact with acid, so the real surfaces are not the clean ones of the calculation. The method has an error, too: PBE holds hydrogen a little too strongly. The original study used the functional RPBE and found −0.09 eV for platinum.
+= 左坡就没那么整齐。钯和镍的计算值几乎一样，但钯快 160 倍。一个数解释不了一切。钯在反应中会吸满氢，镍接触酸时会生成氧化物，所以真实的表面并不是计算里那种干净的表面。方法也有误差：PBE 把氢抓得稍紧了一点。最初的研究用的是泛函 RPBE，得到铂是 −0.09 eV。
+
+Sabatier 原理和火山图
+= Sabatier 原理和火山图
+
+Why does one metal bind more strongly?
+= 为什么有的金属结合得更强？
+
+the d band
+= d 带
+
+All transition metals have a broad band of s electrons, and it is similar for all of them. The difference comes from the narrow band of d electrons. When the orbital of an adsorbed atom meets the d band, two new levels appear, bonding and antibonding, as in any molecule. The bonding one is always filled. What matters is the antibonding one:
+= 所有过渡金属都有一条宽的 s 电子能带，而且大家都差不多。差别来自窄的 d 电子能带。吸附原子的轨道碰上 d 带，就出现两个新能级，成键和反键，和任何分子里一样。成键的那个总是填满的。要紧的是反键的那个：
+
+d band
+= d 带
+
+empty
+= 空着
+
+filled
+= 填满
+
+nickel: strong bond
+= 镍：键强
+
+gold: weak bond
+= 金：键弱
+
+Fermi level
+= 费米能级
+
+upper line: antibonding level; lower line: bonding level
+= 上线：反键能级；下线：成键能级
+
+**d band high** (left side of the d block, nickel): the antibonding levels lie above the Fermi level and are empty. Strong bond.
+= **d 带高**（d 区左侧，镍）：反键能级在费米能级之上，是空的。键强。
+
+**d band low** (copper, silver, gold): the antibonding levels are filled. Weak bond.
+= **d 带低**（铜、银、金）：反键能级填满了。键弱。
+
+The average energy of the d electrons, the **d-band center**, is therefore a good measure of the strength of binding. It also explains how to change a catalyst. If you stretch the lattice, the d orbitals overlap less, the band becomes narrower, its center moves up, and the surface binds more strongly. A thin layer of one metal on another is stretched or squeezed in this way.
+= 因此，d 电子的平均能量，也就是 **d 带中心**（d-band center），很好地衡量了结合的强度。它也说明怎样改造催化剂。把晶格拉伸，d 轨道的重叠就变少，能带变窄，中心上移，表面结合得更强。一种金属在另一种金属上铺成薄层，就会这样被拉伸或压缩。
+
+One number rules the others
+= 一个数管住其他的数
+
+scaling relations
+= 标度关系
+
+Most reactions have several intermediates. For the reduction of oxygen these are {OOH}, O and OH on the surface. All of them bind through an oxygen atom, so a metal that binds one strongly binds the others strongly as well. Their energies lie on straight lines, the **scaling relations**. For OH and OOH, for example, on nearly all surfaces:
+= 大多数反应有好几个中间体。对氧的还原来说，它们是表面上的 {OOH}、O 和 OH。它们都通过一个氧原子结合，所以一种金属如果把其中一个抓得紧，也就把其他几个抓得紧。它们的能量落在直线上，这叫**标度关系**（scaling relation）。例如 OH 和 OOH，在几乎所有的表面上：
+
+This is good news, because one number describes a whole surface. It is also bad news. The ideal catalyst would need a difference of 2.46 eV between the two. As long as the line holds, no metal can reach it. Much of today's research is about breaking such a line, for example with a second binding site.
+= 这是好消息，因为一个数就描述了整个表面。它也是坏消息。理想的催化剂要求两者相差 2.46 eV。只要这条直线成立，就没有金属能做到。今天的许多研究都想打破这样的直线，例如加上第二个结合位点。
+
+Screen 200 alloys in a week
+= 一周筛选 200 种合金
+
+You search for an alloy for the evolution of hydrogen without platinum.
+= 你想找一种不含铂的合金来析氢。
+
+**Descriptor:** \(\Delta G_H\), target 0 ± 0.1 eV.
+= **描述符（descriptor）：** \(\Delta G_H\)，目标 0 ± 0.1 eV。
+
+**Setup:** one cell, one face, one coverage, the same settings for all.
+= **设定：** 一种晶胞，一个面，一个覆盖度，所有合金用同样的设置。
+
+**Sort:** 200 numbers, and perhaps 15 alloys in the window.
+= **排序：** 200 个数，也许有 15 种合金落在这个窗口里。
+
+**Second filter:** is the alloy stable in acid at the potential of the reaction? Most of the 15 will dissolve.
+= **第二道筛子：** 在反应的电势下，合金在酸里稳定吗？15 种里，大多数会溶解。
+
+**Third filter:** is the surface really the one that you calculated, or does one metal move to the surface?
+= **第三道筛子：** 表面真的是你计算的那个吗？会不会有一种金属跑到表面上来？
+
+**Result:** a list of three to five candidates for the laboratory, and a clear statement of what was not considered.
+= **结果：** 给实验室一份三到五个候选的名单，并清楚说明有哪些没有考虑。
+
+**“The volcano proves the mechanism.”** It is a correlation with one energy. The top is broad, and the error of the calculation (0.1 eV) is as wide as the top.
+= **“火山图证明了机理。”** 它只是和一个能量的相关性。山顶很宽，而计算的误差（0.1 eV）和山顶一样宽。
+
+**“The descriptor says that this alloy is best, so it is the best catalyst.”** Stability, price, conductivity and the number of active sites are not contained in it.
+= **“描述符说这种合金最好，所以它是最好的催化剂。”** 稳定性、价格、导电性和活性位点的数目，都不在里面。
+
+**“Scaling relations are laws of nature.”** They hold for similar surfaces and one kind of bond. Enzymes avoid them with a pocket that touches the molecule at two points.
+= **“标度关系是自然规律。”** 它们只对相似的表面和同一种键成立。酶用一个口袋在两处碰到分子，就绕开了它们。
+
+Volcano
+= 火山图
+
+Sabatier
+= Sabatier
+
+medium binding is best; for H: \(\Delta G_H\approx0\)
+= 结合适中最好；对 H：\(\Delta G_H\approx0\)
+
+d band high
+= d 带高
+
+antibonding levels empty, strong binding
+= 反键能级空着，结合强
+
+stretch the lattice
+= 拉伸晶格
+
+narrower band, center moves up, stronger binding
+= 能带变窄，中心上移，结合更强
+
+scaling
+= 标度
+
+\(\Delta G_{\mathrm{OOH}}=\Delta G_{\mathrm{OH}}+3.2\) eV, ideal 2.46
+= \(\Delta G_{\mathrm{OOH}}=\Delta G_{\mathrm{OH}}+3.2\) eV，理想值 2.46
+
+Gold binds hydrogen weakly. On which side of the volcano is it, and which step is slow?
+= 金对氢的结合很弱。它在火山的哪一边？哪一步慢？
+
+On the side of weak binding. The first step, in which a hydrogen atom is put on the surface, is uphill and slow.
+= 在结合弱的那一边。第一步是把氢原子放到表面上，这一步是上坡，所以慢。
+
+A layer of palladium is grown on a metal with a smaller lattice constant. Does it bind hydrogen more strongly or more weakly than pure palladium?
+= 在一种晶格常数更小的金属上长一层钯。它对氢的结合比纯钯强还是弱？
+
+It is squeezed. The d orbitals overlap more, the band becomes wider, its center moves down, and the binding is weaker.
+= 这层钯被压缩。d 轨道重叠更多，能带变宽，中心下移，结合变弱。
+
+Why can no metal reach the ideal value for all intermediates of oxygen reduction?
+= 为什么没有金属能让氧还原的所有中间体都达到理想值？
+
+Because of the scaling relation. If OH binds with the ideal strength, OOH is bound too weakly by about 0.7 eV, and if OOH is ideal, OH is bound too strongly.
+= 因为标度关系。如果 OH 的结合强度理想，OOH 的结合就弱了大约 0.7 eV；如果 OOH 理想，OH 就结合得太强。
+
+// ---------- Add a voltage ----------
+
+Add a voltage
+= 加上电压
+
+the computational hydrogen electrode
+= 计算氢电极
+
+The problem and the trick
+= 难题和妙招
+
+protons and electrons in pairs
+= 质子和电子成对出现
+
+In an electrochemical reaction protons come from the solution and electrons from the electrode. Both are difficult to calculate. In 2004 Nørskov and coworkers found a way to avoid them. At the potential of the standard hydrogen electrode the reaction 2 H^+ + 2 e^{-} <=> {H2} is in equilibrium. So by definition
+= 在电化学反应里，质子来自溶液，电子来自电极。两者都很难计算。2004 年，Nørskov 和同事找到了绕开它们的办法。在标准氢电极的电势下，反应 2 H^+ + 2 e^{-} <=> {H2} 处于平衡。所以按照定义，有
+
+The pair of a proton and an electron can be replaced by half of a hydrogen molecule, which is easy to calculate. The voltage \(U\) enters as a simple shift: each electron that is consumed costs \(eU\) more at a more positive potential. This is the **computational hydrogen electrode**, CHE. If you refer to the reversible hydrogen electrode (RHE), the pH is contained as well.
+= 一对质子和电子，可以用半个氢分子来代替，而氢分子很容易计算。电压 \(U\) 的作用只是一个简单的平移：电势更正时，每消耗一个电子就要多付 \(eU\)。这就是**计算氢电极**（computational hydrogen electrode，CHE）。如果以可逆氢电极（RHE）为参照，pH 也就包括在内了。
+
+A staircase that tilts
+= 会倾斜的台阶
+
+the oxygen evolution reaction
+= 析氧反应
+
+Splitting water produces oxygen in four steps, and each releases one proton and one electron:
+= 分解水产生氧气，分四步，每一步放出一个质子和一个电子：
+
+(* means bound to the surface.) The whole reaction costs 4.92 eV, so an ideal catalyst has four equal steps of 1.23 eV. A real one does not:
+= （* 表示结合在表面上。）整个反应要付出 4.92 eV，所以理想的催化剂有四级相等的台阶，每级 1.23 eV。真实的催化剂不是这样：
+
+1.65: highest
+= 1.65：最高
+
+At \(U=0\) all steps go up. Raise the voltage, and each step becomes lower by \(eU\). When the highest step has disappeared, the reaction can run. This voltage is the **limiting potential**, and its distance from 1.23 V is the **theoretical overpotential**:
+= 在 \(U=0\) 时，每一级都往上走。升高电压，每一级都降低 \(eU\)。等到最高的那一级消失，反应就能进行。这个电压叫**极限电势**（limiting potential），它和 1.23 V 的差距叫**理论过电势**（theoretical overpotential）：
+
+Find the overpotential
+= 求过电势
+
+For an oxide the calculated free energies are 1.40 eV for OH*, 2.90 for O* and 4.55 for OOH* (relative to water, at \(U=0\)).
+= 某种氧化物的计算自由能是：OH* 1.40 eV，O* 2.90，OOH* 4.55（相对于水，\(U=0\)）。
+
+**The steps:** 1.40; \(2.90-1.40=1.50\); \(4.55-2.90=1.65\); \(4.92-4.55=0.37\).
+= **各级台阶：** 1.40；\(2.90-1.40=1.50\)；\(4.55-2.90=1.65\)；\(4.92-4.55=0.37\)。
+
+**The highest** is the third one, 1.65 eV.
+= **最高的**是第三级，1.65 eV。
+
+**Overpotential:** \(1.65-1.23=0.42\) V.
+= **过电势：** \(1.65-1.23=0.42\) V。
+
+**Check the scaling relation:** \(4.55-1.40=3.15\) eV, as expected. The best possible value for this difference: \(3.15/2=1.58\) for each of the two steps in between, so at least 0.35 V. This oxide is already close to the limit of its class.
+= **检查标度关系：** \(4.55-1.40=3.15\) eV，符合预期。在这个差值下，最好的情况是中间两级各为 \(3.15/2=1.58\)，所以至少是 0.35 V。这种氧化物已经接近同类材料的极限。
+
+What the model leaves out
+= 这个模型漏掉了什么
+
+and why it still works
+= 以及它为什么还行得通
+
+**Barriers.** The CHE knows only the stable states. The real barriers between them come on top. For trends this is often good enough, because lower steps usually have lower barriers.
+= **能垒。** CHE 只认识稳定的状态。它们之间真实的能垒还要另外加上。看趋势时，这样往往够用，因为台阶越低，能垒通常也越低。
+
+**The water.** Hydrogen bonds stabilize OH* and OOH* by 0.2 to 0.6 eV. A correction from one or two real water molecules is common.
+= **水。** 氢键让 OH* 和 OOH* 稳定 0.2 到 0.6 eV。常用一两个真实的水分子来校正。
+
+**The field** at the electrode, which matters for {CO2} reduction.
+= 电极上的**电场**，它对 {CO2} 的还原很重要。
+
+**The true state of the surface.** At high potentials metals are oxidized. First find out which surface exists at this voltage and pH (surface **Pourbaix diagram**), then study the reaction on it.
+= **表面的真实状态。** 在高电势下，金属会被氧化。先弄清在这个电压和 pH 下存在的是哪种表面（表面 **Pourbaix 图**），再研究上面的反应。
+
+**“The theoretical overpotential can be compared with the measured one.”** The measured one depends on the current, the amount of catalyst and the area. Compare trends.
+= **“理论过电势可以和实测的比较。”** 实测的过电势取决于电流、催化剂的量和面积。要比较的是趋势。
+
+**“The step with the highest \(\Delta G\) is the slowest step.”** It is the step that sets the potential. The slowest step can be another one with a high barrier.
+= **“\(\Delta G\) 最高的一步是最慢的一步。”** 它是决定电势的一步。最慢的可能是另一步，能垒高的那一步。
+
+**“I calculate {O2} with PBE for the last step.”** PBE has a large error for {O2}. Its energy is therefore taken from water, hydrogen and the measured 4.92 eV.
+= **“最后一步的 {O2}，我用 PBE 计算。”** PBE 对 {O2} 的误差很大。所以它的能量由水、氢气和实测的 4.92 eV 得出。
+
+The staircase
+= 台阶图
+
+limiting step
+= 限制步骤
+
+the highest \(\Delta G\) at \(U=0\)
+= \(U=0\) 时 \(\Delta G\) 最高的那一步
+
+overpotential
+= 过电势
+
+\(\Delta G_{\max}/e-1.23\) V for oxygen
+= 对氧：\(\Delta G_{\max}/e-1.23\) V
+
+missing
+= 没有包括
+
+barriers, water, field, true surface
+= 能垒、水、电场、真实的表面
+
+For the evolution of hydrogen the only intermediate is H*, with \(\Delta G_H=-0.15\) eV. How large is the theoretical overpotential?
+= 析氢反应唯一的中间体是 H*，\(\Delta G_H=-0.15\) eV。理论过电势有多大？
+
+The first step is downhill by 0.15 eV, the second uphill by 0.15 eV. The overpotential is 0.15 V.
+= 第一步下坡 0.15 eV，第二步上坡 0.15 eV。过电势是 0.15 V。
+
+In the worked example the voltage is 1.23 V. Which steps are still uphill, and by how much?
+= 在例题里，如果电压是 1.23 V，哪些步骤还是上坡？各高多少？
+
+Each step becomes lower by 1.23 eV: 0.17, 0.27, 0.42 and −0.86 eV. The first three are still uphill.
+= 每一级都降低 1.23 eV：0.17、0.27、0.42 和 −0.86 eV。前三步还是上坡。
+
+Why does the CHE need no solvation energy of the proton, which caused so much trouble in Unit 10?
+= 质子的溶剂化能在第 10 单元惹了那么多麻烦，为什么 CHE 不需要它？
+
+The equilibrium at the hydrogen electrode is used as the definition of zero. The proton in water and the electron in the metal are together equal to ½{H2} in the gas. The difficult terms never appear.
+= 它用氢电极上的平衡来定义零点。水里的质子加上金属里的电子，合起来就等于气体里的 ½{H2}。难算的项根本不出现。
+
+// ---------- Gases in porous crystals ----------
+
+Gases in porous crystals
+= 多孔晶体里的气体
+
+from a binding site to an isotherm
+= 从结合位点到等温线
+
+A solid full of holes
+= 满是孔洞的固体
+
+MOFs, zeolites and hydrogen-bonded frameworks
+= MOF、沸石和氢键框架
+
+Some crystals have pores of 5 to 30 Å, large enough for small molecules. One gram can have an inner surface of several thousand square meters. They store hydrogen, separate {CO2} from nitrogen, and catch water from dry air. Two questions are asked again and again: how strongly is a gas held, and how much goes in at a given pressure?
+= 有些晶体的孔有 5 到 30 Å，容得下小分子。一克就可以有几千平方米的内表面。它们储存氢气，把 {CO2} 和氮气分开，还能从干燥的空气里捕水。人们一再问两个问题：气体被抓得多牢？在给定的压力下，能进去多少？
+
+How strongly?
+= 抓得多牢？
+
+a DFT question
+= 这要问 DFT
+
+The strongest places are found by calculation: open metal atoms, amines, corners in which several walls touch the molecule. The recipe is that of Units 6, 10 and 13. Relax the empty crystal with PBE-D3, put one molecule at several places, and calculate the binding energy: \[E_{\mathrm{bind}}=E_{\mathrm{crystal+gas}}-E_{\mathrm{crystal}}-E_{\mathrm{gas}}\] The measured quantity is the **heat of adsorption** \(Q_{st}\). It is close to \(-E_{\mathrm{bind}}\), corrected for the vibrations and \(RT\). For {CO2} typical values are 25 kJ/mol on a simple wall, 45 at an open metal atom, and 70 to 100 if a chemical bond with an amine is formed.
+= 结合最强的位置可以靠计算找到：裸露的金属原子、胺，还有几面孔壁同时碰到分子的角落。配方就是第 6、10 和 13 单元的那些。用 PBE-D3 弛豫空的晶体，把一个分子放在几个不同的位置，再计算结合能： \[E_{\mathrm{bind}}=E_{\mathrm{crystal+gas}}-E_{\mathrm{crystal}}-E_{\mathrm{gas}}\] 实测的量是**吸附热**（heat of adsorption）\(Q_{st}\)。它接近 \(-E_{\mathrm{bind}}\)，再校正振动和 \(RT\)。对 {CO2}，典型的值是：普通的孔壁 25 kJ/mol，裸露的金属原子 45，和胺形成化学键时 70 到 100。
+
+How much?
+= 吸附多少？
+
+Langmuir's formula
+= Langmuir 公式
+
+Suppose that the crystal has a number of equal places, and each holds one molecule. The filled part \(\theta\) follows from the equilibrium between coming and going:
+= 假设晶体里有许多相同的位置，每个位置容纳一个分子。占据的比例 \(\theta\) 由进和出之间的平衡决定：
+
+pressure of CO<tspan dy="3.1" font-size="9.6">2</tspan><tspan dy="-3.1"> (bar)</tspan>
+= CO<tspan dy="3.1" font-size="9.6">2</tspan><tspan dy="-3.1"> 的压力（bar）</tspan>
+
+filled part
+= 占据比例
+
+75 kJ/mol: never empty
+= 75 kJ/mol：从不放空
+
+55 kJ/mol: fills and empties
+= 55 kJ/mol：能装也能放
+
+40 kJ/mol: stays empty
+= 40 kJ/mol：一直空着
+
+release
+= 脱附
+
+uptake
+= 吸附
+
+At low pressure the amount grows in proportion to the pressure, and at high pressure all places are full. This simple curve explains the most important design rule. For a separation you do not want the strongest binding. You want a gas to go in at the pressure of the exhaust and to come out again with little energy. The useful amount is the difference between the two, the **working capacity**.
+= 低压时，吸附量和压力成正比；高压时，所有位置都满了。这条简单的曲线解释了最重要的设计规则。要做分离，你需要的并不是最强的结合。你希望气体在烟道气的压力下进得去，又只花很少的能量就能出来。有用的量是两者之差，叫**工作容量**（working capacity）。
+
+How strongly should {CO2} be held?
+= {CO2} 应该抓得多牢？
+
+A power plant releases a gas with 0.15 bar {CO2} at 40 °C. The crystal is regenerated at 0.01 bar and 40 °C. The entropy of adsorption is about \(-150\) J/(mol K).
+= 一座发电厂排出 40 °C 的气体，其中 {CO2} 为 0.15 bar。晶体在 0.01 bar 和 40 °C 下再生。吸附熵大约是 \(-150\) J/(mol K)。
+
+**Heat of 40 kJ/mol:** \(\Delta G=-40+313\times0.150=+6.95\) kJ/mol. \(K=e^{-6.95/2.60}=0.069\) per bar. \(\theta(0.15)=0.010\). Practically empty.
+= **吸附热 40 kJ/mol：** \(\Delta G=-40+313\times0.150=+6.95\) kJ/mol。\(K=e^{-6.95/2.60}=0.069\)（每 bar）。\(\theta(0.15)=0.010\)。几乎是空的。
+
+**55 kJ/mol:** \(\Delta G=-8.05\), \(K=22\) per bar. \(\theta(0.15)=0.77\) and \(\theta(0.01)=0.18\). Working capacity 0.59.
+= **55 kJ/mol：** \(\Delta G=-8.05\)，\(K=22\)（每 bar）。\(\theta(0.15)=0.77\)，\(\theta(0.01)=0.18\)。工作容量 0.59。
+
+**75 kJ/mol:** \(\Delta G=-28.05\), \(K=4.8\times10^4\) per bar. \(\theta=1.00\) and also \(\theta(0.01)=1.00\). Always full, working capacity zero. It must be heated strongly.
+= **75 kJ/mol：** \(\Delta G=-28.05\)，\(K=4.8\times10^4\)（每 bar）。\(\theta=1.00\)，而且 \(\theta(0.01)=1.00\)。一直是满的，工作容量为零。必须强力加热才行。
+
+**Result:** about 50 to 60 kJ/mol would be ideal for this cycle. An error of 5 kJ/mol in the calculation changes \(K\) by a factor of 7.
+= **结果：** 对这个循环，大约 50 到 60 kJ/mol 最理想。计算里 5 kJ/mol 的误差，会让 \(K\) 变 7 倍。
+
+Many molecules at once
+= 许多分子一起算
+
+grand canonical Monte Carlo
+= 巨正则蒙特卡洛
+
+In a real pore the places are different, and the molecules feel each other. Then a simulation counts them. In **grand canonical Monte Carlo** (GCMC) the pore is connected to a large reservoir of gas at a fixed pressure. The computer tries random changes, millions of times: put a molecule in, take one out, move one. Each change is accepted or rejected according to the energy and the pressure. After a while the number of molecules fluctuates around an average. This average is one point of the isotherm.
+= 在真实的孔里，各个位置不一样，分子之间也互相影响。这时就用模拟来数分子。在**巨正则蒙特卡洛**（grand canonical Monte Carlo，GCMC）里，孔和一个压力固定的大气库相连。计算机随机地尝试改变，要试几百万次：放进一个分子，取走一个，移动一个。每次改变是接受还是拒绝，由能量和压力决定。过一阵子，分子数就在一个平均值附近涨落。这个平均值就是等温线上的一个点。
+
+gas at the pressure <tspan font-style="italic">p</tspan>
+= 压力为 <tspan font-style="italic">p</tspan> 的气体
+
+crystal with a pore
+= 有孔的晶体
+
+put one in
+= 放进一个
+
+take one out
+= 取走一个
+
+The energies come from a force field (Unit 15), because millions of them are needed. The program RASPA is made for this. The weak point is the force field at open metal atoms and at hydrogen bonds. There DFT must provide better parameters, or a machine-learned potential.
+= 能量来自力场（第 15 单元），因为要算几百万个。程序 RASPA 就是为此而写的。弱点是，在裸露的金属原子和氢键处，力场不可靠。在那里，要靠 DFT 给出更好的参数，或者用机器学习势。
+
+Screening
+= 筛选
+
+thousands of crystals
+= 几千种晶体
+
+Databases such as CoRE MOF contain thousands of porous crystals that have really been made. A typical study calculates simple numbers for all of them (pore size, heat at low pressure), keeps the best few percent, does GCMC for these, and DFT for the last ten. The lesson of Unit 9 applies: include some from the middle of the list as a test.
+= CoRE MOF 这样的数据库里，有几千种真正做出来过的多孔晶体。典型的研究先对全部晶体计算简单的数（孔的大小、低压下的吸附热），留下最好的百分之几，对它们做 GCMC，最后十种再用 DFT。第 9 单元的教训在这里也适用：从名单中间也挑几个，作为检验。
+
+**“The largest surface area takes up the most gas.”** At high pressure yes. At 0.15 bar the strength of the binding decides, and small pores win.
+= **“表面积最大的，吸附的气体最多。”** 高压下是这样。在 0.15 bar，起决定作用的是结合的强度，小孔胜出。
+
+**“The dry crystal in the computer is the one in the flue gas.”** Real gas contains water, which often takes the best places first.
+= **“计算机里干燥的晶体，就是烟道气里的那个。”** 真实的气体含水，水常常先占住最好的位置。
+
+**“DFT gives the uptake.”** DFT gives the energy of single positions. The amount needs statistics: Langmuir for a rough estimate, GCMC for a real one.
+= **“DFT 给出吸附量。”** DFT 给出的是单个位置的能量。吸附量需要统计：粗略估计用 Langmuir 公式，认真计算用 GCMC。
+
+Isotherm
+= 等温线
+
+Langmuir
+= Langmuir
+
+\(\theta=Kp/(1+Kp)\), \(K=e^{-\Delta G/RT}\) per bar
+= \(\theta=Kp/(1+Kp)\)，\(K=e^{-\Delta G/RT}\)（每 bar）
+
+working capacity
+= 工作容量
+
+\(\theta\) at uptake − \(\theta\) at release
+= 吸附时的 \(\theta\) − 脱附时的 \(\theta\)
+
+{CO2} from flue gas
+= 烟道气里的 {CO2}
+
+50 to 60 kJ/mol is a good target
+= 50 到 60 kJ/mol 是合适的目标
+
+Methods
+= 方法
+
+where and how strongly
+= 在哪里，抓得多牢
+
+how much, at a given pressure
+= 给定压力下吸附多少
+
+watch
+= 注意
+
+water, open metal atoms, flexible crystals
+= 水、裸露的金属原子、柔性的晶体
+
+Half of the places are filled at 2 bar. How large is \(K\), and how much is filled at 20 bar?
+= 在 2 bar，一半的位置被占据。\(K\) 有多大？20 bar 时占据多少？
+
+\(\theta=\frac12\) means \(Kp=1\), so \(K=0.5\) per bar. At 20 bar \(\theta=10/11=0.91\).
+= \(\theta=\frac12\) 就是 \(Kp=1\)，所以 \(K=0.5\)（每 bar）。20 bar 时 \(\theta=10/11=0.91\)。
+
+Two crystals bind {CO2} with 30 and {N2} with 15 kJ/mol, the other one with 45 and 22. Which one separates better at low pressure? (Assume equal entropies for both gases.)
+= 有两种晶体。一种对 {CO2} 的结合能是 30，对 {N2} 是 15 kJ/mol；另一种是 45 和 22。低压下哪一种分离得更好？（假设两种气体的熵相同。）
+
+The selectivity is \(e^{\Delta Q/RT}\). The differences are 15 and 23 kJ/mol. At 25 °C (\(RT=2.48\)) the ratios are about 420 and 11,000. The second one is much more selective.
+= 选择性是 \(e^{\Delta Q/RT}\)。差值是 15 和 23 kJ/mol。25 °C 时（\(RT=2.48\)），比值大约是 420 和 11,000。第二种的选择性高得多。
+
+In a GCMC simulation at 1 bar the number of {CO2} molecules in the cell is 38 ± 5. The cell has a mass of 9,200 g/mol. How large is the uptake in mmol/g?
+= 在 1 bar 的 GCMC 模拟里，晶胞中 {CO2} 分子的数目是 38 ± 5。晶胞的质量是 9,200 g/mol。吸附量是多少 mmol/g？
+
+38 mol of {CO2} for 9,200 g of crystal: 4.1 mmol/g. The ± 5 is the natural fluctuation, not the error. The error of the average is much smaller if the simulation is long.
+= 9,200 g 晶体吸附 38 mol {CO2}：4.1 mmol/g。± 5 是自然的涨落，不是误差。模拟足够长时，平均值的误差要小得多。
+
+// ---------- Lab 14: Your own volcano ----------
+
+Lab 14: Your own volcano
+= 实验 14：你自己的火山图
+
+`lab14_hydrogen.py` · about 30 minutes, environment “solids”
+= `lab14_hydrogen.py` · 大约 30 分钟，环境“solids”
+
+Six metals, one question
+= 六种金属，一个问题
+
+how strongly does hydrogen bind?
+= 氢结合得多强？
+
+For each metal the program builds a slab of four layers, relaxes it, puts a hydrogen atom into a hollow site, relaxes again, and takes the difference:
+= 对每种金属，程序搭一块四层的平板，让它弛豫，把一个氢原子放进空位，再弛豫一次，然后求差：
+
+Find the elements of section 1 in the code: the slab with its vacuum, the fixed layers (in the function `hold`), the dense k-mesh in the plane with a single point perpendicular to it, and the magnetic moments for nickel.
+= 在代码里找出第 1 节的各个要素：带真空的平板，固定的层（在函数 `hold` 里），面内很密、垂直方向只有一个点的 k 点网格，以及镍的磁矩。
+
+and how to read it
+= 以及怎样读它
+
+**The sign.** Nickel, palladium and platinum hold the hydrogen atom. On silver and gold the number is positive: two hydrogen atoms would rather leave as {H2}. This is why these two metals do not split hydrogen, and why gold is so noble.
+= **正负号。** 镍、钯和铂抓得住氢原子。在银和金上，这个数是正的：两个氢原子宁可结成 {H2} 离开。所以这两种金属不会把氢气拆开；金这么不活泼，也是这个道理。
+
+**The place.** The atom sits 0.8 to 0.9 Å above the plane of the metal atoms, in a hollow between three of them.
+= **位置。** 原子停在金属原子平面上方 0.8 到 0.9 Å，在三个原子之间的空位里。
+
+**The volcano.** Plot the last column against the third one. You get the picture of section 3, with platinum near the top.
+= **火山图。** 把最后一列对第三列作图，得到的就是第 3 节的那张图，铂在山顶附近。
+
+**The order.** From nickel to copper (one step to the right in the periodic table) the binding becomes weaker by 0.5 eV. The d band of copper is full and lies lower.
+= **次序。** 从镍到铜（在周期表里向右一步），结合弱了 0.5 eV。铜的 d 带是满的，位置也更低。
+
+change one thing, predict first
+= 只改一处，先作预测
+
+Put the hydrogen atom on top of a platinum atom (`"ontop"`, height 1.55) instead of the hollow. How large is the difference?
+= 把氢原子放到铂原子的正上方（`"ontop"`，高度 1.55），而不是空位里。差别有多大？
+
+Use a cell of 2 × 2 with one hydrogen atom for platinum. Is the binding stronger or weaker at the lower coverage? (This takes much longer.)
+= 对铂用 2 × 2 的晶胞，放一个氢原子。覆盖度降低后，结合更强还是更弱？（这要久得多。）
+
+Stretch the lattice constant of copper by 3%. In which direction does the binding energy move? Compare with the d band model.
+= 把铜的晶格常数拉长 3%。结合能往哪个方向变？和 d 带模型对照。
+
+Use the functional `"RPBE"` for platinum.
+= 对铂改用泛函 `"RPBE"`。
+
+\(\Delta G_H\) in eV (PBE, coverage 1)
+= \(\Delta G_H\)，单位 eV（PBE，覆盖度 1）
+
+questions about your own numbers
+= 关于你自己算出的数字
+
+Why is 0.24 eV added to every adsorption energy?
+= 为什么每个吸附能都要加上 0.24 eV？
+
+It is the sum of the change of the zero-point energy (about +0.04 eV) and of the lost entropy of half an {H2} molecule (about +0.20 eV at 25 °C). It is nearly the same for all metals, because the hydrogen atom on the surface always vibrates in a similar way.
+= 它是两部分之和：零点能的变化（约 +0.04 eV），和半个 {H2} 分子失去的熵（25 °C 时约 +0.20 eV）。它对所有金属几乎一样，因为表面上的氢原子总是以相似的方式振动。
+
+How large is the entropy term? The entropy of {H2} is 130.7 J/(mol K).
+= 熵这一项有多大？{H2} 的熵是 130.7 J/(mol K)。
+
+Half of it times 298 K: \(\frac12\times130.7\times298=19.5\) kJ/mol = 0.20 eV.
+= 取它的一半，乘以 298 K：\(\frac12\times130.7\times298=19.5\) kJ/mol = 0.20 eV。
+
+Palladium is as good a catalyst as platinum, although the calculation puts it 0.17 eV further to the left. It also takes up hydrogen into its interior. Does the calculation tell you this?
+= 钯和铂一样是好催化剂，尽管计算把它放在再往左 0.17 eV 的地方。它还会把氢吸进内部。这个计算告诉你这一点了吗？
+
+No. You calculated only hydrogen on the surface. For the inside you would have to place the atom between the layers and compare. A calculation answers only the question that you asked.
+= 没有。你只计算了表面上的氢。要知道内部的情况，得把原子放在层与层之间，再作比较。计算只回答你问过的问题。
+
+B. Hammer and J. K. Nørskov, *Adv. Catal.* 2000, 45, 71 (d band model); J. K. Nørskov et al., *J. Electrochem. Soc.* 2005, 152, J23 (hydrogen evolution) with the measured currents as collected again by T. T. Yang et al., *Catal. Sci. Technol.* 2021, 11, 6832; J. K. Nørskov et al., *J. Phys. Chem. B* 2004, 108, 17886 (computational hydrogen electrode); J. Rossmeisl, A. Logadottir and J. K. Nørskov, *Chem. Phys.* 2005, 319, 178, and I. C. Man et al., *ChemCatChem* 2011, 3, 1159 (scaling relations). The adsorption energies were calculated for these notes with GPAW and PBE.
+= B. Hammer 和 J. K. Nørskov，*Adv. Catal.* 2000, 45, 71（d 带模型）；J. K. Nørskov 等人，*J. Electrochem. Soc.* 2005, 152, J23（析氢），实测电流取自 T. T. Yang 等人重新整理的数据，*Catal. Sci. Technol.* 2021, 11, 6832；J. K. Nørskov 等人，*J. Phys. Chem. B* 2004, 108, 17886（计算氢电极）；J. Rossmeisl、A. Logadottir 和 J. K. Nørskov，*Chem. Phys.* 2005, 319, 178，以及 I. C. Man 等人，*ChemCatChem* 2011, 3, 1159（标度关系）。吸附能是为这份笔记用 GPAW 和 PBE 算出的。

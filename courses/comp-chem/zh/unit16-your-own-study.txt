@@ -1,0 +1,1222 @@
+// The Chinese of comp-chem/unit16-your-own-study.html: a text of the note, and below it its Chinese. See AGENTS.md, “English and Chinese”.
+
+Comp Chem · Study note · Unit 16
+= Comp Chem · 学习笔记 · 第 16 单元
+
+Unit 16: Your Own Study
+= 第 16 单元：你自己的研究
+
+You know the methods. This last unit is about using them for a question of your own: how to turn it into something that can be calculated, how small a model may be, how much computer time you need, how to read the papers of others with a critical eye, and how to show what you found. It ends with six projects that you can do on a laptop.
+= 方法你已经会了。最后这个单元讲怎样用它们回答你自己的问题：怎样把问题变成可以计算的东西，模型可以小到什么程度，需要多少机时，怎样带着批判的眼光读别人的论文，以及怎样展示你的发现。最后有六个课题，用笔记本电脑就能做。
+
+The blocks marked 讲解 explain each idea once more in Chinese.
+= 标着“讲解”的方框会把每个概念再讲一遍。
+
+**You need** the core of the course, Units 1 to 9. For a project on solutions, spectra, metals or solids also the unit about it.
+= **你需要**这门课的主线，第 1 到 9 单元。如果课题涉及溶液、光谱、金属或固体，还需要讲它的那个单元。
+
+**By the end** you have a one-page plan for a study of your own, and you can read a computational paper and say in five minutes what you believe.
+= **学完之后**，你会有一份自己课题的一页计划；读一篇计算论文，你能在五分钟内说出自己相信什么。
+
+**The idea in one line:** a good study is a sharp question, the smallest model that contains the answer, and a test that could have proved you wrong.
+= **一句话说完：** 好的研究，是一个尖锐的问题，一个包含答案的最小模型，再加一项本来有可能证明你错了的检验。
+
+// ---------- From a question to a calculation ----------
+
+From a question to a calculation
+= 从问题到计算
+
+sharpen it until it is an energy difference
+= 把它磨尖，直到它成为一个能量差
+
+Three kinds of questions
+= 三类问题
+
+and what a calculation can add
+= 以及计算能补充什么
+
+“I want to understand my catalyst” is not a question. A calculation needs something that can be true or false. Most useful questions belong to one of three kinds:
+= “我想弄懂我的催化剂”不是一个问题。计算需要的，是可以判断对错的东西。有用的问题，大多属于下面三类之一：
+
+Kind
+= 类别
+
+What you calculate
+= 你要计算什么
+
+**Decide** between explanations
+= **判别**：哪种解释对
+
+Does the acid attack the oxygen or the nitrogen atom?
+= 酸进攻的是氧原子还是氮原子？
+
+two competing paths
+= 两条互相竞争的路径
+
+**Explain** a trend
+= **解释**一种趋势
+
+Why is the fluorinated catalyst 50 times faster?
+= 含氟的催化剂为什么快 50 倍？
+
+the same path for both, and what differs
+= 两者的同一条路径，再看差别在哪里
+
+**Predict** and rank
+= **预测**并排序
+
+Which of these 30 molecules absorbs near 600 nm?
+= 这 30 个分子里，哪个在 600 nm 附近吸收？
+
+the same number for all 30
+= 30 个分子都算同一个数
+
+The first kind is the strongest use of theory. An experiment shows what happened, a calculation shows what the alternatives would have cost.
+= 第一类最能发挥理论的长处。实验告诉你发生了什么，计算告诉你走别的路要付出多大代价。
+
+Four tests before you start
+= 开始之前的四项检验
+
+ten minutes that save a month
+= 花十分钟，省一个月
+
+**Can it be false?** If every possible result would fit your story, the calculation is useless.
+= **它有可能是错的吗？** 如果每一种结果都能套进你的说法，这个计算就没有用。
+
+**How large is the effect?** A factor of 2 in a rate is 0.4 kcal/mol, smaller than any error. A factor of 1000 is 4 kcal/mol, and this can work.
+= **效应有多大？** 速率差 2 倍只是 0.4 kcal/mol，比任何误差都小。差 1000 倍是 4 kcal/mol，这就有希望。
+
+**Do the errors cancel?** Two similar paths of one molecule: yes. Two reactions with different charges: no.
+= **误差能抵消吗？** 同一个分子的两条相似路径：能。电荷不同的两个反应：不能。
+
+**What is known?** Is there at least one measured number that you can use as a test of the method?
+= **已经知道什么？** 有没有至少一个测量值，可以用来检验方法？
+
+Sharpen a vague wish
+= 把模糊的愿望磨尖
+
+A student in a synthesis group says: “My coupling gives a side product. Can you calculate why?”
+= 合成组的一个学生说：“我的偶联反应有副产物。你能算算为什么吗？”
+
+**Ask back.** Which side product, how much, does the ratio change with temperature or solvent? Answer: 20% of the product of a hydrogen transfer (\(\beta\)-elimination), more at higher temperature.
+= **反问。** 是哪种副产物？有多少？比例随温度或溶剂变化吗？回答：20% 是氢转移（\(\beta\)-消除）的产物，温度越高越多。
+
+**Translate.** Two paths start from the same intermediate, so the ratio 80:20 at 80 °C means \(\Delta\Delta G^\ddagger=RT\ln4=0.7\times1.39=0.97\) kcal/mol.
+= **翻译。** 两条路径从同一个中间体出发，所以 80 °C 时 80:20 的比例意味着 \(\Delta\Delta G^\ddagger=RT\ln4=0.7\times1.39=0.97\) kcal/mol。
+
+**Is it large enough?** The absolute value is too small for a prediction from nothing. But the *change* with a different ligand could be 2 to 3 kcal/mol, and that can be calculated.
+= **够大吗？** 绝对值太小，凭空预测不出来。但换一种配体，它的*变化*可能有 2 到 3 kcal/mol，这是算得出来的。
+
+**The sharp question:** “For which of these five ligands is the difference between the two barriers largest?” The known 80:20 is the test of the method.
+= **尖锐的问题：** “这五种配体里，哪一种让两个能垒相差最大？”已知的 80:20 用来检验方法。
+
+When not to calculate
+= 什么时候不该算
+
+honest advice
+= 实话实说
+
+When the experiment is quicker. Trying four solvents takes an afternoon.
+= 实验更快的时候。试四种溶剂，只要一个下午。
+
+When the system is not known: a mixture, an undefined solid, an unknown active species. A calculation needs a structure.
+= 体系不清楚的时候：混合物、组成不明的固体、未知的活性物种。计算需要一个结构。
+
+When the answer needs an accuracy that nobody has, such as a solubility within 10%.
+= 答案需要的精度谁也达不到的时候，例如溶解度要准到 10% 以内。
+
+**“First I calculate everything, then I see what comes out.”** You will find a hundred numbers and no question that they answer.
+= **“我先全部算一遍，再看会得到什么。”** 你会得到一百个数，却找不到一个由它们来回答的问题。
+
+**“A calculation proves the mechanism.”** It can exclude mechanisms. The one that remains is only the best that you have thought of.
+= **“计算证明了机理。”** 计算可以排除机理。剩下的那个，只是你想到的机理里最好的。
+
+**“A negative result is a failure.”** “The proposed path has a barrier of 45 kcal/mol and is impossible” is a strong and useful result.
+= **“否定的结果就是失败。”** “设想的路径能垒是 45 kcal/mol，不可能走得通”，这是一个有力而且有用的结果。
+
+The start of every project
+= 每个课题的开头
+
+The question
+= 问题
+
+one sentence
+= 一句话
+
+that can be false
+= 有可能是错的
+
+translation
+= 翻译成
+
+which difference of energies
+= 哪个能量差
+
+size of the effect
+= 效应的大小
+
+factor 10 = 1.4 kcal/mol; compare with the error
+= 10 倍 = 1.4 kcal/mol；和误差比较
+
+known number
+= 已知的数
+
+my test
+= 我的检验
+
+Not suited
+= 不适合计算
+
+too small, no structure, quicker by experiment
+= 太小、没有结构、实验更快
+
+do something else
+= 换别的办法
+
+Sharpen this wish: “I want to know whether my new porous material is good for {CO2}.”
+= 把这个愿望磨尖：“我想知道我的新多孔材料对 {CO2} 好不好。”
+
+For example: “Is the binding of {CO2} in the pore stronger than that of {N2} by at least 3 kcal/mol, and weaker than 12, so that it can be released by mild heating?” It can be false, it has numbers, and measured heats of adsorption of a similar material can serve as a test.
+= 例如：“在孔里，{CO2} 的结合是否比 {N2} 至少强 3 kcal/mol，同时又弱于 12，稍微加热就能放出来？”它有可能是错的，它有数字，而且类似材料实测的吸附热可以用来检验。
+
+A trend: catalyst B is 5 times faster than A. Is this a good target for a calculation?
+= 一个趋势：催化剂 B 比 A 快 5 倍。这适合用计算来研究吗？
+
+\(1.36\log5=0.95\) kcal/mol. It is at the limit. If A and B differ only in a distant substituent, the errors cancel and it may work. It would be better to find a pair with a larger difference, and to look at a whole series of catalysts.
+= \(1.36\log5=0.95\) kcal/mol，刚好在极限上。如果 A 和 B 只差一个离得很远的取代基，误差会抵消，也许可行。更好的做法是找一对差别更大的催化剂，并且考察整个系列。
+
+Why should you decide which measured number is your test *before* you calculate?
+= 用哪个测量值来检验，为什么要在计算*之前*就定下来？
+
+Afterwards you are tempted to choose the number that fits. A test only counts if it could have failed.
+= 算完之后，你会忍不住挑符合的那个数。检验只有本来可能不通过，才算数。
+
+// ---------- Cut the model to size ----------
+
+Cut the model to size
+= 把模型裁到合适的大小
+
+as small as possible, not smaller
+= 尽可能小，但不能更小
+
+What may be left out?
+= 哪些可以省掉？
+
+a chain of models
+= 一条模型链
+
+The real system has solvent, ions, long alkyl chains, a support, impurities. A model contains the part that decides the answer. The best way to find this part is a **chain of models**, from small to large, in which each step adds one thing:
+= 真实的体系里有溶剂、离子、长烷基链、载体、杂质。模型只包含决定答案的那一部分。要找到这一部分，最好的办法是**模型链**（chain of models）：从小到大，每一步只加一样东西：
+
+small ligand
+= 小配体
+
+real ligand
+= 真实配体
+
++ 1 solvent
+= + 1 个溶剂
+
++ ion, continuum
+= + 离子、连续介质
+
+answer unchanged? then the new part is not important
+= 答案不变？那么新加的部分不重要
+
+If the answer does not change from one model to the next, what you added was not important, and you may go back to the smaller model for all further work. If it changes, you have learned something about the chemistry.
+= 从一个模型到下一个，如果答案不变，说明加进去的东西不重要，以后的工作都可以退回较小的模型。如果变了，你就学到了一点化学。
+
+Rules for cutting
+= 裁剪的规则
+
+what usually works
+= 通常行得通的做法
+
+Real
+= 真实体系
+
+Model
+= 模型
+
+Watch out
+= 注意
+
+long alkyl chain
+= 长烷基链
+
+methyl or ethyl
+= 甲基或乙基
+
+dispersion and shape, if the chain can reach the reaction center
+= 色散和形状，如果链够得到反应中心
+
+{PPh3} ligand
+= {PPh3} 配体
+
+{PMe3} for tests, the real one for the result
+= 测试用 {PMe3}，最后的结果用真实的配体
+
+bulk and dispersion are lost
+= 丢掉了体积和色散
+
+crystal with an active site
+= 有活性位点的晶体
+
+a cluster with frozen edge atoms
+= 边缘原子冻结的团簇
+
+charge, artificial freedom of the edge
+= 电荷；边缘有不真实的自由
+
+surface
+= 表面
+
+periodic slab
+= 周期性平板
+
+thickness, distance between the images (Unit 14)
+= 厚度、镜像之间的距离（第 14 单元）
+
+solvent
+= 溶剂
+
+continuum, plus molecules that take part
+= 连续介质，加上参与反应的分子
+
+hydrogen bonds to ions (Unit 10)
+= 和离子的氢键（第 10 单元）
+
+counterion
+= 反离子
+
+often left out in water, never in a nonpolar solvent
+= 在水里常常省掉，在非极性溶剂里绝不能省
+
+ion pairs
+= 离子对
+
+polymer
+= 聚合物
+
+three repeat units, or a periodic chain
+= 三个重复单元，或者一条周期性的链
+
+ends
+= 链的末端
+
+Three questions help with every cut. Does the removed part touch the reaction center? Does it change the charge or the electron density there? Does it hold something in place?
+= 每次裁剪，都可以问三个问题。去掉的部分碰得到反应中心吗？它会改变那里的电荷或电子密度吗？它是不是把什么东西固定在原位？
+
+A zinc site in a porous crystal
+= 多孔晶体里的锌位点
+
+A metal–organic framework contains zinc atoms, each bound to four oxygen atoms of carboxylates. You want to know how strongly water binds to the zinc.
+= 一种金属有机框架含有锌原子，每个锌和羧酸根的四个氧原子结合。你想知道水和锌结合得有多强。
+
+**Smallest model:** zinc with four formate ions, \([\mathrm{Zn(O_2CH)_4}]^{2-}\). Fast, but a charge of −2 pushes the water away. The binding energy is meaningless.
+= **最小的模型：** 锌加四个甲酸根，\([\mathrm{Zn(O_2CH)_4}]^{2-}\)。算得快，但 −2 的电荷会把水推开。这样的结合能没有意义。
+
+**Neutral model:** two zinc atoms bridged by four formates, as in the crystal. The charge is right.
+= **中性的模型：** 两个锌原子由四个甲酸根桥连，和晶体里一样。电荷对了。
+
+**Freeze the edge.** The carbon atoms of the formates stay at the positions of the crystal. Otherwise the cluster bends in a way that the crystal does not allow.
+= **冻结边缘。** 甲酸根的碳原子留在晶体中的位置。否则团簇会弯成晶体不允许的样子。
+
+**Larger ligand:** benzoate instead of formate. If the binding energy changes by less than 0.5 kcal/mol, formate is enough.
+= **更大的配体：** 用苯甲酸根代替甲酸根。如果结合能的变化小于 0.5 kcal/mol，甲酸根就够了。
+
+**Final check:** the full periodic crystal with PBE-D3 and one water molecule.
+= **最后的检查：** 用 PBE-D3 计算完整的周期性晶体，加一个水分子。
+
+Boundary conditions of the molecule
+= 分子的前提条件
+
+things that are easy to forget
+= 容易忘记的事
+
+**Protonation.** At pH 7 an amine is protonated and a carboxylic acid is not. The neutral drawing in the book is often wrong in water.
+= **质子化。** pH 7 时，胺被质子化，羧酸则失去质子。书上画的中性分子，放到水里常常是错的。
+
+**Tautomers.** Heterocycles exist in several forms. Calculate them all.
+= **互变异构体。** 杂环有好几种形式。全部都要算。
+
+**Spin.** For a metal, always more than one (Unit 12).
+= **自旋。** 对金属，总要算不止一种（第 12 单元）。
+
+**Stereochemistry.** One wrong wedge in the drawing program gives another molecule.
+= **立体化学。** 在画图软件里画错一根楔形键，就成了另一个分子。
+
+**Aggregation.** Lithium compounds are clusters, not single molecules.
+= **聚集。** 锂化合物聚成团簇，不是单个分子。
+
+**“The complete system is always the best model.”** It costs more, has more conformers, and hides which part matters. A larger model is better only if you can also sample it well.
+= **“完整的体系总是最好的模型。”** 它更费机时，构象更多，还让人看不出哪一部分重要。只有当你也能把它充分采样时，更大的模型才更好。
+
+**“Small models are for beginners.”** The best papers often show their idea with a model of 15 atoms.
+= **“小模型是给初学者用的。”** 最好的论文，常常用一个 15 个原子的模型就把想法讲清楚。
+
+**“The cluster has a charge of −2, but I can compare its energies.”** Such charges are not screened as in the solid. Make the model neutral.
+= **“团簇带着 −2 的电荷，但它的能量还是可以比较。”** 这样的电荷不像在固体里那样受到屏蔽。要把模型做成中性。
+
+Chain of models
+= 模型链
+
+one change per step
+= 每步只改一处
+
+no change of the answer = not important
+= 答案不变 = 不重要
+
+three questions
+= 三个问题
+
+touches it? changes its charge? holds it in place?
+= 碰得到它？改变它的电荷？把它固定在原位？
+
+Do not forget
+= 不要忘记
+
+protonation, tautomers, spin, stereochemistry, aggregation
+= 质子化、互变异构体、自旋、立体化学、聚集
+
+before the first job
+= 在第一个任务之前
+
+In a chain of models the barrier is 24 (small ligand), 23 (real ligand), 18 (with one methanol) and 18 (with two methanols). What do you conclude?
+= 在一条模型链里，能垒依次是 24（小配体）、23（真实配体）、18（加一个甲醇）和 18（加两个甲醇）。你得出什么结论？
+
+The real ligand is not important for the barrier. One methanol molecule takes part in the reaction, a second one does not. For further studies use the small ligand with one methanol, and check the final result once with the real ligand.
+= 真实的配体对能垒不重要。有一个甲醇分子参与反应，第二个不参与。以后的研究用小配体加一个甲醇，最后的结果再用真实配体核对一次。
+
+Why is it dangerous to optimize a cluster cut out of a crystal without fixed atoms?
+= 从晶体里切出来的团簇，如果不固定任何原子就去优化，为什么危险？
+
+The edge atoms have lost their neighbors and relax into positions that are impossible in the crystal. The active site changes its shape, and the energies no longer describe the crystal.
+= 边缘的原子失去了邻居，会弛豫到晶体里不可能有的位置。活性位点的形状变了，算出的能量描述的就不再是这个晶体。
+
+You replace a *tert*-butyl group by methyl to save time, and a selectivity disappears. Is the calculation wrong?
+= 为了省时间，你把一个*叔*丁基换成甲基，结果选择性消失了。计算错了吗？
+
+No, it is informative. It shows that the bulk of the *tert*-butyl group causes the selectivity.
+= 没有错，它很有启发。它说明选择性来自*叔*丁基的体积。
+
+// ---------- Plan the computer time ----------
+
+Plan the computer time
+= 规划机时
+
+from the laptop to a cluster
+= 从笔记本电脑到集群
+
+How cost grows
+= 计算量怎样增长
+
+powers of the size
+= 体系大小的幂
+
+Method
+= 方法
+
+Cost grows with the number of atoms as
+= 计算量随原子数的增长
+
+20 -> 40 atoms
+= 20 -> 40 个原子
+
+\(N^2\) to \(N^3\)
+= \(N^2\) 到 \(N^3\)
+
+4 to 8 times
+= 4 到 8 倍
+
+DFT without exact exchange
+= 没有精确交换的 DFT
+
+4 to 8
+= 4 到 8
+
+hybrid DFT
+= 杂化 DFT
+
+\(N^3\) to \(N^4\)
+= \(N^3\) 到 \(N^4\)
+
+8 to 16
+= 8 到 16
+
+vibrations
+= 振动
+
+one power more than the energy
+= 比能量多一次幂
+
+10 to 30
+= 10 到 30
+
+about \(N\), with a large prefactor
+= 大约 \(N\)，前因子很大
+
+2 to 4
+= 2 到 4
+
+Never guess the time for a large job. Measure a small one and extrapolate, or better, run the first SCF of the real job and look at the clock.
+= 大任务要多久，绝不要靠猜。先测一个小的，再外推；更好的办法是，直接跑真实任务的第一轮 SCF，看看用了多少时间。
+
+How long will this project take?
+= 这个课题要多久？
+
+A mechanism with 12 minima and 8 transition states, 45 atoms each. A pilot calculation on a workstation with 8 cores gave: optimization 1.5 h, vibrations 2 h, transition state search 4 h, final energy 1 h.
+= 一个机理有 12 个极小点和 8 个过渡态，每个 45 个原子。在 8 核的工作站上试算，结果是：优化 1.5 h，振动 2 h，搜索过渡态 4 h，最终能量 1 h。
+
+**Minima:** \(12\times(1.5+2+1)=54\) h.
+= **极小点：** \(12\times(1.5+2+1)=54\) h。
+
+**Transition states:** \(8\times(4+2+1)=56\) h, if every search works at the first attempt. Count on two attempts: 90 h.
+= **过渡态：** \(8\times(4+2+1)=56\) h，前提是每次搜索都一次成功。按搜索两次来算：90 h。
+
+**Conformers:** three per species that are worth calculating: times 3.
+= **构象：** 每个物种有三个值得算：乘以 3。
+
+**Sum:** \((54+90)\times3=432\) h, or 18 days on one workstation. On a cluster with 10 jobs at a time it is two days.
+= **总和：** \((54+90)\times3=432\) h，用一台工作站要 18 天。在集群上同时跑 10 个任务，两天就够。
+
+The computing is rarely the slow part. Looking at the results and deciding what to do next takes longer.
+= 慢的很少是计算本身。查看结果、决定下一步做什么，要花更长的时间。
+
+Cores, memory, disk
+= 核、内存、硬盘
+
+the three numbers in the input
+= 输入文件里的三个数
+
+**Cores.** Twice as many cores never make a job twice as fast. Up to 8 cores the gain is usually good, beyond 16 poor for molecules. Ten jobs on 4 cores each finish sooner than ten jobs one after the other on 40.
+= **核。** 核数加倍，任务绝不会快一倍。8 个核以内，收益通常不错；对分子来说，超过 16 个收益就很小。十个任务各用 4 个核同时跑，比十个任务一个接一个地用 40 个核更早完成。
+
+**Memory.** In ORCA `%maxcore 3000` means 3000 MB **per core**. The sum over all cores must stay below 75% of the memory of the machine.
+= **内存。** 在 ORCA 里，`%maxcore 3000` 表示**每个核** 3000 MB。所有核加起来，必须低于机器内存的 75%。
+
+**Disk.** Large jobs write large temporary files. Use the fast local disk of the machine, and copy the results back.
+= **硬盘。** 大任务会写很大的临时文件。用机器上快速的本地硬盘，算完再把结果复制回来。
+
+Working on a cluster
+= 在集群上工作
+
+a queue instead of a start button
+= 不是按下开始键，而是排队
+
+A university cluster is shared. You log in, prepare the job, and put it into a queue. A typical script for the common system SLURM:
+= 大学的集群是大家共用的。你登录，准备好任务，再把它放进队列。常见的系统是 SLURM，典型的脚本像这样：
+
+`sbatch job.sh` starts it, `squeue -u $USER` shows the state, `scancel` stops it. Three good manners: never compute on the login machine, ask for the time that you need and not for the maximum, and test with a small job first.
+= `sbatch job.sh` 提交任务，`squeue -u $USER` 查看状态，`scancel` 取消任务。三条规矩：绝不在登录用的机器上计算；申请你需要的时间，而不是最长的时间；先用小任务测试。
+
+What your laptop can do
+= 你的笔记本电脑能做什么
+
+more than you think
+= 比你想的多
+
+A laptop with an Apple chip does r2SCAN-3c optimizations up to about 50 atoms, hybrid energies up to about 60, xTB for hundreds of atoms, and small crystals. All labs of this course ran on two processor cores. What it should not do is run for days with a closed lid. Use it for the pilot, for small models and for the analysis.
+= 装苹果芯片的笔记本电脑，能用 r2SCAN-3c 优化大约 50 个原子以内的分子，能用杂化泛函计算大约 60 个原子以内的能量，能用 xTB 计算几百个原子，也能计算小晶体。这门课的所有实验，都是在两个处理器核上跑的。它不该做的，是合着盖子连跑几天。用它来做试算、小模型和分析。
+
+**“I need a cluster before I can begin.”** You need a question and a small model. The cluster comes when the pilot has worked.
+= **“我要先有集群才能开始。”** 你需要的是一个问题和一个小模型。等试算成功了，再用集群。
+
+**“`%maxcore` is the total memory.”** It is per core. Eight cores with 8000 MB each need 64 GB, and the job is killed without a clear message.
+= **“`%maxcore` 是总内存。”** 它是每个核的内存。八个核各 8000 MB，就要 64 GB，任务会被强行终止，而且没有清楚的提示。
+
+**“More cores, faster result.”** Ask for more, and you wait longer in the queue.
+= **“核越多，结果越快。”** 申请得越多，排队就越久。
+
+Numbers for planning
+= 做计划用的数
+
+Cost
+= 计算量
+
+double the size
+= 大小加倍
+
+hybrid DFT 8 to 16 times, CCSD(T) 128 times
+= 杂化 DFT 8 到 16 倍，CCSD(T) 128 倍
+
+project
+= 整个课题
+
+species × conformers × time of the pilot × 1.5
+= 物种数 × 构象数 × 试算的时间 × 1.5
+
+Settings
+= 设置
+
+cores
+= 核
+
+4 to 8 for each job, several jobs at a time
+= 每个任务 4 到 8 个，几个任务同时跑
+
+memory per core in MB, sum below 75%
+= 每个核的内存，单位 MB，总和低于 75%
+
+queue
+= 队列
+
+A hybrid energy for 30 atoms takes 20 minutes. Estimate the time for 75 atoms.
+= 用杂化泛函计算 30 个原子的能量要 20 分钟。估计 75 个原子要多久。
+
+The factor is \((75/30)^3=16\) to \((75/30)^4=39\), so 5 to 13 hours. Test with r2SCAN first, or reduce the model.
+= 倍数是 \((75/30)^3=16\) 到 \((75/30)^4=39\)，所以是 5 到 13 小时。先用 r2SCAN 测试，或者缩小模型。
+
+A node has 64 GB of memory and 16 cores. Which `%maxcore` do you choose for a job on all cores?
+= 一个节点有 64 GB 内存和 16 个核。一个任务用上所有的核，`%maxcore` 该设多少？
+
+\(0.75\times64/16=3\) GB, so `%maxcore 3000`.
+= \(0.75\times64/16=3\) GB，所以是 `%maxcore 3000`。
+
+You have 40 jobs of one hour each (on 4 cores) and a node with 16 cores. Is it better to run each job on 16 cores?
+= 你有 40 个任务，每个用 4 个核要跑一小时；还有一个 16 核的节点。让每个任务都用 16 个核，会更好吗？
+
+No. On 16 cores a job may take 20 to 25 minutes, so 40 jobs one after the other need about 15 hours. Four at a time on 4 cores each need 10 hours.
+= 不会。用 16 个核，一个任务也许要 20 到 25 分钟，40 个任务一个接一个，大约要 15 小时。每个用 4 个核，四个同时跑，只要 10 小时。
+
+// ---------- Read a computational paper ----------
+
+Read a computational paper
+= 读一篇计算论文
+
+believe the right half
+= 相信对的那一半
+
+Ten minutes with a paper
+= 用十分钟读一篇论文
+
+the order that saves time
+= 省时间的次序
+
+Do not read from the first line to the last. Go in this order:
+= 不要从第一行读到最后一行。按这个次序读：
+
+**Abstract:** what is claimed? Write it down as an energy difference.
+= **摘要：** 主张是什么？把它写成一个能量差。
+
+**Methods:** functional, dispersion, basis set, solvent, kind of energy. One minute with the list below.
+= **方法：** 泛函、色散、基组、溶剂、能量的种类。对照下面的清单，一分钟就够。
+
+**The key figure:** usually an energy profile. How large is the difference that carries the claim?
+= **关键图：** 通常是能量剖面图。支撑主张的那个差值有多大？
+
+**Compare** this difference with the error that you expect for this method and this kind of system.
+= **比较**这个差值和你预计的误差：用这种方法算这类体系，误差大约多大？
+
+**The test:** did the authors compare anything with an experiment or a better method?
+= **检验：** 作者有没有拿什么结果和实验，或者和更好的方法比较过？
+
+**Supporting information:** are there coordinates? Any imaginary vibrations?
+= **支持信息：** 有没有坐标？有没有虚频？
+
+Warning sign
+= 警告信号
+
+Why it matters
+= 为什么重要
+
+no dispersion correction, more than 20 atoms
+= 没有色散校正，原子多于 20 个
+
+binding and crowded transition states are wrong by many kcal/mol
+= 结合能和拥挤的过渡态会差好多 kcal/mol
+
+6-31G* for the final energies
+= 最终能量用 6-31G*
+
+too small, borrowed functions
+= 太小，会借用函数
+
+only one functional for a transition metal
+= 过渡金属只用了一个泛函
+
+spin states and barriers may turn around
+= 自旋态和能垒的次序可能颠倒
+
+\(\Delta E\) discussed as if it were \(\Delta G\)
+= 把 \(\Delta E\) 当成 \(\Delta G\) 来讨论
+
+wrong by 10 when molecules join
+= 分子结合时会差 10 kcal/mol
+
+ions without a solvent model
+= 有离子却没有溶剂模型
+
+meaningless
+= 没有意义
+
+no word about conformers of flexible molecules
+= 分子很柔软，却只字不提构象
+
+an unknown error of 0 to 5 kcal/mol
+= 0 到 5 kcal/mol 的未知误差
+
+differences of 1 kcal/mol called “clearly favored”
+= 差 1 kcal/mol 就说“明显有利”
+
+within the error
+= 在误差以内
+
+no coordinates
+= 没有坐标
+
+cannot be checked
+= 无法核对
+
+One warning sign does not make a paper worthless. Ask what it does to the claim. If the claim rests on a difference of 15 kcal/mol, a poor basis set will not turn it around.
+= 出现一个警告信号，不等于论文没有价值。要问它对主张有什么影响。如果主张靠的是 15 kcal/mol 的差值，差一点的基组不会把它颠倒过来。
+
+Judge a claim
+= 评判一个主张
+
+“B3LYP/6-31G(d) calculations in the gas phase show that the cationic path is favored over the radical path by 4.1 kcal/mol, which explains the observed product in methanol.”
+= “气相的 B3LYP/6-31G(d) 计算表明，正离子路径比自由基路径有利 4.1 kcal/mol，这解释了在甲醇中观察到的产物。”
+
+**The claim:** \(\Delta\Delta E=4.1\) kcal/mol between a path with ions and a path with radicals.
+= **主张：** 有离子的路径和有自由基的路径之间，\(\Delta\Delta E=4.1\) kcal/mol。
+
+**Do errors cancel?** No. The two paths have different kinds of electrons and different charges.
+= **误差能抵消吗？** 不能。两条路径里电子的种类不同，电荷也不同。
+
+**The method:** no dispersion, small basis set, no solvent. In methanol the ions are stabilized by tens of kcal/mol, which would favor the cationic path even more. The radicals suffer from the self-interaction error, which makes them too stable.
+= **方法：** 没有色散，基组小，没有溶剂。在甲醇里，离子会稳定几十 kcal/mol，这会让正离子路径更加有利。自由基受自相互作用误差的影响，会算得过于稳定。
+
+**My judgment:** the direction may well be right, because the two missing effects both favor the ions. The number 4.1 has no meaning. I would like to see a calculation with a solvent.
+= **我的判断：** 方向很可能是对的，因为漏掉的这两种效应都偏向离子。4.1 这个数没有意义。我希望看到带溶剂的计算。
+
+Papers with benchmarks
+= 做基准测试的论文
+
+how to use them
+= 怎样使用
+
+When you look for a method, you will find papers that compare 30 functionals. Ask three questions. Are the molecules similar to mine? Where do the reference values come from, experiment or coupled cluster? Is the ranking clear, or are the first ten within 0.3 kcal/mol of each other? In the last case the choice among them does not matter.
+= 找方法的时候，你会看到一次比较 30 个泛函的论文。问三个问题。里面的分子和我的相似吗？参考值从哪里来，是实验还是耦合簇？排名分明吗，还是前十名彼此只差不到 0.3 kcal/mol？如果是后一种，选其中哪一个都无所谓。
+
+**“It was published in a good journal, so the method is fine.”** Reviewers are often experts in the chemistry and not in the calculation.
+= **“发表在好期刊上，方法就没问题。”** 审稿人往往是化学方面的专家，而不是计算方面的专家。
+
+**“The paper is from 1998, so it is useless.”** The ideas may be right and the numbers wrong. Geometries from that time are often good, weak interactions are not.
+= **“论文是 1998 年的，所以没用。”** 可能想法是对的，数字是错的。那个年代算的几何结构往往不错，弱相互作用则不行。
+
+**“I do not understand the method, so I skip it.”** You now know enough to read every methods section of ordinary DFT studies. Try it with the next five papers.
+= **“方法部分我看不懂，就跳过去。”** 你现在学到的，已经足够读懂普通 DFT 研究的任何方法部分。拿接下来的五篇论文试一试。
+
+A form for each paper
+= 每篇论文填一张表
+
+Five lines
+= 五行
+
+claim
+= 主张
+
+as an energy difference
+= 写成能量差
+
+method
+= 方法
+
+functional, dispersion, basis set, solvent, E or G
+= 泛函、色散、基组、溶剂、E 还是 G
+
+expected error
+= 预计的误差
+
+for this kind of system
+= 对这一类体系
+
+test
+= 检验
+
+compared with what?
+= 和什么比较过？
+
+I believe
+= 我相信
+
+the direction / the number / neither, because …
+= 方向 / 数值 / 都不信，因为……
+
+A paper reports a barrier of 12.3 kcal/mol for a reaction that needs 24 hours at 100 °C. What do you think?
+= 一个反应在 100 °C 下需要 24 小时，一篇论文报告它的能垒是 12.3 kcal/mol。你怎么看？
+
+Such a reaction has a barrier of about 29 to 30 kcal/mol (Unit 8). A gap of 17 cannot come from the functional. Perhaps the authors measured the barrier from a high-lying intermediate, missed the resting state, or calculated another mechanism.
+= 这样的反应，能垒大约是 29 到 30 kcal/mol（第 8 单元）。相差 17，不可能是泛函造成的。也许作者是从一个能量很高的中间体算起的，也许漏掉了静息态，也许算的是另一种机理。
+
+Two papers disagree about the spin state of an iron complex. One used BP86, the other B3LYP. Who is right?
+= 关于一个铁配合物的自旋态，两篇论文的结论不同。一篇用 BP86，另一篇用 B3LYP。谁对？
+
+Neither can be trusted alone. Functionals without exact exchange favor low spin, B3LYP with 20% leans to high spin. Look for an experiment (magnetic moment, bond lengths) or a calculation with a method that does not depend on this choice.
+= 单凭哪一篇都不可信。没有精确交换的泛函偏向低自旋，含 20% 的 B3LYP 偏向高自旋。去找实验证据（磁矩、键长），或者找一个用不依赖这种选择的方法所做的计算。
+
+A profile shows \(\Delta E\) in the gas phase for A + B -> C -> D. What must you add in your head?
+= 一张剖面图画出了 A + B -> C -> D 在气相中的 \(\Delta E\)。你要在心里补上什么？
+
+The entropy of the first step, about +10 kcal/mol at 1 atm or +8 at 1 mol/L, for everything after A + B. And the solvent, which changes most where charges appear or disappear.
+= 第一步的熵：A + B 之后的每一个状态都要加上，1 atm 时大约 +10 kcal/mol，1 mol/L 时 +8。还有溶剂：在电荷出现或消失的地方，它的影响最大。
+
+// ---------- Show what you found ----------
+
+Show what you found
+= 展示你的发现
+
+one figure, one message
+= 一张图，只讲一件事
+
+The energy profile
+= 能量剖面图
+
+the picture everybody reads first
+= 大家最先看的图
+
+Most studies of reactions have one central figure, the profile of free energies. It works if a chemist who does not calculate understands it in ten seconds.
+= 研究反应的论文，大多有一张核心的图，就是自由能剖面图。一个不做计算的化学家，十秒钟就能看懂，这张图才算成功。
+
+reactants
+= 反应物
+
+product
+= 产物
+
+3.5: path A wins
+= 3.5：路径 A 胜出
+
+**Write the kind of energy** on the axis: \(\Delta G\) (298 K, 1 mol/L) in kcal/mol.
+= 在纵轴上**写明是哪种能量**：\(\Delta G\)（298 K，1 mol/L），单位 kcal/mol。
+
+**One zero.** Say what it is: the separated reactants, or the resting catalyst.
+= **只有一个零点。** 说明它是什么：分开的反应物，还是静息态的催化剂。
+
+**Flat lines** for the states, thin lines between them. A smooth curve suggests knowledge about the way between the states that you do not have.
+= 状态画成**水平线**，中间用细线连接。画成光滑的曲线，就好像你知道两个状态之间的路是什么样子，而你并不知道。
+
+**Numbers with one decimal place,** next to the lines.
+= **数字保留一位小数**，写在横线旁边。
+
+**Two colors at most** for two paths, and the difference that matters marked with an arrow.
+= **最多用两种颜色**表示两条路径，重要的差值用箭头标出。
+
+**Small structures** of the key transition states with the lengths of the reacting bonds.
+= 关键过渡态的**小结构图**，标出正在反应的键有多长。
+
+Pictures of molecules, orbitals and densities
+= 分子、轨道和密度的图片
+
+honest settings
+= 诚实的设置
+
+**Isovalue.** An orbital has no edge. The surface in the picture depends on the chosen value (typically 0.03 to 0.05 for orbitals, 0.001 for the size of a molecule). State it, and use the same for all pictures.
+= **等值面的取值。** 轨道没有边界。图里的表面取决于你选的值（轨道通常取 0.03 到 0.05，分子的大小取 0.001）。写明这个值，并且所有图片都用同一个。
+
+**Color scale.** For electrostatic potentials the scale must be the same in all pictures that are compared. A narrow scale makes any molecule look highly polar.
+= **颜色标尺。** 画静电势时，拿来比较的图片必须用同一个标尺。标尺太窄，任何分子看上去都像强极性分子。
+
+**Orientation.** Show the same view of similar molecules.
+= **取向。** 相似的分子用同一个视角。
+
+**Hide hydrogen atoms** that do not matter, never those that react.
+= 不重要的**氢原子可以隐藏**，参与反应的绝不能隐藏。
+
+Talk to experimentalists
+= 和做实验的人交流
+
+translate back
+= 再翻译回去
+
+Your partners think in yields, colors and bands. Translate each result:
+= 你的合作者关心的是产率、颜色和谱带。把每个结果翻译给他们听：
+
+You found
+= 你算出的
+
+Say
+= 你要说的
+
+“about 12 to 1 for this product, if nothing else happens”
+= “如果没有别的反应，这个产物大约是 12 比 1”
+
+“hours at 100 °C, nothing at room temperature”
+= “100 °C 下要几个小时，室温下不反应”
+
+a vibration that moves by −25 cm^-1
+= 某个振动移动了 −25 cm^-1
+
+“look for a band that shifts to lower wavenumbers when the ligand binds”
+= “配体结合时，找一条移向低波数的谱带”
+
+two mechanisms within 1 kcal/mol
+= 两种机理相差不到 1 kcal/mol
+
+“the calculation cannot decide, but this experiment could”
+= “计算判断不了，但这个实验可以”
+
+The last line is the most valuable one. A calculation that suggests the deciding experiment is better than one that claims to have the answer.
+= 最后一行最有价值。提出一个能分出高下的实验，胜过声称自己已经有了答案。
+
+From result to message
+= 从结果到结论
+
+Results: path A 21.3, path B 24.8 kcal/mol with PBE0-D4; 22.0 and 24.1 with ωB97M-V. The labeling of a C–H position by deuterium should slow down path A only, by a factor of 5.
+= 结果：用 PBE0-D4，路径 A 是 21.3，路径 B 是 24.8 kcal/mol；用 ωB97M-V，是 22.0 和 24.1。把某个 C–H 位置换成氘，应该只让路径 A 变慢，慢 5 倍。
+
+**Message:** path A is favored by 2 to 3.5 kcal/mol.
+= **结论：** 路径 A 有利 2 到 3.5 kcal/mol。
+
+**Confidence:** two functionals agree on the direction. The difference is larger than the usual error of a comparison.
+= **把握：** 两个泛函给出的方向一致。差值大于这类比较通常的误差。
+
+**Prediction:** a kinetic isotope effect near 5 if path A is right, near 1 for path B.
+= **预测：** 如果路径 A 是对的，动力学同位素效应接近 5；如果是路径 B，接近 1。
+
+**One sentence for the group meeting:** “I believe that the C–H bond breaks in the slow step. If you measure the deuterated substrate and it is five times slower, we know.”
+= **组会上的一句话：** “我认为 C–H 键在慢步骤里断裂。你们测一下氘代的底物，如果慢五倍，我们就知道了。”
+
+**“More data in the figure looks more convincing.”** It hides the message. Put the full table in the supporting information.
+= **“图里数据越多，越有说服力。”** 数据多了，反而看不出结论。把完整的表放进支持信息。
+
+**“I show the orbital because it is beautiful.”** Show it if it explains something. Otherwise leave it out.
+= **“我放这张轨道图，因为它好看。”** 能说明问题才放。否则就去掉。
+
+**“I should not mention the weak points.”** Name them first. Then the discussion is about chemistry and not about what you have hidden.
+= **“我不该提弱点。”** 先把弱点说出来。这样讨论的就是化学，而不是你隐瞒了什么。
+
+A good profile
+= 好的剖面图
+
+axis
+= 纵轴
+
+which energy, temperature, standard state, zero
+= 哪种能量、温度、标准态、零点
+
+marks
+= 标注
+
+one decimal place, one arrow for the message
+= 一位小数，用一个箭头指出结论
+
+pictures
+= 图片
+
+same isovalue, same color scale, same view
+= 同样的等值面取值、同样的颜色标尺、同样的视角
+
+A good sentence
+= 好的一句话
+
+result + confidence + test
+= 结果 + 把握 + 检验
+
+“A by 2 to 3 kcal/mol, two methods agree, the isotope effect would prove it”
+= “A 有利 2 到 3 kcal/mol，两种方法一致，同位素效应可以证明”
+
+What is wrong with a profile whose axis says “Energy” and whose zero is not explained?
+= 一张剖面图，纵轴只写着“能量”，零点也没有说明。这有什么问题？
+
+The reader cannot know whether the numbers are \(E\), \(H\) or \(G\), whether the entropy of joining molecules is contained, or whether a barrier is measured from the resting state. The central numbers of the paper are then not usable.
+= 读者无法知道这些数是 \(E\)、\(H\) 还是 \(G\)，有没有包含分子结合时的熵，能垒是不是从静息态算起。这样一来，论文里最核心的数字就没法用了。
+
+Two electrostatic potential maps are shown side by side with scales of ±20 and ±50 kcal/mol. What is the effect?
+= 两张静电势图并排放着，标尺分别是 ±20 和 ±50 kcal/mol。这会造成什么效果？
+
+The first molecule looks much more polar than it is in comparison with the second. The two pictures cannot be compared.
+= 和第二个分子相比，第一个看上去的极性比实际强得多。这两张图不能比较。
+
+Translate for a synthetic chemist: \(\Delta G=+3.0\) kcal/mol for the formation of an intermediate at 25 °C.
+= 翻译给合成化学家听：25 °C 下，生成某个中间体的 \(\Delta G=+3.0\) kcal/mol。
+
+The equilibrium constant is \(e^{-3.0/0.5925}=0.006\). “Less than one percent is present at any time. You will not see it in the NMR spectrum, but it can still be on the way.”
+= 平衡常数是 \(e^{-3.0/0.5925}=0.006\)。“任何时刻，它都不到百分之一。你在 NMR 谱里看不到它，但反应仍然可能经过它。”
+
+// ---------- Six projects to start with ----------
+
+Six projects to start with
+= 六个可以动手的课题
+
+from a weekend to a month
+= 从一个周末到一个月
+
+How to use this list
+= 怎样使用这份清单
+
+one at a time, to the end
+= 一次一个，做到底
+
+Each project needs only a laptop, has a clear end, and contains a comparison that can go wrong. Take one that interests you and finish it, including a page of text with one figure. A small finished study teaches more than three large ones that were begun.
+= 每个课题只需要一台笔记本电脑，有明确的终点，并且包含一个可能对不上的比较。挑一个你感兴趣的，把它做完，包括一页文字和一张图。一个做完的小课题，比三个只开了头的大课题教给你更多。
+
+Project
+= 课题
+
+Units
+= 单元
+
+Time
+= 时间
+
+Keto or enol?
+= 酮式还是烯醇式？
+
+a weekend
+= 一个周末
+
+Ring strain and its limits
+= 环张力和它的极限
+
+The color of azo dyes
+= 偶氮染料的颜色
+
+a week
+= 一周
+
+A Diels–Alder reaction with a choice
+= 有两种走法的 Diels–Alder 反应
+
+one to two weeks
+= 一到两周
+
+A ligand series for one metal
+= 一种金属，一系列配体
+
+two weeks
+= 两周
+
+{CO2} on a porous wall
+= 孔壁上的 {CO2}
+
+a month
+= 一个月
+
+Project 1: Keto or enol?
+= 课题 1：酮式还是烯醇式？
+
+equilibrium and solvent
+= 平衡和溶剂
+
+Acetylacetone exists as a mixture of a diketone and an enol. In hexane about 95% is enol, in water about 20%.
+= 乙酰丙酮是二酮和烯醇的混合物。在己烷里大约 95% 是烯醇，在水里大约 20%。
+
+Calculate \(\Delta G\) in the gas phase with r2SCAN-3c and with a hybrid functional.
+= 用 r2SCAN-3c 和一个杂化泛函，计算气相中的 \(\Delta G\)。
+
+Add the solvents hexane and water as a continuum.
+= 把溶剂己烷和水作为连续介质加进去。
+
+**Question:** does the calculation reproduce the change from 95% to 20%? Which part comes from the hydrogen bond inside the enol?
+= **问题：** 计算能重现从 95% 到 20% 的变化吗？其中哪一部分来自烯醇分子内部的氢键？
+
+**What can go wrong:** conformers of the diketone, and explicit hydrogen bonds with water.
+= **可能出错的地方：** 二酮的构象，以及和水分子之间的显式氢键。
+
+Project 2: Ring strain and its limits
+= 课题 2：环张力和它的极限
+
+design of a reaction
+= 设计一个反应
+
+Extend the example of Unit 7 to three-membered rings with O, N and S, and to polycyclic molecules such as norbornane and cubane.
+= 把第 7 单元的例子推广到含 O、N 和 S 的三元环，以及降冰片烷和立方烷这样的多环分子。
+
+Write a homodesmotic reaction for each ring.
+= 为每个环写出一个同键反应。
+
+Compare three functionals. Where do they disagree most?
+= 比较三个泛函。它们在哪里分歧最大？
+
+**Question:** is the strain of cubane simply the sum of six cyclobutanes?
+= **问题：** 立方烷的张力，就是六个环丁烷的总和吗？
+
+Project 3: The color of azo dyes
+= 课题 3：偶氮染料的颜色
+
+trends in spectra
+= 光谱里的趋势
+
+Take azobenzene and four derivatives with groups that give or take electrons, among them one with both (a push–pull dye).
+= 取偶氮苯和四个衍生物，它们带有给电子或吸电子的基团，其中一个两种都有（推拉型染料）。
+
+Optimize them, and calculate the excitations with two functionals, one of them range-separated.
+= 优化它们，再用两个泛函计算激发，其中一个是长程校正泛函。
+
+Plot calculated against measured absorption energies from the literature.
+= 把算出的吸收能量对文献里的测量值作图。
+
+**Question:** which functional gets the trend right, and what happens for the push–pull dye? You know the reason from Unit 11.
+= **问题：** 哪个泛函的趋势是对的？推拉型染料会怎样？原因你在第 11 单元学过。
+
+Project 4: A Diels–Alder reaction with a choice
+= 课题 4：有两种走法的 Diels–Alder 反应
+
+selectivity
+= 选择性
+
+Cyclopentadiene and methyl acrylate give an *endo* and an *exo* product.
+= 环戊二烯和丙烯酸甲酯给出内型（*endo*）和外型（*exo*）两种产物。
+
+Find the transition states for both, each with all conformers of the ester group.
+= 找到两者的过渡态，每个都要考虑酯基的所有构象。
+
+Prove them, and calculate the ratio at 25 °C.
+= 证明它们是过渡态，再计算 25 °C 下的比例。
+
+**Question:** how large is \(\Delta\Delta G^\ddagger\), and does dispersion change it? Compare with the measured ratio of about 3 : 1 in favor of *endo*.
+= **问题：** \(\Delta\Delta G^\ddagger\) 有多大？色散会改变它吗？和测得的比例比较：大约 3 : 1，内型占多数。
+
+**What can go wrong:** a missed conformer. The difference is below 1 kcal/mol.
+= **可能出错的地方：** 漏掉一个构象。差值不到 1 kcal/mol。
+
+Project 5: A ligand series for one metal
+= 课题 5：一种金属，一系列配体
+
+trends in bonds
+= 化学键里的趋势
+
+Take \(\mathrm{Ni(CO)_3L}\) with five phosphines, from {PF3} to {P(CH3)3}.
+= 取 \(\mathrm{Ni(CO)_3L}\)，L 是五种膦，从 {PF3} 到 {P(CH3)3}。
+
+Calculate the CO stretching vibration for each. This is the electronic parameter that Tolman introduced in 1977.
+= 计算每一种的 CO 伸缩振动。这就是 Tolman 在 1977 年提出的电子参数。
+
+Plot it against the measured values.
+= 把它对测量值作图。
+
+**Question:** which phosphine takes the most electron density from the metal, and how do you see it in the vibration (Unit 12)?
+= **问题：** 哪种膦从金属那里拿走的电子密度最多？从振动里怎样看出来（第 12 单元）？
+
+Project 6: CO_2 on a porous wall
+= 课题 6：孔壁上的 CO_2
+
+from a molecule to an isotherm
+= 从一个分子到等温线
+
+Take one linker of a porous crystal, for example benzene dicarboxylic acid or an imidazole, and study how {CO2} binds to it.
+= 取多孔晶体的一种连接体，例如苯二甲酸或一种咪唑，研究 {CO2} 怎样和它结合。
+
+Search for the best positions of {CO2} with xTB, and optimize the best five with r2SCAN-3c.
+= 用 xTB 搜索 {CO2} 的最佳位置，再用 r2SCAN-3c 优化最好的五个。
+
+Calculate the binding energies with ωB97M-V and correct for borrowed functions. Take one structure for a reference with coupled cluster.
+= 用 ωB97M-V 计算结合能，并校正借来的函数的影响。取其中一个结构，用耦合簇算出参考值。
+
+Compare a force field for the same structures. How wrong is it?
+= 对同样的结构，再用一个力场来比较。它错多少？
+
+**Question:** which group binds {CO2} best, and is it dispersion or electrostatics? Then estimate the uptake with the Langmuir formula of Unit 14.
+= **问题：** 哪个基团结合 {CO2} 最好？靠的是色散还是静电？然后用第 14 单元的 Langmuir 公式估计吸附量。
+
+What comes after
+= 之后做什么
+
+how to go on
+= 怎样继续
+
+**A research group.** A finished small study is the best introduction. In a first message, name one paper of the group, one question that you have about it, and one thing that you have done yourself. Ask what methods the group uses, and read the methods sections of its last three papers with the form of section 4.
+= **课题组。** 一个做完的小课题，就是最好的自我介绍。第一次写信时，提到课题组的一篇论文、你对它的一个问题，以及你自己做过的一件事。问问课题组用什么方法，再用第 4 节的那张表，读他们最近三篇论文的方法部分。
+
+**Courses.** Quantum mechanics and statistical mechanics give the theory behind these pages. Linear algebra and programming help every day.
+= **课程。** 量子力学和统计力学给出这些内容背后的理论。线性代数和编程每天都用得上。
+
+**Depth.** If you want to go further into one direction, the reference page lists books for each.
+= **深入。** 如果你想在某个方向上走得更远，参考页为每个方向列出了书。
+
+A plan for project 1 on one page
+= 课题 1 的一页计划
+
+**Question:** does a continuum solvent reproduce the shift of the keto–enol equilibrium of acetylacetone from hexane to water?
+= **问题：** 从己烷到水，乙酰丙酮的酮式–烯醇式平衡会移动。连续介质溶剂能重现这个移动吗？
+
+**Energies:** \(\Delta G=G(\mathrm{enol})-G(\mathrm{keto})\) in three surroundings. Measured: \(-RT\ln\frac{95}{5}=-1.7\) kcal/mol in hexane and \(-RT\ln\frac{20}{80}=+0.8\) in water.
+= **能量：** 三种环境里的 \(\Delta G=G(\mathrm{enol})-G(\mathrm{keto})\)。测量值：己烷里 \(-RT\ln\frac{95}{5}=-1.7\) kcal/mol，水里 \(-RT\ln\frac{20}{80}=+0.8\)。
+
+**Size of the effect:** 2.5 kcal/mol. The errors of the functional cancel in the comparison of two solvents, so this can work.
+= **效应的大小：** 2.5 kcal/mol。比较两种溶剂时，泛函的误差互相抵消，所以有希望做成。
+
+**Model:** all conformers of both forms, from CREST.
+= **模型：** 两种形式的所有构象，由 CREST 给出。
+
+**Level:** r2SCAN-3c for structures and vibrations, ωB97M-V/def2-TZVPP with SMD for energies, PBE0-D4 as a check.
+= **理论水平：** 结构和振动用 r2SCAN-3c，能量用 ωB97M-V/def2-TZVPP 加 SMD，再用 PBE0-D4 核对。
+
+**Test that can fail:** the change between the solvents, not the absolute values.
+= **可能不通过的检验：** 两种溶剂之间的变化，而不是绝对值。
+
+**Time:** two forms with about 4 conformers and 15 atoms each. One evening on a laptop.
+= **时间：** 两种形式，各有大约 4 个构象，每个 15 个原子。笔记本电脑上一个晚上。
+
+**“I should first learn all of the theory.”** You will learn it faster with a problem in your hands. Look up what you need when you need it.
+= **“我应该先把理论全部学完。”** 手里有一个问题，学得更快。需要什么，就在需要的时候去查。
+
+**“My project is too small to be interesting.”** A clear answer to a small question is worth more than an unclear answer to a large one.
+= **“我的课题太小，没有意思。”** 清楚地回答一个小问题，胜过含糊地回答一个大问题。
+
+**“The result disagrees with experiment, so the project failed.”** Find out why. That is the moment at which you learn something.
+= **“结果和实验不符，所以课题失败了。”** 去找出原因。你正是在这个时候学到东西的。
+
+One page before the first job
+= 第一个任务之前的一页纸
+
+The plan
+= 计划
+
+question
+= 问题
+
+one sentence that can be false
+= 一句有可能是错的话
+
+energies
+= 能量
+
+which differences, and the measured value
+= 哪些差值，以及测量值
+
+size and error
+= 大小和误差
+
+do they fit?
+= 两者相配吗？
+
+model, level, check
+= 模型、理论水平、核对
+
+with reasons
+= 写明理由
+
+time
+= 时间
+
+from a pilot calculation
+= 来自试算
+
+end
+= 终点
+
+when is the project finished?
+= 课题什么时候算完成？
+
+Which of the six projects depends most on error cancellation, and which least?
+= 六个课题里，哪个最依赖误差抵消？哪个最不依赖？
+
+The selectivity in project 4 depends on it completely, because the difference is below 1 kcal/mol. In project 6 the binding energies are absolute numbers, and basis set, dispersion and thermal corrections all count.
+= 课题 4 的选择性完全依赖它，因为差值不到 1 kcal/mol。课题 6 的结合能是绝对的数值，基组、色散和热校正都有影响。
+
+In project 1 the calculated enol content in water is 90% instead of 20%. Name the first two things that you would check.
+= 在课题 1 里，算出水中的烯醇含量是 90%，而不是 20%。说出你首先要检查的两件事。
+
+The conformers of the keto form, which has more flexible shapes, and explicit hydrogen bonds. Water molecules bind to the two free C=O groups of the diketone, which a continuum describes only roughly.
+= 酮式的构象，因为它更柔软，形状更多；还有显式的氢键。水分子会和二酮的两个自由的 C=O 基团结合，连续介质只能粗略地描述这一点。
+
+Write the question of project 5 as a sentence that can be false.
+= 把课题 5 的问题写成一句有可能是错的话。
+
+For example: “The CO vibration of \(\mathrm{Ni(CO)_3L}\) falls in the order {PF3} > {PCl3} > {PH3} > {P(OCH3)3} > {P(CH3)3}, and the calculated differences agree with the measured ones within 5 cm^-1.”
+= 例如：“\(\mathrm{Ni(CO)_3L}\) 的 CO 振动按 {PF3} > {PCl3} > {PH3} > {P(OCH3)3} > {P(CH3)3} 的次序降低，计算的差值和测量的差值相差不超过 5 cm^-1。”
+
+M. Bursch, J.-M. Mewes, A. Hansen and S. Grimme, *Angew. Chem. Int. Ed.* 2022, 61, e202205735; the ORCA manual and the ORCA input library. The projects were chosen for these notes, and the reference values that they mention come from the earlier units.
+= M. Bursch、J.-M. Mewes、A. Hansen 和 S. Grimme，*Angew. Chem. Int. Ed.* 2022, 61, e202205735；ORCA 手册和 ORCA 输入库。这些课题是为这份笔记选的，其中提到的参考值来自前面的单元。

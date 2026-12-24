@@ -1,0 +1,1077 @@
+// The Chinese of comp-chem/unit2-quantum-mechanics.html: a text of the note, and below it its Chinese. See AGENTS.md, “English and Chinese”.
+
+Comp Chem · Study note · Unit 2
+= Comp Chem · 学习笔记 · 第 2 单元
+
+Unit 2: The Quantum Mechanics You Need
+= 第 2 单元：你需要的量子力学
+
+Everything a quantum chemistry program does goes back to one equation. This unit builds the equation from waves in a box, shows how a computer turns it into a matrix, and ends with the two facts that shape the rest of the course: any guess gives an energy that is too high, and electrons with equal spins avoid each other.
+= 量子化学程序做的一切，都来自一个方程。这个单元从盒子里的波讲起，建立这个方程，说明计算机怎样把它变成一个矩阵，最后得到影响整门课的两个事实：任何猜测给出的能量都偏高；自旋相同的电子互相避开。
+
+The blocks marked 讲解 explain each idea once more in Chinese. The mathematics uses eigenvalues and separation of variables, as in the notes for [Math 185](https://sleepycloud-06.github.io/Notes/#math-185).
+= 标着“讲解”的方框会把每个概念再讲一遍。数学上用到特征值和分离变量，和 [Math 185](https://sleepycloud-06.github.io/Notes/#math-185) 的笔记里一样。
+
+**You need** derivatives, integrals, the idea of an eigenvalue, and [Unit 1](https://sleepycloud-06.github.io/Notes/courses/comp-chem/unit1-first-calculation.html). If separation of variables for the heat equation is familiar, the first section will feel like home.
+= **你需要**导数、积分、特征值的概念，以及[第 1 单元](https://sleepycloud-06.github.io/Notes/courses/comp-chem/unit1-first-calculation.html)。如果你熟悉用分离变量解热方程，第 1 节读起来会很亲切。
+
+**By the end** you can solve a one-dimensional problem on your computer, explain why vibrations never stop, read atomic units, and say what a Slater determinant is for.
+= **学完之后**，你能在电脑上求解一维问题，解释振动为什么永不停止，看懂原子单位，并说出 Slater 行列式有什么用。
+
+**The idea in one line:** a bound electron is a standing wave; its allowed energies are the eigenvalues of an operator, and a computer finds them as the eigenvalues of a matrix.
+= **一句话说完：** 被束缚的电子是驻波；它允许的能量是一个算符的本征值，而计算机把它们当作一个矩阵的特征值求出来。
+
+**If time is short:** read sections 1, 4, 5 and 6, and do the lab.
+= **时间紧的话：** 读第 1、4、5、6 节，并做实验。
+
+// ---------- Waves instead of paths ----------
+
+Waves instead of paths
+= 是波，不是轨迹
+
+the Schrödinger equation in one dimension
+= 一维的薛定谔方程
+
+An electron is described by a wave
+= 电子用波来描述
+
+what the wavefunction means
+= 波函数的意义
+
+A thrown ball has a place and a speed at every moment. For an electron in a molecule nothing of this kind exists. What you can know is a function, the **wavefunction** \(\psi(x)\), and its square tells you where the electron is likely to be found. The chance to find it between \(x\) and \(x+dx\) is \(|\psi(x)|^2dx\). Since it must be somewhere, all chances add up to one.
+= 扔出去的球，每一刻都有一个位置和一个速度。分子里的电子没有这样的东西。你能知道的只是一个函数，即**波函数**（wavefunction）\(\psi(x)\)，它的平方告诉你，在哪里更可能找到电子。在 \(x\) 和 \(x+dx\) 之间找到它的概率是 \(|\psi(x)|^2dx\)。它总得在某个地方，所以全部概率加起来等于 1。
+
+The wavefunction of a state with a definite energy \(E\) obeys the **Schrödinger equation**. For one particle of mass \(m\) in one dimension it reads \[-\frac{\hbar^2}{2m}\frac{d^2\psi}{dx^2}+V(x)\,\psi=E\,\psi\] Read it as an energy balance: kinetic energy plus potential energy \(V\) equals total energy. Here \(\hbar\) is Planck's constant divided by \(2\pi\). The new thing is the kinetic energy. It is the **curvature** of the wave. A wave that wiggles strongly in a small space has a high kinetic energy.
+= 能量 \(E\) 确定的状态，波函数满足**薛定谔方程**（Schrödinger equation）。对一维空间里一个质量为 \(m\) 的粒子，它写成 \[-\frac{\hbar^2}{2m}\frac{d^2\psi}{dx^2}+V(x)\,\psi=E\,\psi\] 把它读成一笔能量账：动能加势能 \(V\) 等于总能量。这里 \(\hbar\) 是普朗克常量除以 \(2\pi\)。新的东西是动能。它就是波的**弯曲程度**（curvature）。在小空间里剧烈起伏的波，动能就高。
+
+This one sentence explains a lot of chemistry. If you squeeze an electron into a small region, its wave must bend more, and its energy rises. If you give it more room, for example by letting it spread over two atoms, its energy falls. This is one reason why bonds form.
+= 这一句话能解释很多化学。把电子挤进一个小区域，它的波就必须弯得更厉害，能量升高。给它更多空间，例如让它铺开到两个原子上，能量就降低。这是化学键形成的原因之一。
+
+A particle in a box
+= 盒子里的粒子
+
+where energy levels come from
+= 能级从哪里来
+
+Lock an electron between two walls at 0 and \(L\), with nothing in between. Outside it cannot be, so \(\psi\) must be zero at both walls. Inside, the equation says that the second derivative of \(\psi\) is a negative constant times \(\psi\). This is solved by a sine, and only those sines fit that are zero at both ends.
+= 把一个电子关在 0 和 \(L\) 处的两堵墙之间，中间什么也没有。电子不可能在外面，所以 \(\psi\) 在两堵墙处必须为零。在里面，方程说 \(\psi\) 的二阶导数等于一个负的常数乘以 \(\psi\)。正弦函数就是这样的解，而且只有两端都为零的正弦才合适。
+
+no node
+= 无节点
+
+1 node
+= 1 个节点
+
+2 nodes
+= 2 个节点
+
+energy
+= 能量
+
+Each state is a standing wave, like the tones of a guitar string. More nodes mean more curvature and more energy.
+= 每个状态都是一个驻波，就像吉他弦的各个音。节点越多，弯得越厉害，能量越高。
+
+The number of half waves is \(n=1,2,3,\dots\), and the energies are \[E_n=\frac{n^2h^2}{8mL^2}\]
+= 半波的个数是 \(n=1,2,3,\dots\)，能量是 \[E_n=\frac{n^2h^2}{8mL^2}\]
+
+You know this calculation from the heat equation, where the same sines appear for a rod with cold ends. The physics is different, the mathematics is the same: **the boundary conditions select the allowed solutions.** This is the origin of all energy levels.
+= 你在热方程里做过这个计算：一根两端保持冰冷的杆，解里出现的是同样的正弦。物理不同，数学一样：**边界条件挑出允许的解。** 所有能级都是这样来的。
+
+Three general lessons are already here. The lowest energy is not zero, because a wave that fits into the box must bend. Every higher state has one node more. And the levels move closer together when the box gets longer.
+= 从这里已经能看出三条普遍的结论。最低能量不是零，因为装得进盒子的波必须弯曲。每高一个状态，就多一个节点。盒子变长时，能级靠得更近。
+
+\(E_n=\frac{n^2h^2}{8mL^2}\), for an electron \(E_n=0.376\,\mathrm{eV}\cdot\frac{n^2}{L^2}\) with \(L\) in nm
+= \(E_n=\frac{n^2h^2}{8mL^2}\)；对电子，\(E_n=0.376\,\mathrm{eV}\cdot\frac{n^2}{L^2}\)，\(L\) 以 nm 为单位
+
+The color of a dye
+= 染料的颜色
+
+a real molecule as a box
+= 把真实的分子当作盒子
+
+Cyanine dyes have a chain of carbon atoms between two nitrogen atoms, and their π electrons move almost freely along it. So treat the chain as a box, fill the levels with two electrons each, and ask how much energy lifts the topmost electron into the next level.
+= 花菁染料（cyanine dye）的两个氮原子之间有一条碳链，π 电子几乎可以沿着它自由移动。所以把这条链当作盒子，每个能级填两个电子，再问：把最上面的电子提到下一个能级，需要多少能量？
+
+light lifts one electron
+= 光把一个电子
+
+from the last full level
+= 从最高的满能级
+
+to the first empty one
+= 提到最低的空能级
+
+longer chain, wider box:
+= 链更长，盒子更宽：
+
+levels closer together,
+= 能级靠得更近，
+
+color shifts to the red
+= 颜色向红移
+
+With \(N\) electrons the last full level is \(N/2\), and the first empty one is \(N/2+1\). The difference of the squares is \(N+1\), so \[\Delta E=\frac{(N+1)h^2}{8mL^2}\]
+= 有 \(N\) 个电子时，最高的满能级是 \(N/2\)，最低的空能级是 \(N/2+1\)。两者平方之差是 \(N+1\)，所以 \[\Delta E=\frac{(N+1)h^2}{8mL^2}\]
+
+A dye with eight π electrons
+= 有八个 π 电子的染料
+
+The dye pinacyanol has 8 π electrons on a chain, and the box is about 1.25 nm long, counting one bond length beyond each nitrogen atom. \[\Delta E=0.376\,\mathrm{eV}\cdot\frac{9}{1.25^2}=2.17\,\mathrm{eV}\] The wavelength is 1240/2.17 = **572 nm**. The measured absorption lies at 604 nm. A model with no fitted number comes within 6%. The dye with two more carbon atoms has \(N=10\) and \(L=1.53\) nm, which gives 701 nm. The measured value is 706 nm.
+= 染料频哪氰醇（pinacyanol）的链上有 8 个 π 电子，盒子长约 1.25 nm，两端各算到氮原子外面一个键长。 \[\Delta E=0.376\,\mathrm{eV}\cdot\frac{9}{1.25^2}=2.17\,\mathrm{eV}\] 波长是 1240/2.17 = **572 nm**。实测的吸收在 604 nm。一个没有任何拟合参数的模型，误差不到 6%。再多两个碳原子的染料，\(N=10\)，\(L=1.53\) nm，算出 701 nm。测量值是 706 nm。
+
+**“The electron moves up and down along the wave.”** The wave is not a path. Its square is a chance for each place.
+= **“电子沿着波上下运动。”** 波不是轨迹。它的平方给出每个位置的概率。
+
+**“At a node the electron cannot pass, so it is stuck on one side.”** There is no passing. The state covers both sides at once.
+= **“电子过不了节点，所以被困在一边。”** 根本没有“穿过”这回事。这个状态同时覆盖两边。
+
+**“Negative parts of ψ mean negative charge.”** The sign matters only when two waves meet: equal signs add up, opposite signs cancel. This is the difference between a bonding and an antibonding orbital.
+= **“ψ 的负值部分表示负电荷。”** 正负号只在两个波相遇时才有意义：同号相加，异号抵消。成键轨道和反键轨道的差别就在这里。
+
+**“The lowest energy should be zero, like a ball at rest.”** A wave with zero kinetic energy would have to be flat, and a flat wave cannot be zero at the walls.
+= **“最低能量应该是零，就像静止的球。”** 动能为零的波必须是平的，而平的波不可能在墙处为零。
+
+The box
+= 盒子
+
+electron
+= 电子
+
+\(0.376\,\mathrm{eV}\cdot n^2/L^2\), with \(L\) in nm
+= \(0.376\,\mathrm{eV}\cdot n^2/L^2\)，\(L\) 以 nm 为单位
+
+nodes
+= 节点
+
+larger box
+= 盒子变大
+
+levels closer together
+= 能级靠得更近
+
+What the wave means
+= 波的意义
+
+chance
+= 概率
+
+kinetic energy
+= 动能
+
+curvature of \(\psi\)
+= \(\psi\) 的弯曲程度
+
+squeeze
+= 挤压
+
+more curvature, more energy
+= 弯得更厉害，能量更高
+
+levels
+= 能级
+
+come from the boundary conditions
+= 来自边界条件
+
+An electron is in a box of 0.50 nm. Find the energies of the first two states and the wavelength of the light that lifts it from the first to the second.
+= 一个电子在 0.50 nm 的盒子里。求前两个状态的能量，以及把它从第一个状态提到第二个状态的光的波长。
+
+\(0.376/0.25=1.50\,\mathrm{eV}\) for \(n=1\) and four times as much, 6.02 eV, for \(n=2\). The difference is 4.51 eV, and 1240/4.51 = **275 nm**, in the ultraviolet.
+= \(n=1\) 时是 \(0.376/0.25=1.50\,\mathrm{eV}\)，\(n=2\) 时是它的四倍，6.02 eV。差是 4.51 eV，1240/4.51 = **275 nm**，在紫外区。
+
+Benzene absorbs at about 255 nm, naphthalene at 312 nm and pentacene at 580 nm. Explain the trend with the box.
+= 苯大约在 255 nm 吸收，萘在 312 nm，并五苯在 580 nm。用盒子解释这个趋势。
+
+The π electrons move over a larger molecule each time, so the box is longer. The levels move closer together, and the light that lifts an electron has less energy and a longer wavelength. The number of electrons grows too, but the length enters as a square and wins.
+= 分子一个比一个大，π 电子活动的范围也越来越大，所以盒子越来越长。能级靠得更近，提起一个电子的光能量更低，波长更长。电子数也在增加，但长度以平方进入公式，它占了上风。
+
+In a box with \(n=2\), where is the electron most likely to be found, and what is the chance to find it in the left half?
+= 在 \(n=2\) 的盒子里，电子最可能在哪里被找到？在左半边找到它的概率是多少？
+
+The square of the wave has its maxima at \(L/4\) and \(3L/4\). In the middle there is a node, so the chance there is zero. The wave is symmetric, so the chance for the left half is exactly ½.
+= 波的平方在 \(L/4\) 和 \(3L/4\) 处最大。中间是节点，所以那里的概率为零。波的平方左右对称，所以在左半边的概率正好是 ½。
+
+Why does a proton in the same box have much lower energies than an electron?
+= 在同一个盒子里，为什么质子的能量比电子低得多？
+
+The mass stands in the denominator. A proton is 1836 times heavier, so its levels lie 1836 times closer together. Heavy particles behave almost as in everyday life. This difference is the reason for the most important approximation of chemistry (section 6).
+= 质量在分母上。质子的质量是电子的 1836 倍，所以它的能级密 1836 倍。重的粒子，行为几乎和日常生活里的东西一样。化学里最重要的近似，根据就是这个差别（第 6 节）。
+
+// ---------- From an equation to a matrix ----------
+
+From an equation to a matrix
+= 从方程到矩阵
+
+how a computer solves it
+= 计算机怎样求解
+
+Operators and their eigenvalues
+= 算符和它们的本征值
+
+the same idea as in linear algebra
+= 和线性代数里的概念一样
+
+Write the Schrödinger equation in a shorter way: \(\hat H\psi=E\psi\). The **operator** \(\hat H\), called the **Hamiltonian**, is a recipe: take the function, differentiate it twice, multiply it with the potential, add up. For most functions the result is a different function. For some special ones the result is the same function times a number. These are the **eigenfunctions**, and the numbers are the **eigenvalues**.
+= 把薛定谔方程写得短一点：\(\hat H\psi=E\psi\)。**算符**（operator）\(\hat H\) 叫作**哈密顿量**（Hamiltonian），它是一套操作：取一个函数，对它求两次导数，再把它乘上势能，然后加起来。对大多数函数，结果是另一个函数。对某些特殊的函数，结果是同一个函数乘以一个数。这些函数叫**本征函数**（eigenfunction），这些数叫**本征值**（eigenvalue）。
+
+You know this from matrices. A matrix turns most vectors into a new direction. Its eigenvectors keep their direction and are only stretched. A function is a vector with infinitely many entries, one for each point \(x\), and an operator is a matrix of infinite size. This is more than a comparison. It is exactly how programs work.
+= 这在矩阵里你已经见过。矩阵把大多数向量转到新的方向；它的特征向量方向不变，只是被拉伸。函数就是一个有无穷多个分量的向量，每个点 \(x\) 对应一个分量；算符就是一个无穷大的矩阵。这不只是比喻。程序正是这样工作的。
+
+Cut the axis into points
+= 把坐标轴切成点
+
+the simplest way to a finite matrix
+= 得到有限矩阵的最简单的办法
+
+Replace the continuous axis by a grid of points with the spacing \(h\). The function becomes a list of its values. The second derivative at a point follows from the point and its two neighbors: \[\psi''(x_i)\approx\frac{\psi_{i-1}-2\psi_i+\psi_{i+1}}{h^2}\]
+= 把连续的坐标轴换成一排间距为 \(h\) 的格点。函数就变成一串数值。某一点的二阶导数，由这一点和它的两个邻居得到： \[\psi''(x_i)\approx\frac{\psi_{i-1}-2\psi_i+\psi_{i+1}}{h^2}\]
+
+the wave as a list of numbers
+= 波变成一串数
+
+the second derivative as a matrix
+= 二阶导数变成矩阵
+
+(divided by the step squared)
+= （除以步长的平方）
+
+So the kinetic energy becomes a matrix with a very simple pattern, the potential sits on the diagonal, and the Schrödinger equation becomes an ordinary eigenvalue problem. With 2000 points your computer solves it in a few milliseconds, for any potential you like. For the box of the last section this gives 0.049348 hartree for the lowest state, and the exact value is 0.049348. You will do this in the lab.
+= 于是动能变成一个样子非常简单的矩阵，势能放在对角线上，薛定谔方程就成了普通的特征值问题。取 2000 个点，你的电脑几毫秒就能解出来，什么势能都行。对上一节的盒子，这样算出的最低状态是 0.049348 hartree，精确值也是 0.049348。你会在实验 2 里做这件事。
+
+Use known functions instead of points
+= 用已知的函数代替点
+
+the way of quantum chemistry
+= 量子化学的做法
+
+In three dimensions a grid gets huge. The better way is to build the unknown function from a few functions \(\chi_k\) that already look about right, for example orbitals of the free atoms: \[\psi=c_1\chi_1+c_2\chi_2+\dots+c_K\chi_K\] The set of these functions is the **basis set**. Now only the numbers \(c_k\) are unknown. Put this into \(\hat H\psi=E\psi\), and you get \[\mathbf{Hc}=E\,\mathbf{Sc}\]
+= 到了三维，格点会多得惊人。更好的办法，是用几个样子已经差不多的函数 \(\chi_k\) 来搭出未知的函数，例如自由原子的轨道： \[\psi=c_1\chi_1+c_2\chi_2+\dots+c_K\chi_K\] 这一组函数叫**基组**（basis set）。现在未知的只有那些数 \(c_k\)。把它代入 \(\hat H\psi=E\psi\)，就得到 \[\mathbf{Hc}=E\,\mathbf{Sc}\]
+
+Here \(H_{jk}=\int\chi_j\hat H\chi_k\,d\tau\) says how strongly two basis functions are connected by the energy, and \(S_{jk}=\int\chi_j\chi_k\,d\tau\) is their **overlap**. If the functions were perpendicular like the axes of a coordinate system, \(\mathbf S\) would be the unit matrix. Functions on neighboring atoms are not, so \(\mathbf S\) stays in the equation.
+= 这里 \(H_{jk}=\int\chi_j\hat H\chi_k\,d\tau\) 表示两个基函数通过能量联系得有多强，\(S_{jk}=\int\chi_j\chi_k\,d\tau\) 是它们的**重叠**（overlap）。如果这些函数像坐标轴那样互相垂直，\(\mathbf S\) 就是单位矩阵。相邻原子上的函数并不垂直，所以 \(\mathbf S\) 留在方程里。
+
+\(\mathbf{Hc}=E\,\mathbf{Sc}\), the central equation of every quantum chemistry program
+= \(\mathbf{Hc}=E\,\mathbf{Sc}\)，每个量子化学程序的核心方程
+
+Two atoms with one function each
+= 两个原子，每个原子一个函数
+
+For {H2+} take one 1s function on each atom. By symmetry \(H_{11}=H_{22}=\alpha\), \(H_{12}=H_{21}=\beta\), and \(S_{12}=S\). The two solutions are the sum and the difference of the functions, with the energies \[E_+=\frac{\alpha+\beta}{1+S}\qquad E_-=\frac{\alpha-\beta}{1-S}\] \(\beta\) is negative, so the sum is the lower state, the **bonding** orbital. The difference has a node between the atoms and lies higher, the **antibonding** orbital. Because \(1-S\) is smaller than \(1+S\), the upper level rises more than the lower one falls. This is why {He2} is not stable: two electrons go down, two go up, and the balance is a loss.
+= 对 {H2+}，在每个原子上取一个 1s 函数。由对称性，\(H_{11}=H_{22}=\alpha\)，\(H_{12}=H_{21}=\beta\)，\(S_{12}=S\)。两个解是这两个函数的和与差，能量是 \[E_+=\frac{\alpha+\beta}{1+S}\qquad E_-=\frac{\alpha-\beta}{1-S}\] \(\beta\) 是负的，所以“和”是较低的状态，即**成键**轨道。“差”在两个原子之间有一个节点，能量较高，即**反键**轨道。因为 \(1-S\) 比 \(1+S\) 小，上面的能级升得比下面的降得多。所以 {He2} 不稳定：两个电子下降，两个电子上升，总账是亏的。
+
+Averages
+= 平均值
+
+what you get when you measure
+= 测量时得到什么
+
+An operator belongs to every quantity you can measure: the position, the momentum, the dipole moment, the energy. If the state is not an eigenfunction, single measurements give different values, and the average, the **expectation value**, is \[\langle A\rangle=\int\psi^*\hat A\,\psi\,d\tau\]
+= 每个可以测量的量都有一个对应的算符：位置、动量、偶极矩、能量。如果状态不是本征函数，每次测量会得到不同的值，它们的平均叫**期望值**（expectation value）： \[\langle A\rangle=\int\psi^*\hat A\,\psi\,d\tau\]
+
+This formula is used all the time. The dipole moment that your program printed for water is the average position of the electrons, weighted with their charge. And in section 5 the average energy of a guessed function leads to the most useful principle of the field.
+= 这个公式一直都在用。你的程序给水输出的偶极矩，就是电子的平均位置，用它们的电荷加权。在第 5 节，一个猜测函数的平均能量会引出这个领域里最有用的原理。
+
+**“The basis functions are the orbitals of the electrons.”** They are building blocks. The orbitals are the combinations that come out.
+= **“基函数就是电子的轨道。”** 基函数是积木。轨道是算出来的那些组合。
+
+**“More basis functions mean more electrons.”** The number of electrons is fixed. More functions give each orbital more freedom to take its best shape. The orbitals that are left over stay empty.
+= **“基函数更多，电子就更多。”** 电子数是固定的。函数更多，每个轨道就更自由，能变成最好的形状。多出来的轨道空着。
+
+**“The overlap S is a small correction.”** For two H atoms at bonding distance it is 0.66. Leaving it out gives wrong energies.
+= **“重叠 S 只是小小的修正。”** 两个 H 原子在成键距离上时，它是 0.66。不管它，能量就会算错。
+
+From function to matrix
+= 从函数到矩阵
+
+grid
+= 格点
+
+values at points; good in one dimension
+= 各点上的数值；适合一维
+
+basis
+= 基组
+
+\(\psi=\sum c_k\chi_k\); good for molecules
+= \(\psi=\sum c_k\chi_k\)；适合分子
+
+equation
+= 方程
+
+Words
+= 词汇
+
+operator
+= 算符
+
+a recipe that turns a function into another
+= 把一个函数变成另一个函数的一套操作
+
+eigenvalue
+= 本征值
+
+the number that comes out when the function keeps its shape
+= 函数形状不变时，乘在前面的那个数
+
+overlap
+= 重叠
+
+average
+= 平均值
+
+Show that \(e^{ikx}\) is an eigenfunction of the momentum operator \(\hat p=-i\hbar\,d/dx\), and find the eigenvalue. Is \(\sin kx\) one too?
+= 证明 \(e^{ikx}\) 是动量算符 \(\hat p=-i\hbar\,d/dx\) 的本征函数，并求出本征值。\(\sin kx\) 也是吗？
+
+\(-i\hbar\,\frac{d}{dx}e^{ikx}=\hbar k\,e^{ikx}\), so yes, with the eigenvalue \(\hbar k\). For \(\sin kx\) the derivative gives a cosine, which is another function, so no. A sine contains \(e^{ikx}\) and \(e^{-ikx}\) in equal parts: a wave that runs to the right and one that runs to the left. This is a standing wave, and its average momentum is zero.
+= \(-i\hbar\,\frac{d}{dx}e^{ikx}=\hbar k\,e^{ikx}\)，所以是，本征值是 \(\hbar k\)。\(\sin kx\) 求导得到余弦，是另一个函数，所以不是。正弦里 \(e^{ikx}\) 和 \(e^{-ikx}\) 各占一半：一个波向右传，一个波向左传。这就是驻波，它的平均动量为零。
+
+A matrix with the numbers 0 on the diagonal and \(\beta\) between neighbors describes the four π orbitals of butadiene in the simplest model, with \(S\) = unit matrix. Its eigenvalues are \(\pm1.618\beta\) and \(\pm0.618\beta\). How much lower are the four π electrons than in two separate double bonds?
+= 在最简单的模型里，丁二烯的四个 π 轨道由一个矩阵描述：对角线上是 0，相邻原子之间是 \(\beta\)，\(S\) = 单位矩阵。它的特征值是 \(\pm1.618\beta\) 和 \(\pm0.618\beta\)。四个 π 电子的能量，比在两根孤立的双键里低多少？
+
+\(\beta\) is negative. In butadiene two electrons have \(1.618\beta\) and two have \(0.618\beta\), together \(4.472\beta\). A separate double bond has the matrix with only two rows and the eigenvalues \(\pm\beta\), so four electrons have \(4\beta\). The difference is \(0.472\beta\), the extra stability of the conjugated system in this model.
+= \(\beta\) 是负的。丁二烯里两个电子的能量是 \(1.618\beta\)，两个是 \(0.618\beta\)，合计 \(4.472\beta\)。一根孤立的双键，矩阵只有两行，特征值是 \(\pm\beta\)，所以四个电子是 \(4\beta\)。差是 \(0.472\beta\)，这就是这个模型里共轭体系额外的稳定性。
+
+You solve a molecule with 7 electron pairs and 60 basis functions. How many orbitals come out, and how many are empty?
+= 你求解一个分子，它有 7 对电子和 60 个基函数。会得到多少个轨道，其中多少个是空的？
+
+As many as there are basis functions: 60. Seven of them hold the electron pairs, and 53 are empty.
+= 和基函数一样多：60 个。其中七个装着电子对，53 个是空的。
+
+// ---------- The quantum spring ----------
+
+The quantum spring
+= 量子弹簧
+
+why molecules never stand still
+= 分子为什么永远静不下来
+
+Bonds as springs
+= 把键看成弹簧
+
+the harmonic oscillator
+= 谐振子
+
+Near the bottom of its valley every energy curve looks like a parabola, \(V=\frac12kx^2\), where \(x\) is the change of the bond length and \(k\) the **force constant**. A stiff bond has a large \(k\). In classical mechanics the two atoms swing with the frequency \[\nu=\frac{1}{2\pi}\sqrt{\frac{k}{\mu}}\qquad \mu=\frac{m_1m_2}{m_1+m_2}\] Here \(\mu\) is the **reduced mass**. It lies close to the mass of the lighter atom, because the lighter one does most of the moving.
+= 在谷底附近，每条能量曲线都像一条抛物线，\(V=\frac12kx^2\)，其中 \(x\) 是键长的变化，\(k\) 是**力常数**（force constant）。硬的键 \(k\) 大。在经典力学里，两个原子来回振动的频率是 \[\nu=\frac{1}{2\pi}\sqrt{\frac{k}{\mu}}\qquad \mu=\frac{m_1m_2}{m_1+m_2}\] 这里 \(\mu\) 是**约化质量**（reduced mass）。它接近较轻的那个原子的质量，因为主要是轻的原子在动。
+
+Put the parabola into the Schrödinger equation, and the energies come out evenly spaced:
+= 把抛物线代入薛定谔方程，得到的能量是等间距的：
+
+\(E_v=\left(v+\frac12\right)h\nu\), with \(v=0,1,2,\dots\)
+= \(E_v=\left(v+\frac12\right)h\nu\)，\(v=0,1,2,\dots\)
+
+An infrared photon with the energy \(h\nu\) lifts the molecule from one level to the next. So the position of an infrared band measures the stiffness of the bond and the masses of the atoms, and nothing else.
+= 能量为 \(h\nu\) 的红外光子，把分子从一个能级提到下一个。所以红外谱带的位置测的是键的硬度和原子的质量，别无其他。
+
+The energy that never goes away
+= 永远去不掉的能量
+
+zero-point energy
+= 零点能
+
+The lowest level has \(v=0\), and its energy is \(\frac12h\nu\), not zero. A molecule at absolute zero still vibrates. This **zero-point energy** follows from the wave nature of the nuclei. To rest at the bottom of the valley, the nucleus would have to be at one exact place, and a wave squeezed to a point has infinite kinetic energy.
+= 最低能级是 \(v=0\)，它的能量是 \(\frac12h\nu\)，不是零。在绝对零度，分子仍然在振动。这个**零点能**（zero-point energy）来自原子核的波动性。要停在谷底，原子核就必须待在一个精确的位置上，而挤成一个点的波，动能是无穷大。
+
+A molecule with \(N\) atoms has \(3N-6\) vibrations (\(3N-5\) if it is linear), and each one holds its half quantum. For water this adds up to 13.5 kcal/mol, for benzene to about 62. These are not small numbers. When you compare a calculated reaction energy with experiment, you must add the zero-point energies, because they are different on the two sides.
+= 有 \(N\) 个原子的分子有 \(3N-6\) 个振动（直线形分子有 \(3N-5\) 个），每个振动都带着自己的半个量子。水加起来是 13.5 kcal/mol，苯大约是 62。这些都不是小数字。把算出的反应能和实验比较时，必须加上零点能，因为它在两边不一样。
+
+Why C–D bonds react more slowly
+= 为什么 C–D 键反应得更慢
+
+A C–H stretch has about 2900 cm^-1. Deuterium is twice as heavy as hydrogen, so the reduced mass nearly doubles, and the C–D stretch has about 2900/1.36 = 2130 cm^-1. The zero-point energies differ by half of this difference: \[\tfrac12(2900-2130)\,\mathrm{cm^{-1}}=385\,\mathrm{cm^{-1}}=1.1\,\mathrm{kcal/mol}\] If the bond is broken in the slow step, this vibration is gone in the transition state. The C–H bond starts 1.1 kcal/mol higher and has a lower barrier. At room temperature the factor in the rate is \(e^{1.1/0.593}\approx6.4\). A **kinetic isotope effect** of 6 or 7 is the classical sign that a C–H bond breaks in the slow step.
+= C–H 伸缩大约在 2900 cm^-1。氘的质量是氢的两倍，所以约化质量几乎加倍，C–D 伸缩大约在 2900/1.36 = 2130 cm^-1。两者的零点能相差这个差值的一半： \[\tfrac12(2900-2130)\,\mathrm{cm^{-1}}=385\,\mathrm{cm^{-1}}=1.1\,\mathrm{kcal/mol}\] 如果这根键在慢步骤里断开，这个振动到了过渡态就不存在了。C–H 键的起点高 1.1 kcal/mol，所以能垒更低。在室温下，速率相差 \(e^{1.1/0.593}\approx6.4\) 倍。**动力学同位素效应**（kinetic isotope effect）达到 6 或 7，是 C–H 键在慢步骤里断开的经典标志。
+
+Real bonds are not perfect springs
+= 真实的键不是理想的弹簧
+
+anharmonicity
+= 非谐性
+
+A spring never breaks, and a bond does. The real curve is steep on the left, where the atoms push against each other, and bends over on the right.
+= 弹簧永远不会断，键却会。真实的曲线左边很陡，因为原子在那里互相顶着；到了右边就弯过来，渐渐变平。
+
+H–Cl distance (Å)
+= H–Cl 距离（Å）
+
+energy (eV)
+= 能量（eV）
+
+bond broken
+= 键断开
+
+spring
+= 弹簧
+
+real bond
+= 真实的键
+
+lowest level: zero-point energy
+= 最低能级：零点能
+
+HCl. The spring and the real bond agree only at the bottom. Every second level is drawn.
+= HCl。弹簧和真实的键只在谷底一致。能级隔一个画一个。
+
+The levels of the real bond are not evenly spaced; they come closer together toward the top. Already the first step is a little smaller than for the spring. For HCl the spring has \(h\nu=2991\) cm^-1, and the measured first step is 2886, or 3.5% less. This is the reason why calculated harmonic vibrations lie above the measured bands. It has nothing to do with the functional.
+= 真实的键，能级不是等间距的，越往上靠得越近。第一步就已经比弹簧的小一点。对 HCl，弹簧是 \(h\nu=2991\) cm^-1，实测的第一步是 2886，小了 3.5%。计算的谐振振动高于实测的谱带，原因就在这里。这和泛函无关。
+
+A good simple formula for the real curve is the **Morse potential**, with the depth \(D\), the bond length \(r_e\) and one number \(a\) for the width: \[V(r)=D\left(1-e^{-a(r-r_e)}\right)^2\]
+= 对真实的曲线，有一个简单又好用的公式，叫 **Morse 势**（Morse potential），其中 \(D\) 是深度，\(r_e\) 是键长，还有一个数 \(a\) 决定宽度： \[V(r)=D\left(1-e^{-a(r-r_e)}\right)^2\]
+
+**“At 0 K everything stands still.”** Thermal motion stops. The zero-point motion does not.
+= **“在 0 K，一切都静止。”** 热运动停止了，零点运动没有停。
+
+**“A stronger bond always vibrates faster.”** Only for the same masses. A C–H bond (about 100 kcal/mol) vibrates near 3000 cm^-1, and the much stronger triple bond of {N2} (225 kcal/mol) at 2330, because hydrogen is so light.
+= **“键越强，振动一定越快。”** 只有质量相同时才对。C–H 键（约 100 kcal/mol）在 3000 cm^-1 附近振动，而强得多的 {N2} 三键（225 kcal/mol）在 2330，因为氢太轻了。
+
+**“The level \(v=1\) has twice the energy of \(v=0\).”** The energies are \(\frac12\) and \(\frac32\) of \(h\nu\), so three times.
+= **“\(v=1\) 能级的能量是 \(v=0\) 的两倍。”** 它们的能量是 \(h\nu\) 的 \(\frac12\) 和 \(\frac32\)，所以是三倍。
+
+**“Deuterium makes the bond stronger.”** The electrons do not feel the extra neutron, so the energy curve and \(k\) are the same. Only the lowest level lies deeper.
+= **“换成氘，键就更强。”** 电子感觉不到多出来的中子，所以能量曲线和 \(k\) 都一样。只是最低能级更深。
+
+Spring and real bond
+= 弹簧和真实的键
+
+frequency
+= 频率
+
+levels come closer; the first step is 3 to 5% smaller
+= 能级越来越近；第一步小 3% 到 5%
+
+Zero-point energy
+= 零点能
+
+size
+= 大小
+
+\(\frac12h\nu\) for each vibration
+= 每个振动 \(\frac12h\nu\)
+
+water
+= 水
+
+why
+= 为什么
+
+a nucleus is a wave and cannot rest at one point
+= 原子核是波，不能停在一个点上
+
+seen in
+= 表现在
+
+\(k_H/k_D\approx6\) to 7
+= \(k_H/k_D\approx6\) 到 7
+
+The harmonic wavenumber of H^35Cl is 2991 cm^-1. Predict it for D^35Cl. (Masses: H 1.008, D 2.014, Cl 34.97.)
+= H^35Cl 的谐振波数是 2991 cm^-1。预测 D^35Cl 的谐振波数。（质量：H 1.008，D 2.014，Cl 34.97。）
+
+The force constant is the same, so the wavenumber goes with \(1/\sqrt\mu\). \(\mu_{\mathrm{HCl}}=0.9798\) and \(\mu_{\mathrm{DCl}}=1.9043\). The factor is \(\sqrt{0.9798/1.9043}=0.717\), and 0.717 × 2991 = **2145 cm^-1**. This is exactly the measured harmonic value.
+= 力常数相同，所以波数正比于 \(1/\sqrt\mu\)。\(\mu_{\mathrm{HCl}}=0.9798\)，\(\mu_{\mathrm{DCl}}=1.9043\)。比例是 \(\sqrt{0.9798/1.9043}=0.717\)，0.717 × 2991 = **2145 cm^-1**。这正好是实测的谐振值。
+
+Carbon monoxide has a stretch at 2143 cm^-1. When it binds to a metal, the band moves to 2000 cm^-1. By what factor did the force constant change?
+= 一氧化碳的伸缩振动在 2143 cm^-1。它和金属结合后，谱带移到 2000 cm^-1。力常数变成了原来的多少？
+
+The masses are nearly the same, so \(k\) goes with the square of the wavenumber: \((2000/2143)^2=0.87\). The bond has lost 13% of its stiffness, because the metal pushes electrons into the antibonding orbital of CO.
+= 质量几乎一样，所以 \(k\) 正比于波数的平方：\((2000/2143)^2=0.87\)。键的硬度降低了 13%，因为金属把电子推进了 CO 的反键轨道。
+
+The reaction {H2} + {D2} -> 2 HD has almost no change in the electronic energy. Which way does the zero-point energy push it? Use 4401, 3116 and 3813 cm^-1 for the harmonic wavenumbers of {H2}, {D2} and HD.
+= 反应 {H2} + {D2} -> 2 HD 的电子能量几乎不变。零点能把它推向哪一边？{H2}、{D2} 和 HD 的谐振波数取 4401、3116 和 3813 cm^-1。
+
+Left side: (4401 + 3116)/2 = 3759 cm^-1. Right side: 2 × 3813/2 = 3813 cm^-1. The products lie 54 cm^-1, or 0.15 kcal/mol, higher, so zero-point energy pushes slightly to the left. That the equilibrium still lies on the side of HD at room temperature is due to entropy.
+= 左边：(4401 + 3116)/2 = 3759 cm^-1。右边：2 × 3813/2 = 3813 cm^-1。产物高 54 cm^-1，即 0.15 kcal/mol，所以零点能把它稍微推向左边。室温下平衡仍然偏向 HD，是熵的缘故。
+
+// ---------- The hydrogen atom and atomic units ----------
+
+The hydrogen atom and atomic units
+= 氢原子和原子单位
+
+the only atom with an exact answer
+= 唯一有精确答案的原子
+
+Units made for electrons
+= 为电子定做的单位
+
+set the ugly constants to one
+= 让难看的常数都等于 1
+
+The Schrödinger equation of the hydrogen atom contains \(\hbar\), the electron mass \(m_e\), the charge \(e\) and \(4\pi\epsilon_0\). It is a relief to choose units in which all four are equal to 1. These are the **atomic units**. All programs calculate in them.
+= 氢原子的薛定谔方程里有 \(\hbar\)、电子质量 \(m_e\)、电荷 \(e\) 和 \(4\pi\epsilon_0\)。选一套单位，让这四个都等于 1，就轻松多了。这就是**原子单位**（atomic units）。所有程序都用它来计算。
+
+Quantity
+= 量
+
+Atomic unit
+= 原子单位
+
+In other units
+= 换成其他单位
+
+length
+= 长度
+
+1 bohr (\(a_0\))
+= 1 bohr（\(a_0\)）
+
+1 hartree (\(E_h\))
+= 1 hartree（\(E_h\)）
+
+charge
+= 电荷
+
+the charge of a proton
+= 质子的电荷
+
+mass
+= 质量
+
+the mass of an electron
+= 电子的质量
+
+9.109 × 10^-31 kg
+= 9.109 × 10^-31 kg
+
+One bohr is the most likely distance of the electron in a hydrogen atom, and one hartree is the energy of attraction between two elementary charges at this distance. The equation for hydrogen now looks harmless: \[-\frac12\nabla^2\psi-\frac1r\,\psi=E\,\psi\] The symbol \(\nabla^2\) is the sum of the three second derivatives, the curvature in space.
+= 1 bohr 是氢原子里电子最可能的距离，1 hartree 是两个元电荷在这个距离上的吸引能。氢原子的方程现在看起来很温和： \[-\frac12\nabla^2\psi-\frac1r\,\psi=E\,\psi\] 符号 \(\nabla^2\) 是三个二阶导数之和，也就是空间里的弯曲程度。
+
+The energies and the shapes
+= 能量和形状
+
+what is exact here
+= 哪些结果是精确的
+
+The solutions are the orbitals you know: 1s, 2s, 2p and so on. The energy depends only on the main quantum number \(n\):
+= 解就是你认识的轨道：1s、2s、2p，等等。能量只取决于主量子数 \(n\)：
+
+\(E_n=-\frac{Z^2}{2n^2}\) hartree, for one electron and the nuclear charge \(Z\)
+= \(E_n=-\frac{Z^2}{2n^2}\) hartree，适用于一个电子、核电荷为 \(Z\)
+
+For hydrogen this is −0.5 hartree, or −13.6 eV, and this is the measured ionization energy. The wave of the ground state is \(\psi_{1s}=e^{-r}/\sqrt\pi\). It has a sharp tip at the nucleus and falls off like an exponential far outside. Remember these two features. They are the reason why basis sets are difficult (Unit 4).
+= 对氢原子，这是 −0.5 hartree，即 −13.6 eV，正好对应实测的电离能。基态的波函数是 \(\psi_{1s}=e^{-r}/\sqrt\pi\)。它在原子核处有一个尖点，在远处按指数衰减。记住这两个特征。基组难做，原因就在这里（第 4 单元）。
+
+To see where the electron is, ask for the chance to find it at the distance \(r\) in any direction. This is \(4\pi r^2|\psi|^2\), because a larger sphere has more room.
+= 想知道电子在哪里，就问：在距离 \(r\) 处，不管哪个方向，找到它的概率是多少？这是 \(4\pi r^2|\psi|^2\)，因为球越大，地方越多。
+
+distance from the nucleus (bohr)
+= 到原子核的距离（bohr）
+
+chance to find the electron at this distance
+= 在这个距离找到电子的概率
+
+The square of the wave is largest at the nucleus, but there is hardly any room there. The product has its maximum at 1 bohr.
+= 波的平方在原子核处最大，但那里几乎没有地方。两者的乘积在 1 bohr 处最大。
+
+With more electrons the levels split
+= 电子多了，能级就分开
+
+shielding in one paragraph
+= 一段话讲清屏蔽
+
+In hydrogen 2s and 2p have the same energy. In all other atoms 2s lies lower. The reason is visible in the figure: the 2s electron has a small inner peak, so it spends some of its time close to the nucleus, inside the cloud of the 1s electrons, where the nuclear charge is less **shielded**. This is why the periodic table fills 2s before 2p. The notes on [inorganic chemistry](https://sleepycloud-06.github.io/Notes/courses/chem-201/unit1-atoms.html) follow this idea through all elements.
+= 在氢原子里，2s 和 2p 能量相同。在其他所有原子里，2s 更低。原因在图上看得见：2s 电子有一个小小的内峰，所以它有一部分时间靠近原子核，在 1s 电子云的里面，那里核电荷被**屏蔽**（shielded）得更少。所以周期表先填 2s，再填 2p。[无机化学](https://sleepycloud-06.github.io/Notes/courses/chem-201/unit1-atoms.html)的笔记把这个想法用到了所有元素上。
+
+**“The electron is most likely at the nucleus, and it is most likely at 1 bohr. One of these is wrong.”** Both are right. The first asks about one small spot, the second about a whole spherical shell.
+= **“电子最可能在原子核处；电子最可能在 1 bohr 处。这两句必有一句是错的。”** 两句都对。第一句问的是一个小小的点，第二句问的是整个球壳。
+
+**“An orbital energy of −0.5 hartree means that the kinetic energy is negative.”** The kinetic energy is +0.5, the potential energy −1.0. Their sum is −0.5. In every atom and every molecule at its best geometry the potential part is minus twice the kinetic part. This is the **virial theorem**.
+= **“轨道能量是 −0.5 hartree，说明动能是负的。”** 动能是 +0.5，势能是 −1.0，加起来是 −0.5。在每个原子里，以及每个处于最佳几何结构的分子里，势能都是动能的负两倍。这叫**位力定理**（virial theorem）。
+
+**“Zero energy is the energy of the atom at rest.”** Zero means that electron and nucleus are infinitely far apart. Everything bound is negative.
+= **“零能量就是原子静止时的能量。”** 零的意思是电子和原子核相距无穷远。凡是束缚在一起的，能量都是负的。
+
+Hydrogen
+= 氢原子
+
+\(-Z^2/2n^2\) hartree
+= \(-Z^2/2n^2\) hartree
+
+\(e^{-r}/\sqrt\pi\): tip at the nucleus, exponential tail
+= \(e^{-r}/\sqrt\pi\)：核处有尖点，尾巴按指数衰减
+
+most likely distance
+= 最可能的距离
+
+1 bohr; average 1.5 bohr
+= 1 bohr；平均 1.5 bohr
+
+Atomic units
+= 原子单位
+
+1 bohr = 0.529 Å
+= 1 bohr = 0.529 Å
+
+1 hartree = 27.2 eV = 627.5 kcal/mol
+= 1 hartree = 27.2 eV = 627.5 kcal/mol
+
+attraction
+= 吸引
+
+repulsion
+= 排斥
+
+What is the energy of the {He+} ion in hartree and in eV? How does it compare with the second ionization energy of helium, 54.4 eV?
+= {He+} 离子的能量是多少 hartree，多少 eV？和氦的第二电离能 54.4 eV 相比怎样？
+
+One electron and \(Z=2\): \(E=-4/2=-2.0\) hartree, or −54.4 eV. Removing the electron costs exactly this, so it is the second ionization energy.
+= 一个电子，\(Z=2\)：\(E=-4/2=-2.0\) hartree，即 −54.4 eV。拿走这个电子正好需要这么多能量，所以它就是第二电离能。
+
+Two protons are 1.4 bohr apart, as in {H2}. How large is their repulsion in hartree and in kcal/mol?
+= 两个质子相距 1.4 bohr，和 {H2} 里一样。它们的排斥能是多少 hartree，多少 kcal/mol？
+
+\(1/R=1/1.4=0.714\) hartree = **448 kcal/mol**. The electrons must make up for this and still bind the atoms by 109 kcal/mol more.
+= \(1/R=1/1.4=0.714\) hartree = **448 kcal/mol**。电子必须先补偿这么多，还要再多出 109 kcal/mol 把两个原子结合起来。
+
+Show that \(\psi=e^{-r}\) solves the equation of hydrogen. For functions of \(r\) alone, \(\nabla^2\psi=\psi''+\frac2r\psi'\).
+= 证明 \(\psi=e^{-r}\) 是氢原子方程的解。对只含 \(r\) 的函数，\(\nabla^2\psi=\psi''+\frac2r\psi'\)。
+
+\(\psi'=-e^{-r}\) and \(\psi''=e^{-r}\), so \(\nabla^2\psi=(1-\frac2r)e^{-r}\). Then \[-\tfrac12\nabla^2\psi-\frac1r\psi=\left(-\tfrac12+\frac1r-\frac1r\right)e^{-r}=-\tfrac12\,\psi\] The two terms with \(1/r\) cancel, and the eigenvalue is −½ hartree. They cancel only because of the tip at the nucleus.
+= \(\psi'=-e^{-r}\)，\(\psi''=e^{-r}\)，所以 \(\nabla^2\psi=(1-\frac2r)e^{-r}\)。于是 \[-\tfrac12\nabla^2\psi-\frac1r\psi=\left(-\tfrac12+\frac1r-\frac1r\right)e^{-r}=-\tfrac12\,\psi\] 含 \(1/r\) 的两项抵消，本征值是 −½ hartree。它们能抵消，全靠原子核处的尖点。
+
+// ---------- The variational principle ----------
+
+The variational principle
+= 变分原理
+
+why any guess is useful
+= 为什么任何猜测都有用
+
+No guess can beat the truth
+= 猜得再好，也低不过真实值
+
+the principle
+= 原理
+
+For more than one electron nobody can solve the Schrödinger equation exactly. What saves us is a theorem. Take any function \(\phi\) you like and calculate its average energy. The result is never lower than the true energy \(E_0\) of the ground state.
+= 电子多于一个时，没有人能精确求解薛定谔方程。救我们的是一条定理。随便取一个函数 \(\phi\)，算出它的平均能量。结果永远不会低于基态的真实能量 \(E_0\)。
+
+\(\frac{\int\phi^*\hat H\phi\,d\tau}{\int\phi^*\phi\,d\tau}\ge E_0\) for every function \(\phi\)
+= \(\frac{\int\phi^*\hat H\phi\,d\tau}{\int\phi^*\phi\,d\tau}\ge E_0\)，对每个函数 \(\phi\) 都成立
+
+The reason is simple. Any function can be written as a mixture of the true states. Its average energy is then the weighted average of their energies. An average is never below the lowest member. Only a function that is purely the ground state reaches \(E_0\).
+= 道理很简单。任何函数都可以写成各个真实状态的混合。它的平均能量，就是这些状态的能量的加权平均。平均值不可能低于其中最小的一个。只有纯粹是基态的函数，才能达到 \(E_0\)。
+
+This turns the problem around. You do not need to solve the equation. You write down a family of guesses with some free numbers, and turn the numbers until the energy is as low as possible. The lowest energy belongs to the best guess, and you know on which side the error lies.
+= 这样一来，问题就反过来了。你不必求解方程。你写出一族带有几个自由参数的猜测，再调这些参数，直到能量尽可能低。能量最低的就是最好的猜测，而且你知道误差在哪一边。
+
+One Gaussian for hydrogen
+= 用一个高斯函数描述氢原子
+
+a complete example
+= 一个完整的例子
+
+Let us pretend that we do not know the answer for hydrogen, and try a bell curve, \(\phi=e^{-br^2}\), with one free number \(b\). The average energy can be calculated by hand: \[E(b)=\frac32\,b-2\sqrt{\frac{2b}{\pi}}\] The first term is the kinetic energy. It grows when the function gets narrow. The second is the attraction to the nucleus, which gains from being narrow. The best \(b\) is a compromise.
+= 假装我们不知道氢原子的答案，试一条钟形曲线 \(\phi=e^{-br^2}\)，它有一个自由参数 \(b\)。平均能量可以手算： \[E(b)=\frac32\,b-2\sqrt{\frac{2b}{\pi}}\] 第一项是动能。函数变窄，它就变大。第二项是原子核的吸引，函数越窄越有利。最好的 \(b\) 是两者的折中。
+
+exponent <tspan font-style="italic">b</tspan> of the Gaussian
+= 高斯函数的指数 <tspan font-style="italic">b</tspan>
+
+energy (hartree)
+= 能量（hartree）
+
+exact: −0.500
+= 精确值：−0.500
+
+best: −0.424 at <tspan font-style="italic">b</tspan> = 0.283
+= 最佳：−0.424，<tspan font-style="italic">b</tspan> = 0.283
+
+too wide
+= 太宽
+
+too narrow
+= 太窄
+
+Setting the derivative to zero gives \(b=8/9\pi=0.283\) and \(E=-4/3\pi=-0.424\) hartree. The exact value is −0.5, so the best single Gaussian is 47 kcal/mol too high. The comparison of the two functions shows why.
+= 令导数为零，得到 \(b=8/9\pi=0.283\) 和 \(E=-4/3\pi=-0.424\) hartree。精确值是 −0.5，所以最好的单个高斯函数高了 47 kcal/mol。比较这两个函数，就知道为什么。
+
+wavefunction
+= 波函数
+
+exact: sharp tip
+= 精确：有尖点
+
+best single Gaussian
+= 最好的单个高斯函数
+
+The Gaussian misses the tip at the nucleus and falls off too fast. A sum of several Gaussians does better: three give −0.497, six give −0.49995.
+= 高斯函数在原子核处没有尖点，在远处又衰减得太快。几个高斯函数加起来就好得多：三个给出 −0.497，六个给出 −0.49995。
+
+Two electrons: helium
+= 两个电子：氦
+
+the first problem without an exact answer
+= 第一个没有精确答案的问题
+
+In helium the two electrons repel each other. Try the product of two 1s functions, but let the nuclear charge \(\zeta\) in them be free: \[\phi(1,2)=e^{-\zeta r_1}e^{-\zeta r_2}\] The average energy is \[E(\zeta)=\zeta^2-4\zeta+\frac58\zeta\] The three terms are the kinetic energy, the attraction to the nucleus with \(Z=2\), and the repulsion of the two clouds. The lowest value lies at \(\zeta=27/16=1.69\), with \(E=-2.848\) hartree.
+= 氦的两个电子互相排斥。试两个 1s 函数的乘积，但让其中的核电荷 \(\zeta\) 可以自由变化： \[\phi(1,2)=e^{-\zeta r_1}e^{-\zeta r_2}\] 平均能量是 \[E(\zeta)=\zeta^2-4\zeta+\frac58\zeta\] 三项分别是动能、\(Z=2\) 的原子核的吸引，以及两团电子云的排斥。最低值在 \(\zeta=27/16=1.69\)，\(E=-2.848\) hartree。
+
+The number has a meaning. Each electron sees not the full charge 2, but 1.69, because the other electron shields 0.31 of it. This is the effective nuclear charge of general chemistry, and here it comes out of a calculation.
+= 这个数有含义。每个电子看到的不是完整的电荷 2，而是 1.69，因为另一个电子屏蔽了其中的 0.31。这就是普通化学里的有效核电荷，在这里它是算出来的。
+
+The exact energy is −2.9037. The guess is wrong by 0.056 hartree, only 2%. But this is 35 kcal/mol, about a third of a chemical bond. Even the best possible product of two orbitals reaches only −2.8617, which is still 26 kcal/mol too high. In a product each electron moves in the average cloud of the other. In reality they avoid each other at every moment. This missing piece is called **correlation**, and the whole second half of the course is about it.
+= 精确的能量是 −2.9037。猜测差了 0.056 hartree，只有 2%。但这是 35 kcal/mol，大约是一根化学键的三分之一。即使是两个轨道的最好的乘积，也只能达到 −2.8617，仍然高出 26 kcal/mol。在乘积里，每个电子在另一个电子的平均电子云里运动。实际上，它们每时每刻都在互相避开。漏掉的这一块叫**相关**（correlation），整门课的后半部分讲的都是它。
+
+**“A lower energy is always a better calculation.”** Only within methods that obey the principle, and for the same Hamiltonian. DFT with an approximate functional can give energies below the exact one (Unit 5). There “lower” does not mean “better”.
+= **“能量越低，计算越好。”** 只有在遵守这条原理的方法之间，而且哈密顿量相同，才是这样。用近似泛函的 DFT，能量可以低于精确值（第 5 单元）。那里“更低”并不等于“更好”。
+
+**“If the energy is good, everything is good.”** The energy is forgiving. A guess with a small error in the function has a much smaller error in the energy. The dipole moment or the density far from the nucleus can still be poor.
+= **“能量好，什么都好。”** 能量很宽容。猜测的函数有一点误差，能量的误差会小得多。但偶极矩，或者远离原子核处的密度，仍然可能很差。
+
+**“The principle works for every state.”** In this simple form it holds for the ground state, and for the lowest state of each symmetry or spin.
+= **“这条原理对每个状态都成立。”** 这种简单的形式，只对基态以及每种对称性或自旋的最低状态成立。
+
+The principle
+= 原理
+
+says
+= 内容
+
+average energy of any guess \(\ge E_0\)
+= 任何猜测的平均能量 \(\ge E_0\)
+
+an average is never below its lowest member
+= 平均值不会低于其中最小的那个
+
+use
+= 用法
+
+turn the free numbers until \(E\) is lowest
+= 调自由参数，直到 \(E\) 最低
+
+Two examples
+= 两个例子
+
+hydrogen, 1 Gaussian
+= 氢，1 个高斯函数
+
+\(b=0.283\), \(E=-0.424\) (exact −0.500)
+= \(b=0.283\)，\(E=-0.424\)（精确值 −0.500）
+
+helium, \(\zeta\) free
+= 氦，\(\zeta\) 可变
+
+\(\zeta=1.69\), \(E=-2.848\) (exact −2.904)
+= \(\zeta=1.69\)，\(E=-2.848\)（精确值 −2.904）
+
+missing in He
+= He 里漏掉的
+
+the electrons avoid each other: **correlation**
+= 电子互相避开：**相关**
+
+Minimize \(E(\zeta)=\zeta^2-\frac{27}{8}\zeta\) for helium. Then do the same for {Li+}, where the attraction term is \(-6\zeta\).
+= 对氦，求 \(E(\zeta)=\zeta^2-\frac{27}{8}\zeta\) 的最小值。再对 {Li+} 做同样的事，它的吸引项是 \(-6\zeta\)。
+
+\(E'=2\zeta-\frac{27}{8}=0\) gives \(\zeta=\frac{27}{16}=1.6875\) and \(E=-\zeta^2=-2.848\). For {Li+}: \(E=\zeta^2-6\zeta+\frac58\zeta=\zeta^2-\frac{43}{8}\zeta\), so \(\zeta=\frac{43}{16}=2.6875\) and \(E=-7.223\) hartree. The exact value is −7.280. The shielding is again 0.31.
+= 由 \(E'=2\zeta-\frac{27}{8}=0\) 得 \(\zeta=\frac{27}{16}=1.6875\)，\(E=-\zeta^2=-2.848\)。对 {Li+}：\(E=\zeta^2-6\zeta+\frac58\zeta=\zeta^2-\frac{43}{8}\zeta\)，所以 \(\zeta=\frac{43}{16}=2.6875\)，\(E=-7.223\) hartree。精确值是 −7.280。屏蔽又是 0.31。
+
+A friend reports −2.95 hartree for helium with his own variational program. What do you tell him?
+= 一个朋友用自己写的变分程序算氦，得到 −2.95 hartree。你会怎么说？
+
+There is an error in the program. The exact energy is −2.9037, and no function can give a lower average. An integral is wrong, or the function is not normalized.
+= 程序里有错。精确的能量是 −2.9037，没有任何函数能给出更低的平均值。要么某个积分算错了，要么函数没有归一化。
+
+Why does adding a second Gaussian to the guess never raise the lowest energy?
+= 为什么在猜测里加上第二个高斯函数，绝不会让最低能量升高？
+
+The old guess is still in the new family; the second coefficient can simply be zero. The minimum over a larger set is never higher than over a smaller one. This is the reason why a larger basis set always lowers the Hartree–Fock energy.
+= 旧的猜测仍然在新的一族里：让第二个系数等于零就行。在更大的集合里求最小值，绝不会比在小集合里更高。所以更大的基组总是降低 Hartree–Fock 能量。
+
+Estimate the kinetic and the potential energy of the best Gaussian for hydrogen, and test the virial theorem.
+= 估算氢原子最好的那个高斯函数的动能和势能，并检验位力定理。
+
+Kinetic: \(\frac32b=\frac32\cdot0.283=0.424\). Potential: \(-2\sqrt{2b/\pi}=-0.849\). The ratio is −2, as the theorem demands. Any guess whose width was optimized obeys it, even a poor one.
+= 动能：\(\frac32b=\frac32\cdot0.283=0.424\)。势能：\(-2\sqrt{2b/\pi}=-0.849\)。比值是 −2，正如定理要求的。任何宽度经过优化的猜测都满足它，哪怕是很差的猜测。
+
+// ---------- Many electrons ----------
+
+Many electrons
+= 多个电子
+
+two approximations, one rule, and the determinant
+= 两个近似、一条规则，以及行列式
+
+The full problem
+= 完整的问题
+
+all charges at once
+= 所有电荷一起考虑
+
+A molecule consists of nuclei and electrons, and every particle attracts or repels every other. In atomic units the Hamiltonian of the electrons is \[\hat H=-\sum_i\frac12\nabla_i^2-\sum_{i,A}\frac{Z_A}{r_{iA}}+\sum_{i<j}\frac{1}{r_{ij}}\] with \(i,j\) for electrons and \(A\) for nuclei. The three terms are the kinetic energy, the attraction to the nuclei and the repulsion between the electrons.
+= 分子由原子核和电子组成，每个粒子都吸引或排斥其他每一个粒子。用原子单位，电子的哈密顿量是 \[\hat H=-\sum_i\frac12\nabla_i^2-\sum_{i,A}\frac{Z_A}{r_{iA}}+\sum_{i<j}\frac{1}{r_{ij}}\] 其中 \(i,j\) 表示电子，\(A\) 表示原子核。三项分别是动能、原子核的吸引和电子之间的排斥。
+
+The first two terms are easy, because each belongs to a single electron. The third one ties all electrons together. Without it, every electron would have its own equation. With it, the wavefunction depends on all positions at once, \(\psi(\mathbf r_1,\mathbf r_2,\dots,\mathbf r_N)\).
+= 前两项很容易，因为每一项只涉及一个电子。第三项把所有电子绑在一起。没有它，每个电子都有自己的方程。有了它，波函数就同时取决于所有电子的位置，\(\psi(\mathbf r_1,\mathbf r_2,\dots,\mathbf r_N)\)。
+
+How bad is this? Try to store the wavefunction of water on a coarse grid with 10 points along each axis. Ten electrons have 30 coordinates, so you need \(10^{30}\) numbers. All computers on earth together cannot hold them. This is why quantum chemistry is a science of clever approximations, and why density functional theory was such a relief: the density has only three coordinates, however many electrons there are.
+= 这有多糟？试着把水的波函数存在一个粗糙的格点上，每个轴只取 10 个点。十个电子有 30 个坐标，所以需要 \(10^{30}\) 个数。全世界的计算机加起来也存不下。所以量子化学是一门巧妙近似的学问。密度泛函理论让人松了一口气，也是因为这个：不管有多少电子，密度都只有三个坐标。
+
+Freeze the nuclei
+= 冻结原子核
+
+the Born–Oppenheimer approximation
+= 玻恩–奥本海默近似
+
+The lightest nucleus is 1836 times heavier than an electron. The electrons are so much faster that they adjust at once wherever the nuclei go. So treat the problem in two steps.
+= 最轻的原子核，质量也是电子的 1836 倍。电子快得多，不管原子核走到哪里，它们都立刻跟上。所以把问题分成两步来做。
+
+1. nuclei stand still
+= 1. 原子核不动
+
+solve for the electrons
+= 求解电子
+
+gives the energy <tspan font-style="italic">E</tspan>(<tspan font-style="italic">R</tspan>)
+= 得到能量 <tspan font-style="italic">E</tspan>(<tspan font-style="italic">R</tspan>)
+
+2. nuclei move
+= 2. 原子核运动
+
+on the surface <tspan font-style="italic">E</tspan>(<tspan font-style="italic">R</tspan>)
+= 在势能面 <tspan font-style="italic">E</tspan>(<tspan font-style="italic">R</tspan>) 上
+
+vibrate, rotate, react
+= 振动、转动、反应
+
+electrons: light and fast
+= 电子：又轻又快
+
+nuclei: at least 1836 times heavier
+= 原子核：至少重 1836 倍
+
+Born–Oppenheimer approximation
+= 玻恩–奥本海默近似
+
+First hold the nuclei fixed and solve only for the electrons. Do this for many positions of the nuclei, and the energies form the potential energy surface of Unit 1. Then let the nuclei move on this surface. Without this approximation there would be no molecular structure at all, no bond lengths and no transition states. It is excellent for nearly all of chemistry. It fails when two electronic states come close in energy, as in many reactions started by light.
+= 先把原子核固定住，只求解电子。对原子核的许多位置都这样做，得到的能量就组成第 1 单元的势能面。然后让原子核在这个面上运动。没有这个近似，就根本没有分子结构，没有键长，也没有过渡态。它对几乎全部化学都非常好。当两个电子态的能量很接近时，它会失效，许多由光引发的反应就是这样。
+
+Electrons cannot be told apart
+= 电子无法区分
+
+the sign rule
+= 变号规则
+
+Electrons are perfectly identical. If you exchange two of them, nothing you can measure may change, so \(|\psi|^2\) stays the same. For electrons nature has chosen that \(\psi\) itself changes its sign:
+= 电子完全相同。交换其中两个，任何可以测量的东西都不能变，所以 \(|\psi|^2\) 不变。对电子，大自然的选择是 \(\psi\) 本身变号：
+
+This is the **antisymmetry principle**. Each electron also carries a spin, up or down, and the exchange includes the spin. The **Pauli principle** follows at once. If two electrons were in the same orbital with the same spin, exchanging them would change nothing, but it must change the sign. Only zero is equal to its own negative, so such a state does not exist.
+= 这叫**反对称原理**（antisymmetry principle）。每个电子还带有自旋，向上或向下，交换时自旋也一起交换。由此立刻得到**泡利原理**（Pauli principle）。如果两个自旋相同的电子在同一个轨道里，交换它们什么都不变，但又必须变号。只有零等于自己的相反数，所以这样的状态不存在。
+
+A simple product of orbitals does not have this property. The simplest function that has it is a determinant. For two electrons in the orbitals \(a\) and \(b\): \[\psi(1,2)=\frac{1}{\sqrt2}\begin{vmatrix}a(1)&b(1)\\a(2)&b(2)\end{vmatrix}=\frac{1}{\sqrt2}\left[a(1)b(2)-b(1)a(2)\right]\] Exchanging the electrons exchanges two rows, and a determinant then changes its sign. If \(a=b\), two columns are equal and it is zero. The **Slater determinant** builds the Pauli principle in automatically. For \(N\) electrons it is an \(N\times N\) determinant, and it is the starting point of nearly all methods.
+= 轨道的简单乘积没有这个性质。有这个性质的最简单的函数是行列式。对轨道 \(a\) 和 \(b\) 里的两个电子： \[\psi(1,2)=\frac{1}{\sqrt2}\begin{vmatrix}a(1)&b(1)\\a(2)&b(2)\end{vmatrix}=\frac{1}{\sqrt2}\left[a(1)b(2)-b(1)a(2)\right]\] 交换两个电子就是交换两行，行列式随之变号。如果 \(a=b\)，两列相同，行列式为零。**Slater 行列式**（Slater determinant）自动包含了泡利原理。对 \(N\) 个电子，它是 \(N\times N\) 的行列式，也是几乎所有方法的出发点。
+
+Equal spins keep their distance
+= 自旋相同的电子保持距离
+
+the exchange effect
+= 交换作用
+
+The sign rule has a consequence that you can see. Put two electrons into the first two states of a box. If their spins are equal, the determinant is zero whenever both are at the same place. So each electron carries an empty zone around itself, in which no other electron of the same spin is found. This is the **Fermi hole**, or exchange hole.
+= 变号规则有一个看得见的结果。把两个电子放进盒子的前两个状态。如果它们自旋相同，那么两个在同一个地方时，行列式总是零。所以每个电子周围都带着一片空的区域，里面找不到另一个自旋相同的电子。这就是**费米空穴**（Fermi hole），也叫交换洞（exchange hole）。
+
+position of electron 2
+= 电子 2 的位置
+
+chance to find electron 2
+= 找到电子 2 的概率
+
+electron 1 is here
+= 电子 1 在这里
+
+equal spins
+= 自旋相同
+
+opposite spins
+= 自旋相反
+
+Electron 1 is held at 0.3. An electron with equal spin is never found there. With opposite spin the determinant does not care.
+= 电子 1 固定在 0.3。在那里永远找不到自旋相同的电子。自旋相反时，行列式不管。
+
+Electrons that stay apart repel each other less. So a state with equal spins has a lower energy than the same orbitals with opposite spins. In helium with one electron in 1s and one in 2s the difference is 0.8 eV.
+= 离得远的电子，互相排斥就小。所以同样的轨道，自旋相同的状态能量比自旋相反的低。氦的一个电子在 1s、一个在 2s 时，两者相差 0.8 eV。
+
+20.6 eV singlet, spins opposite
+= 20.6 eV 单重态，自旋相反
+
+19.8 eV triplet, spins equal
+= 19.8 eV 三重态，自旋相同
+
+0 ground state, both in 1s
+= 0 基态，都在 1s
+
+This energy is called **exchange**. It is the reason for Hund's rule, for the magnetism of oxygen and iron, and for the high-spin complexes of inorganic chemistry. It is a purely quantum effect: there is no extra force between the spins. The electrons with opposite spins would like to avoid each other too, because they repel. But a single determinant knows nothing about it. That is the correlation from the last section.
+= 这份能量叫**交换能**（exchange）。洪特规则、氧和铁的磁性、无机化学里的高自旋配合物，原因都是它。它是纯粹的量子效应：自旋之间并没有额外的力。自旋相反的电子也想互相避开，因为它们互相排斥。但单个行列式不知道这件事。这就是上一节说的相关。
+
+**“Electron 1 is in orbital \(a\) and electron 2 in orbital \(b\).”** The determinant contains both possibilities. You can say that \(a\) and \(b\) are occupied, but not by whom.
+= **“电子 1 在轨道 \(a\) 里，电子 2 在轨道 \(b\) 里。”** 行列式同时包含两种可能。你可以说 \(a\) 和 \(b\) 都被占据了，但说不出被谁占据。
+
+**“Exchange is a force between spins.”** It is ordinary electric repulsion, made smaller by the distance that the sign rule enforces.
+= **“交换是自旋之间的一种力。”** 它就是普通的静电排斥，只是变号规则迫使电子保持距离，排斥才变小了。
+
+**“Born–Oppenheimer means that the nuclei do not move.”** They move, but the electrons are always settled for the present position.
+= **“玻恩–奥本海默近似的意思是原子核不动。”** 原子核会动，只是在每一个位置上，电子总是已经稳定下来了。
+
+Two steps
+= 两步
+
+The sign rule
+= 变号规则
+
+rule
+= 规则
+
+exchange two electrons: \(\psi\) changes its sign
+= 交换两个电子：\(\psi\) 变号
+
+so
+= 所以
+
+two equal spins never share an orbital (Pauli)
+= 两个自旋相同的电子绝不共用一个轨道（泡利）
+
+form
+= 形式
+
+Slater determinant: rows are electrons, columns are orbitals
+= Slater 行列式：行是电子，列是轨道
+
+Who avoids whom
+= 谁避开谁
+
+kept apart by the determinant: exchange
+= 被行列式分开：交换
+
+also avoid each other, but the determinant does not know: correlation
+= 也互相避开，但行列式不知道：相关
+
+Hund's rule, {O2}, high-spin metals
+= 洪特规则、{O2}、高自旋金属
+
+Write the determinant for lithium, 1s^2 2s^1, with α for spin up and β for spin down. How many terms does it have when you multiply it out?
+= 写出锂（1s^2 2s^1）的行列式，用 α 表示自旋向上，β 表示自旋向下。把它乘开，一共有多少项？
+
+The columns are 1sα, 1sβ and 2sα, and the rows are electrons 1, 2 and 3. A 3 × 3 determinant has 3! = 6 terms. For the ten electrons of water it would be 3.6 million, but nobody writes them out, because the energy follows from a simple formula (Unit 3).
+= 列是 1sα、1sβ 和 2sα，行是电子 1、2 和 3。3 × 3 的行列式有 3! = 6 项。水有十个电子，就会有 360 万项，但没有人把它们写出来，因为能量可以从一个简单的公式得到（第 3 单元）。
+
+Why is the ground state of the oxygen molecule a triplet, although pairing the two last electrons in one orbital seems simpler?
+= 把最后两个电子配对放进一个轨道，看起来更简单。为什么氧分子的基态却是三重态？
+
+The two last electrons have two π^∗ orbitals of the same energy. If they take different orbitals with equal spins, the exchange hole keeps them apart, and they repel each other less. The triplet lies about 1 eV (22 kcal/mol) below the lowest singlet.
+= 最后两个电子有两个能量相同的 π^∗ 轨道可选。如果它们以相同的自旋占据不同的轨道，交换洞就把它们隔开，互相排斥就小。三重态比最低的单重态低大约 1 eV（22 kcal/mol）。
+
+Which of the three terms of the Hamiltonian changes when you go from {H2} to {D2}, within the Born–Oppenheimer approximation?
+= 在玻恩–奥本海默近似之内，从 {H2} 换成 {D2}，哈密顿量的三项里哪一项会变？
+
+None. The electrons feel only the charges of the nuclei, and these are the same. So both molecules have the same energy curve, the same bond length at the bottom and the same force constant. The difference comes in the second step, when the nuclei move: {D2} vibrates more slowly and has a smaller zero-point energy.
+= 哪一项都不变。电子只感觉到原子核的电荷，而电荷是一样的。所以两个分子有同样的能量曲线，谷底的键长相同，力常数也相同。差别出现在第二步，原子核运动的时候：{D2} 振动得更慢，零点能更小。
+
+// ---------- Lab 2: Solve it on a grid ----------
+
+Lab 2: Solve it on a grid
+= 实验 2：在格点上求解
+
+`lab02_grid.py` · a few seconds of computing
+= `lab02_grid.py` · 计算只要几秒
+
+One function solves them all
+= 一个函数解决所有问题
+
+the program
+= 程序
+
+You now solve the Schrödinger equation yourself. The whole solver is six lines. It cuts the axis into points, writes the kinetic energy as the pattern −1, 2, −1, puts the potential on the diagonal, and asks for the lowest eigenvalues.
+= 现在你自己来解薛定谔方程。整个求解器只有六行。它把坐标轴切成点，把动能写成 −1、2、−1 的样式，把势能放在对角线上，再求最低的几个特征值。
+
+The script then uses it for a box, for the HCl molecule and for the hydrogen atom, by changing nothing but the potential. For hydrogen there is one trick. If the wave depends only on the distance, the function \(u(r)=r\,\psi(r)\) obeys the one-dimensional equation with \(V=-1/r\), and it is zero at the nucleus.
+= 然后脚本用它来解盒子、HCl 分子和氢原子，除了势能什么都不改。氢原子有一个技巧。如果波只取决于距离，函数 \(u(r)=r\,\psi(r)\) 就满足 \(V=-1/r\) 的一维方程，而且在原子核处为零。
+
+four problems, one solver
+= 四个问题，一个求解器
+
+**The box** agrees with the exact formula to six decimals for the lowest state. The error grows for higher states, because a wave with more wiggles needs more points.
+= **盒子**的最低状态，和精确公式一致到六位小数。状态越高，误差越大，因为起伏越多的波需要越多的点。
+
+**HCl:** the spring has even steps of 2991 cm^-1. The Morse curve gives 2871 for the first step and then smaller and smaller ones. The measured value is 2886. So a simple formula with three numbers explains most of the difference between a harmonic calculation and a real spectrum.
+= **HCl：** 弹簧每一步都是 2991 cm^-1。Morse 曲线的第一步是 2871，之后越来越小。测量值是 2886。所以一个只有三个参数的简单公式，就解释了谐振计算和真实光谱之间的大部分差别。
+
+**Hydrogen:** the energies −1/2, −1/8 and −1/18 come out of a matrix that knows nothing about quantum numbers.
+= **氢原子：** 能量 −1/2、−1/8 和 −1/18，出自一个对量子数一无所知的矩阵。
+
+**The Gaussian** confirms section 5.
+= **高斯函数**证实了第 5 节的结果。
+
+change one thing, predict first
+= 只改一处，先作预测
+
+Make the box twice as long. By what factor do the energies change?
+= 把盒子加长一倍。能量会变成原来的多少？
+
+Use only 20 points instead of 2000. Which states suffer first?
+= 只用 20 个点，而不是 2000 个。哪些状态先变差？
+
+Put a small wall into the middle of the box, `lambda x: 2.0 * (abs(x - 5) < 0.5)`. The first two energies move together. Look at the two waves and explain it.
+= 在盒子中间加一堵小墙，`lambda x: 2.0 * (abs(x - 5) < 0.5)`。最低的两个能量会靠到一起。看看这两个波，并解释原因。
+
+Change the hydrogen potential to `-2 / r`. Which atom or ion is this?
+= 把氢原子的势能改成 `-2 / r`。这是哪个原子或离子？
+
+One solver
+= 一个求解器
+
+pattern −1, 2, −1 on the grid, divided by \(2h^2\)
+= 格点上的样式 −1、2、−1，除以 \(2h^2\)
+
+potential
+= 势能
+
+on the diagonal
+= 放在对角线上
+
+energies
+= 能量
+
+eigenvalues of the matrix
+= 矩阵的特征值
+
+Results
+= 结果
+
+box, L = 10
+= 盒子，L = 10
+
+0.0493 hartree, exact to 6 decimals
+= 0.0493 hartree，精确到 6 位小数
+
+spring 2991, Morse 2871, measured 2886 cm^-1
+= 弹簧 2991，Morse 2871，测量值 2886 cm^-1
+
+hydrogen
+= 氢
+
+one Gaussian
+= 一个高斯函数
+
+−0.424, 47 kcal/mol too high
+= −0.424，高了 47 kcal/mol
+
+questions about your own numbers
+= 关于你自己算出的数字
+
+With a wall of height 2 hartree in the middle of the box, the two lowest energies are nearly equal. What do the two waves look like, and what are they called in chemistry?
+= 盒子中间有一堵高 2 hartree 的墙时，最低的两个能量几乎相等。这两个波是什么样子？在化学里它们叫什么？
+
+Both have a hump in the left half and one in the right half. In the lower state the humps have the same sign, in the upper state the opposite sign, with a node in the middle. They are the bonding and the antibonding combination of two “atoms”. The splitting is small, because the wall lets little of the wave through.
+= 两个波都是左半边一个峰，右半边一个峰。较低的状态里两个峰同号，较高的状态里两个峰异号，中间有一个节点。它们就是两个“原子”的成键组合和反键组合。分裂很小，因为墙只让波透过一点点。
+
+Why does the grid method not work for a water molecule?
+= 格点方法为什么不能用于水分子？
+
+One electron in three dimensions already needs about 100 × 100 × 100 points. Ten electrons that repel each other would need this to the tenth power. The way out has two parts: treat each electron in the average field of the others (Unit 3), and replace the grid points by a small number of good functions (Unit 4).
+= 在三维空间里，一个电子就需要大约 100 × 100 × 100 个点。十个互相排斥的电子，需要这个数的十次方。出路有两部分：让每个电子处在其他电子的平均场里（第 3 单元），并用少量好的函数代替格点（第 4 单元）。
+
+Your Morse calculation gives the steps 2871, 2751 and 2631. By how much does each step shrink, and where will the ladder end?
+= 你的 Morse 计算给出的间距是 2871、2751 和 2631。每一步缩小多少？这架梯子到哪里为止？
+
+Each step is 120 cm^-1 smaller than the one before. After about 2871/120 ≈ 24 steps the step size is zero, and there the bond breaks. A spring would go on forever.
+= 每一步比前一步小 120 cm^-1。大约 2871/120 ≈ 24 步之后，间距变成零，键就在那里断开。弹簧则会永远继续下去。
+
+standard results of introductory quantum mechanics. Molecular constants of HCl and DCl are from the NIST WebBook, the absorption of the cyanine dyes and the helium levels are the usual measured values. All other numbers were calculated for these notes with `lab02_grid.py`.
+= 量子力学入门的标准结果。HCl 和 DCl 的分子常数来自 NIST WebBook，花菁染料的吸收和氦的能级是通用的测量值。其余数字都是为这份笔记用 `lab02_grid.py` 算出的。

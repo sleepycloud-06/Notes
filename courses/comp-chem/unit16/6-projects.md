@@ -22,7 +22,7 @@ Acetylacetone exists as a mixture of a diketone and an enol. In hexane about 95%
 4. **What can go wrong:** conformers of the diketone, and explicit hydrogen bonds with water.
 
 ## Project 2: Ring strain and its limits | design of a reaction
-Extend the example of Unit 7 to three-membered rings with O, N and S, and to bicyclic rings such as norbornane and cubane.
+Extend the example of Unit 7 to three-membered rings with O, N and S, and to polycyclic molecules such as norbornane and cubane.
 
 1. Write a homodesmotic reaction for each ring.
 2. Compare three functionals. Where do they disagree most?
@@ -101,4 +101,4 @@ end :: when is the project finished?
 ? In project 1 the calculated enol content in water is 90% instead of 20%. Name the first two things that you would check.
 : The conformers of the keto form, which has more flexible shapes, and explicit hydrogen bonds. Water molecules bind to the two free C=O groups of the diketone, which a continuum describes only roughly.
 ? Write the question of project 5 as a sentence that can be false.
-: For example: “The CO vibration of \(\mathrm{Ni(CO)_3L}\) falls in the order {PF3} > {PCl3} > {P(OCH3)3} > {PH3} > {P(CH3)3}, and the calculated differences agree with the measured ones within 5 cm^-1.”
+: For example: “The CO vibration of \(\mathrm{Ni(CO)_3L}\) falls in the order {PF3} > {PCl3} > {PH3} > {P(OCH3)3} > {P(CH3)3}, and the calculated differences agree with the measured ones within 5 cm^-1.”
