@@ -82,6 +82,57 @@
 .covered td.veil:not(.seen) { background-clip: padding-box; border: 3px solid transparent; }
 .covered .veil:not(.seen) * { visibility: hidden; }
 
+/* the key points of a course on paper: paper.js fills the pages. All sizes are those of a sheet, on every screen. */
+.which { border-top: 1px solid var(--line); }
+.which .checks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); column-gap: 32px; margin: 4px 0 20px; }
+.pages { min-width: 0; overflow: hidden; }
+.paper { --fig: 0px; transform-origin: 0 0; font-size: 12.4px; line-height: 1.42; overflow-wrap: break-word; }
+.paper .leaf { box-sizing: content-box; width: var(--wide); height: var(--high); margin: 0 auto 20px; padding: 48px 43px; background: var(--surface); border: 1px solid var(--line); }
+.paper .leaf > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: 13px; }
+.paper header { padding-bottom: 16px; }
+.paper h1 { margin: 0; font: var(--head-w) 25px/1.15 var(--head); letter-spacing: var(--track-2); }
+.paper header p { display: flex; gap: 14px; margin: 4px 0 12px; color: var(--muted); }
+.paper ol { margin: 0; }
+.paper header ol { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 2px 26px; padding: 0; list-style: none; }
+.paper header li a { display: flex; justify-content: space-between; gap: 12px; }
+.paper .run { display: flex; gap: 14px; height: 24px; font-size: 11px; line-height: 14px; color: var(--muted); }
+.paper .run b { margin-left: auto; color: var(--ink); }
+.paper h2 { padding-top: 7px; font-size: 18px; line-height: 1.2; border-top: 2px solid var(--accent); }
+.paper .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px; }
+.paper :is(.one, .two) > div, .probe > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: 11px; align-content: start; }
+.probe { position: absolute; top: 0; left: 0; visibility: hidden; width: var(--column); }
+.probe.across { width: calc(2 * var(--column) + 26px); }
+.paper h3 { display: flex; gap: 8px; font: var(--sub-w) 14px/1.3 var(--sub); }
+.paper h3 b { min-width: 11px; color: var(--accent); }
+.paper h3:not(:has(b)) { color: var(--copy); }
+.paper .rv { grid-template-columns: minmax(0, 1fr); gap: 5px; }
+.paper .begins:not(:first-child) { margin-top: 5px; }
+.paper .rv h4 { padding-bottom: 2px; font-size: 12.8px; line-height: 1.3; }
+.paper .rv dl { grid-template-columns: fit-content(34%) minmax(0, 1fr); gap: 2px 10px; font-size: 1em; line-height: inherit; }
+.paper .rv dl.tight { grid-template-columns: minmax(0, 1fr); gap: 0; }
+.paper .rv dd { margin: 0; }
+.paper .rv .tight dd { margin-bottom: 4px; }
+.paper .rv :is(ol, ul) { display: grid; gap: 1px; margin: 0; padding-left: 17px; font-size: 1em; line-height: inherit; }
+.paper .rv p { max-width: none; font-size: 1em; }
+.paper .rv :is(.eq, .copybox) { margin: 0; padding: 0; overflow: visible; background: none; border: 0; border-radius: 0; box-shadow: none; }
+.paper .tablewrap { overflow: visible; border-width: 1px; }
+.paper h4 + .tablewrap, .paper h4 + .copybox .tablewrap { margin-top: -5px; border-top: 0; }
+.paper table { min-width: 0; font-size: 1em; line-height: 1.35; }
+.paper table :is(th, td) { padding: 2px 10px 2px 0; }
+.paper table :is(th, td):last-child { padding-right: 0; }
+.paper td:first-child { min-width: 0; }
+[data-lang="zh"] .paper :is(th, td) { min-width: 3.2em; } /* a Chinese word would break after its first character */
+.paper table tbody th { padding-top: 7px; font-size: 1em; }
+.paper .fig { gap: 4px; padding: 2px 0; }
+.paper .fig .rows { gap: 7px; overflow: visible; }
+.paper .figgrid { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 16px; }
+.paper :is(.lab, figcaption) { font-size: 10.8px; line-height: 1.3; }
+.paper .katex-display { margin: 2px 0; padding: 0; overflow: visible; }
+.paper .katex { font-size: 1.1em; }
+.paper .katex .sign { font-size: calc(1em / 1.1); }
+.paper .katex.long { white-space: normal; }
+.paper a { color: inherit; text-decoration: none; }
+
 .groups { display: grid; gap: 36px; }
 .group { gap: 4px; }
 .group-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 44px; }
@@ -102,8 +153,9 @@
 .exam fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
 .exam legend { float: left; margin-bottom: 8px; padding: 0; font: var(--sub-w) 19px/1.4 var(--sub); }
 .exam legend + * { clear: both; }
-.exam .link { float: right; clear: none; min-height: 32px; padding: 2px 4px; font: 600 var(--t-ui)/1.4 var(--body); color: var(--accent); background: none; border: 0; cursor: pointer; }
-.exam .link:hover { text-decoration: underline; }
+.exam .link { float: right; clear: none; }
+:is(.exam, .which) .link { min-height: 32px; padding: 2px 4px; font: 600 var(--t-ui)/1.4 var(--body); color: var(--accent); background: none; border: 0; cursor: pointer; }
+:is(.exam, .which) .link:hover { text-decoration: underline; }
 .checks { clear: both; border-top: 1px solid var(--line); }
 .opt { display: flex; align-items: center; gap: 12px; min-height: 44px; box-sizing: border-box; padding: 6px 4px; cursor: pointer; }
 .opt input { flex: none; width: 18px; height: 18px; margin: 0; accent-color: var(--accent); }
@@ -125,4 +177,12 @@
 @media (max-width: 900px) { .exam { grid-template-columns: minmax(0, 1fr); } .sides { display: contents; } .sides .main { position: sticky; bottom: calc(var(--bar, 0px) + 12px); } }
 @media (max-width: 640px) { .picks a { flex: 1 1 100%; } .tools > * { flex: 1 1 auto; } .marked .signs { width: 34px; } .sides .main { min-height: 52px; } }
 @media (prefers-reduced-motion: reduce) { .chapter summary::before { transition: none; } }
-@media print { .picks, .tools, .chapter:not([open]) { display: none; } .chapter { border: 0; } }
+@media print {
+  .picks, .tools, .chapter:not([open]) { display: none !important; }
+  .chapter { border: 0; }
+  main[data-view="paper"], [data-view="paper"] > .view { display: block; max-width: none; padding: 0; }
+  [data-view="paper"] > .view > :not(.pages) { display: none; }
+  .pages { height: auto !important; overflow: visible; }
+  .paper { transform: none !important; }
+  .paper .leaf { contain: size; break-inside: avoid; height: var(--used); margin-bottom: 0; padding: 0; border: 0; } /* sealed, or Safari moves single lines around in it */
+}

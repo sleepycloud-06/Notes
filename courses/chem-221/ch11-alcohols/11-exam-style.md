@@ -9,7 +9,7 @@ configuration :: retained when O–H breaks, inverted when C–O breaks by S_N2
 epoxides :: say which carbon, and draw *trans*
 excess HBr :: every alkyl–O bond breaks, aryl–O never
 ### Mechanisms
-1. In acid: no RO^−. In base: no ROH2^+.
+1. In acid: no RO^−. In base: no {ROH2+}.
 2. Show the leaving group (water, TsO^−, phosphorus) before it leaves.
 3. Attack from behind, drawn from behind.
 ### Syntheses

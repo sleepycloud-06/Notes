@@ -316,13 +316,12 @@ window.noteBuild = (root) => {
     const parts = node.querySelectorAll('.katex-html > .katex-base');
     return parts.length > 1 && box(parts[parts.length - 1]).top > box(parts[0]).bottom - 2;
   };
-  const fit = new ResizeObserver((all) => requestAnimationFrame(() => {
-    const nodes = all.map((x) => x.target);
-    nodes.forEach((node) => node.classList.remove('tight'));
-    nodes.filter(wide).forEach((node) => node.classList.add('tight'));
-  }));
+  const FITS = '.rv dl:has(.katex), .katex-display';
+  const fit = (nodes) => { nodes.forEach((node) => node.classList.remove('tight')); nodes.filter(wide).forEach((node) => node.classList.add('tight')); };
+  const fits = new ResizeObserver((all) => requestAnimationFrame(() => fit(all.map((x) => x.target))));
   let katex;
-  const math = (node, after = () => {}) => {
+  /** Draws the formulas in a node. What it returns can be waited for. */
+  const math = async (node, after = () => {}) => {
     if (!/\\[([]/.test(node.textContent) && !node.querySelector('svg[data-greek]:not([data-set])')) return;
     const cdn = window.reader.KATEX;
     const load = (src) => new Promise((ok, no) => document.head.append(el('script', { src: cdn + src, onload: ok, onerror: no })));
@@ -330,7 +329,7 @@ window.noteBuild = (root) => {
       document.head.append(el('link', { rel: 'stylesheet', href: cdn + 'katex.min.css' }));
       katex = load('katex.min.js').then(() => load('contrib/auto-render.min.js'));
     }
-    katex.then(() => { renderMathInElement(node, TEX); node.querySelectorAll('span > .katex').forEach(settle); relabelAll(node); node.querySelectorAll('.rv dl:has(.katex), .katex-display').forEach((x) => fit.observe(x)); after(); })
+    await katex.then(() => { renderMathInElement(node, TEX); node.querySelectorAll('span > .katex').forEach(settle); relabelAll(node); node.querySelectorAll(FITS).forEach((x) => fits.observe(x)); after(); })
       .catch(() => console.warn('KaTeX did not load, so formulas show as TeX.'));
   };
   // ---------- the text of a whole note, from its page and its section files ----------
@@ -354,5 +353,5 @@ window.noteBuild = (root) => {
     }
     return ready.get(page);
   };
-  return { pageOf, answers, draw, sizes, math, load, whole };
+  return { pageOf, answers, draw, sizes, math, fit: (node) => fit([...node.querySelectorAll(FITS)]), load, whole };
 };

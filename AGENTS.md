@@ -278,6 +278,7 @@ Only do this when the owner asks for it. Nothing has to be built: GitHub shows t
 
 - Write every word that the site says as `say('English words')`, with `{names}` for what is filled in, and `plural(n, 'question')` for a number of things. Add the Chinese to `assets/zh.js`. `tools/check.py` finds what is missing.
 - The intro under Help in the settings (`assets/help.js`) tells how to study a chapter and what each page is for. If you change one of these things, change its words there as well.
+- The key points of a course can be printed (`study.html#print/<course-id>`). `assets/paper.js` fills every page itself, in two columns, because browsers cut through lines and drawings at the end of a page. The sizes are under `.paper` in `assets/study.css`. If you change them, or how a red card is built, print a whole course in Chrome and in Safari: every page must carry its own number at the top.
 - Raise the number after `?v=` everywhere in `index.html`, `study.html` and `map.html`, so that browsers load the new files.
 - Add a new file to the list at the top of `assets/study.js` as well. It names what is kept for reading without a connection.
 - Look at the result in both languages, in light and in dark, on a wide screen and on a phone, and in more than one style.

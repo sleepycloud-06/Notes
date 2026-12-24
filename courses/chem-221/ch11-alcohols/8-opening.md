@@ -80,7 +80,7 @@ Both epoxides are present in equilibrium. If you now add a strong nucleophile su
 - **Attacking the more substituted carbon with a strong nucleophile.** Without acid it is S_N2: the less substituted one.
 - **Drawing a free tertiary cation in acid and losing the stereochemistry.** The ring is still holding on. Attack from behind, *trans* product.
 - **HO^− and mCPBA for a *syn* diol.** Epoxide plus water is *anti*. {OsO4} is *syn*.
-- **Mixing acid and base in one mechanism.** In base no ROH2^+ or protonated epoxide may appear. In acid no RO^−.
+- **Mixing acid and base in one mechanism.** In base no {ROH2+} or protonated epoxide may appear. In acid no RO^−.
 
 ## [copy] In your notebook
 ### Two ways to open (wide)

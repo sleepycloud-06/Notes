@@ -677,6 +677,6 @@ window.reader = (() => {
       find: (card, words) => [...blocks.values()].filter((node) => card.contains(node)).map((node) => ({ node, n: words.filter((w) => node.textContent.toLowerCase().includes(w)).length })).reduce((a, b) => (b.n > a.n ? b : a), { node: null, n: 0 }).node };
   }
 
-  const api = { KATEX, RDKIT, BLOCKS, wordsOf, toast, trim, el, aria, button, picture, inline, title, seal, cover, tint, settings, ask, likest, annotate, download, change, place, take, clean, both, watch, saved, backup, synced, date, clock, folded, gear, hash, close, popup: open, rate, follow, due, next, day, study, again, get mine() { return mine; } };
+  const api = { KATEX, RDKIT, BLOCKS, wordsOf, toast, trim, el, aria, button, picture, inline, title, seal, cover, tint, settings, ask, likest, annotate, download, change, place, take, clean, both, watch, saved, backup, synced, date, clock, folded, gear, hash, bring, close, popup: open, rate, follow, due, next, day, study, again, get mine() { return mine; } };
   return api;
 })();

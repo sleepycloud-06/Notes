@@ -1,7 +1,8 @@
 /* study.html: what goes across many notes. The part of the address after # says which page it is:
-   #keys/chem-201 (what to write down, chapter by chapter), #review (questions that are due), #exam/chem-201, #marks. */
+   #keys/chem-201 (what to write down, chapter by chapter), #print/chem-201 (the same on paper), #review (questions that are due),
+   #exam/chem-201, #marks. */
 (() => {
-  const { el, aria, button, inline, trim, title, seal, cover, settings, watch, due, next, change, toast, day } = window.reader;
+  const { el, aria, button, inline, trim, title, seal, cover, settings, watch, due, next, change, toast, day, bring } = window.reader;
   const { build: menu, root } = window.shell;
   const main = document.querySelector('main'), courses = window.CATALOG?.courses ?? [];
   const setCurrent = menu(main), build = window.noteBuild(root);
@@ -89,7 +90,61 @@
     };
     view.addEventListener('click', peek);
     view.addEventListener('keydown', peek);
-    view.append(top(say('Key points'), say('What is worth writing down by hand, from every chapter')), choice('keys', course), el('div', { className: 'choices tools' }, hide, every, button(say('Print'), () => print(), 'plain')), el('div', { className: 'chapters' }, ...folds));
+    view.append(top(say('Key points'), say('What is worth writing down by hand, from every chapter')), choice('keys', course), el('div', { className: 'choices tools' }, hide, every, el('a', { className: 'plain', href: `#print/${course.id}` }, say('Print the whole course'))), el('div', { className: 'chapters' }, ...folds));
+    return view;
+  }
+
+  // ---------- key points on paper: paper.js fills the pages ----------
+  function paper(id) {
+    const course = chosen(id), notes = all.filter((x) => x.course === course), view = cover(el('div', { className: 'view' }), course.id), blocks = new Map();
+    const page = el('div', { className: 'paper' }), frame = el('div', { className: 'pages' }, page), go = button(say('Loading…'), () => print(), 'main');
+    const boxes = notes.map((x) => ({ x, box: el('input', { type: 'checkbox', checked: true }) })), count = el('summary');
+    const flip = button('', () => { const on = boxes.some((b) => !b.box.checked); boxes.forEach((b) => { b.box.checked = on; }); soon(); }, 'link');
+    const which = el('details', { className: 'chapter which' }, count, flip, el('div', { className: 'checks' }, ...boxes.map(({ x, box }) => el('label', { className: 'opt' }, box, name(x)))));
+    let sheets, wait;
+    const label = () => {
+      const n = boxes.filter((b) => b.box.checked).length;
+      count.textContent = n === notes.length ? say('All {n} chapters', { n }) : say('{n} of {all} chapters', { n, all: notes.length });
+      flip.textContent = n < notes.length ? say('Choose all') : say('Choose none');
+    };
+    /** On a small screen the pages show smaller. `zoom` would not do: Safari does not go below a certain size of letters. */
+    const fit = () => {
+      const scale = Math.min(1, frame.clientWidth / (page.querySelector('.leaf')?.offsetWidth || 1));
+      page.style.transform = scale < 1 ? `scale(${scale})` : '';
+      frame.style.height = scale < 1 ? `${page.offsetHeight * scale}px` : '';
+    };
+    const lay = () => {
+      const picked = boxes.filter((b) => b.box.checked && blocks.get(b.x).length).map(({ x }) => ({ name: name(x).textContent, blocks: blocks.get(x) }));
+      const called = title(el('h1'), `name:${course.id}`, course.name, false), places = picked.map(() => el('b', {}, '0'));
+      const list = el('ol', {}, ...picked.map((x, i) => el('li', {}, el('a', { href: `#paper-${i + 1}`, onclick: (e) => { e.preventDefault(); x.head.scrollIntoView(); } }, el('span', {}, x.name), places[i]))));
+      list.style.gridTemplateRows = `repeat(${Math.ceil(picked.length / 2)}, auto)`;
+      const n = sheets.fill(page, called.textContent, el('header', {}, called, el('p', {}, ...[say('Key points'), course.code, course.term].filter(Boolean).map((words) => el('span', {}, words))), list), picked);
+      picked.forEach((x, i) => { places[i].textContent = x.page; x.head.id = `paper-${i + 1}`; }); // in a PDF these are links
+      fit();
+      go.disabled = !n;
+      go.textContent = n ? say('Print {pages}', { pages: plural(n, 'page') }) : say('Choose a chapter first');
+      document.title = say('Key points of {course}', { course: called.textContent }); // the name of the PDF
+    };
+    const soon = () => { label(); go.disabled = true; clearTimeout(wait); wait = setTimeout(() => view.isConnected && lay(), 400); };
+    const load = async () => {
+      try {
+        sheets ??= (await bring('paper.js', 'notePaper'))(build);
+        view.append(sheets.probe);
+        for (const x of notes) {
+          go.textContent = say('Loading {n} of {all}…', { n: blocks.size + 1, all: notes.length });
+          if (!blocks.has(x)) blocks.set(x, await sheets.chapter(await get(x)));
+          if (!view.isConnected) return; // another page is open
+        }
+        which.hidden = false;
+        lay();
+      } catch { go.textContent = say('Try again'); go.disabled = false; go.onclick = () => open(); toast(say('Some notes did not load. Check your connection and try again.')); }
+    };
+    label();
+    which.hidden = go.disabled = true;
+    which.addEventListener('change', soon);
+    new ResizeObserver(fit).observe(frame);
+    view.append(top(say('Print the key points'), say('A whole course in two columns. In the print window you can also save it as a PDF.')), choice('print', course), el('div', { className: 'choices tools' }, go), which, frame);
+    setTimeout(load); // once the page is there, because everything is measured
     return view;
   }
 
@@ -202,20 +257,22 @@
   }
 
   // ---------- which page ----------
-  const PAGES = { keys: [say('Key points'), keys], review: [say('Review'), review], exam: [say('Exam practice'), exam], marks: [say('My marks'), marks] };
+  const PAGES = { keys: [say('Key points'), keys], print: [say('Print the key points'), paper], review: [say('Review'), review], exam: [say('Exam practice'), exam], marks: [say('My marks'), marks] };
   let first = true;
-  const open = () => {
+  /** `still`: the same page once more, without a jump to its beginning. */
+  const open = (still) => {
     const [place, id = ''] = decodeURIComponent(location.hash.slice(1)).split('/'), at = PAGES[place] ? place : 'review';
     const [label, make] = PAGES[at];
-    main.dataset.view = at === 'keys' ? 'copy' : '';
+    main.dataset.view = { keys: 'copy', print: 'paper' }[at] ?? '';
     main.replaceChildren(make(id));
-    setCurrent(at);
+    setCurrent(at === 'print' ? 'keys' : at);
     document.title = `${label} | ${say('Notes')}`;
-    scrollTo(0, 0);
-    if (!first) Object.assign(main.querySelector('h1'), { tabIndex: -1 }).focus({ preventScroll: true }); // the keyboard goes along
+    if (still !== true) scrollTo(0, 0);
+    if (!first && still !== true) Object.assign(main.querySelector('h1'), { tabIndex: -1 }).focus({ preventScroll: true }); // the keyboard goes along
     first = false;
     build.math(main);
   };
   addEventListener('hashchange', open);
+  new MutationObserver(() => main.dataset.view === 'paper' && open(true)).observe(document.documentElement, { attributeFilter: ['data-style'] }); // other letters fill other pages
   open();
 })();

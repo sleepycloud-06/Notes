@@ -107,7 +107,7 @@ html:not([data-plate]) .cover { overflow: visible; background: none; }
 .entry { display: grid; grid-template-columns: 36px minmax(0, 1fr) 168px; gap: 4px 16px; padding: 18px 8px; color: var(--ink); text-decoration: none; }
 .entry:hover { background: var(--tint); }
 .num { font: var(--head-w) 21px/1.3 var(--head); color: var(--accent); font-variant-numeric: tabular-nums; }
-.text { display: grid; gap: 3px; min-width: 0; }
+.entry > .text { display: grid; gap: 3px; min-width: 0; }
 .entry b { font: var(--sub-w) var(--t-item)/1.35 var(--sub); }
 .entry:hover b { color: var(--accent); }
 .covers { display: -webkit-box; overflow: hidden; max-width: 62ch; font-size: var(--t-small); line-height: 1.5; color: var(--muted); -webkit-box-orient: vertical; -webkit-line-clamp: 2; }

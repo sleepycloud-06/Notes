@@ -30,7 +30,7 @@ window.notesHelp = (() => {
   ];
   const places = () => [
     ['home', say('Home'), 'index.html', say('Where you stopped, how far you are in each course, and tools such as the focus timer and the periodic table.')],
-    ['keys', say('Key points'), 'study.html#keys', say('The red frames of a course, all on one page. Cover the answers to test yourself, or print them.')],
+    ['keys', say('Key points'), 'study.html#keys', say('The red frames of a course, all on one page. Cover the answers to test yourself, or print the whole course.')],
     ['review', say('Review'), 'study.html#review', say('The questions that are due today.')],
     ['exam', say('Exam practice'), 'study.html#exam', say('Mixed questions from chapters you choose, with or without a clock.')],
     ['map', say('Knowledge map'), 'map.html', say('Which ideas belong together, also between courses, and why.')],
