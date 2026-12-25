@@ -32,19 +32,32 @@
   const GAP = 12, SEA = 70, SHORE = 15, NAME = 132; // between the notes of a course, between two courses, from a note to the edge of its land; and the width of a name on the map, in pixels
   function arrange(ratio) {
     const dice = ((seed) => () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; })(7);
-    const wide = Math.sqrt(ratio);
-    const push = (a, b, room) => { const dx = b.x - a.x || .1, dy = b.y - a.y || .1, d = Math.hypot(dx, dy), s = (room - d) / d * .5; if (s > 0) { a.x -= dx * s; a.y -= dy * s; b.x += dx * s; b.y += dy * s; } };
+    const wide = Math.sqrt(ratio), numbers = (list, what) => Float64Array.from(list, what); // these steps run a million times: they work on plain lists of numbers
+    /** What is connected comes closer. Each line goes from a to b, and has a pull of its own. */
+    const pull = (X, Y, { a, b, by }, heat) => { for (let i = 0; i < a.length; i++) { const p = a[i], q = b[i], dx = X[q] - X[p], dy = Y[q] - Y[p], s = heat * by[i]; X[p] += dx * s; Y[p] += dy * s; X[q] -= dx * s; Y[q] -= dy * s; } };
+    /** What stands too close moves apart, until there is room between the middles. */
+    const push = (X, Y, rooms) => {
+      for (let i = 1; i < rooms.length; i++) for (let j = 0, own = rooms[i]; j < i; j++) {
+        const dx = X[j] - X[i] || .1, dy = Y[j] - Y[i] || .1, far = dx * dx + dy * dy, room = own[j];
+        if (far >= room * room) continue;
+        const d = Math.sqrt(far), s = (room - d) / d * .5;
+        X[i] -= dx * s; Y[i] -= dy * s; X[j] += dx * s; Y[j] += dy * s;
+      }
+    };
+    const rooms = (list, room) => list.map((a, i) => numbers(list.slice(0, i), (b) => room(a, b))), lines = (list, of, by) => ({ a: list.map(([a]) => of.indexOf(a)), b: list.map(([, b]) => of.indexOf(b)), by: numbers(list, ([, , n]) => by(n)) });
     // first the courses, as large circles: the best of many tries, where those with many connections are neighbors
     for (const land of lands) land.r = Math.sqrt(land.own.reduce((n, f) => n + (f.reach + GAP) ** 2, 0)) * 1.08;
     const ties = [...between].map(([key, n]) => [...key.split(' ').map((id) => lands.find((l) => l.course.id === id)), n]), most = Math.max(1, ...ties.map((t) => t[2]));
+    const seas = rooms(lands, (a, b) => a.r + b.r + SEA - 12), routes = lines(ties, lands, (n) => .12 + .25 * n / most), X = numbers(lands, () => 0), Y = numbers(lands, () => 0);
     let best = Infinity, spots = [];
     for (let turn = 0; turn < 90; turn++) {
-      for (const l of lands) { l.x = (dice() - .5) * 900 * wide; l.y = (dice() - .5) * 900 / wide; }
+      for (let i = 0; i < X.length; i++) { X[i] = (dice() - .5) * 900 * wide; Y[i] = (dice() - .5) * 900 / wide; }
       for (let step = 0; step < 220; step++) {
-        const heat = .12 * (1 - step / 260);
-        for (const [a, b, n] of ties) { const dx = b.x - a.x, dy = b.y - a.y, pull = heat * (.12 + .25 * n / most); a.x += dx * pull; a.y += dy * pull; b.x -= dx * pull; b.y -= dy * pull; }
-        lands.forEach((a, i) => { a.x -= a.x * .02 / wide; a.y -= a.y * .02 * wide; for (let j = 0; j < i; j++) push(a, lands[j], a.r + lands[j].r + SEA - 12); });
+        pull(X, Y, routes, .12 * (1 - step / 260));
+        for (let i = 0; i < X.length; i++) { X[i] -= X[i] * .02 / wide; Y[i] -= Y[i] * .02 * wide; }
+        push(X, Y, seas);
       }
+      lands.forEach((l, i) => { l.x = X[i]; l.y = Y[i]; });
       const w = Math.max(...lands.map((l) => l.x + l.r)) - Math.min(...lands.map((l) => l.x - l.r)), h = Math.max(...lands.map((l) => l.y + l.r)) - Math.min(...lands.map((l) => l.y - l.r));
       const cost = ties.reduce((sum, [a, b, n]) => sum + n * (Math.hypot(b.x - a.x, b.y - a.y) - a.r - b.r), 0) / 60 + Math.max(w / wide, h * wide) * 2;
       if (cost < best) { best = cost; spots = lands.map((l) => [l.x, l.y]); }
@@ -57,24 +70,28 @@
     for (let round = 0; round < 3; round++) for (const land of lands) {
       const own = abroad.filter(([a, b]) => a.course === land.course || b.course === land.course);
       let low = Infinity, how = [0, 1];
-      for (const flip of [1, -1]) for (let t = 0; t < 36; t++) { put(land, t / 36 * TAU, flip); const cost = own.reduce((sum, [a, b, n]) => sum + n * Math.hypot(a.x - b.x, a.y - b.y), 0); if (cost < low) { low = cost; how = [t / 36 * TAU, flip]; } }
+      for (const flip of [1, -1]) for (let t = 0; t < 36; t++) { put(land, t / 36 * TAU, flip); const cost = own.reduce((sum, [a, b, n]) => sum + n * Math.sqrt((a.x - b.x) ** 2 + (a.y - b.y) ** 2), 0); if (cost < low) { low = cost; how = [t / 36 * TAU, flip]; } }
       put(land, ...how);
     }
     // and last they settle: neighbors in a course hold together, and nobody stands on another one
+    const U = numbers(flowers, (f) => f.x), V = numbers(flowers, (f) => f.y), gaps = rooms(flowers, (a, b) => a.reach + b.reach + (a.k === b.k ? GAP : SEA + 24)), roads = lines(abroad, flowers, (n) => .001 * Math.min(n, 4));
     for (let step = 0; step < 260; step++) {
       const heat = 1 - step / 300;
-      for (const { own } of lands) {
-        const cx = own.reduce((n, f) => n + f.x, 0) / own.length, cy = own.reduce((n, f) => n + f.y, 0) / own.length;
-        own.forEach((f, n) => {
-          f.x += (cx - f.x) * .012 * heat; f.y += (cy - f.y) * .012 * heat;
-          const last = own[n - 1];
-          if (last) { const dx = f.x - last.x || .1, dy = f.y - last.y || .1, d = Math.hypot(dx, dy), s = (d - f.reach - last.reach - GAP) / d * .22 * heat; f.x -= dx * s; f.y -= dy * s; last.x += dx * s; last.y += dy * s; }
-        });
+      for (let from = 0, k = 0; k < lands.length; from += lands[k++].own.length) {
+        const end = from + lands[k].own.length;
+        let cx = 0, cy = 0;
+        for (let i = from; i < end; i++) { cx += U[i]; cy += V[i]; }
+        cx /= end - from; cy /= end - from;
+        for (let i = from; i < end; i++) {
+          U[i] += (cx - U[i]) * .012 * heat; V[i] += (cy - V[i]) * .012 * heat;
+          if (i > from) { const j = i - 1, dx = U[i] - U[j] || .1, dy = V[i] - V[j] || .1, d = Math.sqrt(dx * dx + dy * dy), s = (d - flowers[i].reach - flowers[j].reach - GAP) / d * .22 * heat; U[i] -= dx * s; V[i] -= dy * s; U[j] += dx * s; V[j] += dy * s; }
+        }
       }
-      for (const [a, b, n] of abroad) { const dx = b.x - a.x, dy = b.y - a.y, s = .001 * Math.min(n, 4) * heat; a.x += dx * s; a.y += dy * s; b.x -= dx * s; b.y -= dy * s; }
-      for (const f of flowers) { f.x -= f.x * .0012 / wide * heat; f.y -= f.y * .0012 * wide * heat; }
-      flowers.forEach((a, i) => { for (let j = 0; j < i; j++) push(a, flowers[j], a.reach + flowers[j].reach + (a.k === flowers[j].k ? GAP : SEA + 24)); });
+      pull(U, V, roads, heat);
+      for (let i = 0; i < U.length; i++) { U[i] -= U[i] * .0012 / wide * heat; V[i] -= V[i] * .0012 * wide * heat; }
+      push(U, V, gaps);
     }
+    flowers.forEach((f, i) => { f.x = U[i]; f.y = V[i]; });
     const box = bounds(flowers), cx = (box.x0 + box.x1) / 2, cy = (box.y0 + box.y1) / 2;
     for (const f of flowers) { f.x -= cx; f.y -= cy; }
     for (const land of lands) land.near = land.own.flatMap((a, i) => land.own.slice(0, i).filter((b) => Math.hypot(a.x - b.x, a.y - b.y) < a.reach + b.reach + GAP * 4).map((b) => [a, b])); // what makes the land one piece
@@ -96,8 +113,14 @@
 
   // ---------- colors and letters come from the style ----------
   const pen = canvas.getContext('2d'), dot = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
-  /** A color of the style as numbers, whatever way it is written. */
-  const color = (value) => { probe.style.color = value; dot.clearRect(0, 0, 1, 1); dot.fillStyle = '#000'; dot.fillStyle = getComputedStyle(probe).color; dot.fillRect(0, 0, 1, 1); return [...dot.getImageData(0, 0, 1, 1).data].slice(0, 3); };
+  /** A color of the style as numbers, whatever way it is written: it is painted, and read back once. */
+  const paints = new Map();
+  const color = (value) => {
+    probe.style.color = value;
+    const how = getComputedStyle(probe).color;
+    if (!paints.has(how)) { dot.clearRect(0, 0, 1, 1); dot.fillStyle = '#000'; dot.fillStyle = how; dot.fillRect(0, 0, 1, 1); paints.set(how, [...dot.getImageData(0, 0, 1, 1).data].slice(0, 3)); }
+    return paints.get(how);
+  };
   const rgba = (c, a = 1) => `rgba(${c[0]},${c[1]},${c[2]},${a})`, circle = (x, y, r) => { pen.beginPath(); pen.arc(x, y, Math.max(0, r), 0, TAU); };
   const easel = { pen, circle, rgba, mix, TAU, ink: null, W: 0, H: 0, dpr: 1, dark: false }, looks = window.looks(easel);
   let look = looks(), ink = null;
@@ -384,7 +407,7 @@
   };
   const warm = (id) => { if (hot === id) return; hot = id; pane.lit(id); redraw(); };
   function star() {
-    const { t, one } = hub, s0 = grow(), start = hub.start ?? where(hub.home), x = mix(start[0], hub.x, t), y = mix(start[1], hub.y, t), s = mix(s0, hub.size, t), c = ink.land[hub.f.k], ring = around(hub.petals.length) * s * t;
+    const { t } = hub, s0 = grow(), start = hub.start ?? where(hub.home), x = mix(start[0], hub.x, t), y = mix(start[1], hub.y, t), s = mix(s0, hub.size, t), c = ink.land[hub.f.k], ring = around(hub.petals.length) * s * t;
     hub.now = [x, y];
     hub.at = new Map(hub.petals.map((p) => [p.id, [x + Math.cos(p.turn) * ring, y + Math.sin(p.turn) * ring]]));
     for (const sp of hub.spokes) { const from = sp.start ?? where(sp.spot); sp.now = sp.off ? from : [mix(from[0], sp.x, t), mix(from[1], sp.y, t)]; }
@@ -633,7 +656,7 @@
     if (hub && !hub.closing) settle();
     draw();
   };
-  watch((mine) => { dye(); gather(mine); if (hub && !hub.closing && view.point) { if (spot(view.point)) { const t = hub.t; choose(view.point); if (t === 1) { moves = moves.filter((m) => m.name !== 'hub'); hub.t = 1; } } else go(above, true); } pane.show(view, true); redraw(); });
+  watch((mine) => { dye(); gather(mine); if (!W) return; if (hub && !hub.closing && view.point) { if (spot(view.point)) { const t = hub.t; choose(view.point); if (t === 1) { moves = moves.filter((m) => m.name !== 'hub'); hub.t = 1; } } else go(above, true); } pane.show(view, true); redraw(); });
   fit();
   new ResizeObserver(fit).observe(sky);
   document.fonts.ready.then(() => { dye(); lay(); sizes.clear(); redraw(); });

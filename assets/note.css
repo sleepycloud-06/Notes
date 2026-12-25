@@ -117,7 +117,6 @@ button:disabled { color: var(--muted); background: none; border-color: var(--lin
 .rulesbox { padding: 24px clamp(16px, 3vw, 32px); background: var(--soft); border-radius: var(--r-m); }
 .rulesbox h2 { margin: 0 0 12px; font-size: var(--t-card); }
 .rulesbox ul { margin: 0; padding-left: 20px; display: grid; gap: 8px; max-width: var(--measure); font-size: 16px; }
-.reqlist { columns: 2; column-gap: 28px; margin: 6px 0 0; padding-left: 20px; }
 
 /* ---------- parts and sections ---------- */
 .partdiv { display: grid; gap: 8px; margin-bottom: -40px; padding-top: 40px; border-top: 1px solid var(--line); }
@@ -135,6 +134,14 @@ button:disabled { color: var(--muted); background: none; border-color: var(--lin
 .seal .tone { fill: currentColor; fill-opacity: .3; stroke: none; }
 .cards { display: grid; gap: 44px; min-width: 0; }
 .rcard { position: relative; display: grid; gap: 16px; min-width: 0; scroll-margin-top: 28px; }
+/* A card far from the screen is skipped at first, so a long note opens in half the time. It has the height of an average card until it comes
+   near, or until build.js lays it out. Safari does not do this yet: it does not hold the text in its place when a card above it gets its real height. */
+@supports (overflow-anchor: auto) and (overflow-clip-margin: 1px) {
+  .rcard { content-visibility: auto; contain-intrinsic-height: auto 600px; overflow-clip-margin: 300px; } /* the margin is for stars, outlines and notes beside the text */
+  @media (max-width: 640px) { .rcard { contain-intrinsic-height: auto 970px; } }
+  .rcard.near { content-visibility: visible; contain: content; } /* for a moment (build.js). Without `contain`, all of it would be laid out twice */
+  @media print { .rcard { content-visibility: visible; } }
+}
 .rcard > *, .rv > *, .q-body > *, .ans > *, .ex > *, .ex-body > * { min-width: 0; }
 .rhead { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; }
 .sec-tag { font-size: var(--t-small); color: var(--muted); }
@@ -179,7 +186,7 @@ main[data-view="practice"] .rcard:not(:has(.practice)), main[data-view="practice
 .rcard { font-size: var(--t-text); line-height: 1.62; overflow-wrap: break-word; }
 .prose { max-width: var(--measure); }
 div.prose { display: grid; gap: 12px; }
-.rules, .facts, .traps, .ans ul { margin: 0; padding-left: 22px; display: grid; gap: 8px; max-width: var(--measure); }
+.rules, .traps, .ans ul { margin: 0; padding-left: 22px; display: grid; gap: 8px; max-width: var(--measure); }
 .rules ::marker, .traps ::marker { color: var(--accent); }
 .traps { gap: 14px; }
 .steps { display: grid; max-width: var(--measure); margin: 0; padding: 0; list-style: none; counter-reset: s; }
@@ -224,8 +231,6 @@ svg .f-s { font-family: KaTeX_Size1, "STIX Two Math", "Cambria Math", serif; }
 .fig text, .qfig text { font-family: var(--draw); }
 .figgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 20px; width: 100%; align-items: end; }
 .cell { display: grid; gap: 6px; justify-items: center; min-width: 0; }
-.figpair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 16px; }
-.split { display: grid; grid-template-columns: minmax(0, 330px) minmax(0, 1fr); gap: 26px; align-items: center; }
 
 /* ---------- tables, ruled the way journals set them ---------- */
 .tablewrap { overflow-x: auto; border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); }
@@ -238,8 +243,6 @@ td:first-child { min-width: 130px; font-weight: 600; }
 tbody th { padding-top: 16px; font: var(--sub-w) 17px/1.3 var(--sub); color: var(--accent); }
 .ttable table { min-width: 660px; }
 .ttable td:first-child { min-width: 140px; }
-.rtable table { min-width: 960px; }
-.rtable td:first-child { min-width: 180px; }
 table:has(.katex), table:has(.katex) td:first-child { min-width: 0; } /* a table of formulas is only as wide as they are */
 
 /* ---------- 朱批: the one color that means "write this down". The top of every note says so, and the frames need no label ---------- */
@@ -258,9 +261,6 @@ body:not(.editing) .rhead:has(> .said):not(:has(> [data-own])) > .sec-tag { posi
 .rv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 28px 32px; }
 .rv { display: grid; gap: 10px; align-content: start; min-width: 0; }
 .rv.wide { grid-column: 1 / -1; }
-.rv.side { grid-template-columns: auto minmax(0, 1fr); column-gap: 22px; }
-.rv.side > h4 { grid-column: 1 / -1; }
-.rv-figs, .rv-text { display: grid; gap: 8px; align-content: start; }
 .rv h4 { margin: 0; padding-bottom: 6px; font: var(--sub-w) var(--t-item)/1.25 var(--sub); border-bottom: 1px solid var(--copy-line); }
 .rv .fig { padding: 4px 0; }
 .rv dl { display: grid; grid-template-columns: fit-content(34%) minmax(0, 1fr); gap: 8px 16px; align-items: baseline; margin: 0; font-size: 16px; line-height: 1.5; }
@@ -428,8 +428,6 @@ mark { padding: 0 1px; color: inherit; background: color-mix(in srgb, #f5c400 38
   .desk .progress, .desk .views { display: none; }
   .toast { right: 12px; bottom: calc(var(--bar) + 12px); left: 12px; max-width: none; }
 }
-@media (max-width: 900px) { .rv.side { grid-template-columns: minmax(0, 1fr); } }
-@media (max-width: 760px) { .split { grid-template-columns: 1fr; } .reqlist { columns: 1; } }
 @media (max-width: 640px) {
   [data-plate] .shell > .frieze { height: 128px; }
   [data-plate] .shell > .frieze ~ main { padding-top: 208px; }

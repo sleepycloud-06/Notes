@@ -4,11 +4,12 @@
    links.js, and loads points.js when the reader looks for the other end of a new connection. Until then `local` has the points of
    this one note, in the form of POINTS. */
 window.connect = (root = '', local = {}) => {
-  const { el, aria, button, inline, hash, change, toast, trim, both, watch } = window.reader;
+  const { el, aria, button, inline, hash, change, toast } = window.reader;
   const courses = window.CATALOG?.courses ?? [];
 
   // ---------- points: the address of a note is its file, that of a section or card adds a number made from its titles ----------
-  const address = (name) => { const [page, ...titles] = name.split(' | '); return titles.length ? `${page}~${hash(titles.join(' | '))}` : page; };
+  const made = new Map();
+  const address = (name) => { if (!made.has(name)) { const [page, ...titles] = name.split(' | '); made.set(name, titles.length ? `${page}~${hash(titles.join(' | '))}` : page); } return made.get(name); };
   const names = new Map(); // address → "page | section | card", as in links.js
   const spots = new Map(); // address → where it stands now: { page, s, c, exam }, once points.js is there
   const file = new Map(courses.flatMap((course) => course.notes.map((note) => [`${course.id}/${note.file}`, { course, note }])));
@@ -113,7 +114,7 @@ window.connect = (root = '', local = {}) => {
   };
 
   // ---------- the reader connects two points, or adds one: a small window that first asks for the other end, then for the reason ----------
-  const later = () => (window.POINTS ? Promise.resolve() : new Promise((ok, no) => document.head.append(el('script', { src: `${root}points.js`, onload: ok, onerror: () => no(new Error('points.js')) }))).then(() => { all = null; found.clear(); }));
+  const later = async () => { if (!window.POINTS) { await bring('points.js'); all = null; found.clear(); } };
   const undo = (words, before) => toast(words, [[say('Undo'), () => change((m) => { for (const [part, key, x] of before) if (x) m[part][key] = x; else delete m[part][key]; })]]);
   const keep = (a, b, why, was) => {
     const key = pair(a, b), before = [['links', key, mine().links[key]], ...(was && was !== key ? [['links', was, mine().links[was]]] : [])];

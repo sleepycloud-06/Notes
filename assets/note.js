@@ -1,17 +1,25 @@
 /* What every note does: text to page, the index, views and progress, answers, search, drawings, math.
    The style menu and dark mode switch come from theme.js. Notes load both files and add no scripts of their own. */
 (async () => {
-  const home = new URL('../index.html', document.currentScript.src).href;
+  const root = new URL('../', document.currentScript.src).href, home = `${root}index.html`;
   const main = document.querySelector('main');
   const text = (node) => node?.textContent.trim() ?? '';
-  const root = home.replace(/index\.html$/, '');
   const [folder, file] = location.pathname.split('/').slice(-2), here = `${folder}/${file}`;
-  const need = (src) => new Promise((done, no) => document.head.append(Object.assign(document.createElement('script'), { src: root + src, onload: done, onerror: no })));
 
+  // A reload and the Back button come back to the line that stood at the top. A browser would remember pixels, but the page grows while it is built.
+  const SPOTS = 'notes-spots', spots = () => { try { return JSON.parse(sessionStorage.getItem(SPOTS)) ?? {}; } catch { return {}; } };
+  const stood = performance.getEntriesByType('navigation')[0]?.type === 'navigate' ? null : spots()[here];
+  history.scrollRestoration = 'manual';
+
+  // Everything is asked for at once. A long note keeps each section in a file of its own, listed in data-parts.
+  const written = main.querySelector('script[type="text/note"]'), files = (written?.dataset.parts ?? '').split(/\s+/).filter(Boolean);
+  const missing = (name, why) => `# ${name}\n## ${say('This section did not load')}\n${why}`;
+  const texts = Promise.all(files.map((name) => fetch(name)
+    .then((r) => (r.ok ? r.text() : missing(name, say('The file {name} is missing.', { name }))))
+    .catch(() => missing(name, say('Long notes only work on the website, not when the file is opened directly.')))));
+  window.bilingual?.of(here);
   // reader.js holds what this page shares with the homepage; catalog.js knows the course and its other notes
-  for (const sheet of ['reader', 'study']) document.head.append(Object.assign(document.createElement('link'), { rel: 'stylesheet', href: `${root}assets/${sheet}.css` }));
-  await Promise.all([need('assets/reader.js'), need('assets/study.js'), need('assets/connect.js'), ...['catalog.js', 'links.js'].map((list) => need(list).catch(() => {}))]);
-  await Promise.all([need('assets/build.js'), need('assets/shell.js')]);
+  await bring('assets/reader.css', 'assets/study.css', 'catalog.js', 'links.js', ...['reader', 'study', 'connect', 'build', 'shell'].map((name) => `assets/${name}.js`)).catch(() => { /* a note also stands without the catalog */ });
   const { el, aria, button, inline, title: named, seal, cover, change, watch, hash, due, study, trim } = window.reader;
   const { search: find, seek, seat, icon, small } = window.shell;
   cover(document.documentElement, folder); // the whole page wears the color of its course
@@ -20,16 +28,10 @@
   const twin = (node, tag = 'span') => (node?.dataset.key ? named(el(tag), node.dataset.key, node.dataset.src, false, node.show) : el(tag, {}, ...(node ? [...node.cloneNode(true).childNodes] : [])));
 
   const build = window.noteBuild(root);
-  let about = '';
-  const written = main.querySelector('script[type="text/note"]');
+  let about = '', source = '';
   if (written) {
-    // a long note keeps each section in a file of its own, listed in data-parts
-    const files = (written.dataset.parts ?? '').split(/\s+/).filter(Boolean);
-    const missing = (name, why) => `# ${name}\n## ${say('This section did not load')}\n${why}`;
-    const parts = await Promise.all(files.map((name) => fetch(name)
-      .then((r) => (r.ok ? r.text() : missing(name, say('The file {name} is missing.', { name }))))
-      .catch(() => missing(name, say('Long notes only work on the website, not when the file is opened directly.')))));
-    const made = await build.pageOf([written.textContent, ...parts].join('\n'), here);
+    source = [written.textContent, ...await texts].join('\n');
+    const made = await build.pageOf(source, here);
     about = made.about;
     main.replaceChildren(...made.page);
     if (window.CHINESE) document.title = sayTitle(made.title);
@@ -149,7 +151,7 @@
     copy.querySelectorAll('svg .f-c').forEach((n) => { n.textContent = 'ℰ'; });
     for (const look of ['data-theme', 'data-plate']) copy.removeAttribute(look);
     copy.dataset.style = 'clear';
-    copy.querySelector('head').append(el('style', { textContent: `${css}\n.shell { display: block; }` }));
+    copy.querySelector('head').append(el('style', { textContent: `${css}\n.shell { display: block; } .rcard { content-visibility: visible; }` }));
     window.reader.download(`${folder}-${file}`, 'text/html', '<!doctype html>\n' + copy.outerHTML);
   };
 
@@ -243,10 +245,10 @@
       if (node) (node.matches('section') ? node.querySelector('.sec-end').before(box) : node.append(box)); else if (id === here) hero.querySelector('.desk').after(box);
       window.reader.math?.(box);
     }
-  });
+  }, ({ links, points, titles }) => [links, points, titles]);
   let view = new URLSearchParams(location.search).get('view') ?? '';
   try { if (!view && document.referrer.includes(`/courses/${folder}/`)) view = sessionStorage.getItem('notes-view') ?? ''; } catch { /* in full */ }
-  const { again: before } = window.reader; // the page was just built in the other language
+  let before = window.reader.again ?? stood; // the page was just built in the other language, or it was here before
   setView(before ? before.view : VIEWS[view] && !location.hash ? view : 'all'); // going through the key points of a course, the next note opens on them too
 
   // questions that did not work out yet, or that are due again
@@ -280,7 +282,10 @@
   page(sections[0]);
   addEventListener('show-node', (e) => ensure(e.detail));
   document.addEventListener('click', (e) => { // before the browser jumps
-    const a = e.target.closest?.('a[href^="#"]'), node = a && document.getElementById(decodeURIComponent(a.hash.slice(1)));
+    const a = e.target.closest?.('a[href*="#"]');
+    if (!a?.hash || a.href.split('#')[0] !== location.href.split('#')[0]) return; // to another page
+    if (a.hash !== location.hash) history.replaceState({ spot: spot() }, ''); // the Back button comes back to this line
+    const node = document.getElementById(decodeURIComponent(a.hash.slice(1)));
     if (node && main.contains(node)) { ensure(node); if (location.hash === a.hash) setTimeout(() => node.scrollIntoView()); }
   }, true);
   small.addEventListener('change', paging);
@@ -346,10 +351,13 @@
     return node || (name ? document.getElementById(name) ?? marking.where(name) ?? null : null);
   };
   // a page still grows while fonts, drawings and formulas arrive: the wanted line is held in place until the reader moves
-  let hold = null;
+  let hold = null, whole = false;
   const stay = (go) => { hold = go; go(); };
-  new ResizeObserver(() => hold?.()).observe(main);
+  new ResizeObserver(() => { hold?.(); if (whole) build.layAll(main); }).observe(main); // another width, or another section on a phone
   for (const move of ['wheel', 'touchmove', 'pointerdown', 'keydown']) addEventListener(move, () => { hold = null; }, { capture: true, passive: true });
+  addEventListener('keydown', (e) => { // the end moves as well, while the last cards are laid out
+    if ((e.key === 'End' || (e.key === 'ArrowDown' && e.metaKey)) && !e.target.closest?.('input, textarea, select, dialog, .pop, .sidebar')) stay(() => scrollTo(0, document.documentElement.scrollHeight));
+  });
   const jump = () => {
     const node = goal();
     if (!node) { if (!location.hash && opened < Date.now() - 1000) { page(sections[0]); scrollTo(0, 0); } return; } // back to the start of the note
@@ -359,7 +367,7 @@
   };
   /** Coming from a search or a list: go on to the very line, and show it for a moment. */
   const arrive = () => {
-    if (window.reader.again) return; // it is where it was
+    if (before) return; // it is where it was
     let words = '';
     try { words = sessionStorage.getItem('notes-find') ?? ''; sessionStorage.removeItem('notes-find'); } catch { /* the card is close enough */ }
     const node = goal();
@@ -369,21 +377,32 @@
     marking.jump(line);
     stay(() => line.scrollIntoView({ block: 'center' }));
   };
-  addEventListener('hashchange', () => { window.reader.again = null; jump(); arrive(); });
-  /** What stands at the top of the screen, for the page that comes back in the other language. */
-  window.reader.spot = () => {
-    const node = [...main.querySelectorAll('.hero, .sechead, [data-p]')].find((n) => n.offsetParent && n.getBoundingClientRect().bottom > 80)?.closest('[id]');
-    return { view: main.dataset.view, ...(node && { id: node.id, y: Math.round(node.getBoundingClientRect().top) }) };
+  addEventListener('hashchange', () => { before = null; if (!back(history.state?.spot)) { jump(); arrive(); } });
+  /** What stands at the top of the screen, for the page that comes back. */
+  const spot = window.reader.spot = () => {
+    const low = (n) => n.offsetParent && n.getBoundingClientRect().bottom > 80;
+    let node;
+    for (const part of [...main.querySelectorAll('.hero, .sechead, .rulesbox, .rcard')].filter(low)) if ((node = part.matches('.rulesbox, .rcard') ? [...part.querySelectorAll('[data-p]')].find(low) : part)) break;
+    node = node?.closest('[id]');
+    return { view: main.dataset.view, ...(node && { id: node.id, y: node.getBoundingClientRect().top }) };
   };
-  const same = document.getElementById(before?.id ?? '');
-  if (same) { ensure(same); stay(() => scrollBy({ top: same.getBoundingClientRect().top - before.y, behavior: 'instant' })); } else if (!before) jump();
-  const done = () => { arrive(); document.documentElement.dataset.drawn = 'yes'; };
-  const spots = [...main.querySelectorAll('[data-draw]')];
-  if (!spots.length) done();
-  else {
-    build.draw(spots).then(done);
-  }
-
-  build.math(document.body, () => marking.repaint());
-  window.reader.math = (node) => build.math(node, () => marking.repaint()); // for titles and notes the reader writes later
+  const keepSpot = () => { try { sessionStorage.setItem(SPOTS, JSON.stringify({ ...spots(), [here]: spot() })); } catch { /* then it starts at the top */ } };
+  addEventListener('pagehide', keepSpot);
+  document.addEventListener('visibilitychange', () => document.hidden && keepSpot()); // a phone may drop the tab
+  const back = (to) => { // that line comes back to where it stood
+    const node = document.getElementById(to?.id ?? '');
+    if (!node) return null;
+    if (main.dataset.view !== to.view) setView(to.view);
+    if (node === main) page(sections[0]); else ensure(node);
+    stay(() => scrollBy({ top: node.getBoundingClientRect().top - to.y, behavior: 'instant' }));
+    return node;
+  };
+  const same = back(before);
+  if (!same) jump();
+  addEventListener('pageshow', (e) => { if (e.persisted) back(spots()[here]); }); // Safari shows the page as it was left, but from the top
+  const aim = same ?? goal(), first = aim?.closest('.rcard') ?? aim; // what stands on the screen is finished first
+  const pictures = build.draw(main, first).then(() => { arrive(); document.documentElement.dataset.drawn = 'yes'; });
+  const formulas = (/\\[([]/.test(source) ? Promise.resolve() : pictures).finally(() => build.math(document.body, marking.repaint, first)); // where only a connection has a formula, KaTeX waits for the drawings
+  Promise.allSettled([pictures, formulas]).then(() => { whole = true; build.layAll(main); });
+  window.reader.math = (node) => build.math(node, marking.repaint); // for titles and notes the reader writes later
 })();

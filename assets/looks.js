@@ -134,11 +134,11 @@ window.looks = (easel) => {
   };
   const press = (act) => { const was = pen.globalCompositeOperation; pen.globalCompositeOperation = easel.dark ? 'screen' : 'multiply'; act(); pen.globalCompositeOperation = was; };
   const waves = {
-    land(area, { c, at: [x, y], k }) { const { page, p1, p2 } = easel.ink; pen.fillStyle = pen.strokeStyle = solid(page, c.fill, .08); area(15); pen.fillStyle = pen.strokeStyle = dots(tone(page, c.fill, .42), { x, y }); area(15); },
+    land(area, { c, at: [x, y] }) { const { page } = easel.ink; pen.fillStyle = pen.strokeStyle = solid(page, c.fill, .08); area(15); pen.fillStyle = pen.strokeStyle = dots(tone(page, c.fill, .42), { x, y }); area(15); },
     path(points, { c, s }) { trace(points); stroke(rgba(c.fill, .8), 2 * s); },
     line(way, how) { curve(way); press(() => link(way, how, how.wide * 1.15)); },
     petal(x, y, r, { c, full, wait: due }) { circle(x, y, r); fill(rgba(full ? c.fill : easel.ink.page)); if (!full) stroke(rgba(c.fill), max(.8, r * .3)); if (due) wait(r); },
-    disc(x, y, r, { c, no, k }) { const other = tone(easel.ink.p1, easel.ink.p2, abs(c.fill[0] - easel.ink.p2[0]) < 60 ? 0 : 1); circle(x + r * .2, y + r * .16, r); press(() => fill(rgba(other, .55))); circle(x, y, r); fill(rgba(c.fill)); count(x, y, r * 1.12, no, rgba(c.on)); },
+    disc(x, y, r, { c, no }) { const other = tone(easel.ink.p1, easel.ink.p2, abs(c.fill[0] - easel.ink.p2[0]) < 60 ? 0 : 1); circle(x + r * .2, y + r * .16, r); press(() => fill(rgba(other, .55))); circle(x, y, r); fill(rgba(c.fill)); count(x, y, r * 1.12, no, rgba(c.on)); },
   };
 
   // ---------- Hills: mountains in malachite and azurite that fade into the silk, notes are seals ----------

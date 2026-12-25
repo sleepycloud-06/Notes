@@ -160,7 +160,11 @@ window.noteBuild = (root) => {
   /** The page of a note in the language of the site. In Chinese it is built twice, because everything the reader adds is tied to the
       English words: every paragraph and every question of the Chinese page knows them from the English one. */
   async function pageOf(source, here) {
+    const molecules = /^\s*!draw /m.test(source);
+    if (molecules) bring('assets/draw.js').catch(() => {}); // asked for now, so it is there when the page stands
+    if (/\\[([]/.test(source)) tex().catch(() => {});
     const said = await window.bilingual?.of(here), made = compose(source, here, said);
+    if (molecules) made.page.forEach(sizes);
     if (!said) return made;
     const { BLOCKS, wordsOf } = window.reader, all = (page, what) => page.flatMap((n) => [...n.querySelectorAll(what)]), twin = compose(source, here).page;
     const [blocks, questions] = [BLOCKS, '.q'].map((what) => all(twin, what));
@@ -204,28 +208,67 @@ window.noteBuild = (root) => {
     reveal.addEventListener('click', () => show(answer.hidden));
   };
 
+  // ---------- drawings and formulas are finished in small steps, so that the page can be read and used meanwhile ----------
+  const pause = () => new Promise((go) => { const { port1, port2 } = new MessageChannel(); port1.onmessage = go; port2.postMessage(0); }); // a timer would wait longer, above all in a tab at the back
+  /** Does `work` for each of the nodes, beginning with `first` and what follows it. The first step is longer: it fills the screen. */
+  const inSteps = async (nodes, work, first = null) => {
+    const k = first ? nodes.findIndex((n) => n === first || first.contains(n) || first.compareDocumentPosition(n) & 4) : 0;
+    let end = performance.now() + 50;
+    for (const node of k > 0 ? [...nodes.slice(k), ...nodes.slice(0, k)] : nodes) {
+      if (performance.now() > end) { await pause(); end = performance.now() + 12; }
+      await work(node);
+    }
+  };
+
+  // ---------- cards far from the screen are skipped at first (note.css) and have a guessed height ----------
+  const laid = new WeakMap(), waiting = new Set();
+  let near = null; // the cards of this moment; null when nothing is left to do
+  const lay = (time) => {
+    near.forEach((card) => card.classList.remove('near'));
+    near = [];
+    for (const card of waiting) {
+      if (near.length && time.timeRemaining() < 8) break; // one at least
+      waiting.delete(card);
+      const wide = card.offsetWidth; // 0: it stands in another view, or a phone shows another section
+      if (!wide || laid.get(card) === wide) continue;
+      laid.set(card, wide);
+      if (card.firstElementChild?.checkVisibility?.({ contentVisibilityAuto: true }) === false) { card.classList.add('near'); near.push(card); void card.offsetHeight; }
+    }
+    if (near.length || waiting.size) requestAnimationFrame(() => requestAnimationFrame(() => requestIdleCallback(lay))); else near = null; // two frames: `fits` below measures the formulas in the second
+  };
+  /** Lays the cards of a finished page out once, whenever the browser has nothing else to do. From then on the scrollbar and a printed page
+      are exact, and scrolling has less to do. */
+  const layAll = (node) => {
+    if (!CSS.supports('overflow-anchor', 'auto') || !window.requestIdleCallback) return again(node); // Safari skips no cards
+    const cards = [...node.querySelectorAll('.rcard')], next = cards.findIndex((card) => card.getBoundingClientRect().bottom > 0);
+    for (const card of [...cards.splice(Math.max(0, next)), ...cards]) waiting.add(card); // first what comes next for the reader
+    if (!near) { near = []; requestIdleCallback(lay); }
+  };
+  /** Safari measures the labels of a red card before their letters have arrived, and not again. So these lists are set up a second time, once. */
+  const again = (node) => {
+    const lists = [...node.querySelectorAll('.rv dl')].filter((dl) => !laid.has(dl)), show = (how) => lists.forEach((dl) => { dl.style.display = how; });
+    lists.forEach((dl) => laid.set(dl, 0));
+    if (lists.length) document.fonts.ready.then(() => { show('none'); void getComputedStyle(lists[0]).display; show(''); });
+  };
+
   // ---------- drawings, from their descriptions ----------
-  let drawer;
   /** Draws what is not drawn yet. `spots` are the places, or a node that holds them. */
-  async function draw(spots) {
+  async function draw(spots, first) {
     spots = [...(spots.querySelectorAll ? spots.querySelectorAll('[data-draw]') : spots)].filter((s) => !s.dataset.drawn);
     if (!spots.length) return;
-    await (drawer ??= new Promise((ok, no) => document.head.append(Object.assign(document.createElement('script'), { src: `${root}assets/draw.js`, onload: ok, onerror: no }))));
-    let count = 0, figure = null, lines, before;
-    for (const spot of spots) {
+    await bring('assets/draw.js');
+    let figure = null, lines, before;
+    await inSteps(spots, async (spot) => {
       if (spot.parentElement.parentElement !== figure) { figure = spot.parentElement.parentElement; lines = [...figure.querySelectorAll('[data-draw]')].map((s) => s.dataset.draw); before = []; }
       spot.dataset.drawn = 'yes';
-      drawFigure.placed = [];
-      try { spot.innerHTML = await drawFigure(spot.dataset.draw, { lines, before }); before = [...drawFigure.placed, ...before]; } catch (e) {
+      try { const { svg, placed } = await drawFigure(spot.dataset.draw, { lines, before }); spot.innerHTML = svg; sizes(spot); before = [...placed, ...before]; } catch (e) {
         spot.append(el('p', { className: 'copynote', textContent: say('This drawing did not work: {why}. ({code})', { why: e.message, code: spot.dataset.draw }) }));
       }
-      if (++count % 8 === 0) await new Promise((next) => setTimeout(next)); // let the page breathe
-    }
-    drawFigure.save();
-    sizes(document);
+    }, first);
   }
-  /** On a phone a wide drawing scrolls sideways instead of shrinking until its labels cannot be read. */
-  const sizes = (node) => node.querySelectorAll('.fig svg[width], .qfig svg[width]').forEach((svg) => { svg.style.minWidth = `min(${Math.round(svg.getAttribute('width') * 0.84)}px, var(--fig, 0px))`; });
+  /** On a phone a wide drawing scrolls sideways instead of shrinking until its labels cannot be read. A note without molecules has larger
+      labels: there it shrinks and stays whole. */
+  const sizes = (node) => node.querySelectorAll(':is(.fig, .qfig) svg[width]').forEach((svg) => { svg.style.minWidth = `min(${Math.round(svg.getAttribute('width') * 0.84)}px, var(--fig, 0px))`; });
 
   // ---------- the labels in a drawing, in the letters of the formulas ----------
   // A drawing writes variables in italics and vectors in bold. In a note with formulas they get the same letters as there, and so do the
@@ -283,10 +326,10 @@ window.noteBuild = (root) => {
       [last, dx, was] = [at, then, left ? '' : same];
     }
   };
-  const relabelAll = (node) => node.querySelectorAll('svg[data-greek]:not([data-set])').forEach((svg) => {
+  const PLAINLY = 'svg[data-greek]:not([data-set])', relabelAll = (svg) => {
     svg.dataset.set = 'yes';
     svg.querySelectorAll('text').forEach((text) => relabel(text, parseFloat(text.closest('[font-size]')?.getAttribute('font-size') ?? 16), svg.dataset.greek));
-  });
+  };
 
   // ---------- math: TeX between \( \) or \[ \], drawn by KaTeX (needs a connection) ----------
   const solid = (tex) => { // on a phone, a line of a long formula ends after = or + and not inside brackets or a product
@@ -297,7 +340,10 @@ window.noteBuild = (root) => {
     });
   };
   const TEX = { delimiters: [{ left: '\\[', right: '\\]', display: true }, { left: '\\(', right: '\\)', display: false }], throwOnError: false, preProcess: solid };
+  const settled = new WeakSet();
   const settle = (math) => {
+    if (settled.has(math)) return;
+    settled.add(math);
     const parts = math.querySelectorAll('.katex-html > .katex-base');
     if (!parts.length || math.closest('.katex-display')) return;
     math.classList.toggle('long', math.querySelector('.katex-html').textContent.length > 15); // only these may break on a phone
@@ -321,18 +367,22 @@ window.noteBuild = (root) => {
   const FITS = '.rv dl:has(.katex), .katex-display';
   const fit = (nodes) => { nodes.forEach((node) => node.classList.remove('tight')); nodes.filter(wide).forEach((node) => node.classList.add('tight')); };
   const fits = new ResizeObserver((all) => requestAnimationFrame(() => fit(all.map((x) => x.target))));
-  let katex;
-  /** Draws the formulas in a node. What it returns can be waited for. */
-  const math = async (node, after = () => {}) => {
-    if (!/\\[([]/.test(node.textContent) && !node.querySelector('svg[data-greek]:not([data-set])')) return;
-    const cdn = window.reader.KATEX;
-    const load = (src) => new Promise((ok, no) => document.head.append(el('script', { src: cdn + src, onload: ok, onerror: no })));
-    if (!katex) {
-      document.head.append(el('link', { rel: 'stylesheet', href: cdn + 'katex.min.css' }));
-      katex = load('katex.min.js').then(() => load('contrib/auto-render.min.js'));
-    }
-    await katex.then(() => { renderMathInElement(node, TEX); node.querySelectorAll('span > .katex').forEach(settle); relabelAll(node); node.querySelectorAll(FITS).forEach((x) => fits.observe(x)); after(); })
-      .catch(() => console.warn('KaTeX did not load, so formulas show as TeX.'));
+  const tex = () => bring(...['katex.min.css', 'katex.min.js', 'contrib/auto-render.min.js'].map((name) => window.reader.KATEX + name));
+  const typeset = (node, cards = true) => { // `cards`: also those inside
+    const each = (what, work) => node.querySelectorAll(what).forEach((n) => (cards || !n.closest('.rcard')) && work(n));
+    renderMathInElement(node, cards ? TEX : { ...TEX, ignoredClasses: ['rcard'] });
+    each('span > .katex', settle);
+    each(PLAINLY, relabelAll);
+    each(FITS, (n) => fits.observe(n));
+  };
+  const formulas = (node) => /\\[([]/.test(node.textContent) || !!node.querySelector(PLAINLY);
+  /** Draws the formulas in a node; in a whole page card by card, beginning with `first`. `after` is told what is done. What it returns can be waited for. */
+  const math = async (node, after = () => {}, first) => {
+    if (!formulas(node)) return;
+    try { await tex(); } catch { return console.warn('KaTeX did not load, so formulas show as TeX.'); }
+    const page = node === document.body, work = (n, all) => { typeset(n, all); after(n); };
+    work(node, !page);
+    if (page) await inSteps([...node.querySelectorAll('.rcard')].filter(formulas), (card) => work(card), first);
   };
   // ---------- the text of a whole note, from its page and its section files ----------
   const load = async (page) => {
@@ -355,5 +405,5 @@ window.noteBuild = (root) => {
     }
     return ready.get(page);
   };
-  return { pageOf, answers, draw, sizes, math, fit: (node) => fit([...node.querySelectorAll(FITS)]), load, whole };
+  return { pageOf, answers, draw, math, layAll, fit: (node) => fit([...node.querySelectorAll(FITS)]), load, whole };
 };

@@ -4,7 +4,7 @@
    of a list, a cell of a table, a label of a drawing. So the Chinese knows nothing about how a page is built, and a text that has none
    yet stays English. tools/zh.py cuts the notes in the same way and finds what is missing. */
 window.bilingual = (() => {
-  const root = new URL('../', document.currentScript.src).href, notes = new Map();
+  const root = new URL('../', document.currentScript.src).href, notes = new Map(), here = new Map(); // what was asked for, and what is there
   /** The pairs of a file, English → Chinese. A line that starts with // is a remark. */
   const read = (text) => {
     const pairs = new Map();
@@ -21,11 +21,15 @@ window.bilingual = (() => {
       notes.set(page, fetch(`${root}courses/${course}/zh/${file.replace(/\.html$/, '.txt')}`).then((r) => (r.ok ? r.text() : ''), () => '').then((text) => {
         const pairs = read(text), titles = (window.TITLES ??= {});
         for (const [english, chinese] of pairs) if (own || !(english in titles)) titles[english] = chinese;
+        here.set(page, pairs);
         return pairs;
       }));
     }
     return notes.get(page);
   };
+
+  /** The Chinese of a heading in its own note. In another note the same English may mean something else: Polarization is 偏振 or 极化强度. */
+  const heading = (page, words) => here.get(page)?.get(words);
 
   // ---------- the words in a drawing ----------
   /** In one that is written as SVG or HTML: its labels, and what stands below it. */
@@ -70,5 +74,5 @@ window.bilingual = (() => {
     if (!spoken.has(page)) spoken.set(page, [...await of(page)].map(([english, chinese]) => [say(english).toLowerCase(), chinese]));
     return start.length > 1 ? spoken.get(page).find(([english]) => english.startsWith(start))?.[1] ?? '' : '';
   };
-  return { of, labels, drawing, lines, recall };
+  return { of, heading, labels, drawing, lines, recall };
 })();

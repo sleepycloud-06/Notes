@@ -22,10 +22,10 @@ If the owner asks for a new style instead of a note, go to "Adding a style".
 | `courses/<course-id>/zh/<note>.txt` | The Chinese of a note, text by text (see "English and Chinese") |
 | `catalog.js` | The courses and notes the homepage lists, in this order. The format is explained at the top of the file. |
 | `links.js` | What belongs together in different courses, and why (see "The knowledge map") |
-| `outline.js`, `points.js`, `titles.js` | The sections of every note for the progress squares on the homepage, its cards for the knowledge map, and the Chinese of all titles. `tools/check.py` writes them. Never edit them by hand. |
-| `tools/check.py` | Checks every note and its Chinese, the catalog, the connections, the styles and the Chinese words of the site, and updates the three files above (Python; also checks structures if RDKit is installed) |
+| `outline.js`, `points.js`, `titles.js`, `structures.json` | The sections of every note for the progress squares on the homepage, its cards for the knowledge map, the Chinese of all titles, and how every structure lies. `tools/check.py` writes them. Never edit them by hand. |
+| `tools/check.py` | Checks every note and its Chinese, the catalog, the connections, the styles and the Chinese words of the site, and updates the four files above (Python; structures need RDKit: `pip install rdkit`) |
 | `tools/zh.py` | Lists the texts of a note that have no Chinese yet, ready to be filled in |
-| `tools/stereo.py` | Part of the check: whether R, S, *cis*, *trans*, *meso* and the wedges of a scheme are true |
+| `tools/stereo.py`, `tools/layouts.py` | Parts of the check: whether R, S, *cis*, *trans*, *meso* and the wedges of a scheme are true, and where the atoms of a structure lie |
 | `tools/cage.py` | Gives the places for a cage such as norbornene, which is drawn in perspective |
 | `tools/structures.py` | The older way to draw a scheme, which gives an SVG file. Notes use `!draw` now. |
 | `labs/<course-id>/` | Programs that belong to a course, and in `expected/` what they printed (so far for Computational Chemistry) |
@@ -54,7 +54,7 @@ A new note in one of these courses follows the same book, the same codes and the
 6. Connect the note with the other courses in `links.js` (see "The knowledge map").
 7. When the English is finished and checked, write the Chinese of the note (see "English and Chinese").
 8. Run `python3 tools/check.py` and look at the page in both languages, on a wide screen and on a phone. For this, start `python3 -m http.server` in the repo and open `http://localhost:8000/courses/<course-id>/<note>.html`. Opened as a file, a page does not find its section files. In a browser that you control, the choices are in `localStorage`: `notes-lang` is `zh` or `en`, `notes-theme` is `dark` or `light`, and `notes-style` is the id of a style. If you cannot run code, use the checklist at the end.
-9. Commit the note, its Chinese, `catalog.js`, `links.js`, `outline.js`, `points.js` and `titles.js` together: `Add <course>: <title>`. If you cannot run code, leave the last three as they are; the site still works, and the next check brings them up to date. Then `git pull --rebase`, run the check again if something came in, and push to `main`. GitHub builds the site from it in about a minute.
+9. Commit the note, its Chinese, `catalog.js`, `links.js`, `outline.js`, `points.js`, `titles.js` and `structures.json` together: `Add <course>: <title>`. If you cannot run code, leave the last four as they are; the site still works, and the next check brings them up to date. Then `git pull --rebase`, run the check again if something came in, and push to `main`. GitHub builds the site from it in about a minute.
 10. Tell the owner what the note covers, what you left out, and anything in the materials that looked wrong or unclear. Say "checked" only about what you really checked.
 
 In a big job, such as a whole course, finish, check and push one note after the other. Then the owner can already read the first ones, and nothing is lost if your session ends.
@@ -243,10 +243,9 @@ The owner switches styles in the settings of any page. A style changes the lette
 2. Set what else should differ from Clear: letters, corners, sizes. The names are at the top of `assets/note.css`, and `assets/styles/atlas.css` is an example. Load fonts with `@import` from Google Fonts, and end each list of fonts with Chinese ones. Drawings keep their own letters, because `draw.js` knows how wide those are.
 3. Draw a picture, if the style wants one: a function in `PICTURES` in `assets/plates.js` that returns SVG in the colors `--p0` to `--p6`. It is 1200 wide and 400 high, or 240 high in a low band, where it goes on to the left as far as `x0`. Titles stand on the left half, so keep that quiet. Every course gets its own version.
 4. Add the id, the name and the picture to the list at the top of `assets/theme.js`, and the Chinese name to `assets/zh.js`. The first style is the default, so add new ones at the end unless the owner wants a new default. The knowledge map takes the colors of the style by itself. If it should also have shapes of its own, give it brushes in `assets/looks.js`, under the name of the picture.
-5. Raise the number after `?v=` everywhere in `index.html`, `study.html` and `map.html`, so that browsers load the new files.
-6. Run `python3 tools/check.py`. It finds missing colors and text that is hard to read.
-7. Look at the homepage, the page of a course, `study.html#exam`, `map.html`, `courses/_template/note.html` and the settings, in light and in dark, on a wide screen and on a phone.
-8. Commit all of it together: `Add style: <name>`.
+5. Run `python3 tools/check.py`. It finds missing colors and text that is hard to read.
+6. Look at the homepage, the page of a course, `study.html#exam`, `map.html`, `courses/_template/note.html` and the settings, in light and in dark, on a wide screen and on a phone.
+7. Commit all of it together: `Add style: <name>`.
 
 The file of a style loads before those of the pages, so a rule that should win over one of theirs needs one more bracket: `[data-style="dusk"][data-plate] .cover`, not `[data-style="dusk"] .cover`.
 
@@ -302,8 +301,9 @@ Only do this when the owner asks for it. Nothing has to be built: GitHub shows t
 - Write every word that the site says as `say('English words')`, with `{names}` for what is filled in, and `plural(n, 'question')` for a number of things. Add the Chinese to `assets/zh.js`. `tools/check.py` finds what is missing.
 - The intro under Help in the settings (`assets/help.js`) tells how to study a chapter and what each page is for. If you change one of these things, change its words there as well.
 - The key points of a course can be printed (`study.html#print/<course-id>`). `assets/paper.js` fills every page itself, in two columns, because browsers cut through lines and drawings at the end of a page. The sizes are under `.paper` in `assets/study.css`. If you change them, or how a red card is built, print a whole course in Chrome and in Safari: every page must carry its own number at the top.
-- Raise the number after `?v=` everywhere in `index.html`, `study.html` and `map.html`, so that browsers load the new files.
-- Add a new file to the list at the top of `assets/study.js` as well. It names what is kept for reading without a connection.
+- `sw.js` stands between every page and the network. While nothing new is published, a visit asks GitHub only for the page itself, and the browser has the rest. After a push, the first click or reload brings everything new. So no file needs a number behind its name, and the `?v=14` in `index.html`, `study.html` and `map.html` can stay as it is.
+- **Keep it quick.** What is needed only later comes with `await bring('assets/search.js')`, the one loader of the whole site (in `assets/theme.js`). What goes through a whole note works in small steps, beginning with what is on the screen (`inSteps()` in `assets/build.js`). Cards far from the screen are skipped at first (`.rcard` in `assets/note.css`) and laid out one after the other when the browser has nothing else to do (`layAll()` in `assets/build.js`), so do not measure all of them at once.
+- Add a new file to the list at the top of `assets/study.js` as well. It names what is kept for reading without a connection. `tools/check.py` says when one is missing there, and, if Node is installed, when a script cannot be read.
 - Look at the result in both languages, in light and in dark, on a wide screen and on a phone, and in more than one style.
 
 ## What the owner adds, and sync

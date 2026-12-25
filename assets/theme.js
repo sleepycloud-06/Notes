@@ -46,14 +46,31 @@ const STYLES = {
   window.say = (words, fill) => { const said = window.CHINESE?.[words] ?? words; return fill ? said.replace(/\{(\w+)\}/g, (_, name) => fill[name]) : said; };
   /** A heading of a note. Those that all notes share, such as Check yourself, stand in zh.js with a # in front, the others in titles.js.
       The Chinese beside an English one, as in "Wave equation · 波动方程", shows only while the site is in Chinese. `aside` is what
-      stands next to a heading, and may be nothing but Chinese. */
-  window.sayTitle = (words, aside = false) => {
-    if (window.CHINESE) return window.CHINESE[`# ${words}`] ?? window.TITLES?.[words] ?? words;
+      stands next to a heading, and may be nothing but Chinese. `page`: the note it stands in, whose own Chinese comes first. */
+  window.sayTitle = (words, aside = false, page = '') => {
+    if (window.CHINESE) return window.CHINESE[`# ${words}`] ?? window.bilingual?.heading(page, words) ?? window.TITLES?.[words] ?? words;
     const english = words.split(' · ').filter((part) => !/[\u3400-\u9fff]/.test(part)).join(' · ');
     return english || (aside ? '' : words);
   };
   /** How many of something: "1 question", "3 questions", "3 道题". */
   window.plural = (n, word) => (window.CHINESE ? say(`{n} ${word}`, { n }) : `${n} ${word}${n === 1 ? '' : 's'}`);
+
+  // ---------- what is needed later: every script loads its files in this one way ----------
+  const brought = new Map(), NUMBER = '?v=14'; // in December 2026 some browsers still had older scripts in their memory; it can stay as it is
+  /** Loads scripts and stylesheets: files of the site, such as 'assets/search.js', or whole addresses. They come at the same time, and
+      several scripts run in the order given. Each file loads only once, but one that failed can be asked for again. */
+  window.bring = async (...files) => {
+    const all = files.map((name) => {
+      const url = name.startsWith('https:') ? name : new URL(`../${name}${NUMBER}`, file).href, sheet = /\.css\b/.test(url);
+      if (!brought.has(url)) brought.set(url, new Promise((ok, no) => {
+        const node = Object.assign(document.createElement(sheet ? 'link' : 'script'), sheet ? { rel: 'stylesheet', href: url } : { src: url, async: files.length === 1 }, { onload: ok, onerror: () => { node.remove(); brought.delete(url); no(new Error(name)); } });
+        document.head.append(node);
+      }));
+      return brought.get(url);
+    });
+    const failed = (await Promise.allSettled(all)).find((x) => x.reason);
+    if (failed) throw failed.reason;
+  };
 
   // ---------- light and dark ----------
   const shade = () => {
@@ -63,7 +80,7 @@ const STYLES = {
   };
 
   // ---------- styles: a stylesheet speaks only for the pages and pictures that wear its style, so those that were loaded stay ----------
-  const beside = (name) => new URL(name + new URL(file).search, file).href; // with the version of this file, if it has one
+  const beside = (name) => new URL(name, file).href;
   const sheet = (id) => beside(`styles/${id}.css`);
   const loaded = new Map();
   const load = (id) => {
@@ -91,8 +108,7 @@ const STYLES = {
   };
 
   // ---------- pictures ----------
-  let drawing;
-  const plates = () => (drawing ??= new Promise((ok, no) => document.head.append(Object.assign(document.createElement('script'), { src: beside('plates.js'), onload: () => ok(window.plates), onerror: () => { drawing = null; no(new Error('plates.js')); } }))));
+  const plates = () => bring('assets/plates.js').then(() => window.plates);
   const paint = (node) => {
     const name = root.dataset.plate ?? '', now = `${name} ${node.dataset.course}`;
     if (node.dataset.now === now || !node.offsetParent) return; // what is hidden waits until it shows
@@ -122,7 +138,7 @@ const STYLES = {
   put();
   document.write(`<link rel="stylesheet" class="style-sheet" href="${sheet(style)}">`); // written, not added, so the page waits for it
   loaded.set(style, Promise.resolve());
-  if (lang === 'zh') { root.lang = 'zh-CN'; for (const name of ['zh.js', '../titles.js', 'bilingual.js']) document.write(`<script src="${beside(name)}"><\/script>`); }
+  if (lang === 'zh') { root.lang = 'zh-CN'; for (const name of ['zh.js', '../titles.js', 'bilingual.js']) document.write(`<script src="${beside(name + NUMBER)}"><\/script>`); }
 
   const refresh = () => { recall(); shade(); fit(); wear(); };
   system.addEventListener('change', shade);

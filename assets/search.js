@@ -4,14 +4,15 @@ window.noteSearch = ({ input, out, root = '', first = '', busy = () => {} }) => 
   const { el, inline } = window.reader;
   const notes = (window.CATALOG?.courses ?? []).flatMap((course) => course.notes.map((note) => ({ course, note, page: `${course.id}/${note.file}`, cards: null })))
     .sort((a, b) => (b.course.id === first) - (a.course.id === first));
-  /** Letters as they are compared: small, without accents and apostrophes, one kind of epsilon and dash. `map` leads back to the original. */
+  /** Letters as they are compared: small, without accents and apostrophes, one kind of epsilon and dash. (Of a Σ at the end of a word toLowerCase would make a ς.) */
+  const lower = (s) => s.replace(/Σ/g, 'σ').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f'’‘`´]/g, '').replace(/[–—−]/g, '-');
+  /** The same letter by letter: `map` leads back to the original. */
   const fold = (s) => {
     let low = '';
     const map = [];
-    for (let i = 0; i < s.length; i++) for (const c of s[i].toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f'’‘`´]/g, '').replace(/ϵ/g, 'ε').replace(/ϕ/g, 'φ').replace(/[–—−]/g, '-')) { low += c; map.push(i); }
+    for (let i = 0; i < s.length; i++) for (const c of lower(s[i])) { low += c; map.push(i); }
     return { low, map };
   };
-  const lower = (s) => fold(s).low;
   const SIGNS = { alpha: 'α', beta: 'β', gamma: 'γ', delta: 'δ', epsilon: 'ε', varepsilon: 'ε', eta: 'η', theta: 'θ', kappa: 'κ', lambda: 'λ', mu: 'μ', nu: 'ν', pi: 'π', rho: 'ρ', sigma: 'σ', tau: 'τ', phi: 'φ', varphi: 'φ', chi: 'χ', psi: 'ψ', omega: 'ω', Gamma: 'Γ', Delta: 'Δ', Phi: 'Φ', Psi: 'Ψ', Omega: 'Ω', nabla: '∇', partial: '∂', int: '∫', oint: '∮', sum: 'Σ', cdot: '·', times: '×', infty: '∞', approx: '≈', pm: '±', to: '→', le: '≤', ge: '≥', hbar: 'ħ', ell: 'ℓ' };
   const tex = (s) => s.replace(/\\(?:text|mathrm|mathbf|operatorname|vec|hat|bar)\{([^{}]*)\}/g, '$1').replace(/\\frac\{([^{}]*)\}\{([^{}]*)\}/g, '$1/$2').replace(/\\([a-zA-Z]+) ?/g, (_, name) => SIGNS[name] ?? ' ').replace(/[\\{}]/g, '');
   /** What a line says, without its markup: S_N2 is found as SN2, {H2O} as H2O. */
@@ -25,7 +26,7 @@ window.noteSearch = ({ input, out, root = '', first = '', busy = () => {} }) => 
     let sec = 0, card = 0, section = '', name = '', dashes = 0, markup = false;
     /** `join` puts the texts of a line together, such as the cells of a table. */
     const add = (texts, head = 0, join = '') => {
-      const [english, p] = [texts, texts.map(tr)].map((list) => plain(list.join(join)));
+      const english = plain(texts.join(join)), p = said ? plain(texts.map(tr).join(join)) : english;
       if (p) found.push({ id: card ? `s${sec}-c${card}` : sec ? `s${sec}` : '', section, name, text: p, low: lower(p === english ? p : `${p} ${english}`), head });
     };
     for (const raw of said?.size ? window.bilingual.lines(source) : source.split(/\r?\n/)) {
@@ -52,10 +53,10 @@ window.noteSearch = ({ input, out, root = '', first = '', busy = () => {} }) => 
   const text = (url) => fetch(url).then((r) => (r.ok ? r.text() : ''));
   async function read(item) {
     try {
-      const base = `${root}courses/${item.course.id}/`, page = await text(base + item.note.file);
+      const base = `${root}courses/${item.course.id}/`, said = window.bilingual?.of(item.page), page = await text(base + item.note.file);
       const [, parts = '', own = ''] = /<script type="text\/note"(?: data-parts="([^"]*)")?[^>]*>([\s\S]*?)<\/script>/.exec(page) ?? [];
       const files = await Promise.all(parts.split(/\s+/).filter(Boolean).map((name) => text(base + name)));
-      item.cards = cut([own, ...files].join('\n'), await window.bilingual?.of(item.page));
+      item.cards = cut([own, ...files].join('\n'), await said);
     } catch { item.cards = []; }
     loaded++;
     clearTimeout(timer);
@@ -66,7 +67,7 @@ window.noteSearch = ({ input, out, root = '', first = '', busy = () => {} }) => 
     started = true;
     const queue = [...notes];
     const next = async () => { for (let item; (item = queue.shift());) await read(item); };
-    for (let i = 0; i < 6; i++) next();
+    for (let i = 0; i < 12; i++) next();
   }
 
   /** The part of a line around the first hit, with every hit marked. */

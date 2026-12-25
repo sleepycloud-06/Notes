@@ -6,7 +6,8 @@
 window.reader = (() => {
   const el = (tag, props = {}, ...kids) => { const node = Object.assign(document.createElement(tag), props); node.append(...kids); return node; };
   const aria = (node, roles) => { for (const [k, v] of Object.entries(roles)) node.setAttribute(k === 'role' ? k : `aria-${k}`, v); return node; };
-  const KATEX = 'https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/', RDKIT = 'https://cdn.jsdelivr.net/npm/@rdkit/rdkit@2026.9.3/dist/'; // formulas and structures
+  const KATEX = 'https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/'; // draws the formulas
+  const MOVED = new URL('moved.json', document.currentScript.src); // see annotate()
   const button = (label, onclick, className = '') => el('button', { type: 'button', className, onclick }, label);
   const picture = (shape) => el('span', { className: 'ico', innerHTML: `<svg viewBox="0 0 24 24" aria-hidden="true">${shape}</svg>` });
 
@@ -179,7 +180,7 @@ window.reader = (() => {
   /** The key under which the reader's own title is kept, also if a small letter of the original has since become a capital. */
   const kept = (key) => (key in mine.titles ? key : Object.keys(mine.titles).find((k) => k.toLowerCase() === key.toLowerCase()) ?? key);
   const paintTitle = (node) => {
-    const own = mine.titles[kept(node.dataset.key)], now = own ?? sayTitle(node.dataset.src, node.matches('.sub, .sec-tag'));
+    const { key, src } = node.dataset, own = mine.titles[kept(key)], now = own ?? sayTitle(src, node.matches('.sub, .sec-tag'), key.split('|')[0]);
     node.toggleAttribute('data-own', own !== undefined);
     if (node.dataset.now === now) return;
     node.dataset.now = now;
@@ -212,9 +213,15 @@ window.reader = (() => {
     document.querySelectorAll('[data-key]').forEach(paintTitle);
     document.querySelectorAll('[data-icon]').forEach(paintIcon);
     document.querySelectorAll('[data-book]').forEach(paintCover);
-    painters.forEach((paint) => paint(mine));
+    painters.forEach((look) => look());
   };
-  const watch = (paint) => { painters.push(paint); paint(mine); };
+  /** Paints something now, and again after every change. `from` names the parts of `mine` it is made of: while they are the same, it stays as it is. */
+  const watch = (paint, from) => {
+    let was = null;
+    const look = () => { const now = from && JSON.stringify(from(mine)); if (from && now === was) return; was = now; paint(mine); };
+    painters.push(look);
+    look();
+  };
   const refresh = () => { load(); repaint(); };
   addEventListener('storage', (e) => (e.key === KEY || e.key === null) && refresh());
   addEventListener('pageshow', (e) => e.persisted && refresh());
@@ -252,9 +259,9 @@ window.reader = (() => {
 
   // ---------- editing titles and icons ----------
   function editTitle(node) {
-    const { src } = node.dataset, key = kept(node.dataset.key), put = (text) => change((m) => { if (text && text !== src && text !== sayTitle(src)) m.titles[key] = text; else delete m.titles[key]; });
+    const { src } = node.dataset, key = kept(node.dataset.key), said = sayTitle(src, false, key.split('|')[0]), put = (text) => change((m) => { if (text && text !== src && text !== said) m.titles[key] = text; else delete m.titles[key]; });
     ask({
-      near: node, label: say('Change this title'), value: mine.titles[key] ?? sayTitle(src), rows: src.length > 60 ? 4 : 1,
+      near: node, label: say('Change this title'), value: mine.titles[key] ?? said, rows: src.length > 60 ? 4 : 1,
       hint: /[_^{\\*]/.test(src) ? say('S_N2 lowers the N, x^2 raises the 2, *word* is italic.') : '', save: put,
       reset: key in mine.titles && { label: say('Use the original'), go: () => put('') },
     });
@@ -358,12 +365,8 @@ window.reader = (() => {
   const date = (time) => new Date(time).toLocaleDateString(document.documentElement.lang, { day: 'numeric', month: 'long' });
   const clock = (time) => new Date(time).toLocaleTimeString(document.documentElement.lang, { hour: 'numeric', minute: '2-digit' });
 
-  /** A script beside this one that only some readers need. It loads once, when it is asked for; if that fails, it can be asked for again. */
-  const SELF = document.currentScript.src, brought = {};
-  const bring = (file, name) => (brought[file] ??= new Promise((ok, no) => document.head.append(el('script', { src: SELF.replace('reader.js', file), onload: () => ok(window[name]), onerror: () => { delete brought[file]; no(new Error(file)); } }))));
-
   // ---------- the same on every device: sync.js does the work. It only loads when that is set up, or about to be ----------
-  const SYNC = 'notes-sync', SYNCED = 'notes-synced', sync = () => bring('sync.js', 'notesSync');
+  const SYNC = 'notes-sync', SYNCED = 'notes-synced', sync = () => bring('assets/sync.js').then(() => window.notesSync);
   const linked = () => { try { return !!JSON.parse(localStorage.getItem(SYNC))?.key; } catch { return false; } };
   /** Whether the other devices have what is here, so that a backup can wait. */
   const synced = () => { try { return linked() && Date.now() - localStorage.getItem(SYNCED) < 7 * 864e5; } catch { return false; } };
@@ -385,7 +388,7 @@ window.reader = (() => {
   if (linked()) sync().catch(() => { /* what is new here waits for the next page */ });
 
   // ---------- the intro of the study base: help.js ----------
-  const guide = (switched = false) => bring('help.js', 'notesHelp').then((h) => h.open(() => leave(true), switched)).catch(failed);
+  const guide = (switched = false) => bring('assets/help.js').then(() => window.notesHelp.open(() => leave(true), switched)).catch(failed);
 
   // ---------- another language: the page is built again, and comes back where it was, with the settings or the intro open ----------
   const STAY = 'notes-stay';
@@ -550,7 +553,7 @@ window.reader = (() => {
 
     // Drawings that were pasted pictures until December 2026 were known by the words in the picture. moved.json says which drawing each of them is now.
     const old = Object.keys(mine.marks[here] ?? {}).filter((id) => !blocks.has(id));
-    if (old.length) fetch(new URL('moved.json', SELF)).then((r) => r.json()).then((all) => {
+    if (old.length) fetch(MOVED).then((r) => r.json()).then((all) => {
       const moves = old.map((id) => [id, all[here]?.[id]]).filter(([, to]) => blocks.has(to));
       if (moves.length) change((m) => { for (const [id, to] of moves) if (m.marks[here]?.[id]) { m.marks[here][to] ??= { ...m.marks[here][id], t: trim(texts.get(to), 200) }; delete m.marks[here][id]; } });
     }).catch(() => {}); // without a connection they wait for the next time
@@ -681,16 +684,17 @@ window.reader = (() => {
       star.focus({ preventScroll: true });
       near.classList.add('aimed');
     });
-    watch(paintMarks);
+    watch(paintMarks, (mine) => mine.marks[here]);
     return {
       jump,
       /** Where a mark stands whose line was corrected since: the page of all marks still calls it by its old id. */
       where: (id) => blocks.get([...owner].find(([, was]) => was === id)?.[0]),
-      repaint: paintPhrases, // once formulas are drawn, the letters of a paragraph have moved
+      /** Once formulas are drawn in a part of the page, the letters of its paragraphs have moved, and what is highlighted has to be found again. */
+      repaint: (part) => { if ([...owner].some(([at, id]) => mine.marks[here]?.[id]?.h && part.contains(blocks.get(at)))) paintPhrases(); },
       /** The paragraph inside a card that has most of the words. */
       find: (card, words) => [...blocks.values()].filter((node) => card.contains(node)).map((node) => ({ node, n: words.filter((w) => node.textContent.toLowerCase().includes(w)).length })).reduce((a, b) => (b.n > a.n ? b : a), { node: null, n: 0 }).node };
   }
 
-  const api = { KATEX, RDKIT, BLOCKS, wordsOf, toast, trim, el, aria, button, picture, inline, title, seal, cover, tint, settings, ask, likest, annotate, download, change, place, take, clean, both, watch, saved, backup, synced, date, clock, folded, gear, hash, bring, close, popup: open, rate, follow, due, next, day, study, again, get mine() { return mine; } };
+  const api = { KATEX, BLOCKS, wordsOf, toast, trim, el, aria, button, picture, inline, title, seal, cover, tint, settings, ask, likest, annotate, download, change, place, take, clean, both, watch, saved, backup, synced, date, clock, folded, gear, hash, close, popup: open, rate, follow, due, next, day, study, again, get mine() { return mine; } };
   return api;
 })();
