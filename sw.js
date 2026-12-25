@@ -4,7 +4,8 @@
    needs no question. Every other file is asked for. Each answer is kept, and used when the network does not answer. */
 const CACHE = 'notes-1', LIVE = location.hostname.endsWith('.github.io'); // on a computer at home the files change one by one
 let store, published = 0; // the date of the site, as the last page told it
-const open = () => (store ??= caches.open(CACHE));
+const NONE = { match: async () => {}, put: async () => {}, keys: async () => [] }; // when the browser cannot keep anything, the site just works without copies
+const open = () => (store ??= caches.open(CACHE).catch(() => NONE));
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim().then(tidy).then(mend)));
 self.addEventListener('fetch', (e) => {
