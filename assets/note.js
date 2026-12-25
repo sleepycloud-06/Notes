@@ -6,6 +6,11 @@
   const text = (node) => node?.textContent.trim() ?? '';
   const [folder, file] = location.pathname.split('/').slice(-2), here = `${folder}/${file}`;
 
+  // A reload and the Back button come back to the line that stood at the top. A browser would remember pixels, but the page grows while it is built.
+  const SPOTS = 'notes-spots', spots = () => { try { return JSON.parse(sessionStorage.getItem(SPOTS)) ?? {}; } catch { return {}; } };
+  const stood = performance.getEntriesByType('navigation')[0]?.type === 'navigate' ? null : spots()[here];
+  history.scrollRestoration = 'manual';
+
   // Everything is asked for at once. A long note keeps each section in a file of its own, listed in data-parts.
   const written = main.querySelector('script[type="text/note"]'), files = (written?.dataset.parts ?? '').split(/\s+/).filter(Boolean);
   const missing = (name, why) => `# ${name}\n## ${say('This section did not load')}\n${why}`;
@@ -145,7 +150,7 @@
     copy.querySelectorAll('svg .f-c').forEach((n) => { n.textContent = 'ℰ'; });
     for (const look of ['data-theme', 'data-plate']) copy.removeAttribute(look);
     copy.dataset.style = 'clear';
-    copy.querySelector('head').append(el('style', { textContent: `${css}\n.shell { display: block; }` }));
+    copy.querySelector('head').append(el('style', { textContent: `${css}\n.shell { display: block; } .rcard { content-visibility: visible; }` }));
     window.reader.download(`${folder}-${file}`, 'text/html', '<!doctype html>\n' + copy.outerHTML);
   };
 
@@ -242,7 +247,7 @@
   });
   let view = new URLSearchParams(location.search).get('view') ?? '';
   try { if (!view && document.referrer.includes(`/courses/${folder}/`)) view = sessionStorage.getItem('notes-view') ?? ''; } catch { /* in full */ }
-  const { again: before } = window.reader; // the page was just built in the other language
+  let before = window.reader.again ?? stood; // the page was just built in the other language, or it was here before
   setView(before ? before.view : VIEWS[view] && !location.hash ? view : 'all'); // going through the key points of a course, the next note opens on them too
 
   // questions that did not work out yet, or that are due again
@@ -346,6 +351,9 @@
   const stay = (go) => { hold = go; go(); };
   new ResizeObserver(() => hold?.()).observe(main);
   for (const move of ['wheel', 'touchmove', 'pointerdown', 'keydown']) addEventListener(move, () => { hold = null; }, { capture: true, passive: true });
+  addEventListener('keydown', (e) => { // the end moves as well, while the last cards are laid out
+    if ((e.key === 'End' || (e.key === 'ArrowDown' && e.metaKey)) && !e.target.closest?.('input, textarea, select, dialog, .pop, .sidebar')) stay(() => scrollTo(0, document.documentElement.scrollHeight));
+  });
   const jump = () => {
     const node = goal();
     if (!node) { if (!location.hash && opened < Date.now() - 1000) { page(sections[0]); scrollTo(0, 0); } return; } // back to the start of the note
@@ -355,7 +363,7 @@
   };
   /** Coming from a search or a list: go on to the very line, and show it for a moment. */
   const arrive = () => {
-    if (window.reader.again) return; // it is where it was
+    if (before) return; // it is where it was
     let words = '';
     try { words = sessionStorage.getItem('notes-find') ?? ''; sessionStorage.removeItem('notes-find'); } catch { /* the card is close enough */ }
     const node = goal();
@@ -365,14 +373,20 @@
     marking.jump(line);
     stay(() => line.scrollIntoView({ block: 'center' }));
   };
-  addEventListener('hashchange', () => { window.reader.again = null; jump(); arrive(); });
-  /** What stands at the top of the screen, for the page that comes back in the other language. */
-  window.reader.spot = () => {
-    const node = [...main.querySelectorAll('.hero, .sechead, [data-p]')].find((n) => n.offsetParent && n.getBoundingClientRect().bottom > 80)?.closest('[id]');
-    return { view: main.dataset.view, ...(node && { id: node.id, y: Math.round(node.getBoundingClientRect().top) }) };
+  addEventListener('hashchange', () => { before = null; jump(); arrive(); });
+  /** What stands at the top of the screen, for the page that comes back. */
+  const spot = window.reader.spot = () => {
+    const low = (n) => n.offsetParent && n.getBoundingClientRect().bottom > 80;
+    let node;
+    for (const part of [...main.querySelectorAll('.hero, .sechead, .rulesbox, .rcard')].filter(low)) if ((node = part.matches('.rulesbox, .rcard') ? [...part.querySelectorAll('[data-p]')].find(low) : part)) break;
+    node = node?.closest('[id]');
+    return { view: main.dataset.view, ...(node && { id: node.id, y: node.getBoundingClientRect().top }) };
   };
+  const keepSpot = () => { try { sessionStorage.setItem(SPOTS, JSON.stringify({ ...spots(), [here]: spot() })); } catch { /* then it starts at the top */ } };
+  addEventListener('pagehide', keepSpot);
+  document.addEventListener('visibilitychange', () => document.hidden && keepSpot()); // a phone may drop the tab
   const same = document.getElementById(before?.id ?? '');
-  if (same) { ensure(same); stay(() => scrollBy({ top: same.getBoundingClientRect().top - before.y, behavior: 'instant' })); } else if (!before) jump();
+  if (same) { ensure(same); stay(() => scrollBy({ top: same.getBoundingClientRect().top - before.y, behavior: 'instant' })); } else jump();
   const aim = same ?? goal(), first = aim?.closest('.rcard') ?? aim; // what stands on the screen is finished first
   build.draw(main, first).then(() => { arrive(); document.documentElement.dataset.drawn = 'yes'; });
   build.math(document.body, marking.repaint, first);
