@@ -245,7 +245,7 @@
       if (node) (node.matches('section') ? node.querySelector('.sec-end').before(box) : node.append(box)); else if (id === here) hero.querySelector('.desk').after(box);
       window.reader.math?.(box);
     }
-  });
+  }, ({ links, points, titles }) => [links, points, titles]);
   let view = new URLSearchParams(location.search).get('view') ?? '';
   try { if (!view && document.referrer.includes(`/courses/${folder}/`)) view = sessionStorage.getItem('notes-view') ?? ''; } catch { /* in full */ }
   let before = window.reader.again ?? stood; // the page was just built in the other language, or it was here before

@@ -213,9 +213,15 @@ window.reader = (() => {
     document.querySelectorAll('[data-key]').forEach(paintTitle);
     document.querySelectorAll('[data-icon]').forEach(paintIcon);
     document.querySelectorAll('[data-book]').forEach(paintCover);
-    painters.forEach((paint) => paint(mine));
+    painters.forEach((look) => look());
   };
-  const watch = (paint) => { painters.push(paint); paint(mine); };
+  /** Paints something now, and again after every change. `from` names the parts of `mine` it is made of: while they are the same, it stays as it is. */
+  const watch = (paint, from) => {
+    let was = null;
+    const look = () => { const now = from && JSON.stringify(from(mine)); if (from && now === was) return; was = now; paint(mine); };
+    painters.push(look);
+    look();
+  };
   const refresh = () => { load(); repaint(); };
   addEventListener('storage', (e) => (e.key === KEY || e.key === null) && refresh());
   addEventListener('pageshow', (e) => e.persisted && refresh());
@@ -678,7 +684,7 @@ window.reader = (() => {
       star.focus({ preventScroll: true });
       near.classList.add('aimed');
     });
-    watch(paintMarks);
+    watch(paintMarks, (mine) => mine.marks[here]);
     return {
       jump,
       /** Where a mark stands whose line was corrected since: the page of all marks still calls it by its old id. */
