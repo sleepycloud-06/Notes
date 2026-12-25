@@ -134,11 +134,12 @@ button:disabled { color: var(--muted); background: none; border-color: var(--lin
 .seal .tone { fill: currentColor; fill-opacity: .3; stroke: none; }
 .cards { display: grid; gap: 44px; min-width: 0; }
 .rcard { position: relative; display: grid; gap: 16px; min-width: 0; scroll-margin-top: 28px; }
-/* A card far from the screen is laid out only when it comes near, so a long note opens in half the time. Until then it has the height of an
-   average card. Safari does not do this yet: it does not hold the text in its place when a card above it gets its real height. */
+/* A card far from the screen is skipped at first, so a long note opens in half the time. It has the height of an average card until it comes
+   near, or until build.js lays it out. Safari does not do this yet: it does not hold the text in its place when a card above it gets its real height. */
 @supports (overflow-anchor: auto) and (overflow-clip-margin: 1px) {
   .rcard { content-visibility: auto; contain-intrinsic-height: auto 600px; overflow-clip-margin: 300px; } /* the margin is for stars, outlines and notes beside the text */
   @media (max-width: 640px) { .rcard { contain-intrinsic-height: auto 970px; } }
+  .rcard.near { content-visibility: visible; contain: content; } /* for a moment (build.js). Without `contain`, all of it would be laid out twice */
   @media print { .rcard { content-visibility: visible; } }
 }
 .rcard > *, .rv > *, .q-body > *, .ans > *, .ex > *, .ex-body > * { min-width: 0; }

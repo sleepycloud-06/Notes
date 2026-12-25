@@ -348,9 +348,9 @@
     return node || (name ? document.getElementById(name) ?? marking.where(name) ?? null : null);
   };
   // a page still grows while fonts, drawings and formulas arrive: the wanted line is held in place until the reader moves
-  let hold = null;
+  let hold = null, whole = false;
   const stay = (go) => { hold = go; go(); };
-  new ResizeObserver(() => hold?.()).observe(main);
+  new ResizeObserver(() => { hold?.(); if (whole) build.layAll(main); }).observe(main); // another width, or another section on a phone
   for (const move of ['wheel', 'touchmove', 'pointerdown', 'keydown']) addEventListener(move, () => { hold = null; }, { capture: true, passive: true });
   addEventListener('keydown', (e) => { // the end moves as well, while the last cards are laid out
     if ((e.key === 'End' || (e.key === 'ArrowDown' && e.metaKey)) && !e.target.closest?.('input, textarea, select, dialog, .pop, .sidebar')) stay(() => scrollTo(0, document.documentElement.scrollHeight));
@@ -390,6 +390,7 @@
   if (same) { ensure(same); stay(() => scrollBy({ top: same.getBoundingClientRect().top - before.y, behavior: 'instant' })); } else jump();
   const aim = same ?? goal(), first = aim?.closest('.rcard') ?? aim; // what stands on the screen is finished first
   const pictures = build.draw(main, first).then(() => { arrive(); document.documentElement.dataset.drawn = 'yes'; });
-  (/\\[([]/.test(source) ? Promise.resolve() : pictures).finally(() => build.math(document.body, marking.repaint, first)); // where only a connection has a formula, KaTeX waits for the drawings
+  const formulas = (/\\[([]/.test(source) ? Promise.resolve() : pictures).finally(() => build.math(document.body, marking.repaint, first)); // where only a connection has a formula, KaTeX waits for the drawings
+  Promise.allSettled([pictures, formulas]).then(() => { whole = true; build.layAll(main); });
   window.reader.math = (node) => build.math(node, marking.repaint); // for titles and notes the reader writes later
 })();

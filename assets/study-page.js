@@ -65,7 +65,8 @@
           inside.replaceChildren(...(parts.length ? parts : [el('p', { className: 'wait' }, say('This note has nothing marked to write down.'))]));
           shield();
           await build.draw(inside);
-          build.math(inside);
+          await build.math(inside);
+          build.layAll(inside);
         } catch { inside.replaceChildren(el('p', { className: 'wait' }, say('This chapter did not load.'), say(' '), button(say('Try again'), () => { inside.replaceChildren(); fill(); }, 'plain'))); }
       };
       fold.addEventListener('toggle', () => { if (!fold.open) return; fill(); if (!many) try { localStorage.setItem(OPEN, x.page); } catch { /* opens on the last note read */ } });

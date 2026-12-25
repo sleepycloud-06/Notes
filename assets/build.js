@@ -220,6 +220,31 @@ window.noteBuild = (root) => {
     }
   };
 
+  // ---------- cards far from the screen are skipped at first (note.css) and have a guessed height ----------
+  const laid = new WeakMap(), waiting = new Set();
+  let near = null; // the cards of this moment; null when nothing is left to do
+  const lay = (time) => {
+    near.forEach((card) => card.classList.remove('near'));
+    near = [];
+    for (const card of waiting) {
+      if (near.length && time.timeRemaining() < 8) break; // one at least
+      waiting.delete(card);
+      const wide = card.offsetWidth; // 0: it stands in another view, or a phone shows another section
+      if (!wide || laid.get(card) === wide) continue;
+      laid.set(card, wide);
+      if (card.firstElementChild?.checkVisibility?.({ contentVisibilityAuto: true }) === false) { card.classList.add('near'); near.push(card); void card.offsetHeight; }
+    }
+    if (near.length || waiting.size) requestAnimationFrame(() => requestAnimationFrame(() => requestIdleCallback(lay))); else near = null; // two frames: `fits` below measures the formulas in the second
+  };
+  /** Lays the cards of a finished page out once, whenever the browser has nothing else to do. From then on the scrollbar and a printed page
+      are exact, and scrolling has less to do. */
+  const layAll = (node) => {
+    if (!window.requestIdleCallback) return; // Safari skips no cards
+    const cards = [...node.querySelectorAll('.rcard')], next = cards.findIndex((card) => card.getBoundingClientRect().bottom > 0);
+    for (const card of [...cards.splice(Math.max(0, next)), ...cards]) waiting.add(card); // first what comes next for the reader
+    if (!near) { near = []; requestIdleCallback(lay); }
+  };
+
   // ---------- drawings, from their descriptions ----------
   /** Draws what is not drawn yet. `spots` are the places, or a node that holds them. */
   async function draw(spots, first) {
@@ -374,5 +399,5 @@ window.noteBuild = (root) => {
     }
     return ready.get(page);
   };
-  return { pageOf, answers, draw, math, fit: (node) => fit([...node.querySelectorAll(FITS)]), load, whole };
+  return { pageOf, answers, draw, math, layAll, fit: (node) => fit([...node.querySelectorAll(FITS)]), load, whole };
 };
