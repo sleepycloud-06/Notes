@@ -23,7 +23,8 @@ async function send({ url, how, body, versions }) {
 }
 const keep = (cache, name, answer) => { cache.put(name, answer.clone()).catch(() => { /* no room: only the copy is missing */ }); return answer; };
 const date = (answer, name) => Date.parse(answer.headers.get(name)) || 0;
-/** Whether a kept file belongs to the site as it is now. After a day it is asked for in any case, should GitHub ever date its files in another way. */
+/** Whether a kept file belongs to the site as it is now. The servers of GitHub date the same publication up to a few seconds apart (two, in December 2026),
+    and two publications are at least half a minute apart. After a day a file is asked for in any case, should GitHub ever date its files in another way. */
 const current = (kept) => LIVE && published && Math.abs(date(kept, 'last-modified') - published) < 10e3 && Date.now() - date(kept, 'date') < 864e5;
 
 /** A file of the site. It is kept under its address without what stands behind a question mark. */
