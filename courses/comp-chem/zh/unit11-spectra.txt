@@ -723,13 +723,13 @@ The usual TDDFT knows only states in which one electron has moved. In long polye
 = 通常的 TDDFT 只认识移动了一个电子的态。长的多烯里有一个暗态，两个电子同时移动；在辛四烯里，它还在亮态下面。TDDFT 根本不显示它。它不是给出错的能量，而是这个态干脆没有，输出里也没有任何东西提醒你。
 
 Triplets and small gaps
-= 三重态和小能隙
+= 三线态和小能隙
 
 when the ground state is shaky
 = 基态不牢靠的时候
 
 If the ground state itself has static correlation, the excitations built on it are wrong, above all the triplets. They can come out far too low or even with an imaginary energy. The **Tamm–Dancoff approximation** (TDA) is a simpler version of TDDFT that is more robust here. ORCA uses it by default (`TDA true`). For normal molecules the two differ by 0.1 to 0.3 eV.
-= 如果基态本身就有静态相关，在它上面算出的激发就是错的，三重态尤其如此。它们可能低得离谱，能量甚至是虚数。**Tamm–Dancoff 近似**（Tamm–Dancoff approximation，TDA）是 TDDFT 的简化版本，在这里更稳健。ORCA 默认使用它（`TDA true`）。对正常的分子，两者相差 0.1 到 0.3 eV。
+= 如果基态本身就有静态相关，在它上面算出的激发就是错的，三线态尤其如此。它们可能低得离谱，能量甚至是虚数。**Tamm–Dancoff 近似**（Tamm–Dancoff approximation，TDA）是 TDDFT 的简化版本，在这里更稳健。ORCA 默认使用它（`TDA true`）。对正常的分子，两者相差 0.1 到 0.3 eV。
 
 Kind of excitation
 = 激发的类型
@@ -837,7 +837,7 @@ Other failures
 = 其他失败
 
 double excitations missing, triplets with small gaps, cyanines too high
-= 双激发缺失，小能隙时的三重态，花菁偏高
+= 双激发缺失，小能隙时的三线态，花菁偏高
 
 know them before you interpret
 = 解读之前先知道它们

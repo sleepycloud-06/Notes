@@ -11,7 +11,7 @@ Programs choose by themselves. If the multiplicity is larger than 1, ORCA uses U
 ### 讲解: 自由基为什么要用 U
 普通分子 α、β 电子共用轨道，叫**限制性（R）**。自由基多出一个 α 电子，它只和别的 α 电子有交换作用，于是 α、β 两套轨道本来就该略有不同，所以用**非限制性（U）**，两套轨道各自优化。
 
-ORCA 里多重度大于 1 时自动用 U。只有“单重态双自由基”这种情况需要自己强制打开，见下面。
+ORCA 里多重度大于 1 时自动用 U。只有“单线态双自由基”这种情况需要自己强制打开，见下面。
 
 ## A price for freedom | spin contamination
 A real state has a definite total spin \(S\), and the quantity \(\langle S^2\rangle\) then has the value \(S(S+1)\). A UHF determinant does not have to obey this. It is often a mixture with states of higher spin. The program prints the value so that you can check.
@@ -28,7 +28,7 @@ A real state has a definite total spin \(S\), and the quantity \(\langle S^2\ran
 A value of 0.76 for a radical is fine. A value of 1.1 says that the wavefunction is not a clean doublet, and then the energy and the structure are doubtful. DFT suffers from this much less than Hartree–Fock.
 
 ### 讲解: ⟨S²⟩ 是必看的检查项
-理想值是 S(S+1)：双重态 0.75，三重态 2.00。U 方法的波函数可能混进更高自旋的成分，叫**自旋污染**，⟨S²⟩ 会偏大。偏差在 0.05 以内通常没事，双重态超过 0.8 就要警惕：可能算错了态，或者单行列式不够用。
+理想值是 S(S+1)：双重态 0.75，三线态 2.00。U 方法的波函数可能混进更高自旋的成分，叫**自旋污染**，⟨S²⟩ 会偏大。偏差在 0.05 以内通常没事，双重态超过 0.8 就要警惕：可能算错了态，或者单行列式不够用。
 
 ## Pull a bond apart | the classic failure
 Stretch {H2} until two free hydrogen atoms remain. The energy must rise to zero and stay there. This is what the three methods give.
@@ -47,7 +47,7 @@ UHF finds a way out. From 1.2 Å on, it lets the spin-up electron move to one at
 ### 讲解: 拉断键是单行列式的死穴
 RHF 强迫两个电子都待在 σ_g 里，展开后有一半是离子型（H^+ H^−）。平衡距离附近问题不大，拉远后就完全荒谬，能量比两个氢原子高 130 kcal/mol 以上。
 
-UHF 允许 α 电子跑到左边、β 电子跑到右边，能量对了，但 ⟨S²⟩ = 1，变成单重态和三重态各一半的混合。**能量对、自旋错**，这叫“对称性破缺解”。
+UHF 允许 α 电子跑到左边、β 电子跑到右边，能量对了，但 ⟨S²⟩ = 1，变成单线态和三线态各一半的混合。**能量对、自旋错**，这叫“对称性破缺解”。
 
 正确的描述需要**两个行列式**（σ_g² 和 σ_u²）。一个行列式不够用的情况叫**静态相关**，下一节讲。
 
