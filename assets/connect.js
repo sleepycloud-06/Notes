@@ -8,7 +8,8 @@ window.connect = (root = '', local = {}) => {
   const courses = window.CATALOG?.courses ?? [];
 
   // ---------- points: the address of a note is its file, that of a section or card adds a number made from its titles ----------
-  const address = (name) => { const [page, ...titles] = name.split(' | '); return titles.length ? `${page}~${hash(titles.join(' | '))}` : page; };
+  const made = new Map();
+  const address = (name) => { if (!made.has(name)) { const [page, ...titles] = name.split(' | '); made.set(name, titles.length ? `${page}~${hash(titles.join(' | '))}` : page); } return made.get(name); };
   const names = new Map(); // address → "page | section | card", as in links.js
   const spots = new Map(); // address → where it stands now: { page, s, c, exam }, once points.js is there
   const file = new Map(courses.flatMap((course) => course.notes.map((note) => [`${course.id}/${note.file}`, { course, note }])));
