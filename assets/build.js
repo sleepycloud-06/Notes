@@ -160,9 +160,11 @@ window.noteBuild = (root) => {
   /** The page of a note in the language of the site. In Chinese it is built twice, because everything the reader adds is tied to the
       English words: every paragraph and every question of the Chinese page knows them from the English one. */
   async function pageOf(source, here) {
-    if (/^\s*!draw /m.test(source)) bring('assets/draw.js').catch(() => {}); // asked for now, so it is there when the page stands
+    const molecules = /^\s*!draw /m.test(source);
+    if (molecules) bring('assets/draw.js').catch(() => {}); // asked for now, so it is there when the page stands
     if (/\\[([]/.test(source)) tex().catch(() => {});
     const said = await window.bilingual?.of(here), made = compose(source, here, said);
+    if (molecules) made.page.forEach(sizes);
     if (!said) return made;
     const { BLOCKS, wordsOf } = window.reader, all = (page, what) => page.flatMap((n) => [...n.querySelectorAll(what)]), twin = compose(source, here).page;
     const [blocks, questions] = [BLOCKS, '.q'].map((what) => all(twin, what));
@@ -228,14 +230,14 @@ window.noteBuild = (root) => {
     await inSteps(spots, async (spot) => {
       if (spot.parentElement.parentElement !== figure) { figure = spot.parentElement.parentElement; lines = [...figure.querySelectorAll('[data-draw]')].map((s) => s.dataset.draw); before = []; }
       spot.dataset.drawn = 'yes';
-      try { const { svg, placed } = await drawFigure(spot.dataset.draw, { lines, before }); spot.innerHTML = svg; before = [...placed, ...before]; } catch (e) {
+      try { const { svg, placed } = await drawFigure(spot.dataset.draw, { lines, before }); spot.innerHTML = svg; sizes(spot); before = [...placed, ...before]; } catch (e) {
         spot.append(el('p', { className: 'copynote', textContent: say('This drawing did not work: {why}. ({code})', { why: e.message, code: spot.dataset.draw }) }));
       }
     }, first);
-    sizes(document);
   }
-  /** On a phone a wide drawing scrolls sideways instead of shrinking until its labels cannot be read. */
-  const sizes = (node) => node.querySelectorAll('.fig svg[width], .qfig svg[width]').forEach((svg) => { svg.style.minWidth = `min(${Math.round(svg.getAttribute('width') * 0.84)}px, var(--fig, 0px))`; });
+  /** On a phone a wide drawing scrolls sideways instead of shrinking until its labels cannot be read. A note without molecules has larger
+      labels: there it shrinks and stays whole. */
+  const sizes = (node) => node.querySelectorAll(':is(.fig, .qfig) svg[width]').forEach((svg) => { svg.style.minWidth = `min(${Math.round(svg.getAttribute('width') * 0.84)}px, var(--fig, 0px))`; });
 
   // ---------- the labels in a drawing, in the letters of the formulas ----------
   // A drawing writes variables in italics and vectors in bold. In a note with formulas they get the same letters as there, and so do the
@@ -368,5 +370,5 @@ window.noteBuild = (root) => {
     }
     return ready.get(page);
   };
-  return { pageOf, answers, draw, sizes, math, fit: (node) => fit([...node.querySelectorAll(FITS)]), load, whole };
+  return { pageOf, answers, draw, math, fit: (node) => fit([...node.querySelectorAll(FITS)]), load, whole };
 };
