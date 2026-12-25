@@ -282,7 +282,10 @@
   page(sections[0]);
   addEventListener('show-node', (e) => ensure(e.detail));
   document.addEventListener('click', (e) => { // before the browser jumps
-    const a = e.target.closest?.('a[href^="#"]'), node = a && document.getElementById(decodeURIComponent(a.hash.slice(1)));
+    const a = e.target.closest?.('a[href*="#"]');
+    if (!a?.hash || a.href.split('#')[0] !== location.href.split('#')[0]) return; // to another page
+    if (a.hash !== location.hash) history.replaceState({ spot: spot() }, ''); // the Back button comes back to this line
+    const node = document.getElementById(decodeURIComponent(a.hash.slice(1)));
     if (node && main.contains(node)) { ensure(node); if (location.hash === a.hash) setTimeout(() => node.scrollIntoView()); }
   }, true);
   small.addEventListener('change', paging);
@@ -374,7 +377,7 @@
     marking.jump(line);
     stay(() => line.scrollIntoView({ block: 'center' }));
   };
-  addEventListener('hashchange', () => { before = null; jump(); arrive(); });
+  addEventListener('hashchange', () => { before = null; if (!back(history.state?.spot)) { jump(); arrive(); } });
   /** What stands at the top of the screen, for the page that comes back. */
   const spot = window.reader.spot = () => {
     const low = (n) => n.offsetParent && n.getBoundingClientRect().bottom > 80;
@@ -386,8 +389,17 @@
   const keepSpot = () => { try { sessionStorage.setItem(SPOTS, JSON.stringify({ ...spots(), [here]: spot() })); } catch { /* then it starts at the top */ } };
   addEventListener('pagehide', keepSpot);
   document.addEventListener('visibilitychange', () => document.hidden && keepSpot()); // a phone may drop the tab
-  const same = document.getElementById(before?.id ?? '');
-  if (same) { ensure(same); stay(() => scrollBy({ top: same.getBoundingClientRect().top - before.y, behavior: 'instant' })); } else jump();
+  const back = (to) => { // that line comes back to where it stood
+    const node = document.getElementById(to?.id ?? '');
+    if (!node) return null;
+    if (main.dataset.view !== to.view) setView(to.view);
+    if (node === main) page(sections[0]); else ensure(node);
+    stay(() => scrollBy({ top: node.getBoundingClientRect().top - to.y, behavior: 'instant' }));
+    return node;
+  };
+  const same = back(before);
+  if (!same) jump();
+  addEventListener('pageshow', (e) => { if (e.persisted) back(spots()[here]); }); // Safari shows the page as it was left, but from the top
   const aim = same ?? goal(), first = aim?.closest('.rcard') ?? aim; // what stands on the screen is finished first
   const pictures = build.draw(main, first).then(() => { arrive(); document.documentElement.dataset.drawn = 'yes'; });
   const formulas = (/\\[([]/.test(source) ? Promise.resolve() : pictures).finally(() => build.math(document.body, marking.repaint, first)); // where only a connection has a formula, KaTeX waits for the drawings

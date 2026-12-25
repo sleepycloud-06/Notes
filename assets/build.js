@@ -239,10 +239,16 @@ window.noteBuild = (root) => {
   /** Lays the cards of a finished page out once, whenever the browser has nothing else to do. From then on the scrollbar and a printed page
       are exact, and scrolling has less to do. */
   const layAll = (node) => {
-    if (!window.requestIdleCallback) return; // Safari skips no cards
+    if (!CSS.supports('overflow-anchor', 'auto')) return again(node); // Safari skips no cards
     const cards = [...node.querySelectorAll('.rcard')], next = cards.findIndex((card) => card.getBoundingClientRect().bottom > 0);
     for (const card of [...cards.splice(Math.max(0, next)), ...cards]) waiting.add(card); // first what comes next for the reader
     if (!near) { near = []; requestIdleCallback(lay); }
+  };
+  /** Safari measures the labels of a red card before their letters have arrived, and not again. So these lists are set up a second time, once. */
+  const again = (node) => {
+    const lists = [...node.querySelectorAll('.rv dl')].filter((dl) => !laid.has(dl)), show = (how) => lists.forEach((dl) => { dl.style.display = how; });
+    lists.forEach((dl) => laid.set(dl, 0));
+    if (lists.length) document.fonts.ready.then(() => { show('none'); void getComputedStyle(lists[0]).display; show(''); });
   };
 
   // ---------- drawings, from their descriptions ----------
