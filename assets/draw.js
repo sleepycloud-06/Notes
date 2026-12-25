@@ -14,7 +14,7 @@
   const SMALLER = 0.72, LOW = 0.2, HIGH = 0.36; // the size of small signs, and how far they stand below or above the line, in heights of the text
   /** H3O+, CH2Cl2, pK_a, 10^6 cut into [signs, how far below the line, whether they are small]. Names such as SN2, E1 and TS1 stay as they are,
       and so does C2, the second carbon. `auto`: also numbers and charges without _ and ^ are small. */
-  const pieces = (s, auto = true) => {
+  const cut = (s, auto) => {
     const t = !auto ? s : s.replace(/S_?N[12]|TS\d|E[12](?:cB)?(?![A-Za-z0-9])|\bC\d(?![A-Za-z0-9(])|(?<=[A-Za-z)\]])(\d+)|(?<=[A-Za-z0-9)\]])([+−-])(?=$|[\s,;:/)])/g, (m, low, high) => (low ? `_{${low}}` : high ? `^{${high}}` : m));
     const out = [];
     let from = 0;
@@ -24,6 +24,9 @@
     }
     return [...out, [t.slice(from), 0, false]].filter(([piece]) => piece).map(([piece, ...rest]) => [piece.replace(/->/g, '→'), ...rest]);
   };
+  /** Remembers what `work` made of a text, because the same labels come again and again. */
+  const once = (work) => { const had = [new Map(), new Map()]; return (s, auto = true) => { const all = had[+auto]; if (!all.has(s)) all.set(s, work(s, auto)); return all.get(s); }; };
+  const pieces = once(cut);
   /** The markup of a text. Small signs are moved by hand: what browsers do for baseline-shift puts them half a line too low. */
   const rich = (s, auto) => {
     let at = 0;
@@ -36,7 +39,8 @@
   // how wide the letters are in the font of drawings (Source Sans 3), in hundredths of its size
   const WIDTHS = {};
   Object.entries({ 20: ' ', 25: "',.:;|ijlI·′’", 29: '!()[]f•', 34: '-/rt°', 43: '"sz“”″xε', 46: 'cvy‡†τ', 48: 'JLY–γν', 50: '0123456789Faegk+−=<>~λ×≈≤≥', 52: 'EVXθ', 54: 'ASTZhnouδρσΣ', 56: 'PRbdpqαβμ', 58: 'BCKπΔ', 62: 'DG→', 65: 'NUHOQ', 69: 'φψωΨ', 72: 'Mw', 80: 'Wm%', 94: '…' }).forEach(([w, signs]) => { for (const c of signs) WIDTHS[c] = w / 100; });
-  const wide = (s, size = TEXT, auto = true) => size * pieces(s, auto).reduce((sum, [piece, , small]) => sum + [...piece].reduce((w, c) => w + (WIDTHS[c] ?? (/[\u3000-\u9fff\uff00-\uffef]/.test(c) ? 1 : 0.56)), 0) * (small ? SMALLER : 1), 0);
+  const units = once((s, auto) => pieces(s, auto).reduce((sum, [piece, , small]) => sum + [...piece].reduce((w, c) => w + (WIDTHS[c] ?? (/[\u3000-\u9fff\uff00-\uffef]/.test(c) ? 1 : 0.56)), 0) * (small ? SMALLER : 1), 0));
+  const wide = (s, size = TEXT, auto = true) => size * units(s, auto);
 
   /** Collects markup and the points it covers, then crops to them. */
   class Sheet {
@@ -226,7 +230,7 @@
   const levels = ({ atoms, bonds }) => bonds.map(([p, q]) => [atoms[q][1] - atoms[p][1], atoms[q][2] - atoms[p][2]]).filter(([x, y]) => level(x, y));
   const upright = (mol) => levels(mol).length > min(4, 0.6 * mol.bonds.length);
   /** A turn that suits the molecule: a flat chain can only turn over, and what stands upright goes on to the next upright place. */
-  const settle = (mol, angle, unit = mol.flat ? PI : PI / 6) => { const step = Math.round(angle / unit) * unit; return unit > 1 || upright(mol) || abs(angle - step) < 0.1 ? step : angle; };
+  const settle = (mol, angle, unit = mol.flat ? PI : PI / 6, stands = upright(mol)) => { const step = Math.round(angle / unit) * unit; return unit > 1 || stands || abs(angle - step) < 0.1 ? step : angle; };
   const turned = ([x, y], angle, mirror) => [mirror * x * cos(angle) - y * sin(angle), mirror * x * sin(angle) + y * cos(angle)];
   /** How to turn (and mirror) molecule b so that it lies on a: a skeleton keeps its place through a reaction, and one sees at once what has changed.
       Every bond of b is laid on every bond of a, and the way in which most of the two molecules agree wins. `on` is the atom of a where each atom of b lies. */
@@ -236,7 +240,9 @@
       const far = atoms.map((x, i) => (x[3] || x[4] || near[i].some((j) => !carbon(name[j])) || bonds.some(([p, q, order]) => order > 1 && (p === i || q === i)) ? 0 : 9)); // bonds to the nearest place where something can react; an H that is written out is one
       for (let k = 0; k < 9; k++) for (const [p, q] of bonds) { far[p] = min(far[p], far[q] + 1); far[q] = min(far[q], far[p] + 1); }
       const mean = (list) => list.reduce((t, x) => t + x[1], 0) / (list.length || 1);
-      return { atoms, bonds, near, name, far, at: atoms.map(([, x, y]) => [x, y]), side: mean(atoms.filter((_, i) => !far[i])) - mean(atoms) }; // side: is that place on the left or on the right?
+      const order = atoms.map(() => []); // order[p][q]: the bond between two atoms, if there is one
+      for (const [p, q, n] of bonds) order[p][q] = order[q][p] = n;
+      return { atoms, bonds, near, name, far, order, carbon: name.map(carbon), at: atoms.map(([, x, y]) => [x, y]), side: mean(atoms.filter((_, i) => !far[i])) - mean(atoms) }; // side: is that place on the left or on the right?
     });
     /** A symmetrical ring fits in two ways. In the right one, the centers that do not react keep their hand, and so their wedges. */
     const hands = (on) => {
@@ -254,20 +260,29 @@
       return sum;
     };
     const rows = levels(b), stands = upright(b), straight = A.bonds.some(([, , order]) => order === 3); // a triple bond is straight, so nothing lies on it: there only the side counts
-    const agreement = (on, move) => {
+    const leaning = new Map();
+    const askew = (angle, mirror) => { // how many bonds of b would no longer stand upright
+      const key = angle + 10 * mirror;
+      if (!leaning.has(key)) leaning.set(key, rows.filter((v) => !level(...turned(v, angle, mirror))).length);
+      return leaning.get(key);
+    };
+    const agreement = (on, angle, mirror) => {
       const same = new Set();
-      let fit = hands(on) - (stands ? 0.35 * rows.filter((v) => !level(...move(v))).length : 0);
+      let fit = hands(on) - (stands ? 0.35 * askew(angle, mirror) : 0);
       for (const [p, q, order] of B.bonds) {
-        if (on[p] < 0 || on[q] < 0 || !A.near[on[p]].includes(on[q])) continue;
-        fit += A.bonds.some((x) => x[2] === order && x.slice(0, 2).includes(on[p]) && x.slice(0, 2).includes(on[q])) ? 0.06 : 0;
-        const equal = [p, q].filter((n) => A.name[on[n]] === B.name[n]);
-        fit += equal.length === 2 ? 1 : 0.4; // one group in the place of another
-        equal.forEach((n) => same.add(n));
+        const there = on[p] >= 0 && A.order[on[p]][on[q]];
+        if (!there) continue;
+        if (there === order) fit += 0.06;
+        const [one, two] = [A.name[on[p]] === B.name[p], A.name[on[q]] === B.name[q]];
+        fit += one && two ? 1 : 0.4; // one group in the place of another
+        if (one) same.add(p);
+        if (two) same.add(q);
       }
       for (const n of same) {
-        const i = on[n], others = A.near[i].filter((k) => !on.includes(k));
-        fit += max(0, 0.3 - 0.15 * abs(A.far[i] - B.far[n])) + (carbon(B.name[n]) ? 0 : A.atoms[i][0] === B.atoms[n][0] ? 0.8 : 0.4);
-        for (const q of B.near[n].filter((k) => on[k] < 0)) { // the same group may point a little elsewhere; a new one belongs where the old structure reacts
+        const i = on[n];
+        fit += max(0, 0.3 - 0.15 * abs(A.far[i] - B.far[n])) + (B.carbon[n] ? 0 : A.atoms[i][0] === B.atoms[n][0] ? 0.8 : 0.4);
+        const alone = B.near[n].filter((k) => on[k] < 0), others = alone.length ? A.near[i].filter((k) => !on.includes(k)) : [];
+        for (const q of alone) { // the same group may point a little elsewhere; a new one belongs where the old structure reacts
           const k = others.findIndex((r) => A.name[r] === B.name[q]);
           if (k >= 0) others.splice(k, 1);
           fit += k >= 0 ? 0.9 : A.far[i] ? 0 : 0.3;
@@ -278,13 +293,18 @@
     const tried = new Set();
     let best = { fit: 0 }, still = best; // `still`: without turning it
     const lie = (mirror, angle, i, j) => { // atom j of b on atom i of a
-      const move = (p) => turned(p, angle, mirror), [ox, oy] = move(B.at[j]).map((v, n) => A.at[i][n] - v);
-      const key = [mirror, angle * 20, ox * 4, oy * 4].map((v) => Math.round(v)).join();
+      const c = cos(angle), s = sin(angle), x = (p) => mirror * p[0] * c - p[1] * s, y = (p) => mirror * p[0] * s + p[1] * c; // as in turned()
+      const ox = A.at[i][0] - x(B.at[j]), oy = A.at[i][1] - y(B.at[j]);
+      const key = ((Math.round(angle * 20) * 4096 + Math.round(ox * 4)) * 4096 + Math.round(oy * 4)) * 2 + (mirror > 0 ? 1 : 0);
       if (tried.has(key)) return;
       tried.add(key);
-      const on = B.at.map((p) => { const [x, y] = move(p); return A.at.findIndex((q) => hypot(q[0] - x - ox, q[1] - y - oy) < 0.35); });
-      const side = max(-1, min(1, A.side * B.side * mirror * cos(angle)));
-      const fit = !b.flat ? agreement(on, move) : straight ? 0.15 * agreement(on, move) + 2 * side : agreement(on, move) + 0.3 * side - (cos(angle) < 0 ? 0.6 : 0); // the groups on a chain point up if they can
+      const on = B.at.map((p) => { // the atom of a that is less than 0.35 away
+        const px = x(p) + ox, py = y(p) + oy;
+        for (let k = 0; k < A.at.length; k++) if ((A.at[k][0] - px) ** 2 + (A.at[k][1] - py) ** 2 < 0.1225) return k;
+        return -1;
+      });
+      const side = max(-1, min(1, A.side * B.side * mirror * c)), agree = agreement(on, angle, mirror);
+      const fit = !b.flat ? agree : straight ? 0.15 * agree + 2 * side : agree + 0.3 * side - (c < 0 ? 0.6 : 0); // the groups on a chain point up if they can
       if (mirror > 0 && abs(angle) < 0.05 && !(fit <= still.fit && still.on)) still = { fit, on };
       const less = fit - 0.02 * abs(angle) - (mirror < 0 ? 0.03 : 0); // of two equal ways the smaller change
       if (!fixed && less > best.fit) best = { fit: less, on, angle, mirror };
@@ -292,7 +312,7 @@
     if (b.flat) { for (const mirror of [1, -1]) for (const angle of [0, PI]) A.name.forEach((el, i) => B.name.forEach((x, j) => { if (x === el) lie(mirror, angle, i, j); })); }
     else for (const mirror of [1, -1]) for (const [j, l] of B.bonds) for (const pair of A.bonds) for (const [i, k] of [pair, [pair[1], pair[0]]]) {
       if (A.name[i] !== B.name[j] || A.name[k] !== B.name[l]) continue;
-      const way = (at, p, q, m) => atan2(at[q][1] - at[p][1], m * (at[q][0] - at[p][0])), angle = settle(b, way(A.at, i, k, 1) - way(B.at, j, l, mirror));
+      const way = (at, p, q, m) => atan2(at[q][1] - at[p][1], m * (at[q][0] - at[p][0])), angle = settle(b, way(A.at, i, k, 1) - way(B.at, j, l, mirror), PI / 6, stands);
       lie(mirror, atan2(sin(angle), cos(angle)), i, j);
     }
     return best.fit > still.fit + 0.05 && best.fit > (b.flat ? 0 : 2.5) ? best : still;
@@ -327,7 +347,7 @@
   const free = (a, others) => min(PI, ...others.map((b) => apart(a, b)));
   /** n directions spread away from the ones already taken, and from each other. */
   function spread(taken, n) {
-    const steps = n > 3 ? ring.filter((_, i) => i % 2 === 0) : ring;
+    const steps = n > 3 ? ring.filter((_, i) => i % 2 === 0) : ring, clear = steps.map((a) => free(a, taken));
     let best = [], top = -1;
     const go = (from, chosen, room) => {
       if (room <= top - 0.09) return;
@@ -336,7 +356,7 @@
         if (score > top) { top = score; best = chosen; }
         return;
       }
-      for (let i = from; i < steps.length; i++) go(i + 1, [...chosen, steps[i]], min(room, free(steps[i], [...taken, ...chosen])));
+      for (let i = from; i < steps.length; i++) go(i + 1, [...chosen, steps[i]], min(room, clear[i], free(steps[i], chosen)));
     };
     go(0, [], PI);
     return best;
@@ -632,7 +652,9 @@
       };
       // if it runs over something: a little rounder, or else on the other side
       const tries = around ? [bend] : [bend, ...[0.12, 0.24, 0.36, 0.5].map((d) => bend + sign(bend) * d), -bend, ...[0.15, 0.3].map((d) => -bend - sign(bend) * d)];
-      const [ax, ay, qx, qy, ex, ey] = way(tries.reduce((best, b) => (over(way(b)) < over(way(best)) ? b : best)));
+      let best = way(bend), least = over(best);
+      for (const b of tries) { if (!least) break; const other = way(b), n = over(other); if (n < least) [best, least] = [other, n]; }
+      const [ax, ay, qx, qy, ex, ey] = best;
       [sx, sy] = [ax, ay];
       const a = atan2(ey - qy, ex - qx), ux = cos(a), uy = sin(a), hx = ex + 4 * ux, hy = ey + 4 * uy;
       const out1 = (qx - sx) * (ey - sy) - (qy - sy) * (ex - sx) > 0 ? 1 : -1, barb = `${f(hx - 8.5 * ux - out1 * 5 * uy)},${f(hy - 8.5 * uy + out1 * 5 * ux)}`; // on the outside of the bend
