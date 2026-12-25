@@ -13,6 +13,7 @@ in the note goes to the end, where it helps with the texts that were changed. ch
 import json
 import re
 import sys
+from functools import cache
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -71,6 +72,7 @@ def labels(html):
         yield ("label" if tag.startswith("<text") else "caption"), " ".join(words.split())
 
 
+@cache
 def texts(page):
     """Every text of a note in its order: (what it is, the English)."""
     lines, out = source(page).split("\n"), []

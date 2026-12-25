@@ -5,7 +5,10 @@
 window.keepOffline = async (root, courses, tell) => {
   if (!('caches' in window)) return tell(say('This browser cannot keep pages for offline reading.'));
   const cache = await caches.open('notes-1'), text = (url) => fetch(url).then((r) => (r.ok ? r.text() : ''));
-  const list = ['', 'index.html', 'study.html', 'map.html', 'catalog.js', 'outline.js', 'points.js', 'links.js', 'titles.js', 'structures.json', 'icon.svg', 'manifest.webmanifest', ...['theme', 'note', 'reader', 'home', 'search', 'study', 'draw', 'build', 'shell', 'study-page', 'tools', 'data', 'zh', 'bilingual', 'sync', 'help', 'connect', 'looks', 'why', 'map', 'paper'].map((f) => `assets/${f}.js`), ...['note', 'reader', 'home', 'study', 'tools', 'map'].map((f) => `assets/${f}.css`)].map((f) => root + f);
+  const list = ['', 'index.html', 'study.html', 'map.html', 'catalog.js', 'outline.js', 'points.js', 'links.js', 'titles.js', 'structures.json', 'icon.svg', 'manifest.webmanifest', ...[
+    'theme.js', 'note.js', 'reader.js', 'home.js', 'search.js', 'study.js', 'draw.js', 'build.js', 'shell.js', 'study-page.js', 'tools.js', 'data.js', 'zh.js', 'bilingual.js', 'sync.js', 'help.js', 'connect.js', 'looks.js', 'why.js', 'map.js', 'paper.js',
+    'note.css', 'reader.css', 'home.css', 'study.css', 'tools.css', 'map.css', 'moved.json',
+  ].map((f) => `assets/${f}`)].map((f) => root + f);
   const styles = window.styleFiles();
   list.push(...styles.all);
   list.push(...performance.getEntriesByType('resource').map((r) => r.name).filter((u) => /jsdelivr|googleapis|gstatic/.test(u))); // fonts, formulas, structures

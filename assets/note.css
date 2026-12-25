@@ -185,7 +185,7 @@ main[data-view="practice"] .rcard:not(:has(.practice)), main[data-view="practice
 .rcard { font-size: var(--t-text); line-height: 1.62; overflow-wrap: break-word; }
 .prose { max-width: var(--measure); }
 div.prose { display: grid; gap: 12px; }
-.rules, .facts, .traps, .ans ul { margin: 0; padding-left: 22px; display: grid; gap: 8px; max-width: var(--measure); }
+.rules, .traps, .ans ul { margin: 0; padding-left: 22px; display: grid; gap: 8px; max-width: var(--measure); }
 .rules ::marker, .traps ::marker { color: var(--accent); }
 .traps { gap: 14px; }
 .steps { display: grid; max-width: var(--measure); margin: 0; padding: 0; list-style: none; counter-reset: s; }
@@ -230,7 +230,6 @@ svg .f-s { font-family: KaTeX_Size1, "STIX Two Math", "Cambria Math", serif; }
 .fig text, .qfig text { font-family: var(--draw); }
 .figgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 20px; width: 100%; align-items: end; }
 .cell { display: grid; gap: 6px; justify-items: center; min-width: 0; }
-.split { display: grid; grid-template-columns: minmax(0, 330px) minmax(0, 1fr); gap: 26px; align-items: center; }
 
 /* ---------- tables, ruled the way journals set them ---------- */
 .tablewrap { overflow-x: auto; border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); }
@@ -261,8 +260,6 @@ body:not(.editing) .rhead:has(> .said):not(:has(> [data-own])) > .sec-tag { posi
 .rv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 28px 32px; }
 .rv { display: grid; gap: 10px; align-content: start; min-width: 0; }
 .rv.wide { grid-column: 1 / -1; }
-.rv.side { grid-template-columns: auto minmax(0, 1fr); column-gap: 22px; }
-.rv.side > h4 { grid-column: 1 / -1; }
 .rv h4 { margin: 0; padding-bottom: 6px; font: var(--sub-w) var(--t-item)/1.25 var(--sub); border-bottom: 1px solid var(--copy-line); }
 .rv .fig { padding: 4px 0; }
 .rv dl { display: grid; grid-template-columns: fit-content(34%) minmax(0, 1fr); gap: 8px 16px; align-items: baseline; margin: 0; font-size: 16px; line-height: 1.5; }
@@ -430,8 +427,6 @@ mark { padding: 0 1px; color: inherit; background: color-mix(in srgb, #f5c400 38
   .desk .progress, .desk .views { display: none; }
   .toast { right: 12px; bottom: calc(var(--bar) + 12px); left: 12px; max-width: none; }
 }
-@media (max-width: 900px) { .rv.side { grid-template-columns: minmax(0, 1fr); } }
-@media (max-width: 760px) { .split { grid-template-columns: 1fr; } }
 @media (max-width: 640px) {
   [data-plate] .shell > .frieze { height: 128px; }
   [data-plate] .shell > .frieze ~ main { padding-top: 208px; }

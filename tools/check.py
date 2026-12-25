@@ -4,6 +4,8 @@ Notes are read the way assets/note.js reads them. With RDKit installed (pip inst
 import difflib
 import json
 import re
+import shutil
+import subprocess
 import sys
 import xml.etree.ElementTree as ET
 from datetime import date
@@ -216,7 +218,8 @@ def read_note(path, add):
         file = path.parent / part
         if file.is_file() and re.fullmatch(r"[a-z0-9-]+/[a-z0-9-]+\.md", part):
             PARTS.add(file)
-            lines += [(file.relative_to(ROOT), n, line) for n, line in enumerate(file.read_text(encoding="utf-8").split("\n"), 1)]
+            where = file.relative_to(ROOT)
+            lines += [(where, n, line) for n, line in enumerate(file.read_text(encoding="utf-8").split("\n"), 1)]
         else:
             add(name, [f"data-parts lists {part}, " + ("but the file does not exist" if not file.is_file() else "but names look like ch3/1-acids.md")])
     marks = [n for n, (_, _, line) in enumerate(lines) if line.strip() == "---"][:2]
@@ -418,6 +421,24 @@ def check_styles(add):
                     errors.append(f"{mode}: {text} on {back} is hard to see ({contrast(a, b):.1f}, needs {least})")
         add(path.relative_to(ROOT), errors)
     return len(ids)
+
+
+# ---------- the scripts of the site ----------
+PARSE = "const fs = require('fs'), vm = require('vm'); for (const f of process.argv.slice(1)) try { new vm.Script(fs.readFileSync(f, 'utf8'), { filename: f }); } catch (e) { console.log(`${f}\\t${e.message}, line ${/:(\\d+)\\n/.exec(e.stack)?.[1]}`); }"
+
+
+def check_scripts(add):
+    """Every script can be read (needs Node), and every file in assets/ is kept for reading without a connection."""
+    if node := shutil.which("node"):
+        scripts = [str(p) for p in [*sorted((ROOT / "assets").glob("*.js")), ROOT / "sw.js"]]
+        for line in subprocess.run([node, "-e", PARSE, *scripts], capture_output=True, text=True).stdout.splitlines():
+            file, why = line.split("\t")
+            add(Path(file).relative_to(ROOT), [f"the browser cannot read this script, so every page with it stays empty: {why}"])
+    files = {p.name for p in (ROOT / "assets").glob("*.*")} - {"plates.js"}   # that one and the styles come from styleFiles() in theme.js
+    lists = re.findall(r"\[([^\[\]]*)\]\.map\(\(f\) => `assets/\$\{f\}`\)", (ROOT / "assets/study.js").read_text(encoding="utf-8"))
+    kept = {name for names in lists for name in re.findall(r"'([^']+)'", names)}
+    add("assets/study.js", [f"the list at the top does not have assets/{name}, so it is missing without a connection" for name in sorted(files - kept)]
+        + [f"the list at the top has assets/{name}, but there is no such file" for name in sorted(kept - files)])
 
 
 # ---------- the words of the site, in English and in Chinese ----------
@@ -690,6 +711,7 @@ def main():
         if path.is_file() and path != TEMPLATE and path not in PARTS and not (path.suffix == ".html" and path.parent.parent.name == "courses"):
             add(path.relative_to(ROOT), ["no note uses this file; keep course materials out of this public repo"])
     styles = check_styles(add)
+    check_scripts(add)
     check_words(add)
     try:
         check_links(write_outline(courses, write_titles(courses, add)), add)
