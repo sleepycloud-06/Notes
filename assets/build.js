@@ -309,7 +309,10 @@ window.noteBuild = (root) => {
     });
   };
   const TEX = { delimiters: [{ left: '\\[', right: '\\]', display: true }, { left: '\\(', right: '\\)', display: false }], throwOnError: false, preProcess: solid };
+  const settled = new WeakSet();
   const settle = (math) => {
+    if (settled.has(math)) return;
+    settled.add(math);
     const parts = math.querySelectorAll('.katex-html > .katex-base');
     if (!parts.length || math.closest('.katex-display')) return;
     math.classList.toggle('long', math.querySelector('.katex-html').textContent.length > 15); // only these may break on a phone

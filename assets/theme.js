@@ -46,9 +46,9 @@ const STYLES = {
   window.say = (words, fill) => { const said = window.CHINESE?.[words] ?? words; return fill ? said.replace(/\{(\w+)\}/g, (_, name) => fill[name]) : said; };
   /** A heading of a note. Those that all notes share, such as Check yourself, stand in zh.js with a # in front, the others in titles.js.
       The Chinese beside an English one, as in "Wave equation · 波动方程", shows only while the site is in Chinese. `aside` is what
-      stands next to a heading, and may be nothing but Chinese. */
-  window.sayTitle = (words, aside = false) => {
-    if (window.CHINESE) return window.CHINESE[`# ${words}`] ?? window.TITLES?.[words] ?? words;
+      stands next to a heading, and may be nothing but Chinese. `page`: the note it stands in, whose own Chinese comes first. */
+  window.sayTitle = (words, aside = false, page = '') => {
+    if (window.CHINESE) return window.CHINESE[`# ${words}`] ?? window.bilingual?.heading(page, words) ?? window.TITLES?.[words] ?? words;
     const english = words.split(' · ').filter((part) => !/[\u3400-\u9fff]/.test(part)).join(' · ');
     return english || (aside ? '' : words);
   };

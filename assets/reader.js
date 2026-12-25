@@ -180,7 +180,7 @@ window.reader = (() => {
   /** The key under which the reader's own title is kept, also if a small letter of the original has since become a capital. */
   const kept = (key) => (key in mine.titles ? key : Object.keys(mine.titles).find((k) => k.toLowerCase() === key.toLowerCase()) ?? key);
   const paintTitle = (node) => {
-    const own = mine.titles[kept(node.dataset.key)], now = own ?? sayTitle(node.dataset.src, node.matches('.sub, .sec-tag'));
+    const { key, src } = node.dataset, own = mine.titles[kept(key)], now = own ?? sayTitle(src, node.matches('.sub, .sec-tag'), key.split('|')[0]);
     node.toggleAttribute('data-own', own !== undefined);
     if (node.dataset.now === now) return;
     node.dataset.now = now;
@@ -253,9 +253,9 @@ window.reader = (() => {
 
   // ---------- editing titles and icons ----------
   function editTitle(node) {
-    const { src } = node.dataset, key = kept(node.dataset.key), put = (text) => change((m) => { if (text && text !== src && text !== sayTitle(src)) m.titles[key] = text; else delete m.titles[key]; });
+    const { src } = node.dataset, key = kept(node.dataset.key), said = sayTitle(src, false, key.split('|')[0]), put = (text) => change((m) => { if (text && text !== src && text !== said) m.titles[key] = text; else delete m.titles[key]; });
     ask({
-      near: node, label: say('Change this title'), value: mine.titles[key] ?? sayTitle(src), rows: src.length > 60 ? 4 : 1,
+      near: node, label: say('Change this title'), value: mine.titles[key] ?? said, rows: src.length > 60 ? 4 : 1,
       hint: /[_^{\\*]/.test(src) ? say('S_N2 lowers the N, x^2 raises the 2, *word* is italic.') : '', save: put,
       reset: key in mine.titles && { label: say('Use the original'), go: () => put('') },
     });
