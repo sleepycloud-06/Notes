@@ -6,7 +6,7 @@ const CACHE = 'notes-1', LIVE = location.hostname.endsWith('.github.io'); // on 
 let store, published = 0; // the date of the site, as the last page told it
 const open = () => (store ??= caches.open(CACHE));
 self.addEventListener('install', () => self.skipWaiting());
-self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim().then(tidy)));
+self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim().then(tidy).then(mend)));
 self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url), library = /(^|\.)(jsdelivr\.net|googleapis\.com|gstatic\.com)$/.test(url.hostname);
   if (e.request.method === 'GET' && (url.origin === location.origin || library)) e.respondWith(library ? foreign(e.request) : own(e.request, url.origin + url.pathname));
@@ -55,4 +55,15 @@ async function foreign(request) {
 async function tidy() {
   const cache = await open();
   for (const { url } of await cache.keys()) if (/\?v=\d+$|\/@rdkit\//.test(url)) await cache.delete(url);
+}
+/** Until December 2026 browsers used a script again for ten minutes without asking. So a note that is opened right after the change can have
+    old scripts and new ones, which do not fit together. What came from the network was kept with the new date, so the copies show it: then
+    one of them is newer than theme.js or note.js. Such a page is loaded once more. (With only a # in it, the address would just be looked up in the page.) */
+async function mend() {
+  const cache = await open(), copy = (name) => cache.match(new URL(`assets/${name}.js`, self.registration.scope), { ignoreVary: true });
+  const [theme, note, ...rest] = await Promise.all(['theme', 'note', 'reader', 'shell', 'build', 'draw'].map(async (name) => Date.parse((await copy(name))?.headers.get('last-modified')) || 0));
+  if (Math.max(theme, note, ...rest) - Math.min(theme, note) < 10e3) return;
+  for (const page of await self.clients.matchAll({ type: 'window' })) {
+    if (page.visibilityState === 'visible' && page.url.includes('/courses/')) page.navigate(page.url.replace('#', page.url.includes('?') ? '&#' : '?#')).catch(() => { /* then the next click helps */ });
+  }
 }

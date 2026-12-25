@@ -1,5 +1,6 @@
 /* The tools of the homepage: a focus timer, a periodic table, molar masses and constants. shell.js loads this file when a tool
    is opened, and on any page while the timer is running. What the tools look up stands in data.js. */
+if (!window.bring && performance.now() > 1e4) location.reload(); // a tab from before the end of 2026 still has the old scripts, which do not fit this one
 window.tools = (() => {
   const { el, aria, button, inline, popup, close, toast, day } = window.reader;
   const { icon } = window.shell;

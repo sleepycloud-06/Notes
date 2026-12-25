@@ -56,12 +56,12 @@ const STYLES = {
   window.plural = (n, word) => (window.CHINESE ? say(`{n} ${word}`, { n }) : `${n} ${word}${n === 1 ? '' : 's'}`);
 
   // ---------- what is needed later: every script loads its files in this one way ----------
-  const brought = new Map();
+  const brought = new Map(), NUMBER = '?v=14'; // in December 2026 some browsers still had older scripts in their memory; it can stay as it is
   /** Loads scripts and stylesheets: files of the site, such as 'assets/search.js', or whole addresses. They come at the same time, and
       several scripts run in the order given. Each file loads only once, but one that failed can be asked for again. */
   window.bring = async (...files) => {
     const all = files.map((name) => {
-      const url = new URL(name, new URL('../', file)).href, sheet = url.endsWith('.css');
+      const url = name.startsWith('https:') ? name : new URL(`../${name}${NUMBER}`, file).href, sheet = /\.css\b/.test(url);
       if (!brought.has(url)) brought.set(url, new Promise((ok, no) => {
         const node = Object.assign(document.createElement(sheet ? 'link' : 'script'), sheet ? { rel: 'stylesheet', href: url } : { src: url, async: files.length === 1 }, { onload: ok, onerror: () => { node.remove(); brought.delete(url); no(new Error(name)); } });
         document.head.append(node);
@@ -138,7 +138,7 @@ const STYLES = {
   put();
   document.write(`<link rel="stylesheet" class="style-sheet" href="${sheet(style)}">`); // written, not added, so the page waits for it
   loaded.set(style, Promise.resolve());
-  if (lang === 'zh') { root.lang = 'zh-CN'; for (const name of ['zh.js', '../titles.js', 'bilingual.js']) document.write(`<script src="${beside(name)}"><\/script>`); }
+  if (lang === 'zh') { root.lang = 'zh-CN'; for (const name of ['zh.js', '../titles.js', 'bilingual.js']) document.write(`<script src="${beside(name + NUMBER)}"><\/script>`); }
 
   const refresh = () => { recall(); shade(); fit(); wear(); };
   system.addEventListener('change', shade);

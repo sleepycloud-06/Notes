@@ -1,6 +1,7 @@
 /* Drawings from one line of text: structures and mechanisms, Newman projections, chairs, energy diagrams,
    IR spectra and orbitals. AGENTS.md explains how to write them. note.js loads this file when a note has drawings.
    How a structure lies stands in structures.json; everything is drawn here, in the style's colors. */
+if (!window.bring && performance.now() > 1e4) location.reload(); // a tab from before the end of 2026 still has the old scripts, which do not fit this one
 (() => {
   const RDKIT = 'https://cdn.jsdelivr.net/npm/@rdkit/rdkit@2026.9.3/dist/';
   const BOND = 28, GAP = 14, TEXT = 12.3, LINE = 14.5, SMALL = 11.5, LABEL = 14;
