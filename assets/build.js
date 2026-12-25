@@ -239,7 +239,7 @@ window.noteBuild = (root) => {
   /** Lays the cards of a finished page out once, whenever the browser has nothing else to do. From then on the scrollbar and a printed page
       are exact, and scrolling has less to do. */
   const layAll = (node) => {
-    if (!CSS.supports('overflow-anchor', 'auto')) return again(node); // Safari skips no cards
+    if (!CSS.supports('overflow-anchor', 'auto') || !window.requestIdleCallback) return again(node); // Safari skips no cards
     const cards = [...node.querySelectorAll('.rcard')], next = cards.findIndex((card) => card.getBoundingClientRect().bottom > 0);
     for (const card of [...cards.splice(Math.max(0, next)), ...cards]) waiting.add(card); // first what comes next for the reader
     if (!near) { near = []; requestIdleCallback(lay); }
