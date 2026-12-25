@@ -1,17 +1,20 @@
 /* What every note does: text to page, the index, views and progress, answers, search, drawings, math.
    The style menu and dark mode switch come from theme.js. Notes load both files and add no scripts of their own. */
 (async () => {
-  const home = new URL('../index.html', document.currentScript.src).href;
+  const root = new URL('../', document.currentScript.src).href, home = `${root}index.html`;
   const main = document.querySelector('main');
   const text = (node) => node?.textContent.trim() ?? '';
-  const root = home.replace(/index\.html$/, '');
   const [folder, file] = location.pathname.split('/').slice(-2), here = `${folder}/${file}`;
-  const need = (src) => new Promise((done, no) => document.head.append(Object.assign(document.createElement('script'), { src: root + src, onload: done, onerror: no })));
 
+  // Everything is asked for at once. A long note keeps each section in a file of its own, listed in data-parts.
+  const written = main.querySelector('script[type="text/note"]'), files = (written?.dataset.parts ?? '').split(/\s+/).filter(Boolean);
+  const missing = (name, why) => `# ${name}\n## ${say('This section did not load')}\n${why}`;
+  const texts = Promise.all(files.map((name) => fetch(name)
+    .then((r) => (r.ok ? r.text() : missing(name, say('The file {name} is missing.', { name }))))
+    .catch(() => missing(name, say('Long notes only work on the website, not when the file is opened directly.')))));
+  window.bilingual?.of(here);
   // reader.js holds what this page shares with the homepage; catalog.js knows the course and its other notes
-  for (const sheet of ['reader', 'study']) document.head.append(Object.assign(document.createElement('link'), { rel: 'stylesheet', href: `${root}assets/${sheet}.css` }));
-  await Promise.all([need('assets/reader.js'), need('assets/study.js'), need('assets/connect.js'), ...['catalog.js', 'links.js'].map((list) => need(list).catch(() => {}))]);
-  await Promise.all([need('assets/build.js'), need('assets/shell.js')]);
+  await bring('assets/reader.css', 'assets/study.css', 'catalog.js', 'links.js', ...['reader', 'study', 'connect', 'build', 'shell'].map((name) => `assets/${name}.js`)).catch(() => { /* a note also stands without the catalog */ });
   const { el, aria, button, inline, title: named, seal, cover, change, watch, hash, due, study, trim } = window.reader;
   const { search: find, seek, seat, icon, small } = window.shell;
   cover(document.documentElement, folder); // the whole page wears the color of its course
@@ -21,15 +24,8 @@
 
   const build = window.noteBuild(root);
   let about = '';
-  const written = main.querySelector('script[type="text/note"]');
   if (written) {
-    // a long note keeps each section in a file of its own, listed in data-parts
-    const files = (written.dataset.parts ?? '').split(/\s+/).filter(Boolean);
-    const missing = (name, why) => `# ${name}\n## ${say('This section did not load')}\n${why}`;
-    const parts = await Promise.all(files.map((name) => fetch(name)
-      .then((r) => (r.ok ? r.text() : missing(name, say('The file {name} is missing.', { name }))))
-      .catch(() => missing(name, say('Long notes only work on the website, not when the file is opened directly.')))));
-    const made = await build.pageOf([written.textContent, ...parts].join('\n'), here);
+    const made = await build.pageOf([written.textContent, ...await texts].join('\n'), here);
     about = made.about;
     main.replaceChildren(...made.page);
     if (window.CHINESE) document.title = sayTitle(made.title);
@@ -377,13 +373,8 @@
   };
   const same = document.getElementById(before?.id ?? '');
   if (same) { ensure(same); stay(() => scrollBy({ top: same.getBoundingClientRect().top - before.y, behavior: 'instant' })); } else if (!before) jump();
-  const done = () => { arrive(); document.documentElement.dataset.drawn = 'yes'; };
-  const spots = [...main.querySelectorAll('[data-draw]')];
-  if (!spots.length) done();
-  else {
-    build.draw(spots).then(done);
-  }
-
-  build.math(document.body, () => marking.repaint());
-  window.reader.math = (node) => build.math(node, () => marking.repaint()); // for titles and notes the reader writes later
+  const aim = same ?? goal(), first = aim?.closest('.rcard') ?? aim; // what stands on the screen is finished first
+  build.draw(main, first).then(() => { arrive(); document.documentElement.dataset.drawn = 'yes'; });
+  build.math(document.body, marking.repaint, first);
+  window.reader.math = (node) => build.math(node, marking.repaint); // for titles and notes the reader writes later
 })();

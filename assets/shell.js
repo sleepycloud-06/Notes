@@ -54,9 +54,9 @@ window.shell = (() => {
     finder.showModal();
     if (words) field.value = words;
     field.select();
-    engine ??= new Promise((ok, no) => document.head.append(Object.assign(document.createElement('script'), { src: `${root}assets/search.js`, onload: ok, onerror: no })))
-      .then(() => window.noteSearch({ input: field, out: results, root, first: typeof first === 'string' ? first : '' }));
-    (await engine).show();
+    await bring('assets/search.js');
+    engine ??= window.noteSearch({ input: field, out: results, root, first: typeof first === 'string' ? first : '' });
+    engine.show();
   }
   finder.addEventListener('click', (e) => (e.target === finder || e.target.closest('a')) && finder.close());
   addEventListener('keydown', (e) => {
@@ -99,8 +99,7 @@ window.shell = (() => {
     return (...places) => document.querySelectorAll('[data-place]').forEach((a) => (places.includes(a.dataset.place) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
   }
   // ---------- the timer, the periodic table and the other tools: loaded when one is opened, or while the timer runs ----------
-  let kit;
-  const tools = () => (kit ??= new Promise((ok, no) => document.head.append(el('script', { src: `${root}assets/tools.js`, onload: () => ok(window.tools), onerror: () => { kit = null; no(new Error('tools.js')); } }))));
+  const tools = () => bring('assets/tools.js').then(() => window.tools);
   const api = { build, skip, search, seek, seat, icon, waiting, small, root, tools };
   setTimeout(() => { try { if (localStorage.getItem('notes-timer')) tools().catch(() => {}); } catch { /* no storage, no timer */ } }); // once window.shell is there
   return api;

@@ -55,6 +55,23 @@ const STYLES = {
   /** How many of something: "1 question", "3 questions", "3 道题". */
   window.plural = (n, word) => (window.CHINESE ? say(`{n} ${word}`, { n }) : `${n} ${word}${n === 1 ? '' : 's'}`);
 
+  // ---------- what is needed later: every script loads its files in this one way ----------
+  const brought = new Map();
+  /** Loads scripts and stylesheets: files of the site, such as 'assets/search.js', or whole addresses. They come at the same time, and
+      several scripts run in the order given. Each file loads only once, but one that failed can be asked for again. */
+  window.bring = async (...files) => {
+    const all = files.map((name) => {
+      const url = new URL(name, new URL('../', file)).href, sheet = url.endsWith('.css');
+      if (!brought.has(url)) brought.set(url, new Promise((ok, no) => {
+        const node = Object.assign(document.createElement(sheet ? 'link' : 'script'), sheet ? { rel: 'stylesheet', href: url } : { src: url, async: files.length === 1 }, { onload: ok, onerror: () => { node.remove(); brought.delete(url); no(new Error(name)); } });
+        document.head.append(node);
+      }));
+      return brought.get(url);
+    });
+    const failed = (await Promise.allSettled(all)).find((x) => x.reason);
+    if (failed) throw failed.reason;
+  };
+
   // ---------- light and dark ----------
   const shade = () => {
     const dark = theme ? theme === 'dark' : system.matches;
@@ -91,8 +108,7 @@ const STYLES = {
   };
 
   // ---------- pictures ----------
-  let drawing;
-  const plates = () => (drawing ??= new Promise((ok, no) => document.head.append(Object.assign(document.createElement('script'), { src: beside('plates.js'), onload: () => ok(window.plates), onerror: () => { drawing = null; no(new Error('plates.js')); } }))));
+  const plates = () => bring('assets/plates.js').then(() => window.plates);
   const paint = (node) => {
     const name = root.dataset.plate ?? '', now = `${name} ${node.dataset.course}`;
     if (node.dataset.now === now || !node.offsetParent) return; // what is hidden waits until it shows

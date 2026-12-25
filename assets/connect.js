@@ -113,7 +113,7 @@ window.connect = (root = '', local = {}) => {
   };
 
   // ---------- the reader connects two points, or adds one: a small window that first asks for the other end, then for the reason ----------
-  const later = () => (window.POINTS ? Promise.resolve() : new Promise((ok, no) => document.head.append(el('script', { src: `${root}points.js`, onload: ok, onerror: () => no(new Error('points.js')) }))).then(() => { all = null; found.clear(); }));
+  const later = async () => { if (!window.POINTS) { await bring('points.js'); all = null; found.clear(); } };
   const undo = (words, before) => toast(words, [[say('Undo'), () => change((m) => { for (const [part, key, x] of before) if (x) m[part][key] = x; else delete m[part][key]; })]]);
   const keep = (a, b, why, was) => {
     const key = pair(a, b), before = [['links', key, mine().links[key]], ...(was && was !== key ? [['links', was, mine().links[was]]] : [])];

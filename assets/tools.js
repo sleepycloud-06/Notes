@@ -2,8 +2,8 @@
    is opened, and on any page while the timer is running. What the tools look up stands in data.js. */
 window.tools = (() => {
   const { el, aria, button, inline, popup, close, toast, day } = window.reader;
-  const { icon, root } = window.shell;
-  document.head.append(el('link', { rel: 'stylesheet', href: `${root}assets/tools.css` }));
+  const { icon } = window.shell;
+  bring('assets/tools.css');
 
   // ---------- windows ----------
   /** A window with a title. The same one is opened again next time. */
@@ -20,8 +20,7 @@ window.tools = (() => {
     windows.get(name).showModal();
     return windows.get(name);
   };
-  let data;
-  const lookup = () => (data ??= new Promise((ok, no) => document.head.append(el('script', { src: `${root}assets/data.js`, onload: ok, onerror: () => { data = null; no(new Error('data.js')); } }))));
+  const lookup = () => bring('assets/data.js');
 
   // ---------- focus timer: it goes on while the reader moves from page to page ----------
   const KEY = 'notes-timer';

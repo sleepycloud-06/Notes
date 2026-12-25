@@ -69,12 +69,7 @@
   const known = fetch(new URL('../structures.json', document.currentScript.src)).then((r) => r.json()).catch(() => ({}));
   try { localStorage.removeItem('notes-molecules'); } catch { /* until December 2026 they were kept there, where the marks of the reader need the room */ }
   let engine;
-  const rdkit = () => (engine ??= new Promise((done, no) => {
-    const script = Object.assign(document.createElement('script'), { src: RDKIT + 'RDKit_minimal.js' });
-    script.onload = () => initRDKitModule({ locateFile: (name) => RDKIT + name }).then(done, no);
-    script.onerror = () => no(new Error('this structure is new, and laying it out needs an internet connection'));
-    document.head.append(script);
-  }));
+  const rdkit = () => (engine ??= bring(`${RDKIT}RDKit_minimal.js`).then(() => initRDKitModule({ locateFile: (name) => RDKIT + name }), () => fail('this structure is new, and laying it out needs an internet connection')));
   async function layOut(smiles) {
     const groups = [];
     const readable = smiles.replace(/\[([A-Z][\w′″]*)([+−-]?)(•?)\]/g, (all, name, charge, single) => {
@@ -644,8 +639,8 @@
       const wing = (s) => `${f(hx - 7.5 * ux - s * 3.4 * uy)},${f(hy - 7.5 * uy + s * 3.4 * ux)}`;
       sheet.put(`<path d="M${f(sx)},${f(sy)} Q${f(qx)},${f(qy)} ${f(ex)},${f(ey)}" fill="none" stroke="var(--arrow)" stroke-linecap="round" stroke-width="1.35"></path><path d="M${f(hx)},${f(hy)} ${half ? `L${barb} L${f(ex)},${f(ey)} Z` : `L${wing(1)} L${f(ex)},${f(ey)} L${wing(-1)} Z`}" fill="var(--arrow)"></path>`, [hx, hy], [(sx + 2 * qx + ex) / 4, (sy + 2 * qy + ey) / 4]);
     }
-    window.drawFigure.placed = structures;
-    return sheet.svg(text.replace(/\s\|\s+(?:half\s+)?\d+:.*$/, '').replace(/(->|<->|<=>|=>)\{([^}]*)\}/g, '$1 ($2)').replace(/\{([^}]*)\}/g, (_, s) => (options(s).caption ? ` (${options(s).caption})` : '')));
+    const svg = sheet.svg(text.replace(/\s\|\s+(?:half\s+)?\d+:.*$/, '').replace(/(->|<->|<=>|=>)\{([^}]*)\}/g, '$1 ($2)').replace(/\{([^}]*)\}/g, (_, s) => (options(s).caption ? ` (${options(s).caption})` : '')));
+    return { svg, placed: structures };
   }
 
   // ---------- Newman projections: newman front=CH3,H,H back=CH3,H,H turn=180 {Anti} ----------
@@ -768,10 +763,10 @@
     return sheet.svg(`Orbitals: ${name}. ${caption}`);
   }
 
-  /** One line of text to SVG markup. `figure`: { lines, before }, see scheme(). Afterwards `placed` has the structures of the line. */
+  /** One line of text to { svg: its markup, placed: its structures }. `figure`: { lines, before }, see scheme(). */
   window.drawFigure = async (text, figure) => {
     const kind = { newman, chair, energy, ir, orbital }[text.split(/\s/, 1)[0]];
-    return kind ? kind(text) : scheme(text, figure);
+    return kind ? { svg: kind(text), placed: [] } : scheme(text, figure);
   };
   /** What a structure looks like before it is drawn, for tests: its atoms, places and bonds. */
   window.drawFigure.look = async (smiles) => { const mol = await molecule(smiles), centers = centersOf(mol); if (centers.size && open(mol)) flat(mol, centers); return wedges(mol, centers); };

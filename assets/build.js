@@ -160,6 +160,8 @@ window.noteBuild = (root) => {
   /** The page of a note in the language of the site. In Chinese it is built twice, because everything the reader adds is tied to the
       English words: every paragraph and every question of the Chinese page knows them from the English one. */
   async function pageOf(source, here) {
+    if (/^\s*!draw /m.test(source)) bring('assets/draw.js').catch(() => {}); // asked for now, so it is there when the page stands
+    if (/\\[([]/.test(source)) tex().catch(() => {});
     const said = await window.bilingual?.of(here), made = compose(source, here, said);
     if (!said) return made;
     const { BLOCKS, wordsOf } = window.reader, all = (page, what) => page.flatMap((n) => [...n.querySelectorAll(what)]), twin = compose(source, here).page;
@@ -204,23 +206,32 @@ window.noteBuild = (root) => {
     reveal.addEventListener('click', () => show(answer.hidden));
   };
 
+  // ---------- drawings and formulas are finished in small steps, so that the page can be read and used meanwhile ----------
+  const pause = () => new Promise((go) => { const { port1, port2 } = new MessageChannel(); port1.onmessage = go; port2.postMessage(0); }); // a timer would wait longer, above all in a tab at the back
+  /** Does `work` for each of the nodes, beginning with `first` and what follows it. The first step is longer: it fills the screen. */
+  const inSteps = async (nodes, work, first = null) => {
+    const k = first ? nodes.findIndex((n) => n === first || first.contains(n) || first.compareDocumentPosition(n) & 4) : 0;
+    let end = performance.now() + 50;
+    for (const node of k > 0 ? [...nodes.slice(k), ...nodes.slice(0, k)] : nodes) {
+      if (performance.now() > end) { await pause(); end = performance.now() + 12; }
+      await work(node);
+    }
+  };
+
   // ---------- drawings, from their descriptions ----------
-  let drawer;
   /** Draws what is not drawn yet. `spots` are the places, or a node that holds them. */
-  async function draw(spots) {
+  async function draw(spots, first) {
     spots = [...(spots.querySelectorAll ? spots.querySelectorAll('[data-draw]') : spots)].filter((s) => !s.dataset.drawn);
     if (!spots.length) return;
-    await (drawer ??= new Promise((ok, no) => document.head.append(Object.assign(document.createElement('script'), { src: `${root}assets/draw.js`, onload: ok, onerror: no }))));
-    let count = 0, figure = null, lines, before;
-    for (const spot of spots) {
+    await bring('assets/draw.js');
+    let figure = null, lines, before;
+    await inSteps(spots, async (spot) => {
       if (spot.parentElement.parentElement !== figure) { figure = spot.parentElement.parentElement; lines = [...figure.querySelectorAll('[data-draw]')].map((s) => s.dataset.draw); before = []; }
       spot.dataset.drawn = 'yes';
-      drawFigure.placed = [];
-      try { spot.innerHTML = await drawFigure(spot.dataset.draw, { lines, before }); before = [...drawFigure.placed, ...before]; } catch (e) {
+      try { const { svg, placed } = await drawFigure(spot.dataset.draw, { lines, before }); spot.innerHTML = svg; before = [...placed, ...before]; } catch (e) {
         spot.append(el('p', { className: 'copynote', textContent: say('This drawing did not work: {why}. ({code})', { why: e.message, code: spot.dataset.draw }) }));
       }
-      if (++count % 8 === 0) await new Promise((next) => setTimeout(next)); // let the page breathe
-    }
+    }, first);
     sizes(document);
   }
   /** On a phone a wide drawing scrolls sideways instead of shrinking until its labels cannot be read. */
@@ -282,10 +293,10 @@ window.noteBuild = (root) => {
       [last, dx, was] = [at, then, left ? '' : same];
     }
   };
-  const relabelAll = (node) => node.querySelectorAll('svg[data-greek]:not([data-set])').forEach((svg) => {
+  const PLAINLY = 'svg[data-greek]:not([data-set])', relabelAll = (svg) => {
     svg.dataset.set = 'yes';
     svg.querySelectorAll('text').forEach((text) => relabel(text, parseFloat(text.closest('[font-size]')?.getAttribute('font-size') ?? 16), svg.dataset.greek));
-  });
+  };
 
   // ---------- math: TeX between \( \) or \[ \], drawn by KaTeX (needs a connection) ----------
   const solid = (tex) => { // on a phone, a line of a long formula ends after = or + and not inside brackets or a product
@@ -320,18 +331,21 @@ window.noteBuild = (root) => {
   const FITS = '.rv dl:has(.katex), .katex-display';
   const fit = (nodes) => { nodes.forEach((node) => node.classList.remove('tight')); nodes.filter(wide).forEach((node) => node.classList.add('tight')); };
   const fits = new ResizeObserver((all) => requestAnimationFrame(() => fit(all.map((x) => x.target))));
-  let katex;
-  /** Draws the formulas in a node. What it returns can be waited for. */
-  const math = async (node, after = () => {}) => {
-    if (!/\\[([]/.test(node.textContent) && !node.querySelector('svg[data-greek]:not([data-set])')) return;
-    const cdn = window.reader.KATEX;
-    const load = (src) => new Promise((ok, no) => document.head.append(el('script', { src: cdn + src, onload: ok, onerror: no })));
-    if (!katex) {
-      document.head.append(el('link', { rel: 'stylesheet', href: cdn + 'katex.min.css' }));
-      katex = load('katex.min.js').then(() => load('contrib/auto-render.min.js'));
-    }
-    await katex.then(() => { renderMathInElement(node, TEX); node.querySelectorAll('span > .katex').forEach(settle); relabelAll(node); node.querySelectorAll(FITS).forEach((x) => fits.observe(x)); after(); })
-      .catch(() => console.warn('KaTeX did not load, so formulas show as TeX.'));
+  const tex = () => bring(...['katex.min.css', 'katex.min.js', 'contrib/auto-render.min.js'].map((name) => window.reader.KATEX + name));
+  const typeset = (node, cards = true) => { // `cards`: also those inside
+    const each = (what, work) => node.querySelectorAll(what).forEach((n) => (cards || !n.closest('.rcard')) && work(n));
+    renderMathInElement(node, cards ? TEX : { ...TEX, ignoredClasses: ['rcard'] });
+    each('span > .katex', settle);
+    each(PLAINLY, relabelAll);
+    each(FITS, (n) => fits.observe(n));
+  };
+  /** Draws the formulas in a node; in a whole page card by card, beginning with `first`. `after` is told what is done. What it returns can be waited for. */
+  const math = async (node, after = () => {}, first) => {
+    if (!/\\[([]/.test(node.textContent) && !node.querySelector(PLAINLY)) return;
+    try { await tex(); } catch { return console.warn('KaTeX did not load, so formulas show as TeX.'); }
+    const cards = node === document.body ? [...node.querySelectorAll('.rcard')] : [], work = (n, all) => { typeset(n, all); after(n); };
+    work(node, !cards.length);
+    await inSteps(cards, (card) => work(card), first);
   };
   // ---------- the text of a whole note, from its page and its section files ----------
   const load = async (page) => {

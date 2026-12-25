@@ -2,7 +2,7 @@
    #keys/chem-201 (what to write down, chapter by chapter), #print/chem-201 (the same on paper), #review (questions that are due),
    #exam/chem-201, #marks. */
 (() => {
-  const { el, aria, button, inline, trim, title, seal, cover, settings, watch, due, next, change, toast, day, bring } = window.reader;
+  const { el, aria, button, inline, trim, title, seal, cover, settings, watch, due, next, change, toast, day } = window.reader;
   const { build: menu, root } = window.shell;
   const main = document.querySelector('main'), courses = window.CATALOG?.courses ?? [];
   const setCurrent = menu(main), build = window.noteBuild(root);
@@ -128,7 +128,8 @@
     const soon = () => { label(); go.disabled = true; clearTimeout(wait); wait = setTimeout(() => view.isConnected && lay(), 400); };
     const load = async () => {
       try {
-        sheets ??= (await bring('paper.js', 'notePaper'))(build);
+        await bring('assets/paper.js');
+        sheets ??= window.notePaper(build);
         view.append(sheets.probe);
         for (const x of notes) {
           go.textContent = say('Loading {n} of {all}…', { n: blocks.size + 1, all: notes.length });
