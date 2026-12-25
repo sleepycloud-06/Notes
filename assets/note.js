@@ -28,9 +28,10 @@
   const twin = (node, tag = 'span') => (node?.dataset.key ? named(el(tag), node.dataset.key, node.dataset.src, false, node.show) : el(tag, {}, ...(node ? [...node.cloneNode(true).childNodes] : [])));
 
   const build = window.noteBuild(root);
-  let about = '';
+  let about = '', source = '';
   if (written) {
-    const made = await build.pageOf([written.textContent, ...await texts].join('\n'), here);
+    source = [written.textContent, ...await texts].join('\n');
+    const made = await build.pageOf(source, here);
     about = made.about;
     main.replaceChildren(...made.page);
     if (window.CHINESE) document.title = sayTitle(made.title);
@@ -388,7 +389,7 @@
   const same = document.getElementById(before?.id ?? '');
   if (same) { ensure(same); stay(() => scrollBy({ top: same.getBoundingClientRect().top - before.y, behavior: 'instant' })); } else jump();
   const aim = same ?? goal(), first = aim?.closest('.rcard') ?? aim; // what stands on the screen is finished first
-  build.draw(main, first).then(() => { arrive(); document.documentElement.dataset.drawn = 'yes'; });
-  build.math(document.body, marking.repaint, first);
+  const pictures = build.draw(main, first).then(() => { arrive(); document.documentElement.dataset.drawn = 'yes'; });
+  (/\\[([]/.test(source) ? Promise.resolve() : pictures).finally(() => build.math(document.body, marking.repaint, first)); // where only a connection has a formula, KaTeX waits for the drawings
   window.reader.math = (node) => build.math(node, marking.repaint); // for titles and notes the reader writes later
 })();

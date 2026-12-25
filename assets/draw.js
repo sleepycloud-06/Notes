@@ -205,7 +205,7 @@
   }
   /** An open chain lies flat: its longest chain runs from left to right, and what hangs on it points up. */
   function flat(mol, centers) {
-    const { atoms, bonds } = mol, near = links(mol);
+    const { atoms } = mol, near = links(mol);
     let longest = [];
     const walk = (path) => {
       if (path.length > (longest[0]?.length ?? 2)) longest = [];

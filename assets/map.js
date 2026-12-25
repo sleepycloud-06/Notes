@@ -407,7 +407,7 @@
   };
   const warm = (id) => { if (hot === id) return; hot = id; pane.lit(id); redraw(); };
   function star() {
-    const { t, one } = hub, s0 = grow(), start = hub.start ?? where(hub.home), x = mix(start[0], hub.x, t), y = mix(start[1], hub.y, t), s = mix(s0, hub.size, t), c = ink.land[hub.f.k], ring = around(hub.petals.length) * s * t;
+    const { t } = hub, s0 = grow(), start = hub.start ?? where(hub.home), x = mix(start[0], hub.x, t), y = mix(start[1], hub.y, t), s = mix(s0, hub.size, t), c = ink.land[hub.f.k], ring = around(hub.petals.length) * s * t;
     hub.now = [x, y];
     hub.at = new Map(hub.petals.map((p) => [p.id, [x + Math.cos(p.turn) * ring, y + Math.sin(p.turn) * ring]]));
     for (const sp of hub.spokes) { const from = sp.start ?? where(sp.spot); sp.now = sp.off ? from : [mix(from[0], sp.x, t), mix(from[1], sp.y, t)]; }

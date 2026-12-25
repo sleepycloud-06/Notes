@@ -2,7 +2,7 @@
    #keys/chem-201 (what to write down, chapter by chapter), #print/chem-201 (the same on paper), #review (questions that are due),
    #exam/chem-201, #marks. */
 (() => {
-  const { el, aria, button, inline, trim, title, seal, cover, settings, watch, due, next, change, toast, day } = window.reader;
+  const { el, aria, button, inline, trim, title, seal, cover, settings, watch, due, next, change, toast } = window.reader;
   const { build: menu, root } = window.shell;
   const main = document.querySelector('main'), courses = window.CATALOG?.courses ?? [];
   const setCurrent = menu(main), build = window.noteBuild(root);
@@ -233,7 +233,7 @@
   }
 
   // ---------- marks ----------
-  let filter = { course: '', kind: '' };
+  const filter = { course: '', kind: '' };
   function marks() {
     const view = el('div', { className: 'view' }), list = el('div', { className: 'groups' });
     const KINDS = [['', say('All marks')], ['s', say('Stars')], ['n', say('My notes')], ['yellow', say('Yellow')], ['green', say('Green')], ['blue', say('Blue')], ['pink', say('Pink')]];

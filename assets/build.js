@@ -344,13 +344,14 @@ window.noteBuild = (root) => {
     each(PLAINLY, relabelAll);
     each(FITS, (n) => fits.observe(n));
   };
+  const formulas = (node) => /\\[([]/.test(node.textContent) || !!node.querySelector(PLAINLY);
   /** Draws the formulas in a node; in a whole page card by card, beginning with `first`. `after` is told what is done. What it returns can be waited for. */
   const math = async (node, after = () => {}, first) => {
-    if (!/\\[([]/.test(node.textContent) && !node.querySelector(PLAINLY)) return;
+    if (!formulas(node)) return;
     try { await tex(); } catch { return console.warn('KaTeX did not load, so formulas show as TeX.'); }
-    const cards = node === document.body ? [...node.querySelectorAll('.rcard')] : [], work = (n, all) => { typeset(n, all); after(n); };
-    work(node, !cards.length);
-    await inSteps(cards, (card) => work(card), first);
+    const page = node === document.body, work = (n, all) => { typeset(n, all); after(n); };
+    work(node, !page);
+    if (page) await inSteps([...node.querySelectorAll('.rcard')].filter(formulas), (card) => work(card), first);
   };
   // ---------- the text of a whole note, from its page and its section files ----------
   const load = async (page) => {

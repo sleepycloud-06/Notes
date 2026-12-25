@@ -136,7 +136,7 @@ window.practiceRoom = ({ root, build }) => {
 };
 
 window.noteStudy = ({ main, hero, here, root, course, build, setView, search }) => {
-  const { el, aria, button, due, popup, close, settings, watch, toast } = window.reader;
+  const { el, button, due, popup, close, settings, watch, toast } = window.reader;
   const all = [...main.querySelectorAll('.q')].filter((q) => q.querySelector('.ans'));
   const entry = (q) => window.reader.mine.tries[here]?.[q.dataset.try];
   const sets = () => [

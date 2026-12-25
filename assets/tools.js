@@ -233,5 +233,5 @@ window.tools = (() => {
     }))))]);
   };
 
-  return { timer, table, mass, constants, weigh, lookup };
+  return { timer, table, mass, constants };
 })();

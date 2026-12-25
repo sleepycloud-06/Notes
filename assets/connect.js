@@ -4,7 +4,7 @@
    links.js, and loads points.js when the reader looks for the other end of a new connection. Until then `local` has the points of
    this one note, in the form of POINTS. */
 window.connect = (root = '', local = {}) => {
-  const { el, aria, button, inline, hash, change, toast, trim, both, watch } = window.reader;
+  const { el, aria, button, inline, hash, change, toast } = window.reader;
   const courses = window.CATALOG?.courses ?? [];
 
   // ---------- points: the address of a note is its file, that of a section or card adds a number made from its titles ----------
