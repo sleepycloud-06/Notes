@@ -302,7 +302,8 @@ Only do this when the owner asks for it. Nothing has to be built: GitHub shows t
 - The intro under Help in the settings (`assets/help.js`) tells how to study a chapter and what each page is for. If you change one of these things, change its words there as well.
 - The key points of a course can be printed (`study.html#print/<course-id>`). `assets/paper.js` fills every page itself, in two columns, because browsers cut through lines and drawings at the end of a page. The sizes are under `.paper` in `assets/study.css`. If you change them, or how a red card is built, print a whole course in Chrome and in Safari: every page must carry its own number at the top.
 - `sw.js` stands between every page and the network. While nothing new is published, a visit asks GitHub only for the page itself, and the browser has the rest. After a push, the first click or reload brings everything new. So no file needs a number behind its name.
-- Add a new file to the list at the top of `assets/study.js` as well. It names what is kept for reading without a connection.
+- **Keep it quick.** What is needed only later comes with `await bring('assets/search.js')`, the one loader of the whole site (in `assets/theme.js`). What goes through a whole note works in small steps, beginning with what is on the screen (`inSteps()` in `assets/build.js`). Cards far from the screen are laid out only when they come near (`.rcard` in `assets/note.css`), so do not measure all of them at once.
+- Add a new file to the list at the top of `assets/study.js` as well. It names what is kept for reading without a connection. `tools/check.py` says when one is missing there, and, if Node is installed, when a script cannot be read.
 - Look at the result in both languages, in light and in dark, on a wide screen and on a phone, and in more than one style.
 
 ## What the owner adds, and sync

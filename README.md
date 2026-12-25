@@ -62,7 +62,7 @@ After that it works by itself. What you change goes out after a few seconds, and
 | `map.html` | The knowledge map |
 | `catalog.js` | The list behind the homepage |
 | `links.js` | The connections between the courses, each with its reason |
-| `outline.js`, `points.js`, `titles.js` | The sections and cards of every note, and their Chinese titles, written by `tools/check.py` |
+| `outline.js`, `points.js`, `titles.js`, `structures.json` | The sections and cards of every note, their Chinese titles, and how every structure lies, written by `tools/check.py` |
 | `courses/` | One folder per course, plus `_template/note.html`, the page every note starts from. The Chinese of the notes is in the folders called `zh`. |
 | `labs/` | Programs that belong to a course, to download and run (so far for Computational Chemistry) |
 | `AGENTS.md` | The instructions the AI follows |
@@ -71,4 +71,4 @@ After that it works by itself. What you change goes out after a few seconds, and
 | `assets/sync.js` | Keeps marks, notes and progress the same on all devices |
 | `assets/help.js` | The intro under Help in the settings |
 | `assets/` | The site itself: layout, index, and the scripts that draw structures from text |
-| `tools/check.py` | Checks the notes and their Chinese, the catalog, the connections and the styles, and updates `outline.js`, `points.js` and `titles.js` |
+| `tools/check.py` | Checks the notes and their Chinese, the catalog, the connections, the styles and the scripts, and updates the four files above |
