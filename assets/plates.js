@@ -129,7 +129,7 @@ window.plates = (() => {
           if (folds) out.push(`<path d="${folds}" fill="none" stroke-linejoin="round" style="stroke:var(--p4)" stroke-width="${j ? .8 : 1.3}" opacity="${j ? .42 - j * .08 : .85}"/>`);
         }
       }
-      if (seal) out.push(`<g class="stamp" transform="translate(1118 ${h < 300 ? 22 : 34})"><path d="M4 1L41 0l3 4-1 38-3 2L3 43 0 40 1 3z" style="fill:var(--p5)"/><text x="22" y="34" text-anchor="middle" style="fill:var(--p6)">${seal}</text></g>`);
+      out.push(`<g transform="translate(1118 ${h < 300 ? 22 : 34})">${seal}</g>`);
       return out.join('');
     },
 
@@ -298,8 +298,8 @@ window.plates = (() => {
   const draw = (name, course = '', { across = 0, down = 1, free = false, small = false } = {}) => {
     if (!PICTURES[name]) return '';
     const phone = across > 0 && across < 700, near = small || phone, low = phone || free || across / down > 3.6;
-    const k = Math.max(0, window.CATALOG?.courses.findIndex((c) => c.id === course) ?? 0), id = `plate${++made}`, flat = low && !/waves|molecule/.test(name), h = flat ? 240 : H, x0 = flat && !near ? Math.min(0, W - Math.ceil(h * across / down / 60) * 60) : 0, left = near ? 440 : x0;
-    const inside = PICTURES[name](dice(seedOf(name + course)), k, { small, free, h, x0, seal: window.CATALOG?.courses[k]?.seal ?? '' }).replace(/(id="|url\(#)g/g, `$1${id}g`);
+    const k = Math.max(0, window.CATALOG?.courses.findIndex((c) => c.id === course) ?? 0), own = window.CATALOG?.courses[k], id = `plate${++made}`, flat = low && !/waves|molecule/.test(name), h = flat ? 240 : H, x0 = flat && !near ? Math.min(0, W - Math.ceil(h * across / down / 60) * 60) : 0, left = near ? 440 : x0;
+    const inside = PICTURES[name](dice(seedOf(name + course)), k, { small, free, h, x0, seal: own ? window.reader.stamp(own, small) : '' }).replace(/(id="|url\(#)g/g, `$1${id}g`);
     return `<svg class="plate-${name}" viewBox="${left} 0 ${W - left} ${h}" preserveAspectRatio="${FIT[name] ?? 'xMaxYMid'} slice" aria-hidden="true">${inside}</svg>`;
   };
   return { draw, names: Object.keys(PICTURES) };

@@ -71,6 +71,13 @@ html[data-size="large"] .rv :is(dl, ol.mini, .rules, p) { font-size: 18px; }
 /* ---------- editing titles and icons ---------- */
 .editing [data-edit], .editing [data-icon] { outline: 1.5px dashed var(--arrow); outline-offset: 3px; border-radius: 3px; cursor: pointer; }
 .editing [data-edit]:hover, .editing [data-icon]:hover { outline-style: solid; }
+/* the seal in a landscape is part of a drawing, where Safari shows no outline: it has a line of its own, and room around it for a finger */
+.stamp > .edge { display: none; }
+.editing .stamp { outline: 0; }
+.editing .stamp[data-icon] > path { stroke: transparent; stroke-width: 30; stroke-linejoin: round; }
+.editing .stamp[data-icon] > .edge { display: inline; fill: none; stroke: var(--arrow); stroke-width: 1.6; stroke-dasharray: 4.5 3; }
+.editing .stamp:is(:hover, :focus-visible) > .edge { stroke-dasharray: none; }
+.editing .stamp:focus-visible > .edge { stroke-width: 3; }
 .editbar { position: fixed; z-index: 9; bottom: 16px; left: 50%; display: flex; align-items: center; gap: 14px; width: max-content; max-width: calc(100% - 24px); box-sizing: border-box; padding: 8px 10px 8px 16px; font: var(--t-ui)/1.4 var(--body); color: var(--ink); background: var(--surface); border-radius: var(--r-m); box-shadow: var(--lift); transform: translateX(-50%); }
 .gallery { width: min(430px, calc(100% - 24px)); }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(46px, 1fr)); gap: 8px; }
