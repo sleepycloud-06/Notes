@@ -242,6 +242,8 @@ window.reader = (() => {
     node.querySelector('textarea, select, input, button')?.focus({ preventScroll: true });
   }
   addEventListener('pointerdown', (e) => { if (pop && !pop.contains(e.target) && !gear.contains(e.target)) { pop.keep?.(); close(); } }, true);
+  // on a Chinese keyboard, Enter, Escape and the arrows first belong to the word that is being written: browsers mark such a key with 229, and the page leaves it alone
+  addEventListener('keydown', (e) => { if (e.keyCode === 229 && e.target.matches?.('input, textarea')) e.stopImmediatePropagation(); }, true);
   addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (pop) close(); else if (document.body.classList.contains('editing')) editing(false); } });
 
   /** A small text box. Clicking elsewhere saves. Escape does not, but what was written is there again next time. */
