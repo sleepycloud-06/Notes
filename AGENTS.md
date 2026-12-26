@@ -48,7 +48,7 @@ A new note in one of these courses follows the same book, the same codes and the
 
 1. Read `catalog.js` and `courses/_template/note.html`. For a second note in a course, also read one of its existing notes and match it.
 2. Read all of the materials before writing. Scanned pages have no text that a program can extract, so look at them as images. If you cannot read a file or page, tell the owner; never guess what it says. List which exam and homework problems tested each topic, because the last section of the note is built on them.
-3. Find the course in `catalog.js`, or add it. A new course needs a seal: one character that no other course uses, such as 化 chemistry, 生 biology, 物 physics, 数 math, 统 statistics, 计 computing, 心 psychology, 经 economics, 史 history, 文 literature, 语 languages, 哲 philosophy. The site shows these as small pictures (`PICTURES` in `assets/reader.js`); any other character stands as it is. Give the course a Chinese name as well (`"zh"`), for when the site is in Chinese.
+3. Find the course in `catalog.js`, or add it. A new course needs a seal: one character that no other course uses, such as 化 chemistry, 生 biology, 物 physics, 数 math, 统 statistics, 计 computing, 心 psychology, 经 economics, 史 history, 文 literature, 语 languages, 哲 philosophy. The site shows these as small pictures (`PICTURES` in `assets/reader.js`); any other character stands as it is. In the landscapes of the style Hills, the character itself is the seal. Give the course a Chinese name as well (`"zh"`), for when the site is in Chinese.
 4. Copy the template to `courses/<course-id>/<note>.html`, with a lowercase name such as `ch3-acids.html`. Set `data-seal` and `<title>`, and replace all of the text.
 5. Add the note to `catalog.js`, where it belongs in the course. When you change a note, update its `updated` date.
 6. Connect the note with the other courses in `links.js` (see "The knowledge map").
@@ -308,7 +308,7 @@ Only do this when the owner asks for it. Nothing has to be built: GitHub shows t
 
 ## What the owner adds, and sync
 
-Everything the owner adds is one object, `mine` in `assets/reader.js`: titles, icons, colors, marks, connections and points of the knowledge map, finished sections, answers, places and days. The browser keeps it. With sync, it also stands in `notes.json` in a private repository of the owner, `notes-sync`, and `assets/sync.js` joins what the devices changed. None of it goes into this repo, which is public.
+Everything the owner adds is one object, `mine` in `assets/reader.js`: titles, icons, colors, marks, connections and points of the knowledge map, finished sections, answers, places and days. The icon of a course stands under its id, and the seal in its landscapes under `stamp:<course-id>`, because the owner can change them one by one. The browser keeps it. With sync, it also stands in `notes.json` in a private repository of the owner, `notes-sync`, and `assets/sync.js` joins what the devices changed. None of it goes into this repo, which is public.
 
 Marks and answers belong to the English words of a paragraph or question, also while the page is Chinese. So they stand at the same place in both languages. A mark on a drawing belongs to its `!draw` line. In December 2026 many pasted pictures became such lines, and `assets/moved.json` takes their marks along; leave it as it is.
 

@@ -195,13 +195,20 @@ window.reader = (() => {
     paintTitle(node);
     return node;
   };
-  const draw = (node, value) => node.replaceChildren(ICONS[value.slice(1)] && value[0] === ':' ? picture(ICONS[value.slice(1)]) : value);
+  const shapeOf = (value) => (value[0] === ':' && ICONS[value.slice(1)]) || '';
+  const draw = (node, value) => { const shape = shapeOf(value); if (node.matches('.stamp')) node.innerHTML = sign(value, shape); else node.replaceChildren(shape ? picture(shape) : value); };
+  const first = (node) => (node.matches('.stamp') ? node.dataset.src : basic(node.dataset.src)); // what stands there until the reader changes it
   const paintIcon = (node) => {
-    const now = mine.icons[node.dataset.icon] ?? basic(node.dataset.src);
+    const now = mine.icons[node.dataset.icon] ?? first(node);
     if (node.dataset.now !== now) draw(node, node.dataset.now = now);
   };
   /** The same for the icon of a course. */
   const seal = (node, course, src) => { Object.assign(node.dataset, { icon: course, src }); paintIcon(node); return node; };
+  /** The seal that signs the landscape of a course (Hills in plates.js), as SVG, 44 wide and high. It has the character of the course,
+      not the picture that stands for it elsewhere, and the reader can change it apart from the icon. Two characters stand side by side. */
+  const sign = (value, shape = shapeOf(value)) => '<path d="M4 1L41 0l3 4-1 38-3 2L3 43 0 40 1 3z" style="fill:var(--p5)"/><rect class="edge" x="-4" y="-4" width="52" height="52" rx="3"/>'
+    + (shape ? `<g transform="translate(7 7) scale(1.25)">${shape}</g>` : `<text x="22" text-anchor="middle" ${[...value].length > 1 ? 'y="32" style="fill:var(--p6);font-size:28px" textLength="38" lengthAdjust="spacingAndGlyphs"' : 'y="34" style="fill:var(--p6)"'}>${esc(value)}</text>`);
+  const stamp = ({ id, seal: src }, sample) => (sample ? `<g class="stamp">${sign(src)}</g>` : `<g class="stamp" data-icon="stamp:${id}" data-src="${src}">${sign(mine.icons[`stamp:${id}`] ?? src)}</g>`);
   /** Gives a node one of the seven colors: for words and lines, for full areas, and for what stands on them. */
   const tint = (node, c) => { node.style.setProperty('--hue', `var(--${c})`); node.style.setProperty('--hue-fill', `var(--${c}-fill, var(--${c}))`); node.style.setProperty('--hue-on', `var(--${c}-on, var(--surface))`); return node; };
   const paintCover = (node) => tint(node, colorOf(node.dataset.book));
@@ -269,23 +276,22 @@ window.reader = (() => {
     });
   }
   function editIcon(node) {
-    const { icon: course, src } = node.dataset, first = basic(src), now = mine.icons[course] ?? first;
-    const put = (value) => { close(); change((m) => { if (value && value !== first) m.icons[course] = value; else delete m.icons[course]; }); };
+    const { icon: key, src } = node.dataset, stamped = node.matches('.stamp'), original = first(node), now = mine.icons[key] ?? original;
+    const put = (value) => { close(); change((m) => { if (value && value !== original) m.icons[key] = value; else delete m.icons[key]; }); };
     const choice = (value, name) => { const b = aria(button('', () => put(value), 'seal'), { label: name, pressed: value === now }); b.title = name; draw(b, value); return b; };
     const typed = aria(el('input', { maxLength: 2, value: now[0] === ':' ? '' : now }), { label: say('Your own character') });
     typed.addEventListener('keydown', (e) => e.key === 'Enter' && put(typed.value.trim()));
-    const colors = COVERS.map((c) => { const b = aria(button('', () => { close(); change((m) => { if (c === own(course)) delete m.covers[course]; else m.covers[course] = c; }); }, 'cloth'), { label: say('Color {n}', { n: COVERS.indexOf(c) + 1 }), pressed: colorOf(course) === c }); return tint(b, c); });
-    open(el('div', { className: 'gallery' },
-      el('b', {}, say('Color of the course')), el('div', { className: 'choices' }, ...colors),
-      el('b', {}, say('Pictures')), el('div', { className: 'grid' }, ...Object.keys(ICONS).map((name) => choice(`:${name}`, say(name)))),
-      el('b', {}, say('Characters')), el('div', { className: 'grid' }, ...[...new Set([src, ...CHARACTERS])].map((c) => choice(c, c))),
+    const colors = stamped ? [] : [el('b', {}, say('Color of the course')), el('div', { className: 'choices' }, ...COVERS.map((c) => tint(aria(button('', () => { close(); change((m) => { if (c === own(key)) delete m.covers[key]; else m.covers[key] = c; }); }, 'cloth'), { label: say('Color {n}', { n: COVERS.indexOf(c) + 1 }), pressed: colorOf(key) === c }), c)))];
+    const pictures = [el('b', {}, say('Pictures')), el('div', { className: 'grid' }, ...Object.keys(ICONS).map((name) => choice(`:${name}`, say(name))))];
+    const characters = [el('b', {}, say('Characters')), el('div', { className: 'grid' }, ...[...new Set([src, ...CHARACTERS])].map((c) => choice(c, c)))];
+    open(el('div', { className: 'gallery' }, ...colors, ...(stamped ? [...characters, ...pictures] : [...pictures, ...characters]),
       el('div', { className: 'choices' }, el('label', {}, say('Your own'), ' ', typed), button(say('Use it'), () => put(typed.value.trim()), 'main'), button(say('Use the original'), () => put('')))), node, say('Choose an icon'));
   }
   const editbar = el('div', { className: 'editbar', hidden: true }, el('span', {}, say('Click a title, subtitle or icon to change it.')), button(say('Done'), () => editing(false), 'main'));
   function editing(on) {
     document.body.classList.toggle('editing', on);
     editbar.hidden = !on;
-    document.querySelectorAll('[data-edit], [data-icon]').forEach((node) => { if (on) node.tabIndex = 0; else node.removeAttribute('tabindex'); });
+    document.querySelectorAll('[data-edit], [data-icon]').forEach((node) => { if (on) node.tabIndex = 0; else node.removeAttribute('tabindex'); node.ownerSVGElement?.setAttribute('aria-hidden', !on); });
   }
   const pick = (e) => {
     if (!document.body.classList.contains('editing')) return;
@@ -697,6 +703,6 @@ window.reader = (() => {
       find: (card, words) => [...blocks.values()].filter((node) => card.contains(node)).map((node) => ({ node, n: words.filter((w) => node.textContent.toLowerCase().includes(w)).length })).reduce((a, b) => (b.n > a.n ? b : a), { node: null, n: 0 }).node };
   }
 
-  const api = { KATEX, BLOCKS, wordsOf, toast, trim, el, aria, button, picture, inline, title, seal, cover, tint, settings, ask, likest, annotate, download, change, place, take, clean, both, watch, saved, backup, synced, date, clock, folded, gear, hash, close, popup: open, rate, follow, due, next, day, study, again, get mine() { return mine; } };
+  const api = { KATEX, BLOCKS, wordsOf, toast, trim, el, aria, button, picture, inline, title, seal, stamp, cover, tint, settings, ask, likest, annotate, download, change, place, take, clean, both, watch, saved, backup, synced, date, clock, folded, gear, hash, close, popup: open, rate, follow, due, next, day, study, again, get mine() { return mine; } };
   return api;
 })();
