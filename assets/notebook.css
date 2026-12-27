@@ -28,7 +28,7 @@
 .sheet dd { margin: 0; }
 /* a drawing stands on the right of its lines if there is room for both, and else below them */
 .beside { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; }
-.beside > * { flex: 1 1 320px; align-self: start; }
+.beside > * { flex: 1 1 300px; box-sizing: border-box; align-self: start; }
 .beside > :is(.tablewrap, .copybox) { flex: 0 1 auto; }
 .beside > .fig { flex: 0 1 auto; order: 1; align-self: center; max-width: 100%; margin-inline: auto; }
 .sheet .fig { padding: 2px 0; }
