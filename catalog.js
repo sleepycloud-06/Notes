@@ -16,7 +16,8 @@
          "covers": "Chapters 1–8: structure, stereochemistry, substitution, elimination, additions.",   one line; formulas as in a note: S_N2, {PBr3}
          "zh": "第 1–8 章：结构、立体化学、取代、消除、加成。",   the covers line in Chinese (the title has its Chinese in zh/<note>.txt)
          "topics": ["SN1", "SN2", "E1", "E2"],
-         "updated": "2026-12-22"        YYYY-MM-DD
+         "updated": "2026-12-22",       YYYY-MM-DD
+         "notebook": true               if the note has its short form to copy by hand, notebook-<file> (see AGENTS.md); else leave the line out
        }
      ]
    }
@@ -701,7 +702,8 @@ window.CATALOG = {
           "covers": "Solomons chapter 9, first half: chemical shift, equivalent protons, splitting and coupling constants, exchange and ring flips, carbon-13, DEPT and two-dimensional NMR.",
           "zh": "Solomons 第 9 章前半：化学位移、等价质子、裂分和耦合常数、交换和环翻转、碳-13、DEPT 和二维 NMR。",
           "topics": ["NMR", "chemical shift", "shielding", "integration", "homotopic", "enantiotopic", "diastereotopic", "n + 1 rule", "coupling constants", "Karplus curve", "second-order spectra", "dynamic NMR", "carbon-13 NMR", "DEPT", "COSY", "HSQC", "HMBC", "NOE", "核磁共振", "化学位移", "耦合常数"],
-          "updated": "2026-12-24"
+          "updated": "2026-12-24",
+          "notebook": true
         },
         {
           "file": "ch9-structures.html",

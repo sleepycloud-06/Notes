@@ -13,10 +13,11 @@ window.noteBuild = (root) => {
   /** `said`: the Chinese of the note, by its English (see bilingual.js). What decides how the page is built is always the English. */
   function compose(source, here, said) {
     const times = {}, tr = (s) => said?.get(s) ?? s, put = (s) => inline(tr(s));
+    const note = here.replace('/notebook-', '/'), book = note !== here; // a page of the notebook: each section is a sheet, with a question in the margin beside every card
     /** A heading the reader can rename. The rest of the page finds it by its original text. `shown` is what stands there instead. */
     const heading = (tag, className, src, key, shown = src) => {
       const n = (times[src] = (times[src] ?? 0) + 1); // "Common confusions" stands in every section: each one is renamed by itself
-      return named(el(tag, { className }), key ?? `${here}|${src}${n > 1 ? `|${n}` : ''}`, shown, true, /^(kicker|sub|pk|sec-tag)$/.test(className) ? gaps : undefined);
+      return named(el(tag, { className }), key ?? `${tag === 'h2' ? note : here}|${src}${n > 1 ? `|${n}` : ''}`, shown, true, /^(kicker|sub|pk|sec-tag)$/.test(className) ? gaps : undefined); // a sheet has the title of its section in the note
     };
     const lines = source.split(/\r?\n/), make = (tag, className = '', html = '') => el(tag, { className, innerHTML: html });
     const cut = (s) => { const k = s.indexOf(' | '); return k < 0 ? [s, ''] : [s.slice(0, k).trim(), s.slice(k + 3).trim()]; };
@@ -25,13 +26,17 @@ window.noteBuild = (root) => {
     const greek = /\\[([]/.test(source) && (count('varphi') > count('phi') ? 'φ' : 'ϕ') + (count('varepsilon') > count('epsilon') ? 'ε' : 'ϵ'); // the forms this note writes in its formulas
     let i = lines.findIndex((l) => l.trim() === '---') + 1, sections = 0, cards = 0, questions = 0;
     for (; lines[i].trim() !== '---'; i++) { const m = /^(\w+):\s*(.+)$/.exec(lines[i]); if (m) info[m[1]] = m[2]; }
-    page.push(el('header', { className: 'hero' }, heading('p', 'kicker', info.kicker ?? ''), heading('h1', '', info.title ?? '', `title:${here}`), heading('p', 'lead', info.lead ?? '')));
+    page.push(el('header', { className: 'hero' }, heading('p', 'kicker', info.kicker ?? ''), heading('h1', '', info.title ?? '', `title:${note}`), heading('p', 'lead', info.lead ?? '')));
     const about = info.src ?? '';
 
-    let section, shelf, card, kind, block, example, question, answer;
+    let section, shelf, card, kind, body, block, example, question, answer; // `body`: where the text of a card stands
     const place = (node) => {
       if (kind === 'copy' && !block) { block = make('div', 'rv wide'); card.lastChild.append(block); }
-      (answer ?? question ?? example ?? block ?? card ?? section ?? page[0]).append(node);
+      const box = answer ?? question ?? example ?? block ?? body ?? section ?? page[0], before = box.lastElementChild, words = 'ul, ol, p, dl, .tablewrap, .copybox';
+      if (!book || !(node.matches('.fig') ? before?.matches(words) : before?.matches('.fig') && node.matches(words))) return box.append(node);
+      const both = make('div', 'beside'); // in the notebook a drawing stands beside its lines, if there is room
+      before.replaceWith(both);
+      both.append(before, node);
     };
     const special = /^(#{1,3} |=== |---$|\? |: |!\w|- |\d+\. |\||<|\S.* :: )/; // lines that end a paragraph
     const run = (test) => { const got = []; while (i < lines.length && test(lines[i])) got.push(lines[i++]); i--; return got; };
@@ -77,32 +82,33 @@ window.noteBuild = (root) => {
       const line = lines[i].trim();
       if (!line) continue;
       const [, mark, rest = ''] = /^(#{1,3}|===|\?|:|!\w+)(?:\s+(.*))?$/.exec(line) ?? [];
-      const [title, note] = cut(rest);
+      const [title, aside] = cut(rest);
       if (mark === '===') {
-        page.push(el('div', { className: 'partdiv' }, heading('p', 'pk', title), heading('h2', '', note)));
-        section = card = undefined;
+        page.push(el('div', { className: 'partdiv' }, heading('p', 'pk', title), heading('h2', '', aside)));
+        section = card = body = undefined;
       } else if (mark === '#') {
-        section = el('section', {}, el('div', { className: 'sechead' }, el('span', { className: 'part' }, String(++sections)), el('div', {}, heading('h2', '', title), note ? heading('p', 'sub', note) : '')));
+        const parts = [el('div', { className: 'sechead' }, el('span', { className: 'part' }, String(++sections)), el('div', {}, heading('h2', '', title), aside ? heading('p', 'sub', aside) : '')), shelf = make('div', 'cards')];
+        section = el('section', {}, ...(book ? [el('div', { className: 'sheet' }, ...parts)] : parts));
         section.id = `s${sections}`;
-        section.append(shelf = make('div', 'cards'));
         page.push(section);
         cards = questions = 0;
-        kind = card = block = example = question = answer = undefined;
+        kind = card = body = block = example = question = answer = undefined;
       } else if (mark === '##') {
-        kind = /^\[(copy|practice)\]/.exec(title)?.[1] ?? (/^(traps|common (confusions|mistakes))/i.test(title) ? 'traps' : '');
+        kind = /^\[(copy|practice)\]/.exec(title)?.[1] ?? (/^(traps|don['’]t mix up|common (confusions|mistakes))/i.test(title) ? 'traps' : '');
         block = example = question = answer = undefined;
         const called = title.replace(/^\[\w+\]\s*/, ''), plain = kind === 'copy' && PLAIN.test(called);
-        const [, number = '', words = ''] = plain ? /^([\d.]+(?= · |$))?(?: · )?(.*)$/.exec(note.replace(SAID, '')) : [];
+        const [, number = '', words = ''] = plain ? /^([\d.]+(?= · |$))?(?: · )?(.*)$/.exec(aside.replace(SAID, '')) : [];
         const name = heading(section ? 'h3' : 'h2', plain && !words ? 'said' : '', called, undefined, words ? words[0].toUpperCase() + words.slice(1) : called);
         if (!section) { // before the first section: the box at the top
           const box = make('section', 'scope');
-          box.append(card = el('div', { className: 'rulesbox' }, name));
+          box.append(body = card = el('div', { className: 'rulesbox' }, name));
           page.push(box);
           continue;
         }
-        card = el('article', { className: kind === 'copy' ? 'rcard copy' : 'rcard' }, el('div', { className: 'rhead' }, name, note ? heading('span', 'sec-tag', note, undefined, plain ? number : note) : ''));
+        body = card = el('article', { className: kind === 'copy' ? 'rcard copy' : 'rcard' }, el('div', { className: 'rhead' }, name, aside ? heading('span', 'sec-tag', aside, undefined, plain ? number : aside) : ''));
         card.id = `s${sections}-c${++cards}`;
         shelf.append(card);
+        if (book) card.append(body = make('div', 'lines'));
         if (kind === 'copy') card.append(make('div', 'rv-grid'));
         if (kind === 'practice') card.append(make('div', 'practice'));
       } else if (mark === '###' && kind === 'copy') {
@@ -112,7 +118,7 @@ window.noteBuild = (root) => {
         const [, label = 'Example', name] = /^(?:([^:]+):\s+)?(.+)$/.exec(title);
         example = undefined;
         const zh = label.startsWith('讲解');
-        const box = el('div', { className: zh ? 'ex zh' : 'ex' }, el('div', { className: 'ex-head' }, make('span', 'ex-n', inline(sayTitle(label))), heading('h3', '', name), note ? make('span', 'ref', put(note)) : ''));
+        const box = el('div', { className: zh ? 'ex zh' : 'ex' }, el('div', { className: 'ex-head' }, make('span', 'ex-n', inline(sayTitle(label))), heading('h3', '', name), aside ? make('span', 'ref', put(aside)) : ''));
         place(box);
         box.append(example = make('div', 'ex-body'));
         if (zh) {
@@ -130,7 +136,7 @@ window.noteBuild = (root) => {
         answer = undefined;
         const q = make('div', 'q', `<span class="q-n">${sections}.${++questions}</span>`);
         q.append(question = make('div', 'q-body', `<div class="prose"><p>${put(title)}</p></div>`));
-        question.dataset.source = note;
+        question.dataset.source = aside;
         card.lastChild.append(q);
       } else if (mark === ':') {
         question.append(make('div', 'qfoot', `<button type="button" class="reveal"></button><span class="src-q">${put(question.dataset.source)}</span>`));
@@ -139,6 +145,7 @@ window.noteBuild = (root) => {
         lines[i--] = rest; // the rest of the line is read again, as the start of the answer
       } else if (mark === '!draw') place(figure(run((l) => /^\s*!draw /.test(l)).map((l) => l.trim().slice(6)), true));
       else if (line.startsWith('<svg')) place(figure([run((l) => l.trim() && !/^\s*!cap /.test(l)).join('\n')], false));
+      else if (mark === '!sum') shelf.after(make('p', 'sum', put(rest))); // the last line of a sheet
       else if (mark === '!eq') place(make('p', 'eq', inline(large(tr(rest)))));
       else if (mark === '!copy' && rest) place(make('p', 'eq copy', inline(large(tr(rest)))));
       else if (mark === '!copy') { i++; const box = make('div', 'copybox copy'); box.append(table(tableRows())); place(box); }

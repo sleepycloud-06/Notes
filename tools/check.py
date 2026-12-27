@@ -12,6 +12,7 @@ from datetime import date
 from html.parser import HTMLParser
 from pathlib import Path
 
+import notebook   # tools/notebook.py: the short form of a note, to be copied by hand
 import zh as chinese   # tools/zh.py: the Chinese of the notes
 
 try:
@@ -200,7 +201,7 @@ class Markup(HTMLParser):
 
 
 # ---------- a whole note ----------
-def read_note(path, add):
+def read_note(path, add, needed=("title", "kicker", "lead", "sources")):
     """The front matter, and every line of the note with the place it comes from."""
     page, name = path.read_text(encoding="utf-8"), path.relative_to(ROOT)
     found = re.search(r'<script type="text/note"([^>]*)>(.*?)</script>', page, re.S)
@@ -228,7 +229,7 @@ def read_note(path, add):
         return {}, []
     info = {m[1]: m[2] for _, _, line in lines[marks[0]:marks[1]] if (m := re.match(r"(\w+):\s*(.+)", line))}
     info["seal"] = (re.search(r'data-seal="([^"]*)"', page) or ["", ""])[1]
-    add(name, [f"needs a line “{key}: …” at the top" for key in ("title", "kicker", "lead", "sources") if not info.get(key)])
+    add(name, [f"needs a line “{key}: …” at the top" for key in needed if not info.get(key)])
     add(name, [e for key in ("title", "lead", "src", "sources") for e in check_text(info.get(key, ""))])
     return info, lines[marks[1] + 1:]
 
@@ -236,8 +237,8 @@ def read_note(path, add):
 PARTS, SAMPLE, STRUCTURES = set(), set(), set()   # section files that a note uses, the template's own sentences, and every structure in a drawing
 
 
-def check_note(path, add, course=None, entry=None):
-    info, lines = read_note(path, add)
+def check_note(path, add, course=None, entry=None, book=False):
+    info, lines = read_note(path, add, *([("title", "kicker", "lead")] if book else []))
     if not info:
         return
     if path == TEMPLATE:
@@ -329,9 +330,14 @@ def check_note(path, add, course=None, entry=None):
             answered = True
         elif mark == "!cap":
             here("a caption goes on the line right below a drawing" if not was_drawn else "")
-        elif mark.startswith("!") and mark not in ("!eq", "!copy"):
+        elif mark.startswith("!") and mark not in ("!eq", "!copy", *(["!sum"] if book else [])):
             here(f"there is no “{mark}”: use !draw, !cap, !eq or !copy")
     close()
+    for file, number, target in links:
+        if target not in ids and not target.startswith("answer-"):
+            add(file, [f"line {number}: the link #{target} leads nowhere"])
+    if book:
+        return info
 
     name = path.relative_to(ROOT)
     if not sections:
@@ -340,9 +346,6 @@ def check_note(path, add, course=None, entry=None):
         lacks = [word for kind, word in (("copy", "“In your notebook”"), ("practice", "“Check yourself”")) if kind not in kinds]
         if lacks and path != TEMPLATE:
             HINTS.append(f"{file}: the section at line {number} has no {' or '.join(lacks)} card")
-    for file, number, target in links:
-        if target not in ids and not target.startswith("answer-"):
-            add(file, [f"line {number}: the link #{target} leads nowhere"])
     if copied:
         add(name, [f"{copied} line(s) of the template's sample text are left"])
     if entry:
@@ -351,6 +354,36 @@ def check_note(path, add, course=None, entry=None):
             add(name, [f'the title is "{info.get("title")}", but catalog.js calls the note "{entry.get("title")}"'])
         if info["seal"] != course.get("seal"):
             add(name, [f'data-seal should be "{course.get("seal")}", the seal of {course.get("name")}'])
+
+
+# ---------- the notebook: one sheet for each section of a note ----------
+def check_notebook(path, add, page):
+    """The sheets have the titles of the sections of the note, in the same order, and each one has cards and ends with its one line."""
+    name = path.relative_to(ROOT)
+    info = check_note(path, add, book=True)
+    if not info:
+        return
+    own, note = chinese.source(notebook.notebook_of(page)), chinese.source(page)
+    wanted = [line for line, _ in notebook.sheets(note)]
+    errors = [f"the title is “{info['title']}”, but the note is called “{title}”"] if info["title"] != (title := notebook.front(note)["title"]) else []
+    found, last = [], ""
+    for _, drawing, text, _ in notebook.pieces(own):
+        if text.startswith("# "):
+            found.append([text, 0, 0])
+        elif text.startswith("## [") or text.startswith("? ") or text.startswith(": "):
+            errors.append(f"“{text[:50]}”: a notebook has no questions with answers, and no card in a red frame (frame a formula or a table with !copy)")
+        elif found:
+            found[-1][1] += text.startswith("## ")
+            found[-1][2] += text.startswith("!sum ")
+        elif text.startswith("## "):
+            errors.append(f"“{text[:50]}” stands before the first sheet")
+        last = text
+    titles = [title for title, _, _ in found]
+    if titles != wanted:
+        wrong = next((i for i, (a, b) in enumerate(zip(titles + [""] * len(wanted), wanted)) if a != b), len(wanted))
+        errors.append(f"sheet {wrong + 1} should be “{wanted[wrong] if wrong < len(wanted) else 'none'}”, but is “{titles[wrong] if wrong < len(titles) else 'missing'}”")
+    errors += [f"sheet {n}: " + "; ".join(e) for n, (_, cards, sums) in enumerate(found, 1) if (e := (["no cards"] if not cards else []) + ([f"{sums} lines with !sum, one is needed"] if sums != 1 else []))]
+    add(name, errors)
 
 
 # ---------- styles: text on background, and the least contrast that is easy to read (3 is enough for lines and controls) ----------
@@ -597,8 +630,8 @@ def check_chinese(courses, add):
     """Every text of a note has its Chinese, with the same formulas and links, and so has what catalog.js says about it."""
     for c in courses:
         empty = {}
-        for n in c["notes"]:
-            errors, missing = chinese.check(page := f"{c['id']}/{n['file']}")
+        for page in [page for n in c["notes"] for page in (f"{c['id']}/{n['file']}", *([notebook.notebook_of(f"{c['id']}/{n['file']}")] if n.get("notebook") else []))]:
+            errors, missing = chinese.check(page)
             add(chinese.file_of(page).relative_to(ROOT), errors)
             if missing:
                 empty[page] = missing
@@ -700,6 +733,13 @@ def main():
                 check_note(path, add, c, n)
             else:
                 errors.append(f"courses/{cid}/{n.get('file')} is listed but does not exist")
+            page = f"{cid}/{n.get('file', '?')}"
+            book = ROOT / "courses" / notebook.notebook_of(page)
+            if path.is_file() and book.is_file():
+                listed.add(book)
+                check_notebook(book, add, page)
+            if bool(n.get("notebook")) != book.is_file():
+                errors.append(f"{page} has " + (f'"notebook": true, but {book.name} does not exist' if n.get("notebook") else f'a page {book.name}, so it needs "notebook": true'))
         add("catalog.js", errors)
     for path in sorted((ROOT / "courses").glob("*/*.html")):
         if path not in listed and path != TEMPLATE:

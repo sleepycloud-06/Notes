@@ -175,6 +175,8 @@ def texts(page):
                 add("caption", lines[i].strip()[5:].strip())
         elif mark == "!eq" or (mark == "!copy" and rest):
             add("formula", rest)
+        elif mark == "!sum":
+            add("text", rest)
         elif mark == "!copy" or line.startswith("|"):
             i += mark == "!copy"
             table(run(lambda row: row.strip().startswith("|")))

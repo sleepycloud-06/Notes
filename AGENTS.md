@@ -20,11 +20,13 @@ If the owner asks for a new style instead of a note, go to "Adding a style".
 | `courses/<course-id>/<note>.html` | The notes |
 | `courses/<course-id>/<folder>/*.md` | The sections of a long note, one file each (see "Long notes") |
 | `courses/<course-id>/zh/<note>.txt` | The Chinese of a note, text by text (see "English and Chinese") |
+| `courses/<course-id>/notebook-<note>.html` | The short form of a note, which the owner copies by hand, with its Chinese in `zh/notebook-<note>.txt`. `tools/notebook.py` makes both from a draft (see "The notebook"). |
 | `catalog.js` | The courses and notes the homepage lists, in this order. The format is explained at the top of the file. |
 | `links.js` | What belongs together in different courses, and why (see "The knowledge map") |
 | `outline.js`, `points.js`, `titles.js`, `structures.json` | The sections of every note for the progress squares on the homepage, its cards for the knowledge map, the Chinese of all titles, and how every structure lies. `tools/check.py` writes them. Never edit them by hand. |
 | `tools/check.py` | Checks every note and its Chinese, the catalog, the connections, the styles and the Chinese words of the site, and updates the four files above (Python; structures need RDKit: `pip install rdkit`) |
 | `tools/zh.py` | Lists the texts of a note that have no Chinese yet, ready to be filled in |
+| `tools/notebook.py` | Makes the notebook page of a note from a draft, and opens a page as a draft again |
 | `tools/stereo.py`, `tools/layouts.py` | Parts of the check: whether R, S, *cis*, *trans*, *meso* and the wedges of a scheme are true, and where the atoms of a structure lie |
 | `tools/cage.py` | Gives the places for a cage such as norbornene, which is drawn in perspective |
 | `tools/structures.py` | The older way to draw a scheme, which gives an SVG file. Notes use `!draw` now. |
@@ -53,9 +55,10 @@ A new note in one of these courses follows the same book, the same codes and the
 5. Add the note to `catalog.js`, where it belongs in the course. When you change a note, update its `updated` date.
 6. Connect the note with the other courses in `links.js` (see "The knowledge map").
 7. When the English is finished and checked, write the Chinese of the note (see "English and Chinese").
-8. Run `python3 tools/check.py` and look at the page in both languages, on a wide screen and on a phone. For this, start `python3 -m http.server` in the repo and open `http://localhost:8000/courses/<course-id>/<note>.html`. Opened as a file, a page does not find its section files. In a browser that you control, the choices are in `localStorage`: `notes-lang` is `zh` or `en`, `notes-theme` is `dark` or `light`, and `notes-style` is the id of a style. If you cannot run code, use the checklist at the end.
-9. Commit the note, its Chinese, `catalog.js`, `links.js`, `outline.js`, `points.js`, `titles.js` and `structures.json` together: `Add <course>: <title>`. If you cannot run code, leave the last four as they are; the site still works, and the next check brings them up to date. Then `git pull --rebase`, run the check again if something came in, and push to `main`. GitHub builds the site from it in about a minute.
-10. Tell the owner what the note covers, what you left out, and anything in the materials that looked wrong or unclear. Say "checked" only about what you really checked.
+8. Write its notebook page, in both languages (see "The notebook").
+9. Run `python3 tools/check.py` and look at the page in both languages, on a wide screen and on a phone. For this, start `python3 -m http.server` in the repo and open `http://localhost:8000/courses/<course-id>/<note>.html`. Opened as a file, a page does not find its section files. In a browser that you control, the choices are in `localStorage`: `notes-lang` is `zh` or `en`, `notes-theme` is `dark` or `light`, and `notes-style` is the id of a style. If you cannot run code, use the checklist at the end.
+10. Commit the note, its Chinese, its notebook page, `catalog.js`, `links.js`, `outline.js`, `points.js`, `titles.js` and `structures.json` together: `Add <course>: <title>`. If you cannot run code, leave the last four as they are; the site still works, and the next check brings them up to date. Then `git pull --rebase`, run the check again if something came in, and push to `main`. GitHub builds the site from it in about a minute.
+11. Tell the owner what the note covers, what you left out, and anything in the materials that looked wrong or unclear. Say "checked" only about what you really checked.
 
 In a big job, such as a whole course, finish, check and push one note after the other. Then the owner can already read the first ones, and nothing is lost if your session ends.
 
@@ -200,6 +203,86 @@ Always look at the finished drawings, and check the chemistry: wedges, charges, 
 - **Exams and homework are welcome as a source.** Build on them as closely as you like (see "Exam-style problems"). For the textbook and slides, explain in your own words and redraw the figures instead of copying them.
 - **Do not commit the uploaded files themselves,** and leave out names, grades and student numbers.
 
+## The notebook
+
+Every study note has three lengths. The course note explains. The red cards hold what to know by heart. Between them is the notebook: **everything the course note teaches, in the short form one would write by hand.** The owner copies it on paper while studying a chapter for the first time, and learns from it later. The button "Notebook" at the top of the note opens it, and so does the link at the end of each section.
+
+The page is `courses/<course-id>/notebook-<note>.html`. Each section of the note has one sheet there, with the same number and title. A start page, a page to look things up, a self-check, a workshop and a final review have none, and neither has the section "Exam-style problems" or "Honors problems".
+
+A sheet looks like a page of Cornell notes: questions in the margin, the notes beside them, and one line at the bottom that sums it up. "Recall" covers the notes, so that the questions in the margin test the owner. `courses/chem-221/notebook-ch9-nmr.html` is an example.
+
+**1. What goes in**
+
+- **All of the substance.** Go through the section card by card. Every definition, rule, trend, reagent, condition, mechanism, formula, number and exception goes in, each with its reason in a few words. A reader who has only the notebook has to be able to answer the questions of the section. Honors cards as well.
+- **None of the talk.** Leave out comparisons with everyday life, introductions, what was said before, the second example of the same thing, and how to study. The practice questions stay in the course note. If a question there teaches something that no card says, put that in as a line.
+- **Only what the note says,** with the same numbers, signs, names and conventions. Work out the numbers of an example once more. If something in the note looks wrong, tell the owner instead of changing it quietly.
+
+**2. How it is written**
+
+- **The question in the margin** (`## …`) has up to eight words and sounds like a question one asks oneself: `Why is benzene at 7.3?`, `Which base for which product?`. The notes beside it answer it completely, and nothing else. So a card of the note becomes one question, or two if it has two ideas, or shares one with its neighbor. A sheet has four to eight of them, in the order of the note. For a card beyond the book, write `## … | Honors`.
+- **One fact on a line, up to about 15 words.** Leave out "the" and "is" where the line is clear without them. Write → for "leads to" or "so", ↑ and ↓ for more and less, = for "means", ≈, <, >. But the line has to be clear to somebody who reads it a month later: no abbreviation that the course does not use, and no line that only makes sense with the course note beside it.
+- **The reason stands in the same line:** `Fewer electrons → **deshielded** → left, large δ`.
+- **Take the form that fits:** `label :: text` for what is what, a table for a comparison along two directions (at most four columns, few words in a cell), `1.` for steps, `- ` for everything else, and `  - ` below it for a detail. No paragraphs.
+- **`!copy`** frames what to know by heart, at most three times on a sheet, for a formula or right before a table. Other formulas are `!eq`.
+- **A mechanism** is a drawing with curved arrows, one step on a line, with few words beside it. **A derivation** is a list of its steps, each with its reason; leave the algebra between them out. **Of a program,** give the lines that do the work, not the file.
+- **An example** is worth its place if it shows how to use a rule: `### Example: What it is about` and one to three lines. One for a question is enough.
+- **The last question of every sheet is `## Don't mix up`:** what is easily confused, one line each, three to five of them, with what is true instead.
+- **The last line, `!sum …`,** says the section in one sentence of up to 20 words.
+- The words of the page follow "The text format". A bold word is a term at the place where it is defined.
+
+**3. Drawings**
+
+- Two to five on a sheet, wherever one says it faster than words. Each has to be simple enough to copy with a pen.
+- Take a drawing of the note with `!fig 2.3` if it is simple already. If it has whole sentences in it, or more than it needs, make a simpler one: the same thing with labels only, and say the rest in lines. Inline `<svg>` and `!draw` work as in a note.
+- Put it right after the lines it belongs to, or before them. Up to 440 wide, it stands beside them; up to 300 wide, a phone shows all of it.
+- `!cap` with nothing behind it leaves out the caption of the note. Do this whenever the lines beside it say the same.
+
+**4. How long**
+
+About one handwritten page for a section: 200 to 400 words as the tool counts them (formulas and numbers count as words), and a third of what the note needs for it. A short section gets a short sheet. If a sheet gets longer, look for lines that say something twice, before you leave out substance.
+
+**5. The steps**
+
+1. `python3 tools/notebook.py read <course-id>/<note>.html` prints the course note without its questions, with a number for each drawing (section.drawing), and at the end the Chinese of its terms. `… fig <course-id>/<note>.html 2.3` prints the code of one drawing.
+2. Write a draft, in a file outside of the repo. It has the lines of the page, and under each line with words its Chinese after `= `:
+
+```
+lead: Each kind of H gives one signal. Its place shows the electrons around it, its area counts the H.
+= 每一种 H 给出一个信号：位置说明周围有多少电子，面积数出有几个 H。
+
+# 1
+## What is δ?
+= δ 是什么？
+!copy δ = Hz from TMS ÷ MHz of the instrument
+= δ = 与 TMS 相差的 Hz ÷ 仪器的 MHz
+- Left: higher frequency ("downfield")
+= 左边：频率更高（“downfield”，低场）
+!fig 1.2
+!cap
+MS :: Mass of the molecule and of its pieces
+= MS :: 分子和碎片的质量
+| Neighbors | Name |
+|---|---|
+| 2 | Triplet (t) |
+= | 2 | 三重峰（t） |
+
+## Don't mix up
+- Left = *higher* frequency
+= 左边 = 频率更高
+
+!sum Place = surroundings, area = how many H, splitting = how many neighbors.
+= 位置 = 周围环境，面积 = 有几个 H，裂分 = 有几个邻居。
+```
+
+   `lead` is the whole chapter in one or two sentences. `# 1` is the sheet of section 1; its title comes from the note. A text that the note has in the same words, such as the head of a table or a word in one of its drawings, needs no Chinese, because the tool takes it from there. For a word in a drawing of your own, write `: the word` and `= its Chinese` below the drawing.
+3. `python3 tools/notebook.py make <course-id>/<note>.html <draft>` makes the page and its Chinese, counts the words, and says what to correct. `… open <course-id>/<note>.html` turns a page into a draft again, so that you can change it and make it again. Never change the page or its Chinese by hand.
+4. Look at every sheet in both languages. Then go through the course note once more, card by card, and ask of each sentence whether its substance is on the sheet.
+5. Give the note `"notebook": true` in `catalog.js` and run `python3 tools/check.py`.
+
+**When you change a course note, change its notebook as well.** The check says when a title no longer fits, but not when a number has changed.
+
+The Chinese follows "English and Chinese". It is as short as the English, in the words that the Chinese of the note uses. A defined term has its English once in brackets behind the bold. Chinese words never stand in italics; *cis*, *ortho*, *J* and their like keep them, with a space on both sides.
+
 ## By subject
 
 - **Chemistry:** draw structures with `!draw`, never by hand. Show mechanisms with curved arrows, one step per line. Name the columns of a reagent table "To make" and "Reagents". Avoid TeX, because Benzene, the owner's chemistry app, cannot read it. ("Save this note as a file", in the settings of a page, makes the file that Benzene imports.)
@@ -304,6 +387,7 @@ Only do this when the owner asks for it. Nothing has to be built: GitHub shows t
 - `sw.js` stands between every page and the network. While nothing new is published, a visit asks GitHub only for the page itself, and the browser has the rest. After a push, the first click or reload brings everything new. So no file needs a number behind its name, and the `?v=14` in `index.html`, `study.html` and `map.html` can stay as it is.
 - **Keep it quick.** What is needed only later comes with `await bring('assets/search.js')`, the one loader of the whole site (in `assets/theme.js`). What goes through a whole note works in small steps, beginning with what is on the screen (`inSteps()` in `assets/build.js`). Cards far from the screen are skipped at first (`.rcard` in `assets/note.css`) and laid out one after the other when the browser has nothing else to do (`layAll()` in `assets/build.js`), so do not measure all of them at once.
 - Add a new file to the list at the top of `assets/study.js` as well. It names what is kept for reading without a connection. `tools/check.py` says when one is missing there, and, if Node is installed, when a script cannot be read.
+- A notebook page is a note as well. `assets/note.js` sees it by its name (`book`), `assets/build.js` puts its sections on sheets, and `assets/notebook.js` and `assets/notebook.css` add what only these pages have. The titles, the marks and the finished sections work as in a note, and a title that the owner has changed in the note is changed there too.
 - Look at the result in both languages, in light and in dark, on a wide screen and on a phone, and in more than one style. On a wide screen, look at a note with its index and without it (the key i hides it).
 
 ## What the owner adds, and sync
@@ -328,6 +412,7 @@ Style, dark mode, text size and language belong to each device and are not synce
 - [ ] Every section has a `[copy]` card and a `[practice]` card, and every `?` has a `: ` answer
 - [ ] The last section has exam-style problems, each with the code of the real problem it is modelled on
 - [ ] Every brace is closed, and no drawing shows an error on the page
+- [ ] The note has its notebook page, and that page has everything the note teaches, in both languages
 - [ ] Every text has its Chinese, with the same formulas and links, and `catalog.js` and `links.js` have their `zh`
 - [ ] A label that the page uses twice has a Chinese word that is right in both places
 - [ ] Every number and every structure has been checked, and the practice answers and tables a second time on their own
