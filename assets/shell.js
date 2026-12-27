@@ -22,6 +22,7 @@ window.shell = (() => {
     list: '<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>',
     read: '<path d="M12 6c-3-2-6-2-8-1v14c2-1 5-1 8 1 3-2 6-2 8-1V5c-2-1-5-1-8 1zM12 6v14"/>',
     back: '<path d="M14.5 5l-7 7 7 7"/>',
+    dock: '<path d="M3.5 5h17v14h-17zM9.5 5v14"/>',
     save: '<path d="M12 4v11M7.5 11l4.5 4.5 4.5-4.5M4 20h16"/>',
     // for the tools of the homepage
     bolt: '<path d="M13 2L5 13h6l-1 9 8-11h-6z"/>',

@@ -368,6 +368,23 @@ b.tpart-h { font-weight: 600; }
 .side-fold > summary:hover { color: var(--accent); }
 .again .qn { flex: none; min-width: 26px; font-weight: 600; color: var(--copy); }
 .sidebar[data-view="copy"] .toc ol > li:not(.jot), .sidebar[data-view="practice"] .toc ol > li:not(.drill) { display: none; }
+/* on a wide screen, the handle at its edge tucks it away, so that the note has the whole screen, and pulls it out again over the page */
+.sidebar > :is(.drawer, .keep) { display: none; }
+@media screen and (min-width: 981px) {
+  .sidebar { transition: transform .2s, visibility .2s; }
+  .sidebar > .drawer { position: absolute; right: auto; left: 100%; display: flex; padding: 16px 2px; color: var(--muted); background: var(--side); border-left: 0; border-radius: 0 var(--r) var(--r) 0; visibility: visible; }
+  .sidebar > .drawer:hover { color: var(--ink); }
+  .sidebar > .drawer[aria-expanded="false"] { padding: 12px 6px; }
+  .sidebar > .drawer[aria-expanded="true"] > span:first-child { display: none; }
+  .tucked { grid-template-columns: 0 minmax(0, 1fr); }
+  .tucked > .sidebar { position: fixed; z-index: 5; inset: 0 auto 0 0; width: 296px; visibility: hidden; transform: translateX(-100%); }
+  .tucked > .sidebar.open { visibility: visible; transform: none; box-shadow: var(--lift); transition-duration: .2s, 0s; }
+  .tucked > .sidebar > .side-list { scrollbar-gutter: stable; }
+  .tucked > .sidebar:not(.open) > .side-list { overflow: hidden; overscroll-behavior: auto; } /* or the space bar would stay with the list, where the last click was */
+  .tucked > .sidebar > .keep { display: flex; flex: none; min-height: 48px; padding-inline: 16px; border-top: 1px solid var(--line); border-radius: 0; }
+  .tucked .noted { margin-right: max(-256px, 592px - 50vw); } /* the notes of the reader may use the empty edge, so the text beside them keeps more room */
+  .frieze > .plate { left: auto; width: 100vw; } /* the landscape goes on behind the index, so it stays the same when the index goes */
+}
 
 /* ---------- search ---------- */
 .find { display: flex; align-items: center; gap: 12px; padding: 0 8px 0 16px; color: var(--muted); background: var(--surface); border: 1px solid var(--off); border-radius: var(--r-m); }

@@ -138,7 +138,7 @@ window.practiceRoom = ({ root, build }) => {
   return { start, session };
 };
 
-window.noteStudy = ({ main, hero, here, root, course, build, setView, search }) => {
+window.noteStudy = ({ main, hero, here, root, course, build, setView, search, index }) => {
   const { el, button, due, popup, close, settings, watch, toast } = window.reader;
   const all = [...main.querySelectorAll('.q')].filter((q) => q.querySelector('.ans'));
   const entry = (q) => window.reader.mine.tries[here]?.[q.dataset.try];
@@ -178,7 +178,7 @@ window.noteStudy = ({ main, hero, here, root, course, build, setView, search }) 
   };
   const KEYS = [['/', say('Search every note'), search], ['j', say('Next card'), () => step(1)], ['k', say('Card before'), () => step(-1)],
     ['p', say('Practice one by one'), () => all.length && chooser(hero.querySelector('.practise').getBoundingClientRect().bottom > 0 && hero.querySelector('.practise').offsetParent ? hero.querySelector('.practise') : document.querySelector('.views'))],
-    ['m', say('Star, highlight or write next to a paragraph; arrows move on'), () => {}], ['n', say('Only the key points, or everything'), () => setView(main.dataset.view === 'copy' ? 'all' : 'copy')], ['?', say('This list'), () => help()]];
+    ['m', say('Star, highlight or write next to a paragraph; arrows move on'), () => {}], ['n', say('Only the key points, or everything'), () => setView(main.dataset.view === 'copy' ? 'all' : 'copy')], ['i', say('Show or hide the index'), () => index()], ['?', say('This list'), () => help()]];
   const help = () => popup(el('div', { className: 'keys' }, el('b', {}, say('Keyboard shortcuts')), el('dl', {}, ...KEYS.flatMap(([key, label]) => [el('dt', {}, el('kbd', {}, key)), el('dd', {}, label)])),
     el('p', {}, say('In a practice session: space shows the answer, 1 is “Not yet”, 2 is “I had it”.'))), document.querySelector('.gear'), say('Keyboard shortcuts'));
   addEventListener('keydown', (e) => {

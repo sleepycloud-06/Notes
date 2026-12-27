@@ -304,7 +304,7 @@ Only do this when the owner asks for it. Nothing has to be built: GitHub shows t
 - `sw.js` stands between every page and the network. While nothing new is published, a visit asks GitHub only for the page itself, and the browser has the rest. After a push, the first click or reload brings everything new. So no file needs a number behind its name, and the `?v=14` in `index.html`, `study.html` and `map.html` can stay as it is.
 - **Keep it quick.** What is needed only later comes with `await bring('assets/search.js')`, the one loader of the whole site (in `assets/theme.js`). What goes through a whole note works in small steps, beginning with what is on the screen (`inSteps()` in `assets/build.js`). Cards far from the screen are skipped at first (`.rcard` in `assets/note.css`) and laid out one after the other when the browser has nothing else to do (`layAll()` in `assets/build.js`), so do not measure all of them at once.
 - Add a new file to the list at the top of `assets/study.js` as well. It names what is kept for reading without a connection. `tools/check.py` says when one is missing there, and, if Node is installed, when a script cannot be read.
-- Look at the result in both languages, in light and in dark, on a wide screen and on a phone, and in more than one style.
+- Look at the result in both languages, in light and in dark, on a wide screen and on a phone, and in more than one style. On a wide screen, look at a note with its index and without it (the key i hides it).
 
 ## What the owner adds, and sync
 
