@@ -234,12 +234,12 @@ A sheet looks like a page of Cornell notes: questions in the margin, the notes b
 
 - Two to five on a sheet, wherever one says it faster than words. Each has to be simple enough to copy with a pen.
 - Take a drawing of the note with `!fig 2.3` if it is simple already. If it has whole sentences in it, or more than it needs, make a simpler one: the same thing with labels only, and say the rest in lines. Inline `<svg>` and `!draw` work as in a note.
-- Put it right after the lines it belongs to, or before them. Up to 440 wide, it stands beside them; up to 300 wide, a phone shows all of it.
+- Put it right after the lines it belongs to. Up to 440 wide, it stands on the right of all the lines before it in its card, back to the last drawing or a wide table, and what follows goes below. So keep it about as high as these lines, or the page has an empty place. Up to 300 wide, a phone shows all of it.
 - `!cap` with nothing behind it leaves out the caption of the note. Do this whenever the lines beside it say the same.
 
 **4. How long**
 
-About one handwritten page for a section: 200 to 400 words as the tool counts them (formulas and numbers count as words), and a third of what the note needs for it. A short section gets a short sheet. If a sheet gets longer, look for lines that say something twice, before you leave out substance.
+About one handwritten page for a section: 200 to 400 words as the tool counts them (formulas and numbers count as words), or about 40% of what the note needs for it, and 50% where it has many formulas. A short section gets a short sheet. If a sheet gets longer, look for lines that say something twice, before you leave out substance.
 
 **5. The steps**
 

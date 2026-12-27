@@ -154,11 +154,6 @@ Splitting :: H next door: n + 1 peaks
 
 ## Same H or different H?
 - Test: replace one H by Cl, then the other instead. Compare the two products
-
-!draw CCC{Propane: test the CH_2} ->{either H / to Cl} CC(Cl)C{The same compound}
-!draw CCCC{Butane: test one CH_2} ->{one H, or / the other} CC[C@H](C)Cl + CC[C@@H](C)Cl{Enantiomers}
-!draw CC[C@H](C)Cl{2-Chlorobutane: its CH_2} ->{one H, or / the other} C[C@H](Cl)[C@H](Cl)C{Meso} + C[C@H](Cl)[C@@H](Cl)C{Chiral: diastereomers}
-
 !copy
 | The two products are | The two H are | You see |
 |---|---|---|
@@ -167,6 +162,10 @@ Splitting :: H next door: n + 1 peaks
 | Diastereomers | Diastereotopic | Two signals |
 | Constitutional isomers | Heterotopic | Two signals |
 - Why: enantiomers behave alike in every ordinary surrounding, diastereomers do not
+
+!draw CCC{Propane: test the CH_2} ->{either H / to Cl} CC(Cl)C{The same compound}
+!draw CCCC{Butane: test one CH_2} ->{one H, or / the other} CC[C@H](C)Cl + CC[C@@H](C)Cl{Enantiomers}
+!draw CC[C@H](C)Cl{2-Chlorobutane: its CH_2} ->{one H, or / the other} C[C@H](Cl)[C@H](Cl)C{Meso} + C[C@H](Cl)[C@@H](Cl)C{Chiral: diastereomers}
 
 ## But the bond can rotate?
 - {CH2} next to a chiral center: no turn puts H_b exactly where H_a was

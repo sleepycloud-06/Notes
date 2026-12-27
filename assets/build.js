@@ -32,11 +32,20 @@ window.noteBuild = (root) => {
     let section, shelf, card, kind, body, block, example, question, answer; // `body`: where the text of a card stands
     const place = (node) => {
       if (kind === 'copy' && !block) { block = make('div', 'rv wide'); card.lastChild.append(block); }
-      const box = answer ?? question ?? example ?? block ?? body ?? section ?? page[0], before = box.lastElementChild, words = 'ul, ol, p, dl, .tablewrap, .copybox';
-      if (!book || !(node.matches('.fig') ? before?.matches(words) : before?.matches('.fig') && node.matches(words))) return box.append(node);
-      const both = make('div', 'beside'); // in the notebook a drawing stands beside its lines, if there is room
-      before.replaceWith(both);
-      both.append(before, node);
+      const box = answer ?? question ?? example ?? block ?? body ?? section ?? page[0], before = box.lastElementChild;
+      if (!book || !before) return box.append(node);
+      // In the notebook a drawing stands beside all the lines before it, or else beside the first ones after it, if there is room.
+      // A wide table needs the whole width, so only the lines below it go with the drawing.
+      const drawing = node.matches('.fig'), text = [], words = (x) => x?.matches('ul, ol, p, dl, .copybox, .eq, .tablewrap');
+      const width = (x) => +(x.matches('.tablewrap') ? x : x.querySelector('.tablewrap'))?.dataset.width || 0;
+      if (drawing) for (let x = before; words(x) && !(text.length && width(x) > 560); x = width(x) > 560 ? null : x.previousElementSibling) text.unshift(x);
+      else if (before.matches('.fig') && words(node)) text.push(node);
+      if (!text.length) return box.append(node);
+      const both = make('div', 'beside'), stack = text.length > 1 ? make('div', 'stack') : text[0], room = .85 * Math.max(...text.map(width));
+      (drawing ? text[0] : before).replaceWith(both);
+      if (text.length > 1) stack.append(...text);
+      if (text.length > 1 && room > 300) stack.style.flexBasis = `${Math.round(room)}px`; // a table is not pressed together: the drawing then goes below
+      both.append(stack, drawing ? node : before);
     };
     const special = /^(#{1,3} |=== |---$|\? |: |!\w|- |\d+\. |\||<|\S.* :: )/; // lines that end a paragraph
     const run = (test) => { const got = []; while (i < lines.length && test(lines[i])) got.push(lines[i++]); i--; return got; };
@@ -60,7 +69,10 @@ window.noteBuild = (root) => {
       const [head, , ...body] = rows, n = cells(head).length;
       const group = (r) => `<tr><th colspan="${n}" scope="rowgroup">${put(r.replace(/^\|\s*# |\|\s*$/g, '').trim())}</th></tr>`;
       const html = body.map((r) => (/^\|\s*# /.test(r.trim()) ? group(r.trim()) : `<tr>${cells(r).map((c) => `<td>${c}</td>`).join('')}</tr>`)).join('');
-      return make('div', `tablewrap ${n > 3 ? 'ttable' : 'dtable'}`, `<table><thead><tr>${cells(head).map((c) => `<th>${c}</th>`).join('')}</tr></thead><tbody>${html}</tbody></table>`);
+      const chars = (html) => [...html.replace(/\\[()]|\\[a-z]+|[{}^]|<[^>]+>|&\w+;/gi, '')].reduce((sum, c) => sum + (c > '\u2e80' ? 2 : 1), 0);
+      const node = make('div', `tablewrap ${n > 3 ? 'ttable' : 'dtable'}`, `<table><thead><tr>${cells(head).map((c) => `<th>${c}</th>`).join('')}</tr></thead><tbody>${html}</tbody></table>`);
+      if (book) node.dataset.width = Math.round(cells(head).reduce((sum, _, k) => sum + 24 + 7.6 * Math.max(...[head, ...body].map((r) => (/^\|\s*# /.test(r.trim()) ? 0 : chars(cells(r)[k] ?? '')))), 0)); // about, in px
+      return node;
     };
     const tableRows = () => run((l) => l.trim().startsWith('|'));
     const figure = (rows, drawn) => {

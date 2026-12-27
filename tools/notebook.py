@@ -302,7 +302,7 @@ def looks(source):
                 out[-1].append(f"“{last}” is long for the margin")
         elif line.startswith("!copy"):
             framed += 1
-        elif not re.match(r"(- |\d+\. |!|\||### |---$|<|\\\[|.* :: )", line) and not text.startswith(" "):
+        elif not re.match(r"(- |\d+\. |!|\||### |=== |---$|<|\\\[|.* :: )", line) and not text.startswith(" "):
             out[-1].append(f"“{line[:50]}…” is a paragraph: make lines of it")
     close()
     return out

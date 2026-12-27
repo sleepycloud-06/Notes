@@ -13,7 +13,8 @@
 .sheet .rhead:has(~ .lines .traps) h3 { color: var(--copy); }
 .sheet .sec-tag { display: block; margin-top: 2px; }
 .lines { position: relative; display: grid; gap: 10px; align-content: start; min-width: 0; min-height: 26px; padding: 0 var(--edge) 0 22px; }
-.lines > *, .beside > * { min-width: 0; }
+.stack { display: grid; gap: 10px; }
+.lines > *, .beside > *, .stack > * { min-width: 0; }
 .sheet :is(.rules, .traps, .ex-body, ol) { gap: 4px; padding-left: 18px; }
 .sheet li > ul { display: grid; gap: 2px; margin: 2px 0 0; padding-left: 18px; list-style: "– "; }
 .sheet li > ul ::marker { color: var(--muted); }
