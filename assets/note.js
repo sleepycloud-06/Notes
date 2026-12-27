@@ -36,7 +36,7 @@
     const made = await build.pageOf(source, here);
     about = made.about;
     main.replaceChildren(...made.page);
-    if (window.CHINESE) document.title = sayTitle(made.title);
+    if (window.CHINESE || book) document.title = sayTitle(made.title) + (book ? ` | ${say('Notebook')}` : '');
   }
   const hero = main.querySelector('.hero');
   build.answers(main, here);

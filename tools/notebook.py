@@ -110,7 +110,7 @@ def terms(page):
     """The words a note defines, with their Chinese, and those of its titles."""
     found = {}
     for english, zh in chinese.read(chinese.file_of(page)).items():
-        for m in re.finditer(r"\*\*([^*]+)\*\*（([^（）\u3400-\u9fff]*[A-Za-z][^（）\u3400-\u9fff]*?)(?:，(?:简称)?\s*\**(\w+)\**)?）", zh):
+        for m in re.finditer(r"\*\*([^*]+)\*\*（([^（），*\u3400-\u9fff]*[A-Za-z][^（），*\u3400-\u9fff]*)(?:，(?:简称)?\s*\**([\w/]+)\**)?）", zh):
             found.setdefault(m[2].strip() + (f", {m[3]}" if m[3] else ""), m[1].strip())
     return found
 
