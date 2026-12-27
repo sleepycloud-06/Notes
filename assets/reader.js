@@ -523,7 +523,7 @@ window.reader = (() => {
     const beside = new Map(); // a note, and the paragraph it belongs to
     let waiting = 0, shut = false, fresh = null; // `fresh` is the paragraph that was marked last
     try { shut = localStorage.getItem(MARGIN) === 'fold'; } catch { /* open */ }
-    const handle = button(say('My notes'), () => { shut = !shut; try { localStorage.setItem(MARGIN, shut ? 'fold' : 'open'); } catch { /* for this page only */ } arrange(); }, 'drawer');
+    const handle = button(el('span', {}, say('My notes')), () => { shut = !shut; try { localStorage.setItem(MARGIN, shut ? 'fold' : 'open'); } catch { /* for this page only */ } arrange(); }, 'drawer');
     handle.append(picture('<path d="M9 5l7 7-7 7"/>'));
     document.body.append(handle);
     /** Does something that changes the height of the text, and keeps what the reader looks at in its place. */

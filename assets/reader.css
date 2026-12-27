@@ -102,8 +102,9 @@ li.starred::after { left: -42px; }
 .my-note:hover { background: var(--tint); }
 @media screen { .noted .my-note { position: absolute; z-index: 1; width: 220px; margin: 0; padding: 4px 8px; } } /* 批注, next to its paragraph */
 /* the handle at the edge of the screen: it folds these notes, so that the text has the whole width */
-.drawer { position: fixed; z-index: 4; top: 50%; right: 0; display: flex; align-items: center; gap: 8px; padding: 12px 6px; writing-mode: vertical-rl; font: 600 var(--t-small)/1.4 var(--body); color: var(--plum); background: var(--surface); border: 1px solid var(--line); border-right: 0; border-radius: var(--r) 0 0 var(--r); transform: translateY(-50%); cursor: pointer; }
+.drawer { position: fixed; z-index: 4; top: 50%; right: 0; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 12px 6px; font: 600 var(--t-small)/1.4 var(--body); color: var(--plum); background: var(--surface); border: 1px solid var(--line); border-right: 0; border-radius: var(--r) 0 0 var(--r); transform: translateY(-50%); cursor: pointer; }
 .drawer:hover { background: var(--tint); border-color: var(--off); }
+.drawer > span:first-child { writing-mode: vertical-rl; } /* not the button itself: some versions of Safari would leave it lying */
 .drawer .ico { font-size: 14px; }
 .drawer[aria-expanded="false"] .ico { transform: scaleX(-1); }
 .markbar { position: fixed; z-index: 8; display: flex; gap: 2px; padding: 4px 6px; background: var(--surface); border-radius: var(--r-m); box-shadow: var(--lift); }

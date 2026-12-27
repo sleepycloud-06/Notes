@@ -86,6 +86,7 @@
     drawn ? ink('arrow', say('Curved arrows in this color show where a pair of electrons goes.')) : '',
     ink('move', say('This color in a drawing marks the part to look at.')),
     el('li', {}, say('Point at a paragraph, or tap it on a phone, to star it, highlight it or write a note next to it. Select a few words to highlight only those.')),
+    el('li', {}, say('On a wide screen, the handle beside the index hides it. The same handle at the left edge pulls it out when you need it, and it goes back once you have chosen a section.')),
     el('li', {}, say('On a wide screen your notes stand beside the text. The handle at the right edge folds them, and then they stand below their paragraphs.')),
     el('li', {}, say('Rate each answer. What went well comes back after 1, 3, 7, 16 and 35 days, and the homepage tells you when.')),
     el('li', {}, say('Press / to search every note, and ? for all shortcuts.')),
@@ -123,13 +124,16 @@
   const again = el('details', { className: 'side-fold again', hidden: true });
   const corner = el('span', { className: 'corner' });
   const kicker = (hero.querySelector('.kicker').dataset.now ?? '').split(' · ')[0];
-  const side = el('aside', { className: 'sidebar', id: 'sidebar' },
+  const lane = el('div', { className: 'side-list' }, marks, again, nav);
+  const handle = aria(button(icon('back'), (e) => { slide(!e.detail); if (e.detail) handle.blur(); }, 'drawer'), { controls: 'sidebar' }); // after a click, the space bar scrolls the note again
+  handle.prepend(el('span', {}, say('Index')));
+  const side = el('aside', { className: 'sidebar', id: 'sidebar' }, handle,
     el('div', { className: 'side-top' },
       el('div', { className: 'side-bar' }, el('a', { className: 'side-head', href: home + (course ? `#${course.id}` : ''), title: say('All courses') },
         seal(el('span', { className: 'seal' }), folder, course?.seal ?? document.documentElement.dataset.seal ?? '学'),
         el('div', {}, named(el('b'), `name:${folder}`, course?.name || kicker || say('All courses')), named(el('span'), `sub:${folder}`, [course?.code, course?.term].filter(Boolean).join(' · ') || say('All courses'), true, (html) => html.replace(/ · /g, '<i class="gap"></i>')))), corner),
       twin(hero.querySelector('h1'), 'span'), progress()),
-    viewSwitch(), seek(), el('div', { className: 'side-list' }, marks, again, nav));
+    viewSwitch(), seek(), lane, el('button', { type: 'button', className: 'menu-row keep', onclick: () => tuck(false) }, icon('dock'), say('Keep the index open')));
   side.querySelector('.side-top').children[1].className = 'side-note';
   side.setAttribute('aria-label', say('Index'));
 
@@ -200,15 +204,36 @@
     now.replaceChildren(twin((leaf || hero).querySelector('h1, h2')));
     current = null;
   };
-  const toggle = (open) => {
+  // On a phone the index covers the note. On a wide screen it stands beside it. There the reader can tuck it away, so that the note has
+  // the whole screen: then it comes out over the page when it is wanted, and goes back as soon as something is chosen.
+  const frame = main.parentElement, INDEX = 'notes-index';
+  const tucked = () => { try { return localStorage.getItem(INDEX) === 'fold'; } catch { return false; } };
+  let from = null; // what had the focus before the index came out
+  /** `keys`: from the keyboard, which goes on in the index, and later where it was before. */
+  const toggle = (open, keys = false) => {
+    const busy = document.activeElement, shown = open || !frame.matches('.tucked');
     side.classList.toggle('open', open);
     index.setAttribute('aria-expanded', open);
+    aria(handle, { expanded: shown, label: handle.title = shown ? say('Hide the index') : say('Show the index') });
+    if (open) from = busy;
+    if (open && keys) (side.querySelector('.active') ?? nav.querySelector('a')).focus({ preventScroll: true });
+    else if (!shown && busy !== handle && side.contains(busy)) { busy.blur(); if (keys) from?.focus({ preventScroll: true }); }
   };
+  const tuck = (away) => {
+    const at = spot();
+    frame.classList.toggle('tucked', away);
+    toggle(false);
+    try { if (away) localStorage.setItem(INDEX, 'fold'); else localStorage.removeItem(INDEX); } catch { /* for this page only */ }
+    back(at); // the text may be wider or narrower now
+  };
+  /** The handle, and the key i: beside the note it goes away, away it comes out, and out it goes back. */
+  const slide = (keys = true) => (small.matches || frame.matches('.tucked') ? toggle(!side.matches('.open'), keys) : tuck(true));
+  frame.classList.toggle('tucked', tucked());
   toggle(false);
-  main.addEventListener('click', () => toggle(false));
+  frame.addEventListener('click', (e) => side.contains(e.target) || toggle(false));
   main.before(cover(el('div', { className: 'frieze art' }, window.plate?.(folder) ?? ''), folder), side);
   for (const node of [side, topbar, tabs]) cover(node, folder); // a style may give them other colors than the page
-  side.addEventListener('click', (e) => e.target.closest('a[href^="#"]') && toggle(false));
+  side.addEventListener('click', (e) => e.target.closest('a[href^="#"], .seek') && toggle(false));
   document.body.prepend(window.shell.skip(main), topbar);
   document.body.append(tabs);
   seat(corner, topbar);
@@ -261,9 +286,9 @@
   });
 
   const search = () => { toggle(false); find(folder); };
-  addEventListener('keydown', (e) => e.key === 'Escape' && toggle(false));
+  addEventListener('keydown', (e) => e.key === 'Escape' && !document.querySelector('.pop, dialog[open]') && toggle(false, true), true); // a window that stands over it goes first
 
-  window.noteStudy({ main, hero, here, root, course, build, setView, search });
+  window.noteStudy({ main, hero, here, root, course, build, setView, search, index: slide });
 
   // ---------- a phone shows one section at a time ----------
   const leaves = [...main.children].filter((n) => n.matches('section, .partdiv, footer, .turn'));
@@ -302,8 +327,8 @@
     section?.classList.add('cur');
     now.replaceChildren(twin((target.closest('section:not(.scope)') ?? target).querySelector('h2, h3')));
     const r = a.getBoundingClientRect();
-    const box = side.lastChild.getBoundingClientRect();
-    if (r.top < box.top + 8 || r.bottom > box.bottom - 20) side.lastChild.scrollTop += r.top - box.top - box.height / 3;
+    const box = lane.getBoundingClientRect();
+    if (r.top < box.top + 8 || r.bottom > box.bottom - 20) lane.scrollTop += r.top - box.top - box.height / 3;
     current = target;
   };
   const inView = new Set();
@@ -377,7 +402,7 @@
     marking.jump(line);
     stay(() => line.scrollIntoView({ block: 'center' }));
   };
-  addEventListener('hashchange', () => { before = null; if (!back(history.state?.spot)) { jump(); arrive(); } });
+  addEventListener('hashchange', () => { toggle(false); before = null; if (!back(history.state?.spot)) { jump(); arrive(); } });
   /** What stands at the top of the screen, for the page that comes back. */
   const spot = window.reader.spot = () => {
     const low = (n) => n.offsetParent && n.getBoundingClientRect().bottom > 80;
@@ -399,7 +424,11 @@
   };
   const same = back(before);
   if (!same) jump();
-  addEventListener('pageshow', (e) => { if (e.persisted) back(spots()[here]); }); // Safari shows the page as it was left, but from the top
+  addEventListener('pageshow', (e) => { // Safari shows the page as it was left, but from the top
+    if (!e.persisted) return;
+    if (frame.matches('.tucked') !== tucked()) { frame.classList.toggle('tucked'); toggle(false); } // changed in the note the reader comes back from
+    back(spots()[here]);
+  });
   const aim = same ?? goal(), first = aim?.closest('.rcard') ?? aim; // what stands on the screen is finished first
   const pictures = build.draw(main, first).then(() => { arrive(); document.documentElement.dataset.drawn = 'yes'; });
   const formulas = (/\\[([]/.test(source) ? Promise.resolve() : pictures).finally(() => build.math(document.body, marking.repaint, first)); // where only a connection has a formula, KaTeX waits for the drawings
