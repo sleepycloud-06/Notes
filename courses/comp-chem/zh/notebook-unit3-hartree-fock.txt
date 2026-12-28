@@ -1,0 +1,879 @@
+// The Chinese of comp-chem/notebook-unit3-hartree-fock.html: a text of the note, and below it its Chinese. See AGENTS.md, “English and Chinese”.
+
+Comp Chem · Notebook · Unit 3
+= Comp Chem · 手写笔记 · 第 3 单元
+
+Unit 3: Hartree–Fock and What It Misses
+= 第 3 单元：Hartree–Fock 和它漏掉的东西
+
+Hartree–Fock lets every electron move in the average field of all the others, and repeats until field and electrons agree. That is 99% of the energy. The missing 1% is as large as a chemical bond.
+= Hartree–Fock 让每个电子在其他所有电子的平均场里运动，反复计算，直到场和电子一致。这样得到能量的 99%，漏掉的 1% 却和一根化学键一样大。
+
+// ---------- The energy of a determinant ----------
+
+The energy of a determinant
+= 一个行列式的能量
+
+two kinds of repulsion, and a simple way to count
+= 两种排斥，和一个简单的数法
+
+What makes up a determinant's energy?
+= 行列式的能量由什么组成？
+
+Multiply the Slater determinant out: nearly all terms vanish. The rest is counting
+= 把 Slater 行列式乘开：几乎所有项都是零，剩下的数一数就行
+
+Each electron
+= 每个电子
+
+\(h_i\): kinetic energy + attraction to all nuclei
+= \(h_i\)：动能 + 所有原子核的吸引
+
+Each pair
+= 每一对
+
+\(+J_{ij}\), **Coulomb integral**: two clouds of charge repel
+= \(+J_{ij}\)，**库仑积分**（Coulomb integral）：两团电荷云互相排斥
+
+Equal spins
+= 自旋相同
+
+\(-K_{ij}\), **exchange integral**: they avoid each other (Fermi hole), so they repel less
+= \(-K_{ij}\)，**交换积分**（exchange integral）：它们互相避开（费米空穴），所以排斥更小
+
+Opposite spins
+= 自旋相反
+
+What do J and K look like?
+= J 和 K 长什么样？
+
+\(r_{12}\): distance between electrons 1 and 2. In \(K\), each electron sits in both orbitals
+= \(r_{12}\)：电子 1 和 2 的距离。在 \(K\) 里，每个电子同时出现在两个轨道中
+
+How do I count?
+= 怎么数？
+
+Helium, 1s^2: \(2h+J\)
+= 氦，1s^2：\(2h+J\)
+
+Lithium, 1s^2 2s^1: \(2h_1+h_2+J_{11}+2J_{12}-K_{12}\)
+= 锂，1s^2 2s^1：\(2h_1+h_2+J_{11}+2J_{12}-K_{12}\)
+
+Beryllium, 1s^2 2s^2
+= 铍，1s^2 2s^2
+
+4 electrons: \(2h_1+2h_2\). 6 pairs: one in 1s, one in 2s, four between, two of them with equal spins
+= 4 个电子：\(2h_1+2h_2\)。6 对：1s 里一对，2s 里一对，两者之间四对，其中两对自旋相同
+
+Does an electron repel itself?
+= 电子会排斥自己吗？
+
+Programs sum over all \(i,j\), so a false term \(J_{ii}\) appears
+= 程序对所有 \(i,j\) 求和，于是出现一个假的项 \(J_{ii}\)
+
+\(J_{ii}=K_{ii}\) → in Hartree–Fock the self-repulsion cancels exactly
+= \(J_{ii}=K_{ii}\) → 在 Hartree–Fock 里，自排斥正好抵消
+
+DFT only approximates exchange → a rest stays: **self-interaction error**, behind most famous failures of DFT
+= DFT 的交换只是近似 → 会剩下一点：**自相互作用误差**（self-interaction error），DFT 大多数有名的失败都源于它
+
+Which spin state is lower?
+= 哪个自旋态更低？
+
+Helium 1s2s: triplet \(J-K\), singlet \(J+K\) → gap \(2K\) = 0.80 eV, \(K\) = 0.40 eV
+= 氦 1s2s：三线态 \(J-K\)，单线态 \(J+K\) → 相差 \(2K\) = 0.80 eV，\(K\) = 0.40 eV
+
+Hund's rule, carbon 2p^2: \(J_{\mathrm{same}}>J_{\mathrm{different}}>J_{\mathrm{different}}-K\) → two orbitals, equal spins
+= 洪特规则，碳 2p^2：\(J_{\mathrm{same}}>J_{\mathrm{different}}>J_{\mathrm{different}}-K\)（同一轨道 > 不同轨道）→ 分占两个轨道，自旋相同
+
+Five equal spins = 10 pairs, each saves a \(K\) → half-filled d shell very stable, iron often high-spin
+= 五个相同的自旋 = 10 对，每对省一个 \(K\) → 半满的 d 壳层特别稳定，铁有高自旋配合物
+
+\(K\) is no second force: it corrects \(J\), because equal spins avoid each other
+= \(K\) 不是第二种力：它修正 \(J\)，因为自旋相同的电子互相避开
+
+*Every* pair repels. In the same orbital \(J\) is just larger
+= 每一对都排斥，同一轨道里的 \(J\) 只是更大
+
+Opposite spins get no \(K\) in a determinant → it cannot describe how they avoid each other
+= 在行列式里，自旋相反的一对没有 \(K\) → 它描述不了这两个电子怎样互相避开
+
+Count electrons for h, pairs for J, pairs with equal spins for −K.
+= 数电子得 h，数对子得 J，数自旋相同的对子得 −K。
+
+// ---------- The self-consistent field ----------
+
+The self-consistent field
+= 自洽场
+
+the loop in every quantum chemistry program
+= 每个量子化学程序里都有的循环
+
+What does one electron feel?
+= 一个电子感受到什么？
+
+Best orbitals = lowest energy (variational principle) → each obeys a one-electron equation
+= 最好的轨道 = 能量最低（变分原理）→ 每个轨道满足一个单电子方程
+
+**Fock operator** \(\hat f\): kinetic energy, nuclei, average repulsion of the other clouds
+= **Fock 算符**（Fock operator）\(\hat f\)：动能、原子核、其他电荷云的平均排斥
+
+**Mean field**: it feels the others smeared out, not where they are now. The *only* approximation of Hartree–Fock
+= **平均场**（mean field）：它感受到的是抹平了的其他电子，不是它们此刻的位置。这是 Hartree–Fock 唯一的近似
+
+Why does it need a loop?
+= 为什么要循环？
+
+\(\hat f\) needs the orbitals, the orbitals need \(\hat f\) → guess, then improve
+= 算 \(\hat f\) 要用轨道，算轨道要用 \(\hat f\) → 先猜，再改进
+
+Usual guess: densities of the free atoms side by side
+= 常用的初猜：把自由原子的密度并排放好
+
+Stop when the density that comes out = the one that went in
+= 得到的密度 = 放进去的密度时，就停
+
+Without repulsion \(\mathbf F=\mathbf H\) → one round is enough
+= 没有排斥时 \(\mathbf F=\mathbf H\) → 一圈就够
+
+Guess <tspan font-style="italic">P</tspan>
+= 猜 <tspan font-style="italic">P</tspan>
+
+<tspan font-style="italic">F</tspan> from <tspan font-style="italic">P</tspan>
+= 由 <tspan font-style="italic">P</tspan> 造 <tspan font-style="italic">F</tspan>
+
+Solve
+= 解方程
+
+Fill lowest
+= 填最低轨道
+
+New <tspan font-style="italic">P</tspan>
+= 新的 <tspan font-style="italic">P</tspan>
+
+Same?
+= 一样吗？
+
+Done
+= 完成
+
+yes
+= 是
+
+no
+= 否
+
+Which matrices are in it?
+= 里面有哪些矩阵？
+
+Orbital = combination of basis functions → \(\hat f\) becomes the **Fock matrix** \(\mathbf F\)
+= 轨道 = 基函数的组合 → \(\hat f\) 变成 **Fock 矩阵**（Fock matrix）\(\mathbf F\)
+
+\(\mathbf C\), \(\boldsymbol\varepsilon\)
+= \(\mathbf C\)，\(\boldsymbol\varepsilon\)
+
+Columns = orbitals, and their energies
+= 各列 = 轨道，以及它们的能量
+
+Kinetic energy + nuclei, never changes
+= 动能 + 原子核，始终不变
+
+Only half of the other electrons have the same spin
+= 其他电子里只有一半自旋相同
+
+**Density matrix**: all that the next round needs
+= **密度矩阵**（density matrix）：下一圈需要的全部信息
+
+\(P_{pq}=2\sum_{i}^{\text{occupied}}C_{pi}C_{qi}\)
+= \(P_{pq}=2\sum_{i}^{\text{占据}}C_{pi}C_{qi}\)
+
+Check: \(\sum_{pq}P_{pq}S_{pq}\) = number of electrons (\(\mathbf S\): overlap)
+= 检查：\(\sum_{pq}P_{pq}S_{pq}\) = 电子数（\(\mathbf S\)：重叠）
+
+20 basis functions, 10 electrons
+= 20 个基函数，10 个电子
+
+\(\mathbf F\), \(\mathbf C\), \(\mathbf P\) are 20 × 20. Only 5 columns of \(\mathbf C\) enter \(\mathbf P\), 15 orbitals stay empty
+= \(\mathbf F\)、\(\mathbf C\)、\(\mathbf P\) 都是 20 × 20。\(\mathbf C\) 只有 5 列进入 \(\mathbf P\)，15 个轨道空着
+
+How fast does it settle?
+= 多快收敛？
+
+Water, starting without electrons. Plain: error shrinks by the same factor each round → about 24 rounds
+= 水，从没有电子开始。直接迭代：误差每圈缩小同样的倍数 → 约 24 圈
+
+**DIIS**: remembers the last rounds and extrapolates → 8
+= **DIIS**：记住前几圈，再外推 → 8 圈
+
+Swings back and forth → two arrangements are close: stretched bonds, metals, small gap between filled and empty orbitals
+= 来回摆动 → 有两种排布很接近：拉长的键、金属、满轨道和空轨道之间能隙小
+
+Error (hartree)
+= 误差（hartree）
+
+Round
+= 圈数
+
+Plain
+= 直接迭代
+
+Where does the time go?
+= 时间花在哪里？
+
+Repulsion between all pairs of clouds of basis functions \(\chi\): about \(N^4/8\) integrals for \(N\) functions
+= 基函数 \(\chi\) 组成的电荷云两两之间的排斥：\(N\) 个函数约有 \(N^4/8\) 个积分
+
+\(N\) = 100: 12 million, 1000: 125 billion. Molecule × 2 → time up to × 16
+= \(N\) = 100：1200 万，1000：1250 亿。分子 × 2 → 时间最多 × 16
+
+Programs skip those near zero and build others from simpler ones
+= 程序跳过接近零的积分，另一些用更简单的积分拼出来
+
+Total energy is not \(\sum\varepsilon\), which counts repulsion twice: \(E=\frac12\sum_{pq}P_{pq}(H_{pq}+F_{pq})+E_{\mathrm{nuclei}}\)
+= 总能量不是 \(\sum\varepsilon\)，它把排斥算了两次：\(E=\frac12\sum_{pq}P_{pq}(H_{pq}+F_{pq})+E_{\mathrm{nuclei}}\)（最后一项：原子核）
+
+Converged is not correct: the state may not be the lowest one
+= 收敛不等于正确：得到的态不一定最低
+
+More rounds do not help after that. Better basis set or method does
+= 收敛后再多算几圈也没用，要换更好的基组或方法
+
+Guess the density, build F, solve, fill, repeat until nothing changes.
+= 猜密度，造 F，解方程，填轨道，重复到不再变化。
+
+// ---------- Hydrogen by hand ----------
+
+Hydrogen by hand
+= 手算氢分子
+
+every number of a real calculation on one page
+= 一次真实计算的每个数字，都在一页纸上
+
+What does the program deliver?
+= 程序给出哪些积分？
+
+{H2} at 0.7414 Å, one 1s function per atom, made of three Gaussians (**STO-3G**)
+= {H2}，0.7414 Å，每个原子一个 1s 函数，由三个高斯函数组成（**STO-3G**）
+
+Integral
+= 积分
+
+Value (hartree)
+= 数值（hartree）
+
+Meaning
+= 含义
+
+Overlap, no unit
+= 重叠，没有单位
+
+Electron on atom 1, both nuclei
+= 电子在原子 1 上，受两个核吸引
+
+Connects the atoms
+= 把两个原子联系起来
+
+Two electrons on one atom
+= 两个电子在同一原子上
+
+One on each atom
+= 每个原子上一个
+
+Mixed
+= 混合
+
+Two protons
+= 两个质子
+
+Which orbitals, without a loop?
+= 不用循环，轨道是什么？
+
+Equal atoms → symmetry decides: sum = bonding, difference = antibonding
+= 两个原子一样 → 对称性决定：和 = 成键，差 = 反键
+
+Root = normalization: \(\int(\chi_1+\chi_2)^2d\tau=2+2S\). Factors 0.549 and 1.211
+= 根号 = 归一化：\(\int(\chi_1+\chi_2)^2d\tau=2+2S\)。系数是 0.549 和 1.211
+
+σ_u goes up much more than σ_g goes down → no {He2}
+= σ_u 升高的远多于 σ_g 降低的 → 没有 {He2}
+
+How do I get the energy?
+= 能量怎么算？
+
+One electron in σ_g: \(h=(H_{11}+H_{12})/(1+S)=-1.2524\)
+= σ_g 里的一个电子：\(h=(H_{11}+H_{12})/(1+S)=-1.2524\)
+
+Repulsion, σ_g multiplied out: \[J=\frac{(11|11)+(11|22)+4(11|12)+2(12|12)}{2(1+S)^2}=0.6745\]
+= 排斥，把 σ_g 乘开：\[J=\frac{(11|11)+(11|22)+4(11|12)+2(12|12)}{2(1+S)^2}=0.6745\]
+
+Total: \(E=2h+J+1/R=-1.1166\) hartree
+= 总能量：\(E=2h+J+1/R=-1.1166\) hartree
+
+Two atoms: 2 × (−0.4666) = −0.9332 → bond 0.1834 hartree = 115 kcal/mol
+= 两个原子：2 × (−0.4666) = −0.9332 → 键能 0.1834 hartree = 115 kcal/mol
+
+Is 115 a good result?
+= 115 算好结果吗？
+
+Measured 109, but partly luck: STO-3G is even poorer for the atoms than for the molecule
+= 实测 109，但有一部分是运气：STO-3G 对原子比对分子更差
+
+Large basis set: 84 kcal/mol, what Hartree–Fock really gives
+= 大基组：84 kcal/mol，这才是 Hartree–Fock 真正的结果
+
+What does the orbital energy hold?
+= 轨道能量里有什么？
+
+\(\varepsilon_g=h+J=-0.578\): what one electron in σ_g feels
+= \(\varepsilon_g=h+J=-0.578\)：σ_g 里一个电子所感受到的
+
+\(2\varepsilon_g=-1.156\), but the electronic energy is \(2h+J=-1.830\)
+= \(2\varepsilon_g=-1.156\)，而电子能量是 \(2h+J=-1.830\)
+
+{H2-}: third electron in σ_u at +0.670. Positive = not held → falls apart
+= {H2-}：第三个电子进 σ_u，+0.670。正值 = 抓不住 → 散开
+
+{H2+} at this distance: \(h+1/R=-0.5386\), H atom −0.4666 → bound by 45 kcal/mol. Best distance longer, 1.06 Å: one electron only
+= 这个距离下的 {H2+}：\(h+1/R=-0.5386\)，H 原子 −0.4666 → 结合能 45 kcal/mol。最佳距离更长，1.06 Å：只有一个电子
+
+Why is there a bond at all?
+= 为什么会成键？
+
+Losses: protons repel, electrons repel more
+= 损失：质子互相排斥，电子之间排斥更大
+
+Gain, larger: each electron has two protons and more room
+= 收益更大：每个电子有两个质子吸引，空间也更大
+
+Density between the atoms does grow, but the main point is that each electron uses both nuclei
+= 原子之间的密度确实增大，但关键是每个电子都能利用两个核
+
+Down = up only if overlap is neglected. Here \(S=0.66\)
+= 只有忽略重叠，降低才等于升高。这里 \(S=0.66\)
+
+Close to the measured value does not prove a method: change the basis set and look again
+= 接近实测值不能证明方法好：换个基组再看
+
+H2 by hand: 2h + J + 1/R = −1.1166 hartree, close to experiment partly by luck.
+= 手算 H2：2h + J + 1/R = −1.1166 hartree，接近实验有一部分是运气。
+
+// ---------- Reading orbitals ----------
+
+Reading orbitals
+= 读懂轨道
+
+what the energies mean, and what they do not mean
+= 能量说明什么，又不说明什么
+
+What does an orbital energy predict?
+= 轨道能量能预测什么？
+
+**Koopmans' theorem**: take one electron out of orbital \(i\), all others stay as they are → costs \(-\varepsilon_i\)
+= **Koopmans 定理**（Koopmans' theorem）：从轨道 \(i\) 拿走一个电子，其他电子都不动 → 需要 \(-\varepsilon_i\)
+
+Ionization energy \(\approx-\varepsilon_i\) (Hartree–Fock only)
+= 电离能 \(\approx-\varepsilon_i\)（只对 Hartree–Fock）
+
+Test: photoelectron spectroscopy measures the energy to knock out each electron
+= 检验：光电子能谱测出打出每个电子要多少能量
+
+Outer electrons: about 1 eV too high. Deep 2s: more
+= 外层电子：约高 1 eV。深处的 2s：高得更多
+
+DFT (PBE0): same order, but about 4 eV too low → not ionization energies
+= DFT（PBE0）：次序相同，但约低 4 eV → 不能当电离能
+
+Measured
+= 实测
+
+Why does Koopmans work so well?
+= Koopmans 为什么这么准？
+
+Rearrangement
+= 重新排布
+
+The rest adjusts → ion more stable → real value lower
+= 其余电子会调整 → 离子更稳定 → 真实值更低
+
+Correlation
+= 相关
+
+Molecule has one more electron to avoid → loses more in Hartree–Fock → real value higher
+= 分子多一个要避开的电子 → 在 Hartree–Fock 里漏得更多 → 真实值更高
+
+The two errors work against each other
+= 两个误差方向相反
+
+Levels only 1 eV apart → order uncertain. {N2}: Hartree–Fock puts 1π_u on top, but the first electron leaves 3σ_g → calculate the ions
+= 能级只差 1 eV → 次序不可靠。{N2}：Hartree–Fock 把 1π_u 排在最上面，但第一个电子来自 3σ_g → 直接算离子
+
+How do I get it better?
+= 怎样算得更准？
+
+**ΔSCF**: molecule and ion, each with its own SCF loop, then subtract
+= **ΔSCF**：分子和离子各做一次自洽场（SCF）循环，再相减
+
+\(E(\text{ion})-E(\text{molecule})\)
+= \(E(\text{离子})-E(\text{分子})\)
+
+Water, measured 12.6 eV: PBE0 **12.56**. Hartree–Fock 10.95, too low: only rearrangement is repaired
+= 水，实测 12.6 eV：PBE0 **12.56**。Hartree–Fock 10.95，太低：只修好了重新排布
+
+Are water's two lone pairs equal?
+= 水的两对孤对电子一样吗？
+
+Spectrum: two bands, 12.6 and 14.8 eV
+= 光谱：两个谱带，12.6 和 14.8 eV
+
+Pure p, perpendicular to the molecule. The other in the plane, with some s → held tighter
+= 一对是纯 p，垂直于分子平面。另一对在平面内，带一些 s → 抓得更紧
+
+Lewis is not wrong: mix the occupied orbitals (a rotation) → same determinant, density, energy
+= Lewis 没有错：把占据轨道互相混合（一次旋转）→ 行列式、密度、能量都不变
+
+Side view
+= 侧视
+
+Front view
+= 正视
+
+Orbitals
+= 轨道
+
+Use them for
+= 用来讨论
+
+Spread out, definite energies
+= 离域，有确定能量
+
+Removing or exciting electrons
+= 拿走或激发电子
+
+Localized: O–H bonds, "rabbit ears"
+= 定域：O–H 键、“兔耳朵”
+
+Bonds and shapes
+= 键和形状
+
+Where does a molecule react?
+= 分子在哪里反应？
+
+**Frontier orbital theory**: look at the shapes
+= **前线轨道理论**（frontier orbital theory）：看形状
+
+Highest occupied orbital: gives electrons where it is large
+= 最高占据轨道：在它大的地方给出电子
+
+Lowest empty orbital: takes them where it is large
+= 最低空轨道：在它大的地方接受电子
+
+C=O: LUMO = π^{∗}, large lobe on C → nucleophile comes there
+= C=O：LUMO = π^{∗}，大瓣在 C 上 → 亲核试剂冲着它来
+
+Can I trust the LUMO energy?
+= LUMO 的能量可信吗？
+
+Hartree–Fock LUMO = place for one *extra* electron, repelled by all others → mostly positive
+= Hartree–Fock 的 LUMO = 给额外一个电子的位置，受其他所有电子排斥 → 大多为正
+
+Larger basis set → sinks toward 0 and spreads out: an unwanted electron is best far away
+= 基组变大 → 降向 0，并且铺开：不受欢迎的电子最好待在远处
+
+HOMO–LUMO gap depends strongly on the method, and is not the color
+= HOMO–LUMO 能隙很依赖方法，也不等于分子的颜色
+
+The density can be measured. Orbitals are building blocks of a model
+= 能测量的是密度。轨道是模型的构件
+
+Orbital energy = how strongly an electron is held, not how much it adds to a bond
+= 轨道能量 = 电子被抓得多紧，不是它对键的贡献
+
+Small gap in DFT is not "reactive": maybe the functional has no exact exchange. Compare molecules within one method
+= DFT 里能隙小不等于活泼：也许泛函不含精确交换。只在同一种方法里比较分子
+
+Shapes show where a molecule reacts. Energies are ionization energies only in Hartree–Fock, to about 1 eV.
+= 形状说明分子在哪里反应。只有 Hartree–Fock 的轨道能量能当电离能，误差约 1 eV。
+
+// ---------- Open shells and broken bonds ----------
+
+Open shells and broken bonds
+= 开壳层和断开的键
+
+where one determinant gets into trouble
+= 单个行列式在哪里遇到麻烦
+
+What if one electron has no partner?
+= 有一个电子落单怎么办？
+
+Restricted (RHF)
+= 限制性（restricted，RHF）
+
+Two electrons in every orbital → impossible for a radical
+= 每个轨道两个电子 → 自由基做不到
+
+Unrestricted (UHF, DFT: UKS)
+= 非限制性（unrestricted，UHF，DFT：UKS）
+
+Own orbitals for ↑ and for ↓. The usual choice
+= ↑ 和 ↓ 各有一套轨道。通常用它
+
+Restricted open-shell (ROHF)
+= 限制性开壳层（restricted open-shell，ROHF）
+
+Pairs share, only the lonely electron has its own. Cleaner, higher in energy, rarer
+= 成对的共用，只有落单的有自己的轨道。更干净，能量更高，用得少
+
+Why two sets differ: the lonely ↑ exchanges only with other ↑
+= 两套为什么不同：落单的 ↑ 只和别的 ↑ 有交换作用
+
+Multiplicity > 1 → ORCA takes UHF or UKS by itself
+= 多重度 > 1 → ORCA 自动用 UHF 或 UKS
+
+Is the spin still right?
+= 自旋还对吗？
+
+Real state: total spin \(S\) → \(\langle S^2\rangle=S(S+1)\). UHF may mix in higher spins: **spin contamination**
+= 真实的态：总自旋 \(S\) → \(\langle S^2\rangle=S(S+1)\)。UHF 可能混进更高的自旋：**自旋污染**（spin contamination）
+
+Multiplicity
+= 多重度
+
+Unpaired
+= 未成对电子
+
+Doublet with 0.76: fine. 1.1: energy and structure doubtful
+= 双重态得 0.76：没问题。1.1：能量和结构可疑
+
+DFT suffers much less. Allyl radical: UHF 0.91, DFT 0.77 → trust DFT
+= DFT 轻得多。烯丙基自由基：UHF 0.91，DFT 0.77 → 信 DFT
+
+What happens when {H2} is pulled apart?
+= 把 {H2} 拉开会怎样？
+
+Should end at 0 = two H atoms
+= 最后应该是 0 = 两个 H 原子
+
+Far too high: more than +130 kcal/mol at 4 Å
+= 高得太多：4 Å 处超过 +130 kcal/mol
+
+Leaves RHF at 1.2 Å (1.6 × bond length). Right at the end, too high in between
+= 在 1.2 Å（键长的 1.6 倍）和 RHF 分开。终点对，中间偏高
+
+Exact
+= 精确
+
+Why does RHF fail?
+= RHF 为什么失败？
+
+Both electrons in σ_g, which belongs to both atoms → multiplied out, half is ionic
+= 两个电子都在 σ_g，它同时属于两个原子 → 乘开后，一半是离子型
+
+Near the bond length tolerable, far apart nonsense: neutral atoms are not {H+} and {H-} half of the time
+= 键长附近还行，拉远就荒谬：中性原子不会有一半时间是 {H+} 和 {H-}
+
+Covalent
+= 共价
+
+Ionic
+= 离子型
+
+How does UHF escape, at what price?
+= UHF 怎样脱身，代价是什么？
+
+↑ goes to one atom, ↓ to the other: **broken-symmetry** solution → energy right
+= ↑ 去一个原子，↓ 去另一个：**对称性破缺**（broken-symmetry）解 → 能量对
+
+Spin wrong: half singlet, half triplet → \(\langle S^2\rangle=\frac12\cdot0+\frac12\cdot2=1\) instead of 0
+= 自旋错：一半单线态，一半三线态 → \(\langle S^2\rangle=\frac12\cdot0+\frac12\cdot2=1\)，不是 0
+
+Real remedy: more than one determinant (σ_g^2 and σ_u^2)
+= 真正的办法：不止一个行列式（σ_g^2 和 σ_u^2）
+
+Singlet is not always restricted. **Diradical**: ↑ and ↓ on two distant centers. RHF is far too high without warning → ask for broken symmetry yourself
+= 单线态不一定用限制性方法。**双自由基**（diradical）：↑ 和 ↓ 在两个远离的中心上。RHF 高得太多，还不警告 → 自己要求对称性破缺解
+
+UHF energy ≤ RHF, but its spin may be wrong and its curve has a kink
+= UHF 能量 ≤ RHF，但自旋可能错，曲线还有折点
+
+Not only for exotic molecules: every transition state has stretched bonds
+= 不只是特殊分子的问题：每个过渡态都有拉长的键
+
+Stretched bond: RHF gets the energy wrong, UHF the spin. One determinant is not enough.
+= 键拉长时，RHF 能量错，UHF 自旋错。一个行列式不够。
+
+// ---------- Correlation, and the ladder above Hartree–Fock ----------
+
+Correlation, and the ladder above Hartree–Fock
+= 相关，以及 Hartree–Fock 之上的梯子
+
+the missing one percent
+= 漏掉的百分之一
+
+What does the mean field miss?
+= 平均场漏掉了什么？
+
+Real electrons feel each other at every moment and keep apart → less repulsion → lower energy
+= 真实的电子时刻感受到彼此，互相躲开 → 排斥更小 → 能量更低
+
+**Correlation energy** \(E_{\mathrm{corr}}=E_{\mathrm{exact}}-E_{\mathrm{HF}}\), always negative
+= **相关能**（correlation energy）\(E_{\mathrm{corr}}=E_{\mathrm{exact}}-E_{\mathrm{HF}}\)，总是负的
+
+About 0.04 hartree = 25 kcal/mol per electron pair, neighboring pairs add more
+= 每对电子约 0.04 hartree = 25 kcal/mol，相邻轨道的电子对还会再加
+
+He −0.0420, {H2} −0.0409: one pair each. Water: 0.37, half a percent of the total
+= He −0.0420，{H2} −0.0409：各有一对。水：0.37，占总能量的 0.5%
+
+Chance, He
+= 相对概率，He
+
+Hartree–Fock
+= Hartree–Fock
+
+Real
+= 真实
+
+Angle between electrons
+= 两个电子的夹角
+
+Why does so little matter so much?
+= 这么一点为什么这么重要？
+
+Bond = new electron pair → molecule has more correlation than its atoms → Hartree–Fock bonds much too weak
+= 成键 = 新的电子对 → 分子的相关比原子多 → Hartree–Fock 的键弱得多
+
+{N2}: only half of the bond energy
+= {N2}：键能只有一半
+
+{F2}: −37 instead of +38 kcal/mol → would fall apart
+= {F2}：−37，而不是 +38 kcal/mol → 会散开
+
+Reaction of closed-shell molecules: number of pairs stays → much cancels. {N2} + 3 {H2} -> 2 {NH3}: rather 5–20 kcal/mol off
+= 闭壳层分子之间的反应：电子对数不变 → 误差抵消很多。{N2} + 3 {H2} -> 2 {NH3}：误差大约 5–20 kcal/mol
+
+Bond energy of N<tspan dy="0.28em" font-size="75%">2</tspan><tspan dy="-0.21em"> (kcal/mol)</tspan>
+= N<tspan dy="0.28em" font-size="75%">2</tspan><tspan dy="-0.21em"> 的键能（kcal/mol）</tspan>
+
+Measured 228
+= 实测 228
+
+Which kind of correlation is it?
+= 是哪一种相关？
+
+Dynamic
+= 动态相关（dynamic）
+
+Static
+= 静态相关（static）
+
+What
+= 是什么
+
+Electrons dodge, all the time
+= 电子时刻互相躲闪
+
+Several arrangements, nearly equal energy
+= 几种排布，能量几乎相同
+
+Where
+= 在哪里
+
+Everywhere, many small parts
+= 到处都有，许多小贡献
+
+Breaking bonds, diradicals, ozone, several metal atoms, many excited states
+= 正在断开的键、双自由基、臭氧、多个金属原子、许多激发态
+
+One determinant
+= 一个行列式
+
+Good start
+= 好的起点
+
+Wrong from the start
+= 从一开始就错
+
+Remedy
+= 办法
+
+Perturbation theory, coupled cluster, DFT
+= 微扰理论、耦合簇、DFT
+
+Several determinants. DFT not reliable
+= 多个行列式。DFT 不可靠
+
+Ethylene twisted by 90°: π and π^{∗} equal → static. Benzene: one determinant with delocalized orbitals is fine
+= 乙烯扭转 90°：π 和 π^{∗} 能量相同 → 静态。苯：离域轨道的一个行列式就够好
+
+Which method, at which price?
+= 哪种方法，什么代价？
+
+All start from Hartree–Fock and mix in determinants with electrons lifted into empty orbitals
+= 都从 Hartree–Fock 出发，混入把电子提到空轨道的行列式
+
+Method
+= 方法
+
+What it does
+= 它做什么
+
+Cost
+= 代价
+
+Use it for
+= 用于
+
+Starting point
+= 起点
+
+Pairs dodge, estimated once
+= 电子对躲闪，估算一次
+
+Weak interactions, with care
+= 弱相互作用，要小心
+
+Pairs dodge, solved properly
+= 电子对躲闪，认真求解
+
+Rarely alone
+= 很少单独用
+
++ estimate for three at once
+= + 估算三个电子同时躲闪
+
+Reference, small molecules
+= 小分子的参考标准
+
+All arrangements in a few chosen orbitals
+= 选定的几个轨道里取全部排布
+
+Exponential
+= 指数
+
+Static correlation
+= 静态相关
+
+Full CI
+= 完全 CI
+
+All determinants
+= 所有行列式
+
+Tiny tests, exact in its basis set
+= 极小的测试，在所用基组里精确
+
+How far does the gold standard reach?
+= 金标准能算多大？
+
+**CCSD(T)** + large basis set, no static correlation: right to about 1 kcal/mol
+= **CCSD(T)** + 大基组，没有静态相关：准到约 1 kcal/mol
+
+Molecule × 2 → time × \(2^7=128\). Computer × 10 → molecule only 40% larger
+= 分子 × 2 → 时间 × \(2^7=128\)。电脑快 10 倍 → 分子只能大 40%
+
+DFT: price of Hartree–Fock, most of the dynamic correlation → the workhorse
+= DFT：Hartree–Fock 的价格，包含大部分动态相关 → 日常主力
+
+From 5 to 20 heavy atoms
+= 从 5 个重原子到 20 个
+
+CCSD(T): 1 hour → 128 hours (10 atoms) → almost 2 years
+= CCSD(T)：1 小时 → 128 小时（10 个原子）→ 将近 2 年
+
+DFT: at most \(4^4=256\) times, in practice about 50 → 1 minute becomes 1 hour
+= DFT：最多 \(4^4=256\) 倍，实际约 50 → 1 分钟变成 1 小时
+
+Correlation is no force: real repulsion minus averaged repulsion
+= 相关不是一种力：它是真实的排斥减去平均的排斥
+
+MP2 costs more than DFT but is not better in general: stacked aromatic rings far too strong, metals fail
+= MP2 比 DFT 贵，但一般并不更好：堆积的芳香环结合得太强，金属会失效
+
+CCSD(T) in small cc-pVTZ: {N2} still 12 kcal/mol too weak
+= CCSD(T) 用小基组 cc-pVTZ：{N2} 的键仍然弱 12 kcal/mol
+
+Correlation is 1% of the energy but decides bonds. CCSD(T) gets it for N^7, DFT for much less.
+= 相关只占能量的 1%，却决定化学键。CCSD(T) 要花 N^7 才得到它，DFT 便宜得多。
+
+// ---------- Lab 3: Write your own Hartree–Fock ----------
+
+Lab 3: Write your own Hartree–Fock
+= 实验 3：自己写一个 Hartree–Fock
+
+`lab03_scf.py` and `lab03_h2_curve.py` · 30 lines of Python
+= `lab03_scf.py` 和 `lab03_h2_curve.py` · 30 行 Python
+
+How do I write an SCF program?
+= 怎样写一个 SCF 程序？
+
+Get \(\mathbf S\), \(\mathbf H=\mathbf T+\mathbf V\) and `eri` = \((pq|rs)\) from PySCF. Start with \(\mathbf P=0\)
+= 从 PySCF 取 \(\mathbf S\)、\(\mathbf H=\mathbf T+\mathbf V\) 和 `eri` = \((pq|rs)\)。从 \(\mathbf P=0\) 开始
+
+Repeat, until \(E\) changes by less than 10^-9:
+= 重复，直到 \(E\) 的变化小于 10^-9：
+
+`einsum` multiplies and sums over repeated letters, here r and s. \(\mathbf J\) and \(\mathbf K\) differ only by two swapped letters
+= `einsum` 相乘，再对重复的字母求和，这里是 r 和 s。\(\mathbf J\) 和 \(\mathbf K\) 只差两个字母交换位置
+
+`eigh` needs \(\mathbf S\): basis functions overlap, \(\mathbf c^T\mathbf{Sc}=1\). Without it, wrong number of electrons
+= `eigh` 需要 \(\mathbf S\)：基函数互相重叠，\(\mathbf c^T\mathbf{Sc}=1\)。没有它，电子数就错
+
+`J - K/2` → `J + Vxc` makes it a DFT program
+= `J - K/2` → `J + Vxc` 就成了 DFT 程序
+
+What came out?
+= 结果是什么？
+
+{H2}, STO-3G
+= {H2}，STO-3G
+
+−1.1167 hartree, as by hand
+= −1.1167 hartree，和手算一样
+
+Water, def2-SVP
+= 水，def2-SVP
+
+−75.96098 hartree after 27 rounds, 2 × 10^-10 from PySCF
+= 27 圈后 −75.96098 hartree，和 PySCF 差 2 × 10^-10
+
+First rounds wild (+9.2, −68.9): no electrons shield the nuclei. Then error ÷ 3 per round
+= 最初几圈很离谱（+9.2，−68.9）：没有电子屏蔽原子核。之后误差每圈 ÷ 3
+
+From 10^-3 to 10^-9: \(\log(10^6)/\log3=12.6\) → 13 rounds
+= 从 10^-3 到 10^-9：\(\log(10^6)/\log3=12.6\) → 13 圈
+
+What if exchange is left out?
+= 去掉交换会怎样？
+
+`F = H + J`: {H2} rises from −1.117 to −0.44. Each electron repels itself → repulsion doubles, 0.674 → 1.35
+= `F = H + J`：{H2} 从 −1.117 升到 −0.44。每个电子排斥自己 → 排斥加倍，0.674 → 1.35
+
+Which start finds the UHF solution?
+= 从哪里开始才能找到 UHF 解？
+
+Start ↑ left, ↓ right. Same start for both → they stay together, UHF = RHF
+= 开始时 ↑ 在左，↓ 在右。两者起点相同 → 一直在一起，UHF = RHF
+
+A program finds the *nearest* solution, not the best one
+= 程序找到的是最近的解，不是最好的解
+
+{H2} (kcal/mol)
+= {H2}（kcal/mol）
+
+↑ left, ↓ right
+= ↑ 左，↓ 右
+
+Same place
+= 同一位置
+
+30 lines are not an approximation of the real program: same method, only slower
+= 这 30 行不是真正程序的近似：方法相同，只是更慢
+
+Starting guess changes the way, and sometimes the answer
+= 初猜改变过程，有时也改变答案
+
+\(\langle S^2\rangle\) of UHF: 0 up to 1.2 Å, 0.58 at 1.5 Å, 1.00 at 4 Å
+= UHF 的 \(\langle S^2\rangle\)：到 1.2 Å 为 0，1.5 Å 处 0.58，4 Å 处 1.00
+
+Thirty lines of Python give the same energy as PySCF. The start decides which solution you find.
+= 三十行 Python 得到和 PySCF 一样的能量。起点决定你找到哪个解。

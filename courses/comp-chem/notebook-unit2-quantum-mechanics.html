@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="en" data-seal="计">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comp Chem, Unit 2: The Quantum Mechanics You Need (notebook)</title>
+<script src="../../assets/theme.js"></script>
+<link rel="stylesheet" href="../../assets/note.css">
+<script src="../../assets/note.js" defer></script>
+</head>
+<body>
+<div class="shell"><main><script type="text/note">
+---
+title: Unit 2: The Quantum Mechanics You Need
+kicker: Comp Chem · Notebook · Unit 2
+lead: Every quantum chemistry program solves one equation as a matrix problem. A guess never gives an energy below the exact one, and electrons with equal spins keep apart.
+---
+
+# Waves instead of paths | the Schrödinger equation in one dimension
+
+## What does the wavefunction tell me?
+- An electron in a molecule has no path. What you can know is its **wavefunction** \(\psi(x)\)
+- Chance to find it between \(x\) and \(x+dx\): \(|\psi(x)|^2dx\)
+!eq \(\int|\psi(x)|^2\,dx=1\): it must be somewhere
+
+## What does the Schrödinger equation say?
+!copy \(-\frac{\hbar^2}{2m}\frac{d^2\psi}{dx^2}+V(x)\,\psi=E\,\psi\)
+- Kinetic + potential energy \(V\) = total energy \(E\), for a state with a definite energy (\(\hbar=h/2\pi\), \(m\): mass)
+- Kinetic energy = **curvature** of the wave: more wiggles in a small space → higher
+- Squeeze the electron → it bends more → energy ↑
+- Let it spread over two atoms → energy ↓. One reason why bonds form
+
+## Where do energy levels come from?
+- Electron between walls at 0 and \(L\), \(V=0\) inside
+- Never outside → \(\psi=0\) at both walls
+- Inside: \(\psi''\) = negative constant × \(\psi\) → sine
+- Only \(n=1,2,3,\dots\) half waves fit → **boundary conditions select the solutions**, as in the heat equation
+!copy \(E_n=\frac{n^2h^2}{8mL^2}\), for an electron \(0.376\,\mathrm{eV}\cdot\frac{n^2}{L^2}\) with \(L\) in nm
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="190" viewBox="0 0 300 190" role="img" aria-label="Particle in a box: standing waves with one, two and three half waves, energies 1, 4 and 9, nodes 0, 1 and 2" font-size="14" fill="var(--ink)">
+<path d="M40 18L40 164" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M160 18L160 164" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M40 164L160 164" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="270" y="16" fill="var(--muted)" text-anchor="middle">Nodes</text>
+<text x="40" y="180" text-anchor="middle">0</text>
+<text x="160" y="180" text-anchor="middle"><tspan font-style="italic">L</tspan></text>
+<path d="M40 150L160 150" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M40 150L42 149.3L44 148.5L46 147.8L48 147.1L50 146.4L52 145.7L54 145L56 144.3L58 143.6L60 143L62 142.4L64 141.8L66 141.2L68 140.6L70 140.1L72 139.6L74 139.1L76 138.7L78 138.3L80 137.9L82 137.5L84 137.2L86 136.9L88 136.7L90 136.5L92 136.3L94 136.2L96 136.1L98 136L100 136L102 136L104 136.1L106 136.2L108 136.3L110 136.5L112 136.7L114 136.9L116 137.2L118 137.5L120 137.9L122 138.3L124 138.7L126 139.1L128 139.6L130 140.1L132 140.6L134 141.2L136 141.8L138 142.4L140 143L142 143.6L144 144.3L146 145L148 145.7L150 146.4L152 147.1L154 147.8L156 148.5L158 149.3L160 150" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="170" y="154" fill="var(--ink)"><tspan font-style="italic">n</tspan> = 1</text>
+<text x="214" y="154" fill="var(--arrow)"><tspan font-style="italic">E</tspan><tspan dy="0.28em" font-size="75%">1</tspan></text>
+<text x="270" y="154" fill="var(--ink)" text-anchor="middle">0</text>
+<path d="M40 104L160 104" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M40 104L42 102.5L44 101.1L46 99.7L48 98.3L50 97L52 95.8L54 94.6L56 93.6L58 92.7L60 91.9L62 91.2L64 90.7L66 90.3L68 90.1L70 90L72 90.1L74 90.3L76 90.7L78 91.2L80 91.9L82 92.7L84 93.6L86 94.6L88 95.8L90 97L92 98.3L94 99.7L96 101.1L98 102.5L100 104L102 105.5L104 106.9L106 108.3L108 109.7L110 111L112 112.2L114 113.4L116 114.4L118 115.3L120 116.1L122 116.8L124 117.3L126 117.7L128 117.9L130 118L132 117.9L134 117.7L136 117.3L138 116.8L140 116.1L142 115.3L144 114.4L146 113.4L148 112.2L150 111L152 109.7L154 108.3L156 106.9L158 105.5L160 104" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="170" y="108" fill="var(--ink)"><tspan font-style="italic">n</tspan> = 2</text>
+<text x="214" y="108" fill="var(--arrow)">4<tspan font-style="italic">E</tspan><tspan dy="0.28em" font-size="75%">1</tspan></text>
+<text x="270" y="108" fill="var(--ink)" text-anchor="middle">1</text>
+<path d="M40 40L160 40" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M40 40L42 37.8L44 35.7L46 33.6L48 31.8L50 30.1L52 28.7L54 27.5L56 26.7L58 26.2L60 26L62 26.2L64 26.7L66 27.5L68 28.7L70 30.1L72 31.8L74 33.6L76 35.7L78 37.8L80 40L82 42.2L84 44.3L86 46.4L88 48.2L90 49.9L92 51.3L94 52.5L96 53.3L98 53.8L100 54L102 53.8L104 53.3L106 52.5L108 51.3L110 49.9L112 48.2L114 46.4L116 44.3L118 42.2L120 40L122 37.8L124 35.7L126 33.6L128 31.8L130 30.1L132 28.7L134 27.5L136 26.7L138 26.2L140 26L142 26.2L144 26.7L146 27.5L148 28.7L150 30.1L152 31.8L154 33.6L156 35.7L158 37.8L160 40" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="170" y="44" fill="var(--ink)"><tspan font-style="italic">n</tspan> = 3</text>
+<text x="214" y="44" fill="var(--arrow)">9<tspan font-style="italic">E</tspan><tspan dy="0.28em" font-size="75%">1</tspan></text>
+<text x="270" y="44" fill="var(--ink)" text-anchor="middle">2</text>
+</svg>
+
+## What changes the levels?
+Longer box :: Levels closer together → benzene absorbs at 255 nm, naphthalene 312, pentacene 580
+Heavier particle :: Proton: levels 1836 times closer than for an electron
+### Example: Electron in 0.50 nm
+- \(E_1=1.50\), \(E_2=6.02\) eV → \(\Delta E=4.51\) eV → \(\lambda=1240/4.51\) = 275 nm (\(\lambda\) in nm, \(\Delta E\) in eV)
+- \(n=2\): most likely at \(L/4\) and \(3L/4\), never in the middle; left half: chance ½
+
+## What color does a dye absorb?
+- Cyanine: π electrons run almost freely along the chain between two N → a box
+- \(N\) electrons, two per level → light lifts one from \(N/2\) to \(N/2+1\)
+!eq \(\Delta E=\frac{(N+1)h^2}{8mL^2}\)
+- Longer chain: \(L^2\) wins over \(N+1\) → absorbs further in the red
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="160" viewBox="0 0 240 160" role="img" aria-label="Eight pi electrons fill levels 1 to 4; light lifts one from level 4 to level 5" font-size="14" fill="var(--ink)">
+<path d="M55 144.8L125 144.8" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="46" y="148.8" fill="var(--ink)" text-anchor="end" font-size="11"><tspan font-style="italic">n</tspan> = 1</text>
+<path d="M86.5 153.8L86.5 140.8" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M86.5 135.8L89.1 141.8L83.9 141.8Z" fill="var(--move)"/><path d="M93.5 135.8L93.5 148.8" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M93.5 153.8L90.9 147.8L96.1 147.8Z" fill="var(--move)"/>
+<path d="M55 129.2L125 129.2" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="46" y="133.2" fill="var(--ink)" text-anchor="end" font-size="11"><tspan font-style="italic">n</tspan> = 2</text>
+<path d="M86.5 138.2L86.5 125.2" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M86.5 120.2L89.1 126.2L83.9 126.2Z" fill="var(--move)"/><path d="M93.5 120.2L93.5 133.2" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M93.5 138.2L90.9 132.2L96.1 132.2Z" fill="var(--move)"/>
+<path d="M55 103.2L125 103.2" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="46" y="107.2" fill="var(--ink)" text-anchor="end" font-size="12"><tspan font-style="italic">n</tspan> = 3</text>
+<path d="M86.5 112.2L86.5 99.2" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M86.5 94.2L89.1 100.2L83.9 100.2Z" fill="var(--move)"/><path d="M93.5 94.2L93.5 107.2" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M93.5 112.2L90.9 106.2L96.1 106.2Z" fill="var(--move)"/>
+<path d="M55 66.8L125 66.8" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="46" y="70.8" fill="var(--ink)" text-anchor="end" font-size="12"><tspan font-style="italic">n</tspan> = 4</text>
+<path d="M86.5 75.8L86.5 62.8" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M86.5 57.8L89.1 63.8L83.9 63.8Z" fill="var(--move)"/><path d="M93.5 57.8L93.5 70.8" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M93.5 75.8L90.9 69.8L96.1 69.8Z" fill="var(--move)"/>
+<path d="M55 20L125 20" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="46" y="24" fill="var(--ink)" text-anchor="end" font-size="12"><tspan font-style="italic">n</tspan> = 5</text>
+<path d="M142 66L142 29" fill="none" stroke="var(--arrow)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M142 22L145.4 30L138.6 30Z" fill="var(--arrow)"/>
+<text x="152" y="48" fill="var(--arrow)">Light, Δ<tspan font-style="italic">E</tspan></text>
+</svg>
+
+| Dye | \(L\) (nm) | Box | Measured |
+|---|---|---|---|
+| Pinacyanol, \(N=8\) | 1.25 | 2.17 eV, 572 nm | 604 nm |
+| Two C more, \(N=10\) | 1.53 | 702 nm | 706 nm |
+- \(L\): one bond length beyond each N. Nothing fitted, yet within 6%
+
+## Don't mix up
+- The wave is no path: its square is a chance for each place
+- A node does not lock the electron in: the state covers both sides at once
+- Sign of \(\psi\) is not charge. It counts when two waves meet: equal adds up (bonding), opposite cancels (antibonding)
+- Lowest energy is not 0: zero curvature = flat, and a flat wave cannot be 0 at the walls
+
+!sum Kinetic energy is curvature; walls let only certain waves fit, and these are the energy levels.
+
+# From an equation to a matrix | how a computer solves it
+
+## What is an operator?
+!eq \(\hat H\psi=E\psi\)
+- **Operator**: recipe that turns a function into another. **Hamiltonian** \(\hat H\): differentiate twice, multiply by \(V\), add
+- **Eigenfunction**: comes out as itself × a number, the **eigenvalue**
+- Function = vector with one entry per point \(x\) → operator = infinite matrix
+### Example: Momentum, \(\hat p=-i\hbar\,d/dx\)
+- \(e^{ikx}\) → \(\hbar k\,e^{ikx}\): eigenvalue \(\hbar k\)
+- \(\sin kx\) → cosine: no eigenfunction. Runs right and left in equal parts → average momentum 0
+
+## How does a grid make it finite?
+- Points with spacing \(h\) → function = list of values
+!eq \(\psi''(x_i)\approx\frac{\psi_{i-1}-2\psi_i+\psi_{i+1}}{h^2}\)
+- Potential: on the diagonal → ordinary eigenvalue problem
+<svg xmlns="http://www.w3.org/2000/svg" width="310" height="136" viewBox="0 0 310 136" role="img" aria-label="A wave as values on grid points; the second derivative becomes a matrix with 2 on the diagonal and minus 1 beside it" font-size="14" fill="var(--ink)">
+<path d="M14 96L15.9 93L17.9 89.9L19.8 86.9L21.7 83.9L23.7 81L25.6 78.1L27.5 75.2L29.5 72.4L31.4 69.7L33.3 67L35.3 64.4L37.2 61.9L39.1 59.5L41.1 57.2L43 55L44.9 52.9L46.9 50.9L48.8 49.1L50.7 47.4L52.7 45.8L54.6 44.3L56.5 43L58.5 41.9L60.4 40.8L62.3 40L64.3 39.3L66.2 38.7L68.1 38.3L70.1 38.1L72 38L73.9 38.1L75.9 38.3L77.8 38.7L79.7 39.3L81.7 40L83.6 40.8L85.5 41.9L87.5 43L89.4 44.3L91.3 45.8L93.3 47.4L95.2 49.1L97.1 50.9L99.1 52.9L101 55L102.9 57.2L104.9 59.5L106.8 61.9L108.7 64.4L110.7 67L112.6 69.7L114.5 72.4L116.5 75.2L118.4 78.1L120.3 81L122.3 83.9L124.2 86.9L126.1 89.9L128.1 93L130 96" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10 96L134 96" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M30.6 96L30.6 70.8" fill="none" stroke="var(--move)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="30.6" cy="70.8" r="3" fill="var(--move)"/>
+<path d="M47.1 96L47.1 50.7" fill="none" stroke="var(--move)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="47.1" cy="50.7" r="3" fill="var(--move)"/>
+<path d="M63.7 96L63.7 39.5" fill="none" stroke="var(--move)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="63.7" cy="39.5" r="3" fill="var(--move)"/>
+<path d="M80.3 96L80.3 39.5" fill="none" stroke="var(--move)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="80.3" cy="39.5" r="3" fill="var(--move)"/>
+<path d="M96.9 96L96.9 50.7" fill="none" stroke="var(--move)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="96.9" cy="50.7" r="3" fill="var(--move)"/>
+<path d="M113.4 96L113.4 70.8" fill="none" stroke="var(--move)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="113.4" cy="70.8" r="3" fill="var(--move)"/>
+<text x="200" y="38" fill="var(--move)" text-anchor="middle">2</text>
+<text x="226" y="38" fill="var(--move)" text-anchor="middle">−1</text>
+<text x="252" y="38" fill="var(--muted)" text-anchor="middle">0</text>
+<text x="278" y="38" fill="var(--muted)" text-anchor="middle">0</text>
+<text x="200" y="60" fill="var(--move)" text-anchor="middle">−1</text>
+<text x="226" y="60" fill="var(--move)" text-anchor="middle">2</text>
+<text x="252" y="60" fill="var(--move)" text-anchor="middle">−1</text>
+<text x="278" y="60" fill="var(--muted)" text-anchor="middle">0</text>
+<text x="200" y="82" fill="var(--muted)" text-anchor="middle">0</text>
+<text x="226" y="82" fill="var(--move)" text-anchor="middle">−1</text>
+<text x="252" y="82" fill="var(--move)" text-anchor="middle">2</text>
+<text x="278" y="82" fill="var(--move)" text-anchor="middle">−1</text>
+<text x="200" y="104" fill="var(--muted)" text-anchor="middle">0</text>
+<text x="226" y="104" fill="var(--muted)" text-anchor="middle">0</text>
+<text x="252" y="104" fill="var(--move)" text-anchor="middle">−1</text>
+<text x="278" y="104" fill="var(--move)" text-anchor="middle">2</text>
+<path d="M142 68L163 68" fill="none" stroke="var(--arrow)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M170 68L162 71.4L162 64.6Z" fill="var(--arrow)"/>
+<path d="M186 20h-6v96h6" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M292 20h6v96h-6" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="72" y="118" fill="var(--muted)" text-anchor="middle">Values at the points</text>
+<text x="239" y="132" fill="var(--muted)" text-anchor="middle">−<tspan font-style="italic">ψ</tspan>″, times 1/<tspan font-style="italic">h</tspan><tspan dy="-0.50em" font-size="75%">2</tspan></text>
+</svg>
+
+- Good: any potential in 1D, 2000 points in milliseconds. Box (\(L\) = 10 bohr): 0.049348 hartree, as exact
+- Bad: 3D gets huge, 100 points per axis = 10^6 for one electron
+
+## What do real programs use instead?
+- **Basis set**: known functions \(\chi_k\) that look about right, such as orbitals of free atoms
+- \(\psi=c_1\chi_1+c_2\chi_2+\dots+c_K\chi_K\) → only the numbers \(c_k\) are unknown
+!copy \(\mathbf{Hc}=E\,\mathbf{Sc}\)
+\(H_{jk}\) :: \(\int\chi_j\hat H\chi_k\,d\tau\): how strongly the energy connects two functions
+\(S_{jk}\) :: \(\int\chi_j\chi_k\,d\tau\): **overlap**. Not the unit matrix, since functions on neighbors are not perpendicular
+- \(K\) functions → \(K\) orbitals. 60 functions, 7 pairs → 53 stay empty
+
+## What comes out for two atoms?
+- {H2+}, one 1s each: \(H_{11}=H_{22}=\alpha\), \(H_{12}=\beta<0\), \(S_{12}=S\)
+!eq \(E_+=\frac{\alpha+\beta}{1+S}\qquad E_-=\frac{\alpha-\beta}{1-S}\)
+- Sum: lower. Difference: node between the atoms, higher
+- \(1-S<1+S\) → upper rises more than lower falls → {He2} (two down, two up) not stable
+<svg xmlns="http://www.w3.org/2000/svg" width="290" height="150" viewBox="0 0 290 150" role="img" aria-label="Two 1s levels combine to a lower bonding level and an antibonding level that rises more" font-size="14" fill="var(--ink)">
+<path d="M25 92L75 92" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M215 92L265 92" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M118 122L172 122" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M118 28L172 28" fill="none" stroke="var(--plum)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M75 92L118 122" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M215 92L172 122" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M75 92L118 28" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M215 92L172 28" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="50" y="110" text-anchor="middle"><tspan font-style="italic">χ</tspan><tspan dy="0.28em" font-size="75%">1</tspan></text>
+<text x="240" y="110" text-anchor="middle"><tspan font-style="italic">χ</tspan><tspan dy="0.28em" font-size="75%">2</tspan></text>
+<text x="50" y="84" fill="var(--muted)" text-anchor="middle"><tspan font-style="italic">α</tspan></text>
+<text x="240" y="84" fill="var(--muted)" text-anchor="middle"><tspan font-style="italic">α</tspan></text>
+<text x="145" y="141" fill="var(--move)" text-anchor="middle">Bonding, <tspan font-style="italic">χ</tspan><tspan dy="0.28em" font-size="75%">1</tspan><tspan dy="-0.21em"> + </tspan><tspan font-style="italic">χ</tspan><tspan dy="0.28em" font-size="75%">2</tspan></text>
+<text x="145" y="18" fill="var(--plum)" text-anchor="middle">Antibonding, <tspan font-style="italic">χ</tspan><tspan dy="0.28em" font-size="75%">1</tspan><tspan dy="-0.21em"> − </tspan><tspan font-style="italic">χ</tspan><tspan dy="0.28em" font-size="75%">2</tspan></text>
+</svg>
+
+### Example: Butadiene, four π functions, \(\alpha=0\), \(\mathbf S\) = unit matrix
+- Filled: \(1.618\beta\), \(0.618\beta\) → \(4.472\beta\). Two separate C=C: \(4\beta\) → conjugation gains \(0.472\beta\)
+
+## What does a measurement give?
+- Every measurable quantity has an operator \(\hat A\): position, momentum, dipole moment, energy
+- No eigenfunction → single values differ. Average = **expectation value**
+!copy \(\langle A\rangle=\int\psi^*\hat A\,\psi\,d\tau\)
+
+## Don't mix up
+- Basis functions are building blocks. Orbitals are the combinations that come out
+- More basis functions ≠ more electrons, only more freedom of shape
+- \(S\) is not small: 0.66 for two H at bonding distance
+
+!sum Write the function as a list of numbers, and the Schrödinger equation becomes a matrix problem.
+
+# The quantum spring | why molecules never stand still
+
+## How is a bond like a spring?
+- Bottom of every valley ≈ parabola: \(V=\frac12kx^2\) (\(x\): change of length, **force constant** \(k\): stiffness)
+!eq \(\nu=\frac{1}{2\pi}\sqrt{\frac{k}{\mu}}\qquad \mu=\frac{m_1m_2}{m_1+m_2}\)
+- **Reduced mass** \(\mu\) ≈ mass of the lighter atom, which moves most
+!copy \(E_v=\left(v+\frac12\right)h\nu\), with \(v=0,1,2,\dots\): evenly spaced
+
+## What does an infrared band measure?
+- Photon \(h\nu\) lifts by one level → position tells only stiffness and masses
+Same \(k\) :: \(\propto1/\sqrt\mu\). HCl → DCl: 2991 × 0.717 = 2145 cm^-1
+Same masses :: \(k\propto\nu^2\). CO on a metal, 2143 → 2000 cm^-1: \(k\) × 0.87, as the metal pushes electrons into its antibonding orbital
+
+## Why is there energy at 0 K?
+- **Zero-point energy**: \(\frac12h\nu\) at \(v=0\), in each vibration
+- Nucleus = wave. At rest it would be squeezed to a point → infinite kinetic energy
+- \(N\) atoms: \(3N-6\) vibrations, linear \(3N-5\). Water 13.5 kcal/mol, benzene about 62
+- Differs on both sides of a reaction → add it before you compare with experiment
+### Example: {H2} + {D2} → 2 HD (4401, 3116, 3813 cm^-1)
+- 3759 → 3813 cm^-1: up 0.15 kcal/mol, a push to the left. Entropy still favors HD
+
+## Why does C–D react more slowly?
+1. D twice as heavy → \(\mu\) nearly doubles → 2900/1.36 = 2130 cm^-1
+2. Zero-point energies differ by \(\frac12(2900-2130)\) = 385 cm^-1 = 1.1 kcal/mol
+3. Bond breaks in the slow step → vibration gone in the transition state → C–H has the lower barrier
+4. Room temperature: \(k_H/k_D=e^{1.1/0.593}\approx6.4\) (here \(k\): rates)
+<svg xmlns="http://www.w3.org/2000/svg" width="270" height="150" viewBox="0 0 270 150" role="img" aria-label="The C-D level lies deeper than the C-H level in the same valley, so its barrier is higher" font-size="14" fill="var(--ink)">
+<path d="M14 36.5L17 44.7L20 52.4L23 59.8L26 66.8L29 73.4L32 79.6L35 85.5L38 91L41 96.1L44 100.8L47 105.1L50 109.1L53 112.7L56 115.9L59 118.7L62 121.2L65 123.3L68 125L71 126.3L74 127.2L77 127.8L80 128L83 127.8L86 127.2L89 126.3L92 125L95 123.3L98 121.2L101 118.7L104 115.9L107 112.7L110 109.1L113 105.1L116 100.8L119 96.1L122 91L125 85.5L128 79.6L131 73.4L134 66.8L137 59.8L140 52.4L143 44.7" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M44 101L116 101" fill="none" stroke="var(--plum)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M52 112L108 112" fill="none" stroke="var(--arrow)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="124" y="96" fill="var(--plum)">C–H</text>
+<text x="124" y="125" fill="var(--arrow)">C–D</text>
+<path d="M180 24L250 24" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="215" y="16" text-anchor="middle">Transition state</text>
+<path d="M196 101L196 34" fill="none" stroke="var(--plum)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M196 27L199.4 35L192.6 35Z" fill="var(--plum)"/>
+<path d="M234 112L234 34" fill="none" stroke="var(--arrow)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M234 27L237.4 35L230.6 35Z" fill="var(--arrow)"/>
+<path d="M116 101L204 101" fill="none" stroke="var(--plum)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M108 112L242 112" fill="none" stroke="var(--arrow)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="205" y="134" fill="var(--muted)" text-anchor="middle">1.1 kcal/mol apart</text>
+</svg>
+
+- **Kinetic isotope effect** of 6–7 → C–H breaks in the slow step
+
+## Why are calculated bands too high?
+- Real bond: steep on the left (atoms push), bends over on the right (it breaks) → levels come closer
+- HCl: spring 2991 cm^-1, measured first step 2886, 3.5% less (usual: 3–5%). Not the functional's fault
+!copy **Morse potential**: \(V(r)=D\left(1-e^{-a(r-r_e)}\right)^2\)
+- \(D\) depth, \(r_e\) bond length, \(a\) sets the width
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="192" viewBox="0 0 300 192" role="img" aria-label="Energy of HCl against bond length: parabola and real curve, whose levels come closer together" font-size="14" fill="var(--ink)">
+<path d="M34 158L288 158" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M294 158L287 161L287 155Z" fill="var(--ink)"/><path d="M34 158L34 18" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M34 12L37 19L31 19Z" fill="var(--ink)"/><path d="M51.4 158L51.4 162" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="51.4" y="175" fill="var(--muted)" text-anchor="middle" font-size="12.5">1</text><path d="M109.6 158L109.6 162" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="109.6" y="175" fill="var(--muted)" text-anchor="middle" font-size="12.5">1.5</text><path d="M167.7 158L167.7 162" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="167.7" y="175" fill="var(--muted)" text-anchor="middle" font-size="12.5">2</text><path d="M225.9 158L225.9 162" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="225.9" y="175" fill="var(--muted)" text-anchor="middle" font-size="12.5">2.5</text><path d="M30 158L34 158" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="27" y="162.5" fill="var(--muted)" text-anchor="end" font-size="12.5">0</text><path d="M30 107.6L34 107.6" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="27" y="112.1" fill="var(--muted)" text-anchor="end" font-size="12.5">2</text><path d="M30 57.3L34 57.3" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="27" y="61.8" fill="var(--muted)" text-anchor="end" font-size="12.5">4</text>
+<path d="M34 41.6L284 41.6" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M36.9 93.1L37.8 95.7L38.8 98.2L39.7 100.7L40.7 103.2L41.6 105.5L42.5 107.9L43.5 110.1L44.4 112.4L45.4 114.5L46.3 116.6L47.2 118.7L48.2 120.7L49.1 122.7L50 124.6L51 126.4L51.9 128.2L52.9 130L53.8 131.7L54.7 133.3L55.7 134.9L56.6 136.4L57.5 137.9L58.5 139.4L59.4 140.7L60.4 142.1L61.3 143.3L62.2 144.5L63.2 145.7L64.1 146.8L65.1 147.9L66 148.9L66.9 149.8L67.9 150.7L68.8 151.6L69.7 152.4L70.7 153.1L71.6 153.8L72.6 154.5L73.5 155L74.4 155.6L75.4 156.1L76.3 156.5L77.3 156.9L78.2 157.2L79.1 157.4L80.1 157.7L81 157.8L81.9 157.9L82.9 158L83.8 158L84.8 157.9L85.7 157.8L86.6 157.7L87.6 157.5L88.5 157.2L89.4 156.9L90.4 156.5L91.3 156.1L92.3 155.7L93.2 155.1L94.1 154.6L95.1 153.9L96 153.2L97 152.5L97.9 151.7L98.8 150.9L99.8 150L100.7 149L101.6 148L102.6 147L103.5 145.9L104.5 144.7L105.4 143.5L106.3 142.2L107.3 140.9L108.2 139.6L109.2 138.1L110.1 136.7L111 135.1L112 133.6L112.9 131.9L113.8 130.2L114.8 128.5L115.7 126.7L116.7 124.9L117.6 123L118.5 121L119.5 119L120.4 117L121.3 114.8L122.3 112.7L123.2 110.5L124.2 108.2L125.1 105.9L126 103.5L127 101.1L127.9 98.6L128.9 96.1L129.8 93.5L130.7 90.9L131.7 88.2L132.6 85.4L133.5 82.6L134.5 79.8L135.4 76.9L136.4 73.9L137.3 70.9L138.2 67.9L139.2 64.8L140.1 61.6L141 58.4L142 55.1L142.9 51.8L143.9 48.4L144.8 45L145.7 41.5L146.7 38L147.6 34.4L148.6 30.7L149.5 27" fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="4 3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M40.4 42.7L42.4 57.1L44.5 70.1L46.5 81.8L48.5 92.3L50.5 101.8L52.6 110.2L54.6 117.7L56.6 124.4L58.7 130.3L60.7 135.4L62.7 139.9L64.8 143.8L66.8 147.1L68.8 149.9L70.8 152.2L72.9 154L74.9 155.5L76.9 156.6L79 157.4L81 157.8L83 158L85.1 157.9L87.1 157.6L89.1 157.1L91.1 156.4L93.2 155.6L95.2 154.5L97.2 153.4L99.3 152.1L101.3 150.8L103.3 149.3L105.4 147.7L107.4 146.1L109.4 144.4L111.4 142.7L113.5 140.9L115.5 139.1L117.5 137.3L119.6 135.4L121.6 133.6L123.6 131.7L125.7 129.8L127.7 127.9L129.7 126L131.7 124.1L133.8 122.2L135.8 120.4L137.8 118.5L139.9 116.7L141.9 114.9L143.9 113.1L146 111.3L148 109.5L150 107.8L152 106.1L154.1 104.4L156.1 102.8L158.1 101.2L160.2 99.6L162.2 98.1L164.2 96.5L166.3 95L168.3 93.6L170.3 92.2L172.3 90.8L174.4 89.4L176.4 88.1L178.4 86.8L180.5 85.5L182.5 84.2L184.5 83L186.6 81.8L188.6 80.7L190.6 79.5L192.6 78.4L194.7 77.4L196.7 76.3L198.7 75.3L200.8 74.3L202.8 73.4L204.8 72.4L206.9 71.5L208.9 70.6L210.9 69.7L212.9 68.9L215 68.1L217 67.3L219 66.5L221.1 65.8L223.1 65L225.1 64.3L227.2 63.6L229.2 63L231.2 62.3L233.2 61.7L235.3 61.1L237.3 60.5L239.3 59.9L241.4 59.3L243.4 58.8L245.4 58.3L247.5 57.8L249.5 57.3L251.5 56.8L253.5 56.3L255.6 55.8L257.6 55.4L259.6 55L261.7 54.6L263.7 54.2L265.7 53.8L267.8 53.4L269.8 53L271.8 52.7L273.8 52.3L275.9 52L277.9 51.7L279.9 51.4L282 51L284 50.8" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M72.1 153.4L97.3 153.4" fill="none" stroke="var(--move)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M60.9 135.8L119.1 135.8" fill="none" stroke="var(--move)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M55.2 119.8L136.4 119.8" fill="none" stroke="var(--move)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M51.3 105.2L153.1 105.2" fill="none" stroke="var(--move)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M48.5 92.2L170.3 92.2" fill="none" stroke="var(--move)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M46.3 80.6L188.7 80.6" fill="none" stroke="var(--move)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="38" y="14" fill="var(--muted)">Energy (eV)</text>
+<text x="160" y="188" fill="var(--muted)" text-anchor="middle">H–Cl distance (Å)</text>
+<text x="128.2" y="18" fill="var(--muted)">Spring</text>
+<text x="284" y="35.6" fill="var(--muted)" text-anchor="end">Bond broken</text>
+<text x="191" y="92.5" fill="var(--move)">Real bond</text>
+</svg>
+
+## Don't mix up
+- At 0 K thermal motion stops, zero-point motion does not
+- Stronger ≠ faster if masses differ: C–H (100 kcal/mol) 3000 cm^-1, {N2} (225) only 2330
+- \(v=1\) has three times the energy of \(v=0\), not twice: \(\frac32\) and \(\frac12\)
+- D does not make the bond stronger: same curve, same \(k\), only a deeper lowest level
+
+!sum Bonds vibrate in steps of \(h\nu\) and never rest: half a quantum always stays.
+
+# The hydrogen atom and atomic units | the only atom with an exact answer
+
+## Which units do programs use?
+- **Atomic units**: \(\hbar=m_e=e=4\pi\epsilon_0=1\)
+!copy
+| Quantity | Atomic unit | Elsewhere |
+|---|---|---|
+| Length | 1 bohr (\(a_0\)) | 0.52918 Å |
+| Energy | 1 hartree (\(E_h\)) | 27.211 eV = 627.51 kcal/mol |
+| Charge | Proton charge | 1.602 × 10^-19 C |
+| Mass | Electron mass | 9.109 × 10^-31 kg |
+- 1 bohr = most likely distance in H. 1 hartree = attraction of two elementary charges at 1 bohr
+
+## How do I read the equation now?
+!eq \(-\frac12\nabla^2\psi-\frac1r\,\psi=E\,\psi\)
+Kinetic energy :: \(-\frac12\nabla^2\) (\(\nabla^2\): sum of the three second derivatives)
+Attraction :: \(-Z/r\) (\(Z\): nuclear charge)
+Repulsion :: \(1/r_{12}\). Two protons in {H2}, 1.4 bohr: 1/1.4 = 0.714 hartree = 448 kcal/mol. The electrons outweigh it by 109
+
+## Which energies are exact?
+!copy \(E_n=-\frac{Z^2}{2n^2}\) hartree, for one electron
+- H: −0.5 hartree = −13.6 eV. {He+}: −2.0 = −54.4 eV. Both = −(measured ionization energy)
+
+## What does 1s look like?
+- \(\psi_{1s}=e^{-r}/\sqrt\pi\): sharp tip at the nucleus, exponential tail → both are hard for basis sets
+- Tip needed: \(\nabla^2e^{-r}=(1-\frac2r)e^{-r}\), its \(1/r\) cancels the attraction, \(-\frac12\) is left
+- Chance at distance \(r\), any direction: \(4\pi r^2|\psi|^2\), as a larger sphere has more room
+- 1s: most likely 1 bohr, average 1.5
+<svg xmlns="http://www.w3.org/2000/svg" width="310" height="176" viewBox="0 0 310 176" role="img" aria-label="Radial distribution of 1s, 2s and 2p in hydrogen: 1s peaks at 1 bohr, 2s has a small inner peak" font-size="14" fill="var(--ink)">
+<path d="M30 140L304 140" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M310 140L303 143L303 137Z" fill="var(--ink)"/><path d="M30 140L30 20" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 14L33 21L27 21Z" fill="var(--ink)"/><path d="M30 140L30 144" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="30" y="157" fill="var(--muted)" text-anchor="middle" font-size="12.5">0</text><path d="M68.6 140L68.6 144" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="68.6" y="157" fill="var(--muted)" text-anchor="middle" font-size="12.5">2</text><path d="M107.1 140L107.1 144" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="107.1" y="157" fill="var(--muted)" text-anchor="middle" font-size="12.5">4</text><path d="M145.7 140L145.7 144" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="145.7" y="157" fill="var(--muted)" text-anchor="middle" font-size="12.5">6</text><path d="M184.3 140L184.3 144" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="184.3" y="157" fill="var(--muted)" text-anchor="middle" font-size="12.5">8</text><path d="M222.9 140L222.9 144" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="222.9" y="157" fill="var(--muted)" text-anchor="middle" font-size="12.5">10</text><path d="M261.4 140L261.4 144" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="261.4" y="157" fill="var(--muted)" text-anchor="middle" font-size="12.5">12</text><path d="M26 101.3L30 101.3" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="23" y="105.8" fill="var(--muted)" text-anchor="end" font-size="12.5">0.2</text><path d="M26 62.7L30 62.7" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="23" y="67.2" fill="var(--muted)" text-anchor="end" font-size="12.5">0.4</text>
+<path d="M30 140L32.2 131.7L34.5 113.6L36.8 93L39 73.8L41.2 58.1L43.5 46.6L45.8 39.3L48 35.8L50.2 35.6L52.5 37.9L54.8 42.2L57 47.8L59.2 54.3L61.5 61.3L63.8 68.5L66 75.6L68.2 82.4L70.5 88.9L72.8 94.9L75 100.4L77.2 105.4L79.5 110L81.8 114L84 117.6L86.2 120.7L88.5 123.5L90.8 125.9L93 128L95.2 129.8L97.5 131.4L99.8 132.7L102 133.8L104.2 134.8L106.5 135.6L108.7 136.3L111 136.9L113.2 137.4L115.5 137.9L117.8 138.2L120 138.5L122.2 138.8L124.5 139L126.8 139.1L129 139.3L131.2 139.4L133.5 139.5L135.8 139.6L138 139.7L140.2 139.7L142.5 139.8L144.8 139.8L147 139.8L149.2 139.9L151.5 139.9L153.8 139.9L156 139.9L158.2 139.9L160.5 140L162.8 140L165 140L167.2 140L169.5 140L171.8 140L174 140L176.2 140L178.5 140L180.8 140L183 140L185.3 140L187.5 140L189.8 140L192 140L194.3 140L196.5 140L198.8 140L201 140L203.2 140L205.5 140L207.8 140L210 140L212.2 140L214.5 140L216.8 140L219 140L221.2 140L223.5 140L225.8 140L228 140L230.2 140L232.5 140L234.8 140L237 140L239.2 140L241.5 140L243.8 140L246 140L248.2 140L250.5 140L252.8 140L255 140L257.2 140L259.5 140L261.8 140L264 140L266.2 140L268.5 140L270.8 140L273 140L275.2 140L277.5 140L279.8 140L282 140L284.2 140L286.5 140L288.8 140L291 140L293.2 140L295.5 140L297.8 140L300 140" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M30 140L32.2 139L34.5 136.7L36.8 134.3L39 132.2L41.2 130.8L43.5 130.1L45.8 130L48 130.6L50.2 131.6L52.5 132.9L54.8 134.3L57 135.8L59.2 137.2L61.5 138.3L63.8 139.2L66 139.8L68.2 140L70.5 139.9L72.8 139.4L75 138.6L77.2 137.5L79.5 136.1L81.8 134.4L84 132.6L86.2 130.7L88.5 128.6L90.8 126.4L93 124.2L95.2 122L97.5 119.9L99.8 117.8L102 115.8L104.2 113.9L106.5 112.1L108.7 110.5L111 109.1L113.2 107.7L115.5 106.6L117.8 105.6L120 104.8L122.2 104.2L124.5 103.7L126.8 103.3L129 103.1L131.2 103.1L133.5 103.2L135.8 103.4L138 103.7L140.2 104.1L142.5 104.6L144.8 105.2L147 105.9L149.2 106.6L151.5 107.4L153.8 108.3L156 109.2L158.2 110.1L160.5 111L162.8 112L165 113L167.2 114L169.5 115L171.8 116L174 117L176.2 118L178.5 118.9L180.8 119.9L183 120.8L185.3 121.7L187.5 122.6L189.8 123.5L192 124.3L194.3 125.1L196.5 125.9L198.8 126.6L201 127.4L203.2 128.1L205.5 128.7L207.8 129.4L210 130L212.2 130.6L214.5 131.1L216.8 131.7L219 132.2L221.2 132.7L223.5 133.1L225.8 133.5L228 133.9L230.2 134.3L232.5 134.7L234.8 135L237 135.4L239.2 135.7L241.5 136L243.8 136.2L246 136.5L248.2 136.7L250.5 137L252.8 137.2L255 137.4L257.2 137.5L259.5 137.7L261.8 137.9L264 138L266.2 138.2L268.5 138.3L270.8 138.4L273 138.5L275.2 138.7L277.5 138.8L279.8 138.8L282 138.9L284.2 139L286.5 139.1L288.8 139.2L291 139.2L293.2 139.3L295.5 139.3L297.8 139.4L300 139.4" fill="none" stroke="var(--arrow)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M30 140L32.2 140L34.5 140L36.8 139.9L39 139.8L41.2 139.5L43.5 139L45.8 138.4L48 137.6L50.2 136.6L52.5 135.4L54.8 133.9L57 132.4L59.2 130.6L61.5 128.8L63.8 126.9L66 124.9L68.2 122.8L70.5 120.8L72.8 118.8L75 116.8L77.2 115L79.5 113.2L81.8 111.5L84 109.9L86.2 108.5L88.5 107.2L90.8 106L93 105L95.2 104.2L97.5 103.5L99.8 103L102 102.6L104.2 102.3L106.5 102.2L108.7 102.3L111 102.4L113.2 102.7L115.5 103L117.8 103.5L120 104.1L122.2 104.7L124.5 105.4L126.8 106.2L129 107L131.2 107.9L133.5 108.8L135.8 109.7L138 110.7L140.2 111.7L142.5 112.7L144.8 113.7L147 114.7L149.2 115.7L151.5 116.7L153.8 117.7L156 118.7L158.2 119.6L160.5 120.6L162.8 121.5L165 122.4L167.2 123.2L169.5 124.1L171.8 124.9L174 125.7L176.2 126.4L178.5 127.2L180.8 127.9L183 128.6L185.3 129.2L187.5 129.8L189.8 130.4L192 131L194.3 131.5L196.5 132L198.8 132.5L201 133L203.2 133.4L205.5 133.8L207.8 134.2L210 134.6L212.2 134.9L214.5 135.3L216.8 135.6L219 135.9L221.2 136.2L223.5 136.4L225.8 136.7L228 136.9L230.2 137.1L232.5 137.3L234.8 137.5L237 137.7L239.2 137.8L241.5 138L243.8 138.1L246 138.3L248.2 138.4L250.5 138.5L252.8 138.6L255 138.7L257.2 138.8L259.5 138.9L261.8 139L264 139.1L266.2 139.1L268.5 139.2L270.8 139.3L273 139.3L275.2 139.4L277.5 139.4L279.8 139.5L282 139.5L284.2 139.5L286.5 139.6L288.8 139.6L291 139.6L293.2 139.7L295.5 139.7L297.8 139.7L300 139.7" fill="none" stroke="var(--kaki)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M49.3 140L49.3 35.6" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="64.7" y="51.1" fill="var(--move)">1s</text>
+<text x="101.4" y="96.5" fill="var(--kaki)" text-anchor="middle">2p</text>
+<text x="157.3" y="103.3" fill="var(--arrow)">2s</text>
+<text x="165" y="172" fill="var(--muted)" text-anchor="middle">Distance <tspan font-style="italic">r</tspan> (bohr)</text>
+<text x="34" y="14" fill="var(--muted)">4π<tspan font-style="italic">r</tspan><tspan dy="-0.50em" font-size="75%">2</tspan><tspan dy="0.38em">|</tspan><tspan font-style="italic">ψ</tspan>|<tspan dy="-0.50em" font-size="75%">2</tspan></text>
+</svg>
+
+## Why is 2s below 2p?
+- H: equal. All other atoms: 2s lower
+- Small inner peak of 2s lies inside the 1s cloud → nuclear charge less **shielded** → fills before 2p
+
+## Don't mix up
+- Most likely spot: nucleus. Most likely shell: 1 bohr. Both are right
+- \(E<0\) does not mean negative kinetic energy. **Virial theorem**: potential = −2 × kinetic, in atoms and in molecules at their best geometry
+- Zero = electron infinitely far away, not at rest in the atom. Bound = negative
+<svg xmlns="http://www.w3.org/2000/svg" width="230" height="130" viewBox="0 0 230 130" role="img" aria-label="Kinetic +0.5, potential -1.0, total -0.5 hartree" font-size="14" fill="var(--ink)">
+<path d="M14 46L216 46" fill="none" stroke="var(--ink)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="30" y="16" width="34" height="30" fill="none" stroke="var(--plum)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="98" y="46" width="34" height="60" fill="none" stroke="var(--arrow)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="166" y="46" width="34" height="30" fill="none" stroke="var(--move)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="47" y="36" fill="var(--plum)" text-anchor="middle">+0.5</text>
+<text x="115" y="80" fill="var(--arrow)" text-anchor="middle">−1.0</text>
+<text x="183" y="66" fill="var(--move)" text-anchor="middle">−0.5</text>
+<text x="47" y="62" fill="var(--muted)" text-anchor="middle">Kinetic</text>
+<text x="115" y="122" fill="var(--muted)" text-anchor="middle">Potential</text>
+<text x="183" y="92" fill="var(--muted)" text-anchor="middle">Total</text>
+</svg>
+
+!sum One electron: \(-Z^2/2n^2\) hartree, exactly; 1s has a tip, a long tail and its peak at 1 bohr.
+
+# The variational principle | why any guess is useful
+
+## Why can no guess beat the truth?
+- More than one electron → no exact solution. Take any guess \(\phi\), calculate its average energy:
+!copy \(\frac{\int\phi^*\hat H\phi\,d\tau}{\int\phi^*\phi\,d\tau}\ge E_0\) (\(E_0\): true ground state)
+- Guess = mixture of the true states → weighted average of their energies, never below the lowest
+- \(=E_0\) only for the pure ground state
+
+## How do I use it?
+1. Write a family of guesses with free numbers
+2. Turn the numbers until \(E\) is lowest → best guess, error always upward
+- Bigger family (larger basis set) never gives a higher minimum: the old guess is still in it, new coefficient 0
+
+## How good is one Gaussian for H?
+- \(\phi=e^{-br^2}\), free: \(b\)
+!eq \(E(b)=\frac32\,b-2\sqrt{\frac{2b}{\pi}}\)
+- Narrow (large \(b\)): kinetic energy ↑, attraction stronger → compromise
+- \(E'=0\) → \(b=8/9\pi=0.283\), \(E=-4/3\pi=-0.424\) hartree, 47 kcal/mol too high
+- Kinetic 0.424, potential −0.849: ratio −2. An optimized width always obeys the virial theorem
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="178" viewBox="0 0 300 178" role="img" aria-label="Energy of one Gaussian against b: a valley with bottom -0.424 at b = 0.283, above the exact -0.5" font-size="14" fill="var(--ink)">
+<path d="M40 20L40 142" fill="none" stroke="var(--ink)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M40 142L290 142" fill="none" stroke="var(--ink)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="34" y="26" fill="var(--ink)" text-anchor="end" font-size="11">0</text>
+<text x="34" y="69.6" fill="var(--ink)" text-anchor="end" font-size="11">−0.2</text>
+<text x="34" y="113.3" fill="var(--ink)" text-anchor="end" font-size="11">−0.4</text>
+<text x="40" y="156" fill="var(--ink)" text-anchor="middle" font-size="11">0</text>
+<text x="165" y="156" fill="var(--ink)" text-anchor="middle" font-size="11">0.5</text>
+<text x="290" y="156" fill="var(--ink)" text-anchor="middle" font-size="11">1</text>
+<path d="M41 42.7L43.1 56.6L45.1 65.2L47.2 71.7L49.3 77L51.4 81.4L53.5 85.1L55.5 88.4L57.6 91.3L59.7 93.9L61.8 96.2L63.8 98.3L65.9 100.2L68 101.8L70 103.4L72.1 104.8L74.2 106L76.3 107.1L78.3 108.2L80.4 109.1L82.5 109.9L84.6 110.7L86.7 111.3L88.7 111.9L90.8 112.4L92.9 112.9L95 113.3L97 113.6L99.1 113.9L101.2 114.1L103.2 114.3L105.3 114.5L107.4 114.5L109.5 114.6L111.5 114.6L113.6 114.6L115.7 114.5L117.8 114.4L119.9 114.2L121.9 114.1L124 113.9L126.1 113.6L128.2 113.3L130.2 113L132.3 112.7L134.4 112.4L136.4 112L138.5 111.6L140.6 111.2L142.7 110.7L144.8 110.2L146.8 109.7L148.9 109.2L151 108.7L153.1 108.1L155.1 107.6L157.2 107L159.3 106.3L161.3 105.7L163.4 105.1L165.5 104.4L167.6 103.7L169.7 103L171.7 102.3L173.8 101.6L175.9 100.8L178 100L180 99.3L182.1 98.5L184.2 97.7L186.2 96.8L188.3 96L190.4 95.2L192.5 94.3L194.5 93.4L196.6 92.5L198.7 91.6L200.8 90.7L202.8 89.8L204.9 88.9L207 87.9L209.1 87L211.2 86L213.2 85L215.3 84.1L217.4 83.1L219.5 82.1L221.5 81L223.6 80L225.7 79L227.8 77.9L229.8 76.9L231.9 75.8L234 74.8L236.1 73.7L238.1 72.6L240.2 71.5L242.3 70.4L244.3 69.3L246.4 68.1L248.5 67L250.6 65.9L252.7 64.7L254.7 63.6L256.8 62.4L258.9 61.2L260.9 60.1L263 58.9L265.1 57.7L267.2 56.5L269.2 55.3L271.3 54.1L273.4 52.9L275.5 51.6L277.5 50.4L279.6 49.2L281.7 47.9L283.8 46.7L285.9 45.4L287.9 44.2L290 42.9" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="110.8" cy="114.6" r="3.5" fill="var(--move)"/>
+<path d="M40 131.1L290 131.1" fill="none" stroke="var(--arrow)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="290" y="126.1" fill="var(--arrow)" text-anchor="end">Exact: −0.500</text>
+<text x="120" y="96.2" fill="var(--move)" text-anchor="middle">Best: −0.424</text>
+<text x="65" y="50.4" fill="var(--muted)">Too wide</text>
+<text x="205" y="50.4" fill="var(--muted)" text-anchor="middle">Too narrow</text>
+<text x="165" y="174" fill="var(--muted)" text-anchor="middle">Exponent <tspan font-style="italic">b</tspan></text>
+<text x="46" y="16" fill="var(--muted)"><tspan font-style="italic">E</tspan> (hartree)</text>
+</svg>
+
+## What is wrong with a Gaussian?
+- Flat at the nucleus: no tip
+- Falls off too fast far outside
+- Cure: add several. Three give −0.497, six −0.49995
+<svg xmlns="http://www.w3.org/2000/svg" width="260" height="118" viewBox="0 0 260 118" role="img" aria-label="Exact 1s wave with a sharp tip and the best Gaussian, flat at the nucleus and falling off too fast" font-size="14" fill="var(--ink)">
+<path d="M20 84L244 84" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M250 84L243 87L243 81Z" fill="var(--ink)"/><path d="M20 84L20 6" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 0L23 7L17 7Z" fill="var(--ink)"/><path d="M20 84L20 88" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="20" y="101" fill="var(--muted)" text-anchor="middle" font-size="12.5">0</text><path d="M64 84L64 88" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="64" y="101" fill="var(--muted)" text-anchor="middle" font-size="12.5">1</text><path d="M108 84L108 88" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="108" y="101" fill="var(--muted)" text-anchor="middle" font-size="12.5">2</text><path d="M152 84L152 88" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="152" y="101" fill="var(--muted)" text-anchor="middle" font-size="12.5">3</text><path d="M196 84L196 88" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="196" y="101" fill="var(--muted)" text-anchor="middle" font-size="12.5">4</text><path d="M240 84L240 88" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="240" y="101" fill="var(--muted)" text-anchor="middle" font-size="12.5">5</text>
+<path d="M20 14.4L21.8 17.3L23.7 20L25.5 22.6L27.3 25.1L29.2 27.5L31 29.8L32.8 32L34.7 34.1L36.5 36.2L38.3 38.1L40.2 40L42 41.8L43.8 43.5L45.7 45.2L47.5 46.8L49.3 48.3L51.2 49.7L53 51.1L54.8 52.5L56.7 53.8L58.5 55L60.3 56.2L62.2 57.3L64 58.4L65.8 59.4L67.7 60.4L69.5 61.4L71.3 62.3L73.2 63.2L75 64.1L76.8 64.9L78.7 65.7L80.5 66.4L82.3 67.1L84.2 67.8L86 68.5L87.8 69.1L89.7 69.7L91.5 70.3L93.3 70.9L95.2 71.4L97 71.9L98.8 72.4L100.7 72.9L102.5 73.3L104.3 73.8L106.2 74.2L108 74.6L109.8 75L111.7 75.3L113.5 75.7L115.3 76L117.2 76.4L119 76.7L120.8 77L122.7 77.3L124.5 77.5L126.3 77.8L128.2 78L130 78.3L131.8 78.5L133.7 78.7L135.5 79L137.3 79.2L139.2 79.4L141 79.6L142.8 79.7L144.7 79.9L146.5 80.1L148.3 80.2L150.2 80.4L152 80.5L153.8 80.7L155.7 80.8L157.5 80.9L159.3 81.1L161.2 81.2L163 81.3L164.8 81.4L166.7 81.5L168.5 81.6L170.3 81.7L172.2 81.8L174 81.9L175.8 82L177.7 82.1L179.5 82.1L181.3 82.2L183.2 82.3L185 82.4L186.8 82.4L188.7 82.5L190.5 82.6L192.3 82.6L194.2 82.7L196 82.7L197.8 82.8L199.7 82.8L201.5 82.9L203.3 82.9L205.2 83L207 83L208.8 83L210.7 83.1L212.5 83.1L214.3 83.2L216.2 83.2L218 83.2L219.8 83.3L221.7 83.3L223.5 83.3L225.3 83.3L227.2 83.4L229 83.4L230.8 83.4L232.7 83.4L234.5 83.5L236.3 83.5L238.2 83.5L240 83.5" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M20 49.9L21.8 49.9L23.7 50L25.5 50L27.3 50.2L29.2 50.3L31 50.5L32.8 50.7L34.7 51L36.5 51.2L38.3 51.5L40.2 51.9L42 52.2L43.8 52.6L45.7 53L47.5 53.5L49.3 53.9L51.2 54.4L53 54.9L54.8 55.4L56.7 56L58.5 56.5L60.3 57.1L62.2 57.7L64 58.3L65.8 58.9L67.7 59.5L69.5 60.2L71.3 60.8L73.2 61.4L75 62.1L76.8 62.7L78.7 63.4L80.5 64L82.3 64.7L84.2 65.3L86 66L87.8 66.6L89.7 67.2L91.5 67.8L93.3 68.5L95.2 69.1L97 69.7L98.8 70.2L100.7 70.8L102.5 71.4L104.3 71.9L106.2 72.5L108 73L109.8 73.5L111.7 74L113.5 74.5L115.3 75L117.2 75.4L119 75.9L120.8 76.3L122.7 76.7L124.5 77.1L126.3 77.5L128.2 77.8L130 78.2L131.8 78.5L133.7 78.8L135.5 79.1L137.3 79.4L139.2 79.7L141 80L142.8 80.2L144.7 80.5L146.5 80.7L148.3 80.9L150.2 81.1L152 81.3L153.8 81.5L155.7 81.7L157.5 81.8L159.3 82L161.2 82.1L163 82.3L164.8 82.4L166.7 82.5L168.5 82.6L170.3 82.7L172.2 82.8L174 82.9L175.8 83L177.7 83.1L179.5 83.2L181.3 83.2L183.2 83.3L185 83.4L186.8 83.4L188.7 83.5L190.5 83.5L192.3 83.6L194.2 83.6L196 83.6L197.8 83.7L199.7 83.7L201.5 83.7L203.3 83.7L205.2 83.8L207 83.8L208.8 83.8L210.7 83.8L212.5 83.8L214.3 83.9L216.2 83.9L218 83.9L219.8 83.9L221.7 83.9L223.5 83.9L225.3 83.9L227.2 83.9L229 83.9L230.8 83.9L232.7 84L234.5 84L236.3 84L238.2 84L240 84" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="39.8" y="31" fill="var(--ink)">Exact: sharp tip</text>
+<text x="88.2" y="59.3" fill="var(--move)">Best Gaussian</text>
+<text x="130" y="115" fill="var(--muted)" text-anchor="middle"><tspan font-style="italic">r</tspan> (bohr)</text>
+</svg>
+
+## What does helium teach?
+- Guess: \(\phi(1,2)=e^{-\zeta r_1}e^{-\zeta r_2}\), nuclear charge \(\zeta\) free
+!eq \(E(\zeta)=\zeta^2-4\zeta+\frac58\zeta\): kinetic, attraction (\(Z=2\)), repulsion
+- Lowest at \(\zeta=27/16=1.69\) → each electron shields 0.31 of the charge: effective nuclear charge
+| Helium | \(E\) (hartree) | Too high by |
+|---|---|---|
+| This guess | −2.848 | 35 kcal/mol (2%) |
+| Best product | −2.8617 | 26 kcal/mol |
+| Exact | −2.9037 | |
+- Product: each sees only the *average* cloud of the other. Really they avoid each other at every moment: **correlation**
+- {Li+}: \(-6\zeta\) instead of \(-4\zeta\) → \(\zeta=43/16\), \(E=-7.223\) (exact −7.280)
+
+## Don't mix up
+- Lower = better only for variational methods with the same Hamiltonian. Approximate DFT can fall below the exact energy
+- Good energy ≠ good everything: its error is much smaller than that of \(\phi\). Dipole or outer density can be poor
+- Simple form: only for the ground state and the lowest state of each symmetry or spin
+- Variational result below exact (He: −2.95) = error in the program
+
+!sum No guess lies below the truth, so make the energy as low as possible.
+
+# Many electrons | two approximations, one rule, and the determinant
+
+## What makes many electrons hard?
+!eq \(\hat H=-\sum_i\frac12\nabla_i^2-\sum_{i,A}\frac{Z_A}{r_{iA}}+\sum_{i<j}\frac{1}{r_{ij}}\)
+- Electrons \(i,j\), nuclei \(A\). Kinetic, attraction, repulsion
+- First two: one electron each, easy. Repulsion ties all together → \(\psi(\mathbf r_1,\mathbf r_2,\dots,\mathbf r_N)\)
+- Water: 30 coordinates, 10 points each → 10^30 numbers, no computer holds them
+- Density: always 3 coordinates → the appeal of DFT
+
+## Why may I freeze the nuclei?
+- **Born–Oppenheimer approximation**: nuclei ≥ 1836 times heavier → electrons adjust at once
+- Many positions \(R\) → energy surface. No structure, bond length or transition state without it
+- Fails when two electronic states come close, as in many light reactions
+- {H2} → {D2}: same \(\hat H\), curve and \(k\). Only the second step differs: slower vibration
+<svg xmlns="http://www.w3.org/2000/svg" width="330" height="96" viewBox="0 0 330 96" role="img" aria-label="First the nuclei stand still and the electrons are solved, then the nuclei move on the energy surface" font-size="14" fill="var(--ink)">
+<rect x="4" y="8" width="140" height="78" rx="5" fill="none" stroke="var(--move)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="186" y="8" width="140" height="78" rx="5" fill="none" stroke="var(--arrow)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M146 47L176 47" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M183 47L175 50.4L175 43.6Z" fill="var(--move)"/>
+<text x="74" y="30" fill="var(--ink)" text-anchor="middle">First: nuclei fixed</text>
+<text x="74" y="50" fill="var(--ink)" text-anchor="middle">Solve the electrons</text>
+<text x="74" y="70" fill="var(--move)" text-anchor="middle">→ energy <tspan font-style="italic">E</tspan>(<tspan font-style="italic">R</tspan>)</text>
+<text x="256" y="30" fill="var(--ink)" text-anchor="middle">Then: nuclei move</text>
+<text x="256" y="50" fill="var(--ink)" text-anchor="middle">on the surface <tspan font-style="italic">E</tspan>(<tspan font-style="italic">R</tspan>)</text>
+<text x="256" y="70" fill="var(--arrow)" text-anchor="middle">Vibrate, rotate, react</text>
+</svg>
+
+## What happens if two electrons swap?
+- Identical → \(|\psi|^2\) stays the same. **Antisymmetry principle**:
+!copy \(\psi(\dots,i,\dots,j,\dots)=-\psi(\dots,j,\dots,i,\dots)\) (spin swaps too)
+- Same orbital, same spin: swap changes nothing, yet must change the sign → \(\psi=0\). This is the **Pauli principle**
+
+## Which function obeys the sign rule?
+- Simple product: no. **Slater determinant**: yes, start of nearly all methods
+!copy \(\psi(1,2)=\frac{1}{\sqrt2}\begin{vmatrix}a(1)&b(1)\\a(2)&b(2)\end{vmatrix}=\frac{1}{\sqrt2}\left[a(1)b(2)-b(1)a(2)\right]\)
+- Rows = electrons: swap two → sign changes. Columns = orbitals: \(a=b\) → 0
+- \(N\) electrons: \(N\times N\), \(N!\) terms. Li (1sα, 1sβ, 2sα): 6
+
+## Why do equal spins keep apart?
+- Equal spins at one place → determinant = 0
+- **Fermi hole**: empty zone around each electron for others of the same spin
+- Opposite spins: the determinant does not care
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="142" viewBox="0 0 300 142" role="img" aria-label="Chance to find electron 2 when electron 1 sits at 0.3: zero there for equal spins, not zero for opposite spins" font-size="14" fill="var(--ink)">
+<path d="M14 106L288 106" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M294 106L287 109L287 103Z" fill="var(--ink)"/><path d="M14 106L14 16" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 10L17 17L11 17Z" fill="var(--ink)"/><path d="M14 106L14 110" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="14" y="123" fill="var(--muted)" text-anchor="middle" font-size="12.5">0</text><path d="M95 106L95 110" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="95" y="123" fill="var(--muted)" text-anchor="middle" font-size="12.5">0.3</text><path d="M149 106L149 110" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="149" y="123" fill="var(--muted)" text-anchor="middle" font-size="12.5">0.5</text><path d="M284 106L284 110" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="284" y="123" fill="var(--muted)" text-anchor="middle" font-size="12.5">1</text>
+<path d="M95 106L95 20" fill="none" stroke="var(--arrow)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="95" y="14" fill="var(--arrow)" text-anchor="middle">Electron 1</text>
+<path d="M14 106L16.2 105.9L18.5 105.7L20.8 105.3L23 104.7L25.2 104L27.5 103.2L29.8 102.2L32 101.1L34.2 99.8L36.5 98.5L38.8 97.1L41 95.6L43.2 94L45.5 92.3L47.8 90.6L50 88.9L52.2 87.2L54.5 85.4L56.8 83.7L59 82L61.2 80.4L63.5 78.8L65.8 77.2L68 75.8L70.2 74.4L72.5 73.1L74.8 71.9L77 70.8L79.2 69.8L81.5 69L83.8 68.3L86 67.7L88.2 67.2L90.5 66.8L92.8 66.6L95 66.4L97.2 66.4L99.5 66.5L101.8 66.6L104 66.9L106.2 67.3L108.5 67.7L110.8 68.1L113 68.7L115.2 69.2L117.5 69.8L119.8 70.5L122 71.1L124.2 71.7L126.5 72.3L128.8 72.9L131 73.4L133.2 74L135.5 74.4L137.8 74.8L140 75.1L142.2 75.4L144.5 75.6L146.8 75.7L149 75.8L151.2 75.7L153.5 75.6L155.8 75.4L158 75.1L160.2 74.8L162.5 74.4L164.8 74L167 73.4L169.2 72.9L171.5 72.3L173.8 71.7L176 71.1L178.2 70.5L180.5 69.8L182.8 69.2L185 68.7L187.2 68.1L189.5 67.7L191.8 67.3L194 66.9L196.2 66.6L198.5 66.5L200.8 66.4L203 66.4L205.2 66.6L207.5 66.8L209.8 67.2L212 67.7L214.2 68.3L216.5 69L218.8 69.8L221 70.8L223.2 71.9L225.5 73.1L227.8 74.4L230 75.8L232.2 77.2L234.5 78.8L236.8 80.4L239 82L241.2 83.7L243.5 85.4L245.8 87.2L248 88.9L250.2 90.6L252.5 92.3L254.8 94L257 95.6L259.2 97.1L261.5 98.5L263.8 99.8L266 101.1L268.2 102.2L270.5 103.2L272.8 104L275 104.7L277.2 105.3L279.5 105.7L281.8 105.9L284 106" fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="4 3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M14 106L16.2 106L18.5 106L20.8 105.9L23 105.8L25.2 105.8L27.5 105.7L29.8 105.5L32 105.4L34.2 105.3L36.5 105.2L38.8 105L41 104.9L43.2 104.8L45.5 104.7L47.8 104.6L50 104.5L52.2 104.4L54.5 104.3L56.8 104.3L59 104.3L61.2 104.3L63.5 104.4L65.8 104.4L68 104.5L70.2 104.6L72.5 104.8L74.8 104.9L77 105.1L79.2 105.2L81.5 105.4L83.8 105.5L86 105.7L88.2 105.8L90.5 105.9L92.8 106L95 106L97.2 106L99.5 105.9L101.8 105.7L104 105.5L106.2 105.2L108.5 104.8L110.8 104.2L113 103.6L115.2 102.9L117.5 102L119.8 101L122 99.8L124.2 98.6L126.5 97.2L128.8 95.6L131 93.9L133.2 92.1L135.5 90.1L137.8 88L140 85.8L142.2 83.4L144.5 81L146.8 78.4L149 75.8L151.2 73L153.5 70.2L155.8 67.4L158 64.5L160.2 61.6L162.5 58.7L164.8 55.8L167 53L169.2 50.2L171.5 47.5L173.8 44.8L176 42.3L178.2 39.9L180.5 37.7L182.8 35.6L185 33.8L187.2 32.1L189.5 30.6L191.8 29.3L194 28.3L196.2 27.6L198.5 27.1L200.8 26.8L203 26.8L205.2 27.1L207.5 27.7L209.8 28.5L212 29.6L214.2 31L216.5 32.6L218.8 34.5L221 36.6L223.2 38.9L225.5 41.4L227.8 44.1L230 47L232.2 50L234.5 53.2L236.8 56.4L239 59.8L241.2 63.1L243.5 66.6L245.8 70L248 73.4L250.2 76.7L252.5 80L254.8 83.2L257 86.2L259.2 89.1L261.5 91.8L263.8 94.4L266 96.7L268.2 98.8L270.5 100.7L272.8 102.3L275 103.6L277.2 104.6L279.5 105.4L281.8 105.8L284 106" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="90.9" y="55.2" fill="var(--muted)" text-anchor="end" font-size="10">Opposite spins</text>
+<text x="230" y="27.8" fill="var(--move)">Equal spins</text>
+<text x="150" y="138" fill="var(--muted)" text-anchor="middle">Position of electron 2</text>
+</svg>
+
+## What does that do to the energy?
+- Further apart → less repulsion → equal spins lower, for the same orbitals. The gain is **exchange**
+- Helium 1s^1 2s^1: 0.8 eV between the two spin states
+- Seen in Hund's rule, magnetism of {O2} and iron, high-spin complexes
+- {O2}: two π^{∗} of equal energy, one electron each → triplet, 1 eV (22 kcal/mol) below the singlet
+<svg xmlns="http://www.w3.org/2000/svg" width="270" height="128" viewBox="0 0 270 128" role="img" aria-label="Helium 1s2s: triplet at 19.8 eV, singlet at 20.6 eV above the ground state" font-size="14" fill="var(--ink)">
+<path d="M35 20L105 20" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M35 54L105 54" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M35 112L105 112" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M48 27L48 47" fill="none" stroke="var(--arrow)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M48 52L45.4 46L50.6 46Z" fill="var(--arrow)"/><path d="M48 22L50.6 28L45.4 28Z" fill="var(--arrow)"/>
+<text x="40" y="41" fill="var(--arrow)" text-anchor="end" font-size="11">0.8 eV</text>
+<text x="114" y="24" fill="var(--ink)">20.6 eV: singlet, ↑↓</text>
+<text x="114" y="58" fill="var(--move)">19.8 eV: triplet, ↑↑</text>
+<text x="114" y="116" fill="var(--ink)">0: both in 1s</text>
+<text x="70" y="88" fill="var(--muted)" text-anchor="middle">⋮</text>
+</svg>
+
+## Don't mix up
+- \(a\) and \(b\) are occupied, but nobody can say by which electron
+- Exchange is no force between spins: ordinary repulsion, made smaller by distance
+- Exchange: equal spins, in the determinant. Correlation: opposite spins avoid each other too, but one determinant misses it
+- Born–Oppenheimer: nuclei do move, with electrons always settled
+
+!sum Freeze the nuclei, write a determinant: equal spins then keep apart, opposite spins need correlation.
+
+# Lab 2: Solve it on a grid | `lab02_grid.py` · a few seconds of computing
+
+## How does one solver do it all?
+1. 2000 points, spacing \(h\), \(\psi=0\) at both ends
+2. Kinetic energy: pattern −1, 2, −1, divided by \(2mh^2\)
+3. Potential on the diagonal, then ask for the lowest eigenvalues
+<pre>diagonal = 1 / (mass * h&#42;&#42;2) + potential(x)
+neighbors = np.full(points - 1, -1 / (2 * mass * h&#42;&#42;2))
+energy, psi = eigh_tridiagonal(diagonal, neighbors, ...)</pre>
+
+- H atom: \(u(r)=r\,\psi(r)\) obeys the 1D equation with \(V=-1/r\) and \(u(0)=0\)
+
+## What came out?
+| Problem | Grid | Compare |
+|---|---|---|
+| Box, 10 bohr (hartree) | 0.049348 | Lowest level: exact to 6 decimals |
+| HCl, spring (cm^-1) | 2991, 2991, 2991 | Measured 2886 |
+| HCl, Morse (cm^-1) | 2871, 2751, 2631 | Measured 2886 |
+| H, \(n\) = 1, 2, 3 | −0.49999, −0.125, −0.0556 | −1/2, −1/8, −1/18 |
+| One Gaussian | −0.4244, \(b\) = 0.283 | 47 kcal/mol too high |
+- Morse: steps shrink by 120 → zero after 2871/120 ≈ 24: bond breaks
+
+## What if I change something?
+Box twice as long :: Energies ÷ 4
+Only 20 points :: High states suffer first: more wiggles need more points
+\(-2/r\) :: {He+}
+Wall in the middle :: Two lowest levels nearly equal. Lower wall → more contact → wider split
+<svg xmlns="http://www.w3.org/2000/svg" width="310" height="112" viewBox="0 0 310 112" role="img" aria-label="Box with a wall in the middle: lower state with equal signs, upper state with opposite signs" font-size="14" fill="var(--ink)">
+<rect x="68.5" y="30" width="13" height="58" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10 20L10 88" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M140 20L140 88" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10 88L140 88" fill="none" stroke="var(--ink)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10 62L140 62" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10 61.8L12.2 61.6L14.3 61.4L16.5 60.9L18.7 60.3L20.8 59.3L23 58L25.2 56.3L27.3 54.1L29.5 51.7L31.7 49L33.8 46.3L36 43.8L38.2 41.8L40.3 40.5L42.5 40L44.7 40.5L46.8 41.8L49 43.8L51.2 46.3L53.3 49L55.5 51.7L57.7 54.1L59.8 56.3L62 58L64.2 59.3L66.3 60.3L68.5 60.9L70.7 61.3L72.8 61.5L75 61.6L77.2 61.5L79.3 61.3L81.5 60.9L83.7 60.3L85.8 59.3L88 58L90.2 56.3L92.3 54.1L94.5 51.7L96.7 49L98.8 46.3L101 43.8L103.2 41.8L105.3 40.5L107.5 40L109.7 40.5L111.8 41.8L114 43.8L116.2 46.3L118.3 49L120.5 51.7L122.7 54.1L124.8 56.3L127 58L129.2 59.3L131.3 60.3L133.5 60.9L135.7 61.4L137.8 61.6L140 61.8" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="75" y="106" fill="var(--move)" text-anchor="middle">Lower: bonding</text>
+<rect x="228.5" y="30" width="13" height="58" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M170 20L170 88" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M300 20L300 88" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M170 88L300 88" fill="none" stroke="var(--ink)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M170 62L300 62" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M170 61.8L172.2 61.6L174.3 61.4L176.5 60.9L178.7 60.3L180.8 59.3L183 58L185.2 56.3L187.3 54.1L189.5 51.7L191.7 49L193.8 46.3L196 43.8L198.2 41.8L200.3 40.5L202.5 40L204.7 40.5L206.8 41.8L209 43.8L211.2 46.3L213.3 49L215.5 51.7L217.7 54.1L219.8 56.3L222 58L224.2 59.3L226.3 60.3L228.5 61L230.7 61.4L232.8 61.7L235 62L237.2 62.3L239.3 62.6L241.5 63L243.7 63.7L245.8 64.7L248 66L250.2 67.7L252.3 69.9L254.5 72.3L256.7 75L258.8 77.7L261 80.2L263.2 82.2L265.3 83.5L267.5 84L269.7 83.5L271.8 82.2L274 80.2L276.2 77.7L278.3 75L280.5 72.3L282.7 69.9L284.8 67.7L287 66L289.2 64.7L291.3 63.7L293.5 63.1L295.7 62.6L297.8 62.4L300 62.2" fill="none" stroke="var(--plum)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="235" y="106" fill="var(--plum)" text-anchor="middle">Upper: antibonding</text>
+</svg>
+
+## Don't mix up
+- Grid only for 1D: water has 10 electrons → (10^6)^10 points. Way out: average field + basis functions
+- Nobody put quantum numbers in: they come out of the matrix
+- Spring: endless equal steps. Morse: shrinking steps, most of the way to the real spectrum
+
+!sum Six lines solve any potential in one dimension: change the potential, get new physics.
+</script></main></div>
+</body>
+</html>

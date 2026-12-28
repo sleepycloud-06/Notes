@@ -1,0 +1,620 @@
+<!doctype html>
+<html lang="en" data-seal="计">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comp Chem, Unit 3: Hartree–Fock and What It Misses (notebook)</title>
+<script src="../../assets/theme.js"></script>
+<link rel="stylesheet" href="../../assets/note.css">
+<script src="../../assets/note.js" defer></script>
+</head>
+<body>
+<div class="shell"><main><script type="text/note">
+---
+title: Unit 3: Hartree–Fock and What It Misses
+kicker: Comp Chem · Notebook · Unit 3
+lead: Hartree–Fock lets every electron move in the average field of all the others, and repeats until field and electrons agree. That is 99% of the energy. The missing 1% is as large as a chemical bond.
+---
+
+# The energy of a determinant | two kinds of repulsion, and a simple way to count
+
+## What makes up a determinant's energy?
+- Multiply the Slater determinant out: nearly all terms vanish. The rest is counting
+Each electron :: \(h_i\): kinetic energy + attraction to all nuclei
+Each pair :: \(+J_{ij}\), **Coulomb integral**: two clouds of charge repel
+Equal spins :: \(-K_{ij}\), **exchange integral**: they avoid each other (Fermi hole), so they repel less
+!copy \(E=\sum_i h_i+\sum_{\mathrm{pairs}}J_{ij}-\sum_{\mathrm{pairs,\ equal\ spin}}K_{ij}\)
+<svg xmlns="http://www.w3.org/2000/svg" width="250" height="104" viewBox="0 0 250 104" role="img" aria-label="A pair with opposite spins costs J, a pair with equal spins J minus K" font-size="14" fill="var(--ink)">
+<circle cx="30" cy="34" r="25" fill="var(--move)" fill-opacity="0.16" stroke="var(--move)" stroke-width="0.1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="30" cy="34" r="13" fill="var(--move)" fill-opacity="0.25" stroke="var(--move)" stroke-width="0.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M30 42L30 31" fill="none" stroke="var(--move)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 26L32.6 32L27.4 32Z" fill="var(--move)"/>
+<circle cx="84" cy="34" r="25" fill="var(--move)" fill-opacity="0.16" stroke="var(--move)" stroke-width="0.1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="84" cy="34" r="13" fill="var(--move)" fill-opacity="0.25" stroke="var(--move)" stroke-width="0.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M84 26L84 37" fill="none" stroke="var(--move)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M84 42L81.4 36L86.6 36Z" fill="var(--move)"/>
+<circle cx="166" cy="34" r="25" fill="var(--move)" fill-opacity="0.16" stroke="var(--move)" stroke-width="0.1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="166" cy="34" r="13" fill="var(--move)" fill-opacity="0.25" stroke="var(--move)" stroke-width="0.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M166 42L166 31" fill="none" stroke="var(--move)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M166 26L168.6 32L163.4 32Z" fill="var(--move)"/>
+<circle cx="220" cy="34" r="25" fill="var(--move)" fill-opacity="0.16" stroke="var(--move)" stroke-width="0.1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="220" cy="34" r="13" fill="var(--move)" fill-opacity="0.25" stroke="var(--move)" stroke-width="0.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M220 42L220 31" fill="none" stroke="var(--move)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M220 26L222.6 32L217.4 32Z" fill="var(--move)"/>
+<path d="M49 34L65 34" fill="none" stroke="var(--arrow)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M70 34L64 36.6L64 31.4Z" fill="var(--arrow)"/><path d="M44 34L50 31.4L50 36.6Z" fill="var(--arrow)"/>
+<path d="M185 34L201 34" fill="none" stroke="var(--arrow)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M206 34L200 36.6L200 31.4Z" fill="var(--arrow)"/><path d="M180 34L186 31.4L186 36.6Z" fill="var(--arrow)"/>
+<text x="57" y="78" text-anchor="middle" font-size="12.5">Opposite spins</text>
+<text x="57" y="97" fill="var(--arrow)" text-anchor="middle" font-size="12.5"><tspan font-style="italic">J</tspan></text>
+<text x="193" y="78" text-anchor="middle" font-size="12.5">Equal spins</text>
+<text x="193" y="97" fill="var(--arrow)" text-anchor="middle" font-size="12.5"><tspan font-style="italic">J</tspan> − <tspan font-style="italic">K</tspan></text>
+</svg>
+
+## What do J and K look like?
+!eq \(J_{ij}=\iint\frac{|\phi_i(1)|^2\,|\phi_j(2)|^2}{r_{12}}\,d\tau_1d\tau_2\)
+!eq \(K_{ij}=\iint\frac{\phi_i(1)\phi_j(1)\,\phi_i(2)\phi_j(2)}{r_{12}}\,d\tau_1d\tau_2\)
+- \(r_{12}\): distance between electrons 1 and 2. In \(K\), each electron sits in both orbitals
+
+## How do I count?
+- Helium, 1s^2: \(2h+J\)
+- Lithium, 1s^2 2s^1: \(2h_1+h_2+J_{11}+2J_{12}-K_{12}\)
+### Example: Beryllium, 1s^2 2s^2
+- 4 electrons: \(2h_1+2h_2\). 6 pairs: one in 1s, one in 2s, four between, two of them with equal spins
+- \(E=2h_1+2h_2+J_{11}+J_{22}+4J_{12}-2K_{12}\)
+<svg xmlns="http://www.w3.org/2000/svg" width="270" height="142" viewBox="0 0 270 142" role="img" aria-label="The six pairs of beryllium: J11 in 1s, J22 in 2s, four J12 between them, two of these minus K12" font-size="14" fill="var(--ink)">
+<path d="M75 28L195 28" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M75 112L195 112" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M75 28L75 112" fill="none" stroke="var(--move)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M195 28L195 112" fill="none" stroke="var(--move)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M75 28L195 112" fill="none" stroke="var(--muted)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M195 28L75 112" fill="none" stroke="var(--muted)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="75" cy="28" r="13" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M75 36L75 25" fill="none" stroke="var(--move)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M75 20L77.6 26L72.4 26Z" fill="var(--move)"/>
+<text x="54" y="32" text-anchor="end" font-size="12.5">2s</text>
+<circle cx="195" cy="28" r="13" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M195 20L195 31" fill="none" stroke="var(--move)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M195 36L192.4 30L197.6 30Z" fill="var(--move)"/>
+<text x="216" y="32" font-size="12.5">2s</text>
+<circle cx="75" cy="112" r="13" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M75 120L75 109" fill="none" stroke="var(--move)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M75 104L77.6 110L72.4 110Z" fill="var(--move)"/>
+<text x="54" y="116" text-anchor="end" font-size="12.5">1s</text>
+<circle cx="195" cy="112" r="13" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M195 104L195 115" fill="none" stroke="var(--move)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M195 120L192.4 114L197.6 114Z" fill="var(--move)"/>
+<text x="216" y="116" font-size="12.5">1s</text>
+<text x="135" y="20" text-anchor="middle" font-size="12.5"><tspan font-style="italic">J</tspan><tspan dy="0.28em" font-size="75%">22</tspan></text>
+<text x="135" y="132" text-anchor="middle" font-size="12.5"><tspan font-style="italic">J</tspan><tspan dy="0.28em" font-size="75%">11</tspan></text>
+<text x="135" y="58" fill="var(--muted)" text-anchor="middle" font-size="12.5"><tspan font-style="italic">J</tspan><tspan dy="0.28em" font-size="75%">12</tspan></text>
+<text x="135" y="93" fill="var(--muted)" text-anchor="middle" font-size="12.5"><tspan font-style="italic">J</tspan><tspan dy="0.28em" font-size="75%">12</tspan></text>
+<text x="67" y="74" fill="var(--move)" text-anchor="end" font-size="12.5"><tspan font-style="italic">J</tspan><tspan dy="0.28em" font-size="75%">12</tspan><tspan dy="-0.21em"> − </tspan><tspan font-style="italic">K</tspan><tspan dy="0.28em" font-size="75%">12</tspan></text>
+<text x="203" y="74" fill="var(--move)" font-size="12.5"><tspan font-style="italic">J</tspan><tspan dy="0.28em" font-size="75%">12</tspan><tspan dy="-0.21em"> − </tspan><tspan font-style="italic">K</tspan><tspan dy="0.28em" font-size="75%">12</tspan></text>
+</svg>
+
+## Does an electron repel itself?
+- Programs sum over all \(i,j\), so a false term \(J_{ii}\) appears
+!copy \(J_{ii}=K_{ii}\) → in Hartree–Fock the self-repulsion cancels exactly
+- DFT only approximates exchange → a rest stays: **self-interaction error**, behind most famous failures of DFT
+
+## Which spin state is lower?
+- Helium 1s2s: triplet \(J-K\), singlet \(J+K\) → gap \(2K\) = 0.80 eV, \(K\) = 0.40 eV
+- Hund's rule, carbon 2p^2: \(J_{\mathrm{same}}>J_{\mathrm{different}}>J_{\mathrm{different}}-K\) → two orbitals, equal spins
+- Five equal spins = 10 pairs, each saves a \(K\) → half-filled d shell very stable, iron often high-spin
+
+## Don't mix up
+- \(K\) is no second force: it corrects \(J\), because equal spins avoid each other
+- *Every* pair repels. In the same orbital \(J\) is just larger
+- Opposite spins get no \(K\) in a determinant → it cannot describe how they avoid each other
+
+!sum Count electrons for h, pairs for J, pairs with equal spins for −K.
+
+# The self-consistent field | the loop in every quantum chemistry program
+
+## What does one electron feel?
+- Best orbitals = lowest energy (variational principle) → each obeys a one-electron equation
+!eq \(\hat f\,\phi_i=\varepsilon_i\,\phi_i,\quad \hat f=\hat h+\sum_j(\hat J_j-\hat K_j)\)
+- **Fock operator** \(\hat f\): kinetic energy, nuclei, average repulsion of the other clouds
+- **Mean field**: it feels the others smeared out, not where they are now. The *only* approximation of Hartree–Fock
+
+## Why does it need a loop?
+- \(\hat f\) needs the orbitals, the orbitals need \(\hat f\) → guess, then improve
+- Usual guess: densities of the free atoms side by side
+- Stop when the density that comes out = the one that went in
+- Without repulsion \(\mathbf F=\mathbf H\) → one round is enough
+<svg xmlns="http://www.w3.org/2000/svg" width="372" height="128" viewBox="0 0 372 128" role="img" aria-label="The loop: guess P, build F, solve FC = SCe, fill the lowest orbitals, new P, compare, and back to F or done" font-size="14" fill="var(--ink)">
+<rect x="2" y="6" width="84" height="40" rx="5" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="44" y="31" text-anchor="middle" font-size="12.5">Guess <tspan font-style="italic">P</tspan></text>
+<rect x="128" y="6" width="96" height="40" rx="5" fill="none" stroke="var(--move)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="176" y="31" text-anchor="middle" font-size="12.5"><tspan font-style="italic">F</tspan> from <tspan font-style="italic">P</tspan></text>
+<rect x="262" y="6" width="108" height="40" rx="5" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="316" y="23" text-anchor="middle" font-size="12.5">Solve</text>
+<text x="316" y="39" text-anchor="middle" font-size="12.5"><tspan font-style="italic">FC</tspan> = <tspan font-style="italic">SCε</tspan></text>
+<rect x="262" y="82" width="108" height="40" rx="5" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="316" y="107" text-anchor="middle" font-size="12.5">Fill lowest</text>
+<rect x="128" y="82" width="96" height="40" rx="5" fill="none" stroke="var(--arrow)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="176" y="99" text-anchor="middle" font-size="12.5">New <tspan font-style="italic">P</tspan></text>
+<text x="176" y="115" text-anchor="middle" font-size="12.5">Same?</text>
+<rect x="2" y="82" width="84" height="40" rx="5" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="44" y="107" text-anchor="middle" font-size="12.5">Done</text>
+<path d="M86 26L119 26" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M126 26L118 29.4L118 22.6Z" fill="var(--ink)"/>
+<path d="M224 26L253 26" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M260 26L252 29.4L252 22.6Z" fill="var(--ink)"/>
+<path d="M316 46L316 73" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M316 80L312.6 72L319.4 72Z" fill="var(--ink)"/>
+<path d="M262 102L233 102" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M226 102L234 98.6L234 105.4Z" fill="var(--ink)"/>
+<path d="M128 102L95 102" fill="none" stroke="var(--move)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M88 102L96 98.6L96 105.4Z" fill="var(--move)"/>
+<path d="M176 82L176 55" fill="none" stroke="var(--arrow)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M176 48L179.4 56L172.6 56Z" fill="var(--arrow)"/>
+<text x="107" y="95" fill="var(--move)" text-anchor="middle" font-size="12.5">yes</text>
+<text x="184" y="69" fill="var(--arrow)" font-size="12.5">no</text>
+</svg>
+
+## Which matrices are in it?
+- Orbital = combination of basis functions → \(\hat f\) becomes the **Fock matrix** \(\mathbf F\)
+!copy \(\mathbf{FC}=\mathbf{SC}\boldsymbol\varepsilon,\quad\mathbf F=\mathbf H+\mathbf J(\mathbf P)-\tfrac12\mathbf K(\mathbf P)\)
+\(\mathbf C\), \(\boldsymbol\varepsilon\) :: Columns = orbitals, and their energies
+\(\mathbf H\) :: Kinetic energy + nuclei, never changes
+½ :: Only half of the other electrons have the same spin
+\(\mathbf P\) :: **Density matrix**: all that the next round needs
+!eq \(P_{pq}=2\sum_{i}^{\text{occupied}}C_{pi}C_{qi}\)
+- Check: \(\sum_{pq}P_{pq}S_{pq}\) = number of electrons (\(\mathbf S\): overlap)
+### Example: 20 basis functions, 10 electrons
+- \(\mathbf F\), \(\mathbf C\), \(\mathbf P\) are 20 × 20. Only 5 columns of \(\mathbf C\) enter \(\mathbf P\), 15 orbitals stay empty
+
+## How fast does it settle?
+- Water, starting without electrons. Plain: error shrinks by the same factor each round → about 24 rounds
+- **DIIS**: remembers the last rounds and extrapolates → 8
+- Swings back and forth → two arrangements are close: stretched bonds, metals, small gap between filled and empty orbitals
+<svg xmlns="http://www.w3.org/2000/svg" width="262" height="166" viewBox="0 0 262 166" role="img" aria-label="Error of the water energy in each round: plain iteration needs about 24 rounds, DIIS 8" font-size="14" fill="var(--ink)">
+<path d="M48 48.8L248 48.8" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M254 48.8L247 51.8L247 45.8Z" fill="var(--ink)"/><path d="M48 132L48 24" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M48 18L51 25L45 25Z" fill="var(--ink)"/><path d="M48 48.8L48 52.8" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="48" y="65.8" fill="var(--muted)" text-anchor="middle" font-size="12.5">0</text><path d="M110.7 48.8L110.7 52.8" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="110.7" y="65.8" fill="var(--muted)" text-anchor="middle" font-size="12.5">8</text><path d="M173.4 48.8L173.4 52.8" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="173.4" y="65.8" fill="var(--muted)" text-anchor="middle" font-size="12.5">16</text><path d="M236.2 48.8L236.2 52.8" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="236.2" y="65.8" fill="var(--muted)" text-anchor="middle" font-size="12.5">24</text><path d="M44 48.8L48 48.8" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="41" y="53.3" fill="var(--muted)" text-anchor="end" font-size="12.5">1</text><path d="M44 90.4L48 90.4" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="41" y="94.9" fill="var(--muted)" text-anchor="end" font-size="12.5">10<tspan dy="-0.50em" font-size="75%">−4</tspan></text><path d="M44 132L48 132" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="41" y="136.5" fill="var(--muted)" text-anchor="end" font-size="12.5">10<tspan dy="-0.50em" font-size="75%">−8</tspan></text>
+<path d="M55.8 29L63.7 40.5L71.5 41L79.4 44.1L87.2 44.6L95 47.8L102.9 52.4L110.7 57.1L118.6 61.8L126.4 66.5L134.2 71.2L142.1 75.8L149.9 80.5L157.8 85.2L165.6 89.9L173.4 94.6L181.3 99.2L189.1 103.9L197 108.6L204.8 113.3L212.6 118L220.5 122.6L228.3 127.3L236.2 132" fill="none" stroke="var(--kaki)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M55.8 41L63.7 44.6L71.5 55L79.4 74.8L87.2 90.4L95 102.9L102.9 117.4L110.7 132" fill="none" stroke="var(--move)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="55.8" cy="41" r="2.6" fill="var(--move)"/>
+<circle cx="63.7" cy="44.6" r="2.6" fill="var(--move)"/>
+<circle cx="71.5" cy="55" r="2.6" fill="var(--move)"/>
+<circle cx="79.4" cy="74.8" r="2.6" fill="var(--move)"/>
+<circle cx="87.2" cy="90.4" r="2.6" fill="var(--move)"/>
+<circle cx="95" cy="102.9" r="2.6" fill="var(--move)"/>
+<circle cx="102.9" cy="117.4" r="2.6" fill="var(--move)"/>
+<circle cx="110.7" cy="132" r="2.6" fill="var(--move)"/>
+<text x="48" y="14" font-size="12.5">Error (hartree)</text>
+<text x="146" y="163" text-anchor="middle" font-size="12.5">Round</text>
+<text x="178" y="86" fill="var(--kaki)" font-size="12.5">Plain</text>
+<text x="66" y="118" fill="var(--move)" font-size="12.5">DIIS</text>
+</svg>
+
+## Where does the time go?
+!eq \((pq|rs)=\iint\frac{\chi_p(1)\chi_q(1)\,\chi_r(2)\chi_s(2)}{r_{12}}\,d\tau_1d\tau_2\)
+- Repulsion between all pairs of clouds of basis functions \(\chi\): about \(N^4/8\) integrals for \(N\) functions
+- \(N\) = 100: 12 million, 1000: 125 billion. Molecule × 2 → time up to × 16
+- Programs skip those near zero and build others from simpler ones
+
+## Don't mix up
+- Total energy is not \(\sum\varepsilon\), which counts repulsion twice: \(E=\frac12\sum_{pq}P_{pq}(H_{pq}+F_{pq})+E_{\mathrm{nuclei}}\)
+- Converged is not correct: the state may not be the lowest one
+- More rounds do not help after that. Better basis set or method does
+
+!sum Guess the density, build F, solve, fill, repeat until nothing changes.
+
+# Hydrogen by hand | every number of a real calculation on one page
+
+## What does the program deliver?
+- {H2} at 0.7414 Å, one 1s function per atom, made of three Gaussians (**STO-3G**)
+| Integral | Value (hartree) | Meaning |
+|---|---|---|
+| \(S_{12}\) | 0.6590 | Overlap, no unit |
+| \(H_{11}\) | −1.1201 | Electron on atom 1, both nuclei |
+| \(H_{12}\) | −0.9577 | Connects the atoms |
+| \((11\vert11)\) | 0.7746 | Two electrons on one atom |
+| \((11\vert22)\) | 0.5695 | One on each atom |
+| \((11\vert12)\) | 0.4438 | Mixed |
+| \((12\vert12)\) | 0.2967 | Mixed |
+| \(1/R\) | 0.7138 | Two protons |
+
+## Which orbitals, without a loop?
+- Equal atoms → symmetry decides: sum = bonding, difference = antibonding
+!eq \(\sigma_g=\frac{\chi_1+\chi_2}{\sqrt{2(1+S)}},\quad\sigma_u=\frac{\chi_1-\chi_2}{\sqrt{2(1-S)}}\)
+- Root = normalization: \(\int(\chi_1+\chi_2)^2d\tau=2+2S\). Factors 0.549 and 1.211
+- σ_u goes up much more than σ_g goes down → no {He2}
+<svg xmlns="http://www.w3.org/2000/svg" width="290" height="160" viewBox="0 0 290 160" role="img" aria-label="Orbital energies of H2: sigma g at -0.578, sigma u at +0.670, the free atoms at -0.467 hartree" font-size="14" fill="var(--ink)">
+<path d="M66 119.3L112 30.7" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M66 119.3L112 128" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M224 119.3L178 30.7" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M224 119.3L178 128" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M18 119.3L66 119.3" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M224 119.3L272 119.3" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M112 30.7L178 30.7" fill="none" stroke="var(--kaki)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M112 128L178 128" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M42 128.3L42 115.3" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M42 110.3L44.6 116.3L39.4 116.3Z" fill="var(--move)"/>
+<path d="M248 110.3L248 123.3" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M248 128.3L245.4 122.3L250.6 122.3Z" fill="var(--move)"/>
+<path d="M141.5 137L141.5 124" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M141.5 119L144.1 125L138.9 125Z" fill="var(--move)"/><path d="M148.5 119L148.5 132" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M148.5 137L145.9 131L151.1 131Z" fill="var(--move)"/>
+<text x="42" y="105.3" text-anchor="middle" font-size="12.5">−0.467</text>
+<text x="42" y="138.3" text-anchor="middle" font-size="12.5">H, 1s</text>
+<text x="248" y="138.3" text-anchor="middle" font-size="12.5">H, 1s</text>
+<text x="145" y="21.7" fill="var(--kaki)" text-anchor="middle" font-size="12.5">σ<tspan dy="0.28em" font-size="75%">u</tspan><tspan dy="-0.21em">   +0.670</tspan></text>
+<text x="145" y="150" fill="var(--move)" text-anchor="middle" font-size="12.5">σ<tspan dy="0.28em" font-size="75%">g</tspan><tspan dy="-0.21em">   −0.578</tspan></text>
+</svg>
+
+## How do I get the energy?
+1. One electron in σ_g: \(h=(H_{11}+H_{12})/(1+S)=-1.2524\)
+2. Repulsion, σ_g multiplied out: \[J=\frac{(11|11)+(11|22)+4(11|12)+2(12|12)}{2(1+S)^2}=0.6745\]
+3. Total: \(E=2h+J+1/R=-1.1166\) hartree
+4. Two atoms: 2 × (−0.4666) = −0.9332 → bond 0.1834 hartree = 115 kcal/mol
+
+## Is 115 a good result?
+- Measured 109, but partly luck: STO-3G is even poorer for the atoms than for the molecule
+- Large basis set: 84 kcal/mol, what Hartree–Fock really gives
+
+## What does the orbital energy hold?
+!copy \(\varepsilon_g=h+J=-0.578\): what one electron in σ_g feels
+- \(2\varepsilon_g=-1.156\), but the electronic energy is \(2h+J=-1.830\)
+- {H2-}: third electron in σ_u at +0.670. Positive = not held → falls apart
+- {H2+} at this distance: \(h+1/R=-0.5386\), H atom −0.4666 → bound by 45 kcal/mol. Best distance longer, 1.06 Å: one electron only
+
+## Why is there a bond at all?
+- Losses: protons repel, electrons repel more
+- Gain, larger: each electron has two protons and more room
+
+## Don't mix up
+- Density between the atoms does grow, but the main point is that each electron uses both nuclei
+- Down = up only if overlap is neglected. Here \(S=0.66\)
+- Close to the measured value does not prove a method: change the basis set and look again
+
+!sum H2 by hand: 2h + J + 1/R = −1.1166 hartree, close to experiment partly by luck.
+
+# Reading orbitals | what the energies mean, and what they do not mean
+
+## What does an orbital energy predict?
+- **Koopmans' theorem**: take one electron out of orbital \(i\), all others stay as they are → costs \(-\varepsilon_i\)
+!copy Ionization energy \(\approx-\varepsilon_i\) (Hartree–Fock only)
+- Test: photoelectron spectroscopy measures the energy to knock out each electron
+- Outer electrons: about 1 eV too high. Deep 2s: more
+- DFT (PBE0): same order, but about 4 eV too low → not ionization energies
+<svg xmlns="http://www.w3.org/2000/svg" width="306" height="178" viewBox="0 0 306 178" role="img" aria-label="Ionization energies of water in eV: Hartree-Fock 13.8, 15.8, 19.4, 36.7; measured 12.6, 14.8, 18.8, 32.6; PBE0 8.9, 11.0, 14.8, 28.3" font-size="14" fill="var(--ink)">
+<path d="M32 48L76 48" fill="none" stroke="var(--kaki)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M32 57.8L76 57.8" fill="none" stroke="var(--kaki)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M32 75.4L76 75.4" fill="none" stroke="var(--kaki)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M32 160.2L76 160.2" fill="none" stroke="var(--kaki)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="80" y="50" font-size="11.5">13.8</text>
+<text x="80" y="63.8" font-size="11.5">15.8</text>
+<text x="80" y="79.4" font-size="11.5">19.4</text>
+<text x="80" y="164.2" font-size="11.5">36.7</text>
+<path d="M126 42.1L170 42.1" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M126 52.9L170 52.9" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M126 72.5L170 72.5" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M126 140.1L170 140.1" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="174" y="44.1" font-size="11.5">12.6</text>
+<text x="174" y="58.9" font-size="11.5">14.8</text>
+<text x="174" y="76.5" font-size="11.5">18.8</text>
+<text x="174" y="144.1" font-size="11.5">32.6</text>
+<path d="M220 24L264 24" fill="none" stroke="var(--arrow)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M220 34.3L264 34.3" fill="none" stroke="var(--arrow)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M220 52.9L264 52.9" fill="none" stroke="var(--arrow)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M220 119.1L264 119.1" fill="none" stroke="var(--arrow)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="268" y="28" font-size="11.5">8.9</text>
+<text x="268" y="38.3" font-size="11.5">11.0</text>
+<text x="268" y="56.9" font-size="11.5">14.8</text>
+<text x="268" y="123.1" font-size="11.5">28.3</text>
+<path d="M106 48L124 42.1" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M106 57.8L124 52.9" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M106 75.4L124 72.5" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M106 160.2L124 140.1" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M200 42.1L218 24" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M200 52.9L218 34.3" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M200 72.5L218 52.9" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M200 140.1L218 119.1" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="54" y="12" fill="var(--kaki)" text-anchor="middle" font-size="12.5">HF (eV)</text>
+<text x="148" y="12" fill="var(--move)" text-anchor="middle" font-size="12.5">Measured</text>
+<text x="242" y="12" fill="var(--arrow)" text-anchor="middle" font-size="12.5">PBE0</text>
+<text x="27" y="50" text-anchor="end" font-size="11.5">1b<tspan dy="0.28em" font-size="75%">1</tspan></text>
+<text x="27" y="63.8" text-anchor="end" font-size="11.5">3a<tspan dy="0.28em" font-size="75%">1</tspan></text>
+<text x="27" y="79.4" text-anchor="end" font-size="11.5">1b<tspan dy="0.28em" font-size="75%">2</tspan></text>
+<text x="27" y="164.2" text-anchor="end" font-size="11.5">2a<tspan dy="0.28em" font-size="75%">1</tspan></text>
+</svg>
+
+## Why does Koopmans work so well?
+Rearrangement :: The rest adjusts → ion more stable → real value lower
+Correlation :: Molecule has one more electron to avoid → loses more in Hartree–Fock → real value higher
+- The two errors work against each other
+- Levels only 1 eV apart → order uncertain. {N2}: Hartree–Fock puts 1π_u on top, but the first electron leaves 3σ_g → calculate the ions
+
+## How do I get it better?
+- **ΔSCF**: molecule and ion, each with its own SCF loop, then subtract
+!eq \(E(\text{ion})-E(\text{molecule})\)
+- Water, measured 12.6 eV: PBE0 **12.56**. Hartree–Fock 10.95, too low: only rearrangement is repaired
+
+## Are water's two lone pairs equal?
+- Spectrum: two bands, 12.6 and 14.8 eV
+- Pure p, perpendicular to the molecule. The other in the plane, with some s → held tighter
+- Lewis is not wrong: mix the occupied orbitals (a rotation) → same determinant, density, energy
+<svg xmlns="http://www.w3.org/2000/svg" width="270" height="136" viewBox="0 0 270 136" role="img" aria-label="The two lone pairs of water: a pure p orbital perpendicular to the plane, and one in the plane" font-size="14" fill="var(--ink)">
+<path d="M20 56L106 56" fill="none" stroke="var(--muted)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M63.0 56.0C75.1 42.7 87.2 19.9 63.0 18.0C38.8 19.9 50.9 42.7 63.0 56.0Z" fill="var(--move)" fill-opacity="0.3" stroke="var(--move)" stroke-width="0.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M63.0 56.0C75.1 42.7 87.2 19.9 63.0 18.0C38.8 19.9 50.9 42.7 63.0 56.0Z" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M63.0 56.0C50.9 69.3 38.8 92.1 63.0 94.0C87.2 92.1 75.1 69.3 63.0 56.0Z" fill="var(--arrow)" fill-opacity="0.3" stroke="var(--arrow)" stroke-width="0.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M63.0 56.0C50.9 69.3 38.8 92.1 63.0 94.0C87.2 92.1 75.1 69.3 63.0 56.0Z" fill="none" stroke="var(--arrow)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="63" cy="56" r="9" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="63" y="60.5" text-anchor="middle" font-size="12.5">O</text>
+<text x="16" y="48" text-anchor="middle" font-size="12.5">H</text>
+<text x="63" y="114" text-anchor="middle" font-size="12.5">Side view</text>
+<text x="63" y="131" fill="var(--move)" text-anchor="middle" font-size="12.5">12.6 eV: p</text>
+<path d="M200.0 52.0C216.5 38.0 233.0 14.0 200.0 12.0C167.0 14.0 183.5 38.0 200.0 52.0Z" fill="var(--move)" fill-opacity="0.3" stroke="var(--move)" stroke-width="0.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M200.0 52.0C216.5 38.0 233.0 14.0 200.0 12.0C167.0 14.0 183.5 38.0 200.0 52.0Z" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M192 58L170 78" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M208 58L230 78" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="200" cy="52" r="9" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="200" y="56.5" text-anchor="middle" font-size="12.5">O</text>
+<text x="163" y="88" text-anchor="middle" font-size="12.5">H</text>
+<text x="237" y="88" text-anchor="middle" font-size="12.5">H</text>
+<text x="200" y="114" text-anchor="middle" font-size="12.5">Front view</text>
+<text x="200" y="131" fill="var(--move)" text-anchor="middle" font-size="12.5">14.8 eV: p + s</text>
+</svg>
+
+| Orbitals | Use them for |
+|---|---|
+| Spread out, definite energies | Removing or exciting electrons |
+| Localized: O–H bonds, "rabbit ears" | Bonds and shapes |
+
+## Where does a molecule react?
+- **Frontier orbital theory**: look at the shapes
+HOMO :: Highest occupied orbital: gives electrons where it is large
+LUMO :: Lowest empty orbital: takes them where it is large
+- C=O: LUMO = π^{∗}, large lobe on C → nucleophile comes there
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="126" viewBox="0 0 220 126" role="img" aria-label="The pi star orbital of C=O has its large lobe on carbon, where the nucleophile comes" font-size="14" fill="var(--ink)">
+<path d="M96.0 64.0C114.7 46.5 133.4 16.5 96.0 14.0C58.6 16.5 77.3 46.5 96.0 64.0Z" fill="var(--move)" fill-opacity="0.3" stroke="var(--move)" stroke-width="0.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M96.0 64.0C114.7 46.5 133.4 16.5 96.0 14.0C58.6 16.5 77.3 46.5 96.0 64.0Z" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M96.0 64.0C77.3 81.5 58.6 111.5 96.0 114.0C133.4 111.5 114.7 81.5 96.0 64.0Z" fill="var(--arrow)" fill-opacity="0.3" stroke="var(--arrow)" stroke-width="0.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M96.0 64.0C77.3 81.5 58.6 111.5 96.0 114.0C133.4 111.5 114.7 81.5 96.0 64.0Z" fill="none" stroke="var(--arrow)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M162.0 64.0C173.0 52.8 184.0 33.6 162.0 32.0C140.0 33.6 151.0 52.8 162.0 64.0Z" fill="var(--arrow)" fill-opacity="0.3" stroke="var(--arrow)" stroke-width="0.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M162.0 64.0C173.0 52.8 184.0 33.6 162.0 32.0C140.0 33.6 151.0 52.8 162.0 64.0Z" fill="none" stroke="var(--arrow)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M162.0 64.0C151.0 75.2 140.0 94.4 162.0 96.0C184.0 94.4 173.0 75.2 162.0 64.0Z" fill="var(--move)" fill-opacity="0.3" stroke="var(--move)" stroke-width="0.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M162.0 64.0C151.0 75.2 140.0 94.4 162.0 96.0C184.0 94.4 173.0 75.2 162.0 64.0Z" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M106 61L152 61" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M106 67L152 67" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="96" cy="64" r="9" fill="var(--surface)" stroke="var(--surface)" stroke-width="0.1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="162" cy="64" r="9" fill="var(--surface)" stroke="var(--surface)" stroke-width="0.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="96" y="68.5" text-anchor="middle" font-size="12.5">C</text>
+<text x="162" y="68.5" text-anchor="middle" font-size="12.5">O</text>
+<text x="20" y="27" fill="var(--plum)" text-anchor="middle" font-size="12.5">Nu:</text>
+<path d="M34 28L65.4 39.6" fill="none" stroke="var(--plum)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M72 42L63.3 42.5L65.7 36Z" fill="var(--plum)"/>
+<text x="196" y="30" text-anchor="middle" font-size="12.5">π<tspan dy="-0.50em" font-size="75%">∗</tspan></text>
+</svg>
+
+## Can I trust the LUMO energy?
+- Hartree–Fock LUMO = place for one *extra* electron, repelled by all others → mostly positive
+- Larger basis set → sinks toward 0 and spreads out: an unwanted electron is best far away
+- HOMO–LUMO gap depends strongly on the method, and is not the color
+
+## Don't mix up
+- The density can be measured. Orbitals are building blocks of a model
+- Orbital energy = how strongly an electron is held, not how much it adds to a bond
+- Small gap in DFT is not "reactive": maybe the functional has no exact exchange. Compare molecules within one method
+
+!sum Shapes show where a molecule reacts. Energies are ionization energies only in Hartree–Fock, to about 1 eV.
+
+# Open shells and broken bonds | where one determinant gets into trouble
+
+## What if one electron has no partner?
+Restricted (RHF) :: Two electrons in every orbital → impossible for a radical
+Unrestricted (UHF, DFT: UKS) :: Own orbitals for ↑ and for ↓. The usual choice
+Restricted open-shell (ROHF) :: Pairs share, only the lonely electron has its own. Cleaner, higher in energy, rarer
+- Why two sets differ: the lonely ↑ exchanges only with other ↑
+- Multiplicity > 1 → ORCA takes UHF or UKS by itself
+
+## Is the spin still right?
+- Real state: total spin \(S\) → \(\langle S^2\rangle=S(S+1)\). UHF may mix in higher spins: **spin contamination**
+!copy
+| Multiplicity | Unpaired | \(S\) | \(\langle S^2\rangle\) |
+|---|---|---|---|
+| 1 | 0 | 0 | 0 |
+| 2 | 1 | ½ | 0.75 |
+| 3 | 2 | 1 | 2.00 |
+| 4 | 3 | 3/2 | 3.75 |
+| 6 | 5 | 5/2 | 8.75 |
+- Doublet with 0.76: fine. 1.1: energy and structure doubtful
+- DFT suffers much less. Allyl radical: UHF 0.91, DFT 0.77 → trust DFT
+
+## What happens when {H2} is pulled apart?
+- Should end at 0 = two H atoms
+RHF :: Far too high: more than +130 kcal/mol at 4 Å
+UHF :: Leaves RHF at 1.2 Å (1.6 × bond length). Right at the end, too high in between
+<svg xmlns="http://www.w3.org/2000/svg" width="296" height="168" viewBox="0 0 296 168" role="img" aria-label="Pulling H2 apart: RHF rises far above two atoms, UHF leaves it at 1.2 angstrom and ends at zero, the exact curve lies below both" font-size="14" fill="var(--ink)">
+<path d="M44 134L280 134" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M44 22L44 134" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M83.3 134L83.3 138" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M148.9 134L148.9 138" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M214.4 134L214.4 138" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M280 134L280 138" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="83.3" y="151" text-anchor="middle" font-size="12.5">1</text>
+<text x="148.9" y="151" text-anchor="middle" font-size="12.5">2</text>
+<text x="214.4" y="151" text-anchor="middle" font-size="12.5">3</text>
+<text x="280" y="151" text-anchor="middle" font-size="12.5">4</text>
+<text x="38" y="129.4" text-anchor="end" font-size="12.5">−100</text>
+<text x="38" y="86.3" text-anchor="end" font-size="12.5">0</text>
+<text x="38" y="43.2" text-anchor="end" font-size="12.5">100</text>
+<path d="M44 82.3L280 82.3" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M50.6 99.5C51.6 101.9 54.9 110.5 57.1 113.6C59.3 116.7 62.1 117.3 63.7 118.1C65.2 118.9 65.2 118.4 66.3 118.4C67.4 118.3 68.5 118.3 70.2 117.6C72.0 117.0 74.6 115.8 76.8 114.5C79.0 113.2 81.1 111.6 83.3 110.0C85.5 108.4 87.7 106.6 89.9 104.8C92.1 103.1 94.3 101.2 96.4 99.4C98.6 97.6 99.7 96.6 103.0 94.0C106.3 91.3 111.2 87.2 116.1 83.6C121.0 79.9 127.0 75.6 132.5 72.0C138.0 68.4 140.7 66.3 148.9 62.2C157.1 58.0 170.7 51.4 181.7 47.2C192.6 43.0 198.1 40.6 214.4 36.9C230.8 33.3 269.1 27.2 280.0 25.2" fill="none" stroke="var(--kaki)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M50.6 109.7C51.6 112.1 54.9 120.7 57.1 123.9C59.3 127.1 62.1 127.8 63.7 128.6C65.2 129.5 65.2 129.0 66.3 129.0C67.4 129.0 68.5 129.0 70.2 128.5C72.0 127.9 74.6 126.9 76.8 125.8C79.0 124.7 81.1 123.2 83.3 121.8C85.5 120.4 87.7 118.8 89.9 117.3C92.1 115.8 94.3 114.2 96.4 112.7C98.6 111.2 99.7 110.3 103.0 108.2C106.3 106.2 111.2 102.9 116.1 100.3C121.0 97.7 127.0 94.9 132.5 92.8C138.0 90.7 140.7 89.5 148.9 87.9C157.1 86.4 170.7 84.6 181.7 83.7C192.6 82.8 198.1 82.8 214.4 82.6C230.8 82.4 269.1 82.4 280.0 82.3" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M96.4 99.4C97.5 98.6 99.7 96.4 103.0 94.5C106.3 92.7 111.2 90.1 116.1 88.5C121.0 87.0 127.0 85.8 132.5 85.0C138.0 84.1 140.7 83.9 148.9 83.5C157.1 83.1 170.7 82.7 181.7 82.5C192.6 82.3 198.1 82.4 214.4 82.3C230.8 82.3 269.1 82.3 280.0 82.3" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="96.4" cy="99.4" r="3.6" fill="var(--move)"/>
+<text x="44" y="13" text-anchor="middle" font-size="12.5">kcal/mol</text>
+<text x="142.9" y="50" fill="var(--kaki)" text-anchor="end" font-size="12.5">RHF</text>
+<text x="168.6" y="78.4" fill="var(--move)" text-anchor="middle" font-size="12.5">UHF</text>
+<text x="152.2" y="100.4" font-size="12.5">Exact</text>
+<text x="162" y="166" text-anchor="middle" font-size="12.5"><tspan font-style="italic">R</tspan> (Å)</text>
+</svg>
+
+## Why does RHF fail?
+- Both electrons in σ_g, which belongs to both atoms → multiplied out, half is ionic
+- Near the bond length tolerable, far apart nonsense: neutral atoms are not {H+} and {H-} half of the time
+<svg xmlns="http://www.w3.org/2000/svg" width="356" height="72" viewBox="0 0 356 72" role="img" aria-label="The restricted wavefunction of H2: four arrangements with 25 percent each, two covalent, two ionic" font-size="14" fill="var(--ink)">
+<circle cx="20" cy="20" r="17" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="56" cy="20" r="17" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M20 28L20 17" fill="none" stroke="var(--move)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 12L22.6 18L17.4 18Z" fill="var(--move)"/>
+<path d="M56 12L56 23" fill="none" stroke="var(--move)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M56 28L53.4 22L58.6 22Z" fill="var(--move)"/>
+<circle cx="112" cy="20" r="17" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="148" cy="20" r="17" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M112 12L112 23" fill="none" stroke="var(--move)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M112 28L109.4 22L114.6 22Z" fill="var(--move)"/>
+<path d="M148 28L148 17" fill="none" stroke="var(--move)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M148 12L150.6 18L145.4 18Z" fill="var(--move)"/>
+<circle cx="206" cy="20" r="17" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="242" cy="20" r="17" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M201 28L201 17" fill="none" stroke="var(--move)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M201 12L203.6 18L198.4 18Z" fill="var(--move)"/>
+<path d="M211 12L211 23" fill="none" stroke="var(--move)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M211 28L208.4 22L213.6 22Z" fill="var(--move)"/>
+<circle cx="298" cy="20" r="17" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="334" cy="20" r="17" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M329 28L329 17" fill="none" stroke="var(--move)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M329 12L331.6 18L326.4 18Z" fill="var(--move)"/>
+<path d="M339 12L339 23" fill="none" stroke="var(--move)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M339 28L336.4 22L341.6 22Z" fill="var(--move)"/>
+<text x="38" y="52" text-anchor="middle" font-size="12.5">25%</text>
+<text x="130" y="52" text-anchor="middle" font-size="12.5">25%</text>
+<text x="224" y="52" text-anchor="middle" font-size="12.5">25%</text>
+<text x="316" y="52" text-anchor="middle" font-size="12.5">25%</text>
+<text x="84" y="68" fill="var(--move)" text-anchor="middle" font-size="12.5">Covalent</text>
+<text x="270" y="68" fill="var(--kaki)" text-anchor="middle" font-size="12.5">Ionic</text>
+</svg>
+
+## How does UHF escape, at what price?
+- ↑ goes to one atom, ↓ to the other: **broken-symmetry** solution → energy right
+- Spin wrong: half singlet, half triplet → \(\langle S^2\rangle=\frac12\cdot0+\frac12\cdot2=1\) instead of 0
+!eq \(|\!\uparrow\downarrow\rangle=\frac12(\uparrow\downarrow-\downarrow\uparrow)+\frac12(\uparrow\downarrow+\downarrow\uparrow)\)
+- Real remedy: more than one determinant (σ_g^2 and σ_u^2)
+
+## Don't mix up
+- Singlet is not always restricted. **Diradical**: ↑ and ↓ on two distant centers. RHF is far too high without warning → ask for broken symmetry yourself
+- UHF energy ≤ RHF, but its spin may be wrong and its curve has a kink
+- Not only for exotic molecules: every transition state has stretched bonds
+
+!sum Stretched bond: RHF gets the energy wrong, UHF the spin. One determinant is not enough.
+
+# Correlation, and the ladder above Hartree–Fock | the missing one percent
+
+## What does the mean field miss?
+- Real electrons feel each other at every moment and keep apart → less repulsion → lower energy
+!copy **Correlation energy** \(E_{\mathrm{corr}}=E_{\mathrm{exact}}-E_{\mathrm{HF}}\), always negative
+- About 0.04 hartree = 25 kcal/mol per electron pair, neighboring pairs add more
+- He −0.0420, {H2} −0.0409: one pair each. Water: 0.37, half a percent of the total
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="158" viewBox="0 0 256 158" role="img" aria-label="Relative chance of the angle between the two electrons of helium: flat in Hartree-Fock, in reality larger on opposite sides" font-size="14" fill="var(--ink)">
+<path d="M38 120L242 120" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M248 120L241 123L241 117Z" fill="var(--ink)"/><path d="M38 120L38 26" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M38 20L41 27L35 27Z" fill="var(--ink)"/><path d="M38 120L38 124" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="38" y="137" fill="var(--muted)" text-anchor="middle" font-size="12.5">0°</text><path d="M138 120L138 124" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="138" y="137" fill="var(--muted)" text-anchor="middle" font-size="12.5">90°</text><path d="M238 120L238 124" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="238" y="137" fill="var(--muted)" text-anchor="middle" font-size="12.5">180°</text><path d="M34 108.8L38 108.8" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="31" y="113.2" fill="var(--muted)" text-anchor="end" font-size="12.5">0.6</text><path d="M34 63.8L38 63.8" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="31" y="68.2" fill="var(--muted)" text-anchor="end" font-size="12.5">1</text><path d="M34 41.3L38 41.3" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="31" y="45.8" fill="var(--muted)" text-anchor="end" font-size="12.5">1.2</text>
+<path d="M38 63.8L238 63.8" fill="none" stroke="var(--kaki)" stroke-width="1.8" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M38 103.7L39.7 103L41.3 102.3L43 101.6L44.7 100.9L46.3 100.2L48 99.5L49.7 98.8L51.3 98L53 97.3L54.7 96.6L56.3 95.9L58 95.2L59.7 94.4L61.3 93.7L63 93L64.7 92.3L66.3 91.5L68 90.8L69.7 90.1L71.3 89.3L73 88.6L74.7 87.9L76.3 87.1L78 86.4L79.7 85.7L81.3 84.9L83 84.2L84.7 83.5L86.3 82.7L88 82L89.7 81.3L91.3 80.5L93 79.8L94.7 79.1L96.3 78.4L98 77.6L99.7 76.9L101.3 76.2L103 75.5L104.7 74.8L106.3 74.1L108 73.4L109.7 72.7L111.3 72L113 71.3L114.7 70.6L116.3 69.9L118 69.2L119.7 68.5L121.3 67.9L123 67.2L124.7 66.5L126.3 65.9L128 65.2L129.7 64.6L131.3 63.9L133 63.3L134.7 62.6L136.3 62L138 61.4L139.7 60.8L141.3 60.2L143 59.6L144.7 59L146.3 58.4L148 57.8L149.7 57.2L151.3 56.7L153 56.1L154.7 55.6L156.3 55L158 54.5L159.7 54L161.3 53.5L163 53L164.7 52.5L166.3 52L168 51.5L169.7 51L171.3 50.6L173 50.1L174.7 49.7L176.3 49.2L178 48.8L179.7 48.4L181.3 48L183 47.6L184.7 47.2L186.3 46.9L188 46.5L189.7 46.1L191.3 45.8L193 45.5L194.7 45.2L196.3 44.9L198 44.6L199.7 44.3L201.3 44L203 43.8L204.7 43.5L206.3 43.3L208 43L209.7 42.8L211.3 42.6L213 42.4L214.7 42.3L216.3 42.1L218 41.9L219.7 41.8L221.3 41.7L223 41.6L224.7 41.4L226.3 41.4L228 41.3L229.7 41.2L231.3 41.1L233 41.1L234.7 41.1L236.3 41.1L238 41" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="38" y="14" font-size="12.5">Chance, He</text>
+<text x="60" y="57.8" fill="var(--kaki)" font-size="12.5">Hartree–Fock</text>
+<text x="150" y="84" fill="var(--move)" font-size="12.5">Real</text>
+<text x="138" y="154" text-anchor="middle" font-size="12.5">Angle between electrons</text>
+</svg>
+
+## Why does so little matter so much?
+- Bond = new electron pair → molecule has more correlation than its atoms → Hartree–Fock bonds much too weak
+- {N2}: only half of the bond energy
+- {F2}: −37 instead of +38 kcal/mol → would fall apart
+- Reaction of closed-shell molecules: number of pairs stays → much cancels. {N2} + 3 {H2} -> 2 {NH3}: rather 5–20 kcal/mol off
+<svg xmlns="http://www.w3.org/2000/svg" width="276" height="170" viewBox="0 0 276 170" role="img" aria-label="Bond energy of N2 in kcal/mol: Hartree-Fock 115, MP2 235, CCSD 214, CCSD(T) 223, PBE 244, B3LYP 230, PBE0 226, measured 228" font-size="14" fill="var(--ink)">
+<rect x="62" y="22" width="78.2" height="12" fill="var(--kaki)" stroke="var(--kaki)" stroke-width="0.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="56" y="32.5" text-anchor="end" font-size="12">HF</text>
+<text x="146.2" y="32.5" font-size="12">115</text>
+<rect x="62" y="40" width="159.8" height="12" fill="var(--arrow)" stroke="var(--arrow)" stroke-width="0.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="56" y="50.5" text-anchor="end" font-size="12">MP2</text>
+<text x="227.8" y="50.5" font-size="12">235</text>
+<rect x="62" y="58" width="145.5" height="12" fill="var(--arrow)" stroke="var(--arrow)" stroke-width="0.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="56" y="68.5" text-anchor="end" font-size="12">CCSD</text>
+<text x="225" y="68.5" font-size="12">214</text>
+<rect x="62" y="76" width="151.6" height="12" fill="var(--arrow)" stroke="var(--arrow)" stroke-width="0.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="56" y="86.5" text-anchor="end" font-size="12">CCSD(T)</text>
+<text x="225" y="86.5" font-size="12">223</text>
+<rect x="62" y="94" width="165.9" height="12" fill="var(--move)" stroke="var(--move)" stroke-width="0.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="56" y="104.5" text-anchor="end" font-size="12">PBE</text>
+<text x="233.9" y="104.5" font-size="12">244</text>
+<rect x="62" y="112" width="156.4" height="12" fill="var(--move)" stroke="var(--move)" stroke-width="0.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="56" y="122.5" text-anchor="end" font-size="12">B3LYP</text>
+<text x="224.4" y="122.5" font-size="12">230</text>
+<rect x="62" y="130" width="153.7" height="12" fill="var(--move)" stroke="var(--move)" stroke-width="0.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="56" y="140.5" text-anchor="end" font-size="12">PBE0</text>
+<text x="225" y="140.5" font-size="12">226</text>
+<path d="M217 16L217 150" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="62" y="11" font-size="12">Bond energy of N<tspan dy="0.28em" font-size="75%">2</tspan><tspan dy="-0.21em"> (kcal/mol)</tspan></text>
+<text x="217" y="165" text-anchor="middle" font-size="12">Measured 228</text>
+</svg>
+
+## Which kind of correlation is it?
+| | Dynamic | Static |
+|---|---|---|
+| What | Electrons dodge, all the time | Several arrangements, nearly equal energy |
+| Where | Everywhere, many small parts | Breaking bonds, diradicals, ozone, several metal atoms, many excited states |
+| One determinant | Good start | Wrong from the start |
+| Remedy | Perturbation theory, coupled cluster, DFT | Several determinants. DFT not reliable |
+- Ethylene twisted by 90°: π and π^{∗} equal → static. Benzene: one determinant with delocalized orbitals is fine
+
+## Which method, at which price?
+- All start from Hartree–Fock and mix in determinants with electrons lifted into empty orbitals
+!copy
+| Method | What it does | Cost | Use it for |
+|---|---|---|---|
+| Hartree–Fock | One determinant | \(N^4\) | Starting point |
+| MP2 | Pairs dodge, estimated once | \(N^5\) | Weak interactions, with care |
+| CCSD | Pairs dodge, solved properly | \(N^6\) | Rarely alone |
+| CCSD(T) | + estimate for three at once | \(N^7\) | Reference, small molecules |
+| CASSCF | All arrangements in a few chosen orbitals | Exponential | Static correlation |
+| Full CI | All determinants | Exponential | Tiny tests, exact in its basis set |
+
+## How far does the gold standard reach?
+- **CCSD(T)** + large basis set, no static correlation: right to about 1 kcal/mol
+- Molecule × 2 → time × \(2^7=128\). Computer × 10 → molecule only 40% larger
+- DFT: price of Hartree–Fock, most of the dynamic correlation → the workhorse
+### Example: From 5 to 20 heavy atoms
+- CCSD(T): 1 hour → 128 hours (10 atoms) → almost 2 years
+- DFT: at most \(4^4=256\) times, in practice about 50 → 1 minute becomes 1 hour
+
+## Don't mix up
+- Correlation is no force: real repulsion minus averaged repulsion
+- MP2 costs more than DFT but is not better in general: stacked aromatic rings far too strong, metals fail
+- CCSD(T) in small cc-pVTZ: {N2} still 12 kcal/mol too weak
+
+!sum Correlation is 1% of the energy but decides bonds. CCSD(T) gets it for N^7, DFT for much less.
+
+# Lab 3: Write your own Hartree–Fock | `lab03_scf.py` and `lab03_h2_curve.py` · 30 lines of Python
+
+## How do I write an SCF program?
+1. Get \(\mathbf S\), \(\mathbf H=\mathbf T+\mathbf V\) and `eri` = \((pq|rs)\) from PySCF. Start with \(\mathbf P=0\)
+2. Repeat, until \(E\) changes by less than 10^-9:
+<pre>J = np.einsum("pqrs,rs-&gt;pq", eri, P)
+K = np.einsum("prqs,rs-&gt;pq", eri, P)
+F = H + J - K / 2
+E = 0.5 * np.sum(P * (H + F)) + mol.energy_nuc()
+energies, C = eigh(F, S)
+P = 2 * C[:, :pairs] @ C[:, :pairs].T</pre>
+
+- `einsum` multiplies and sums over repeated letters, here r and s. \(\mathbf J\) and \(\mathbf K\) differ only by two swapped letters
+- `eigh` needs \(\mathbf S\): basis functions overlap, \(\mathbf c^T\mathbf{Sc}=1\). Without it, wrong number of electrons
+- `J - K/2` → `J + Vxc` makes it a DFT program
+
+## What came out?
+{H2}, STO-3G :: −1.1167 hartree, as by hand
+Water, def2-SVP :: −75.96098 hartree after 27 rounds, 2 × 10^-10 from PySCF
+- First rounds wild (+9.2, −68.9): no electrons shield the nuclei. Then error ÷ 3 per round
+- From 10^-3 to 10^-9: \(\log(10^6)/\log3=12.6\) → 13 rounds
+
+## What if exchange is left out?
+- `F = H + J`: {H2} rises from −1.117 to −0.44. Each electron repels itself → repulsion doubles, 0.674 → 1.35
+
+## Which start finds the UHF solution?
+- Start ↑ left, ↓ right. Same start for both → they stay together, UHF = RHF
+- A program finds the *nearest* solution, not the best one
+| {H2} (kcal/mol) | RHF | UHF | Exact |
+|---|---|---|---|
+| 0.74 Å | −83.7 | −83.7 | −108.4 |
+| 1.50 Å | −2.9 | −14.5 | −41.8 |
+| 4.00 Å | +132.6 | 0.0 | 0.0 |
+<svg xmlns="http://www.w3.org/2000/svg" width="250" height="92" viewBox="0 0 250 92" role="img" aria-label="Two starts for UHF: spin up left and spin down right leads to UHF, both spins in the same place stays RHF" font-size="14" fill="var(--ink)">
+<circle cx="30" cy="20" r="17" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="66" cy="20" r="17" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M30 28L30 17" fill="none" stroke="var(--move)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 12L32.6 18L27.4 18Z" fill="var(--move)"/>
+<path d="M66 12L66 23" fill="none" stroke="var(--move)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M66 28L63.4 22L68.6 22Z" fill="var(--move)"/>
+<circle cx="168" cy="20" r="17" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="204" cy="20" r="17" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M163 28L163 17" fill="none" stroke="var(--move)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M163 12L165.6 18L160.4 18Z" fill="var(--move)"/>
+<path d="M173 12L173 23" fill="none" stroke="var(--move)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M173 28L170.4 22L175.6 22Z" fill="var(--move)"/>
+<path d="M199 28L199 17" fill="none" stroke="var(--move)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M199 12L201.6 18L196.4 18Z" fill="var(--move)"/>
+<path d="M209 12L209 23" fill="none" stroke="var(--move)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M209 28L206.4 22L211.6 22Z" fill="var(--move)"/>
+<text x="48" y="56" text-anchor="middle" font-size="12.5">↑ left, ↓ right</text>
+<text x="48" y="76" fill="var(--move)" text-anchor="middle" font-size="12.5">→ UHF</text>
+<text x="186" y="56" text-anchor="middle" font-size="12.5">Same place</text>
+<text x="186" y="76" fill="var(--kaki)" text-anchor="middle" font-size="12.5">→ RHF</text>
+</svg>
+
+## Don't mix up
+- 30 lines are not an approximation of the real program: same method, only slower
+- Starting guess changes the way, and sometimes the answer
+- \(\langle S^2\rangle\) of UHF: 0 up to 1.2 Å, 0.58 at 1.5 Å, 1.00 at 4 Å
+
+!sum Thirty lines of Python give the same energy as PySCF. The start decides which solution you find.
+</script></main></div>
+</body>
+</html>
