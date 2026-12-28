@@ -700,7 +700,8 @@ window.CATALOG = {
           "covers": "High spin and low spin, how exact exchange shifts spin states, broken symmetry and magnetic coupling, relativistic effects and core potentials, CO vibrations as a probe, and a protocol for a new complex.",
           "zh": "高自旋和低自旋、精确交换怎样移动自旋态、对称性破缺和磁耦合、相对论效应和有效核势、作为探针的 CO 振动，以及新配合物的标准流程。",
           "topics": ["spin states", "high spin and low spin", "spin crossover", "exact exchange", "broken symmetry", "magnetic coupling", "relativity", "effective core potential", "spin–orbit coupling", "back-donation", "carbonyl complexes", "自旋态", "对称性破缺", "相对论效应"],
-          "updated": "2026-12-23"
+          "updated": "2026-12-23",
+          "notebook": true
         },
         {
           "file": "unit13-solids.html",
