@@ -682,7 +682,8 @@ window.CATALOG = {
           "covers": "Electrostatics, repulsion, induction and dispersion, hydrogen bonds and stacking, continuum solvent models and Born's formula, explicit solvent molecules, acid constants by proton exchange, and electrode potentials.",
           "zh": "静电、排斥、诱导和色散，氢键和堆积，连续介质溶剂模型和玻恩公式，显式溶剂分子，用质子交换算酸常数，以及电极电势。",
           "topics": ["intermolecular forces", "SAPT", "hydrogen bond", "pi stacking", "S22", "solvent model", "PCM", "SMD", "Born equation", "explicit solvent", "pKa", "redox potential", "thermodynamic cycle", "溶剂化", "分子间作用力", "氢键"],
-          "updated": "2026-12-23"
+          "updated": "2026-12-23",
+          "notebook": true
         },
         {
           "file": "unit11-spectra.html",
