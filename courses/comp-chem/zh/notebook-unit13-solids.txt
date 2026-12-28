@@ -1,0 +1,679 @@
+// The Chinese of comp-chem/notebook-unit13-solids.html: a text of the note, and below it its Chinese. See AGENTS.md, “English and Chinese”.
+
+Comp Chem · Notebook · Unit 13
+= Comp Chem · 手写笔记 · 第 13 单元
+
+Unit 13: Crystals and Bands
+= 第 13 单元：晶体和能带
+
+A crystal is a giant molecule that repeats, so one cell with some k-points is enough. Three settings decide about the quality: k-points, cutoff and core. PBE makes crystals about 1% too large and gaps 30 to 50% too small.
+= 晶体是一个不断重复的巨大分子，所以只要一个晶胞加上一些 k 点。三个设置决定质量：k 点、截断能和内层电子。PBE 算出的晶体大 1% 左右，带隙小 30% 到 50%。
+
+// ---------- From a molecule to a crystal ----------
+
+From a molecule to a crystal
+= 从分子到晶体
+
+how levels become bands
+= 能级怎样变成能带
+
+What is a band?
+= 什么是能带？
+
+Ring of H atoms: 2 atoms give 2 orbitals, 6 give 6, like the π orbitals of benzene
+= H 原子围成一圈：2 个原子有 2 个轨道，6 个有 6 个，像苯的 π 轨道
+
+More atoms: levels move together, the lowest and the highest hardly change → they fill an interval = **band**
+= 原子更多：能级越来越密，最低和最高的几乎不变 → 填满一个区间 = **能带**（band）
+
+Nothing new, only the orbitals of a very large molecule
+= 没有新东西，只是一个很大的分子的轨道
+
+2 atoms
+= 2 个原子
+
+4 atoms
+= 4 个原子
+
+6 atoms
+= 6 个原子
+
+12 atoms
+= 12 个原子
+
+very many
+= 非常多
+
+band
+= 能带
+
+energy
+= 能量
+
+antibonding
+= 反键
+
+bonding
+= 成键
+
+What does \(k\) mean?
+= \(k\) 是什么意思？
+
+All atoms are equal, so only the **phase** (sign or angle) can change from one to the next
+= 所有原子都一样，所以从一个到下一个，能变的只有**相位**（phase），即符号或角度
+
+\(\chi_n\) = orbital of atom \(n\), \(a\) = distance of neighbors, \(k\) = how quickly the phase turns
+= \(\chi_n\) = 第 \(n\) 个原子的轨道，\(a\) = 相邻原子的距离，\(k\) = 相位转得多快
+
+\(k=0\): all signs equal, bonding, lowest. \(k=\pi/a\): signs alternate, antibonding, highest
+= \(k=0\)：符号全同，成键，最低。\(k=\pi/a\)：符号交替，反键，最高
+
+p orbitals along the chain: the other way round, at \(k=0\) plus meets minus
+= 沿着链的 p 轨道：正好相反，\(k=0\) 时正瓣碰上负瓣
+
+all neighbors bonding: lowest energy
+= 相邻全是成键：能量最低
+
+all neighbors antibonding: highest energy
+= 相邻全是反键：能量最高
+
+This curve is the **band structure**, width \(4|\beta|\). Wide = good overlap, mobile electrons. Flat = isolated atoms: in a molecular crystal (0.1 eV) electrons only hop
+= 这条曲线就是**能带结构**（band structure），宽度 \(4|\beta|\)。宽 = 重叠好，电子容易移动。平 = 原子孤立：在分子晶体里（0.1 eV）电子只能一步步跳
+
+Why is one cell enough?
+= 为什么一个晶胞就够？
+
+**Bloch's theorem**: orbital = function with the period of the crystal × phase \(e^{i\mathbf k\cdot\mathbf r}\) → only one unit cell, once for each \(\mathbf k\)
+= **布洛赫定理**（Bloch's theorem）：轨道 = 以晶体周期为周期的函数 × 相位 \(e^{i\mathbf k\cdot\mathbf r}\) → 只算一个晶胞，每个 \(\mathbf k\) 算一次
+
+**Brillouin zone** = all different \(\mathbf k\). Center Γ, special points on the surface X, L
+= **布里渊区**（Brillouin zone）= 所有不同的 \(\mathbf k\)。中心 Γ，表面上的特殊点 X、L
+
+Γ alone gives a poor energy: only the orbitals in phase from cell to cell, not the rest of the band
+= 只用 Γ 能量很差：只有各晶胞同相的轨道，缺了能带的其余部分
+
+Metal or insulator?
+= 金属还是绝缘体？
+
+Metal
+= 金属
+
+Band partly filled. Empty levels right above → the smallest field moves electrons. Energy of the last one = **Fermi level**
+= 能带只填了一部分。正上方就有空能级 → 再小的电场也能推动电子。最后一个电子的能量 = **费米能级**（Fermi level）
+
+Semiconductor
+= 半导体
+
+Bands full or empty, small **band gap** (Si 1.1 eV): heat lifts a few electrons
+= 能带全满或全空，**带隙**（band gap）小（Si 1.1 eV）：热能送上去几个电子
+
+Insulator
+= 绝缘体
+
+Large gap (diamond 5.5 eV)
+= 带隙大（金刚石 5.5 eV）
+
+Fermi level
+= 费米能级
+
+metal
+= 金属
+
+semiconductor
+= 半导体
+
+insulator
+= 绝缘体
+
+Two electrons per band and cell. Odd number per cell → half-filled → metal: Na (1). Si (8): four full bands
+= 每个晶胞每条能带放两个电子。每个晶胞电子数为奇数 → 半满 → 金属：Na（1）。Si（8）：四条满带
+
+Mg (2) is a metal, too: its s and p bands overlap. The rule gives the possibility, the calculation the overlap
+= Mg（2）也是金属：它的 s 带和 p 带重叠。规则只给可能性，重叠要靠计算
+
+**Peierls' theorem**: a chain of H breaks into {H2} pairs, which opens a gap and lowers the energy. So polyacetylene has single and double bonds in turn
+= **Peierls 定理**（Peierls' theorem）：H 链断成 {H2} 对，打开带隙，能量降低。所以聚乙炔单双键交替
+
+Don't mix up
+= 别弄混
+
+\(k\) ≠ position: it labels an orbital, like a quantum number, and each orbital covers the whole crystal
+= \(k\) ≠ 位置：它是轨道的标号，像量子数，每个轨道都铺满整个晶体
+
+Band structure ≠ energy against distance: the axis is a path through the Brillouin zone
+= 能带结构 ≠ 能量对距离：横轴是布里渊区里的一条路径
+
+Bands ≠ only physics: draw the orbitals at bottom and top, and ask whether they bond
+= 能带 ≠ 只属于物理：画出带底和带顶的轨道，问它们成不成键
+
+A band is a set of molecular orbitals, numbered by \(k\). Partly filled means metal.
+= 能带就是一组分子轨道，用 \(k\) 编号。只填一部分就是金属。
+
+// ---------- Three settings of every solid ----------
+
+Three settings of every solid
+= 每个固体都有的三个设置
+
+k-points, cutoff, and the core
+= k 点、截断能和内层电子
+
+How many k-points?
+= 要多少个 k 点？
+
+Energy = average over the Brillouin zone, taken on a regular mesh
+= 能量 = 对布里渊区的平均，在规则网格上取
+
+Si with one point: 8.5 eV per atom wrong, more than all that holds the crystal together (4.6)
+= Si 只用一个点：每个原子错 8.5 eV，比整个晶体的结合能（4.6）还多
+
+6 × 6 × 6: 10 meV, and most of it cancels between similar crystals
+= 6 × 6 × 6：10 meV，相似的晶体相比时大部分抵消
+
+Metals need more: the Fermi level cuts through a band, and its edge must be found
+= 金属要更多：费米能级切过一条能带，要找到满和空的分界
+
+mesh of k-points
+= k 点网格
+
+error (meV per atom)
+= 误差（meV/原子）
+
+Length of the cell × number of points = 25–30 Å for insulators, 40–60 Å for metals
+= 晶胞的长度 × 点数 = 绝缘体 25–30 Å，金属 40–60 Å
+
+Si, 3.84 Å: 6 to 8. Cell twice as long → half the points, because k-space is inverse to real space
+= Si，3.84 Å：6 到 8。晶胞加倍 → 点数减半，因为 k 空间和实空间互为倒易
+
+Supercell 2 × 2 × 2: 8 × fewer points, 8 × more electrons. Cost grows with their third power → far more expensive
+= 2 × 2 × 2 超胞：点数少 8 倍，电子多 8 倍。花费按电子数的三次方增长 → 贵得多
+
+Slab: one point across the surface. Empty space → no overlap → flat band
+= 平板：垂直于表面只要一个点。隔着真空 → 没有重叠 → 能带是平的
+
+What is the cutoff?
+= 什么是截断能？
+
+**Plane waves** \(e^{i\mathbf G\cdot\mathbf r}\) already have the period of the crystal. Add them from long to short
+= **平面波**（plane wave）\(e^{i\mathbf G\cdot\mathbf r}\) 本来就有晶体的周期。从长波加到短波
+
+**Cutoff** = highest kinetic energy, there you stop
+= **截断能**（cutoff）= 最高的动能，到此为止
+
+One number for the quality, belongs to no atom → nothing borrowed, no counterpoise, simple forces
+= 一个数控制质量，不属于任何原子 → 没有借用，不用均衡校正，力也简单
+
+But fills empty space, too: a molecule in a large box is expensive
+= 但空的地方也要填：大盒子里的一个分子很贵
+
+long wave, low energy
+= 长波，能量低
+
+too short: above the cutoff
+= 太短：超过截断能
+
+cutoff, for example 400 eV
+= 截断能，例如 400 eV
+
+one cell
+= 一个晶胞
+
+Cutoff (eV)
+= 截断能（eV）
+
+Error for Si (meV per atom)
+= Si 的误差（meV/原子）
+
+Si is smooth: 300 eV are enough. O, N and 3d metals have sharp orbitals: 400–600
+= Si 很平滑：300 eV 就够。O、N 和 3d 金属的轨道很尖：400–600
+
+What happens to the core?
+= 内层电子怎么办？
+
+Near a nucleus orbitals wiggle → gigantic number of waves. But the core does not bond, so:
+= 原子核附近轨道剧烈起伏 → 需要天文数字的平面波。但内层不成键，所以：
+
+Pseudopotential
+= 赝势
+
+Smooth potential for nucleus and core, as in Unit 4
+= 用平滑的势代替原子核和内层，和第 4 单元一样
+
+PAW (projector augmented waves)
+= PAW（投影缀加平面波）
+
+Smooth, but keeps the exact form in a small sphere. Standard in VASP, GPAW
+= 平滑，但在小球里保留精确形式。VASP、GPAW 的标准
+
+All-electron method (LAPW, FHI-aims)
+= 全电子方法（LAPW、FHI-aims）
+
+Everything. The reference
+= 全部都算。是参考标准
+
+A potential belongs to its functional: none made for LDA with PBE, one version in the whole project
+= 赝势属于某个泛函：LDA 的不能配 PBE，整个项目用同一个版本
+
+How do I test it?
+= 怎样测试？
+
+Rutile {TiO2}, 4.6 × 4.6 × 2.96 Å
+= 金红石 {TiO2}，4.6 × 4.6 × 2.96 Å
+
+30/4.6 → 6, 30/2.96 → 10: about 6 × 6 × 10. Test 2 × 2 × 3 up to 8 × 8 × 12, and 300–700 eV because of O
+= 30/4.6 → 6，30/2.96 → 10：约 6 × 6 × 10。从 2 × 2 × 3 测到 8 × 8 × 12，因为有 O，测 300–700 eV
+
+Watch what you need (rutile against anatase), not the total energy: it converges much earlier
+= 看你需要的量（金红石和锐钛矿之差），不看总能量：它收敛早得多
+
+Cheapest setting within the limit (2 meV per formula unit), then the same for all calculations
+= 取误差限内最便宜的（每个化学式单位 2 meV），然后所有计算都用它
+
+More k-points ≠ lower energy: an average can go up or down. A larger cutoff does lower it
+= k 点更多 ≠ 能量更低：平均值可升可降。截断能更大才会降低
+
+Mesh of a paper ≠ yours: its cell may be ten times larger. Convert it
+= 论文里的网格 ≠ 你的：它的晶胞可能大十倍。要换算
+
+300 and 500 eV: totals 4 eV apart, adsorption energies 0.03. No contradiction: the error cancels
+= 300 和 500 eV：总能量差 4 eV，吸附能差 0.03。不矛盾：误差抵消了
+
+Test k-points and cutoff on the difference you need, then never change them.
+= 用你需要的能量差来测试 k 点和截断能，然后不再改动。
+
+// ---------- The size of a crystal ----------
+
+The size of a crystal
+= 晶体的大小
+
+lattice constants
+= 晶格常数
+
+How do I find the size?
+= 怎样找到大小？
+
+Energy for 5–7 cell lengths around the measured one → valley
+= 在实测值附近取 5–7 个晶胞长度算能量 → 一个谷
+
+Bottom = **lattice constant**, curvature = **bulk modulus** \(B\), the stiffness
+= 谷底 = **晶格常数**（lattice constant），曲率 = **体弹模量**（bulk modulus）\(B\)，即刚硬程度
+
+Squeezing costs more than stretching → fit Birch–Murnaghan, not a parabola
+= 压缩比拉伸更费能量 → 用 Birch–Murnaghan 拟合，不用抛物线
+
+100 GPa: a pressure of 1 GPa (10,000 atm) takes off 1% of the volume
+= 100 GPa：1 GPa（10,000 atm）的压力使体积减小 1%
+
+lattice constant (Å)
+= 晶格常数（Å）
+
+energy above the minimum (meV per cell)
+= 比最低点高出的能量（meV/晶胞）
+
+measured
+= 测量值
+
+\(\Delta V/V=-p/B\), length: a third of it
+= \(\Delta V/V=-p/B\)，长度：它的三分之一
+
+At 0.5 GPa Si (99 GPa) shrinks by 0.5%, a porous crystal (12 GPa) by 4.2%. Length 0.17% and 1.4%: X-rays see it
+= 0.5 GPa 时，Si（99 GPa）缩小 0.5%，多孔晶体（12 GPa）4.2%。长度 0.17% 和 1.4%：X 射线看得到
+
+Which functional gives the best size?
+= 哪个泛函的大小最准？
+
+Silicon
+= 硅
+
+\(a\) (Å)
+= \(a\)（Å）
+
+Error
+= 误差
+
+\(B\) (GPa)
+= \(B\)（GPa）
+
+PBEsol
+= PBEsol
+
+Measured
+= 测量值
+
+LDA binds too strongly → mostly 1–2% too small (Si is a lucky case)
+= LDA 结合太强 → 一般小 1–2%（Si 是碰巧）
+
+PBE corrects too much with its gradient → 1% too large, so also too soft
+= PBE 用梯度校正过了头 → 大 1%，所以也太软
+
+PBEsol: weaker gradient, made for solids, worse for molecules
+= PBEsol：梯度项更弱，为固体而做，对分子更差
+
+Volume: three times the error of the length. Au 4.16 for 4.08 Å = 6%
+= 体积：误差是长度的三倍。Au 4.16 对 4.08 Å = 6%
+
+Can the program find it?
+= 程序能自己找吗？
+
+It follows the **stress** of the cell as it follows the forces on atoms
+= 它让晶胞跟着**应力**（stress）走，就像让原子跟着力走
+
+But a new cell has another number of waves → false pressure (Pulay stress) → cutoff 30% higher, or relax twice from the last structure
+= 但晶胞变了，平面波数目也变 → 虚假的压力（Pulay 应力）→ 截断能提高 30%，或从最后的结构再弛豫两次
+
+Molecular, porous and layered crystals: dispersion decides. PBE lets graphite fall apart, D3 or D4 gets its layers right to 1–2%
+= 分子晶体、多孔和层状晶体：色散说了算。PBE 让石墨散开，加 D3 或 D4，层间距准到 1–2%
+
+Can the crystal exist?
+= 这个晶体能存在吗？
+
+**Phonons** = normal modes of a crystal. All real = minimum. Imaginary = the way it wants to distort. No predicted structure without this test
+= **声子**（phonon）= 晶体的简正模式。全是实的 = 极小点。虚的 = 它想怎样畸变。预测的结构都要过这一关
+
+**Energy above the hull** = distance to the most stable mixture of the same elements. Up to 0.05 eV per atom it can often be made
+= **凸包以上的能量**（energy above the hull）= 离同样元素最稳定组合的差距。每个原子 0.05 eV 以内常常还能做出来
+
+Measured lattice constant ≠ right for your calculation: there your crystal is under pressure, and surfaces and defects relax wrongly
+= 实测的晶格常数 ≠ 适合你的计算：在那里你的晶体受着压力，表面和缺陷会弛豫错
+
+Calculated ≠ measured at room temperature: zero-point motion and heat make the real one 0.1–0.5% larger
+= 计算值 ≠ 室温的测量值：零点运动和热使真实的晶体大 0.1–0.5%
+
+1% ≠ negligible, if you want pores or a crystal under pressure
+= 1% ≠ 可以忽略：算孔或受压的晶体时就不行
+
+Use the lattice constant of your own functional, then test phonons and rivals.
+= 用你自己泛函的晶格常数，再检查声子和竞争对手。
+
+// ---------- Reading a band structure ----------
+
+Reading a band structure
+= 读懂能带图
+
+gaps and metals
+= 带隙和金属
+
+How do I read it?
+= 怎样看这张图？
+
+Axis: path through the zone, L → Γ → X. Zero = top of the filled bands
+= 横轴：穿过布里渊区的路径，L → Γ → X。零点 = 满带的顶
+
+Si: 8 electrons, 4 filled bands with the top at Γ, lowest empty point 85% of the way to X → gap **indirect**
+= Si：8 个电子，4 条满带，顶在 Γ，空带最低点在去 X 的 85% 处 → 带隙**间接**（indirect）
+
+Light has almost no momentum → only vertical jumps, for others a vibration must help → Si absorbs weakly, emits hardly any light
+= 光几乎没有动量 → 只能竖直跃迁，否则要振动帮忙 → Si 吸收弱，几乎不发光
+
+**Direct** gap: GaN, for light-emitting diodes
+= **直接**（direct）带隙：GaN，用来做发光二极管
+
+Si jumps vertically only from 3.4 eV on: there strong absorption begins
+= Si 从 3.4 eV 起才能竖直跃迁：强吸收从那里开始
+
+energy (eV)
+= 能量（eV）
+
+filled bands
+= 填满的能带
+
+empty bands
+= 空的能带
+
+gap 0.61 eV
+= 带隙 0.61 eV
+
+Why is the gap too small?
+= 带隙为什么太小？
+
+Gap (eV)
+= 带隙（eV）
+
+Black phosphorus
+= 黑磷
+
+0 (a metal!)
+= 0（成了金属！）
+
+Bands have the right shape, only the distance is wrong: PBE 30–50% too small, a lower limit
+= 能带形状对，只有间距错：PBE 小 30–50%，是下限
+
+An orbital gap ≠ removing minus adding an electron (Unit 5), and self-interaction makes it smaller still
+= 轨道能隙 ≠ 拿走和加上一个电子的能量差（第 5 单元），自相互作用又使它更小
+
+Screened hybrid
+= 屏蔽杂化泛函
+
+HSE06, 25% exact exchange at short range. 100 × the cost, right to 0.3 eV
+= HSE06，短程 25% 精确交换。贵 100 倍，准到 0.3 eV
+
+Removes and adds an electron directly. The reference, costs still more
+= 直接算拿走和加上一个电子。是参考标准，更贵
+
+What is the density of states?
+= 什么是态密度？
+
+**Density of states** (DOS): number of orbitals in each small interval of energy, for all \(\mathbf k\). Flat band = high peak, steep band = low plateau
+= **态密度**（density of states，DOS）：每个小能量区间里的轨道数，包括所有 \(\mathbf k\)。平的能带 = 高峰，陡的能带 = 低平台
+
+Split into atoms and orbitals: who makes the top of the filled bands, where the d orbitals lie
+= 拆成原子和轨道：谁构成满带的顶，d 轨道在哪里
+
+Completely flat band = localized orbital: 4f, 3d in an oxide, a defect
+= 完全平的能带 = 定域的轨道：4f、氧化物里的 3d、缺陷
+
+What is smearing?
+= 什么是展宽？
+
+Metal: filled at one k-point, empty at the next. In the SCF they change places without end
+= 金属：这个 k 点满，下一个空。在 SCF 里它们换来换去，没有尽头
+
+**Smearing**: orbitals near the Fermi level partly filled, as if hot. 0.05–0.1 eV, then the energy is corrected back to zero width
+= **展宽**（smearing）：费米能级附近的轨道部分填充，好像很热。0.05–0.1 eV，再把能量校正回零宽度
+
+Which absorber for a solar cell?
+= 太阳能电池选哪种吸光材料？
+
+Best gap 1.1–1.5 eV. PBE gives A 0.9 direct, B 1.3 indirect, C 0.2 direct. Real + 0.6–1 → A 1.6, B 2.0, C 0.9
+= 最好的带隙 1.1–1.5 eV。PBE 给出 A 0.9 直接，B 1.3 间接，C 0.2 直接。实际 + 0.6–1 → A 1.6，B 2.0，C 0.9
+
+B absorbs weakly, needs a thick layer → A and C. Then HSE06, hull, band edges
+= B 吸收弱，需要厚层 → 选 A 和 C。然后 HSE06、凸包、带边
+
+One family: three oxides with 1.8, 2.1, 2.6, the first measured 3.0 → × 1.67 or + 1.2: 3.3–3.5 and 3.8–4.3
+= 同一族：三种氧化物 1.8、2.1、2.6，第一种实测 3.0 → × 1.67 或 + 1.2：3.3–3.5 和 3.8–4.3
+
+Gap in a database ≠ gap of the material: most are PBE
+= 数据库里的带隙 ≠ 材料的带隙：多数是 PBE
+
++ 0.6 for everything ≠ right: the error grows with the gap, most for oxides with d electrons
+= 一律 + 0.6 ≠ 正确：误差随带隙增大，带 d 电子的氧化物最大
+
+Gap zero ≠ metal: with PBE it can be a semiconductor
+= 带隙为零 ≠ 金属：用 PBE 时可能是半导体
+
+Trust the shape of the bands from PBE, not the size of the gap.
+= 相信 PBE 的能带形状，不要相信带隙的大小。
+
+// ---------- Functionals for solids ----------
+
+Functionals for solids
+= 适合固体的泛函
+
+and the problem of d electrons
+= 以及 d 电子的难题
+
+Which one for what?
+= 什么用哪个？
+
+For
+= 用于
+
+Functional
+= 泛函
+
+Structures and energies in general
+= 一般的结构和能量
+
+PBE-D3, r2SCAN
+= PBE-D3、r2SCAN
+
+Lattice constants, phonons
+= 晶格常数、声子
+
+PBEsol, r2SCAN
+= PBEsol、r2SCAN
+
+Layers, pores, molecular crystals
+= 层状、多孔、分子晶体
+
+PBE-D3, PBE-D4, r2SCAN + dispersion
+= PBE-D3、PBE-D4、r2SCAN + 色散
+
+Adsorption on metals
+= 金属上的吸附
+
+RPBE, BEEF-vdW, PBE-D3 (Unit 14)
+= RPBE、BEEF-vdW、PBE-D3（第 14 单元）
+
+Band gaps
+= 带隙
+
+HSE06, GW
+= HSE06、GW
+
+Oxides with 3d or 4f electrons
+= 带 3d 或 4f 电子的氧化物
+
+PBE+U, r2SCAN, HSE06
+= PBE+U、r2SCAN、HSE06
+
+Little exact exchange here: 100 × the cost, because plane waves reach everywhere and nothing can be skipped
+= 这里很少用精确交换：贵 100 倍，因为平面波到处都是，什么都不能跳过
+
+In metals it even harms: the other electrons screen the interaction
+= 在金属里它甚至有害：其他电子会屏蔽相互作用
+
+What does +U do?
+= +U 有什么用？
+
+NiO is an insulator (4 eV), PBE makes it almost a metal: the delocalization error spreads the 3d electrons
+= NiO 是绝缘体（4 eV），PBE 说它近乎金属：离域误差把 3d 电子摊开
+
+Penalty: zero for an empty or full d orbital, largest for a half filled one → electrons must decide
+= 惩罚项：d 轨道全空或全满时为零，半满时最大 → 电子必须作出决定
+
+\(U\) = 2–6 eV for 3d metals, depends on element, oxidation state and program → always report it
+= 3d 金属的 \(U\) = 2–6 eV，取决于元素、氧化态和程序 → 一定要写明
+
+filling of a d orbital, <tspan font-style="italic">n</tspan>
+= d 轨道的填充数 <tspan font-style="italic">n</tspan>
+
+extra energy
+= 额外的能量
+
+half filled: punished
+= 半满：受罚
+
+empty
+= 全空
+
+full
+= 全满
+
+\(E_{\mathrm{DFT}+U}=E_{\mathrm{DFT}}+\frac U2\sum_m n_m(1-n_m)\), \(n_m\) = filling of d orbital \(m\)
+= \(E_{\mathrm{DFT}+U}=E_{\mathrm{DFT}}+\frac U2\sum_m n_m(1-n_m)\)，\(n_m\) = 第 \(m\) 个 d 轨道的填充数
+
+For 3d and 4f: {MnO2}, {CeO2} with a vacancy. Not for Si or Al, only s and p
+= 用于 3d 和 4f：{MnO2}、带空位的 {CeO2}。Si、Al 不用，只有 s 和 p
+
+Never compare different \(U\): {Fe2O3} with 4 and Fe with 0 are two methods
+= 不要比较不同的 \(U\)：{Fe2O3} 用 4，Fe 用 0，是两种方法
+
+What else should I know?
+= 还要知道什么？
+
+Magnets (oxides of Fe, Co, Ni, Mn): spins all parallel, in alternating planes or others. Each pattern is a solution → several starts, keep the lowest
+= 磁性材料（Fe、Co、Ni、Mn 的氧化物）：自旋全平行、逐层交替或别的。每种排法都是一个解 → 多个起点，留最低的
+
+A pattern may need a larger cell. Spins forgotten → lattice constant and energies wrong
+= 有的排法要更大的晶胞。忘了自旋 → 晶格常数和能量都错
+
+**Materials Project**, **OQMD**, **AFLOW**: over 100,000 crystals, mostly PBE or PBE+U. Look there first: good starting structures and settings
+= **Materials Project**、**OQMD**、**AFLOW**：超过 100,000 种晶体，多为 PBE 或 PBE+U。先查一查：好的起始结构和设置
+
+{CO2} in a framework with Cu(II) pairs
+= 含 Cu(II) 对的框架里的 {CO2}
+
+Measured structure without solvent (CoRE MOF), PBE-D3 or r2SCAN-D4. Cell 26 Å → Γ alone
+= 实测结构去掉溶剂（CoRE MOF），PBE-D3 或 r2SCAN-D4。晶胞 26 Å → 只用 Γ
+
+Spins start at + 1 and − 1 (antiferromagnetic pair). Test \(U\) = 4 eV: under 1 kcal/mol, leave it out
+= 自旋从 + 1 和 − 1 开始（反铁磁对）。试 \(U\) = 4 eV：影响小于 1 kcal/mol 就不用
+
+Check with a cluster and a hybrid (Unit 16)
+= 用团簇和杂化泛函检查（第 16 单元）
+
+\(U\) ≠ method for gaps: it moves only d and f states
+= \(U\) ≠ 算带隙的方法：它只移动 d 和 f 态
+
+Larger \(U\) ≠ better: electrons too localized, reaction energies worse
+= \(U\) 越大 ≠ 越好：电子太定域，反应能更差
+
+Old ≠ obsolete: nobody's errors are known as well as those of PBE
+= 老 ≠ 过时：没有谁的误差像 PBE 的那样为人熟知
+
+PBE with dispersion first, +U for d and f electrons, HSE06 for the gap.
+= 先用 PBE 加色散，d 和 f 电子加 +U，带隙用 HSE06。
+
+// ---------- Lab 13: Silicon ----------
+
+Lab 13: Silicon
+= 实验 13：硅
+
+`lab13_silicon.py` · about 10 minutes, environment “solids”
+= `lab13_silicon.py` · 大约 10 分钟，环境“solids”
+
+What does the program need?
+= 程序需要什么？
+
+`lab13_silicon.py`, 10 min: two atoms and the three settings, cutoff, functional, k-points
+= `lab13_silicon.py`，10 分钟：两个原子和三个设置，截断能、泛函、k 点
+
+What comes out?
+= 结果是什么？
+
+Mesh
+= 网格
+
+Error (meV per atom)
+= 误差（meV/原子）
+
+Against 8 × 8 × 8, each step 3–9 × better. 64 atoms: cell four times as long → 2 × 2 × 2
+= 和 8 × 8 × 8 相比，每一步好 3–9 倍。64 个原子：晶胞长四倍 → 2 × 2 × 2
+
+Cutoff: all errors positive, more waves can only lower the energy. From 300 eV on under 1 meV
+= 截断能：误差全为正，波越多能量只会越低。300 eV 起变化小于 1 meV
+
+Bands: indirect gap 0.61 eV, measured 1.17. Light alone needs 2.55, in reality 3.4
+= 能带：间接带隙 0.61 eV，实测 1.17。单靠光要 2.55，实际 3.4
+
+What does Quantum ESPRESSO need?
+= Quantum ESPRESSO 要什么？
+
+Lattice constant in bohr
+= 晶格常数，单位 bohr
+
+Cutoff in rydberg, × 13.6 = 544 eV
+= 截断能，单位里德伯，× 13.6 = 544 eV
+
+Mass and the file with the pseudopotential
+= 质量和赝势文件
+
+5.431 Å measured ≠ 5.421 in the table: atoms vibrate even at 0 K, the calculation holds them still
+= 实测 5.431 Å ≠ 表里的 5.421：原子在 0 K 也振动，计算里它们不动
+
+Gap wrong ≠ density wrong: density, lattice constant and shape of the bands are good
+= 带隙错 ≠ 密度错：密度、晶格常数和能带形状都好
+
+Two atoms, three settings, four studies.
+= 两个原子，三个设置，四项测试。

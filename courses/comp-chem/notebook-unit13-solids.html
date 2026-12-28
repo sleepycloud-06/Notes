@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en" data-seal="计">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comp Chem, Unit 13: Crystals and Bands (notebook)</title>
+<script src="../../assets/theme.js"></script>
+<link rel="stylesheet" href="../../assets/note.css">
+<script src="../../assets/note.js" defer></script>
+</head>
+<body>
+<div class="shell"><main><script type="text/note">
+---
+title: Unit 13: Crystals and Bands
+kicker: Comp Chem · Notebook · Unit 13
+lead: A crystal is a giant molecule that repeats, so one cell with some k-points is enough. Three settings decide about the quality: k-points, cutoff and core. PBE makes crystals about 1% too large and gaps 30 to 50% too small.
+---
+
+# From a molecule to a crystal | how levels become bands
+
+## What is a band?
+- Ring of H atoms: 2 atoms give 2 orbitals, 6 give 6, like the π orbitals of benzene
+- More atoms: levels move together, the lowest and the highest hardly change → they fill an interval = **band**
+- Nothing new, only the orbitals of a very large molecule
+
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="220" viewBox="0 0 480 220" role="img" aria-label="Energy levels of hydrogen atoms in a ring: 2, 4, 6, 12 atoms and infinitely many. The levels fill an interval, the band" font-size="13.5" fill="var(--ink)"><path d="M45 150L67 150" fill="none" stroke="var(--move)" stroke-width="2.4" stroke-linejoin="round"/><path d="M45 66L67 66" fill="none" stroke="var(--move)" stroke-width="2.4" stroke-linejoin="round"/><text x="56" y="212" text-anchor="middle" font-size="13">2 atoms</text><path d="M119 192L141 192" fill="none" stroke="var(--move)" stroke-width="2.4" stroke-linejoin="round"/><path d="M106 108L128 108" fill="none" stroke="var(--move)" stroke-width="2.4" stroke-linejoin="round"/><path d="M132 108L154 108" fill="none" stroke="var(--move)" stroke-width="2.4" stroke-linejoin="round"/><path d="M119 24L141 24" fill="none" stroke="var(--move)" stroke-width="2.4" stroke-linejoin="round"/><text x="130" y="212" text-anchor="middle" font-size="13">4 atoms</text><path d="M193 192L215 192" fill="none" stroke="var(--move)" stroke-width="2.4" stroke-linejoin="round"/><path d="M180 150L202 150" fill="none" stroke="var(--move)" stroke-width="2.4" stroke-linejoin="round"/><path d="M206 150L228 150" fill="none" stroke="var(--move)" stroke-width="2.4" stroke-linejoin="round"/><path d="M180 66L202 66" fill="none" stroke="var(--move)" stroke-width="2.4" stroke-linejoin="round"/><path d="M206 66L228 66" fill="none" stroke="var(--move)" stroke-width="2.4" stroke-linejoin="round"/><path d="M193 24L215 24" fill="none" stroke="var(--move)" stroke-width="2.4" stroke-linejoin="round"/><text x="204" y="212" text-anchor="middle" font-size="13">6 atoms</text><path d="M267 192L289 192" fill="none" stroke="var(--move)" stroke-width="2.4" stroke-linejoin="round"/><path d="M254 180.7L276 180.7" fill="none" stroke="var(--move)" stroke-width="2.4" stroke-linejoin="round"/><path d="M280 180.7L302 180.7" fill="none" stroke="var(--move)" stroke-width="2.4" stroke-linejoin="round"/><path d="M254 150L276 150" fill="none" stroke="var(--move)" stroke-width="2.4" stroke-linejoin="round"/><path d="M280 150L302 150" fill="none" stroke="var(--move)" stroke-width="2.4" stroke-linejoin="round"/><path d="M254 108L276 108" fill="none" stroke="var(--move)" stroke-width="2.4" stroke-linejoin="round"/><path d="M280 108L302 108" fill="none" stroke="var(--move)" stroke-width="2.4" stroke-linejoin="round"/><path d="M254 66L276 66" fill="none" stroke="var(--move)" stroke-width="2.4" stroke-linejoin="round"/><path d="M280 66L302 66" fill="none" stroke="var(--move)" stroke-width="2.4" stroke-linejoin="round"/><path d="M254 35.3L276 35.3" fill="none" stroke="var(--move)" stroke-width="2.4" stroke-linejoin="round"/><path d="M280 35.3L302 35.3" fill="none" stroke="var(--move)" stroke-width="2.4" stroke-linejoin="round"/><path d="M267 24L289 24" fill="none" stroke="var(--move)" stroke-width="2.4" stroke-linejoin="round"/><text x="278" y="212" text-anchor="middle" font-size="13">12 atoms</text><rect x="338" y="24" width="60" height="168" rx="2" fill="var(--move)" stroke="var(--move)" stroke-width="1.6" fill-opacity="0.25"/><text x="368" y="212" text-anchor="middle" font-size="13">very many</text><text x="368" y="113" text-anchor="middle">band</text><path d="M16 196L16 19.6" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><path d="M16 14L18.9 21L13.1 21Z" fill="var(--ink)"/><text x="24" y="14" fill="var(--muted)" font-size="13">energy</text><text x="404" y="36.5" fill="var(--muted)" font-size="12.5">antibonding</text><text x="404" y="196" fill="var(--muted)" font-size="12.5">bonding</text></svg>
+
+## What does \(k\) mean?
+- All atoms are equal, so only the **phase** (sign or angle) can change from one to the next
+!copy \(\psi_k=\sum_n e^{ikna}\,\chi_n\)
+- \(\chi_n\) = orbital of atom \(n\), \(a\) = distance of neighbors, \(k\) = how quickly the phase turns
+- \(k=0\): all signs equal, bonding, lowest. \(k=\pi/a\): signs alternate, antibonding, highest
+- p orbitals along the chain: the other way round, at \(k=0\) plus meets minus
+
+<svg xmlns="http://www.w3.org/2000/svg" width="446" height="168" viewBox="0 0 446 168" role="img" aria-label="Chain of s orbitals at k = 0, all with the same sign, and at *k* = π/*a*, with alternating signs" font-size="13.5" fill="var(--ink)"><circle cx="104" cy="44" r="17" fill="var(--move)" stroke="var(--move)" stroke-width="1.8"/><text x="104" y="49" text-anchor="middle" fill="var(--surface)" font-size="15" font-weight="700">+</text><circle cx="150" cy="44" r="17" fill="var(--move)" stroke="var(--move)" stroke-width="1.8"/><text x="150" y="49" text-anchor="middle" fill="var(--surface)" font-size="15" font-weight="700">+</text><circle cx="196" cy="44" r="17" fill="var(--move)" stroke="var(--move)" stroke-width="1.8"/><text x="196" y="49" text-anchor="middle" fill="var(--surface)" font-size="15" font-weight="700">+</text><circle cx="242" cy="44" r="17" fill="var(--move)" stroke="var(--move)" stroke-width="1.8"/><text x="242" y="49" text-anchor="middle" fill="var(--surface)" font-size="15" font-weight="700">+</text><circle cx="288" cy="44" r="17" fill="var(--move)" stroke="var(--move)" stroke-width="1.8"/><text x="288" y="49" text-anchor="middle" fill="var(--surface)" font-size="15" font-weight="700">+</text><circle cx="334" cy="44" r="17" fill="var(--move)" stroke="var(--move)" stroke-width="1.8"/><text x="334" y="49" text-anchor="middle" fill="var(--surface)" font-size="15" font-weight="700">+</text><circle cx="380" cy="44" r="17" fill="var(--move)" stroke="var(--move)" stroke-width="1.8"/><text x="380" y="49" text-anchor="middle" fill="var(--surface)" font-size="15" font-weight="700">+</text><text x="16" y="49"><tspan font-style="italic">k</tspan> = 0</text><text x="242" y="80" text-anchor="middle" fill="var(--muted)" font-size="13">all neighbors bonding: lowest energy</text><circle cx="104" cy="118" r="17" fill="var(--move)" stroke="var(--move)" stroke-width="1.8"/><text x="104" y="123" text-anchor="middle" fill="var(--surface)" font-size="15" font-weight="700">+</text><circle cx="150" cy="118" r="17" fill="var(--surface)" stroke="var(--move)" stroke-width="1.8"/><text x="150" y="123" text-anchor="middle" fill="var(--move)" font-size="15" font-weight="700">−</text><circle cx="196" cy="118" r="17" fill="var(--move)" stroke="var(--move)" stroke-width="1.8"/><text x="196" y="123" text-anchor="middle" fill="var(--surface)" font-size="15" font-weight="700">+</text><circle cx="242" cy="118" r="17" fill="var(--surface)" stroke="var(--move)" stroke-width="1.8"/><text x="242" y="123" text-anchor="middle" fill="var(--move)" font-size="15" font-weight="700">−</text><circle cx="288" cy="118" r="17" fill="var(--move)" stroke="var(--move)" stroke-width="1.8"/><text x="288" y="123" text-anchor="middle" fill="var(--surface)" font-size="15" font-weight="700">+</text><circle cx="334" cy="118" r="17" fill="var(--surface)" stroke="var(--move)" stroke-width="1.8"/><text x="334" y="123" text-anchor="middle" fill="var(--move)" font-size="15" font-weight="700">−</text><circle cx="380" cy="118" r="17" fill="var(--move)" stroke="var(--move)" stroke-width="1.8"/><text x="380" y="123" text-anchor="middle" fill="var(--surface)" font-size="15" font-weight="700">+</text><text x="16" y="123"><tspan font-style="italic">k</tspan> = π/<tspan font-style="italic">a</tspan></text><text x="242" y="154" text-anchor="middle" fill="var(--muted)" font-size="13">all neighbors antibonding: highest energy</text></svg>
+
+!eq \(E(k)=\alpha+2\beta\cos(ka)\)
+- This curve is the **band structure**, width \(4|\beta|\). Wide = good overlap, mobile electrons. Flat = isolated atoms: in a molecular crystal (0.1 eV) electrons only hop
+
+## Why is one cell enough?
+- **Bloch's theorem**: orbital = function with the period of the crystal × phase \(e^{i\mathbf k\cdot\mathbf r}\) → only one unit cell, once for each \(\mathbf k\)
+- **Brillouin zone** = all different \(\mathbf k\). Center Γ, special points on the surface X, L
+- Γ alone gives a poor energy: only the orbitals in phase from cell to cell, not the rest of the band
+
+## Metal or insulator?
+Metal :: Band partly filled. Empty levels right above → the smallest field moves electrons. Energy of the last one = **Fermi level**
+Semiconductor :: Bands full or empty, small **band gap** (Si 1.1 eV): heat lifts a few electrons
+Insulator :: Large gap (diamond 5.5 eV)
+
+<svg xmlns="http://www.w3.org/2000/svg" width="446" height="196" viewBox="0 0 446 196" role="img" aria-label="Filling of bands: metal with a half-filled band, semiconductor with a small gap, insulator with a large gap" font-size="13.5" fill="var(--ink)"><rect x="44" y="60" width="72" height="90" rx="2" fill="none" stroke="var(--ink)" stroke-width="1.4"/><rect x="44" y="105" width="72" height="45" rx="2" fill="var(--move)" fill-opacity="0.4"/><path d="M34 105L126 105" fill="none" stroke="var(--arrow)" stroke-width="1.6" stroke-dasharray="5 4" stroke-linejoin="round"/><text x="132" y="101" fill="var(--arrow)" font-size="12.8">Fermi level</text><rect x="212" y="104" width="72" height="46" rx="2" fill="none" stroke="var(--ink)" stroke-width="1.4"/><rect x="212" y="104" width="72" height="46" rx="2" fill="var(--move)" fill-opacity="0.4"/><rect x="212" y="44" width="72" height="40" rx="2" fill="none" stroke="var(--ink)" stroke-width="1.4"/><path d="M248 98.2L248 89.8" fill="none" stroke="var(--kaki)" stroke-width="1.5" stroke-linejoin="round"/><path d="M248 85L250.5 91L245.5 91Z" fill="var(--kaki)"/><path d="M248 103L245.5 97L250.5 97Z" fill="var(--kaki)"/><text x="292" y="98" fill="var(--kaki)" font-size="13">1 eV</text><rect x="340" y="116" width="72" height="34" rx="2" fill="none" stroke="var(--ink)" stroke-width="1.4"/><rect x="340" y="116" width="72" height="34" rx="2" fill="var(--move)" fill-opacity="0.4"/><rect x="340" y="28" width="72" height="28" rx="2" fill="none" stroke="var(--ink)" stroke-width="1.4"/><path d="M376 110.2L376 61.8" fill="none" stroke="var(--kaki)" stroke-width="1.5" stroke-linejoin="round"/><path d="M376 57L378.5 63L373.5 63Z" fill="var(--kaki)"/><path d="M376 115L373.5 109L378.5 109Z" fill="var(--kaki)"/><text x="384" y="90" fill="var(--kaki)" font-size="13">5 eV</text><text x="80" y="176" text-anchor="middle" font-size="13.2" font-weight="700">metal</text><text x="248" y="176" text-anchor="middle" font-size="13.2" font-weight="700">semiconductor</text><text x="376" y="176" text-anchor="middle" font-size="13.2" font-weight="700">insulator</text></svg>
+
+- Two electrons per band and cell. Odd number per cell → half-filled → metal: Na (1). Si (8): four full bands
+- Mg (2) is a metal, too: its s and p bands overlap. The rule gives the possibility, the calculation the overlap
+- **Peierls' theorem**: a chain of H breaks into {H2} pairs, which opens a gap and lowers the energy. So polyacetylene has single and double bonds in turn
+
+## Don't mix up
+- \(k\) ≠ position: it labels an orbital, like a quantum number, and each orbital covers the whole crystal
+- Band structure ≠ energy against distance: the axis is a path through the Brillouin zone
+- Bands ≠ only physics: draw the orbitals at bottom and top, and ask whether they bond
+
+!sum A band is a set of molecular orbitals, numbered by \(k\). Partly filled means metal.
+
+# Three settings of every solid | k-points, cutoff, and the core
+
+## How many k-points?
+- Energy = average over the Brillouin zone, taken on a regular mesh
+- Si with one point: 8.5 eV per atom wrong, more than all that holds the crystal together (4.6)
+- 6 × 6 × 6: 10 meV, and most of it cancels between similar crystals
+- Metals need more: the Fermi level cuts through a band, and its edge must be found
+
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="236" viewBox="0 0 440 236" role="img" aria-label="Error of the energy of silicon for different meshes of k-points, on a logarithmic scale: from 8500 to 10 meV per atom" font-size="13.5" fill="var(--ink)"><path d="M62 171.6H424" fill="none" stroke="var(--muted)" stroke-width="0.7" stroke-linejoin="round" opacity="0.35"/><text x="55" y="176" text-anchor="end" fill="var(--muted)" font-size="12.5">10</text><path d="M62 125.6H424" fill="none" stroke="var(--muted)" stroke-width="0.7" stroke-linejoin="round" opacity="0.35"/><text x="55" y="130" text-anchor="end" fill="var(--muted)" font-size="12.5">100</text><path d="M62 79.5H424" fill="none" stroke="var(--muted)" stroke-width="0.7" stroke-linejoin="round" opacity="0.35"/><text x="55" y="83.9" text-anchor="end" fill="var(--muted)" font-size="12.5">1000</text><path d="M62 33.5H424" fill="none" stroke="var(--muted)" stroke-width="0.7" stroke-linejoin="round" opacity="0.35"/><text x="55" y="37.9" text-anchor="end" fill="var(--muted)" font-size="12.5">10,000</text><path d="M98.2 190L98.2 194" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linejoin="round"/><text x="98.2" y="207" text-anchor="middle" fill="var(--muted)" font-size="12.5">1 × 1 × 1</text><path d="M170.6 190L170.6 194" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linejoin="round"/><text x="170.6" y="207" text-anchor="middle" fill="var(--muted)" font-size="12.5">2 × 2 × 2</text><path d="M243 190L243 194" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linejoin="round"/><text x="243" y="207" text-anchor="middle" fill="var(--muted)" font-size="12.5">3 × 3 × 3</text><path d="M315.4 190L315.4 194" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linejoin="round"/><text x="315.4" y="207" text-anchor="middle" fill="var(--muted)" font-size="12.5">4 × 4 × 4</text><path d="M387.8 190L387.8 194" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linejoin="round"/><text x="387.8" y="207" text-anchor="middle" fill="var(--muted)" font-size="12.5">6 × 6 × 6</text><path d="M62 16V190H424" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><text x="243" y="229" text-anchor="middle" fill="var(--muted)" font-size="13">mesh of k-points</text><text x="60" y="11" fill="var(--muted)" font-size="13">error (meV per atom)</text><path d="M98.2 36.7L170.6 74.6L243 103L315.4 127.1L387.8 171.4" fill="none" stroke="var(--move)" stroke-width="2.1" stroke-linejoin="round"/><circle cx="98.2" cy="36.7" r="4.8" fill="var(--move)" stroke="var(--surface)" stroke-width="1.6"/><circle cx="170.6" cy="74.6" r="4.8" fill="var(--move)" stroke="var(--surface)" stroke-width="1.6"/><circle cx="243" cy="103" r="4.8" fill="var(--move)" stroke="var(--surface)" stroke-width="1.6"/><circle cx="315.4" cy="127.1" r="4.8" fill="var(--move)" stroke="var(--surface)" stroke-width="1.6"/><circle cx="387.8" cy="171.4" r="4.8" fill="var(--move)" stroke="var(--surface)" stroke-width="1.6"/></svg>
+
+!copy Length of the cell × number of points = 25–30 Å for insulators, 40–60 Å for metals
+- Si, 3.84 Å: 6 to 8. Cell twice as long → half the points, because k-space is inverse to real space
+- Supercell 2 × 2 × 2: 8 × fewer points, 8 × more electrons. Cost grows with their third power → far more expensive
+- Slab: one point across the surface. Empty space → no overlap → flat band
+
+## What is the cutoff?
+- **Plane waves** \(e^{i\mathbf G\cdot\mathbf r}\) already have the period of the crystal. Add them from long to short
+- **Cutoff** = highest kinetic energy, there you stop
+- One number for the quality, belongs to no atom → nothing borrowed, no counterpoise, simple forces
+- But fills empty space, too: a molecule in a large box is expensive
+
+<svg xmlns="http://www.w3.org/2000/svg" width="446" height="172" viewBox="0 0 446 172" role="img" aria-label="Plane waves in a cell: long waves have low kinetic energy, short waves high energy; the cutoff decides where to stop" font-size="13.5" fill="var(--ink)"><path d="M30 26L31.4 25.6L32.8 25.1L34.2 24.7L35.5 24.3L36.9 23.8L38.3 23.4L39.7 23L41.1 22.6L42.5 22.2L43.8 21.8L45.2 21.4L46.6 21L48 20.6L49.4 20.2L50.8 19.9L52.1 19.5L53.5 19.2L54.9 18.8L56.3 18.5L57.7 18.2L59.1 17.9L60.4 17.6L61.8 17.3L63.2 17.1L64.6 16.8L66 16.6L67.4 16.4L68.7 16.2L70.1 16L71.5 15.8L72.9 15.7L74.3 15.5L75.7 15.4L77 15.3L78.4 15.2L79.8 15.1L81.2 15.1L82.6 15L84 15L85.3 15L86.7 15L88.1 15L89.5 15.1L90.9 15.2L92.3 15.2L93.6 15.3L95 15.4L96.4 15.6L97.8 15.7L99.2 15.9L100.6 16.1L101.9 16.3L103.3 16.5L104.7 16.7L106.1 16.9L107.5 17.2L108.9 17.5L110.3 17.7L111.6 18L113 18.3L114.4 18.7L115.8 19L117.2 19.3L118.6 19.7L119.9 20L121.3 20.4L122.7 20.8L124.1 21.2L125.5 21.6L126.9 22L128.2 22.4L129.6 22.8L131 23.2L132.4 23.6L133.8 24.1L135.2 24.5L136.5 24.9L137.9 25.3L139.3 25.8L140.7 26.2L142.1 26.7L143.5 27.1L144.8 27.5L146.2 27.9L147.6 28.4L149 28.8L150.4 29.2L151.8 29.6L153.1 30L154.5 30.4L155.9 30.8L157.3 31.2L158.7 31.6L160.1 32L161.4 32.3L162.8 32.7L164.2 33L165.6 33.3L167 33.7L168.4 34L169.7 34.3L171.1 34.5L172.5 34.8L173.9 35.1L175.3 35.3L176.7 35.5L178.1 35.7L179.4 35.9L180.8 36.1L182.2 36.3L183.6 36.4L185 36.6L186.4 36.7L187.7 36.8L189.1 36.8L190.5 36.9L191.9 37L193.3 37L194.7 37L196 37L197.4 37L198.8 36.9L200.2 36.9L201.6 36.8L203 36.7L204.3 36.6L205.7 36.5L207.1 36.3L208.5 36.2L209.9 36L211.3 35.8L212.6 35.6L214 35.4L215.4 35.2L216.8 34.9L218.2 34.7L219.6 34.4L220.9 34.1L222.3 33.8L223.7 33.5L225.1 33.2L226.5 32.8L227.9 32.5L229.2 32.1L230.6 31.8L232 31.4L233.4 31L234.8 30.6L236.2 30.2L237.5 29.8L238.9 29.4L240.3 29L241.7 28.6L243.1 28.2L244.5 27.7L245.8 27.3L247.2 26.9L248.6 26.4L250 26" fill="none" stroke="var(--move)" stroke-width="1.9" stroke-linejoin="round"/><text x="262" y="31" fill="var(--muted)" font-size="13">long wave, low energy</text><path d="M30 64L31.4 63.1L32.8 62.3L34.2 61.4L35.5 60.6L36.9 59.8L38.3 59L39.7 58.2L41.1 57.5L42.5 56.8L43.8 56.2L45.2 55.6L46.6 55.1L48 54.6L49.4 54.2L50.8 53.8L52.1 53.5L53.5 53.3L54.9 53.1L56.3 53L57.7 53L59.1 53L60.4 53.2L61.8 53.3L63.2 53.6L64.6 53.9L66 54.3L67.4 54.7L68.7 55.2L70.1 55.7L71.5 56.3L72.9 57L74.3 57.7L75.7 58.4L77 59.2L78.4 60L79.8 60.8L81.2 61.6L82.6 62.5L84 63.3L85.3 64.2L86.7 65.1L88.1 65.9L89.5 66.8L90.9 67.6L92.3 68.4L93.6 69.2L95 70L96.4 70.7L97.8 71.3L99.2 72L100.6 72.5L101.9 73.1L103.3 73.5L104.7 73.9L106.1 74.3L107.5 74.6L108.9 74.8L110.3 74.9L111.6 75L113 75L114.4 74.9L115.8 74.8L117.2 74.6L118.6 74.3L119.9 74L121.3 73.6L122.7 73.2L124.1 72.7L125.5 72.1L126.9 71.5L128.2 70.8L129.6 70.1L131 69.4L132.4 68.6L133.8 67.8L135.2 67L136.5 66.2L137.9 65.3L139.3 64.4L140.7 63.6L142.1 62.7L143.5 61.8L144.8 61L146.2 60.2L147.6 59.4L149 58.6L150.4 57.9L151.8 57.2L153.1 56.5L154.5 55.9L155.9 55.3L157.3 54.8L158.7 54.4L160.1 54L161.4 53.7L162.8 53.4L164.2 53.2L165.6 53.1L167 53L168.4 53L169.7 53.1L171.1 53.2L172.5 53.4L173.9 53.7L175.3 54.1L176.7 54.5L178.1 54.9L179.4 55.5L180.8 56L182.2 56.7L183.6 57.3L185 58L186.4 58.8L187.7 59.6L189.1 60.4L190.5 61.2L191.9 62.1L193.3 62.9L194.7 63.8L196 64.7L197.4 65.5L198.8 66.4L200.2 67.2L201.6 68L203 68.8L204.3 69.6L205.7 70.3L207.1 71L208.5 71.7L209.9 72.3L211.3 72.8L212.6 73.3L214 73.7L215.4 74.1L216.8 74.4L218.2 74.7L219.6 74.8L220.9 75L222.3 75L223.7 75L225.1 74.9L226.5 74.7L227.9 74.5L229.2 74.2L230.6 73.8L232 73.4L233.4 72.9L234.8 72.4L236.2 71.8L237.5 71.2L238.9 70.5L240.3 69.8L241.7 69L243.1 68.2L244.5 67.4L245.8 66.6L247.2 65.7L248.6 64.9L250 64" fill="none" stroke="var(--move)" stroke-width="1.9" stroke-linejoin="round"/><text x="262" y="69" fill="var(--muted)" font-size="13"></text><path d="M30 102L31.4 100.3L32.8 98.6L34.2 97L35.5 95.5L36.9 94.2L38.3 93.1L39.7 92.2L41.1 91.5L42.5 91.1L43.8 91L45.2 91.2L46.6 91.6L48 92.3L49.4 93.2L50.8 94.3L52.1 95.7L53.5 97.2L54.9 98.8L56.3 100.5L57.7 102.2L59.1 103.9L60.4 105.6L61.8 107.2L63.2 108.7L64.6 110L66 111.1L67.4 111.9L68.7 112.6L70.1 112.9L71.5 113L72.9 112.8L74.3 112.3L75.7 111.6L77 110.7L78.4 109.5L79.8 108.1L81.2 106.6L82.6 105L84 103.3L85.3 101.6L86.7 99.8L88.1 98.2L89.5 96.6L90.9 95.2L92.3 93.9L93.6 92.8L95 92L96.4 91.4L97.8 91.1L99.2 91L100.6 91.2L101.9 91.7L103.3 92.5L104.7 93.5L106.1 94.7L107.5 96L108.9 97.6L110.3 99.2L111.6 100.9L113 102.7L114.4 104.4L115.8 106L117.2 107.6L118.6 109L119.9 110.3L121.3 111.3L122.7 112.1L124.1 112.7L125.5 113L126.9 113L128.2 112.7L129.6 112.2L131 111.4L132.4 110.4L133.8 109.2L135.2 107.8L136.5 106.2L137.9 104.6L139.3 102.9L140.7 101.1L142.1 99.4L143.5 97.8L144.8 96.2L146.2 94.8L147.6 93.6L149 92.6L150.4 91.8L151.8 91.3L153.1 91L154.5 91L155.9 91.3L157.3 91.9L158.7 92.7L160.1 93.7L161.4 95L162.8 96.4L164.2 98L165.6 99.6L167 101.3L168.4 103.1L169.7 104.8L171.1 106.4L172.5 108L173.9 109.3L175.3 110.5L176.7 111.5L178.1 112.3L179.4 112.8L180.8 113L182.2 112.9L183.6 112.6L185 112L186.4 111.2L187.7 110.1L189.1 108.8L190.5 107.4L191.9 105.8L193.3 104.2L194.7 102.4L196 100.7L197.4 99L198.8 97.4L200.2 95.9L201.6 94.5L203 93.3L204.3 92.4L205.7 91.7L207.1 91.2L208.5 91L209.9 91.1L211.3 91.4L212.6 92.1L214 92.9L215.4 94L216.8 95.3L218.2 96.8L219.6 98.4L220.9 100.1L222.3 101.8L223.7 103.5L225.1 105.2L226.5 106.8L227.9 108.3L229.2 109.7L230.6 110.8L232 111.7L233.4 112.4L234.8 112.8L236.2 113L237.5 112.9L238.9 112.5L240.3 111.8L241.7 110.9L243.1 109.8L244.5 108.5L245.8 107L247.2 105.4L248.6 103.7L250 102" fill="none" stroke="var(--move)" stroke-width="1.9" stroke-linejoin="round"/><text x="262" y="107" fill="var(--muted)" font-size="13"></text><path d="M30 140L31.4 136.2L32.8 132.8L34.2 130.4L35.5 129.1L36.9 129.2L38.3 130.7L39.7 133.3L41.1 136.8L42.5 140.7L43.8 144.4L45.2 147.7L46.6 149.9L48 151L49.4 150.6L50.8 148.9L52.1 146.1L53.5 142.6L54.9 138.7L56.3 135L57.7 131.9L59.1 129.8L60.4 129L61.8 129.6L63.2 131.5L64.6 134.4L66 138.1L67.4 141.9L68.7 145.6L70.1 148.5L71.5 150.4L72.9 151L74.3 150.2L75.7 148.1L77 145L78.4 141.3L79.8 137.4L81.2 133.9L82.6 131.1L84 129.4L85.3 129L86.7 130.1L88.1 132.3L89.5 135.6L90.9 139.3L92.3 143.2L93.6 146.7L95 149.3L96.4 150.8L97.8 150.9L99.2 149.6L100.6 147.2L101.9 143.8L103.3 140L104.7 136.2L106.1 132.8L107.5 130.4L108.9 129.1L110.3 129.2L111.6 130.7L113 133.3L114.4 136.8L115.8 140.7L117.2 144.4L118.6 147.7L119.9 149.9L121.3 151L122.7 150.6L124.1 148.9L125.5 146.1L126.9 142.6L128.2 138.7L129.6 135L131 131.9L132.4 129.8L133.8 129L135.2 129.6L136.5 131.5L137.9 134.4L139.3 138.1L140.7 141.9L142.1 145.6L143.5 148.5L144.8 150.4L146.2 151L147.6 150.2L149 148.1L150.4 145L151.8 141.3L153.1 137.4L154.5 133.9L155.9 131.1L157.3 129.4L158.7 129L160.1 130.1L161.4 132.3L162.8 135.6L164.2 139.3L165.6 143.2L167 146.7L168.4 149.3L169.7 150.8L171.1 150.9L172.5 149.6L173.9 147.2L175.3 143.8L176.7 140L178.1 136.2L179.4 132.8L180.8 130.4L182.2 129.1L183.6 129.2L185 130.7L186.4 133.3L187.7 136.8L189.1 140.7L190.5 144.4L191.9 147.7L193.3 149.9L194.7 151L196 150.6L197.4 148.9L198.8 146.1L200.2 142.6L201.6 138.7L203 135L204.3 131.9L205.7 129.8L207.1 129L208.5 129.6L209.9 131.5L211.3 134.4L212.6 138.1L214 141.9L215.4 145.6L216.8 148.5L218.2 150.4L219.6 151L220.9 150.2L222.3 148.1L223.7 145L225.1 141.3L226.5 137.4L227.9 133.9L229.2 131.1L230.6 129.4L232 129L233.4 130.1L234.8 132.3L236.2 135.6L237.5 139.3L238.9 143.2L240.3 146.7L241.7 149.3L243.1 150.8L244.5 150.9L245.8 149.6L247.2 147.2L248.6 143.8L250 140" fill="none" stroke="var(--muted)" stroke-width="1.9" stroke-linejoin="round"/><text x="262" y="145" fill="var(--muted)" font-size="13">too short: above the cutoff</text><path d="M24 121L440 121" fill="none" stroke="var(--kaki)" stroke-width="1.6" stroke-dasharray="6 4" stroke-linejoin="round"/><text x="262" y="108" fill="var(--kaki)" font-size="13">cutoff, for example 400 eV</text><path d="M30 8L30 160" fill="none" stroke="var(--ink)" stroke-width="1.2" stroke-linejoin="round"/><path d="M250 8L250 160" fill="none" stroke="var(--ink)" stroke-width="1.2" stroke-linejoin="round"/><text x="140" y="170" text-anchor="middle" fill="var(--muted)" font-size="12.5">one cell</text></svg>
+
+| Cutoff (eV) | 150 | 200 | 250 | 300 | 400 |
+|---|---|---|---|---|---|
+| Error for Si (meV per atom) | 15.8 | 5.3 | 2.2 | 1.0 | 0.3 |
+- Si is smooth: 300 eV are enough. O, N and 3d metals have sharp orbitals: 400–600
+
+## What happens to the core?
+- Near a nucleus orbitals wiggle → gigantic number of waves. But the core does not bond, so:
+Pseudopotential :: Smooth potential for nucleus and core, as in Unit 4
+PAW (projector augmented waves) :: Smooth, but keeps the exact form in a small sphere. Standard in VASP, GPAW
+All-electron method (LAPW, FHI-aims) :: Everything. The reference
+- A potential belongs to its functional: none made for LDA with PBE, one version in the whole project
+
+## How do I test it?
+### Example: Rutile {TiO2}, 4.6 × 4.6 × 2.96 Å
+- 30/4.6 → 6, 30/2.96 → 10: about 6 × 6 × 10. Test 2 × 2 × 3 up to 8 × 8 × 12, and 300–700 eV because of O
+- Watch what you need (rutile against anatase), not the total energy: it converges much earlier
+- Cheapest setting within the limit (2 meV per formula unit), then the same for all calculations
+
+## Don't mix up
+- More k-points ≠ lower energy: an average can go up or down. A larger cutoff does lower it
+- Mesh of a paper ≠ yours: its cell may be ten times larger. Convert it
+- 300 and 500 eV: totals 4 eV apart, adsorption energies 0.03. No contradiction: the error cancels
+
+!sum Test k-points and cutoff on the difference you need, then never change them.
+
+# The size of a crystal | lattice constants
+
+## How do I find the size?
+- Energy for 5–7 cell lengths around the measured one → valley
+- Bottom = **lattice constant**, curvature = **bulk modulus** \(B\), the stiffness
+- Squeezing costs more than stretching → fit Birch–Murnaghan, not a parabola
+- 100 GPa: a pressure of 1 GPa (10,000 atm) takes off 1% of the volume
+
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="250" viewBox="0 0 440 250" role="img" aria-label="Energy of silicon against the lattice constant with LDA and PBE: the bottom of the LDA curve lies at 5.408, that of PBE at 5.477 ångström, the measured value at 5.421" font-size="13.5" fill="var(--ink)"><path d="M56 198H424" fill="none" stroke="var(--muted)" stroke-width="0.7" stroke-linejoin="round" opacity="0.35"/><text x="49" y="202.4" text-anchor="end" fill="var(--muted)" font-size="12.5">0</text><path d="M56 138.4H424" fill="none" stroke="var(--muted)" stroke-width="0.7" stroke-linejoin="round" opacity="0.35"/><text x="49" y="142.8" text-anchor="end" fill="var(--muted)" font-size="12.5">40</text><path d="M56 78.7H424" fill="none" stroke="var(--muted)" stroke-width="0.7" stroke-linejoin="round" opacity="0.35"/><text x="49" y="83.1" text-anchor="end" fill="var(--muted)" font-size="12.5">80</text><path d="M85.8 204L85.8 208" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linejoin="round"/><text x="85.8" y="221" text-anchor="middle" fill="var(--muted)" font-size="12.5">5.3</text><path d="M185.3 204L185.3 208" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linejoin="round"/><text x="185.3" y="221" text-anchor="middle" fill="var(--muted)" font-size="12.5">5.4</text><path d="M284.8 204L284.8 208" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linejoin="round"/><text x="284.8" y="221" text-anchor="middle" fill="var(--muted)" font-size="12.5">5.5</text><path d="M384.2 204L384.2 208" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linejoin="round"/><text x="384.2" y="221" text-anchor="middle" fill="var(--muted)" font-size="12.5">5.6</text><path d="M56 16V204H424" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><text x="240" y="243" text-anchor="middle" fill="var(--muted)" font-size="13">lattice constant (Å)</text><text x="54" y="11" fill="var(--muted)" font-size="13">energy above the minimum (meV per cell)</text><path d="M206.2 22L206.2 204" fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="6 4" stroke-linejoin="round"/><text x="212.2" y="31" fill="var(--muted)" font-size="12.5">measured</text><path d="M56 84.3C56.9 85.8 59.6 90.4 61.3 93.3 63.1 96.3 64.9 99.1 66.7 101.9 68.4 104.8 70.2 107.5 72 110.2 73.8 112.8 75.6 115.4 77.3 118 79.1 120.5 80.9 123 82.7 125.4 84.4 127.8 86.2 130.2 88 132.5 89.8 134.8 91.6 137 93.3 139.1 95.1 141.3 96.9 143.4 98.7 145.4 100.4 147.5 102.2 149.4 104 151.3 105.8 153.3 107.6 155.1 109.3 156.9 111.1 158.7 112.9 160.4 114.7 162.1 116.4 163.7 118.2 165.3 120 166.9 121.8 168.4 123.6 169.9 125.3 171.3 127.1 172.8 128.9 174.1 130.7 175.4 132.4 176.7 134.2 178 136 179.2 137.8 180.4 139.6 181.5 141.3 182.6 143.1 183.7 144.9 184.7 146.7 185.6 148.4 186.6 150.2 187.5 152 188.3 153.8 189.2 155.6 190 157.3 190.7 159.1 191.4 160.9 192.1 162.7 192.7 164.4 193.4 166.2 193.9 168 194.4 169.8 194.9 171.6 195.4 173.3 195.8 175.1 196.2 176.9 196.5 178.7 196.8 180.4 197.1 182.2 197.4 184 197.6 185.8 197.7 187.6 197.9 189.3 197.9 191.1 198 192.9 198 194.7 198 196.4 198 198.2 197.9 200 197.8 201.8 197.6 203.6 197.5 205.3 197.2 207.1 197 208.9 196.7 210.7 196.4 212.4 196 214.2 195.6 216 195.2 217.8 194.8 219.6 194.3 221.3 193.7 223.1 193.2 224.9 192.6 226.7 192 228.4 191.3 230.2 190.6 232 189.9 233.8 189.1 235.6 188.4 237.3 187.5 239.1 186.7 240.9 185.8 242.7 184.9 244.4 183.9 246.2 182.9 248 181.9 249.8 180.9 251.6 179.8 253.3 178.7 255.1 177.6 256.9 176.4 258.7 175.2 260.4 173.9 262.2 172.7 264 171.4 265.8 170.1 267.6 168.7 269.3 167.3 271.1 165.9 272.9 164.4 274.7 162.9 276.4 161.4 278.2 159.9 280 158.3 281.8 156.7 283.6 155.1 285.3 153.4 287.1 151.7 288.9 150 290.7 148.3 292.4 146.5 294.2 144.7 296 142.8 297.8 141 299.6 139.1 301.3 137.1 303.1 135.2 304.9 133.2 306.7 131.2 308.4 129.2 310.2 127.1 312 125 313.8 122.9 315.6 120.7 317.3 118.5 319.1 116.3 320.9 114.1 322.7 111.8 324.4 109.5 326.2 107.2 328 104.8 329.8 102.5 331.6 100.1 333.3 97.6 335.1 95.2 336.9 92.7 338.7 90.2 340.4 87.6 342.2 85.1 344 82.5 345.8 79.8 347.6 77.2 349.3 74.5 351.1 71.8 352.9 69.1 354.7 66.3 356.4 63.6 358.2 60.8 360 57.9 361.8 55.1 363.6 52.2 365.3 49.3 367.1 46.3 368.9 43.4 370.7 40.4 372.4 37.4 375.1 32.8 376 31.3" fill="none" stroke="var(--arrow)" stroke-width="2.3" stroke-linejoin="round"/><circle cx="193.3" cy="198" r="4.6" fill="var(--arrow)" stroke="var(--surface)" stroke-width="1.6"/><path d="M88 24.8C88.9 26.7 91.6 32.2 93.3 35.8 95.1 39.4 96.9 42.9 98.7 46.4 100.4 49.9 102.2 53.3 104 56.6 105.8 60 107.6 63.2 109.3 66.4 111.1 69.7 112.9 72.8 114.7 75.9 116.4 79 118.2 82 120 84.9 121.8 87.9 123.6 90.8 125.3 93.6 127.1 96.4 128.9 99.2 130.7 101.9 132.4 104.6 134.2 107.3 136 109.9 137.8 112.5 139.6 115 141.3 117.4 143.1 119.9 144.9 122.3 146.7 124.6 148.4 127 150.2 129.3 152 131.5 153.8 133.7 155.6 135.9 157.3 138 159.1 140.1 160.9 142.1 162.7 144.1 164.4 146.1 166.2 148.1 168 149.9 169.8 151.8 171.6 153.6 173.3 155.4 175.1 157.1 176.9 158.8 178.7 160.5 180.4 162.1 182.2 163.7 184 165.2 185.8 166.8 187.6 168.3 189.3 169.7 191.1 171.1 192.9 172.5 194.7 173.8 196.4 175.1 198.2 176.3 200 177.5 201.8 178.7 203.6 179.9 205.3 181 207.1 182.1 208.9 183.1 210.7 184.1 212.4 185.1 214.2 186 216 186.9 217.8 187.7 219.6 188.6 221.3 189.3 223.1 190.1 224.9 190.8 226.7 191.5 228.4 192.2 230.2 192.8 232 193.3 233.8 193.9 235.6 194.4 237.3 194.9 239.1 195.3 240.9 195.7 242.7 196.1 244.4 196.5 246.2 196.8 248 197 249.8 197.3 251.6 197.5 253.3 197.7 255.1 197.8 256.9 197.9 258.7 198 260.4 198 262.2 198 264 198 265.8 198 267.6 197.9 269.3 197.7 271.1 197.6 272.9 197.4 274.7 197.2 276.4 197 278.2 196.7 280 196.4 281.8 196 283.6 195.7 285.3 195.2 287.1 194.8 288.9 194.3 290.7 193.8 292.4 193.3 294.2 192.8 296 192.1 297.8 191.5 299.6 190.9 301.3 190.2 303.1 189.5 304.9 188.7 306.7 187.9 308.4 187.2 310.2 186.3 312 185.4 313.8 184.6 315.6 183.6 317.3 182.7 319.1 181.7 320.9 180.7 322.7 179.6 324.4 178.6 326.2 177.5 328 176.3 329.8 175.2 331.6 174 333.3 172.8 335.1 171.5 336.9 170.2 338.7 168.9 340.4 167.6 342.2 166.3 344 164.8 345.8 163.4 347.6 162 349.3 160.5 351.1 159 352.9 157.5 354.7 155.9 356.4 154.4 358.2 152.7 360 151.1 361.8 149.4 363.6 147.7 365.3 146 367.1 144.3 368.9 142.5 370.7 140.7 372.4 138.9 374.2 137 376 135.1 377.8 133.2 379.6 131.3 381.3 129.3 383.1 127.3 384.9 125.3 386.7 123.3 388.4 121.2 390.2 119.1 392 117 393.8 114.8 395.6 112.7 397.3 110.5 399.1 108.3 400.9 106 402.7 103.7 404.4 101.4 406.2 99.1 408 96.7 409.8 94.4 411.6 92 413.3 89.5 415.1 87.1 416.9 84.6 418.7 82.1 420.4 79.6 423.1 75.8 424 74.5" fill="none" stroke="var(--move)" stroke-width="2.3" stroke-linejoin="round"/><circle cx="261.9" cy="198" r="4.6" fill="var(--move)" stroke="var(--surface)" stroke-width="1.6"/><text x="356.4" y="45.9" text-anchor="end" fill="var(--arrow)" font-weight="700">LDA</text><text x="107.7" y="45.9" fill="var(--move)" font-weight="700">PBE</text></svg>
+
+!eq \(\Delta V/V=-p/B\), length: a third of it
+- At 0.5 GPa Si (99 GPa) shrinks by 0.5%, a porous crystal (12 GPa) by 4.2%. Length 0.17% and 1.4%: X-rays see it
+
+## Which functional gives the best size?
+!copy
+| Silicon | \(a\) (Å) | Error | \(B\) (GPa) |
+|---|---|---|---|
+| LDA | 5.408 | −0.2% | 97 |
+| PBE | 5.477 | +1.0% | 89 |
+| PBEsol | 5.442 | +0.4% | 94 |
+| r2SCAN | 5.451 | +0.6% | 97 |
+| Measured | 5.421 | | 99 |
+- LDA binds too strongly → mostly 1–2% too small (Si is a lucky case)
+- PBE corrects too much with its gradient → 1% too large, so also too soft
+- PBEsol: weaker gradient, made for solids, worse for molecules
+- Volume: three times the error of the length. Au 4.16 for 4.08 Å = 6%
+
+## Can the program find it?
+- It follows the **stress** of the cell as it follows the forces on atoms
+- But a new cell has another number of waves → false pressure (Pulay stress) → cutoff 30% higher, or relax twice from the last structure
+- Molecular, porous and layered crystals: dispersion decides. PBE lets graphite fall apart, D3 or D4 gets its layers right to 1–2%
+
+## Can the crystal exist?
+- **Phonons** = normal modes of a crystal. All real = minimum. Imaginary = the way it wants to distort. No predicted structure without this test
+- **Energy above the hull** = distance to the most stable mixture of the same elements. Up to 0.05 eV per atom it can often be made
+
+## Don't mix up
+- Measured lattice constant ≠ right for your calculation: there your crystal is under pressure, and surfaces and defects relax wrongly
+- Calculated ≠ measured at room temperature: zero-point motion and heat make the real one 0.1–0.5% larger
+- 1% ≠ negligible, if you want pores or a crystal under pressure
+
+!sum Use the lattice constant of your own functional, then test phonons and rivals.
+
+# Reading a band structure | gaps and metals
+
+## How do I read it?
+- Axis: path through the zone, L → Γ → X. Zero = top of the filled bands
+- Si: 8 electrons, 4 filled bands with the top at Γ, lowest empty point 85% of the way to X → gap **indirect**
+- Light has almost no momentum → only vertical jumps, for others a vibration must help → Si absorbs weakly, emits hardly any light
+- **Direct** gap: GaN, for light-emitting diodes
+- Si jumps vertically only from 3.4 eV on: there strong absorption begins
+
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="290" viewBox="0 0 440 290" role="img" aria-label="Band structure of silicon along L, Gamma, X with PBE: four filled bands with the top at Gamma, the lowest empty point lies at 85 percent of the way to X" font-size="13.5" fill="var(--ink)"><path d="M56 247.5H424" fill="none" stroke="var(--muted)" stroke-width="0.7" stroke-linejoin="round" opacity="0.35"/><text x="49" y="251.9" text-anchor="end" fill="var(--muted)" font-size="12.5">−12</text><path d="M56 197.4H424" fill="none" stroke="var(--muted)" stroke-width="0.7" stroke-linejoin="round" opacity="0.35"/><text x="49" y="201.8" text-anchor="end" fill="var(--muted)" font-size="12.5">−8</text><path d="M56 147.3H424" fill="none" stroke="var(--muted)" stroke-width="0.7" stroke-linejoin="round" opacity="0.35"/><text x="49" y="151.7" text-anchor="end" fill="var(--muted)" font-size="12.5">−4</text><path d="M56 97.2H424" fill="none" stroke="var(--muted)" stroke-width="0.7" stroke-linejoin="round" opacity="0.35"/><text x="49" y="101.6" text-anchor="end" fill="var(--muted)" font-size="12.5">0</text><path d="M56 47.1H424" fill="none" stroke="var(--muted)" stroke-width="0.7" stroke-linejoin="round" opacity="0.35"/><text x="49" y="51.5" text-anchor="end" fill="var(--muted)" font-size="12.5">4</text><path d="M56 260L56 264" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linejoin="round"/><text x="56" y="277" text-anchor="middle" fill="var(--muted)" font-size="12.5">L</text><path d="M221.6 260L221.6 264" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linejoin="round"/><text x="221.6" y="277" text-anchor="middle" fill="var(--muted)" font-size="12.5">Γ</text><path d="M424 260L424 264" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linejoin="round"/><text x="424" y="277" text-anchor="middle" fill="var(--muted)" font-size="12.5">X</text><path d="M56 16V260H424" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><text x="54" y="11" fill="var(--muted)" font-size="13">energy (eV)</text><path d="M221.6 16L221.6 260" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linejoin="round"/><path d="M424 16L424 260" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linejoin="round"/><path d="M56 97.2L424 97.2" fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="6 4" stroke-linejoin="round"/><path d="M56 216.5L62.1 216.7L68.3 217.4L74.4 218.4L80.5 219.7L86.7 221.3L92.8 222.9L98.9 224.6L105.1 226.3L111.2 228L117.3 229.7L123.5 231.3L129.6 232.9L135.7 234.4L141.9 235.8L148 237.1L154.1 238.3L160.3 239.4L166.4 240.4L172.5 241.4L178.7 242.2L184.8 242.9L190.9 243.5L197.1 244L203.2 244.4L209.3 244.7L215.5 244.8L221.6 244.9L227.7 244.8L233.9 244.7L240 244.4L246.1 244.1L252.3 243.6L258.4 243.1L264.5 242.5L270.7 241.7L276.8 240.9L282.9 240L289.1 238.9L295.2 237.8L301.3 236.6L307.5 235.3L313.6 233.9L319.7 232.4L325.9 230.8L332 229.1L338.1 227.4L344.3 225.5L350.4 223.6L356.5 221.5L362.7 219.4L368.8 217.2L374.9 215L381.1 212.6L387.2 210.2L393.3 207.7L399.5 205.1L405.6 202.4L411.7 199.7L417.9 196.9L424 194.1" fill="none" stroke="var(--move)" stroke-width="2.1" stroke-linejoin="round"/><path d="M56 183.1L62.1 182.7L68.3 181.7L74.4 180.1L80.5 178.1L86.7 175.6L92.8 172.9L98.9 169.8L105.1 166.6L111.2 163.1L117.3 159.5L123.5 155.7L129.6 151.8L135.7 147.9L141.9 143.8L148 139.6L154.1 135.4L160.3 131.1L166.4 126.8L172.5 122.5L178.7 118.2L184.8 114L190.9 109.9L197.1 106.1L203.2 102.6L209.3 99.8L215.5 97.8L221.6 97.2L227.7 97.5L233.9 98.6L240 100.2L246.1 102.3L252.3 104.8L258.4 107.5L264.5 110.4L270.7 113.4L276.8 116.5L282.9 119.7L289.1 123L295.2 126.3L301.3 129.6L307.5 132.9L313.6 136.3L319.7 139.6L325.9 143L332 146.3L338.1 149.7L344.3 153.1L350.4 156.4L356.5 159.7L362.7 163L368.8 166.3L374.9 169.5L381.1 172.7L387.2 175.9L393.3 179.1L399.5 182.2L405.6 185.2L411.7 188.2L417.9 191.2L424 194.1" fill="none" stroke="var(--move)" stroke-width="2.1" stroke-linejoin="round"/><path d="M56 111.9L62.1 111.9L68.3 111.8L74.4 111.6L80.5 111.4L86.7 111.1L92.8 110.8L98.9 110.4L105.1 110L111.2 109.5L117.3 108.9L123.5 108.3L129.6 107.6L135.7 106.9L141.9 106.1L148 105.3L154.1 104.4L160.3 103.6L166.4 102.7L172.5 101.8L178.7 100.9L184.8 100.1L190.9 99.3L197.1 98.6L203.2 98L209.3 97.5L215.5 97.3L221.6 97.2L227.7 97.4L233.9 98L240 98.9L246.1 100.2L252.3 101.6L258.4 103.2L264.5 104.8L270.7 106.6L276.8 108.3L282.9 110L289.1 111.7L295.2 113.4L301.3 115L307.5 116.6L313.6 118.1L319.7 119.6L325.9 121L332 122.3L338.1 123.5L344.3 124.7L350.4 125.8L356.5 126.8L362.7 127.7L368.8 128.5L374.9 129.3L381.1 129.9L387.2 130.5L393.3 131L399.5 131.4L405.6 131.7L411.7 131.9L417.9 132L424 132.1" fill="none" stroke="var(--move)" stroke-width="2.1" stroke-linejoin="round"/><path d="M56 111.9L62.1 111.9L68.3 111.8L74.4 111.6L80.5 111.4L86.7 111.1L92.8 110.8L98.9 110.4L105.1 110L111.2 109.5L117.3 108.9L123.5 108.3L129.6 107.6L135.7 106.9L141.9 106.1L148 105.3L154.1 104.4L160.3 103.6L166.4 102.7L172.5 101.8L178.7 100.9L184.8 100.1L190.9 99.3L197.1 98.6L203.2 98L209.3 97.5L215.5 97.3L221.6 97.2L227.7 97.4L233.9 98L240 98.9L246.1 100.2L252.3 101.6L258.4 103.2L264.5 104.8L270.7 106.6L276.8 108.3L282.9 110L289.1 111.7L295.2 113.4L301.3 115L307.5 116.6L313.6 118.1L319.7 119.6L325.9 121L332 122.3L338.1 123.5L344.3 124.7L350.4 125.8L356.5 126.8L362.7 127.7L368.8 128.5L374.9 129.3L381.1 129.9L387.2 130.5L393.3 131L399.5 131.4L405.6 131.7L411.7 131.9L417.9 132L424 132.1" fill="none" stroke="var(--move)" stroke-width="2.1" stroke-linejoin="round"/><path d="M56 79L62.1 79L68.3 78.9L74.4 78.7L80.5 78.5L86.7 78.2L92.8 77.8L98.9 77.3L105.1 76.8L111.2 76.2L117.3 75.6L123.5 74.9L129.6 74.1L135.7 73.3L141.9 72.4L148 71.6L154.1 70.6L160.3 69.7L166.4 68.8L172.5 67.9L178.7 67L184.8 66.2L190.9 65.5L197.1 65L203.2 64.8L209.3 64.8L215.5 65.1L221.6 65.2L227.7 65.4L233.9 65.7L240 66.3L246.1 67.1L252.3 68L258.4 69.1L264.5 70.4L270.7 71.6L276.8 73L282.9 74.3L289.1 75.7L295.2 77.1L301.3 78.4L307.5 79.7L313.6 81L319.7 82.2L325.9 83.3L332 84.3L338.1 85.3L344.3 86.2L350.4 86.9L356.5 87.6L362.7 88.2L368.8 88.7L374.9 89L381.1 89.3L387.2 89.4L393.3 89.5L399.5 89.4L405.6 89.1L411.7 88.8L417.9 88.3L424 87.7" fill="none" stroke="var(--arrow)" stroke-width="2.1" stroke-linejoin="round"/><path d="M56 55.3L62.1 55.2L68.3 55.1L74.4 55L80.5 54.7L86.7 54.5L92.8 54.2L98.9 53.9L105.1 53.6L111.2 53.4L117.3 53.2L123.5 53.1L129.6 53.2L135.7 53.4L141.9 53.8L148 54.4L154.1 55.2L160.3 56.2L166.4 57.3L172.5 58.5L178.7 59.7L184.8 61L190.9 62.1L197.1 63.2L203.2 64L209.3 64.7L215.5 65.1L221.6 65.2L227.7 65L233.9 64.2L240 62.9L246.1 61.2L252.3 59.3L258.4 57L264.5 54.6L270.7 52L276.8 49.2L282.9 46.4L289.1 44.7L295.2 46.4L301.3 48.6L307.5 51.1L313.6 53.8L319.7 56.5L325.9 59.3L332 62L338.1 64.6L344.3 67.1L350.4 69.5L356.5 71.8L362.7 73.9L368.8 76L374.9 77.8L381.1 79.5L387.2 81.1L393.3 82.6L399.5 83.9L405.6 85L411.7 86L417.9 86.9L424 87.7" fill="none" stroke="var(--arrow)" stroke-width="2.1" stroke-linejoin="round"/><path d="M56 55.3L62.1 55.2L68.3 55.1L74.4 55L80.5 54.7L86.7 54.5L92.8 54.2L98.9 53.9L105.1 53.6L111.2 53.4L117.3 53.2L123.5 53.1L129.6 53.2L135.7 53.4L141.9 53.8L148 54.4L154.1 55.2L160.3 56.2L166.4 57.3L172.5 58.5L178.7 59.7L184.8 61L190.9 62.1L197.1 63.2L203.2 64L209.3 64.7L215.5 65.1L221.6 65.2L227.7 65L233.9 64.2L240 62.9L246.1 61.2L252.3 59.3L258.4 57L264.5 54.6L270.7 52L276.8 49.2L282.9 46.4L289.1 43.4L295.2 40.4L301.3 37.3L307.5 34.2L313.6 30.9L319.7 27.7L325.9 24.4L332 21.1L338.1 17.7" fill="none" stroke="var(--arrow)" stroke-width="2.1" stroke-linejoin="round"/><path d="M148 19.1L154.1 23.2L160.3 27.4L166.4 31.6L172.5 35.7L178.7 39.9L184.8 44L190.9 47.9L197.1 51.5L203.2 54.6L209.3 56.9L215.5 58.3L221.6 58.7L227.7 58.3L233.9 57.3L240 55.7L246.1 53.7L252.3 51.5L258.4 49.2L264.5 47L270.7 45.2L276.8 44.1L282.9 43.9L289.1 43.4L295.2 40.4L301.3 37.3L307.5 34.2L313.6 30.9L319.7 27.7L325.9 24.4L332 21.1L338.1 17.7" fill="none" stroke="var(--arrow)" stroke-width="2.1" stroke-linejoin="round"/><path d="M221.6 97.2L387.7 90.7" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linejoin="round"/><path d="M393.3 90.5L386.5 93.7L386.2 87.8Z" fill="var(--ink)"/><circle cx="221.6" cy="97.2" r="3.6" fill="var(--ink)" stroke="var(--surface)" stroke-width="1.6"/><circle cx="393.3" cy="89.5" r="3.6" fill="var(--ink)" stroke="var(--surface)" stroke-width="1.6"/><text x="258.4" y="212.4" fill="var(--move)" font-size="13" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">filled bands</text><text x="83.6" y="42" fill="var(--arrow)" font-size="13" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">empty bands</text><text x="387.2" y="114.1" text-anchor="middle" font-size="13" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">gap 0.61 eV</text></svg>
+
+## Why is the gap too small?
+!copy
+| Gap (eV) | PBE | HSE06 | Measured |
+|---|---|---|---|
+| Silicon | 0.6 | 1.2 | 1.17 |
+| MgO | 4.5 | 6.6 | 7.8 |
+| Black phosphorus | 0 (a metal!) | 0.3 | 0.3 |
+- Bands have the right shape, only the distance is wrong: PBE 30–50% too small, a lower limit
+- An orbital gap ≠ removing minus adding an electron (Unit 5), and self-interaction makes it smaller still
+Screened hybrid :: HSE06, 25% exact exchange at short range. 100 × the cost, right to 0.3 eV
+GW :: Removes and adds an electron directly. The reference, costs still more
+
+## What is the density of states?
+- **Density of states** (DOS): number of orbitals in each small interval of energy, for all \(\mathbf k\). Flat band = high peak, steep band = low plateau
+- Split into atoms and orbitals: who makes the top of the filled bands, where the d orbitals lie
+- Completely flat band = localized orbital: 4f, 3d in an oxide, a defect
+
+## What is smearing?
+- Metal: filled at one k-point, empty at the next. In the SCF they change places without end
+- **Smearing**: orbitals near the Fermi level partly filled, as if hot. 0.05–0.1 eV, then the energy is corrected back to zero width
+### Example: Which absorber for a solar cell?
+- Best gap 1.1–1.5 eV. PBE gives A 0.9 direct, B 1.3 indirect, C 0.2 direct. Real + 0.6–1 → A 1.6, B 2.0, C 0.9
+- B absorbs weakly, needs a thick layer → A and C. Then HSE06, hull, band edges
+- One family: three oxides with 1.8, 2.1, 2.6, the first measured 3.0 → × 1.67 or + 1.2: 3.3–3.5 and 3.8–4.3
+
+## Don't mix up
+- Gap in a database ≠ gap of the material: most are PBE
+- + 0.6 for everything ≠ right: the error grows with the gap, most for oxides with d electrons
+- Gap zero ≠ metal: with PBE it can be a semiconductor
+
+!sum Trust the shape of the bands from PBE, not the size of the gap.
+
+# Functionals for solids | and the problem of d electrons
+
+## Which one for what?
+!copy
+| For | Functional |
+|---|---|
+| Structures and energies in general | PBE-D3, r2SCAN |
+| Lattice constants, phonons | PBEsol, r2SCAN |
+| Layers, pores, molecular crystals | PBE-D3, PBE-D4, r2SCAN + dispersion |
+| Adsorption on metals | RPBE, BEEF-vdW, PBE-D3 (Unit 14) |
+| Band gaps | HSE06, GW |
+| Oxides with 3d or 4f electrons | PBE+U, r2SCAN, HSE06 |
+- Little exact exchange here: 100 × the cost, because plane waves reach everywhere and nothing can be skipped
+- In metals it even harms: the other electrons screen the interaction
+
+## What does +U do?
+- NiO is an insulator (4 eV), PBE makes it almost a metal: the delocalization error spreads the 3d electrons
+- Penalty: zero for an empty or full d orbital, largest for a half filled one → electrons must decide
+- \(U\) = 2–6 eV for 3d metals, depends on element, oxidation state and program → always report it
+
+<svg xmlns="http://www.w3.org/2000/svg" width="430" height="206" viewBox="0 0 430 206" role="img" aria-label="The Hubbard term is zero for an empty and a full d orbital and largest when it is half filled" font-size="13.5" fill="var(--ink)"><path d="M26 160L26 164" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linejoin="round"/><text x="26" y="177" text-anchor="middle" fill="var(--muted)" font-size="12.5">0</text><path d="M220 160L220 164" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linejoin="round"/><text x="220" y="177" text-anchor="middle" fill="var(--muted)" font-size="12.5">0.5</text><path d="M414 160L414 164" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linejoin="round"/><text x="414" y="177" text-anchor="middle" fill="var(--muted)" font-size="12.5">1</text><path d="M26 16V160H414" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><text x="220" y="199" text-anchor="middle" fill="var(--muted)" font-size="13">filling of a d orbital, <tspan font-style="italic">n</tspan></text><text x="24" y="11" fill="var(--muted)" font-size="13">extra energy</text><path d="M26 160C27.4 158.5 31.5 153.9 34.3 151 37 148.1 39.8 145.2 42.5 142.4 45.3 139.6 48 136.9 50.8 134.2 53.5 131.6 56.3 129 59 126.4 61.8 123.9 64.5 121.4 67.3 119 70 116.6 72.8 114.3 75.5 112 78.3 109.7 81 107.5 83.8 105.3 86.5 103.2 89.3 101.1 92 99.1 94.8 97.1 97.5 95.1 100.3 93.2 103 91.3 105.8 89.5 108.6 87.8 111.3 86 114.1 84.3 116.8 82.7 119.6 81.1 122.3 79.5 125.1 78 127.8 76.5 130.6 75.1 133.3 73.7 136.1 72.3 138.8 71 141.6 69.8 144.3 68.6 147.1 67.4 149.8 66.3 152.6 65.2 155.3 64.1 158.1 63.2 160.8 62.2 163.6 61.3 166.3 60.4 169.1 59.6 171.8 58.8 174.6 58.1 177.3 57.4 180.1 56.7 182.9 56.1 185.6 55.6 188.4 55 191.1 54.6 193.9 54.1 196.6 53.7 199.4 53.4 202.1 53.1 204.9 52.8 207.6 52.6 210.4 52.4 213.1 52.3 215.9 52.2 218.6 52.2 221.4 52.2 224.1 52.2 226.9 52.3 229.6 52.4 232.4 52.6 235.1 52.8 237.9 53.1 240.6 53.4 243.4 53.7 246.1 54.1 248.9 54.6 251.6 55 254.4 55.6 257.1 56.1 259.9 56.7 262.7 57.4 265.4 58.1 268.2 58.8 270.9 59.6 273.7 60.4 276.4 61.3 279.2 62.2 281.9 63.2 284.7 64.1 287.4 65.2 290.2 66.3 292.9 67.4 295.7 68.6 298.4 69.8 301.2 71 303.9 72.3 306.7 73.7 309.4 75.1 312.2 76.5 314.9 78 317.7 79.5 320.4 81.1 323.2 82.7 325.9 84.3 328.7 86 331.4 87.8 334.2 89.5 337 91.3 339.7 93.2 342.5 95.1 345.2 97.1 348 99.1 350.7 101.1 353.5 103.2 356.2 105.3 359 107.5 361.7 109.7 364.5 112 367.2 114.3 370 116.6 372.7 119 375.5 121.4 378.2 123.9 381 126.4 383.7 129 386.5 131.6 389.2 134.2 392 136.9 394.7 139.6 397.5 142.4 400.2 145.2 403 148.1 405.7 151 408.5 153.9 412.6 158.5 414 160" fill="none" stroke="var(--move)" stroke-width="2.4" stroke-linejoin="round"/><text x="220" y="42.7" text-anchor="middle" fill="var(--kaki)" font-size="13">half filled: punished</text><text x="53.6" y="144.9" fill="var(--muted)" font-size="13">empty</text><text x="386.4" y="144.9" text-anchor="end" fill="var(--muted)" font-size="13">full</text><text x="220" y="108.2" text-anchor="middle">½<tspan font-style="italic">U n</tspan>(1 − <tspan font-style="italic">n</tspan>)</text></svg>
+
+!eq \(E_{\mathrm{DFT}+U}=E_{\mathrm{DFT}}+\frac U2\sum_m n_m(1-n_m)\), \(n_m\) = filling of d orbital \(m\)
+- For 3d and 4f: {MnO2}, {CeO2} with a vacancy. Not for Si or Al, only s and p
+- Never compare different \(U\): {Fe2O3} with 4 and Fe with 0 are two methods
+
+## What else should I know?
+- Magnets (oxides of Fe, Co, Ni, Mn): spins all parallel, in alternating planes or others. Each pattern is a solution → several starts, keep the lowest
+- A pattern may need a larger cell. Spins forgotten → lattice constant and energies wrong
+- **Materials Project**, **OQMD**, **AFLOW**: over 100,000 crystals, mostly PBE or PBE+U. Look there first: good starting structures and settings
+### Example: {CO2} in a framework with Cu(II) pairs
+- Measured structure without solvent (CoRE MOF), PBE-D3 or r2SCAN-D4. Cell 26 Å → Γ alone
+- Spins start at + 1 and − 1 (antiferromagnetic pair). Test \(U\) = 4 eV: under 1 kcal/mol, leave it out
+- Check with a cluster and a hybrid (Unit 16)
+
+## Don't mix up
+- \(U\) ≠ method for gaps: it moves only d and f states
+- Larger \(U\) ≠ better: electrons too localized, reaction energies worse
+- Old ≠ obsolete: nobody's errors are known as well as those of PBE
+
+!sum PBE with dispersion first, +U for d and f electrons, HSE06 for the gap.
+
+# Lab 13: Silicon | `lab13_silicon.py` · about 10 minutes, environment “solids”
+
+## What does the program need?
+- `lab13_silicon.py`, 10 min: two atoms and the three settings, cutoff, functional, k-points
+<pre>si = bulk("Si", "diamond", a=5.43)
+si.calc = GPAW(mode=PW(350), xc="PBE",
+               kpts={"size": (6, 6, 6), "gamma": True})</pre>
+
+## What comes out?
+| Mesh | 1³ | 2³ | 3³ | 4³ | 6³ |
+|---|---|---|---|---|---|
+| Error (meV per atom) | 8519.5 | 1282.4 | 308.8 | 92.7 | 10.1 |
+- Against 8 × 8 × 8, each step 3–9 × better. 64 atoms: cell four times as long → 2 × 2 × 2
+- Cutoff: all errors positive, more waves can only lower the energy. From 300 eV on under 1 meV
+- Bands: indirect gap 0.61 eV, measured 1.17. Light alone needs 2.55, in reality 3.4
+
+## What does Quantum ESPRESSO need?
+`celldm(1) = 10.26` :: Lattice constant in bohr
+`ecutwfc = 40` :: Cutoff in rydberg, × 13.6 = 544 eV
+`K_POINTS automatic` :: `6 6 6 0 0 0`
+`ATOMIC_SPECIES` :: Mass and the file with the pseudopotential
+
+## Don't mix up
+- 5.431 Å measured ≠ 5.421 in the table: atoms vibrate even at 0 K, the calculation holds them still
+- Gap wrong ≠ density wrong: density, lattice constant and shape of the bands are good
+
+!sum Two atoms, three settings, four studies.
+</script></main></div>
+</body>
+</html>
