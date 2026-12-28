@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en" data-seal="计">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comp Chem, Unit 7: Structures, Vibrations and Free Energies (notebook)</title>
+<script src="../../assets/theme.js"></script>
+<link rel="stylesheet" href="../../assets/note.css">
+<script src="../../assets/note.js" defer></script>
+</head>
+<body>
+<div class="shell"><main><script type="text/note">
+---
+title: Unit 7: Structures, Vibrations and Free Energies
+kicker: Comp Chem · Notebook · Unit 7
+lead: An optimizer finds the nearest valley, second derivatives show its shape and its vibrations, and three textbook formulas turn \(E\) into \(H\) and \(G\). Equal bonds on both sides of a reaction make the errors cancel.
+---
+
+# Finding the valley | geometry optimization
+
+## Minimum or transition state?
+- Energy = landscape over all coordinates. Valley: stable structure. Pass: transition state
+- Slope zero at both. The **curvature** tells them apart
+<svg xmlns="http://www.w3.org/2000/svg" width="250" height="92" viewBox="0 0 250 92" role="img" aria-label="Energy along a path: two minima and a transition state between them, the slope is zero at all three" font-size="14" fill="var(--ink)">
+<path d="M8 26 C22 74 40 78 58 78 C88 78 98 20 125 20 C152 20 162 70 192 70 C212 70 228 60 242 18" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M36 78L80 78" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M103 20L147 20" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M170 70L214 70" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="58" cy="78" r="3.6" fill="var(--ink)"/>
+<circle cx="125" cy="20" r="3.6" fill="var(--arrow)"/>
+<circle cx="192" cy="70" r="3.6" fill="var(--ink)"/>
+<text x="58" y="91" fill="var(--ink)" text-anchor="middle" font-size="11">Minimum</text>
+<text x="125" y="13" fill="var(--arrow)" text-anchor="middle" font-size="11">Transition state</text>
+<text x="192" y="85" fill="var(--ink)" text-anchor="middle" font-size="11">Minimum</text>
+</svg>
+
+!copy
+| Point | Slope | Curvature |
+|---|---|---|
+| Minimum | Zero | Up in all directions |
+| Transition state | Zero | Down in exactly one direction, up in all others |
+| Anything else | Not zero | Structure still moves |
+- Directions that count: \(3N-6\), linear \(3N-5\). The other 6 (5) move or turn the whole molecule for free. {H2O} 3, {CO2} 4, benzene 30
+
+## How does an optimizer walk?
+- **Gradient** = slope in every direction, energy + gradient ≈ twice the cost of the energy. Minus the gradient = force on the atoms
+- Only following the force: zigzag, because in a long valley the steepest way points at the opposite wall
+- **Quasi-Newton**: guess the second derivatives, step, compare new and expected forces, improve the guess → almost straight
+- In bond lengths, angles, torsions, not \(x,y,z\). 30 atoms: 10–40 steps
+
+<svg xmlns="http://www.w3.org/2000/svg" width="446" height="216" viewBox="0 0 446 216" role="img" aria-label="Two ways down a long valley: steepest descent goes in zigzags, a method that knows the curvature goes almost straight to the minimum" font-size="13.5" fill="var(--ink)"><ellipse cx="300" cy="104" rx="138" ry="73.6" fill="none" stroke="var(--muted)" stroke-width="1" opacity="0.6"/><ellipse cx="300" cy="104" rx="102.1" ry="54.5" fill="none" stroke="var(--muted)" stroke-width="1" opacity="0.6"/><ellipse cx="300" cy="104" rx="69" ry="36.8" fill="none" stroke="var(--muted)" stroke-width="1" opacity="0.6"/><ellipse cx="300" cy="104" rx="37.3" ry="19.9" fill="none" stroke="var(--muted)" stroke-width="1" opacity="0.6"/><path d="M172 130L241.2 80.6L263.3 111.5L283.1 97.3L289.5 106.1L295.2 102.1L297 104.6L298.6 103.4L299.1 104.2L299.6 103.8" fill="none" stroke="var(--kaki)" stroke-width="1.8" stroke-linejoin="round"/><circle cx="172" cy="130" r="2.6" fill="var(--kaki)"/><circle cx="241.2" cy="80.6" r="2.6" fill="var(--kaki)"/><circle cx="263.3" cy="111.5" r="2.6" fill="var(--kaki)"/><circle cx="283.1" cy="97.3" r="2.6" fill="var(--kaki)"/><circle cx="289.5" cy="106.1" r="2.6" fill="var(--kaki)"/><circle cx="295.2" cy="102.1" r="2.6" fill="var(--kaki)"/><circle cx="297" cy="104.6" r="2.6" fill="var(--kaki)"/><circle cx="298.6" cy="103.4" r="2.6" fill="var(--kaki)"/><circle cx="299.1" cy="104.2" r="2.6" fill="var(--kaki)"/><circle cx="299.6" cy="103.8" r="2.6" fill="var(--kaki)"/><path d="M172 130L238 130L286 107L300 104" fill="none" stroke="var(--move)" stroke-width="2.2" stroke-linejoin="round"/><circle cx="172" cy="130" r="3" fill="var(--move)"/><circle cx="238" cy="130" r="3" fill="var(--move)"/><circle cx="286" cy="107" r="3" fill="var(--move)"/><circle cx="300" cy="104" r="3" fill="var(--move)"/><circle cx="300" cy="104" r="5" fill="var(--ink)" stroke="var(--surface)" stroke-width="1.5"/><circle cx="172" cy="130" r="5" fill="var(--ink)" stroke="var(--surface)" stroke-width="1.5"/><text x="150" y="158" text-anchor="middle" font-size="13">start</text><text x="310" y="108.5" font-size="13">minimum</text><text x="14" y="46" fill="var(--kaki)" font-size="13">steepest descent:</text><text x="14" y="63" fill="var(--kaki)" font-size="13">zigzag</text><text x="14" y="92" fill="var(--move)" font-size="13">with curvature:</text><text x="14" y="109" fill="var(--move)" font-size="13">4 steps</text><text x="300" y="206" text-anchor="middle" fill="var(--muted)" font-size="13">lines of equal energy</text></svg>
+
+## When does it stop?
+- ORCA: largest force \(3\times10^{-4}\) hartree/bohr, last change of the energy \(5\times10^{-6}\) hartree
+- Force \(g\) left, spring \(k\) → bottom is \(g/k\) away and \(g^2/2k\) lower
+| | \(k\) (hartree/bohr^2) | Distance | Energy error |
+|---|---|---|---|
+| Stiff bond | 0.5 | 0.0003 Å | 0.00006 kcal/mol |
+| Soft torsion | 0.005 | 0.03 Å | 0.006 kcal/mol |
+- Energy safe in both. For soft vibrations the structure must be better: `! TightOpt`
+
+## Which valley do I get?
+!copy The nearest one. An optimizer never climbs a pass to look for a deeper valley
+- *Gauche* butane stays *gauche*, a proton on the wrong atom stays there
+- Flat {NH3} stays flat: by symmetry no force out of the plane. That is the transition state of the inversion. Push N out by 0.1 Å, start again
+
+## Why does it jump and not converge?
+- Very flat surface, noisy energy (coarse grid, Unit 5), or an SCF that switches between two states
+- Many steps = bad start or flat surface, not a better structure
+
+## Don't mix up
+- Converged ≠ right: perhaps a pass, a higher conformer, or a wrong method
+- X-ray = average over vibrations, with neighbors, H about 0.1 Å too close. Within 0.02 Å is good
+
+!sum Slope zero, curvature up in all directions: a valley. Where you start decides which one.
+
+# The shape of the valley | vibrations from second derivatives
+
+## What is the Hessian?
+- Move one atom, see the force on another: a second derivative. All of them = **Hessian**, a \(3N\times3N\) list of springs
+- Divide by the masses (heavy atoms react slowly) → eigenvectors = **normal modes**: all atoms swing with one frequency, through the middle together
+- Eigenvalue → wavenumber, as for one spring:
+!copy \(\displaystyle\tilde\nu=\frac1{2\pi c}\sqrt{\frac k\mu}\)
+- Electrons do not see the nuclear mass → {H2O} and {D2O} share one Hessian, only the wavenumbers differ
+
+<svg xmlns="http://www.w3.org/2000/svg" width="446" height="172" viewBox="0 0 446 172" role="img" aria-label="The three normal modes of water: bend, symmetric stretch, antisymmetric stretch" font-size="13.5" fill="var(--ink)"><path d="M80 50L36 84" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/><path d="M80 50L124 84" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/><circle cx="80" cy="50" r="13" fill="var(--kaki)" stroke="var(--surface)" stroke-width="1.5"/><circle cx="36" cy="84" r="8.5" fill="var(--muted)" stroke="var(--surface)" stroke-width="1.5"/><circle cx="124" cy="84" r="8.5" fill="var(--muted)" stroke="var(--surface)" stroke-width="1.5"/><path d="M39.9 92.7L44.1 102.2" fill="none" stroke="var(--move)" stroke-width="1.9" stroke-linejoin="round"/><path d="M46.4 107.3L40.8 102.1L46.2 99.7Z" fill="var(--move)"/><path d="M120.1 92.7L115.9 102.2" fill="none" stroke="var(--move)" stroke-width="1.9" stroke-linejoin="round"/><path d="M113.6 107.3L113.8 99.7L119.2 102.1Z" fill="var(--move)"/><path d="M80 36L80 33.6" fill="none" stroke="var(--move)" stroke-width="1.9" stroke-linejoin="round"/><path d="M80 28L82.9 35L77.1 35Z" fill="var(--move)"/><text x="80" y="138" text-anchor="middle" font-size="13">bend</text><text x="80" y="157" text-anchor="middle" fill="var(--muted)" font-size="13">1623 cm<tspan dy="-4.7" font-size="9.6">−1</tspan></text><path d="M223 50L179 84" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/><path d="M223 50L267 84" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/><circle cx="223" cy="50" r="13" fill="var(--kaki)" stroke="var(--surface)" stroke-width="1.5"/><circle cx="179" cy="84" r="8.5" fill="var(--muted)" stroke="var(--surface)" stroke-width="1.5"/><circle cx="267" cy="84" r="8.5" fill="var(--muted)" stroke="var(--surface)" stroke-width="1.5"/><path d="M171.3 89.6L163 95.8" fill="none" stroke="var(--move)" stroke-width="1.9" stroke-linejoin="round"/><path d="M158.4 99.1L162.3 92.6L165.8 97.3Z" fill="var(--move)"/><path d="M274.7 89.6L283 95.8" fill="none" stroke="var(--move)" stroke-width="1.9" stroke-linejoin="round"/><path d="M287.6 99.1L280.2 97.3L283.7 92.6Z" fill="var(--move)"/><path d="M223 36L223 33.6" fill="none" stroke="var(--move)" stroke-width="1.9" stroke-linejoin="round"/><path d="M223 28L225.9 35L220.1 35Z" fill="var(--move)"/><text x="223" y="138" text-anchor="middle" font-size="13">symmetric stretch</text><text x="223" y="157" text-anchor="middle" fill="var(--muted)" font-size="13">3852 cm<tspan dy="-4.7" font-size="9.6">−1</tspan></text><path d="M366 50L322 84" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/><path d="M366 50L410 84" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/><circle cx="366" cy="50" r="13" fill="var(--kaki)" stroke="var(--surface)" stroke-width="1.5"/><circle cx="322" cy="84" r="8.5" fill="var(--muted)" stroke="var(--surface)" stroke-width="1.5"/><circle cx="410" cy="84" r="8.5" fill="var(--muted)" stroke="var(--surface)" stroke-width="1.5"/><path d="M314.3 89.6L306 95.8" fill="none" stroke="var(--move)" stroke-width="1.9" stroke-linejoin="round"/><path d="M301.4 99.1L305.3 92.6L308.8 97.3Z" fill="var(--move)"/><path d="M402.3 78.4L394 72.2" fill="none" stroke="var(--move)" stroke-width="1.9" stroke-linejoin="round"/><path d="M389.4 68.9L396.8 70.7L393.3 75.4Z" fill="var(--move)"/><path d="M380 50L382.4 50" fill="none" stroke="var(--move)" stroke-width="1.9" stroke-linejoin="round"/><path d="M388 50L381 52.9L381 47.1Z" fill="var(--move)"/><text x="366" y="138" text-anchor="middle" font-size="13">antisymmetric stretch</text><text x="366" y="157" text-anchor="middle" fill="var(--muted)" font-size="13">3960 cm<tspan dy="-4.7" font-size="9.6">−1</tspan></text></svg>
+
+## Can I do it by hand?
+### Example: {N2} at 1.0695, 1.0895, 1.1095 Å
+- \(k=\frac{E_1-2E_2+E_3}{d^2}=\frac{0.002338}{0.03779^2}=1.637\) hartree/bohr^2 = 2549 N/m, a triple bond
+- \(\mu=7.0015\) u = 12,763 electron masses → \(\sqrt{1.637/12763}=0.01133\) hartree, × 219,475 = 2486 cm^-1
+- Full Hessian 2484, measured harmonic value 2359
+
+## What does an imaginary vibration say?
+- Energy falls in this direction → \(k<0\) → root imaginary. Printed as `-450.3 cm**-1`. No vibration: the structure does not want to stay
+!copy
+| Imaginary | Meaning | Do |
+|---|---|---|
+| None | Minimum | Go on |
+| One, 200i–2000i | Transition state | Look at the motion: my reaction? |
+| 20i–100i, not wanted | Noise, or a methyl group wants to turn | Tighter optimization, finer grid, or push along the motion |
+| Two or more large | Hilltop | Start again with less symmetry |
+!copy No structure without a frequency calculation. None without a look at the first line
+- Lowest −38, 21, 45 cm^-1: flat surface. Repeat tighter, and take no \(G\) from this run: soft modes decide the entropy
+
+## When is the result valid?
+1. Optimized structure, because the formula assumes slope zero
+2. Same method and basis set as the optimization: for another one the slope is not zero
+3. Grid and SCF tight enough for second derivatives
+- Cost: \(3N\) energies or much more → cheap method such as r2SCAN-3c
+
+## Don't mix up
+- One imaginary vibration = *a* pass. Which valleys it connects: Unit 8
+- Mode ≠ bond. Only O–H and C≡N stretches sit in one bond, below 1500 cm^-1 mostly mixtures
+
+!sum Second derivatives and masses give the vibrations. A negative number: not a minimum.
+
+# Compare with infrared | scaling, intensities, and honest errors
+
+## How far off is a calculated spectrum?
+- Formaldehyde, PBE0-D4, cm^-1. 4 atoms → 6 vibrations, all absorb
+| Vibration | Calculated | × 0.963 | Measured |
+|---|---|---|---|
+| C–H out of plane | 1207 | 1162 | 1167 |
+| {CH2} rock | 1267 | 1220 | 1249 |
+| {CH2} scissor | 1532 | 1475 | 1500 |
+| C=O stretch | 1852 | 1784 | 1746 |
+| {CH2} symmetric stretch | 2901 | 2794 | 2782 |
+| {CH2} antisymmetric stretch | 2961 | 2851 | 2843 |
+- All 1.4–6% too high → one **scale factor**: average error 72 → 19 cm^-1
+- It removes only the common part. C=O stays off: PBE0 makes it too short and stiff
+
+## Why always too high?
+Real bond :: Softens when stretched, but the calculation uses the curvature at the bottom (Unit 2). X–H stretches: 4–5% from this alone
+Functional :: Exact exchange stiffens bonds
+!copy
+| Method | Too high by | Scale factor |
+|---|---|---|
+| Hartree–Fock | 10–12% | 0.89–0.91 |
+| PBE0, hybrids | 4–5% | About 0.96 |
+| PBE | Almost 0 | 0.99 |
+- PBE: bonds a little too soft, so two errors cancel
+- The factor belongs to method **and** basis set. Say which one you used
+
+## What absorbs light?
+!copy Only a vibration that changes the dipole moment
+- C=O stretch: strongly charged bond moves → strong band
+- {N2}, symmetric stretch of {CO2}: dipole stays zero, no band. Raman shows it if the polarizability changes
+- Antisymmetric stretch and bend of {CO2} absorb → greenhouse gas without a permanent dipole
+- Calculated intensity: 30% error is normal, enough for strong or weak
+
+<svg xmlns="http://www.w3.org/2000/svg" width="446" height="236" viewBox="0 0 446 236" role="img" aria-label="Infrared spectrum of formaldehyde: calculated bands before and after scaling, and the measured positions" font-size="13.5" fill="var(--ink)"><path d="M50.8 190L50.8 194" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linejoin="round"/><text x="50.8" y="207" text-anchor="middle" fill="var(--muted)" font-size="12.5">1200</text><path d="M132.8 190L132.8 194" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linejoin="round"/><text x="132.8" y="207" text-anchor="middle" fill="var(--muted)" font-size="12.5">1600</text><path d="M214.8 190L214.8 194" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linejoin="round"/><text x="214.8" y="207" text-anchor="middle" fill="var(--muted)" font-size="12.5">2000</text><path d="M296.8 190L296.8 194" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linejoin="round"/><text x="296.8" y="207" text-anchor="middle" fill="var(--muted)" font-size="12.5">2400</text><path d="M378.8 190L378.8 194" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linejoin="round"/><text x="378.8" y="207" text-anchor="middle" fill="var(--muted)" font-size="12.5">2800</text><path d="M20 16V190H430" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><text x="225" y="229" text-anchor="middle" fill="var(--muted)" font-size="13">wavenumber (cm<tspan dy="-4.7" font-size="9.6">−1</tspan><tspan dy="4.7">)</tspan></text><text x="18" y="11" fill="var(--muted)" font-size="13">absorption</text><path d="M20 189.9L20.8 189.9L21.6 189.9L22.5 189.9L23.3 189.9L24.1 189.8L24.9 189.8L25.8 189.8L26.6 189.8L27.4 189.8L28.2 189.8L29 189.8L29.9 189.8L30.7 189.8L31.5 189.8L32.3 189.8L33.1 189.8L34 189.7L34.8 189.7L35.6 189.7L36.4 189.7L37.3 189.7L38.1 189.7L38.9 189.6L39.7 189.6L40.5 189.6L41.4 189.5L42.2 189.5L43 189.4L43.8 189.3L44.6 189.2L45.5 189.1L46.3 189L47.1 188.8L47.9 188.5L48.8 188.1L49.6 187.6L50.4 186.9L51.2 186.2L52 185.8L52.9 185.9L53.7 186.4L54.5 186.9L55.3 187.2L56.2 187.4L57 187.5L57.8 187.3L58.6 187L59.4 186.5L60.3 185.7L61.1 184.6L61.9 183L62.7 181L63.5 178.9L64.4 177.8L65.2 178.4L66 180.4L66.8 182.6L67.7 184.4L68.5 185.7L69.3 186.6L70.1 187.3L70.9 187.8L71.8 188.2L72.6 188.5L73.4 188.7L74.2 188.9L75.1 189L75.9 189.1L76.7 189.2L77.5 189.3L78.3 189.3L79.2 189.4L80 189.4L80.8 189.4L81.6 189.5L82.4 189.5L83.3 189.5L84.1 189.5L84.9 189.6L85.7 189.6L86.6 189.6L87.4 189.6L88.2 189.6L89 189.6L89.8 189.6L90.7 189.6L91.5 189.6L92.3 189.6L93.1 189.6L93.9 189.6L94.8 189.6L95.6 189.6L96.4 189.6L97.2 189.6L98.1 189.6L98.9 189.6L99.7 189.6L100.5 189.5L101.3 189.5L102.2 189.5L103 189.5L103.8 189.4L104.6 189.4L105.5 189.3L106.3 189.3L107.1 189.2L107.9 189.1L108.7 189L109.6 188.9L110.4 188.8L111.2 188.6L112 188.3L112.8 188L113.7 187.5L114.5 186.8L115.3 185.9L116.1 184.7L117 183.1L117.8 181.4L118.6 180.3L119.4 180.7L120.2 182.1L121.1 183.9L121.9 185.3L122.7 186.4L123.5 187.1L124.3 187.7L125.2 188.1L126 188.4L126.8 188.6L127.6 188.8L128.5 188.9L129.3 189L130.1 189.1L130.9 189.1L131.7 189.2L132.6 189.2L133.4 189.2L134.2 189.3L135 189.3L135.9 189.3L136.7 189.3L137.5 189.3L138.3 189.3L139.1 189.3L140 189.3L140.8 189.3L141.6 189.3L142.4 189.3L143.2 189.3L144.1 189.3L144.9 189.2L145.7 189.2L146.5 189.2L147.4 189.2L148.2 189.2L149 189.1L149.8 189.1L150.6 189.1L151.5 189L152.3 189L153.1 188.9L153.9 188.9L154.7 188.8L155.6 188.8L156.4 188.7L157.2 188.6L158 188.6L158.9 188.5L159.7 188.4L160.5 188.3L161.3 188.2L162.1 188L163 187.9L163.8 187.7L164.6 187.6L165.4 187.4L166.3 187.1L167.1 186.9L167.9 186.6L168.7 186.2L169.5 185.8L170.4 185.3L171.2 184.8L172 184.1L172.8 183.3L173.6 182.3L174.5 181.1L175.3 179.6L176.1 177.7L176.9 175.2L177.8 171.9L178.6 167.6L179.4 161.6L180.2 153.3L181 141.7L181.9 125.8L182.7 105.7L183.5 85.6L184.3 75.3L185.2 82.4L186 101.4L186.8 122.1L187.6 138.9L188.4 151.3L189.3 160.2L190.1 166.5L190.9 171.2L191.7 174.6L192.5 177.2L193.4 179.3L194.2 180.8L195 182.1L195.8 183.1L196.7 184L197.5 184.7L198.3 185.2L199.1 185.7L199.9 186.2L200.8 186.5L201.6 186.8L202.4 187.1L203.2 187.3L204 187.5L204.9 187.7L205.7 187.9L206.5 188L207.3 188.2L208.2 188.3L209 188.4L209.8 188.5L210.6 188.6L211.4 188.7L212.3 188.7L213.1 188.8L213.9 188.9L214.7 188.9L215.6 189L216.4 189L217.2 189.1L218 189.1L218.8 189.2L219.7 189.2L220.5 189.2L221.3 189.3L222.1 189.3L222.9 189.3L223.8 189.3L224.6 189.4L225.4 189.4L226.2 189.4L227.1 189.4L227.9 189.4L228.7 189.5L229.5 189.5L230.3 189.5L231.2 189.5L232 189.5L232.8 189.5L233.6 189.5L234.4 189.6L235.3 189.6L236.1 189.6L236.9 189.6L237.7 189.6L238.6 189.6L239.4 189.6L240.2 189.6L241 189.6L241.8 189.6L242.7 189.7L243.5 189.7L244.3 189.7L245.1 189.7L246 189.7L246.8 189.7L247.6 189.7L248.4 189.7L249.2 189.7L250.1 189.7L250.9 189.7L251.7 189.7L252.5 189.7L253.3 189.7L254.2 189.7L255 189.7L255.8 189.7L256.6 189.7L257.5 189.7L258.3 189.7L259.1 189.8L259.9 189.8L260.7 189.8L261.6 189.8L262.4 189.8L263.2 189.8L264 189.8L264.8 189.8L265.7 189.8L266.5 189.8L267.3 189.8L268.1 189.8L269 189.8L269.8 189.8L270.6 189.8L271.4 189.8L272.2 189.8L273.1 189.8L273.9 189.8L274.7 189.8L275.5 189.8L276.4 189.8L277.2 189.8L278 189.8L278.8 189.8L279.6 189.8L280.5 189.8L281.3 189.8L282.1 189.8L282.9 189.8L283.7 189.8L284.6 189.8L285.4 189.8L286.2 189.8L287 189.8L287.9 189.8L288.7 189.8L289.5 189.8L290.3 189.8L291.1 189.8L292 189.8L292.8 189.8L293.6 189.8L294.4 189.8L295.3 189.8L296.1 189.8L296.9 189.8L297.7 189.8L298.5 189.8L299.4 189.8L300.2 189.8L301 189.8L301.8 189.8L302.6 189.8L303.5 189.8L304.3 189.8L305.1 189.8L305.9 189.8L306.8 189.8L307.6 189.8L308.4 189.8L309.2 189.8L310 189.8L310.9 189.8L311.7 189.8L312.5 189.8L313.3 189.8L314.1 189.8L315 189.8L315.8 189.7L316.6 189.7L317.4 189.7L318.3 189.7L319.1 189.7L319.9 189.7L320.7 189.7L321.5 189.7L322.4 189.7L323.2 189.7L324 189.7L324.8 189.7L325.7 189.7L326.5 189.7L327.3 189.7L328.1 189.7L328.9 189.7L329.8 189.7L330.6 189.7L331.4 189.7L332.2 189.7L333 189.7L333.9 189.7L334.7 189.6L335.5 189.6L336.3 189.6L337.2 189.6L338 189.6L338.8 189.6L339.6 189.6L340.4 189.6L341.3 189.6L342.1 189.6L342.9 189.6L343.7 189.6L344.5 189.5L345.4 189.5L346.2 189.5L347 189.5L347.8 189.5L348.7 189.5L349.5 189.5L350.3 189.5L351.1 189.4L351.9 189.4L352.8 189.4L353.6 189.4L354.4 189.4L355.2 189.4L356.1 189.3L356.9 189.3L357.7 189.3L358.5 189.3L359.3 189.2L360.2 189.2L361 189.2L361.8 189.2L362.6 189.1L363.4 189.1L364.3 189.1L365.1 189L365.9 189L366.7 188.9L367.6 188.9L368.4 188.9L369.2 188.8L370 188.7L370.8 188.7L371.7 188.6L372.5 188.5L373.3 188.5L374.1 188.4L374.9 188.3L375.8 188.2L376.6 188.1L377.4 188L378.2 187.9L379.1 187.7L379.9 187.5L380.7 187.4L381.5 187.2L382.3 187L383.2 186.7L384 186.4L384.8 186.1L385.6 185.7L386.5 185.3L387.3 184.7L388.1 184.1L388.9 183.4L389.7 182.5L390.6 181.4L391.4 180L392.2 178.3L393 176L393.8 173L394.7 168.9L395.5 163.2L396.3 155.5L397.1 145L398 132.4L398.8 121L399.6 116.9L400.4 122.5L401.2 133.2L402.1 143.3L402.9 150.5L403.7 154.8L404.5 156.5L405.4 155.9L406.2 153.1L407 147.6L407.8 138.8L408.6 125.7L409.5 107.3L410.3 84.9L411.1 65.2L411.9 59.8L412.7 73.3L413.6 96.3L414.4 118.5L415.2 135.9L416 148.5L416.9 157.6L417.7 164.2L418.5 169L419.3 172.6L420.1 175.4L421 177.5L421.8 179.3L422.6 180.7L423.4 181.8L424.2 182.7L425.1 183.5L425.9 184.2L426.7 184.7L427.5 185.2L428.4 185.6L429.2 186L430 186.3" fill="none" stroke="var(--muted)" stroke-width="1.3" stroke-dasharray="4 3" stroke-linejoin="round"/><path d="M20 189.8L20.8 189.8L21.6 189.8L22.5 189.8L23.3 189.8L24.1 189.8L24.9 189.7L25.8 189.7L26.6 189.7L27.4 189.7L28.2 189.7L29 189.6L29.9 189.6L30.7 189.6L31.5 189.5L32.3 189.5L33.1 189.4L34 189.4L34.8 189.3L35.6 189.2L36.4 189.1L37.3 188.9L38.1 188.7L38.9 188.4L39.7 188L40.5 187.4L41.4 186.8L42.2 186.1L43 185.7L43.8 185.9L44.6 186.4L45.5 186.8L46.3 187.2L47.1 187.3L47.9 187.3L48.8 187L49.6 186.6L50.4 185.9L51.2 184.9L52 183.5L52.9 181.6L53.7 179.4L54.5 177.9L55.3 178L56.2 179.7L57 181.9L57.8 183.9L58.6 185.3L59.4 186.4L60.3 187.1L61.1 187.7L61.9 188.1L62.7 188.4L63.5 188.6L64.4 188.8L65.2 188.9L66 189.1L66.8 189.1L67.7 189.2L68.5 189.3L69.3 189.3L70.1 189.4L70.9 189.4L71.8 189.5L72.6 189.5L73.4 189.5L74.2 189.5L75.1 189.5L75.9 189.6L76.7 189.6L77.5 189.6L78.3 189.6L79.2 189.6L80 189.6L80.8 189.6L81.6 189.6L82.4 189.6L83.3 189.6L84.1 189.6L84.9 189.6L85.7 189.6L86.6 189.6L87.4 189.5L88.2 189.5L89 189.5L89.8 189.5L90.7 189.5L91.5 189.4L92.3 189.4L93.1 189.4L93.9 189.3L94.8 189.3L95.6 189.2L96.4 189.1L97.2 189L98.1 188.9L98.9 188.7L99.7 188.5L100.5 188.3L101.3 187.9L102.2 187.4L103 186.7L103.8 185.8L104.6 184.5L105.5 182.8L106.3 181.1L107.1 180.3L107.9 180.8L108.7 182.4L109.6 184.1L110.4 185.5L111.2 186.5L112 187.2L112.8 187.7L113.7 188.1L114.5 188.4L115.3 188.6L116.1 188.7L117 188.9L117.8 189L118.6 189L119.4 189.1L120.2 189.1L121.1 189.2L121.9 189.2L122.7 189.2L123.5 189.2L124.3 189.3L125.2 189.3L126 189.3L126.8 189.3L127.6 189.3L128.5 189.2L129.3 189.2L130.1 189.2L130.9 189.2L131.7 189.2L132.6 189.2L133.4 189.2L134.2 189.1L135 189.1L135.9 189.1L136.7 189L137.5 189L138.3 189L139.1 188.9L140 188.9L140.8 188.8L141.6 188.8L142.4 188.7L143.2 188.6L144.1 188.5L144.9 188.5L145.7 188.4L146.5 188.3L147.4 188.2L148.2 188L149 187.9L149.8 187.7L150.6 187.5L151.5 187.3L152.3 187.1L153.1 186.8L153.9 186.5L154.7 186.2L155.6 185.8L156.4 185.3L157.2 184.7L158 184L158.9 183.2L159.7 182.2L160.5 181L161.3 179.4L162.1 177.5L163 174.9L163.8 171.6L164.6 167.1L165.4 160.9L166.3 152.3L167.1 140.3L167.9 124L168.7 103.6L169.5 84L170.4 75.2L171.2 83.9L172 103.5L172.8 123.9L173.6 140.3L174.5 152.3L175.3 160.9L176.1 167.1L176.9 171.6L177.8 174.9L178.6 177.5L179.4 179.4L180.2 181L181 182.2L181.9 183.2L182.7 184L183.5 184.7L184.3 185.3L185.2 185.8L186 186.2L186.8 186.5L187.6 186.9L188.4 187.1L189.3 187.4L190.1 187.6L190.9 187.7L191.7 187.9L192.5 188.1L193.4 188.2L194.2 188.3L195 188.4L195.8 188.5L196.7 188.6L197.5 188.7L198.3 188.7L199.1 188.8L199.9 188.9L200.8 188.9L201.6 189L202.4 189L203.2 189.1L204 189.1L204.9 189.1L205.7 189.2L206.5 189.2L207.3 189.2L208.2 189.3L209 189.3L209.8 189.3L210.6 189.4L211.4 189.4L212.3 189.4L213.1 189.4L213.9 189.4L214.7 189.5L215.6 189.5L216.4 189.5L217.2 189.5L218 189.5L218.8 189.5L219.7 189.5L220.5 189.6L221.3 189.6L222.1 189.6L222.9 189.6L223.8 189.6L224.6 189.6L225.4 189.6L226.2 189.6L227.1 189.6L227.9 189.6L228.7 189.6L229.5 189.7L230.3 189.7L231.2 189.7L232 189.7L232.8 189.7L233.6 189.7L234.4 189.7L235.3 189.7L236.1 189.7L236.9 189.7L237.7 189.7L238.6 189.7L239.4 189.7L240.2 189.7L241 189.7L241.8 189.7L242.7 189.7L243.5 189.7L244.3 189.7L245.1 189.7L246 189.7L246.8 189.7L247.6 189.7L248.4 189.8L249.2 189.8L250.1 189.8L250.9 189.8L251.7 189.8L252.5 189.8L253.3 189.8L254.2 189.8L255 189.8L255.8 189.8L256.6 189.8L257.5 189.8L258.3 189.8L259.1 189.8L259.9 189.8L260.7 189.8L261.6 189.8L262.4 189.8L263.2 189.8L264 189.8L264.8 189.8L265.7 189.8L266.5 189.8L267.3 189.8L268.1 189.8L269 189.8L269.8 189.8L270.6 189.8L271.4 189.8L272.2 189.8L273.1 189.8L273.9 189.8L274.7 189.8L275.5 189.8L276.4 189.8L277.2 189.8L278 189.8L278.8 189.8L279.6 189.8L280.5 189.8L281.3 189.8L282.1 189.8L282.9 189.8L283.7 189.8L284.6 189.8L285.4 189.8L286.2 189.8L287 189.8L287.9 189.8L288.7 189.8L289.5 189.8L290.3 189.8L291.1 189.7L292 189.7L292.8 189.7L293.6 189.7L294.4 189.7L295.3 189.7L296.1 189.7L296.9 189.7L297.7 189.7L298.5 189.7L299.4 189.7L300.2 189.7L301 189.7L301.8 189.7L302.6 189.7L303.5 189.7L304.3 189.7L305.1 189.7L305.9 189.7L306.8 189.7L307.6 189.7L308.4 189.7L309.2 189.7L310 189.7L310.9 189.7L311.7 189.6L312.5 189.6L313.3 189.6L314.1 189.6L315 189.6L315.8 189.6L316.6 189.6L317.4 189.6L318.3 189.6L319.1 189.6L319.9 189.6L320.7 189.6L321.5 189.6L322.4 189.5L323.2 189.5L324 189.5L324.8 189.5L325.7 189.5L326.5 189.5L327.3 189.5L328.1 189.5L328.9 189.4L329.8 189.4L330.6 189.4L331.4 189.4L332.2 189.4L333 189.4L333.9 189.3L334.7 189.3L335.5 189.3L336.3 189.3L337.2 189.2L338 189.2L338.8 189.2L339.6 189.2L340.4 189.1L341.3 189.1L342.1 189.1L342.9 189L343.7 189L344.5 188.9L345.4 188.9L346.2 188.8L347 188.8L347.8 188.7L348.7 188.7L349.5 188.6L350.3 188.5L351.1 188.5L351.9 188.4L352.8 188.3L353.6 188.2L354.4 188.1L355.2 188L356.1 187.9L356.9 187.7L357.7 187.6L358.5 187.4L359.3 187.2L360.2 187L361 186.7L361.8 186.4L362.6 186.1L363.4 185.7L364.3 185.3L365.1 184.8L365.9 184.2L366.7 183.5L367.6 182.6L368.4 181.6L369.2 180.2L370 178.6L370.8 176.4L371.7 173.6L372.5 169.7L373.3 164.4L374.1 157.1L374.9 147.3L375.8 134.9L376.6 122.7L377.4 116.4L378.2 120L379.1 130L379.9 140.4L380.7 148.1L381.5 152.6L382.3 154.4L383.2 153.7L384 150.4L384.8 144.2L385.6 134.3L386.5 119.6L387.3 99.7L388.1 77.1L388.9 61L389.7 62.2L390.6 80.4L391.4 104L392.2 124.8L393 140.5L393.8 151.8L394.7 159.9L395.5 165.8L396.3 170.2L397.1 173.5L398 176.1L398.8 178.1L399.6 179.7L400.4 181L401.2 182.1L402.1 183L402.9 183.7L403.7 184.3L404.5 184.9L405.4 185.3L406.2 185.7L407 186.1L407.8 186.4L408.6 186.7L409.5 186.9L410.3 187.1L411.1 187.3L411.9 187.5L412.7 187.7L413.6 187.8L414.4 187.9L415.2 188.1L416 188.2L416.9 188.3L417.7 188.4L418.5 188.4L419.3 188.5L420.1 188.6L421 188.7L421.8 188.7L422.6 188.8L423.4 188.8L424.2 188.9L425.1 188.9L425.9 189L426.7 189L427.5 189.1L428.4 189.1L429.2 189.1L430 189.2" fill="none" stroke="var(--move)" stroke-width="2.1" stroke-linejoin="round"/><path d="M44 47.5L44 37.3" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/><path d="M60.8 47.5L60.8 37.3" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/><path d="M112.2 47.5L112.2 37.3" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/><path d="M162.7 47.5L162.7 37.3" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/><path d="M375.1 47.5L375.1 37.3" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/><path d="M387.6 47.5L387.6 37.3" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/><text x="235.2" y="46.2" text-anchor="middle" font-size="13">measured positions</text><text x="278.3" y="106" text-anchor="middle" fill="var(--move)" font-size="13">scaled by 0.963</text><text x="278.3" y="123.8" text-anchor="middle" fill="var(--muted)" font-size="13">not scaled</text><text x="161.2" y="64.6" text-anchor="end" font-size="13">C=O</text><text x="358.2" y="88.2" text-anchor="end" font-size="13">CH<tspan dy="3.1" font-size="9.6">2</tspan></text></svg>
+
+## How do I identify a compound?
+1. Calculate all candidates with one method
+2. Scale all with one factor
+3. Look for a band that only one of them has
+### Example: 1731 cm^-1 strong, nothing at 3200–3600
+- Aldehyde: 1810 × 0.963 = 1743, within the usual 20–30 → fits
+- Alcohol: nothing near 1700, O–H near 3700 → out twice
+- Acid: 1780, but also O–H, and pairs in the liquid shift both → out
+
+## Don't mix up
+- Each band scaled to fit proves nothing: one factor, chosen before
+- Better functional ≠ no factor: exact energies also give harmonic numbers that are too high
+- O–H 3850 calculated, 3300 measured ≠ wrong structure: hydrogen bonds lower it by hundreds. Calculate the pair
+
+!sum One factor for all bands. The right candidates matter more than 1 cm^-1.
+
+# From energy to free energy | what happens at 25 °C
+
+## What is added to \(E\)?
+!copy
+| Step | Added | In a reaction (kcal/mol) |
+|---|---|---|
+| \(E\) | Electronic energy, nuclei stand still | |
+| \(E+\mathrm{ZPE}\) | Zero-point energy \(\frac12\sum h\nu_i\) | 0–5 |
+| \(H\) | Heat up to 25 °C, and \(pV=RT\) | 0–2 |
+| \(G=H-TS\) | Entropy | 0–1, two become one: about 10 |
+- Heat of reaction = \(\Delta H\). Equilibrium and rate: \(\Delta G\)
+!copy \(K=e^{-\Delta G^\circ/RT}\): at 25 °C 1.36 kcal/mol for each factor of 10
+
+## Where does the entropy come from?
+- It measures over how many states a molecule spreads
+Translation :: Particle in a box with the volume per molecule. Mass (\(\frac32R\ln m\)), pressure
+Rotation :: Rigid body. Symmetric → fewer distinguishable positions → less
+Vibration :: Oscillators. Stiff: frozen, nothing. Soft: a lot
+| J/(mol K), 25 °C | Translation | Rotation | Vibration | Sum | Measured |
+|---|---|---|---|---|---|
+| {N2} | 150.3 | 41.0 | 0.0 | 191.3 | 191.6 |
+| {H2O} | 144.8 | 43.8 | 0.0 | 188.6 | 188.8 |
+| {CH2O} | 151.2 | 66.9 | 0.4 | 218.5 | 218.8 |
+- Small, stiff molecules: as good as a measurement
+- Why 0.0: lowest vibrations at 2330 and 1595 cm^-1, thermal energy only 207
+
+## What does a meeting cost?
+- A + B -> AB: 3 translations and 3 rotations turn into 6 soft vibrations with much less entropy
+- About 10 kcal/mol at 1 atm (water 6, large molecules up to 12), about 8 at 1 mol/L
+- Ring closes inside one molecule: only about 1 for each bond that can no longer turn → often fast
+
+<svg xmlns="http://www.w3.org/2000/svg" width="446" height="204" viewBox="0 0 446 204" role="img" aria-label="Two molecules become one: six motions of translation and rotation turn into soft vibrations, and the entropy falls" font-size="13.5" fill="var(--ink)"><circle cx="66" cy="60" r="20" fill="var(--move)" fill-opacity="0.35"/><circle cx="140" cy="60" r="20" fill="var(--arrow)" fill-opacity="0.35"/><text x="66" y="65" text-anchor="middle">A</text><text x="140" y="65" text-anchor="middle">B</text><text x="103" y="65" text-anchor="middle">+</text><path d="M182 60L237.6 60" fill="none" stroke="var(--ink)" stroke-width="1.7" stroke-linejoin="round"/><path d="M244 60L236 63.4L236 56.6Z" fill="var(--ink)"/><circle cx="292" cy="60" r="20" fill="var(--move)" fill-opacity="0.35"/><circle cx="330" cy="60" r="20" fill="var(--arrow)" fill-opacity="0.35"/><text x="292" y="65" text-anchor="middle">A</text><text x="330" y="65" text-anchor="middle">B</text><text x="103" y="106" text-anchor="middle" fill="var(--muted)" font-size="13">6 translations</text><text x="103" y="124" text-anchor="middle" fill="var(--muted)" font-size="13">6 rotations</text><text x="311" y="106" text-anchor="middle" fill="var(--muted)" font-size="13">3 translations</text><text x="311" y="124" text-anchor="middle" fill="var(--muted)" font-size="13">3 rotations</text><text x="311" y="142" text-anchor="middle" fill="var(--muted)" font-size="13">+ 6 soft vibrations</text><text x="223" y="178" text-anchor="middle" fill="var(--kaki)">cost at 25 °C: about 10 kcal/mol of free energy</text><text x="223" y="197" text-anchor="middle" fill="var(--muted)" font-size="13">(1 atm; about 8 in a solution of 1 mol/L)</text></svg>
+
+### Example: Two water molecules in the vapor (kcal/mol)
+- \(\Delta E\) −5.38 → with ZPE −3.19 (six new vibrations) → \(\Delta H\) −3.72 → \(\Delta G\) +2.53
+- \(K=e^{-2.53/0.5925}=0.014\) per atm, vapor 0.03 atm → about one molecule in a thousand is paired
+
+## Which standard state?
+- Programs: ideal gas, 1 atm = 24.5 L/mol. Solution: 1 mol/L. Squeezing costs entropy
+!copy \(\Delta G_{1\,\mathrm{atm}\to1\,\mathrm{M}}=RT\ln24.5=+1.89\) kcal/mol for each mole of molecules (25 °C)
+- Same number of molecules: cancels. A + B -> AB: \(\Delta G\) falls by 1.89, +1.0 becomes −0.9
+- Rate constant off by a factor of 24? Often this forgotten step
+
+## Don't mix up
+- Entropy is no small correction when the number of molecules changes: fast reaction or none
+- \(\Delta G\) contains more approximations than \(\Delta E\), not more truth. Check both separately
+- Printed \(G\) = ideal gas at 1 atm. Solvent and standard state are your task (Unit 10)
+
+!sum \(G=E\) + ZPE + heat − \(TS\). Count molecules first: entropy costs about 1 or about 10 kcal/mol.
+
+# Soft vibrations and many shapes | where free energies go wrong
+
+## Why do soft vibrations go wrong?
+- Softer = more entropy. The harmonic formula has no limit as \(\tilde\nu\to0\)
+- Real soft motion: large movement, like a methyl group turning around, with limited space → limited entropy
+- 20 instead of 40 cm^-1 changes \(G\) by 0.4 kcal/mol, and an error of 20 is normal
+- **Quasi-RRHO** (Grimme, 2012): below 100 cm^-1 go over to a free rotor. ORCA does it by default, elsewhere an option or GoodVibes
+- Mode at 12 cm^-1: \(-TS\) −2.3 → −1.5. Compare papers only if both did the same
+
+<svg xmlns="http://www.w3.org/2000/svg" width="446" height="244" viewBox="0 0 446 244" role="img" aria-label="Contribution of one vibration to −TS at 25 °C: the harmonic formula runs away below 100 wavenumbers, the interpolation of Grimme goes over to a rotor" font-size="13.5" fill="var(--ink)"><path d="M56 187.3H430" fill="none" stroke="var(--muted)" stroke-width="0.7" stroke-linejoin="round" opacity="0.35"/><text x="49" y="191.7" text-anchor="end" fill="var(--muted)" font-size="12.5">−3</text><path d="M56 134H430" fill="none" stroke="var(--muted)" stroke-width="0.7" stroke-linejoin="round" opacity="0.35"/><text x="49" y="138.4" text-anchor="end" fill="var(--muted)" font-size="12.5">−2</text><path d="M56 80.7H430" fill="none" stroke="var(--muted)" stroke-width="0.7" stroke-linejoin="round" opacity="0.35"/><text x="49" y="85.1" text-anchor="end" fill="var(--muted)" font-size="12.5">−1</text><path d="M56 27.3H430" fill="none" stroke="var(--muted)" stroke-width="0.7" stroke-linejoin="round" opacity="0.35"/><text x="49" y="31.7" text-anchor="end" fill="var(--muted)" font-size="12.5">0</text><path d="M56 198L56 202" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linejoin="round"/><text x="56" y="215" text-anchor="middle" fill="var(--muted)" font-size="12.5">0</text><path d="M149.5 198L149.5 202" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linejoin="round"/><text x="149.5" y="215" text-anchor="middle" fill="var(--muted)" font-size="12.5">100</text><path d="M243 198L243 202" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linejoin="round"/><text x="243" y="215" text-anchor="middle" fill="var(--muted)" font-size="12.5">200</text><path d="M336.5 198L336.5 202" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linejoin="round"/><text x="336.5" y="215" text-anchor="middle" fill="var(--muted)" font-size="12.5">300</text><path d="M430 198L430 202" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linejoin="round"/><text x="430" y="215" text-anchor="middle" fill="var(--muted)" font-size="12.5">400</text><path d="M56 16V198H430" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><text x="243" y="237" text-anchor="middle" fill="var(--muted)" font-size="13">wavenumber (cm<tspan dy="-4.7" font-size="9.6">−1</tspan><tspan dy="4.7">)</tspan></text><text x="54" y="11" fill="var(--muted)" font-size="13">−<tspan font-style="italic">TS</tspan> of one vibration (kcal/mol)</text><path d="M59.7 183.7C59.9 182.5 60.3 179 60.6 176.9 60.9 174.9 61.2 173.1 61.5 171.4 61.8 169.7 62.1 168.2 62.4 166.7 62.7 165.2 63 163.9 63.3 162.6 63.6 161.3 63.9 160.1 64.2 159 64.5 157.8 64.8 156.7 65.1 155.7 65.4 154.7 65.7 153.7 66 152.7 66.2 151.8 66.5 150.9 66.8 150 67.1 149.2 67.4 148.4 67.7 147.6 68 146.8 68.3 146 68.6 145.3 68.9 144.5 69.2 143.8 69.5 143.1 69.8 142.4 70.1 141.8 70.4 141.1 70.7 140.5 71 139.8 71.3 139.2 71.6 138.6 71.9 138 72.2 137.4 72.5 136.8 72.8 136.3 73.1 135.7 73.3 135.2 73.6 134.7 73.9 134.1 74.2 133.6 74.5 133.1 74.8 132.6 75.1 132.1 75.4 131.6 75.7 131.2 76 130.7 76.3 130.2 76.6 129.8 76.9 129.3 77.2 128.9 77.5 128.4 77.8 128 78.1 127.6 78.4 127.2 78.7 126.7 79 126.3 79.3 125.9 79.6 125.5 79.9 125.1 80.2 124.8 80.4 124.4 80.7 124 81 123.6 81.3 123.2 81.6 122.9 81.9 122.5 82.2 122.2 82.5 121.8 82.8 121.5 83.1 121.1 83.4 120.8 83.7 120.4 84 120.1 84.3 119.8 84.6 119.4 84.9 119.1 85.2 118.8 85.5 118.5 85.8 118.1 86.1 117.8 86.4 117.5 86.7 117.2 87 116.9 87.3 116.6 87.5 116.3 87.8 116 88.1 115.7 88.4 115.4 88.7 115.2 89 114.9 89.3 114.6 89.6 114.3 89.9 114 90.2 113.8 90.5 113.5 90.8 113.2 91.1 113 91.4 112.7 91.7 112.4 92 112.2 92.3 111.9 92.6 111.7 92.9 111.4 93.2 111.2 93.5 110.9 93.8 110.7 94.1 110.4 94.4 110.2 94.6 109.9 94.9 109.7 95.2 109.4 95.5 109.2 95.8 109 96.1 108.7 96.4 108.5 96.7 108.3 97 108.1 97.3 107.8 97.6 107.6 97.9 107.4 98.2 107.2 98.5 106.9 98.8 106.7 99.1 106.5 99.4 106.3 99.7 106.1 100 105.9 100.3 105.7 100.6 105.4 100.9 105.2 101.2 105 101.5 104.8 101.7 104.6 102 104.4 102.3 104.2 102.6 104 102.9 103.8 103.2 103.6 103.5 103.4 103.8 103.2 104.1 103 104.4 102.8 104.7 102.6 105 102.5 105.3 102.3 105.6 102.1 105.9 101.9 106.2 101.7 106.5 101.5 106.8 101.3 107.1 101.2 107.4 101 107.7 100.8 108 100.6 108.3 100.4 108.6 100.3 108.8 100.1 109.1 99.9 109.4 99.7 109.7 99.6 110 99.4 110.3 99.2 110.6 99 110.9 98.9 111.2 98.7 111.5 98.5 111.6 98.5 112.1 98.2 112.6 98 112.8 97.8 114 97.2 115.2 96.5 117.5 95.3 119.3 94.4 121.1 93.5 122.9 92.7 124.7 91.9 126.5 91.1 128.3 90.3 130 89.5 131.8 88.8 133.6 88 135.4 87.3 137.2 86.6 139 86 140.8 85.3 142.5 84.7 144.3 84 146.1 83.4 147.9 82.8 149.7 82.2 151.5 81.6 153.3 81 155 80.5 156.8 79.9 158.6 79.4 160.4 78.8 162.2 78.3 164 77.8 165.7 77.3 167.5 76.8 169.3 76.3 171.1 75.8 172.9 75.4 174.7 74.9 176.5 74.5 178.2 74 180 73.6 181.8 73.1 183.6 72.7 185.4 72.3 187.2 71.9 189 71.4 190.7 71 192.5 70.6 194.3 70.2 196.1 69.9 197.9 69.5 199.7 69.1 201.5 68.7 203.2 68.4 205 68 206.8 67.6 208.6 67.3 210.4 66.9 212.2 66.6 214 66.2 215.7 65.9 217.5 65.6 219.3 65.3 221.1 64.9 222.9 64.6 224.7 64.3 226.5 64 228.2 63.7 230 63.4 231.8 63.1 233.6 62.8 235.4 62.5 237.2 62.2 239 61.9 240.7 61.6 242.5 61.3 244.3 61 246.1 60.8 247.9 60.5 249.7 60.2 251.5 60 253.2 59.7 255 59.4 256.8 59.2 258.6 58.9 260.4 58.7 262.2 58.4 264 58.2 265.7 57.9 267.5 57.7 269.3 57.4 271.1 57.2 272.9 57 274.7 56.7 276.4 56.5 278.2 56.3 280 56 281.8 55.8 283.6 55.6 285.4 55.4 287.2 55.2 288.9 54.9 290.7 54.7 292.5 54.5 294.3 54.3 296.1 54.1 297.9 53.9 299.7 53.7 301.4 53.5 303.2 53.3 305 53.1 306.8 52.9 308.6 52.7 310.4 52.5 312.2 52.3 313.9 52.1 315.7 51.9 317.5 51.8 319.3 51.6 321.1 51.4 322.9 51.2 324.7 51 326.4 50.8 328.2 50.7 330 50.5 331.8 50.3 333.6 50.1 335.4 50 337.2 49.8 338.9 49.6 340.7 49.5 342.5 49.3 344.3 49.1 346.1 49 347.9 48.8 349.7 48.7 351.4 48.5 353.2 48.3 355 48.2 356.8 48 358.6 47.9 360.4 47.7 362.2 47.6 363.9 47.4 365.7 47.3 367.5 47.1 369.3 47 371.1 46.8 372.9 46.7 374.7 46.5 376.4 46.4 378.2 46.3 380 46.1 381.8 46 383.6 45.9 385.4 45.7 387.1 45.6 388.9 45.4 390.7 45.3 392.5 45.2 394.3 45.1 396.1 44.9 397.9 44.8 399.6 44.7 401.4 44.5 403.2 44.4 405 44.3 406.8 44.2 408.6 44 410.4 43.9 412.1 43.8 413.9 43.7 415.7 43.6 417.5 43.4 419.3 43.3 421.1 43.2 422.9 43.1 424.6 43 426.4 42.9 429.1 42.7 430 42.6" fill="none" stroke="var(--kaki)" stroke-width="2.2" stroke-linejoin="round"/><path d="M59.7 123.5C59.9 122.9 60.3 121.2 60.6 120.1 60.9 119.1 61.2 118.2 61.5 117.4 61.8 116.5 62.1 115.8 62.4 115 62.7 114.3 63 113.6 63.3 113 63.6 112.3 63.9 111.8 64.2 111.2 64.5 110.6 64.8 110.1 65.1 109.6 65.4 109 65.7 108.6 66 108.1 66.2 107.6 66.5 107.2 66.8 106.7 67.1 106.3 67.4 105.9 67.7 105.5 68 105.1 68.3 104.7 68.6 104.4 68.9 104 69.2 103.6 69.5 103.3 69.8 102.9 70.1 102.6 70.4 102.3 70.7 102 71 101.7 71.3 101.4 71.6 101.1 71.9 100.8 72.2 100.5 72.5 100.2 72.8 99.9 73.1 99.6 73.3 99.4 73.6 99.1 73.9 98.8 74.2 98.6 74.5 98.3 74.8 98.1 75.1 97.8 75.4 97.6 75.7 97.4 76 97.1 76.3 96.9 76.6 96.7 76.9 96.5 77.2 96.2 77.5 96 77.8 95.8 78.1 95.6 78.4 95.4 78.7 95.2 79 95 79.3 94.8 79.6 94.6 79.9 94.4 80.2 94.2 80.4 94 80.7 93.9 81 93.7 81.3 93.5 81.6 93.3 81.9 93.2 82.2 93 82.5 92.8 82.8 92.6 83.1 92.5 83.4 92.3 83.7 92.2 84 92 84.3 91.8 84.6 91.7 84.9 91.5 85.2 91.4 85.5 91.2 85.8 91.1 86.1 90.9 86.4 90.8 86.7 90.6 87 90.5 87.3 90.4 87.5 90.2 87.8 90.1 88.1 90 88.4 89.8 88.7 89.7 89 89.6 89.3 89.4 89.6 89.3 89.9 89.2 90.2 89 90.5 88.9 90.8 88.8 91.1 88.7 91.4 88.6 91.7 88.4 92 88.3 92.3 88.2 92.6 88.1 92.9 88 93.2 87.9 93.5 87.8 93.8 87.7 94.1 87.5 94.4 87.4 94.6 87.3 94.9 87.2 95.2 87.1 95.5 87 95.8 86.9 96.1 86.8 96.4 86.7 96.7 86.6 97 86.5 97.3 86.4 97.6 86.3 97.9 86.3 98.2 86.2 98.5 86.1 98.8 86 99.1 85.9 99.4 85.8 99.7 85.7 100 85.6 100.3 85.5 100.6 85.5 100.9 85.4 101.2 85.3 101.5 85.2 101.7 85.1 102 85.1 102.3 85 102.6 84.9 102.9 84.8 103.2 84.7 103.5 84.7 103.8 84.6 104.1 84.5 104.4 84.4 104.7 84.4 105 84.3 105.3 84.2 105.6 84.2 105.9 84.1 106.2 84 106.5 84 106.8 83.9 107.1 83.8 107.4 83.8 107.7 83.7 108 83.6 108.3 83.6 108.6 83.5 108.8 83.4 109.1 83.4 109.4 83.3 109.7 83.3 110 83.2 110.3 83.1 110.6 83.1 110.9 83 111.2 83 111.5 82.9 111.6 82.9 112.1 82.8 112.6 82.7 112.8 82.7 114 82.5 115.2 82.3 117.5 81.9 119.3 81.6 121.1 81.3 122.9 81.1 124.7 80.8 126.5 80.6 128.3 80.3 130 80.1 131.8 79.9 133.6 79.7 135.4 79.4 137.2 79.2 139 79 140.8 78.7 142.5 78.5 144.3 78.2 146.1 78 147.9 77.7 149.7 77.5 151.5 77.2 153.3 76.9 155 76.6 156.8 76.4 158.6 76.1 160.4 75.8 162.2 75.5 164 75.2 165.7 74.9 167.5 74.5 169.3 74.2 171.1 73.9 172.9 73.6 174.7 73.3 176.5 72.9 178.2 72.6 180 72.3 181.8 71.9 183.6 71.6 185.4 71.3 187.2 70.9 189 70.6 190.7 70.3 192.5 69.9 194.3 69.6 196.1 69.3 197.9 68.9 199.7 68.6 201.5 68.3 203.2 68 205 67.6 206.8 67.3 208.6 67 210.4 66.7 212.2 66.4 214 66 215.7 65.7 217.5 65.4 219.3 65.1 221.1 64.8 222.9 64.5 224.7 64.2 226.5 63.9 228.2 63.6 230 63.3 231.8 63 233.6 62.8 235.4 62.5 237.2 62.2 239 61.9 240.7 61.6 242.5 61.4 244.3 61.1 246.1 60.8 247.9 60.5 249.7 60.3 251.5 60 253.2 59.8 255 59.5 256.8 59.2 258.6 59 260.4 58.7 262.2 58.5 264 58.2 265.7 58 267.5 57.8 269.3 57.5 271.1 57.3 272.9 57.1 274.7 56.8 276.4 56.6 278.2 56.4 280 56.1 281.8 55.9 283.6 55.7 285.4 55.5 287.2 55.2 288.9 55 290.7 54.8 292.5 54.6 294.3 54.4 296.1 54.2 297.9 54 299.7 53.8 301.4 53.6 303.2 53.4 305 53.2 306.8 53 308.6 52.8 310.4 52.6 312.2 52.4 313.9 52.2 315.7 52 317.5 51.8 319.3 51.6 321.1 51.5 322.9 51.3 324.7 51.1 326.4 50.9 328.2 50.7 330 50.6 331.8 50.4 333.6 50.2 335.4 50 337.2 49.9 338.9 49.7 340.7 49.5 342.5 49.4 344.3 49.2 346.1 49 347.9 48.9 349.7 48.7 351.4 48.6 353.2 48.4 355 48.2 356.8 48.1 358.6 47.9 360.4 47.8 362.2 47.6 363.9 47.5 365.7 47.3 367.5 47.2 369.3 47 371.1 46.9 372.9 46.7 374.7 46.6 376.4 46.5 378.2 46.3 380 46.2 381.8 46 383.6 45.9 385.4 45.8 387.1 45.6 388.9 45.5 390.7 45.4 392.5 45.2 394.3 45.1 396.1 45 397.9 44.8 399.6 44.7 401.4 44.6 403.2 44.5 405 44.3 406.8 44.2 408.6 44.1 410.4 44 412.1 43.8 413.9 43.7 415.7 43.6 417.5 43.5 419.3 43.4 421.1 43.2 422.9 43.1 424.6 43 426.4 42.9 429.1 42.7 430 42.7" fill="none" stroke="var(--move)" stroke-width="2.2" stroke-linejoin="round"/><text x="100.9" y="167.1" fill="var(--kaki)" font-size="13">harmonic: no limit</text><text x="63.5" y="60.4" fill="var(--move)" font-size="13">with a rotor below 100</text></svg>
+
+## Which shapes does butane have?
+- **Conformers**: one *anti*, two *gauche* (mirror images). Barriers of 3–5 kcal/mol are crossed billions of times per second → always a mixture
+!copy \(\displaystyle p_i=\frac{g_i\,e^{-G_i/RT}}{\sum_jg_j\,e^{-G_j/RT}}\)
+- \(g_i\): number of equivalent forms
+
+<svg xmlns="http://www.w3.org/2000/svg" width="446" height="244" viewBox="0 0 446 244" role="img" aria-label="Energy of butane while the central bond turns: anti is lowest, gauche about 0.5 higher, barriers of 3.4 and 5.3 kcal/mol" font-size="13.5" fill="var(--ink)"><text x="49" y="202.4" text-anchor="end" fill="var(--muted)" font-size="12.5">0</text><path d="M56 144.7H430" fill="none" stroke="var(--muted)" stroke-width="0.7" stroke-linejoin="round" opacity="0.35"/><text x="49" y="149.1" text-anchor="end" fill="var(--muted)" font-size="12.5">2</text><path d="M56 91.3H430" fill="none" stroke="var(--muted)" stroke-width="0.7" stroke-linejoin="round" opacity="0.35"/><text x="49" y="95.7" text-anchor="end" fill="var(--muted)" font-size="12.5">4</text><path d="M56 38H430" fill="none" stroke="var(--muted)" stroke-width="0.7" stroke-linejoin="round" opacity="0.35"/><text x="49" y="42.4" text-anchor="end" fill="var(--muted)" font-size="12.5">6</text><path d="M56 198L56 202" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linejoin="round"/><text x="56" y="215" text-anchor="middle" fill="var(--muted)" font-size="12.5">0</text><path d="M118.3 198L118.3 202" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linejoin="round"/><text x="118.3" y="215" text-anchor="middle" fill="var(--muted)" font-size="12.5">60</text><path d="M180.7 198L180.7 202" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linejoin="round"/><text x="180.7" y="215" text-anchor="middle" fill="var(--muted)" font-size="12.5">120</text><path d="M243 198L243 202" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linejoin="round"/><text x="243" y="215" text-anchor="middle" fill="var(--muted)" font-size="12.5">180</text><path d="M305.3 198L305.3 202" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linejoin="round"/><text x="305.3" y="215" text-anchor="middle" fill="var(--muted)" font-size="12.5">240</text><path d="M367.7 198L367.7 202" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linejoin="round"/><text x="367.7" y="215" text-anchor="middle" fill="var(--muted)" font-size="12.5">300</text><path d="M430 198L430 202" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linejoin="round"/><text x="430" y="215" text-anchor="middle" fill="var(--muted)" font-size="12.5">360</text><path d="M56 16V198H430" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><text x="243" y="237" text-anchor="middle" fill="var(--muted)" font-size="13">angle C–C–C–C (degrees)</text><text x="54" y="11" fill="var(--muted)" font-size="13">energy (kcal/mol)</text><path d="M56 56.9C58.6 59.8 66.4 63.2 71.6 74.3 76.8 85.4 82 108.2 87.2 123.6 92.4 139 97.6 156.1 102.8 166.5 107.9 177 113.1 184.2 118.3 186.3 123.5 188.3 128.7 184.7 133.9 178.8 139.1 172.9 144.3 160.7 149.5 150.8 154.7 140.9 159.9 126.4 165.1 119.3 170.3 112.2 175.5 107.3 180.7 108.1 185.9 109 191.1 116.4 196.2 124.4 201.4 132.4 206.6 146.1 211.8 156.4 217 166.7 222.2 179.1 227.4 186 232.6 192.9 237.8 198 243 198 248.2 198 253.4 192.9 258.6 186 263.8 179.1 269 166.7 274.2 156.4 279.4 146.1 284.6 132.4 289.8 124.4 294.9 116.4 300.1 109 305.3 108.1 310.5 107.3 315.7 112.2 320.9 119.3 326.1 126.4 331.3 140.9 336.5 150.8 341.7 160.7 346.9 172.9 352.1 178.8 357.3 184.7 362.5 188.3 367.7 186.3 372.9 184.2 378.1 177 383.2 166.5 388.4 156.1 393.6 139 398.8 123.6 404 108.2 409.2 85.4 414.4 74.3 419.6 63.2 427.4 59.8 430 56.9" fill="none" stroke="var(--move)" stroke-width="2.3" stroke-linejoin="round"/><text x="121.5" y="140.7" text-anchor="middle" fill="var(--arrow)" font-size="13">gauche</text><text x="364.6" y="140.7" text-anchor="middle" fill="var(--arrow)" font-size="13">gauche</text><text x="243" y="140.7" text-anchor="middle" fill="var(--arrow)" font-size="13">anti</text></svg>
+
+### Example: \(G_{gauche}-G_{anti}=0.71\) kcal/mol, 25 °C
+- \(2e^{-0.71/0.592}=0.60\) → 0.60/1.60 = 38% *gauche*, 62% *anti*. Measured 30–40%
+
+## How do I find all of them?
+- Three valleys for each bond that can turn. Six bonds: up to \(3^6=729\)
+1. **CREST**: many short simulations with GFN2-xTB, removes duplicates, sorts. Keep 6 kcal/mol, error 1–2 each
+2. r2SCAN-3c: optimize those within 3–4 again, vibrations
+3. Better functional: final energies of the few that remain
+<pre>crest start.xyz --gfn2 --T 4     # writes crest_conformers.xyz</pre>
+
+!copy For a flexible molecule the search matters more than the functional
+- Best reactant against a poor product conformer: 2–5 kcal/mol of error
+- New start gives the product 4 kcal/mol less? Then neither is safe: CREST for all species
+
+## Don't mix up
+- Structure from a drawing program = one shape out of many
+- Lowest energy ≠ most molecules: several higher forms can outnumber it, entropy may prefer another
+- Crystal: neighbors decide the shape. A start, not the answer for solution
+
+!sum Rotor below 100 cm^-1, and all conformers of all species before any comparison.
+
+# Reaction energies you can trust | let the errors cancel
+
+## How do errors cancel?
+- An error belongs to a kind of bond. Same bonds on both sides → it drops out. So count bonds first
+!copy
+| Reaction | Stays the same | Error of a hybrid (kcal/mol) |
+|---|---|---|
+| Atomization, {CH4} -> C + 4 H | Nothing | 3–10, grows with size |
+| Ordinary | Some bonds | 1–4 |
+| **Isodesmic** | Number of each kind of bond | 0.5–2 |
+| Homodesmotic | Also their neighbors | Below 1 |
+- 2 {CH3F} -> {CH2F2} + {CH4} is isodesmic: 6 C–H, 2 C–F on both sides. Its −13 kcal/mol = two F on one carbon stabilize each other
+
+## How strained is a ring?
+!eq \(\mathrm{(CH_2)}_n+n\,\mathrm{C_2H_6}\to n\,\mathrm{C_3H_8}\)
+- Same bonds, same {CH2} and {CH3} groups. Only the strain differs, and it is released as heat
+| Strain (kcal/mol) | PBE0-D4 | Hartree–Fock | Measured |
+|---|---|---|---|
+| Cyclopropane | 27.5 | 24.5 | 27.7 |
+| Cyclobutane | 26.2 | 24.1 | 26.8 |
+| Cyclopentane | 6.8 | 5.2 | 6.7 |
+| Cyclohexane | 0.8 | −0.1 | 0.5 |
+- Cyclopropane: \(\Delta E=-29.9\), vibrations and heat +2.4 → \(\Delta H=-27.5\)
+- Hartree–Fock: 100 off for the bond of {N2}, here about 3. Errors not removed, only made equal
+
+## How do I get a heat of formation?
+- Balanced reaction, all compounds but one measured → solve for that one
+### Example: Cyclopropane from ethane (−20.0) and propane (−25.0)
+- \(\Delta_fH=3(-25.0)-3(-20.0)-(-27.5)=+12.5\) kcal/mol. Measured +12.7
+
+## How do I combine two methods?
+!copy \(G=E_{\mathrm{good}}+(G_{\mathrm{cheap}}-E_{\mathrm{cheap}})\)
+1. Cheap method (r2SCAN-3c): structure and vibrations
+2. Take \(G-E\) from its output. ORCA: `G-E(el)`
+3. Good method, large basis set: only \(E\), same structure
+4. Add. Same steps for every species
+- Works because the vibrational part is small and less demanding
+
+## How good can it get?
+- 2-Butene, *cis* and *trans*: same atoms, bonds, groups. Hydrogenation releases 28.6 and 27.6 → *trans* lower by 1.0
+- PBE0-D4: \(\Delta H=1.12\). Right to 0.1, although it misses the bond of {N2} by 3
+
+## Don't mix up
+- Average error 3 ≠ a difference of 1 means nothing. Accuracy belongs to the reaction, not the method
+- Balanced atoms make an energy possible, balanced bonds make it accurate
+- Better method only for the product → two methods in one difference → enormous error
+- Never from two atomization energies: errors of 5 each may add up to \(5\sqrt2\). Calculate the reaction itself
+
+!sum Equal bonds, equal treatment of all species: small differences can be trusted.
+
+# Lab 7: Test your calculations against measurements | four programs · from 2 to 20 minutes
+
+## What does formaldehyde show?
+- `lab07_formaldehyde.py`: C=O 1.195 Å (measured 1.203), C–H 1.109 Å (1.101), H–C–H 116.0° (116.3°)
+- C=O too short, its vibration 6% too high: same cause, PBE0 makes the bond too strong
+
+## Which formulas give the entropy?
+- `lab07_thermo.py`, `t` = \(h\nu/kT\), `theta` = rotational temperatures:
+<pre>translation: R * (np.log(q_trans) + 2.5)
+rotation:    R * (np.log(np.sqrt(np.pi * T&#42;&#42;3 / np.prod(theta))
+                  / symmetry_number) + 1.5)
+vibration:   R * np.sum(t / np.expm1(t) - np.log1p(-np.exp(-t)))</pre>
+
+- Symmetry number of {N2}: 2. Forgotten → \(R\ln2=5.8\) J/(mol K) too much. Check what your program used
+| kcal/mol | ZPE | Heat | \(-TS\) | \(G-E\) |
+|---|---|---|---|---|
+| {N2} | 3.55 | 2.07 | −13.63 | −8.01 |
+| {H2O} | 13.49 | 2.37 | −13.44 | +2.42 |
+| {CH2O} | 16.75 | 2.39 | −15.57 | +3.58 |
+
+## What do butane and butene show?
+| kcal/mol | \(E\) | \(H\) | \(G\) |
+|---|---|---|---|
+| *Gauche* − *anti* | 0.61 | 0.67 | 0.71 |
+| *Cis* − *trans* | 0.99 | 1.12 | 0.84 |
+- Butane: functional off by 0.5 → 42 or 79% *anti*. Populations are a hard test, the error sits in an exponential
+- 373 K: \(2e^{-0.71/0.741}=0.77\) → 43% *gauche*. Heat favors forms that exist more than once
+- *Cis*: crowded methyl groups cost energy, but turn more softly (127, not 180 cm^-1) → more entropy → \(G\) differs less than \(H\)
+
+## How do I do it in ORCA?
+<pre>! r2SCAN-3c TightOpt Freq
+* xyzfile 0 1 butane_anti.xyz</pre>
+
+1. `VIBRATIONAL FREQUENCIES`: no negative number?
+2. `GIBBS FREE ENERGY`: \(E\), heat, entropy, \(G\), `G-E(el)`
+
+## Don't mix up
+- Corrections almost vanish between conformers: same atoms, bonds, translation. Not so when molecules join
+
+!sum Compare each step with a measured number: structure, bands, entropy, mixture.
+</script></main></div>
+</body>
+</html>
