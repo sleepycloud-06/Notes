@@ -23,7 +23,7 @@ What decides? **The concentration of bromine.** Addition needs a lot of {Br2}, s
 So one molecule of {Br2} is made for each one that is used. The concentration stays tiny from beginning to end, and addition has no chance.
 
 - **What to write:** NBS over the arrow, and under it light (hν) or a peroxide (ROOR), with {CCl4} as solvent and heat.
-- **What NBS does in water or an alcohol** is another story: there it makes halohydrins, by an ionic addition (Chem 220, Chapter 8). The solvent and the light tell you which reaction is meant.
+- **What NBS does in water or an alcohol** is another story: in water it makes halohydrins and in an alcohol bromo ethers, by an ionic addition (Chem 220, Chapter 8). The solvent and the light tell you which reaction is meant.
 
 ## Why a low concentration prevents addition | Honors
 Br^{•} can also add to the double bond, and it does so quickly. But this step is *reversible*:

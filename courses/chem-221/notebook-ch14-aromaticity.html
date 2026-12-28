@@ -1,0 +1,996 @@
+<!doctype html>
+<html lang="en" data-seal="药">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chem 221, Chapter 14: Aromatic Compounds (notebook)</title>
+<script src="../../assets/theme.js"></script>
+<link rel="stylesheet" href="../../assets/note.css">
+<script src="../../assets/note.js" defer></script>
+</head>
+<body>
+<div class="shell"><main><script type="text/note">
+---
+title: Aromatic Compounds
+kicker: Chem 221 / 231 · Notebook · Chapter 14
+lead: Six π electrons fill the three bonding orbitals of a flat ring exactly, so benzene keeps its ring. Count the electrons (4n + 2), and you can predict acids, salts, bases and NMR signals.
+---
+
+# Benzene: a puzzle, and its names | Solomons 14.1–14.4 · Unsaturated, but it does not act like it
+
+## What does benzene refuse to do?
+- {C6H6}: four rings or double bonds, yet it does not *add*
+!copy
+| Reagent | Alkene | Benzene |
+|---|---|---|
+| {Br2}, dark | Adds | Nothing |
+| {KMnO4} | Is oxidized | Nothing |
+| {H3O+} | Adds water | Nothing |
+| {H2}, Ni | Room temperature | Hot, under pressure |
+| {Br2}, {FeBr3} | Adds | **Substitution** |
+
+!draw c1ccccc1 + BrBr ->{FeBr3} Brc1ccccc1 + [H]Br
+
+- Keeps the ring, gives away H → called **aromatic** (smell no longer counts)
+
+## Where does Kekulé's ring fail?
+- 1865: double and single bonds in turn → one {C6H5Br}: true
+- But two 1,2-dibromobenzenes: false, only one exists
+<svg xmlns="http://www.w3.org/2000/svg" width="236" height="84" viewBox="0 0 236 84" role="img" aria-label="Two forms of 1,2-dibromobenzene: one with a double bond between the two carbons that carry Br, one with a single bond" font-size="14" fill="var(--ink)">
+<path d="M80.2 21.5L62 11L43.8 21.5L43.8 42.5L62 53L80.2 42.5Z" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M74.9 21.9L64.3 15.8" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M46.8 25.9L46.8 38.1" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M64.3 48.2L74.9 42.1" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M43.8 21.5L33.4 15.5" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="24.8" y="15" fill="var(--ink)" text-anchor="middle" font-size="13">Br</text>
+<path d="M43.8 42.5L33.4 48.5" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="24.8" y="58" fill="var(--ink)" text-anchor="middle" font-size="13">Br</text>
+<text x="52" y="80" fill="var(--muted)" text-anchor="middle" font-size="12.5">C=C between</text>
+<path d="M206.2 21.5L188 11L169.8 21.5L169.8 42.5L188 53L206.2 42.5Z" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M185.7 15.8L175.1 21.9" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M175.1 42.1L185.7 48.2" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M203.2 38.1L203.2 25.9" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M169.8 21.5L159.4 15.5" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="150.8" y="15" fill="var(--ink)" text-anchor="middle" font-size="13">Br</text>
+<path d="M169.8 42.5L159.4 48.5" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="150.8" y="58" fill="var(--ink)" text-anchor="middle" font-size="13">Br</text>
+<text x="178" y="80" fill="var(--muted)" text-anchor="middle" font-size="12.5">C–C between</text>
+</svg>
+
+- They do not take turns: *one* structure, in between
+
+## Which names must I know?
+!draw Cc1ccccc1 // Toluene
+!draw Oc1ccccc1 // Phenol
+!draw Nc1ccccc1 // Aniline
+!draw COc1ccccc1 // Anisole
+!draw O=C(O)c1ccccc1 // Benzoic acid
+!draw O=Cc1ccccc1 // Benzaldehyde
+!draw CC(=O)c1ccccc1 // Acetophenone
+!draw C=Cc1ccccc1 // Styrene
+!draw CC(C)c1ccccc1 // Cumene
+!draw O=S(=O)(O)c1ccccc1 // Benzenesulfonic acid
+
+## How do I number the ring?
+- *Ortho* 1,2; *meta* 1,3; *para* 1,4. Two {CH3} = **xylene**
+- More: lowest numbers, alphabetical. C1 = parent group (toluene, phenol, aniline, benzoic acid)
+- 2 and 4 beat 4 and 6 → **4-chloro-2-nitrotoluene**
+!draw Cc1ccc(Cl)cc1[N+](=O)[O-]{tag 1:1 ; tag 7:2 ; tag 4:4}
+
+## How many isomers?
+- Two groups: 3. Three equal: 3. Three different: 10
+- Körner: add one {NO2} to {C6H4Br2} → *ortho* gives 2 products, *meta* 3, *para* 1
+
+## Phenyl, benzyl or aryl?
+Phenyl, Ph :: {C6H5–}, the ring itself
+Benzyl, Bn :: {C6H5CH2–}, one C more: {C6H5CH2Br} reacts quite unlike {C6H5Br}
+Aryl, Ar :: Any aromatic ring
+
+## Don't mix up
+- Kekulé forms: <->, never <=>
+- Not unreactive: it refuses to *add*, strong electrophiles substitute fast
+- Alternating bonds are not enough: cyclooctatetraene, {C8H8} (1911), reacts like an alkene. *Six* matters
+
+!sum One structure, six equal H: benzene substitutes instead of adding.
+
+# How stable, and what it looks like | Solomons 14.5–14.6A · 152 kJ/mol that should not be there
+
+## How low does benzene lie?
+- Add {H2} until cyclohexane: less heat → more stable
+- One C=C: 120 kJ/mol. Two conjugated: 232, only 8 below 240
+!copy **Resonance energy** = 360 − 208 = 152 kJ/mol = 36 kcal/mol
+- Compare: hydrogen bond 5, conjugation of butadiene 3.6 kcal/mol
+
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="226" viewBox="0 0 440 226" role="img" aria-label="Heats of hydrogenation: cyclohexene gives 120, 1,3-cyclohexadiene 232, a cyclohexatriene would give 360, but benzene gives only 208 kilojoules per mole" font-size="12.5" fill="var(--ink)"><path d="M16 200L424 200" fill="none" stroke="var(--ink)" stroke-width="2.2"/><text x="220" y="218" text-anchor="middle" font-weight="700">Cyclohexane</text><path d="M18 140L106 140" fill="none" stroke="var(--ink)" stroke-width="2.2"/><path d="M62 143L62 190" fill="none" stroke="var(--ink)" stroke-width="1.7"/><path d="M62 197L58.2 188L65.8 188Z" fill="var(--ink)"/><text x="68" y="174">−120</text><text x="62" y="133" text-anchor="middle" font-size="12" font-weight="700">Cyclohexene</text><path d="M124 84L212 84" fill="none" stroke="var(--ink)" stroke-width="2.2"/><path d="M168 87L168 190" fill="none" stroke="var(--ink)" stroke-width="1.7"/><path d="M168 197L164.2 188L171.8 188Z" fill="var(--ink)"/><text x="174" y="146">−232</text><text x="168" y="77" text-anchor="middle" font-size="12" font-weight="700">1,3-Cyclohexadiene</text><path d="M238 20L326 20" fill="none" stroke="var(--muted)" stroke-width="2.2" stroke-dasharray="5 3"/><path d="M282 23L282 190" fill="none" stroke="var(--muted)" stroke-width="1.7" stroke-dasharray="4 3"/><path d="M282 197L278.2 188L285.8 188Z" fill="var(--muted)"/><text x="288" y="114" fill="var(--muted)">−360</text><text x="282" y="13" text-anchor="middle" font-size="12" fill="var(--muted)" font-weight="700">Three separate C=C</text><path d="M340 96L428 96" fill="none" stroke="var(--move)" stroke-width="2.2"/><path d="M384 99L384 190" fill="none" stroke="var(--move)" stroke-width="1.7"/><path d="M384 197L380.2 188L387.8 188Z" fill="var(--move)"/><text x="390" y="152" fill="var(--move)">−208</text><text x="384" y="89" text-anchor="middle" font-size="12" fill="var(--move)" font-weight="700">Benzene</text><path d="M328 20L420 20" fill="none" stroke="var(--muted)" stroke-width="1" stroke-dasharray="3 3"/><path d="M408 22L408 67" fill="none" stroke="var(--arrow)" stroke-width="2"/><path d="M408 74L404.2 65L411.8 65Z" fill="var(--arrow)"/><text x="402" y="54" text-anchor="end" font-size="14" fill="var(--arrow)" font-weight="700">152</text></svg>
+
+### Example: C=C of styrene
+- 325 − 205 (ethylbenzene) = 120: normal, a little low (1-butene 127), because conjugated
+
+## Why does it not add {H2}?
+- First step: 232 − 208 = 24 kJ/mol *uphill*, the ring of six electrons is lost
+- Same for {Br2}, water
+- No stop at cyclohexene: diene and alkene react faster than benzene
+
+## What does the molecule look like?
+- Real molecule = average of two resonance forms
+!copy Flat hexagon: six bonds of 1.39 Å, all angles 120°
+- Between C=C (1.34) and *sp*^2–*sp*^2 C–C (1.47)
+- Circle = six delocalized electrons. For arrows, one Kekulé form: countable pairs
+<svg xmlns="http://www.w3.org/2000/svg" width="268" height="74" viewBox="0 0 268 74" role="img" aria-label="The two Kekulé forms of benzene, their double bonds one place apart; the real molecule is the average, all bonds 1.39 angstrom" font-size="14" fill="var(--ink)">
+<path d="M45.1 17L26 6L6.9 17L6.9 39L26 50L45.1 39Z" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M39.5 17.4L28.4 11" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10.1 21.6L10.1 34.4" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M28.4 45L39.5 38.6" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M62 28L82 28" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M88 28L81 31L81 25Z" fill="var(--ink)"/><path d="M56 28L63 25L63 31Z" fill="var(--ink)"/>
+<path d="M137.1 17L118 6L98.9 17L98.9 39L118 50L137.1 39Z" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M115.6 11L104.5 17.4" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M104.5 38.6L115.6 45" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M133.9 34.4L133.9 21.6" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M150 28L176 28" fill="none" stroke="var(--muted)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M182 28L175 31L175 25Z" fill="var(--muted)"/>
+<path d="M229.1 17L210 6L190.9 17L190.9 39L210 50L229.1 39Z" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="210" cy="28" r="12.5" fill="none" stroke="var(--move)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="236" y="32" fill="var(--move)" font-size="12">1.39 Å</text>
+<text x="210" y="70" fill="var(--muted)" text-anchor="middle" font-size="12.5">Average</text>
+</svg>
+
+## Why no <-> between long–short hexagons?
+- Resonance moves only *electrons*. Here *atoms* move → two molecules, two valleys
+<svg xmlns="http://www.w3.org/2000/svg" width="272" height="116" viewBox="0 0 272 116" role="img" aria-label="Energy against shape: two valleys for two molecules with long and short bonds, one valley for benzene" font-size="14" fill="var(--ink)">
+<path d="M30 38.4L31.6 45.7L33.2 51.7L34.8 56.7L36.4 60.6L38 63.6L39.6 65.7L41.2 67.1L42.8 67.8L44.4 68L46 67.6L47.6 66.8L49.2 65.6L50.8 64.1L52.4 62.4L54 60.4L55.6 58.4L57.2 56.3L58.8 54.1L60.4 51.9L62 49.8L63.6 47.8L65.2 45.9L66.8 44.2L68.4 42.6L70 41.2L71.6 40.1L73.2 39.2L74.8 38.5L76.4 38.1L78 38L79.6 38.1L81.2 38.5L82.8 39.2L84.4 40.1L86 41.2L87.6 42.6L89.2 44.2L90.8 45.9L92.4 47.8L94 49.8L95.6 51.9L97.2 54.1L98.8 56.3L100.4 58.4L102 60.4L103.6 62.4L105.2 64.1L106.8 65.6L108.4 66.8L110 67.6L111.6 68L113.2 67.8L114.8 67.1L116.4 65.7L118 63.6L119.6 60.6L121.2 56.7L122.8 51.7L124.4 45.7L126 38.4" fill="none" stroke="var(--muted)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M179 17.3L180.2 20.6L181.5 23.8L182.7 26.9L183.9 29.9L185.2 32.8L186.4 35.5L187.6 38.2L188.9 40.7L190.1 43.2L191.3 45.5L192.6 47.7L193.8 49.7L195 51.7L196.3 53.6L197.5 55.3L198.7 57L200 58.5L201.2 59.9L202.4 61.2L203.7 62.4L204.9 63.4L206.1 64.4L207.4 65.2L208.6 66L209.8 66.6L211.1 67.1L212.3 67.5L213.5 67.8L214.8 67.9L216 68L217.2 67.9L218.5 67.8L219.7 67.5L220.9 67.1L222.2 66.6L223.4 66L224.6 65.2L225.9 64.4L227.1 63.4L228.3 62.4L229.6 61.2L230.8 59.9L232 58.5L233.3 57L234.5 55.3L235.7 53.6L237 51.7L238.2 49.7L239.4 47.7L240.7 45.5L241.9 43.2L243.1 40.7L244.4 38.2L245.6 35.5L246.8 32.8L248.1 29.9L249.3 26.9L250.5 23.8L251.8 20.6L253 17.3" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M54.3 81.1L42.3 74.1L35.5 78.1L35.5 91.9L42.3 95.9L54.3 88.9Z" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M42.7 77L37.7 79.9" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M37.7 90.1L42.7 93" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M51.6 87.9L51.6 82.1" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M120.5 78.1L113.7 74.1L101.7 81.1L101.7 88.9L113.7 95.9L120.5 91.9Z" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M118.3 79.9L113.3 77" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M104.4 82.1L104.4 87.9" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M113.3 93L118.3 90.1" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M225.5 79.5L216 74L206.5 79.5L206.5 90.5L216 96L225.5 90.5Z" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="216" cy="85" r="6.4" fill="none" stroke="var(--move)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="78" y="111" fill="var(--ink)" text-anchor="middle" font-size="12">Long–short: two molecules</text>
+<text x="216" y="111" fill="var(--ink)" text-anchor="middle" font-size="12">Benzene: one</text>
+</svg>
+
+## How real are the 152? | Honors
+- Not a constant: against a conjugated chain, the *ring* is worth 20–25 kcal/mol
+- The σ frame makes the bonds equal; π electrons alone would prefer alternating ones. They delocalize well either way
+
+## Don't mix up
+- More heat of hydrogenation = *less* stable
+- “Cyclohexatriene” does not exist: 360 is only the comparison
+- One circle = six electrons. Two in naphthalene would be 12, it has 10
+
+!sum Benzene lies 152 kJ/mol too low: six equal bonds, and the first addition goes uphill.
+
+# Six orbitals, six electrons | Solomons 14.6B–14.7A · Why six is a magic number
+
+## What do six *p* orbitals make?
+- One *p* on each C, upright → six π orbitals. More nodal lines → higher
+- Same energy = **degenerate**
+- Six electrons fill exactly the three bonding ones: **closed shell**, like a noble gas
+<svg xmlns="http://www.w3.org/2000/svg" width="322" height="180" viewBox="0 0 322 180" role="img" aria-label="The six pi orbitals of benzene from above, sorted by energy: no nodal line, one, two, three; the three lowest are full" font-size="14" fill="var(--ink)">
+<text x="2" y="29" fill="var(--muted)" font-size="12">3 nodal lines</text>
+<text x="2" y="59" fill="var(--muted)" font-size="12">2</text>
+<text x="2" y="111" fill="var(--muted)" font-size="12">1</text>
+<text x="2" y="141" fill="var(--muted)" font-size="12">No node</text>
+<path d="M74 81L306 81" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="315" y="85" fill="var(--muted)" text-anchor="middle" font-size="13">α</text>
+<path d="M163 25L185 25" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M212 11L224.1 18L224.1 32L212 39L199.9 32L199.9 18Z" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M200.5 44.9L223.5 5.1" fill="none" stroke="var(--arrow)" stroke-width="1.2" stroke-dasharray="4 3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M189 25L235 25" fill="none" stroke="var(--arrow)" stroke-width="1.2" stroke-dasharray="4 3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M200.5 5.1L223.5 44.9" fill="none" stroke="var(--arrow)" stroke-width="1.2" stroke-dasharray="4 3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="212" cy="11" r="6.6" fill="var(--move)" stroke="var(--move)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="224.1" cy="18" r="6.6" fill="var(--surface)" stroke="var(--move)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="224.1" cy="32" r="6.6" fill="var(--move)" stroke="var(--move)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="212" cy="39" r="6.6" fill="var(--surface)" stroke="var(--move)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="199.9" cy="32" r="6.6" fill="var(--move)" stroke="var(--move)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="199.9" cy="18" r="6.6" fill="var(--surface)" stroke="var(--move)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M81 55L103 55" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M130 41L142.1 48L142.1 62L130 69L117.9 62L117.9 48Z" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M113.7 71.3L146.3 38.7" fill="none" stroke="var(--arrow)" stroke-width="1.2" stroke-dasharray="4 3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M146.3 71.3L113.7 38.7" fill="none" stroke="var(--arrow)" stroke-width="1.2" stroke-dasharray="4 3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="130" cy="41" r="6.6" fill="var(--move)" stroke="var(--move)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="142.1" cy="48" r="4.2" fill="var(--surface)" stroke="var(--move)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="142.1" cy="62" r="4.2" fill="var(--surface)" stroke="var(--move)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="130" cy="69" r="6.6" fill="var(--move)" stroke="var(--move)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="117.9" cy="62" r="4.2" fill="var(--surface)" stroke="var(--move)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="117.9" cy="48" r="4.2" fill="var(--surface)" stroke="var(--move)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M245 55L267 55" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M294 41L306.1 48L306.1 62L294 69L281.9 62L281.9 48Z" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M294 78L294 32" fill="none" stroke="var(--arrow)" stroke-width="1.2" stroke-dasharray="4 3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M271 55L317 55" fill="none" stroke="var(--arrow)" stroke-width="1.2" stroke-dasharray="4 3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="294" cy="41" r="1.8" fill="var(--muted)"/>
+<circle cx="306.1" cy="48" r="6.6" fill="var(--move)" stroke="var(--move)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="306.1" cy="62" r="6.6" fill="var(--surface)" stroke="var(--move)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="294" cy="69" r="1.8" fill="var(--muted)"/>
+<circle cx="281.9" cy="62" r="6.6" fill="var(--move)" stroke="var(--move)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="281.9" cy="48" r="6.6" fill="var(--surface)" stroke="var(--move)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M81 107L103 107" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M88.5 116L88.5 103" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M88.5 98L91.1 104L85.9 104Z" fill="var(--ink)"/><path d="M95.5 98L95.5 111" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M95.5 116L92.9 110L98.1 110Z" fill="var(--ink)"/>
+<path d="M130 93L142.1 100L142.1 114L130 121L117.9 114L117.9 100Z" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M107 107L153 107" fill="none" stroke="var(--arrow)" stroke-width="1.2" stroke-dasharray="4 3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="130" cy="93" r="6.6" fill="var(--move)" stroke="var(--move)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="142.1" cy="100" r="4.2" fill="var(--move)" stroke="var(--move)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="142.1" cy="114" r="4.2" fill="var(--surface)" stroke="var(--move)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="130" cy="121" r="6.6" fill="var(--surface)" stroke="var(--move)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="117.9" cy="114" r="4.2" fill="var(--surface)" stroke="var(--move)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="117.9" cy="100" r="4.2" fill="var(--move)" stroke="var(--move)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M245 107L267 107" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M252.5 116L252.5 103" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M252.5 98L255.1 104L249.9 104Z" fill="var(--ink)"/><path d="M259.5 98L259.5 111" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M259.5 116L256.9 110L262.1 110Z" fill="var(--ink)"/>
+<path d="M294 93L306.1 100L306.1 114L294 121L281.9 114L281.9 100Z" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M294 130L294 84" fill="none" stroke="var(--arrow)" stroke-width="1.2" stroke-dasharray="4 3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="294" cy="93" r="1.8" fill="var(--muted)"/>
+<circle cx="306.1" cy="100" r="6.6" fill="var(--move)" stroke="var(--move)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="306.1" cy="114" r="6.6" fill="var(--move)" stroke="var(--move)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="294" cy="121" r="1.8" fill="var(--muted)"/>
+<circle cx="281.9" cy="114" r="6.6" fill="var(--surface)" stroke="var(--move)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="281.9" cy="100" r="6.6" fill="var(--surface)" stroke="var(--move)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M163 137L185 137" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M170.5 146L170.5 133" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M170.5 128L173.1 134L167.9 134Z" fill="var(--ink)"/><path d="M177.5 128L177.5 141" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M177.5 146L174.9 140L180.1 140Z" fill="var(--ink)"/>
+<path d="M212 123L224.1 130L224.1 144L212 151L199.9 144L199.9 130Z" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="212" cy="123" r="6.6" fill="var(--move)" stroke="var(--move)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="224.1" cy="130" r="6.6" fill="var(--move)" stroke="var(--move)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="224.1" cy="144" r="6.6" fill="var(--move)" stroke="var(--move)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="212" cy="151" r="6.6" fill="var(--move)" stroke="var(--move)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="199.9" cy="144" r="6.6" fill="var(--move)" stroke="var(--move)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="199.9" cy="130" r="6.6" fill="var(--move)" stroke="var(--move)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="161" y="176" fill="var(--muted)" text-anchor="middle" font-size="12">From above: full = plus, empty = minus</text>
+</svg>
+
+## How do I find any ring's levels?
+- **Polygon-and-circle method** (Frost circle):
+1. Regular polygon in a circle, one corner *down*
+2. Corner = π orbital, height = energy
+3. Center line: bonding below, antibonding above, nonbonding on it
+4. Fill from below; equal orbitals get one electron each first (Hund)
+<svg xmlns="http://www.w3.org/2000/svg" width="326" height="128" viewBox="0 0 326 128" role="img" aria-label="Polygon in a circle, one corner down: benzene with 6 electrons, cyclobutadiene with 4, flat cyclooctatetraene with 8" font-size="14" fill="var(--ink)">
+<circle cx="50" cy="48" r="33" fill="none" stroke="var(--muted)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M5 48L95 48" fill="none" stroke="var(--arrow)" stroke-width="1.2" stroke-dasharray="4 3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M50 81L78.6 64.5L78.6 31.5L50 15L21.4 31.5L21.4 64.5Z" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M41 81L59 81" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M46.5 89L46.5 78" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M46.5 73L49.1 79L43.9 79Z" fill="var(--move)"/><path d="M53.5 73L53.5 84" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M53.5 89L50.9 83L56.1 83Z" fill="var(--move)"/>
+<path d="M69.6 64.5L87.6 64.5" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M75.1 72.5L75.1 61.5" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M75.1 56.5L77.7 62.5L72.5 62.5Z" fill="var(--move)"/><path d="M82.1 56.5L82.1 67.5" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M82.1 72.5L79.5 66.5L84.7 66.5Z" fill="var(--move)"/>
+<path d="M12.4 64.5L30.4 64.5" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M17.9 72.5L17.9 61.5" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M17.9 56.5L20.5 62.5L15.3 62.5Z" fill="var(--move)"/><path d="M24.9 56.5L24.9 67.5" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M24.9 72.5L22.3 66.5L27.5 66.5Z" fill="var(--move)"/>
+<path d="M69.6 31.5L87.6 31.5" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12.4 31.5L30.4 31.5" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M41 15L59 15" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="50" y="107" fill="var(--ink)" text-anchor="middle" font-size="12.5">Benzene</text>
+<text x="50" y="122" fill="var(--muted)" text-anchor="middle" font-size="12">6 e</text>
+<circle cx="162" cy="48" r="33" fill="none" stroke="var(--muted)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M117 48L207 48" fill="none" stroke="var(--arrow)" stroke-width="1.2" stroke-dasharray="4 3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M162 81L195 48L162 15L129 48Z" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M153 81L171 81" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M158.5 89L158.5 78" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M158.5 73L161.1 79L155.9 79Z" fill="var(--move)"/><path d="M165.5 73L165.5 84" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M165.5 89L162.9 83L168.1 83Z" fill="var(--move)"/>
+<path d="M186 48L204 48" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M195 56L195 45" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M195 40L197.6 46L192.4 46Z" fill="var(--move)"/>
+<path d="M120 48L138 48" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M129 56L129 45" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M129 40L131.6 46L126.4 46Z" fill="var(--move)"/>
+<path d="M153 15L171 15" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="162" y="107" fill="var(--ink)" text-anchor="middle" font-size="12.5">Cyclobutadiene</text>
+<text x="162" y="122" fill="var(--muted)" text-anchor="middle" font-size="12">4 e</text>
+<circle cx="276" cy="48" r="33" fill="none" stroke="var(--muted)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M231 48L321 48" fill="none" stroke="var(--arrow)" stroke-width="1.2" stroke-dasharray="4 3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M276 81L299.3 71.3L309 48L299.3 24.7L276 15L252.7 24.7L243 48L252.7 71.3Z" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M267 81L285 81" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M272.5 89L272.5 78" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M272.5 73L275.1 79L269.9 79Z" fill="var(--move)"/><path d="M279.5 73L279.5 84" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M279.5 89L276.9 83L282.1 83Z" fill="var(--move)"/>
+<path d="M290.3 71.3L308.3 71.3" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M295.8 79.3L295.8 68.3" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M295.8 63.3L298.4 69.3L293.3 69.3Z" fill="var(--move)"/><path d="M302.8 63.3L302.8 74.3" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M302.8 79.3L300.3 73.3L305.4 73.3Z" fill="var(--move)"/>
+<path d="M243.7 71.3L261.7 71.3" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M249.2 79.3L249.2 68.3" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M249.2 63.3L251.7 69.3L246.6 69.3Z" fill="var(--move)"/><path d="M256.2 63.3L256.2 74.3" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M256.2 79.3L253.6 73.3L258.7 73.3Z" fill="var(--move)"/>
+<path d="M300 48L318 48" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M309 56L309 45" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M309 40L311.6 46L306.4 46Z" fill="var(--move)"/>
+<path d="M234 48L252 48" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M243 56L243 45" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M243 40L245.6 46L240.4 46Z" fill="var(--move)"/>
+<path d="M290.3 24.7L308.3 24.7" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M243.7 24.7L261.7 24.7" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M267 15L285 15" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="276" y="107" fill="var(--ink)" text-anchor="middle" font-size="12.5">Flat ring of 8</text>
+<text x="276" y="122" fill="var(--muted)" text-anchor="middle" font-size="12">8 e</text>
+</svg>
+
+- Rings of 4 and 8: two electrons *alone*, nonbonding
+
+## Why 4n + 2?
+- *One* orbital without a node, then *pairs*: a nodal line can lie in two ways
+!copy 2 + 4 + 4 + … = 4n + 2: 2, 6, 10, 14 …
+### Example: Ring of five
+- Three bonding levels → *anion* (6 e) closed. Cation: two lonely electrons, radical: one hole
+
+## What does closing the ring bring? | Honors
+!eq E_k = α + 2β cos(2πk/N), k = 0, ±1, ±2 …
+- The same circle, radius 2β
+- Compare with the *open chain*: ring lower → **aromatic**, higher → **antiaromatic**
+!copy
+| π energy in β | Ring | Open chain | Gain |
+|---|---|---|---|
+| Benzene, 6 e | 8.00 | 6.99 | **+1.01** |
+| Cyclobutadiene, 4 e | 4.00 | 4.47 | **−0.47** |
+| {C3H3^+}, 2 e | 4.00 | 2.83 | **+1.17** |
+| {C5H5^−}, 6 e | 6.47 | 5.46 | **+1.01** |
+| {C7H7^+}, 6 e | 8.99 | 8.05 | **+0.93** |
+- Benzene: 2(2) + 4(1) = 8β, three separate C=C 6β → 2β ≈ 36 kcal/mol, β ≈ 18
+
+## Why does closing help six, not four? | Honors
+- The ends of the HOMO decide. So hexatriene closes disrotatory, butadiene conrotatory
+<svg xmlns="http://www.w3.org/2000/svg" width="244" height="108" viewBox="0 0 244 108" role="img" aria-label="Highest occupied orbital: in hexatriene both ends have the same sign on top, in butadiene opposite signs" font-size="14" fill="var(--ink)">
+<path d="M16 62L106 62" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10.4 51.0a5.6 10.0 0 1 0 11.2 0a5.6 10.0 0 1 0 -11.2 0z" fill="var(--move)" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10.4 73.0a5.6 10.0 0 1 0 11.2 0a5.6 10.0 0 1 0 -11.2 0z" fill="var(--surface)" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M28.4 51.0a5.6 10.0 0 1 0 11.2 0a5.6 10.0 0 1 0 -11.2 0z" fill="var(--muted)" stroke="var(--muted)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M28.4 73.0a5.6 10.0 0 1 0 11.2 0a5.6 10.0 0 1 0 -11.2 0z" fill="var(--surface)" stroke="var(--muted)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M46.4 51.0a5.6 10.0 0 1 0 11.2 0a5.6 10.0 0 1 0 -11.2 0z" fill="var(--surface)" stroke="var(--muted)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M46.4 73.0a5.6 10.0 0 1 0 11.2 0a5.6 10.0 0 1 0 -11.2 0z" fill="var(--muted)" stroke="var(--muted)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M64.4 51.0a5.6 10.0 0 1 0 11.2 0a5.6 10.0 0 1 0 -11.2 0z" fill="var(--surface)" stroke="var(--muted)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M64.4 73.0a5.6 10.0 0 1 0 11.2 0a5.6 10.0 0 1 0 -11.2 0z" fill="var(--muted)" stroke="var(--muted)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M82.4 51.0a5.6 10.0 0 1 0 11.2 0a5.6 10.0 0 1 0 -11.2 0z" fill="var(--muted)" stroke="var(--muted)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M82.4 73.0a5.6 10.0 0 1 0 11.2 0a5.6 10.0 0 1 0 -11.2 0z" fill="var(--surface)" stroke="var(--muted)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M100.4 51.0a5.6 10.0 0 1 0 11.2 0a5.6 10.0 0 1 0 -11.2 0z" fill="var(--move)" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M100.4 73.0a5.6 10.0 0 1 0 11.2 0a5.6 10.0 0 1 0 -11.2 0z" fill="var(--surface)" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M16 38Q61 4 106 38" fill="none" stroke="var(--move)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="61" y="13" fill="var(--move)" text-anchor="middle" font-size="12.5">Bonding</text>
+<text x="61" y="102" fill="var(--ink)" text-anchor="middle" font-size="12.5">Hexatriene, 6 e</text>
+<path d="M168 62L222 62" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M162.4 51.0a5.6 10.0 0 1 0 11.2 0a5.6 10.0 0 1 0 -11.2 0z" fill="var(--move)" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M162.4 73.0a5.6 10.0 0 1 0 11.2 0a5.6 10.0 0 1 0 -11.2 0z" fill="var(--surface)" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M180.4 51.0a5.6 10.0 0 1 0 11.2 0a5.6 10.0 0 1 0 -11.2 0z" fill="var(--muted)" stroke="var(--muted)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M180.4 73.0a5.6 10.0 0 1 0 11.2 0a5.6 10.0 0 1 0 -11.2 0z" fill="var(--surface)" stroke="var(--muted)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M198.4 51.0a5.6 10.0 0 1 0 11.2 0a5.6 10.0 0 1 0 -11.2 0z" fill="var(--surface)" stroke="var(--muted)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M198.4 73.0a5.6 10.0 0 1 0 11.2 0a5.6 10.0 0 1 0 -11.2 0z" fill="var(--muted)" stroke="var(--muted)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M216.4 51.0a5.6 10.0 0 1 0 11.2 0a5.6 10.0 0 1 0 -11.2 0z" fill="var(--surface)" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M216.4 73.0a5.6 10.0 0 1 0 11.2 0a5.6 10.0 0 1 0 -11.2 0z" fill="var(--move)" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M168 38Q195 8 222 38" fill="none" stroke="var(--plum)" stroke-width="1.8" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="195" y="13" fill="var(--plum)" text-anchor="middle" font-size="12.5">Antibonding</text>
+<text x="195" y="102" fill="var(--ink)" text-anchor="middle" font-size="12.5">Butadiene, 4 e</text>
+</svg>
+
+## Don't mix up
+- Corner up: the lowest orbital would be missing
+- Count only electrons in *p* orbitals of the ring, no σ bonds
+- Nonbonding is not antibonding: no help, no harm
+
+!sum One lowest orbital, then pairs: 4n + 2 electrons fill them, 4n leave two alone.
+
+# Hückel’s rule: aromatic, antiaromatic, neither | Solomons 14.7–14.8 · Four questions
+
+## Aromatic, antiaromatic or neither?
+Aromatic :: Much more stable than expected; flat, equal bonds, substitutes
+Antiaromatic :: *Less* stable than the open chain → very rare
+Nonaromatic :: No bonus, no price: most molecules
+- **Hückel's rule**: three times yes and 4n + 2 π electrons → aromatic. *n* only counts: 0, 1, 2 …, not carbons
+<svg xmlns="http://www.w3.org/2000/svg" width="326" height="200" viewBox="0 0 326 200" role="img" aria-label="Four questions: a ring? a p orbital on every ring atom? flat? how many electrons? Any no means nonaromatic" font-size="14" fill="var(--ink)">
+<rect x="2" y="2" width="204" height="25" rx="5" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="14" y="19" fill="var(--muted)" text-anchor="middle" font-size="13">1</text>
+<text x="112" y="19" fill="var(--ink)" text-anchor="middle" font-size="13">A ring?</text>
+<rect x="2" y="43" width="204" height="25" rx="5" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="14" y="60" fill="var(--muted)" text-anchor="middle" font-size="13">2</text>
+<text x="112" y="60" fill="var(--ink)" text-anchor="middle" font-size="13"><tspan font-style="italic">p</tspan> orbital on every ring atom?</text>
+<rect x="2" y="84" width="204" height="25" rx="5" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="14" y="101" fill="var(--muted)" text-anchor="middle" font-size="13">3</text>
+<text x="112" y="101" fill="var(--ink)" text-anchor="middle" font-size="13">Flat?</text>
+<rect x="2" y="125" width="204" height="25" rx="5" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="14" y="142" fill="var(--muted)" text-anchor="middle" font-size="13">4</text>
+<text x="112" y="142" fill="var(--ink)" text-anchor="middle" font-size="13">How many π electrons?</text>
+<path d="M104 27.5L104 37.5" fill="none" stroke="var(--muted)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M104 42.5L101.4 36.5L106.6 36.5Z" fill="var(--muted)"/>
+<path d="M104 68.5L104 78.5" fill="none" stroke="var(--muted)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M104 83.5L101.4 77.5L106.6 77.5Z" fill="var(--muted)"/>
+<path d="M104 109.5L104 119.5" fill="none" stroke="var(--muted)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M104 124.5L101.4 118.5L106.6 118.5Z" fill="var(--muted)"/>
+<text x="112" y="39.5" fill="var(--muted)" font-size="11">Yes</text>
+<text x="112" y="80.5" fill="var(--muted)" font-size="11">Yes</text>
+<text x="112" y="121.5" fill="var(--muted)" font-size="11">Yes</text>
+<path d="M207 14.5L238 14.5" fill="none" stroke="var(--plum)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M243 14.5L237 17.1L237 11.9Z" fill="var(--plum)"/>
+<path d="M207 55.5L238 55.5" fill="none" stroke="var(--plum)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M243 55.5L237 58.1L237 52.9Z" fill="var(--plum)"/>
+<path d="M207 96.5L238 96.5" fill="none" stroke="var(--plum)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M243 96.5L237 99.1L237 93.9Z" fill="var(--plum)"/>
+<text x="223" y="10.5" fill="var(--plum)" text-anchor="middle" font-size="11">No</text>
+<text x="223" y="51.5" fill="var(--plum)" text-anchor="middle" font-size="11">No</text>
+<text x="223" y="92.5" fill="var(--plum)" text-anchor="middle" font-size="11">No</text>
+<rect x="245" y="2" width="79" height="107" rx="5" fill="none" stroke="var(--plum)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="284" y="60" fill="var(--plum)" text-anchor="middle" font-size="12.5">Nonaromatic</text>
+<path d="M78 151L62.3 165.9" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M58 170L61 163L65.1 167.4Z" fill="var(--move)"/>
+<path d="M140 151L184.4 167.9" fill="none" stroke="var(--arrow)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M190 170L182.4 170.3L184.5 164.7Z" fill="var(--arrow)"/>
+<text x="56" y="183" fill="var(--move)" text-anchor="middle" font-size="12.5">4n + 2: <tspan font-weight="700">aromatic</tspan></text>
+<text x="56" y="197" fill="var(--muted)" text-anchor="middle" font-size="11.5">2, 6, 10, 14, 18 …</text>
+<text x="200" y="183" fill="var(--arrow)" text-anchor="middle" font-size="12.5">4n: <tspan font-weight="700">antiaromatic</tspan></text>
+<text x="200" y="197" fill="var(--muted)" text-anchor="middle" font-size="11.5">4, 8, 12, 16 …</text>
+</svg>
+
+## Who gives how many electrons?
+!copy
+| Atom in the ring | π electrons |
+|---|---|
+| C or N in a double bond of the ring | 1 |
+| N, O, S with single bonds only; {C−} | 2 |
+| {C+}, B; C with a C=O pointing out | 0 |
+| *sp*^3 C | Stop: circle broken |
+- One pair per atom at most: second pair of furan's O lies in the plane
+- Quick: 2 × C=C in the ring + one lone pair of an atom without C=C
+### Example: Eight rings
+!draw C1=CC=CC=CC=C1 // 8 e, not flat: nonaromatic
+!draw C1=CCC=C1 // CH_2: nonaromatic
+!draw [CH+]1C=CC=CC=C1 // 6 e: aromatic
+!draw c1ccoc1 // 4 + 2 e: aromatic
+!draw B1C=CC=C1 // 4 + 0 e: antiaromatic
+- Borazine (three BH, three NH): 0 + 6. Tropone: C=C 6, C=O 0. Both aromatic
+- 1,4-Dioxin (two O, two C=C): 4 + 4 = 8, counts as nonaromatic
+
+## How do 4n rings escape?
+- **Cyclooctatetraene** (COT), 8 e: flat = antiaromatic, and 135° too wide → bends into a **tub** → conjugation ends → normal alkene, nonaromatic
+- **Cyclobutadiene**, 4 e: cannot bend → **rectangle**, still antiaromatic. Reacts with itself above −200 °C (Diels–Alder)
+- Studied in solid argon, or as {(C4H4)Fe(CO)3}: Fe uses its two lonely electrons
+
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="156" viewBox="0 0 440 156" role="img" aria-label="Cyclooctatetraene is a tub with alternating bonds, cyclobutadiene a rectangle" font-size="12.5" fill="var(--ink)"><path d="M147.6 29.8L105.1 18.9" fill="none" stroke="var(--ink)" stroke-width="1.2"/><path d="M146.7 33.5L104.1 22.6" fill="none" stroke="var(--ink)" stroke-width="1.2"/><path d="M104.6 20.8L66.6 48.7" fill="none" stroke="var(--ink)" stroke-width="1.4"/><path d="M164.5 73.7L147.1 31.6" fill="none" stroke="var(--ink)" stroke-width="1.5"/><path d="M64.9 47.9L54.3 70.1" fill="none" stroke="var(--ink)" stroke-width="1.4"/><path d="M68.3 49.6L57.8 71.7" fill="none" stroke="var(--ink)" stroke-width="1.4"/><path d="M155.7 96.6L166.2 74.5" fill="none" stroke="var(--ink)" stroke-width="1.5"/><path d="M152.3 95L162.8 72.8" fill="none" stroke="var(--ink)" stroke-width="1.5"/><path d="M56 70.9L80.3 71.8" fill="none" stroke="var(--ink)" stroke-width="2"/><path d="M122.9 82.6L154 95.8" fill="none" stroke="var(--ink)" stroke-width="2.1"/><path d="M79.9 73.7L122.4 84.5" fill="none" stroke="var(--ink)" stroke-width="1.9"/><path d="M80.8 70L123.3 80.8" fill="none" stroke="var(--ink)" stroke-width="1.9"/><text x="112" y="132" text-anchor="middle">Cyclooctatetraene: a <tspan font-weight="700">tub</tspan></text><text x="112" y="149" text-anchor="middle" font-size="11.5" fill="var(--muted)">1.34 and 1.48 Å</text><path d="M288 38L356 38" fill="none" stroke="var(--ink)" stroke-width="1.8"/><path d="M288 82L356 82" fill="none" stroke="var(--ink)" stroke-width="1.8"/><path d="M288 38L288 82" fill="none" stroke="var(--ink)" stroke-width="1.8"/><path d="M293 43L293 77" fill="none" stroke="var(--ink)" stroke-width="1.5"/><path d="M356 38L356 82" fill="none" stroke="var(--ink)" stroke-width="1.8"/><path d="M351 43L351 77" fill="none" stroke="var(--ink)" stroke-width="1.5"/><text x="322" y="30" text-anchor="middle" font-size="11.5" fill="var(--muted)">1.57 Å</text><text x="364" y="64" font-size="11.5" fill="var(--muted)">1.34 Å</text><text x="322" y="132" text-anchor="middle">Cyclobutadiene: a <tspan font-weight="700">rectangle</tspan></text><text x="322" y="149" text-anchor="middle" font-size="11.5" fill="var(--muted)">Lives only at very low temperature</text><path d="M216 12L216 150" fill="none" stroke="var(--muted)" stroke-width="0.9" stroke-dasharray="2 4"/></svg>
+
+## Why a rectangle? | Honors
+- Two lonely electrons in two equal orbitals: unstable → a distortion splits the levels (Jahn–Teller)
+- The lower one becomes bonding, takes both. Price: less delocalization
+- So equal bonds → aromatic, alternating bonds → the opposite
+<svg xmlns="http://www.w3.org/2000/svg" width="206" height="116" viewBox="0 0 206 116" role="img" aria-label="Square: two equal orbitals with one electron each. Rectangle: one goes down and takes both, one goes up" font-size="14" fill="var(--ink)">
+<path d="M14 38L38 38" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M26 47L26 34" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 29L28.6 35L23.4 35Z" fill="var(--move)"/>
+<path d="M48 38L72 38" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M60 47L60 34" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M60 29L62.6 35L57.4 35Z" fill="var(--move)"/>
+<path d="M76 38L138 58" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M76 38L138 18" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M142 58L170 58" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M152.5 67L152.5 54" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M152.5 49L155.1 55L149.9 55Z" fill="var(--move)"/><path d="M159.5 49L159.5 62" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M159.5 67L156.9 61L162.1 61Z" fill="var(--move)"/>
+<path d="M142 18L170 18" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="32" y="76" width="22" height="22" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="138" y="78" width="36" height="18" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M142 81L142 93" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M170 81L170 93" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="43" y="113" fill="var(--ink)" text-anchor="middle" font-size="12.5">Square</text>
+<text x="156" y="113" fill="var(--ink)" text-anchor="middle" font-size="12.5">Rectangle</text>
+</svg>
+
+## Do larger rings obey?
+- **[N]Annulene** = ring of N carbons with alternating bonds. Benzene = [6]
+| Ring | Result |
+|---|---|
+| [14], [18], [22]: 4n + 2 | Aromatic. In [18] the six inner H have room |
+| [12], [16], [20]: 4n | Not aromatic |
+| [10]: 4n + 2 | Two inner H bump → not flat. A {CH2} bridge instead of them → aromatic |
+
+## What lies beyond Hückel? | Honors
+- **Möbius**: a ring with one twist is aromatic with 4n: conrotatory transition states, some large porphyrins, no small molecule at rest
+- **Baird**: in the lowest *triplet* state (light) the rule turns round → benzene deforms, COT flattens
+- **Homoaromatic**: one *sp*^3 C in the circle, but *p* orbitals reach across the gap: {C8H9^+}, 6 e
+
+## Don't mix up
+- COT is *not* antiaromatic. Only if it were flat
+- N without a double bond gives *two*, not none
+- C=O pointing out gives none: O pulls the pair away
+
+!sum Flat ring, *p* on every atom: 4n + 2 aromatic, 4n antiaromatic. All else: nonaromatic.
+
+# Proof in a magnet: the ring current | Solomons 14.9 · NMR as a test for aromaticity
+
+## What does the magnet do?
+- π electrons circle in the ring = **ring current** → its own small field
+- Outside: adds to **B**_0. Benzene 7.27 ppm, alkenes 5–6
+- Inside, above: against **B**_0
+<svg xmlns="http://www.w3.org/2000/svg" width="388" height="124" viewBox="0 0 388 124" role="img" aria-label="The pi electrons run around the ring; their small field points up outside the ring and down inside and above it" font-size="14" fill="var(--ink)">
+<path d="M12 110L12 22" fill="none" stroke="var(--plum)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 14L15.9 23L8.1 23Z" fill="var(--plum)"/>
+<text x="20" y="22" fill="var(--plum)" font-size="14"><tspan font-weight="700">B</tspan><tspan dy="0.28em" font-size="75%">0</tspan></text>
+<path d="M80 28A24 34 0 0 0 80 96" fill="none" stroke="var(--move)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M80 28A24 34 0 0 1 80 96" fill="none" stroke="var(--arrow)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M80 9A38 53 0 0 0 80 115" fill="none" stroke="var(--move)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M80 9A38 53 0 0 1 80 115" fill="none" stroke="var(--arrow)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M168 28A24 34 0 0 1 168 96" fill="none" stroke="var(--move)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M168 28A24 34 0 0 0 168 96" fill="none" stroke="var(--arrow)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M168 9A38 53 0 0 1 168 115" fill="none" stroke="var(--move)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M168 9A38 53 0 0 0 168 115" fill="none" stroke="var(--arrow)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M42 70L42 60" fill="none" stroke="var(--move)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M42 54L45 61L39 61Z" fill="var(--move)"/>
+<path d="M206 70L206 60" fill="none" stroke="var(--move)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M206 54L209 61L203 61Z" fill="var(--move)"/>
+<path d="M112.8 34.5L113.4 36.3" fill="none" stroke="var(--arrow)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M115.4 43L109.8 36.4L116.3 34.3Z" fill="var(--arrow)"/>
+<path d="M135.2 34.5L134.6 36.3" fill="none" stroke="var(--arrow)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M132.6 43L131.7 34.3L138.2 36.4Z" fill="var(--arrow)"/>
+<path d="M81.0 62.0a43.0 10.0 0 1 0 86.0 0a43.0 10.0 0 1 0 -86.0 0z" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M96 66Q124 71 146 67" fill="none" stroke="var(--kaki)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M140 68L145.2 66.9" fill="none" stroke="var(--kaki)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M152 65.4L144.9 70.5L143.5 63.7Z" fill="var(--kaki)"/>
+<text x="69" y="67" fill="var(--ink)" text-anchor="middle" font-size="14" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">H</text>
+<text x="179" y="67" fill="var(--ink)" text-anchor="middle" font-size="14" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">H</text>
+<text x="234" y="38" fill="var(--arrow)" font-size="12.5">Inside, above:</text>
+<text x="234" y="54" fill="var(--arrow)" font-size="12.5">shielded, below 0 ppm</text>
+<text x="234" y="82" fill="var(--move)" font-size="12.5">Outside:</text>
+<text x="234" y="98" fill="var(--move)" font-size="12.5">deshielded, 6.5–8.5 ppm</text>
+</svg>
+
+## Where is the proof?
+- [18]Annulene, 18 e: 12 H outside, 6 H inside, below TMS
+- 110 °C: ring turns inside out, H change places → average signal
+!eq (12 × 9.3 + 6 × (−3.0))/18 = 5.2 ppm
+<svg xmlns="http://www.w3.org/2000/svg" width="196" height="148" viewBox="0 0 196 148" role="img" aria-label="18-annulene: twelve hydrogens outside the ring at 9.3 ppm, six inside at minus 3.0 ppm" font-size="14" fill="var(--ink)">
+<path d="M123.4 64.5L106.9 55L106.9 36L90.5 26.5L74 36L57.5 26.5L41.1 36L41.1 55L24.6 64.5L24.6 83.5L41.1 93L41.1 112L57.5 121.5L74 112L90.5 121.5L106.9 112L106.9 93L123.4 83.5Z" fill="none" stroke="var(--ink)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M119.3 66.3L107.4 59.4" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M102.8 37.8L91 30.9" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M69.9 37.8L58 30.9" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M44.7 38.7L44.7 52.3" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M28.2 67.2L28.2 80.8" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M44.7 95.7L44.7 109.3" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M58 117.1L69.9 110.2" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M91 117.1L102.8 110.2" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M107.4 88.6L119.3 81.7" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M123.4 64.5L131.3 59.9" fill="none" stroke="var(--move)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="137.5" y="60.5" fill="var(--move)" text-anchor="middle" font-size="12">H</text>
+<path d="M106.9 55L98.7 59.8" fill="none" stroke="var(--arrow)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="93.4" y="67" fill="var(--arrow)" text-anchor="middle" font-size="12">H</text>
+<path d="M106.9 36L114.8 31.4" fill="none" stroke="var(--move)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="121.1" y="32" fill="var(--move)" text-anchor="middle" font-size="12">H</text>
+<path d="M90.5 26.5L90.5 17.4" fill="none" stroke="var(--move)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="90.5" y="14.4" fill="var(--move)" text-anchor="middle" font-size="12">H</text>
+<path d="M74 36L74 45.5" fill="none" stroke="var(--arrow)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="74" y="55.8" fill="var(--arrow)" text-anchor="middle" font-size="12">H</text>
+<path d="M57.5 26.5L57.5 17.4" fill="none" stroke="var(--move)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="57.5" y="14.4" fill="var(--move)" text-anchor="middle" font-size="12">H</text>
+<path d="M41.1 36L33.2 31.4" fill="none" stroke="var(--move)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="26.9" y="32" fill="var(--move)" text-anchor="middle" font-size="12">H</text>
+<path d="M41.1 55L49.3 59.8" fill="none" stroke="var(--arrow)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="54.6" y="67" fill="var(--arrow)" text-anchor="middle" font-size="12">H</text>
+<path d="M24.6 64.5L16.7 59.9" fill="none" stroke="var(--move)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="10.5" y="60.5" fill="var(--move)" text-anchor="middle" font-size="12">H</text>
+<path d="M24.6 83.5L16.7 88.1" fill="none" stroke="var(--move)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="10.5" y="95.9" fill="var(--move)" text-anchor="middle" font-size="12">H</text>
+<path d="M41.1 93L49.3 88.2" fill="none" stroke="var(--arrow)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="54.6" y="89.4" fill="var(--arrow)" text-anchor="middle" font-size="12">H</text>
+<path d="M41.1 112L33.2 116.6" fill="none" stroke="var(--move)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="26.9" y="124.4" fill="var(--move)" text-anchor="middle" font-size="12">H</text>
+<path d="M57.5 121.5L57.5 130.6" fill="none" stroke="var(--move)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="57.5" y="142" fill="var(--move)" text-anchor="middle" font-size="12">H</text>
+<path d="M74 112L74 102.5" fill="none" stroke="var(--arrow)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="74" y="100.6" fill="var(--arrow)" text-anchor="middle" font-size="12">H</text>
+<path d="M90.5 121.5L90.5 130.6" fill="none" stroke="var(--move)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="90.5" y="142" fill="var(--move)" text-anchor="middle" font-size="12">H</text>
+<path d="M106.9 112L114.8 116.6" fill="none" stroke="var(--move)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="121.1" y="124.4" fill="var(--move)" text-anchor="middle" font-size="12">H</text>
+<path d="M106.9 93L98.7 88.3" fill="none" stroke="var(--arrow)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="93.4" y="89.4" fill="var(--arrow)" text-anchor="middle" font-size="12">H</text>
+<path d="M123.4 83.5L131.3 88.1" fill="none" stroke="var(--move)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="137.5" y="95.9" fill="var(--move)" text-anchor="middle" font-size="12">H</text>
+<text x="74" y="78.5" fill="var(--arrow)" text-anchor="middle" font-size="12">−3.0</text>
+<text x="150" y="78.5" fill="var(--move)" font-size="12.5">9.3 ppm</text>
+</svg>
+
+## How do I test a ring?
+!copy
+| | Aromatic | Nonaromatic | Antiaromatic |
+|---|---|---|---|
+| H outside | 7–10 ppm | 5–6.5 | 4–6 |
+| H inside, above | Below 0 | Normal | Above 10 |
+- Cyclooctatetraene: 5.7–5.8 → no ring current
+### Example: {CH3} inside a ring
+- *trans*-15,16-Dimethyldihydropyrene (flat, 14 e): {CH3} at −4.2 ppm, not at 1 → aromatic
+
+## What does a 4n ring do? | Honors
+- *Opposite* current: outside shielded, inside deshielded
+- [16]Annulene, −120 °C: inside +10.4, outside 5.3. Plus 2 e from K → 18 e: inside −8
+- **NICS** = calculated shielding at the empty center: negative (benzene ≈ −10) → aromatic, positive → antiaromatic
+
+## What else moves the signal?
+- Minus shields ({C5H5^−} 5.6), plus deshields ({C7H7^+} 9.2)
+- Donors, acceptors: up to 1 ppm
+- {CH2} chain over the ring face ([7]paracyclophane): partly below 0
+
+## Don't mix up
+- *sp*^2 explains only 5–6 ppm, the ring current the rest
+- Inside an aromatic ring = *shielded*
+- 7–10 ppm is no proof: acidic H, aldehydes, amides too
+
+!sum Ring current: outer H left, inner H far right; in 4n rings the reverse.
+
+# Aromatic ions | Solomons 14.10 · Acids that should not be acids, salts that should not be salts
+
+## Why is cyclopentadiene so acidic?
+- p*K*_a 16, like water. Allylic H: 44
+- C keeps the pair, becomes *sp*^2 → five *p*, 4 + 2 = 6 e: aromatic
+!copy Making an aromatic ring is easy, breaking one is hard
+!draw C1=CCC=C1{4 e, circle broken} ->{base | − H^+} [CH-]1C=CC=C1{6 e, all C–H equal ; lp 0:1}
+
+## A carbocation in a bottle?
+- Take {H−} from {CH2} → empty *p* closes circle: 6 e
+- **Tropylium bromide** is a *salt*: soluble in water, not ether; melts at 203 °C; {AgNO3} → AgBr
+- *Anion*: 8 e → hardly forms, p*K*_a 36–39
+!draw C1C=CC=CC=C1{Circle broken} ->{Br2 | then heat, − HBr} [CH+]1C=CC=CC=C1{Circle closed} + [Br-]
+
+## Which ring likes which charge?
+!copy
+| Ring of | Cation | Anion |
+|---|---|---|
+| 3 | **2 e, aromatic** | 4 e, antiaromatic |
+| 5 | 4 e, antiaromatic | **6 e, aromatic** |
+| 7 | **6 e, aromatic** | 8 e, antiaromatic |
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="126" viewBox="0 0 300 126" role="img" aria-label="Polygon in a circle: ring of three with 2 electrons, ring of five with 6, ring of seven with 6: all closed shells" font-size="14" fill="var(--ink)">
+<circle cx="46" cy="48" r="33" fill="none" stroke="var(--muted)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1 48L91 48" fill="none" stroke="var(--arrow)" stroke-width="1.2" stroke-dasharray="4 3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M46 81L74.6 31.5L17.4 31.5Z" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M37 81L55 81" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M42.5 89L42.5 78" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M42.5 73L45.1 79L39.9 79Z" fill="var(--move)"/><path d="M49.5 73L49.5 84" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M49.5 89L46.9 83L52.1 83Z" fill="var(--move)"/>
+<path d="M65.6 31.5L83.6 31.5" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M8.4 31.5L26.4 31.5" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="46" y="107" fill="var(--ink)" text-anchor="middle" font-size="12.5">C<tspan dy="0.28em" font-size="75%">3</tspan><tspan dy="-0.21em">H</tspan><tspan dy="0.28em" font-size="75%">3</tspan><tspan dy="-0.78em" font-size="75%">+</tspan></text>
+<text x="46" y="122" fill="var(--muted)" text-anchor="middle" font-size="12">2 e</text>
+<circle cx="150" cy="48" r="33" fill="none" stroke="var(--muted)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M105 48L195 48" fill="none" stroke="var(--arrow)" stroke-width="1.2" stroke-dasharray="4 3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M150 81L181.4 58.2L169.4 21.3L130.6 21.3L118.6 58.2Z" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M141 81L159 81" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M146.5 89L146.5 78" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M146.5 73L149.1 79L143.9 79Z" fill="var(--move)"/><path d="M153.5 73L153.5 84" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M153.5 89L150.9 83L156.1 83Z" fill="var(--move)"/>
+<path d="M172.4 58.2L190.4 58.2" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M177.9 66.2L177.9 55.2" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M177.9 50.2L180.5 56.2L175.3 56.2Z" fill="var(--move)"/><path d="M184.9 50.2L184.9 61.2" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M184.9 66.2L182.3 60.2L187.5 60.2Z" fill="var(--move)"/>
+<path d="M109.6 58.2L127.6 58.2" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M115.1 66.2L115.1 55.2" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M115.1 50.2L117.7 56.2L112.5 56.2Z" fill="var(--move)"/><path d="M122.1 50.2L122.1 61.2" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M122.1 66.2L119.5 60.2L124.7 60.2Z" fill="var(--move)"/>
+<path d="M160.4 21.3L178.4 21.3" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M121.6 21.3L139.6 21.3" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="150" y="107" fill="var(--ink)" text-anchor="middle" font-size="12.5">C<tspan dy="0.28em" font-size="75%">5</tspan><tspan dy="-0.21em">H</tspan><tspan dy="0.28em" font-size="75%">5</tspan><tspan dy="-0.78em" font-size="75%">−</tspan></text>
+<text x="150" y="122" fill="var(--muted)" text-anchor="middle" font-size="12">6 e</text>
+<circle cx="254" cy="48" r="33" fill="none" stroke="var(--muted)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M209 48L299 48" fill="none" stroke="var(--arrow)" stroke-width="1.2" stroke-dasharray="4 3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M254 81L279.8 68.6L286.2 40.7L268.3 18.3L239.7 18.3L221.8 40.7L228.2 68.6Z" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M245 81L263 81" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M250.5 89L250.5 78" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M250.5 73L253.1 79L247.9 79Z" fill="var(--move)"/><path d="M257.5 73L257.5 84" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M257.5 89L254.9 83L260.1 83Z" fill="var(--move)"/>
+<path d="M270.8 68.6L288.8 68.6" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M276.3 76.6L276.3 65.6" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M276.3 60.6L278.9 66.6L273.7 66.6Z" fill="var(--move)"/><path d="M283.3 60.6L283.3 71.6" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M283.3 76.6L280.7 70.6L285.9 70.6Z" fill="var(--move)"/>
+<path d="M219.2 68.6L237.2 68.6" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M224.7 76.6L224.7 65.6" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M224.7 60.6L227.3 66.6L222.1 66.6Z" fill="var(--move)"/><path d="M231.7 60.6L231.7 71.6" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M231.7 76.6L229.1 70.6L234.3 70.6Z" fill="var(--move)"/>
+<path d="M277.2 40.7L295.2 40.7" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M212.8 40.7L230.8 40.7" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M259.3 18.3L277.3 18.3" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M230.7 18.3L248.7 18.3" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="254" y="107" fill="var(--ink)" text-anchor="middle" font-size="12.5">C<tspan dy="0.28em" font-size="75%">7</tspan><tspan dy="-0.21em">H</tspan><tspan dy="0.28em" font-size="75%">7</tspan><tspan dy="-0.78em" font-size="75%">+</tspan></text>
+<text x="254" y="122" fill="var(--muted)" text-anchor="middle" font-size="12">6 e</text>
+</svg>
+
+- Chlorides with {Ag+}: rings of 3 and 7 ionize at once, 5-chlorocyclopentadiene hardly
+- Acids: cyclopentadiene 16, indene 20 (shares with benzene), 1,3-pentadiene 33, cycloheptatriene 36
+
+## Can a neutral molecule do this?
+- Yes, if pushed electrons make a ring aromatic
+- **Tropone**: 4.3 D, O takes {H+} willingly → aromatic cation
+- **Cyclopropenone**: 4.4 D, stable in spite of strain
+- **Cyclopentadienone**: 4 e → dimerizes at once (Diels–Alder)
+!draw O=C1C=CC=CC=C1 <-> [O-]C1=CC=CC=C[CH+]1{6 e} // Tropone
+!draw O=C1C=C1 <-> [O-]C1=C[CH+]1{2 e} // Cyclopropenone
+
+## What do extra electrons do? | Honors
+- Cyclooctatetraene + 2 K: the gain pays for wide angles and two charges
+!draw C1=CC=CC=CC=C1{Tub, 8 e} ->{2 K} [CH-]1C=CC=C[CH-]C=C1{Flat, 10 e, equal bonds}
+- **Ferrocene**: {Fe^{2+}} between two {C5H5^−}, 18 valence electrons, stable in air to 400 °C, substitutes like benzene
+- Squaric acid (p*K*_a 0.5, 3.5): the ring of {C4O4^{2−}} keeps 2 e → perfect square
+<svg xmlns="http://www.w3.org/2000/svg" width="84" height="80" viewBox="0 0 84 80" role="img" aria-label="Ferrocene: an iron ion between two flat rings of five" font-size="14" fill="var(--ink)">
+<path d="M42 27L9.7 19.4L22 7.1L62 7.1L74.3 19.4Z" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M24.3 16.0a17.7 5.7 0 1 0 35.4 0a17.7 5.7 0 1 0 -35.4 0z" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="42" y="46" fill="var(--plum)" text-anchor="middle" font-size="15">Fe<tspan dy="-0.50em" font-size="75%">2+</tspan></text>
+<path d="M42 77L9.7 69.4L22 57.1L62 57.1L74.3 69.4Z" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M24.3 66.0a17.7 5.7 0 1 0 35.4 0a17.7 5.7 0 1 0 -35.4 0z" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+
+## Don't mix up
+- Resonance does not help: {C5H5^+} has five forms, but 4 e
+- Tropylium: 6 e, not 7. One C gives 0
+- Charge: on all C, not one
+
+!sum Rings of 3 and 7 like plus, 5 likes minus: 4n + 2 electrons.
+
+# Many rings: naphthalene to {C60} | Solomons 14.11 · Sharing a sextet
+
+## How do I count fused rings?
+- **Polycyclic aromatic hydrocarbons** (PAH): from burning with too little air: soot, tobacco smoke, grill
+- Hückel's rule is for *one* ring → count the **rim**
+- Pyrene: 16 = 4n, but two sit in a C=C inside. Rim 14: aromatic
+
+!draw c1ccc2ccccc2c1 // Naphthalene, 10 e
+!draw c1ccc2cc3ccccc3cc2c1 // Anthracene, 14 e
+!draw c1ccc2c(c1)ccc1ccccc12 // Phenanthrene, 14 e
+!draw c1cc2ccc3cccc4ccc(c1)c2c34 // Pyrene, 16 e
+
+## Which bond of naphthalene is short?
+- C1–C2: double in 2 of 3 forms → 1.36 Å. C2–C3: in one → 1.42 Å
+- The same count shows where it reacts
+- 61 kcal/mol < 2 × 36 = 72: the rings share electrons
+<svg xmlns="http://www.w3.org/2000/svg" width="312" height="78" viewBox="0 0 312 78" role="img" aria-label="The three resonance forms of naphthalene: the bond between carbon 1 and 2 is double in two of them, the bond between 2 and 3 in one" font-size="14" fill="var(--ink)">
+<path d="M35.6 25L20 16L4.4 25L4.4 43L20 52L35.6 43Z" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M18 20.1L8.9 25.4" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M8.9 42.6L18 47.9" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M66.8 25L51.2 16L35.6 25L35.6 43L51.2 52L66.8 43Z" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M38.2 28.7L38.2 39.3" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M62.2 25.4L53.1 20.1" fill="none" stroke="var(--move)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M53.1 47.9L62.2 42.6" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M149.6 25L134 16L118.4 25L118.4 43L134 52L149.6 43Z" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M136 47.9L145.1 42.6" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M121 28.7L121 39.3" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M145.1 25.4L136 20.1" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M180.8 25L165.2 16L149.6 25L149.6 43L165.2 52L180.8 43Z" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M176.2 25.4L167.1 20.1" fill="none" stroke="var(--move)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M167.1 47.9L176.2 42.6" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M263.6 25L248 16L232.4 25L232.4 43L248 52L263.6 43Z" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M246 20.1L236.9 25.4" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M236.9 42.6L246 47.9" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M294.8 25L279.2 16L263.6 25L263.6 43L279.2 52L294.8 43Z" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M292.2 39.3L292.2 28.7" fill="none" stroke="var(--arrow)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M277.2 20.1L268.1 25.4" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M268.1 42.6L277.2 47.9" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M82 34L100 34" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M106 34L99 37L99 31Z" fill="var(--ink)"/><path d="M76 34L83 31L83 37Z" fill="var(--ink)"/>
+<path d="M196 34L214 34" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M220 34L213 37L213 31Z" fill="var(--ink)"/><path d="M190 34L197 31L197 37Z" fill="var(--ink)"/>
+<text x="51" y="11" fill="var(--muted)" text-anchor="middle" font-size="11">1</text>
+<text x="73" y="24" fill="var(--muted)" text-anchor="middle" font-size="11">2</text>
+<text x="73" y="51" fill="var(--muted)" text-anchor="middle" font-size="11">3</text>
+<text x="165" y="11" fill="var(--muted)" text-anchor="middle" font-size="11">1</text>
+<text x="187" y="24" fill="var(--muted)" text-anchor="middle" font-size="11">2</text>
+<text x="187" y="51" fill="var(--muted)" text-anchor="middle" font-size="11">3</text>
+<text x="279" y="11" fill="var(--muted)" text-anchor="middle" font-size="11">1</text>
+<text x="301" y="24" fill="var(--muted)" text-anchor="middle" font-size="11">2</text>
+<text x="301" y="51" fill="var(--muted)" text-anchor="middle" font-size="11">3</text>
+<text x="36" y="74" fill="var(--move)" text-anchor="middle" font-size="12">C1=C2</text>
+<text x="150" y="74" fill="var(--move)" text-anchor="middle" font-size="12">C1=C2</text>
+<text x="264" y="74" fill="var(--arrow)" text-anchor="middle" font-size="12">C2=C3</text>
+</svg>
+
+## Why does anthracene react in the middle?
+- Diels–Alder at C9, C10 leaves two benzene rings: 72 kcal/mol. At C1, C4 only naphthalene: 61
+
+!draw c1ccc2cc3ccccc3cc2c1 + O=C1C=CC(=O)O1 ->{heat} O=C1OC(=O)C2C1C1c3ccccc3C2c2ccccc21{at -1.34,1.33,2.12 -.85,1.43,1.29 -1.13,2.1,.49 -.44,2.03,-.35 -.53,2.53,-1.18 .44,1.26,-.1 .16,.85,1.02 .03,-.38,1.02 -.82,-.65,.18 -1.77,-1.19,.37 -2.47,-1.35,-.49 -2.21,-.98,-1.51 -1.26,-.43,-1.71 -.56,-.27,-.86 .5,.33,-.91 1.35,-.42,-.44 2.3,-.72,-.94 2.99,-1.41,-.39 2.73,-1.79,.64 1.79,-1.48,1.14 1.1,-.8,.6}
+
+## What do Clar's circles tell? | Honors
+- As many separate **sextets** (circles) as possible, no shared atoms, the rest C=C
+!copy More circles → more stable
+- Phenanthrene: 6 kcal/mol more stable than anthracene. Its C9=C10 adds {Br2}, both circles stay
+- Triphenylene: colorless, unreactive
+<svg xmlns="http://www.w3.org/2000/svg" width="326" height="112" viewBox="0 0 326 112" role="img" aria-label="Clar's circles: anthracene has one, phenanthrene two and a double bond, triphenylene three" font-size="14" fill="var(--ink)">
+<path d="M38.1 38L24.3 30L10.4 38L10.4 54L24.3 62L38.1 54Z" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="24.3" cy="46" r="9.4" fill="none" stroke="var(--move)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M65.9 38L52 30L38.1 38L38.1 54L52 62L65.9 54Z" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M61.8 38.3L53.7 33.6" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M53.7 58.4L61.8 53.7" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M93.6 38L79.7 30L65.9 38L65.9 54L79.7 62L93.6 54Z" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M89.5 38.3L81.4 33.6" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M81.4 58.4L89.5 53.7" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M36.3 46L67.7 46" fill="none" stroke="var(--arrow)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M73.7 46L66.7 49L66.7 43Z" fill="var(--arrow)"/>
+<path d="M180 38L172 24.1L156 24.1L148 38L156 51.9L172 51.9Z" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M168.7 26.4L159.3 26.4" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M156 51.9L148 38L132 38L124 51.9L132 65.7L148 65.7Z" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="140" cy="51.9" r="9.4" fill="none" stroke="var(--move)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M204 51.9L196 38L180 38L172 51.9L180 65.7L196 65.7Z" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="188" cy="51.9" r="9.4" fill="none" stroke="var(--move)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M292 46L284 32.1L268 32.1L260 46L268 59.9L284 59.9Z" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M268 59.9L260 46L244 46L236 59.9L244 73.7L260 73.7Z" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="252" cy="59.9" r="9.4" fill="none" stroke="var(--move)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M316 59.9L308 46L292 46L284 59.9L292 73.7L308 73.7Z" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="300" cy="59.9" r="9.4" fill="none" stroke="var(--move)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M292 18.3L284 4.4L268 4.4L260 18.3L268 32.1L284 32.1Z" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="276" cy="18.3" r="9.4" fill="none" stroke="var(--move)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="52" y="94" fill="var(--ink)" text-anchor="middle" font-size="12.5">Anthracene</text>
+<text x="52" y="108" fill="var(--muted)" text-anchor="middle" font-size="12">1 for three rings</text>
+<text x="164" y="94" fill="var(--ink)" text-anchor="middle" font-size="12.5">Phenanthrene</text>
+<text x="164" y="108" fill="var(--muted)" text-anchor="middle" font-size="12">2, one C=C</text>
+<text x="276" y="94" fill="var(--ink)" text-anchor="middle" font-size="12.5">Triphenylene</text>
+<text x="276" y="108" fill="var(--muted)" text-anchor="middle" font-size="12">3, no C=C</text>
+</svg>
+
+- Longer row, still one circle → spread thin, smaller HOMO–LUMO gap: tetracene orange, pentacene deep blue (semiconductor; {O2} adds in the middle)
+- Two circles: biphenyl, pyrene, perylene
+
+## Aromatic without benzene?
+- **Azulene**, isomer of naphthalene: ring of 7 gives electrons to ring of 5, both near six → polar (1 D), deep blue
+- Pentalene, two rings of 5, rim 8: antiaromatic, dimerizes. Dianion, 10 e: stable
+
+!draw C1=CC=C2C=CC=C2C=C1 <-> [CH-]1C=CC2=C1C=CC=C[CH+]2{6 + 6 electrons, shared side} // Azulene
+
+## What is {C60}?
+- **Buckminsterfullerene**: ball of 60 equal *sp*^2 C (Nobel Prize 1996)
+- Hexagons alone: flat graphene (rolled up: **nanotubes**). 12 pentagons close the ball, with 20 hexagons
+- Bonds between hexagons 1.40 Å, in pentagons 1.46 Å → uneven → electron-poor *alkene*: nucleophiles and dienes add, takes up to 6 e
+- {K3C60}: superconductor below 18 K
+
+## Don't mix up
+- Naphthalene: one circle or none. Two would be 12 e
+- More rings: more stable in total, less *per ring*
+- 1.39 Å everywhere: only in benzene
+
+!sum Fused rings share their electrons: count the rim, then the separate circles.
+
+# Rings with nitrogen, oxygen and sulfur | Solomons 14.12–14.13 · Where is the lone pair?
+
+## Where is the lone pair of N?
+- **Heterocycle** = ring with an atom other than C. These four: aromatic, 6 e
+
+!draw c1ccncc1 // Pyridine
+!draw c1cc[nH]c1 // Pyrrole
+!draw c1ccoc1 // Furan
+!draw c1ccsc1 // Thiophene
+
+!copy
+| Type | N gives | Base? |
+|---|---|---|
+| Pyridine: C=N | 1 e | Yes, and nucleophile |
+| Pyrrole: N–H, N–R | 2 e | No, the ring needs its pair |
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="126" viewBox="0 0 320 126" role="img" aria-label="Pyridine: the lone pair of N lies in the plane of the ring. Pyrrole: it stands in the p orbital and belongs to the six" font-size="14" fill="var(--ink)">
+<path d="M28.0 48.6a5.2 10.5 0 1 0 10.4 0a5.2 10.5 0 1 0 -10.4 0z" fill="var(--surface)" stroke="var(--move)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M28.0 22.6a5.2 10.5 0 1 0 10.4 0a5.2 10.5 0 1 0 -10.4 0z" fill="var(--move)" fill-opacity="0.8" stroke="var(--move)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="33.2" cy="21.6" r="1.8" fill="var(--ink)"/>
+<path d="M68.0 48.6a5.2 10.5 0 1 0 10.4 0a5.2 10.5 0 1 0 -10.4 0z" fill="var(--surface)" stroke="var(--move)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M68.0 22.6a5.2 10.5 0 1 0 10.4 0a5.2 10.5 0 1 0 -10.4 0z" fill="var(--move)" fill-opacity="0.8" stroke="var(--move)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="73.2" cy="21.6" r="1.8" fill="var(--ink)"/>
+<path d="M102 46L90.8 56.4L50.8 56.4L22 46L33.2 35.6L73.2 35.6Z" fill="none" stroke="var(--ink)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M96.8 59.0a5.2 10.5 0 1 0 10.4 0a5.2 10.5 0 1 0 -10.4 0z" fill="var(--surface)" stroke="var(--move)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M96.8 33.0a5.2 10.5 0 1 0 10.4 0a5.2 10.5 0 1 0 -10.4 0z" fill="var(--move)" fill-opacity="0.8" stroke="var(--move)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="102" cy="32" r="1.8" fill="var(--ink)"/>
+<path d="M16.8 59.0a5.2 10.5 0 1 0 10.4 0a5.2 10.5 0 1 0 -10.4 0z" fill="var(--surface)" stroke="var(--move)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M16.8 33.0a5.2 10.5 0 1 0 10.4 0a5.2 10.5 0 1 0 -10.4 0z" fill="var(--move)" fill-opacity="0.8" stroke="var(--move)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="22" cy="32" r="1.8" fill="var(--ink)"/>
+<path d="M85.6 69.4a5.2 10.5 0 1 0 10.4 0a5.2 10.5 0 1 0 -10.4 0z" fill="var(--surface)" stroke="var(--move)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M85.6 43.4a5.2 10.5 0 1 0 10.4 0a5.2 10.5 0 1 0 -10.4 0z" fill="var(--move)" fill-opacity="0.8" stroke="var(--move)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="90.8" cy="42.4" r="1.8" fill="var(--ink)"/>
+<path d="M45.6 69.4a5.2 10.5 0 1 0 10.4 0a5.2 10.5 0 1 0 -10.4 0z" fill="var(--surface)" stroke="var(--move)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M45.6 43.4a5.2 10.5 0 1 0 10.4 0a5.2 10.5 0 1 0 -10.4 0z" fill="var(--move)" fill-opacity="0.8" stroke="var(--move)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="50.8" cy="42.4" r="1.8" fill="var(--ink)"/>
+<path d="M108.0 46.0a14.0 7.0 0 1 0 28.0 0a14.0 7.0 0 1 0 -28.0 0z" fill="var(--kaki)" fill-opacity="0.75" stroke="var(--kaki)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="119" cy="46" r="1.9" fill="var(--ink)"/>
+<circle cx="126" cy="46" r="1.9" fill="var(--ink)"/>
+<text x="116" y="67" fill="var(--ink)" text-anchor="middle" font-size="14">N</text>
+<text x="78" y="104" fill="var(--ink)" text-anchor="middle" font-size="13">Pyridine</text>
+<text x="78" y="120" fill="var(--kaki)" text-anchor="middle" font-size="12">Pair in the plane, <tspan font-style="italic">sp</tspan><tspan dy="-0.50em" font-size="75%">2</tspan></text>
+<path d="M219.5 47.6a5.2 10.5 0 1 0 10.4 0a5.2 10.5 0 1 0 -10.4 0z" fill="var(--surface)" stroke="var(--move)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M219.5 21.6a5.2 10.5 0 1 0 10.4 0a5.2 10.5 0 1 0 -10.4 0z" fill="var(--move)" fill-opacity="0.8" stroke="var(--move)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="224.7" cy="20.6" r="1.8" fill="var(--ink)"/>
+<path d="M178.4 51.9a5.2 10.5 0 1 0 10.4 0a5.2 10.5 0 1 0 -10.4 0z" fill="var(--surface)" stroke="var(--move)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M178.4 25.9a5.2 10.5 0 1 0 10.4 0a5.2 10.5 0 1 0 -10.4 0z" fill="var(--move)" fill-opacity="0.8" stroke="var(--move)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="183.6" cy="24.9" r="1.8" fill="var(--ink)"/>
+<path d="M262 46L244.1 57.4L195.6 53.1L183.6 38.9L224.7 34.6Z" fill="none" stroke="var(--ink)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M256.8 59.0a5.2 10.5 0 1 0 10.4 0a5.2 10.5 0 1 0 -10.4 0z" fill="var(--surface)" stroke="var(--plum)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M256.8 33.0a5.2 10.5 0 1 0 10.4 0a5.2 10.5 0 1 0 -10.4 0z" fill="var(--plum)" fill-opacity="0.8" stroke="var(--plum)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="262" cy="28" r="1.8" fill="var(--ink)"/>
+<circle cx="262" cy="36" r="1.8" fill="var(--ink)"/>
+<path d="M190.4 66.1a5.2 10.5 0 1 0 10.4 0a5.2 10.5 0 1 0 -10.4 0z" fill="var(--surface)" stroke="var(--move)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M190.4 40.1a5.2 10.5 0 1 0 10.4 0a5.2 10.5 0 1 0 -10.4 0z" fill="var(--move)" fill-opacity="0.8" stroke="var(--move)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="195.6" cy="39.1" r="1.8" fill="var(--ink)"/>
+<path d="M238.9 70.4a5.2 10.5 0 1 0 10.4 0a5.2 10.5 0 1 0 -10.4 0z" fill="var(--surface)" stroke="var(--move)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M238.9 44.4a5.2 10.5 0 1 0 10.4 0a5.2 10.5 0 1 0 -10.4 0z" fill="var(--move)" fill-opacity="0.8" stroke="var(--move)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="244.1" cy="43.4" r="1.8" fill="var(--ink)"/>
+<path d="M268 46L279 46" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="287" y="51" fill="var(--ink)" text-anchor="middle" font-size="14">H</text>
+<text x="276" y="66" fill="var(--ink)" text-anchor="middle" font-size="14">N</text>
+<text x="238" y="104" fill="var(--ink)" text-anchor="middle" font-size="13">Pyrrole</text>
+<text x="238" y="120" fill="var(--plum)" text-anchor="middle" font-size="12">Pair in the six</text>
+</svg>
+
+- Furan, thiophene: one pair in the ring, one in the plane
+- Very strong acid puts {H+} on C2 of pyrrole, not on N
+### Example: Count the electrons
+- Oxazole: O 2, N 1, three C → 6. Pyrylium {C5H5O^+}: {O+} gives 1 → 6. 4*H*-Pyran: {CH2}, not aromatic
+
+## How strong a base?
+!copy
+| Base | p*K*_a, conjugate acid | Its pair |
+|---|---|---|
+| Piperidine | 11 | In *sp*^3 |
+| Imidazole | 7.0 | In *sp*^2, other N helps the cation |
+| Pyridine | 5.2 | In *sp*^2: held tighter |
+| Aniline, {C6H5NH2} | 4.6 | Shared with the ring |
+| Pyrimidine | 1.3 | Second N pulls |
+| Pyrrole | −4 | In the sextet |
+### Example: Nicotine
+- Saturated N first (*sp*^3, 8.0), then pyridine N (3.1)
+
+## Which N of imidazole takes {H+}?
+- N3 (pyridine type), not N1–H (pyrrole type). Cation still aromatic, charge on *both* N
+- Neutral: H-bond donor *and* acceptor → chains N–H···N, porous networks
+- **Histidine**: at pH 7 gives *and* takes {H+} → active centers of enzymes
+
+!draw c1c[nH]cn1{tag 2:N1 ; tag 4:N3} ->{H^+} c1c[nH]c[nH+]1 <-> c1c[nH+]c[nH]1{Two equal forms}
+
+### Example: Adenine and caffeine
+- Adenine: N1 first, then N3, N7. Not N9–H, hardly {NH2}. Caffeine: only N9 has no {CH3} → one base
+
+## Which ring is most aromatic?
+!eq Benzene > thiophene ≈ pyridine > pyrrole > furan
+- O holds its pair most tightly → furan is a good *diene*, thiophene not
+
+## Why 2-pyridone, not the OH form? | Honors
+- Push the N pair to O → {N+}, {O−}, 6 e in the ring. In water 1000 : 1
+- Cytosine, thymine, guanine too: only the C=O tautomers (Donohue) fit into base pairs
+- 4-Pyridone: same reason, 6 D, very basic at O
+
+!draw Oc1ccccn1{2-Hydroxypyridine} <=> O=c1cccc[nH]1{2-Pyridone, favored in water}
+
+## Where does life use these rings?
+- Phenylalanine, tyrosine: benzene. Tryptophan: indole = pyrrole + benzene. We cannot build benzene rings, only *eat* them
+- DNA: pyrimidine (ring of six, two N), purine (pyrimidine + imidazole)
+- Heme, chlorophyll: **porphyrin**, four pyrrole-like rings, inner path 18 e. 4n + 2 holds beyond 30 e
+- {NAD^+} takes {H−}, loses its aromaticity → NADH gladly gives it back: the {NaBH4} of the cell
+
+!draw NC(=O)C1=C[N+](=CC=C1)[R]{NAD^+; flip y} ->{+ H^−} NC(=O)C1=CN([R])C=CC1{NADH; flip y}
+
+## Don't mix up
+- Lone pair ≠ base: ask *where* it is
+- Pyridine: 6 e, not 8. The pair in the plane does not count
+- Pyrrole is an *acid*: p*K*_a 17 ({NH3} 38), the anion keeps its sextet
+
+!sum Pair in the plane: a base. Pair in the sextet: no base, aromaticity would be lost.
+
+# Seeing a benzene ring | Solomons 14.14 · NMR, IR, UV and mass spectra together
+
+## Where are the ring protons?
+- 6.0–9.5 ppm. Take 7.3 and add:
+!copy
+| Group | *Ortho* | *Meta* | *Para* |
+|---|---|---|---|
+| {NH2} | −0.75 | −0.25 | −0.65 |
+| {OCH3} | −0.5 | −0.1 | −0.4 |
+| {CH3} | −0.2 | −0.1 | −0.2 |
+| Cl | 0 | −0.05 | −0.1 |
+| C(=O)R | +0.6 | +0.15 | +0.2 |
+| {NO2} | +0.95 | +0.25 | +0.4 |
+!draw COc1ccc([N+](=O)[O-])cc1{tag 4:8.15 ; tag 3:7.05}
+- Donors shield, acceptors deshield *ortho* and *para*
+### Example: 4-Nitroanisole
+- At {NO2}: 7.3 + 0.95 − 0.1 = 8.15. At {OCH3}: 7.3 − 0.5 + 0.25 = 7.05. Found: 8.2, 6.95
+
+## Which pattern is it?
+- *J*: *ortho* 7–9 Hz, *meta* 2–3 Hz, *para* ≈ 0
+Two doublets, 2H each :: *Para*, unequal groups
+Singlet, 4H :: *Para*, equal groups
+Singlet or fine doublet :: *Meta*: H in between
+Five H together :: One group
+<svg xmlns="http://www.w3.org/2000/svg" width="150" height="82" viewBox="0 0 150 82" role="img" aria-label="Two doublets of 2H each; the inner lines are taller, like a roof" font-size="14" fill="var(--ink)">
+<path d="M6 64L144 64" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M30 64Q33 64 34 37Q35 64 38 64" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M39 64Q42 64 43 26Q44 64 47 64" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M103 64Q106 64 107 26Q108 64 111 64" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M112 64Q115 64 116 37Q117 64 120 64" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M26 32L75 8L124 32" fill="none" stroke="var(--arrow)" stroke-width="1.3" stroke-dasharray="4 3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="38" y="78" fill="var(--ink)" text-anchor="middle" font-size="12.5">2H</text>
+<text x="112" y="78" fill="var(--ink)" text-anchor="middle" font-size="12.5">2H</text>
+</svg>
+
+## How many carbon signals?
+!copy
+| | *Ortho* | *Meta* | *Para* |
+|---|---|---|---|
+| Two equal | 3 | 4 | 2 |
+| Two different | 6 | 6 | 4 |
+- One group: 4. Three equal: 1,2,3 → 4; 1,2,4 → 6; 1,3,5 → 2
+- 100–170 ppm, weak without H. On O, N: 150–165; *ortho*, *para* to it: 110–120
+
+## What does the IR say?
+- *sp*^2 C–H 3030 {cm^−1}; ring 1500 and 1600, sharp
+- Strong C–H *bending* at 680–860 counts the neighboring H
+<svg xmlns="http://www.w3.org/2000/svg" width="326" height="103" viewBox="0 0 326 103" role="img" aria-label="Bending bands of C-H: mono 730 to 770 and 690 to 710, ortho 735 to 770, meta 750 to 810 and 680 to 725, para 800 to 860" font-size="14" fill="var(--ink)">
+<path d="M92 4L92 86" fill="none" stroke="var(--muted)" stroke-width="1" stroke-dasharray="2 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M137 4L137 86" fill="none" stroke="var(--muted)" stroke-width="1" stroke-dasharray="2 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M182 4L182 86" fill="none" stroke="var(--muted)" stroke-width="1" stroke-dasharray="2 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M227 4L227 86" fill="none" stroke="var(--muted)" stroke-width="1" stroke-dasharray="2 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M272 4L272 86" fill="none" stroke="var(--muted)" stroke-width="1" stroke-dasharray="2 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M317 4L317 86" fill="none" stroke="var(--muted)" stroke-width="1" stroke-dasharray="2 4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="92" y="99" fill="var(--muted)" text-anchor="middle" font-size="11">900</text>
+<text x="137" y="99" fill="var(--muted)" text-anchor="middle" font-size="11">850</text>
+<text x="182" y="99" fill="var(--muted)" text-anchor="middle" font-size="11">800</text>
+<text x="227" y="99" fill="var(--muted)" text-anchor="middle" font-size="11">750</text>
+<text x="272" y="99" fill="var(--muted)" text-anchor="middle" font-size="11">700</text>
+<text x="317" y="99" fill="var(--muted)" text-anchor="middle" font-size="11">650</text>
+<text x="2" y="18" fill="var(--ink)" font-size="12.5">Mono, 5 H</text>
+<rect x="209" y="8" width="36" height="11" rx="3" fill="var(--move)" fill-opacity="0.8" stroke="var(--move)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="263" y="8" width="18" height="11" rx="3" fill="var(--move)" fill-opacity="0.8" stroke="var(--move)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="2" y="39" fill="var(--ink)" font-size="12.5"><tspan font-style="italic">Ortho</tspan>, 4 H</text>
+<rect x="209" y="29" width="31.5" height="11" rx="3" fill="var(--move)" fill-opacity="0.8" stroke="var(--move)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="2" y="60" fill="var(--ink)" font-size="12.5"><tspan font-style="italic">Meta</tspan>, 3 + 1 H</text>
+<rect x="173" y="50" width="54" height="11" rx="3" fill="var(--move)" fill-opacity="0.8" stroke="var(--move)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="249.5" y="50" width="40.5" height="11" rx="3" fill="var(--move)" fill-opacity="0.8" stroke="var(--move)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="2" y="81" fill="var(--ink)" font-size="12.5"><tspan font-style="italic">Para</tspan>, 2 + 2 H</text>
+<rect x="128" y="71" width="54" height="11" rx="3" fill="var(--move)" fill-opacity="0.8" stroke="var(--move)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+
+## What about UV and mass?
+- UV: 205 nm; 255 weak, fine structure. Conjugation → longer wavelength, stronger
+- Sunscreen: donor–ring–C=O, turns 290–370 nm into heat
+- Mass: strong {M^+•}, alkylbenzene breaks after first C of chain
+!draw CCCc1ccccc1 ->{− e^− | − C2H5•} [CH2+]c1ccccc1{91} -> [CH+]1C=CC=CC=C1{91}
+- 77: phenyl. 92: McLafferty, chain of three C or more
+
+## Don't mix up
+- *p*-Xylene: one singlet, not two doublets
+- Four ^{13}C signals are not four carbons: symmetry first
+- 91 not only from benzyl: xylenes too
+
+!sum Protons show the pattern, carbons the symmetry, IR the neighboring H, 91 benzyl.
+</script></main></div>
+</body>
+</html>

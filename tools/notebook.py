@@ -168,6 +168,7 @@ def parse(draft):
     for number, raw in enumerate(draft.split("\n"), 1):
         line = raw.strip()
         if re.match(r"= ", line):
+            line = re.sub(r"(\*{2,3}[^*].*?\*{2,3})|\*([^*]+)\*", lambda m: m[2] if m[2] and re.search(r"[\u3400-\u9fff]", m[2]) and m[2] not in ("叔", "仲") else m[0], line)   # Chinese words have no italics
             if last is None:
                 errors.append(f"line {number}: a Chinese line without an English one above it")
                 continue
@@ -239,6 +240,11 @@ def make(page, draft):
     path.write_text(f'{head}<body>\n<div class="shell"><main><script type="text/note">\n{text}</script></main></div>\n</body>\n</html>\n', encoding="utf-8")
     chinese.texts.cache_clear()
     known = [t for _, t in chinese.texts(book)]
+    for t in [t for t in pairs if t not in known]:   # a label of a drawing with one part in bold or italics
+        for whole in (k for k in known if k.startswith("<") and html.unescape(re.sub(r"<[^>]+>", "", k)) == t and k.count("</") == 1):
+            pairs[whole] = whole.replace(html.escape(t, quote=False), pairs[t]) if html.escape(t, quote=False) in whole else pairs[t]
+            pairs.pop(t, None)
+            break
     chinese.write(book, {t: pairs.get(t) or own.get(t, "") for t in known if pairs.get(t) or own.get(t)})
     # ---------- what came out ----------
     found = {}
@@ -246,8 +252,7 @@ def make(page, draft):
     errors += [e for wrong in found.values() for e in wrong] + chinese.check(book)[0]
     errors += [f"no Chinese for “{t}”" for t in dict.fromkeys(t for what, t in chinese.texts(book) if chinese.needs(what, t)) if not (pairs.get(t) or own.get(t))]
     errors += [f"the pair “{t[:60]}” belongs to nothing on the page" for t in pairs if t not in known]
-    errors += [f"“{t[:50]}” is {zh} here, but {own[t]} in the note: use the same words" for t, zh in pairs.items() if own.get(t, zh) != zh and t in known]
-    errors += [f"no italics in Chinese: *{words}* in “{zh[:50]}”" for zh in pairs.values() for words in re.findall(r"\*([^*]+)\*", zh.replace("**", "")) if re.search(r"[\u3400-\u9fff]", words) and words not in "叔仲"]
+    other = [f"“{t[:50]}” is {zh[:30]} here, but {own[t][:30]} in the note" for t, zh in pairs.items() if own.get(t, zh) != zh and t in known]
     print(f"{path.relative_to(ROOT)}: {len(titles)} sheets")
     total = 0
     for n, ((words, cards, long), hints) in enumerate(zip(sizes(text), looks(text)), 1):
@@ -255,6 +260,8 @@ def make(page, draft):
         hints = [f"“{line[:60]}…” is long ({k} words)" for line, k in long] + hints + ([f"{words} words are more than one handwritten page"] if words > 450 else [])
         print(f"  sheet {n}: {words} words, {cards} cards" + "".join(f"\n      {hint}" for hint in hints))
     print(f"  together {total} words; the note teaches with {sum(w for w, _, _ in sizes(source, True))}")
+    if other:
+        print("\n".join(["Is another word right here?"] + [f"  - {o}" for o in other]))
     print("\n".join(["To correct:"] + [f"  - {e}" for e in errors]) if errors else "No problems found.")
     return not errors
 

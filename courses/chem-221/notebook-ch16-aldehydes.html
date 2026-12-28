@@ -1,0 +1,619 @@
+<!doctype html>
+<html lang="en" data-seal="药">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chem 221, Chapter 16: Aldehydes and Ketones (notebook)</title>
+<script src="../../assets/theme.js"></script>
+<link rel="stylesheet" href="../../assets/note.css">
+<script src="../../assets/note.js" defer></script>
+</head>
+<body>
+<div class="shell"><main><script type="text/note">
+---
+title: Aldehydes and Ketones
+kicker: Chem 221 / 231 · Notebook · Chapter 16
+lead: The carbon of C=O is poor in electrons, so every nucleophile adds there in the same way. What leaves afterwards decides: acetal, imine, enamine or alkene.
+---
+
+# Two ways to add, and a balance | Solomons 16.1–16.3, 16.6 · Which nucleophile needs which conditions
+
+## What happens after the addition?
+- Every nucleophile (Nu) makes a bond to C, and C=O opens to C–O
+- {H−}, {R−} stay for good. Weaker ones can leave again → **equilibrium**
+!copy
+| Nucleophile | First product | What happens next | In the end |
+|---|---|---|---|
+| # It stays |
+| {H−}, {R−} | Alkoxide | Takes {H+} | Alcohol (Chapter 12) |
+| {^−CN} | Alkoxide | Takes {H+} | Cyanohydrin |
+| # Water leaves |
+| ROH | Hemiacetal | Loses {H2O}, second ROH adds | Acetal |
+| {RNH2} | Amino alcohol | Loses {H2O} | Imine, C=N |
+| {R2NH} | Amino alcohol | Loses {H2O}, with an H from C | Enamine, C=C–N |
+| # The oxygen leaves with phosphorus |
+| {R2C=PPh3} | Ring of four | Loses {Ph3P=O} | Alkene, C=C |
+
+## How are they named? Where do they boil?
+- Aldehyde: **-al**. CHO is C1, no number: 3-methylbutanal. On a ring: cyclohexane**carbaldehyde**
+- Ketone: **-one**, lowest number, before C=C: 5-hexen-2-one
+- As a branch: CHO *formyl*, {CH3CO} *acetyl*
+- HCHO formaldehyde, {CH3CHO} acetaldehyde, {(CH3)2CO} acetone
+!draw O=Cc1ccccc1 // Benzaldehyde
+!draw CC(=O)c1ccccc1 // Acetophenone
+!draw O=C(c1ccccc1)c1ccccc1 // Benzophenone
+- Dipoles attract, but no O–H → boil in between: butane −0.5, propanal 49, acetone 56, 1-propanol 97 °C
+- Water gives O a hydrogen bond → small ones mix with water
+
+## Which nucleophile needs acid?
+- Strong ({^−CN}, RMgX): Nu first, then {H+}. Acid ruins RMgX and turns {^−CN} into HCN, hardly a nucleophile
+- Weak ({H2O}, ROH): {H+} on O first → C far more positive, then Nu. ({H2O}: base works, too)
+- In acid never {HO−}, {RO−}. In base never {H3O+}, {ROH2+}: {H+} comes from {H2O} or ROH
+!draw N#[C-]{lp 1:1} + CC(C)=O{lp 3:2} <=> CC(C)([O-])C#N{lp 3:3} ->{H–CN} CC(C)(O)C#N | 0:1>1:1 1:1-3>1:3
+!draw O{lp 0:2} + CC(C)=[OH+]{lp 3:1} <=> CC(C)(O)[OH2+]{lp 3:2} ->{− H^+} CC(C)(O)O{Hydrate} | 0:0>1:1 1:1-3>1:3
+
+## Why aldehydes before ketones?
+- HCHO > RCHO > {R2C=O}, in speed *and* in yield
+- Room: three neighbors become four, closer together. H takes no room
+- Electrons: alkyl groups push → C less positive
+- {CCl3}, {CF3} pull → more addition. Conjugation to lose → less
+
+## How much hydrate in water? | Honors
+- **Hydrate**: two OH on one carbon, from {H2O}
+- Acetone 0.1%, benzaldehyde ≈ 1%, acetaldehyde ≈ 50%, HCHO 99.9%, {CCl3CHO} almost 100%
+- Water goes → the hydrate goes. Exception: chloral hydrate, a solid
+- Cyclopropanone: almost all hydrate. 60° is closer to 109° than to 120° → **strain released**, small rings react fast
+!draw O=C1CC1 + O <=> OC1(O)CC1{Hydrate}
+
+## Can a hydrate you never see react? | Honors
+- Acetone in {H2^{18}O} with a drop of acid: NMR stays the same, M goes from 58 to 60
+- Either OH of the hydrate can leave. 0.1% at a time, but every molecule has its turn
+!draw CC(C)=O <=>{heavy water | H^+} CC(C)(O)O{Hydrate; mark 4} <=>{− H2O} CC(C)=O{mark 3}
+!cap The marked oxygen is ^{18}O.
+
+## Don't mix up
+- More acid is not always faster: it also takes the lone pair of an amine
+- More reactive *and* more product: the unstable partner is the starting material
+- Benzaldehyde has CHO on the ring, phenylacetaldehyde a {CH2} in between
+
+!sum Strong nucleophile: Nu first, then {H+}. Weak one: {H+} first, then Nu. Most additions are equilibria.
+
+# Making aldehydes and ketones | Solomons 16.4–16.5 · From above, from below, and by cutting
+
+## Where can I start?
+- RCHO stands between alcohol and acid: oxidize up to it or reduce down to it. Ketone: no acid above it → easier
+!copy
+| To make | From | Reagents |
+|---|---|---|
+| # Aldehydes |
+| RCHO | {RCH2OH} | PCC, or Swern: 1. DMSO, {(COCl)2} 2. {Et3N} |
+| RCHO | {RCOCl} | 1. {LiAlH(OtBu)3}, −78 °C 2. {H2O} |
+| RCHO | {RCO2R′} | 1. DIBAL, −78 °C 2. {H2O} |
+| RCHO | RCN | 1. DIBAL 2. {H2O} |
+| RCHO + R′CHO | RCH=CHR′ | 1. {O3} 2. {(CH3)2S} |
+| # Ketones |
+| {R2C=O} | {R2CHOH} | {H2CrO4}, PCC or Swern |
+| ArCOR | ArH | RCOCl, {AlCl3} |
+| RCOR′ | RCN | 1. R′MgX or R′Li 2. {H3O+} |
+| {R2C=O} | {R2C=CR2} | 1. {O3} 2. {(CH3)2S} |
+| {RCOCH3} | RC≡CH | {H2O}, Hg^{2+}, acid |
+
+## How do I stop at RCHO?
+- {LiAlH4} cannot: RCHO is *more* reactive than what it came from → alcohol
+1. A tired hydride, bulky groups on Al: {LiAlH(OtBu)3} or **DIBAL**, {(^iBu)2AlH}
+2. The adduct waits at −78 °C. Water frees RCHO when no hydride is left
+- Warm before the water → RCHO meets DIBAL → alcohol
+!draw CCC(=O)OC ->{DIBAL | −78 °C} CCC([OAlR2])OC{Waits} ->{H2O} CCC=O
+- To start: RCOCl from acid + {SOCl2}, ester from acid + ROH, RCN from halide + NaCN
+
+## How does a nitrile become a ketone?
+- C of C≡N is poor in electrons → RMgX adds → C=N^−
+- Only once: one N cannot carry two minus charges
+- {H3O+}: C=N^− → imine → C=O
+
+!draw CC[Mg]Br + N#Cc1ccccc1 -> CCC(=N[Mg]Br)c1ccccc1 ->{H3O^+} CCC(=O)c1ccccc1 | 0:1-2>1:1 1:0-1>1:0
+
+### Example: 2-Methyl-3-heptanone from two bromides and NaCN
+- C=O was the cyanide carbon. Let the *primary* bromide meet {^−CN}: clean S_N2. A secondary one loses part to E2
+!draw CCCCBr ->{NaCN | DMSO} CCCCC#N ->{1. ^iPrMgBr / 2. H3O^+} CCCCC(=O)C(C)C
+
+## A ketone straight from an acid? | Honors
+- {RCO2H} + 2 {CH3Li}: the first takes the H, the second attacks even the carboxylate
+- {O^{2−}} cannot leave → the ion waits for water → hydrate → ketone
+- Same idea as DIBAL, nitriles and Weinreb amides: hide the C=O
+!draw [R]C(=O)[O-] ->{CH3Li} [R]C(C)([O-])[O-]{Waits} ->{H3O^+} [R]C(C)=O
+
+## Don't mix up
+- {NaBH4} does not touch esters and acids, {LiAlH4} does not stop
+- Nitrile + RMgX → ketone. Nitrile + {LiAlH4} → amine
+- Ester + one RMgX → 3° alcohol and unchanged ester, no ketone
+- {^−CN} brings one carbon: count it
+
+!sum To stop half-way, hide the C=O until the reagent is gone: DIBAL in the cold, or a nitrile.
+
+# One alcohol: hemiacetals and the rings of sugars | Solomons 16.7A · How to find a hidden C=O
+
+## What is a hemiacetal?
+- One ROH adds to C=O → OH *and* OR on one carbon: **hemiacetal**
+- In acid, {H+} goes on O first. In base, {RO−} attacks the neutral C=O
+- Every step runs back as easily. Open chain: mostly C=O, the hemiacetal cannot be isolated
+!draw CO{lp 1:2} + CC=[OH+]{lp 2:1; rot -60} <=> CC(O)[OH+]C{lp 2:2} ->{− H^+} CC(O)OC{A hemiacetal} | 0:1>1:1 1:1-2>1:2
+!draw C[O-]{lp 1:3} + CC=O{lp 2:2; rot -60} <=> CC([O-])OC{lp 2:3} ->{CH3OH} CC(O)OC | 0:1>1:1 1:1-2>1:2
+
+## Why does a ring make it easy?
+- OH and C=O in one molecule: one molecule stays one → little freedom lost
+- Rings of **five and six** have no strain
+| Ring of | From | As ring |
+|---|---|---|
+| 4 | 3-Hydroxypropanal | None: strain |
+| 5 | 4-Hydroxybutanal | Almost 90% |
+| 6 | 5-Hydroxypentanal | 94% |
+| 7 | 6-Hydroxyhexanal | About 15% |
+- The C=O carbon becomes a stereocenter. Glucose: OH on C5 closes a ring of six → two rings, α and β
+!draw OCCCCC=O{tag 5:1,1:5} <=> OC1CCCCO1
+!draw O=C[C@H](O)[C@@H](O)[C@H](O)[C@H](O)CO{Open: only a trace} <=> OC[C@H]1OC(O)[C@H](O)[C@@H](O)[C@@H]1O{Ring: over 99%}
+
+## How do I find the hidden C=O?
+- Find the carbon with **two oxygens**: it was the C=O
+- OH + OR: hemiacetal. OR + OR: acetal. Only one O: ether or alcohol
+1. Take the H off this OH → its O becomes C=O
+2. Cut the *other* C–O. The ring O gets the H
+
+!draw CC1(O)CCCCO1{new 1-7; mark 1} <=> CC(=O)CCCCO
+
+- Almost no C=O band in the IR, yet {NaBH4} reduces all: the trace of open form reacts, the balance refills it
+
+## Why can {OCH3} stand axial? | Honors
+- Usually equatorial: more room. Next to a ring O, {OCH3} or Cl likes **axial**: **anomeric effect**
+- A lone pair of the ring O stands *anti* to the axial bond → flows into its empty σ^{∗}
+- 1 to 1.5 kcal/mol: beats the crowding of a small group, not of a large one
+- Weaker in water: glucose β (equatorial) 64%, α 36%
+- General: a lone pair likes to stand parallel to a weak bond behind it
+<svg xmlns="http://www.w3.org/2000/svg" width="178" height="146" viewBox="0 0 178 146" role="img" aria-label="A chair with an axial methoxy group: a lone pair of the ring oxygen lies parallel to the empty antibonding orbital of the C–O bond" font-size="14" fill="var(--ink)">
+<path d="M45 87C28 105.9 28 129 45 129C62 129 62 105.9 45 87Z" fill="var(--move)" fill-opacity="0.45" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M82 80C68 96.2 68 116 82 116C96 116 96 96.2 82 80Z" fill="var(--surface)" fill-opacity="1" stroke="var(--arrow)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M153 54L116 56L62 43L45 80L82 78L136 91Z" fill="none" stroke="var(--ink)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M82 78L82 30" fill="none" stroke="var(--arrow)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="82" y="24" fill="var(--arrow)" text-anchor="middle">OCH<tspan dy="0.28em" font-size="75%">3</tspan></text>
+<text x="45" y="85" fill="var(--ink)" text-anchor="middle" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan font-weight="700">O</tspan></text>
+<path d="M54 113A11.5 11.5 0 0 0 73.9 111.8" fill="none" stroke="var(--plum)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M75 105L76.8 113.5L70 112.1Z" fill="var(--plum)"/>
+<text x="24" y="118" fill="var(--move)" text-anchor="middle"><tspan font-style="italic">n</tspan></text>
+<text x="108" y="112" fill="var(--arrow)" text-anchor="middle">σ<tspan dy="-0.50em" font-size="75%">∗</tspan></text>
+</svg>
+
+## Don't mix up
+- Ring with O and OH: a hemiacetal only if both sit on *one* carbon
+- Cut the bond to the *ring* O, not to the OH
+- Hemiacetals form in acid and in base, *acetals* only in acid
+- Opening a ring loses no carbon: count
+
+!sum A carbon with OH and OR was a C=O. Only in rings of five and six does it stay closed.
+
+# Two alcohols: acetals, a helmet for C=O | Solomons 16.7B–C · Made in acid, broken by acid and water
+
+## How does a hemiacetal become an acetal?
+1. OH takes {H+} and leaves as {H2O}
+2. **Oxocarbenium ion**: the other O shares its lone pair → every atom has its octet
+3. A second ROH attacks, {H+} leaves → **acetal**, two OR on one carbon
+- In base {HO−} would have to leave, and it does not → only the hemiacetal
+- **Acetals are stable to base.** A hemiacetal is not: base takes its OH proton, {O^−} pushes OR out
+!draw CC(O)OC{Hemiacetal} ->{H^+} CC([OH2+])OC{lp 3:2} ->{− H2O} CC=[O+]C{Oxocarbenium; lp 2:1} | 1:3>1:1-3~-0.6 1:1-2>1:2
+!draw CO{lp 1:2} + CC=[O+]C{lp 2:1; rot -60} <=> CC(OC)[OH+]C ->{− H^+} CC(OC)OC{Acetal} | 0:1>1:1 1:1-2>1:2
+- Glucose + {CH3OH}, HCl: only the OH on C1 reacts, where an O helps the cation
+
+## How do I steer the balance?
+!copy {R2C=O} + 2 R′OH <=> {R2C(OR′)2} + {H2O}
+- Make it: much ROH, or take {H2O} out (boil off with toluene, drying agent)
+- Break it: much water, a drop of acid
+- Ketone + simple ROH goes badly: 3 molecules → 2, and crowded. With a **diol** 2 → 2
+- 1,2-Ethanediol → ring of five, 1,3-propanediol → ring of six
+
+!draw O=C1CCCCC1 + OCCO <=>{TsOH | − H2O} C1CCC2(CC1)OCCO2{A cyclic acetal}
+
+## What does an acetal protect?
+- Two ethers → a helmet for C=O
+Survives :: {LiAlH4}, {NaBH4}, RMgX, RLi, NaH, {H2} + catalyst, hot {HO−}
+Breaks :: Any aqueous acid, even dilute. Acid + dry ROH only exchanges the OR
+- THP and MOM ethers are acetals → acid takes them off
+### Example: Reduce the ester, keep the ketone
+- The ketone is more reactive → cover it first. {H3O+} does two jobs: workup *and* helmet off
+!draw O=C1CCC(CC1)[CO2CH3] ->{HOCH2CH2OH | TsOH} C1OC2(OC1)CCC(CC2)[CO2CH3] ->{1. LiAlH4 / 2. H3O^+} O=C1CCC(CC1)CO
+- A Grignard reagent with CHO in it would attack itself → helmet on before the Mg
+
+## Which OH, which C=O? | Honors
+- Two C=O, one diol: the aldehyde takes it, the ketone stays free
+- Three OH: acetone → ring of **five**, 1,2-diol (**acetonide**). Benzaldehyde → ring of **six**, 1,3-diol
+- Why: in a ring of six the acetal C has one axial group. H fits there, {CH3} does not
+- On a ring only *cis* neighbors (or two equatorial *trans*) → acetone takes *cis*-1,2-cyclopentanediol, not *trans*
+!draw OCC(O)CCO ->{acetone | TsOH} CC1(C)OCC(CCO)O1 // Ring of five
+!draw OCC(O)CCO ->{C6H5CHO | TsOH} OCC1CCOC([Ph])O1 // Ring of six
+### Example: The pheromone of the olive fly
+- The C with two O was the C=O → 1,9-dihydroxy-5-nonanone
+- Each O is axial on the other ring: anomeric effect twice
+!draw C1CCC2(OC1)CCCCO2{mark 3} ->{H3O^+} OCCCCC(=O)CCCCO
+
+## Don't mix up
+- No {H3O+} to *make* an acetal: TsOH, {H2SO4} (cat.) or dry HCl
+- No protection from acid: acid steps come before or after
+- Acetal still needed? Work up with water only
+
+!sum Acid makes acetals, acid with much water breaks them, base never touches them.
+
+# Sulfur: a way to {CH2}, and a carbon turned inside out | Solomons 16.7D, Honors · Thioacetals and dithianes
+
+## What does a thiol do with C=O?
+- RSH, a better nucleophile than ROH, + acid (often {BF3}) → **thioacetal**
+- Forms more easily than an acetal and survives even aqueous acid
+- Raney Ni, a sponge full of {H2}, keeps the S → C=O has become **{CH2}**
+- {HgCl2} and water pull the S out → C=O again
+!draw O=C1CCCCC1 ->{HSCH2CH2SH | BF3} C1CCC2(CC1)SCCS2{A thioacetal} ->{Raney Ni | H2} C1CCCCC1
+!draw C1CCC2(CC1)SCCS2 ->{HgCl2 | H2O} O=C1CCCCC1
+
+## Which way from C=O to {CH2}?
+!copy
+| Method | Reagents | Conditions | Do not use it with |
+|---|---|---|---|
+| Clemmensen | Zn(Hg), HCl, heat | Strong acid | Acetals, tertiary alcohols, alkenes that react with acid |
+| Wolff–Kishner | {NH2NH2}, KOH, heat | Strong base | Halides that eliminate, esters |
+| Thioacetal | 1. {HSCH2CH2SH}, {BF3} 2. Raney Ni | Almost neutral | C=C and C≡C, which take up {H2} |
+### Example: A ketone and a methyl ester in one molecule
+- KOH and heat destroy the ester, hot HCl may → thioacetal, then Raney Ni
+- An acetal nearby instead → Wolff–Kishner: {BF3} could exchange the acetal
+
+## Can the C=O carbon be the nucleophile? | Honors
+- It is +, so only nucleophiles come. And the H of CHO is not acidic
+- **Dithiane**: the H between two S has p*K*_a ≈ 31 → BuLi takes it. Large S calms the minus
+- The old + carbon is now a nucleophile: **umpolung** (Corey and Seebach, 1965)
+
+!draw C1CSCSC1{1,3-Dithiane; mark 3} ->{BuLi | THF, −30 °C} [CH-]1SCCCS1{Nucleophile; mark 0}
+
+## How do two halides make a ketone? | Honors
+- A dithiane has two such H → add two groups, one after the other, then take the S off
+- S_N2 → methyl, 1°, allylic or benzylic halide (epoxide and C=O work, too)
+!draw C1CSCSC1 ->{1. BuLi / 2. RBr} [R]C1SCCCS1 ->{1. BuLi / 2. R′Br} [R]C1([R′])SCCCS1 ->{HgCl2 | H2O} [R]C(=O)[R′]
+!copy Ketone = {R^+} + {^−CO^−} + {R′^+}
+- Other turned carbons: {^−CN} acts as {^−CO2H}, {HC≡C^−} as {^−COCH3}, converted later
+
+## When do I need umpolung? | Honors
+- Number the carbons from one O function to the other
+- 1,3 or 1,5: normal (the C *next* to C=O can be −). **1,2 or 1,4**: two + carbons would meet → turn one around
+### Example: {C6H5CH(OH)–CO–CH2CH3}
+- 1,2: C–OH comes from benzaldehyde (+), so C=O must come from a dithiane (−)
+!draw CCC1SCCCS1 ->{1. BuLi / 2. C6H5CHO} CCC1(C(O)c2ccccc2)SCCCS1 ->{HgCl2 | H2O} CCC(=O)C(O)c1ccccc1
+
+## Don't mix up
+- BuLi takes no H from an aldehyde: it *adds* to C=O
+- Dithiane anion + 2° or 3° halide → E2, no S_N2
+- Thioacetal of a *ketone*: no H between the S → no anion
+- Umpolung is an idea, not one reaction
+
+!sum Sulfur on, then Raney Ni: C=O becomes {CH2}. Between two S, its carbon becomes a nucleophile.
+
+# Ammonia’s family: imines, oximes, hydrazones | Solomons 16.8A–C · C=O becomes C=N
+
+## How does C=O become C=N?
+1. {RNH2} attacks without help, {H+} moves → amino alcohol
+2. OH takes {H+}, {H2O} leaves → **iminium ion**
+3. N lets go of its H → **imine**, neutral
+- An acetal goes the same way, but its cation has no H to lose → needs a second ROH
+- *E* and *Z* turn into each other fairly easily. Draw the less crowded one
+!draw CN{lp 1:1} + CC(C)=O{lp 3:2} <=> CC(C)([O-])[NH2+]C <=>{H^+ moves} CC(C)(O)NC{An amino alcohol} | 0:1>1:1 1:1-3>1:3
+!draw CC(C)([OH2+])NC{lp 4:1} ->{− H2O} CC(C)=[NH+]C{Iminium ion} ->{− H^+} CC(C)=NC{Imine} | 0:4>0:1-4~-0.6 0:1-3>0:3
+
+## Why pH 4 to 5?
+- Too much acid: the amine is {RNH3^+}, no lone pair → step 1 is slow
+- Too little: OH gets no {H+} and stays → step 2 is slow
+- A bend in the curve: the slow step changes → there is an intermediate
+<svg xmlns="http://www.w3.org/2000/svg" width="296" height="146" viewBox="0 0 296 146" role="img" aria-label="Rate of imine formation against pH: a hill with its top between pH 4 and 5" font-size="14" fill="var(--ink)">
+<path d="M34 108L264 108" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M270 108L263 111L263 105Z" fill="var(--ink)"/><path d="M34 108L34 22" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M34 16L37 23L31 23Z" fill="var(--ink)"/><text x="274" y="113">pH</text><text x="34" y="11" text-anchor="middle">Rate</text><path d="M34 108L34 112" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="34" y="125" fill="var(--muted)" text-anchor="middle" font-size="12.5">0</text><path d="M79.2 108L79.2 112" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="79.2" y="125" fill="var(--muted)" text-anchor="middle" font-size="12.5">2</text><path d="M124.4 108L124.4 112" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="124.4" y="125" fill="var(--muted)" text-anchor="middle" font-size="12.5">4</text><path d="M169.6 108L169.6 112" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="169.6" y="125" fill="var(--muted)" text-anchor="middle" font-size="12.5">6</text><path d="M214.8 108L214.8 112" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="214.8" y="125" fill="var(--muted)" text-anchor="middle" font-size="12.5">8</text><path d="M260 108L260 112" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="260" y="125" fill="var(--muted)" text-anchor="middle" font-size="12.5">10</text>
+<path d="M34 108L35.8 108L37.7 108L39.5 108L41.4 108L43.2 108L45.1 108L46.9 108L48.8 107.9L50.6 107.9L52.5 107.9L54.3 107.8L56.1 107.8L58 107.7L59.8 107.7L61.7 107.6L63.5 107.4L65.4 107.3L67.2 107.1L69.1 106.8L70.9 106.5L72.8 106.2L74.6 105.7L76.5 105.2L78.3 104.6L80.1 103.9L82 103L83.8 102L85.7 100.9L87.5 99.6L89.4 98.1L91.2 96.4L93.1 94.5L94.9 92.5L96.8 90.2L98.6 87.7L100.4 85L102.3 82.1L104.1 79L106 75.8L107.8 72.5L109.7 69L111.5 65.5L113.4 62L115.2 58.5L117.1 55L118.9 51.7L120.7 48.5L122.6 45.6L124.4 42.9L126.3 40.6L128.1 38.6L130 37L131.8 35.8L133.7 35.1L135.5 34.8L137.4 35L139.2 35.6L141 36.7L142.9 38.2L144.7 40.2L146.6 42.4L148.4 45L150.3 47.9L152.1 51L154 54.3L155.8 57.8L157.7 61.3L159.5 64.8L161.4 68.3L163.2 71.8L165 75.2L166.9 78.4L168.7 81.5L170.6 84.4L172.4 87.1L174.3 89.7L176.1 92L178 94.1L179.8 96L181.7 97.8L183.5 99.3L185.3 100.6L187.2 101.8L189 102.8L190.9 103.7L192.7 104.5L194.6 105.1L196.4 105.6L198.3 106.1L200.1 106.5L202 106.8L203.8 107L205.6 107.2L207.5 107.4L209.3 107.5L211.2 107.6L213 107.7L214.9 107.8L216.7 107.8L218.6 107.9L220.4 107.9L222.3 107.9L224.1 107.9L225.9 108L227.8 108L229.6 108L231.5 108L233.3 108L235.2 108L237 108L238.9 108L240.7 108L242.6 108L244.4 108L246.3 108L248.1 108L249.9 108L251.8 108L253.6 108L255.5 108" fill="none" stroke="var(--move)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M135.7 108L135.7 34.8" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="135.7" y="18" fill="var(--move)" text-anchor="middle"><tspan font-weight="700">4 to 5</tspan></text>
+<text x="66.8" y="58" fill="var(--arrow)" text-anchor="middle">No attack</text>
+<text x="212.5" y="58" fill="var(--arrow)" text-anchor="middle">OH stays</text>
+</svg>
+
+## Who else does this?
+| Reagent | Product | Used for |
+|---|---|---|
+| {H2N–OH}, hydroxylamine | **Oxime**, C=N–OH | Crystals; the Beckmann rearrangement |
+| {H2N–NH2}, hydrazine | **Hydrazone**, {C=N–NH2} | Wolff–Kishner reduction |
+| {H2N–NHC6H5} | Phenylhydrazone | Crystals; sugar chemistry |
+| 2,4-Dinitrophenylhydrazine, 2,4-DNP | 2,4-Dinitrophenylhydrazone | Test: a yellow to red solid shows a C=O |
+- Hydrazone in hot KOH: {N2} leaves → {CH2}
+- Crystals: before NMR, their melting points identified a ketone
+- **α effect** (Honors): the lone pair on the next O or N makes the reagent a better nucleophile and C=N more stable to water
+
+## And the way back?
+- {H3O+}, the same road backwards: {H+} on N, {H2O} attacks C, the amine leaves → C=O + {RNH3^+}
+- Made from what? Cut C=N: C gets O, N gets two H
+### Example: 5-Amino-2-pentanone
+- {NH2} and C=O in one chain: count the ring. Five and six close at once
+
+!draw CC(=O)CCCN{tag 1:1,3:2,4:3,5:4,6:5} ->{− H2O} CC1=NCCC1
+
+## Where does my body use imines?
+- Vitamin {B6}, an aldehyde, + amino acid: C=N pulls electrons → {CO2} leaves, {NH2} moves, a center turns over
+- Seeing: *retinal* hangs on a protein as an iminium ion. Light turns one C=C → signal
+
+## How do I make an amine from it? | Honors
+- **Reductive amination**: ketone + amine + {NaBH3CN} at pH 6, one flask
+- CN pulls electrons → a lazy hydride: it takes the iminium ion (full plus), not the neutral ketone
+
+!draw O=C1CCCCC1 + CN ->{NaBH3CN | pH 6} CNC1CCCCC1
+
+## What does strong acid do to an oxime? | Honors
+- **Beckmann rearrangement**: oxime → amide
+1. OH takes {H+}. As {H2O} leaves, the group *anti* to it moves from C to N and pushes from behind
+2. C is now a cation, helped by the lone pair of N. Water adds → amide
+- A ring grows by one: cyclohexanone oxime → caprolactam → nylon 6
+!draw C/C(=N\[OH2+])c1ccccc1 ->{− H2O} CC#[N+]c1ccccc1 ->{H2O | − H^+} CC(=O)Nc1ccccc1 | 0:1-4>0:2 0:2-3>0:3
+!draw ON=C1CCCCC1 ->{H2SO4} O=C1CCCCCN1{Caprolactam}
+
+## Don't mix up
+- {H3O+} over the arrow is the way back. Write H^+ (cat.), − {H2O}, or pH 5
+- Hydrazines attack with the {NH2} end: in {H2N–NHAr} the other N shares its pair with the ring
+- Ester + amine → amide, no imine
+- Beckmann moves the *anti* group, not the "better" one
+
+!sum Amine adds, water leaves, N gives up its H: an imine. Best at pH 4 to 5, undone by {H3O+}.
+
+# Enamines, and how to tell all these products apart | Solomons 16.8D · What the nucleophile can still give away
+
+## What if N has no H left?
+1. {R2NH} adds, {H2O} leaves → iminium ion, no H on N
+2. The H comes off the *neighbor carbon* → C=C, and N gets its pair back: **enamine**
+- Take the water out → enamine. Water and acid → ketone
+- Way back: {H+} goes on *carbon* → iminium ion, then {H2O} attacks. {H+} on N leads nowhere
+- Made from what? The C with N was C=O, the other C of C=C gets an H
+!draw O=C1CCCC1 ->{pyrrolidine | − H2O} [H]C1CCCC1=[N+]1CCCC1{Iminium ion} ->{− H^+} C1=C(N2CCCC2)CCC1{An enamine} | 1:0-1>1:1-5~0.5 1:5-6>1:6~-0.6
+
+## Which amine gives what?
+!copy
+| Nucleophile | The cation | How it finds peace | Product |
+|---|---|---|---|
+| ROH | {C=O^+R} | A second ROH adds | Acetal |
+| {RNH2} | {C=N^+HR} | Loses H from **N** | Imine |
+| {R2NH} | {C=N^+R2} | Loses H from the neighbor **C** | Enamine |
+| {R3N} | None | Leaves again | Nothing |
+### Example: Five amines and cyclohexanone
+- {NH3}: C=NH, not very stable. Aniline: imine. {(CH3)2NH}: enamine. {(C2H5)3N}: nothing. {(CH3)2N–NH2}: hydrazone, by its {NH2} end
+- {C6H5CHO} or {(C6H5)2C=O} + {R2NH}: no H on the next carbon → no enamine. The cation takes a second nucleophile or water
+
+## What is an enamine good for?
+- N pushes its pair into C=C → minus on the carbon *next to* the old C=O
+- So a **carbon nucleophile**: it attacks alkyl halides and acyl chlorides (Chapter 18)
+
+!draw C1=C(N2CCCC2)CCC1{lp 2:1} <-> [CH-]1CCCC1=[N+]1CCCC1 | 0:2>0:1-2 0:0-1>0:0
+
+## Which side gets the C=C? | Honors
+- The *less* substituted side, unlike in alkenes
+- N helps only if {NR2} lies flat with the C=C. There a {CH3} would be in its way: **allylic strain**
+- So new groups go to the less crowded side of a ketone
+!draw CC1CCCCC1=O ->{pyrrolidine | − H2O} CC1CCCC=C1N1CCCC1{Main product}
+
+## Can a little amine catalyze? | Honors
+- Iminium ion and enamine form and fall apart easily → one amine serves many molecules
+- **Proline**: its 2° amine makes the enamine, its acid group holds the partner → one enantiomer
+- List and MacMillan, Nobel Prize 2021: catalysts without metal or enzyme
+
+## Don't mix up
+- {R2NH} gives no neutral imine: N would have four bonds
+- Enamine: C=C that carries N. Imine: C=N
+- Enol: the same idea, O instead of N
+
+!sum Where is the easiest H? On N: imine. On the next carbon: enamine. Nowhere: the amine leaves.
+
+# Cyanohydrins: one more carbon, two functions | Solomons 16.9 · Cyanide adds, and the nitrile opens doors
+
+## How does HCN add?
+- HCN alone is slow: p*K*_a 9, hardly any {^−CN}. A little base, or NaCN + some acid, makes it fast
+1. {^−CN} attacks the flat C=O from both sides → **racemic**
+2. {O^−} takes H from HCN → **cyanohydrin**. {^−CN} is back: a catalyst
+- Good: aldehydes, unhindered ketones. Poor: aryl ketones (conjugated), crowded ketones
+- HCN boils at 26 °C and is deadly: fume hood, no strong acid
+
+!draw N#[C-]{lp 1:1} + CC=O{lp 2:2; rot -60} -> CC([O-])C#N{lp 2:3} ->{H–CN} CC(O)C#N | 0:1>1:1 1:1-2>1:2
+
+## What can the CN become?
+- One new carbon, and the OH beside it stays or goes
+!draw CC(C)(O)C#N ->{HCl, H2O | heat} CC(C)(O)C(=O)O // An α-hydroxy acid
+!draw CC(C)(O)C#N ->{95% H2SO4 | heat} C=C(C)C(=O)O // An α,β-unsaturated acid
+!draw CC(C)(O)C#N ->{1. LiAlH4 / 2. H2O} CC(C)(O)CN // A β-amino alcohol
+- The second, as methyl ester, is the start of Plexiglas
+### Example: 1-Amino-3-methyl-2-butanol
+- OH next to {CH2NH2} → think cyanohydrin. C–OH was C=O → 2-methylpropanal + HCN, then {LiAlH4}
+
+## Why no base for the hydrolysis?
+- {HO−} takes the H of the OH → {O^−} throws {^−CN} out → aldehyde back. So use **acid**
+- Same when making it: much base leaves no HCN to give {O^−} its H
+- Bitter almonds: cyanohydrin of benzaldehyde on a sugar. An enzyme cuts the sugar off → HCN + benzaldehyde
+
+## How do I make an amino acid? | Honors
+- **Strecker reaction**: {NH3}, the better nucleophile, goes first → iminium ion. Then {^−CN} adds
+- RCHO = side chain + the carbon that carries N
+- C–CN next to N can break again → iminium ion. Saframycins (antitumor) catch DNA with it
+
+!draw CC=O ->{NH3 | NH4Cl} CC=[NH2+]{Iminium ion} ->{NaCN} CC(N)C#N ->{H3O^+ | heat} CC(N)C(=O)O{Alanine, racemic}
+
+## Don't mix up
+- Halide + {^−CN}: replaced. C=O + {^−CN}: *added*, the O stays
+- KCN + strong acid: HCN gas, not a faster reaction
+- The acid has *one carbon more* than the aldehyde
+- Chiral aldehyde → two *diastereomers* in unequal amounts, not racemic
+
+!sum Cyanide adds one carbon next to an OH, and the CN becomes {CO2H} or {CH2NH2}.
+
+# The Wittig reaction: C=O becomes C=C | Solomons 16.10 · A double bond exactly where you want it
+
+## What does the Wittig reaction do?
+- C=O + **ylide** → C=C exactly where the C=O was
+- {CH3MgBr}, then acid, would put C=C *into* the ring (Zaitsev). Here: no choice, no cation, no rearrangement
+
+!draw O=C1CCCCC1 + C=[PPh3]{show 0; A phosphorus ylide} -> C=C1CCCCC1 + O=[PPh3]{Triphenylphosphine oxide}
+
+## How do I make the ylide?
+1. S_N2: {PPh3}, large and soft (good nucleophile, poor base) → phosphonium salt
+2. BuLi takes an H from the carbon next to P, so there must be one
+- Neutral, minus and plus on neighbor atoms. The carbon with the minus attacks. Books write C=P, but the charges describe it better
+- Halide: methyl, 1°, 2°. Not 3°, not on C=C or a benzene ring
+!draw CCBr ->{PPh3} CC[PPh3+] ->{BuLi} C[CH-][PPh3+] <-> CC=[PPh3]{The ylide}
+
+## How does it work?
+- Two bonds form at once: a ring of four, the **oxaphosphetane**
+- It opens the other way, *syn*: P and O leave from the same side
+- P=O drives it: 540 kJ/mol (129 kcal/mol)
+
+!draw CC1C(C)OP1([Ph])([Ph])[Ph]{An oxaphosphetane} -> CC=CC + O=[PPh3] | 0:1-5>0:1-2 0:2-4>0:4-5
+
+## Which half was the halide?
+- Cut the C=C: always two ways. Take the *less substituted halide* (S_N2)
+- {=CH2} at the end → {CH3Br}. Ylide and CHO in one chain → a ring with C=C
+### Example: Propylidenecyclohexane
+- Cyclohexanone + 1-bromopropane (1°). Worse: propanal + bromocyclohexane (2°: slow, E2)
+
+!draw CCCBr ->{1. PPh3 / 2. BuLi} CCC=[PPh3] ->{cyclohexanone} CCC=C1CCCCC1
+
+## *Z* or *E*?
+!copy
+| Ylide | R on the ylide | Main alkene |
+|---|---|---|
+| Simple ("unstabilized") | Alkyl | **Z** |
+| Stabilized | C=O or {CO2R} next to the minus | **E** |
+| Phosphonate | {CO2R}, C=O | **E** |
+- Why (Honors): simple = fast, the groups turn away from the three phenyls → *cis* ring → *Z*
+- Stabilized = slow, the late transition state looks like the ring → *trans*, less crowded → *E*
+
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="172" viewBox="0 0 440 172" role="img" aria-label="A cis oxaphosphetane gives the Z alkene, a trans one the E alkene: both groups keep their places while phosphorus takes the oxygen away" font-size="12.5" fill="var(--ink)"><path d="M49 30L75 30" fill="none" stroke="var(--ink)" stroke-width="1.8"/><path d="M84 39L84 74" fill="none" stroke="var(--ink)" stroke-width="1.8"/><path d="M84 74L40 74" fill="none" stroke="var(--ink)" stroke-width="1.8"/><path d="M40 74L40 39" fill="none" stroke="var(--ink)" stroke-width="1.8"/><text x="40" y="35" text-anchor="middle" font-size="14.5" font-weight="700">P</text><text x="31" y="31" text-anchor="end">Ph<tspan dy="3.2" font-size="9.2">3</tspan></text><text x="84" y="35" text-anchor="middle" font-size="14.5" font-weight="700">O</text><path d="M40 74L18.4 90.5L23.5 95.6Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="0.6" stroke-linejoin="round"/><text x="13" y="106" text-anchor="middle" font-size="14" fill="var(--move)" font-weight="700">R</text><path d="M84 74L100.5 95.6L105.6 90.5Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="0.6" stroke-linejoin="round"/><text x="111" y="106" text-anchor="middle" font-size="14" fill="var(--move)" font-weight="700">R′</text><path d="M106 58L135 58" fill="none" stroke="var(--ink)" stroke-width="1.8"/><path d="M142 58L133 61.8L133 54.2Z" fill="var(--ink)"/><g transform="translate(155.1 60)"><path class="bond-0 atom-0 atom-1" d="M57.2,-10 L57.2,10" style="fill:none;stroke:var(--ink);stroke-width:1.5px;"></path><path class="bond-1 atom-1 atom-2" d="M57.2,10 L32.9,24" style="fill:none;stroke:var(--ink);stroke-width:1.5px;"></path><path class="bond-1 atom-1 atom-2" d="M51.8,7.8 L33.7,18.2" style="fill:none;stroke:var(--ink);stroke-width:1.5px;"></path><path class="bond-2 atom-2 atom-3" d="M32.9,24 L19.5,16.3" style="fill:none;stroke:var(--ink);stroke-width:1.5px;"></path><text class="atom-0" fill="var(--ink)" font-size="14" x="57.1" dx="-4.8" y="-13">R</text><text class="atom-3" fill="var(--ink)" font-size="14" x="8.7" dx="-8.7" y="15">R′</text></g><path d="M269 30L295 30" fill="none" stroke="var(--ink)" stroke-width="1.8"/><path d="M304 39L304 74" fill="none" stroke="var(--ink)" stroke-width="1.8"/><path d="M304 74L260 74" fill="none" stroke="var(--ink)" stroke-width="1.8"/><path d="M260 74L260 39" fill="none" stroke="var(--ink)" stroke-width="1.8"/><text x="260" y="35" text-anchor="middle" font-size="14.5" font-weight="700">P</text><text x="251" y="31" text-anchor="end">Ph<tspan dy="3.2" font-size="9.2">3</tspan></text><text x="304" y="35" text-anchor="middle" font-size="14.5" font-weight="700">O</text><path d="M260 74L238.4 90.5L243.5 95.6Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="0.6" stroke-linejoin="round"/><text x="233" y="106" text-anchor="middle" font-size="14" fill="var(--move)" font-weight="700">R</text><path d="M306.1 77.4L307.4 76.1M308.5 80.4L310.4 78.5M310.9 83.5L313.5 80.9M313.3 86.5L316.5 83.3M315.7 89.6L319.6 85.7M318.1 92.6L322.6 88.1M320.5 95.6L325.6 90.5" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><text x="331" y="106" text-anchor="middle" font-size="14" fill="var(--move)" font-weight="700">R′</text><path d="M322 58L343 58" fill="none" stroke="var(--ink)" stroke-width="1.8"/><path d="M350 58L341 61.8L341 54.2Z" fill="var(--ink)"/><g transform="translate(359.1 58) scale(0.88)"><path class="bond-0 atom-0 atom-1" d="M74.5,-3 L57.2,7" style="fill:none;stroke:var(--ink);stroke-width:1.5px;"></path><path class="bond-1 atom-1 atom-2" d="M57.2,7 L32.9,-7" style="fill:none;stroke:var(--ink);stroke-width:1.5px;"></path><path class="bond-1 atom-1 atom-2" d="M56.4,1.2 L38.3,-9.2" style="fill:none;stroke:var(--ink);stroke-width:1.5px;"></path><path class="bond-2 atom-2 atom-3" d="M32.9,-7 L19.5,0.7" style="fill:none;stroke:var(--ink);stroke-width:1.5px;"></path><text class="atom-0" fill="var(--ink)" font-size="14" x="81.4" dx="-4.8" y="-2">R</text><text class="atom-3" fill="var(--ink)" font-size="14" x="8.7" dx="-8.7" y="12">R′</text></g><text x="62" y="132" text-anchor="middle" font-weight="700"><tspan font-style="italic">Cis</tspan> ring</text><text x="186" y="132" text-anchor="middle" font-size="14" fill="var(--move)" font-weight="700">Z</text><text x="282" y="132" text-anchor="middle" font-weight="700"><tspan font-style="italic">Trans</tspan> ring</text><text x="394" y="132" text-anchor="middle" font-size="14" fill="var(--move)" font-weight="700">E</text><text x="116" y="158" text-anchor="middle" font-size="12" fill="var(--muted)">Forms faster with simple alkyl ylides</text><text x="346" y="158" text-anchor="middle" font-size="12" fill="var(--muted)">More stable</text></svg>
+
+## How do I get *E* for sure?
+- **Phosphonate** = phosphite + α-bromo ester, two S_N2 in one flask: **Arbuzov reaction**
+- NaH takes the H between P=O and C=O, RCHO gives the *E* ester: **Horner–Wadsworth–Emmons**
+- Stronger nucleophile → ketones, too. The phosphate washes out with water, {Ph3P=O} does not
+!draw BrC[CO2Et] ->{P(OEt)3 | heat} [CO2Et]CP(=O)([OEt])[OEt]{A phosphonate} ->{1. NaH / 2. C6H5CHO} [CO2Et]/C=C/c1ccccc1{E}
+
+## And a sulfur ylide? | Honors
+- S=O is weak, so S does not take the O: it leaves as {(CH3)2S}
+- The alkoxide pushes it out from behind → **epoxide** (Corey and Chaykovsky, 1962)
+!draw O=C1CCCCC1 ->{(CH3)2S=CH2} [O-]C1(C[S+](C)C)CCCCC1{lp 0:3} -> C1CCC2(CC1)CO2 + CSC | 1:0>1:2~0.5 1:2-3>1:3
+
+## Don't mix up
+- {Ph3P=CH2} adds *one* carbon
+- {CH2=CHBr} + {PPh3}: no S_N2 at *sp*^2. Let this carbon be the C=O part
+- Not with esters. An acid only gives the ylide a proton
+- Stabilized: C=O spreads the minus, p*K*_a ≈ 9 → aqueous NaOH is enough. Simple: above 20, BuLi
+- Not every Wittig gives *Z*: look for a C=O next to the minus
+
+!sum P takes the O and leaves C=C in its place: *Z* from simple ylides, *E* from stabilized ones.
+
+# Oxygen moves in: acids and the Baeyer–Villiger reaction | Solomons 16.11–16.12 · Which group moves, and how
+
+## Why are aldehydes so easy to oxidize?
+- H on the C=O carbon, a ketone has none → {KMnO4}, {H2CrO4}, {Ag2O}, even air (radical chain) give the acid
+- In water the *hydrate* reacts: an alcohol with an H on its carbon
+- {Ag2O} leaves alcohols, alkenes, ketones alone. With {NH3}: **Tollens' reagent**, silver mirror = aldehyde
+
+!draw O=Cc1ccccc1 ->{1. Ag2O, HO^− / 2. H3O^+} O=C(O)c1ccccc1 + [Ag]
+
+## What does mCPBA do to a ketone?
+- **Baeyer–Villiger**: a peroxy acid puts O *between* C=O and a neighbor → ester. From a ring: **lactone**, one atom larger
+1. The peroxy acid adds to C=O (a little acid helps)
+2. At once: OH pushes C=O back, R moves from C to O, the weak O–O breaks
+3. The acid leaves as carboxylate and takes the {H+}
+!draw CC(=O)[Ph] ->{mCPBA} CC(=O)O[Ph] // Ester
+!draw O=C1CCCCC1 ->{mCPBA} O=C1CCCCCO1 // Lactone
+!draw OO[COAr]{lp 0:2} + CC(=[OH+])[R]{lp 2:1; rot 60} ->{− H^+} CC(O)(OO[COAr])[R]{lp 2:2} -> CC(=[OH+])O[R] + [O-][COAr] | 0:0>1:1 1:1-2>1:2 2:2>2:1-2~-0.6 2:1-6>2:3~0.7 2:3-4>2:4~-0.6
+
+## Which group moves?
+!copy H > phenyl > 3° alkyl > 2° alkyl > 1° alkyl > {CH3}
+- **Migratory aptitude**: O goes to the *more* substituted side. H first: RCHO → acid. {CH3} last: methyl ketone → acetate
+- Why (Honors): the moving group is partly + → good cations move best; a ring with {OCH3} faster, with {NO2} slower
+- Other books: 3° before phenyl, 2° level with it. Use the order of your course
+- **Dakin reaction**: ArCHO with OH or {OCH3} in *para* or *ortho*: the ring moves, not H → phenol
+- 2-Methylcyclopentanone: the 2° carbon moves, not {CH2} → {CH3} sits next to the ring O
+
+!draw CC1CCCC1=O ->{mCPBA} CC1CCCC(=O)O1{Six-membered lactone}
+
+## Does a stereocenter survive? | Honors
+- The moving bond stands *anti* to O–O: its electrons push the acid out from behind
+- R slides from C to O with its three other bonds → **retention**, *cis* stays *cis*. Work out *R*/*S* anew
+- Stiff ring: the bond in line moves, even if not the "best" one
+<svg xmlns="http://www.w3.org/2000/svg" width="236" height="122" viewBox="0 0 236 122" role="img" aria-label="Baeyer–Villiger: R, C, O and O lie in one plane as a zigzag, R opposite to the breaking O–O bond" font-size="14" fill="var(--ink)">
+<path d="M30 87L68 64" fill="none" stroke="var(--move)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M68 64L107 86" fill="none" stroke="var(--ink)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M125 86L155 68" fill="none" stroke="var(--arrow)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M173 68L200 83" fill="none" stroke="var(--ink)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M68 64L59.8 28.7L52.2 31.3Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M71.3 59L70.1 58.4" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M74.5 53.9L72.1 52.7" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M77.8 48.9L74.2 47.1" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M81.1 43.9L76.3 41.5" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M84.3 38.8L78.4 35.8" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M87.6 33.8L80.4 30.2" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="50" y="22" text-anchor="middle">OH</text>
+<text x="92" y="24" text-anchor="middle">R′</text>
+<text x="22" y="97" fill="var(--move)" text-anchor="middle"><tspan font-weight="700">R</tspan></text>
+<text x="116" y="97" text-anchor="middle">O</text>
+<text x="164" y="66" text-anchor="middle">O</text>
+<text x="200" y="97" fill="var(--ink)">COAr</text>
+<path d="M46 82A36.5 36.5 0 0 0 99.3 104" fill="none" stroke="var(--arrow)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M105 100L100.4 107.4L96.5 101.7Z" fill="var(--arrow)"/>
+<path d="M138 74A16.7 16.7 0 0 1 150.1 49.7" fill="none" stroke="var(--arrow)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M157 50L148.9 53.3L149.1 46.4Z" fill="var(--arrow)"/>
+</svg>
+
+## C=C and C=O: which takes mCPBA? | Honors
+- The more electron-rich one: alkyl C=C before an ordinary ketone
+- A ketone in a ring of four beats both: strain released. 0 °C, even {H2O2} and base, which spares C=C
+
+## What does concentrated NaOH do to ArCHO? | Honors
+- **Cannizzaro reaction**: no H on the next carbon → {HO−} adds to C=O, then a **hydride** goes to a second ArCHO
+- With HCHO in the flask: {HO−} adds to it faster, HCHO gives the hydride → all ArCHO becomes alcohol
+
+!draw O=Cc1ccccc1{2 molecules} ->{NaOH (conc.)} [O-]C(=O)c1ccccc1 + OCc1ccccc1
+
+## Don't mix up
+- An aldehyde gives the *acid*, not an ester: H moves
+- Inversion belongs to S_N2. Here the group keeps its shape
+- {Ag2O} spares alcohols. {H2CrO4} does not, {KMnO4} takes C=C as well
+
+!sum mCPBA puts an O on the more substituted side of a ketone, and the moving group keeps its shape.
+
+# Seeing the C=O: IR, NMR and mass spectra | Solomons 16.13 · Small shifts with a clear meaning
+
+## Where is the C=O band, and why?
+- Strong and sharp. Start at 1715: open ketone, cyclohexanone
+- Conjugation: about 40 lower, below 1700. The form {C^+–C=C–O^−} adds single bond → softer
+- Small ring: up. Cyclopentanone 1751, cyclobutanone 1785. Ring bonds use more *p* → more *s* for C=O → shorter, stiffer (Honors)
+- RCHO: 1730, and two weak C–H bands at **2720 and 2820**. Nothing else is near 2720
+
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="226" viewBox="0 0 440 226" role="img" aria-label="C=O stretching bands on a scale from 1650 to 1820 per centimeter: conjugated ketones 1665 to 1700, open ketones and cyclohexanone 1715, aldehydes 1730, cyclopentanone 1751, cyclobutanone 1785" font-size="12.5" fill="var(--ink)"><path d="M434 142L15 142" fill="none" stroke="var(--ink)" stroke-width="1.4"/><path d="M8 142L17 138.2L17 145.8Z" fill="var(--ink)"/><path d="M400 138L400 146" fill="none" stroke="var(--ink)" stroke-width="1.1"/><text x="400" y="160" text-anchor="middle" font-size="11" fill="var(--muted)">1660</text><path d="M352 138L352 146" fill="none" stroke="var(--ink)" stroke-width="1.1"/><text x="352" y="160" text-anchor="middle" font-size="11" fill="var(--muted)">1680</text><path d="M304 138L304 146" fill="none" stroke="var(--ink)" stroke-width="1.1"/><text x="304" y="160" text-anchor="middle" font-size="11" fill="var(--muted)">1700</text><path d="M256 138L256 146" fill="none" stroke="var(--ink)" stroke-width="1.1"/><text x="256" y="160" text-anchor="middle" font-size="11" fill="var(--muted)">1720</text><path d="M208 138L208 146" fill="none" stroke="var(--ink)" stroke-width="1.1"/><text x="208" y="160" text-anchor="middle" font-size="11" fill="var(--muted)">1740</text><path d="M160 138L160 146" fill="none" stroke="var(--ink)" stroke-width="1.1"/><text x="160" y="160" text-anchor="middle" font-size="11" fill="var(--muted)">1760</text><path d="M112 138L112 146" fill="none" stroke="var(--ink)" stroke-width="1.1"/><text x="112" y="160" text-anchor="middle" font-size="11" fill="var(--muted)">1780</text><path d="M64 138L64 146" fill="none" stroke="var(--ink)" stroke-width="1.1"/><text x="64" y="160" text-anchor="middle" font-size="11" fill="var(--muted)">1800</text><path d="M16 138L16 146" fill="none" stroke="var(--ink)" stroke-width="1.1"/><text x="16" y="160" text-anchor="middle" font-size="11" fill="var(--muted)">1820</text><text x="220" y="178" text-anchor="middle" font-size="12" fill="var(--muted)">Wavenumber (cm<tspan dy="-4.3" font-size="8.9">−1</tspan><tspan dy="4.3">)</tspan></text><rect x="304" y="118" width="84" height="14" rx="3" fill="var(--plum)" stroke="var(--plum)" stroke-width="1" fill-opacity="0.22"/><text x="350" y="94" text-anchor="middle" font-size="12" fill="var(--plum)">C=O next to</text><text x="350" y="108.5" text-anchor="middle" font-size="12" fill="var(--plum)">C=C or a ring</text><path d="M268 137L268 46" fill="none" stroke="var(--move)" stroke-width="2.4"/><text x="268" y="24.5" text-anchor="middle" font-size="12" fill="var(--move)">Open ketone,</text><text x="268" y="39" text-anchor="middle" font-size="12" fill="var(--move)">cyclohexanone</text><path d="M232 137L232 82" fill="none" stroke="var(--arrow)" stroke-width="2.4"/><text x="232" y="75" text-anchor="middle" font-size="12" fill="var(--arrow)" font-weight="700">Aldehyde</text><path d="M181.6 137L181.6 108" fill="none" stroke="var(--move)" stroke-width="2.4"/><text x="181.6" y="86.5" text-anchor="middle" font-size="12" fill="var(--move)">Cyclo-</text><text x="181.6" y="101" text-anchor="middle" font-size="12" fill="var(--move)">pentanone</text><path d="M100 137L100 108" fill="none" stroke="var(--move)" stroke-width="2.4"/><text x="100" y="86.5" text-anchor="middle" font-size="12" fill="var(--move)">Cyclo-</text><text x="100" y="101" text-anchor="middle" font-size="12" fill="var(--move)">butanone</text><text x="66" y="212" text-anchor="middle" font-size="12.3" font-weight="700">Smaller ring</text><text x="368" y="212" text-anchor="middle" font-size="12.3" font-weight="700">Conjugation</text><path d="M200 208L115 208" fill="none" stroke="var(--move)" stroke-width="1.8"/><path d="M108 208L117 204.2L117 211.8Z" fill="var(--move)"/><path d="M236 208L319 208" fill="none" stroke="var(--plum)" stroke-width="1.8"/><path d="M326 208L317 211.8L317 204.2Z" fill="var(--plum)"/><text x="218" y="212" text-anchor="middle" font-size="12">1715</text></svg>
+
+## What does the NMR show?
+| Signal | δ (ppm) | What it tells you |
+|---|---|---|
+| CHO, ^{1}H | 9 to 10 | Aldehyde. Only {CO2H} is here, too (10 to 13, broad) |
+| H next to C=O | 2.0 to 2.7 | {CH3CO}: singlet, 3H, 2.1 to 2.6 |
+| C=O of an aldehyde, ^{13}C | 190 to 205 | A CH carbon in DEPT |
+| C=O of a ketone, ^{13}C | 195 to 220 | A carbon without H |
+| C=O of an acid, ester, amide | 160 to 185 | Not an aldehyde or ketone |
+- CHO couples only 1 to 3 Hz, but counts its neighbors: triplet {CH2–CHO}, doublet {CH–CHO}, singlet none
+
+## Where does C=O break in the MS?
+- Ketone: on either side → two **acylium ions**, {RC≡O^+} and {R′C≡O^+}. Methyl ketone: *m*/*z* 43
+- Aldehyde: loses H (M − 1) or CHO (M − 29). H on the γ carbon: McLafferty, even mass
+- UV: weak, near 280 nm (*n* → π^{∗}). Conjugated: 300–350 nm
+!draw CC(=O)[R] ->{− e^−, − R•} CC#[O+]{43}
+
+## How do I read an unknown?
+### Example: {C9H10O}, IR 1726, 2720, 2820
+- Five degrees of unsaturation: ring (4) + C=O (1). IR: aldehyde, not conjugated
+- a: CHO, one H next door. b: 5H, ring with one group
+- c, d: {CH–CH3}. c is far left: ring and C=O both pull
+- {C6H5–CH(CH3)–CHO}, 2-phenylpropanal
+
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="196.8" viewBox="0 0 440 196.8" role="img" aria-label="1H NMR spectrum of 2-phenylpropanal: 9.68 (1H, narrow d), 7.29 (5H, m), 3.63 (1H, q), 1.44 (3H, d)" font-size="12" fill="var(--ink)"><path d="M14.0 156.2L16.8 155.9L19.7 154.9L22.2 151.9L22.8 150.1L23.5 146.2L24.3 136.4L24.8 121.6L25.2 101.5L25.3 94.7L25.5 90.6L25.6 87.7L25.8 89.7L26.0 99.2L26.5 116.5L26.6 120.6L27.0 126.4L27.4 126.4L27.7 120.6L27.9 116.5L28.3 99.2L28.6 89.7L28.7 87.7L28.9 90.6L29.0 94.7L29.2 101.5L29.6 121.6L30.1 136.4L30.9 146.2L31.6 150.1L32.1 151.9L34.7 154.9L37.5 155.9L40.6 156.3L105.4 155.9L108.0 155.5L110.1 155.1L111.4 154.7L112.7 153.9L113.9 152.8L114.0 152.8L114.5 151.9L115.2 150.3L116.0 146.6L116.1 145.9L116.5 141.6L116.5 140.9L116.9 135.0L117.1 131.6L117.2 131.2L117.3 129.8L117.5 129.8L117.8 131.3L117.8 131.7L118.2 133.6L118.6 132.1L118.6 131.7L118.7 131.2L118.7 130.9L119.0 126.6L119.1 123.6L119.5 111.9L119.5 110.1L119.8 102.1L119.9 99.8L119.9 99.3L120.1 99.3L120.4 102.9L120.5 104.9L120.7 106.7L120.7 107.0L120.8 107.1L121.2 101.9L121.2 100.5L121.3 97.9L121.6 87.2L121.6 85.6L121.8 75.6L122.0 72.8L122.1 72.9L122.2 74.6L122.4 83.2L122.5 85.2L122.9 97.2L123.0 99.7L123.1 100.0L123.3 99.6L123.3 99.1L123.4 98.5L123.8 86.3L124.1 63.4L124.2 59.9L124.3 51.7L124.4 44.2L124.6 39.4L124.8 41.0L124.9 45.2L125.0 51.4L125.1 53.1L125.4 65.4L125.5 66.2L125.6 67.0L125.6 66.9L125.9 62.0L126.0 59.1L126.0 57.8L126.3 49.9L126.4 48.9L126.6 53.1L126.7 59.4L126.9 66.2L126.9 69.1L127.3 87.3L127.5 92.1L127.5 93.0L127.7 94.8L127.8 94.7L128.0 92.6L128.0 91.5L128.2 86.2L128.6 67.0L128.6 63.9L128.7 56.9L128.9 50.6L129.0 47.1L129.2 49.8L129.2 50.9L129.5 61.8L129.5 63.7L129.8 79.0L129.9 80.4L130.0 82.8L130.1 83.4L130.4 82.0L130.4 81.4L130.6 79.4L130.7 78.2L130.9 78.8L131.0 83.1L131.2 88.6L131.3 94.4L131.3 96.8L131.7 113.0L131.8 117.1L132.1 123.0L132.2 124.8L132.4 126.4L132.4 126.7L132.6 127.1L133.0 125.1L133.0 124.7L133.3 122.9L133.5 123.0L133.6 124.8L133.9 129.6L133.9 130.3L134.3 137.1L134.3 137.9L134.8 144.2L135.0 145.6L135.6 148.9L136.5 151.5L136.8 152.0L136.9 152.1L138.3 153.7L139.4 154.3L140.9 154.9L142.8 155.4L145.4 155.8L259.1 156.4L262.7 156.1L265.0 155.7L266.4 155.3L267.6 154.5L268.7 152.9L268.9 152.5L269.6 149.3L270.0 146.3L270.1 144.8L270.6 138.7L270.8 135.4L271.0 134.4L271.2 134.8L271.2 135.3L271.4 137.2L271.8 141.6L272.3 143.4L272.5 143.3L273.1 139.2L273.3 137.0L273.8 125.1L274.2 108.2L274.4 101.0L274.5 99.0L274.6 96.7L274.8 98.6L274.9 100.5L275.0 107.3L275.5 123.1L276.0 133.0L276.0 133.3L276.1 134.8L276.7 134.8L276.9 133.3L276.9 133.0L277.4 123.1L277.8 107.3L278.0 100.5L278.1 98.6L278.3 96.7L278.4 99.0L278.5 101.0L278.7 108.2L279.1 125.1L279.6 137.0L279.8 139.2L280.4 143.3L280.6 143.4L281.1 141.6L281.5 137.2L281.7 135.3L281.7 134.8L281.9 134.4L282.1 135.4L282.3 138.7L282.8 144.8L282.9 146.3L283.3 149.3L284.0 152.5L284.2 152.9L285.3 154.5L286.5 155.3L287.9 155.7L290.2 156.1L293.8 156.4L353.0 155.9L356.6 155.0L358.9 153.7L361.5 148.6L362.5 141.2L362.7 139.0L363.5 122.2L364.0 96.9L364.4 62.5L364.7 43.8L364.9 39.0L365.0 42.8L365.1 46.5L365.3 59.9L365.7 91.3L366.2 111.7L366.4 114.5L367.0 114.5L367.1 111.7L367.6 91.3L368.1 59.9L368.3 46.5L368.3 42.8L368.5 39.0L368.7 43.8L368.9 62.5L369.3 96.9L369.9 122.2L370.6 139.0L370.8 141.2L371.9 148.6L374.4 153.7L376.8 155.0L380.4 155.9L426.0 156.8" fill="none" stroke="var(--ink)" stroke-width="1.15" stroke-linejoin="round"/><text x="41.2" y="80.6" text-anchor="middle" font-size="11.5">1H, narrow d</text><text x="41.2" y="66.6" text-anchor="middle" font-size="12.5" fill="var(--move)" font-weight="700">a</text><text x="125.7" y="32.2" text-anchor="middle" font-size="11.5">5H, m</text><text x="125.7" y="18.2" text-anchor="middle" font-size="12.5" fill="var(--move)" font-weight="700">b</text><text x="276.4" y="89.7" text-anchor="middle" font-size="11.5">1H, q</text><text x="276.4" y="75.7" text-anchor="middle" font-size="12.5" fill="var(--move)" font-weight="700">c</text><text x="366.7" y="32" text-anchor="middle" font-size="11.5">3H, d</text><text x="366.7" y="18" text-anchor="middle" font-size="12.5" fill="var(--move)" font-weight="700">d</text><path d="M14 160.8L426 160.8" fill="none" stroke="var(--ink)" stroke-width="1.3"/><path d="M14 160.8L14 165.8" fill="none" stroke="var(--ink)" stroke-width="1.1"/><text x="14" y="177.8" text-anchor="middle" font-size="11.5" fill="var(--muted)">10</text><path d="M55.2 160.8L55.2 165.8" fill="none" stroke="var(--ink)" stroke-width="1.1"/><text x="55.2" y="177.8" text-anchor="middle" font-size="11.5" fill="var(--muted)">9</text><path d="M96.4 160.8L96.4 165.8" fill="none" stroke="var(--ink)" stroke-width="1.1"/><text x="96.4" y="177.8" text-anchor="middle" font-size="11.5" fill="var(--muted)">8</text><path d="M137.6 160.8L137.6 165.8" fill="none" stroke="var(--ink)" stroke-width="1.1"/><text x="137.6" y="177.8" text-anchor="middle" font-size="11.5" fill="var(--muted)">7</text><path d="M178.8 160.8L178.8 165.8" fill="none" stroke="var(--ink)" stroke-width="1.1"/><text x="178.8" y="177.8" text-anchor="middle" font-size="11.5" fill="var(--muted)">6</text><path d="M220 160.8L220 165.8" fill="none" stroke="var(--ink)" stroke-width="1.1"/><text x="220" y="177.8" text-anchor="middle" font-size="11.5" fill="var(--muted)">5</text><path d="M261.2 160.8L261.2 165.8" fill="none" stroke="var(--ink)" stroke-width="1.1"/><text x="261.2" y="177.8" text-anchor="middle" font-size="11.5" fill="var(--muted)">4</text><path d="M302.4 160.8L302.4 165.8" fill="none" stroke="var(--ink)" stroke-width="1.1"/><text x="302.4" y="177.8" text-anchor="middle" font-size="11.5" fill="var(--muted)">3</text><path d="M343.6 160.8L343.6 165.8" fill="none" stroke="var(--ink)" stroke-width="1.1"/><text x="343.6" y="177.8" text-anchor="middle" font-size="11.5" fill="var(--muted)">2</text><path d="M384.8 160.8L384.8 165.8" fill="none" stroke="var(--ink)" stroke-width="1.1"/><text x="384.8" y="177.8" text-anchor="middle" font-size="11.5" fill="var(--muted)">1</text><path d="M426 160.8L426 165.8" fill="none" stroke="var(--ink)" stroke-width="1.1"/><text x="426" y="177.8" text-anchor="middle" font-size="11.5" fill="var(--muted)">0</text><text x="220" y="192.8" text-anchor="middle" font-size="11.5" fill="var(--muted)">δ (ppm)</text></svg>
+
+## Don't mix up
+- 1700 can be an acid, ester or amide → check ^{13}C
+- Conjugation stabilizes the *molecule* but weakens the C=O *bond*
+- CHO often looks like a singlet: expand it
+- Hemiacetal: O–H band, no C=O. Its carbon, like an acetal's: 90 to 110 ppm
+
+!sum Start at 1715: conjugation down, small ring up. An aldehyde shows at 9 to 10 ppm and at 2720.
+</script></main></div>
+</body>
+</html>

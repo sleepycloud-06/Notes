@@ -1,0 +1,630 @@
+<!doctype html>
+<html lang="en" data-seal="药">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chem 221, Chapter 10: Radical Reactions (notebook)</title>
+<script src="../../assets/theme.js"></script>
+<link rel="stylesheet" href="../../assets/note.css">
+<script src="../../assets/note.js" defer></script>
+</head>
+<body>
+<div class="shell"><main><script type="text/note">
+---
+title: Radical Reactions
+kicker: Chem 221 / 231 · Notebook · Chapter 10
+lead: A radical has one unpaired electron. It takes an atom, adds to a π bond or falls apart, and each time a new radical is left, so the reaction runs as a chain. Bond energies decide where it goes.
+---
+
+# One electron at a time | Solomons 10.1, 10.6 · Homolysis and half arrows
+
+## How can a bond break?
+- **Heterolysis**: one atom takes both electrons → anion + cation
+- **Homolysis**: one electron for each side → two neutral **radicals**, each with an unpaired electron
+- **Half arrow**, one barb = *one* electron. Breaking: two leave the bond. Making: two meet
+- In water ions are favored: the solvent surrounds them. In a gas or nonpolar {CCl4} separating charges costs too much → radicals
+!draw CC(C)(C)Cl{Heterolysis; lp 4:3} -> C[C+](C)C + [Cl-]{lp 0:4} | 0:1-4>0:4
+!draw ClCl{Homolysis; lp 0:3,1:3} -> [Cl]{lp 0:3} + [Cl]{lp 0:3} | half 0:0-1>0:0~-0.6 0:0-1>0:1
+
+## What starts a radical reaction?
+- Heat or light, and a molecule with a *weak* bond, the **initiator**:
+{Cl2}, {Br2} :: Light
+Peroxide RO–OR :: Gentle heat. O–O only about 38 kcal/mol: lone pairs repel. (Ether: C–O 85, does not break at 80–150 °C)
+AIBN, azo compound :: About 80 °C. Very stable {N2} is born
+!draw [R]OO[R] ->{heat} [R][O] + [O][R] | half 0:1-2>0:1~-0.6 0:1-2>0:2~-0.6
+!draw CC(C)([CN])N=NC(C)(C)[CN]{AIBN} ->{80 °C} C[C](C)[CN]{Two of these} + N#N | half 0:1-4>0:1~0.6 0:1-4>0:4-5~-0.6 0:5-6>0:4-5~0.6 0:5-6>0:6~-0.6
+
+## What does a radical do?
+- Seven electrons, wants the eighth:
+1. **Abstraction**: takes an atom, mostly H. The other molecule is now the radical
+2. Adds to a π bond: one π electron pairs with it, the other stays on the far carbon
+3. **β-Scission**, the reverse of 2: the bond one atom away breaks, C=C forms
+4. Meets another radical: fast, but rare, there are so few
+- 1–3: one radical in, one out → a chain. Only 4 lowers their number
+!draw C[H]{1; show 0} + [Cl]{lp 0:3} -> [CH3] + [H]Cl{lp 1:3} | half 0:0-1>0:0~-0.6 0:0-1>0:1+1:0 1:0>0:1+1:0
+!draw [Br]{2; lp 0:3} + C=C -> BrC[CH2]{lp 0:3} | half 0:0>0:0+1:0 1:0-1>0:0+1:0 1:0-1>1:1
+!draw BrC[CH2]{3; lp 0:3} -> [Br]{lp 0:3} + C=C | half 0:0-1>0:0~0.7 0:0-1>0:1-2~-0.7 0:2>0:1-2
+!draw [CH3]{4} + [CH3] -> CC | half 0:0>0:0+1:0 1:0>0:0+1:0
+
+## What shape does it have?
+- Between carbocation and carbanion, much closer to the cation
+- {CH3^{•}} is flat, its electron in a *p* orbital. Others bend a little, and turn inside out billions of times per second
+- So both faces are open. A chiral center that becomes a radical loses its configuration
+
+<svg xmlns="http://www.w3.org/2000/svg" width="430" height="132" viewBox="0 0 430 132" role="img" aria-label="Three carbons compared: the cation is flat with an empty p orbital, the radical is nearly flat with one electron, the anion is a pyramid with a pair" font-size="12.5" fill="var(--ink)"><path d="M70 62C57.6 53.6 53.6 24.8 70 24C86.4 24.8 82.4 53.6 70 62Z" fill="var(--muted)" stroke="var(--muted)" stroke-width="1.5" opacity="0.35" fill-opacity="0.72" stroke-linejoin="round"/><path d="M70 62C82.4 70.4 86.4 99.2 70 100C53.6 99.2 57.6 70.4 70 62Z" fill="var(--surface)" stroke="var(--muted)" stroke-width="1.5" opacity="0.5" stroke-linejoin="round"/><path d="M70 62L32 66" fill="none" stroke="var(--ink)" stroke-width="1.7"/><path d="M71.8 62.9L98.3 81.1L101.7 74.8Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="0.6" stroke-linejoin="round"/><path d="M76.6 61.3L76.1 59.5M81.1 60.6L80.5 58M85.7 60L84.8 56.4M90.2 59.3L89.1 54.9M94.8 58.6L93.5 53.4M99.3 57.9L97.8 51.8M103.9 57.3L102.1 50.3" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><text x="70" y="114" text-anchor="middle" font-weight="700">Cation</text><text x="70" y="129" text-anchor="middle" font-size="11.5" fill="var(--muted)">Flat, empty p</text><path d="M214 62C201.6 53.6 197.6 24.8 214 24C230.4 24.8 226.4 53.6 214 62Z" fill="var(--move)" stroke="var(--move)" stroke-width="1.5" fill-opacity="0.72" stroke-linejoin="round"/><path d="M214 62C225.2 69.5 228.8 95.3 214 96C199.2 95.3 202.8 69.5 214 62Z" fill="var(--surface)" stroke="var(--move)" stroke-width="1.5" stroke-linejoin="round"/><path d="M214 62L176 69" fill="none" stroke="var(--ink)" stroke-width="1.7"/><path d="M215.7 63.1L240.6 83.4L244.5 77.4Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="0.6" stroke-linejoin="round"/><path d="M220.6 62.5L220.5 60.6M225.2 62.6L225 59.9M229.8 62.8L229.6 59.1M234.4 62.9L234.1 58.4M239 63.1L238.6 57.6M243.6 63.2L243.2 56.9M248.2 63.3L247.7 56.2" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><circle cx="214" cy="38" r="2.3" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.6"/><text x="214" y="114" text-anchor="middle" font-weight="700">Radical</text><text x="214" y="129" text-anchor="middle" font-size="11.5" fill="var(--muted)">Almost flat, one electron</text><path d="M360 62C347.6 53.6 343.6 24.8 360 24C376.4 24.8 372.4 53.6 360 62Z" fill="var(--move)" stroke="var(--move)" stroke-width="1.5" fill-opacity="0.72" stroke-linejoin="round"/><path d="M360 62C365 65.1 366.6 75.7 360 76C353.4 75.7 355 65.1 360 62Z" fill="var(--surface)" stroke="var(--move)" stroke-width="1.5" stroke-linejoin="round"/><path d="M360 62L322 77" fill="none" stroke="var(--ink)" stroke-width="1.7"/><path d="M361.4 63.4L381.2 88.8L386.4 83.8Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="0.6" stroke-linejoin="round"/><path d="M365.7 65.5L366.4 63.7M369.7 67.7L370.8 65.2M373.7 69.9L375.1 66.6M377.7 72.1L379.5 68M381.7 74.4L383.9 69.4M385.8 76.6L388.3 70.8M389.8 78.8L392.6 72.2" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><circle cx="356" cy="38" r="2.3" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.6"/><circle cx="364" cy="38" r="2.3" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.6"/><text x="360" y="114" text-anchor="middle" font-weight="700">Anion</text><text x="360" y="129" text-anchor="middle" font-size="11.5" fill="var(--muted)">Pyramid, a pair</text></svg>
+
+## How does it differ from a cation? | Honors
+- Same order of stability, but only *one* electron short:
+No rearrangement :: A 1,2-shift needs room for three electrons, the third would be antibonding. Neopentyl stays neopentyl. New skeleton → suspect a cation
+No solvent effect :: No charge to surround: nearly the same rate in hexane and water
+O–H and N–H stay :: Over 100 kcal/mol, and no charge attracts it → alcohols and amines need no protection
+
+## Don't mix up
+- Full arrow = a pair: wrong for radicals
+- Product step: radical + *stable molecule*. R^{•} + R^{•} gives only traces
+- No free H^{•}: H goes straight from one atom to another
+
+!sum Homolysis makes radicals. They take an atom, add, or fall apart, and each time a new radical is left.
+
+# Bond energies: the price list | Solomons 10.2 · What a step costs before you try it
+
+## What does a step cost?
+- ***DH*°**, homolytic bond dissociation energy (BDE): breaks a bond into two radicals, comes back when it forms
+!copy Δ*H*° = *DH*° of bonds **broken** − *DH*° of bonds **formed**
+Weak :: I–I 151, RO–OR 157, F–F 159, Br–Br 193, Cl–Cl 243 kJ/mol
+Middle :: {CH3}–Br 293, H–I 298, {CH3}–Cl 352, H–Br 366, {CH3}–{CH3} 378
+Strong :: RO–H 431, H–Cl 432, H–H 436, HO–H 499, H–F 570 (÷ 4.184 = kcal/mol)
+### Example: Chlorination of ethane
+- Broken: C–H 421 + Cl–Cl 243 = 664. Formed: C–Cl 353 + H–Cl 432 = 785
+- Δ*H*° = **−121 kJ/mol** (−29 kcal/mol): strongly downhill
+
+## Which radical is stable?
+- C–H → R^{•} + H^{•}: H^{•} is always the same, so a **weak C–H bond = a stable radical**
+!copy Allylic, benzylic > 3° > 2° > 1° > {CH3} > vinylic, phenyl
+- Resonance (allyl, benzyl): electron spread over several atoms
+- Hyperconjugation: C–H and C–C bonds next door lean into the half-filled *p* orbital
+- Order of the cations, but small steps: 1° → 3° gains 5 kcal/mol, a cation 35
+- Only one electron is missing → 1° radicals form easily, 1° cations do not
+- Vinyl, phenyl: electron in an *sp*^2 orbital in the plane → no resonance. 33% *s* → strong C–H. *sp*, HC≡C–H: stronger still, 547
+!draw C=C[CH2]{Allyl} <-> [CH2]C=C | half 0:0-1>0:0~0.7 0:0-1>0:1-2~-0.7 0:2>0:1-2
+!draw C=[CH]{Vinyl}
+
+## Which H can a radical take?
+- The new H–X bond must be about as strong as the old C–H, or stronger → every bar up to its line
+Cl^{•}, {RO^{•}} :: Every alkane, even {CH4}. Not vinylic, not phenyl
+Br^{•} :: Allylic, benzylic: almost for nothing. Alkanes: uphill → choosy
+I^{•} :: None. But HI *gives* H to almost any radical
+<svg xmlns="http://www.w3.org/2000/svg" width="356" height="168" viewBox="0 0 356 168" role="img" aria-label="C–H bond energies as bars from allylic 369 to phenyl 474, with lines across at H–I 298, H–Br 366 and H–Cl 432" font-size="14" fill="var(--ink)">
+<rect x="11" y="79.4" width="26" height="66.6" fill="var(--muted)" fill-opacity="0.13" stroke="var(--muted)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="58" y="76" width="26" height="70" fill="var(--muted)" fill-opacity="0.13" stroke="var(--muted)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="96" y="62" width="26" height="84" fill="var(--muted)" fill-opacity="0.13" stroke="var(--muted)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="126" y="54.7" width="26" height="91.3" fill="var(--muted)" fill-opacity="0.13" stroke="var(--muted)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="156" y="50.2" width="26" height="95.8" fill="var(--muted)" fill-opacity="0.13" stroke="var(--muted)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="186" y="39.6" width="26" height="106.4" fill="var(--muted)" fill-opacity="0.13" stroke="var(--muted)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="222" y="25.6" width="26" height="120.4" fill="var(--muted)" fill-opacity="0.13" stroke="var(--muted)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="263" y="20.6" width="26" height="125.4" fill="var(--muted)" fill-opacity="0.13" stroke="var(--muted)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="24" y="140" text-anchor="middle" font-size="11.5">369</text>
+<text x="71" y="140" text-anchor="middle" font-size="11.5">375</text>
+<text x="109" y="140" text-anchor="middle" font-size="11.5">400</text>
+<text x="139" y="140" text-anchor="middle" font-size="11.5">413</text>
+<text x="169" y="140" text-anchor="middle" font-size="11.5">421</text>
+<text x="199" y="140" text-anchor="middle" font-size="11.5">440</text>
+<text x="235" y="140" text-anchor="middle" font-size="11.5">465</text>
+<text x="276" y="140" text-anchor="middle" font-size="11.5">474</text>
+<text x="24" y="162" text-anchor="middle" font-size="12">Allylic</text>
+<text x="71" y="162" text-anchor="middle" font-size="12">Benzylic</text>
+<text x="109" y="162" text-anchor="middle" font-size="12">3°</text>
+<text x="139" y="162" text-anchor="middle" font-size="12">2°</text>
+<text x="169" y="162" text-anchor="middle" font-size="12">1°</text>
+<text x="199" y="162" text-anchor="middle" font-size="12">CH<tspan dy="0.28em" font-size="75%">4</tspan></text>
+<text x="235" y="162" text-anchor="middle" font-size="12">Vinylic</text>
+<text x="276" y="162" text-anchor="middle" font-size="12">Phenyl</text>
+<path d="M4 146L296 146" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M4 44.1L296 44.1" fill="none" stroke="var(--arrow)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="302" y="48.1" fill="var(--arrow)" font-size="12.5">H–Cl 432</text>
+<path d="M4 81L296 81" fill="none" stroke="var(--kaki)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="302" y="85" fill="var(--kaki)" font-size="12.5">H–Br 366</text>
+<path d="M4 119.1L296 119.1" fill="none" stroke="var(--plum)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="302" y="123.1" fill="var(--plum)" font-size="12.5">H–I 298</text>
+</svg>
+
+## Which neighbors help even more? | Honors
+Lone pair (O, N, S) :: Three electrons in one bond: two bonding, one antibonding = half a bond gained. THF: 92 kcal/mol
+C=O or C≡N :: Resonance puts the electron on the other end. Acetone: 94–96
+Both, **captodative** :: More than the sum → amino acids lose their α-H easily
+- Radicals like donors *and* acceptors, cations only donors, anions only acceptors
+- C–H beside a radical center: 421 − 264 (new π bond) = 157 kJ/mol → one radical takes H from another: **disproportionation**
+!draw [NH2][CH]C(=O)[OR]{Captodative}
+### Example: Diisopropyl ether in air
+- 12 primary H (101), 2 tertiary H beside O (91 kcal/mol) → {O2} attacks there → ether peroxides, section 9
+
+## Don't mix up
+- *Broken* minus formed. Test it with burning methane: must be negative
+- Strong C–H = *unstable* radical
+- Vinyl: no resonance. Allyl, one carbon further: resonance
+- Downhill does not mean fast (section 4)
+
+!sum Broken minus formed gives the cost. A weak C–H bond means a stable radical and an H easy to take.
+
+# The chain reaction | Solomons 10.3–10.4 · Methane meets chlorine
+
+## Why must it be a chain?
+- {CH4 + Cl2} -> {CH3Cl + HCl}: nothing in the dark, fast with light or heat
+- One photon → thousands of molecules. A trace of {O2} delays the start
+- **Chain**: light makes a few radicals. Each turn gives product *and* a new radical for the next turn
+<svg xmlns="http://www.w3.org/2000/svg" width="272" height="144" viewBox="0 0 272 144" role="img" aria-label="The chain: the chlorine atom takes H from methane and gives HCl and a methyl radical, which takes Cl from chlorine and gives chloromethane and the chlorine atom back" font-size="14" fill="var(--ink)">
+<path d="M97.7 52.5A43 43 0 0 1 169.7 45.3" fill="none" stroke="var(--move)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M173.6 51.2L166.3 46.5L171.9 42.6Z" fill="var(--move)"/>
+<path d="M174.3 91.5A43 43 0 0 1 102.3 98.7" fill="none" stroke="var(--move)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M98.4 92.8L105.7 97.5L100.1 101.4Z" fill="var(--move)"/>
+<text x="88" y="77" fill="var(--move)" text-anchor="middle">Cl<tspan dy="-0.50em" font-size="75%">•</tspan></text>
+<text x="190" y="77" fill="var(--move)" text-anchor="middle"><tspan dy="-0.50em" font-size="75%">•</tspan><tspan dy="0.38em">CH</tspan><tspan dy="0.28em" font-size="75%">3</tspan></text>
+<text x="136" y="54" text-anchor="middle">2</text>
+<text x="136" y="100" text-anchor="middle">3</text>
+<path d="M74 17L100.6 29.5" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M106 32L98.4 31.8L100.9 26.3Z" fill="var(--ink)"/>
+<text x="54" y="18" text-anchor="middle">CH<tspan dy="0.28em" font-size="75%">4</tspan></text>
+<path d="M166 32L192.6 19.5" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M198 17L192.9 22.7L190.4 17.2Z" fill="var(--ink)"/>
+<text x="218" y="18" text-anchor="middle">HCl</text>
+<path d="M198 127L171.4 114.5" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M166 112L173.6 112.2L171.1 117.7Z" fill="var(--ink)"/>
+<text x="214" y="137" text-anchor="middle">Cl<tspan dy="0.28em" font-size="75%">2</tspan></text>
+<path d="M106 112L79.4 124.5" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M74 127L79.1 121.3L81.6 126.8Z" fill="var(--ink)"/>
+<text x="48" y="137" text-anchor="middle">CH<tspan dy="0.28em" font-size="75%">3</tspan><tspan dy="-0.21em">Cl</tspan></text>
+</svg>
+
+## What are the steps?
+1. **Initiation**: the weakest bond breaks: Cl–Cl (243), not C–H (440)
+2. **Propagation**: Cl^{•} takes H from {CH4}
+3. {CH3^{•}} takes Cl from {Cl2} and sets Cl^{•} free
+4. **Termination**: any two radicals meet. Traces of {C2H6} prove {CH3^{•}}
+- {CH3Cl} does not come from {CH3^{•} + Cl^{•}}: there is about 10^8 times more {Cl2}
+!draw ClCl{lp 0:3,1:3} ->{light} [Cl]{lp 0:3} + [Cl]{lp 0:3} | half 0:0-1>0:0~-0.6 0:0-1>0:1
+!draw C[H]{show 0} + [Cl]{lp 0:3} -> [CH3] + [H]Cl{lp 1:3} | half 0:0-1>0:0~-0.6 0:0-1>0:1+1:0 1:0>0:1+1:0
+!draw [CH3] + ClCl{lp 0:3,1:3} -> CCl{lp 1:3} + [Cl]{lp 0:3} | half 0:0>0:0+1:0 1:0-1>0:0+1:0 1:0-1>1:1~-0.6
+!copy **Test:** 2 + 3 = the overall equation, no radical left over
+
+## Which halogen works?
+- Step 2: 440 − 432 = +8. Step 3: 243 − 352 = −109. Step 2 has the higher hill (16) → decides the rate
+!copy
+| kJ/mol | Takes H | Takes X | Sum |
+|---|---|---|---|
+| {F2} | −130 | −302 | −432: explodes |
+| {Cl2} | +8 | −109 | −101: fast |
+| {Br2} | +74 | −100 | −26: slow, needs heat |
+| {I2} | +142 | −89 | +53: no reaction |
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="146" viewBox="0 0 300 146" role="img" aria-label="Energy of the two chain steps: a hill of 16, the methyl radical at 8, a small hill, the products at minus 101 kilojoules per mole" font-size="14" fill="var(--ink)">
+<path d="M4 36L5.5 36L7 36L8.5 36L10 36L11.5 36L13 36L14.5 36L16 36L17.5 36L19 36L20.5 36L22 36L23.5 36L25 36L26.5 36L28 36L29.5 36L31 36L32.5 36L34 36L35.5 36L37 36L38.5 36L40 36L42.2 35.9L44.3 35.8L46.5 35.5L48.7 35.1L50.8 34.7L53 34.1L55.2 33.5L57.3 32.8L59.5 32L61.7 31.3L63.8 30.4L66 29.6L68.2 28.8L70.3 27.9L72.5 27.2L74.7 26.4L76.8 25.7L79 25.1L81.2 24.5L83.3 24.1L85.5 23.7L87.7 23.4L89.8 23.3L92 23.2L94.1 23.2L96.2 23.3L98.2 23.4L100.3 23.6L102.4 23.9L104.5 24.1L106.6 24.5L108.7 24.8L110.8 25.2L112.8 25.6L114.9 26L117 26.4L119.1 26.8L121.2 27.2L123.2 27.6L125.3 28L127.4 28.3L129.5 28.7L131.6 28.9L133.7 29.2L135.8 29.4L137.8 29.5L139.9 29.6L142 29.6L143.8 29.6L145.5 29.5L147.2 29.4L149 29.3L150.8 29.2L152.5 29L154.2 28.8L156 28.6L157.8 28.4L159.5 28.1L161.2 27.9L163 27.6L164.8 27.3L166.5 27.1L168.2 26.8L170 26.6L171.8 26.4L173.5 26.2L175.2 26L177 25.9L178.8 25.8L180.5 25.7L182.2 25.6L184 25.6L186.5 26L189 27.2L191.5 29.1L194 31.7L196.5 35L199 39L201.5 43.4L204 48.4L206.5 53.7L209 59.4L211.5 65.2L214 71.2L216.5 77.2L219 83L221.5 88.7L224 94L226.5 99L229 103.4L231.5 107.4L234 110.7L236.5 113.3L239 115.2L241.5 116.4L244 116.8L246.2 116.8L248.3 116.8L250.5 116.8L252.7 116.8L254.8 116.8L257 116.8L259.2 116.8L261.3 116.8L263.5 116.8L265.7 116.8L267.8 116.8L270 116.8L272.2 116.8L274.3 116.8L276.5 116.8L278.7 116.8L280.8 116.8L283 116.8L285.2 116.8L287.3 116.8L289.5 116.8L291.7 116.8L293.8 116.8L296 116.8" fill="none" stroke="var(--move)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="38" y="55" text-anchor="middle">CH<tspan dy="0.28em" font-size="75%">4</tspan><tspan dy="-0.21em"> + Cl</tspan><tspan dy="-0.50em" font-size="75%">•</tspan></text>
+<text x="92" y="16" text-anchor="middle">+16</text>
+<text x="146" y="48" text-anchor="middle"><tspan dy="-0.50em" font-size="75%">•</tspan><tspan dy="0.38em">CH</tspan><tspan dy="0.28em" font-size="75%">3</tspan><tspan dy="-0.21em"> + HCl</tspan></text>
+<text x="146" y="64" text-anchor="middle">+8</text>
+<text x="250" y="136" text-anchor="middle">CH<tspan dy="0.28em" font-size="75%">3</tspan><tspan dy="-0.21em">Cl + Cl</tspan><tspan dy="-0.50em" font-size="75%">•</tspan></text>
+<text x="272" y="110" text-anchor="middle">−101</text>
+</svg>
+
+- {I2}: a step 142 uphill has a hill at least that high
+
+## How do I get only one product?
+- {CH3Cl} reacts on → {CH2Cl2}, {CHCl3}, {CCl4}. Remedy: large excess of the alkane, distilled off and used again
+- And all H must be the same: neopentane, cyclopentane
+
+## What proves a chain? | Honors
+- **Inhibitor**: catches radicals, gives nothing reactive back. A little stops the reaction → radical chain
+- {O2}, a double radical, does it: {R^{•} + O2} -> {ROO^{•}}, lazy → delay until it is used up. Also bulky phenols (BHT)
+- **Quantum yield** = product molecules per photon. Far above 1 → chain. 0.8 → none, or it ends after one turn
+
+## Four times the light, how much faster? | Honors
+- **Steady state**: radicals are made as fast as they meet in pairs
+!eq r_i = 2k_t[{R^{•}}]^2, so [{R^{•}}] = (r_i ÷ 2k_t)^{1/2}
+- Rate ∝ [{R^{•}}] ∝ square root of the light → *twice* the rate
+- Exponent ½ in a rate law → radical chain, ending in pairs
+
+## Don't mix up
+- Δ*H*° = steps 2 + 3. The 243 of step 1 is paid once per chain, not per product
+- Termination makes only a trace of the product
+- Cl^{•} does not knock H^{•} off, it takes it along as HCl
+- Step 3 gives back the radical that step 2 needs
+
+!sum A little light starts it, two propagation steps repeat thousands of times, and taking the H decides the rate.
+
+# Which hydrogen? | Solomons 10.5 · Why bromine is patient and chlorine is greedy
+
+## How reactive is each H?
+- Propane has 6 primary, 2 secondary H → by number alone 6 : 2
+- Found 45 : 55. Per H: 45/6 = 7.5 and 55/2 = 27.5 → secondary H 3.7 times as reactive
+!copy
+| Reactivity per H | 1° | 2° | 3° |
+|---|---|---|---|
+| F^{•} | 1 | 1.2 | 1.4 |
+| Cl^{•}, 25 °C | 1 | 3.9 | 5.2 |
+| Cl^{•}, 600 °C | 1 | 2.1 | 2.6 |
+| Br^{•}, 125 °C | 1 | 82 | 1600 |
+!draw CCC ->{Cl_2, light} CCCCl{45%} + CC(C)Cl{55%}
+
+## How much of each product?
+!copy Share = (number of H) × (reactivity) ÷ sum
+### Example: 2,3-Dimethylbutane
+- {Cl2}: A 12 × 1 = 12, B 2 × 5.2 = 10.4 → 54% and 46%, a useless mixture
+- {Br2}: A 12, B 2 × 1600 = 3200 → 99.6% B
+!draw CC(C)C(C)C ->{X_2, light} CC(C)C(C)C[X]{A: 12 H} + CC(C)C(C)(C)[X]{B: 2 H}
+---
+- For a synthesis take bromine: allylic or benzylic H first, else 3°, else 2°
+
+## Why is bromine so choosy?
+- 1° and 2° radical differ by about 10 kJ/mol, whichever halogen makes them. How much of it the *hill* feels (Hammond):
+Br^{•} :: Far uphill → late hill, the carbon already looks like a radical → a stable radical lowers it
+Cl^{•} :: Level or downhill → early hill, C–H has just begun to stretch → stability counts little
+!copy **In similar reactions, the more reactive species is the less selective one**
+- F^{•}: almost by number alone. Heat: enough energy for either hill → toward 1 : 1 : 1
+<svg xmlns="http://www.w3.org/2000/svg" width="336" height="156" viewBox="0 0 336 156" role="img" aria-label="Taking H from propane: with chlorine the hill is early and the two hills differ by 4, with bromine it is late and they differ by 13 kilojoules per mole" font-size="14" fill="var(--ink)">
+<text x="8" y="18">Cl<tspan dy="-0.50em" font-size="75%">•</tspan></text>
+<text x="178" y="18">Br<tspan dy="-0.50em" font-size="75%">•</tspan></text>
+<path d="M164 8L164 146" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M6 84L6.7 84L7.3 84L8 84L8.7 84L9.3 84L10 84L10.7 84L11.3 84L12 84L12.7 84L13.3 84L14 84L14.7 84L15.3 84L16 84L16.7 84L17.3 84L18 84L18.7 84L19.3 84L20 84L20.7 84L21.3 84L22 84L23.5 83.9L25 83.6L26.5 83L28 82.3L29.5 81.4L31 80.3L32.5 79.1L34 77.8L35.5 76.3L37 74.7L38.5 73.1L40 71.5L41.5 69.9L43 68.3L44.5 66.7L46 65.2L47.5 63.9L49 62.7L50.5 61.6L52 60.7L53.5 60L55 59.4L56.5 59.1L58 59L60.7 59.2L63.3 59.7L66 60.5L68.7 61.6L71.3 63L74 64.7L76.7 66.6L79.3 68.7L82 71L84.7 73.4L87.3 75.8L90 78.4L92.7 80.9L95.3 83.4L98 85.8L100.7 88.1L103.3 90.2L106 92.1L108.7 93.7L111.3 95.2L114 96.3L116.7 97.1L119.3 97.6L122 97.8L122.7 97.8L123.3 97.8L124 97.8L124.7 97.8L125.3 97.8L126 97.8L126.7 97.8L127.3 97.8L128 97.8L128.7 97.8L129.3 97.8L130 97.8L130.7 97.8L131.3 97.8L132 97.8L132.7 97.8L133.3 97.8L134 97.8L134.7 97.8L135.3 97.8L136 97.8L136.7 97.8L137.3 97.8L138 97.8" fill="none" stroke="var(--kaki)" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M6 84L6.7 84L7.3 84L8 84L8.7 84L9.3 84L10 84L10.7 84L11.3 84L12 84L12.7 84L13.3 84L14 84L14.7 84L15.3 84L16 84L16.7 84L17.3 84L18 84L18.7 84L19.3 84L20 84L20.7 84L21.3 84L22 84L23.5 83.9L25 83.7L26.5 83.2L28 82.7L29.5 81.9L31 81.1L32.5 80.1L34 79L35.5 77.8L37 76.6L38.5 75.3L40 74L41.5 72.7L43 71.4L44.5 70.2L46 69L47.5 67.9L49 66.9L50.5 66.1L52 65.3L53.5 64.8L55 64.3L56.5 64.1L58 64L60.7 64.2L63.3 64.7L66 65.7L68.7 66.9L71.3 68.5L74 70.4L76.7 72.6L79.3 74.9L82 77.5L84.7 80.2L87.3 83L90 85.9L92.7 88.7L95.3 91.5L98 94.2L100.7 96.8L103.3 99.2L106 101.3L108.7 103.2L111.3 104.8L114 106.1L116.7 107L119.3 107.6L122 107.8L122.7 107.8L123.3 107.8L124 107.8L124.7 107.8L125.3 107.8L126 107.8L126.7 107.8L127.3 107.8L128 107.8L128.7 107.8L129.3 107.8L130 107.8L130.7 107.8L131.3 107.8L132 107.8L132.7 107.8L133.3 107.8L134 107.8L134.7 107.8L135.3 107.8L136 107.8L136.7 107.8L137.3 107.8L138 107.8" fill="none" stroke="var(--move)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="150" y="99.8" fill="var(--kaki)" text-anchor="middle">1°</text>
+<text x="150" y="115.8" fill="var(--move)" text-anchor="middle">2°</text>
+<text x="66" y="46" text-anchor="middle">Gap 4 kJ/mol</text>
+<path d="M178 118L178.7 118L179.3 118L180 118L180.7 118L181.3 118L182 118L182.7 118L183.3 118L184 118L184.7 118L185.3 118L186 118L186.7 118L187.3 118L188 118L188.7 118L189.3 118L190 118L190.7 118L191.3 118L192 118L192.7 118L193.3 118L194 118L197 117.6L200 116.6L203 114.9L206 112.5L209 109.5L212 105.9L215 101.9L218 97.4L221 92.5L224 87.4L227 82.1L230 76.8L233 71.4L236 66.1L239 61L242 56.1L245 51.6L248 47.6L251 44L254 41L257 38.6L260 36.9L263 35.9L266 35.5L267.6 35.6L269.2 35.7L270.8 36L272.3 36.4L273.9 36.9L275.5 37.5L277.1 38.2L278.7 38.9L280.2 39.7L281.8 40.6L283.4 41.5L285 42.4L286.6 43.3L288.2 44.2L289.8 45L291.3 45.8L292.9 46.6L294.5 47.2L296.1 47.8L297.7 48.3L299.2 48.7L300.8 49L302.4 49.2L304 49.2L304.4 49.2L304.8 49.2L305.2 49.2L305.7 49.2L306.1 49.2L306.5 49.2L306.9 49.2L307.3 49.2L307.8 49.2L308.2 49.2L308.6 49.2L309 49.2L309.4 49.2L309.8 49.2L310.2 49.2L310.7 49.2L311.1 49.2L311.5 49.2L311.9 49.2L312.3 49.2L312.8 49.2L313.2 49.2L313.6 49.2L314 49.2" fill="none" stroke="var(--kaki)" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M178 118L178.7 118L179.3 118L180 118L180.7 118L181.3 118L182 118L182.7 118L183.3 118L184 118L184.7 118L185.3 118L186 118L186.7 118L187.3 118L188 118L188.7 118L189.3 118L190 118L190.7 118L191.3 118L192 118L192.7 118L193.3 118L194 118L197 117.7L200 116.9L203 115.5L206 113.6L209 111.2L212 108.3L215 105L218 101.4L221 97.6L224 93.4L227 89.2L230 84.9L233 80.6L236 76.3L239 72.2L242 68.3L245 64.7L248 61.5L251 58.6L254 56.2L257 54.3L260 52.9L263 52L266 51.8L267.6 51.8L269.2 51.9L270.8 52L272.3 52.3L273.9 52.5L275.5 52.8L277.1 53.2L278.7 53.6L280.2 54.1L281.8 54.5L283.4 55L285 55.5L286.6 56L288.2 56.5L289.8 56.9L291.3 57.4L292.9 57.8L294.5 58.2L296.1 58.5L297.7 58.7L299.2 59L300.8 59.1L302.4 59.2L304 59.2L304.4 59.2L304.8 59.2L305.2 59.2L305.7 59.2L306.1 59.2L306.5 59.2L306.9 59.2L307.3 59.2L307.8 59.2L308.2 59.2L308.6 59.2L309 59.2L309.4 59.2L309.8 59.2L310.2 59.2L310.7 59.2L311.1 59.2L311.5 59.2L311.9 59.2L312.3 59.2L312.8 59.2L313.2 59.2L313.6 59.2L314 59.2" fill="none" stroke="var(--move)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="326" y="51.2" fill="var(--kaki)" text-anchor="middle">1°</text>
+<text x="326" y="67.2" fill="var(--move)" text-anchor="middle">2°</text>
+<text x="266" y="24" text-anchor="middle">Gap 13 kJ/mol</text>
+<text x="66" y="146" text-anchor="middle">Early hill</text>
+<text x="256" y="146" text-anchor="middle">Late hill</text>
+</svg>
+
+## Which H beside a halogen? | Honors
+- **Polar effect**: Cl^{•} pulls electrons, at the top R^{δ+} ··· H ··· Cl^{δ−} → bad beside an electronegative group
+- So H near Cl react less, over two carbons (without Cl: 1° 1, 2° 3.9). Their bonds are not stronger
+- {CF3CH2CH3}: almost only the {CH3} reacts
+- **Electrophilic**: Cl^{•}, Br^{•}, {RO^{•}}. **Nucleophilic**: alkyl radicals ({CH3^{•}} shows no such effect)
+!draw ClCCCC{Reactivity per H; tag 1:0.8,2:2.1,3:3.7,4:1.0}
+
+## How does the hill follow the energy? | Honors
+!eq *E*_a = *E*_0 + α Δ*H*° (Evans–Polanyi)
+- α, from 0 to 1: how far the bond is broken at the top. Cl^{•} 0.2–0.3, Br^{•} 0.8
+- 10 kJ/mol between radicals → 2–3 between hills for Cl^{•}, 8 for Br^{•}. At 125 °C, 8 = a factor of 11, in reality more
+
+## Don't mix up
+- Count H, not carbons: two equal {CH3} = *six* H
+- Bromine is *less* reactive, and therefore cleaner
+- Chlorination in a synthesis: only if all H are the same
+
+!sum Count the H, multiply by the reactivity. Chlorine mixes, bromine waits for the weakest C–H bond.
+
+# Radicals and chiral centers | Solomons 10.6–10.7 · What happens to the configuration
+
+## What if there is no center yet?
+- The radical is flat, or turns over too fast to matter → {Br2} comes from above or below, equally easily
+- **Racemate**. Achiral starting material → achiral or racemic products, as always
+!draw CC[CH]C ->{Br_2} CC[C@H](C)Br + CC[C@@H](C)Br{50 : 50}
+
+## What if there is one already?
+- Radical at *another* carbon: no bond of the old center breaks → it stays, and makes the two faces different → two diastereomers, *unequal*
+!draw CC[C@H](Br)C{(R)} ->{Br2, light | at C3} C[C@@H](Br)[C@H](Br)C{(R,R)} + C[C@H](Br)[C@H](Br)C{Meso}
+- Radical *at* the center: no memory → racemic, even from a pure enantiomer
+- A few % ee may survive: {Cl2} in the same solvent cage traps it before it turns (more with more {Cl2})
+!draw CC[C@H](C)CCl{(S)} ->{Cl2 | at C2} CC[C@](C)(Cl)CCl + CC[C@@](C)(Cl)CCl{Racemic}
+
+## How many products, how many fractions? | Honors
+- (*S*)-1-Chloro-2-methylbutane + {Cl2}, light. New Cl at:
+| New Cl | Product | Fractions | Active? |
+|---|---|---|---|
+| C1 | Center untouched | 1 | Yes |
+| C2 | Racemate | 1 | No |
+| {CH3} | Two equal {CH2Cl}: center gone | 1 | No |
+| C3 | Two diastereomers | 2 | Both |
+| C4 | Center untouched | 1 | Yes |
+!draw CC[C@H](C)CCl{tag 0:C4,1:C3,3:CH_3,4:C1}
+- 5 constitutional isomers, 7 stereoisomers, **6 fractions**, 4 of them active
+
+## Which face in a ring? | Honors
+- {Br2} comes from the side with more room → *trans* to a bulky group. Colder → cleaner
+
+## Don't mix up
+- Only the carbon that was the radical loses its configuration
+- Enantiomers: 50 : 50, *one* fraction. Diastereomers: unequal, two fractions
+- *R* or *S* may change although nothing moved: the ranks changed
+
+!sum No center: racemate. A center elsewhere: two diastereomers. The center itself as radical: configuration lost.
+
+# Allylic and benzylic bromination | Solomons 10.8–10.9 · NBS, the useful radical reaction
+
+## Addition or substitution?
+- The H *beside* C=C has the weakest bond (369) → Br^{•} can take it, instead of an addition
+- **The concentration of {Br2} decides.** So supply it slowly
+!draw C1CCCC=C1 ->{Br2, much | dark, cold} Br[C@H]1CCCC[C@@H]1Br{rot 180} // Addition
+!draw C1CCCC=C1 ->{Br2, little | light or heat} BrC1CCCC=C1{rot 180} // Allylic substitution
+
+## How does NBS do it?
+- ***N*-Bromosuccinimide**, a solid, hardly dissolves in {CCl4}. Light or a trace of peroxide starts it:
+1. Br^{•} takes an allylic H → HBr
+2. The allylic radical takes Br from {Br2} → Br^{•} again
+3. HBr + NBS → *one* new {Br2}: ionic, fast
+- One {Br2} made for each one used → always a trace → no addition
+- Write: NBS over the arrow. Under it hν or ROOR, {CCl4}, heat
+!draw [H]C1CCCC=C1{flip x} + [Br]{lp 0:3} -> [CH]1CCCC=C1 + [H]Br{lp 1:3} | half 0:0-1>0:1~-0.6 0:0-1>1:0+0:0~0.6 1:0>1:0+0:0
+!draw [CH]1CCCC=C1 + BrBr{lp 0:3,1:3} -> BrC1CCCC=C1 + [Br]{lp 0:3} | half 0:0>0:0+1:0 1:0-1>0:0+1:0 1:0-1>1:1~-0.6
+!draw O=C1CCC(=O)N1Br{NBS} + [H]Br -> O=C1CCC(=O)N1{Succinimide} + BrBr
+
+## Why is there no addition? | Honors
+- Br^{•} does add, fast, but *reversibly*. Little {Br2} → nothing traps the new radical → it falls apart again
+- Taking H is not reversible: NBS removes the HBr → all of it ends as allylic bromide
+- In general: a reversible side reaction is harmless while nothing traps its product
+!draw [Br]{lp 0:3} + C1CCCC=C1{rot 240; flip y} <=> BrC1CCCC[CH]1 | half 0:0>0:0+1:4 1:4-5>0:0+1:4 1:4-5>1:5
+
+## Where does the Br end up?
+- The electron is on *two* carbons → Br at either end. **Always draw the second resonance form**
+- Ahead: the more stable alkene (more substituted, conjugated) and the less crowded end. Here both say B
+- 1-Octene → 3-bromo-1-octene (racemic) + 1-bromo-2-octene (major, mostly *trans*)
+- A chiral center that becomes the radical is lost → racemic
+!draw C=C1CCCC[CH]1 <-> [CH2]C1=CCCCC1 | half 0:0-1>0:0~0.6 0:0-1>0:1-6~-0.6 0:6>0:1-6~0.6
+!draw C=C1CCCCC1 ->{NBS | light} C=C1CCCCC1Br{A} + BrCC1=CCCCC1{B}
+
+## And beside a benzene ring?
+- The electron is also on three ring carbons (two *ortho*, one *para*). Still Br goes only to the *side chain* → one clean product
+- On the ring it would cost the aromatic system: 36 kcal/mol
+- Ring C–H is far too strong (474). No benzylic H (*tert*-butylbenzene) → no reaction. 2° benzylic before 1°
+!draw [CH2]c1ccccc1 <-> C=C1C=CC=C[CH]1 <-> C=C1C=C[CH]C=C1
+!draw CCc1ccccc1 ->{NBS | light} CC(Br)c1ccccc1
+
+## What is it good for?
+- Puts a leaving group on a plain hydrocarbon → S_N2, S_N1, E2. Twice: alkane → alkene → diene
+- Hot, much NBS: tetralin → naphthalene. Each bromide loses HBr by itself: the new C=C is conjugated
+### Example: Propylbenzene to 1-phenylpropyne
+1. Leaving group on
+2. E2 → conjugated alkene
+3. {Br2} adds
+4. HBr off, twice
+!draw [Ph]CCC ->{NBS | light} [Ph]C(Br)CC ->{NaOEt | heat} [Ph]/C=C/C
+!draw [Ph]/C=C/C ->{Br2} [Ph]C(Br)C(Br)C ->{NaNH2 (excess) | heat} [Ph]C#CC
+
+## Don't mix up
+- No vinylic bromide: the H *on* C=C is among the strongest
+- Br on the ring needs a Lewis acid (Chapter 15). Light = side chain
+- Br^{•} takes the H. NBS only supplies {Br2}
+- NBS in water: ionic, halohydrin (in an alcohol: bromo ether)
+
+!sum NBS keeps {Br2} at a trace, so Br replaces the weakest H, at either end of the spread radical.
+
+# Radicals and double bonds | Solomons 10.10–10.11 · HBr the wrong way round, and polymers
+
+## Where does HBr put the Br, and why?
+- Pure alkene: Markovnikov. With a **peroxide**: the reverse
+- Old alkenes contain peroxides from the air (Kharasch and Mayo, 1933)
+!draw CC=C ->{HBr | no peroxide} CC(C)Br // Markovnikov
+!draw CC=C ->{HBr | ROOR, heat} CCCBr // Anti-Markovnikov
+1. Peroxide breaks → {RO^{•}}, which takes H from HBr: O–H is much stronger than H–Br
+2. Br^{•} adds to the less substituted carbon: more room, and the more stable radical is left (here 2°)
+3. This radical takes H from the next HBr → Br^{•} again
+- Same rule as with ions: the first particle makes the more stable intermediate. There H^{+}, here Br^{•}
+!draw [R][O] + [H]Br -> [R]O + [Br]{lp 0:3} | half 0:1>0:1+1:0 1:0-1>0:1+1:0 1:0-1>1:1~0.7
+!draw [Br]{lp 0:3} + C=CC -> C[CH]CBr | half 0:0>0:0+1:0 1:0-1>0:0+1:0 1:0-1>1:1~-0.6
+!draw BrC[CH]C{flip x} + [H]Br -> BrCCC + [Br]{lp 0:3} | half 0:2>0:2+1:0 1:0-1>0:2+1:0 1:0-1>1:1~-0.6
+
+## Why only HBr?
+- Both steps must go downhill (kJ/mol, π bond = 264):
+!copy
+| | X^{•} adds to C=C | R^{•} takes H from HX | Chain? |
+|---|---|---|---|
+| HCl | −90 | **+19** | No: H–Cl too strong |
+| HBr | −30 | −47 | **Yes** |
+| HI | **+25** | −115 | No: C–I too weak |
+- 1-Chlorohexane: not HCl + ROOR (gives 2-chloro), but hydroboration to 1-hexanol, then {SOCl2}
+
+## What about alkynes and rings? | Honors
+- Terminal alkyne + one HBr → 1-bromo-1-alkene
+- Ring alkene: H comes from the side opposite to Br → H and Br *trans* when cold, not perfectly
+!draw CCCC#C ->{HBr | ROOR} CCC/C=C\Br{Z and E}
+
+## How does a polymer grow?
+- No HBr → the radical adds to the next alkene:
+Initiation :: Peroxide or AIBN
+Propagation :: π (264) becomes σ (350–370): about 90 kJ/mol downhill each time → gets hot
+Termination :: Two ends combine, or disproportionate
+- {CH2=CHX}: adds to the {CH2} (room, better radical) → X on every second carbon, **head to tail**
+!draw [R]C[CH2] + C=C -> [R]CCC[CH2] | half 0:2>0:2+1:0 1:0-1>0:2+1:0 1:0-1>1:1~0.7
+!draw C=C[X] ->{ROOR} [R]CC([X])CC([X])C[CH][X]
+!copy
+| Monomer | Polymer | Monomer | Polymer |
+|---|---|---|---|
+| {CH2=CH2} | Polyethylene: bags, bottles | {CH2=CHC6H5} | Polystyrene: cups, foam |
+| {CH2=CHCl} | PVC: pipes, floors | {CH2=C(CH3)CO2CH3} | Plexiglas: windows |
+| {CF2=CF2} | Teflon: pans, sealing tape | {CH2=CHCN} | Acrylic fiber: sweaters |
+
+## Why is cheap polyethylene soft?
+- **Back-biting**: the end takes H from its own fifth carbon (six-membered ring), grows on there → branch of four carbons
+- H from another chain → long branches
+- Branches do not pack → LDPE: soft, clear. Ziegler–Natta catalyst (no radicals) → no branches → HDPE: stiff
+!draw [CH2]1~[H]C([R])CCC1 -> CCCC[CH][R]{Grows on from here; flip y} | half 0:0>0:0-1~0.7 0:1-2>0:0-1~-0.7 0:1-2>0:2
+
+## Can a chain grow without radicals? | Honors
+Cation :: If X stabilizes it: isobutylene + a trace of strong acid → butyl rubber
+Anion :: If X pulls electrons: {CH2=CHCN}, methyl 2-cyanoacrylate (superglue, started by moisture)
+Metal :: Ziegler–Natta, also sets the side of X: **isotactic**, **syndiotactic** or **atactic**
+- Radicals at normal temperature: atactic. Polypropylene: atactic = sticky gum, isotactic = hard, melts at 165 °C
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="108" viewBox="0 0 240 108" role="img" aria-label="Isotactic: all side groups on one side; syndiotactic: alternating; atactic: at random" font-size="14" fill="var(--ink)">
+<text x="4" y="25">Isotactic</text>
+<path d="M92 20L236 20" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M104 20L104 9" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="104" cy="8" r="3.4" fill="var(--move)"/>
+<path d="M128 20L128 9" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="128" cy="8" r="3.4" fill="var(--move)"/>
+<path d="M152 20L152 9" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="152" cy="8" r="3.4" fill="var(--move)"/>
+<path d="M176 20L176 9" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="176" cy="8" r="3.4" fill="var(--move)"/>
+<path d="M200 20L200 9" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="200" cy="8" r="3.4" fill="var(--move)"/>
+<path d="M224 20L224 9" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="224" cy="8" r="3.4" fill="var(--move)"/>
+<text x="4" y="57">Syndiotactic</text>
+<path d="M92 52L236 52" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M104 52L104 41" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="104" cy="40" r="3.4" fill="var(--move)"/>
+<path d="M128 52L128 63" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="128" cy="64" r="3.4" fill="var(--move)"/>
+<path d="M152 52L152 41" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="152" cy="40" r="3.4" fill="var(--move)"/>
+<path d="M176 52L176 63" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="176" cy="64" r="3.4" fill="var(--move)"/>
+<path d="M200 52L200 41" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="200" cy="40" r="3.4" fill="var(--move)"/>
+<path d="M224 52L224 63" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="224" cy="64" r="3.4" fill="var(--move)"/>
+<text x="4" y="93">Atactic</text>
+<path d="M92 88L236 88" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M104 88L104 77" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="104" cy="76" r="3.4" fill="var(--move)"/>
+<path d="M128 88L128 77" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="128" cy="76" r="3.4" fill="var(--move)"/>
+<path d="M152 88L152 99" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="152" cy="100" r="3.4" fill="var(--move)"/>
+<path d="M176 88L176 77" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="176" cy="76" r="3.4" fill="var(--move)"/>
+<path d="M200 88L200 99" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="200" cy="100" r="3.4" fill="var(--move)"/>
+<path d="M224 88L224 99" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="224" cy="100" r="3.4" fill="var(--move)"/>
+</svg>
+
+## How long does a chain get? | Honors
+!eq Length ∝ k_p[M][{R^{•}}] ÷ 2k_t[{R^{•}}]^2 ∝ [M] ÷ (initiator)^{1/2}
+- Twice the initiator: rate × 1.4, length × 0.71. Long chains: much monomer, little initiator, cool
+
+## Don't mix up
+- The alkene meets Br^{•} first, never a free H^{•}
+- Anti-Markovnikov = which *carbon*. *Anti* addition = which *face*
+- No C=C in the polymer: every monomer loses its own
+
+!sum Br^{•} comes first and takes the less crowded end. Without HBr the radical adds alkene after alkene: a polymer.
+
+# Radicals that build molecules | Honors · Tin hydride, ring closure and radical clocks
+
+## How does C–Br become C–H? | Honors
+- {Bu3SnH} and a little AIBN: weak Sn–H (78 kcal/mol), strong tin–halogen bond
+- R–I > R–Br > R–Cl, the weakest bond first. R–F: nothing
+- Neutral → alcohols, ketones, esters stay ({LiAlH4} or a Grignard reagent would attack them)
+!draw [R]Br{lp 1:3} + [SnBu3•] -> [R•] + Br[SnBu3]{lp 0:3} | half 1:0>1:0+0:1 0:0-1>1:0+0:1 0:0-1>0:0~-0.6
+!draw [R•] + [H][SnBu3] -> [R][H] + [SnBu3•] | half 0:0>0:0+1:0 1:0-1>0:0+1:0 1:0-1>1:1~-0.6
+
+## How do I remove an OH? | Honors
+- **Barton–McCombie**: C–O is too strong for tin → first a **xanthate**
+!draw [R]O ->{1. NaH, CS2 / 2. CH3I} [R]OC(=S)SC{A xanthate} ->{Bu3SnH | AIBN} [R][H]
+1. Tin attacks the *sulfur*
+2. C–O breaks (β-scission), because a stable C=O is born
+3. R^{•} takes H from {Bu3SnH}, the chain goes on
+- Best for 2° alcohols in crowded, sugar-like molecules: S_N2 fails, a cation would rearrange
+!draw [R]OC(=S)SC{lp 3:2} + [SnBu3•] -> [R]O[C](SC)S[SnBu3] | half 1:0>1:0+0:3 0:2-3>1:0+0:3~0.3 0:2-3>0:2~-0.8
+!draw [R]O[C](SC)S[SnBu3] -> [R•] + O=C(SC)S[SnBu3] | half 0:2>0:1-2~0.7 0:0-1>0:1-2~-0.7 0:0-1>0:0~0.7
+
+## Which alkene does a radical like? | Honors
+- **SOMO**, singly occupied molecular orbital, holds the single electron. The closer its partner in energy, the better
+- Alkyl: high → empty π^{∗} of an *electron-poor* alkene ({CH2=CHCN}, unsaturated ester): nucleophilic
+- Cl^{•}, {RO^{•}}: low → filled π of an *electron-rich* alkene: electrophilic
+<svg xmlns="http://www.w3.org/2000/svg" width="312" height="136" viewBox="0 0 312 136" role="img" aria-label="The high SOMO of an alkyl radical is close to the empty pi star orbital of an electron-poor alkene, the low SOMO of Cl or RO to the filled pi orbital of an electron-rich alkene" font-size="14" fill="var(--ink)">
+<path d="M17 50L59 50" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M38 59L38 46" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M38 41L40.6 47L35.4 47Z" fill="var(--move)"/>
+<text x="38" y="82" text-anchor="middle">Alkyl</text>
+<path d="M135 38L177 38" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="184" y="42">π<tspan dy="-0.50em" font-size="75%">∗</tspan><tspan dy="0.38em"> = LUMO</tspan></text>
+<text x="156" y="18" fill="var(--muted)" text-anchor="middle">Low if electron-poor</text>
+<path d="M135 98L177 98" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M152.5 107L152.5 94" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M152.5 89L155.1 95L149.9 95Z" fill="var(--move)"/><path d="M159.5 89L159.5 102" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M159.5 107L156.9 101L162.1 101Z" fill="var(--move)"/>
+<text x="129" y="102" text-anchor="end">HOMO = π</text>
+<text x="156" y="128" fill="var(--muted)" text-anchor="middle">High if electron-rich</text>
+<path d="M251 86L293 86" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M272 95L272 82" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M272 77L274.6 83L269.4 83Z" fill="var(--move)"/>
+<text x="272" y="118" text-anchor="middle">Cl<tspan dy="-0.50em" font-size="75%">•</tspan><tspan dy="0.38em">, RO</tspan><tspan dy="-0.50em" font-size="75%">•</tspan></text>
+<path d="M62 48L132 39" fill="none" stroke="var(--move)" stroke-width="1.8" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M248 88L180 97" fill="none" stroke="var(--move)" stroke-width="1.8" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+
+- **Giese reaction**, a new C–C bond. The product radical beside CN is electron-poor → prefers the electron-rich Sn–H to a second alkene → no polymer
+!draw IC1CCCCC1 + C=C[CN] ->{Bu3SnH, AIBN} [CN]CCC1CCCCC1
+
+## Which ring closes? | Honors
+!copy **5-*exo*** is the favorite ring closure of radicals
+- **Baldwin**: number = ring size. *Exo*: the breaking π bond ends up outside the new ring. *Endo*: inside
+- Speed decides, not stability: the *primary* radical wins. At 107°, where it meets π^{∗}, the chain reaches the inner carbon without strain
+- One {CH2} more: 6-*exo*, 40 times slower → more open product
+!draw C=CCCC[CH2] ->{98% | 5-exo} [CH2]C1CCCC1 | half 0:5>0:1~0.4 0:0-1>0:1~-0.8 0:0-1>0:0~0.9
+!draw C=CCCC[CH2] ->{2% | 6-endo} C1CCCC[CH]1 | half 0:5>0:0~0.4 0:0-1>0:0~-0.8 0:0-1>0:1~0.9
+### Example: Two rings from one chain
+- C1 carried the I. Its radical attacks C5 (5-*exo*) → C6 attacks C10 (5-*exo*) → C11 takes H: {CH3}
+!draw ICCCC/C=C/CCCC=C ->{Bu3SnH | AIBN} CC1CCCC1C1CCCC1
+
+## How fast is a radical reaction? | Honors
+- **Radical clock**: 5-hexenyl closes at a known rate, 2 × 10^5 s^−1 (25 °C) → the product ratio tells how fast its rival is
+### Example: 0.10 M {Bu3SnH} gives 1 : 1
+- k_H × 0.10 M = 2 × 10^5 s^−1 → **k_H = 2 × 10^6 M^−1 s^−1**
+- 0.50 M → 5 : 1 for 1-hexene. 90% ring → 0.01 M: add the hydride drop by drop
+!draw C=CCCC[CH2] ->{Bu3SnH} C=CCCCC{1-Hexene}
+!draw C=CCCC[CH2] ->{2 × 10^5 s^−1} CC1CCCC1{Methylcyclopentane}
+---
+- Cyclopropylmethyl is faster. An enzyme product with this ring *open* → a radical was there
+!draw [CH2]C1CC1 ->{10^8 s^−1} C=CC[CH2] | half 0:0>0:0-1~0.7 0:1-2>0:0-1~-0.7 0:1-2>0:2~0.7
+
+## How to reach a distant C–H? | Honors
+- O–H is strong → {RO^{•}} takes H from its own chain, through a six-membered ring: fifth atom, δ
+- A plain {CH3} or {CH2} reacts only because of its place: **Barton reaction** (steroids). Enzymes do the same
+!draw [O]1~[H]C(C)CCC1 -> OCCC[CH]C | half 0:0>0:0-1~0.7 0:1-2>0:0-1~-0.7 0:1-2>0:2
+
+## Don't mix up
+- 6-*endo* gives the more stable radical, but too slowly
+- Rings need *little* {Bu3SnH}: much of it catches the open radical first
+- 1-Bromo-4-chlorobutane + one {Bu3SnH}: only the Br goes
+
+!sum Tin starts the radical, 5-*exo* closes the ring, and bond strength and polarity choose each partner.
+
+# Oxygen, life and the atmosphere | Solomons 10.12 · Radicals outside the flask
+
+## Why does oxygen act like a radical?
+- **Diradical**: two unpaired electrons in two π^{∗} orbitals → a magnet attracts it
+- Their spins point the same way, normal molecules have pairs → slow, until a radical starts it
+- **Superoxide** {O2^{•}−}: one electron more. A few % of the {O2} we breathe; superoxide dismutases make it {H2O2} + {O2}
+- **NO**: small stable radical, tells the muscles of blood vessels to relax (Nobel Prize 1998)
+
+## How does fat go rancid?
+- **Autoxidation**, slow chain with air:
+1. R^{•} + {O2}: extremely fast
+2. {ROO^{•}} takes the weakest H of the next molecule: this decides
+- Best victim: {CH2} between two C=C in plant oils. 76 kcal/mol, electron spread over five carbons → {O2} joins at an end, C=C–C=C left
+- Hydroperoxides → small aldehydes, acids: the smell. The same chain dries oil paint
+!draw [R•] + [O][O] -> [R]O[O]{A peroxy radical} | half 0:0>0:0+1:0 1:0>0:0+1:0
+!draw [R]O[O] + [H][R] -> [R]OO{A hydroperoxide} + [R•] | half 0:2>0:2+1:0 1:0-1>0:2+1:0 1:0-1>1:1~-0.6
+!draw C=C[CH]C=C <-> [CH2]C=CC=C <-> C=CC=C[CH2]
+
+## Why is old ether dangerous?
+- Same chain at the C–H beside O. Worst: diisopropyl ether (3°), then THF, diethyl ether
+- *tert*-Butyl methyl ether has only {CH3} beside O: much safer
+!copy Date the bottle, test it, **never distill to dryness**: the peroxides explode
+
+## What breaks the chain?
+- **Antioxidant**: a phenol (vitamin E, BHT) gives its H more readily than the fat: O–H only 81 kcal/mol
+- Its radical is lazy: electron spread over O and ring, O shielded by two *tert*-butyl groups
+- One molecule stops one chain, saves hundreds
+!draw Cc1cc([CMe3])c(O)c([CMe3])c1{BHT; rot 180}
+
+## What destroys ozone?
+- {O3} absorbs hard UV. **Chlorofluorocarbon**, CFC, {CF2Cl2}: so stable that it gets there, 20 km up. UV breaks C–Cl → Cl^{•}
+!copy Cl^{•} + {O3} -> ClO^{•} + {O2}, then ClO^{•} + O -> Cl^{•} + {O2}
+- Sum: {O3} + O -> 2 {O2}. Cl^{•} is a *catalyst*: some 100,000 {O3}, until {CH4} turns it into HCl
+- Banned 1987 (Montreal Protocol) → slow recovery
+
+## Why can burning explode?
+- Heat breaks C–C and C–H, {O2} joins. Some steps make *two* radicals from one: **chain branching** → avalanche
+
+## How can a molecule cut DNA? | Honors
+- **Bergman reaction**: two C≡C, held close by a *cis* C=C, form a benzene ring with two radicals
+- Calicheamicin, from bacteria, docks on DNA. A trigger brings the C≡C from over 3.3 to 3.2 Å → closes at body temperature
+- It takes one H from each strand → both break. With an antibody: leukemia drug
+!draw C#C/C=C\C#C ->{heat} [c]1cc[c]cc1{A 1,4-diradical} ->{takes 2 H} c1ccccc1
+
+## Don't mix up
+- In a radical step write ^{•}O–O^{•}, not O=O
+- Antioxidants react with the *radicals*, not with {O2}
+- Peroxides do not evaporate with the ether, they stay behind
+
+!sum Oxygen catches every radical; a weak C–H keeps the chain going, a phenol ends it.
+</script></main></div>
+</body>
+</html>

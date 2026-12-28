@@ -1,0 +1,731 @@
+<!doctype html>
+<html lang="en" data-seal="药">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chem 221, Chapter 11: Alcohols, Ethers and Epoxides (notebook)</title>
+<script src="../../assets/theme.js"></script>
+<link rel="stylesheet" href="../../assets/note.css">
+<script src="../../assets/note.js" defer></script>
+</head>
+<body>
+<div class="shell"><main><script type="text/note">
+---
+title: Alcohols, Ethers and Epoxides
+kicker: Chem 221 / 231 · Notebook · Chapter 11
+lead: OH does not leave by itself. Turn it into a good leaving group, an ether or an epoxide, and it becomes the best handle in synthesis.
+---
+
+# Meet the family | Solomons 11.1–11.4 · Names, boiling points, and where alcohols come from
+
+## How do I name them?
+- Alcohol: longest chain with the OH, lowest number for it, ending *-ol*
+- Two OH = **diol**, three = **triol**, two on neighboring carbons = **glycol**
+- Ether: both groups + "ether", or smaller side = **alkoxy** group
+- {CH3CH2OC(CH3)3}: *tert*-butyl ethyl ether = 2-ethoxy-2-methylpropane
+- {C6H5OCH3}: anisole = methoxybenzene
+!draw C1CO1{Oxirane (epoxide)} + C1COC1{Oxetane} + C1CCOC1{THF}
+!draw C1CCOCC1{THP} + C1COCCO1{1,4-Dioxane}
+
+## Why do ethers boil so low?
+- Alcohol: gives and takes hydrogen bonds. Ether: only takes, no H on O
+- So ethers boil like alkanes of the same mass
+!copy
+| Compound | Mass | Boils at (°C) | In 100 mL water |
+|---|---|---|---|
+| {CH3CH2CH2CH2CH3} | 72 | 36 | Nothing |
+| {CH3CH2OCH2CH3} | 74 | 35 | 7 g |
+| {CH3CH2CH2CH2OH} | 74 | 118 | 8 g |
+| {HOCH2CH2OH} | 62 | 198 | Any amount |
+<svg xmlns="http://www.w3.org/2000/svg" width="290" height="152" viewBox="0 0 290 152" role="img" aria-label="Hydrogen bonds: between two alcohol molecules yes, between two ether molecules no, between ether and water yes" font-size="14" fill="var(--ink)">
+<text x="43" y="33" text-anchor="middle">R–O–H</text>
+<path d="M70 28L98 28" fill="none" stroke="var(--move)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="108" y="33" text-anchor="middle">O</text>
+<path d="M115 24L126 17" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M115 32L126 39" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="134" y="20" text-anchor="middle">R</text>
+<text x="134" y="48" text-anchor="middle">H</text>
+<text x="158" y="33" fill="var(--ink)">Alcohol + alcohol</text>
+<text x="58" y="82" text-anchor="middle">O</text>
+<path d="M51 73L40 66" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M51 81L40 88" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="32" y="69" text-anchor="middle">R</text>
+<text x="32" y="97" text-anchor="middle">R</text>
+<text x="108" y="82" text-anchor="middle">O</text>
+<path d="M115 73L126 66" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M115 81L126 88" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="134" y="69" text-anchor="middle">R</text>
+<text x="134" y="97" text-anchor="middle">R</text>
+<text x="158" y="82" fill="var(--ink)">Ether + ether: none</text>
+<text x="58" y="131" text-anchor="middle">O</text>
+<path d="M51 122L40 115" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M51 130L40 137" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="32" y="118" text-anchor="middle">R</text>
+<text x="32" y="146" text-anchor="middle">R</text>
+<path d="M69 126L97 126" fill="none" stroke="var(--move)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="123" y="131" text-anchor="middle">H–O–H</text>
+<text x="158" y="131" fill="var(--ink)">Ether + water</text>
+</svg>
+
+- 1–3 C: any ratio with water. From 4 C on, the greasy part wins
+- Crowded OH boils lower, two OH boil higher
+
+## What stands in every laboratory?
+Methanol :: From CO + {H2} (catalyst). Poison: oxidized to formaldehyde → optic nerve
+Ethanol :: Fermentation, or ethene + water + acid. 95% = **azeotrope**, boils lowest → never dry by distillation
+Ethylene glycol :: Antifreeze, sweet, poisonous. Propylene glycol: safe in food
+Diethyl ether, THF :: For Grignard reagents: O holds the metal, no acidic H. Peroxides!
+
+## How do I make an alcohol?
+!copy
+| To make | Reagents | Remember |
+|---|---|---|
+| Markovnikov alcohol | {H3O+}, better {Hg(OAc)2}/{H2O}, then {NaBH4} | Acid rearranges, Hg does not |
+| Anti-Markovnikov alcohol | {BH3}·THF, then {H2O2}, NaOH | H and OH *syn* |
+| *Syn* diol | {OsO4}, then {NaHSO3} | Same face |
+| *Anti* diol | Peracid, then {H3O+} | Opposite faces |
+!draw CC1=CCCCC1 ->{Hg(OAc)2, H2O | then NaBH4} CC1(O)CCCCC1 // Markovnikov alcohol
+!draw CC1=CCCCC1 ->{BH3·THF | then H2O2, NaOH} C[C@@H]1CCCC[C@H]1O{Racemic} // Anti-Markovnikov alcohol
+- Also: 1° halide + {HO−} (S_N2), or carbonyl compounds, with a new C–C bond (Chapter 12)
+
+## Don't mix up
+- Low boiling is not insoluble: ether + water has hydrogen bonds
+- OH outranks C=C: {CH2=CHCH2CH2OH} is 3-buten-1-ol
+- *Syn* hydroboration puts OH *trans* to the group on the ring
+
+!sum OH gives and takes hydrogen bonds, an ether only takes. The reagent decides which alcohol forms.
+
+# The three faces of the OH group | Solomons 11.5–11.6 · Acid, base, nucleophile
+
+## What can one OH group do?
+- Lone pairs and an acidic H → three roles
+- It does not leave: {HO−} is a strong base ({H2O}: p*K*_a 15.7) → poor leaving group
+!draw CC(C)O ->{NaH | − H2} CC(C)[O-] // As an acid
+!draw CC(C)O ->{HBr} CC(C)[OH2+] // As a base
+!draw CC(C)O ->{CH3COCl} CC(C)OC(C)=O // As a nucleophile
+
+## How acidic is an alcohol?
+!copy
+| Acid | p*K*_a | Acid | p*K*_a |
+|---|---|---|---|
+| Methanol | 15.5 | 2,2,2-Trifluoroethanol | 12.5 |
+| Water | 15.7 | Phenol | 10 |
+| Ethanol | 15.9 | Acetic acid | 4.75 |
+| 2-Propanol | 17–18 | Terminal alkyne | 25 |
+| *tert*-Butyl alcohol | 18 | {H2} | 35 |
+- About like water. Three F pull electrons (**induction**) → spread the charge of {CF3CH2O−}
+
+## How do I get only alkoxide?
+- **Alkoxide** {RO−}: base with a much weaker conjugate acid, NaH (35), {NaNH2} (38), {CH3Li} (≈ 50)
+- NaH: hardly a nucleophile, {H2} escapes → no way back
+
+!draw CCO ->{Na, or NaH} CC[O-]{+ Na^+ and H_2 gas}
+
+## Why is *tert*-butyl alcohol the weakest?
+- Minor reason: alkyl groups push electrons → anion less stable
+- Main reason: **solvation**, water spreads the charge of a small anion
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="140" viewBox="0 0 320 140" role="img" aria-label="Ethoxide with water packed closely around its oxygen, and tert-butoxide, whose three methyl groups keep the water at a distance" font-size="14" fill="var(--ink)">
+<text x="62" y="61" fill="var(--ink)" text-anchor="end">CH<tspan dy="0.28em" font-size="75%">3</tspan><tspan dy="-0.21em">CH</tspan><tspan dy="0.28em" font-size="75%">2</tspan></text>
+<path d="M64 56L72 56" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="89" cy="56" r="16" fill="var(--move)" fill-opacity="0.15" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="89" y="61" text-anchor="middle">O<tspan dy="-0.50em" font-size="75%">−</tspan></text>
+<circle cx="76.8" cy="33" r="8" fill="var(--arrow)" fill-opacity="0.18" stroke="var(--arrow)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="97.5" cy="31.4" r="8" fill="var(--arrow)" fill-opacity="0.18" stroke="var(--arrow)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="112.8" cy="45.4" r="8" fill="var(--arrow)" fill-opacity="0.18" stroke="var(--arrow)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="112.9" cy="66.2" r="8" fill="var(--arrow)" fill-opacity="0.18" stroke="var(--arrow)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="97.9" cy="80.4" r="8" fill="var(--arrow)" fill-opacity="0.18" stroke="var(--arrow)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="77.2" cy="79.2" r="8" fill="var(--arrow)" fill-opacity="0.18" stroke="var(--arrow)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="125" y="34" fill="var(--arrow)">H<tspan dy="0.28em" font-size="75%">2</tspan><tspan dy="-0.21em">O</tspan></text>
+<text x="89" y="112" text-anchor="middle">Ethoxide</text>
+<text x="89" y="129" fill="var(--muted)" text-anchor="middle">water packs closely</text>
+<path d="M214 56L224 56" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="208" y="61" text-anchor="middle">C</text>
+<path d="M202 56L194 56" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M208 48L208 40" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M208 65L208 72" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="180" cy="56" r="14" fill="var(--muted)" fill-opacity="0.15" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="180" y="60" fill="var(--ink)" text-anchor="middle" font-size="10">CH<tspan dy="0.28em" font-size="75%">3</tspan></text>
+<circle cx="208" cy="26" r="14" fill="var(--muted)" fill-opacity="0.15" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="208" y="30" fill="var(--ink)" text-anchor="middle" font-size="10">CH<tspan dy="0.28em" font-size="75%">3</tspan></text>
+<circle cx="208" cy="86" r="14" fill="var(--muted)" fill-opacity="0.15" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="208" y="90" fill="var(--ink)" text-anchor="middle" font-size="10">CH<tspan dy="0.28em" font-size="75%">3</tspan></text>
+<circle cx="241" cy="56" r="16" fill="var(--move)" fill-opacity="0.15" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="241" y="61" text-anchor="middle">O<tspan dy="-0.50em" font-size="75%">−</tspan></text>
+<path d="M252.1 41.8L263.8 26.8" fill="none" stroke="var(--arrow)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="269.3" cy="19.8" r="8" fill="var(--arrow)" fill-opacity="0.18" stroke="var(--arrow)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M259 56L278 56" fill="none" stroke="var(--arrow)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="287" cy="56" r="8" fill="var(--arrow)" fill-opacity="0.18" stroke="var(--arrow)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M252.1 70.2L263.8 85.2" fill="none" stroke="var(--arrow)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="269.3" cy="92.2" r="8" fill="var(--arrow)" fill-opacity="0.18" stroke="var(--arrow)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="226" y="119" text-anchor="middle"><tspan font-style="italic">tert</tspan>-Butoxide</text>
+<text x="226" y="135" fill="var(--muted)" text-anchor="middle">water kept away</text>
+</svg>
+
+## And without a solvent? | Honors
+- Gas phase: *tert*-butyl alcohol > ethanol > methanol, even toluene > water
+- A large electron cloud takes part of the charge: **polarizability**
+- So "alkyl groups weaken acids" is about water, not molecules
+
+## How do I make O leave?
+1. Give it {H^+} → {H2O} leaves. Nucleophile must survive acid: {X−}, {H2O}, ROH
+2. Make a sulfonate (tosylate, mesylate, triflate) → very weak base leaves. Any nucleophile
+3. Tie it to P or S ({PBr3}, {SOCl2}, {POCl3}, {Ph3P}) → their strong bond to O drives it
+### Example: 1-Butanol + NaBr
+- Nothing. With {H2SO4}: {Br−} attacks from behind, {H2O} leaves
+
+## Don't mix up
+- NaOH makes only some alkoxide, {NaHCO3} (6.4) none
+- {CN−} or amine + acid: protonated, no nucleophile. Use a tosylate
+- ROH: weak base. {RO−}: stronger than {HO−}
+
+!sum One OH is acid, base and nucleophile. It leaves only as water, as sulfonate, or tied to P or S.
+
+# From alcohol to halide | Solomons 11.7–11.9 · HX, {PBr3} and {SOCl2}
+
+## How does HX replace the OH?
+- {H^+} goes on O, then {H2O} leaves
+- 3°, 2°, benzylic, allylic: S_N1, cation first. 1°: S_N2, its cation is too unstable
+- Alcohols: 3° > 2° > 1°. 3° + cold concentrated HCl: minutes
+- Acids: HI > HBr > HCl, {Cl−} is the weakest nucleophile
+- HCl + 1° or 2° needs {ZnCl2}: Lewis acid on O → better leaving group
+!draw CC(C)(C)[OH2+]{lp 4:1} ->{slow | − H2O} C[C+](C)C + [Cl-]{lp 0:4} ->{fast} CC(C)(C)Cl | 0:1-4>0:4 2:0>1:1
+!draw [Br-]{lp 0:4} + CCC[OH2+]{lp 3:1} -> BrCCC + O{lp 0:2} | 0:0>1:2 1:2-3>1:3
+
+## What goes wrong with HBr?
+- Cation → rearrangement and racemization
+### Example: 3-Methyl-2-butanol + HBr
+- H moves, 2° → 3° cation: no 2-bromo-3-methylbutane
+- Neopentyl alcohol (1°): {CH3} moves while {H2O} leaves → 2-bromo-2-methylbutane, very slow
+!draw CC(C)([H])[CH+]C{2°} ->{H shift} C[C+](C)CC{3°} ->{Br^−} CC(C)(Br)CC | 0:1-3>0:4
+
+## How does {PBr3} avoid the cation?
+1. O attacks P, {Br−} leaves → {O^+}–P, excellent leaving group
+2. The same {Br−} attacks C from behind: S_N2 → **inversion**
+- For 1° and 2°, below 0 °C, no rearrangement
+- {HOPBr2} does it twice more → one {PBr3} for three ROH
+!draw CC[C@@H](C)O{lp 4:2} + Br[PBr2] -> CC[C@@H](C)[OHPBr2+] + [Br-]{lp 0:4} | 0:4>1:1 1:0-1>1:0
+!draw [Br-]{lp 0:4} + CC[C@@H](C)[OHPBr2+] -> CC[C@H](C)Br{Inverted} + O[PBr2] | 0:0>1:2 1:2-4>1:4
+
+## And {SOCl2} with pyridine?
+1. O attacks S, {Cl−} leaves → **chlorosulfite**
+2. {Cl−} attacks C from behind → inversion
+- {SO2} escapes, pyridine catches HCl → no way back, clean product
+!draw CC[C@@H](C)O{lp 4:2} + ClS(=O)Cl -> CC[C@@H](C)[OSOCl]{A chlorosulfite} | 0:4>1:1 1:0-1>1:0
+!draw [Cl-]{lp 0:4} + CC[C@@H](C)[OSOCl] ->{− SO2 | − Cl^−} CC[C@H](C)Cl{Inverted} | 0:0>1:2 1:2-4>1:4
+
+## Which reagent for which alcohol?
+!copy
+| Alcohol | Best way to R–Br | Best way to R–Cl |
+|---|---|---|
+| Tertiary | HBr | HCl |
+| Secondary, primary | {PBr3} | {SOCl2}, pyridine |
+- 3°: no S_N2, so never {PBr3} or {SOCl2}
+- {PBr3}: 1° faster than 2° (crowding). HBr: 2° faster than 1° (cation)
+
+## {SOCl2} without pyridine? | Honors
+- In ether or dioxane HCl escapes as a gas → no free {Cl−}
+- C–O stretches → tight ion pair, {ClSO2−} in front → Cl comes from the front: **S_Ni**, **retention**
+- Best at benzylic C: stable cation
+!draw C[C@H]([Ph])[OSOCl] ->{slow} C[CH+][Ph]{Ion pair, front side} + [OSOCl-] ->{− SO2} C[C@H]([Ph])Cl{Retention}
+
+## A gentle modern way? | Honors
+- **Appel reaction**: {Ph3P} + {CBr4} (or {CCl4}, or {I2} + imidazole), neutral, room temperature: inversion
+- New P=O bond (≈ 130 kcal/mol) drives it. Acid-sensitive molecules survive
+!draw CC[C@@H](C)O ->{Ph3P, CBr4} CC[C@H](C)Br{Inverted} + O=[PPh3]
+
+## Don't mix up
+- {HO−} never leaves: first H, P or S must sit on O
+- Step 1 (at P or S) leaves C–O alone. Only step 2 (at C) inverts
+- O, Cl, Br all outrank C → inversion turns *R* into *S*
+
+!sum 1° and 2°: {PBr3} or {SOCl2} with pyridine, S_N2, inversion. 3°: HX, through a cation.
+
+# Tosylates and their relatives | Solomons 11.10–11.11 · A leaving group made to order
+
+## How does OH become a good leaving group?
+- Sulfonic acids are very strong acids → their anions are very weak bases → they leave gladly
+- O attacks S, {Cl−} leaves → **sulfonate ester**. Pyridine takes up the HCl
+!draw CC(C)O{lp 3:2} + CS(=O)(=O)Cl ->{pyridine} CC(C)OS(C)(=O)=O{A mesylate} | 0:3>1:1 1:1-4>1:4
+!copy
+| Ester | Made with | How it leaves |
+|---|---|---|
+| Tosylate, OTs | TsCl, {CH3C6H4SO2Cl} | Well |
+| Mesylate, OMs | MsCl, {CH3SO2Cl} | Well |
+| Triflate, OTf | {Tf2O}, {(CF3SO2)2O} | 10^4–10^5 times faster: three F spread the charge |
+
+## What happens to the configuration?
+- Step 1, make the ester: O–H breaks, not C–O → **retention**
+- Step 2, S_N2 with {CN−}, {N3−}, {RS−} …: attack from behind → **inversion**
+!draw CC[C@@H](C)O{(R)} ->{TsCl | pyridine} CC[C@@H](C)[OTs]{(R): retention} ->{NaN3 | DMF} CC[C@H](C)[N3]{(S): inversion}
+- A tosylate behaves like a very good bromide. Strong base → E2, bulky base → less substituted alkene
+### Example: Both azides from (*R*)-2-octanol
+- One inversion: TsCl, then {NaN3} → *S*
+- Two inversions: {PBr3}, then {NaN3} → *R*
+
+## An alkene without a cation?
+- Hot {H2SO4} makes a cation → rearranges, destroys sensitive molecules. Mild: {POCl3} in pyridine, 0 °C
+1. O attacks P → –{OPOCl2}, a very good leaving group
+2. Pyridine takes the H on the next carbon, the group leaves at the same moment: E2
+!draw CC1(CCCCC1)O ->{POCl3 | pyridine, 0 °C} CC1=CCCCC1
+- So H and leaving group *anti*, on a ring both axial → this decides which alkene can form
+
+## Inversion in one flask? | Honors
+- **Mitsunobu reaction**: ROH + acid H–Nu (p*K*_a below 11–13), {Ph3P}, DEAD (diethyl azodicarboxylate), room temperature
+1. {Ph3P} adds to DEAD and takes the H of the acid
+2. O of the alcohol attacks P → –{OPPh3^+}, one of the best leaving groups
+3. {RCO2^−} attacks C from behind: S_N2. {Ph3P=O} leaves
+!draw CCC(C)O ->{Ph3P, DEAD} CCC(C)[OPPh3+] ->{RCO2^−} CCC(C)OC(=O)[R]{Inverted}
+- Driving force: the P=O bond. DEAD takes up the two H
+### Example: *Trans*- to *cis*-4-methylcyclohexanol
+- {PhCO2H}, {Ph3P}, DEAD → *cis* ester. Then NaOH: breaks at C=O, not at the ring → *cis* alcohol
+
+## Don't mix up
+- Making the tosylate inverts nothing: a wedge stays a wedge
+- Tertiary alcohol + TsCl: still no S_N2, only E2 or E1
+- Tosylate + cyanide needs no acid
+- {POCl3}: first the *anti* rule, then Zaitsev
+
+!sum Making the sulfonate keeps the center, each S_N2 turns it over. One turn inverts, two restore.
+
+# Making ethers | Solomons 11.12 · Williamson, and which half to choose
+
+## How does the Williamson synthesis work?
+- Alkoxide + halide or tosylate → ether, by S_N2
+- Every R–O–R′ can be cut on two sides. Alkoxide = strong base → crowded halide gives E2 instead
+!copy O from the crowded side, halide {CH3} or 1°
+- 2° halide: poor. Vinyl, aryl halide: nothing, no S_N2 at *sp*^2 C
+!draw CC(C)(C)[O-]{lp 4:3} + CI{lp 1:3} -> CC(C)(C)OC{Works} + [I-]{lp 0:4} | 0:4>1:0 1:0-1>1:1
+!draw C[O-]{lp 1:3} + [H]CC(C)(C)Br -> CO + C=C(C)C{Only E2} | 0:1>1:0 1:0-1>1:1-2 1:2-5>1:5
+### Example: Benzyl isopropyl ether
+- 2-Propanol + NaH, then {C6H5CH2Br}. Not benzyl alkoxide + 2-bromopropane: 2°, much E2
+
+## And aryl ethers?
+- Phenol (p*K*_a 10) is acidic enough for NaOH → phenoxide
+- Always cut on the alkyl side
+
+!draw Oc1ccccc1 ->{NaOH} [O-]c1ccccc1 ->{CH3CH2Br} CCOc1ccccc1
+
+## Two alcohols and acid?
+- 1° ROH + {H2SO4}. 140 °C: ROH attacks {ROH2+} (S_N2) → ether. 180 °C: alkene
+- Good for diethyl ether in industry. But 2°, 3° → alkene, two different ROH → three ethers
+- Exception: *tert*-butyl alcohol + 1° ROH → *tert*-butyl ether. One makes the cation, the other adds
+!draw CCO ->{H2SO4 | 140 °C} CCOCC
+!draw CCO ->{H2SO4 | 180 °C} C=C
+
+## From an alkene?
+- **Alkoxymercuration**: Hg(II) salt in an alcohol, then {NaBH4}. Markovnikov, no rearrangement
+- With {CH3OH} + {H2SO4} here: 2° cation → {CH3} shifts
+- Isobutylene + acid + 1° ROH → *tert*-butyl ether, protects the OH (section 6)
+
+!draw CC(C)(C)C=C ->{1. Hg(O2CCF3)2, CH3OH / 2. NaBH4} CC(C)(C)C(C)OC
+
+## Which ring closes fastest?
+- Alkoxide and leaving group in one molecule → ring
+!draw [O-]CCCCBr{lp 0:3} -> C1CCOC1 + [Br-]{lp 0:4} | 0:0>0:4 0:4-5>0:5
+- Long chain: its ends rarely meet (**entropy**). Small ring: **strain**
+!copy 5 > 6 > the rest
+- 5 closes a million times faster than 8
+- Large rings: very high dilution, so that different molecules do not meet
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="170" viewBox="0 0 300 170" role="img" aria-label="Relative speed of ring closure against ring size, logarithmic: five is fastest, then six; eight to eleven are slowest" font-size="14" fill="var(--ink)">
+<path d="M50 130L290 130" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M296 130L289 133L289 127Z" fill="var(--ink)"/><path d="M50 130L50 22" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 16L53 23L47 23Z" fill="var(--ink)"/><text x="50" y="11" text-anchor="middle">Relative speed</text><path d="M63.9 130L63.9 134" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="63.9" y="147" fill="var(--muted)" text-anchor="middle" font-size="12.5">3</text><path d="M77.8 130L77.8 134" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="77.8" y="147" fill="var(--muted)" text-anchor="middle" font-size="12.5">4</text><path d="M91.6 130L91.6 134" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="91.6" y="147" fill="var(--muted)" text-anchor="middle" font-size="12.5">5</text><path d="M105.5 130L105.5 134" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="105.5" y="147" fill="var(--muted)" text-anchor="middle" font-size="12.5">6</text><path d="M133.3 130L133.3 134" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="133.3" y="147" fill="var(--muted)" text-anchor="middle" font-size="12.5">8</text><path d="M161.1 130L161.1 134" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="161.1" y="147" fill="var(--muted)" text-anchor="middle" font-size="12.5">10</text><path d="M188.8 130L188.8 134" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="188.8" y="147" fill="var(--muted)" text-anchor="middle" font-size="12.5">12</text><path d="M216.6 130L216.6 134" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="216.6" y="147" fill="var(--muted)" text-anchor="middle" font-size="12.5">14</text><path d="M244.4 130L244.4 134" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="244.4" y="147" fill="var(--muted)" text-anchor="middle" font-size="12.5">16</text><path d="M272.1 130L272.1 134" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="272.1" y="147" fill="var(--muted)" text-anchor="middle" font-size="12.5">18</text><path d="M46 122.9L50 122.9" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="43" y="127.4" fill="var(--muted)" text-anchor="end" font-size="12.5">1</text><path d="M46 94.4L50 94.4" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="43" y="98.9" fill="var(--muted)" text-anchor="end" font-size="12.5">10<tspan dy="-0.50em" font-size="75%">2</tspan></text><path d="M46 65.9L50 65.9" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="43" y="70.4" fill="var(--muted)" text-anchor="end" font-size="12.5">10<tspan dy="-0.50em" font-size="75%">4</tspan></text><path d="M46 37.4L50 37.4" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="43" y="41.9" fill="var(--muted)" text-anchor="end" font-size="12.5">10<tspan dy="-0.50em" font-size="75%">6</tspan></text>
+<path d="M63.9 103.8L77.8 69.7L91.6 34.8L105.5 62.6L119.4 94.5L133.3 122.9L147.2 122.2L161.1 115.3L174.9 109.6L188.8 108.2L216.6 99.8L244.4 98.4L272.1 98.5" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="63.9" cy="103.8" r="3" fill="var(--move)"/><circle cx="77.8" cy="69.7" r="3" fill="var(--move)"/><circle cx="91.6" cy="34.8" r="3" fill="var(--move)"/><circle cx="105.5" cy="62.6" r="3" fill="var(--move)"/><circle cx="119.4" cy="94.5" r="3" fill="var(--move)"/><circle cx="133.3" cy="122.9" r="3" fill="var(--move)"/><circle cx="147.2" cy="122.2" r="3" fill="var(--move)"/><circle cx="161.1" cy="115.3" r="3" fill="var(--move)"/><circle cx="174.9" cy="109.6" r="3" fill="var(--move)"/><circle cx="188.8" cy="108.2" r="3" fill="var(--move)"/><circle cx="216.6" cy="99.8" r="3" fill="var(--move)"/><circle cx="244.4" cy="98.4" r="3" fill="var(--move)"/><circle cx="272.1" cy="98.5" r="3" fill="var(--move)"/>
+<text x="101.6" y="38.8" fill="var(--move)">Five wins</text>
+<text x="188.8" y="87.3" fill="var(--muted)" text-anchor="middle">8–11: H atoms collide</text>
+<text x="168" y="164" fill="var(--muted)" text-anchor="middle">Ring size</text>
+</svg>
+
+### Example: 5-Bromo-1-pentanol + NaH
+- Dilute → tetrahydropyran. Concentrated → chains
+
+## When can it not close? | Honors
+- **Baldwin's rules**: S_N2 (*tet*) needs Nu, C and leaving group in line (180°)
+- ***Exo***: leaving group outside the new ring → 3- to 7-*exo-tet* all work
+- ***Endo***: inside → 5- and 6-*endo-tet* impossible, they run between two molecules (Eschenmoser)
+- At C=C or C=O (*trig*, ≈ 107°): 5-*exo* good, 5-*endo* bad
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="128" viewBox="0 0 300 128" role="img" aria-label="Exo: nucleophile, carbon and leaving group X lie on one line, X is outside the new ring. Endo: X is a member of the ring, the line of 180 degrees is impossible" font-size="14" fill="var(--ink)">
+<path d="M70.9 34.5L87.1 46.2" fill="none" stroke="var(--arrow)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M101.6 56.8L117.8 68.5" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M53.1 34.5L29.7 51.5" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M29.7 51.5L42 89.5L82 89.5" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M82 89.5L91.6 60.1" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="62" y="33" fill="var(--arrow)" text-anchor="middle">Nu</text>
+<text x="94.3" y="56.5" fill="var(--ink)" text-anchor="middle">C</text>
+<text x="125.1" y="78.8" fill="var(--move)" text-anchor="middle">X</text>
+<text x="72" y="121" text-anchor="middle"><tspan font-style="italic">Exo</tspan>: 180° works</text>
+<path d="M204.1 39.5L216.2 32.5" fill="none" stroke="var(--arrow)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M231.8 32.5L245.7 40.5" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M253.4 54L253.4 79" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M253.4 79L224 96L194.6 79" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M194.6 79L194.6 54" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="194.6" y="50" fill="var(--arrow)" text-anchor="middle">Nu</text>
+<text x="224" y="33" fill="var(--ink)" text-anchor="middle">C</text>
+<text x="253.4" y="50" fill="var(--move)" text-anchor="middle">X</text>
+<text x="224" y="121" text-anchor="middle"><tspan font-style="italic">Endo</tspan>: never 180°</text>
+</svg>
+
+### Example: 4-Chlorocyclohexanol + strong base
+- *Trans*: O reaches the back of C–Cl in the boat → bicyclic ether. *Cis*: same face → alkene
+
+## Don't mix up
+- Neutral ROH + RX is no Williamson: weak nucleophile, make the alkoxide first
+- OH and halide in one molecule: base closes the ring before anything else
+- The curve is for lactones. Ethers: epoxides form well (ends are neighbors), oxetanes slowly
+
+!sum Williamson: O from the crowded side, {CH3} or 1° halide from the other. Five-membered rings close fastest.
+
+# Breaking ethers, and protecting groups | Solomons 11.12E–F, 11.13 · Putting an OH to sleep
+
+## How do I break an ether?
+- Ethers survive bases, nucleophiles, oxidants, reductants → good solvents
+- Only hot concentrated HBr or HI breaks them ({Cl−} is too weak)
+1. O takes {H^+}: {RO−} would never leave
+2. {Br−} attacks from behind, ROH leaves
+- Excess HBr: ROH → RBr
+!draw CCOCC{lp 2:2} + [H]Br{lp 1:3} -> CC[OH+]CC{lp 2:1} + [Br-]{lp 0:4} | 0:2>1:0 1:0-1>1:1
+!draw [Br-]{lp 0:4} + CC[OH+]CC{lp 2:1} -> CCBr + CCO | 0:0>1:1 1:1-2>1:2
+
+## Which C–O bond breaks?
+!copy
+| Carbon | What happens |
+|---|---|
+| {CH3}, 1° | S_N2 at the less crowded C |
+| 3°, benzylic, allylic | S_N1, first, even in mild acid |
+| Aryl | Never (*sp*^2 C) → phenol |
+
+!draw COc1ccccc1 ->{HI (conc.) | heat} CI + Oc1ccccc1
+
+### Example: Excess hot HBr
+- {(CH3)3COCH2CH3}: *tert*-butyl cation, then ethanol by S_N2 → two bromides
+- THF → 1,4-dibromobutane
+- Cold {CF3CO2H} breaks *tert*-butyl phenyl ether (cation), not anisole
+
+## Why hide an OH?
+- Alkynide (p*K*_a 25) or RMgX takes the H of OH (16) before it attacks a carbon
+- **Protecting group**: easy on, survives the reaction, easy off
+- Costs two steps → only if needed
+
+## How does a silyl ether work?
+- On: TBSCl (*tert*-butyldimethylsilyl chloride) + imidazole. 1° OH first, 2° slowly, 3° hardly
+- Off: {F−} ({Bu4N^+ F^−}) attacks only Si. Si–F (135–140 kcal/mol) beats Si–O (110)
+- Si has room: large atom, long bonds, five bonds for a moment
+!draw OCCCBr ->{TBSCl | imidazole} [OTBS]CCCBr
+!draw [OTBS]CCCBr ->{1. CH3C≡C^− / 2. F^−} OCCCC#CC
+
+## Which cover has which key? | Honors
+!copy
+| Group | On with | Off with | Survives |
+|---|---|---|---|
+| TBS, –{Si(CH3)2C(CH3)3} | TBSCl, imidazole | {F−}, or acid | Bases, RMgX, oxidants |
+| Benzyl, –{CH2C6H5} (Bn) | NaH, BnBr | {H2}, Pd/C | Acids, bases, RMgX, {F−} |
+| THP | Dihydropyran, acid | Acid and water | Bases, RMgX, {F−} |
+| MOM, –{CH2OCH3} | {CH3OCH2Cl}, base | Strong acid | Bases, RMgX, {F−}, {H2} |
+| *tert*-Butyl | Isobutylene, acid | Strong acid | Bases, RMgX |
+| Acetyl, –{COCH3} | {Ac2O}, pyridine | {K2CO3}, {CH3OH} | Mild acids, {H2}, oxidants |
+- **Orthogonal**: each comes off alone, like TBS and benzyl
+- THP, MOM = **acetals**: two O on one C → acid opens them easily
+### Example: Oxidize only the 2° OH
+!draw OCCC(O)CC ->{TBSCl | imidazole} [OTBS]CCC(O)CC ->{1. PCC / 2. F^−} OCCC(=O)CC
+
+## Don't mix up
+- NaBr or NaOH breaks no ether: it takes strong acid
+- Anisole + more HBr stops at phenol, no bromobenzene
+- {Cl−} opens no silyl ether, only {F−} or acid
+
+!sum Hot HBr or HI breaks an ether. A silyl ether hides an OH until {F−} opens it.
+
+# Making epoxides | Solomons 11.14 · One oxygen, one step, both faces known
+
+## How does a peracid make an epoxide?
+- **Epoxide** (oxirane): three-membered ring with one O
+- **Peroxy acid** {RCO3H}: has one O too many and gives it away. Usual: **mCPBA**, *m*-chloroperoxybenzoic acid
+- One step, the peracid lies above the C=C, four arrows:
+1. π electrons attack the outer O
+2. O–O breaks → new C=O
+3. Old C=O takes the H
+4. O–H electrons close the ring
+
+!draw C/C=C\C{rot 90} + CC1=O~[H]OO1{flip x} -> C[C@H]1O[C@H]1C{Cis stays cis} + CC(=O)O | 0:1-2>1:4 1:4-5>1:1-5 1:1-2>1:3 1:3-4>0:2
+
+## What happens to the shape?
+- No intermediate → nothing rotates → *cis* stays *cis*, *trans* stays *trans*: **stereospecific**
+- O comes from above or below → racemate, or *meso* (from (*Z*)-3-hexene)
+
+!draw C/C=C/C{Trans} ->{mCPBA} C[C@H]1O[C@@H]1C{Trans, racemic}
+
+## Which C=C reacts first?
+- Peracid = electrophile → electron-rich first: tetra- > tri- > di- > monosubstituted
+- With 1 equivalent only the richer C=C reacts
+- C=C next to C=O is poor in electrons → take {H2O2}, NaOH (Chapter 19)
+
+!draw CC1=CCC(C(C)=C)CC1{Limonene} ->{mCPBA (1 equiv)} CC12CCC(C(C)=C)CC1O2
+
+## And from a halohydrin?
+- {Br2}, {H2O} → *trans* bromohydrin. NaOH → {O−} pushes {Br−} out from behind, S_N2 inside the molecule
+- *Trans* → O and Br can stand anti, both axial
+!draw C1CCCC=C1 ->{1. Br2, H2O / 2. NaOH} [O-][C@H]1CCCC[C@@H]1Br{Trans; lp 0:3} ->{− Br^−} C1CC[C@H]2O[C@H]2C1 | 1:0>1:6 1:6-7>1:7
+- Br takes the free face, O the other one → the **opposite** epoxide to mCPBA
+<svg xmlns="http://www.w3.org/2000/svg" width="410" height="118" viewBox="0 0 410 118" role="img" aria-label="Alkene with a large group on top: mCPBA puts O below, bromine and water followed by NaOH puts O on top" font-size="14" fill="var(--ink)">
+<path d="M14 58L40 58" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M22 58L22 42" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="22" cy="30" r="12" fill="var(--muted)" fill-opacity="0.18" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M40 58L84 58" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M42 58L52 75" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M68 58L58 75" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="55" y="86" fill="var(--move)" text-anchor="middle">O</text>
+<path d="M146 58L99 58" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M92 58L100 54.6L100 61.4Z" fill="var(--move)"/>
+<text x="119" y="50" fill="var(--ink)" text-anchor="middle" font-size="12">mCPBA</text>
+<path d="M160 58L186 58" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M168 58L168 42" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="168" cy="30" r="12" fill="var(--muted)" fill-opacity="0.18" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M186 56L216 56" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M186 60.5L216 60.5" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M216 58L230 58" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="192" y="15" fill="var(--muted)" text-anchor="middle" font-size="12">Large group</text>
+<path d="M240 58L299 58" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M306 58L298 61.4L298 54.6Z" fill="var(--move)"/>
+<text x="273" y="50" fill="var(--ink)" text-anchor="middle" font-size="12">Br<tspan dy="0.28em" font-size="75%">2</tspan><tspan dy="-0.21em">, H</tspan><tspan dy="0.28em" font-size="75%">2</tspan><tspan dy="-0.21em">O</tspan></text>
+<text x="273" y="74" fill="var(--ink)" text-anchor="middle" font-size="12">then NaOH</text>
+<path d="M318 58L344 58" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M326 58L326 42" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="326" cy="30" r="12" fill="var(--muted)" fill-opacity="0.18" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M344 58L388 58" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M346 58L356 41" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M372 58L362 41" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="359" y="40" fill="var(--move)" text-anchor="middle">O</text>
+<text x="54" y="110" text-anchor="middle">O on the free face</text>
+<text x="336" y="110" text-anchor="middle">O on the crowded face</text>
+</svg>
+
+## Can an OH lead the reagent? | Honors
+- **Directing group**: an allylic OH holds the peracid by a hydrogen bond → O on the side of the OH (Henbest)
+- Cover the OH (OTBS) → O on the opposite face
+
+!draw O[C@@H]1CCCC=C1 ->{mCPBA} O[C@@H]1CCC[C@@H]2O[C@H]12{O and OH on the same side}
+
+## How do I get one enantiomer?
+- **Sharpless epoxidation**: allylic alcohol + *t*-BuOOH (gives O), {Ti(O^iPr)4}, one enantiomer of diethyl **tartrate**
+- Ti holds all of them → chiral pocket → O reaches only one face
+- Only the C=C next to CHOH reacts. Same face for every 1° allylic alcohol, whatever else hangs on it
+!copy C=C upright, {CH2OH} lower right: D-(−) in front, L-(+) behind
+<svg xmlns="http://www.w3.org/2000/svg" width="280" height="142" viewBox="0 0 280 142" role="img" aria-label="Double bond drawn upright with CH2OH at the lower right: D-(-)-tartrate puts O in front, L-(+)-tartrate behind" font-size="14" fill="var(--ink)">
+<path d="M66 48L66 92" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M71 48L71 92" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M68 48L48 33" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M69 48L89 33" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M68 92L48 107" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M69 92L89 107" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="40" y="32" text-anchor="middle">R</text>
+<text x="98" y="32" text-anchor="middle">R′</text>
+<text x="39" y="120" text-anchor="middle">R″</text>
+<text x="84" y="122" fill="var(--move)">CH<tspan dy="0.28em" font-size="75%">2</tspan><tspan dy="-0.21em">OH</tspan></text>
+<text x="150" y="56" fill="var(--arrow)">D-(−): O in front</text>
+<text x="150" y="90" fill="var(--kaki)">L-(+): O behind</text>
+</svg>
+
+!draw CCC/C=C/CO ->{t-BuOOH, Ti(OiPr)4 | L-(+)-tartrate} CCC[C@@H]1O[C@H]1CO{(2S,3S), ee above 95%}
+
+## Which other sources of O? | Honors
+DMDO :: Dimethyldioxirane, ring with two O, gives one, leaves as acetone. Neutral → acid-sensitive epoxides survive
+Jacobsen's catalyst :: Mn complex + bleach → one enantiomer from simple *cis* alkenes, no OH needed
+{O2}, Ag, 250 °C :: Ethylene oxide in industry
+
+## Don't mix up
+- One shape is not one enantiomer: with mCPBA write "racemic" (or *meso*)
+- *Cis* halohydrin + NaOH: no epoxide, O cannot reach the back
+- Sharpless on an ordinary alkene: does not work, it needs the allylic OH
+
+!sum The alkene keeps its shape. mCPBA takes the free face, the halohydrin the other, tartrate gives one enantiomer.
+
+# Opening epoxides | Solomons 11.15–11.16 · Which carbon is attacked?
+
+## Why does an epoxide open so easily?
+- Angles 60° instead of 109° → strain. Opening releases ≈ 27 kcal/mol
+- So even an alkoxide leaves: bases open it too
+
+## Which carbon is attacked?
+!copy
+| | Strong Nu, no acid | Weak Nu + acid |
+|---|---|---|
+| Carbon | Less substituted | More substituted |
+| Reason | Room, plain S_N2 | Positive charge |
+| Direction | From behind | From behind |
+| With | {CH3ONa}, {NH3}, NaCN | {H3O+}, {CH3OH}/{H^+}, HBr |
+
+!draw C[O-]{lp 1:3} + C1OC1(C)C -> COCC(C)(C)[O-]{Base: less substituted C} | 0:1>1:0 1:0-1>1:1
+!draw CO{lp 1:2} + C1[OH+]C1(C)C -> C[OH+]C(C)(C)CO{Acid: more substituted C} | 0:1>1:2 1:1-2>1:1
+
+- Strong Nu, also: {HO−}, {RS−}, amines, {N3−}, alkynides, RMgX, {LiAlH4}. The alkoxide then takes H from the solvent
+
+## Why the crowded carbon in acid?
+- {H^+} on O → both C–O bonds stretch, most at the C that bears the charge better
+- Place as in S_N1, direction as in S_N2. No free cation, C–O still holds a little: like bromonium + water
+- Clear with a 3° or benzylic C. Only 1° and 2° → mixtures. Both C alike → same product as in base
+### Example: One epoxide, two products
+- Base: {CH3O−} on the CH. Acid: {CH3OH} on the C with {CH3}. Both times *trans*
+!draw C[C@]12CCCC[C@H]1O2 ->{CH3ONa | CH3OH} C[C@]1(O)CCCC[C@@H]1OC // Base
+!draw C[C@]12CCCC[C@H]1O2 ->{H2SO4 (cat.) | CH3OH} C[C@@]1(OC)CCCC[C@H]1O // Acid
+
+## How do I make both diols?
+- Epoxide + water, with acid or base: the OH come from opposite faces, *anti*. {OsO4}: *syn*
+!copy
+| Alkene | *Syn* ({OsO4}) | *Anti* (mCPBA, then {H3O+}) |
+|---|---|---|
+| *cis*-2-Butene | *Meso* | Racemate |
+| *trans*-2-Butene | Racemate | *Meso* |
+
+!draw C1CCCC=C1 ->{mCPBA} C1CC[C@H]2O[C@H]2C1 ->{H3O^+} O[C@H]1CCCC[C@@H]1O{Trans, racemic}
+!draw C1CCCC=C1 ->{1. OsO4 / 2. NaHSO3} O[C@H]1CCCC[C@H]1O{Cis, meso}
+
+## Which carbon in a locked ring? | Honors
+- **Fürst–Plattner rule**: Nu and leaving O are 180° apart → both axial. The other way ends in a twist-boat (+5 kcal/mol)
+1. Draw the chair, locking group equatorial
+2. The epoxide O is axial on one C: there it stays
+3. Nu attacks the other C from the opposite side
+!draw chair 1u=OH* 2d=Nu* 4u=C(CH3)3 // Epoxide *cis* to *tert*-butyl: attack at C2
+!draw chair 1u=Nu* 2d=OH* 4u=C(CH3)3 // Epoxide *trans* to *tert*-butyl: attack at C1
+- Not locked → ring flips afterwards, both equatorial. Always *trans*
+
+## Can an epoxide wander? | Honors
+- **Payne rearrangement**: OH on the next C. In base its {O−} attacks from behind → new epoxide, the old O is now {O−}
+- Equilibrium. {C6H5S−} gives only one product: at the {CH2} of the second epoxide, least crowded
+- The product shows which epoxide reacts faster, not which there is more of (Curtin–Hammett)
+
+!draw OC[C@@H]1O[C@H]1C{(2S,3S)} ->{NaOH | H2O} C[C@H](O)[C@H]1CO1{Center C2 inverted}
+
+## Where do I meet epoxides?
+PEG :: Poly(ethylene glycol). Ethylene oxide + a little {HO−}: each new {RO−} opens the next ring. Creams, laxatives, mRNA vaccines
+Epoxy glue :: Molecule with two epoxides + diamine: each N–H opens one → giant net
+Benzo[*a*]pyrene :: From smoke. The body puts an epoxide on it, N of DNA opens it → damage. Glutathione, a thiol, opens it first
+
+## Don't mix up
+- Strong nucleophile: never at the crowded C, even if a cation there would be good
+- Acid: no free 3° cation, so still *trans*
+- In base no {ROH2+} and no protonated epoxide, in acid no {RO−}
+
+!sum Base: the less substituted carbon. Acid: the more substituted one. Both from behind, *trans* on a ring.
+
+# Neighbors that help, and skeletons that move | Honors · Solomons problems 11.48, 11.50 and 11.59
+
+## Why retention instead of inversion? | Honors
+- 3-Bromo-2-butanol + HBr (Winstein, 1939): Br replaces OH with retention. One diastereomer → only *meso*, the other → only racemate
+1. The Br next door attacks from behind, {H2O} leaves → bromonium ion
+2. {Br−} opens it, again from behind
+- Two inversions = retention: **neighboring group participation**
+!draw C[C@H](Br)[C@@H](C)[OH2+]{lp 2:3} ->{− H2O} C[C@@H]1[Br+][C@H]1C{lp 2:2} | 0:2>0:3 0:3-5>0:5 // First inversion
+!draw [Br-]{lp 0:4} + C[C@@H]1[Br+][C@H]1C -> C[C@H](Br)[C@@H](C)Br | 0:0>1:3 1:3-2>1:2 // Second inversion
+
+## How do I recognize it? | Honors
+- Retention where S_N2 should invert
+- Speed: the neighbor is always there
+- Scrambling: the bridged ion opens at two carbons → Nu may end on the other one
+
+## Who can help? | Honors
+- Lone pair, two or three bonds away: S, N, {O−}, I, Br, carboxylate, ester O. Also a benzene ring or C=C
+- S is best, through an **episulfonium ion**: reacts ≈ 10^4 times faster than with O
+
+!draw CCSCCCl{lp 2:2} ->{fast} CC[S+]1CC1{lp 2:1} ->{H_2O} CCSCCO | 0:2>0:4 0:4-5>0:5
+
+- Mustard gas {ClCH2CH2SCH2CH2Cl}: two such arms, alkylates DNA. With N: nitrogen mustards, first cancer drug
+### Example: Chlorohydrin + NaOH → diol with retention
+- {O−} pushes {Cl−} out, {HO−} opens the epoxide: two inversions
+
+!draw C[C@H](O)[C@@H](C)Cl ->{NaOH} C[C@@H]1O[C@H]1C{Epoxide} ->{HO^−, H2O} C[C@H](O)[C@@H](C)O
+
+## What is the pinacol rearrangement? | Honors
+- 1,2-Diol + acid → ketone with a new skeleton, no alkene (aldehyde if H moves from {CH2OH})
+1. {H2O} leaves → 3° cation
+2. {CH3} moves over, a lone pair of O fills the gap: full octets, far better than 3°
+3. {H^+} leaves → C=O, very strong
+!draw CC(C)(O)C(C)(C)[OH2+]{lp 7:1} ->{− H2O} CC(C)(O)[C+](C)C{3° cation} | 0:4-7>0:7
+!draw CC(C)(O)[C+](C)C{lp 3:2} ->{CH_3 shift} CC(=[OH+])C(C)(C)C{lp 2:1} ->{− H^+} CC(=O)C(C)(C)C{Pinacolone} | 0:1-0>0:4 0:3>0:1-3
+
+## Which OH leaves, which group moves? | Honors
+- The OH leaves that gives the better cation. A group on the *other* C moves in from behind
+!copy Aryl ≈ H > 3° alkyl > 2° > 1° > {CH3}
+### Example: A ring that grows
+- {H2O} leaves from the side chain, a ring bond moves: 5 → 6, strain gone
+- 4 → 5 frees ≈ 20 kcal/mol: then even a 2° OH leaves
+
+!draw OC1(CCCC1)C(C)(C)O ->{H2SO4} CC1(C)CCCCC1=O
+
+## Can I choose the skeleton? | Honors
+- **Semipinacol**: only one C can lose its group → same shift, mild, one direction
+- By a tosylate on the less crowded side, or nitrous acid on an amino alcohol
+
+## Don't mix up
+- Retention is not attack from the front: look for two inversions
+- Helper and leaving group must be anti: *trans*-2-bromocyclohexanol gets help, *cis* does not
+- The pinacol reaction does not stop at 3°: O makes a better cation
+
+!sum A neighbor attacks first: two inversions give retention. In a 1,2-diol with acid, a group moves and C=O forms.
+
+# Crown ethers, and oxygen’s cousin sulfur | Solomons 11.17, Special Topic F · Hosts, guests and thiols
+
+## What does a crown ether do?
+- **Crown ether**: large ring of –{CH2CH2O}– units, lone pairs inside hold a metal ion
+- 18-Crown-6 = 18 ring atoms, 6 O
+!copy 18-crown-6: {K+}. 15-crown-5: {Na+}. 12-crown-4: {Li+}
+- Greasy outside → salts dissolve in organic solvents. {KMnO4} colors benzene purple
+- The anion comes along **naked**: no water, no cation around it → more reactive
+- **Host–guest chemistry**: molecules recognize each other without a bond (Pedersen, Cram, Lehn)
+
+<svg xmlns="http://www.w3.org/2000/svg" width="230" height="190" viewBox="0 0 230 190" role="img" aria-label="18-crown-6 with a potassium ion in the middle, held by six oxygens" font-size="13" fill="var(--ink)"><path d="M123.3 26.5L141.7 18.7L165.1 32.2L167.6 52.1" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linejoin="round"/><text x="115" y="35" text-anchor="middle" font-size="14">O</text><path d="M115 46L115 72" fill="none" stroke="var(--arrow)" stroke-width="1.3" stroke-dasharray="3 3"/><path d="M175.9 66.4L191.8 78.5L191.8 105.5L175.9 117.6" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linejoin="round"/><text x="168.7" y="66" text-anchor="middle" font-size="14">O</text><path d="M154.8 69L132.3 82" fill="none" stroke="var(--arrow)" stroke-width="1.3" stroke-dasharray="3 3"/><path d="M167.6 131.9L165.1 151.8L141.7 165.3L123.3 157.5" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linejoin="round"/><text x="168.7" y="128" text-anchor="middle" font-size="14">O</text><path d="M154.8 115L132.3 102" fill="none" stroke="var(--arrow)" stroke-width="1.3" stroke-dasharray="3 3"/><path d="M106.7 157.5L88.3 165.3L64.9 151.8L62.4 131.9" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linejoin="round"/><text x="115" y="159" text-anchor="middle" font-size="14">O</text><path d="M115 138L115 112" fill="none" stroke="var(--arrow)" stroke-width="1.3" stroke-dasharray="3 3"/><path d="M54.1 117.6L38.2 105.5L38.2 78.5L54.1 66.4" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linejoin="round"/><text x="61.3" y="128" text-anchor="middle" font-size="14">O</text><path d="M75.2 115L97.7 102" fill="none" stroke="var(--arrow)" stroke-width="1.3" stroke-dasharray="3 3"/><path d="M62.4 52.1L64.9 32.2L88.3 18.7L106.7 26.5" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linejoin="round"/><text x="61.3" y="66" text-anchor="middle" font-size="14">O</text><path d="M75.2 69L97.7 82" fill="none" stroke="var(--arrow)" stroke-width="1.3" stroke-dasharray="3 3"/><circle cx="115" cy="92" r="16" fill="var(--arrow)" stroke="none" stroke-width="0" opacity="0.18"/><text x="115" y="97" text-anchor="middle" font-size="14" fill="var(--arrow)" font-weight="700">K<tspan dy="-5" font-size="10.4">+</tspan></text><text x="115" y="184" text-anchor="middle" font-size="12" fill="var(--muted)">18-Crown-6 with K<tspan dy="-4.3" font-size="8.9">+</tspan></text></svg>
+
+- KF hardly reacts with RBr. With 18-crown-6: S_N2
+!draw [R]Br ->{KF, 18-crown-6 | CH3CN} [R]F
+
+## How do ionophores kill bacteria?
+- Cells keep {K+} inside, {Na+} outside
+- **Ionophore** (valinomycin, nonactin): cage of O around {K+}, greasy outside → crosses the membrane → balance gone, cell dies
+
+## How does phase transfer work? | Honors
+- NaCN in water and RBr in toluene never meet
+- Greasy {Bu4N^+} takes {CN−} into toluene, naked and fast, and {Br−} back
+- **Phase-transfer catalysis**: cheap, needs no DMF
+<svg xmlns="http://www.w3.org/2000/svg" width="310" height="146" viewBox="0 0 310 146" role="img" aria-label="The ammonium cation carries cyanide up into toluene, where it replaces bromide, and carries bromide back into the water" font-size="14" fill="var(--ink)">
+<rect x="2" y="4" width="306" height="70" fill="var(--kaki)" fill-opacity="0.08" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="2" y="74" width="306" height="68" fill="var(--arrow)" fill-opacity="0.08" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="10" y="20" fill="var(--muted)" font-size="12">Toluene</text>
+<text x="10" y="136" fill="var(--muted)" font-size="12">Water</text>
+<text x="82" y="48" text-anchor="middle">Bu<tspan dy="0.28em" font-size="75%">4</tspan><tspan dy="-0.21em">N</tspan><tspan dy="-0.50em" font-size="75%">+</tspan><tspan dy="0.38em"> CN</tspan><tspan dy="-0.50em" font-size="75%">−</tspan></text>
+<text x="244" y="48" text-anchor="middle">Bu<tspan dy="0.28em" font-size="75%">4</tspan><tspan dy="-0.21em">N</tspan><tspan dy="-0.50em" font-size="75%">+</tspan><tspan dy="0.38em"> Br</tspan><tspan dy="-0.50em" font-size="75%">−</tspan></text>
+<path d="M128 43L191 43" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M198 43L190 46.4L190 39.6Z" fill="var(--move)"/>
+<text x="163" y="34" fill="var(--move)" text-anchor="middle" font-size="12">RBr → RCN</text>
+<path d="M244 58L244 93" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M244 100L240.6 92L247.4 92Z" fill="var(--move)"/>
+<path d="M82 100L82 65" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M82 58L85.4 66L78.6 66Z" fill="var(--move)"/>
+<path d="M216 112L117 112" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M110 112L118 108.6L118 115.4Z" fill="var(--move)"/>
+<text x="163" y="105" fill="var(--ink)" text-anchor="middle" font-size="12">− Br<tspan dy="-0.50em" font-size="75%">−</tspan><tspan dy="0.38em">, + CN</tspan><tspan dy="-0.50em" font-size="75%">−</tspan></text>
+</svg>
+
+## How is sulfur different? | Honors
+- S: longer bonds, larger and looser lone pairs
+!copy
+| | Alcohol, ether | Thiol, sulfide |
+|---|---|---|
+| Acidity | ROH 16 | **RSH 10** |
+| Nucleophile | RO^− strong base, some E2 | RS^− **better**, less basic |
+| Hydrogen bonds | Strong | Weak: thiols boil lower |
+| Oxidation | At carbon: C=O | **At sulfur**: S–S, S=O |
+- NaOH is enough → thiolate, S_N2 even at 2° C
+
+!draw CCS ->{NaOH} CC[S-]{lp 2:3} ->{(CH3)2CHBr} CCSC(C)C
+
+- RSH from RX: **thiourea**, then NaOH. {NaSH} would react twice
+
+## What does oxidation make? | Honors
+- RSH + {I2} or air → **disulfide** RS–SR (proteins, curls). Back: {LiAlH4} or Zn, acid
+- {R2S} + {H2O2} → **sulfoxide**. Two equivalents or mCPBA → **sulfone**
+- Sulfoxide with two different groups is chiral: S does not invert at room temperature
+- {R2S} + RX → **sulfonium salt** {R3S^+}: gives {CH3} away (*S*-adenosylmethionine), because {R2S} leaves gladly
+!draw CCS ->{I2} CCSSCC ->{Zn, H^+} CCS
+!draw CSC ->{H2O2} CS(C)=O{DMSO} ->{mCPBA} CS(C)(=O)=O{Dimethyl sulfone}
+
+## Don't mix up
+- A larger crown is not better: the hole must fit the ion
+- {RS−} is the weaker base but the better nucleophile: polarizable
+- Thiol + oxidant: disulfide, not C=S
+
+!sum A crown wraps the cation, so the anion works naked. Sulfur: more acidic, better nucleophile, oxidized at S.
+</script></main></div>
+</body>
+</html>

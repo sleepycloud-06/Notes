@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="en" data-seal="药">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chem 221, Chapter 9: Mass Spectra and Solving Structures (notebook)</title>
+<script src="../../assets/theme.js"></script>
+<link rel="stylesheet" href="../../assets/note.css">
+<script src="../../assets/note.js" defer></script>
+</head>
+<body>
+<div class="shell"><main><script type="text/note">
+---
+title: Mass Spectra and Solving Structures
+kicker: Chem 221 / 231 · Notebook · Chapter 9, part 2
+lead: The mass spectrum gives the formula and the pieces, IR and NMR name the groups, and a fixed order of steps joins them to one structure.
+---
+
+# Weighing a molecule | Solomons 9.9–9.11 · The molecular ion
+
+## How do you weigh a molecule?
+- **Mass spectrometry**, MS: charge the molecule, see how far a field bends its path
+1. **Electron impact**, EI: a fast electron knocks one *out* of the gas molecule → **molecular ion** M^{+•}
+2. Many M^{+•} break within a millionth of a second: cation (seen) + neutral piece (lost)
+3. A field bends light ions more than heavy ones
+4. A detector counts the ions of each *m*/*z*
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="160" viewBox="0 0 300 160" role="img" aria-label="Mass spectrometer: a fast electron hits the gas, a field bends light ions more than heavy ones, neutral pieces fly straight on" fill="var(--ink)">
+<text x="34" y="15" text-anchor="middle" font-size="13">Fast e<tspan dy="-4.3" font-size="9.5">−</tspan></text>
+<path d="M34,23 V46" fill="none" stroke="var(--move)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M30,39 L34,47 L38,39" fill="none" stroke="var(--move)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="6" y="52" width="56" height="30" rx="6" fill="none" stroke="var(--ink)" stroke-width="1.4"/>
+<text x="34" y="72" text-anchor="middle" font-size="13">M (gas)</text>
+<path d="M62,67 H100" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="100" y="34" width="58" height="68" rx="3" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="129" y="27" text-anchor="middle" font-size="13" fill="var(--muted)">Field</text>
+<path d="M100,67 H290" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="3 4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="226" y="59" text-anchor="middle" font-size="13" fill="var(--muted)">Neutral: lost</text>
+<path d="M100,67 C146,67 200,82 264,109" fill="none" stroke="var(--move)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M100,67 C134,68 172,96 207,146" fill="none" stroke="var(--move)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="250" y="90" text-anchor="middle" font-size="13">Heavy</text>
+<text x="160" y="126" text-anchor="middle" font-size="13">Light</text>
+<path d="M198,152 L276,101" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="262" y="141" text-anchor="middle" font-size="13">Detector</text>
+</svg>
+
+- Why they break: beam 70 eV ≈ 1600 kcal/mol, a bond costs about 90
+
+## Which electron goes?
+- The loosest: lone pair, then π, then σ
+- **Radical cation**: + charge *and* an unpaired electron. Draw both on N, O or S, else on C=C
+- Alkane: any σ bond → write [{C8H18}]^{+•}
+- Most breaks begin right beside the missing electron
+- Electron = 1/1800 H → M^{+•} as heavy as the molecule
+
+!draw CCO{lp 2:2} ->{− e^−} CC[OH+]{lp 2:1}
+
+## How do I read the spectrum?
+Across :: *m*/*z*, mass ÷ charge. *z* almost always 1 → read it as mass
+Up :: Number of ions, tallest peak = 100
+M^{+•} :: Right end = molar mass (only tiny isotope peaks beyond)
+**Base peak** :: Tallest: forms most easily or lives longest
+Fragment :: Gap to M = what was lost: 72 − 43 = 29, an ethyl radical
+- M^{+•} missing (all of it broke): alcohols, branched alkanes, *tert*-butyl. Heaviest peak is then a fragment → section 4
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="178" viewBox="0 0 300 178" role="img" aria-label="Mass spectrum of butanone: 29, base peak 43, 57, molecular ion 72; from 72 to 43 an ethyl radical of 29 is lost" fill="var(--ink)">
+<path d="M34,136 H288" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M34,136 V44" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M30,44 H34" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="26" y="48" text-anchor="end" font-size="11.5" fill="var(--muted)">100</text>
+<text x="26" y="140" text-anchor="end" font-size="11.5" fill="var(--muted)">0</text>
+<path d="M34,136 V141" fill="none" stroke="var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/><text x="34" y="154" text-anchor="middle" font-size="11.5" fill="var(--muted)">20</text>
+<path d="M116,136 V141" fill="none" stroke="var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/><text x="116" y="154" text-anchor="middle" font-size="11.5" fill="var(--muted)">40</text>
+<path d="M198,136 V141" fill="none" stroke="var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/><text x="198" y="154" text-anchor="middle" font-size="11.5" fill="var(--muted)">60</text>
+<path d="M280,136 V141" fill="none" stroke="var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/><text x="280" y="154" text-anchor="middle" font-size="11.5" fill="var(--muted)">80</text>
+<text x="161" y="171" text-anchor="middle" font-size="12.5" fill="var(--muted)"><tspan font-style="italic">m</tspan>/<tspan font-style="italic">z</tspan></text>
+<path d="M70.9,136 V118.5" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M128.3,136 V44" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M185.7,136 V129.6" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M247.2,136 V113.9" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="70.9" y="112.5" text-anchor="middle" font-size="13">29</text>
+<text x="128.3" y="38" text-anchor="middle" font-size="13">43</text>
+<text x="128.3" y="22" text-anchor="middle" font-size="13">Base peak</text>
+<text x="185.7" y="123.6" text-anchor="middle" font-size="13">57</text>
+<text x="247.2" y="107.9" text-anchor="middle" font-size="13">M<tspan dy="-4.3" font-size="9.5">+•</tspan></text>
+<text x="247.2" y="91.9" text-anchor="middle" font-size="13">72</text>
+<path d="M134.3,76 H247.2" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M141.3,80 L133.3,76 L141.3,72" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="189.8" y="69" text-anchor="middle" font-size="13" fill="var(--move)">− 29: ethyl</text>
+</svg>
+
+## Odd or even mass?
+!copy **Odd molar mass = odd number of N.** Even = 0, 2 or 4 N
+- H: mass 1, one bond. C, O: mass *and* bonds even → number of H even → M even
+- N: mass 14 but *three* bonds → one extra H each. Halogens count like H
+
+!draw CC(C)O{60: no N} + CC(C)N{59: one N} + NCCN{60: two N}
+
+- Fragment after loss of a radical: reversed, *odd* without N (43 from 72)
+- Even fragment → has N, or a whole molecule was lost (section 3)
+### Example: M = 73
+- 73 − 14 (N) = 59 = 4 C + 11 H → {C4H11N}. 11 H = 2 × 4 + 3 → no ring, no C=C
+- C=O in the IR → O instead of {CH4}: {C3H7NO}, like *N*,*N*-dimethylformamide
+
+## Why is the pattern always the same? | Honors
+- Ionizing costs 8–11 eV, the beam gives a few eV more
+- 1 eV = 23 kcal/mol → 4 eV extra = 92, more than a C–C bond
+- Spreads over all vibrations → wherever it hit, the easiest break wins, as in a hot flask
+- Beam of 15 eV: few fragments, large M^{+•}
+
+## Don't mix up
+- Tallest = base peak. Molecule = right end
+- Electron is knocked out, not added → ion is *positive*
+- Lost piece is never a peak, only a gap
+- Single atoms, no averages: Cl is 35 or 37, never 35.5
+
+!sum M^{+•} at the right end is the molar mass, the gap is what was lost, an odd mass means N.
+
+# Isotopes and exact masses | Solomons 9.13 · From peaks to a formula
+
+## What does M + 1 tell me?
+- **M + 1**: molecules with one {^{13}C} (1.1% of all C). Ten C, ten chances → 11% of M
+!copy Number of C ≈ height of (M + 1) in % of M ÷ **1.1**
+- Small peak → good to about one C. H and O add almost nothing, each N 0.4%
+### Example: 100 (24%) and 101 (1.6%)
+- 1.6 ÷ 24 = 6.7% of M, ÷ 1.1 = 6.1 → 6 C = 72. Other 28 = O + 12 H: {C6H12O}
+
+## What does M + 2 tell me?
+- Cl: 3/4 {^{35}Cl}, 1/4 {^{37}Cl}. Br: half {^{79}Br}, half {^{81}Br} → large **M + 2**
+- S: M + 2 about 4.5% ({^{34}S})
+- I: one isotope, no pattern. Look for a loss of 127
+- Fragment with the halogen: same pattern. Pattern gone → halogen gone
+
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="120" viewBox="0 0 440 120" role="img" aria-label="Isotope patterns: Cl; Br; Cl_2; Br_2; BrCl" font-size="12" fill="var(--ink)"><path d="M8.8 80L79.2 80" fill="none" stroke="var(--ink)" stroke-width="1.2"/><path d="M35 80L35 20" fill="none" stroke="var(--move)" stroke-width="3"/><path d="M53 80L53 60" fill="none" stroke="var(--move)" stroke-width="3"/><text x="44" y="97" text-anchor="middle" font-size="12.5" font-weight="700">Cl</text><text x="44" y="113" text-anchor="middle" font-size="11.5" fill="var(--muted)">3 : 1</text><path d="M96.8 80L167.2 80" fill="none" stroke="var(--ink)" stroke-width="1.2"/><path d="M123 80L123 20" fill="none" stroke="var(--move)" stroke-width="3"/><path d="M141 80L141 21.2" fill="none" stroke="var(--move)" stroke-width="3"/><text x="132" y="97" text-anchor="middle" font-size="12.5" font-weight="700">Br</text><text x="132" y="113" text-anchor="middle" font-size="11.5" fill="var(--muted)">1 : 1</text><path d="M184.8 80L255.2 80" fill="none" stroke="var(--ink)" stroke-width="1.2"/><path d="M202 80L202 20" fill="none" stroke="var(--move)" stroke-width="3"/><path d="M220 80L220 40" fill="none" stroke="var(--move)" stroke-width="3"/><path d="M238 80L238 73.3" fill="none" stroke="var(--move)" stroke-width="3"/><text x="220" y="97" text-anchor="middle" font-size="12.5" font-weight="700">Cl<tspan dy="3.2" font-size="9.2">2</tspan></text><text x="220" y="113" text-anchor="middle" font-size="11.5" fill="var(--muted)">9 : 6 : 1</text><path d="M272.8 80L343.2 80" fill="none" stroke="var(--ink)" stroke-width="1.2"/><path d="M290 80L290 50" fill="none" stroke="var(--move)" stroke-width="3"/><path d="M308 80L308 20" fill="none" stroke="var(--move)" stroke-width="3"/><path d="M326 80L326 50" fill="none" stroke="var(--move)" stroke-width="3"/><text x="308" y="97" text-anchor="middle" font-size="12.5" font-weight="700">Br<tspan dy="3.2" font-size="9.2">2</tspan></text><text x="308" y="113" text-anchor="middle" font-size="11.5" fill="var(--muted)">1 : 2 : 1</text><path d="M360.8 80L431.2 80" fill="none" stroke="var(--ink)" stroke-width="1.2"/><path d="M378 80L378 35" fill="none" stroke="var(--move)" stroke-width="3"/><path d="M396 80L396 20" fill="none" stroke="var(--move)" stroke-width="3"/><path d="M414 80L414 65" fill="none" stroke="var(--move)" stroke-width="3"/><text x="396" y="97" text-anchor="middle" font-size="12.5" font-weight="700">BrCl</text><text x="396" y="113" text-anchor="middle" font-size="11.5" fill="var(--muted)">3 : 4 : 1</text></svg>
+!cap Peaks two units apart
+
+### Example: Why 3 : 4 : 1 for BrCl?
+- M: 79 + 35, 1 × 3 = 3. M + 2: 79 + 37 and 81 + 35, 1 + 3 = 4. M + 4: 81 + 37, 1
+- {CHBr3}: 1 : 3 : 3 : 1, like three neighbors in NMR
+
+## Same mass, which formula?
+- No atom weighs a whole number, only {^{12}C} = 12 by definition → decimals tell formulas apart
+- **High-resolution** MS, HRMS, measures three or four decimals
+- H a little above a whole number, O a little below
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="104" viewBox="0 0 300 104" role="img" aria-label="Exact masses: C5H8O2 100.0524, C6H12O 100.0888, C7H16 100.1252, all of them 100 in whole numbers" fill="var(--ink)">
+<path d="M14,64 H290" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M26,64 V28" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="3 3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="26" y="82" text-anchor="middle" font-size="12" fill="var(--muted)">100</text>
+<path d="M124.5,64 V28" fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><text x="124.5" y="20" text-anchor="middle" font-size="13">C<tspan dy="3.2" font-size="9.5">5</tspan><tspan dy="-3.2">H</tspan><tspan dy="3.2" font-size="9.5">8</tspan><tspan dy="-3.2">O</tspan><tspan dy="3.2" font-size="9.5">2</tspan></text><text x="124.5" y="82" text-anchor="middle" font-size="12">100.0524</text>
+<path d="M192.9,64 V28" fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><text x="192.9" y="20" text-anchor="middle" font-size="13">C<tspan dy="3.2" font-size="9.5">6</tspan><tspan dy="-3.2">H</tspan><tspan dy="3.2" font-size="9.5">12</tspan><tspan dy="-3.2">O</tspan></text><text x="192.9" y="82" text-anchor="middle" font-size="12">100.0888</text>
+<path d="M261.4,64 V28" fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><text x="261.4" y="20" text-anchor="middle" font-size="13">C<tspan dy="3.2" font-size="9.5">7</tspan><tspan dy="-3.2">H</tspan><tspan dy="3.2" font-size="9.5">16</tspan></text><text x="261.4" y="82" text-anchor="middle" font-size="12">100.1252</text>
+<text x="124.5" y="99" text-anchor="middle" font-size="12" fill="var(--move)">Much O</text>
+<text x="261.4" y="99" text-anchor="middle" font-size="12" fill="var(--move)">Much H</text>
+<path d="M152.5,95 H233.4" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M228,91.8 L234.4,95 L228,98.2" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+
+| Atom | Exact mass | Atom | Exact mass |
+|---|---|---|---|
+| {^1H} | 1.00783 | {^{19}F} | 18.99840 |
+| {^{12}C} | 12.00000 | {^{32}S} | 31.97207 |
+| {^{14}N} | 14.00307 | {^{35}Cl} | 34.96885 |
+| {^{16}O} | 15.99491 | {^{79}Br} | 78.91834 |
+- Proves the *formula* of a new compound, not the structure: isomers weigh the same
+### Example: HRMS 112.0887
+- {C7H12O}: 7 × 12.00000 + 12 × 1.00783 + 15.99491 = 112.0889, fits
+- {C8H16} would be 112.1252, {C6H8O2} 112.0524
+
+## And without HRMS?
+1. Odd or even → N?
+2. M + 2 → Cl, Br, S? Subtract them
+3. M + 1 → about how many C
+4. Rest ÷ 12 = number of C, remainder = H. 128 ÷ 12 = 10, remainder 8 → {C10H8}
+5. Swap one C for 12 H → {C9H20}, then {CH4} for O (16 each) → {C8H16O}, {C7H12O2}
+6. Degrees of unsaturation: do IR and NMR agree?
+
+## Don't mix up
+- M + 1: first in % of M, then ÷ 1.1. Printed % refer to the base peak
+- HRMS gives a formula, not a compound
+- Exact mass = one isotope. 12.011 and 1.008 are averages, for the balance
+
+!sum M + 1 counts C, M + 2 shows Cl and Br, and the decimals decide the formula.
+
+# Breaking apart | Solomons 9.12 · Fragments are the stable cations
+
+## Which bond breaks?
+!eq M^{+•} -> A^{+} + B^{•}
+- The most *stable cation* wins. The radical's stability counts less
+- 1° < 2° < 3° < allylic, benzylic, next to O or N
+
+## Where does a hydrocarbon break?
+- Straight chain: any C–C → 29, 43, 57, 71, 85, one {CH2} (14) apart, small ones tallest
+- M − 15 weak ({CH3^{•}} is poor to lose). Strong → look for a branch
+- Branched: *at* the branch → 2° or 3° cation. 2-Methylpentane (86): 43 and 71, little 57
+- 1-Alkene: one bond away from C=C → allylic {C3H5^+}, 41
+!draw CCCC(C)C{86; new 2-3} ->{− C_3H_7•} C[CH+]C{43: secondary}
+!draw CCCC(C)C{86; new 3-4} ->{− CH_3•} CCC[CH+]C{71: secondary}
+- Benzene with side chain: benzylic bond → **91**, grows to the aromatic **tropylium ion**
+- 91 − acetylene (26) = 65. 92 is even: an H shifts, propene leaves
+!draw CCCCc1ccccc1{134; new 2-3} ->{− C_3H_7•} [CH2+]c1ccccc1{91: benzyl} ->{ring grows} [CH+]1C=CC=CC=C1{91: tropylium}
+
+## What is α-cleavage?
+- **α-Cleavage**: unpaired electron on O or N pairs with one from the C–C bond *next door*
+- Easy: O gives electrons to C → full octet everywhere
+- *Largest* group leaves best: ethyl → 59 (base peak), methyl → 73
+
+!draw CCC(C)(C)[OH+]{88; lp 5:1} -> C[CH2]{Lost, 29} + CC(C)=[OH+]{59; lp 3:1} | half 0:5>0:2-5 0:1-2>0:2-5~0.5 0:1-2>0:1~-0.5
+
+!copy
+| Family | Ion | Series |
+|---|---|---|
+| Alcohols, ethers | {R2C=OH^+}, {R2C=OR^+} | **31**, 45, 59, 73 |
+| Amines | {R2C=NR2^+} | **30**, 44, 58, 72 |
+| Ketones, aldehydes, esters | {R–C≡O^+} | **43**, 57, 71, 85 |
+- R–{CH2NH2}: 30 is strongest, whatever R is. R–{CH2OH}: 31
+
+## And next to C=O?
+- Bond *to the C=O carbon* breaks → **acylium ion**: triple bond, full octet
+- Ketone: on both sides → two peaks tell both groups
+- Aldehyde: loses H (M − 1), or gives {HCO^+} (29)
+- Acylium ion loses CO (28) → carbocation
+!draw CCC(C)=[O+]{Butanone, 72; lp 4:1; rot -60; flip x} -> C[CH2]{Lost, 29} + CC#[O+]{43; lp 2:1} | half 0:4>0:2-4 0:1-2>0:2-4~0.5 0:1-2>0:1~-0.3
+
+## Why is a fragment even?
+- Radical lost → odd, the normal case. Whole *molecule* lost → even, again a radical cation
+- Alcohol: − {H2O} (18), often so fast that M^{+•} is missing
+- **McLafferty rearrangement**: needs C=O and an H on the γ carbon
+1. O takes the γ H through a six-membered ring
+2. Cα–Cβ breaks, an alkene leaves
+!copy McLafferty: aldehyde 44, methyl ketone 58, acid 60, methyl ester 74
+!draw CC(=[O+])CCC([H])C{2-Hexanone, 100; tag 3:α,4:β,5:γ; lp 2:1; at -1.73,-1 -.87,-.5 -.87,.5 0,-1 .87,-.5 .87,.5 0,1 1.73,1} -> CC(=[OH+])CC[CH]C{lp 2:1; at -1.73,-1 -.87,-.5 -.87,.5 0,-1 .87,-.5 .87,.5 1.73,1} | half 0:2>0:2+0:6~-0.6 0:5-6>0:2+0:6 0:5-6>0:5
+!draw CC(=[OH+])CC[CH]C{lp 2:1; at -1.73,-1 -.87,-.5 -.87,.5 0,-1 .87,-.5 .87,.5 1.73,1} -> CC(=[OH+])[CH2]{58; lp 2:1} + C=CC{Lost, 42} | half 0:5>0:4-5 0:3-4>0:4-5 0:3-4>0:3
+### Example: 2-Hexanone, M = 100
+- 85 = − {CH3}, 43 = − butyl (base peak), 57 = 85 − CO, 58 = − propene (McLafferty)
+
+## Which piece keeps the charge? | Honors
+- **Stevenson's rule**: the one whose radical is easier to ionize = the more stable cation
+- 2-Hexanone: acylium 43 beats butyl 57. Both are seen: heights show how close
+- Cyclohexene, two bonds at once (***retro*-Diels–Alder**, Chapter 13): the diene keeps it
+- 4-Methylcyclohexene (96) loses propene (42), again 54 → {CH3} sat on the alkene side
+!draw C1=CCCCC1{82; new 2-3,4-5} -> C=CC=C{54, seen} + C=C{28, lost}
+
+## What was lost?
+!copy 15 {CH3} · 18 {H2O} · 28 CO or {C2H4} · 29 {C2H5} or CHO · 31 {OCH3} · 35/37 Cl · 43 {C3H7} or {CH3CO} · 45 {OC2H5} · 77 {C6H5}
+- Explain base peak, M and clear losses, not every peak
+
+## Don't mix up
+- Only one piece carries the +. The other is a neutral radical, never seen
+- Single electrons move → half arrows
+- No γ H, no McLafferty: butanone ends at the β carbon
+- 77 is bare phenyl {C6H5^+}, 91 has one {CH2} more
+- 43 is propyl or acetyl, 57 butyl or propanoyl
+
+!sum The best cation wins: at a branch, benzylic, next to O, N or C=O. Even = a whole molecule was lost.
+
+# Gentle ionization, and mixtures | Solomons 9.14–9.15 · Mass spectrometry as it is used today
+
+## How does GC/MS weigh a mixture?
+1. **Gas chromatograph**, GC: a gas carries the evaporated mixture through a long, thin column
+2. Each compound sticks to the wall differently → its own **retention time**
+3. MS: one spectrum of *each*, compared with a library by computer
+- Must evaporate and survive the heat. Others: **LC/MS**, with a liquid
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="112" viewBox="0 0 300 112" role="img" aria-label="The gas chromatograph gives the peaks A, B and C one after the other; the mass spectrometer gives a spectrum of each, here of B" fill="var(--ink)">
+<path d="M8,86 H152" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M25,86 C30.9,86 30.4,54 34,54 C37.6,54 37.1,86 43,86" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M65,86 C70.8,86 70.4,30 74,30 C77.6,30 77.2,86 83,86" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M113,86 C118.8,86 118.4,66 122,66 C125.6,66 125.2,86 131,86" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="34" y="47" text-anchor="middle" font-size="13">A</text>
+<text x="74" y="23" text-anchor="middle" font-size="13" fill="var(--move)">B</text>
+<text x="122" y="59" text-anchor="middle" font-size="13">C</text>
+<text x="80" y="104" text-anchor="middle" font-size="12.5" fill="var(--muted)">Time</text>
+<path d="M86,36 H186" fill="none" stroke="var(--move)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M179,32 L187,36 L179,40" fill="none" stroke="var(--move)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M196,86 H292" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M206,86 V70" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M222,86 V52" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M236,86 V26" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M258,86 V74" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M278,86 V62" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="244" y="104" text-anchor="middle" font-size="12.5">MS of B</text>
+</svg>
+
+## How do I ionize without breaking?
+- EI breaks proteins and sugars to bits, and they do not evaporate
+**Electrospray**, ESI :: Charged needle sprays a solution → droplets dry up → molecules with one or more {H^+}
+MALDI :: Laser heats crystals of a dye → big molecules in them go into the gas with an {H^+}
+
+## Which ion do I see?
+!copy
+| Method | Ion | Stands at |
+|---|---|---|
+| EI: small, volatile | M^{+•}, many fragments | M |
+| ESI, MALDI: large or fragile | [M + H]^{+}, few fragments | M + 1 |
+| Traces of salt | [M + Na]^{+} | M + 23 |
+| Acids, negative mode | [M − H]^{−} | M − 1 |
+- [M + H]^{+} has no unpaired electron → nitrogen rule reversed: *odd* without N
+### Example: ESI shows 181 and 203
+- 22 apart = 23 − 1 → [M + H]^{+} and [M + Na]^{+} → M = **180**
+
+## Why has one protein many peaks?
+- Many basic places → many {H^+}, one peak for each number of charges *z*
+- Measured is *m*/*z*: 17,000 with 14 charges lies near 1,200
+- Find *z* from two neighboring peaks, or from isotope peaks, 1/*z* apart (0.5 → *z* = 2)
+!copy M = *z* × (*m*/*z* of the peak − 1.007)
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="150" viewBox="0 0 300 150" role="img" aria-label="One protein in ESI: peaks at 1060.0 with 16 charges, 1130.6 with 15, 1211.3 with 14, 1304.4 with 13, 1413.0 with 12 and 1541.4 with 11" fill="var(--ink)">
+<path d="M20,122 H294" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M43.8,122 V92.8" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><text x="43.8" y="86.8" text-anchor="middle" font-size="12">1060.0</text><text x="43.8" y="140" text-anchor="middle" font-size="12.5">16</text>
+<path d="M78.2,122 V68.7" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><text x="78.2" y="62.7" text-anchor="middle" font-size="12">1130.6</text><text x="78.2" y="140" text-anchor="middle" font-size="12.5">15</text>
+<path d="M117.6,122 V46.3" fill="none" stroke="var(--move)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><text x="117.6" y="40.3" text-anchor="middle" font-size="12">1211.3</text><text x="117.6" y="140" text-anchor="middle" font-size="12.5" fill="var(--move)">14</text>
+<path d="M163,122 V32.6" fill="none" stroke="var(--move)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><text x="163" y="26.6" text-anchor="middle" font-size="12">1304.4</text><text x="163" y="140" text-anchor="middle" font-size="12.5" fill="var(--move)">13</text>
+<path d="M216,122 V60.9" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><text x="216" y="54.9" text-anchor="middle" font-size="12">1413.0</text><text x="216" y="140" text-anchor="middle" font-size="12.5">12</text>
+<path d="M278.7,122 V89.3" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><text x="278.7" y="83.3" text-anchor="middle" font-size="12">1541.4</text><text x="278.7" y="140" text-anchor="middle" font-size="12.5">11</text>
+<text x="12" y="140" text-anchor="middle" font-size="12.5" fill="var(--muted)"><tspan font-style="italic">z</tspan></text>
+</svg>
+
+### Example: 1304.4 has *z* charges, 1211.3 has *z* + 1
+- 1303.4 *z* = 1210.3 (*z* + 1) → *z* = 1210.3 ÷ 93.1 = **13** → M = 13 × 1303.4 = **16,944**
+- Average of all pairs: good to 1 in 10,000
+
+## How do I get fragments back? | Honors
+- **Tandem mass spectrometry**, MS/MS: first analyzer picks one ion, a gas breaks it, second analyzer weighs the pieces
+- Peptide breaks at its amide bonds → ladder. One step = one amino acid → read the sequence
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="104" viewBox="0 0 300 104" role="img" aria-label="The ladder of a peptide: peaks at 72, 129, 228 and 299, the steps are 57 glycine, 99 valine, 71 alanine" fill="var(--ink)">
+<path d="M8,84 H292" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M24,84 V26" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><text x="24" y="100" text-anchor="middle" font-size="12.5">72</text>
+<path d="M87.3,84 V26" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><text x="87.3" y="100" text-anchor="middle" font-size="12.5">129</text>
+<path d="M197.2,84 V26" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><text x="197.2" y="100" text-anchor="middle" font-size="12.5">228</text>
+<path d="M276,84 V26" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><text x="276" y="100" text-anchor="middle" font-size="12.5">299</text>
+<path d="M28,48 H82.3" fill="none" stroke="var(--move)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M76.9,44.8 L83.3,48 L76.9,51.2" fill="none" stroke="var(--move)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><text x="55.6" y="41" text-anchor="middle" font-size="13" fill="var(--move)">57</text><text x="55.6" y="66" text-anchor="middle" font-size="13">Glycine</text>
+<path d="M91.3,48 H192.2" fill="none" stroke="var(--move)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M186.8,44.8 L193.2,48 L186.8,51.2" fill="none" stroke="var(--move)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><text x="142.2" y="41" text-anchor="middle" font-size="13" fill="var(--move)">99</text><text x="142.2" y="66" text-anchor="middle" font-size="13">Valine</text>
+<path d="M201.2,48 H271" fill="none" stroke="var(--move)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M265.6,44.8 L272,48 L265.6,51.2" fill="none" stroke="var(--move)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><text x="236.6" y="41" text-anchor="middle" font-size="13" fill="var(--move)">71</text><text x="236.6" y="66" text-anchor="middle" font-size="13">Alanine</text>
+</svg>
+
+## Don't mix up
+- ESI: subtract 1 to get M. EI: do not
+- 1211 is the whole protein with 14 charges, no fragment
+- M^{+•} missing in EI → mass from ESI or MALDI, structure from EI
+
+!sum Separate first. EI breaks molecules and shows structure, ESI and MALDI add {H^+} and show the mass.
+
+# From four spectra to one structure | Solomons 9.3 and problems 9.35–9.42 · A fixed order of steps
+
+## In which order do I work?
+1. Formula from MS: M, nitrogen rule, isotopes or exact mass
+2. Degrees of unsaturation. Four or more → benzene first
+3. IR: O–H, N–H, C=O, C≡C, C≡N? What is *missing*?
+4. {^{13}C}: fewer lines than C → symmetry. DEPT: C, CH, {CH2}, {CH3}
+5. Proton NMR: areas first, then known pieces
+6. Formula − pieces: what is left?
+7. Join them in every possible way
+8. Decide: δ, *J*, mass fragments
+9. Check backwards: predict *every* signal
+!copy Degrees of unsaturation = (2C + 2 + N − H − X) ÷ 2
+
+## Which pieces at sight?
+1.2 t + 4.1 q :: Ethyl on the O of an ester
+1.0 d, 6H :: Isopropyl
+2.1 s, 3H :: {CH3}–C=O; 2.6 if the C=O is on a ring
+3.7 s, 3H :: {OCH3} of an ester; 3.8 on a ring
+7.3, 5H :: {C6H5}, four C lines; {C6H5CH2} also gives *m*/*z* 91
+7–8, two d, 2H each :: 1,4-Ring; 6.9 beside an O
+9–10, 1H :: Aldehyde
+
+## How do I solve one?
+### Example: M = 164, IR 1735, eight C lines, base peak 91
+- Even → no N. Two ring lines count double → 10 C = 120. Rest 44 = 2 O + 12 H → {C10H12O2}
+- (22 − 12) ÷ 2 = 5 = ring (4) + C=O. 1735 without O–H → ester
+- 5H → {C6H5}. t + q → ethyl, 4.15 → on O. s → {CH2}. Plus CO: nothing left
+- Ethyl on O → {CH2} between ring and C=O
+- Check {CH2}: 0.23 + 1.9 (ring) + 1.6 (C=O) = 3.7. 91 = benzyl
+<svg xmlns="http://www.w3.org/2000/svg" width="260" height="116" viewBox="0 0 260 116" role="img" aria-label="Ethyl phenylacetate with its proton signals: CH3 1.25, triplet; OCH2 4.15, quartet; CH2 3.61, singlet; ring 7.3, 5 H" fill="var(--ink)">
+<path d="M26,72 L51,57.6" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M51,57.6 L69.1,68" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M82.9,68 L101,57.6" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M103,57.6 L103,37.8" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M99,57.6 L99,37.8" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M101,57.6 L126,72" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M126,72 L151,57.6" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M151,57.6 L151,28.8" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M151,28.8 L176,14.4" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M176,14.4 L201,28.8" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M201,28.8 L201,57.6" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M201,57.6 L176,72" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M176,72 L151,57.6" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M156.7,30.7 L174.8,20.3" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M196.5,32.8 L196.5,53.6" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M174.8,66.1 L156.7,55.7" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="76" y="76.5" text-anchor="middle" font-size="13">O</text>
+<text x="101" y="27" text-anchor="middle" font-size="13">O</text>
+<text x="26" y="89" text-anchor="middle" font-size="12" fill="var(--move)" font-weight="700">1.25 t</text>
+<text x="50" y="48" text-anchor="middle" font-size="12" fill="var(--move)" font-weight="700">4.15 q</text>
+<text x="126" y="89" text-anchor="middle" font-size="12" fill="var(--move)" font-weight="700">3.61 s</text>
+<text x="210" y="47" text-anchor="start" font-size="12" fill="var(--move)" font-weight="700">7.3, 5H</text>
+<text x="112" y="109" text-anchor="middle" font-size="12" fill="var(--muted)">Ethyl phenylacetate</text>
+</svg>
+
+## What shows an aldehyde?
+### Example: {C5H10O}, one unsaturation
+- IR 2720 beside C=O (1727), C at 202.7 is a CH → CHO
+- CHO is a *triplet* → {CH2} next door (dd: 2.6 Hz from CHO, 6.8 from CH)
+- d, 6H → two equal {CH3} on one CH
+- Check: 44, even = McLafferty, − propene
+<svg xmlns="http://www.w3.org/2000/svg" width="164" height="104" viewBox="0 0 164 104" role="img" aria-label="3-Methylbutanal with its proton signals: CH3 0.98, doublet; CH 2.19, multiplet; CH2 2.30, doublet of doublets; CHO 9.76, triplet" fill="var(--ink)">
+<path d="M42,60 L67,45.6" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M67,45.6 L67,16.8" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M67,45.6 L92,60" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M92,60 L117,45.6" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M116,47.3 L134.1,57.7" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M118,43.9 L136.1,54.3" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="143" y="65" text-anchor="middle" font-size="13">O</text>
+<text x="42" y="77" text-anchor="middle" font-size="12" fill="var(--move)" font-weight="700">0.98 d</text>
+<text x="59" y="37" text-anchor="end" font-size="12" fill="var(--move)" font-weight="700">2.19 m</text>
+<text x="92" y="77" text-anchor="middle" font-size="12" fill="var(--move)" font-weight="700">2.30 dd</text>
+<text x="117" y="36" text-anchor="middle" font-size="12" fill="var(--move)" font-weight="700">9.76 t</text>
+<text x="86" y="97" text-anchor="middle" font-size="12" fill="var(--muted)">3-Methylbutanal</text>
+</svg>
+
+## What shows a terminal alkyne?
+### Example: {C6H10O}, two unsaturations
+- IR 3300 sharp (≡C–H) + 2117 (C≡C) → both used up. 3350 broad = O–H
+- C: 84.4 and 68.6 = C≡C, 62.3 = {CH2} on O. Three more {CH2} → one chain
+- Proof: ≡C–H is a *triplet*, 2.6 Hz, from the {CH2} four bonds away
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="100" viewBox="0 0 200 100" role="img" aria-label="5-Hexyn-1-ol with its proton signals: alkyne H 1.96, triplet; CH2 next to the triple bond 2.23, triplet of doublets; two CH2 1.64; CH2 on O 3.66, triplet" fill="var(--ink)">
+<path d="M26,28 L51,42.4" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M24,31.5 L49,45.9" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M28,24.5 L53,38.9" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M51,42.4 L76,56.8" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M76,56.8 L101,42.4" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M101,42.4 L126,56.8" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M126,56.8 L151,42.4" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M151,42.4 L169.1,52.8" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="170" y="61.5" text-anchor="start" font-size="13">OH</text>
+<text x="12" y="17" text-anchor="start" font-size="12" fill="var(--move)" font-weight="700">1.96 t</text>
+<text x="76" y="74" text-anchor="middle" font-size="12" fill="var(--move)" font-weight="700">2.23 td</text>
+<text x="101" y="33" text-anchor="middle" font-size="12" fill="var(--move)" font-weight="700">1.64</text>
+<text x="126" y="74" text-anchor="middle" font-size="12" fill="var(--move)" font-weight="700">1.64</text>
+<text x="151" y="33" text-anchor="middle" font-size="12" fill="var(--move)" font-weight="700">3.66 t</text>
+<text x="100" y="94" text-anchor="middle" font-size="12" fill="var(--muted)">5-Hexyn-1-ol</text>
+</svg>
+
+## What if it does not fit?
+Two clues disagree :: Trust formula > number of signals > *J* > areas > shifts
+Piece left over :: Symmetry: it may be there twice
+One degree too many :: A ring makes no signal ({C5H10}, one line: cyclopentane)
+N or O too many :: Nitro, ether, tertiary amine show little in NMR → IR bands, shifted neighbors
+
+## Don't mix up
+- First idea ≠ answer: take two candidates, find the deciding signal
+- Formula with {O2}, no O–H band → no acid, no alcohol
+- All H of the formula must appear in the proton spectrum
+
+!sum Formula, pieces, join, check backwards: the answer explains every signal.
+
+# Shape from spectra | Honors · Enantiomers, diastereomers and labels
+
+## How do I see two enantiomers? | Honors
+- Ordinary solvent: same spectrum. A *pure* chiral reagent turns *R* and *S* into diastereomers → signals differ
+- **Mosher's acid chloride** makes esters: its own center is the same in both, the alcohol's differs
+!draw CC(O)[Ph]{Alcohol, R + S} ->{pure (R)-Mosher chloride} CO[C@]([Ph])([CF3])C(=O)O[C@H](C)[Ph]{The ester of the R alcohol}
+- {OCH3} areas 1 : 9 → 10% and 90% → enantiomeric excess, ee = 90 − 10 = **80%**. {^{19}F}: one line per ester
+- Faster, no reaction: add a chiral compound that forms hydrogen bonds → two diastereomeric pairs
+- Reagent must be pure: with 95 : 5, a pure alcohol shows only 90% ee
+- It must react completely, else the faster enantiomer counts too high
+
+## Meso or chiral? | Honors
+- 2,4-Pentanediol: look at the {CH2} in the middle
+- (*R*,*R*): half a turn swaps the halves *and* the two H → homotopic, one triplet
+- *Meso*: mirror plane runs through the {CH2}, one H on the OH side, one opposite → **diastereotopic**, two signals
+- More complicated {CH2} = *meso*. No sample of the other needed
+
+!draw C[C@@H](O)C[C@H](C)O{Meso: CH_2 gives 2 signals} + C[C@@H](O)C[C@@H](C)O{Chiral: CH_2 gives 1}
+
+- Ring: C2 of *cis*-1,3-dimethylcyclohexane gives two signals, *trans* one: its flip swaps the H
+
+## *Cis* or *trans* on a small ring? | Honors
+- *Cis* H eclipsed (0°), *trans* H near 145° → *cis* has the *larger* *J*
+- Epoxide keeps the shape of its alkene (Chapter 11) → 2.1 Hz came from the *trans* alkene
+!copy
+| Ring | *J* *cis* | *J* *trans* |
+|---|---|---|
+| Epoxide | 4–5 Hz | 2–3 Hz |
+| Cyclopropane | 8–9 Hz | 5–6 Hz |
+!draw C[C@H]1O[C@H]1[Ph]{Cis: J = 4.3 Hz} + C[C@H]1O[C@@H]1[Ph]{Trans: J = 2.1 Hz}
+
+## What does deuterium change? | Honors
+- D for one H shows where the atom goes in a reaction
+Proton NMR :: Signal gone or smaller. Neighbors count one H less (H–D: *J* 6.5 times smaller, about 1 Hz)
+Carbon NMR :: C with D: small 1 : 1 : 1 triplet
+Mass spectrum :: M one higher
+IR :: C–D 2100–2200, not 2900–3000: D is twice as heavy
+### Example: Did the deuterium go in?
+- 1.9 (t, ≡C–H) gone. {CH2} next to C≡C: td → t. C at 68: weak triplet
+- M 82 → 83. Sharp IR band 3300 → about 2600
+
+!draw CCCCC#C ->{1. NaNH2 / 2. D2O} CCCCC#C[2H]
+
+## Don't mix up
+- Racemate in {CDCl3}: *one* set of signals
+- Two sets may be diastereomers, not impurities. Is the ratio the same everywhere?
+- *Trans* has the larger *J* on C=C, not on a three-membered ring
+- D is invisible only in the proton spectrum, not in mass and {^{13}C}
+
+!sum Make diastereomers and count areas. Symmetry finds *meso*, *J* finds *cis*, D marks an atom.
+</script></main></div>
+</body>
+</html>

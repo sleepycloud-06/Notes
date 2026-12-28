@@ -1,0 +1,631 @@
+<!doctype html>
+<html lang="en" data-seal="药">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chem 221, Chapter 12: Alcohols from Carbonyl Compounds (notebook)</title>
+<script src="../../assets/theme.js"></script>
+<link rel="stylesheet" href="../../assets/note.css">
+<script src="../../assets/note.js" defer></script>
+</head>
+<body>
+<div class="shell"><main><script type="text/note">
+---
+title: Alcohols from Carbonyl Compounds
+kicker: Chem 221 / 231 · Notebook · Chapter 12
+lead: The C of C=O wants electrons: {H−} makes an alcohol, {R−} an alcohol with a longer chain. Oxidation leads from the alcohol back to C=O.
+---
+
+# The carbonyl group, and a ladder of oxidation | Solomons 12.1–12.2 · Where nucleophiles go, and how to count
+
+## Which end of C=O is attacked?
+- C is *sp*^2: flat, angles near 120°. O pulls on both bond pairs, most easily on the π pair
+- Second form: only six electrons on C → counts little, but shows **C electron-poor, O electron-rich**
+- So a nucleophile attacks *C*: flat → tetrahedral, π pair to O
+- C=C is electron-rich at both ends → electrophiles attack it
+!draw CC(C)=O{lp 3:2} <-> C[C+](C)[O-]{lp 3:3} | 0:1-3>0:3
+!draw [C-]#N{lp 0:1} + CC(C)=O{lp 3:2} -> CC(C)([O-])C#N{lp 3:3} | 0:0>1:1 1:1-3>1:3
+
+## Why does it come at 107°? | Honors
+- Nu gives its pair to the lowest empty orbital (**LUMO**), π^{∗}. Large lobes on C → C is attacked
+- 107° to the C=O bond, a little from behind: the lobes lean outward, and O repels Nu
+- First seen in crystals, with an N near C=O
+- Lewis acid on O ({Mg^2+}) lowers π^{∗} → closer to the HOMO of Nu → faster
+<svg xmlns="http://www.w3.org/2000/svg" width="236" height="150" viewBox="0 0 236 150" role="img" aria-label="The empty pi star orbital of C=O: large lobes on carbon, small ones on oxygen; the nucleophile comes at 107 degrees to the C=O bond" font-size="14" fill="var(--ink)">
+<path d="M92 92 C102.1 71.9 98.4 40.6 79.6 45.6 C60.7 50.7 73.2 79.7 92 92 Z" fill="var(--surface)" fill-opacity="1" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M92 92 C73.2 104.3 60.7 133.3 79.6 138.4 C98.4 143.4 102.1 112.1 92 92 Z" fill="var(--move)" fill-opacity="1" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M166 92 C177.1 85.2 184.3 68.9 173.0 65.9 C161.7 62.9 159.8 80.5 166 92 Z" fill="var(--move)" fill-opacity="1" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M166 92 C159.8 103.5 161.7 121.1 173.0 118.1 C184.3 115.1 177.1 98.8 166 92 Z" fill="var(--surface)" fill-opacity="1" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M101 89L157 89" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M101 95L157 95" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M83 88L52 78" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-dasharray="True" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M84 95L50 103L53 110Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="42" y="81" text-anchor="middle">R</text>
+<text x="42" y="114" text-anchor="middle">R</text>
+<text x="92" y="97" fill="var(--ink)" text-anchor="middle" font-size="14" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">C</text>
+<text x="166" y="97" fill="var(--ink)" text-anchor="middle" font-size="14" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">O</text>
+<path d="M65.7 5.9L74.5 34.6" fill="none" stroke="var(--arrow)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M76.5 41.3L70.9 34.7L77.5 32.7Z" fill="var(--arrow)"/>
+<text x="59.7" y="17.9" fill="var(--arrow)" text-anchor="end">Nu</text>
+<path d="M125.8 88.4A34 34 0 0 0 94.4 58.1" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="121" y="56" fill="var(--muted)">107°</text>
+<text x="152" y="142" fill="var(--move)">Empty π∗</text>
+</svg>
+
+## Which C=O reacts first?
+!copy RCHO > {R2CO} > {RCO2R} > {RCONR2} > {RCO2−}
+- Ketone after aldehyde: two C groups take room and push electrons to C
+- Ester, then amide: O or N feeds its lone pair to C, N more
+- Carboxylate last: already negative
+- {CF3COCH3} beats acetone: three F pull electrons through the σ bonds
+!draw COC(C)=O{lp 1:2,4:2} <-> C[O+]=C(C)[O-]{lp 1:1,4:3} | 0:1>0:1-2 0:2-4>0:4
+
+## Oxidation, reduction or neither?
+- Count the bonds of one C to O, N, halogen; a double bond counts twice
+- More such bonds, fewer to H = **oxidation**. The other way = **reduction**
+- Same step = neither: acid, base, water or an alcohol will do
+- Alkene + water: one C up one step, the other down → in sum nothing
+
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="214" viewBox="0 0 440 214" role="img" aria-label="Ladder of oxidation levels for one carbon: no bonds to oxygen, one, two, three" font-size="12.5" fill="var(--ink)"><path d="M14 160L110 160" fill="none" stroke="var(--ink)" stroke-width="2"/><g transform="translate(50.5 134) scale(0.82)"><path class="bond-0 atom-0 atom-1" d="M0,0 L28,0" style="fill:none;stroke:var(--ink);stroke-width:1.5px;"></path></g><text x="62" y="176" text-anchor="middle" font-size="11.5" fill="var(--muted)">0 bonds</text><text x="62" y="191" text-anchor="middle" font-size="11.5">Alkane</text><path d="M120 126L216 126" fill="none" stroke="var(--ink)" stroke-width="2"/><g transform="translate(142.1 100) scale(0.82)"><path class="bond-0 atom-0 atom-1" d="M63.1,4 L38.8,-10" style="fill:none;stroke:var(--ink);stroke-width:1.5px;"></path><path class="bond-1 atom-1 atom-2" d="M38.8,-10 L21.5,0" style="fill:none;stroke:var(--ink);stroke-width:1.5px;"></path><text class="atom-2" fill="var(--ink)" font-size="14" x="14.6" dx="-14.6" y="9">HO</text></g><text x="168" y="142" text-anchor="middle" font-size="11.5" fill="var(--muted)">1 bond</text><text x="168" y="157" text-anchor="middle" font-size="11.5">Alcohol, ether,</text><text x="168" y="171" text-anchor="middle" font-size="11.5">halide</text><path d="M226 92L322 92" fill="none" stroke="var(--ink)" stroke-width="2"/><g transform="translate(252.1 66) scale(0.82)"><path class="bond-0 atom-0 atom-1" d="M53.3,-4 L29,10" style="fill:none;stroke:var(--ink);stroke-width:1.5px;"></path><path class="bond-1 atom-1 atom-2" d="M29,10 L11.7,0" style="fill:none;stroke:var(--ink);stroke-width:1.5px;"></path><path class="bond-1 atom-1 atom-2" d="M28.2,4.2 L14,-4" style="fill:none;stroke:var(--ink);stroke-width:1.5px;"></path><text class="atom-2" fill="var(--ink)" font-size="14" x="4.8" dx="-4.8" y="1">O</text></g><text x="274" y="108" text-anchor="middle" font-size="11.5" fill="var(--muted)">2 bonds</text><text x="274" y="123" text-anchor="middle" font-size="11.5">Aldehyde,</text><text x="274" y="137" text-anchor="middle" font-size="11.5">ketone, acetal</text><path d="M332 58L428 58" fill="none" stroke="var(--ink)" stroke-width="2"/><g transform="translate(354.1 32) scale(0.82)"><path class="bond-0 atom-0 atom-1" d="M0,20.9 L24.3,7" style="fill:none;stroke:var(--ink);stroke-width:1.5px;"></path><path class="bond-1 atom-1 atom-2" d="M26.6,7 L26.7,-13" style="fill:none;stroke:var(--ink);stroke-width:1.5px;"></path><path class="bond-1 atom-1 atom-2" d="M22,6.9 L22.1,-13.1" style="fill:none;stroke:var(--ink);stroke-width:1.5px;"></path><path class="bond-2 atom-1 atom-3" d="M24.3,7 L41.6,17" style="fill:none;stroke:var(--ink);stroke-width:1.5px;"></path><text class="atom-2" fill="var(--ink)" font-size="14" x="24.4" dx="-4.8" y="-16">O</text><text class="atom-3" fill="var(--ink)" font-size="14" x="48.5" dx="-4.8" y="26">OH</text></g><text x="380" y="74" text-anchor="middle" font-size="11.5" fill="var(--muted)">3 bonds</text><text x="380" y="89" text-anchor="middle" font-size="11.5">Acid, ester,</text><text x="380" y="103" text-anchor="middle" font-size="11.5">amide, nitrile</text><path d="M30 74L165.3 32.1" fill="none" stroke="var(--move)" stroke-width="1.8"/><path d="M172 30L164.5 36.3L162.3 29Z" fill="var(--move)"/><text x="70" y="40" text-anchor="middle" fill="var(--move)" font-weight="700">Oxidation</text><path d="M420 142L306.7 177.9" fill="none" stroke="var(--arrow)" stroke-width="1.8"/><path d="M300 180L307.4 173.7L309.7 180.9Z" fill="var(--arrow)"/><text x="372" y="186" fill="var(--arrow)" font-weight="700">Reduction</text></svg>
+
+### Example: Which reagent?
+| Change | Bonds | I need |
+|---|---|---|
+| {CH3CH2OH} → {CH3CHO} | 1 → 2 | Oxidizing agent |
+| {CH3CO2H} → {CH3CH2OH} | 3 → 1 | Reducing agent |
+| {CH3CO2H} → {CH3CO2CH3} | 3 → 3 | {CH3OH}, acid |
+| {CH3CHBr2} → {CH3CHO} | 2 → 2 | Water |
+
+## How many electrons is one step? | Honors
+- Oxidation number of C: −1 for each bond to H, +1 to O, N, X, 0 to C
+- C1 of ethanol −1, acetaldehyde +1, acetic acid +3 → one step up = *two* electrons lost
+- Cr(VI) takes three to become Cr(III) → 2 Cr(VI) turn 3 alcohols into aldehydes
+
+## Don't mix up
+- Nucleophile → C of C=O. Only acids go to O
+- Ester: the second O makes it *less* reactive, it feeds electrons back
+- Hydrolysis is no oxidation: the count stays the same
+
+!sum Nucleophiles attack the electron-poor C of C=O. More bonds to O, N, X = oxidized, fewer = reduced.
+
+# Adding hydrogen: {NaBH4} and {LiAlH4} | Solomons 12.3 · The same nucleophile, two temperaments
+
+## How does a hydride reach C=O?
+- NaH cannot: its small, hard {H−} is only a base
+- H in {BH4−}, {AlH4−} is electron-rich: B, Al less electronegative than H
+1. The B–H *bond* attacks C, the π pair moves to O
+2. The alkoxide takes {H+} from solvent or workup
+- B gives all four H, one by one
+- H on C comes from B ({NaBD4} → C–D), H on O from the solvent ({CH3OD} → O–D)
+
+!draw [H][B-]([H])([H])[H] + CC(C)=O{lp 3:2} -> CC(C)[O-]{lp 3:3} + [H]B([H])[H] | 0:0-1>1:1 1:1-3>1:3
+!draw CC(C)[O-]{lp 3:3} + [H]OC -> CC(C)O + [O-]C | 0:3>1:0 1:0-1>1:1
+
+## {NaBH4} or {LiAlH4}?
+- {NaBH4}: mild, in methanol or water. {LiAlH4} (LAH): burns with water → dry ether or THF
+- LAH is stronger: Al less electronegative than B → H more negative; {Li^+} activates O
+- Two steps: 1. {LiAlH4}, {Et2O}. 2. {H3O+}, once no hydride is left. One line = explosion
+!draw [CO2Et]CCCCC=O ->{NaBH4 | CH3OH} [CO2Et]CCCCCO
+!draw [CO2Et]CCCCC=O ->{1. LiAlH4 / 2. H3O^+} OCCCCCCO{+ EtOH}
+!copy
+| Starting compound | {NaBH4} | {LiAlH4} | Product |
+|---|---|---|---|
+| Aldehyde | Yes | Yes | 1° alcohol |
+| Ketone | Yes | Yes | 2° alcohol |
+| Ester | (Very slow) | **Yes** | 1° alcohol + ROH |
+| Carboxylic acid | No | **Yes** | 1° alcohol |
+| Amide, nitrile | No | **Yes** | Amine |
+| Epoxide | No | Yes | Alcohol |
+| 1° alkyl halide, tosylate | (Slow) | Yes | Alkane |
+| C=C, C≡C | No | No | – |
+
+## Why does an ester take two hydrides?
+1. The first gives a tetrahedral ion with a **leaving group**, {CH3O−} (ketone: none)
+2. O pushes its pair back, {CH3O−} leaves → an *aldehyde*
+3. More reactive than the ester → reduced at once. 1 equiv: alcohol + unreacted ester
+!draw COC(C)=O{lp 4:2} ->{AlH4^−} COC(C)([H])[O-]{lp 5:3} ->{− CH3O^−} CC=O{lp 2:2} | 1:5>1:2-5 1:2-1>1:1
+!draw CC=O{lp 2:2} ->{AlH4^−} CC[O-]{lp 2:3} ->{H3O^+} CCO
+
+## Can a hydride do S_N2?
+- {LiAlH4}: H replaces halide or tosylate, opens epoxides at the *less* substituted C
+- {LiAlD4}: D where the leaving group was, inverted
+
+!draw CC1(C)CO1 ->{1. LiAlH4 / 2. H3O^+} CC(C)(C)O
+
+## What is the body's {NaBH4}?
+- **NADH**: hydride on a six-ring with N. Leaves gladly: ring becomes aromatic
+- Alcohol dehydrogenase: {Zn^2+} holds O, like {Li^+}. Backwards too: ethanol → acetaldehyde
+
+## Which reagent for finer work? | Honors
+- DIBAL (a neutral Lewis acid) sits on O, then gives H. Al holds the product until water kills DIBAL → aldehyde
+- {BH3} needs electrons → takes the *richest* C=O (acid → acyl borate, fast). {LiAlH4} takes the poorest
+- With {LiBH4} the acid is a carboxylate → stays
+
+!draw OC(=O)CCC(=O)OC ->{BH3·THF} OCCCC(=O)OC
+!draw OC(=O)CCC(=O)OC ->{1. LiBH4 / 2. H3O^+} OC(=O)CCCO
+
+!copy
+| Reagent | Reduces |
+|---|---|
+| **DIBAL**, {(^iBu)2AlH}, 1 equiv, −78 °C | Ester or nitrile → **aldehyde** |
+| {LiBH4} | Esters, not acids or amides |
+| {BH3}·THF | **Acids** (fast), amides, not esters |
+| {NaBH4}, {CeCl3} (**Luche**) | Enone → allylic alcohol, C=C stays |
+| {H2}, Pd/C | C=C before C=O |
+
+## Don't mix up
+- {LiAlH4} in methanol: {H2}, heat and fire
+- {NaBH4} + acid: only {H2} and a carboxylate
+- Hydride + C=C: nothing, both are nucleophiles
+
+!sum {NaBH4} reduces aldehydes and ketones, {LiAlH4} almost every C=O. Esters take two hydrides.
+
+# Which face? | Solomons 12.3 (box), Honors · Making one alcohol instead of two
+
+## When do the two faces differ?
+- C=O is flat → Nu comes from both sides. New C with four different groups → mirror images
+- Achiral reagent: cannot tell the faces apart → **racemate**
+- Unequal faces: chiral center in the molecule, ring, or chiral reagent
+- Names: rank the groups as for *R*, *S*. Clockwise = **Re** face, counterclockwise = **Si**
+
+!draw CCC(C)=O ->{NaBH4 | CH3OH} CC[C@H](C)O + CC[C@@H](C)O{50 : 50}
+
+| {NaBH4} and | Products |
+|---|---|
+| Acetophenone | Two enantiomers, racemic |
+| 4-Methylcyclohexanone | *Cis* and *trans*: achiral, unequal |
+| (*S*)-3-Methyl-2-pentanone | Two diastereomers, unequal, not racemic |
+
+## A chiral neighbor: which face wins? | Honors
+- **Felkin–Anh model**: look from the chiral C (front) to the C of C=O (back)
+1. The bond turns until the largest group, **L**, is at 90° to C=O: out of the way, its σ^{∗} lowers π^{∗}
+2. Nu comes from the side opposite L
+3. At 107° it passes one of the others: **S** (smallest) better than **M** (medium)
+<svg xmlns="http://www.w3.org/2000/svg" width="374" height="152" viewBox="0 0 374 152" role="img" aria-label="Felkin-Anh model in two Newman projections: the largest group stands at a right angle to C=O, the nucleophile comes from the other side, past the small group or past the medium group" font-size="14" fill="var(--ink)">
+<text x="88" y="14" fill="var(--move)" text-anchor="middle">Good: Nu passes S</text>
+<text x="280" y="14" text-anchor="middle">Bad: Nu passes M</text>
+<circle cx="74" cy="90" r="22" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M76.4 68L76.4 53" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M71.6 68L71.6 53" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="74" y="46.5" fill="var(--ink)" text-anchor="middle">O</text>
+<path d="M74 112L74 127" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="74" y="142.5" fill="var(--ink)" text-anchor="middle">H</text>
+<path d="M74 90L36 90" fill="none" stroke="var(--kaki)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="25" y="94.5" fill="var(--kaki)" text-anchor="middle"><tspan font-weight="700">L</tspan></text>
+<path d="M74 90L93 57.1" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="98.5" y="52.1" fill="var(--ink)" text-anchor="middle">M</text>
+<path d="M74 90L93 122.9" fill="none" stroke="var(--move)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="98.5" y="136.9" fill="var(--move)" text-anchor="middle"><tspan font-weight="700">S</tspan></text>
+<path d="M152.4 114L109.4 100.8" fill="none" stroke="var(--arrow)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M102.7 98.8L111.3 97.8L109.3 104.4Z" fill="var(--arrow)"/>
+<text x="157.4" y="120" fill="var(--arrow)">Nu</text>
+<circle cx="266" cy="90" r="22" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M268.4 68L268.4 53" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M263.6 68L263.6 53" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="266" y="46.5" fill="var(--ink)" text-anchor="middle">O</text>
+<path d="M266 112L266 127" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="266" y="142.5" fill="var(--ink)" text-anchor="middle">H</text>
+<path d="M266 90L228 90" fill="none" stroke="var(--kaki)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="217" y="94.5" fill="var(--kaki)" text-anchor="middle"><tspan font-weight="700">L</tspan></text>
+<path d="M266 90L285 57.1" fill="none" stroke="var(--move)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="290.5" y="52.1" fill="var(--move)" text-anchor="middle"><tspan font-weight="700">S</tspan></text>
+<path d="M266 90L285 122.9" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="290.5" y="136.9" fill="var(--ink)" text-anchor="middle">M</text>
+<path d="M344.4 114L301.4 100.8" fill="none" stroke="var(--arrow)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M294.7 98.8L303.3 97.8L301.3 104.4Z" fill="var(--arrow)"/>
+<text x="349.4" y="120" fill="var(--arrow)">Nu</text>
+</svg>
+
+!copy Zigzag chain L–C–C–Nu: M and OH on the same side
+### Example: (*S*)-2-Phenylpropanal + EtMgBr
+- L = phenyl, M = {CH3}, S = H. About 3 : 1, better with a larger Nu or L
+!draw C[C@H](C=O)c1ccccc1{(S) ; at .87,1.5 .87,.5 1.73,0 1.73,-1 0,0 -.87,.5 -1.73,0 -1.73,-1 -.87,-1.5 0,-1} ->{1. EtMgBr / 2. H3O^+} CC[C@H](O)[C@@H](C)c1ccccc1{Main product, (2S,3S) ; at 3.46,0 2.6,.5 1.73,0 1.73,-1 .87,.5 .87,1.5 0,0 -.87,.5 -1.73,0 -1.73,-1 -.87,-1.5 0,-1}
+
+## What if a metal clamps two O? | Honors
+- O on the next C ({OCH3}, OBn, OH), metal Mg, Zn or Ti → **chelation**, a ring of five
+- The metal holds both O, nothing turns → Nu takes the open face, the side of S
+- No clamp (Li, K, or a bulky silyl ether) → Felkin–Anh with OR as L → the *other* diastereomer
+<svg xmlns="http://www.w3.org/2000/svg" width="196" height="162" viewBox="0 0 196 162" role="img" aria-label="Chelation in a Newman projection: magnesium holds the O of C=O and the OR of the next carbon side by side; the nucleophile comes from the side of the small group" font-size="14" fill="var(--ink)">
+<circle cx="104" cy="96" r="22" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M106.4 74L106.4 59" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M101.6 74L101.6 59" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="104" y="52.5" fill="var(--ink)" text-anchor="middle">O</text>
+<path d="M104 118L104 133" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="104" y="148.5" fill="var(--ink)" text-anchor="middle">R</text>
+<path d="M104 96L114.5 59.5" fill="none" stroke="var(--plum)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="117.5" y="53.4" fill="var(--plum)" text-anchor="middle"></text>
+<path d="M104 96L133.1 120.4" fill="none" stroke="var(--kaki)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="141.5" y="132" fill="var(--kaki)" text-anchor="middle"><tspan font-weight="700">L</tspan></text>
+<path d="M104 96L69.3 111.5" fill="none" stroke="var(--move)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="59.2" y="120.4" fill="var(--move)" text-anchor="middle"><tspan font-weight="700">S</tspan></text>
+<text x="127.8" y="52.9" fill="var(--plum)" text-anchor="middle">OR</text>
+<text x="116" y="16" fill="var(--arrow)" text-anchor="middle"><tspan font-weight="700">Mg</tspan></text>
+<path d="M112 21L105 38" fill="none" stroke="var(--arrow)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M120 21L126 40" fill="none" stroke="var(--arrow)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M28 93.3L69 94.8" fill="none" stroke="var(--arrow)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M76 95L67.9 98.2L68.1 91.3Z" fill="var(--arrow)"/>
+<text x="23" y="99.3" fill="var(--arrow)" text-anchor="end">Nu</text>
+</svg>
+
+### Example: (*R*)-3-Methoxy-2-butanone + EtMgBr
+- {CH3} on one side of the ring, H on the other → ethyl passes H
+
+!draw CO[C@H](C)C(C)=O{(R)-3-Methoxy-2-butanone} ->{1. EtMgBr / 2. H3O^+} CC[C@@](C)(O)[C@@H](C)OC{Chelation: (2R,3R)}
+
+## Ring ketone: OH axial or equatorial? | Honors
+- Small hydride: comes along the axis, no bonds eclipsed on the way
+- Bulky, as L-Selectride {Li^+ HB(sec-Bu)3^−}: the axial H on C3, C5 are in the way
+!copy
+| Reagent | Attack | OH |
+|---|---|---|
+| {NaBH4}, {LiAlH4} | Axial | **Equatorial**, 90% *trans* |
+| L-Selectride | Equatorial | **Axial**, 95% *cis* |
+| RMgX, RLi | Equatorial | Mostly axial |
+<svg xmlns="http://www.w3.org/2000/svg" width="262" height="158" viewBox="0 0 262 158" role="img" aria-label="Cyclohexanone in the chair form: a small hydride comes along the axis, a bulky reagent from the equatorial side, because two axial hydrogens are in the way" font-size="14" fill="var(--ink)">
+<path d="M66 80L101 90" fill="none" stroke="var(--ink)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M101 90L146 74" fill="none" stroke="var(--ink)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M146 74L157 112" fill="none" stroke="var(--ink)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M157 112L121 102" fill="none" stroke="var(--ink)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M121 102L76 118" fill="none" stroke="var(--ink)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M76 118L66 80" fill="none" stroke="var(--ink)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M63 77L40 75" fill="none" stroke="var(--ink)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M63 82L40 80" fill="none" stroke="var(--ink)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="29" y="82" text-anchor="middle">O</text>
+<path d="M146 74L146 44" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="146" y="39" text-anchor="middle">H</text>
+<path d="M121 102L121 70" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="121" y="65" text-anchor="middle">H</text>
+<path d="M157 112L190 104" fill="none" stroke="var(--ink)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="194" y="109" fill="var(--ink)">C(CH<tspan dy="0.28em" font-size="75%">3</tspan><tspan dy="-0.21em">)</tspan><tspan dy="0.28em" font-size="75%">3</tspan></text>
+<path d="M63 24L65.5 61" fill="none" stroke="var(--arrow)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M66 68L62 60.3L68.9 59.8Z" fill="var(--arrow)"/>
+<text x="60" y="15" fill="var(--arrow)" text-anchor="middle">Small hydride</text>
+<path d="M30 128L54.7 96.5" fill="none" stroke="var(--plum)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M59 91L56.8 99.4L51.4 95.2Z" fill="var(--plum)"/>
+<text x="8" y="146" fill="var(--plum)">Bulky reagent</text>
+</svg>
+
+- Measured on 4-*tert*-butylcyclohexanone, a locked chair. 2-Methylcyclohexanone + L-Selectride → *cis*
+- Camphor: two {CH3} on the bridge cover the top → hydride from below, OH on top: isoborneol
+
+## How do I get one enantiomer? | Honors
+- A chiral catalyst (or enzyme) turns two mirror-image transition states into diastereomeric ones → different energies
+- **CBS reduction**: {BH3} + a few % of a catalyst made from proline
+- Its N holds {BH3}, its B the ketone; the pocket sorts small and large group → one face
+- **Noyori's catalyst** (Nobel Prize 2001): {H2}, Ru with the chiral diphosphine BINAP. One molecule makes a million of product
+
+!draw CC(=O)c1ccccc1 ->{BH3 / (S)-CBS catalyst (5%)} C[C@@H](O)c1ccccc1{(R), 97% ee}
+
+- ΔΔG^‡ = *RT* ln(ratio), *RT* = 0.593 kcal/mol: 80% ee (90 : 10) needs 1.3, 94% about 2, 99% 3.1
+
+## Don't mix up
+- Felkin–Anh: the *main* product, not the only one
+- L stands *across* C=O, not beside O
+- O or N next to C=O, and Mg: first the clamp, then Felkin–Anh
+- Axial *attack* gives the equatorial OH
+
+!sum A flat C=O has two faces. A chiral neighbor, a ring or a chiral catalyst makes one of them win.
+
+# Taking hydrogen away: oxidizing alcohols | Solomons 12.4 · One mechanism behind many names
+
+## What do all oxidations share?
+1. O–H becomes O–**L**; L (with Cr, S or I) leaves *with* the electrons
+2. A base takes the H from the *carbon*, the C–H electrons form C=O, L leaves
+- Like E2, but gives C=O
+- No H on this C → no oxidation
+!draw [NEt3]{A base; lp 0:1} + [H]C(C)(C)O[L] -> [NHEt3+] + CC(C)=O + [L-] | 0:0>1:0 1:0-1>1:1-4 1:4-5>1:5
+
+## Aldehyde or acid: what decides?
+- **Water** turns part of the aldehyde into its hydrate {RCH(OH)2}: an alcohol again → oxidized again
+!copy
+| Alcohol | No water: Swern, PCC, DMP | Water: {H2CrO4}, {KMnO4} |
+|---|---|---|
+| 1° {RCH2OH} | **Aldehyde** | **Carboxylic acid** |
+| 2° {R2CHOH} | Ketone | Ketone |
+| 3° {R3COH} | Nothing | Nothing |
+
+## How does the Swern oxidation work?
+1. DMSO + oxalyl chloride {(COCl)2}, −78 °C → Cl on S^+; CO and {CO2} leave
+2. The alcohol replaces Cl
+3. {Et3N} takes an H from S–{CH3} → **ylide**, + and − side by side
+4. {C−} takes the H from the alcohol C through a ring of five, {(CH3)2S} leaves
+- Inside one molecule → fast, no strong base needed
+- Mild, no metal. {(CH3)2S} smells terrible
+!draw CCO{lp 2:2 ; flip x} + C[S+](C)Cl ->{− HCl} CCO[S+](C)C | 0:2>1:1 1:1-3>1:3
+!draw [H]C(C)O[S+](C)[CH2-]{lp 6:1} -> CC=O + CSC | 0:6>0:0 0:0-1>0:1-3 0:3-4>0:4
+
+## How do {H2CrO4}, PCC and {KMnO4} work?
+- **Chromic acid**, {H2CrO4}: {CrO3} or {Na2Cr2O7} + {H2SO4} in water (with acetone: Jones reagent)
+1. Alcohol + acid → chromate ester, water leaves
+2. Water takes the H from C, Cr leaves with the pair: Cr(VI) → Cr(IV)
+
+!draw CC(C)O{lp 3:2} + O[Cr](=O)(=O)O ->{H^+ | − H2O} CC(C)O[Cr](=O)(=O)O{Chromate ester}
+!draw O{lp 0:2} + [H]C(C)(C)O[Cr](=O)(=O)O -> [OH3+] + CC(C)=O + O[Cr](=O)O{Cr(IV)} | 0:0>1:0 1:0-1>1:1-4 1:4-5>1:5
+
+- Orange → green ({Cr^3+}): the first breath test. Cr(VI) causes cancer → avoided
+- **PCC** (pyridinium chlorochromate): in {CH2Cl2} without water → aldehyde. Leaves C=C alone
+
+!draw OCCCC=C ->{H2CrO4 | acetone, H2O} OC(=O)CCC=C
+!draw OCCCC=C ->{PCC | CH2Cl2} O=CCCC=C
+
+- {KMnO4}, hot, basic: 1° alcohol → {RCO2−}, then {H3O+} → acid. Brown {MnO2} falls out
+- {KMnO4} attacks C=C and benzene side chains too → only for simple molecules
+
+## How do I see that it worked?
+- IR: broad O–H near 3300 {cm^−1} goes, strong C=O at 1710–1740 comes
+- ^1H NMR: CH–O at 3.5–4 ppm goes. Aldehyde: CHO at 9.7. Ketone: H next to C=O at 2.1–2.5
+
+## Which oxidant today? | Honors
+!copy
+| Reagent | Good for | Remember |
+|---|---|---|
+| **DMP** (Dess–Martin), {CH2Cl2} | 1° → aldehyde, 2° → ketone | Iodine(V), neutral, room temperature; ROH replaces an acetate |
+| **TEMPO** (little), NaOCl or {PhI(OAc)2} | 1° **before** 2° | Nitroxide radical, oxidized to {R2N=O^+} |
+| {MnO2} | Only **allylic, benzylic** | Mild solid, filter it off |
+| **Pinnick**: {NaClO2}, {NaH2PO4} | Aldehyde → acid | 2-Methyl-2-butene catches HOCl |
+| **Oppenauer**: {Al(OR)3}, acetone | 2° → ketone | Hydride jumps to acetone; reversible |
+- 1° alcohol → acid without Cr: DMP, then Pinnick
+### Example: {HOCH2CH2CH2CH=CHCH(OH)CH3}
+- Allylic OH → ketone: {MnO2}. 1° OH → aldehyde: TEMPO
+- Both, C=C stays: Swern, DMP, PCC. {H2CrO4}: acid and ketone
+
+## Which bond breaks in the slow step? | Honors
+- {(CH3)2CDOH} reacts more slowly than {(CH3)2CHOH}: *k*_H/*k*_D ≈ 7
+- **Primary kinetic isotope effect**: C–D lies lower → harder to break. Slower → it breaks in the slow step
+- Slow step: losing H, not making the chromate ester
+- {CD3CH2OH} almost as fast as ethanol, {CH3CD2OH} much slower → the H on C1
+
+## Don't mix up
+- 3° alcohol + chromic acid: stays orange
+- DMSO (Swern) is the oxidant, not the solvent: it becomes {(CH3)2S}
+- O–H loses its H first, but the electrons come from the *C–H* bond
+
+!sum Put a leaving group on O, take the H from C. Without water: aldehyde. With water: acid.
+
+# Carbon with a negative charge | Solomons 12.5–12.7 · Organolithium and Grignard reagents
+
+## How does carbon become negative?
+- C–Br: C is δ+, gets attacked. C–metal: the metal gives electrons → **C is δ−**, attacks
+- δ− meets δ+ → a new **C–C bond** (Grignard, Nobel Prize 1912)
+- More ionic = more reactive: Na, K (too wild) > Li, Mg (very polar) > Zn, Cu, Sn, Hg, Pb (nearly covalent)
+
+!draw CCBr{C is δ+ ; tag 1:δ+ ; tag 2:δ–} ->{Mg | Et2O} CC[Mg]Br{C is δ– ; tag 1:δ–}
+
+## How do I make RLi and RMgX?
+- The metal *reduces* the halide: two electrons, one by one, through a C radical
+- Radicals have no fixed shape → chiral halide gives *racemic* reagent
+- R–I > R–Br > R–Cl, not R–F. Alkyl, vinyl, aryl all work, unlike in S_N2
+- Two ether molecules bind Mg with lone pairs → stays dissolved
+- Dry, no air: water, {O2}, {CO2} react
+
+!draw CCCCBr ->{2 Li | Et2O or hexane} CCCC[Li] + [Li]Br
+!draw Brc1ccccc1 ->{Mg | dry Et2O or THF} Br[Mg]c1ccccc1
+
+## Which H kills the reagent?
+- RMgX acts like {R−}, the base of an alkane (p*K*_a near 50) → takes almost every H
+- {D2O} puts D where Br was
+- {RC≡CH} + {CH3CH2MgBr} → {RC≡CMgBr} + ethane
+- {CH3MgI}: one {CH4} for each O–H → the gas counts them
+!draw CC[Mg]Br + [H]O -> CC + [OH-]{As HOMgBr} | 0:1-2>1:0 1:0-1>1:1
+!draw Brc1ccc(C)cc1 ->{1. Mg, Et2O / 2. D2O} [2H]c1ccc(C)cc1
+!copy p*K*_a: {RCO2H} 5 · ArOH, {RSH} 10 · {H2O}, ROH 16–18 · {RCONH2} 17 · {RC≡CH} 25 · {R2NH} 36–38
+### Example: 200 mg alcohol, 90 g/mol → 99.5 mL {CH4} (0 °C, 1 atm)
+- 2.22 mmol alcohol, 99.5/22.4 = 4.44 mmol {CH4} → two OH
+
+## What happens with an epoxide?
+- Ring strain: attack from behind at the *less* substituted C, as in S_N2
+- Oxirane adds *two* C, OH on the second
+- Chiral C not attacked → configuration stays
+!draw Br[Mg][Ph]{flip x} + C1CO1 -> [O-]CC[Ph] ->{H3O^+} OCC[Ph] | 0:1-2>1:0 1:0-2>1:2
+!draw C[C@H]1CO1{(S)} ->{1. EtMgBr / 2. H3O^+} CCC[C@H](C)O{(S)-2-Pentanol}
+
+## What does RMgX not do? | Honors
+- No S_N2 with ordinary R′Br, only allylic or benzylic → take C=O, epoxide, cuprate
+- In ether {2 RMgX <=> R2Mg + MgX2} (**Schlenk equilibrium**); molecules pair up
+
+## What is special about RLi? | Honors
+- Stronger base and nucleophile than RMgX: attacks even {RCO2−}
+- BuLi: clusters of six in hexane, four in ether. TMEDA grips Li, breaks them up → stronger
+- p*K*_a of RH: *n*-BuLi 50, *s*-BuLi 51, *t*-BuLi 53 (burns in air): more alkyl → less stable carbanion
+
+## How do I swap Br for Li? | Honors
+- **Lithium–halogen exchange**: BuLi attacks the *Br*, not the C
+- Li goes to the C that holds − better: *sp*^2 before *sp*^3
+- −78 to −100 °C: so fast that a nitrile or bulky ester survives
+- Alkyl iodide: 2 *t*-BuLi, the second destroys *t*-BuI → irreversible
+
+!draw Brc1ccc(OC)cc1 ->{n-BuLi | THF, −78 °C} [Li]c1ccc(OC)cc1 + CCCCBr
+
+## Don't mix up
+- OH in the halide (4-bromophenol): kills its own reagent → protect it
+- Water is step 2, never with RMgX
+- {D2O} puts D on *C*, not on O
+
+!sum C on a metal is negative: first a strong base, then a nucleophile for epoxides and C=O.
+
+# Grignard reagents and C=O: building alcohols | Solomons 12.7C–12.8 · Count the H atoms on the carbonyl carbon
+
+## How does RMgX add to C=O?
+1. The C–Mg bond attacks C, Mg goes to O
+2. Dilute acid → alcohol
+- Never goes back: {R−} is a terrible leaving group
+
+!draw C[Mg]Br + CC(C)=O{lp 3:2} -> CC(C)(C)[O-]{lp 4:3} ->{H3O^+} CC(C)(C)O | 0:0-1>1:1 1:1-3>1:3
+
+## Which C=O gives which alcohol?
+!copy
+| RMgX, then {H3O+} | H on C=O | Product |
+|---|---|---|
+| Formaldehyde | 2 | **1°**, +1 C |
+| Aldehyde | 1 | **2°** |
+| Ketone | 0 | **3°** |
+| Ester, 2 RMgX | – | **3°**, two equal groups |
+| Oxirane | – | **1°**, +2 C |
+| {CO2} (dry ice) | – | {RCO2H}, +1 C |
+
+!draw Br[Mg]C1CCCCC1 + C=O ->{1. Et2O / 2. H3O^+} OCC1CCCCC1
+!draw C[Mg]Br + CCC=O ->{1. Et2O / 2. H3O^+} CCC(C)O
+!draw CC[Mg]Br + O=C1CCCC1 ->{1. Et2O / 2. H3O^+} CCC1(O)CCCC1
+
+## Why does an ester take two?
+1. RMgX adds, {CH3O−} leaves → a ketone
+2. The ketone, *more* reactive than the ester → adds again
+- **Lactone** (ring ester) → a diol: its {OR′} stays attached
+- Diethyl carbonate, an ester twice: 3 RMgX → three equal groups
+!draw COC(=O)[Ph] ->{CH3MgBr} COC(C)([O-])[Ph]{lp 4:3} ->{− CH3O^−} CC(=O)[Ph]{Ketone, more reactive} | 1:4>1:2-4 1:2-1>1:1
+!draw CC(=O)[Ph] ->{1. CH3MgBr / 2. H3O^+} CC(C)(O)[Ph]
+### Example: 2-Phenyl-2-propanol, read backwards
+- Methyl benzoate + 2 {CH3MgBr}, acetophenone + {CH3MgBr}, or acetone + {C6H5MgBr}
+
+## Why are hindered ketones slow? | Honors
+- Two RMgX work together: one Mg sits on O as a Lewis acid, the other brings R
+- So two bulky reagents must meet at one place
+!draw CC(C)=O{lp 3:2} ->{CH3MgBr} CC(C)=[O+][Mg-](C)Br{C=O is activated} ->{second CH3MgBr} CC(C)(C)O[Mg]Br
+
+## Don't mix up
+- Ester: only two of the three groups come from RMgX
+- The C of C=O becomes C–OH
+- OH in the molecule: the first equivalent only takes its H
+- {H3O+} is step 2, never with RMgX
+
+!sum Count the H on C=O: two give a 1° alcohol, one a 2°, none a 3°.
+
+# Planning: cut the bond next to the OH | Solomons 12.8A–D, 12.9 · Retrosynthesis and protecting groups
+
+## Where do I cut?
+- **=>** means "can be made from": a thought, not a reaction
+- Cut between the C–OH and another *C*: one side MgBr, other side C=O
+| Cut | R–MgBr | C=O |
+|---|---|---|
+| a | Cyclohexyl | Butanone |
+| b | Ethyl | Cyclohexyl methyl ketone |
+| c | Methyl | Ethyl cyclohexyl ketone |
+<svg xmlns="http://www.w3.org/2000/svg" width="210" height="142" viewBox="0 0 210 142" role="img" aria-label="2-Cyclohexyl-2-butanol with three cuts, a, b and c, on the three C-C bonds next to the C-OH" font-size="14" fill="var(--ink)">
+<path d="M74.2 90L50 76L25.8 90L25.8 118L50 132L74.2 118Z" fill="none" stroke="var(--ink)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M74.2 90L112 68" fill="none" stroke="var(--ink)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M112 68L112 38" fill="none" stroke="var(--ink)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="112" y="31" text-anchor="middle">OH</text>
+<path d="M112 68L150 90" fill="none" stroke="var(--ink)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M150 90L175 76" fill="none" stroke="var(--ink)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M112 68L112 112" fill="none" stroke="var(--ink)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M87.5 69L99 89" fill="none" stroke="var(--move)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="82" y="65" fill="var(--move)" text-anchor="middle"><tspan font-weight="700">a</tspan></text>
+<path d="M136.5 69L125 89" fill="none" stroke="var(--move)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="143" y="65" fill="var(--move)" text-anchor="middle"><tspan font-weight="700">b</tspan></text>
+<path d="M101 97L123 97" fill="none" stroke="var(--move)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="133" y="102" fill="var(--move)" text-anchor="middle"><tspan font-weight="700">c</tspan></text>
+</svg>
+
+## Which cut is best?
+1. Halves of similar size: 5 + 5 C → 10 in one step. Here *a*
+2. Cheap pieces: butanone, not ethyl cyclohexyl ketone
+3. Two equal groups → ester + 2 RMgX
+4. –{CH2OH} → formaldehyde. –{CH2CH2OH} → oxirane
+5. No forbidden group in either piece
+- Ketone, alkene, bromide come from an alcohol (oxidize, dehydrate, {PBr3}) → write the alcohol first, then cut
+### Example: 1-Phenyl-2-butanone from bromobenzene
+- Forwards: Mg, oxirane, {H3O+}; PCC; EtMgBr, {H3O+}; PCC
+- EtBr comes from ethanol + {PBr3}: every C needs a source
+!draw CCC(=O)C[Ph] => CCC(O)C[Ph] => O=CC[Ph]{+ EtMgBr}
+!draw O=CC[Ph] => OCC[Ph] => Br[Ph]{+ oxirane}
+
+## What must the pieces not contain?
+!copy
+| In RMgX | Groups |
+|---|---|
+| **Not allowed: acidic H** | OH, NH, SH, {CO2H}, {C≡C–H} |
+| **Not allowed: electrophiles** | C=O, epoxide, {C≡N}, {NO2} |
+| Allowed | C=C, {C≡C} without H, ethers, {R3N}, silyl ethers, acetals |
+- OH in the *partner*: the first {CH3MgBr} only gives {CH4} → use two, or protect the OH
+
+## How do I bring in a triple bond?
+- RLi: like RMgX, only faster. {RC≡C^−Na^+}: weaker, but adds to aldehydes and ketones
+- {H2}, Lindlar → *Z* alkene. 3° allylic alcohol: only weak acid ({NH4Cl}), or it loses water
+
+!draw CC#C ->{1. NaNH2 / 2. cyclohexanone / 3. H3O^+} CC#CC1(O)CCCCC1 ->{H2 | Lindlar} C/C=C\C1(O)CCCCC1
+
+- Estrone: {CH3} next to C=O covers the top → ethynyl from below → ethynylestradiol (birth control pill)
+
+## An OH is in the way. What now?
+- **Protecting group**: goes on easily, survives the reaction, comes off without touching the rest
+- Silyl ether: no acidic H, RMgX ignores it. On: TBSCl, imidazole, DMF. Off: {Bu4NF}
+- Two extra steps → only when needed
+### Example: 6-Methyl-1,6-heptanediol from 5-bromo-1-pentanol
+!draw OCCCCCBr ->{TBSCl | imidazole, DMF} [OTBS]CCCCCBr
+!draw [OTBS]CCCCCBr ->{1. Mg, Et2O / 2. acetone / 3. NH4Cl, H2O} [OTBS]CCCCCC(C)(C)O ->{Bu4NF | THF} OCCCCCC(C)(C)O
+
+## Don't mix up
+- The cut goes through C–C, not C–O
+- Oxirane: cut *two* bonds away from the OH, R–|–{CH2CH2OH}
+- RMgX + ester: no ketone. Take aldehyde → 2° alcohol → oxidize
+- {CH3I} does not protect: a methyl ether never comes off gently
+
+!sum Start at the product: cut a C–C bond beside the C–OH into RMgX + C=O.
+
+# Milder, choosier carbon nucleophiles | Honors · Cuprates, cerium, Weinreb amides, chiral catalysts
+
+## What does a crowded ketone do? | Honors
+- **Enolization**: RMgX takes the H next to C=O → after workup the old ketone
+- **Reduction**: the H on the *second* C of RMgX moves over through a ring of six → alcohol + alkene
+
+!draw CC(C)C(=O)C(C)C + CC(C)[Mg]Br ->{then H3O^+} CC(C)C(O)C(C)C{Main product} + C=CC
+
+## What is copper good for? | Honors
+- **Gilman cuprate**: 2 RLi + CuI → {R2CuLi} + LiI (ether, 0 °C)
+- Cu is soft, its bond to C almost covalent → weak base, *soft* nucleophile
+- Vinyl halide: *oxidative addition* (Cu +1 → +3), then *reductive elimination* joins two C groups, as with Pd
+
+!draw CCCCCCBr ->{(CH3)2CuLi | Et2O} CCCCCCC
+!draw CCCC/C=C/I ->{(CH3CH2)2CuLi | Et2O} CCCC/C=C/CC{E stays E}
+!draw O=C(Cl)C1CCCCC1 ->{(CH3)2CuLi | −78 °C} CC(=O)C1CCCCC1
+
+!copy
+| Partner of {R2CuLi} | Product | With RMgX |
+|---|---|---|
+| 1° R′–Br, R′–I, R′–OTs | **R–R′** | Not clean |
+| Vinyl or aryl halide | R–vinyl, R–aryl, same *E*/*Z* | None |
+| Acid chloride | **Ketone**, stops there | 3° alcohol |
+| Epoxide | At the less substituted C | Same |
+| Enone | **1,4-Addition** | Mostly 1,2 |
+| Ketone, ester, cold aldehyde | Slow or nothing | Fast |
+
+## What helps with an acidic ketone? | Honors
+- RLi or RMgX + dry {CeCl3} → {RCeCl2}
+- Ce(III): strong Lewis acid, its C hardly basic → adds where RLi only takes H
+
+!draw O=C1CCc2ccccc2C1 ->{1. CH3Li, CeCl3, −78 °C / 2. H3O^+} CC1(O)CCc2ccccc2C1
+
+## How do I stop at the ketone? | Honors
+- **Weinreb amide**, –CO–{N(CH3)OCH3}: {OCH3} and O hold the metal in a ring of five → N cannot leave
+- Acid destroys ring *and* RMgX together → ketone
+- With DIBAL or {LiAlH4} → **aldehyde**
+
+!draw CN(OC)C(=O)[R] ->{R′MgBr or R′Li} CO1~[Li]OC([R])([R′])N1C{Ring of five atoms, stable} ->{H3O^+} [R]C([R′])=O{Ketone}
+
+### Example: {RCO2H} → {RCOCH3}, four ways
+- {SOCl2}, then {(CH3)2CuLi}. Or Weinreb amide, then {CH3MgBr}
+- {LiAlH4}; PCC; {CH3MgBr}; PCC
+- 2 {CH3Li}: one takes the H, one adds to {RCO2^−Li^+}; the dianion is stable until water comes
+
+## How does zinc give one enantiomer? | Honors
+- {Et2Zn} alone: almost nothing. With 2% chiral amino alcohol (DAIB): fast, only at its Zn = **ligand-accelerated catalysis**
+- Ligand 15% ee → product 95% ee: mirror-image Zn complexes pair up, only the excess works
+
+!draw O=Cc1ccccc1 ->{Et2Zn / DAIB (2%)} CC[C@H](O)c1ccccc1{(S), 98% ee}
+
+## Which one do I take? | Honors
+!copy
+| You want | Take |
+|---|---|
+| 3° alcohol from a ketone | RMgX, RLi |
+| Crowded or acidic ketone | RLi + {CeCl3} |
+| R–R′ | {R2CuLi} + 1° R′–X |
+| Ketone from an acid chloride | {R2CuLi} |
+| Ketone from an ester | Weinreb amide, then RMgX |
+| Aldehyde from an ester | DIBAL, −78 °C |
+| One enantiomer of {ArCH(OH)R} | {R2Zn} + chiral amino alcohol, or CBS |
+
+## Don't mix up
+- Cuprate + ordinary ketone: too slow, no alcohol
+- {R2CuLi} gives only one R, the other stays on Cu
+- Weinreb amide: reacts well, only its *tetrahedral ion* stays whole
+- 2° halide + cuprate: a lot of elimination
+
+!sum The metal decides how hard and basic C is: Cu spares C=O, Ce adds without taking H.
+</script></main></div>
+</body>
+</html>

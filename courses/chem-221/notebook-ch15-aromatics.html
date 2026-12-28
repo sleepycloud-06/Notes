@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="en" data-seal="药">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chem 221, Chapter 15: Reactions of Aromatic Compounds (notebook)</title>
+<script src="../../assets/theme.js"></script>
+<link rel="stylesheet" href="../../assets/note.css">
+<script src="../../assets/note.js" defer></script>
+</head>
+<body>
+<div class="shell"><main><script type="text/note">
+---
+title: Reactions of Aromatic Compounds
+kicker: Chem 221 / 231 · Notebook · Chapter 15
+lead: The ring attacks a strong electrophile and gives up H, never its sextet. Groups already on it decide where and how fast, so the order of steps decides the product.
+---
+
+# One mechanism for everything | Solomons 15.1–15.2 · Attack, then lose a proton
+
+## What are the two steps?
+- Sextet: ≈ 36 kcal/mol harder to break than a π bond → only a **strong** {E^+} works
+1. Slow: a ring pair bonds to {E^+}, that C turns *sp*^3, sextet gone → **arenium ion** (σ complex)
+2. Fast: a base takes the H there, the C–H pair falls into the ring → sextet back
+
+!draw C1=CC=CC=C1 + [E+] -> [H]C1([E])[CH+]C=CC=C1 ->{base | − H^+} [E]C1=CC=CC=C1 | 0:2-3>1:0 2:0-1>2:1-3
+
+- H out, E in = **electrophilic aromatic substitution**, EAS
+
+## Where does the plus sit?
+- *Ortho* and *para* to E, about ⅓ each, never *meta* → place of the next group (section 4)
+- Four electrons over five carbons
+- Step 2 can start from each form
+<svg xmlns="http://www.w3.org/2000/svg" width="156" height="130" viewBox="0 0 156 130" role="img" aria-label="The arenium ion: H and E on one carbon, the positive charge at both ortho places and at para, none at meta" font-size="14" fill="var(--ink)">
+<path d="M78 47L103.1 61.5L103.1 90.5L78 105L52.9 90.5L52.9 61.5Z" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M78 47L63 30" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M78 47L93 30" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="57" y="27" text-anchor="middle">H</text>
+<text x="99" y="27" fill="var(--move)" text-anchor="middle">E</text>
+<path d="M62.4 67A18 18 0 1 0 93.6 67" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-dasharray="4 4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="46.9" y="63.5" fill="var(--plum)" text-anchor="end">δ+</text>
+<text x="109.1" y="63.5" fill="var(--plum)">δ+</text>
+<text x="78" y="123" fill="var(--plum)" text-anchor="middle">δ+</text>
+</svg>
+
+!draw [H]C1([E])[CH+]C=CC=C1 <-> [H]C1([E])C=C[CH+]C=C1 <-> [H]C1([E])C=CC=C[CH+]1 | 0:4-5>0:3-4 1:6-7>1:5-6 // The three forms
+!draw [H]C1([E])C=C[CH+]C=C1 ->{− H^+} [E]C1=CC=CC=C1 | 0:0-1>0:1-3 0:3-4>0:4-5 // Step 2 from the para form
+
+## Why substitution, not addition?
+- Nucleophile adds → cyclohexadiene, no sextet, ≈ 25 kcal/mol higher. {H^+} leaves → easier *and* lower
+- Sextet lost on hill 1 → highest → step 1 decides **speed and position**
+- Its transition state looks like the ion (Hammond) → more stable ion = faster
+<svg xmlns="http://www.w3.org/2000/svg" width="344" height="168" viewBox="0 0 344 168" role="img" aria-label="Energy: a high first hill to the arenium ion, a low second hill to the product, which lies below the start; addition ends higher" font-size="14" fill="var(--ink)">
+<path d="M8 112C17.0 112 19.0 112 28 112C55.0 112 61.0 30 88 30C114.1 30 119.9 74 146 74C166.7 74 171.3 54 192 54C223.5 54 230.5 136 262 136C279.1 136 282.9 136 300 136" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M146 74C170.3 74 175.7 28 200 28C231.5 28 238.5 98 270 98C288.0 98 292.0 98 310 98" fill="none" stroke="var(--plum)" stroke-width="1.6" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="4" y="130" fill="var(--ink)">C<tspan dy="0.28em" font-size="75%">6</tspan><tspan dy="-0.21em">H</tspan><tspan dy="0.28em" font-size="75%">6</tspan><tspan dy="-0.21em"> + E</tspan><tspan dy="-0.50em" font-size="75%">+</tspan></text>
+<text x="88" y="20" fill="var(--arrow)" text-anchor="middle">Slow</text>
+<text x="146" y="94" text-anchor="middle">Arenium ion</text>
+<text x="222" y="122" fill="var(--arrow)" text-anchor="end">Fast</text>
+<text x="226" y="32" fill="var(--plum)">Addition: no sextet</text>
+<text x="276" y="156" text-anchor="middle">C<tspan dy="0.28em" font-size="75%">6</tspan><tspan dy="-0.21em">H</tspan><tspan dy="0.28em" font-size="75%">5</tspan><tspan dy="-0.21em">–E + H</tspan><tspan dy="-0.50em" font-size="75%">+</tspan></text>
+</svg>
+
+## How do we know? | Honors
+- {C6D6} is nitrated as fast as {C6H6}, although C–D breaks ≈ 7 times slower → {H^+} leaves *after* the slow step
+- Sulfonation: {k_H/k_D} ≈ 2. Reversible: {SO3} often leaves before {H^+}
+- In {HF–SbF5} at −80 °C NMR sees the ion: + at *ortho* and *para*
+- Hexamethylbenzene + {CH3^+}: salt keeps in a bottle
+- {D^+} is an electrophile too: {C6H6} in much {D2SO4} → {C6D6}
+
+## Don't mix up
+- No plus on the C with E: it has four bonds
+- Draw the H on that C: step 2 needs it
+- Arrow of step 2: from the C–H *bond*, not from H
+
+!sum The ring attacks {E^+} and loses its sextet (slow), then loses {H^+} and gets it back (fast).
+
+# Halogen, nitro, sulfonic acid | Solomons 15.3–15.5 · How to make the electrophile
+
+## What is new each time?
+- Only the electrophile. The rest is section 1
+!copy
+| New group | Reagents | Electrophile |
+|---|---|---|
+| Br, Cl | {Br2}, {FeBr3}; {Cl2}, {AlCl3} or {FeCl3} | {X2} held by the Lewis acid |
+| {NO2} | {HNO3}, {H2SO4} | {NO2^+}, nitronium |
+| {SO3H} | {SO3}, {H2SO4} (fuming), reversible | {SO3} or {HSO3^+} |
+| R | RX, {AlCl3}; alkene or alcohol + acid | {R^+} |
+| RC=O | RCOCl, {AlCl3} (1 equiv. or more) | {RCO^+}, acylium |
+
+## What does {FeBr3} do?
+- Lewis acid: takes a lone pair of {Br2} → nearly {Br^+}
+!draw BrBr{lp 1:3} + Br[Fe](Br)Br -> Br[Br+][Fe-](Br)(Br)Br | 0:1>1:1
+- {FeBr4^−} takes {H^+} → {FeBr3} back = catalyst (or iron powder)
+!draw C1=CC=CC=C1 + Br[Br+][Fe-](Br)(Br)Br -> [H]C1(Br)[CH+]C=CC=C1 ->{− H^+} BrC1=CC=CC=C1 | 0:2-3>1:0 1:0-1>1:1 2:0-1>2:1-3
+- F: too violent. I: too lazy → oxidant {HNO3} or {H2O2} makes ≈ {I^+}
+
+## How does {HNO3} become {NO2^+}?
+- {H2SO4} (p*K*_a −9) protonates {HNO3} (−1.4), water leaves → linear **nitronium ion**
+- {NO2} → {NH2}: Fe or Sn, HCl, then {HO^−}; or {H2}, catalyst → anilines
+
+!draw O[N+](=O)[O-]{lp 0:2} ->{H2SO4} [OH2+][N+](=O)[O-] ->{− H2O} O=[N+]=O{Nitronium} | 1:3>1:1-3 1:0-1>1:0
+!draw C1=CC=CC=C1 + O=[N+]=O -> [H]C1([CH+]C=CC=C1)[N+](=O)[O-] ->{− H^+} O=[N+]([O-])C1=CC=CC=C1 | 0:2-3>1:1 1:1-2>1:2 2:0-1>2:1-2
+
+## Why does {SO3H} come off again?
+- Ring attacks electron-poor S, every step reversible
+- On: {SO3}, concentrated acid. Off: hot *dilute* acid, steam: {H^+} in, {SO3} out
+- → **Blocking group**: on, react elsewhere, off
+!draw C1=CC=CC=C1 + O=S(=O)=[OH+] <=> [H]C1([CH+]C=CC=C1)S(=O)(=O)O <=>{− H^+} O=S(=O)(O)C1=CC=CC=C1 | 0:2-3>1:1 1:1-3>1:3 2:0-1>2:1-2
+
+## How strong must {E^+} be?
+- Richer ring → weaker {E^+} will do: phenol takes bromine water, benzene needs {FeBr3}
+- Both strong → too many groups
+
+## Don't mix up
+- {Br2} with light: side chain (radicals). With {FeBr3}: ring
+- Arrow to N of {NO2^+}, not to O
+- Nitro group: N is +, one O is −
+
+!sum One mechanism, five electrophiles. Only {SO3H} comes off again.
+
+# Friedel–Crafts: carbon on the ring | Solomons 15.6–15.7 · Alkylation is easy to write and hard to control
+
+## Where does {R^+} come from?
+- {AlCl3} pulls the halide off RX → {R^+} (primary RX: the complex instead)
+!draw CC(C)Cl{lp 3:3} + Cl[Al](Cl)Cl -> C[CH+]C + Cl[Al-](Cl)(Cl)Cl | 0:1-3>0:3 0:3>1:1
+- Or alkene or alcohol + acid: propene, {H3PO4} → the same cation
+!draw C1=CC=CC=C1 + C[CH+]C -> [H]C1([CH+]C=CC=C1)C(C)C ->{− H^+} CC(C)C1=CC=CC=C1 | 0:2-3>1:1 2:0-1>2:1-2
+
+## What goes wrong in alkylation?
+1. {R^+} rearranges: 1-chlorobutane → mostly *sec*-butylbenzene
+2. Too much: alkyl activates → product faster than benzene. Large excess of benzene helps
+3. Poor rings ({NO2}, C=O, CN, {SO3H}) and anilines fail: N binds {AlCl3} → acceptor
+4. Aryl and vinyl halides fail: no cation
+
+!draw c1ccccc1 + CC(C)(C)CCl ->{AlCl3} CCC(C)(C)c1ccccc1{Rearranged}
+
+## What does acylation solve?
+- RCOCl or anhydride + {AlCl3} → **acylium ion**, one form has all octets → no rearrangement
+- Ketone pulls electrons out of the ring → stops at one
+- ≥ 1 equivalent {AlCl3}: the ketone binds it until water comes
+
+!draw CC(=O)Cl + Cl[Al](Cl)Cl ->{} C[C+]=O <-> CC#[O+]{all octets full}
+!draw C1=CC=CC=C1 + C[C+]=O{flip x} -> [H]C1([CH+]C=CC=C1)C(C)=O ->{− H^+} CC(=O)C1=CC=CC=C1 | 0:2-3>1:1 2:0-1>2:1-2
+
+## How do I get a straight chain?
+- Acylate, then turn C=O into {CH2}
+!copy
+| Method | Reagents | Good for |
+|---|---|---|
+| **Clemmensen** | Zn(Hg), HCl, heat | Base-sensitive groups |
+| **Wolff–Kishner** | {NH2NH2}, KOH, heat | Acid-sensitive groups |
+| Hydrogenolysis | {H2}, Pd/C | Only C=O next to a ring |
+!draw CCC(=O)c1ccccc1 ->{Zn(Hg), HCl | heat} CCCc1ccccc1
+
+## How do I close a second ring?
+- Succinic anhydride, {AlCl3} → chain ends in {CO2H} → reduce, then the ring attacks its own chain
+- Rings of five and six close easily
+!draw O=C(O)CCC(=O)c1ccccc1 ->{Zn(Hg), HCl} O=C(O)CCCc1ccccc1 ->{1. SOCl2 / 2. AlCl3} O=C1CCCc2ccccc12{Alpha-tetralone}
+
+## How does Wolff–Kishner work? | Honors
+1. Ketone → hydrazone, C=N–{NH2}
+2. Base takes H from N, {H^+} goes to C
+3. Second H off → {N2} leaves, best leaving group there is
+4. Carbanion takes {H^+} → {CH2}
+!draw NN=C([R])[R′] ->{HO^−, H2O} N=NC([R])[R′] ->{HO^−} [N-]=NC([R])[R′]{lp 0:2} ->{− N2} [CH-]([R])[R′] ->{H2O} [R]C[R′] | 2:0>2:0-1 2:1-2>2:2
+
+## Don't mix up
+- C=O carbon is C1 of the chain, not an extra one
+- Nitrobenzene does not react → even used as *solvent*
+- Acylation fails on poor rings and anilines, too
+
+!sum Alkylation rearranges and goes too far. Acylate, then remove O: straight chain, one group.
+
+# Where does the next group go? | Solomons 15.8–15.9 · The group that is there decides
+
+## Who decides where and how fast?
+- The group **already there**. Nitration: toluene 59% *o*, 37% *p*, 4% *m*; nitrobenzene 93% *m*
+- Against benzene: anisole thousands of times faster, nitrobenzene a million times slower
+<svg xmlns="http://www.w3.org/2000/svg" width="326" height="146" viewBox="0 0 326 146" role="img" aria-label="Hills for attack: anisole below benzene, ortho and para lowest; nitrobenzene above benzene, meta lowest" font-size="14" fill="var(--ink)">
+<path d="M4 56L322 56" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M8 116C27.8 116 32.2 62 52 62C71.8 62 76.2 102 96 102" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="4 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M8 116C27.8 116 32.2 84 52 84C71.8 84 76.2 102 96 102" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="52" y="50" fill="var(--muted)" text-anchor="middle"><tspan font-style="italic">m</tspan></text>
+<text x="52" y="78" fill="var(--move)" text-anchor="middle"><tspan font-style="italic">o, p</tspan></text>
+<path d="M118 116C137.8 116 142.2 56 162 56C181.8 56 186.2 102 206 102" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M228 116C247.8 116 252.2 24 272 24C291.8 24 296.2 102 316 102" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="4 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M228 116C247.8 116 252.2 38 272 38C291.8 38 296.2 102 316 102" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="272" y="17" fill="var(--muted)" text-anchor="middle"><tspan font-style="italic">o, p</tspan></text>
+<text x="272" y="53" fill="var(--move)" text-anchor="middle" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan font-style="italic">m</tspan></text>
+<text x="52" y="138" text-anchor="middle">Anisole</text>
+<text x="162" y="138" text-anchor="middle">Benzene</text>
+<text x="272" y="138" text-anchor="middle">Nitrobenzene</text>
+</svg>
+
+!copy
+| | Groups | Position | Speed |
+|---|---|---|---|
+| Strong donors | {NH2}, NHR, {NR2}, OH, {O−}, OR | *Ortho, para* | Much faster |
+| Medium donors | NHCOR, OCOR | *Ortho, para* | Faster |
+| Weak donors | Alkyl, phenyl | *Ortho, para* | A little faster |
+| **Halogens** | F, Cl, Br, I | ***Ortho, para*** | **Slower** |
+| Medium acceptors | C=O (CHO, COR, {CO2H}, {CO2R}), CN, {SO3H} | *Meta* | Slower |
+| Strong acceptors | {NO2}, {NR3^+}, {CF3}, {CCl3} | *Meta* | Much slower |
+- Test the atom on the ring: **lone pair** → *o, p*; + or multiple bond to O, N → *m*
+
+## Why do donors direct *ortho, para*?
+- Step 1 decides → compare arenium ions
+- *o, p* attack: plus on the C with O → O gives a pair → extra form, **every atom has an octet**
+- *m* attack: never there → no help
+- Alkyl: plus on its C is *tertiary*. Phenyl: benzylic
+!draw [OCH3][C+]1C=CC([H])([E])C=C1{lp 0:2} <-> C[O+]=C1C=CC([H])([E])C=C1{Octets everywhere} | 0:0>0:0-1 // Para attack
+!draw [OCH3]C1=CC([H])([E])C=C[CH+]1 // Meta attack
+
+## *Ortho* or *para*?
+- Two *o*, one *p* → chance says 67 : 33. But *ortho* is crowded
+- Bigger group or {E^+} → more *para*: *tert*-butylbenzene only 12% *ortho*
+
+## Why do acceptors direct *meta*?
+- *o, p* attack: plus on the C with {NO2}, next to {N^+} (or C of C=O) → very bad
+- *m* attack: never there
+!draw [NO2][C+]1C=CC([H])([E])C=C1{Very bad} // Para attack
+!draw [NO2]C1=CC([H])([E])[CH+]C=C1 // Meta attack
+
+## Why are halogens odd?
+- Position: lone pair helps only the *o, p* ions
+- Speed: pull at the σ bond hurts all → slower than benzene
+- Weak help: 3*p*, 4*p*, 5*p* overlap badly with C 2*p*. O, N overlap well → help wins
+
+## Amide or ester: which side counts?
+- N or O on the ring → *o, p*. Medium: pair shared with C=O
+- C=O on the ring → *m*
+- Phenyl benzoate, {C6H5–CO–O–C6H5}: the ring with O reacts, mainly *para* to O
+!draw O=C(c1ccccc1)Oc1ccc([E])cc1{new 12-13; rot 90}
+
+## Don't mix up
+- *Meta* directors do not activate *meta*: it is the least bad place
+- {NH2} in strong acid = {NH3^+} → *meta*
+- Phenol needs no {FeBr3}: bromine water gives 2,4,6-tribromophenol at once
+
+!sum Donors stabilize the arenium ion from *ortho* and *para*; acceptors hurt it least from *meta*.
+
+# Two groups on the ring, and numbers | Solomons 15.10, Honors · Who wins, and by how much
+
+## Two groups: who wins?
+1. Both point to one place → there
+2. They disagree → stronger *activator* wins: {NH2}, OH, OR > NHCOR > alkyl > halogen > *meta* directors
+3. Between two groups in *meta* position: hardly anything, too crowded
+!draw Cc1ccc([NO2])cc1Br{new 7-8} // Both agree
+!draw [NHCOCH3]c1ccc(Cl)cc1[NO2]{new 7-8} // N beats Cl
+!draw Cc1ccc(Br)c(C)c1{new 4-5} // Not between
+### Example: 3-Methoxybenzaldehyde + {Br2}
+- {OCH3} wins: C2, C4, C6. C2 is crowded → mainly C6, *para* to {OCH3}
+- Product: 2-bromo-5-methoxybenzaldehyde
+!draw COc1cccc(C=O)c1{rot 90} ->{Br2} COc1ccc(Br)c(C=O)c1{new 5-6}
+
+## How fast is one place? | Honors
+- **Partial rate factor** *f*: one place compared with one place of benzene
+!eq *f* = (k_{toluene}/k_{benzene}) × 6 × (share) / (number of such positions)
+- Toluene, 24 times faster, 59% *ortho*: *f* = 24 × 6 × 0.59/2 = 42
+- {CH3}: all > 1, even *m*. *tert*-Butyl: *o* crowded. Cl: all < 1, *p* ≈ 100 times *m*
+<svg xmlns="http://www.w3.org/2000/svg" width="306" height="114" viewBox="0 0 306 114" role="img" aria-label="Partial rate factors for nitration: toluene 42 ortho, 2.9 meta, 53 para; tert-butylbenzene 5.7, 4.0, 75; chlorobenzene 0.030, 0.001, 0.14" font-size="14" fill="var(--ink)">
+<path d="M34 43L53.9 54.5L53.9 77.5L34 89L14.1 77.5L14.1 54.5Z" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M35.1 48.9L48.2 56.5" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M48.2 75.5L35.1 83.1" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M18.7 73.7L18.7 58.3" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M34 43L34 33" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="34" y="28" text-anchor="middle">CH<tspan dy="0.28em" font-size="75%">3</tspan></text><text x="60.9" y="56.5" fill="var(--move)"><tspan font-weight="700">42</tspan></text><text x="60.9" y="86.5" fill="var(--muted)">2.9</text><text x="34" y="106" fill="var(--move)" text-anchor="middle"><tspan font-weight="700">53</tspan></text>
+<path d="M136 43L155.9 54.5L155.9 77.5L136 89L116.1 77.5L116.1 54.5Z" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M137.1 48.9L150.2 56.5" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M150.2 75.5L137.1 83.1" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M120.7 73.7L120.7 58.3" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M136 43L136 33" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="136" y="28" text-anchor="middle">C(CH<tspan dy="0.28em" font-size="75%">3</tspan><tspan dy="-0.21em">)</tspan><tspan dy="0.28em" font-size="75%">3</tspan></text><text x="162.9" y="56.5" fill="var(--move)"><tspan font-weight="700">5.7</tspan></text><text x="162.9" y="86.5" fill="var(--muted)">4.0</text><text x="136" y="106" fill="var(--move)" text-anchor="middle"><tspan font-weight="700">75</tspan></text>
+<path d="M238 43L257.9 54.5L257.9 77.5L238 89L218.1 77.5L218.1 54.5Z" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M239.1 48.9L252.2 56.5" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M252.2 75.5L239.1 83.1" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M222.7 73.7L222.7 58.3" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M238 43L238 33" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="238" y="28" text-anchor="middle">Cl</text><text x="264.9" y="56.5" fill="var(--move)"><tspan font-weight="700">0.030</tspan></text><text x="264.9" y="86.5" fill="var(--muted)">0.001</text><text x="238" y="106" fill="var(--move)" text-anchor="middle"><tspan font-weight="700">0.14</tspan></text>
+</svg>
+
+### Example: 4-*tert*-Butyltoluene, nitration: *o* of one × *m* of the other
+- Next to {CH3} 42 × 4.0 = 168, next to *t*-Bu 5.7 × 2.9 = 17 → 91 : 9
+
+## What does σ measure? | Honors
+- **Substituent constant** σ: push or pull, measured on benzoic acids
+!eq σ = p*K*_a (benzoic acid) − p*K*_a (substituted benzoic acid)
+- Acceptor → stronger acid → σ > 0. Donor → σ < 0
+!copy
+| Group | σ *meta* | σ *para* |
+|---|---|---|
+| {NH2} | −0.16 | −0.66 |
+| {OCH3} | **+0.12** | **−0.27** |
+| {CH3} | −0.07 | −0.17 |
+| Cl | +0.37 | +0.23 |
+| {CF3} | +0.43 | +0.54 |
+| {NO2} | +0.71 | +0.78 |
+- {OCH3}: *para* donor (lone pair), *meta* acceptor (only its pull)
+<svg xmlns="http://www.w3.org/2000/svg" width="252" height="164" viewBox="0 0 252 164" role="img" aria-label="log of k over k0 against sigma: a line with slope rho; it rises if a minus builds up and falls if a plus builds up" font-size="14" fill="var(--ink)">
+<path d="M14 91L228 91" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M234 91L227 94L227 88Z" fill="var(--ink)"/><path d="M119 150L119 28" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M119 22L122 29L116 29Z" fill="var(--ink)"/><text x="238" y="96">σ</text><text x="119" y="17" text-anchor="middle">log(k/k<tspan dy="0.28em" font-size="75%">0</tspan><tspan dy="-0.21em">)</tspan></text>
+<path d="M19.5 135.2L21.2 134.5L22.8 133.8L24.5 133L26.2 132.3L27.8 131.6L29.5 130.8L31.1 130.1L32.8 129.3L34.4 128.6L36.1 127.9L37.8 127.1L39.4 126.4L41.1 125.7L42.7 124.9L44.4 124.2L46.1 123.5L47.7 122.7L49.4 122L51 121.2L52.7 120.5L54.3 119.8L56 119L57.7 118.3L59.3 117.6L61 116.8L62.6 116.1L64.3 115.3L65.9 114.6L67.6 113.9L69.3 113.1L70.9 112.4L72.6 111.7L74.2 110.9L75.9 110.2L77.6 109.4L79.2 108.7L80.9 108L82.5 107.2L84.2 106.5L85.8 105.8L87.5 105L89.2 104.3L90.8 103.5L92.5 102.8L94.1 102.1L95.8 101.3L97.4 100.6L99.1 99.8L100.8 99.1L102.4 98.4L104.1 97.6L105.7 96.9L107.4 96.2L109.1 95.4L110.7 94.7L112.4 94L114 93.2L115.7 92.5L117.3 91.7L119 91L120.7 90.3L122.3 89.5L124 88.8L125.6 88L127.3 87.3L128.9 86.6L130.6 85.8L132.3 85.1L133.9 84.4L135.6 83.6L137.2 82.9L138.9 82.2L140.6 81.4L142.2 80.7L143.9 79.9L145.5 79.2L147.2 78.5L148.8 77.7L150.5 77L152.2 76.2L153.8 75.5L155.5 74.8L157.1 74L158.8 73.3L160.4 72.6L162.1 71.8L163.8 71.1L165.4 70.4L167.1 69.6L168.7 68.9L170.4 68.1L172.1 67.4L173.7 66.7L175.4 65.9L177 65.2L178.7 64.4L180.3 63.7L182 63L183.7 62.2L185.3 61.5L187 60.8L188.6 60L190.3 59.3L191.9 58.5L193.6 57.8L195.3 57.1L196.9 56.3L198.6 55.6L200.2 54.9L201.9 54.1L203.6 53.4L205.2 52.7L206.9 51.9L208.5 51.2L210.2 50.4L211.8 49.7L213.5 49L215.2 48.2L216.8 47.5L218.5 46.8" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M52.7 37.9L53.8 38.8L54.9 39.7L56 40.6L57.1 41.4L58.2 42.3L59.3 43.2L60.4 44.1L61.5 45L62.6 45.9L63.7 46.8L64.8 47.6L65.9 48.5L67.1 49.4L68.2 50.3L69.3 51.2L70.4 52.1L71.5 52.9L72.6 53.8L73.7 54.7L74.8 55.6L75.9 56.5L77 57.4L78.1 58.3L79.2 59.1L80.3 60L81.4 60.9L82.5 61.8L83.6 62.7L84.7 63.6L85.8 64.5L86.9 65.3L88.1 66.2L89.2 67.1L90.3 68L91.4 68.9L92.5 69.8L93.6 70.6L94.7 71.5L95.8 72.4L96.9 73.3L98 74.2L99.1 75.1L100.2 76L101.3 76.8L102.4 77.7L103.5 78.6L104.6 79.5L105.7 80.4L106.8 81.3L107.9 82.2L109.1 83L110.2 83.9L111.3 84.8L112.4 85.7L113.5 86.6L114.6 87.5L115.7 88.3L116.8 89.2L117.9 90.1L119 91L120.1 91.9L121.2 92.8L122.3 93.7L123.4 94.5L124.5 95.4L125.6 96.3L126.7 97.2L127.8 98.1L128.9 99L130.1 99.8L131.2 100.7L132.3 101.6L133.4 102.5L134.5 103.4L135.6 104.3L136.7 105.2L137.8 106L138.9 106.9L140 107.8L141.1 108.7L142.2 109.6L143.3 110.5L144.4 111.4L145.5 112.2L146.6 113.1L147.7 114L148.8 114.9L149.9 115.8L151.1 116.7L152.2 117.6L153.3 118.4L154.4 119.3L155.5 120.2L156.6 121.1L157.7 122L158.8 122.9L159.9 123.7L161 124.6L162.1 125.5L163.2 126.4L164.3 127.3L165.4 128.2L166.5 129.1L167.6 129.9L168.7 130.8L169.8 131.7L170.9 132.6L172.1 133.5L173.2 134.4L174.3 135.2L175.4 136.1L176.5 137L177.6 137.9L178.7 138.8L179.8 139.7L180.9 140.6L182 141.4L183.1 142.3L184.2 143.2L185.3 144.1" fill="none" stroke="var(--plum)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M89.2 91L89.2 104.3" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="89.2" cy="104.3" r="3" fill="var(--move)"/>
+<path d="M205.2 91L205.2 52.6" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="205.2" cy="52.6" r="3" fill="var(--move)"/>
+<text x="85.8" y="84" fill="var(--ink)" text-anchor="end">OCH<tspan dy="0.28em" font-size="75%">3</tspan></text>
+<text x="205.2" y="108" fill="var(--ink)" text-anchor="middle">NO<tspan dy="0.28em" font-size="75%">2</tspan></text>
+<text x="185.3" y="47.7" fill="var(--move)" text-anchor="end">ρ > 0</text>
+<text x="187.5" y="142.1" fill="var(--plum)">ρ &lt; 0</text>
+</svg>
+
+## What does ρ tell? | Honors
+!copy log(k/k_0) = ρσ
+- For *meta* and *para* groups. Slope **ρ** belongs to the *reaction*: charge in its transition state
+- ρ > 0: minus builds up near the ring (or plus vanishes). Ester + {HO^−}: +2.5
+- ρ < 0: plus builds up. S_N1 of {ArC(CH3)2Cl}: −4.5
+- Large: much charge, close to the ring. Bromination: −12
+- Full plus at the ring: *para* donors help more → **σ^+** ({OCH3}: −0.78)
+### Example: {ArCH2Cl}, S_N1 or S_N2?
+- Thiolate, ρ = −0.3: hardly any charge → S_N2. Water, ρ = −4: plus on C → S_N1
+### Example: Ester + {HO^−}, 4-nitro against 4-methoxy
+- 2.5 × (0.78 + 0.27) = 2.63 → ≈ 420 times faster
+
+## Don't mix up
+- Better *donor* wins, not the larger group. Size decides between equal places
+- Two *meta* directors: hardly any reaction
+- **s**ubstituent → σ, **r**eaction → ρ
+
+!sum The strongest donor decides. σ describes the group, ρ the transition state.
+
+# The side chain has a life of its own | Solomons 15.11 · The benzylic position
+
+## Ring or side chain?
+- {Br2}, {FeBr3}, dark, cold → {Br^+} → ring
+- Light, heat, peroxide, NBS → {Br^{•}} → weakest H = **benzylic**
+- Ring stabilizes benzylic radical, cation, anion → benzyl halides: fast S_N1 *and* S_N2
+!draw Cc1ccccc1 ->{Br2, FeBr3} Cc1ccc(Br)cc1 // Ring (and ortho)
+!draw Cc1ccccc1 ->{NBS, light} BrCc1ccccc1 // Side chain
+
+## Where do C=C and Br go?
+- Elimination → C=C conjugated with the ring
+- Ethylbenzene → styrene: NBS, light, then {KOC(CH3)3} (E2)
+
+!draw CCC(O)Cc1ccccc1 ->{H3O^+, heat} CC/C=C/c1ccccc1{Conjugated: the only alkene}
+
+- Addition: first arrival makes a benzylic cation ({H^+}) or radical ({Br^{•}})
+- HBr → Br benzylic. HBr, peroxide → Br next to it
+!draw C/C=C/c1ccccc1 ->{HBr} CCC(Br)c1ccccc1 // Via the benzylic cation
+!draw C/C=C/c1ccccc1 ->{HBr, peroxide} CC(Br)Cc1ccccc1 // Via the benzylic radical
+
+## How does a chain become {CO2H}?
+- Hot basic {KMnO4} or hot chromic acid: any chain with a benzylic H → {CO2H}
+- C=C, C≡C, C=O at the ring: same. *tert*-Butyl has no benzylic H → survives
+- *o, p* director → *m* director
+- Opposite: {O3}, then {H2O2} turns the *ring* into {CO2H}
+
+!draw CCCc1ccccc1 ->{1. KMnO4, HO^−, heat / 2. H3O^+} O=C(O)c1ccccc1
+
+## What else is easy there? | Honors
+- **Hydrogenolysis**: {H2}, Pd/C cuts benzylic C–O and C–N
+- → Benzyl ethers protect ROH: on with BnBr, NaH, stable to acid and base, off with {H2}
+
+!draw CCCCOCc1ccccc1 ->{H2 | Pd/C} CCCCO + Cc1ccccc1
+
+- **Trityl** {(C6H5)3C^+}: sold as {BF4^−} salt, takes hydride (cycloheptatriene → tropylium)
+- Its radical: first organic radical ever seen (Gomberg, 1900)
+- p*K*_a: toluene 41, triphenylmethane 31: each ring helps the carbanion
+
+## Don't mix up
+- {KMnO4} leaves exactly *one* carbon on the ring
+- Conjugation with the ring beats the most substituted alkene
+- NBS replaces allylic or benzylic H (styrene has none), does not add to C=C
+
+!sum NBS and light: benzylic C. {FeBr3}: ring. {KMnO4}: only {CO2H} is left.
+
+# Planning: the order is everything | Solomons 15.12 · Tricks for groups in the wrong place
+
+## What do I ask each time?
+1. Where does it go, with the groups *now*?
+2. Does it work? No Friedel–Crafts on poor rings or with {NH2}
+3. Does it destroy something? {KMnO4} eats chains
+
+## Which group first?
+- Target *ortho* or *para* → ***o, p* director first**
+- Target *meta* → ***m* director first**
+!draw c1ccccc1 ->{1. Br2, FeBr3 / 2. HNO3, H2SO4} Brc1ccc([NO2])cc1 // Br first (and ortho)
+!draw c1ccccc1 ->{1. HNO3, H2SO4 / 2. Br2, FeBr3} Brc1cccc([NO2])c1 // NO_2 first
+
+## How do I switch a director?
+!copy
+| Before | Reagent | After |
+|---|---|---|
+| # *o, p* → *m* |
+| Alkyl | {KMnO4}, heat | {CO2H} |
+| {CH3} | {Cl2} (3 equiv.), light | {CCl3} |
+| # *m* → *o, p* |
+| {NO2} | Fe, HCl | {NH2} |
+| C(=O)R | Zn(Hg), HCl | {CH2R} |
+- Same steps, other order → other isomer
+!draw Cc1ccccc1 ->{1. HNO3, H2SO4 / 2. KMnO4} [CO2H]c1ccc([NO2])cc1{Para (and ortho)}
+!draw Cc1ccccc1 ->{1. KMnO4 / 2. HNO3, H2SO4} [CO2H]c1cccc([NO2])c1{Meta}
+### Example: 1-Bromo-3-propylbenzene
+- Propyl was acyl (*m*) → **acylate, brominate, reduce**
+!draw CCC(=O)c1ccccc1 ->{Br2, FeBr3} CCC(=O)c1cccc(Br)c1 ->{Zn(Hg), HCl | heat} CCCc1cccc(Br)c1
+
+## How do I tame {NH2}?
+- Free: {HNO3} oxidizes it, {Br2} adds three times, acid → {NH3^+} (*m*)
+- As amide: still *o, p*, but tame
+!draw Nc1ccccc1{rot 180} ->{(CH3CO)2O} [NHCOCH3]c1ccccc1 ->{HNO3, H2SO4} [NHCOCH3]c1ccc([NO2])cc1 ->{1. H3O^+, heat / 2. HO^−} Nc1ccc([NO2])cc1
+
+## Only *ortho*? Or 1,3,5?
+- *Ortho*: block *para* with {SO3H}, react, steam it off
+!draw [NHCOCH3]c1ccccc1{rot 180} ->{SO3, H2SO4} [NHCOCH3]c1ccc([SO3H])cc1 ->{HNO3, H2SO4} [NHCOCH3]c1ccc([SO3H])cc1[NO2] ->{1. dilute H2SO4, heat / 2. HO^−} Nc1ccccc1[NO2]
+- 1,3,5: {NH2} directs three Br, then leaves (diazonium salt)
+
+!draw Nc1ccccc1 ->{3 Br2 | H2O} Nc1c(Br)cc(Br)cc1Br ->{1. NaNO2, HCl / 2. H3PO2} Brc1cc(Br)cc(Br)c1
+
+## How do I plan backwards? | Honors
+- Mark each group: *o/p* or *m*, and made from what?
+- Two *o/p* in *meta* → one was C=O or {NO2}. Two *m* in *para* → one was alkyl or {NH2}
+- Friedel–Crafts early, nitration when just rich enough, oxidation late
+- Mixture: write “separate”. Better: one open place
+### Example: 2-Bromo-4-nitrotoluene
+- {NO2} first, then both groups point to one place
+
+## Don't mix up
+- Removing the amide is a step
+- {KMnO4} burns *every* chain with benzylic H. 4-Ethylbenzoic acid: ArBr, Mg, {CO2}
+- Start with the pattern, not the hardest group
+
+!sum Ask what the ring directs *now*; switch, protect or block to change it.
+
+# Nucleophiles on a benzene ring | Solomons 15.13–15.14 · SNAr and benzyne
+
+## Why not S_N2 or S_N1?
+- Chlorobenzene + {HO^−}, 100 °C: nothing
+- S_N2: {Nu^−} cannot come through the ring
+- S_N1: empty orbital in the plane → no resonance
+
+## How does SNAr work?
+- Needs a strong **acceptor** *o* or *p* to X, two are faster
+1. {Nu^−} adds to C–X → **Meisenheimer complex**: minus on C *o*, *p*, best on O of {NO2}
+2. {X^−} leaves → sextet back (Cl, Br: may overlap with step 1)
+!draw C[O-]{lp 1:3} + O=[N+]([O-])C1=CC=C(F)C=C1 -> CO[C]1(F)C=CC(C=C1)=[N+]([O-])[O-]{Meisenheimer ion; lp 10:3; rot 180} ->{− F^−} COC1=CC=C(C=C1)[N+](=O)[O-] | 0:1>1:6 1:5-6>1:4-5 1:3-4>1:1-3 1:0-1>1:0 2:10>2:9-10 2:6-9>2:5-6 2:4-5>2:2-4 2:2-3>2:3
+!copy
+| | EAS | SNAr |
+|---|---|---|
+| Ring must be | Rich | **Poor** |
+| {NO2} makes it | Slower | **Faster** from *o, p* |
+| Middle | Arenium cation | Meisenheimer anion |
+
+## Why is fluoride best here?
+- Attack is the slow step, F makes C most positive → F >> Cl ≈ Br > I
+- **Sanger’s reagent**, 1-fluoro-2,4-dinitrobenzene, marks the {NH2} end of a protein (insulin)
+### Example: 1,2-Dichloro-4-nitrobenzene
+- Only the Cl *para* to {NO2} leaves
+!draw [NO2]c1ccc(Cl)c(Cl)c1 ->{CH3O^−} [NO2]c1ccc(OC)c(Cl)c1
+
+## How does benzyne form?
+- Without acceptor: {NaNH2} in {NH3}, or NaOH at 350 °C
+1. Base takes the H **next to** X, {X^−} leaves → **benzyne**
+2. {NH2^−} adds to either end, {NH3} gives H
+- Third bond: two *sp*^2 orbitals in the plane, pointing apart → very weak. π sextet untouched
+<svg xmlns="http://www.w3.org/2000/svg" width="132" height="116" viewBox="0 0 132 116" role="img" aria-label="Benzyne: two sp2 orbitals in the plane of the ring point away from each other; the six pi electrons are untouched" font-size="14" fill="var(--ink)">
+<path d="M44 26L71.7 42L71.7 74L44 90L16.3 74L16.3 42Z" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="44" cy="58" r="18" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M71.7 42.0A15.0 7.5 -30 1 0 97.7 27.0A15.0 7.5 -30 1 0 71.7 42.0Z" fill="var(--plum)" fill-opacity="0.45" stroke="var(--plum)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="86" cy="33.8" r="2.4" fill="var(--ink)"/>
+<path d="M71.7 74.0A15.0 7.5 30 1 0 97.7 89.0A15.0 7.5 30 1 0 71.7 74.0Z" fill="var(--plum)" fill-opacity="0.45" stroke="var(--plum)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="86" cy="82.2" r="2.4" fill="var(--ink)"/>
+<path d="M101.4 75.5A60 60 0 0 0 101.4 40.5" fill="none" stroke="var(--arrow)" stroke-width="1.4" stroke-dasharray="3 4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+
+!draw [NH2-]{lp 0:2} + [H]c1ccccc1Br -> C1=CC=CC#C1{Benzyne} ->{+ NH2^−} [C-]1=CC=CC=C1N{lp 0:1} ->{NH3} Nc1ccccc1 | 0:0>1:0 1:0-1>1:1-6 1:6-7>1:7
+
+## Which place?
+- Old place **or its neighbor**, about 1 : 1
+- Proof (Roberts, 1953): ^{14}C of C–Cl ends half on C–N, half beside it
+- No H next to X → no reaction: 2-bromo-1,3-dimethylbenzene
+- Acceptor steers, minus ends next to it: 2-({CF3})chlorobenzene → only *meta* amine
+
+!draw Cc1ccc(Br)cc1 ->{NaNH2 | NH3} Cc1ccc(N)cc1 + Cc1cccc(N)c1{About 1 : 1}
+
+## How is benzyne caught? | Honors
+- Superb dienophile: furan → Diels–Alder
+- Mildest source: silyl beside triflate + {F^−}, room temperature
+
+!draw Nc1ccccc1C(=O)O{Anthranilic acid} ->{NaNO2, HCl or RONO | − N2, − CO2} C1=CC=CC#C1 ->{furan} C1=CC2OC1c1ccccc12{at -1.86,0,.13 -1.62,.36,-.86 -.58,.96,-.76 -.75,1.4,.32 -.97,.38,.86 .06,-.16,.57 .7,-.9,1.1 1.62,-1.25,.56 1.87,-.87,-.48 1.21,-.13,-1 .32,.22,-.46}
+
+## Does pyridine do SNAr? | Honors
+- N acts like {NO2}: 2- and 4-chloropyridine react, 3- not (no minus on N)
+- {NaNH2} even pushes out hydride → 2-aminopyridine (Chichibabin)
+
+!draw Clc1ccncc1 ->{CH3ONa | CH3OH} COc1ccncc1
+
+## SNAr or benzyne?
+!copy
+| Look for | Mechanism | Product |
+|---|---|---|
+| Acceptor *o, p* to X | **SNAr** | Same place |
+| None, strong base, H next to X | **Benzyne** | Same place and neighbor |
+| Neither | No reaction | – |
+
+## Don't mix up
+- F: worst in S_N1 and S_N2, best in SNAr
+- *Meta* {NO2} never helps SNAr: no minus there
+- *m*-Bromotoluene: H on both sides → two benzynes → *o*, *m*, *p*
+
+!sum Acceptor: add, then leave (SNAr). No acceptor: out, then in (benzyne).
+
+# Taking the ring apart, gently | Solomons 15.15, Honors · Birch reduction, directed metalation
+
+## All H, or only two?
+- {H2}, Ni, high pressure → cyclohexane. No stop at the diene: faster than benzene
+- **Birch reduction**: Na or Li in liquid {NH3}, alcohol → two H, **1,4-cyclohexadiene**
+
+!draw c1ccccc1 ->{Na, NH3 (liquid) | CH3CH2OH} C1=CCC=CC1
+
+## How does Birch work?
+1. Na gives {e^−} → **radical anion** (blue: electrons in {NH3})
+2. Alcohol gives {H^+} → radical
+3. Second {e^−} → carbanion over three carbons
+4. Second {H^+} at the *middle* carbon: largest charge
+- → 1,4-diene, not the more stable 1,3: kinetic control
+!draw C1=CC=CC=C1 ->{+ e^−} [CH-]1C=C[CH]C=C1{Radical anion} ->{ROH} [CH]1C=CCC=C1{Radical}
+!draw [CH]1C=CCC=C1 ->{+ e^−} [CH-]1C=CCC=C1{Anion} ->{ROH} C1C=CCC=C1{1,4-Diene}
+
+## Where do groups end up?
+- Donor (OR, alkyl, {NR2}): stays on a C=C. Acceptor ({CO2H}, C=O): on an *sp*^3 carbon
+- Why: no minus next to a donor, gladly next to an acceptor
+- Then acid: enol ether → ketone, C=C moves into conjugation → **cyclohexenone** (estrone → first birth control pills)
+
+!draw COc1ccccc1 ->{Li, NH3 | ROH} COC1=CCC=CC1 ->{H3O^+} O=C1C=CCCC1{2-Cyclohexenone}
+!draw O=C(O)c1ccccc1 ->{1. Na, NH3, ROH / 2. H3O^+} O=C(O)C1C=CCC=C1
+
+### Example: Toluene: Birch, then {O3}, {(CH3)2S}
+- Both C=C cut → {OHC–CH2–CHO} + {CH3–CO–CH2–CHO}. Join them again → place of {CH3}
+
+## How do I get only *ortho*? | Honors
+- **Directed *ortho* metalation**: O holds Li, BuLi takes the H next to it → ArLi + any electrophile (DMF, {CO2})
+- {OCH3}, {CONR2}, {OCONR2}, {SO2NR2}: lone pair holds Li, pull makes H more acidic
+- Acid–base chemistry, no cation
+
+!draw COc1ccccc1 ->{BuLi | THF} COc1ccccc1[Li] ->{1. DMF / 2. H3O^+} COc1ccccc1C=O{Only ortho}
+
+## How do I put on CHO? | Honors
+- Formyl chloride is not stable → no Friedel–Crafts
+- **Gattermann–Koch**: CO, HCl, {AlCl3} (alkylbenzenes)
+- **Vilsmeier**: DMF, {POCl3} (anilines, phenol ethers, pyrroles)
+- ArLi + DMF, as above
+
+## Don't mix up
+- Birch: 1,4-diene, not conjugated
+- {H2}, Pd at 1 atm reduces only side groups, the ring needs pressure
+- BuLi takes an H from anisole, it does not add
+
+!sum Birch: electron, proton, twice. Donors stay on C=C, acceptors sit on *sp*^3.
+
+# Other rings, same logic | Honors · Naphthalene, pyrrole, pyridine, indole
+
+## Naphthalene: C1 or C2? | Honors
+- Forms that keep a full benzene ring: C1 two, C2 one → **C1 is faster**
+- Faster than benzene
+!draw [H]C1(Br)[CH+]C=Cc2ccccc12 <-> [H]C1(Br)C=C[CH+]c2ccccc12 // C1: two forms
+!draw [H]C1(Br)[CH+]c2ccccc2C=C1 // C2: one form
+- {SO3H} is reversible: 80 °C → C1 (kinetic), 160 °C → C2 (at C1 it bumps into H on C8)
+- Donor: *same* ring, *o* or *p*, best α (C1, C4). Acceptor: *other* ring, C5 or C8
+!draw c1ccc2ccccc2c1 ->{H2SO4 | 80 °C} [SO3H]c1cccc2ccccc12{C1: faster} ->{160 °C} [SO3H]c1ccc2ccccc2c1{C2: more stable}
+
+## Where do pyrrole, furan, thiophene react? | Honors
+- Six electrons over *five* atoms → more than one per carbon
+!copy Pyrrole > furan > thiophene > benzene
+- **C2**: three good forms. C3: only two
+!draw [H]C1([E])C=C[CH+]N1 <-> [H]C1([E])[CH+]C=CN1 <-> [H]C1([E])C=CC=[NH+]1{Octets everywhere}
+- Strong acid destroys pyrrole, furan → for {NO2} acetyl nitrate; for CHO DMF, {POCl3}
+- **Indole**: C3, so the benzene ring keeps its sextet
+
+## Why is pyridine so slow? | Honors
+- N pulls, in acid it carries {H^+} → a million times slower than benzene, no Friedel–Crafts
+- Only **C3**: from C2 or C4 the plus reaches N
+- Way out: ***N*-oxide**. O pushes → C4, then {PCl3} takes O off ({H2}: also {NO2} → {NH2})
+!draw c1ccncc1 ->{H2O2, CH3CO2H} [O-][n+]1ccccc1{N-Oxide} ->{HNO3, H2SO4} [O-][n+]1ccc([NO2])cc1 ->{PCl3} [NO2]c1ccncc1
+- Nucleophiles: C2 and C4. **Rich rings like electrophiles, poor rings nucleophiles**
+### Example: Where does it go?
+- 1-Methoxynaphthalene + {Br2}: C4. 1-Nitronaphthalene + {HNO3}: C5, C8. 2-Methylfuran + acetyl nitrate: C5
+- 3-Methylpyridine + {HNO3}: hardly anything
+
+## How do I join two rings? | Honors
+- **Suzuki reaction**: aryl boronic acid + ArX, base, few % Pd(0)
+- Friedel–Crafts cannot: aryl cations do not form
+
+!draw OB(O)c1ccccc1 + Brc1ccncc1 ->{Pd(0), Na2CO3} c1ccc(-c2ccncc2)cc1
+
+## Don't mix up
+- Naphthalene C2 wins only if the reaction is reversible
+- Pyrrole: N pair belongs to the sextet → C2 is attacked, not N
+- Pyridine: like nitrobenzene for electrophiles, not like benzene
+
+!sum Count the good forms of each cation: naphthalene C1, pyrrole C2, indole C3, pyridine C3.
+</script></main></div>
+</body>
+</html>

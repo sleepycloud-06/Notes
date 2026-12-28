@@ -48,7 +48,7 @@ The carbon that *carries* O or N is far to the left (150–165), while the carbo
 ## UV and mass spectra | Solomons 14.14D–E
 **UV:** benzene has a band near 205 nm and a weak one with fine structure near 255 nm. Anything conjugated with the ring moves both to longer wavelength and makes them stronger. Sunscreens are benzene rings with a donor at one end and a C=O at the other. They absorb between 290 and 370 nm and turn the light into heat.
 
-**Mass spectrum:** aromatic rings hold together, so {M^+•} is strong. An alkylbenzene breaks next to the ring and gives **m/z 91**, the benzyl cation, which rearranges to tropylium. m/z **77** is the phenyl cation. A chain of three or more carbons gives **92** as well (McLafferty).
+**Mass spectrum:** aromatic rings hold together, so {M^+•} is strong. An alkylbenzene breaks between the first and the second carbon of its chain and gives **m/z 91**, the benzyl cation, which rearranges to tropylium. m/z **77** is the phenyl cation. A chain of three or more carbons gives **92** as well (McLafferty).
 
 ## Common confusions | Why each one is tempting
 - **Every *para* compound gives two doublets.** Only if the two groups differ. *p*-Xylene gives one singlet.
