@@ -664,7 +664,8 @@ window.CATALOG = {
           "covers": "The Eyring equation, tunneling, three ways to find a transition state (guess, scan, NEB), three tests to prove it, the S_N2 reaction in the gas phase with eight functionals, selectivity, Curtin–Hammett, and the energetic span of catalytic cycles.",
           "zh": "Eyring 方程、隧穿、寻找过渡态的三种办法（猜测、扫描、NEB）、证明它的三个检验、用八种泛函算气相 S_N2 反应、选择性、Curtin–Hammett，以及催化循环的能量跨度。",
           "topics": ["transition state", "Eyring equation", "reaction barrier", "tunneling", "relaxed scan", "nudged elastic band", "IRC", "SN2 reaction", "selectivity", "Curtin–Hammett", "enantiomeric excess", "catalytic cycle", "energetic span", "过渡态", "能垒", "催化循环"],
-          "updated": "2026-12-23"
+          "updated": "2026-12-23",
+          "notebook": true
         },
         {
           "file": "unit9-getting-it-right.html",
