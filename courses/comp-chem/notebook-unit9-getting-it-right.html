@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en" data-seal="计">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comp Chem, Unit 9: Getting It Right (notebook)</title>
+<script src="../../assets/theme.js"></script>
+<link rel="stylesheet" href="../../assets/note.css">
+<script src="../../assets/note.js" defer></script>
+</head>
+<body>
+<div class="shell"><main><script type="text/note">
+---
+title: Unit 9: Getting It Right
+kicker: Comp Chem · Notebook · Unit 9
+lead: Errors enter in four places: model, method, basis set, numbers. Test each one, judge functionals by a better method, read a failed job before you repeat it, and report so that others can repeat you.
+---
+
+# Four sources of error | and how to test each of them
+
+## Where do errors enter?
+1. **Model**: right molecule, conformer, protonation, spin state? Solvent, counterion, neighbors?
+2. **Method**: the functional and its weaknesses (self-interaction, dispersion, static correlation)
+3. **Basis set** and other cut-offs that can be improved step by step
+4. **Numbers**: grid, loose convergence, wrong SCF solution, typing error
+- Order = damage. Wrong model: most common serious error, no functional repairs it
+
+<svg xmlns="http://www.w3.org/2000/svg" width="446" height="178" viewBox="0 0 446 178" role="img" aria-label="Four sources of error: model, method, basis set, numbers. The model is the most dangerous one" font-size="13.5" fill="var(--ink)"><path d="M28 132V18Q28 14 32 14H92Q96 14 96 18V132Z" fill="var(--kaki)" fill-opacity="0.8" stroke-linejoin="round"/><text x="62" y="150" text-anchor="middle" font-size="13.2" font-weight="700">model</text><text x="62" y="167" text-anchor="middle" fill="var(--muted)" font-size="13">wrong molecule?</text><path d="M136 132V66Q136 62 140 62H200Q204 62 204 66V132Z" fill="var(--arrow)" fill-opacity="0.8" stroke-linejoin="round"/><text x="170" y="150" text-anchor="middle" font-size="13.2" font-weight="700">method</text><text x="170" y="167" text-anchor="middle" fill="var(--muted)" font-size="13">functional</text><path d="M244 132V94Q244 90 248 90H308Q312 90 312 94V132Z" fill="var(--move)" fill-opacity="0.8" stroke-linejoin="round"/><text x="278" y="150" text-anchor="middle" font-size="13.2" font-weight="700">basis set</text><text x="278" y="167" text-anchor="middle" fill="var(--muted)" font-size="13">too small?</text><path d="M352 132V120Q352 116 356 116H416Q420 116 420 120V132Z" fill="var(--muted)" fill-opacity="0.8" stroke-linejoin="round"/><text x="386" y="150" text-anchor="middle" font-size="13.2" font-weight="700">numbers</text><text x="386" y="167" text-anchor="middle" fill="var(--muted)" font-size="13">grid, thresholds</text><path d="M20 132L430 132" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><text x="436" y="22" text-anchor="end" fill="var(--muted)" font-size="13">typical size of the error,</text><text x="436" y="38" text-anchor="end" fill="var(--muted)" font-size="13">if nobody checks it</text></svg>
+
+## How do I test each one?
+- Change this one thing, see how far the answer moves:
+!copy
+| Source | Test | Effect (kcal/mol) |
+|---|---|---|
+| Conformer | CREST for all species | 0–5 |
+| Protonation, spin state | Calculate the alternatives | 0–50 |
+| Solvent | With and without, 1–2 real molecules | 1–10, ions up to 100 |
+| Functional | A second one from another school | 1–5 |
+| Basis set | One step larger | 0.5–3 from triple-ζ |
+| Entropy | 1 atm or 1 mol/L? Soft modes? | 1–3 |
+| Grid, thresholds | One level finer | Below 0.2 with modern defaults |
+- For one typical reaction of the study. Then spend computer time on the largest
+### Example: Barrier 21.4 with PBE0-D4, implicit solvent
+- ωB97M-V +1.5, larger basis +0.3, second conformer −0.6, finer grid 0.0, one real water −3.8
+- Water takes part → it belongs in the model: a discovery, no uncertainty. 21.4 − 3.8 − 0.6 = 17.0
+- Left: functionals 1.5, solvent model 2 → \(\sqrt{1.5^2+2^2}=2.5\) → "17 ± 3, with one explicit water"
+
+## How do uncertainties add?
+Independent :: As squares: hardly both at their worst in one direction
+Same cause :: Directly
+
+## Precise or accurate?
+**Precision** :: Digits that return every time: −457.283914726 hartree
+**Accuracy** :: Distance from the truth, 1 or 10 kcal/mol. The digits say nothing about it
+- In a paper 0.1 kcal/mol. More digits are noise
+
+## Don't mix up
+- Agrees with experiment ≠ right: errors may cancel. Does it survive a better basis set and another functional?
+- Perfect method + wrong conformer = perfect wrong answer
+- Experiment ≠ truth: other temperature, a mixture, an apparent barrier. Read how it was measured
+- Acidity 12 off: no functional explains that. Ions in water need explicit water, and check standard state and \(G\) of the proton
+- 14.2 (double-ζ), 16.9 (triple-ζ): two numbers prove no convergence. If the next is 17.4, about 0.2–0.5 is missing
+
+!sum Wrong models do the most damage. Change one thing at a time to see what counts.
+
+# From the question to the number | a plan that works
+
+## What are the seven steps?
+1. **Question**: which energy difference, how accurate?
+2. **Model**: atoms, charge, spin states. Large group → small one?
+3. **Shapes**: conformers of every flexible species
+4. **Structures, vibrations**: fast and robust, r2SCAN-3c
+5. **Energies**: better functional, larger basis set, same structures
+6. **Surroundings**: solvent, standard state, temperature
+7. **Checks**: error budget for one typical case. Not good enough → back to 5
+- 2 and 3: most thinking, least computer time. They decide whether the rest is worth anything
+
+## How much effort?
+!copy
+| Level | Structure | Energy | When |
+|---|---|---|---|
+| Quick look | GFN2-xTB | r2SCAN-3c | Many candidates, first ideas |
+| Standard | r2SCAN-3c | ωB97M-V or PBE0-D4, def2-TZVPP | Most projects |
+| Careful | r2SCAN-3c or PBE0-D4/def2-TZVP | DLPNO-CCSD(T), basis set limit | A few key numbers |
+- Always begin with the quick look: one hour shows a wrong model while it is cheap
+- 80 atoms to 1 kcal/mol: possible for \(E\), hardly for \(G\) in solution (solvent, entropy, conformers about 1 each)
+### Example: Which of 40 ligands binds best?
+1. Ranking, not absolute energy → equal errors do not matter
+2. Same model for all: metal, one ligand, two chlorides. Quick look at all 40: one day
+3. Standard level: best 8, 2 from the middle, 2 from the end. With the best alone you never notice a good one lost
+4. Order holds, and 2–3 known ligands come out right → recommend
+
+## Why a pilot?
+- One molecule through all seven steps before 100 jobs: finds missing keywords, broken scripts, difficult transition states
+- Its time × number of molecules = is the plan realistic?
+
+## Don't mix up
+- Best method first ≠ nothing to repeat: the first model is wrong. Make mistakes at the cheap level
+- Structure needs less than energy: 0.01 Å off, \(k=0.4\) hartree/bohr^2 → \(\frac12kx^2=0.045\) kcal/mol
+- r2SCAN-3c as final energy: fine for weak interactions and conformers, barriers usually too low
+- Solvent last: only for neutral molecules. Ions, zwitterions, proton transfer need it in the optimization
+
+!sum Think longest about model and shapes, start cheap, and pay for accuracy only where it counts.
+
+# A better answer to compare with | reference methods
+
+## Who judges the functionals?
+- Experiments contain vibrations, temperature, solvent, and no transition state can be measured directly
+!copy Gold standard: CCSD(T) at the basis set limit, right to about 0.5 kcal/mol for normal closed shells
+- Obstacle: \(N^7\) and huge basis sets. Two ideas help
+
+## Idea 1: how do I divide the work?
+- MP2 is cheap and holds the slow part, electrons very close together (cusp) → very large basis sets, extrapolated
+- MP2 and CCSD(T) treat this part almost alike → it cancels in the step → a medium basis set is enough
+
+<svg xmlns="http://www.w3.org/2000/svg" width="446" height="190" viewBox="0 0 446 190" role="img" aria-label="A composite energy: Hartree–Fock and MP2 with large basis sets, plus the small difference between CCSD(T) and MP2 from a medium basis set" font-size="13.5" fill="var(--ink)"><path d="M42 138V18Q42 14 46 14H118Q122 14 122 18V138Z" fill="var(--muted)" fill-opacity="0.75" stroke-linejoin="round"/><text x="82" y="158" text-anchor="middle" font-size="13" font-weight="700">Hartree–Fock</text><text x="82" y="175" text-anchor="middle" fill="var(--muted)" font-size="13">QZ basis set</text><path d="M180 138V90Q180 86 184 86H256Q260 86 260 90V138Z" fill="var(--arrow)" fill-opacity="0.75" stroke-linejoin="round"/><text x="220" y="158" text-anchor="middle" font-size="13" font-weight="700">+ MP2 correlation</text><text x="220" y="175" text-anchor="middle" fill="var(--muted)" font-size="13">TZ and QZ, extrapolated</text><path d="M326 138V126Q326 122 330 122H402Q406 122 406 126V138Z" fill="var(--move)" fill-opacity="0.75" stroke-linejoin="round"/><text x="366" y="158" text-anchor="middle" font-size="13" font-weight="700">+ [CCSD(T) − MP2]</text><text x="366" y="175" text-anchor="middle" fill="var(--muted)" font-size="13">medium basis sets</text><path d="M24 138L424 138" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><text x="436" y="18" text-anchor="end" fill="var(--muted)" font-size="13">cheap parts large,</text><text x="436" y="35" text-anchor="end" fill="var(--muted)" font-size="13">expensive part small</text></svg>
+
+!copy \(E\approx E_{\mathrm{HF}}^{\mathrm{large}}+E_{\mathrm{MP2}}^{\mathrm{limit}}+\big[E_{\mathrm{CCSD(T)}}-E_{\mathrm{MP2}}\big]_{\mathrm{medium}}\)
+| kcal/mol | Recipe | Measured |
+|---|---|---|
+| {N2} + 3 {H2} -> 2 {NH3} | −40.0 | −38.9 |
+| {CO} + {H2O} -> {CO2} + {H2} | −6.3 | −6.8 |
+| {F2} + {H2} -> 2 {HF} | −136.5 | −134.6 |
+- {F2}: weak bond, even CCSD(T) misses some correlation. A reference has an error too, only clearly smaller
+
+## Idea 2: what is DLPNO?
+- Electrons are local: each pair gets its own small set of empty orbitals, distant pairs are simplified → cost grows almost like the size → 50–100 atoms
+<pre>! DLPNO-CCSD(T) def2-TZVPP def2-TZVPP/C TightPNO TightSCF</pre>
+
+`TightPNO` :: For reaction energies, weak interactions. The default is about 1 kcal/mol off
+Basis set :: Largest error now. def2-TZVPP at least, better two and extrapolate
+\(T_1\) :: Fails with static correlation, like CCSD(T). Careful above 0.02 (organic) or 0.05 (metals)
+
+## How do I use it best?
+!copy Calibrate a cheap method once, then use it many times
+### Example: 70 atoms, PBE0-D4 17.8, ωB97M-V 20.4 kcal/mol
+- DLPNO-CCSD(T) for reactant and pass, TZ and QZ extrapolated, on r2SCAN-3c structures, one night each → 19.9, \(T_1=0.011\)
+- So ωB97M-V is good here → take it for the other 15 substrates
+
+## Don't mix up
+- CCSD(T) ≠ exact: needs one dominant configuration. Stretched bonds, many 3d metals: can be worse than DFT
+- Small basis set: several kcal/mol off (6-31G*: 5–10), worse than a good functional with triple-ζ. No reference
+- Copper complex, \(T_1=0.045\): common for 3d, but ask a second kind of evidence first
+- Small molecules in the gas phase: calculation and experiment are equally good, some measured values were corrected
+
+!sum Reference = CCSD(T) at the basis set limit, built from parts or from local pairs.
+
+# Read and build a benchmark | what an average hides
+
+## What does the lab's benchmark show?
+- 8 reaction energies, 3 barriers. Error = method − reference, kcal/mol:
+| | HF | PBE | r2SCAN | B3LYP | PBE0 | BHandHLYP | ωB97M-V |
+|---|---|---|---|---|---|---|---|
+| Mean absolute error | 6.1 | 5.1 | 4.3 | 2.8 | 4.0 | 3.0 | 1.6 |
+| Mean error, barriers | 8.8 | −6.6 | −5.1 | −3.6 | −3.3 | 0.2 | −1.8 |
+| Largest error | 18.2 | −11.5 | −10.8 | −5.8 | −11.7 | −7.0 | −3.6 |
+- Hartree–Fock: barriers too high, because stretched bonds at the pass have more correlation
+- PBE, r2SCAN: all three barriers too low = self-interaction. 20–25% exact exchange repairs part of it, 50% all of it on average
+- ωB97M-V: best, nothing worse than 3.6
+
+<svg xmlns="http://www.w3.org/2000/svg" width="446" height="246" viewBox="0 0 446 246" role="img" aria-label="Errors of eleven reaction energies and barriers for seven methods; each dot is one reaction" font-size="13.5" fill="var(--ink)"><path d="M84 18L84 206" fill="none" stroke="var(--muted)" stroke-width="0.6" stroke-linejoin="round"/><text x="84" y="222" text-anchor="middle" fill="var(--muted)" font-size="12.5">−20</text><path d="M168 18L168 206" fill="none" stroke="var(--muted)" stroke-width="0.6" stroke-linejoin="round"/><text x="168" y="222" text-anchor="middle" fill="var(--muted)" font-size="12.5">−10</text><path d="M252 18L252 206" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><text x="252" y="222" text-anchor="middle" fill="var(--muted)" font-size="12.5">0</text><path d="M336 18L336 206" fill="none" stroke="var(--muted)" stroke-width="0.6" stroke-linejoin="round"/><text x="336" y="222" text-anchor="middle" fill="var(--muted)" font-size="12.5">+10</text><path d="M420 18L420 206" fill="none" stroke="var(--muted)" stroke-width="0.6" stroke-linejoin="round"/><text x="420" y="222" text-anchor="middle" fill="var(--muted)" font-size="12.5">+20</text><text x="82" y="36.6" text-anchor="end" font-size="13">HF</text><circle cx="297.4" cy="32" r="4.2" fill="var(--move)" stroke="var(--surface)" stroke-width="1"/><circle cx="301.6" cy="32" r="4.2" fill="var(--move)" stroke="var(--surface)" stroke-width="1"/><circle cx="237.7" cy="32" r="4.2" fill="var(--move)" stroke="var(--surface)" stroke-width="1"/><circle cx="255.4" cy="32" r="4.2" fill="var(--move)" stroke="var(--surface)" stroke-width="1"/><circle cx="183.1" cy="32" r="4.2" fill="var(--move)" stroke="var(--surface)" stroke-width="1"/><circle cx="147" cy="32" r="4.2" fill="var(--move)" stroke="var(--surface)" stroke-width="1"/><circle cx="212.5" cy="32" r="4.2" fill="var(--move)" stroke="var(--surface)" stroke-width="1"/><circle cx="266.3" cy="32" r="4.2" fill="var(--move)" stroke="var(--surface)" stroke-width="1"/><circle cx="252.8" cy="32" r="4.2" fill="var(--move)" stroke="var(--surface)" stroke-width="1"/><circle cx="319.2" cy="32" r="4.2" fill="var(--move)" stroke="var(--surface)" stroke-width="1"/><circle cx="404.9" cy="32" r="4.2" fill="var(--move)" stroke="var(--surface)" stroke-width="1"/><text x="82" y="62.6" text-anchor="end" font-size="13">PBE-D4</text><circle cx="194" cy="58" r="4.2" fill="var(--move)" stroke="var(--surface)" stroke-width="1"/><circle cx="156.2" cy="58" r="4.2" fill="var(--move)" stroke="var(--surface)" stroke-width="1"/><circle cx="222.6" cy="58" r="4.2" fill="var(--move)" stroke="var(--surface)" stroke-width="1"/><circle cx="238.6" cy="58" r="4.2" fill="var(--move)" stroke="var(--surface)" stroke-width="1"/><circle cx="328.4" cy="58" r="4.2" fill="var(--move)" stroke="var(--surface)" stroke-width="1"/><circle cx="281.4" cy="58" r="4.2" fill="var(--move)" stroke="var(--surface)" stroke-width="1"/><circle cx="252" cy="58" r="4.2" fill="var(--move)" stroke="var(--surface)" stroke-width="1"/><circle cx="248.6" cy="58" r="4.2" fill="var(--move)" stroke="var(--surface)" stroke-width="1"/><circle cx="233.5" cy="58" r="4.2" fill="var(--move)" stroke="var(--surface)" stroke-width="1"/><circle cx="199.9" cy="58" r="4.2" fill="var(--move)" stroke="var(--surface)" stroke-width="1"/><circle cx="155.4" cy="58" r="4.2" fill="var(--move)" stroke="var(--surface)" stroke-width="1"/><text x="82" y="88.6" text-anchor="end" font-size="13">r2SCAN-D4</text><circle cx="201.6" cy="84" r="4.2" fill="var(--move)" stroke="var(--surface)" stroke-width="1"/><circle cx="161.3" cy="84" r="4.2" fill="var(--move)" stroke="var(--surface)" stroke-width="1"/><circle cx="222.6" cy="84" r="4.2" fill="var(--move)" stroke="var(--surface)" stroke-width="1"/><circle cx="232.7" cy="84" r="4.2" fill="var(--move)" stroke="var(--surface)" stroke-width="1"/><circle cx="302.4" cy="84" r="4.2" fill="var(--move)" stroke="var(--surface)" stroke-width="1"/><circle cx="231.8" cy="84" r="4.2" fill="var(--move)" stroke="var(--surface)" stroke-width="1"/><circle cx="248.6" cy="84" r="4.2" fill="var(--move)" stroke="var(--surface)" stroke-width="1"/><circle cx="249.5" cy="84" r="4.2" fill="var(--move)" stroke="var(--surface)" stroke-width="1"/><circle cx="239.4" cy="84" r="4.2" fill="var(--move)" stroke="var(--surface)" stroke-width="1"/><circle cx="192.4" cy="84" r="4.2" fill="var(--move)" stroke="var(--surface)" stroke-width="1"/><circle cx="194.9" cy="84" r="4.2" fill="var(--move)" stroke="var(--surface)" stroke-width="1"/><text x="82" y="114.6" text-anchor="end" font-size="13">B3LYP-D4</text><circle cx="234.4" cy="110" r="4.2" fill="var(--move)" stroke="var(--surface)" stroke-width="1"/><circle cx="203.3" cy="110" r="4.2" fill="var(--move)" stroke="var(--surface)" stroke-width="1"/><circle cx="239.4" cy="110" r="4.2" fill="var(--move)" stroke="var(--surface)" stroke-width="1"/><circle cx="257.9" cy="110" r="4.2" fill="var(--move)" stroke="var(--surface)" stroke-width="1"/><circle cx="293.2" cy="110" r="4.2" fill="var(--move)" stroke="var(--surface)" stroke-width="1"/><circle cx="220.9" cy="110" r="4.2" fill="var(--move)" stroke="var(--surface)" stroke-width="1"/><circle cx="244.4" cy="110" r="4.2" fill="var(--move)" stroke="var(--surface)" stroke-width="1"/><circle cx="251.2" cy="110" r="4.2" fill="var(--move)" stroke="var(--surface)" stroke-width="1"/><circle cx="249.5" cy="110" r="4.2" fill="var(--move)" stroke="var(--surface)" stroke-width="1"/><circle cx="203.3" cy="110" r="4.2" fill="var(--move)" stroke="var(--surface)" stroke-width="1"/><circle cx="213.4" cy="110" r="4.2" fill="var(--move)" stroke="var(--surface)" stroke-width="1"/><text x="82" y="140.6" text-anchor="end" font-size="13">PBE0-D4</text><circle cx="153.7" cy="136" r="4.2" fill="var(--move)" stroke="var(--surface)" stroke-width="1"/><circle cx="190.7" cy="136" r="4.2" fill="var(--move)" stroke="var(--surface)" stroke-width="1"/><circle cx="199.1" cy="136" r="4.2" fill="var(--move)" stroke="var(--surface)" stroke-width="1"/><circle cx="212.5" cy="136" r="4.2" fill="var(--move)" stroke="var(--surface)" stroke-width="1"/><circle cx="269.6" cy="136" r="4.2" fill="var(--move)" stroke="var(--surface)" stroke-width="1"/><circle cx="258.7" cy="136" r="4.2" fill="var(--move)" stroke="var(--surface)" stroke-width="1"/><circle cx="242.8" cy="136" r="4.2" fill="var(--move)" stroke="var(--surface)" stroke-width="1"/><circle cx="249.5" cy="136" r="4.2" fill="var(--move)" stroke="var(--surface)" stroke-width="1"/><circle cx="241.1" cy="136" r="4.2" fill="var(--move)" stroke="var(--surface)" stroke-width="1"/><circle cx="216.7" cy="136" r="4.2" fill="var(--move)" stroke="var(--surface)" stroke-width="1"/><circle cx="215" cy="136" r="4.2" fill="var(--move)" stroke="var(--surface)" stroke-width="1"/><text x="82" y="166.6" text-anchor="end" font-size="13">BHandHLYP</text><circle cx="194" cy="162" r="4.2" fill="var(--move)" stroke="var(--surface)" stroke-width="1"/><circle cx="244.4" cy="162" r="4.2" fill="var(--move)" stroke="var(--surface)" stroke-width="1"/><circle cx="216.7" cy="162" r="4.2" fill="var(--move)" stroke="var(--surface)" stroke-width="1"/><circle cx="234.4" cy="162" r="4.2" fill="var(--move)" stroke="var(--surface)" stroke-width="1"/><circle cx="231" cy="162" r="4.2" fill="var(--move)" stroke="var(--surface)" stroke-width="1"/><circle cx="193.2" cy="162" r="4.2" fill="var(--move)" stroke="var(--surface)" stroke-width="1"/><circle cx="232.7" cy="162" r="4.2" fill="var(--move)" stroke="var(--surface)" stroke-width="1"/><circle cx="252.8" cy="162" r="4.2" fill="var(--move)" stroke="var(--surface)" stroke-width="1"/><circle cx="254.5" cy="162" r="4.2" fill="var(--move)" stroke="var(--surface)" stroke-width="1"/><circle cx="226" cy="162" r="4.2" fill="var(--move)" stroke="var(--surface)" stroke-width="1"/><circle cx="279.7" cy="162" r="4.2" fill="var(--move)" stroke="var(--surface)" stroke-width="1"/><text x="82" y="192.6" text-anchor="end" font-size="13">ωB97M-V</text><circle cx="221.8" cy="188" r="4.2" fill="var(--move)" stroke="var(--surface)" stroke-width="1"/><circle cx="250.3" cy="188" r="4.2" fill="var(--move)" stroke="var(--surface)" stroke-width="1"/><circle cx="236.9" cy="188" r="4.2" fill="var(--move)" stroke="var(--surface)" stroke-width="1"/><circle cx="240.2" cy="188" r="4.2" fill="var(--move)" stroke="var(--surface)" stroke-width="1"/><circle cx="274.7" cy="188" r="4.2" fill="var(--move)" stroke="var(--surface)" stroke-width="1"/><circle cx="248.6" cy="188" r="4.2" fill="var(--move)" stroke="var(--surface)" stroke-width="1"/><circle cx="231" cy="188" r="4.2" fill="var(--move)" stroke="var(--surface)" stroke-width="1"/><circle cx="252" cy="188" r="4.2" fill="var(--move)" stroke="var(--surface)" stroke-width="1"/><circle cx="223.4" cy="188" r="4.2" fill="var(--move)" stroke="var(--surface)" stroke-width="1"/><circle cx="244.4" cy="188" r="4.2" fill="var(--move)" stroke="var(--surface)" stroke-width="1"/><circle cx="241.9" cy="188" r="4.2" fill="var(--move)" stroke="var(--surface)" stroke-width="1"/><text x="252" y="238" text-anchor="middle" fill="var(--muted)" font-size="13">error (kcal/mol)</text></svg>
+
+## Why is PBE0 12 off for ammonia?
+- {N2} + 3 {H2} -> 2 {NH3} uses up three {H2}, and PBE and PBE0 make each H–H bond 5 too weak
+!copy An error belongs to a bond, and is multiplied by the number of these bonds
+- {CO} + {H2O} -> {CO2} + {H2} is as hard: bonds of {CO} and {CO2} too different to cancel
+
+## Which number tells me what?
+!copy
+| Number | Formula | Question |
+|---|---|---|
+| Mean error (bias) | Average with signs | Wrong in one direction? |
+| Mean absolute error | Average without signs | How large typically? |
+| Standard deviation | Scatter around the mean | Reliable after a correction? |
+| Largest error | | Worst case? |
+- Large bias, small scatter: a good method in disguise, correct it. No bias, large scatter: beyond repair
+### Example: Functional A or B?
+| Ten errors | Mean | Mean absolute | Standard deviation |
+|---|---|---|---|
+| A: +2.7 to +3.4 | +3.04 | 3.04 | 0.22 |
+| B: −4.8 to +5.1 | +0.02 | 2.52 | 3.2 |
+- Take A: a constant error cancels between similar reactions
+### Example: Barriers 12.1 and 14.0, bias −4.2, scatter 0.8
+- Difference 1.9 ± \(0.8\sqrt2=1.1\) → first path favored. True values near 16.3 and 18.2
+
+## How do I build my own?
+1. 5–10 reactions with the bonds and charges of my project, 10–20 atoms, one barrier
+2. References: DLPNO-CCSD(T) at the limit, or good experiments
+3. 5–6 functionals at the same structures. Else two effects mix
+4. Read the errors one by one: which bond makes the large ones?
+5. Choose one, write down its error, use it for everything else
+- Two or three days, belongs in the supporting information
+
+## Don't mix up
+- 1500 reactions ≠ better than my 10: the most similar ones count
+- Exact exchange tuned until ten numbers fit = a new functional made from ten points. Its next prediction is worth little
+
+!sum Look behind the average: which bond, which sign, how much scatter?
+
+# When a job fails | a list in the order in which to try things
+
+## What do I do first?
+!copy Read before you repeat
+- Last 50 lines, last SCF table, last structure in a viewer
+- Nine of ten causes are visible: two atoms on top of each other, wrong charge, molecule fallen apart
+- Order: input, SCF, optimization, then ask whether the state or the model is wrong
+
+<svg xmlns="http://www.w3.org/2000/svg" width="446" height="216" viewBox="0 0 446 216" role="img" aria-label="When a job fails: first read the end of the output, then check the input, then the SCF, then the optimization, and always ask whether the molecule is what you think" font-size="13.5" fill="var(--ink)"><rect x="98" y="8" width="250" height="32" rx="6" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.4"/><text x="223" y="28.7" text-anchor="middle" font-size="13.2">read the last 50 lines of the output</text><path d="M149.5 40L81.3 64.1" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linejoin="round"/><path d="M76 66L81.6 60.9L83.6 66.4Z" fill="var(--ink)"/><rect x="7" y="67" width="138" height="66" rx="6" fill="var(--surface)" stroke="var(--kaki)" stroke-width="1.4"/><text x="76" y="88.7" text-anchor="middle" font-size="13" font-weight="700">input</text><text x="76" y="104.7" text-anchor="middle" fill="var(--muted)" font-size="13">charge, multiplicity,</text><text x="76" y="120.7" text-anchor="middle" fill="var(--muted)" font-size="13">coordinates, memory</text><path d="M76 134L137.1 163.6" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linejoin="round"/><path d="M142.1 166L134.6 165.6L137.1 160.3Z" fill="var(--ink)"/><path d="M223 40L223 60.4" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linejoin="round"/><path d="M223 66L220.1 59L225.9 59Z" fill="var(--ink)"/><rect x="154" y="67" width="138" height="66" rx="6" fill="var(--surface)" stroke="var(--arrow)" stroke-width="1.4"/><text x="223" y="88.7" text-anchor="middle" font-size="13" font-weight="700">SCF</text><text x="223" y="104.7" text-anchor="middle" fill="var(--muted)" font-size="13">SlowConv, better start,</text><text x="223" y="120.7" text-anchor="middle" fill="var(--muted)" font-size="13">level shift, 2nd order</text><path d="M223 134L223 160.4" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linejoin="round"/><path d="M223 166L220.1 159L225.9 159Z" fill="var(--ink)"/><path d="M296.5 40L364.7 64.1" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linejoin="round"/><path d="M370 66L362.4 66.4L364.4 60.9Z" fill="var(--ink)"/><rect x="301" y="67" width="138" height="66" rx="6" fill="var(--surface)" stroke="var(--move)" stroke-width="1.4"/><text x="370" y="88.7" text-anchor="middle" font-size="13" font-weight="700">optimization</text><text x="370" y="104.7" text-anchor="middle" fill="var(--muted)" font-size="13">watch the film,</text><text x="370" y="120.7" text-anchor="middle" fill="var(--muted)" font-size="13">grid, first Hessian</text><path d="M370 134L308.9 163.6" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linejoin="round"/><path d="M303.9 166L308.9 160.3L311.4 165.6Z" fill="var(--ink)"/><rect x="58" y="168" width="330" height="36" rx="6" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.4"/><text x="223" y="190.7" text-anchor="middle" font-size="13.2">still failing? the state or the model may be wrong</text></svg>
+
+## Was the input wrong?
+- Half of all cases:
+Charge, multiplicity :: Fit the number of electrons? Radical: odd → 2, not 1. Wrong oxidation state → SCF will not converge
+Coordinates :: Å? H atoms present? Nothing below 0.7 Å, else clean up with a force field or xTB: no SCF setting helps
+Keywords :: Typing errors may be ignored silently → compare the printed settings
+Memory, disk :: "Killed", "segmentation fault" → memory was full
+
+## The SCF does not converge?
+1. `! SlowConv`, for difficult metals `VerySlowConv`
+2. Better start: small basis set, BP86 or PBE, then `! MORead`
+3. Level shift 0.2–0.5 hartree: empty orbitals up
+4. Second-order method: ORCA on its own (TRAH), PySCF `mf = mf.newton()`
+5. Ask the molecule: tiny gap, another spin state lower, strange structure?
+!copy Never loosen the limit: the energy looks normal and is wrong
+
+## Converged, but to the wrong state?
+- Silent failure: the SCF stops at a stationary point, not always the lowest. Metals, radicals, stretched bonds
+- Stability analysis, `%scf STABPerform true end` or `mf.stability()`: a direction leads down → follow it
+- Closed shell unstable toward UHF → biradical character: separate spins, look at \(\langle S^2\rangle\)
+- Several starts, keep the lowest. Check the spins: Fe(III) with 1 instead of about 4 is another state
+
+## The optimization does not finish?
+| In the film | Do |
+|---|---|
+| Wanders slowly | Flat: finer grid, `TightOpt`, or accept it when the energy stands still |
+| Jumps back and forth | Noise or two states: tighten grid and SCF |
+| Something flies away | Not bound at this level (a result), or a bad start |
+| Search slides into a valley | Poor guess or first Hessian → back to the scan (Unit 8) |
+### Example: Iron(II) with two chlorides, `* xyz 0 1`, energy jumps
+- Six 3d electrons, weak ligands → 4 unpaired → multiplicity 5: converges in 30 rounds. \(\langle S^2\rangle=6.03\) (6.00), spin on Fe 3.8
+- Then singlet and triplet with `SlowConv`, to show that they are higher
+
+## Don't mix up
+- It is almost never the program
+- Looser settings turn an honest failure into a hidden one
+- ORCA TERMINATED NORMALLY = last line reached, not a good result. Look for the optimization banner and the vibrations
+
+!sum Input, SCF, optimization, then the molecule: a stubborn job often says something about the chemistry.
+
+# Reporting | so that others can check, repeat and trust it
+
+## What does a reader need?
+!copy
+| Item | Example |
+|---|---|
+| Program, version | ORCA 7.0 |
+| Structure: functional, dispersion, basis set | r2SCAN-3c |
+| Energy: the same three | ωB97M-V/def2-TZVPP |
+| Solvent model, solvent | SMD, water |
+| Temperature, standard state, soft modes | 298 K, 1 mol/L, quasi-RRHO |
+| Grid, thresholds, if not default | DEFGRID3 |
+| Conformers: how searched, how many kept | CREST, all within 3 kcal/mol |
+| Check of structures | None or one imaginary vibration |
+| **Coordinates, total energies** | File with xyz blocks |
+- Last line = most important: with it anybody repeats the work in an hour, without it nobody
+
+## Which words fit the evidence?
+Suggests :: Difference as large as the error
+Shows :: Difference much larger
+Consistent with :: A mechanism and experiments. Never "proved"
+- Give 0.1 kcal/mol and the uncertainty. Report the functional that disagreed
+### Example: A over B by 1.5, uncertainty 2
+- "Slightly favors A, but within the uncertainty B cannot be excluded"
+
+## How do I keep order?
+- One folder and one table line for each calculation: species, method, energy, \(G-E\), lowest vibration, remarks
+- A script collects the numbers. Copying by hand fails silently, once in some hundred
+<pre>from cclib.io import ccread
+data = ccread("cat_ts1/cat_ts1.out")
+print(data.scfenergies[-1] / 27.21139, data.vibfreqs[:3])</pre>
+
+## Don't mix up
+- Methods section ≠ formality: it lets others find the mistake. Write it while you work
+- Failed calculations are worth keeping, or the group repeats them
+- "B3LYP/6-31G* in Gaussian, 18.37 kcal/mol": no version, dispersion, solvent, \(E\) or \(G\), standard state, vibrations, conformers, coordinates. One digit too many
+
+!sum Complete recipe, honest words, coordinates of everything.
+
+# Lab 9: Your own benchmark | `lab09_benchmark.py` · about 25 minutes
+
+## Where do the references come from?
+- `lab09_reference.json`: 20 small molecules and transition states, made by `lab09_reference.py` as on sheet 3 (two hours, only read it)
+<pre>hf          = e["aug-cc-pvqz"][0]
+correlation = limit(e["aug-cc-pvtz"][1], e["aug-cc-pvqz"][1])   # MP2
+step        = limit(e["cc-pvtz"][2], e["cc-pvqz"][2])           # CCSD(T) - MP2</pre>
+
+## How is a reaction written?
+<pre>"N2 + 3 H2 -&gt; 2 NH3": {"NH3": 2, "N2": -1, "H2": -3}</pre>
+
+- Product positive, reactant negative. Then a loop over the methods and a sum: `lab09_benchmark.py`, 25 minutes
+
+## What do I read from the errors?
+- Every method but ωB97M-V misses one reaction by more than 5, with averages of 3–6 → an average says little about one case
+- {H2O} + H -> OH + {H2}, Hartree–Fock −12.5: it misses more correlation in O–H (lone pairs next to it) than in H–H → broken bond too weak → reaction too favorable
+
+## Don't mix up
+- Water dimer right to 0.4 ≠ DFT good for weak forces: the energy is only 5, so 8% off
+- ωB97M-V was fitted to such reactions: good inside its region. Elsewhere PBE and r2SCAN give the more honest picture
+
+!sum Read a benchmark reaction by reaction, bond by bond.
+</script></main></div>
+</body>
+</html>
