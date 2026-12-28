@@ -718,7 +718,8 @@ window.CATALOG = {
           "covers": "Slab models and surface energy, adsorption energies, the d band model, scaling relations and volcano plots, the computational hydrogen electrode, and gas adsorption in porous crystals with Langmuir and GCMC.",
           "zh": "平板模型和表面能、吸附能、d 带模型、标度关系和火山图、计算氢电极，以及用 Langmuir 和 GCMC 算多孔晶体的气体吸附。",
           "topics": ["slab model", "surface energy", "adsorption energy", "d-band center", "scaling relations", "volcano plot", "Sabatier principle", "hydrogen evolution", "oxygen evolution", "computational hydrogen electrode", "MOF", "CO2 capture", "Langmuir isotherm", "GCMC", "表面吸附", "火山图", "多孔材料"],
-          "updated": "2026-12-23"
+          "updated": "2026-12-23",
+          "notebook": true
         },
         {
           "file": "unit15-dynamics.html",
