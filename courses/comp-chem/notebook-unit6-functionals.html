@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en" data-seal="计">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comp Chem, Unit 6: Functionals, a Field Guide (notebook)</title>
+<script src="../../assets/theme.js"></script>
+<link rel="stylesheet" href="../../assets/note.css">
+<script src="../../assets/note.js" defer></script>
+</head>
+<body>
+<div class="shell"><main><script type="text/note">
+---
+title: Unit 6: Functionals, a Field Guide
+kicker: Comp Chem · Notebook · Unit 6
+lead: Functionals stand on a ladder: each rung is told more about the density. Three failures return again and again: self-interaction, missing dispersion, static correlation. First see which one threatens your molecule, then choose.
+---
+
+# The ladder | what each family knows about the density
+
+## What does each rung know?
+- **Jacob's ladder** (Perdew): from Hartree's world up to chemical accuracy
+!copy
+| Rung | New | Examples |
+|---|---|---|
+| 1 LDA | Density \(\rho\) | SVWN |
+| 2 GGA | + slope \(\nabla\rho\) | PBE, BLYP |
+| 3 Meta-GGA | + kinetic energy density \(\tau\) | r2SCAN, TPSS |
+| 4 Hybrid | + exact exchange | PBE0, B3LYP |
+| 5 Double hybrid | + empty orbitals | B2PLYP, revDSD-PBEP86 |
+- Higher: better on average and slower. No promise for one molecule
+
+## Rung 2: what does the slope change?
+- **Generalized gradient approximation** (GGA): LDA exchange × a factor \(F\) that grows with the steepness \(s\)
+!copy \(\displaystyle E_x^{\mathrm{GGA}}=\int\rho\,\varepsilon_x(\rho)\,F(s)\,d\mathbf r\)
+- LDA: \(F=1\). PBE: rises, but stays below 1.804
+1. Steep tails of atoms → stronger exchange → lower energy
+2. Molecule: space between atoms evenly filled, less tail → gains less
+3. Bond energy shrinks: {N2} 267 → 244, measured 228 kcal/mol
+
+<svg xmlns="http://www.w3.org/2000/svg" width="430" height="226" viewBox="0 0 430 226" role="img" aria-label="Enhancement factor of exchange: LDA is constant at 1, PBE rises with the steepness of the density and stays below 1.804" font-size="13.5" fill="var(--ink)"><path d="M56 164.2H414" fill="none" stroke="var(--muted)" stroke-width="0.7" stroke-linejoin="round" opacity="0.35"/><text x="49" y="168.6" text-anchor="end" fill="var(--muted)" font-size="12.5">1</text><path d="M56 132.6H414" fill="none" stroke="var(--muted)" stroke-width="0.7" stroke-linejoin="round" opacity="0.35"/><text x="49" y="137" text-anchor="end" fill="var(--muted)" font-size="12.5">1.2</text><path d="M56 101H414" fill="none" stroke="var(--muted)" stroke-width="0.7" stroke-linejoin="round" opacity="0.35"/><text x="49" y="105.4" text-anchor="end" fill="var(--muted)" font-size="12.5">1.4</text><path d="M56 69.4H414" fill="none" stroke="var(--muted)" stroke-width="0.7" stroke-linejoin="round" opacity="0.35"/><text x="49" y="73.8" text-anchor="end" fill="var(--muted)" font-size="12.5">1.6</text><path d="M56 37.8H414" fill="none" stroke="var(--muted)" stroke-width="0.7" stroke-linejoin="round" opacity="0.35"/><text x="49" y="42.2" text-anchor="end" fill="var(--muted)" font-size="12.5">1.8</text><path d="M56 180L56 184" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linejoin="round"/><text x="56" y="197" text-anchor="middle" fill="var(--muted)" font-size="12.5">0</text><path d="M145.5 180L145.5 184" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linejoin="round"/><text x="145.5" y="197" text-anchor="middle" fill="var(--muted)" font-size="12.5">1</text><path d="M235 180L235 184" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linejoin="round"/><text x="235" y="197" text-anchor="middle" fill="var(--muted)" font-size="12.5">2</text><path d="M324.5 180L324.5 184" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linejoin="round"/><text x="324.5" y="197" text-anchor="middle" fill="var(--muted)" font-size="12.5">3</text><path d="M414 180L414 184" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linejoin="round"/><text x="414" y="197" text-anchor="middle" fill="var(--muted)" font-size="12.5">4</text><path d="M56 16V180H414" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><text x="235" y="219" text-anchor="middle" fill="var(--muted)" font-size="13">how steeply the density changes, <tspan font-style="italic">s</tspan></text><text x="54" y="11" fill="var(--muted)" font-size="13">exchange compared with LDA</text><path d="M56 164.2C57.3 164.2 61.1 164.1 63.6 163.9 66.2 163.8 68.7 163.5 71.2 163.2 73.8 162.9 76.3 162.5 78.9 162 81.4 161.5 83.9 160.9 86.5 160.3 89 159.7 91.5 159 94.1 158.2 96.6 157.5 99.2 156.6 101.7 155.8 104.2 154.9 106.8 153.9 109.3 153 111.9 152 114.4 151 116.9 149.9 119.5 148.9 122 147.8 124.6 146.7 127.1 145.5 129.6 144.4 132.2 143.2 134.7 142.1 137.2 140.9 139.8 139.7 142.3 138.5 144.9 137.3 147.4 136 149.9 134.8 152.5 133.6 155 132.4 157.6 131.2 160.1 129.9 162.6 128.7 165.2 127.5 167.7 126.3 170.3 125.1 172.8 123.9 175.3 122.7 177.9 121.5 180.4 120.3 183 119.2 185.5 118 188 116.9 190.6 115.7 193.1 114.6 195.6 113.5 198.2 112.4 200.7 111.3 203.3 110.2 205.8 109.1 208.3 108.1 210.9 107.1 213.4 106 216 105 218.5 104 221 103 223.6 102.1 226.1 101.1 228.7 100.2 231.2 99.3 233.7 98.3 236.3 97.4 238.8 96.6 241.3 95.7 243.9 94.8 246.4 94 249 93.1 251.5 92.3 254 91.5 256.6 90.7 259.1 90 261.7 89.2 264.2 88.4 266.7 87.7 269.3 87 271.8 86.3 274.4 85.6 276.9 84.9 279.4 84.2 282 83.5 284.5 82.9 287 82.2 289.6 81.6 292.1 81 294.7 80.3 297.2 79.7 299.7 79.2 302.3 78.6 304.8 78 307.4 77.5 309.9 76.9 312.4 76.4 315 75.8 317.5 75.3 320.1 74.8 322.6 74.3 325.1 73.8 327.7 73.3 330.2 72.8 332.8 72.3 335.3 71.9 337.8 71.4 340.4 71 342.9 70.5 345.4 70.1 348 69.7 350.5 69.3 353.1 68.9 355.6 68.5 358.1 68.1 360.7 67.7 363.2 67.3 365.8 66.9 368.3 66.5 370.8 66.2 373.4 65.8 375.9 65.5 378.5 65.1 381 64.8 383.5 64.4 386.1 64.1 388.6 63.8 391.1 63.5 393.7 63.2 396.2 62.9 398.8 62.6 401.3 62.3 403.8 62 406.4 61.7 408.9 61.4 412.7 61 414 60.8" fill="none" stroke="var(--move)" stroke-width="2.4" stroke-linejoin="round"/><path d="M56 164.2L414 164.2" fill="none" stroke="var(--kaki)" stroke-width="2.2" stroke-linejoin="round"/><text x="315.6" y="157.9" fill="var(--kaki)">LDA</text><text x="244" y="69.4" fill="var(--move)">PBE</text><text x="100.8" y="176" text-anchor="middle" fill="var(--muted)" font-size="13">bonds</text><text x="342.4" y="176" text-anchor="middle" fill="var(--muted)" font-size="13">tails of atoms</text></svg>
+
+## Rung 3: what does \(\tau\) tell?
+- **Kinetic energy density** \(\tau=\frac12\sum_i|\nabla\phi_i|^2\), with \(\rho\) and \(\nabla\rho\), shows the kind of place → own formula for each
+- Small: one orbital dominates (bond, lone pair). Large: many overlap (metal)
+- SCAN (2015) obeys all 17 known exact conditions. r2SCAN (2020): smoother, easier for the grid → best start without exact exchange
+
+## Rung 4: why mix in exact exchange?
+- Bonds: Hartree–Fock too weak, GGA too strong → Becke mixed them (1993)
+!copy \(\displaystyle E_{xc}^{\mathrm{hybrid}}=a\,E_x^{\mathrm{exact}}+(1-a)\,E_x^{\mathrm{GGA}}+E_c^{\mathrm{GGA}}\)
+- PBE0: \(a=25\%\), from perturbation theory. B3LYP: 20%, fitted to measured energies
+- {N2}: Hartree–Fock 115, PBE 244, PBE0 225. Above the straight line between them (212), because all of the PBE correlation stays
+- Also cuts self-interaction (sheet 3). Price: several times slower
+
+## Rung 5: what do empty orbitals add?
+- **Double hybrid**: an MP2-like term replaces part of the correlation
+- Most accurate on average. Costs as much as MP2, needs larger basis sets, fails like MP2 when the gap is small
+### Example: One bond on every rung (kcal/mol)
+| | LDA | PBE | r2SCAN | PBE0 | B3LYP | Measured |
+|---|---|---|---|---|---|---|
+| {H2} | 113.1 | 104.7 | 107.7 | 104.5 | 110.3 | 109.5 |
+| {N2} | 267.4 | 243.8 | 220.3 | 225.5 | 229.8 | 228.4 |
+- One big step from 1 to 2, then no smooth march. B3LYP looks perfect: it was fitted to such molecules
+
+## Don't mix up
+- Higher rung ≠ always better: for {H2} r2SCAN beats PBE0, on a metal surface PBE can beat a hybrid
+- GGA is no small repair: it changes bond energies by as much as a weak bond
+- 100% exact exchange + GGA correlation is bad again: the two halves of a GGA cancel each other's errors
+
+!sum More knowledge on each rung: smaller average error, higher price, no guarantee.
+
+# Reading the names | and a trap that costs 23 kcal/mol
+
+## How are the short names built?
+- First half = exchange, second half = correlation
+BLYP :: Becke 1988 + Lee, Yang, Parr
+BP86 :: Same exchange + Perdew 1986
+PBE :: Both by Perdew, Burke, Ernzerhof (1996)
+B3LYP :: Becke's mixture with 3 parameters, 20% exact exchange + LYP
+PBE0 :: PBE with 25% exact exchange. 0 = no fitted parameter. Gaussian: `PBE1PBE`
+M06-2X :: Minnesota, 2006. Twice the exact exchange of M06: 54%
+
+## What do the extra letters mean?
+!copy
+| Letters | Meaning | Example |
+|---|---|---|
+| ω, CAM, LC | More exact exchange at long distance | CAM-B3LYP |
+| HSE | Exact exchange only at short distance, for solids | HSE06 |
+| -D3, -D3(BJ), -D4 | Dispersion, summed over pairs of atoms. BJ: damping of Becke and Johnson | PBE0-D4 |
+| -V | Dispersion from the density (VV10) | ωB97M-V |
+| -3c | Package with its own small basis set and corrections | r2SCAN-3c |
+| rev, r | Revised version | revPBE, r2SCAN |
+
+## Derived or fitted?
+| | Derived | Fitted |
+|---|---|---|
+| From | Known laws, no number adjusted to a molecule | Large sets of accurate data |
+| Examples | PBE, r2SCAN | ωB97M-V: 12 numbers, M06-2X: about 30 |
+| Good | Robust: molecules, metals, salts about equally well. Failures can be understood | Often better inside its training |
+| Risk | Same error every time, such as barriers with PBE | Outside of it nobody knows |
+- One of each school agrees → much more confidence than with either alone
+
+## Why two energies for B3LYP?
+!copy
+| Water, def2-TZVP | Default in | Energy (hartree) |
+|---|---|---|
+| With VWN3 | Gaussian, PySCF | −76.4629 |
+| With VWN5 | ORCA, TURBOMOLE | −76.4258 |
+- 0.0371 hartree = **23 kcal/mol**: two fits for the piece of LDA correlation inside. Nobody is wrong, reaction energies agree as long as you stay with one
+- Switch: ORCA `B3LYP/G` = Gaussian's, PySCF `b3lyp5` = ORCA's
+!copy Never subtract energies from two programs, even if the method has the same name
+- Published structure from another program: take the geometry, calculate the energy again
+- PBE0 is the same everywhere (PySCF, Psi4: 0.02 kcal/mol, from grid and density fitting) → used in the labs
+
+## How do I write a method down?
+- So that somebody else can repeat it: functional, dispersion, basis set, program with version, grid
+- `ωB97M-V/def2-TZVPP//r2SCAN-3c`: before `//` the energy, behind it the geometry
+### Example: PW6B95-D3(BJ)/def2-QZVP on PBEh-3c geometries
+- Hybrid meta-GGA, very large basis, on a low-cost geometry. Good: a geometry needs less than an energy, and the expensive step runs once per molecule
+
+## Don't mix up
+- Number in a name = mostly a year, no grade: M06 is not better than M05
+- -D3 leaves the density alone, but PBE and PBE-D3 are two methods
+- Agrees with one experiment ≠ good for all such compounds: errors may have cancelled. Test several
+
+!sum A name says exchange, correlation, extras. Stay with one version in one program.
+
+# Electrons that repel themselves | the most important error of DFT
+
+## Where does DFT fail with one electron?
+- {H2+}: one electron, no repulsion → Hartree–Fock is exact
+- Near 1 Å: all within a few kcal/mol
+- Far apart: exact 0 (H atom + proton), PBE stops at −50, PBE0 at −37, 50% exact exchange at −26
+- PBE falls again after 3 Å: two charges of +½ repel, \(\frac{(1/2)^2}{R}\)
+- Every breaking bond, transition state and radical ion looks a little like this
+
+<svg xmlns="http://www.w3.org/2000/svg" width="446" height="250" viewBox="0 0 446 250" role="img" aria-label="Pulling apart the ion H2+: the exact energy goes to zero, PBE stays at −50 kcal/mol, PBE0 at −37, BHandHLYP at −26" font-size="13.5" fill="var(--ink)"><path d="M56 176.7H430" fill="none" stroke="var(--muted)" stroke-width="0.7" stroke-linejoin="round" opacity="0.35"/><text x="49" y="181.1" text-anchor="end" fill="var(--muted)" font-size="12.5">−60</text><path d="M56 131.2H430" fill="none" stroke="var(--muted)" stroke-width="0.7" stroke-linejoin="round" opacity="0.35"/><text x="49" y="135.6" text-anchor="end" fill="var(--muted)" font-size="12.5">−40</text><path d="M56 85.7H430" fill="none" stroke="var(--muted)" stroke-width="0.7" stroke-linejoin="round" opacity="0.35"/><text x="49" y="90.1" text-anchor="end" fill="var(--muted)" font-size="12.5">−20</text><path d="M56 40.2H430" fill="none" stroke="var(--muted)" stroke-width="0.7" stroke-linejoin="round" opacity="0.35"/><text x="49" y="44.6" text-anchor="end" fill="var(--muted)" font-size="12.5">0</text><path d="M83.7 204L83.7 208" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linejoin="round"/><text x="83.7" y="221" text-anchor="middle" fill="var(--muted)" font-size="12.5">1</text><path d="M153 204L153 208" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linejoin="round"/><text x="153" y="221" text-anchor="middle" fill="var(--muted)" font-size="12.5">2</text><path d="M222.2 204L222.2 208" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linejoin="round"/><text x="222.2" y="221" text-anchor="middle" fill="var(--muted)" font-size="12.5">3</text><path d="M291.5 204L291.5 208" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linejoin="round"/><text x="291.5" y="221" text-anchor="middle" fill="var(--muted)" font-size="12.5">4</text><path d="M360.7 204L360.7 208" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linejoin="round"/><text x="360.7" y="221" text-anchor="middle" fill="var(--muted)" font-size="12.5">5</text><path d="M430 204L430 208" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linejoin="round"/><text x="430" y="221" text-anchor="middle" fill="var(--muted)" font-size="12.5">6</text><path d="M56 16V204H430" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><text x="243" y="243" text-anchor="middle" fill="var(--muted)" font-size="13">distance of the protons (Å)</text><text x="54" y="11" fill="var(--muted)" font-size="13">energy (kcal/mol)</text><path d="M62.9 121.2C64.1 127.5 67.5 149.5 69.9 159 72.2 168.4 74.5 173.4 76.8 177.8 79.1 182.3 81.9 184.1 83.7 185.6 85.5 187 85.9 186.6 87.7 186.5 89.4 186.3 91.3 186.4 94.1 184.7 96.9 182.9 100.4 180.1 104.5 175.8 108.5 171.5 113.1 165.4 118.3 158.7 123.5 152.1 129.9 143.1 135.6 135.8 141.4 128.4 144.3 123.6 153 114.6 161.6 105.6 176 90.6 187.6 81.8 199.1 73 210.7 67 222.2 61.8 233.8 56.7 245.3 53.6 256.9 50.9 268.4 48.2 274.2 47 291.5 45.4 308.8 43.8 337.7 42.2 360.7 41.3 383.8 40.5 418.5 40.6 430 40.4" fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round"/><text x="340" y="37.5" font-size="13">exact</text><path d="M62.9 120.7C64.1 127.2 67.5 149.7 69.9 159.6 72.2 169.5 74.5 175.2 76.8 180.1 79.1 185 81.9 187.2 83.7 189 85.5 190.8 85.9 190.6 87.7 190.8 89.4 191 91.3 191.5 94.1 190.3 96.9 189.2 100.4 187.2 104.5 184 108.5 180.7 113.1 176.1 118.3 170.8 123.5 165.5 129.9 158.1 135.6 152.4 141.4 146.6 144.3 142.7 153 136.2 161.6 129.7 176 119 187.6 113.2 199.1 107.5 210.7 104.3 222.2 101.6 233.8 99 245.3 98.1 256.9 97.3 268.4 96.5 274.2 96.4 291.5 96.6 308.8 96.9 337.7 98.1 360.7 98.9 383.8 99.7 418.5 101 430 101.4" fill="none" stroke="var(--arrow)" stroke-width="2.2" stroke-linejoin="round"/><text x="281.1" y="90.2" fill="var(--arrow)" font-size="13">50% exact exchange</text><path d="M62.9 121.2C64.1 127.8 67.5 150.7 69.9 160.8 72.2 170.9 74.5 176.8 76.8 181.9 79.1 187.1 81.9 189.7 83.7 191.7 85.5 193.7 85.9 193.4 87.7 193.8 89.4 194.1 91.3 194.8 94.1 194 96.9 193.2 100.4 191.6 104.5 188.8 108.5 185.9 113.1 181.6 118.3 176.9 123.5 172.2 129.9 165.7 135.6 160.5 141.4 155.4 144.3 151.8 153 146.2 161.6 140.7 176 131.8 187.6 127.3 199.1 122.9 210.7 121.1 222.2 119.6 233.8 118.1 245.3 118.2 256.9 118.2 268.4 118.3 274.2 118.8 291.5 119.8 308.8 120.9 337.7 123.1 360.7 124.6 383.8 126.1 418.5 128 430 128.7" fill="none" stroke="var(--move)" stroke-width="2.2" stroke-linejoin="round"/><text x="326.1" y="115.7" fill="var(--move)" font-size="13">25% (PBE0)</text><path d="M62.9 120.3C64.1 127 67.5 150.4 69.9 160.8 72.2 171.2 74.5 177.2 76.8 182.6 79.1 188 81.9 191.1 83.7 193.3 85.5 195.5 85.9 195.4 87.7 196 89.4 196.6 91.3 197.4 94.1 196.9 96.9 196.5 100.4 195.5 104.5 193.3 108.5 191.1 113.1 187.4 118.3 183.5 123.5 179.7 129.9 174.2 135.6 170.1 141.4 166 144.3 162.9 153 158.7 161.6 154.6 176 148.1 187.6 145.3 199.1 142.5 210.7 142.2 222.2 141.9 233.8 141.6 245.3 142.8 256.9 143.7 268.4 144.6 274.2 145.3 291.5 147.1 308.8 148.9 337.7 152.4 360.7 154.6 383.8 156.9 418.5 159.6 430 160.5" fill="none" stroke="var(--kaki)" stroke-width="2.2" stroke-linejoin="round"/><text x="333" y="168.7" fill="var(--kaki)" font-size="13">0% (PBE)</text></svg>
+
+## Where does the error come from?
+- \(J\) contains the repulsion of each electron with itself. Hartree–Fock exchange removes all of it, LDA and GGA only a part
+- The rest = **self-interaction error**
+- The electron spreads to lower it → **delocalization error**: electrons on too many atoms
+
+<svg xmlns="http://www.w3.org/2000/svg" width="446" height="150" viewBox="0 0 446 150" role="img" aria-label="One electron and two far protons. In reality the electron is on one of them. An approximate functional prefers one half on each" font-size="13.5" fill="var(--ink)"><circle cx="66" cy="66" r="32" fill="var(--move)" fill-opacity="0.32"/><circle cx="66" cy="66" r="3.5" fill="var(--ink)"/><text x="66" y="118" text-anchor="middle" font-size="13">1 electron</text><circle cx="170" cy="66" r="3.5" fill="var(--ink)"/><text x="170" y="118" text-anchor="middle" font-size="13">none</text><text x="118" y="16" text-anchor="middle" font-size="13.2">exact: the same energy</text><circle cx="278" cy="66" r="25" fill="var(--move)" fill-opacity="0.2"/><circle cx="278" cy="66" r="3.5" fill="var(--ink)"/><text x="278" y="118" text-anchor="middle" font-size="13">½ electron</text><circle cx="382" cy="66" r="25" fill="var(--move)" fill-opacity="0.2"/><circle cx="382" cy="66" r="3.5" fill="var(--ink)"/><text x="382" y="118" text-anchor="middle" font-size="13">½ electron</text><text x="330" y="16" text-anchor="middle" fill="var(--kaki)" font-size="13.2">PBE: too low by 50 kcal/mol</text><path d="M223 10L223 140" fill="none" stroke="var(--muted)" stroke-width="1" stroke-dasharray="4 4" stroke-linejoin="round"/></svg>
+
+!copy Approximate functionals spread charge too much. Exact exchange reduces this, roughly by its share
+
+## What does half an electron cost?
+- Exact: a **straight line** between 0 and 1 electron
+- Functionals curve down → they favor fractions. H atom with ½: PBE −33, PBE0 −25 kcal/mol
+- Both ends are right, the error lies between
+<svg xmlns="http://www.w3.org/2000/svg" width="236" height="136" viewBox="0 0 236 136" role="img" aria-label="Energy of a hydrogen atom with a fraction of an electron, measured from the straight line: PBE 33 and PBE0 25 kcal/mol too low at one half" font-size="14" fill="var(--ink)">
+<path d="M34 15.1L228 15.1" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M234 15.1L227 18.1L227 12.1Z" fill="var(--ink)"/><path d="M34 100L34 4" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M34 -2L37 5L31 5Z" fill="var(--ink)"/><path d="M34 15.1L34 19.1" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="34" y="32.1" fill="var(--muted)" text-anchor="middle" font-size="12.5">0</text><path d="M129 15.1L129 19.1" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="129" y="32.1" fill="var(--muted)" text-anchor="middle" font-size="12.5">½</text><path d="M224 15.1L224 19.1" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="224" y="32.1" fill="var(--muted)" text-anchor="middle" font-size="12.5">1</text><path d="M30 15.1L34 15.1" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="27" y="19.6" fill="var(--muted)" text-anchor="end" font-size="12.5">0</text><path d="M30 85.8L34 85.8" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="27" y="90.3" fill="var(--muted)" text-anchor="end" font-size="12.5">−30</text>
+<path d="M34 15.1L224 15.1" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M34 15.1L35.6 17.7L37.2 20.2L38.8 22.7L40.3 25.1L41.9 27.5L43.5 29.9L45.1 32.2L46.7 34.5L48.2 36.7L49.8 38.9L51.4 41L53 43.1L54.6 45.2L56.2 47.2L57.8 49.1L59.3 51.1L60.9 52.9L62.5 54.8L64.1 56.6L65.7 58.3L67.2 60L68.8 61.7L70.4 63.3L72 64.9L73.6 66.4L75.2 67.9L76.8 69.4L78.3 70.8L79.9 72.1L81.5 73.5L83.1 74.7L84.7 76L86.2 77.2L87.8 78.3L89.4 79.4L91 80.5L92.6 81.5L94.2 82.5L95.8 83.4L97.3 84.3L98.9 85.1L100.5 85.9L102.1 86.7L103.7 87.4L105.2 88.1L106.8 88.7L108.4 89.3L110 89.8L111.6 90.3L113.2 90.8L114.8 91.2L116.3 91.5L117.9 91.9L119.5 92.1L121.1 92.4L122.7 92.6L124.2 92.7L125.8 92.8L127.4 92.9L129 92.9L130.6 92.9L132.2 92.8L133.8 92.7L135.3 92.6L136.9 92.4L138.5 92.1L140.1 91.9L141.7 91.5L143.2 91.2L144.8 90.8L146.4 90.3L148 89.8L149.6 89.3L151.2 88.7L152.8 88.1L154.3 87.4L155.9 86.7L157.5 85.9L159.1 85.1L160.7 84.3L162.2 83.4L163.8 82.5L165.4 81.5L167 80.5L168.6 79.4L170.2 78.3L171.8 77.2L173.3 76L174.9 74.7L176.5 73.5L178.1 72.1L179.7 70.8L181.2 69.4L182.8 67.9L184.4 66.4L186 64.9L187.6 63.3L189.2 61.7L190.8 60L192.3 58.3L193.9 56.6L195.5 54.8L197.1 52.9L198.7 51.1L200.2 49.1L201.8 47.2L203.4 45.2L205 43.1L206.6 41L208.2 38.9L209.8 36.7L211.3 34.5L212.9 32.2L214.5 29.9L216.1 27.5L217.7 25.1L219.2 22.7L220.8 20.2L222.4 17.7L224 15.1" fill="none" stroke="var(--kaki)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M34 15.1L35.6 17L37.2 18.9L38.8 20.8L40.3 22.7L41.9 24.5L43.5 26.3L45.1 28L46.7 29.8L48.2 31.4L49.8 33.1L51.4 34.7L53 36.3L54.6 37.9L56.2 39.4L57.8 40.9L59.3 42.3L60.9 43.8L62.5 45.2L64.1 46.5L65.7 47.8L67.2 49.1L68.8 50.4L70.4 51.6L72 52.8L73.6 54L75.2 55.1L76.8 56.2L78.3 57.3L79.9 58.3L81.5 59.3L83.1 60.3L84.7 61.2L86.2 62.1L87.8 63L89.4 63.8L91 64.6L92.6 65.4L94.2 66.1L95.8 66.8L97.3 67.5L98.9 68.1L100.5 68.7L102.1 69.3L103.7 69.9L105.2 70.4L106.8 70.8L108.4 71.3L110 71.7L111.6 72.1L113.2 72.4L114.8 72.7L116.3 73L117.9 73.2L119.5 73.5L121.1 73.6L122.7 73.8L124.2 73.9L125.8 74L127.4 74L129 74.1L130.6 74L132.2 74L133.8 73.9L135.3 73.8L136.9 73.6L138.5 73.5L140.1 73.2L141.7 73L143.2 72.7L144.8 72.4L146.4 72.1L148 71.7L149.6 71.3L151.2 70.8L152.8 70.4L154.3 69.9L155.9 69.3L157.5 68.7L159.1 68.1L160.7 67.5L162.2 66.8L163.8 66.1L165.4 65.4L167 64.6L168.6 63.8L170.2 63L171.8 62.1L173.3 61.2L174.9 60.3L176.5 59.3L178.1 58.3L179.7 57.3L181.2 56.2L182.8 55.1L184.4 54L186 52.8L187.6 51.6L189.2 50.4L190.8 49.1L192.3 47.8L193.9 46.5L195.5 45.2L197.1 43.8L198.7 42.3L200.2 40.9L201.8 39.4L203.4 37.9L205 36.3L206.6 34.7L208.2 33.1L209.8 31.4L211.3 29.8L212.9 28L214.5 26.3L216.1 24.5L217.7 22.7L219.2 20.8L220.8 18.9L222.4 17L224 15.1" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="129" y="10.1" fill="var(--ink)" text-anchor="middle" font-size="11">Exact</text>
+<text x="129" y="69.1" fill="var(--move)" text-anchor="middle" font-size="11">PBE0</text>
+<text x="129" y="88.9" fill="var(--kaki)" text-anchor="middle" font-size="11">PBE</text>
+<text x="129" y="132" fill="var(--muted)" text-anchor="middle" font-size="11">Electrons on the atom</text>
+</svg>
+
+## What goes wrong in chemistry?
+!copy
+| Where | LDA and GGA |
+|---|---|
+| Barriers | Too low: several atoms share electrons in the transition state |
+| Radical ions, three-electron bonds | Too stable |
+| Charge transfer between molecules | Too much |
+| Anions | Last electron held too weakly |
+| 3d, 4f electrons | Spread over the ligands, wrong spin state |
+| Semiconductors | Band gap too small |
+- PBE and PBE0 5 kcal/mol apart → self-interaction matters here
+- NaCl at 20 Å: a GGA gives charges ±0.4. Really two neutral atoms: ionizing Na costs more than Cl gives back
+- Electron in an oxide, on one metal or spread? Never ask PBE: hybrid or PBE+U (Unit 13)
+### Example: Barrier of HO• + {CH4} -> {H2O} + {CH3}•
+- PBE (too low, perhaps negative) < PBE0 < Hartree–Fock (too high, no correlation). True: about 6 kcal/mol
+
+## Where is exact exchange needed?
+- Short distance: errors of GGA exchange and correlation cancel. Exact exchange would destroy this
+- Long distance: only exact exchange has the right form, \(-1/r\)
+Global hybrid :: Same share everywhere (PBE0)
+Range-separated hybrid :: Small share, up to about 100% far away (ωB97M-V, CAM-B3LYP) → charge transfer, anions, main group reactions
+Screened hybrid :: Off at long distance (HSE06) → solids: other electrons screen it, and it is much cheaper
+
+<svg xmlns="http://www.w3.org/2000/svg" width="446" height="238" viewBox="0 0 446 238" role="img" aria-label="Share of exact exchange against the distance between two electrons: PBE 0, PBE0 25% everywhere, HSE06 25% at short range falling to 0, ωB97M-V 15% at short range rising to 100%" font-size="13.5" fill="var(--ink)"><text x="49" y="196.4" text-anchor="end" fill="var(--muted)" font-size="12.5">0</text><path d="M56 151.5H430" fill="none" stroke="var(--muted)" stroke-width="0.7" stroke-linejoin="round" opacity="0.35"/><text x="49" y="155.9" text-anchor="end" fill="var(--muted)" font-size="12.5">25%</text><path d="M56 111H430" fill="none" stroke="var(--muted)" stroke-width="0.7" stroke-linejoin="round" opacity="0.35"/><text x="49" y="115.4" text-anchor="end" fill="var(--muted)" font-size="12.5">50%</text><path d="M56 30.1H430" fill="none" stroke="var(--muted)" stroke-width="0.7" stroke-linejoin="round" opacity="0.35"/><text x="49" y="34.5" text-anchor="end" fill="var(--muted)" font-size="12.5">100%</text><path d="M56 192L56 196" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linejoin="round"/><text x="56" y="209" text-anchor="middle" fill="var(--muted)" font-size="12.5">0</text><path d="M149.5 192L149.5 196" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linejoin="round"/><text x="149.5" y="209" text-anchor="middle" fill="var(--muted)" font-size="12.5">2</text><path d="M243 192L243 196" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linejoin="round"/><text x="243" y="209" text-anchor="middle" fill="var(--muted)" font-size="12.5">4</text><path d="M336.5 192L336.5 196" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linejoin="round"/><text x="336.5" y="209" text-anchor="middle" fill="var(--muted)" font-size="12.5">6</text><path d="M430 192L430 196" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linejoin="round"/><text x="430" y="209" text-anchor="middle" fill="var(--muted)" font-size="12.5">8</text><path d="M56 16V192H430" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><text x="243" y="231" text-anchor="middle" fill="var(--muted)" font-size="13">distance between two electrons (Å)</text><text x="54" y="11" fill="var(--muted)" font-size="13">share of exact exchange</text><path d="M56 151.5L430 151.5" fill="none" stroke="var(--move)" stroke-width="2.2" stroke-linejoin="round"/><path d="M56 151.5C57.3 151.8 61.3 152.6 64 153.1 66.6 153.7 69.3 154.2 71.9 154.8 74.6 155.3 77.2 155.8 79.9 156.4 82.5 156.9 85.2 157.4 87.8 157.9 90.5 158.5 93.1 159 95.8 159.5 98.4 160 101.1 160.6 103.7 161.1 106.4 161.6 109 162.1 111.7 162.6 114.4 163.1 117 163.6 119.7 164.1 122.3 164.6 125 165.1 127.6 165.6 130.3 166.1 132.9 166.6 135.6 167 138.2 167.5 140.9 168 143.5 168.4 146.2 168.9 148.8 169.4 151.5 169.8 154.1 170.3 156.8 170.7 159.4 171.1 162.1 171.6 164.8 172 167.4 172.4 170.1 172.8 172.7 173.3 175.4 173.7 178 174.1 180.7 174.5 183.3 174.9 186 175.3 188.6 175.6 191.3 176 193.9 176.4 196.6 176.8 199.2 177.1 201.9 177.5 204.5 177.8 207.2 178.2 209.8 178.5 212.5 178.8 215.1 179.2 217.8 179.5 220.5 179.8 223.1 180.1 225.8 180.4 228.4 180.7 231.1 181 233.7 181.3 236.4 181.6 239 181.9 241.7 182.2 244.3 182.4 247 182.7 249.6 183 252.3 183.2 254.9 183.5 257.6 183.7 260.2 183.9 262.9 184.2 265.5 184.4 268.2 184.6 270.9 184.8 273.5 185.1 276.2 185.3 278.8 185.5 281.5 185.7 284.1 185.9 286.8 186.1 289.4 186.2 292.1 186.4 294.7 186.6 297.4 186.8 300 186.9 302.7 187.1 305.3 187.3 308 187.4 310.6 187.6 313.3 187.7 315.9 187.9 318.6 188 321.2 188.1 323.9 188.3 326.6 188.4 329.2 188.5 331.9 188.7 334.5 188.8 337.2 188.9 339.8 189 342.5 189.1 345.1 189.2 347.8 189.3 350.4 189.4 353.1 189.5 355.7 189.6 358.4 189.7 361 189.8 363.7 189.9 366.3 189.9 369 190 371.6 190.1 374.3 190.2 377 190.2 379.6 190.3 382.3 190.4 384.9 190.4 387.6 190.5 390.2 190.6 392.9 190.6 395.5 190.7 398.2 190.7 400.8 190.8 403.5 190.8 406.1 190.9 408.8 190.9 411.4 191 414.1 191 416.7 191.1 419.4 191.1 422 191.1 424.7 191.2 428.7 191.2 430 191.2" fill="none" stroke="var(--kaki)" stroke-width="2.2" stroke-linejoin="round"/><path d="M56 167.7C57.3 165.2 61.3 157.7 64 152.8 66.6 147.8 69.3 142.9 71.9 138.1 74.6 133.3 77.2 128.6 79.9 124 82.5 119.4 85.2 114.9 87.8 110.6 90.5 106.3 93.1 102.2 95.8 98.2 98.4 94.3 101.1 90.5 103.7 86.9 106.4 83.3 109 80 111.7 76.8 114.4 73.6 117 70.7 119.7 67.9 122.3 65.2 125 62.6 127.6 60.3 130.3 57.9 132.9 55.8 135.6 53.8 138.2 51.8 140.9 50.1 143.5 48.4 146.2 46.8 148.8 45.4 151.5 44.1 154.1 42.8 156.8 41.6 159.4 40.6 162.1 39.5 164.8 38.6 167.4 37.8 170.1 37 172.7 36.3 175.4 35.7 178 35.1 180.7 34.6 183.3 34.1 186 33.6 188.6 33.2 191.3 32.9 193.9 32.6 196.6 32.3 199.2 32 201.9 31.8 204.5 31.6 207.2 31.4 209.8 31.2 212.5 31.1 215.1 31 217.8 30.8 220.5 30.8 223.1 30.7 225.8 30.6 228.4 30.5 231.1 30.5 233.7 30.4 236.4 30.4 239 30.3 241.7 30.3 244.3 30.3 247 30.2 249.6 30.2 252.3 30.2 254.9 30.2 257.6 30.2 260.2 30.2 262.9 30.1 265.5 30.1 268.2 30.1 270.9 30.1 273.5 30.1 276.2 30.1 278.8 30.1 281.5 30.1 284.1 30.1 286.8 30.1 289.4 30.1 292.1 30.1 294.7 30.1 297.4 30.1 300 30.1 302.7 30.1 305.3 30.1 308 30.1 310.6 30.1 313.3 30.1 315.9 30.1 318.6 30.1 321.2 30.1 323.9 30.1 326.6 30.1 329.2 30.1 331.9 30.1 334.5 30.1 337.2 30.1 339.8 30.1 342.5 30.1 345.1 30.1 347.8 30.1 350.4 30.1 353.1 30.1 355.7 30.1 358.4 30.1 361 30.1 363.7 30.1 366.3 30.1 369 30.1 371.6 30.1 374.3 30.1 377 30.1 379.6 30.1 382.3 30.1 384.9 30.1 387.6 30.1 390.2 30.1 392.9 30.1 395.5 30.1 398.2 30.1 400.8 30.1 403.5 30.1 406.1 30.1 408.8 30.1 411.4 30.1 414.1 30.1 416.7 30.1 419.4 30.1 422 30.1 424.7 30.1 428.7 30.1 430 30.1" fill="none" stroke="var(--arrow)" stroke-width="2.2" stroke-linejoin="round"/><path d="M56 190.8L430 190.8" fill="none" stroke="var(--muted)" stroke-width="2.4" stroke-linejoin="round"/><text x="200.9" y="46.3" fill="var(--arrow)">ωB97M-V</text><text x="317.8" y="146.7" fill="var(--move)">PBE0</text><text x="191.6" y="166.1" fill="var(--kaki)">HSE06</text><text x="355.2" y="187.1" fill="var(--muted)">PBE</text></svg>
+
+## Don't mix up
+- PBE: H atom right to 0.01 kcal/mol, {H2+} wrong by 50. One good number proves little
+- Not only for one electron: in large molecules it acts on every electron
+- A hybrid is no cure: PBE0 removes about a quarter of the error, its share of exact exchange
+
+!sum An electron that repels itself spreads out: barriers and gaps too small, shared electrons too stable.
+
+# The attraction that was forgotten | dispersion
+
+## Why do two argon atoms attract?
+- No charge, no dipole, no bond, yet liquid at 87 K
+1. By chance, a few more electrons on one side → small dipole
+2. It creates a second one in the neighbor, in the direction that attracts
+- **Dispersion** (London force): part of the correlation energy, because the electrons of both atoms move together
+
+<svg xmlns="http://www.w3.org/2000/svg" width="446" height="142" viewBox="0 0 446 142" role="img" aria-label="Origin of dispersion: at one moment the electrons of one atom are a little to one side, and this induces a parallel dipole in the other atom, so that they attract" font-size="13.5" fill="var(--ink)"><circle cx="96" cy="66" r="38" fill="var(--arrow)" fill-opacity="0.1"/><circle cx="105" cy="66" r="30" fill="var(--arrow)" fill-opacity="0.25"/><circle cx="96" cy="66" r="4" fill="var(--ink)"/><text x="69" y="71" text-anchor="middle" font-size="13">δ+</text><text x="125" y="71" text-anchor="middle" font-size="13">δ−</text><circle cx="246" cy="66" r="38" fill="var(--arrow)" fill-opacity="0.1"/><circle cx="255" cy="66" r="30" fill="var(--arrow)" fill-opacity="0.25"/><circle cx="246" cy="66" r="4" fill="var(--ink)"/><text x="219" y="71" text-anchor="middle" font-size="13">δ+</text><text x="275" y="71" text-anchor="middle" font-size="13">δ−</text><path d="M146.6 66L195.4 66" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linejoin="round"/><path d="M201 66L194 68.9L194 63.1Z" fill="var(--move)"/><path d="M141 66L148 63.1L148 68.9Z" fill="var(--move)"/><text x="96" y="126" text-anchor="middle" font-size="13">a chance dipole …</text><text x="246" y="126" text-anchor="middle" font-size="13">… makes a second one</text><text x="300" y="48" fill="var(--muted)" font-size="13">always attractive,</text><text x="300" y="67" fill="var(--muted)" font-size="13">energy −<tspan font-style="italic">C</tspan><tspan dy="3.1" font-size="9.6">6</tspan><tspan dy="-3.1">/</tspan><tspan font-style="italic">R</tspan><tspan dy="-4.7" font-size="9.6">6</tspan><tspan dy="4.7">,</tspan></text><text x="300" y="86" fill="var(--muted)" font-size="13">grows with size</text></svg>
+
+!copy \(\displaystyle E_{\mathrm{disp}}=-\frac{C_6}{R^6}\)
+- \(C_6\) grows with the electron cloud. Distance × 2 → energy ÷ 64
+- One pair: some tenths of a kcal/mol. But thousands of pairs, all with the same sign
+
+## Why do functionals not see it?
+- LDA, GGA, meta-GGA look point by point. Clouds do not overlap → no point knows of the other atom
+- Hybrids: no help, exact exchange needs overlap too
+- Argon: Hartree–Fock and B3LYP only repel. PBE attracts a little through overlap, which dies away exponentially: not dispersion
+
+<svg xmlns="http://www.w3.org/2000/svg" width="446" height="250" viewBox="0 0 446 250" role="img" aria-label="Two argon atoms: Hartree–Fock and B3LYP only repel, PBE attracts too weakly, PBE0 with the D4 correction gives a minimum of −0.29 kcal/mol, measured −0.285 at 3.76 Å" font-size="13.5" fill="var(--ink)"><path d="M56 162.7H430" fill="none" stroke="var(--muted)" stroke-width="0.7" stroke-linejoin="round" opacity="0.35"/><text x="49" y="167.1" text-anchor="end" fill="var(--muted)" font-size="12.5">−0.2</text><path d="M56 125.2H430" fill="none" stroke="var(--muted)" stroke-width="0.7" stroke-linejoin="round" opacity="0.35"/><text x="49" y="129.6" text-anchor="end" fill="var(--muted)" font-size="12.5">0</text><path d="M56 87.7H430" fill="none" stroke="var(--muted)" stroke-width="0.7" stroke-linejoin="round" opacity="0.35"/><text x="49" y="92.1" text-anchor="end" fill="var(--muted)" font-size="12.5">0.2</text><path d="M56 50.1H430" fill="none" stroke="var(--muted)" stroke-width="0.7" stroke-linejoin="round" opacity="0.35"/><text x="49" y="54.5" text-anchor="end" fill="var(--muted)" font-size="12.5">0.4</text><path d="M83.7 204L83.7 208" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linejoin="round"/><text x="83.7" y="221" text-anchor="middle" fill="var(--muted)" font-size="12.5">3.5</text><path d="M153 204L153 208" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linejoin="round"/><text x="153" y="221" text-anchor="middle" fill="var(--muted)" font-size="12.5">4</text><path d="M222.2 204L222.2 208" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linejoin="round"/><text x="222.2" y="221" text-anchor="middle" fill="var(--muted)" font-size="12.5">4.5</text><path d="M291.5 204L291.5 208" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linejoin="round"/><text x="291.5" y="221" text-anchor="middle" fill="var(--muted)" font-size="12.5">5</text><path d="M360.7 204L360.7 208" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linejoin="round"/><text x="360.7" y="221" text-anchor="middle" fill="var(--muted)" font-size="12.5">5.5</text><path d="M430 204L430 208" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linejoin="round"/><text x="430" y="221" text-anchor="middle" fill="var(--muted)" font-size="12.5">6</text><path d="M56 16V204H430" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><path d="M56 125.2L430 125.2" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-linejoin="round"/><text x="243" y="243" text-anchor="middle" fill="var(--muted)" font-size="13">distance (Å)</text><text x="54" y="11" fill="var(--muted)" font-size="13">interaction energy (kcal/mol)</text><path d="M97.6 36.3C101.2 42.9 112.8 65.9 119.7 75.8 126.6 85.8 131.3 89.9 139.1 95.7 147 101.6 153 106.7 166.8 111.1 180.7 115.5 201.4 119.8 222.2 122 243 124.3 256.9 124.1 291.5 124.6 326.1 125.2 406.9 125.1 430 125.2" fill="none" stroke="var(--muted)" stroke-width="2.2" stroke-linejoin="round"/><text x="100.3" y="31.4" fill="var(--muted)" font-size="13">Hartree–Fock</text><path d="M83.7 28.6C86 33 91.6 46.5 97.6 55.2 103.6 63.9 112.8 74.3 119.7 80.5 126.6 86.8 131.3 89.3 139.1 92.9 147 96.6 153 99.3 166.8 102.5 180.7 105.7 201.4 109.2 222.2 111.9 243 114.6 256.9 116.6 291.5 118.6 326.1 120.7 406.9 123.3 430 124.3" fill="none" stroke="var(--kaki)" stroke-width="2.2" stroke-linejoin="round"/><text x="201.4" y="100.8" fill="var(--kaki)" font-size="13">B3LYP</text><path d="M83.7 99.7C86 103.5 91.6 115.4 97.6 122.4 103.6 129.4 112.8 137.3 119.7 141.5 126.6 145.7 131.3 146.5 139.1 147.7 147 148.9 153 149.7 166.8 148.6 180.7 147.6 201.4 143.9 222.2 141.1 243 138.4 256.9 134.8 291.5 132.3 326.1 129.8 406.9 127.2 430 126.1" fill="none" stroke="var(--arrow)" stroke-width="2.2" stroke-linejoin="round"/><text x="155.7" y="141.1" fill="var(--arrow)" font-size="13">PBE</text><path d="M56 64.6C60.6 78.2 76.8 129.5 83.7 146.2 90.6 162.9 91.6 159.7 97.6 165 103.6 170.3 112.8 175.6 119.7 178.1 126.6 180.6 131.3 180.3 139.1 179.8 147 179.3 153 178.5 166.8 174.9 180.7 171.4 201.4 163.9 222.2 158.6 243 153.2 256.9 147.6 291.5 142.8 326.1 138.1 406.9 132.2 430 130.1" fill="none" stroke="var(--move)" stroke-width="2.2" stroke-linejoin="round"/><text x="215.3" y="168.4" fill="var(--move)" font-size="13">PBE0-D4</text><circle cx="119.7" cy="178.7" r="5" fill="var(--ink)" stroke="var(--surface)" stroke-width="1.6"/><text x="123.9" y="195.6" font-size="13">measured</text></svg>
+
+## How do I add it?
+!eq \(\displaystyle E_{\mathrm{DFT\text{-}D}}=E_{\mathrm{DFT}}-\sum_{A<B}\frac{C_6^{AB}}{R_{AB}^6+(\text{damping})}-\ldots\)
+D3 :: Grimme, 2010. \(C_6\) from the number of neighbors of each atom
+D4 :: Also uses the atomic charges
+-V :: VV10: from the density itself (ωB97M-V)
+- Damping: off at short distance, where the functional already describes the pair. An \(R^8\) term is added in the same way
+!copy Always use a dispersion correction, also inside one molecule. It costs a fraction of a second
+### Example: Argon by hand, \(C_6=64.3\)
+- At 3.76 Å = 7.105 bohr: \(-64.3/7.105^6=-5.00\times10^{-4}\) hartree = −0.31 kcal/mol
+- Measured −0.285: the repulsion has begun, further attraction nearly cancels it
+
+## What does it do in large molecules?
+- Bulky groups also attract. Hexaphenylethane falls apart into radicals. With twelve *tert*-butyl groups more crowded, yet stable enough for a crystal structure (Grimme, Schreiner 2011)
+- Left out: folded molecules too unstable, crystals too large, substrate too weakly bound
+- Worst for steps that make new contacts, such as binding. H moves inside a complex: same contacts before and after → cancels
+- DFT against experiment before 2010: often just this
+
+## Don't mix up
+- Not only noble gases and stacked rings: every C–H has it. Two molecules of 20 atoms come together: 10 kcal/mol or more
+- Hydrogen bonds are mostly electrostatic, but dispersion adds a part (Unit 10)
+- D3 is no blind fit: form and \(C_6\) come from theory, only 2–3 numbers of the damping are fitted
+- Never D3 on top of -V: counted twice
+
+!sum Common functionals miss \(-C_6/R^6\), because they look point by point. Add D3, D4 or VV10.
+
+# When one configuration is not enough | static correlation
+
+## What happens when ethylene twists?
+- 90°: p orbitals do not overlap, the π bond is gone, one electron on each C. Hot *cis* and *trans* alkenes convert this way. Measured barrier 65 kcal/mol
+- Closed shell: sharp tip at 100. Nature has no tips
+- \(\pi\) and \(\pi^*\) meet at 90° → true wavefunction: \(\pi^2\) and \((\pi^*)^2\) with equal weight
+- One determinant must choose: \(\pi^2\) on the left, \((\pi^*)^2\) on the right. The curves cross → corner. Mixing rounds it
+
+<svg xmlns="http://www.w3.org/2000/svg" width="446" height="246" viewBox="0 0 446 246" role="img" aria-label="Twisting ethylene: with a closed shell the energy rises to a sharp peak of 100 kcal/mol at 90 degrees, with separate spins it is 67, CASSCF 74, measured 65" font-size="13.5" fill="var(--ink)"><text x="49" y="204.4" text-anchor="end" fill="var(--muted)" font-size="12.5">0</text><path d="M56 159.5H430" fill="none" stroke="var(--muted)" stroke-width="0.7" stroke-linejoin="round" opacity="0.35"/><text x="49" y="163.9" text-anchor="end" fill="var(--muted)" font-size="12.5">25</text><path d="M56 119.1H430" fill="none" stroke="var(--muted)" stroke-width="0.7" stroke-linejoin="round" opacity="0.35"/><text x="49" y="123.5" text-anchor="end" fill="var(--muted)" font-size="12.5">50</text><path d="M56 78.6H430" fill="none" stroke="var(--muted)" stroke-width="0.7" stroke-linejoin="round" opacity="0.35"/><text x="49" y="83" text-anchor="end" fill="var(--muted)" font-size="12.5">75</text><path d="M56 38.2H430" fill="none" stroke="var(--muted)" stroke-width="0.7" stroke-linejoin="round" opacity="0.35"/><text x="49" y="42.6" text-anchor="end" fill="var(--muted)" font-size="12.5">100</text><path d="M56 200L56 204" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linejoin="round"/><text x="56" y="217" text-anchor="middle" fill="var(--muted)" font-size="12.5">0</text><path d="M149.5 200L149.5 204" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linejoin="round"/><text x="149.5" y="217" text-anchor="middle" fill="var(--muted)" font-size="12.5">45</text><path d="M243 200L243 204" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linejoin="round"/><text x="243" y="217" text-anchor="middle" fill="var(--muted)" font-size="12.5">90</text><path d="M336.5 200L336.5 204" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linejoin="round"/><text x="336.5" y="217" text-anchor="middle" fill="var(--muted)" font-size="12.5">135</text><path d="M430 200L430 204" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linejoin="round"/><text x="430" y="217" text-anchor="middle" fill="var(--muted)" font-size="12.5">180</text><path d="M56 16V200H430" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><text x="243" y="239" text-anchor="middle" fill="var(--muted)" font-size="13">twist of the C=C bond (degrees)</text><text x="54" y="11" fill="var(--muted)" font-size="13">energy (kcal/mol)</text><path d="M56 200L87.2 195.3L118.3 181.4L149.5 158.1L180.7 126L201.4 100L222.2 70.4L232.6 54.2L243 37.4" fill="none" stroke="var(--kaki)" stroke-width="2.2" stroke-linejoin="round"/><path d="M430 200L398.8 195.3L367.7 181.4L336.5 158.1L305.3 126L284.6 100L263.8 70.4L253.4 54.2L243 37.4" fill="none" stroke="var(--kaki)" stroke-width="2.2" stroke-linejoin="round"/><path d="M56 200C61.2 199.2 76.8 198.4 87.2 195.3 97.6 192.2 107.9 187.6 118.3 181.4 128.7 175.2 139.1 167.2 149.5 158.1 159.9 148.9 172 134.9 180.7 126.5 189.3 118.1 194.5 112.8 201.4 107.6 208.4 102.4 217 97.9 222.2 95.3 227.4 92.7 229.1 92.8 232.6 92.1 236.1 91.4 239.5 91.1 243 91.1 246.5 91.1 249.9 91.4 253.4 92.1 256.9 92.8 258.6 92.7 263.8 95.3 269 97.9 277.6 102.4 284.6 107.6 291.5 112.8 296.7 118.1 305.3 126.5 314 134.9 326.1 148.9 336.5 158.1 346.9 167.2 357.3 175.2 367.7 181.4 378.1 187.6 388.4 192.2 398.8 195.3 409.2 198.4 424.8 199.2 430 200" fill="none" stroke="var(--move)" stroke-width="2.2" stroke-linejoin="round"/><text x="257.5" y="36.6" fill="var(--kaki)" font-size="13">both electrons in one orbital</text><text x="243" y="141.7" text-anchor="middle" fill="var(--move)" font-size="13">one spin on each carbon</text><path d="M209.8 94.8L276.2 94.8" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-dasharray="5 3" stroke-linejoin="round"/><text x="288.7" y="83.5" font-size="13">measured 65</text></svg>
+
+- **Static correlation**: two or more configurations with similar energy (Unit 3)
+
+## What is the cheap repair?
+- Spin up and spin down get different orbitals, one on each C → smooth curve, barrier 67
+- **Broken symmetry**: \(\langle S^2\rangle=1.01\), halfway between singlet (0) and triplet (2)
+- Energy useful, spin density not to be taken literally. Used for metals in Unit 12
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="118" viewBox="0 0 300 118" role="img" aria-label="Levels pi and pi star of ethylene: far apart at 0 degrees, equal at 90 degrees, where one determinant puts both electrons into one orbital or one spin on each carbon" font-size="14" fill="var(--ink)">
+<path d="M30 84L70 84" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M30 30L70 30" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M46.5 93L46.5 80" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M46.5 75L49.1 81L43.9 81Z" fill="var(--move)"/><path d="M53.5 75L53.5 88" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M53.5 93L50.9 87L56.1 87Z" fill="var(--move)"/>
+<text x="82" y="88" fill="var(--ink)">π</text>
+<text x="82" y="34" fill="var(--ink)">π*</text>
+<text x="50" y="113" fill="var(--muted)" text-anchor="middle" font-size="12">0°</text>
+<path d="M123 57L157 57" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M163 57L197 57" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M136.5 66L136.5 53" fill="none" stroke="var(--kaki)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M136.5 48L139.1 54L133.9 54Z" fill="var(--kaki)"/><path d="M143.5 48L143.5 61" fill="none" stroke="var(--kaki)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M143.5 66L140.9 60L146.1 60Z" fill="var(--kaki)"/>
+<text x="160" y="30" fill="var(--kaki)" text-anchor="middle" font-size="11">Closed shell</text>
+<text x="205" y="113" fill="var(--muted)" text-anchor="middle" font-size="12">90°</text>
+<path d="M219 57L253 57" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M259 57L293 57" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M236 66L236 53" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M236 48L238.6 54L233.4 54Z" fill="var(--move)"/>
+<path d="M276 48L276 61" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M276 66L273.4 60L278.6 60Z" fill="var(--move)"/>
+<text x="256" y="30" fill="var(--move)" text-anchor="middle" font-size="11">Separate spins</text>
+</svg>
+
+- Clean way: several configurations. CASSCF gives 74, right shape but little dynamic correlation. CASPT2, NEVPT2 have both, need experience
+
+## How do I notice it?
+!copy
+| Sign | Look at |
+|---|---|
+| Small gap | Below about 2 eV with a hybrid |
+| Singlet with \(\langle S^2\rangle\neq0\) | After a mixed starting guess |
+| Functionals disagree | PBE against 50% exact exchange: free, most useful |
+| \(T_1>0.02\) | Printed by coupled cluster programs |
+| FOD spread out | Cheap test in ORCA: `! FOD` |
+- Why sign 3 works: the hole of GGA exchange stays near the electron, which hides a portion of static correlation. Exact exchange takes it away
+### Example: Ozone into three atoms, 147 kcal/mol
+- PBE 185, PBE0 138, BHandHLYP 83, Hartree–Fock −61 (not bound) → extreme → partly a biradical
+
+## Why is no functional perfect?
+- Stretched {H2+} needs 100% exact exchange, stretched {H2} none or something else. A fixed recipe = compromise
+!copy Ask first what is special in the molecule, then which functional
+
+## How risky is my case?
+| Case | Risk |
+|---|---|
+| Ester hydrolysis | Low: closed shells, large gaps |
+| O–O bond breaks into radicals | High halfway, low at the ends → broken symmetry along the path |
+| Square-planar Pd | Low to medium: 4d overlaps well with ligands |
+| Fe(II), weak ligands | Medium to high: 3d close together, spin states compete |
+| {Cr2} | Extreme: sixfold bond |
+- Peroxide O–O with a closed shell: 60 kcal/mol, really 30–40. Separate the spins, report \(\langle S^2\rangle\)
+
+## Don't mix up
+- Dynamic: many configurations, tiny weights. Static: few, large weights
+- Converged ≠ one determinant is enough: the closed shell converges at every angle
+- Broken symmetry is no mistake: the best one determinant can do for two separated electrons
+
+!sum Two orbitals of equal energy need two configurations. Test it by changing the exact exchange.
+
+# Which functional for what? | tests, tables and a sensible default
+
+## What do large tests say?
+- GMTKN55: 55 sets, about 1500 reaction energies, barriers, conformers, weak pairs. Main group, against coupled cluster
+- B3LYP: no better than PBE0, hardly better than r2SCAN, which costs much less
+- 35 barriers with transition metals (MOBH35), average error in kcal/mol: PBE-D3 5.0, SCAN-D3 4.0, B3LYP-D3 3.9, PBE0-D3 2.7, ωB97M-V 1.7
+
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="230" viewBox="0 0 440 230" role="img" aria-label="Average error on the 55 test sets of GMTKN55 for main group chemistry" font-size="13.5" fill="var(--ink)"><path d="M140 8L140 202" fill="none" stroke="var(--ink)" stroke-width="1.2" stroke-linejoin="round"/><rect x="140" y="14" width="226.8" height="15" rx="3" fill="var(--arrow)"/><text x="130" y="26" text-anchor="end">PBE-D3</text><text x="372.8" y="26" font-size="12.5">10.4</text><rect x="140" y="38" width="163.5" height="15" rx="3" fill="var(--arrow)"/><text x="130" y="50" text-anchor="end">r2SCAN-D4</text><text x="309.5" y="50" font-size="12.5">7.5</text><rect x="140" y="62" width="143.9" height="15" rx="3" fill="var(--move)"/><text x="130" y="74" text-anchor="end">PBE0-D3</text><text x="289.9" y="74" font-size="12.5">6.6</text><rect x="140" y="86" width="141.7" height="15" rx="3" fill="var(--move)"/><text x="130" y="98" text-anchor="end">B3LYP-D3</text><text x="287.7" y="98" font-size="12.5">6.5</text><rect x="140" y="110" width="104.7" height="15" rx="3" fill="var(--move)"/><text x="130" y="122" text-anchor="end">M06-2X</text><text x="250.7" y="122" font-size="12.5">4.8</text><rect x="140" y="134" width="87.2" height="15" rx="3" fill="var(--move)"/><text x="130" y="146" text-anchor="end">ωB97X-V</text><text x="233.2" y="146" font-size="12.5">4.0</text><rect x="140" y="158" width="72" height="15" rx="3" fill="var(--move)"/><text x="130" y="170" text-anchor="end">ωB97M-V</text><text x="218" y="170" font-size="12.5">3.3</text><rect x="140" y="182" width="50.2" height="15" rx="3" fill="var(--plum)"/><text x="130" y="194" text-anchor="end">revDSD-PBEP86-D4</text><text x="196.2" y="194" font-size="12.5">2.3</text><text x="287" y="224" text-anchor="middle" fill="var(--muted)" font-size="12.5">weighted average error (kcal/mol), lower is better</text></svg>
+
+## Where do I start?
+!copy
+| Task (2026) | First choice | Check with |
+|---|---|---|
+| Geometry, vibrations | r2SCAN-3c | PBE0-D4/def2-TZVP |
+| Organic energies, barriers | ωB97M-V, ωB97X-V, large basis | Double hybrid, DLPNO-CCSD(T) |
+| Conformers, H bonds, stacking | r2SCAN-3c, then ωB97M-V | DLPNO-CCSD(T) |
+| Transition metal reactions | PBE0-D4 or ωB97M-V | TPSSh-D4, r2SCAN-D4 |
+| Spin states of 3d metals | TPSSh and B3LYP with 15–20% | Experiment, multireference |
+| Light absorption | PBE0, for charge transfer ω | ADC(2), CC2 |
+| Solids, surfaces | PBE-D3 or r2SCAN | HSE06 for gaps |
+- A start, not a law. Read: Bursch, Mewes, Hansen, Grimme (2022), open access
+
+## Why not B3LYP/6-31G*?
+- No dispersion → too little attraction. Small basis borrows functions (Unit 4) → too much. They often cancel, but not reliably in larger molecules
+- r2SCAN-3c: better and faster
+- Old paper finds weak binding with large ligands? Add dispersion in one single-point calculation first
+
+## How do I choose?
+1. Name the difficulty: charge transfer, radical, metal, weak interaction?
+2. Look for tests: class of compounds + "benchmark"
+3. Two functionals from different rungs or schools. Agree as well as you need → go on
+4. Disagree → a much better method (Unit 9) on one small model reaction decides
+- A third one gives 19 instead of 12–13: find out what is different in it, do not hide it
+### Example: Bromobenzene adds to Pd with two phosphines
+- Many contacts → dispersion. 4d metal → static correlation moderate. Bond breaks → self-interaction
+- PBE0-D4 and ωB97M-V with def2-TZVPP on r2SCAN-3c geometries: 17.9 and 19.2 → "18 to 19, uncertain by 2 to 3". 14 and 22 → DLPNO-CCSD(T) with {PH3} or {PMe3}
+
+## Which error do I fear?
+Drug in a pocket :: Dispersion, solvent
+Stretched radical cation :: Self-interaction
+Spin state of Co(II) :: Share of exact exchange, static correlation
+Far donor → acceptor :: Self-interaction at long distance → range-separated
+
+## Don't mix up
+- Lowest average ≠ best for me: 55 kinds of problems, look at those like mine
+- Average error 3 ≠ off by 3: it may be 0.2 or 10
+- Ten tried, the one that fits kept = fitted, not predicted. Choose first
+
+!sum Name the difficulty, use two different functionals, let a better method settle a quarrel.
+
+# Lab 6: Break DFT on purpose | `lab06_one_electron.py` and `lab06_dispersion.py` · about 5 minutes
+
+## Why these two systems?
+- Right answer known: {H2+} has one electron, Hartree–Fock is exact. Argon is measured precisely
+- `lab06_one_electron.py`, `lab06_dispersion.py`: about 5 minutes
+<pre>row  = [(scf.UHF(mol).run().e_tot - exact_atom) * KCAL]
+row += [(dft_method(mol, f, None).run().e_tot - atom[f]) * KCAL
+        for f in FUNCTIONALS]</pre>
+
+- Each functional minus **its own** H atom. Else the error of the atom (LDA: 13) enters the bond energy
+
+## What does {H2+} show?
+| kcal/mol | Exact | LDA | PBE | PBE0 | BHandHLYP |
+|---|---|---|---|---|---|
+| Error of H | 0 | 13.37 | 0.01 | −0.83 | 0.76 |
+| 1.06 Å | −64.3 | −65.9 | −68.5 | −67.5 | −66.2 |
+| 6 Å | −0.1 | −48.1 | −52.9 | −38.9 | −26.9 |
+- Good near 1 Å, all fail beyond 2 Å. Far out ordered by exact exchange: 0% (LDA, PBE, r2SCAN), 20% (B3LYP), 25%, 50%
+- Error grows with the distance → tilts the curve → minimum at 1.13 instead of 1.06 Å. So GGA bonds are slightly too long
+
+## What does argon show?
+- Tiny numbers → ghost atoms (Unit 4)
+| kcal/mol | HF | B3LYP | PBE | B3LYP-D4 | PBE0-D4 |
+|---|---|---|---|---|---|
+| 3.76 Å | 0.263 | 0.238 | −0.087 | −0.172 | −0.282 |
+| 6 Å | 0.000 | 0.005 | −0.005 | −0.023 | −0.026 |
+- D4 makes both hybrids attractive. PBE0-D4: −0.29 near 3.9 Å, measured −0.285 at 3.76 Å. B3LYP-D4: two thirds of it
+- 6 Å: \(-C_6/R^6=-0.019\), the rest from \(-C_8/R^8\) and the tail of PBE0
+
+## How do I do it in ORCA?
+<pre>! PBE0 D4 def2-TZVPP TightSCF
+* xyz 0 1
+Ar 0.0 0.0 0.0
+Ar 0.0 0.0 3.76
+*</pre>
+
+- Read `Dispersion correction` for reactants and product: the difference = share of dispersion in the reaction energy
+
+## Don't mix up
+- Good at the minimum ≠ good on the whole curve: {H2+} is fine at 1 Å and lost at 3 Å
+- D4 was fitted to many molecules, so it cannot be perfect for each one
+
+!sum Known answers show the two errors: charge spread too far, attraction left out.
+</script></main></div>
+</body>
+</html>

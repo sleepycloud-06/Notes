@@ -646,7 +646,8 @@ window.CATALOG = {
           "covers": "Jacob's ladder from LDA to double hybrids, decoding names, the two versions of B3LYP, self-interaction and delocalization, range separation, dispersion and D3/D4, static correlation, benchmarks, and how to choose a functional.",
           "zh": "从 LDA 到双杂化的雅各布天梯、读懂名字、B3LYP 的两个版本、自相互作用和离域、长程校正、色散和 D3/D4、静态相关、基准测试，以及怎样选择泛函。",
           "topics": ["Jacob's ladder", "GGA", "meta-GGA", "hybrid functional", "double hybrid", "PBE", "B3LYP", "PBE0", "r2SCAN", "ωB97M-V", "self-interaction error", "delocalization error", "range separation", "dispersion", "D3 and D4", "static correlation", "broken symmetry", "GMTKN55", "MOBH35", "泛函选择", "自相互作用误差", "色散校正", "静态相关"],
-          "updated": "2026-12-23"
+          "updated": "2026-12-23",
+          "notebook": true
         },
         {
           "file": "unit7-structures-energies.html",

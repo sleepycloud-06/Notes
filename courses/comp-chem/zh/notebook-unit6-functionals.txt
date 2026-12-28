@@ -1,0 +1,1065 @@
+// The Chinese of comp-chem/notebook-unit6-functionals.html: a text of the note, and below it its Chinese. See AGENTS.md, “English and Chinese”.
+
+Comp Chem · Notebook · Unit 6
+= Comp Chem · 手写笔记 · 第 6 单元
+
+Unit 6: Functionals, a Field Guide
+= 第 6 单元：泛函图鉴
+
+Functionals stand on a ladder: each rung is told more about the density. Three failures return again and again: self-interaction, missing dispersion, static correlation. First see which one threatens your molecule, then choose.
+= 泛函站在一架梯子上：每上一级，多知道一点密度的信息。有三种毛病反复出现：自相互作用、缺少色散、静态相关。先看清自己的分子怕哪一种，再选泛函。
+
+// ---------- The ladder ----------
+
+The ladder
+= 梯子
+
+what each family knows about the density
+= 每一类泛函对密度知道多少
+
+What does each rung know?
+= 每一级知道什么？
+
+**Jacob's ladder** (Perdew): from Hartree's world up to chemical accuracy
+= **雅各布天梯**（Jacob's ladder，Perdew）：从 Hartree 的世界通向化学精度
+
+Rung
+= 第几级
+
+New
+= 新知道的
+
+Examples
+= 例子
+
+Density \(\rho\)
+= 密度 \(\rho\)
+
++ slope \(\nabla\rho\)
+= + 斜率 \(\nabla\rho\)
+
+PBE, BLYP
+= PBE、BLYP
+
+3 Meta-GGA
+= 3 meta-GGA
+
++ kinetic energy density \(\tau\)
+= + 动能密度 \(\tau\)
+
+r2SCAN, TPSS
+= r2SCAN、TPSS
+
+4 Hybrid
+= 4 杂化
+
++ exact exchange
+= + 精确交换
+
+PBE0, B3LYP
+= PBE0、B3LYP
+
+5 Double hybrid
+= 5 双杂化
+
++ empty orbitals
+= + 空轨道
+
+B2PLYP, revDSD-PBEP86
+= B2PLYP、revDSD-PBEP86
+
+Higher: better on average and slower. No promise for one molecule
+= 越高：平均越好，也越慢。对某一个分子不作保证
+
+Rung 2: what does the slope change?
+= 第 2 级：斜率改变了什么？
+
+**Generalized gradient approximation** (GGA): LDA exchange × a factor \(F\) that grows with the steepness \(s\)
+= **广义梯度近似**（generalized gradient approximation，GGA）：LDA 的交换 × 随陡度 \(s\) 增大的因子 \(F\)
+
+LDA: \(F=1\). PBE: rises, but stays below 1.804
+= LDA：\(F=1\)。PBE：上升，但不超过 1.804
+
+Steep tails of atoms → stronger exchange → lower energy
+= 原子的尾巴很陡 → 交换更强 → 能量更低
+
+Molecule: space between atoms evenly filled, less tail → gains less
+= 分子：原子之间填得均匀，尾巴少 → 得益少
+
+Bond energy shrinks: {N2} 267 → 244, measured 228 kcal/mol
+= 键能变小：{N2} 267 → 244，实测 228 kcal/mol
+
+how steeply the density changes, <tspan font-style="italic">s</tspan>
+= 密度变化有多陡，<tspan font-style="italic">s</tspan>
+
+exchange compared with LDA
+= 交换是 LDA 的几倍
+
+bonds
+= 化学键
+
+tails of atoms
+= 原子的尾巴
+
+Rung 3: what does \(\tau\) tell?
+= 第 3 级：\(\tau\) 说明什么？
+
+**Kinetic energy density** \(\tau=\frac12\sum_i|\nabla\phi_i|^2\), with \(\rho\) and \(\nabla\rho\), shows the kind of place → own formula for each
+= **动能密度**（kinetic energy density）\(\tau=\frac12\sum_i|\nabla\phi_i|^2\) 和 \(\rho\)、\(\nabla\rho\) 一起说明这是什么地方 → 各用各的公式
+
+Small: one orbital dominates (bond, lone pair). Large: many overlap (metal)
+= 小：一个轨道为主（共价键、孤对电子）。大：许多轨道重叠（金属）
+
+SCAN (2015) obeys all 17 known exact conditions. r2SCAN (2020): smoother, easier for the grid → best start without exact exchange
+= SCAN（2015）满足全部 17 个已知的精确条件。r2SCAN（2020）更光滑，格点更省心 → 不含精确交换时的首选
+
+Rung 4: why mix in exact exchange?
+= 第 4 级：为什么混入精确交换？
+
+Bonds: Hartree–Fock too weak, GGA too strong → Becke mixed them (1993)
+= 键能：Hartree–Fock 太弱，GGA 太强 → Becke 把两者混合（1993）
+
+PBE0: \(a=25\%\), from perturbation theory. B3LYP: 20%, fitted to measured energies
+= PBE0：\(a=25\%\)，来自微扰理论。B3LYP：20%，拟合实测能量得到
+
+{N2}: Hartree–Fock 115, PBE 244, PBE0 225. Above the straight line between them (212), because all of the PBE correlation stays
+= {N2}：Hartree–Fock 115，PBE 244，PBE0 225。高于两者连线上的 212，因为 PBE 的相关全部保留
+
+Also cuts self-interaction (sheet 3). Price: several times slower
+= 还能减轻自相互作用（第 3 页）。代价：慢几倍
+
+Rung 5: what do empty orbitals add?
+= 第 5 级：空轨道带来什么？
+
+**Double hybrid**: an MP2-like term replaces part of the correlation
+= **双杂化泛函**（double hybrid）：用类似 MP2 的一项代替一部分相关
+
+Most accurate on average. Costs as much as MP2, needs larger basis sets, fails like MP2 when the gap is small
+= 平均最准确。和 MP2 一样贵，要更大的基组；能隙小时和 MP2 一样失败
+
+Example
+= 例子
+
+One bond on every rung (kcal/mol)
+= 同一根键，逐级计算（kcal/mol）
+
+Measured
+= 实测
+
+One big step from 1 to 2, then no smooth march. B3LYP looks perfect: it was fitted to such molecules
+= 第 1 级到第 2 级一大步，之后并不平稳。B3LYP 看似完美：它就是拿这类分子拟合的
+
+Don't mix up
+= 别弄混
+
+Higher rung ≠ always better: for {H2} r2SCAN beats PBE0, on a metal surface PBE can beat a hybrid
+= 级别高 ≠ 总是更好：对 {H2}，r2SCAN 胜过 PBE0；对金属表面，PBE 可能胜过杂化泛函
+
+GGA is no small repair: it changes bond energies by as much as a weak bond
+= GGA 不是小修小补：键能的变化有一根弱键那么大
+
+100% exact exchange + GGA correlation is bad again: the two halves of a GGA cancel each other's errors
+= 100% 精确交换 + GGA 相关又变差：GGA 的两半本来互相抵消误差
+
+More knowledge on each rung: smaller average error, higher price, no guarantee.
+= 每上一级知道得更多：平均误差更小，代价更高，但没有保证。
+
+// ---------- Reading the names ----------
+
+Reading the names
+= 读懂名字
+
+and a trap that costs 23 kcal/mol
+= 还有一个会让你错 23 kcal/mol 的陷阱
+
+How are the short names built?
+= 短名字是怎么拼成的？
+
+First half = exchange, second half = correlation
+= 前一半 = 交换，后一半 = 相关
+
+Becke 1988 + Lee, Yang, Parr
+= Becke 1988 + Lee、Yang、Parr
+
+Same exchange + Perdew 1986
+= 同样的交换 + Perdew 1986
+
+Both by Perdew, Burke, Ernzerhof (1996)
+= 两半都出自 Perdew、Burke、Ernzerhof（1996）
+
+Becke's mixture with 3 parameters, 20% exact exchange + LYP
+= Becke 的三参数混合，20% 精确交换 + LYP
+
+PBE with 25% exact exchange. 0 = no fitted parameter. Gaussian: `PBE1PBE`
+= PBE 加 25% 精确交换。0 = 没有拟合参数。Gaussian 里叫 `PBE1PBE`
+
+Minnesota, 2006. Twice the exact exchange of M06: 54%
+= 明尼苏达，2006。精确交换是 M06 的两倍：54%
+
+What do the extra letters mean?
+= 附加的字母是什么意思？
+
+Letters
+= 字母
+
+Meaning
+= 含义
+
+ω, CAM, LC
+= ω、CAM、LC
+
+More exact exchange at long distance
+= 远距离精确交换更多
+
+Exact exchange only at short distance, for solids
+= 只在近距离用精确交换，用于固体
+
+-D3, -D3(BJ), -D4
+= -D3、-D3(BJ)、-D4
+
+Dispersion, summed over pairs of atoms. BJ: damping of Becke and Johnson
+= 色散，对原子对求和。BJ：Becke–Johnson 阻尼
+
+Dispersion from the density (VV10)
+= 由密度算出色散（VV10）
+
+Package with its own small basis set and corrections
+= 自带小基组和校正的整套方法
+
+rev, r
+= rev、r
+
+Revised version
+= 修订版
+
+revPBE, r2SCAN
+= revPBE、r2SCAN
+
+Derived or fitted?
+= 推导的还是拟合的？
+
+Derived
+= 推导
+
+Fitted
+= 拟合
+
+From
+= 来自
+
+Known laws, no number adjusted to a molecule
+= 已知的定律，没有为分子调过数字
+
+Large sets of accurate data
+= 大量准确的数据
+
+PBE, r2SCAN
+= PBE、r2SCAN
+
+ωB97M-V: 12 numbers, M06-2X: about 30
+= ωB97M-V：12 个数字，M06-2X：约 30 个
+
+Good
+= 优点
+
+Robust: molecules, metals, salts about equally well. Failures can be understood
+= 可靠：分子、金属、盐差不多一样好，错了也能明白原因
+
+Often better inside its training
+= 在训练范围内往往更好
+
+Risk
+= 风险
+
+Same error every time, such as barriers with PBE
+= 每次犯同样的错，例如 PBE 的能垒
+
+Outside of it nobody knows
+= 范围以外没人知道
+
+One of each school agrees → much more confidence than with either alone
+= 两派各取一个，结果一致 → 比只用一个可信得多
+
+Why two energies for B3LYP?
+= B3LYP 为什么有两个能量？
+
+Water, def2-TZVP
+= 水，def2-TZVP
+
+Default in
+= 默认用它的程序
+
+Energy (hartree)
+= 能量（hartree）
+
+With VWN3
+= 用 VWN3
+
+Gaussian, PySCF
+= Gaussian、PySCF
+
+With VWN5
+= 用 VWN5
+
+ORCA, TURBOMOLE
+= ORCA、TURBOMOLE
+
+0.0371 hartree = **23 kcal/mol**: two fits for the piece of LDA correlation inside. Nobody is wrong, reaction energies agree as long as you stay with one
+= 0.0371 hartree = **23 kcal/mol**：里面那一块 LDA 相关有两种拟合。谁也没错，只要始终用同一种，反应能就一致
+
+Switch: ORCA `B3LYP/G` = Gaussian's, PySCF `b3lyp5` = ORCA's
+= 切换：ORCA 的 `B3LYP/G` = Gaussian 版，PySCF 的 `b3lyp5` = ORCA 版
+
+Never subtract energies from two programs, even if the method has the same name
+= 绝不把两个程序的能量相减，方法名字相同也不行
+
+Published structure from another program: take the geometry, calculate the energy again
+= 别人用另一个程序发表的结构：用它的几何构型，能量自己重算
+
+PBE0 is the same everywhere (PySCF, Psi4: 0.02 kcal/mol, from grid and density fitting) → used in the labs
+= PBE0 到处都一样（PySCF 和 Psi4 只差 0.02 kcal/mol，来自格点和密度拟合）→ 实验课用它
+
+How do I write a method down?
+= 方法怎么写才完整？
+
+So that somebody else can repeat it: functional, dispersion, basis set, program with version, grid
+= 要让别人能重复：泛函、色散、基组、程序和版本、格点
+
+`ωB97M-V/def2-TZVPP//r2SCAN-3c`: before `//` the energy, behind it the geometry
+= `ωB97M-V/def2-TZVPP//r2SCAN-3c`：`//` 前面算能量，后面算几何构型
+
+PW6B95-D3(BJ)/def2-QZVP on PBEh-3c geometries
+= PW6B95-D3(BJ)/def2-QZVP，几何构型用 PBEh-3c
+
+Hybrid meta-GGA, very large basis, on a low-cost geometry. Good: a geometry needs less than an energy, and the expensive step runs once per molecule
+= 杂化 meta-GGA 配很大的基组，几何构型用便宜方法。合理：几何构型的要求比能量低，贵的一步每个分子只做一次
+
+Number in a name = mostly a year, no grade: M06 is not better than M05
+= 名字里的数字多半是年份，不是分数：M06 并不因此比 M05 好
+
+-D3 leaves the density alone, but PBE and PBE-D3 are two methods
+= -D3 不改变密度，但 PBE 和 PBE-D3 算两种方法
+
+Agrees with one experiment ≠ good for all such compounds: errors may have cancelled. Test several
+= 和一个实验相符 ≠ 对这类化合物都好：误差可能恰好抵消。要多测几个
+
+A name says exchange, correlation, extras. Stay with one version in one program.
+= 名字说明交换、相关和附加部分。始终用同一个程序里的同一个版本。
+
+// ---------- Electrons that repel themselves ----------
+
+Electrons that repel themselves
+= 排斥自己的电子
+
+the most important error of DFT
+= DFT 最重要的误差
+
+Where does DFT fail with one electron?
+= 只有一个电子，DFT 错在哪里？
+
+{H2+}: one electron, no repulsion → Hartree–Fock is exact
+= {H2+}：一个电子，没有排斥 → Hartree–Fock 是精确的
+
+Near 1 Å: all within a few kcal/mol
+= 1 Å 附近：都只差几 kcal/mol
+
+Far apart: exact 0 (H atom + proton), PBE stops at −50, PBE0 at −37, 50% exact exchange at −26
+= 拉开以后：精确值 0（H 原子 + 质子），PBE 停在 −50，PBE0 −37，50% 精确交换 −26
+
+PBE falls again after 3 Å: two charges of +½ repel, \(\frac{(1/2)^2}{R}\)
+= PBE 在 3 Å 以后又下降：两个 +½ 的电荷相斥，\(\frac{(1/2)^2}{R}\)
+
+Every breaking bond, transition state and radical ion looks a little like this
+= 每一根正在断的键、每个过渡态和自由基离子都有点像它
+
+distance of the protons (Å)
+= 质子之间的距离（Å）
+
+energy (kcal/mol)
+= 能量（kcal/mol）
+
+exact
+= 精确
+
+50% exact exchange
+= 50% 精确交换
+
+Where does the error come from?
+= 误差从哪里来？
+
+\(J\) contains the repulsion of each electron with itself. Hartree–Fock exchange removes all of it, LDA and GGA only a part
+= \(J\) 里有每个电子对自己的排斥。Hartree–Fock 的交换把它全部去掉，LDA 和 GGA 只去掉一部分
+
+The rest = **self-interaction error**
+= 剩下的 = **自相互作用误差**（self-interaction error）
+
+The electron spreads to lower it → **delocalization error**: electrons on too many atoms
+= 电子为了降低它而摊开 → **离域误差**（delocalization error）：电子摊在太多原子上
+
+1 electron
+= 1 个电子
+
+none
+= 没有
+
+exact: the same energy
+= 精确：能量相同
+
+½ electron
+= ½ 个电子
+
+PBE: too low by 50 kcal/mol
+= PBE：偏低 50 kcal/mol
+
+Approximate functionals spread charge too much. Exact exchange reduces this, roughly by its share
+= 近似泛函把电荷摊得太开。精确交换能减轻它，大致按所占的比例
+
+What does half an electron cost?
+= 半个电子的能量是多少？
+
+Exact: a **straight line** between 0 and 1 electron
+= 精确：0 和 1 个电子之间是一条**直线**
+
+Functionals curve down → they favor fractions. H atom with ½: PBE −33, PBE0 −25 kcal/mol
+= 泛函向下弯 → 偏爱分数电子。H 原子带 ½ 个电子：PBE −33，PBE0 −25 kcal/mol
+
+Both ends are right, the error lies between
+= 两端是对的，误差在中间
+
+Exact
+= 精确
+
+Electrons on the atom
+= 原子上的电子数
+
+What goes wrong in chemistry?
+= 化学上哪里会错？
+
+Where
+= 在哪里
+
+LDA and GGA
+= LDA 和 GGA
+
+Barriers
+= 能垒
+
+Too low: several atoms share electrons in the transition state
+= 太低：过渡态里几个原子共用电子
+
+Radical ions, three-electron bonds
+= 自由基离子、三电子键
+
+Too stable
+= 太稳定
+
+Charge transfer between molecules
+= 分子间电荷转移
+
+Too much
+= 太多
+
+Anions
+= 阴离子
+
+Last electron held too weakly
+= 最后一个电子束缚得太弱
+
+3d, 4f electrons
+= 3d、4f 电子
+
+Spread over the ligands, wrong spin state
+= 摊到配体上，自旋态算错
+
+Semiconductors
+= 半导体
+
+Band gap too small
+= 带隙太小
+
+PBE and PBE0 5 kcal/mol apart → self-interaction matters here
+= PBE 和 PBE0 相差 5 kcal/mol → 这里自相互作用很要紧
+
+NaCl at 20 Å: a GGA gives charges ±0.4. Really two neutral atoms: ionizing Na costs more than Cl gives back
+= NaCl 拉到 20 Å：GGA 给出电荷 ±0.4。实际是两个中性原子：Na 电离要的能量比 Cl 给回的多
+
+Electron in an oxide, on one metal or spread? Never ask PBE: hybrid or PBE+U (Unit 13)
+= 氧化物里的电子在一个金属上还是摊开？别问 PBE：用杂化泛函或 PBE+U（第 13 单元）
+
+Barrier of HO• + {CH4} -> {H2O} + {CH3}•
+= HO• + {CH4} -> {H2O} + {CH3}• 的能垒
+
+PBE (too low, perhaps negative) < PBE0 < Hartree–Fock (too high, no correlation). True: about 6 kcal/mol
+= PBE（太低，甚至为负）< PBE0 < Hartree–Fock（太高，没有相关）。真实值：约 6 kcal/mol
+
+Where is exact exchange needed?
+= 哪里需要精确交换？
+
+Short distance: errors of GGA exchange and correlation cancel. Exact exchange would destroy this
+= 近距离：GGA 的交换和相关误差互相抵消，精确交换会破坏它
+
+Long distance: only exact exchange has the right form, \(-1/r\)
+= 远距离：只有精确交换的形式正确，\(-1/r\)
+
+Global hybrid
+= 全局杂化
+
+Same share everywhere (PBE0)
+= 处处比例相同（PBE0）
+
+Range-separated hybrid
+= 长程校正杂化
+
+Small share, up to about 100% far away (ωB97M-V, CAM-B3LYP) → charge transfer, anions, main group reactions
+= 比例从小到大，远处接近 100%（ωB97M-V、CAM-B3LYP）→ 电荷转移、阴离子、主族反应
+
+Screened hybrid
+= 屏蔽杂化
+
+Off at long distance (HSE06) → solids: other electrons screen it, and it is much cheaper
+= 远处关掉（HSE06）→ 固体：其他电子把它屏蔽，也便宜得多
+
+distance between two electrons (Å)
+= 两个电子之间的距离（Å）
+
+share of exact exchange
+= 精确交换的比例
+
+PBE: H atom right to 0.01 kcal/mol, {H2+} wrong by 50. One good number proves little
+= PBE：H 原子只差 0.01 kcal/mol，{H2+} 却差 50。一个好数字说明不了什么
+
+Not only for one electron: in large molecules it acts on every electron
+= 不只是一个电子时才有：在大分子里它作用于每个电子
+
+A hybrid is no cure: PBE0 removes about a quarter of the error, its share of exact exchange
+= 杂化泛函不能根治：PBE0 大约去掉四分之一的误差，正是精确交换的比例
+
+An electron that repels itself spreads out: barriers and gaps too small, shared electrons too stable.
+= 电子排斥自己就会摊开：能垒和能隙太小，共用的电子太稳定。
+
+// ---------- The attraction that was forgotten ----------
+
+The attraction that was forgotten
+= 被遗忘的吸引力
+
+dispersion
+= 色散
+
+Why do two argon atoms attract?
+= 两个氩原子为什么互相吸引？
+
+No charge, no dipole, no bond, yet liquid at 87 K
+= 没有电荷、偶极和化学键，87 K 时却是液体
+
+By chance, a few more electrons on one side → small dipole
+= 碰巧一侧多几个电子 → 小偶极
+
+It creates a second one in the neighbor, in the direction that attracts
+= 它在邻居里引出第二个偶极，方向正好相吸
+
+**Dispersion** (London force): part of the correlation energy, because the electrons of both atoms move together
+= **色散**（dispersion，又叫 London 力）：属于相关能，因为两个原子的电子一起动
+
+a chance dipole …
+= 一个偶然的偶极……
+
+… makes a second one
+= ……引出第二个
+
+always attractive,
+= 总是相吸，
+
+energy −<tspan font-style="italic">C</tspan><tspan dy="3.1" font-size="9.6">6</tspan><tspan dy="-3.1">/</tspan><tspan font-style="italic">R</tspan><tspan dy="-4.7" font-size="9.6">6</tspan><tspan dy="4.7">,</tspan>
+= 能量 −<tspan font-style="italic">C</tspan><tspan dy="3.1" font-size="9.6">6</tspan><tspan dy="-3.1">/</tspan><tspan font-style="italic">R</tspan><tspan dy="-4.7" font-size="9.6">6</tspan><tspan dy="4.7">，</tspan>
+
+grows with size
+= 原子越大越强
+
+\(C_6\) grows with the electron cloud. Distance × 2 → energy ÷ 64
+= 电子云越大，\(C_6\) 越大。距离 × 2 → 能量 ÷ 64
+
+One pair: some tenths of a kcal/mol. But thousands of pairs, all with the same sign
+= 一对原子：零点几 kcal/mol。但有成千上万对，符号都相同
+
+Why do functionals not see it?
+= 泛函为什么看不见它？
+
+LDA, GGA, meta-GGA look point by point. Clouds do not overlap → no point knows of the other atom
+= LDA、GGA、meta-GGA 一点一点地看。电子云不重叠 → 没有一点知道另一个原子
+
+Hybrids: no help, exact exchange needs overlap too
+= 杂化泛函帮不上忙：精确交换也要重叠
+
+Argon: Hartree–Fock and B3LYP only repel. PBE attracts a little through overlap, which dies away exponentially: not dispersion
+= 氩：Hartree–Fock 和 B3LYP 只有排斥。PBE 靠重叠吸引一点，按指数消失：不是色散
+
+distance (Å)
+= 距离（Å）
+
+interaction energy (kcal/mol)
+= 相互作用能（kcal/mol）
+
+Hartree–Fock
+= Hartree–Fock
+
+measured
+= 测量值
+
+How do I add it?
+= 怎样补上？
+
+\(\displaystyle E_{\mathrm{DFT\text{-}D}}=E_{\mathrm{DFT}}-\sum_{A<B}\frac{C_6^{AB}}{R_{AB}^6+(\text{damping})}-\ldots\)
+= \(\displaystyle E_{\mathrm{DFT\text{-}D}}=E_{\mathrm{DFT}}-\sum_{A<B}\frac{C_6^{AB}}{R_{AB}^6+(\text{阻尼})}-\ldots\)
+
+Grimme, 2010. \(C_6\) from the number of neighbors of each atom
+= Grimme，2010。按每个原子的邻居数选 \(C_6\)
+
+Also uses the atomic charges
+= 还用到原子电荷
+
+VV10: from the density itself (ωB97M-V)
+= VV10：直接由密度算出（ωB97M-V）
+
+Damping: off at short distance, where the functional already describes the pair. An \(R^8\) term is added in the same way
+= 阻尼：近距离时关掉，因为泛函已经描述了这一对。\(R^8\) 项也这样加
+
+Always use a dispersion correction, also inside one molecule. It costs a fraction of a second
+= 始终加色散校正，分子内的反应也一样。只要不到一秒
+
+Argon by hand, \(C_6=64.3\)
+= 手算氩，\(C_6=64.3\)
+
+At 3.76 Å = 7.105 bohr: \(-64.3/7.105^6=-5.00\times10^{-4}\) hartree = −0.31 kcal/mol
+= 在 3.76 Å = 7.105 bohr 处：\(-64.3/7.105^6=-5.00\times10^{-4}\) hartree = −0.31 kcal/mol
+
+Measured −0.285: the repulsion has begun, further attraction nearly cancels it
+= 实测 −0.285：排斥已经开始，更多的吸引项几乎把它抵消
+
+What does it do in large molecules?
+= 它在大分子里做什么？
+
+Bulky groups also attract. Hexaphenylethane falls apart into radicals. With twelve *tert*-butyl groups more crowded, yet stable enough for a crystal structure (Grimme, Schreiner 2011)
+= 大基团也互相吸引。六苯乙烷裂成自由基；加上十二个叔丁基更拥挤，却稳定到能测晶体结构（Grimme、Schreiner 2011）
+
+Left out: folded molecules too unstable, crystals too large, substrate too weakly bound
+= 不加色散：折叠的分子太不稳定，晶体太大，底物结合太弱
+
+Worst for steps that make new contacts, such as binding. H moves inside a complex: same contacts before and after → cancels
+= 形成新接触的步骤最受影响，例如结合。H 在配合物内部移动：前后接触相同 → 抵消
+
+DFT against experiment before 2010: often just this
+= 2010 年以前 DFT 和实验不符：常常就是因为它
+
+Not only noble gases and stacked rings: every C–H has it. Two molecules of 20 atoms come together: 10 kcal/mol or more
+= 不只是稀有气体和堆积的环：每个 C–H 都有。两个 20 个原子的分子结合：10 kcal/mol 以上
+
+Hydrogen bonds are mostly electrostatic, but dispersion adds a part (Unit 10)
+= 氢键主要是静电作用，但色散也占一部分（第 10 单元）
+
+D3 is no blind fit: form and \(C_6\) come from theory, only 2–3 numbers of the damping are fitted
+= D3 不是瞎拟合：形式和 \(C_6\) 来自理论，只有阻尼里 2–3 个数是拟合的
+
+Never D3 on top of -V: counted twice
+= 带 -V 的不能再加 D3：会算两次
+
+Common functionals miss \(-C_6/R^6\), because they look point by point. Add D3, D4 or VV10.
+= 常用泛函一点一点地看，所以漏掉 \(-C_6/R^6\)。加上 D3、D4 或 VV10。
+
+// ---------- When one configuration is not enough ----------
+
+When one configuration is not enough
+= 一种组态不够用时
+
+static correlation
+= 静态相关
+
+What happens when ethylene twists?
+= 乙烯扭转时发生什么？
+
+90°: p orbitals do not overlap, the π bond is gone, one electron on each C. Hot *cis* and *trans* alkenes convert this way. Measured barrier 65 kcal/mol
+= 90°：p 轨道不重叠，π 键没了，每个 C 上一个电子。高温下顺反烯烃就这样互变。实测能垒 65 kcal/mol
+
+Closed shell: sharp tip at 100. Nature has no tips
+= 闭壳层：100 处有尖峰。自然界没有尖峰
+
+\(\pi\) and \(\pi^*\) meet at 90° → true wavefunction: \(\pi^2\) and \((\pi^*)^2\) with equal weight
+= 90° 时 \(\pi\) 和 \(\pi^*\) 能量相同 → 真实波函数里 \(\pi^2\) 和 \((\pi^*)^2\) 各占一半
+
+One determinant must choose: \(\pi^2\) on the left, \((\pi^*)^2\) on the right. The curves cross → corner. Mixing rounds it
+= 一个行列式只能选一个：左边 \(\pi^2\)，右边 \((\pi^*)^2\)。两条曲线相交 → 尖角。混合才会变圆
+
+twist of the C=C bond (degrees)
+= C=C 键的扭转角（度）
+
+both electrons in one orbital
+= 两个电子在同一个轨道里
+
+one spin on each carbon
+= 每个碳上一个自旋
+
+measured 65
+= 测量值 65
+
+**Static correlation**: two or more configurations with similar energy (Unit 3)
+= **静态相关**（static correlation）：两个或更多组态能量接近（第 3 单元）
+
+What is the cheap repair?
+= 便宜的补救办法是什么？
+
+Spin up and spin down get different orbitals, one on each C → smooth curve, barrier 67
+= 自旋向上和向下用不同的轨道，每个 C 上一个 → 曲线光滑，能垒 67
+
+**Broken symmetry**: \(\langle S^2\rangle=1.01\), halfway between singlet (0) and triplet (2)
+= **对称性破缺**（broken symmetry）：\(\langle S^2\rangle=1.01\)，在单线态（0）和三线态（2）中间
+
+Energy useful, spin density not to be taken literally. Used for metals in Unit 12
+= 能量可用，自旋密度不能当真。第 12 单元用它处理金属
+
+Closed shell
+= 闭壳层
+
+Separate spins
+= 自旋分开
+
+Clean way: several configurations. CASSCF gives 74, right shape but little dynamic correlation. CASPT2, NEVPT2 have both, need experience
+= 正规办法：用几个组态。CASSCF 得 74，形状对，但缺动态相关。CASPT2、NEVPT2 两者都有，需要经验
+
+How do I notice it?
+= 怎样察觉？
+
+Sign
+= 信号
+
+Look at
+= 看什么
+
+Small gap
+= 能隙小
+
+Below about 2 eV with a hybrid
+= 用杂化泛函低于约 2 eV
+
+Singlet with \(\langle S^2\rangle\neq0\)
+= 单线态 \(\langle S^2\rangle\neq0\)
+
+After a mixed starting guess
+= 从混合的初始猜测算起
+
+Functionals disagree
+= 泛函互相矛盾
+
+PBE against 50% exact exchange: free, most useful
+= PBE 对 50% 精确交换：不花钱，最有用
+
+Printed by coupled cluster programs
+= 耦合簇程序会打印
+
+FOD spread out
+= FOD 摊得很开
+
+Cheap test in ORCA: `! FOD`
+= ORCA 里的便宜检验：`! FOD`
+
+Why sign 3 works: the hole of GGA exchange stays near the electron, which hides a portion of static correlation. Exact exchange takes it away
+= 第 3 个信号为什么管用：GGA 的交换空穴留在电子附近，暗含一部分静态相关；精确交换会把它拿走
+
+Ozone into three atoms, 147 kcal/mol
+= 臭氧拆成三个原子，147 kcal/mol
+
+PBE 185, PBE0 138, BHandHLYP 83, Hartree–Fock −61 (not bound) → extreme → partly a biradical
+= PBE 185，PBE0 138，BHandHLYP 83，Hartree–Fock −61（不成键）→ 极端 → 有双自由基成分
+
+Why is no functional perfect?
+= 为什么没有完美的泛函？
+
+Stretched {H2+} needs 100% exact exchange, stretched {H2} none or something else. A fixed recipe = compromise
+= 拉长的 {H2+} 需要 100% 精确交换，拉长的 {H2} 不要，或需要别的东西。固定的配方 = 折中
+
+Ask first what is special in the molecule, then which functional
+= 先问分子有什么特别，再问用哪个泛函
+
+How risky is my case?
+= 我的情况有多危险？
+
+Case
+= 情况
+
+Ester hydrolysis
+= 酯的水解
+
+Low: closed shells, large gaps
+= 低：闭壳层，能隙大
+
+O–O bond breaks into radicals
+= O–O 键均裂
+
+High halfway, low at the ends → broken symmetry along the path
+= 中途高，两端低 → 沿路径用对称性破缺
+
+Square-planar Pd
+= 平面四方形 Pd
+
+Low to medium: 4d overlaps well with ligands
+= 低到中：4d 和配体重叠好
+
+Fe(II), weak ligands
+= Fe(II)，弱配体
+
+Medium to high: 3d close together, spin states compete
+= 中到高：3d 能量接近，自旋态竞争
+
+Extreme: sixfold bond
+= 极高：六重键
+
+Peroxide O–O with a closed shell: 60 kcal/mol, really 30–40. Separate the spins, report \(\langle S^2\rangle\)
+= 用闭壳层算过氧化物的 O–O：60 kcal/mol，实际 30–40。要让自旋分开，并报告 \(\langle S^2\rangle\)
+
+Dynamic: many configurations, tiny weights. Static: few, large weights
+= 动态：组态多，权重小。静态：组态少，权重大
+
+Converged ≠ one determinant is enough: the closed shell converges at every angle
+= 收敛了 ≠ 一个行列式就够：闭壳层在每个角度都收敛
+
+Broken symmetry is no mistake: the best one determinant can do for two separated electrons
+= 对称性破缺不是错误：对两个分开的电子，这是一个行列式能做到的最好结果
+
+Two orbitals of equal energy need two configurations. Test it by changing the exact exchange.
+= 两个轨道能量相同，就需要两个组态。改变精确交换的比例来检验。
+
+// ---------- Which functional for what? ----------
+
+Which functional for what?
+= 什么问题用什么泛函？
+
+tests, tables and a sensible default
+= 测试、表格和合理的默认选择
+
+What do large tests say?
+= 大型测试怎么说？
+
+GMTKN55: 55 sets, about 1500 reaction energies, barriers, conformers, weak pairs. Main group, against coupled cluster
+= GMTKN55：55 组，约 1500 个反应能、能垒、构象和弱结合对。主族分子，以耦合簇为准
+
+B3LYP: no better than PBE0, hardly better than r2SCAN, which costs much less
+= B3LYP：不比 PBE0 好，只比 r2SCAN 好一点，而 r2SCAN 便宜得多
+
+35 barriers with transition metals (MOBH35), average error in kcal/mol: PBE-D3 5.0, SCAN-D3 4.0, B3LYP-D3 3.9, PBE0-D3 2.7, ωB97M-V 1.7
+= 35 个过渡金属反应的能垒（MOBH35），平均误差（kcal/mol）：PBE-D3 5.0，SCAN-D3 4.0，B3LYP-D3 3.9，PBE0-D3 2.7，ωB97M-V 1.7
+
+revDSD-PBEP86-D4
+= revDSD-PBEP86-D4
+
+weighted average error (kcal/mol), lower is better
+= 加权平均误差（kcal/mol），越低越好
+
+Where do I start?
+= 从哪里开始？
+
+Task (2026)
+= 任务（2026）
+
+First choice
+= 首选
+
+Check with
+= 用什么核对
+
+Geometry, vibrations
+= 几何构型、振动
+
+PBE0-D4/def2-TZVP
+= PBE0-D4/def2-TZVP
+
+Organic energies, barriers
+= 有机反应能、能垒
+
+ωB97M-V, ωB97X-V, large basis
+= ωB97M-V、ωB97X-V，大基组
+
+Double hybrid, DLPNO-CCSD(T)
+= 双杂化、DLPNO-CCSD(T)
+
+Conformers, H bonds, stacking
+= 构象、氢键、堆积
+
+r2SCAN-3c, then ωB97M-V
+= 先 r2SCAN-3c，再 ωB97M-V
+
+Transition metal reactions
+= 过渡金属反应
+
+PBE0-D4 or ωB97M-V
+= PBE0-D4 或 ωB97M-V
+
+TPSSh-D4, r2SCAN-D4
+= TPSSh-D4、r2SCAN-D4
+
+Spin states of 3d metals
+= 3d 金属的自旋态
+
+TPSSh and B3LYP with 15–20%
+= TPSSh 和 15–20% 的 B3LYP
+
+Experiment, multireference
+= 实验、多参考方法
+
+Light absorption
+= 光吸收
+
+PBE0, for charge transfer ω
+= PBE0，电荷转移用 ω
+
+ADC(2), CC2
+= ADC(2)、CC2
+
+Solids, surfaces
+= 固体、表面
+
+PBE-D3 or r2SCAN
+= PBE-D3 或 r2SCAN
+
+HSE06 for gaps
+= 带隙用 HSE06
+
+A start, not a law. Read: Bursch, Mewes, Hansen, Grimme (2022), open access
+= 是起点，不是定律。可读：Bursch、Mewes、Hansen、Grimme（2022），开放获取
+
+Why not B3LYP/6-31G*?
+= 为什么不用 B3LYP/6-31G*？
+
+No dispersion → too little attraction. Small basis borrows functions (Unit 4) → too much. They often cancel, but not reliably in larger molecules
+= 没有色散 → 吸引太少。小基组借用函数（第 4 单元）→ 吸引太多。常常抵消，但在较大的分子里靠不住
+
+r2SCAN-3c: better and faster
+= r2SCAN-3c：更好也更快
+
+Old paper finds weak binding with large ligands? Add dispersion in one single-point calculation first
+= 旧论文说大配体结合很弱？先做一次带色散的单点计算
+
+How do I choose?
+= 怎样选？
+
+Name the difficulty: charge transfer, radical, metal, weak interaction?
+= 说出难点：电荷转移、自由基、金属、弱作用？
+
+Look for tests: class of compounds + "benchmark"
+= 找测试：化合物类别 + “benchmark”
+
+Two functionals from different rungs or schools. Agree as well as you need → go on
+= 两个来自不同级或不同派的泛函。一致到够用 → 继续
+
+Disagree → a much better method (Unit 9) on one small model reaction decides
+= 不一致 → 用好得多的方法（第 9 单元）算一个小模型反应来决定
+
+A third one gives 19 instead of 12–13: find out what is different in it, do not hide it
+= 第三个给出 19 而不是 12–13：弄清它哪里不同，不要隐瞒
+
+Bromobenzene adds to Pd with two phosphines
+= 溴苯加到带两个膦的 Pd 上
+
+Many contacts → dispersion. 4d metal → static correlation moderate. Bond breaks → self-interaction
+= 接触多 → 色散。4d 金属 → 静态相关中等。断键 → 自相互作用
+
+PBE0-D4 and ωB97M-V with def2-TZVPP on r2SCAN-3c geometries: 17.9 and 19.2 → "18 to 19, uncertain by 2 to 3". 14 and 22 → DLPNO-CCSD(T) with {PH3} or {PMe3}
+= PBE0-D4 和 ωB97M-V，def2-TZVPP，几何构型用 r2SCAN-3c：17.9 和 19.2 → “18 到 19，不确定度 2 到 3”。若是 14 和 22 → 换成 {PH3} 或 {PMe3} 做 DLPNO-CCSD(T)
+
+Which error do I fear?
+= 该怕哪种误差？
+
+Drug in a pocket
+= 药物进口袋
+
+Dispersion, solvent
+= 色散、溶剂
+
+Stretched radical cation
+= 拉长的自由基阳离子
+
+Self-interaction
+= 自相互作用
+
+Spin state of Co(II)
+= Co(II) 的自旋态
+
+Share of exact exchange, static correlation
+= 精确交换的比例、静态相关
+
+Far donor → acceptor
+= 远处的给体 → 受体
+
+Self-interaction at long distance → range-separated
+= 远距离的自相互作用 → 长程校正
+
+Lowest average ≠ best for me: 55 kinds of problems, look at those like mine
+= 平均误差最低 ≠ 最适合我：55 类问题，看和我相似的
+
+Average error 3 ≠ off by 3: it may be 0.2 or 10
+= 平均误差 3 ≠ 我的数差 3：可能是 0.2，也可能是 10
+
+Ten tried, the one that fits kept = fitted, not predicted. Choose first
+= 试十个，留下相符的那个 = 拟合，不是预测。要先选定
+
+Name the difficulty, use two different functionals, let a better method settle a quarrel.
+= 说出难点，用两个不同的泛函，有分歧就让更好的方法来裁决。
+
+// ---------- Lab 6: Break DFT on purpose ----------
+
+Lab 6: Break DFT on purpose
+= 实验 6：故意让 DFT 出错
+
+`lab06_one_electron.py` and `lab06_dispersion.py` · about 5 minutes
+= `lab06_one_electron.py` 和 `lab06_dispersion.py` · 大约 5 分钟
+
+Why these two systems?
+= 为什么选这两个体系？
+
+Right answer known: {H2+} has one electron, Hartree–Fock is exact. Argon is measured precisely
+= 正确答案已知：{H2+} 只有一个电子，Hartree–Fock 精确；氩有精密的测量
+
+`lab06_one_electron.py`, `lab06_dispersion.py`: about 5 minutes
+= `lab06_one_electron.py`、`lab06_dispersion.py`：约 5 分钟
+
+Each functional minus **its own** H atom. Else the error of the atom (LDA: 13) enters the bond energy
+= 每个泛函减去**它自己**的 H 原子。否则原子的误差（LDA：13）会混进键能
+
+What does {H2+} show?
+= {H2+} 说明什么？
+
+BHandHLYP
+= BHandHLYP
+
+Error of H
+= H 的误差
+
+Good near 1 Å, all fail beyond 2 Å. Far out ordered by exact exchange: 0% (LDA, PBE, r2SCAN), 20% (B3LYP), 25%, 50%
+= 1 Å 附近好，2 Å 以外全错。远处按精确交换排队：0%（LDA、PBE、r2SCAN）、20%（B3LYP）、25%、50%
+
+Error grows with the distance → tilts the curve → minimum at 1.13 instead of 1.06 Å. So GGA bonds are slightly too long
+= 误差随距离增大 → 曲线倾斜 → 最低点在 1.13 而不是 1.06 Å。所以 GGA 的键略长
+
+What does argon show?
+= 氩说明什么？
+
+Tiny numbers → ghost atoms (Unit 4)
+= 数字很小 → 要用鬼原子（第 4 单元）
+
+D4 makes both hybrids attractive. PBE0-D4: −0.29 near 3.9 Å, measured −0.285 at 3.76 Å. B3LYP-D4: two thirds of it
+= D4 让两个杂化泛函都变成吸引。PBE0-D4：3.9 Å 附近 −0.29，实测 3.76 Å 处 −0.285。B3LYP-D4：只有三分之二
+
+6 Å: \(-C_6/R^6=-0.019\), the rest from \(-C_8/R^8\) and the tail of PBE0
+= 6 Å：\(-C_6/R^6=-0.019\)，其余来自 \(-C_8/R^8\) 和 PBE0 的尾部
+
+How do I do it in ORCA?
+= 在 ORCA 里怎么做？
+
+Read `Dispersion correction` for reactants and product: the difference = share of dispersion in the reaction energy
+= 看反应物和产物的 `Dispersion correction`：差值 = 反应能里色散的份额
+
+Good at the minimum ≠ good on the whole curve: {H2+} is fine at 1 Å and lost at 3 Å
+= 最低点附近好 ≠ 整条曲线都好：{H2+} 在 1 Å 没问题，到 3 Å 就全错
+
+D4 was fitted to many molecules, so it cannot be perfect for each one
+= D4 是对许多分子拟合的，不可能对每一个都完美
+
+Known answers show the two errors: charge spread too far, attraction left out.
+= 用已知答案看清两种误差：电荷摊得太开，吸引被漏掉。
