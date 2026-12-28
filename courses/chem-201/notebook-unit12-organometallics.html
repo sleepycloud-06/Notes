@@ -1,0 +1,669 @@
+<!doctype html>
+<html lang="en" data-seal="晶">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chem 201, Unit 12: Organometallic Chemistry (notebook)</title>
+<script src="../../assets/theme.js"></script>
+<link rel="stylesheet" href="../../assets/note.css">
+<script src="../../assets/note.js" defer></script>
+</head>
+<body>
+<div class="shell"><main><script type="text/note">
+---
+title: Unit 12: Organometallic Chemistry
+kicker: Chem 201 · Notebook · Weller chapters 24 and 31
+lead: Metal and carbon share electrons in both directions. Counting to 18 tells which complexes are stable, and five kinds of steps build every catalytic cycle.
+---
+
+# Counting to 18 | Weller 24.1–24.4 · the noble-gas rule of the d block
+
+## Why eighteen?
+- One s + three p + five d = nine orbitals → **18 electrons**
+- Six CO: 12 in σ bonds, 6 in t_{2g} (bonding too). Number 19 → high e_g^{∗}
+- So {[Cp2Co]} (19) easily loses one → {[Cp2Co]+}
+
+## How do I count?
+- **Neutral method**: ligands as neutral molecules or radicals
+!copy Electrons = group number + ligands − charge
+- **X** ligand: one electron, shared bond. **L**: a pair
+- **η^n**: n atoms in a row touch the metal. **μ**: bridge
+
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="250" viewBox="0 0 440 250" role="img" aria-label="Electron counting in ferrocene, in CpFe(CO)2Cl and in pentacarbonylmethylmanganese. Each adds up to 18" font-size="13.5" fill="var(--ink)"><path d="M45 41.6L55.8 48L88.2 48L99 41.6L72 34Z" fill="var(--move)" stroke="var(--move)" stroke-width="1.8" fill-opacity=".14" stroke-linejoin="round"/><path d="M45 123.6L55.8 130L88.2 130L99 123.6L72 116Z" fill="var(--move)" stroke="var(--move)" stroke-width="1.8" fill-opacity=".14" stroke-linejoin="round"/><path d="M72 48L72 68" fill="none" stroke="var(--muted)" stroke-width="1.4"/><path d="M72 94L72 115" fill="none" stroke="var(--muted)" stroke-width="1.4"/><text x="72" y="87" text-anchor="middle" font-weight="700">Fe</text><text x="106" y="40" fill="var(--move)" font-weight="700">5</text><text x="106" y="130" fill="var(--move)" font-weight="700">5</text><text x="86" y="87" fill="var(--arrow)" font-weight="700">8</text><text x="72" y="176" text-anchor="middle">8 + 5 + 5 = <tspan font-weight="700">18</tspan></text><text x="72" y="200" text-anchor="middle" font-size="13">[Fe(η<tspan dy="-4.7" font-size="9.6">5</tspan><tspan dy="4.7">-C</tspan><tspan dy="3.4" font-size="9.6">5</tspan><tspan dy="-3.4">H</tspan><tspan dy="3.4" font-size="9.6">5</tspan><tspan dy="-3.4">)</tspan><tspan dy="3.4" font-size="9.6">2</tspan><tspan dy="-3.4">]</tspan></text><path d="M189 41.6L199.8 48L232.2 48L243 41.6L216 34Z" fill="var(--move)" stroke="var(--move)" stroke-width="1.8" fill-opacity=".14" stroke-linejoin="round"/><path d="M216 48L216 68" fill="none" stroke="var(--muted)" stroke-width="1.4"/><text x="216" y="87" text-anchor="middle" font-weight="700">Fe</text><path d="M203.8 86.4L178.4 95.7" fill="none" stroke="var(--ink)" stroke-width="1.7"/><path d="M222 92.4L232.9 118.4L239.1 114.8Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="0.6" stroke-linejoin="round"/><path d="M207.2 95.4L208.8 96.3M204.8 98.6L207.2 100M202.4 101.9L205.6 103.7M200 105.1L204 107.4M197.6 108.4L202.4 111.1M195.3 111.6L200.7 114.8M192.9 114.8L199.1 118.4" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><text x="175" y="102" text-anchor="end">Cl</text><text x="240" y="132">CO</text><text x="192" y="132" text-anchor="end">OC</text><text x="250" y="40" fill="var(--move)" font-weight="700">5</text><text x="230" y="87" fill="var(--arrow)" font-weight="700">8</text><text x="158" y="102" text-anchor="end" fill="var(--move)" font-weight="700">1</text><text x="266" y="132" fill="var(--move)" font-weight="700">2</text><text x="166" y="132" text-anchor="end" fill="var(--move)" font-weight="700">2</text><text x="216" y="176" text-anchor="middle">8 + 5 + 2 + 2 + 1 = <tspan font-weight="700">18</tspan></text><text x="216" y="200" text-anchor="middle" font-size="13">[CpFe(CO)<tspan dy="3.4" font-size="9.6">2</tspan><tspan dy="-3.4">Cl]</tspan></text><path d="M357.5 75.7L356.7 77.4M355.2 74.2L354.1 76.7M352.8 72.7L351.4 76.1M350.5 71.3L348.8 75.4M348.2 69.8L346.1 74.8M345.9 68.3L343.4 74.1M343.6 66.9L340.8 73.5" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><path d="M383.3 77.4L382.5 75.7M385.9 76.7L384.8 74.2M388.6 76.1L387.2 72.7M391.2 75.4L389.5 71.3M393.9 74.8L391.8 69.8M396.6 74.1L394.1 68.3M399.2 73.5L396.4 66.9" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><path d="M370 73L370 46" fill="none" stroke="var(--ink)" stroke-width="1.7"/><path d="M370 91L370 118" fill="none" stroke="var(--ink)" stroke-width="1.7"/><path d="M359.8 87L338.7 93.3L341.8 99.8Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="0.6" stroke-linejoin="round"/><path d="M380.2 87L398.2 99.8L401.3 93.3Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="0.6" stroke-linejoin="round"/><text x="339.2" y="71.6" text-anchor="end" font-size="13">OC</text><text x="400.8" y="71.6" font-size="13">CO</text><text x="370" y="42.5" text-anchor="middle" font-size="13">CH<tspan dy="3.4" font-size="9.6">3</tspan></text><text x="370" y="130.6" text-anchor="middle" font-size="13">CO</text><text x="337.2" y="104.6" text-anchor="end" font-size="13">OC</text><text x="402.8" y="104.6" font-size="13">CO</text><text x="370" y="86.5" text-anchor="middle" font-size="13" font-weight="700">Mn</text><text x="392" y="40" fill="var(--move)" font-weight="700">1</text><text x="386" y="136" fill="var(--move)" font-weight="700">2</text><text x="370" y="176" text-anchor="middle">7 + 5 × 2 + 1 = <tspan font-weight="700">18</tspan></text><text x="370" y="200" text-anchor="middle" font-size="13">[Mn(CH<tspan dy="3.4" font-size="9.6">3</tspan><tspan dy="-3.4">)(CO)</tspan><tspan dy="3.4" font-size="9.6">5</tspan><tspan dy="-3.4">]</tspan></text><text x="220" y="232" text-anchor="middle" font-size="12" fill="var(--muted)">blue: electrons of the neutral metal, green: electrons from the ligand</text></svg>
+
+!copy
+| Gives | Ligand | Type |
+|---|---|---|
+| 1 | H, halogen, alkyl, aryl, acyl, M–M bond | X |
+| 2 | CO, {PR3}, {NH3}, {H2}, {N2}, alkene, carbene | L |
+| 3 | η^{3}-Allyl, linear NO, bridging halogen (1 + 2) | LX |
+| 4 | η^{4}-Diene | L_2 |
+| 5 | η^{5}-{C5H5} (Cp) | L_2X |
+| 6 | η^{6}-Benzene | L_3 |
+
+## What is the other method?
+- **Donor pairs**: d electrons of ion + 2 per pair. {C5H5-} 6
+- Oxidation state = number of X + charge. d count = group − oxidation state
+### Example: {[Mn(CO)5(CH3)]} by donor pairs
+- {CH3-}, so {Mn+}, d^6: 6 + 10 + 2 = 18
+
+## What can I predict with it?
+- Charge: {[V(CO)6]}, 5 + 12 = 17 → eagerly becomes {[V(CO)6]-}
+- Formula: {[Cr(CO)6]}, {[Fe(CO)5]}, {[Ni(CO)4]}. Mn has 17 → {[Mn2(CO)10]}
+
+## Who obeys, who does not?
+Groups 6–8 with CO, Cp :: Nearly always 18
+Square-planar d^8, Groups 9–10 :: 16 ({Rh+}, {Ir+}, {Pd^2+}, {Pt^2+}): p_z empty → room → good catalysts
+Early metals, bulky ligands :: Often fewer, no space: {[W(CH3)6]} 12
+Weak-field ligands :: Rule does not apply: {[Ni(OH2)6]^2+} 20
+
+## Don't mix up
+- Ferrocene: Fe 8 with Cp 5, or {Fe^2+} 6 with Cp 6, never mixed
+- 16: normal for square-planar d^8, not unstable
+- Linear NO gives 3, bent NO only 1
+
+!sum Group number + ligand electrons − charge = 18, or 16 for square-planar d^8.
+
+# Metal carbonyls | Weller 24.5, 24.18 · a bond that works in both directions
+
+## Why does CO bind so well?
+- Poor base, but binds electron-rich metals strongly: two bonds help each other
+- **σ**: lone pair on C (3σ, the HOMO) → empty metal orbital
+- **Back-bonding**: filled d orbital → empty 2π^{∗} of CO, antibonding for C–O
+- **Synergy**: the more comes back, the better CO gives
+
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="208" viewBox="0 0 440 208" role="img" aria-label="The bond between a metal and carbon monoxide has two parts. The lone pair of carbon goes to an empty metal orbital. A filled d orbital of the metal gives electrons back into the empty pi star orbital of CO" font-size="13.5" fill="var(--ink)"><text x="62" y="71" text-anchor="middle" font-weight="700">M</text><path d="M74 66C82.8 49.9 113.2 44.7 114 66C113.2 87.3 82.8 82.1 74 66Z" fill="var(--surface)" stroke="var(--move)" stroke-width="1.5" stroke-linejoin="round"/><path d="M162 66C153.6 82.1 124.8 87.3 124 66C124.8 44.7 153.6 49.9 162 66Z" fill="var(--arrow)" stroke="var(--arrow)" stroke-width="1.5" fill-opacity="0.72" stroke-linejoin="round"/><text x="176" y="71" text-anchor="middle" font-weight="700">C</text><text x="208" y="71" text-anchor="middle" font-weight="700">O</text><path d="M184 62L199 62" fill="none" stroke="var(--ink)" stroke-width="1.3"/><path d="M184 66L199 66" fill="none" stroke="var(--ink)" stroke-width="1.3"/><path d="M184 70L199 70" fill="none" stroke="var(--ink)" stroke-width="1.3"/><path d="M154 44Q123 30.4 97.5 41.6" fill="none" stroke="var(--arrow)" stroke-width="1.7" stroke-linejoin="round"/><path d="M92 44L97.9 37.6L100.7 44Z" fill="var(--arrow)"/><text x="110" y="128" text-anchor="middle" font-size="13" font-weight="700">σ: carbon gives</text><text x="110" y="147" text-anchor="middle" font-size="12.5" fill="var(--muted)">its lone pair</text><path d="M278 66C275 52.4 290.5 31.4 302 42C312.6 53.5 291.6 69 278 66Z" fill="var(--move)" stroke="var(--move)" stroke-width="1.5" fill-opacity="0.72" stroke-linejoin="round"/><path d="M278 66C264.4 69 243.4 53.5 254 42C265.5 31.4 281 52.4 278 66Z" fill="var(--surface)" stroke="var(--move)" stroke-width="1.5" stroke-linejoin="round"/><path d="M278 66C281 79.6 265.5 100.6 254 90C243.4 78.5 264.4 63 278 66Z" fill="var(--move)" stroke="var(--move)" stroke-width="1.5" fill-opacity="0.72" stroke-linejoin="round"/><path d="M278 66C291.6 63 312.6 78.5 302 90C290.5 100.6 275 79.6 278 66Z" fill="var(--surface)" stroke="var(--move)" stroke-width="1.5" stroke-linejoin="round"/><text x="278" y="70.5" text-anchor="middle" font-weight="700" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">M</text><path d="M350 66C337.3 66.3 320.6 48.3 331.6 39.8C343.4 32.3 354.6 54.2 350 66Z" fill="var(--arrow)" stroke="var(--arrow)" stroke-width="1.5" fill-opacity="0.72" stroke-linejoin="round"/><path d="M390 66C385.4 54.2 396.6 32.3 408.4 39.8C419.4 48.3 402.7 66.3 390 66Z" fill="var(--surface)" stroke="var(--arrow)" stroke-width="1.5" stroke-linejoin="round"/><path d="M350 66C354.6 77.8 343.4 99.7 331.6 92.2C320.6 83.7 337.3 65.7 350 66Z" fill="var(--surface)" stroke="var(--arrow)" stroke-width="1.5" stroke-linejoin="round"/><path d="M390 66C402.7 65.7 419.4 83.7 408.4 92.2C396.6 99.7 385.4 77.8 390 66Z" fill="var(--arrow)" stroke="var(--arrow)" stroke-width="1.5" fill-opacity="0.72" stroke-linejoin="round"/><text x="352" y="71" text-anchor="middle" font-weight="700" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">C</text><text x="388" y="71" text-anchor="middle" font-weight="700" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">O</text><path d="M308 32Q322.3 43.5 332.9 37.1" fill="none" stroke="var(--move)" stroke-width="1.7" stroke-linejoin="round"/><path d="M338 34L333 41.1L329.3 35.1Z" fill="var(--move)"/><text x="334" y="128" text-anchor="middle" font-size="13" font-weight="700">π: the metal gives back</text><text x="334" y="147" text-anchor="middle" font-size="12.5" fill="var(--muted)">into the empty π<tspan dy="-4.5" font-size="9.2">∗</tspan></text><text x="220" y="184" text-anchor="middle" font-size="13">back-bonding: stronger M–C bond, weaker C–O bond, lower ν(CO)</text></svg>
+
+## What does ν(CO) tell?
+- ν(CO) = C–O stretching frequency, cm^{−1}. Free CO: 2143
+!copy More electrons on the metal → more back-bonding → lower ν(CO)
+- Negative charge lowers it. {[Ti(CO)6]^2-}: 1748, near a ketone (1715) → Ti=C=O
+- Donor ligands lower it: {[Mo(CO)6]} 2000, *fac*-{[Mo(CO)3(PMe3)3]} about 1940, 1850
+- π Acceptors compete with CO: with {PF3} about 2090, 2055
+- {[Mo(CO)5L]}, L from low to high: pyridine < {PPh3} < {P(OPh)3} < CO
+
+<svg xmlns="http://www.w3.org/2000/svg" width="436" height="246" viewBox="0 0 436 246" role="img" aria-label="Stretching frequencies of CO in six isoelectronic hexacarbonyls: from 1748 for titanium with charge minus two to 2204 for iron with charge plus two. Free CO absorbs at 2143" font-size="13.5" fill="var(--ink)"><path d="M359.7 6L359.7 190" fill="none" stroke="var(--arrow)" stroke-width="1.6" stroke-dasharray="5 4"/><text x="118" y="31" text-anchor="end" font-size="13">[Ti(CO)<tspan dy="3.4" font-size="9.6">6</tspan><tspan dy="-3.4">]</tspan><tspan dy="-4.7" font-size="9.6">2−</tspan></text><rect x="128" y="16" width="46.1" height="20" rx="3" fill="var(--move)" stroke="var(--move)" stroke-width="1.2" fill-opacity=".28"/><text x="180.1" y="31" font-size="12.5" font-weight="700" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">1748</text><text x="118" y="65" text-anchor="end" font-size="13">[V(CO)<tspan dy="3.4" font-size="9.6">6</tspan><tspan dy="-3.4">]</tspan><tspan dy="-4.7" font-size="9.6">−</tspan></text><rect x="128" y="50" width="98.2" height="20" rx="3" fill="var(--move)" stroke="var(--move)" stroke-width="1.2" fill-opacity=".28"/><text x="232.2" y="65" font-size="12.5" font-weight="700" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">1859</text><text x="118" y="99" text-anchor="end" font-size="13">[Cr(CO)<tspan dy="3.4" font-size="9.6">6</tspan><tspan dy="-3.4">]</tspan></text><rect x="128" y="84" width="164.5" height="20" rx="3" fill="var(--move)" stroke="var(--move)" stroke-width="1.2" fill-opacity=".28"/><text x="298.5" y="99" font-size="12.5" font-weight="700" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">2000</text><text x="118" y="133" text-anchor="end" font-size="13">[Mn(CO)<tspan dy="3.4" font-size="9.6">6</tspan><tspan dy="-3.4">]</tspan><tspan dy="-4.7" font-size="9.6">+</tspan></text><rect x="128" y="118" width="208.7" height="20" rx="3" fill="var(--move)" stroke="var(--move)" stroke-width="1.2" fill-opacity=".28"/><text x="342.7" y="133" font-size="12.5" font-weight="700" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">2094</text><text x="118" y="167" text-anchor="end" font-size="13">[Fe(CO)<tspan dy="3.4" font-size="9.6">6</tspan><tspan dy="-3.4">]</tspan><tspan dy="-4.7" font-size="9.6">2+</tspan></text><rect x="128" y="152" width="260.4" height="20" rx="3" fill="var(--move)" stroke="var(--move)" stroke-width="1.2" fill-opacity=".28"/><text x="394.4" y="167" font-size="12.5" font-weight="700" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">2204</text><text x="359.7" y="206" text-anchor="middle" font-size="12.5" fill="var(--arrow)">free CO: 2143</text><text x="20" y="206" font-size="12.5" fill="var(--muted)">cm<tspan dy="-4.5" font-size="9.2">−1</tspan></text><text x="218" y="234" text-anchor="middle" font-size="12.5">more negative charge, more back-bonding, lower frequency</text></svg>
+
+## And a bridging CO?
+- Two or three metals give back → lower
+- {[Fe2(CO)9]}: 2080, 2020 terminal, 1830 bridging
+<svg xmlns="http://www.w3.org/2000/svg" width="330" height="100" viewBox="0 0 330 100" role="img" aria-label="Carbon monoxide on one metal, between two metals and on three metals, with its stretching frequencies" font-size="14" fill="var(--ink)">
+<text x="20" y="43" fill="var(--move)" text-anchor="middle">M</text>
+<path d="M30 38L42 38" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="50" y="43" text-anchor="middle">C</text>
+<path d="M58 34L72 34" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M58 38L72 38" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M58 42L72 42" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="81" y="43" text-anchor="middle">O</text>
+<text x="132" y="24" fill="var(--move)" text-anchor="middle">M</text>
+<text x="132" y="62" fill="var(--move)" text-anchor="middle">M</text>
+<path d="M132 30L132 48" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M141 22L156 34" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M141 54L156 42" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="163" y="43" text-anchor="middle">C</text>
+<path d="M171 36L185 36" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M171 40L185 40" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="194" y="43" text-anchor="middle">O</text>
+<text x="243" y="24" fill="var(--move)" text-anchor="middle">M</text>
+<text x="236" y="43" fill="var(--move)" text-anchor="middle">M</text>
+<text x="243" y="62" fill="var(--move)" text-anchor="middle">M</text>
+<path d="M252 21L268 33" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M246 38L266 38" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M252 55L268 43" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="275" y="43" text-anchor="middle">C</text>
+<path d="M284 38L297 38" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="306" y="43" text-anchor="middle">O</text>
+<text x="50" y="80" text-anchor="middle">Terminal</text>
+<text x="50" y="96" fill="var(--move)" text-anchor="middle">1850–2120</text>
+<text x="163" y="80" text-anchor="middle">μ<tspan dy="0.28em" font-size="75%">2</tspan><tspan dy="-0.21em">, bridge</tspan></text>
+<text x="163" y="96" fill="var(--move)" text-anchor="middle">1750–1850</text>
+<text x="275" y="80" text-anchor="middle">μ<tspan dy="0.28em" font-size="75%">3</tspan><tspan dy="-0.21em">, cap</tspan></text>
+<text x="275" y="96" fill="var(--move)" text-anchor="middle">1620–1730</text>
+</svg>
+
+## How many CO bands?
+- Position = electrons, number = shape. High symmetry → few bands
+| Complex | Bands | Complex | Bands |
+|---|---|---|---|
+| {[M(CO)6]}, O_h | 1 | *fac*-{[M(CO)3L3]}, C_{3v} | 2 |
+| {[M(CO)5L]}, C_{4v} | 3 | *mer*-{[M(CO)3L3]}, C_{2v} | 3 |
+| *cis*-{[M(CO)4L2]}, C_{2v} | 4 | {[M(CO)5]}, D_{3h} | 2 |
+| *trans*-{[M(CO)4L2]}, D_{4h} | 1 | {[M(CO)4]}, T_d | 1 |
+- No inversion center, no axis of order 3 or higher → one band for each CO
+- So {[Mo(CO)3(PMe3)3]}, two bands → *fac*, not *mer*
+
+## How are carbonyls made?
+- Directly: Ni + 4 CO -> {[Ni(CO)4]} at room temperature. Heat gives pure Ni back (Mond process)
+- Reduction under CO: {CrCl3} + Al + 6 CO -> {[Cr(CO)6]} + {AlCl3}
+
+## How do they react?
+Substitution, 18 electrons :: No room → CO leaves first (heat, light): **dissociative**
+17 electrons :: {[V(CO)6]}: half-empty orbital → new ligand binds first (19 electrons), **associative**, 10^{10} times faster than {[Cr(CO)6]}
+Sodium :: {[Mn2(CO)10]} + 2 Na -> 2 {Na[Mn(CO)5]}, a strong nucleophile: + {CH3I} -> {[Mn(CH3)(CO)5]}
+Halogen :: Splits M–M: {[Mn2(CO)10]} + {Br2} -> 2 {[MnBr(CO)5]}
+Proton :: {[Mn(CO)5]-} + {H+} -> {[MnH(CO)5]}, called hydride, really an acid
+Acidity :: Better acceptors → stronger acid. pK_a in acetonitrile: {[CoH(CO)4]} 8.3, {[CoH(CO)3(PPh3)]} 15.4
+Nucleophile :: {CH3Li}, {OH-} attack the electron-poor C: {[Fe(CO)5]} + 2 {OH-} -> {[FeH(CO)4]-} + {HCO3-}
+
+## Don't mix up
+- Higher ν(CO) = stronger C–O, but *weaker* M–C
+- CO binds through C, not O: HOMO and LUMO are larger on C
+- Two bands do not mean two CO: *fac* has three CO and two bands
+
+!sum Carbon gives, the metal gives back into π^{∗}: ν(CO) falls as the metal gets richer.
+
+# More ligands, the same idea | Weller 24.6–24.19 · alkenes, hydrogen, phosphines, carbenes, Cp
+
+## How does an alkene bind?
+- Sideways: filled π → metal (σ part), filled d → empty π^{∗} (π part)
+- Both weaken C=C → longer. Much back-bonding → C atoms bend away: **metallacyclopropane**
+- Favored by electron-rich metal, electron-pulling groups on the alkene
+
+<svg xmlns="http://www.w3.org/2000/svg" width="430" height="196" viewBox="0 0 430 196" role="img" aria-label="Bond between a metal and ethene: the filled pi orbital gives electrons to the metal, a filled d orbital of the metal gives electrons back into the empty pi star orbital. With strong back-bonding the three atoms look like a ring of three" font-size="13.5" fill="var(--ink)"><text x="36" y="79" text-anchor="middle" font-weight="700">M</text><path d="M46 74C53.5 59.1 79.3 54.3 80 74C79.3 93.7 53.5 88.9 46 74Z" fill="var(--surface)" stroke="var(--move)" stroke-width="1.5" stroke-linejoin="round"/><text x="126" y="53" text-anchor="middle" font-weight="700">C</text><text x="126" y="105" text-anchor="middle" font-weight="700">C</text><path d="M124 61L124 87" fill="none" stroke="var(--ink)" stroke-width="1.7"/><ellipse cx="100" cy="74" rx="12" ry="32" fill="var(--arrow)" stroke="var(--arrow)" stroke-width="1.4" fill-opacity=".6"/><ellipse cx="148" cy="74" rx="9" ry="28" fill="var(--surface)" stroke="var(--arrow)" stroke-width="1.4"/><path d="M96 34Q83.6 56.4 64 56.1" fill="none" stroke="var(--arrow)" stroke-width="1.7" stroke-linejoin="round"/><path d="M58 56L66.1 52.6L65.9 59.6Z" fill="var(--arrow)"/><text x="86" y="142" text-anchor="middle" font-size="13" font-weight="700">π gives</text><path d="M218 74C215.1 61.1 229.7 41.4 240.6 51.4C250.6 62.3 230.9 76.9 218 74Z" fill="var(--move)" stroke="var(--move)" stroke-width="1.5" fill-opacity="0.72" stroke-linejoin="round"/><path d="M218 74C205.1 76.9 185.4 62.3 195.4 51.4C206.3 41.4 220.9 61.1 218 74Z" fill="var(--surface)" stroke="var(--move)" stroke-width="1.5" stroke-linejoin="round"/><path d="M218 74C220.9 86.9 206.3 106.6 195.4 96.6C185.4 85.7 205.1 71.1 218 74Z" fill="var(--move)" stroke="var(--move)" stroke-width="1.5" fill-opacity="0.72" stroke-linejoin="round"/><path d="M218 74C230.9 71.1 250.6 85.7 240.6 96.6C229.7 106.6 215.1 86.9 218 74Z" fill="var(--surface)" stroke="var(--move)" stroke-width="1.5" stroke-linejoin="round"/><text x="218" y="78.5" text-anchor="middle" font-weight="700" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">M</text><path d="M290 50C279.9 58.1 254.1 54.2 257.3 40.6C261.8 27.4 285.7 37.8 290 50Z" fill="var(--arrow)" stroke="var(--arrow)" stroke-width="1.5" fill-opacity="0.72" stroke-linejoin="round"/><path d="M290 50C292.7 40.2 309.4 32.5 313.1 43.4C315.8 54.6 297.5 56.9 290 50Z" fill="var(--surface)" stroke="var(--arrow)" stroke-width="1.5" stroke-linejoin="round"/><text x="290" y="55" text-anchor="middle" font-weight="700" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">C</text><path d="M290 98C285.7 110.2 261.8 120.6 257.3 107.4C254.1 93.8 279.9 89.9 290 98Z" fill="var(--surface)" stroke="var(--arrow)" stroke-width="1.5" stroke-linejoin="round"/><path d="M290 98C297.5 91.1 315.8 93.4 313.1 104.6C309.4 115.5 292.7 107.8 290 98Z" fill="var(--arrow)" stroke="var(--arrow)" stroke-width="1.5" fill-opacity="0.72" stroke-linejoin="round"/><text x="290" y="103" text-anchor="middle" font-weight="700" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">C</text><text x="252" y="142" text-anchor="middle" font-size="13" font-weight="700">π<tspan dy="-4.7" font-size="9.6">∗</tspan><tspan dy="4.7"> takes</tspan></text><text x="336" y="79" text-anchor="middle" font-weight="700">M</text><text x="390" y="54" text-anchor="middle" font-weight="700">C</text><text x="390" y="104" text-anchor="middle" font-weight="700">C</text><path d="M348 69L381 53" fill="none" stroke="var(--ink)" stroke-width="1.7"/><path d="M348 79L381 94" fill="none" stroke="var(--ink)" stroke-width="1.7"/><path d="M390 60L390 87" fill="none" stroke="var(--ink)" stroke-width="1.7"/><text x="366" y="142" text-anchor="middle" font-size="13" font-weight="700">much back-bonding</text><text x="86" y="162" text-anchor="middle" font-size="12" fill="var(--muted)">C=C 134 pm</text><text x="366" y="162" text-anchor="middle" font-size="12" fill="var(--muted)">C–C up to 150 pm</text></svg>
+
+- C–C in pm: Zeise’s {[PtCl3(C2H4)]-} (1827, first organometallic) 137, Pt(0) {[Pt(C2H4)(PPh3)2]} 143, {[Ni(C2(CN)4)(PPh3)2]} 148
+
+## Does H–H stay whole?
+- **Dihydrogen complex**, η^2: σ bond gives the pair, H–H 74 → 80–90 pm
+- Much back-bonding into σ^{∗} → bond breaks: **dihydride**, two H ligands
+- Electron-poor metal, or CO opposite → stays whole
+
+## How do I tune a phosphine?
+- Electrons: alkyl → strong donor, {P(t-Bu)3}. F, OR → π acceptor, {PF3}
+- Size, **cone angle**: {PMe3} 118°, {PPh3} 145°, {P(t-Bu)3} 182°
+- Large → leaves easily, few ligands fit: {[Pd(P(t-Bu)3)2]}, 14 electrons, very reactive
+<svg xmlns="http://www.w3.org/2000/svg" width="170" height="120" viewBox="0 0 170 120" role="img" aria-label="A phosphine on a metal inside its cone" font-size="14" fill="var(--ink)">
+<text x="22" y="65" text-anchor="middle">M</text>
+<path d="M32 60L66 60" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="76" y="65" text-anchor="middle">P</text>
+<path d="M30 56L148 14" fill="none" stroke="var(--move)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M30 64L148 106" fill="none" stroke="var(--move)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M84 55L112 38" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="122" y="40" text-anchor="middle">R</text>
+<path d="M86 60L116 60" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="125" y="65" text-anchor="middle">R</text>
+<path d="M84 65L112 82" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="122" y="89" text-anchor="middle">R</text>
+<path d="M50.4 69.8A30 30 0 0 0 50.4 50.2" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="66" y="24" fill="var(--move)" text-anchor="middle">Cone angle</text>
+</svg>
+
+## Which carbene does what?
+| M={CR2} | On C | Metal | C atom |
+|---|---|---|---|
+| Fischer | O or N | Middle or late, low state | Electron-poor: is attacked |
+| Schrock | H or alkyl | Early, high state | Electron-rich: attacks |
+| N-Heterocyclic | Two N in a ring | Nearly any | Strong σ donor, mostly just holds on |
+- {(CO)5Cr=C(OCH3)CH3}: {CH3Li} attacks a CO of {[Cr(CO)6]}, then {CH3+} goes on its O
+- Schrock: {(t-BuCH2)3Ta=CH(t-Bu)}. N-heterocyclic: in modern Grubbs catalysts
+
+## What holds ferrocene together?
+- 1951: Fe between two {C5H5} rings, orange, stable in air to 400 °C
+- Ring π orbitals match s, p_z, d_{z²} (σ), d_{xz}, d_{yz} (π), d_{xy}, d_{x²−y²} (δ, weak)
+- Rings react like benzene: Friedel–Crafts acylation
+
+## How can a ligand make room?
+- It slips: η^3 → η^1, or Cp η^5 → η^3. Metal loses 2 electrons → free place
+- η^3: both C–C bonds equal
+- η^n gives n electrons. Allyl 1, 3; Cp 1, 3, 5; butadiene 2, 4; benzene 2, 4, 6
+- **Indenyl** (Cp + benzene ring) slips easily: benzene ring becomes fully aromatic → CO exchange on Rh 10^8 times faster
+
+<svg xmlns="http://www.w3.org/2000/svg" width="430" height="172" viewBox="0 0 430 172" role="img" aria-label="The allyl ligand can hold a metal with one carbon atom, as an ordinary alkyl group with one electron, or with all three carbon atoms, with three electrons. In the first form the metal has a free place" font-size="13.5" fill="var(--ink)"><text x="52" y="97" text-anchor="middle" fill="var(--move)" font-weight="700">M</text><path d="M63 86L90 68" fill="none" stroke="var(--ink)" stroke-width="1.8"/><path d="M90 68L120 86" fill="none" stroke="var(--ink)" stroke-width="1.8"/><path d="M120 86L150 68" fill="none" stroke="var(--ink)" stroke-width="1.8"/><path d="M120 80L145 65" fill="none" stroke="var(--ink)" stroke-width="1.6"/><circle cx="52" cy="60" r="11" fill="none" stroke="var(--muted)" stroke-width="1.4" stroke-dasharray="3 3"/><text x="52" y="40" text-anchor="middle" font-size="12" fill="var(--muted)">free place</text><path d="M194 73L238 73" fill="none" stroke="var(--ink)" stroke-width="1.6"/><path d="M244 73L236 76.4L236 69.6Z" fill="var(--ink)"/><path d="M244 84L200 84" fill="none" stroke="var(--ink)" stroke-width="1.6"/><path d="M194 84L202 80.6L202 87.4Z" fill="var(--ink)"/><path d="M304 58L338 40" fill="none" stroke="var(--ink)" stroke-width="1.9"/><path d="M338 40L372 58" fill="none" stroke="var(--ink)" stroke-width="1.9"/><path d="M311 62Q338 42 365 62" fill="none" stroke="var(--arrow)" stroke-width="1.6" stroke-dasharray="4 3" stroke-linejoin="round"/><path d="M310.1 66.3L329.8 91" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="2 3"/><path d="M338 51.5L338 91" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="2 3"/><path d="M365.9 66.3L346.2 91" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="2 3"/><text x="338" y="109" text-anchor="middle" fill="var(--move)" font-weight="700">M</text><text x="98" y="134" text-anchor="middle" font-size="13" font-weight="700">η<tspan dy="-4.7" font-size="9.6">1</tspan><tspan dy="4.7">: one carbon atom</tspan></text><text x="98" y="153" text-anchor="middle" font-size="12.5" fill="var(--muted)">1 electron, type X</text><text x="338" y="134" text-anchor="middle" font-size="13" font-weight="700">η<tspan dy="-4.7" font-size="9.6">3</tspan><tspan dy="4.7">: three carbon atoms</tspan></text><text x="338" y="153" text-anchor="middle" font-size="12.5" fill="var(--muted)">3 electrons, type LX</text></svg>
+
+### Example: Which η? Count the rest first
+- {[CpFe(CO)2(C3H5)]}: 8 + 5 + 4 = 17 → η^1. Light removes one CO: 15 → η^3
+
+## Don't mix up
+- Alkene: both C atoms touch the metal, not one
+- Back-bonding makes C=C *longer*
+- Fischer carbon is the electrophile, Schrock carbon the nucleophile
+
+!sum Every ligand gives and takes: back-bonding stretches C=C, splits {H2}, and slipping opens a place.
+
+# Metals that hold on to each other | Weller 24.20, 20.6(d) · from single to quadruple bonds
+
+## How many M–M bonds?
+- {[Mn(CO)5]} lacks one electron, like {CH3} → two pieces share: Mn–Mn
+!copy M–M bonds = (18 × metals − total electrons)/2
+- {[Mn2(CO)10]}: 14 + 20 = 34 → (36 − 34)/2 = 1, weak (150 kJ/mol)
+- {[Fe2(CO)9]}: also 1, plus three bridging CO
+- {[Fe3(CO)12]}: (54 − 48)/2 = 3. {[Ir4(CO)12]}: (72 − 60)/2 = 6
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="120" viewBox="0 0 300 120" role="img" aria-label="A metal-metal bond, a triangle and a tetrahedron of metal atoms" font-size="14" fill="var(--ink)">
+<text x="18" y="55" text-anchor="middle">Mn</text>
+<path d="M30 50L58 50" fill="none" stroke="var(--move)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="72" y="55" text-anchor="middle">Mn</text>
+<text x="45" y="110" text-anchor="middle">1</text>
+<path d="M133 35L115 72" fill="none" stroke="var(--move)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M133 35L151 72" fill="none" stroke="var(--move)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M115 72L151 72" fill="none" stroke="var(--move)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="133" cy="35" r="4" fill="var(--ink)"/>
+<circle cx="115" cy="72" r="4" fill="var(--ink)"/>
+<circle cx="151" cy="72" r="4" fill="var(--ink)"/>
+<text x="133" y="110" text-anchor="middle">Triangle: 3</text>
+<path d="M245 18L215 66" fill="none" stroke="var(--move)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M245 18L277 60" fill="none" stroke="var(--move)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M245 18L252 84" fill="none" stroke="var(--move)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M215 66L252 84" fill="none" stroke="var(--move)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M252 84L277 60" fill="none" stroke="var(--move)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M215 66L277 60" fill="none" stroke="var(--move)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="245" cy="18" r="4" fill="var(--ink)"/>
+<circle cx="215" cy="66" r="4" fill="var(--ink)"/>
+<circle cx="277" cy="60" r="4" fill="var(--ink)"/>
+<circle cx="252" cy="84" r="4" fill="var(--ink)"/>
+<text x="246" y="110" text-anchor="middle">Tetrahedron: 6</text>
+</svg>
+
+## Where does a quadruple bond come from?
+- {[Re2Cl8]^2-} (Cotton, 1964): Re–Re 224 pm, in the metal 274
+- Bond along z: two d_{z²} → **σ**
+- The two d_{xz}, the two d_{yz} → two **π**
+- Two d_{xy}, face to face → **δ**
+- 2 × d^4 = 8 electrons fill all four. d_{x²−y²} holds Cl
+- δ needs d_{xy} exactly face to face → Cl **eclipsed**
+
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="270" viewBox="0 0 440 270" role="img" aria-label="Metal–metal bonding in the octachlorodirhenate ion: the d orbitals of two rhenium atoms give one sigma, two pi and one delta bond, filled by eight electrons" font-size="13.5" fill="var(--ink)"><path d="M9.5 130L26.5 130" fill="none" stroke="var(--ink)" stroke-width="2.2"/><path d="M18 136.3V121.3M18 121.3l-3.2 6M18 121.3l3.2 6" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round"/><path d="M29.5 130L46.5 130" fill="none" stroke="var(--ink)" stroke-width="2.2"/><path d="M38 136.3V121.3M38 121.3l-3.2 6M38 121.3l3.2 6" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round"/><path d="M49.5 130L66.5 130" fill="none" stroke="var(--ink)" stroke-width="2.2"/><path d="M58 136.3V121.3M58 121.3l-3.2 6M58 121.3l3.2 6" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round"/><path d="M69.5 130L86.5 130" fill="none" stroke="var(--ink)" stroke-width="2.2"/><path d="M78 136.3V121.3M78 121.3l-3.2 6M78 121.3l3.2 6" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round"/><path d="M261.5 130L278.5 130" fill="none" stroke="var(--ink)" stroke-width="2.2"/><path d="M270 136.3V121.3M270 121.3l-3.2 6M270 121.3l3.2 6" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round"/><path d="M281.5 130L298.5 130" fill="none" stroke="var(--ink)" stroke-width="2.2"/><path d="M290 136.3V121.3M290 121.3l-3.2 6M290 121.3l3.2 6" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round"/><path d="M301.5 130L318.5 130" fill="none" stroke="var(--ink)" stroke-width="2.2"/><path d="M310 136.3V121.3M310 121.3l-3.2 6M310 121.3l3.2 6" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round"/><path d="M321.5 130L338.5 130" fill="none" stroke="var(--ink)" stroke-width="2.2"/><path d="M330 136.3V121.3M330 121.3l-3.2 6M330 121.3l3.2 6" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round"/><text x="48" y="156" text-anchor="middle" font-size="12.5">Re<tspan dy="-4.5" font-size="9.2">3+</tspan><tspan dy="4.5">, d</tspan><tspan dy="-4.5" font-size="9.2">4</tspan></text><text x="300" y="156" text-anchor="middle" font-size="12.5">Re<tspan dy="-4.5" font-size="9.2">3+</tspan><tspan dy="4.5">, d</tspan><tspan dy="-4.5" font-size="9.2">4</tspan></text><path d="M88 130L160 224" fill="none" stroke="var(--muted)" stroke-width="1.1" stroke-dasharray="3 3"/><path d="M260 130L188 224" fill="none" stroke="var(--muted)" stroke-width="1.1" stroke-dasharray="3 3"/><path d="M88 130L144 194" fill="none" stroke="var(--muted)" stroke-width="1.1" stroke-dasharray="3 3"/><path d="M260 130L204 194" fill="none" stroke="var(--muted)" stroke-width="1.1" stroke-dasharray="3 3"/><path d="M88 130L160 156" fill="none" stroke="var(--muted)" stroke-width="1.1" stroke-dasharray="3 3"/><path d="M260 130L188 156" fill="none" stroke="var(--muted)" stroke-width="1.1" stroke-dasharray="3 3"/><path d="M88 130L160 108" fill="none" stroke="var(--muted)" stroke-width="1.1" stroke-dasharray="3 3"/><path d="M260 130L188 108" fill="none" stroke="var(--muted)" stroke-width="1.1" stroke-dasharray="3 3"/><path d="M88 130L144 68" fill="none" stroke="var(--muted)" stroke-width="1.1" stroke-dasharray="3 3"/><path d="M260 130L204 68" fill="none" stroke="var(--muted)" stroke-width="1.1" stroke-dasharray="3 3"/><path d="M88 130L160 36" fill="none" stroke="var(--muted)" stroke-width="1.1" stroke-dasharray="3 3"/><path d="M260 130L188 36" fill="none" stroke="var(--muted)" stroke-width="1.1" stroke-dasharray="3 3"/><path d="M161 224L187 224" fill="none" stroke="var(--ink)" stroke-width="2.2"/><path d="M169.4 232.4V212.4M169.4 212.4l-3.2 6M169.4 212.4l3.2 6" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round"/><path d="M178.6 212.4V232.4M178.6 232.4l-3.2 -6M178.6 232.4l3.2 -6" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round"/><text x="192" y="229" font-size="13" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">σ</text><path d="M145 194L171 194" fill="none" stroke="var(--ink)" stroke-width="2.2"/><path d="M153.4 202.4V182.4M153.4 182.4l-3.2 6M153.4 182.4l3.2 6" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round"/><path d="M162.6 182.4V202.4M162.6 202.4l-3.2 -6M162.6 202.4l3.2 -6" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round"/><path d="M177 194L203 194" fill="none" stroke="var(--ink)" stroke-width="2.2"/><path d="M185.4 202.4V182.4M185.4 182.4l-3.2 6M185.4 182.4l3.2 6" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round"/><path d="M194.6 182.4V202.4M194.6 202.4l-3.2 -6M194.6 202.4l3.2 -6" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round"/><text x="207" y="199" font-size="13" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">π</text><path d="M161 156L187 156" fill="none" stroke="var(--move)" stroke-width="2.2"/><path d="M169.4 164.4V144.4M169.4 144.4l-3.2 6M169.4 144.4l3.2 6" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round"/><path d="M178.6 144.4V164.4M178.6 164.4l-3.2 -6M178.6 164.4l3.2 -6" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round"/><text x="192" y="161" font-size="13" fill="var(--move)" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">δ</text><path d="M161 108L187 108" fill="none" stroke="var(--ink)" stroke-width="2.2"/><text x="192" y="113" font-size="13" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">δ<tspan dy="-4.7" font-size="9.6">∗</tspan></text><path d="M145 68L171 68" fill="none" stroke="var(--ink)" stroke-width="2.2"/><path d="M177 68L203 68" fill="none" stroke="var(--ink)" stroke-width="2.2"/><text x="207" y="73" font-size="13" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">π<tspan dy="-4.7" font-size="9.6">∗</tspan></text><path d="M161 36L187 36" fill="none" stroke="var(--ink)" stroke-width="2.2"/><text x="192" y="41" font-size="13" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">σ<tspan dy="-4.7" font-size="9.6">∗</tspan></text><text x="174" y="260" text-anchor="middle" font-size="13" font-weight="700">σ<tspan dy="-4.7" font-size="9.6">2</tspan><tspan dy="4.7"> π</tspan><tspan dy="-4.7" font-size="9.6">4</tspan><tspan dy="4.7"> δ</tspan><tspan dy="-4.7" font-size="9.6">2</tspan><tspan dy="4.7">: bond order 4</tspan></text><text x="392" y="88" text-anchor="middle" font-weight="700">Re</text><text x="392" y="178" text-anchor="middle" font-weight="700">Re</text><path d="M386 96L386 162" fill="none" stroke="var(--move)" stroke-width="1.3"/><path d="M390 96L390 162" fill="none" stroke="var(--move)" stroke-width="1.3"/><path d="M394 96L394 162" fill="none" stroke="var(--move)" stroke-width="1.3"/><path d="M398 96L398 162" fill="none" stroke="var(--move)" stroke-width="1.3"/><path d="M378.9 74.9L378.1 76.6M376.5 73.3L375.4 75.8M374.1 71.6L372.6 75M371.7 70L369.8 74.2M369.3 68.4L367 73.4M366.9 66.8L364.3 72.5M364.5 65.2L361.5 71.7" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><path d="M405.9 76.6L405.1 74.9M408.6 75.8L407.5 73.3M411.4 75L409.9 71.6M414.2 74.2L412.3 70M417 73.4L414.7 68.4M419.7 72.5L417.1 66.8M422.5 71.7L419.5 65.2" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><path d="M380.9 86.5L361 90.6L363.7 97.3Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="0.6" stroke-linejoin="round"/><path d="M403.1 86.5L420.3 97.3L423 90.6Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="0.6" stroke-linejoin="round"/><path d="M378.9 164.9L378.1 166.6M376.5 163.3L375.4 165.8M374.1 161.6L372.6 165M371.7 160L369.8 164.2M369.3 158.4L367 163.4M366.9 156.8L364.3 162.5M364.5 155.2L361.5 161.7" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><path d="M405.9 166.6L405.1 164.9M408.6 165.8L407.5 163.3M411.4 165L409.9 161.6M414.2 164.2L412.3 160M417 163.4L414.7 158.4M419.7 162.5L417.1 156.8M422.5 161.7L419.5 155.2" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><path d="M380.9 176.5L361 180.6L363.7 187.3Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="0.6" stroke-linejoin="round"/><path d="M403.1 176.5L420.3 187.3L423 180.6Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="0.6" stroke-linejoin="round"/><text x="392" y="216" text-anchor="middle" font-size="12.5" fill="var(--muted)">224 pm</text><text x="392" y="236" text-anchor="middle" font-size="12.5" fill="var(--muted)">Cl eclipsed</text></svg>
+
+## And with more electrons?
+- They fill δ^{∗}, then π^{∗} → order falls
+| Complex | Electrons | Bond order |
+|---|---|---|
+| {[Mo2(O2CCH3)4]}, {Mo^2+} | 4 + 4 = 8 | 4 (209 pm) |
+| {[Re2Cl4(PR3)4]}, {Re^2+} | 5 + 5 = 10 | (8 − 2)/2 = 3 |
+| {[Rh2(O2CCH3)4]}, {Rh^2+} | 7 + 7 = 14 | (8 − 6)/2 = 1 |
+- 10 electrons: no net δ → ligands can turn ({[Os2Cl8]^2-})
+
+## What shape has a cluster?
+- **Cluster**: three or more metals. More electrons → fewer bonds, more open
+!copy Electrons = 18 × metals − 2 × edges
+| Metals | Shape: electrons |
+|---|---|
+| 3 | Triangle 48 |
+| 4 | Tetrahedron 60, square 64 |
+| 5 | Trigonal bipyramid 72, square pyramid 74 |
+| 6 | Octahedron 86, trigonal prism 90 |
+- Exception: octahedron (formula 84). Above 4–5 metals: Wade’s rules, fragment for BH
+- Atom inside gives all its electrons: {[Ru6C(CO)17]} 48 + 4 + 34 = 86
+- Down the d block orbitals reach further → stronger M–M → clusters: Ru, Os, Rh, Ir
+
+## What does isolobal mean?
+- **Isolobal**: same kind of frontier orbitals → replace each other
+- One orbital, one electron: {CH3}, {Mn(CO)5}. Two orbitals, two electrons: {CH2}, {Fe(CO)4}
+
+## Don't mix up
+- Bridging CO: 2 electrons in all, not 4
+- More than eight d electrons: order falls, not rises
+- {[Re2Cl8]^2-}: Re +3 → d^4, not d^3
+
+!sum Missing electrons become M–M bonds; two d^4 metals make four bonds, and δ keeps the ligands eclipsed.
+
+# The basic steps | Weller 24.21–24.25 · five moves that explain nearly everything
+
+## Which steps are there?
+!copy
+| Step | Electrons | State | Needs |
+|---|---|---|---|
+| Ligand leaves / binds | −2 / +2 | 0 | Free place to bind |
+| Oxidative addition | +2 | +2 | Electron-rich metal, free place |
+| Reductive elimination | −2 | −2 | Two groups *cis* |
+| Migratory insertion | −2 | 0 | Two ligands *cis* |
+| β-Hydride elimination | +2 | 0 | Empty place, β-H |
+| σ-Bond metathesis | 0 | 0 | Often d^0 |
+
+## How does A–B add to a metal?
+- **Oxidative addition**: A–B splits, metal gives 2 electrons → state +2, coordination number +2
+- Typical: d^8 with 16 or d^{10} with 14 electrons. 18: no room
+- Vaska’s complex: Ir +1 → +3, 16 → 18
+<svg xmlns="http://www.w3.org/2000/svg" width="330" height="130" viewBox="0 0 330 130" role="img" aria-label="Hydrogen adds to Vaska's complex; the two hydrogen atoms end up cis" font-size="14" fill="var(--ink)">
+<text x="65" y="70" text-anchor="middle">Ir</text>
+<path d="M65 54L65 32" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="65" y="26" text-anchor="middle">PPh<tspan dy="0.28em" font-size="75%">3</tspan></text>
+<path d="M65 76L65 100" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="65" y="116" text-anchor="middle">PPh<tspan dy="0.28em" font-size="75%">3</tspan></text>
+<path d="M55 65L33 65" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="22" y="70" text-anchor="middle">Cl</text>
+<path d="M75 65L95 65" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="108" y="70" text-anchor="middle">CO</text>
+<path d="M140 65L189 65" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M196 65L188 68.4L188 61.6Z" fill="var(--ink)"/>
+<text x="168" y="56" text-anchor="middle">H<tspan dy="0.28em" font-size="75%">2</tspan></text>
+<text x="260" y="70" text-anchor="middle">Ir</text>
+<path d="M260 54L260 32" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="260" y="26" text-anchor="middle">PPh<tspan dy="0.28em" font-size="75%">3</tspan></text>
+<path d="M260 76L260 100" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="260" y="116" text-anchor="middle">PPh<tspan dy="0.28em" font-size="75%">3</tspan></text>
+<path d="M245.8 56.1L244.6 58.3" fill="none" stroke="var(--ink)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M241.3 52.9L239.5 55.9" fill="none" stroke="var(--ink)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M236.7 49.7L234.5 53.5" fill="none" stroke="var(--ink)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M232.2 46.5L229.4 51.1" fill="none" stroke="var(--ink)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M227.6 43.2L224.4 48.8" fill="none" stroke="var(--ink)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="211" y="48" text-anchor="middle">OC</text>
+<path d="M250 70L226.4 81.5L229.6 86.5Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="217" y="94" text-anchor="middle">Cl</text>
+<path d="M275.4 58.3L274.2 56.1" fill="none" stroke="var(--ink)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M280.5 55.9L278.7 52.9" fill="none" stroke="var(--ink)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M285.5 53.5L283.3 49.7" fill="none" stroke="var(--ink)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M290.6 51.1L287.8 46.5" fill="none" stroke="var(--ink)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M295.6 48.8L292.4 43.2" fill="none" stroke="var(--ink)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="304" y="48" fill="var(--move)" text-anchor="middle">H</text>
+<path d="M270 70L290.4 86.5L293.6 81.5Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="303" y="94" fill="var(--move)" text-anchor="middle">H</text>
+</svg>
+
+- {H2} in one step → H atoms *cis*. {CH3I} often in two, like S_N2 with the metal as nucleophile → *trans* possible
+
+## And how does the product leave?
+- **Reductive elimination**: two *cis* groups join → new C–C or C–H bond
+- Faster: bulky ligands, electron-poor metal
+- Groups *trans* → must rearrange first. Chelating diphosphine with large bite angle forces them *cis* and close
+
+## Who moves in an insertion?
+- **Migratory insertion**: {CH3} moves to a *bound* CO, not CO to {CH3}
+- Proof: labeled {^{13}CO} fills the empty place, *cis* to acetyl, never inside it
+<svg xmlns="http://www.w3.org/2000/svg" width="430" height="100" viewBox="0 0 430 100" role="img" aria-label="Methyl moves to a bound CO, and labeled CO fills the empty place" font-size="14" fill="var(--ink)">
+<text x="32" y="80" text-anchor="middle">(OC)<tspan dy="0.28em" font-size="75%">4</tspan><tspan dy="-0.21em">Mn</tspan></text>
+<path d="M50 64L50 42" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="54" y="34" fill="var(--kaki)" text-anchor="middle">CH<tspan dy="0.28em" font-size="75%">3</tspan></text>
+<path d="M64 75L78 75" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="91" y="80" text-anchor="middle">CO</text>
+<path d="M 55 53 C 74 42 88 48 88 60" fill="none" stroke="var(--arrow)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M88 66L84.5 58L91.5 58Z" fill="var(--arrow)" stroke="var(--arrow)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M108 75L127 75" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M134 75L126 78.4L126 71.6Z" fill="var(--ink)"/>
+<text x="172" y="80" text-anchor="middle">(OC)<tspan dy="0.28em" font-size="75%">4</tspan><tspan dy="-0.21em">Mn</tspan></text>
+<path d="M190 64L190 48" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="190" cy="37" r="9" fill="none" stroke="var(--muted)" stroke-width="1.1" stroke-dasharray="3 3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M204 75L217 75" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="224" y="80" text-anchor="middle">C</text>
+<path d="M222 64L222 47" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M226 64L226 47" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="224" y="41" text-anchor="middle">O</text>
+<path d="M231 75L242 75" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="257" y="80" fill="var(--kaki)" text-anchor="middle">CH<tspan dy="0.28em" font-size="75%">3</tspan></text>
+<path d="M276 75L309 75" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M316 75L308 78.4L308 71.6Z" fill="var(--ink)"/>
+<text x="296" y="65" fill="var(--move)" text-anchor="middle"><tspan dy="-0.50em" font-size="75%">13</tspan><tspan dy="0.38em">CO</tspan></text>
+<text x="353" y="80" text-anchor="middle">(OC)<tspan dy="0.28em" font-size="75%">4</tspan><tspan dy="-0.21em">Mn</tspan></text>
+<path d="M371 64L371 44" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="377" y="36" fill="var(--move)" text-anchor="middle"><tspan dy="-0.50em" font-size="75%">13</tspan><tspan dy="0.38em">CO</tspan></text>
+<path d="M385 75L398 75" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="412" y="80" text-anchor="middle">Ac</text>
+</svg>
+
+- Moving carbon keeps its configuration. Alkene into M–H: both add *syn* → alkyl
+- Reverse, **extrusion**, on heating: *terminal* CO leaves, {CH3} moves back
+
+## When does an alkyl fall apart?
+- **β-Hydride elimination**: H of the second carbon goes to M, alkene leaves
+!copy Needs: β-H + empty *cis* place + M–C–C–H in one plane (*syn*)
+<svg xmlns="http://www.w3.org/2000/svg" width="330" height="105" viewBox="0 0 330 105" role="img" aria-label="A hydrogen atom on the beta carbon moves to the empty place on the metal, and the alkene comes free" font-size="14" fill="var(--ink)">
+<text x="50" y="85" text-anchor="middle">M</text>
+<path d="M60 80L92 80" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="104" y="85" text-anchor="middle">C<tspan dy="0.28em" font-size="75%">α</tspan></text>
+<path d="M104 68L98 46" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="97" y="40" text-anchor="middle">C<tspan dy="0.28em" font-size="75%">β</tspan></text>
+<path d="M84 36L66 36" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="57" y="41" fill="var(--kaki)" text-anchor="middle">H</text>
+<circle cx="50" cy="60" r="9" fill="none" stroke="var(--muted)" stroke-width="1.1" stroke-dasharray="3 3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="4" y="18" fill="var(--muted)">Empty place</text>
+<path d="M34 24L45 50" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M135 60L171 60" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M178 60L170 63.4L170 56.6Z" fill="var(--ink)"/>
+<text x="210" y="78" text-anchor="middle">M</text>
+<path d="M210 62L210 42" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="210" y="36" fill="var(--kaki)" text-anchor="middle">H</text>
+<path d="M221 73L252 73" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M259 58L259 86" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M263 58L263 86" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="261" y="53" text-anchor="middle">C</text>
+<text x="261" y="101" text-anchor="middle">C</text>
+</svg>
+
+- Stable without β-H: {CH3}, {CH2Ph}, {CH2C(CH3)3}, {CH2Si(CH3)3}
+- Stable without a place: 18 electrons, or chelate blocks it. No plane: metallacyclopentane
+
+## Is it safe without β-H?
+- **α-Elimination**: H of the first carbon leaves → carbene M=CHR. Crowded Ta neopentyls: one takes α-H from its neighbor, leaves as alkane → {(t-BuCH2)3Ta=CH(t-Bu)}
+- **Cyclometallation**: oxidative addition of a γ or δ C–H of its own ligand → ring. Hot {[IrCl(PPh3)3]}: *ortho* C–H of a phenyl
+
+## What can a d^0 metal do?
+- No electrons to give → no oxidative addition
+- **σ-Bond metathesis**: square of four atoms, two σ bonds swap in one step, state unchanged
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="95" viewBox="0 0 400 95" role="img" aria-label="Four atoms in a square: the two sigma bonds change partners" font-size="14" fill="var(--ink)">
+<text x="48" y="52" text-anchor="middle">Cp<tspan dy="0.28em" font-size="75%">2</tspan><tspan dy="-0.21em">Lu–CH</tspan><tspan dy="0.28em" font-size="75%">3</tspan></text>
+<text x="48" y="72" fill="var(--kaki)" text-anchor="middle">+ H–H</text>
+<path d="M104 48L127 48" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M134 48L126 51.4L126 44.6Z" fill="var(--ink)"/>
+<text x="172" y="30" text-anchor="middle">Cp<tspan dy="0.28em" font-size="75%">2</tspan><tspan dy="-0.21em">Lu</tspan></text>
+<path d="M196 25L232 25" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="248" y="30" text-anchor="middle">CH<tspan dy="0.28em" font-size="75%">3</tspan></text>
+<path d="M180 38L180 64" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M244 38L244 64" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="180" y="80" fill="var(--kaki)" text-anchor="middle">H</text>
+<text x="244" y="80" fill="var(--kaki)" text-anchor="middle">H</text>
+<path d="M190 75L234 75" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="274" y="20" text-anchor="middle">‡</text>
+<path d="M286 48L309 48" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M316 48L308 51.4L308 44.6Z" fill="var(--ink)"/>
+<text x="358" y="52" text-anchor="middle">Cp<tspan dy="0.28em" font-size="75%">2</tspan><tspan dy="-0.21em">Lu–H</tspan></text>
+<text x="358" y="72" text-anchor="middle">+ CH<tspan dy="0.28em" font-size="75%">4</tspan></text>
+</svg>
+
+## Don't mix up
+- Oxidative addition: more electrons *around* the metal, but higher oxidation *state*
+- β-H alone is not enough: place and plane too
+- Alkene insertion and β-elimination are the same step, forward and back
+
+!sum Electron count and oxidation state before and after tell which step it was.
+
+# Catalytic cycles | Weller 2.15, 31.1–31.14 · putting the steps together
+
+## How do I read a catalytic cycle?
+- Catalyst = another way with lower barriers, comes back unchanged → circle
+!copy Count electrons at each station (14, 16, 18) → name each step → in and out = overall reaction
+- **Turnover number**: molecules per catalyst before it dies. **Turnover frequency**: per second
+
+## How does Wilkinson’s catalyst add {H2}?
+- {[RhCl(PPh3)3]}, room temperature, 1 bar. L = {PPh3}
+1. L leaves → 14 electrons, very reactive
+2. Oxidative addition of {H2}: Rh(I) → Rh(III)
+3. Alkene binds
+4. Insertion into Rh–H, slow → alkyl
+5. Reductive elimination → alkane
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="205" viewBox="0 0 390 205" role="img" aria-label="Cycle of hydrogenation with Wilkinson's catalyst" font-size="14" fill="var(--ink)">
+<text x="70" y="80" text-anchor="middle">RhClL<tspan dy="0.28em" font-size="75%">2</tspan></text>
+<text x="70" y="96" fill="var(--arrow)" text-anchor="middle" font-size="11">14</text>
+<text x="300" y="80" text-anchor="middle">RhCl(H)<tspan dy="0.28em" font-size="75%">2</tspan><tspan dy="-0.21em">L</tspan><tspan dy="0.28em" font-size="75%">2</tspan></text>
+<text x="300" y="96" fill="var(--arrow)" text-anchor="middle" font-size="11">16</text>
+<text x="300" y="170" text-anchor="middle">RhCl(H)<tspan dy="0.28em" font-size="75%">2</tspan><tspan dy="-0.21em">(alkene)L</tspan><tspan dy="0.28em" font-size="75%">2</tspan></text>
+<text x="300" y="186" fill="var(--arrow)" text-anchor="middle" font-size="11">18</text>
+<text x="70" y="170" text-anchor="middle">RhCl(H)(alkyl)L<tspan dy="0.28em" font-size="75%">2</tspan></text>
+<text x="70" y="186" fill="var(--arrow)" text-anchor="middle" font-size="11">16</text>
+<path d="M106 78L243 78" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M250 78L242 81.4L242 74.6Z" fill="var(--move)"/>
+<path d="M300 105L300 144" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M300 151L296.6 143L303.4 143Z" fill="var(--move)"/>
+<path d="M222 168L143 168" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M136 168L144 164.6L144 171.4Z" fill="var(--move)"/>
+<path d="M70 151L70 112" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M70 105L73.4 113L66.6 113Z" fill="var(--move)"/>
+<text x="178" y="68" text-anchor="middle">2 H<tspan dy="0.28em" font-size="75%">2</tspan></text>
+<text x="291" y="131" fill="var(--ink)" text-anchor="end">3 Alkene</text>
+<text x="179" y="158" text-anchor="middle">4</text>
+<text x="79" y="131" fill="var(--ink)">5 Alkane</text>
+<text x="70" y="18" text-anchor="middle">RhClL<tspan dy="0.28em" font-size="75%">3</tspan></text>
+<text x="108" y="18" fill="var(--arrow)" text-anchor="middle" font-size="11">16</text>
+<path d="M70 26L70 55" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M70 62L66.6 54L73.4 54Z" fill="var(--ink)"/>
+<text x="79" y="48" fill="var(--ink)">1 −L</text>
+</svg>
+
+- Both H *syn*. Bulky L → alkenes with few, small groups fast, tetrasubstituted hardly at all
+- Chiral diphosphine → one mirror image in large excess (L-DOPA)
+- Vaska’s complex is poor: 18 with {H2}, strong 5d bonds → no place for alkene
+
+## Methanol + CO → acetic acid?
+- **Monsanto process**. First methanol + HI -> {CH3I}
+1. Oxidative addition of {CH3I}, slow
+2. Migratory insertion: {CH3} to CO
+3. CO binds
+4. Reductive elimination of {CH3COI}
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="150" viewBox="0 0 400 150" role="img" aria-label="Cycle of the Monsanto process" font-size="14" fill="var(--ink)">
+<text x="80" y="30" text-anchor="middle">[RhI<tspan dy="0.28em" font-size="75%">2</tspan><tspan dy="-0.21em">(CO)</tspan><tspan dy="0.28em" font-size="75%">2</tspan><tspan dy="-0.21em">]</tspan><tspan dy="-0.50em" font-size="75%">−</tspan></text>
+<text x="80" y="46" fill="var(--arrow)" text-anchor="middle" font-size="11">16, Rh(I)</text>
+<text x="310" y="30" text-anchor="middle">[Rh(CH<tspan dy="0.28em" font-size="75%">3</tspan><tspan dy="-0.21em">)I</tspan><tspan dy="0.28em" font-size="75%">3</tspan><tspan dy="-0.21em">(CO)</tspan><tspan dy="0.28em" font-size="75%">2</tspan><tspan dy="-0.21em">]</tspan><tspan dy="-0.50em" font-size="75%">−</tspan></text>
+<text x="310" y="46" fill="var(--arrow)" text-anchor="middle" font-size="11">18, Rh(III)</text>
+<text x="310" y="120" text-anchor="middle">[Rh(COCH<tspan dy="0.28em" font-size="75%">3</tspan><tspan dy="-0.21em">)I</tspan><tspan dy="0.28em" font-size="75%">3</tspan><tspan dy="-0.21em">(CO)]</tspan><tspan dy="-0.50em" font-size="75%">−</tspan></text>
+<text x="310" y="136" fill="var(--arrow)" text-anchor="middle" font-size="11">16, Rh(III)</text>
+<text x="80" y="120" text-anchor="middle">[Rh(COCH<tspan dy="0.28em" font-size="75%">3</tspan><tspan dy="-0.21em">)I</tspan><tspan dy="0.28em" font-size="75%">3</tspan><tspan dy="-0.21em">(CO)</tspan><tspan dy="0.28em" font-size="75%">2</tspan><tspan dy="-0.21em">]</tspan><tspan dy="-0.50em" font-size="75%">−</tspan></text>
+<text x="80" y="136" fill="var(--arrow)" text-anchor="middle" font-size="11">18, Rh(III)</text>
+<path d="M132 28L231 28" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M238 28L230 31.4L230 24.6Z" fill="var(--move)"/>
+<path d="M310 55L310 94" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M310 101L306.6 93L313.4 93Z" fill="var(--move)"/>
+<path d="M234 118L167 118" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M160 118L168 114.6L168 121.4Z" fill="var(--move)"/>
+<path d="M80 101L80 62" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M80 55L83.4 63L76.6 63Z" fill="var(--move)"/>
+<text x="185" y="18" text-anchor="middle">1 CH<tspan dy="0.28em" font-size="75%">3</tspan><tspan dy="-0.21em">I</tspan></text>
+<text x="301" y="81" fill="var(--ink)" text-anchor="end">2</text>
+<text x="197" y="108" text-anchor="middle">3 CO</text>
+<text x="89" y="81" fill="var(--ink)">4 CH<tspan dy="0.28em" font-size="75%">3</tspan><tspan dy="-0.21em">COI</tspan></text>
+</svg>
+
+- {CH3COI} + water -> acetic acid + HI
+- Rate = k [Rh][{CH3I}]. CO enters after the slow step → no effect
+
+## How does Pd join two carbons?
+- **Cross-coupling**: Ar–X + R–M′ → Ar–R
+1. Oxidative addition: Pd 0 → +2
+2. **Transmetallation**: R moves from M′ to Pd, state and count stay
+3. Reductive elimination: back to Pd(0)
+- M′ = B **Suzuki**, Zn **Negishi**, Sn **Stille**, Mg **Kumada**
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="150" viewBox="0 0 300 150" role="img" aria-label="Cycle of palladium cross-coupling" font-size="14" fill="var(--ink)">
+<text x="150" y="24" text-anchor="middle">L<tspan dy="0.28em" font-size="75%">2</tspan><tspan dy="-0.21em">Pd</tspan></text>
+<text x="150" y="40" fill="var(--arrow)" text-anchor="middle" font-size="11">14, Pd(0)</text>
+<text x="55" y="120" text-anchor="middle">L<tspan dy="0.28em" font-size="75%">2</tspan><tspan dy="-0.21em">Pd(Ar)(R)</tspan></text>
+<text x="55" y="136" fill="var(--arrow)" text-anchor="middle" font-size="11">16, Pd(II)</text>
+<text x="245" y="120" text-anchor="middle">L<tspan dy="0.28em" font-size="75%">2</tspan><tspan dy="-0.21em">Pd(Ar)(X)</tspan></text>
+<text x="245" y="136" fill="var(--arrow)" text-anchor="middle" font-size="11">16, Pd(II)</text>
+<path d="M180 36L231.5 96.7" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M236 102L228.2 98.1L233.4 93.7Z" fill="var(--move)"/>
+<text x="218" y="62" fill="var(--ink)">1 Ar–X</text>
+<path d="M196 116L111 116" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M104 116L112 112.6L112 119.4Z" fill="var(--move)"/>
+<text x="150" y="106" text-anchor="middle">2 R–M′</text>
+<text x="150" y="134" text-anchor="middle">− M′X</text>
+<path d="M64 102L115.5 41.3" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M120 36L117.4 44.3L112.2 39.9Z" fill="var(--move)"/>
+<text x="82" y="62" fill="var(--ink)" text-anchor="end">3 Ar–R</text>
+</svg>
+
+- **Heck**: alkene instead of R–M′ → insertion, then β-hydride elimination
+- Ethyl bromide: β-hydride elimination → ethene. Remedy: no β-H, or ligands that block the place
+
+## How does ethene become ethanal?
+- **Wacker process**: on {Pd^2+} ethene is electron-poor → water can attack
+1. Ethene binds
+2. Water attacks from outside, away from Pd
+3. H moves: β-hydride elimination, then back to the *other* C
+4. Ethanal leaves, two electrons stay on Pd(0)
+5. {CuCl2} takes them, then {O2}: 2 CuCl + 2 HCl + ½ {O2} -> 2 {CuCl2} + {H2O}
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="150" viewBox="0 0 400 150" role="img" aria-label="Cycle of the Wacker process" font-size="14" fill="var(--ink)">
+<text x="40" y="40" text-anchor="middle">Pd<tspan dy="-0.50em" font-size="75%">2+</tspan></text>
+<path d="M64 36L105 36" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M112 36L104 39.4L104 32.6Z" fill="var(--move)"/>
+<text x="88" y="26" text-anchor="middle">1 C<tspan dy="0.28em" font-size="75%">2</tspan><tspan dy="-0.21em">H</tspan><tspan dy="0.28em" font-size="75%">4</tspan></text>
+<text x="158" y="40" text-anchor="middle">Pd<tspan dy="-0.50em" font-size="75%">2+</tspan><tspan dy="0.38em">(C</tspan><tspan dy="0.28em" font-size="75%">2</tspan><tspan dy="-0.21em">H</tspan><tspan dy="0.28em" font-size="75%">4</tspan><tspan dy="-0.21em">)</tspan></text>
+<path d="M204 36L261 36" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M268 36L260 39.4L260 32.6Z" fill="var(--move)"/>
+<text x="236" y="26" text-anchor="middle">2 H<tspan dy="0.28em" font-size="75%">2</tspan><tspan dy="-0.21em">O</tspan></text>
+<text x="236" y="54" text-anchor="middle">− H<tspan dy="-0.50em" font-size="75%">+</tspan></text>
+<text x="325" y="40" text-anchor="middle">Pd–CH<tspan dy="0.28em" font-size="75%">2</tspan><tspan dy="-0.21em">CH</tspan><tspan dy="0.28em" font-size="75%">2</tspan><tspan dy="-0.21em">OH</tspan></text>
+<path d="M325 50L325 97" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M325 104L321.6 96L328.4 96Z" fill="var(--move)"/>
+<text x="316" y="82" fill="var(--ink)" text-anchor="end">3</text>
+<text x="325" y="124" text-anchor="middle">Pd–CH(CH<tspan dy="0.28em" font-size="75%">3</tspan><tspan dy="-0.21em">)OH</tspan></text>
+<path d="M268 120L69 120" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M62 120L70 116.6L70 123.4Z" fill="var(--move)"/>
+<text x="165" y="110" text-anchor="middle">4 CH<tspan dy="0.28em" font-size="75%">3</tspan><tspan dy="-0.21em">CHO</tspan></text>
+<text x="165" y="138" text-anchor="middle">− H<tspan dy="-0.50em" font-size="75%">+</tspan></text>
+<text x="40" y="124" text-anchor="middle">Pd<tspan dy="-0.50em" font-size="75%">0</tspan></text>
+<path d="M40 104L40 57" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M40 50L43.4 58L36.6 58Z" fill="var(--move)"/>
+<text x="50" y="82" fill="var(--ink)">5: 2 CuCl<tspan dy="0.28em" font-size="75%">2</tspan><tspan dy="-0.21em"> → 2 CuCl</tspan></text>
+</svg>
+
+!eq {C2H4} + ½ {O2} -> {CH3CHO}
+- Not Pt: exchanges ligands too slowly, Pt(0) harder to oxidize
+
+## Why use a solid?
+- Easy to separate. **Chemisorption** = binding to surface, then react, leave
+- Tiny particles on porous {Al2O3} or {SiO2} → much surface
+- Too weak: not activated. Too strong: place blocked. Middle and end of the d block often fit
+- **Poison** binds harder than the reactants: CO, S compounds on Pt
+- {NH3} on Fe: splitting {N2} is slow, then H added one by one
+
+## Which three more cycles?
+Hydroformylation :: Alkene + CO + {H2} -> aldehyde (ethene → propanal), {[CoH(CO)4]} or Rh phosphine
+Its steps :: Alkene binds, inserts into M–H, CO binds, alkyl moves to CO, {H2} adds, aldehyde leaves
+Alkene metathesis :: Alkenes trade halves: M=C (Grubbs) + C=C → **metallacyclobutane** → opens the other way
+Ziegler–Natta :: Alkene inserts into Ti–C or Zr–C again and again → long chain. d^0: no back-bonding → easy
+### Example: 3 {C2H2} -> benzene on CpCo
+- {[CpCo(CO)2]} loses 2 CO, binds two alkynes (Co(I), 18) → **oxidative coupling**: ring of five (Co(III), 16)
+- Third alkyne binds (18), joins the ring → reductive elimination, Co(I), benzene leaves
+
+## Don't mix up
+- Compound in the bottle: often only the precursor
+- Very stable intermediate: a trap, the cycle gets stuck
+- Catalyst: both directions faster, equilibrium unchanged
+
+!sum A free place, a few basic steps in a circle, and the catalyst is back.
+
+# Names, dienes, and weak guests | Weller 24.4, 24.8, 24.10–24.17 · the rest of the ligands
+
+## How do I read a name?
+- Ligands in alphabetical order, metal, oxidation number. **η^n**: **hapticity**. μ: bridge, so di-μ-carbonyl = two bridging CO
+### Example: Tricarbonyl(η^{5}-cyclopentadienyl)methyltungsten(II)
+- W +2, {Cp-}, {CH3-} → neutral {[W(η^{5}-C5H5)(CH3)(CO)3]}: 6 + 5 + 1 + 6 = 18
+
+## What do M–C single bonds share?
+- Alkyl, aryl, alkenyl, alkynyl: one C, one σ bond, one electron → X
+- Made from halide + RLi or Grignard: {[PtCl2(PR3)2]} + 2 {CH3Li} -> {[Pt(CH3)2(PR3)2]} + 2 LiCl
+- Lasting: no β-H, so methyl, benzyl, neopentyl, phenyl
+- Size protects too: {[Ti(CH3)4]} decomposes in the cold, {[Ti(CH2C(CH3)3)4]} melts near 100 °C, wrapped by its ligands
+- Alkynyl looks like CO but takes hardly any electrons back → C≡C stretch nearly unchanged
+
+## What is cod good for?
+- **cod**, 1,5-cyclooctadiene: two separate C=C, 2 + 2 electrons. Chelate → holds, but stronger ligands push it out
+!copy {[Ni(cod)2]} + 4 L -> {[NiL4]} + 2 cod
+- Solid to weigh, gives poisonous {[Ni(CO)4]} only when needed
+- {[Rh2Cl2(cod)2]} (two μ-Cl, 16 electrons) + 6 {PPh3} -> 2 {[RhCl(PPh3)3]} + 2 cod
+
+## What does a metal do to butadiene?
+- Two filled π orbitals give 4 electrons
+- LUMO takes some back: bonding in the middle, antibonding outside
+- So more back-bonding → middle shorter, outside longer → nearly equal (pm)
+<svg xmlns="http://www.w3.org/2000/svg" width="340" height="105" viewBox="0 0 340 105" role="img" aria-label="Butadiene free and on iron, with its bond lengths" font-size="14" fill="var(--ink)">
+<path d="M20 62L45 36" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M26 65L49 41" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M45 36L85 36" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M85 36L110 62" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M81 41L104 65" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="20" y="42" fill="var(--kaki)" text-anchor="middle">134</text>
+<text x="65" y="26" fill="var(--kaki)" text-anchor="middle">147</text>
+<text x="112" y="42" fill="var(--kaki)" text-anchor="middle">134</text>
+<path d="M145 50L185 50" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M192 50L184 53.4L184 46.6Z" fill="var(--ink)"/>
+<path d="M222 62L247 36" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M247 36L287 36" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M287 36L312 62" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 230 64 L 250 43 L 284 43 L 304 64" fill="none" stroke="var(--arrow)" stroke-width="1.3" stroke-dasharray="4 3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="222" y="42" fill="var(--move)" text-anchor="middle">142</text>
+<text x="267" y="26" fill="var(--move)" text-anchor="middle">140</text>
+<text x="314" y="42" fill="var(--move)" text-anchor="middle">142</text>
+<path d="M267 48L267 78" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="267" y="96" text-anchor="middle">Fe(CO)<tspan dy="0.28em" font-size="75%">3</tspan></text>
+</svg>
+
+## How does a metal make rings aromatic?
+| Ring | Free | On the metal |
+|---|---|---|
+| Cyclobutadiene {C4H4} | 4 π, antiaromatic, rectangle, dimerizes | {[Fe(C4H4)(CO)3]}: square, 6 π, aromatic, one {^1H} signal |
+| Cycloheptatriene {C7H8} | One {CH2} | η^6, {CH2} bent away. Take {H-} → η^{7}-{C7H7+}, flat, 6 π |
+| Cyclooctatetraene {C8H8} (cot) | 8 π | Most d metals: η^4, bent. Large metals give 2 electrons: η^{8}-{C8H8^2-}, flat, 10 π |
+- {[Mo(C7H8)(CO)3]} -> {[Mo(C7H7)(CO)3]+}: both 18. Uranocene {[U(η^{8}-C8H8)2]}
+
+## Can C–H or Xe be a ligand?
+- Empty place, nothing better → C–H σ bond gives its pair, like {H2}. Methane: moments, in the cold. First step to breaking C–H
+- **Agostic**: C–H of a ligand already bound, 2 more electrons = β-hydride elimination stopped halfway
+- Signs: H near M, odd M–C–C angle, {^1H} at high field
+- Weakest: {[W(CO)5Xe]}
+
+## How do {N2} and NO bind?
+- **{N2}**: electrons of CO, but not lopsided → gives less, takes less → only on electron-rich metals. First: {[Ru(NH3)5(N2)]^2+}, 1965
+- Much back-bonding → N–N long, second metal at the other end: first step to {NH3}
+- **NO**: one electron more than CO. Bends (about 120°, lone pair on N) → frees 2 electrons → room for a ligand
+
+<svg xmlns="http://www.w3.org/2000/svg" width="436" height="176" viewBox="0 0 436 176" role="img" aria-label="Three ways of binding. Dinitrogen binds end-on like carbon monoxide but weakly. Nitrogen monoxide binds straight as NO plus or bent as NO minus" font-size="13.5" fill="var(--ink)"><text x="30" y="70" text-anchor="middle" font-size="16" font-weight="700">M</text><path d="M40 64L62 64" fill="none" stroke="var(--ink)" stroke-width="1.8"/><text x="72" y="70" text-anchor="middle" font-size="16" fill="var(--arrow)" font-weight="700">N</text><path d="M82 60L104 60" fill="none" stroke="var(--ink)" stroke-width="1.8"/><path d="M82 64L104 64" fill="none" stroke="var(--ink)" stroke-width="1.8"/><path d="M82 68L104 68" fill="none" stroke="var(--ink)" stroke-width="1.8"/><text x="114" y="70" text-anchor="middle" font-size="16" fill="var(--arrow)" font-weight="700">N</text><text x="176" y="70" text-anchor="middle" font-size="16" font-weight="700">M</text><path d="M186 64L208 64" fill="none" stroke="var(--ink)" stroke-width="1.8"/><text x="218" y="70" text-anchor="middle" font-size="16" fill="var(--move)" font-weight="700">N</text><path d="M228 60L250 60" fill="none" stroke="var(--ink)" stroke-width="1.8"/><path d="M228 64L250 64" fill="none" stroke="var(--ink)" stroke-width="1.8"/><path d="M228 68L250 68" fill="none" stroke="var(--ink)" stroke-width="1.8"/><text x="260" y="70" text-anchor="middle" font-size="16" fill="var(--move)" font-weight="700">O</text><text x="322" y="70" text-anchor="middle" font-size="16" font-weight="700">M</text><path d="M332 64L354 64" fill="none" stroke="var(--ink)" stroke-width="1.8"/><text x="364" y="70" text-anchor="middle" font-size="16" fill="var(--kaki)" font-weight="700">N</text><path d="M371.1 58L383.2 40.8" fill="none" stroke="var(--ink)" stroke-width="1.8"/><path d="M367.2 55.3L379.2 38" fill="none" stroke="var(--ink)" stroke-width="1.8"/><text x="386.9" y="36.2" text-anchor="middle" font-size="16" fill="var(--kaki)" font-weight="700">O</text><text x="72" y="112" text-anchor="middle" font-weight="700">N<tspan dy="3.5" font-size="10">2</tspan><tspan dy="-3.5">, 2 electrons</tspan></text><text x="72" y="131" text-anchor="middle" font-size="12.5">weaker than CO</text><text x="72" y="150" text-anchor="middle" font-size="12" fill="var(--muted)">IR 1900–2150 cm<tspan dy="-4.3" font-size="8.9">−1</tspan></text><text x="218" y="112" text-anchor="middle" font-weight="700">straight: NO<tspan dy="-4.9" font-size="10">+</tspan></text><text x="218" y="131" text-anchor="middle" font-size="12.5">NO gives 3 electrons</text><text x="218" y="150" text-anchor="middle" font-size="12" fill="var(--muted)">IR 1650–1900 cm<tspan dy="-4.3" font-size="8.9">−1</tspan></text><text x="364" y="112" text-anchor="middle" font-weight="700">bent: NO<tspan dy="-4.9" font-size="10">−</tspan></text><text x="364" y="131" text-anchor="middle" font-size="12.5">NO gives 1 electron</text><text x="364" y="150" text-anchor="middle" font-size="12" fill="var(--muted)">IR 1500–1700 cm<tspan dy="-4.3" font-size="8.9">−1</tspan></text></svg>
+
+### Example: Straight or bent? Count the rest
+- {[Co(CO)3(NO)]}: 9 + 6 = 15, 3 missing → straight, 1822 cm^{−1}
+- {[Co(NH3)5(NO)]^2+}: 9 − 2 + 10 = 17, 1 missing → bent, 119°, about 1610
+
+## Don't mix up
+- η counts neighboring atoms of a π system, κ separate donor atoms
+- NO does not always give 3: angle and IR band tell which
+- cod: separate C=C. Butadiene: conjugated, one π system
+
+!sum Metals tame unstable rings, hold even C–H and Xe, and NO bends to make room.
+</script></main></div>
+</body>
+</html>

@@ -348,7 +348,8 @@ window.CATALOG = {
           "covers": "Weller sections 7.16 and 7.17, with parts of chapters 20, 22 and 25: ligand-field splitting, the spectrochemical series, high and low spin, magnetic moments and magnetic order, tetrahedral and square-planar complexes, the Jahn–Teller effect, the orbital picture with π donors and acceptors, and the effect on radii, enthalpies and spinels, with problems in exam style.",
           "zh": "Weller 第 7.16 和 7.17 节，加上第 20、22 和 25 章的一些部分：配体场分裂、光谱化学序列、高自旋和低自旋、磁矩和磁有序、四面体和平面四方形配合物、Jahn–Teller 效应、含 π 给体和受体的轨道图像，以及对半径、焓和尖晶石的影响，附考试风格的题。",
           "topics": ["crystal field", "ligand field", "octahedral splitting", "spectrochemical series", "LFSE", "high spin", "low spin", "magnetic moment", "ferromagnetism", "antiferromagnetism", "superexchange", "spin crossover", "tetrahedral", "square planar", "Jahn–Teller effect", "π donors", "π acceptors", "hydration enthalpy", "spinels", "晶体场", "配体场", "高自旋", "低自旋", "磁矩", "姜泰勒效应"],
-          "updated": "2026-12-23"
+          "updated": "2026-12-23",
+          "notebook": true
         },
         {
           "file": "unit10-spectra.html",
@@ -356,7 +357,8 @@ window.CATALOG = {
           "covers": "Weller chapter 22, second part: color and absorption, selection rules, term symbols, Tanabe–Sugano diagrams, the parameters Δ and B, charge transfer, light emission, and the sharp lines of the lanthanides, with problems in exam style.",
           "zh": "Weller 第 22 章第二部分：颜色和吸收、选律、谱项符号、Tanabe–Sugano 图、参数 Δ 和 B、电荷转移、发光，以及镧系元素的尖锐谱线，附考试风格的题。",
           "topics": ["color of complexes", "complementary colors", "selection rules", "Laporte rule", "spin rule", "term symbols", "Hund's rules", "Orgel diagram", "Tanabe–Sugano diagram", "Racah parameter", "nephelauxetic effect", "charge transfer", "LMCT", "MLCT", "luminescence", "lanthanides", "Hund's third rule", "ruby", "光谱", "颜色", "谱项", "选律", "电荷转移"],
-          "updated": "2026-12-23"
+          "updated": "2026-12-23",
+          "notebook": true
         },
         {
           "file": "unit11-reactions.html",
@@ -364,7 +366,8 @@ window.CATALOG = {
           "covers": "Weller chapter 23: labile and inert complexes, associative, dissociative and interchange mechanisms, substitution at square-planar and octahedral complexes, the trans effect, base hydrolysis, electron transfer, and reactions started by light, with problems in exam style.",
           "zh": "Weller 第 23 章：活泼和惰性的配合物，缔合、解离和交换机理，平面四方形和八面体配合物的取代，反位效应，碱性水解，电子转移，以及光引发的反应，附考试风格的题。",
           "topics": ["labile", "inert", "substitution mechanism", "associative", "dissociative", "interchange", "rate law", "square planar", "trans effect", "trans influence", "nucleophilicity", "cisplatin", "base hydrolysis", "inner sphere", "outer sphere", "Marcus theory", "photochemistry", "quantum yield", "PtPOP", "反应机理", "配体取代", "反位效应", "电子转移"],
-          "updated": "2026-12-23"
+          "updated": "2026-12-23",
+          "notebook": true
         },
         {
           "file": "unit12-organometallics.html",
@@ -372,7 +375,8 @@ window.CATALOG = {
           "covers": "Weller chapter 24, with parts of chapter 31: counting to 18 electrons, metal carbonyls and back-bonding, alkenes, hydrogen, phosphines, carbenes, allyl and Cp, metal–metal bonds and clusters, the basic reaction steps, catalytic cycles, and dienes, agostic hydrogens, dinitrogen and nitrosyl ligands, with problems in exam style.",
           "zh": "Weller 第 24 章和第 31 章的一些部分：数到 18 个电子、金属羰基化合物和反馈键、烯烃、氢、膦、卡宾、烯丙基和 Cp、金属–金属键和簇、基本反应步骤、催化循环，以及二烯、抓氢作用、双氮和亚硝酰配体，附考试风格的题。",
           "topics": ["18-electron rule", "L and X ligands", "hapticity", "metal carbonyls", "back-bonding", "infrared of CO", "ferrocene", "allyl", "indenyl effect", "carbenes", "metal–metal bonds", "quadruple bond", "clusters", "isolobal", "oxidative addition", "reductive elimination", "migratory insertion", "β-hydride elimination", "σ-bond metathesis", "cyclometallation", "Wilkinson catalyst", "Monsanto process", "Wacker process", "cross-coupling", "heterogeneous catalysis", "cyclooctadiene", "butadiene", "cyclobutadiene", "agostic", "dinitrogen complex", "nitrosyl", "有机金属", "十八电子规则", "反馈键", "催化循环"],
-          "updated": "2026-12-23"
+          "updated": "2026-12-23",
+          "notebook": true
         },
         {
           "file": "unit13-techniques.html",
@@ -380,7 +384,8 @@ window.CATALOG = {
           "covers": "Weller chapter 8: X-ray and neutron diffraction, UV–visible, infrared and Raman spectroscopy, NMR, EPR and Mössbauer spectroscopy, photoelectron and X-ray absorption spectroscopy, mass spectrometry, elemental and thermal analysis, magnetometry, cyclic voltammetry and microscopy, with problems in exam style.",
           "zh": "Weller 第 8 章：X 射线和中子衍射，紫外–可见、红外和拉曼光谱，NMR、EPR 和穆斯堡尔谱，光电子能谱和 X 射线吸收谱，质谱，元素分析和热分析，磁测量，循环伏安法和显微镜，附考试风格的题。",
           "topics": ["powder diffraction", "single-crystal diffraction", "Bragg equation", "neutron diffraction", "UV–vis", "isosbestic point", "infrared", "Raman", "mutual exclusion", "NMR", "coupling", "satellites", "fluxional", "EPR", "hyperfine", "Mössbauer", "photoelectron spectroscopy", "XPS", "XANES", "EXAFS", "XRF", "mass spectrometry", "isotope pattern", "TGA", "DSC", "SQUID", "cyclic voltammetry", "SEM", "TEM", "STM", "AFM", "表征方法", "衍射", "核磁共振", "穆斯堡尔谱", "循环伏安"],
-          "updated": "2026-12-23"
+          "updated": "2026-12-28",
+          "notebook": true
         },
         {
           "file": "unit14-hydrogen-s-block.html",
@@ -388,7 +393,8 @@ window.CATALOG = {
           "covers": "Weller chapters 11 to 13 in detail: isotopes, the making of hydrogen, homolytic and heterolytic splitting, stability of hydrides, hydrido and dihydrogen complexes, extraction and compounds of the alkali metals, liquid ammonia, Zintl ions, organolithium compounds, beryllium, hardness and cement, solubility rules, Grignard reagents and low oxidation states, with problems in exam style.",
           "zh": "详讲 Weller 第 11 到 13 章：同位素、氢的制备、均裂和异裂、氢化物的稳定性、氢负离子和双氢配合物、碱金属的提取和化合物、液氨、Zintl 离子、有机锂化合物、铍、硬水和水泥、溶解度规则、Grignard 试剂和低氧化态，附考试风格的题。",
           "topics": ["hydrogen", "deuterium", "tritium", "isotope effect", "zero-point energy", "steam reforming", "green hydrogen", "hydride", "dihydrogen complex", "alkali metals", "lithium", "Downs cell", "chloralkali", "Solvay process", "superoxide", "ozonide", "liquid ammonia", "Zintl ions", "crown ether", "cryptand", "organolithium", "alkaline earth metals", "beryllium", "hard water", "lime", "cement", "gypsum", "Grignard reagent", "Schlenk equilibrium", "氢", "碱金属", "碱土金属", "同位素效应", "格氏试剂"],
-          "updated": "2026-12-23"
+          "updated": "2026-12-28",
+          "notebook": true
         },
         {
           "file": "unit15-boron-carbon-groups.html",
@@ -396,7 +402,8 @@ window.CATALOG = {
           "covers": "Weller chapters 14 and 15 in detail: diborane and its cleavage, tetrahydridoborate, boron halides, borates, boron–nitrogen compounds, borides, the reason behind Wade's rules, carboranes, aluminum to thallium, forms and compounds of carbon, pure silicon, silanes, clays, glass, silicones, and tin, lead and heavy double bonds, with problems in exam style.",
           "zh": "详讲 Weller 第 14 和 15 章：乙硼烷和它的裂解、四氢硼酸根、硼的卤化物、硼酸盐、硼氮化合物、硼化物、Wade 规则背后的原因、碳硼烷、铝到铊、碳的各种形式和化合物、纯硅、硅烷、黏土、玻璃、硅酮，以及锡、铅和重元素的双键，附考试风格的题。",
           "topics": ["boron", "diborane", "borohydride", "hydroboration", "boron trihalide", "borate", "borazine", "boron nitride", "boride", "Wade's rules", "carborane", "dicarbollide", "aluminum", "gallium", "indium", "thallium", "inert pair", "diamond", "graphite", "intercalation", "fullerene", "carbide", "cyanide", "silicon", "silane", "hydrosilylation", "clay", "mica", "glass", "silicone", "tin", "lead", "stannylene", "硼", "铝", "碳", "硅", "锡", "铅", "硅酸盐", "硼烷"],
-          "updated": "2026-12-23"
+          "updated": "2026-12-23",
+          "notebook": true
         },
         {
           "file": "unit16-nitrogen-oxygen-groups.html",
@@ -412,7 +419,8 @@ window.CATALOG = {
           "covers": "Weller chapters 18 and 19 in detail: recovery of the halogens, why fluorine is the strongest oxidant, pseudohalogens, the special effects of fluorine, fluorocarbons and ozone, interhalogens and polyiodides, halogen oxides and oxoanions with their potentials and rates, the noble gases as elements, and the chemistry of xenon, with problems in exam style.",
           "zh": "详讲 Weller 第 18 和 19 章：卤素的制取、氟为什么是最强的氧化剂、拟卤素、氟的特殊效应、碳氟化合物和臭氧、卤素互化物和多碘离子、卤素的氧化物和含氧酸根（电势和速率）、稀有气体单质，以及氙的化学，附考试风格的题。",
           "topics": ["halogen", "fluorine", "chlorine", "bromine", "iodine", "chloralkali", "pseudohalogen", "cyanogen", "thiocyanate", "hydrogen fluoride", "fluorocarbon", "CFC", "ozone layer", "PTFE", "interhalogen", "bromine trifluoride", "triiodide", "polyiodide", "chlorine dioxide", "hypochlorite", "chlorate", "perchlorate", "periodic acid", "Frost diagram", "noble gas", "helium", "radon", "xenon difluoride", "xenon hexafluoride", "xenon trioxide", "perxenate", "matrix isolation", "卤素", "氟", "氯碱工业", "臭氧层", "稀有气体", "氙"],
-          "updated": "2026-12-23"
+          "updated": "2026-12-23",
+          "notebook": true
         },
         {
           "file": "unit18-d-block-elements.html",

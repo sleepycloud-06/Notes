@@ -67,7 +67,7 @@ So the two methods complete each other. The symmetric stretch of {N2} or {O2} is
 
 ## Common confusions | why each one is tempting
 - **“Raman is just another infrared.”** The light of a Raman laser is visible. It is scattered, not absorbed.
-- **“A stronger bond always means a higher number.”** The masses count as well. H–Cl (2990) lies higher than C≡O (2143), although the triple bond is stronger.
+- **“A stronger bond always means a higher number.”** The masses count as well. H–Cl (2886) lies higher than C≡O (2143), although the triple bond is stronger.
 - **“The sample emits what it absorbed.”** Emission lies at longer wavelength.
 - **“Glass is fine for infrared cells.”** Glass and water absorb infrared light. One uses {CaF2} or CsI windows, or presses the powder on a diamond (ATR).
 
