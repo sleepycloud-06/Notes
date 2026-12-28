@@ -655,7 +655,8 @@ window.CATALOG = {
           "covers": "Geometry optimization, normal modes and imaginary vibrations, infrared spectra and scale factors, zero-point energy, enthalpy, entropy and free energy, soft vibrations, conformers, isodesmic reactions and ring strain.",
           "zh": "几何优化、简正模式和虚频、红外光谱和校正因子、零点能、焓、熵和自由能、柔软的振动、构象、等键反应和环张力。",
           "topics": ["geometry optimization", "gradient", "Hessian", "normal modes", "imaginary frequency", "scale factor", "zero-point energy", "entropy", "free energy", "standard state", "quasi-RRHO", "conformers", "Boltzmann distribution", "CREST", "isodesmic reaction", "ring strain", "几何优化", "虚频", "自由能", "构象"],
-          "updated": "2026-12-23"
+          "updated": "2026-12-23",
+          "notebook": true
         },
         {
           "file": "unit8-reactions.html",
