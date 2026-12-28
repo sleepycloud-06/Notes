@@ -709,7 +709,8 @@ window.CATALOG = {
           "covers": "From molecular orbitals to bands, Bloch's theorem, k-points, plane-wave cutoff and PAW, lattice constants and bulk modulus, band structures and the gap problem, smearing, and DFT+U.",
           "zh": "从分子轨道到能带、布洛赫定理、k 点、平面波截断能和 PAW、晶格常数和体弹模量、能带结构和带隙问题、展宽，以及 DFT+U。",
           "topics": ["band structure", "Bloch theorem", "Brillouin zone", "k-points", "plane waves", "cutoff energy", "PAW", "lattice constant", "bulk modulus", "band gap", "HSE06", "density of states", "DFT+U", "silicon", "能带", "晶格常数", "带隙"],
-          "updated": "2026-12-24"
+          "updated": "2026-12-24",
+          "notebook": true
         },
         {
           "file": "unit14-surfaces.html",
