@@ -147,7 +147,8 @@ window.CATALOG = {
           "covers": "Honors supplement to Chapter 8: which of two double bonds reacts first, directed reactions, iodolactonization, carbenes and Simmons–Smith cyclopropanation, cations that build rings, asymmetric hydroboration and the many products from boranes, Sharpless dihydroxylation, asymmetric hydrogenation, a first look at the Wacker oxidation and olefin metathesis.",
           "zh": "第 8 章的荣誉补充：两根双键哪根先反应、导向反应、碘内酯化、卡宾和 Simmons–Smith 环丙烷化、搭建环的正离子、不对称硼氢化和硼烷的多种产物、Sharpless 双羟基化、不对称氢化、初看 Wacker 氧化和烯烃复分解。",
           "topics": ["chemoselectivity", "directed epoxidation", "9-BBN", "iodolactonization", "halocyclization", "carbenes", "dichlorocarbene", "Simmons–Smith", "cyclopropanes", "polyene cyclization", "asymmetric hydroboration", "Sharpless dihydroxylation", "AD-mix", "asymmetric hydrogenation", "Wacker oxidation", "olefin metathesis", "Grubbs", "加成反应", "选择性", "卡宾", "环丙烷化", "不对称催化", "烯烃复分解", "荣誉补充"],
-          "updated": "2026-12-24"
+          "updated": "2026-12-24",
+          "notebook": true
         }
       ]
     },
@@ -284,7 +285,8 @@ window.CATALOG = {
           "covers": "Weller chapter 2: Lewis structures and shapes, hybrid orbitals, bonding and antibonding orbitals, the diagrams of {N2}, {O2}, HF, CO and other diatomic molecules, bond order, length and strength, the Ketelaar triangle, and bonds over three centers, with problems in exam style.",
           "zh": "Weller 第 2 章：Lewis 结构和形状、杂化轨道、成键和反键轨道，{N2}、{O2}、HF、CO 等双原子分子的能级图，键级、键长和键能，Ketelaar 三角形，以及三中心的键，附考试风格的题。",
           "topics": ["Lewis structures", "formal charge", "VSEPR", "valence bond theory", "hybridization", "molecular orbitals", "bonding and antibonding", "bond order", "s–p mixing", "photoelectron spectrum", "HOMO and LUMO", "carbon monoxide", "bond enthalpy", "Ketelaar triangle", "three-center bonds", "diborane", "xenon difluoride", "分子轨道", "键级", "三中心键", "前线轨道"],
-          "updated": "2026-12-23"
+          "updated": "2026-12-23",
+          "notebook": true
         },
         {
           "file": "unit3-symmetry.html",
@@ -292,7 +294,8 @@ window.CATALOG = {
           "covers": "Weller chapter 3: symmetry operations, finding the point group, polarity and chirality, character tables and reducible representations, infrared and Raman activity, all vibrations by the 3N method, carbonyl bands, projection operators, and the orbital diagrams of {H2O}, {NH3} and {BH3}, with problems in exam style.",
           "zh": "Weller 第 3 章：对称操作、确定点群、极性和手性、特征标表和可约表示、红外和拉曼活性、用 3N 法求全部振动、羰基谱带、投影算符，以及 {H2O}、{NH3} 和 {BH3} 的轨道图，附考试风格的题。",
           "topics": ["symmetry operations", "point groups", "decision tree", "polarity", "chirality", "character tables", "reducible representations", "IR and Raman activity", "mutual exclusion", "3N method", "projection operator", "CO stretching bands", "SALCs", "orbital diagram of water", "vibrations as SALCs", "对称性", "点群", "特征标表", "红外", "拉曼", "手性"],
-          "updated": "2026-12-23"
+          "updated": "2026-12-23",
+          "notebook": true
         },
         {
           "file": "unit4-solids.html",
@@ -300,7 +303,8 @@ window.CATALOG = {
           "covers": "Weller chapter 4, with the first ideas of chapter 25: unit cells, projections and density, close packing and holes, the common ionic structures, lattice enthalpy, defects, and bands in metals and semiconductors, with problems in exam style.",
           "zh": "Weller 第 4 章和第 25 章的基本概念：晶胞、投影和密度、密堆积和空隙、常见的离子结构、晶格焓、缺陷，以及金属和半导体的能带，附考试风格的题。",
           "topics": ["unit cell", "density", "projection", "fractional coordinates", "structure map", "close packing", "octahedral and tetrahedral holes", "polymorphism", "rock salt", "cesium chloride", "zinc blende", "fluorite", "rutile", "perovskite", "radius ratio", "lattice enthalpy", "Born–Haber cycle", "Kapustinskii equation", "thermal stability", "Schottky and Frenkel defects", "band theory", "semiconductors", "晶胞", "密堆积", "晶格能", "能带", "缺陷"],
-          "updated": "2026-12-23"
+          "updated": "2026-12-23",
+          "notebook": true
         },
         {
           "file": "unit5-acids-and-bases.html",
@@ -308,7 +312,8 @@ window.CATALOG = {
           "covers": "Weller chapter 5: Brønsted acids, proton affinity, polyprotic acids and leveling, aqua acids and oxoacids, oxides, Lewis acids and bases, hard and soft, E and C parameters, and acids in other solvents, up to superacids, with problems in exam style.",
           "zh": "Weller 第 5 章：布朗斯特酸、质子亲和能、多元酸和拉平效应、水合酸和含氧酸、氧化物、Lewis 酸碱、软硬酸碱、E 和 C 参数，以及其他溶剂里的酸，直到超强酸，附考试风格的题。",
           "topics": ["Brønsted acids", "proton affinity", "polyprotic acids", "leveling", "aqua acids", "oxoacids", "Pauling's rules", "amphoteric oxides", "Lewis acids", "boron halides", "hard and soft acids and bases", "HSAB", "Drago–Wayland equation", "superacids", "frustrated Lewis pairs", "acid catalysis", "solid acids", "silica surface", "酸碱", "路易斯酸", "软硬酸碱", "超强酸"],
-          "updated": "2026-12-23"
+          "updated": "2026-12-23",
+          "notebook": true
         },
         {
           "file": "unit6-redox.html",
@@ -316,7 +321,8 @@ window.CATALOG = {
           "covers": "Weller chapter 6: standard potentials, the Nernst equation, why metals are noble, what water allows, disproportionation, Latimer and Frost diagrams, Pourbaix diagrams, the effect of ligands, and the Ellingham diagram, with problems in exam style.",
           "zh": "Weller 第 6 章：标准电势、能斯特方程、金属为什么贵重、水允许什么、歧化、Latimer 图和 Frost 图、Pourbaix 图、配体的影响，以及 Ellingham 图，附考试风格的题。",
           "topics": ["standard potential", "Nernst equation", "hydration enthalpy", "noble metals", "stability field of water", "disproportionation", "comproportionation", "Latimer diagram", "Frost diagram", "Pourbaix diagram", "complexation and potential", "Ellingham diagram", "extraction of metals", "natural waters", "electrocatalyst", "overpotential", "氧化还原", "标准电势", "歧化", "能斯特方程"],
-          "updated": "2026-12-23"
+          "updated": "2026-12-23",
+          "notebook": true
         },
         {
           "file": "unit7-main-group.html",
@@ -324,7 +330,8 @@ window.CATALOG = {
           "covers": "Weller chapters 9 to 19, selected topics: periodic patterns, hydrogen and hydrides, Groups 1 and 2, boron clusters and Wade's rules, carbon and silicates, nitrogen to sulfur, halogens and xenon, and at the end the trends across the whole table, with problems in exam style.",
           "zh": "Weller 第 9 到 19 章选讲：周期规律、氢和氢化物、第 1 和 2 族、硼簇和 Wade 规则、碳和硅酸盐、从氮到硫、卤素和氙，最后是整张周期表的趋势，附考试风格的题。",
           "topics": ["diagonal relationship", "inert pair effect", "alternation effect", "hydrides", "hydrogen bond", "alkali metals", "crown ethers", "solvated electrons", "boranes", "Wade's rules", "silicates", "silicones", "Haber process", "Ostwald process", "phosphorus", "sulfuric acid", "interhalogens", "xenon fluorides", "periodic trends", "metallic character", "Goldschmidt classification", "amphoteric oxides", "bond enthalpy trends", "主族元素", "周期律", "惰性电子对", "硼烷", "硅酸盐"],
-          "updated": "2026-12-23"
+          "updated": "2026-12-23",
+          "notebook": true
         },
         {
           "file": "unit8-coordination-compounds.html",
@@ -332,7 +339,8 @@ window.CATALOG = {
           "covers": "Weller chapter 7: ligands, oxidation state and d-electron count, naming complexes in both directions, coordination numbers and shapes, isomers (with Δ and Λ), and what makes a complex stable (chelate effect, Irving–Williams series), with problems in exam style.",
           "zh": "Weller 第 7 章：配体、氧化态和 d 电子数、配合物的双向命名、配位数和形状、异构体（包括 Δ 和 Λ），以及配合物为什么稳定（螯合效应、Irving–Williams 次序），附考试风格的题。",
           "topics": ["ligands", "chelates", "denticity", "oxidation state", "d-electron count", "naming complexes", "coordination number", "geometry", "cis and trans", "fac and mer", "optical isomers", "Δ and Λ", "bite angle", "linkage isomers", "formation constants", "chelate effect", "Irving–Williams series", "配合物", "命名", "配体", "异构体", "螯合效应", "稳定常数"],
-          "updated": "2026-12-23"
+          "updated": "2026-12-28",
+          "notebook": true
         },
         {
           "file": "unit9-d-electrons.html",
