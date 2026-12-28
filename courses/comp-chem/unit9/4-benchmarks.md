@@ -31,7 +31,7 @@ First go down each column.
 
 - **Hartree–Fock** has the largest error, 18 kcal/mol. Barriers come out too high, because correlation is stronger at a pass, where bonds are stretched.
 - **PBE and r2SCAN** put all three barriers too low, by 5 to 7 kcal/mol on average. This is the self-interaction error of [Unit 6](https://sleepycloud-06.github.io/Notes/courses/comp-chem/unit6-functionals.html#s3).
-- **B3LYP and PBE0,** with 20 and 25% exact exchange, repair about a third of it. With 50% (BHandHLYP) the barriers are right on average.
+- **B3LYP and PBE0,** with 20 and 25% exact exchange, repair a third to a half of it. With 50% (BHandHLYP) the barriers are right on average.
 - **ωB97M-V** is the best one here, with 1.6 kcal/mol on average and nothing worse than 3.6.
 
 Now go along the first row. PBE0 is wrong by 12 kcal/mol, more than anywhere else. The reason is a single molecule. PBE and PBE0 make the bond of {H2} 5 kcal/mol too weak (Unit 6), and this reaction uses up three of them. So an error does not belong to “reactions”. It belongs to a bond, and it is multiplied by the number of these bonds.

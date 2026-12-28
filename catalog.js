@@ -673,7 +673,8 @@ window.CATALOG = {
           "covers": "Four sources of error and an error budget, a plan from the question to the number, CCSD(T) and DLPNO references, reading and building benchmarks, failed SCF and optimization jobs, and how to report a calculation.",
           "zh": "误差的四个来源和误差预算、从问题到数字的计划、CCSD(T) 和 DLPNO 参考值、读懂和建立基准测试、失败的 SCF 和优化任务，以及怎样报告一个计算。",
           "topics": ["error budget", "benchmark", "CCSD(T)", "DLPNO-CCSD(T)", "composite methods", "mean absolute error", "SCF convergence", "stability analysis", "computational protocol", "reporting", "误差分析", "基准测试", "收敛失败"],
-          "updated": "2026-12-23"
+          "updated": "2026-12-28",
+          "notebook": true
         },
         {
           "file": "unit10-solvents.html",
