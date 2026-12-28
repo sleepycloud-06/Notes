@@ -610,7 +610,8 @@ window.CATALOG = {
           "covers": "Waves in a box, operators and matrices, vibrations and zero-point energy, the hydrogen atom, atomic units, the variational principle, the Born–Oppenheimer approximation, Slater determinants and exchange.",
           "zh": "盒子里的波、算符和矩阵、振动和零点能、氢原子、原子单位、变分原理、玻恩–奥本海默近似、Slater 行列式和交换。",
           "topics": ["Schrödinger equation", "wavefunction", "particle in a box", "eigenvalues", "basis set", "harmonic oscillator", "zero-point energy", "Morse potential", "hydrogen atom", "atomic units", "variational principle", "Born–Oppenheimer", "Pauli principle", "Slater determinant", "exchange", "薛定谔方程", "变分原理", "零点能"],
-          "updated": "2026-12-24"
+          "updated": "2026-12-28",
+          "notebook": true
         },
         {
           "file": "unit3-hartree-fock.html",
@@ -618,7 +619,8 @@ window.CATALOG = {
           "covers": "The energy of a determinant, Coulomb and exchange, the self-consistent field, {H2} by hand, orbital energies and ionization, open shells and broken bonds, correlation, and the ladder from MP2 to CCSD(T).",
           "zh": "一个行列式的能量、库仑和交换、自洽场、手算 {H2}、轨道能量和电离、开壳层和断开的键、相关，以及从 MP2 到 CCSD(T) 的梯子。",
           "topics": ["Hartree–Fock", "SCF", "Fock matrix", "density matrix", "Coulomb integral", "exchange integral", "DIIS", "Koopmans' theorem", "HOMO and LUMO", "UHF", "spin contamination", "correlation energy", "MP2", "CCSD(T)", "static correlation", "自洽场", "电子相关"],
-          "updated": "2026-12-23"
+          "updated": "2026-12-23",
+          "notebook": true
         },
         {
           "file": "unit4-basis-sets.html",
@@ -626,7 +628,8 @@ window.CATALOG = {
           "covers": "Why Gaussians, how to read names such as def2-TZVPD, polarization and diffuse functions, convergence and extrapolation, borrowed functions and the counterpoise correction, core potentials, density fitting and 3c methods.",
           "zh": "为什么用高斯函数、怎样读懂 def2-TZVPD 这样的名字、极化函数和弥散函数、收敛和外推、借来的函数和 counterpoise 校正、有效核势、密度拟合和 3c 方法。",
           "topics": ["Gaussian functions", "contraction", "STO-3G", "def2-TZVP", "cc-pVTZ", "6-31G", "polarization functions", "diffuse functions", "basis set limit", "extrapolation", "BSSE", "counterpoise correction", "ghost atoms", "effective core potential", "density fitting", "r2SCAN-3c", "基组", "弥散函数", "基组叠加误差"],
-          "updated": "2026-12-23"
+          "updated": "2026-12-28",
+          "notebook": true
         },
         {
           "file": "unit5-dft.html",
@@ -634,7 +637,8 @@ window.CATALOG = {
           "covers": "Why the density is enough, the Kohn–Sham trick, functional derivatives and potentials, the exchange–correlation hole and LDA, what Kohn–Sham orbitals and gaps mean, integration grids, and a DFT program of your own.",
           "zh": "为什么有密度就够了、Kohn–Sham 的妙招、泛函导数和势、交换相关洞和 LDA、Kohn–Sham 轨道和能隙的含义、积分格点，以及你自己写的 DFT 程序。",
           "topics": ["density functional theory", "electron density", "Hohenberg–Kohn theorem", "Kohn–Sham equations", "exchange–correlation", "functional derivative", "Hartree potential", "exchange–correlation hole", "uniform electron gas", "LDA", "HOMO energy", "HOMO–LUMO gap", "ΔSCF", "integration grid", "密度泛函理论", "交换相关", "交换相关洞", "轨道能隙"],
-          "updated": "2026-12-23"
+          "updated": "2026-12-23",
+          "notebook": true
         },
         {
           "file": "unit6-functionals.html",

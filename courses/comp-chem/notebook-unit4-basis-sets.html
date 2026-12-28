@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en" data-seal="计">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comp Chem, Unit 4: Basis Sets (notebook)</title>
+<script src="../../assets/theme.js"></script>
+<link rel="stylesheet" href="../../assets/note.css">
+<script src="../../assets/note.js" defer></script>
+</head>
+<body>
+<div class="shell"><main><script type="text/note">
+---
+title: Unit 4: Basis Sets
+kicker: Comp Chem · Notebook · Unit 4
+lead: Orbitals are built from a set of Gaussians. How many there are, and of which kind, decides how good the result is and what it costs.
+---
+
+# Why Gaussians | the wrong shape that everybody uses
+
+## Which shape would be right?
+- Orbital: sharp tip at every nucleus, exponential tail far outside
+- **Slater function** \(e^{-\zeta r}\) has both, but slow integrals: \((pq|rs)\) joins up to four functions on four atoms, millions of times
+
+## Why Gaussians then?
+- **Gaussian** \(e^{-\alpha r^2}\): no tip, wrong tail
+- But two on two atoms multiply to *one* between them → four centers become two → simple formula, millions per second
+- Exponents \(a\), \(b\), distance \(R\): center at \(bR/(a+b)\) from the first, nearer to the narrower one
+- Factor \(e^{-abR^2/(a+b)}\) in front → almost 0 for distant atoms → program skips these
+<svg xmlns="http://www.w3.org/2000/svg" width="280" height="122" viewBox="0 0 280 122" role="img" aria-label="The product of a Gaussian on atom A and one on atom B is a single Gaussian between them" font-size="14" fill="var(--ink)">
+<path d="M10.0 93.8 L14.3 93.1 L18.7 92.2 L23.0 91.0 L27.3 89.4 L31.7 87.3 L36.0 84.6 L40.3 81.2 L44.7 77.2 L49.0 72.4 L53.3 67.0 L57.7 61.0 L62.0 54.5 L66.3 47.9 L70.7 41.4 L75.0 35.2 L79.3 29.7 L83.7 25.3 L88.0 22.1 L92.3 20.3 L96.7 20.1 L101.0 21.5 L105.3 24.4 L109.7 28.6 L114.0 33.9 L118.3 39.9 L122.7 46.4 L127.0 53.0 L131.3 59.5 L135.7 65.6 L140.0 71.2 L144.3 76.1 L148.7 80.3 L153.0 83.9 L157.3 86.7 L161.7 89.0 L166.0 90.7 L170.3 92.0 L174.7 92.9 L179.0 93.6 L183.3 94.1 L187.7 94.4 L192.0 94.6 L196.3 94.8 L200.7 94.9 L205.0 94.9 L209.3 95.0 L213.7 95.0 L218.0 95.0 L222.3 95.0 L226.7 95.0 L231.0 95.0 L235.3 95.0 L239.7 95.0 L244.0 95.0 L248.3 95.0 L252.7 95.0 L257.0 95.0 L261.3 95.0 L265.7 95.0 L270.0 95.0" fill="none" stroke="var(--arrow)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10.0 95.0 L14.3 95.0 L18.7 95.0 L23.0 95.0 L27.3 95.0 L31.7 95.0 L36.0 95.0 L40.3 95.0 L44.7 95.0 L49.0 95.0 L53.3 95.0 L57.7 95.0 L62.0 95.0 L66.3 95.0 L70.7 95.0 L75.0 95.0 L79.3 94.9 L83.7 94.9 L88.0 94.8 L92.3 94.6 L96.7 94.2 L101.0 93.6 L105.3 92.7 L109.7 91.2 L114.0 89.1 L118.3 86.1 L122.7 82.0 L127.0 76.7 L131.3 70.2 L135.7 62.6 L140.0 54.3 L144.3 45.6 L148.7 37.2 L153.0 29.8 L157.3 24.2 L161.7 20.8 L166.0 20.1 L170.3 22.1 L174.7 26.5 L179.0 33.1 L183.3 41.0 L187.7 49.6 L192.0 58.2 L196.3 66.2 L200.7 73.3 L205.0 79.3 L209.3 84.0 L213.7 87.6 L218.0 90.2 L222.3 92.0 L226.7 93.2 L231.0 93.9 L235.3 94.4 L239.7 94.7 L244.0 94.8 L248.3 94.9 L252.7 95.0 L257.0 95.0 L261.3 95.0 L265.7 95.0 L270.0 95.0" fill="none" stroke="var(--kaki)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10.0 95.0 L14.3 95.0 L18.7 95.0 L23.0 95.0 L27.3 95.0 L31.7 95.0 L36.0 95.0 L40.3 95.0 L44.7 95.0 L49.0 95.0 L53.3 95.0 L57.7 95.0 L62.0 95.0 L66.3 95.0 L70.7 95.0 L75.0 95.0 L79.3 94.9 L83.7 94.9 L88.0 94.8 L92.3 94.6 L96.7 94.2 L101.0 93.7 L105.3 92.8 L109.7 91.7 L114.0 90.2 L118.3 88.4 L122.7 86.6 L127.0 84.8 L131.3 83.3 L135.7 82.3 L140.0 82.1 L144.3 82.6 L148.7 83.7 L153.0 85.3 L157.3 87.2 L161.7 89.0 L166.0 90.7 L170.3 92.1 L174.7 93.1 L179.0 93.9 L183.3 94.4 L187.7 94.7 L192.0 94.8 L196.3 94.9 L200.7 95.0 L205.0 95.0 L209.3 95.0 L213.7 95.0 L218.0 95.0 L222.3 95.0 L226.7 95.0 L231.0 95.0 L235.3 95.0 L239.7 95.0 L244.0 95.0 L248.3 95.0 L252.7 95.0 L257.0 95.0 L261.3 95.0 L265.7 95.0 L270.0 95.0 Z" fill="var(--move)" fill-opacity="0.25" stroke="var(--move)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10.0 95.0 L14.3 95.0 L18.7 95.0 L23.0 95.0 L27.3 95.0 L31.7 95.0 L36.0 95.0 L40.3 95.0 L44.7 95.0 L49.0 95.0 L53.3 95.0 L57.7 95.0 L62.0 95.0 L66.3 95.0 L70.7 95.0 L75.0 95.0 L79.3 94.9 L83.7 94.9 L88.0 94.8 L92.3 94.6 L96.7 94.2 L101.0 93.7 L105.3 92.8 L109.7 91.7 L114.0 90.2 L118.3 88.4 L122.7 86.6 L127.0 84.8 L131.3 83.3 L135.7 82.3 L140.0 82.1 L144.3 82.6 L148.7 83.7 L153.0 85.3 L157.3 87.2 L161.7 89.0 L166.0 90.7 L170.3 92.1 L174.7 93.1 L179.0 93.9 L183.3 94.4 L187.7 94.7 L192.0 94.8 L196.3 94.9 L200.7 95.0 L205.0 95.0 L209.3 95.0 L213.7 95.0 L218.0 95.0 L222.3 95.0 L226.7 95.0 L231.0 95.0 L235.3 95.0 L239.7 95.0 L244.0 95.0 L248.3 95.0 L252.7 95.0 L257.0 95.0 L261.3 95.0 L265.7 95.0 L270.0 95.0" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10 95L270 95" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M95 92L95 98" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M165 92L165 98" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="95" y="113" fill="var(--arrow)" text-anchor="middle">Atom A</text>
+<text x="165" y="113" fill="var(--kaki)" text-anchor="middle">Atom B</text>
+<text x="218" y="58" fill="var(--move)">Product</text>
+<path d="M214 58L150 72" fill="none" stroke="var(--muted)" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+
+## How is the bad shape repaired?
+- **Contraction**: narrow + medium + wide Gaussian in a fixed ratio = *one* basis function, one free coefficient
+- The pieces are **primitives**
+- STO-3G: Slater-type orbital from 3 Gaussians. Right everywhere but at the tip
+<svg xmlns="http://www.w3.org/2000/svg" width="290" height="178" viewBox="0 0 290 178" role="img" aria-label="Three Gaussians of different width and their sum, which follows the exact 1s function except at the tip" font-size="14" fill="var(--ink)">
+<path d="M34 140L278 140" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M284 140L277 143L277 137Z" fill="var(--ink)"/><path d="M34 140L34 14" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M34 8L37 15L31 15Z" fill="var(--ink)"/><path d="M34 140L34 144" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="34" y="157" fill="var(--muted)" text-anchor="middle" font-size="12.5">0</text><path d="M94 140L94 144" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="94" y="157" fill="var(--muted)" text-anchor="middle" font-size="12.5">1</text><path d="M154 140L154 144" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="154" y="157" fill="var(--muted)" text-anchor="middle" font-size="12.5">2</text><path d="M214 140L214 144" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="214" y="157" fill="var(--muted)" text-anchor="middle" font-size="12.5">3</text><path d="M274 140L274 144" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="274" y="157" fill="var(--muted)" text-anchor="middle" font-size="12.5">4</text><path d="M30 99.3L34 99.3" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="27" y="103.8" fill="var(--muted)" text-anchor="end" font-size="12.5">0.2</text><path d="M30 58.7L34 58.7" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="27" y="63.2" fill="var(--muted)" text-anchor="end" font-size="12.5">0.4</text><path d="M30 18L34 18" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="27" y="22.5" fill="var(--muted)" text-anchor="end" font-size="12.5">0.6</text>
+<path d="M34 99.2L36 99.3L38 99.6L40 100.1L42 100.8L44 101.7L46 102.7L48 103.9L50 105.2L52 106.6L54 108.2L56 109.8L58 111.4L60 113.2L62 114.9L64 116.6L66 118.4L68 120.1L70 121.7L72 123.3L74 124.8L76 126.3L78 127.7L80 129L82 130.2L84 131.3L86 132.3L88 133.3L90 134.1L92 134.9L94 135.6L96 136.2L98 136.8L100 137.2L102 137.7L104 138L106 138.4L108 138.6L110 138.9L112 139.1L114 139.2L116 139.4L118 139.5L120 139.6L122 139.7L124 139.7L126 139.8L128 139.8L130 139.9L132 139.9L134 139.9L136 139.9L138 139.9L140 140L142 140L144 140L146 140L148 140L150 140L152 140L154 140L156 140L158 140L160 140L162 140L164 140L166 140L168 140L170 140L172 140L174 140L176 140L178 140L180 140L182 140L184 140L186 140L188 140L190 140L192 140L194 140L196 140L198 140L200 140L202 140L204 140L206 140L208 140L210 140L212 140L214 140L216 140L218 140L220 140L222 140L224 140L226 140L228 140L230 140L232 140L234 140L236 140L238 140L240 140L242 140L244 140L246 140L248 140L250 140L252 140L254 140L256 140L258 140L260 140L262 140L264 140L266 140L268 140L270 140L272 140L274 140" fill="none" stroke="var(--muted)" stroke-width="1.1" stroke-dasharray="4 3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M34 100.6L36 100.6L38 100.6L40 100.7L42 100.8L44 101L46 101.2L48 101.4L50 101.7L52 102L54 102.3L56 102.7L58 103L60 103.5L62 103.9L64 104.4L66 104.9L68 105.4L70 105.9L72 106.5L74 107.1L76 107.7L78 108.3L80 108.9L82 109.6L84 110.2L86 110.9L88 111.6L90 112.3L92 113L94 113.7L96 114.4L98 115.1L100 115.9L102 116.6L104 117.3L106 118L108 118.7L110 119.4L112 120.1L114 120.8L116 121.5L118 122.2L120 122.9L122 123.5L124 124.2L126 124.8L128 125.4L130 126L132 126.6L134 127.2L136 127.8L138 128.3L140 128.9L142 129.4L144 129.9L146 130.4L148 130.9L150 131.3L152 131.8L154 132.2L156 132.6L158 133L160 133.4L162 133.8L164 134.1L166 134.5L168 134.8L170 135.1L172 135.4L174 135.7L176 135.9L178 136.2L180 136.4L182 136.7L184 136.9L186 137.1L188 137.3L190 137.5L192 137.6L194 137.8L196 138L198 138.1L200 138.2L202 138.4L204 138.5L206 138.6L208 138.7L210 138.8L212 138.9L214 139L216 139.1L218 139.1L220 139.2L222 139.3L224 139.3L226 139.4L228 139.4L230 139.5L232 139.5L234 139.6L236 139.6L238 139.6L240 139.7L242 139.7L244 139.7L246 139.8L248 139.8L250 139.8L252 139.8L254 139.8L256 139.8L258 139.9L260 139.9L262 139.9L264 139.9L266 139.9L268 139.9L270 139.9L272 139.9L274 139.9" fill="none" stroke="var(--muted)" stroke-width="1.1" stroke-dasharray="4 3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M34 127.7L36 127.7L38 127.7L40 127.7L42 127.7L44 127.7L46 127.8L48 127.8L50 127.8L52 127.8L54 127.9L56 127.9L58 127.9L60 128L62 128L64 128L66 128.1L68 128.1L70 128.2L72 128.2L74 128.3L76 128.4L78 128.4L80 128.5L82 128.5L84 128.6L86 128.7L88 128.8L90 128.8L92 128.9L94 129L96 129.1L98 129.2L100 129.2L102 129.3L104 129.4L106 129.5L108 129.6L110 129.7L112 129.8L114 129.9L116 130L118 130.1L120 130.2L122 130.3L124 130.4L126 130.5L128 130.6L130 130.7L132 130.8L134 130.9L136 131.1L138 131.2L140 131.3L142 131.4L144 131.5L146 131.6L148 131.7L150 131.8L152 132L154 132.1L156 132.2L158 132.3L160 132.4L162 132.5L164 132.7L166 132.8L168 132.9L170 133L172 133.1L174 133.2L176 133.4L178 133.5L180 133.6L182 133.7L184 133.8L186 133.9L188 134L190 134.1L192 134.3L194 134.4L196 134.5L198 134.6L200 134.7L202 134.8L204 134.9L206 135L208 135.1L210 135.2L212 135.3L214 135.4L216 135.5L218 135.6L220 135.7L222 135.8L224 135.9L226 136L228 136.1L230 136.2L232 136.3L234 136.4L236 136.5L238 136.5L240 136.6L242 136.7L244 136.8L246 136.9L248 137L250 137L252 137.1L254 137.2L256 137.3L258 137.3L260 137.4L262 137.5L264 137.6L266 137.6L268 137.7L270 137.8L272 137.8L274 137.9" fill="none" stroke="var(--muted)" stroke-width="1.1" stroke-dasharray="4 3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M34 25.3L36 29L38 32.7L40 36.2L42 39.6L44 42.9L46 46.1L48 49.2L50 52.1L52 55L54 57.8L56 60.5L58 63.1L60 65.6L62 68.1L64 70.4L66 72.7L68 74.9L70 77L72 79.1L74 81.1L76 83L78 84.9L80 86.7L82 88.5L84 90.1L86 91.8L88 93.4L90 94.9L92 96.4L94 97.8L96 99.2L98 100.5L100 101.8L102 103.1L104 104.3L106 105.4L108 106.6L110 107.7L112 108.7L114 109.8L116 110.8L118 111.7L120 112.6L122 113.5L124 114.4L126 115.2L128 116.1L130 116.8L132 117.6L134 118.3L136 119L138 119.7L140 120.4L142 121L144 121.7L146 122.3L148 122.8L150 123.4L152 123.9L154 124.5L156 125L158 125.5L160 126L162 126.4L164 126.9L166 127.3L168 127.7L170 128.1L172 128.5L174 128.9L176 129.2L178 129.6L180 129.9L182 130.3L184 130.6L186 130.9L188 131.2L190 131.5L192 131.8L194 132L196 132.3L198 132.5L200 132.8L202 133L204 133.3L206 133.5L208 133.7L210 133.9L212 134.1L214 134.3L216 134.5L218 134.7L220 134.8L222 135L224 135.2L226 135.3L228 135.5L230 135.6L232 135.8L234 135.9L236 136L238 136.2L240 136.3L242 136.4L244 136.5L246 136.6L248 136.8L250 136.9L252 137L254 137.1L256 137.2L258 137.3L260 137.3L262 137.4L264 137.5L266 137.6L268 137.7L270 137.8L272 137.8L274 137.9" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M34 47.5L36 47.6L38 48L40 48.6L42 49.4L44 50.4L46 51.7L48 53.1L50 54.7L52 56.4L54 58.3L56 60.3L58 62.4L60 64.6L62 66.8L64 69L66 71.3L68 73.6L70 75.8L72 78L74 80.2L76 82.3L78 84.4L80 86.4L82 88.3L84 90.2L86 91.9L88 93.6L90 95.3L92 96.8L94 98.3L96 99.7L98 101.1L100 102.3L102 103.6L104 104.7L106 105.9L108 106.9L110 108L112 109L114 109.9L116 110.9L118 111.8L120 112.6L122 113.5L124 114.3L126 115.1L128 115.9L130 116.6L132 117.4L134 118.1L136 118.8L138 119.5L140 120.1L142 120.8L144 121.4L146 122L148 122.6L150 123.2L152 123.7L154 124.3L156 124.8L158 125.3L160 125.8L162 126.3L164 126.8L166 127.2L168 127.7L170 128.1L172 128.5L174 128.9L176 129.3L178 129.7L180 130L182 130.4L184 130.7L186 131L188 131.3L190 131.6L192 131.9L194 132.2L196 132.4L198 132.7L200 132.9L202 133.2L204 133.4L206 133.6L208 133.8L210 134L212 134.2L214 134.4L216 134.6L218 134.8L220 134.9L222 135.1L224 135.2L226 135.4L228 135.5L230 135.7L232 135.8L234 135.9L236 136.1L238 136.2L240 136.3L242 136.4L244 136.5L246 136.6L248 136.7L250 136.8L252 136.9L254 137L256 137.1L258 137.2L260 137.3L262 137.4L264 137.5L266 137.5L268 137.6L270 137.7L272 137.7L274 137.8" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="56" y="34" fill="var(--ink)">Exact: a tip</text>
+<text x="100" y="72" fill="var(--move)">Sum of three</text>
+<text x="150" y="108" fill="var(--muted)">The pieces</text>
+<text x="154" y="174" fill="var(--muted)" text-anchor="middle">Distance (bohr)</text>
+</svg>
+
+## When is one block enough?
+Inner electrons :: Same in every compound → one block (carbon 1s: six primitives)
+Outer electrons :: Change with the bond → need more freedom (section 2)
+### Example: H atom, energy in hartree
+- STO-3G −0.4666, three free Gaussians −0.4970: its fixed ratio imitates \(\zeta=1.24\), made for H in molecules
+
+## Don't mix up
+- Gaussians are used for fast integrals, not because electrons are bell-shaped
+- More primitives ≠ larger basis: only contracted functions count
+- Missing tip costs energy, but nearly the same in every compound → cancels. Properties *at* the nucleus need special sets
+
+!sum Wrong shape, fast integrals: several Gaussians glued together replace one Slater function.
+
+# Reading the names | def2-TZVPD, cc-pVQZ, 6-311+G(d,p)
+
+## What does ζ count?
+- 2p of carbon is tighter in one compound, wider in another → give it several sizes to mix
+- **Double-zeta** (DZ) 2 sizes, **triple-zeta** (TZ) 3, **quadruple-zeta** (QZ) 4
+- V = only the valence shell is split: inner shells hardly change
+<svg xmlns="http://www.w3.org/2000/svg" width="290" height="142" viewBox="0 0 290 142" role="img" aria-label="Basis functions of carbon in def2-SVP: 1 for 1s, 2 for 2s, 6 for 2p, 5 for d, together 14" font-size="14" fill="var(--ink)">
+<text x="16" y="14" fill="var(--ink)">Carbon in def2-SVP</text>
+<text x="16" y="40" fill="var(--ink)">1s</text>
+<circle cx="57" cy="36" r="5" fill="var(--ink)" fill-opacity="0.9" stroke="var(--ink)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="172" y="40" fill="var(--muted)">Core</text>
+<text x="276" y="40" fill="var(--ink)" text-anchor="end">1</text>
+<text x="16" y="65" fill="var(--ink)">2s</text>
+<circle cx="56" cy="61" r="4" fill="var(--move)" fill-opacity="0.9" stroke="var(--move)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="77" cy="61" r="8" fill="var(--move)" fill-opacity="0.35" stroke="var(--move)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="172" y="65" fill="var(--muted)">Tight + wide</text>
+<text x="276" y="65" fill="var(--ink)" text-anchor="end">2</text>
+<text x="16" y="90" fill="var(--ink)">2p</text>
+<circle cx="56" cy="86" r="4" fill="var(--move)" fill-opacity="0.9" stroke="var(--move)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="69" cy="86" r="4" fill="var(--move)" fill-opacity="0.9" stroke="var(--move)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="82" cy="86" r="4" fill="var(--move)" fill-opacity="0.9" stroke="var(--move)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="103" cy="86" r="8" fill="var(--move)" fill-opacity="0.35" stroke="var(--move)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="124" cy="86" r="8" fill="var(--move)" fill-opacity="0.35" stroke="var(--move)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="145" cy="86" r="8" fill="var(--move)" fill-opacity="0.35" stroke="var(--move)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="276" y="90" fill="var(--ink)" text-anchor="end">6</text>
+<text x="16" y="115" fill="var(--ink)">3d</text>
+<circle cx="57" cy="111" r="5" fill="var(--arrow)" fill-opacity="0.9" stroke="var(--arrow)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="72" cy="111" r="5" fill="var(--arrow)" fill-opacity="0.9" stroke="var(--arrow)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="87" cy="111" r="5" fill="var(--arrow)" fill-opacity="0.9" stroke="var(--arrow)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="102" cy="111" r="5" fill="var(--arrow)" fill-opacity="0.9" stroke="var(--arrow)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="117" cy="111" r="5" fill="var(--arrow)" fill-opacity="0.9" stroke="var(--arrow)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="172" y="115" fill="var(--muted)">Polarization</text>
+<text x="276" y="115" fill="var(--ink)" text-anchor="end">5</text>
+<path d="M255 122L278 122" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="276" y="138" fill="var(--move)" text-anchor="end">14</text>
+</svg>
+
+## Which two kinds come on top?
+- **Polarization functions**: higher angular momentum (p on H, d on C) → p orbital bends toward the bond. Always needed. Name: P, or (d,p)
+- **Diffuse functions**: very wide → room for loosely held electrons. Name: final D, ma-, aug-, +
+- Diffuse for: anions, weak interactions, excited states, dipole moment, polarizability
+<svg xmlns="http://www.w3.org/2000/svg" width="290" height="112" viewBox="0 0 290 112" role="img" aria-label="A little d function bends the lobes of a p orbital toward the bond; a diffuse function gives room far outside" font-size="14" fill="var(--ink)">
+<path d="M28 46 C11 30.7 13.0 12 28 12 C43.0 12 45 30.7 28 46 Z" fill="var(--move)" fill-opacity="0.3" stroke="var(--move)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M28 46 C11 61.3 13.0 80 28 80 C43.0 80 45 61.3 28 46 Z" fill="var(--move)" fill-opacity="0.3" stroke="var(--move)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="28" cy="46" r="2.5" fill="var(--ink)"/>
+<text x="54" y="50" text-anchor="middle">+</text>
+<circle cx="73" cy="37" r="9" fill="var(--arrow)" fill-opacity="0.2" stroke="var(--arrow)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="91" cy="37" r="9" fill="var(--arrow)" fill-opacity="0.6" stroke="var(--arrow)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="73" cy="55" r="9" fill="var(--arrow)" fill-opacity="0.6" stroke="var(--arrow)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="91" cy="55" r="9" fill="var(--arrow)" fill-opacity="0.2" stroke="var(--arrow)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="111" y="50" text-anchor="middle">=</text>
+<path d="M134 46 C129 31.6 138.2 14 146 14 C163.4 14 163 31.6 134 46 Z" fill="var(--move)" fill-opacity="0.3" stroke="var(--move)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M134 46 C129 60.4 138.2 78 146 78 C163.4 78 163 60.4 134 46 Z" fill="var(--move)" fill-opacity="0.3" stroke="var(--move)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="134" cy="46" r="2.5" fill="var(--ink)"/>
+<path d="M158 46L177 46" fill="none" stroke="var(--muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M184 46L176 49.4L176 42.6Z" fill="var(--muted)"/>
+<circle cx="240" cy="46" r="38" fill="var(--kaki)" fill-opacity="0.12" stroke="var(--kaki)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="240" cy="46" r="20" fill="var(--move)" fill-opacity="0.3" stroke="var(--move)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="240" cy="46" r="9" fill="var(--move)" fill-opacity="0.8" stroke="var(--move)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="90" y="104" fill="var(--move)" text-anchor="middle">Polarization</text>
+<text x="240" y="104" fill="var(--kaki)" text-anchor="middle">Diffuse</text>
+</svg>
+
+## Which family for what?
+!copy
+| Family | DZ, TZ, QZ | Diffuse | Use |
+|---|---|---|---|
+| Ahlrichs (def2) | def2-SVP, -TZVP, -QZVP | def2-TZVPD, ma-def2-TZVP | HF, DFT; up to radon |
+| Dunning (cc) | cc-pVDZ, -pVTZ, -pVQZ | aug-cc-pVTZ | Coupled cluster, extrapolation |
+| Pople | 6-31G(d), 6-311G(d,p) | 6-31+G(d) | Reading older papers |
+- cc = correlation consistent: each step adds all functions that bring equally much correlation energy
+### Example: 6-311+G(2d,p)
+- Core 6 primitives; valence split into 3, 1, 1; + diffuse on heavy atoms; 2 d sets on heavy atoms, 1 p set on H
+
+## Which one for my DFT job?
+Quick look :: def2-SVP, also for a first structure
+Standard :: def2-TZVP
+Near the limit :: def2-QZVP
+Loose electrons :: def2-TZVPD
+
+## How many functions is that?
+| Set, def2- | C | H | Benzene |
+|---|---|---|---|
+| SVP | 14 | 5 | 114 |
+| TZVP | 31 | 6 | 222 |
+| QZVP | 57 | 30 | 522 |
+- TZVP: 6 × 31 + 6 × 6 = 222, for only 21 occupied orbitals
+- Glucose (O 31 like C): 444. DFT takes minutes, CCSD(T) weeks
+
+## Don't mix up
+- Star in 6-31G* = polarization (bond angle). Plus = diffuse (anion)
+- Final D = diffuse. D3, D4 = dispersion, belongs to the functional
+- Carbon does not “use d orbitals”: they only bend its p
+- def2-TZVP beats def2-SVPD for neutral reactions, not for anions
+
+!sum ζ = how many sizes, P = orbitals can bend, D = room far outside.
+
+# How large is large enough | convergence, cost, and the reaction that needs room
+
+## Which energy converges fast?
+- Hartree–Fock (HF) and DFT: fast. TZ is enough for most DFT, QZ is practically the limit
+- Correlation energy: slow. Exact wavefunction has a kink where two electrons meet, smooth orbitals cannot form it
+- Higher and higher angular momentum needed → error falls only as \(1/X^3\) (\(X=2,3,4\) for DZ, TZ, QZ)
+- DFT only needs the density, which has no such kink
+<svg xmlns="http://www.w3.org/2000/svg" width="290" height="164" viewBox="0 0 290 164" role="img" aria-label="Missing energy of water: Hartree–Fock falls fast from 25 to 1 kcal/mol, correlation slowly from 60 over 22 to 9" font-size="14" fill="var(--ink)">
+<text x="8" y="14" fill="var(--muted)">Missing energy of water (kcal/mol)</text>
+<path d="M34 140L258 140" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M264 140L257 143L257 137Z" fill="var(--ink)"/><path d="M34 140L34 24" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M34 18L37 25L31 25Z" fill="var(--ink)"/><path d="M52.3 140L52.3 144" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="52.3" y="157" fill="var(--muted)" text-anchor="middle" font-size="12.5">DZ</text><path d="M144 140L144 144" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="144" y="157" fill="var(--muted)" text-anchor="middle" font-size="12.5">TZ</text><path d="M235.7 140L235.7 144" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="235.7" y="157" fill="var(--muted)" text-anchor="middle" font-size="12.5">QZ</text><path d="M30 106.1L34 106.1" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="27" y="110.6" fill="var(--muted)" text-anchor="end" font-size="12.5">20</text><path d="M30 72.1L34 72.1" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="27" y="76.6" fill="var(--muted)" text-anchor="end" font-size="12.5">40</text><path d="M30 38.2L34 38.2" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="27" y="42.7" fill="var(--muted)" text-anchor="end" font-size="12.5">60</text>
+<path d="M52.3 38.2L144 102.7" fill="none" stroke="var(--arrow)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M144 102.7L235.7 124.7" fill="none" stroke="var(--arrow)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M52.3 97.6L144 129.8" fill="none" stroke="var(--move)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M144 129.8L235.7 137.8" fill="none" stroke="var(--move)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="52.3" cy="38.2" r="3" fill="var(--arrow)"/><circle cx="144" cy="102.7" r="3" fill="var(--arrow)"/><circle cx="235.7" cy="124.7" r="3" fill="var(--arrow)"/>
+<circle cx="52.3" cy="97.6" r="3" fill="var(--move)"/><circle cx="144" cy="129.8" r="3" fill="var(--move)"/><circle cx="235.7" cy="137.8" r="3" fill="var(--move)"/>
+<text x="61.3" y="41.2" fill="var(--arrow)">60</text>
+<text x="148" y="95.7" fill="var(--arrow)">22</text>
+<text x="242.7" y="120.7" fill="var(--arrow)">9</text>
+<text x="56.3" y="90.6" fill="var(--move)">25</text>
+<text x="242.7" y="134.8" fill="var(--move)">1</text>
+<text x="128" y="64" fill="var(--arrow)">Correlation</text>
+<text x="50" y="126" fill="var(--move)">HF</text>
+</svg>
+
+## How do I reach the limit?
+!copy \(E_\infty\approx\frac{X^3E_X-Y^3E_Y}{X^3-Y^3}\)
+- Only for correlation energies, with neighboring sizes: \(X=4\), \(Y=3\)
+### Example: Water, TZ −0.27507, QZ −0.29500 hartree
+- \(\frac{64(-0.29500)-27(-0.27507)}{37}=-0.3095\) → QZ still misses 9 kcal/mol
+
+## Is my basis set large enough?
+- Ask: does the *difference* I want still change? Errors of totals cancel in it
+| {C2H4} + {H2} -> {C2H6}, PBE0 | {C2H4} (hartree) | Reaction (kcal/mol) |
+|---|---|---|
+| STO-3G | −77.529 | −67.2 |
+| def2-SVP | −78.427 | −47.4 |
+| def2-TZVP | −78.514 | −44.2 |
+| def2-QZVP | −78.520 | −44.1 |
+- SVP → QZVP: total falls by 58 kcal/mol, reaction energy changes by 3
+- STO-3G is useless: too stiff to follow double → single bond
+
+## Why does size not help an anion?
+- {OH-} is small, its extra electron needs room. Without diffuse functions it is locked in → {OH-} too unstable → removing it looks too favorable
+- {CH3O-} spreads its charge → smaller error → nothing cancels
+- Small SVPD beats large QZVP: **ask what the electrons need, then choose the functions**
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="160" viewBox="0 0 300 160" role="img" aria-label="Energy of methanol + hydroxide: −33.2, −17.4, −13.5 without diffuse functions, −8.6 and −8.5 with them" font-size="14" fill="var(--ink)">
+<text x="8" y="14" fill="var(--muted)">CH<tspan dy="0.28em" font-size="75%">3</tspan><tspan dy="-0.21em">OH + OH</tspan><tspan dy="-0.50em" font-size="75%">−</tspan><tspan dy="0.38em"> → CH</tspan><tspan dy="0.28em" font-size="75%">3</tspan><tspan dy="-0.21em">O</tspan><tspan dy="-0.50em" font-size="75%">−</tspan><tspan dy="0.38em"> + H</tspan><tspan dy="0.28em" font-size="75%">2</tspan><tspan dy="-0.21em">O (PBE0, kcal/mol)</tspan></text>
+<rect x="56" y="26" width="166" height="13" rx="2" fill="var(--kaki)" fill-opacity="0.75" stroke="var(--kaki)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="50" y="37" fill="var(--ink)" text-anchor="end">SVP</text>
+<text x="227" y="37" fill="var(--ink)">−33.2</text>
+<rect x="56" y="47" width="87" height="13" rx="2" fill="var(--kaki)" fill-opacity="0.75" stroke="var(--kaki)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="50" y="58" fill="var(--ink)" text-anchor="end">TZVP</text>
+<text x="148" y="58" fill="var(--ink)">−17.4</text>
+<rect x="56" y="68" width="67.5" height="13" rx="2" fill="var(--kaki)" fill-opacity="0.75" stroke="var(--kaki)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="50" y="79" fill="var(--ink)" text-anchor="end">QZVP</text>
+<text x="128.5" y="79" fill="var(--ink)">−13.5</text>
+<rect x="56" y="94" width="43" height="13" rx="2" fill="var(--move)" fill-opacity="0.75" stroke="var(--move)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="50" y="105" fill="var(--ink)" text-anchor="end">SVPD</text>
+<text x="104" y="105" fill="var(--ink)">−8.6</text>
+<rect x="56" y="115" width="42.5" height="13" rx="2" fill="var(--move)" fill-opacity="0.75" stroke="var(--move)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="50" y="126" fill="var(--ink)" text-anchor="end">TZVPD</text>
+<text x="103.5" y="126" fill="var(--ink)">−8.5</text>
+<path d="M98.5 22L98.5 140" fill="none" stroke="var(--ink)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="98.5" y="154" fill="var(--muted)" text-anchor="middle">Converged</text>
+<text x="178" y="79" fill="var(--kaki)">No diffuse functions</text>
+<text x="142" y="115" fill="var(--move)">With diffuse functions</text>
+</svg>
+
+## What does size cost?
+DFT :: SVP → TZVP ×5, TZVP → QZVP another ×10
+CCSD(T) :: Water, TZ → QZ ×10
+So :: Structures are forgiving → optimize with a moderate set, then one energy with a large one
+!copy PBE0-D4/def2-QZVP//PBE0-D4/def2-TZVP = energy // structure
+
+## Don't mix up
+- Lower total energy ≠ better result: it always falls
+- Judge a set against the limit of the same method, not against experiment: errors can cancel by luck
+- Diffuse is not always good: in large molecules wide neighbors become nearly the same → SCF converges badly
+
+!sum DFT: TZ is usually enough. Correlation: extrapolate. Anion: diffuse functions first.
+
+# Borrowed functions | why weak interactions look too strong
+
+## Why does the attraction come out too strong?
+!eq \(\Delta E=E(\text{dimer})-2\,E(\text{molecule})\)
+- In the dimer, each molecule also uses the functions of its neighbor → energy falls. Alone it has no such help
+- **Basis set superposition error** (BSSE): dimer too low, the more the smaller the set
+- Acts like an extra attraction → distance too short as well
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="92" viewBox="0 0 320 92" role="img" aria-label="In the dimer each water uses the functions of both; alone it has only its own; with ghost atoms it has both again" font-size="14" fill="var(--ink)">
+<circle cx="34" cy="40" r="29" fill="var(--move)" fill-opacity="0.16" stroke="var(--move)" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="74" cy="40" r="29" fill="var(--kaki)" fill-opacity="0.16" stroke="var(--kaki)" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M34 36L23 45" fill="none" stroke="var(--ink)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M34 36L45 45" fill="none" stroke="var(--ink)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="34" cy="36" r="6" fill="var(--arrow)" stroke="var(--arrow)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="23" cy="45" r="3.5" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="45" cy="45" r="3.5" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M74 36L63 45" fill="none" stroke="var(--ink)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M74 36L85 45" fill="none" stroke="var(--ink)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="74" cy="36" r="6" fill="var(--arrow)" stroke="var(--arrow)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="63" cy="45" r="3.5" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="85" cy="45" r="3.5" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="156" cy="40" r="29" fill="var(--move)" fill-opacity="0.16" stroke="var(--move)" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M156 36L145 45" fill="none" stroke="var(--ink)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M156 36L167 45" fill="none" stroke="var(--ink)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="156" cy="36" r="6" fill="var(--arrow)" stroke="var(--arrow)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="145" cy="45" r="3.5" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="167" cy="45" r="3.5" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="242" cy="40" r="29" fill="var(--move)" fill-opacity="0.16" stroke="var(--move)" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="282" cy="40" r="29" fill="var(--kaki)" fill-opacity="0.16" stroke="var(--kaki)" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M242 36L231 45" fill="none" stroke="var(--ink)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M242 36L253 45" fill="none" stroke="var(--ink)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="242" cy="36" r="6" fill="var(--arrow)" stroke="var(--arrow)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="231" cy="45" r="3.5" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="253" cy="45" r="3.5" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M282 36L271 45" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M282 36L293 45" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="282" cy="36" r="6" fill="var(--surface)" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="2 2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="271" cy="45" r="3.5" fill="var(--surface)" stroke="var(--muted)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="293" cy="45" r="3.5" fill="var(--surface)" stroke="var(--muted)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="54" y="86" text-anchor="middle">Dimer</text>
+<text x="156" y="86" fill="var(--kaki)" text-anchor="middle">Alone: unfair</text>
+<text x="262" y="86" fill="var(--move)" text-anchor="middle">With ghost: fair</text>
+</svg>
+
+## How do I make it fair?
+- **Counterpoise correction** (Boys, Bernardi): calculate each molecule with the functions of the partner at their place
+- **Ghost atom** = functions without nucleus and electrons
+!copy \(\Delta E_{CP}=E_{AB}^{(AB)}-E_{A}^{(AB)}-E_{B}^{(AB)}\)
+- Below: what is calculated (dimer \(AB\), molecule \(A\) or \(B\)). Above: whose functions, 3 times those of the dimer
+- Energy for bending the molecules into their dimer shape: 2 more for each
+
+## When do I need it?
+Double ζ :: Always: error as large as the effect
+QZ, or TZ + diffuse :: DFT: only 0.1–0.2 kcal/mol → may be ignored
+Covalent bond :: Small next to other errors. It matters for energies of a few kcal/mol
+<svg xmlns="http://www.w3.org/2000/svg" width="296" height="150" viewBox="0 0 296 150" role="img" aria-label="Water dimer in five def2 sets: raw −8.5, −6.2, −5.5, −5.8, −5.4; corrected −5.7, −5.7, −5.3, −5.4, −5.3" font-size="14" fill="var(--ink)">
+<text x="8" y="14" fill="var(--muted)">Water dimer, PBE0-D4 (kcal/mol)</text>
+<path d="M34 128L288 128" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M294 128L287 131L287 125Z" fill="var(--ink)"/><path d="M34 128L34 24" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M34 18L37 25L31 25Z" fill="var(--ink)"/><path d="M59 128L59 132" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="59" y="145" fill="var(--muted)" text-anchor="middle" font-size="12.5">SVP</text><path d="M109 128L109 132" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="109" y="145" fill="var(--muted)" text-anchor="middle" font-size="12.5">TZVP</text><path d="M159 128L159 132" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="159" y="145" fill="var(--muted)" text-anchor="middle" font-size="12.5">QZVP</text><path d="M209 128L209 132" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="209" y="145" fill="var(--muted)" text-anchor="middle" font-size="12.5">SVPD</text><path d="M259 128L259 132" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="259" y="145" fill="var(--muted)" text-anchor="middle" font-size="12.5">TZVPD</text><path d="M30 32.8L34 32.8" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="27" y="37.3" fill="var(--muted)" text-anchor="end" font-size="12.5">−5</text><path d="M30 56.6L34 56.6" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="27" y="61.1" fill="var(--muted)" text-anchor="end" font-size="12.5">−6</text><path d="M30 80.4L34 80.4" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="27" y="84.9" fill="var(--muted)" text-anchor="end" font-size="12.5">−7</text><path d="M30 104.2L34 104.2" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="27" y="108.7" fill="var(--muted)" text-anchor="end" font-size="12.5">−8</text><path d="M30 128L34 128" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="27" y="132.5" fill="var(--muted)" text-anchor="end" font-size="12.5">−9</text>
+<path d="M59 115.6L59 49" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M109 62L109 48.5" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M159 45.4L159 39.7" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="59" cy="115.6" r="3" fill="var(--kaki)"/><circle cx="109" cy="62" r="3" fill="var(--kaki)"/><circle cx="159" cy="45.4" r="3" fill="var(--kaki)"/><circle cx="209" cy="51.6" r="3" fill="var(--kaki)"/><circle cx="259" cy="41.1" r="3" fill="var(--kaki)"/>
+<circle cx="59" cy="49" r="3" fill="var(--move)"/><circle cx="109" cy="48.5" r="3" fill="var(--move)"/><circle cx="159" cy="39.7" r="3" fill="var(--move)"/><circle cx="209" cy="42" r="3" fill="var(--move)"/><circle cx="259" cy="39.2" r="3" fill="var(--move)"/>
+<text x="68" y="119.6" fill="var(--kaki)">Raw</text>
+<text x="150" y="73.2" fill="var(--move)">Corrected</text>
+<path d="M166 62.2L160 43.7" fill="none" stroke="var(--muted)" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+
+## And inside one molecule?
+- Folded chain: distant parts come close and share functions → looks too stable against the stretched one
+- No clean way for ghost atoms → larger basis, or a method with built-in correction (section 5)
+### Example: Drug binding, B3LYP/6-31G(d), no corrections
+- BSSE → too strong, missing dispersion → too weak. They partly cancel, nobody knows how well
+
+## Don't mix up
+- BSSE is no real attraction: gone in a complete basis set
+- Corrected ≠ always nearer to the truth: MP2/def2-SVP goes −7.4 → −4.3, limit near −5. The functions are still poor
+- Ghost atoms add functions, but no charge
+
+!sum Small sets borrow from the neighbor. Give both sides the same functions, then subtract.
+
+# Heavy atoms and shortcuts | doing less without losing much
+
+## What does an ECP replace?
+- **Effective core potential** (ECP): nucleus + inner electrons → one fitted potential. Only outer electrons are calculated
+- Saves time: inner shells take no part in chemistry
+- **Relativistic effect**: inner electrons of heavy atoms move at a good fraction of light speed → their orbitals change
+- Then the outer ones change too: gold yellow, mercury liquid
+- Potential was fitted to relativistic calculations → effect is built in
+<svg xmlns="http://www.w3.org/2000/svg" width="250" height="122" viewBox="0 0 250 122" role="img" aria-label="Platinum: 60 inner electrons are replaced by a potential, 18 outer ones are calculated" font-size="14" fill="var(--ink)">
+<circle cx="55" cy="52" r="42" fill="var(--muted)" fill-opacity="0.2" stroke="var(--ink)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="55" cy="52" r="24" fill="var(--muted)" fill-opacity="0.55" stroke="var(--ink)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="55" y="56" text-anchor="middle">60</text>
+<text x="55" y="23" fill="var(--move)" text-anchor="middle">18</text>
+<path d="M104 52L135 52" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M142 52L134 55.4L134 48.6Z" fill="var(--move)"/>
+<circle cx="195" cy="52" r="42" fill="var(--move)" fill-opacity="0.18" stroke="var(--move)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="195" cy="52" r="26" fill="var(--surface)" stroke="var(--ink)" stroke-width="1" stroke-dasharray="3 2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="195" y="56" fill="var(--ink)" text-anchor="middle" font-size="10">Potential</text>
+<text x="195" y="22" fill="var(--move)" text-anchor="middle">18</text>
+<text x="55" y="114" text-anchor="middle">Pt: all 78</text>
+<text x="195" y="114" text-anchor="middle">Only 18</text>
+</svg>
+
+## How do I switch it on?
+def2 :: ECP for all elements from Rb on
+ORCA :: Adds it by itself
+PySCF :: Write `ecp="def2-tzvp"`. Forgotten → outer functions meet the bare nucleus → nonsense
+### Example: Electrons in {PtCl4^2-}
+- 18 + 4 × 17 + 2 = 88 → 44 orbitals. Without ECP 148
+
+## Why not replace more electrons?
+- Iodine (53): replaces 28, not 46. 4s, 4p, 4d feel what the valence electrons do → frozen, they spoil bond lengths
+
+## How does RI save time?
+- Slow part: integrals over four functions. Products \(\chi_p\chi_q\) = charge clouds, most look alike
+- **Density fitting** = **RI** (resolution of the identity): fit the clouds with a helper set, the **auxiliary basis** → four centers become three
+- 5–50 times faster, error 0.01–0.1 kcal/mol in relative energies
+ORCA :: On by default, helper `def2/J`: RI-J without exact exchange, RIJCOSX for hybrids
+PySCF :: Add `.density_fit()`
+- Compare energies only with the same setting
+
+## What is a 3c method?
+- **Composite method**: modest basis adjusted to one functional + small corrections (dispersion, BSSE). 3c = three corrections
+!copy
+| Method | Basis inside | Good for |
+|---|---|---|
+| r2SCAN-3c | TZ, modified | Best first choice: structures, reaction energies, up to a few hundred atoms |
+| B97-3c | TZ, modified | Older relative, also good |
+| ωB97X-3c | Small, ECP on all atoms | Barriers, weak interactions, cheap |
+| HF-3c, PBEh-3c | Very small | Very large systems, first structures |
+- Everything is inside → write `! r2SCAN-3c Opt`, no basis set, no D4
+
+## Don't mix up
+- ECP is not the cruder choice for heavy atoms: a normal all-electron calculation leaves out relativity
+- def2/J is no larger basis: orbitals do not use it
+- r2SCAN-3c with def2-QZVP is wrong, not better: corrections fit only the built-in set
+
+!sum ECP for heavy atoms, RI for speed, 3c as a complete package.
+
+# Lab 4: Watch the basis set work | `lab04_convergence.py` and `lab04_bsse.py` · 2 and 10 minutes
+
+## What do I calculate?
+1. `lab04_convergence.py` (2 min): water, cc-pVXZ, HF and CCSD(T); then dipole and electron affinity with PBE0
+2. `lab04_bsse.py` (10 min): water dimer with PBE0-D4 and MP2, raw and corrected
+- CCSD(T) time TZ → QZ: 0.9 → 9.5 s
+
+## Which functions repair dipole and anion?
+| PBE0, def2- | Dipole of {H2O} (D) | Electron affinity of F (eV) |
+|---|---|---|
+| SVP | 2.010 | 1.25 |
+| TZVP | 2.076 | 2.66 |
+| QZVP | 1.914 | 3.00 |
+| SVPD | 1.899 | 3.36 |
+| TZVPD | 1.862 | 3.25 |
+| QZVPD | 1.859 | 3.24 |
+| Measured | 1.855 | 3.40 |
+- Diffuse: lone pairs of O and the extra electron of {F-} reach far out
+- {F-} in def2-SVP: 2 eV off → reaction wrong by 50 kcal/mol
+
+## What does the water dimer show?
+| Raw → corrected (kcal/mol) | PBE0-D4 | MP2 |
+|---|---|---|
+| def2-SVP | −8.48 → −5.68 | −7.43 → −4.26 |
+| def2-QZVP | −5.53 → −5.29 | −5.16 → −4.75 |
+| def2-TZVPD | −5.35 → −5.27 | −5.00 → −4.52 |
+- Corrected MP2 too weak in small sets: correlation between molecules converges slowly
+- PBE0-D4 limit −5.3, best value −5.0 → 0.3 = error of the functional
+
+## How do I write a ghost atom?
+- ORCA: colon after the symbol
+<pre>! PBE0 D4 def2-SVP TightSCF
+O:    1.350625   0.111469   0.000000</pre>
+
+## How do I test my own reaction?
+- Fixed structure, def2-TZVP, -TZVPD, -QZVP. Too large → smaller model
+All agree :: Within a few tenths of a kcal/mol → TZVP is enough
+TZVPD differs :: Diffuse functions needed
+Only QZVP differs :: More ζ needed
+
+## Don't mix up
+- Lowest energy ≠ needed for the dipole: TZVPD lies 3.9 kcal/mol above QZVPD (mostly near the O nucleus), its dipole is converged
+- SVPD is nearest to 3.40, not best: atom described less well than ion → above the limit 3.24
+
+!sum Outer electrons need diffuse functions. Only a converged basis lets you judge the method.
+</script></main></div>
+</body>
+</html>
