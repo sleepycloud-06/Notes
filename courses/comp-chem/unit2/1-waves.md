@@ -47,7 +47,7 @@ With \(N\) electrons the last full level is \(N/2\), and the first empty one is 
 ### Worked example: A dye with eight π electrons
 The dye pinacyanol has 8 π electrons on a chain, and the box is about 1.25 nm long, counting one bond length beyond each nitrogen atom.
 \[\Delta E=0.376\,\mathrm{eV}\cdot\frac{9}{1.25^2}=2.17\,\mathrm{eV}\]
-The wavelength is 1240/2.17 = **572 nm**. The measured absorption lies at 604 nm. A model with no fitted number comes within 6%. The dye with two more carbon atoms has \(N=10\) and \(L=1.53\) nm, which gives 701 nm. The measured value is 706 nm.
+The wavelength is 1240/2.17 = **572 nm**. The measured absorption lies at 604 nm. A model with no fitted number comes within 6%. The dye with two more carbon atoms has \(N=10\) and \(L=1.53\) nm, which gives 702 nm. The measured value is 706 nm.
 
 ### 讲解: 用盒子预测颜色
 花菁染料的共轭链很均匀，π 电子可以在链上自由移动，近似就是一维盒子。N 个电子填满前 N/2 个能级，吸收光把电子从第 N/2 级提到第 N/2+1 级，能量差正比于 (N+1)/L²。

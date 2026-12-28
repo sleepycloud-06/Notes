@@ -19,7 +19,7 @@ PBE0 with a medium basis set gives −1.16827 Eh for {H2} and −0.50104 Eh for 
 Times 627.51 this is **104.3 kcal/mol**; the measured value is 109.5. Keep at least five decimals in hartree, because 0.0001 Eh is already 0.06 kcal/mol.
 
 ### 讲解: 单位换算是最常见的低级错误
-程序输出的单位是 **hartree**。1 hartree = 627.51 kcal/mol，所以小数点后第 5 位还在影响 0.01 kcal/mol，抄数时**至少保留六位小数**。
+程序输出的单位是 **hartree**。1 hartree = 627.51 kcal/mol，所以小数点后第 5 位还在影响 0.01 kcal/mol，抄数时**至少保留五位小数**。
 
 三个随手要用的换算：1 eV ≈ 23 kcal/mol；1 kcal/mol = 4.184 kJ/mol；波长(nm) = 1240 / 能量(eV)。
 

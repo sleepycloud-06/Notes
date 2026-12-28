@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en" data-seal="数">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Math 185, Unit 4: Variation of Parameters and Power Series (notebook)</title>
+<script src="../../assets/theme.js"></script>
+<link rel="stylesheet" href="../../assets/note.css">
+<script src="../../assets/note.js" defer></script>
+</head>
+<body>
+<div class="shell"><main><script type="text/note">
+---
+title: Unit 4: Variation of Parameters and Power Series
+kicker: Math 185 · Notebook · Lectures 11–13
+lead: Variation of parameters finds \(y_p\) for any continuous force, once two homogeneous solutions are known. Power series solve equations whose coefficients change with \(x\), even where the solution has no name.
+---
+
+# Variation of parameters and Euler equations | Lecture 11 · 参数变易法
+
+## Which method for which equation?
+- Linear → add simple solutions, then fit the conditions. \(y_h\): homogeneous, \(y_p\): particular, \(f\): force
+| Find | Method | Works for |
+|---|---|---|
+| \(y_h\) | \(e^{rt}\) | Constant coefficients |
+| \(y_h\) | \(t^r\) | Euler equations |
+| \(y_h\) | Power series | Other coefficients that vary |
+| \(y_p\) | Undetermined coefficients | Constant coefficients; \(f\) from polynomials, \(e^{kt}\), \(\cos\), \(\sin\) (sums, products) |
+| \(y_p\) | Variation of parameters | Any continuous \(f\), if \(y_1,y_2\) are known |
+- No guess for \(\sec t\), \(\tan t\), \(\ln t\), \(1/t\), \(e^t/(t+1)\): each derivative brings new functions
+- Heat, wave equation (later): \(u=X(x)T(t)\) → two ODEs → boundary keeps \(\sin(n\pi x/L)\) → add all → initial condition gives Fourier coefficients
+- There \(X''=\lambda X\): \(\lambda>0\), \(=0\), \(<0\) = real, repeated, complex roots
+
+## How do complex exponentials help?
+!copy \(\cos\theta=\frac{e^{i\theta}+e^{-i\theta}}{2},\quad\sin\theta=\frac{e^{i\theta}-e^{-i\theta}}{2i}\)
+- \(\cos\theta=\mathrm{Re}\,e^{i\theta}\), \(\sin\theta=\mathrm{Im}\,e^{i\theta}\). \(e^{cx}\) is easy: derivative \(\times c\), integral \(\div c\) (\(c\ne0\), also complex)
+- So \(e^{ax}\sin nx=\mathrm{Im}\,e^{(a+in)x}\) integrates in one step
+- Clear \(i\) below: \(1/i=-i\), \(1/(a+ib)=(a-ib)/(a^2+b^2)\)
+### Example: \(y''+9y=\sin3t+160e^{-2t}\cos t\), one \(y_p\) for each piece
+1. \(e^{3it}\): \(3i\) is a root of \(r^2+9\) → guess \(Ate^{3it}\) → \(6iA=1\), \(A=-\frac i6\) → Im: \(-\frac16t\cos3t\)
+2. \(e^{(-2+i)t}\): no root → divide by \((-2+i)^2+9=12-4i\): \(160/(12-4i)=12+4i\) → Re: \(e^{-2t}(12\cos t-4\sin t)\)
+3. \(y_p\) = sum of both (lecture notes p. 54 misprint \(e^{2t}\) in the last term)
+
+## How do varying constants give \(y_p\)?
+- \(y''+a(t)y'+b(t)y=f(t)\); \(y_1,y_2\) solve it for \(f=0\)
+1. **Variation of parameters**: try \(y_p=c_1(t)\,y_1+c_2(t)\,y_2\), functions instead of constants
+2. Two unknowns, one equation → one condition is free. Choose \(c_1'y_1+c_2'y_2=0\)
+3. So \(y_p'=c_1y_1'+c_2y_2'\), as with constants → no \(c''\) in \(y_p''=c_1y_1''+c_2y_2''+c_1'y_1'+c_2'y_2'\)
+4. Plug in: \(c_1(y_1''+ay_1'+by_1)=0\), same for \(c_2\) → left over \(c_1'y_1'+c_2'y_2'=f\)
+5. Solve 2 and 4 for \(c_1',c_2'\). Determinant \(W\) (**Wronskian**) \(\ne0\), since \(y_1,y_2\) are independent
+!eq \(\begin{pmatrix}y_1&y_2\\y_1'&y_2'\end{pmatrix}\begin{pmatrix}c_1'\\c_2'\end{pmatrix}=\begin{pmatrix}0\\f\end{pmatrix}\)
+!copy \(c_1'=-\frac{y_2f}{W},\quad c_2'=\frac{y_1f}{W},\quad W=y_1y_2'-y_1'y_2\)
+
+## What are the steps?
+1. Standard form: coefficient of \(y''\) is 1. Only then read off \(f\)
+2. Find \(y_1\), \(y_2\), then \(W\)
+3. Integrate \(c_1'\), \(c_2'\). No \(+C\): it would only add homogeneous terms
+4. \(y_p=c_1y_1+c_2y_2\), drop multiples of \(y_1,y_2\)
+5. \(y=y_p+C_1y_1+C_2y_2\)
+### Example: \(y''-2y'+y=e^t/(t+1)\)
+- \(r=1\) twice: \(y_1=e^t\), \(y_2=te^t\), \(W=e^{2t}\)
+- \(c_1'=-t/(t+1)=-1+1/(t+1)\) → \(c_1=-t+\ln|t+1|\); \(c_2'=1/(t+1)\) → \(c_2=\ln|t+1|\)
+- Drop \(-te^t\): \(y=(1+t)e^t\ln|t+1|+C_1e^t+C_2te^t\)
+
+## Force → ∞: does \(y\) blow up too?
+- Not always: \(y''+y=\sec t\) on \((-\frac\pi2,\frac\pi2)\)
+- \(y_1=\cos t\), \(y_2=\sin t\), \(W=1\)
+- \(c_1'=-\tan t\) → \(c_1=\ln(\cos t)\), as \(\cos t>0\) here; \(c_2'=1\) → \(c_2=t\)
+- \(y_p=\cos t\ln(\cos t)+t\sin t\)
+- With \(y(0)=1\), \(y'(0)=0\): \(y=\cos t+y_p\). At the ends \(\cos t\ln(\cos t)\to0\), \(t\sin t\to\frac\pi2\) → bounded
+<svg xmlns="http://www.w3.org/2000/svg" width="270" height="152" viewBox="0 0 270 152" role="img" aria-label="The solution of y'' + y = sec t with y(0) = 1, y'(0) = 0 stays below pi/2" font-size="14" fill="var(--ink)">
+<path d="M34 130L238 130" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M244 130L237 133L237 127Z" fill="var(--ink)"/><path d="M134 130L134 26" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M134 20L137 27L131 27Z" fill="var(--ink)"/><text x="248" y="135">t</text><text x="134" y="15" text-anchor="middle">y</text><path d="M44.2 130L44.2 134" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="44.2" y="147" fill="var(--muted)" text-anchor="middle" font-size="12.5">−π/2</text><path d="M223.8 130L223.8 134" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="223.8" y="147" fill="var(--muted)" text-anchor="middle" font-size="12.5">π/2</text>
+<text x="143" y="129.7" text-anchor="middle">1</text>
+<path d="M34 40.6L234 40.6" fill="none" stroke="var(--arrow)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M44.2 40.6L45.7 53.3L47.2 61.4L48.7 67.8L50.2 73.1L51.7 77.7L53.2 81.7L54.7 85.2L56.2 88.3L57.7 91.1L59.2 93.5L60.7 95.8L62.2 97.8L63.7 99.7L65.2 101.3L66.7 102.9L68.2 104.2L69.7 105.5L71.2 106.6L72.7 107.7L74.2 108.6L75.7 109.5L77.2 110.3L78.6 111L80.1 111.6L81.6 112.2L83.1 112.7L84.6 113.2L86.1 113.6L87.6 114L89.1 114.3L90.6 114.7L92.1 114.9L93.6 115.2L95.1 115.4L96.6 115.6L98.1 115.8L99.6 115.9L101.1 116L102.6 116.1L104.1 116.2L105.6 116.3L107.1 116.4L108.6 116.4L110.1 116.5L111.6 116.5L113.1 116.6L114.6 116.6L116 116.6L117.5 116.6L119 116.6L120.5 116.6L122 116.7L123.5 116.7L125 116.7L126.5 116.7L128 116.7L129.5 116.7L131 116.7L132.5 116.7L134 116.7L135.5 116.7L137 116.7L138.5 116.7L140 116.7L141.5 116.7L143 116.7L144.5 116.7L146 116.7L147.5 116.6L149 116.6L150.5 116.6L152 116.6L153.4 116.6L154.9 116.6L156.4 116.5L157.9 116.5L159.4 116.4L160.9 116.4L162.4 116.3L163.9 116.2L165.4 116.1L166.9 116L168.4 115.9L169.9 115.8L171.4 115.6L172.9 115.4L174.4 115.2L175.9 114.9L177.4 114.7L178.9 114.3L180.4 114L181.9 113.6L183.4 113.2L184.9 112.7L186.4 112.2L187.9 111.6L189.4 111L190.8 110.3L192.3 109.5L193.8 108.6L195.3 107.7L196.8 106.6L198.3 105.5L199.8 104.2L201.3 102.9L202.8 101.3L204.3 99.7L205.8 97.8L207.3 95.8L208.8 93.5L210.3 91.1L211.8 88.3L213.3 85.2L214.8 81.7L216.3 77.7L217.8 73.1L219.3 67.8L220.8 61.4L222.3 53.3L223.8 40.6" fill="none" stroke="var(--move)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="44.2" cy="40.6" r="3" fill="var(--surface)" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="223.8" cy="40.6" r="3" fill="var(--surface)" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="240" y="44.6" fill="var(--arrow)">π/2</text>
+</svg>
+
+## How do I solve an Euler equation?
+- **Euler equation**: \(t^2y''+aty'+by=0\), \(t>0\). Power of \(t\) = order of derivative → with \(y=t^r\) every term is a multiple of \(t^r\)
+!copy \(r(r-1)+ar+b=0\)
+| Roots | Solutions |
+|---|---|
+| \(r_1\ne r_2\) | \(t^{r_1}\), \(t^{r_2}\) |
+| \(r\) twice | \(t^r\), \(t^r\ln t\) |
+| \(\alpha\pm i\beta\) | \(t^\alpha\cos(\beta\ln t)\), \(t^\alpha\sin(\beta\ln t)\) |
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="96" viewBox="0 0 390 96" role="img" aria-label="The substitution x = ln t turns the Euler equation into one with constant coefficients" font-size="14" fill="var(--ink)">
+<text x="75" y="16" fill="var(--muted)" text-anchor="middle">Euler, in <tspan font-style="italic">t</tspan></text>
+<text x="300" y="16" fill="var(--muted)" text-anchor="middle">Constant coefficients, in <tspan font-style="italic">x</tspan></text>
+<text x="75" y="42" text-anchor="middle"><tspan font-style="italic">t</tspan><tspan dy="-0.50em" font-size="75%">2</tspan><tspan font-style="italic" dy="0.38em">y</tspan>″ + <tspan font-style="italic">a</tspan> <tspan font-style="italic">t</tspan> <tspan font-style="italic">y</tspan>′ + <tspan font-style="italic">b</tspan> <tspan font-style="italic">y</tspan> = 0</text>
+<text x="304" y="42" text-anchor="middle"><tspan font-style="italic">y</tspan>″ + (<tspan font-style="italic">a</tspan> − 1)<tspan font-style="italic">y</tspan>′ + <tspan font-style="italic">b</tspan> <tspan font-style="italic">y</tspan> = 0</text>
+<path d="M148 38L205 38" fill="none" stroke="var(--arrow)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M212 38L204 41.4L204 34.6Z" fill="var(--arrow)"/>
+<text x="180" y="28" fill="var(--arrow)" text-anchor="middle"><tspan font-style="italic">x</tspan> = ln <tspan font-style="italic">t</tspan></text>
+<text x="300" y="84" fill="var(--move)" text-anchor="middle"><tspan font-style="italic">e</tspan><tspan dy="-0.50em" font-size="75%"><tspan font-style="italic">r</tspan> <tspan font-style="italic">x</tspan></tspan><tspan dy="0.38em">,  </tspan><tspan font-style="italic">x</tspan> <tspan font-style="italic">e</tspan><tspan dy="-0.50em" font-size="75%"><tspan font-style="italic">r</tspan> <tspan font-style="italic">x</tspan></tspan></text>
+<text x="75" y="84" fill="var(--move)" text-anchor="middle"><tspan font-style="italic">t</tspan><tspan dy="-0.50em" font-size="75%"><tspan font-style="italic">r</tspan></tspan><tspan dy="0.38em">,  </tspan><tspan font-style="italic">t</tspan><tspan dy="-0.50em" font-size="75%"><tspan font-style="italic">r</tspan></tspan><tspan dy="0.38em"> ln </tspan><tspan font-style="italic">t</tspan></text>
+<path d="M212 80L155 80" fill="none" stroke="var(--arrow)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M148 80L156 76.6L156 83.4Z" fill="var(--arrow)"/>
+<text x="180" y="72" fill="var(--arrow)" text-anchor="middle">back</text>
+</svg>
+
+### Example: \(t^2y''-ty'-3y=t\)
+1. \(r^2-2r-3=0\) → \(y_1=t^{-1}\), \(y_2=t^3\), \(W=4t\)
+2. Divide by \(t^2\): \(f=1/t\)
+3. \(c_1'=-\frac t4\), \(c_1=-\frac{t^2}8\); \(c_2'=\frac1{4t^3}\), \(c_2=-\frac1{8t^2}\) → \(y_p=-\frac t4\)
+4. \(y=-\frac t4+C_1/t+C_2t^3\). Check: \(\frac t4+\frac{3t}4=t\)
+---
+- Force is itself a homogeneous solution → a \(\ln t\) appears, like resonance: \(t^2y''+ty'-y=t\) → \(y_p=\frac12t\ln t\)
+
+## What is a Green's function?
+- Both integrals from \(t_0\) to \(t\), written as one: \[y_p(t)=\int_{t_0}^tG(t,s)\,f(s)\,ds\]
+!eq **Green's function**: \(G(t,s)=\frac{y_1(s)\,y_2(t)-y_1(t)\,y_2(s)}{W(s)}\)
+- Depends on the equation, not on \(f\): one \(G\) for every force
+
+## Don't mix up
+- Euler: \(r(r-1)\), not \(r^2\)
+- \(c_1'\) has the minus sign and the *other* solution \(y_2\)
+- Force \(\sin\) → imaginary part, \(\cos\) → real part
+
+!sum Two homogeneous solutions and two integrals give \(y_p\) for any continuous force; for Euler equations, try \(t^r\).
+
+# Solutions as power series | Lecture 12 · 幂级数解
+
+## Euler equation with a force: all steps?
+### Example: \(t^2y''+ty'-4y=16t^2\ln t\)
+1. Euler: \(r^2-4=0\) → \(y_1=t^{-2}\), \(y_2=t^2\), \(W=4/t\). Standard form: \(f=16\ln t\)
+2. \(c_1'=-4t^3\ln t\) → by parts \(c_1=-t^4\ln t+\frac{t^4}4\)
+3. \(c_2'=4\ln t/t\) → \(c_2=2(\ln t)^2\) (p. 59 of the lecture notes misprints this integrand)
+4. Drop \(\frac{t^2}4\): \(y_p=2t^2(\ln t)^2-t^2\ln t\)
+5. Green's function: \(G(t,s)=\frac{t^2}{4s}-\frac{s^3}{4t^2}\)
+
+## How can a series solve an ODE?
+- For coefficients that depend on \(x\), not Euler. Assume \(y=\sum_{n\ge0}a_nx^n\), the \(a_n\) unknown
+!copy A power series is 0 for all \(x\) \(\Leftrightarrow\) every coefficient is 0
+- So one equation for each \(x^n\) → **recursion**: later \(a_n\) from earlier ones
+- \(a_0=y(0)\), \(a_1=y'(0)\) stay free = the two constants
+
+## How does every sum get \(x^n\)?
+- \(y''=\sum_{n\ge2}n(n-1)a_nx^{n-2}\): replace \(n\) by \(n+2\) everywhere, start 2 lower
+- \(xy=\sum_{n\ge0}a_nx^{n+1}\): \(n\) by \(n-1\), start 1 higher
+!copy
+| Term | Coefficient of \(x^n\) | Starts at |
+|---|---|---|
+| \(y\) | \(a_n\) | 0 |
+| \(y'\) | \((n+1)a_{n+1}\) | 0 |
+| \(y''\) | \((n+2)(n+1)a_{n+2}\) | 0 |
+| \(xy\) | \(a_{n-1}\) | 1 |
+| \(x^2y\) | \(a_{n-2}\) | 2 |
+| \(xy'\) | \(n\,a_n\) | 0 |
+| \(x^2y''\) | \(n(n-1)a_n\) | 0 |
+
+## What are the steps?
+1. Convert every term with the table
+2. A sum starts later? Write the \(x^0\) (and \(x^1\)) equation separately
+3. Coefficient of \(x^n\) = 0, solve for the highest index
+4. Compute several \(a_n\) from \(a_0\), \(a_1\)
+5. Group: \(y=a_0y_1+a_1y_2\). \(y_1\): \((a_0,a_1)=(1,0)\), \(y_2\): \((0,1)\). Name them if you can
+
+## What if the recursion jumps by 2?
+- \(y''+9y=0\): \((n+2)(n+1)a_{n+2}+9a_n=0\)
+!eq \(a_{n+2}=\frac{-9\,a_n}{(n+2)(n+1)}\)
+- Two separate chains; \(k\) steps multiply to
+!eq \(a_{2k}=\frac{(-1)^k3^{2k}}{(2k)!}\,a_0,\quad a_{2k+1}=\frac{(-1)^k3^{2k}}{(2k+1)!}\,a_1\)
+- \(y=a_0\cos3x+\frac{a_1}3\sin3x\), as from \(r=\pm3i\)
+- Converges for all \(x\); more terms fit further from 0
+<svg xmlns="http://www.w3.org/2000/svg" width="284" height="166" viewBox="0 0 284 166" role="img" aria-label="Partial sums of cos 3x with 4 and 9 terms" font-size="14" fill="var(--ink)">
+<path d="M14 85L258 85" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M264 85L257 88L257 82Z" fill="var(--ink)"/><path d="M134 142L134 24" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M134 18L137 25L131 25Z" fill="var(--ink)"/><text x="268" y="90">x</text><text x="134" y="13" text-anchor="middle">y</text><path d="M54 85L54 89" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="54" y="102" fill="var(--muted)" text-anchor="middle" font-size="12.5">−2</text><path d="M214 85L214 89" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="214" y="102" fill="var(--muted)" text-anchor="middle" font-size="12.5">2</text>
+<path d="M14 111L16 108.9L18 106.3L20 103.3L22 99.8L24 96L26 91.9L28 87.7L30 83.5L32 79.2L34 75.1L36 71.2L38 67.7L40 64.5L42 61.8L44 59.5L46 57.9L48 56.9L50 56.5L52 56.8L54 57.6L56 59.1L58 61.2L60 63.8L62 66.9L64 70.4L66 74.2L68 78.3L70 82.5L72 86.8L74 91L76 95.1L78 99L80 102.5L82 105.7L84 108.4L86 110.6L88 112.2L90 113.1L92 113.5L94 113.2L96 112.3L98 110.8L100 108.7L102 106L104 102.9L106 99.4L108 95.6L110 91.5L112 87.3L114 83L116 78.8L118 74.7L120 70.8L122 67.3L124 64.1L126 61.5L128 59.3L130 57.8L132 56.8L134 56.5L136 56.8L138 57.8L140 59.3L142 61.5L144 64.1L146 67.3L148 70.8L150 74.7L152 78.8L154 83L156 87.3L158 91.5L160 95.6L162 99.4L164 102.9L166 106L168 108.7L170 110.8L172 112.3L174 113.2L176 113.5L178 113.1L180 112.2L182 110.6L184 108.4L186 105.7L188 102.5L190 99L192 95.1L194 91L196 86.8L198 82.5L200 78.3L202 74.2L204 70.4L206 66.9L208 63.8L210 61.2L212 59.1L214 57.6L216 56.8L218 56.5L220 56.9L222 57.9L224 59.5L226 61.8L228 64.5L230 67.7L232 71.2L234 75.1L236 79.2L238 83.5L240 87.7L242 91.9L244 96L246 99.8L248 103.3L250 106.3L252 108.9L254 111" fill="none" stroke="var(--arrow)" stroke-width="1.4" stroke-dasharray="4 3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M28.2 28.1L30 39.6L31.7 47.3L33.5 52.3L35.3 55.2L37 56.7L38.8 57.2L40.5 57.1L42.3 56.7L44.1 56.2L45.8 55.7L47.6 55.4L49.4 55.4L51.1 55.8L52.9 56.5L54.7 57.7L56.4 59.3L58.2 61.3L59.9 63.6L61.7 66.4L63.5 69.4L65.2 72.7L67 76.2L68.8 79.9L70.5 83.6L72.3 87.4L74 91.1L75.8 94.7L77.6 98.2L79.3 101.4L81.1 104.3L82.9 106.9L84.6 109.1L86.4 110.9L88.2 112.3L89.9 113.1L91.7 113.5L93.4 113.4L95.2 112.7L97 111.6L98.7 110.1L100.5 108L102.3 105.6L104 102.9L105.8 99.8L107.6 96.4L109.3 92.9L111.1 89.2L112.8 85.5L114.6 81.7L116.4 78L118.1 74.4L119.9 71L121.7 67.9L123.4 65L125.2 62.5L126.9 60.4L128.7 58.7L130.5 57.5L132.2 56.7L134 56.5L135.8 56.7L137.5 57.5L139.3 58.7L141.1 60.4L142.8 62.5L144.6 65L146.3 67.9L148.1 71L149.9 74.4L151.6 78L153.4 81.7L155.2 85.5L156.9 89.2L158.7 92.9L160.4 96.4L162.2 99.8L164 102.9L165.7 105.6L167.5 108L169.3 110.1L171 111.6L172.8 112.7L174.6 113.4L176.3 113.5L178.1 113.1L179.8 112.3L181.6 110.9L183.4 109.1L185.1 106.9L186.9 104.3L188.7 101.4L190.4 98.2L192.2 94.7L194 91.1L195.7 87.4L197.5 83.6L199.2 79.9L201 76.2L202.8 72.7L204.5 69.4L206.3 66.4L208.1 63.6L209.8 61.3L211.6 59.3L213.3 57.7L215.1 56.5L216.9 55.8L218.6 55.4L220.4 55.4L222.2 55.7L223.9 56.2L225.7 56.7L227.5 57.1L229.2 57.2L231 56.7L232.7 55.2L234.5 52.3L236.3 47.3L238 39.6L239.8 28.1" fill="none" stroke="var(--move)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M81 141.3L81.9 138.2L82.8 135.4L83.7 133L84.5 130.9L85.4 129L86.3 127.3L87.2 125.9L88.1 124.5L89 123.3L89.8 122.2L90.7 121.1L91.6 120.1L92.5 119.1L93.4 118.1L94.3 117.1L95.1 116.1L96 115.1L96.9 114L97.8 112.9L98.7 111.7L99.6 110.5L100.4 109.2L101.3 107.8L102.2 106.4L103.1 104.9L104 103.4L104.9 101.8L105.7 100.2L106.6 98.4L107.5 96.7L108.4 94.9L109.3 93.1L110.2 91.2L111 89.4L111.9 87.5L112.8 85.6L113.7 83.7L114.6 81.8L115.5 79.9L116.3 78.1L117.2 76.3L118.1 74.5L119 72.7L119.9 71.1L120.8 69.5L121.6 67.9L122.5 66.4L123.4 65L124.3 63.7L125.2 62.5L126.1 61.4L126.9 60.4L127.8 59.5L128.7 58.7L129.6 58L130.5 57.5L131.4 57.1L132.2 56.7L133.1 56.6L134 56.5L134.9 56.6L135.8 56.7L136.6 57.1L137.5 57.5L138.4 58L139.3 58.7L140.2 59.5L141.1 60.4L141.9 61.4L142.8 62.5L143.7 63.7L144.6 65L145.5 66.4L146.4 67.9L147.2 69.5L148.1 71.1L149 72.7L149.9 74.5L150.8 76.3L151.7 78.1L152.5 79.9L153.4 81.8L154.3 83.7L155.2 85.6L156.1 87.5L157 89.4L157.8 91.2L158.7 93.1L159.6 94.9L160.5 96.7L161.4 98.4L162.3 100.2L163.1 101.8L164 103.4L164.9 104.9L165.8 106.4L166.7 107.8L167.6 109.2L168.4 110.5L169.3 111.7L170.2 112.9L171.1 114L172 115.1L172.9 116.1L173.7 117.1L174.6 118.1L175.5 119.1L176.4 120.1L177.3 121.1L178.2 122.2L179 123.3L179.9 124.5L180.8 125.9L181.7 127.3L182.6 129L183.5 130.9L184.3 133L185.2 135.4L186.1 138.2L187 141.3" fill="none" stroke="var(--move2)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="181" y="156" fill="var(--move2)" text-anchor="middle">4 terms</text>
+<text x="233.8" y="23" fill="var(--move)" text-anchor="end">9 terms</text>
+<text x="32" y="127.5" fill="var(--arrow)" text-anchor="middle">cos 3<tspan font-style="italic">x</tspan></text>
+</svg>
+
+## And with three terms in it?
+- \(y''-6y'+9y=0\), \(y(0)=1\), \(y'(0)=3\)
+!eq \(a_{n+2}=\frac{6a_{n+1}}{n+2}-\frac{9a_n}{(n+2)(n+1)}\)
+- \(a_0\) and \(a_1\) both feed all later ones → no chains
+- \(a_2=\frac92=\frac{3^2}{2!}\), \(a_3=\frac92=\frac{3^3}{3!}\) → \(a_n=3^n/n!\) → \(y=e^{3x}\)
+<svg xmlns="http://www.w3.org/2000/svg" width="230" height="84" viewBox="0 0 230 84" role="img" aria-label="Every coefficient comes from the two before it" font-size="14" fill="var(--ink)">
+<circle cx="22" cy="56" r="13" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><text x="22" y="60" fill="var(--ink)" text-anchor="middle"><tspan font-style="italic">a</tspan><tspan dy="0.28em" font-size="75%">0</tspan></text>
+<circle cx="80" cy="56" r="13" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><text x="80" y="60" fill="var(--ink)" text-anchor="middle"><tspan font-style="italic">a</tspan><tspan dy="0.28em" font-size="75%">1</tspan></text>
+<circle cx="138" cy="56" r="13" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><text x="138" y="60" fill="var(--ink)" text-anchor="middle"><tspan font-style="italic">a</tspan><tspan dy="0.28em" font-size="75%">2</tspan></text>
+<circle cx="196" cy="56" r="13" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><text x="196" y="60" fill="var(--ink)" text-anchor="middle"><tspan font-style="italic">a</tspan><tspan dy="0.28em" font-size="75%">3</tspan></text>
+<path d="M94 56L117 56" fill="none" stroke="var(--arrow)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M124 56L116 59.4L116 52.6Z" fill="var(--arrow)"/>
+<path d="M152 56L175 56" fill="none" stroke="var(--arrow)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M182 56L174 59.4L174 52.6Z" fill="var(--arrow)"/>
+<path d="M 26 43 C 45 14 105 14 130 42" fill="none" stroke="var(--move2)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 84 43 C 103 14 163 14 188 42" fill="none" stroke="var(--move2)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M127 38L126.6 37.5" fill="none" stroke="var(--move2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M131 43L123.3 38.9L128.7 34.6Z" fill="var(--move2)"/>
+<path d="M185 38L184.6 37.5" fill="none" stroke="var(--move2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M189 43L181.3 38.9L186.7 34.6Z" fill="var(--move2)"/>
+</svg>
+
+## Which function is it?
+| Coefficients | Function |
+|---|---|
+| \(1/n!\) | \(e^x\) |
+| \((-1)^n/(2n)!\), even powers | \(\cos x\) |
+| \((-1)^n/(2n+1)!\), odd powers | \(\sin x\) |
+| \(1/(2n+1)!\), odd powers | \(\sinh x\) |
+- \(\sum x^{2n}/(2^nn!)=e^{x^2/2}\): put \(x^2/2\) into \(e^z\). It solves \(y''-xy'-y=0\), where \(a_{n+2}=a_n/(n+2)\)
+
+## Don't mix up
+- Shift three things together: power, coefficient, start. Check: compare the first two terms
+- \(xy\) really starts at 1. \(xy'\) may start at 0: its first term is 0 anyway
+- “First few terms” asked → stop there, no general formula needed
+
+!sum Put in \(\sum a_nx^n\), set each coefficient to 0, and the recursion builds the solution from \(a_0\) and \(a_1\).
+
+# The Airy and Legendre equations | Lecture 13 · 艾里方程与勒让德方程
+
+## Same recursion, but \(y(0)=0\)?
+- \(y''-6y'+9y=0\), \(a_0=0\), \(a_1=1\): \(a_2=3\), \(a_3=\frac92\) → \(a_n=3^{n-1}/(n-1)!\) for \(n\ge1\)
+- Take out one \(x\), \(m=n-1\): \(y=x\sum(3x)^m/m!=xe^{3x}\), second solution of the repeated root 3
+
+## Airy \(y''-xy=0\): why is \(a_2=0\)?
+1. **Airy equation**: \(y''\) starts at \(x^0\), \(xy=\sum_{n\ge1}a_{n-1}x^n\) at \(x^1\)
+2. \(x^0\): only \(y''\) → \(2a_2=0\) → third chain all 0
+3. \(x^n\), \(n\ge1\):
+!copy \(a_{n+2}=\frac{a_{n-1}}{(n+2)(n+1)}\)
+<svg xmlns="http://www.w3.org/2000/svg" width="262" height="116" viewBox="0 0 262 116" role="img" aria-label="The three chains of coefficients of the Airy equation" font-size="14" fill="var(--ink)">
+<circle cx="20" cy="18" r="13" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><text x="20" y="22" fill="var(--move)" text-anchor="middle"><tspan font-style="italic">a</tspan><tspan dy="0.28em" font-size="75%">0</tspan></text><path d="M34 18L60 18" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M67 18L59 21.4L59 14.6Z" fill="var(--move)"/><circle cx="82" cy="18" r="13" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><text x="82" y="22" fill="var(--move)" text-anchor="middle"><tspan font-style="italic">a</tspan><tspan dy="0.28em" font-size="75%">3</tspan></text><path d="M96 18L122 18" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M129 18L121 21.4L121 14.6Z" fill="var(--move)"/><circle cx="144" cy="18" r="13" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><text x="144" y="22" fill="var(--move)" text-anchor="middle"><tspan font-style="italic">a</tspan><tspan dy="0.28em" font-size="75%">6</tspan></text><path d="M158 18L184 18" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M191 18L183 21.4L183 14.6Z" fill="var(--move)"/><text x="200" y="22" fill="var(--move)">…</text><text x="228" y="22" fill="var(--move)"><tspan font-style="italic">y</tspan><tspan dy="0.28em" font-size="75%">1</tspan></text>
+<circle cx="20" cy="57" r="13" fill="none" stroke="var(--move2)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><text x="20" y="61" fill="var(--move2)" text-anchor="middle"><tspan font-style="italic">a</tspan><tspan dy="0.28em" font-size="75%">1</tspan></text><path d="M34 57L60 57" fill="none" stroke="var(--move2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M67 57L59 60.4L59 53.6Z" fill="var(--move2)"/><circle cx="82" cy="57" r="13" fill="none" stroke="var(--move2)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><text x="82" y="61" fill="var(--move2)" text-anchor="middle"><tspan font-style="italic">a</tspan><tspan dy="0.28em" font-size="75%">4</tspan></text><path d="M96 57L122 57" fill="none" stroke="var(--move2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M129 57L121 60.4L121 53.6Z" fill="var(--move2)"/><circle cx="144" cy="57" r="13" fill="none" stroke="var(--move2)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><text x="144" y="61" fill="var(--move2)" text-anchor="middle"><tspan font-style="italic">a</tspan><tspan dy="0.28em" font-size="75%">7</tspan></text><path d="M158 57L184 57" fill="none" stroke="var(--move2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M191 57L183 60.4L183 53.6Z" fill="var(--move2)"/><text x="200" y="61" fill="var(--move2)">…</text><text x="228" y="61" fill="var(--move2)"><tspan font-style="italic">y</tspan><tspan dy="0.28em" font-size="75%">2</tspan></text>
+<circle cx="20" cy="96" r="13" fill="none" stroke="var(--muted)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><text x="20" y="100" fill="var(--muted)" text-anchor="middle"><tspan font-style="italic">a</tspan><tspan dy="0.28em" font-size="75%">2</tspan></text><path d="M34 96L60 96" fill="none" stroke="var(--muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M67 96L59 99.4L59 92.6Z" fill="var(--muted)"/><circle cx="82" cy="96" r="13" fill="none" stroke="var(--muted)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><text x="82" y="100" fill="var(--muted)" text-anchor="middle"><tspan font-style="italic">a</tspan><tspan dy="0.28em" font-size="75%">5</tspan></text><path d="M96 96L122 96" fill="none" stroke="var(--muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M129 96L121 99.4L121 92.6Z" fill="var(--muted)"/><circle cx="144" cy="96" r="13" fill="none" stroke="var(--muted)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><text x="144" y="100" fill="var(--muted)" text-anchor="middle"><tspan font-style="italic">a</tspan><tspan dy="0.28em" font-size="75%">8</tspan></text><path d="M158 96L184 96" fill="none" stroke="var(--muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M191 96L183 99.4L183 92.6Z" fill="var(--muted)"/><text x="200" y="100" fill="var(--muted)">…</text><text x="228" y="100" fill="var(--muted)">0</text>
+</svg>
+
+## What do its solutions look like?
+!eq \(y_1=1+\frac{x^3}{3\cdot2}+\frac{x^6}{6\cdot5\cdot3\cdot2}+\cdots\)
+!eq \(y_2=x+\frac{x^4}{4\cdot3}+\frac{x^7}{7\cdot6\cdot4\cdot3}+\cdots\)
+- \(y=a_0y_1+a_1y_2\). Converges for all \(x\), no elementary function → the series is the answer
+- \(x<0\): \(y''=-|x|y\), a spring that stiffens to the left → faster oscillation
+- \(x>0\): \(y''\) has the sign of \(y\) → growth
+<svg xmlns="http://www.w3.org/2000/svg" width="292" height="170" viewBox="0 0 292 170" role="img" aria-label="The two Airy solutions oscillate for negative x and grow for positive x" font-size="14" fill="var(--ink)">
+<path d="M16 112.1L266 112.1" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M272 112.1L265 115.1L265 109.1Z" fill="var(--ink)"/><path d="M219.3 158L219.3 22" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M219.3 16L222.3 23L216.3 23Z" fill="var(--ink)"/><text x="276" y="117.1">x</text><text x="219.3" y="11" text-anchor="middle">y</text>
+<path d="M16 117.8L18 113.3L20.1 108.6L22.1 104.3L24.2 100.7L26.2 98.3L28.3 97.1L30.3 97.4L32.4 99L34.4 101.9L36.5 105.7L38.5 110L40.5 114.6L42.6 118.9L44.6 122.6L46.7 125.5L48.7 127.2L50.8 127.6L52.8 126.7L54.9 124.6L56.9 121.5L59 117.7L61 113.4L63.1 109L65.1 104.8L67.1 101.2L69.2 98.4L71.2 96.6L73.3 96L75.3 96.5L77.4 98.2L79.4 100.8L81.5 104.2L83.5 108.1L85.6 112.3L87.6 116.5L89.6 120.4L91.7 123.8L93.7 126.4L95.8 128.1L97.8 128.9L99.9 128.6L101.9 127.4L104 125.3L106 122.4L108.1 118.9L110.1 115.1L112.2 111.1L114.2 107.1L116.2 103.4L118.3 100.2L120.3 97.5L122.4 95.6L124.4 94.4L126.5 94.1L128.5 94.6L130.6 95.9L132.6 97.9L134.7 100.5L136.7 103.6L138.7 107.1L140.8 110.7L142.8 114.4L144.9 118.1L146.9 121.5L149 124.5L151 127.1L153.1 129.2L155.1 130.8L157.2 131.8L159.2 132.1L161.2 131.8L163.3 131L165.3 129.7L167.4 127.9L169.4 125.6L171.5 123.1L173.5 120.2L175.6 117.2L177.6 114.1L179.7 110.9L181.7 107.8L183.8 104.7L185.8 101.8L187.8 99L189.9 96.5L191.9 94.1L194 92.1L196 90.2L198.1 88.6L200.1 87.3L202.2 86.2L204.2 85.3L206.3 84.6L208.3 84.1L210.3 83.8L212.4 83.6L214.4 83.5L216.5 83.4L218.5 83.4L220.6 83.4L222.6 83.4L224.7 83.3L226.7 83.2L228.8 82.9L230.8 82.5L232.9 82L234.9 81.2L236.9 80.2L239 78.9L241 77.3L243.1 75.3L245.1 72.9L247.2 70L249.2 66.5L251.3 62.3L253.3 57.3L255.4 51.4L257.4 44.4L259.4 36.1L261.5 26.2" fill="none" stroke="var(--move)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M16 124.4L18 128.8L20 131.6L22 132.5L24 131.6L26 128.8L28 124.5L30.1 119L32.1 113L34.1 106.8L36.1 101.1L38.1 96.4L40.1 93L42.1 91.3L44.1 91.3L46.1 93L48.1 96.3L50.1 100.9L52.1 106.4L54.1 112.4L56.2 118.3L58.2 123.8L60.2 128.3L62.2 131.6L64.2 133.5L66.2 133.8L68.2 132.5L70.2 129.7L72.2 125.7L74.2 120.7L76.2 115.1L78.2 109.3L80.2 103.7L82.3 98.7L84.3 94.5L86.3 91.5L88.3 89.7L90.3 89.4L92.3 90.5L94.3 92.9L96.3 96.4L98.3 100.8L100.3 105.9L102.3 111.4L104.3 116.9L106.3 122.1L108.4 126.8L110.4 130.7L112.4 133.6L114.4 135.5L116.4 136.1L118.4 135.6L120.4 134L122.4 131.3L124.4 127.7L126.4 123.5L128.4 118.7L130.4 113.6L132.4 108.4L134.5 103.5L136.5 98.8L138.5 94.7L140.5 91.3L142.5 88.6L144.5 86.8L146.5 85.9L148.5 85.9L150.5 86.8L152.5 88.6L154.5 91.1L156.5 94.2L158.5 97.9L160.6 102L162.6 106.3L164.6 110.9L166.6 115.4L168.6 119.9L170.6 124.2L172.6 128.2L174.6 131.9L176.6 135.1L178.6 137.9L180.6 140.1L182.6 141.8L184.6 143.1L186.6 143.8L188.7 144L190.7 143.7L192.7 143L194.7 141.9L196.7 140.5L198.7 138.7L200.7 136.7L202.7 134.5L204.7 132L206.7 129.5L208.7 126.8L210.7 124.1L212.7 121.3L214.8 118.5L216.8 115.7L218.8 112.8L220.8 110L222.8 107.2L224.8 104.3L226.8 101.5L228.8 98.6L230.8 95.6L232.8 92.5L234.8 89.3L236.8 86L238.8 82.4L240.9 78.6L242.9 74.4L244.9 69.7L246.9 64.6L248.9 58.8L250.9 52.3L252.9 44.8L254.9 36.3L256.9 26.5" fill="none" stroke="var(--move2)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="204.1" y="77.4" fill="var(--move)" text-anchor="middle"><tspan font-style="italic">y</tspan><tspan dy="0.28em" font-size="75%">1</tspan></text>
+<text x="186.8" y="156.7" fill="var(--move2)" text-anchor="middle"><tspan font-style="italic">y</tspan><tspan dy="0.28em" font-size="75%">2</tspan></text>
+</svg>
+
+### Example: \(y''+xy=0\)
+- \(a_2=0\), \(a_{n+2}=-a_{n-1}/((n+2)(n+1))\) for \(n\ge1\) → graph mirrored, oscillates for \(x>0\)
+- \(y_1=1-\frac{x^3}6+\frac{x^6}{180}-\cdots\), \(y_2=x-\frac{x^4}{12}+\frac{x^7}{504}-\cdots\)
+
+## Legendre: which recursion?
+!eq **Legendre equation**: \((1-x^2)y''-2xy'+k(k+1)y=0\)
+- All four sums start at 0 → one recursion for all \(n\ge0\)
+- \(-x^2y''\) and \(-2xy'\) together: \(-[n(n-1)+2n]\,a_n=-n(n+1)\,a_n\)
+!copy \(a_{n+2}=\frac{[n(n+1)-k(k+1)]\,a_n}{(n+2)(n+1)}\)
+
+## When does the series stop?
+1. \(k\) a whole number: at \(n=k\) the bracket is 0 → \(a_{k+2}=a_{k+4}=\cdots=0\) → polynomial of degree \(k\)
+2. The other chain goes on → switch it off: \(k\) even \(a_1=0\), \(k\) odd \(a_0=0\)
+| \(k\) | Polynomial |
+|---|---|
+| 1 | \(x\) |
+| 2 | \(1-3x^2\) |
+| 3 | \(x-\frac53x^3\) |
+| 4 | \(1-10x^2+\frac{35}3x^4\) |
+<svg xmlns="http://www.w3.org/2000/svg" width="292" height="170" viewBox="0 0 292 170" role="img" aria-label="The polynomial solutions of the Legendre equation for k = 1 to 4" font-size="14" fill="var(--ink)">
+<path d="M20 91L214 91" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M220 91L213 94L213 88Z" fill="var(--ink)"/><path d="M115 152L115 26" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M115 20L118 27L112 27Z" fill="var(--ink)"/><text x="224" y="96">x</text><text x="115" y="15" text-anchor="middle">y</text><path d="M20 91L20 95" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="20" y="108" fill="var(--muted)" text-anchor="middle" font-size="12.5">−1</text><path d="M210 91L210 95" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="210" y="108" fill="var(--muted)" text-anchor="middle" font-size="12.5">1</text>
+<path d="M20 121.5L21.6 121L23.2 120.5L24.8 120L26.3 119.5L27.9 119L29.5 118.4L31.1 117.9L32.7 117.4L34.2 116.9L35.8 116.4L37.4 115.9L39 115.4L40.6 114.9L42.2 114.4L43.8 113.9L45.3 113.4L46.9 112.9L48.5 112.3L50.1 111.8L51.7 111.3L53.2 110.8L54.8 110.3L56.4 109.8L58 109.3L59.6 108.8L61.2 108.3L62.7 107.8L64.3 107.3L65.9 106.8L67.5 106.2L69.1 105.7L70.7 105.2L72.2 104.7L73.8 104.2L75.4 103.7L77 103.2L78.6 102.7L80.2 102.2L81.8 101.7L83.3 101.2L84.9 100.7L86.5 100.2L88.1 99.6L89.7 99.1L91.2 98.6L92.8 98.1L94.4 97.6L96 97.1L97.6 96.6L99.2 96.1L100.8 95.6L102.3 95.1L103.9 94.6L105.5 94.1L107.1 93.5L108.7 93L110.2 92.5L111.8 92L113.4 91.5L115 91L116.6 90.5L118.2 90L119.8 89.5L121.3 89L122.9 88.5L124.5 88L126.1 87.4L127.7 86.9L129.2 86.4L130.8 85.9L132.4 85.4L134 84.9L135.6 84.4L137.2 83.9L138.8 83.4L140.3 82.9L141.9 82.4L143.5 81.9L145.1 81.3L146.7 80.8L148.2 80.3L149.8 79.8L151.4 79.3L153 78.8L154.6 78.3L156.2 77.8L157.8 77.3L159.3 76.8L160.9 76.3L162.5 75.8L164.1 75.2L165.7 74.7L167.2 74.2L168.8 73.7L170.4 73.2L172 72.7L173.6 72.2L175.2 71.7L176.8 71.2L178.3 70.7L179.9 70.2L181.5 69.6L183.1 69.1L184.7 68.6L186.2 68.1L187.8 67.6L189.4 67.1L191 66.6L192.6 66.1L194.2 65.6L195.8 65.1L197.3 64.6L198.9 64.1L200.5 63.5L202.1 63L203.7 62.5L205.2 62L206.8 61.5L208.4 61L210 60.5" fill="none" stroke="var(--move)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M20 152L21.6 149L23.2 146L24.8 143.1L26.3 140.2L27.9 137.4L29.5 134.6L31.1 131.9L32.7 129.2L34.2 126.6L35.8 124L37.4 121.5L39 119.1L40.6 116.6L42.2 114.3L43.8 112L45.3 109.7L46.9 107.5L48.5 105.3L50.1 103.2L51.7 101.2L53.2 99.2L54.8 97.2L56.4 95.3L58 93.4L59.6 91.6L61.2 89.9L62.7 88.2L64.3 86.5L65.9 84.9L67.5 83.4L69.1 81.9L70.7 80.4L72.2 79L73.8 77.7L75.4 76.4L77 75.1L78.6 73.9L80.2 72.8L81.8 71.7L83.3 70.7L84.9 69.7L86.5 68.7L88.1 67.8L89.7 67L91.2 66.2L92.8 65.5L94.4 64.8L96 64.2L97.6 63.6L99.2 63L100.8 62.6L102.3 62.1L103.9 61.7L105.5 61.4L107.1 61.1L108.7 60.9L110.2 60.7L111.8 60.6L113.4 60.5L115 60.5L116.6 60.5L118.2 60.6L119.8 60.7L121.3 60.9L122.9 61.1L124.5 61.4L126.1 61.7L127.7 62.1L129.2 62.6L130.8 63L132.4 63.6L134 64.2L135.6 64.8L137.2 65.5L138.8 66.2L140.3 67L141.9 67.8L143.5 68.7L145.1 69.7L146.7 70.7L148.2 71.7L149.8 72.8L151.4 73.9L153 75.1L154.6 76.4L156.2 77.7L157.8 79L159.3 80.4L160.9 81.9L162.5 83.4L164.1 84.9L165.7 86.5L167.2 88.2L168.8 89.9L170.4 91.6L172 93.4L173.6 95.3L175.2 97.2L176.8 99.2L178.3 101.2L179.9 103.2L181.5 105.3L183.1 107.5L184.7 109.7L186.2 112L187.8 114.3L189.4 116.6L191 119.1L192.6 121.5L194.2 124L195.8 126.6L197.3 129.2L198.9 131.9L200.5 134.6L202.1 137.4L203.7 140.2L205.2 143.1L206.8 146L208.4 149L210 152" fill="none" stroke="var(--move2)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M20 70.7L21.6 72.7L23.2 74.6L24.8 76.4L26.3 78.1L27.9 79.8L29.5 81.4L31.1 82.9L32.7 84.3L34.2 85.7L35.8 87L37.4 88.2L39 89.4L40.6 90.5L42.2 91.5L43.8 92.4L45.3 93.3L46.9 94.1L48.5 94.9L50.1 95.6L51.7 96.3L53.2 96.9L54.8 97.4L56.4 97.9L58 98.3L59.6 98.7L61.2 99L62.7 99.3L64.3 99.6L65.9 99.7L67.5 99.9L69.1 100L70.7 100.1L72.2 100.1L73.8 100.1L75.4 100L77 99.9L78.6 99.8L80.2 99.7L81.8 99.5L83.3 99.3L84.9 99L86.5 98.8L88.1 98.5L89.7 98.2L91.2 97.8L92.8 97.5L94.4 97.1L96 96.7L97.6 96.3L99.2 95.8L100.8 95.4L102.3 94.9L103.9 94.5L105.5 94L107.1 93.5L108.7 93L110.2 92.5L111.8 92L113.4 91.5L115 91L116.6 90.5L118.2 90L119.8 89.5L121.3 89L122.9 88.5L124.5 88L126.1 87.5L127.7 87.1L129.2 86.6L130.8 86.2L132.4 85.7L134 85.3L135.6 84.9L137.2 84.5L138.8 84.2L140.3 83.8L141.9 83.5L143.5 83.2L145.1 83L146.7 82.7L148.2 82.5L149.8 82.3L151.4 82.2L153 82.1L154.6 82L156.2 81.9L157.8 81.9L159.3 81.9L160.9 82L162.5 82.1L164.1 82.3L165.7 82.4L167.2 82.7L168.8 83L170.4 83.3L172 83.7L173.6 84.1L175.2 84.6L176.8 85.1L178.3 85.7L179.9 86.4L181.5 87.1L183.1 87.9L184.7 88.7L186.2 89.6L187.8 90.5L189.4 91.5L191 92.6L192.6 93.8L194.2 95L195.8 96.3L197.3 97.7L198.9 99.1L200.5 100.6L202.1 102.2L203.7 103.9L205.2 105.6L206.8 107.4L208.4 109.3L210 111.3" fill="none" stroke="var(--plum)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M22.6 30.3L24.1 41.5L25.6 51.8L27.2 61.3L28.7 70L30.3 77.9L31.8 85.1L33.3 91.6L34.9 97.5L36.4 102.6L38 107.2L39.5 111.2L41.1 114.7L42.6 117.6L44.1 120L45.7 122L47.2 123.5L48.8 124.7L50.3 125.4L51.8 125.8L53.4 125.8L54.9 125.6L56.5 125L58 124.2L59.5 123.1L61.1 121.8L62.6 120.3L64.2 118.7L65.7 116.8L67.2 114.9L68.8 112.8L70.3 110.6L71.9 108.3L73.4 105.9L74.9 103.5L76.5 101L78 98.5L79.6 96L81.1 93.6L82.6 91.1L84.2 88.6L85.7 86.2L87.3 83.9L88.8 81.6L90.4 79.4L91.9 77.3L93.4 75.3L95 73.4L96.5 71.5L98.1 69.8L99.6 68.3L101.1 66.8L102.7 65.5L104.2 64.4L105.8 63.4L107.3 62.5L108.8 61.8L110.4 61.2L111.9 60.8L113.5 60.6L115 60.5L116.5 60.6L118.1 60.8L119.6 61.2L121.2 61.8L122.7 62.5L124.2 63.4L125.8 64.4L127.3 65.5L128.9 66.8L130.4 68.3L131.9 69.8L133.5 71.5L135 73.4L136.6 75.3L138.1 77.3L139.6 79.4L141.2 81.6L142.7 83.9L144.3 86.2L145.8 88.6L147.4 91.1L148.9 93.6L150.4 96L152 98.5L153.5 101L155.1 103.5L156.6 105.9L158.1 108.3L159.7 110.6L161.2 112.8L162.8 114.9L164.3 116.8L165.8 118.7L167.4 120.3L168.9 121.8L170.5 123.1L172 124.2L173.5 125L175.1 125.6L176.6 125.8L178.2 125.8L179.7 125.4L181.2 124.7L182.8 123.5L184.3 122L185.9 120L187.4 117.6L188.9 114.7L190.5 111.2L192 107.2L193.6 102.6L195.1 97.5L196.7 91.6L198.2 85.1L199.7 77.9L201.3 70L202.8 61.3L204.4 51.8L205.9 41.5L207.4 30.3" fill="none" stroke="var(--kaki)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="238" y="34" fill="var(--kaki)"><tspan font-style="italic">k</tspan> = 4</text>
+<text x="238" y="64.5" fill="var(--move)"><tspan font-style="italic">k</tspan> = 1</text>
+<text x="238" y="118.3" fill="var(--plum)"><tspan font-style="italic">k</tspan> = 3</text>
+<text x="238" y="154" fill="var(--move2)"><tspan font-style="italic">k</tspan> = 2</text>
+</svg>
+
+### Example: \(k=4\), \(k(k+1)=20\)
+- \(a_0=1\), \(a_1=0\) (swapped in lecture notes p. 69): \(a_2=-\frac{20}2=-10\), \(a_4=\frac{6-20}{12}(-10)=\frac{35}3\), \(a_6=0\)
+---
+- Same trick, **Hermite equation** \(y''-2xy'+2ky=0\): \(a_{n+2}=2(n-k)a_n/((n+2)(n+1))\); \(k=2\): \(1-2x^2\), \(k=3\): \(x-\frac23x^3\)
+
+## Plan for any linear second-order equation?
+1. \(y''+a(t)y'+b(t)y=f(t)\): find one homogeneous solution: constant coefficients, Euler or series
+2. A second, independent one the same way (or reduction of order, not required)
+3. \(y_p\): undetermined coefficients or variation of parameters
+4. \(y=y_p+C_1y_1+C_2y_2\), then initial values
+
+## Don't mix up
+- Legendre jumps by 2 → two chains, Airy by 3 → three
+- Only the chain with \(a_k\) stops, not the whole series
+- The table has multiples of the standard Legendre polynomials \(P_k\)
+
+!sum With \(x\) in the coefficients the series itself can be the answer; for Legendre with whole \(k\) one chain ends as a polynomial.
+</script></main></div>
+</body>
+</html>

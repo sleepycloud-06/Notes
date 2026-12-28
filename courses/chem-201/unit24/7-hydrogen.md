@@ -20,7 +20,7 @@ Whether a hydride works is a question of thermodynamics. For M{H2} <=> M + {H2} 
 ### Worked example: {MgH2} and {LaNi5H6}
 1. **{MgH2}:** ΔH = 75 kJ/mol. T = 75,000/130 = 577 K = **300 °C**. Too hot.
 2. **Mass:** 2.0/26.3 = **7.7 %**. Very good.
-3. **{LaNi5H6}:** ΔH = 31 kJ per mole of {H2}: T = 238 K at 1 bar; at 25 °C about 2 bar. **Perfect.**
+3. **{LaNi5H6}:** ΔH = 31 kJ per mole of {H2}. The estimate gives 238 K. Measured are about 285 K at 1 bar, and about 2 bar at 25 °C, because its ΔS is only about 108. **Perfect.**
 4. **Mass:** 6.0/438 = **1.4 %**. Too heavy for a car, but fine for a submarine or a house.
 5. **The conflict:** light metals bind H too strongly, heavy metals are too heavy.
 
@@ -39,7 +39,7 @@ Millions of rechargeable NiMH batteries contain such an alloy as their negative 
 
 NaH keeps the rest up to 425 °C. So 5.6 % can be used. Without a catalyst it is slow and does not go back. With 2 % of titanium it does, at 150 °C and 100 bar (B. Bogdanović, 1997).
 
-**{LiBH4}** holds 18.5 %, but needs 400 °C and hardly takes {H2} back: the B–H bonds are strong, and boron is inert.
+**{LiBH4}** holds 18.5 % (13.9 % can be used, LiH stays behind), but needs 400 °C and hardly takes {H2} back: the B–H bonds are strong, and boron is inert.
 
 **A pair can be better than one.** Mix {LiBH4} with {MgH2}: boron forms {MgB2} instead of the element. The products are more stable, so less heat is needed. In the same way {LiNH2} + 2 LiH works, because {H+} on N meets {H-}:
 

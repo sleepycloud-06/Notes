@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en" data-seal="数">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Math 185, Unit 2: Systems and Phase Portraits (notebook)</title>
+<script src="../../assets/theme.js"></script>
+<link rel="stylesheet" href="../../assets/note.css">
+<script src="../../assets/note.js" defer></script>
+</head>
+<body>
+<div class="shell"><main><script type="text/note">
+---
+title: Unit 2: Systems and Phase Portraits
+kicker: Math 185 · Notebook · Lectures 4–6
+lead: Two quantities that change each other make one equation \(\mathbf{x}'=A\mathbf{x}\). The eigenvalues of \(A\) solve it, and they draw its picture: node, saddle, spiral or center.
+---
+
+# Linearity, and systems of two equations | Lecture 4 · 线性与方程组
+
+## What does “linear” really mean?
+- Left side = a machine \(T\): function in, function out. \(T(y)=y'+p(x)\,y\), the equation is \(T(y)=q(x)\)
+!copy \(T\) **linear**: \(T(y_1+y_2)=T(y_1)+T(y_2)\) and \(T(cy)=c\,T(y)\)
+1. Sums: \((y_1+y_2)'=y_1'+y_2'\) → \(T(y_1+y_2)=(y_1'+py_1)+(y_2'+py_2)\)
+2. Multiples: \((cy)'+p\,cy=c\,(y'+py)\)
+- Linear too: \(y''+ay'+by\), \(\mathbf{x}'-A\mathbf{x}\), even \(y(2x)\)
+- Not linear: \(y^2\) and \(yy'\) (\(c\) comes out as \(c^2\)), \(y''+3\) (\(T(0)\ne0\))
+
+## What do all solutions look like?
+- As for \(A\mathbf{x}=\mathbf{b}\):
+!copy \(y=y_p+y_h\)
+Particular :: \(y_p\), one solution of \(T(y)=q\)
+Homogeneous :: \(y_h\), all solutions of \(T(y)=0\)
+- Why: \(T(y-y_p)=q-q=0\) → \(y-y_p\) is homogeneous
+<svg xmlns="http://www.w3.org/2000/svg" width="230" height="130" viewBox="0 0 230 130" role="img" aria-label="All solutions: the line of homogeneous solutions, moved by one particular solution" font-size="14" fill="var(--ink)">
+<path d="M20 110L150 45" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M30 57L140 2" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="80" cy="80" r="3" fill="var(--ink)"/>
+<path d="M80 80L80 43" fill="none" stroke="var(--arrow)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M80 36L83.4 44L76.6 44Z" fill="var(--arrow)"/>
+<text x="88" y="62" fill="var(--arrow)"><tspan font-style="italic">y</tspan><tspan dy="0.28em" font-size="75%">p</tspan></text>
+<text x="156" y="48" fill="var(--muted)"><tspan font-style="italic">y</tspan><tspan dy="0.28em" font-size="75%">h</tspan></text>
+<text x="146" y="12" fill="var(--move)"><tspan font-style="italic">y</tspan><tspan dy="0.28em" font-size="75%">p</tspan><tspan dy="-0.21em"> + </tspan><tspan font-style="italic">y</tspan><tspan dy="0.28em" font-size="75%">h</tspan></text>
+<text x="76" y="96" fill="var(--ink)" text-anchor="end">0</text>
+</svg>
+
+- Size of \(y_h\): spanned by 1 function for one first-order equation, by \(n\) for order \(n\) or an \(n\times n\) system
+### Example: \(y'+\frac2x\,y=3\)
+- \(y=x+c/x^2\): \(y_p=x\), \(y_h=c/x^2\)
+
+## How do two equations become one?
+- \(x'=6x+2y\), \(y'=2x+3y\): each needs the other → stack them
+!eq \(\mathbf{x}'=A\mathbf{x},\quad\mathbf{x}=\begin{pmatrix}x\\y\end{pmatrix},\ A=\begin{pmatrix}6&2\\2&3\end{pmatrix}\)
+- Linear, homogeneous, 2 unknowns → 2-dimensional solution space. **General solution**: \(\mathbf{x}=c_1\mathbf{x}_1+c_2\mathbf{x}_2\)
+- \(\mathbf{x}_1,\mathbf{x}_2\) **independent** if \(\det[\,\mathbf{x}_1\ \mathbf{x}_2\,]\ne0\)
+
+## Why guess \(e^{\lambda t}\mathbf{v}\)?
+1. An exponential is proportional to its derivative → try \(\mathbf{x}=e^{\lambda t}\mathbf{v}\), \(\mathbf{v}\) constant
+2. \(\mathbf{x}'=\lambda e^{\lambda t}\mathbf{v}\) and \(A\mathbf{x}=e^{\lambda t}A\mathbf{v}\)
+3. Divide by \(e^{\lambda t}\ne0\): solution exactly if \(A\mathbf{v}=\lambda\mathbf{v}\) (\(\lambda\): **eigenvalue**, \(\mathbf{v}\): **eigenvector**)
+- Two different \(\lambda\) → the solutions are always independent
+<svg xmlns="http://www.w3.org/2000/svg" width="230" height="110" viewBox="0 0 230 110" role="img" aria-label="For an eigenvector v, Av lies on the same line; for another vector it does not" font-size="14" fill="var(--ink)">
+<path d="M12 92L132 32" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M30 83L111.7 42.1" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M118 39L112.4 45.7L109.3 39.5Z" fill="var(--move)"/>
+<path d="M30 83L55.7 70.1" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M62 67L56.4 73.7L53.3 67.5Z" fill="var(--ink)"/>
+<text x="40" y="66" text-anchor="middle"><tspan font-weight="700">v</tspan></text>
+<text x="124" y="28" fill="var(--move)"><tspan font-style="italic">A</tspan><tspan font-weight="700">v</tspan> = <tspan font-style="italic">λ</tspan><tspan font-weight="700">v</tspan></text>
+<path d="M152 92L174 59.8" fill="none" stroke="var(--plum)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M178 54L176.3 62.5L170.6 58.7Z" fill="var(--plum)"/>
+<path d="M152 92L181.2 85.5" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M188 84L180.9 89.1L179.4 82.4Z" fill="var(--ink)"/>
+<text x="176" y="104" text-anchor="middle"><tspan font-weight="700">u</tspan></text>
+<text x="184" y="60" fill="var(--plum)"><tspan font-style="italic">A</tspan><tspan font-weight="700">u</tspan></text>
+</svg>
+
+## How do I solve \(\mathbf{x}'=A\mathbf{x}\)?
+- \(A=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)\), trace \(\operatorname{tr}A=a+d\), \(\det A=ad-bc\). \(\det(A-\lambda I)=0\) multiplied out:
+!copy \(\lambda^2-(\operatorname{tr}A)\,\lambda+\det A=0,\quad\mathbf{v}=\begin{pmatrix}b\\\lambda-a\end{pmatrix}\ (b\ne0)\)
+1. Find \(\lambda_1,\lambda_2\). Check: sum = trace, product = determinant
+2. Rows of \(A-\lambda I\) are proportional → \(\mathbf{v}\) perpendicular to the first, \((a-\lambda,\,b)\), is enough. \(b=0\) → second row: \(\left(\begin{smallmatrix}\lambda-d\\c\end{smallmatrix}\right)\). Check \(A\mathbf{v}=\lambda\mathbf{v}\)
+3. Two different real \(\lambda\): \(\mathbf{x}=c_1e^{\lambda_1t}\mathbf{v}_1+c_2e^{\lambda_2t}\mathbf{v}_2\). Check independence
+4. Set \(t=0\), solve for \(c_1,c_2\) with the inverse, plug back
+!eq \(\begin{pmatrix}a&b\\c&d\end{pmatrix}^{-1}=\frac1{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}\)
+### Example: \(A=\left(\begin{smallmatrix}6&2\\2&3\end{smallmatrix}\right)\), \(\mathbf{x}(0)=\left(\begin{smallmatrix}3\\4\end{smallmatrix}\right)\)
+1. \(\lambda^2-9\lambda+14=0\) → \(\lambda=2,\,7\)
+2. \(\mathbf{v}_1=\left(\begin{smallmatrix}2\\-4\end{smallmatrix}\right)\propto\left(\begin{smallmatrix}1\\-2\end{smallmatrix}\right)\), \(\mathbf{v}_2=\left(\begin{smallmatrix}2\\1\end{smallmatrix}\right)\)
+3. \(\mathbf{x}=c_1e^{2t}\left(\begin{smallmatrix}1\\-2\end{smallmatrix}\right)+c_2e^{7t}\left(\begin{smallmatrix}2\\1\end{smallmatrix}\right)\), \(\det=5e^{9t}\ne0\)
+4. \(\left(\begin{smallmatrix}c_1\\c_2\end{smallmatrix}\right)=\frac15\left(\begin{smallmatrix}1&-2\\2&1\end{smallmatrix}\right)\left(\begin{smallmatrix}3\\4\end{smallmatrix}\right)=\left(\begin{smallmatrix}-1\\2\end{smallmatrix}\right)\)
+- Large \(t\): \(e^{7t}\) wins → \(\mathbf{x}\approx2e^{7t}\left(\begin{smallmatrix}2\\1\end{smallmatrix}\right)\), the orbit turns toward \(\left(\begin{smallmatrix}2\\1\end{smallmatrix}\right)\)
+<svg xmlns="http://www.w3.org/2000/svg" width="232" height="172" viewBox="0 0 232 172" role="img" aria-label="The orbit through (3, 4) leaves along the eigenline of 2 and turns toward the direction (2, 1)" font-size="14" fill="var(--ink)">
+<path d="M10 88L180 88" fill="none" stroke="var(--muted)" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M95 10L95 166" fill="none" stroke="var(--muted)" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M56 10L134 166" fill="none" stroke="var(--kaki)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M120.6 139.3L112.8 132L119.5 128.7Z" fill="var(--kaki)" stroke="var(--kaki)" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M69.4 36.7L77.2 44L70.5 47.3Z" fill="var(--kaki)" stroke="var(--kaki)" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10 130.5L180 45.5" fill="none" stroke="var(--kaki)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M150.5 60.3L143.2 68.1L139.9 61.4Z" fill="var(--kaki)" stroke="var(--kaki)" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M39.5 115.7L46.8 107.9L50.1 114.6Z" fill="var(--kaki)" stroke="var(--kaki)" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M95.0 88.0 L93.9 85.7 L93.0 83.3 L92.8 80.8 L93.3 78.3 L94.5 75.9 L96.1 73.5 L97.8 71.5 L100.2 69.1 L102.6 66.9 L104.4 65.2 L106.7 63.4 L109.2 61.3 L112.2 59.0 L115.7 56.5 L119.7 53.6 L122.0 52.0 L124.4 50.3 L127.0 48.6 L129.9 46.7 L132.9 44.7 L136.1 42.6 L139.6 40.3 L143.4 37.9 L147.5 35.4 L151.8 32.7 L156.5 29.8 L161.5 26.7 L166.9 23.4 L172.8 19.9 L179.0 16.2 L179.0 16.2" fill="none" stroke="var(--move)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M119.1 54L114.2 61.5L110.5 56.4Z" fill="var(--move)" stroke="var(--move)" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M160.1 27.6L154.6 34.6L151.3 29.3Z" fill="var(--move)" stroke="var(--move)" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="95" cy="88" r="3.5" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="122" cy="52" r="3.2" fill="var(--move)"/>
+<text x="113" y="41" fill="var(--move)" text-anchor="middle" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">(3, 4)</text>
+<text x="184" y="48" fill="var(--kaki)"><tspan font-style="italic">λ</tspan> = 7</text>
+<text x="140" y="162" fill="var(--kaki)"><tspan font-style="italic">λ</tspan> = 2</text>
+</svg>
+
+## Don't mix up
+- The initial value goes on the whole general solution, never on one piece
+- Independence: \(\det[\,\mathbf{x}_1\ \mathbf{x}_2\,]\), not \(\det A\). If it is 0, an earlier step is wrong
+- Sums and multiples of solutions are solutions only if the equation is homogeneous
+
+!sum Linear: particular + homogeneous. For \(\mathbf{x}'=A\mathbf{x}\), each eigenvector gives a solution \(e^{\lambda t}\mathbf{v}\).
+
+# Constant forcing and complex eigenvalues | Lecture 5 · 非齐次方程组与复特征值
+
+## How do uranium and thorium decay together?
+- Each decays at a rate ∝ its amount (\(k_1\ne k_2\): different half-lives). The uranium that decays becomes thorium
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="62" viewBox="0 0 300 62" role="img" aria-label="Uranium decays to thorium at the rate k1 x, thorium decays on at the rate k2 y" font-size="14" fill="var(--ink)">
+<rect x="4" y="14" width="84" height="36" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="46" y="37" text-anchor="middle">Uranium <tspan font-style="italic">x</tspan></text>
+<path d="M90 32L139 32" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M146 32L138 35.4L138 28.6Z" fill="var(--move)"/>
+<text x="118" y="23" fill="var(--move)" text-anchor="middle"><tspan font-style="italic">k</tspan><tspan dy="0.28em" font-size="75%">1</tspan><tspan dy="-0.21em"> </tspan><tspan font-style="italic">x</tspan></text>
+<rect x="149" y="14" width="84" height="36" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="191" y="37" text-anchor="middle">Thorium <tspan font-style="italic">y</tspan></text>
+<path d="M235 32L284 32" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M291 32L283 35.4L283 28.6Z" fill="var(--move)"/>
+<text x="263" y="23" fill="var(--move)" text-anchor="middle"><tspan font-style="italic">k</tspan><tspan dy="0.28em" font-size="75%">2</tspan><tspan dy="-0.21em"> </tspan><tspan font-style="italic">y</tspan></text>
+</svg>
+
+!eq \(\begin{pmatrix}x'\\y'\end{pmatrix}=\begin{pmatrix}-k_1&0\\k_1&-k_2\end{pmatrix}\begin{pmatrix}x\\y\end{pmatrix}\)
+1. Triangular → eigenvalues on the diagonal: \(-k_1,\,-k_2\)
+2. \(b=0\) → second row: \(\mathbf{v}_1=\left(\begin{smallmatrix}(k_2-k_1)/k_1\\1\end{smallmatrix}\right)\), \(\mathbf{v}_2=\left(\begin{smallmatrix}0\\1\end{smallmatrix}\right)\)
+3. \(\mathbf{x}=c_1e^{-k_1t}\mathbf{v}_1+c_2e^{-k_2t}\mathbf{v}_2\) → both amounts → 0, \(y\) has both rates
+- Or: solve \(x\) first, put it into \(y'\), integrating factor
+- \(k_1=1\), \(k_2=2\), start with \(x=1\), \(y=0\): \(x=e^{-t}\), \(y=e^{-t}-e^{-2t}\). Most thorium: \(y'=0\) → \(t=\ln2\), \(y=\frac14\)
+<svg xmlns="http://www.w3.org/2000/svg" width="236" height="128" viewBox="0 0 236 128" role="img" aria-label="x falls from 1; y rises to its maximum 1/4 at t = ln 2 and falls" font-size="14" fill="var(--ink)">
+<path d="M24 106L218 106" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M224 106L217 109L217 103Z" fill="var(--ink)"/><path d="M24 106L24 12" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 6L27 13L21 13Z" fill="var(--ink)"/><text x="228" y="111"><tspan font-style="italic">t</tspan></text><path d="M56.9 106L56.9 110" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="56.9" y="123" fill="var(--muted)" text-anchor="middle" font-size="12.5">ln 2</text><path d="M20 84.6L24 84.6" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="17" y="89.1" fill="var(--muted)" text-anchor="end" font-size="12.5">¼</text><path d="M20 20.3L24 20.3" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="17" y="24.8" fill="var(--muted)" text-anchor="end" font-size="12.5">1</text>
+<path d="M56.9 106L56.9 84.6" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M24 84.6L56.9 84.6" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M24 20.3L25.6 23.1L27.2 25.8L28.8 28.4L30.3 31L31.9 33.4L33.5 35.8L35.1 38.1L36.7 40.3L38.2 42.5L39.8 44.6L41.4 46.6L43 48.5L44.6 50.4L46.2 52.2L47.8 54L49.3 55.7L50.9 57.4L52.5 59L54.1 60.5L55.7 62L57.2 63.4L58.8 64.8L60.4 66.2L62 67.5L63.6 68.7L65.2 70L66.8 71.2L68.3 72.3L69.9 73.4L71.5 74.5L73.1 75.5L74.7 76.5L76.2 77.5L77.8 78.4L79.4 79.3L81 80.2L82.6 81L84.2 81.8L85.8 82.6L87.3 83.4L88.9 84.1L90.5 84.9L92.1 85.6L93.7 86.2L95.2 86.9L96.8 87.5L98.4 88.1L100 88.7L101.6 89.3L103.2 89.8L104.8 90.3L106.3 90.9L107.9 91.4L109.5 91.8L111.1 92.3L112.7 92.7L114.2 93.2L115.8 93.6L117.4 94L119 94.4L120.6 94.8L122.2 95.1L123.8 95.5L125.3 95.8L126.9 96.2L128.5 96.5L130.1 96.8L131.7 97.1L133.2 97.4L134.8 97.7L136.4 98L138 98.2L139.6 98.5L141.2 98.7L142.8 99L144.3 99.2L145.9 99.4L147.5 99.6L149.1 99.8L150.7 100L152.2 100.2L153.8 100.4L155.4 100.6L157 100.8L158.6 101L160.2 101.1L161.8 101.3L163.3 101.4L164.9 101.6L166.5 101.7L168.1 101.9L169.7 102L171.2 102.1L172.8 102.3L174.4 102.4L176 102.5L177.6 102.6L179.2 102.7L180.8 102.8L182.3 102.9L183.9 103L185.5 103.1L187.1 103.2L188.7 103.3L190.2 103.4L191.8 103.5L193.4 103.6L195 103.7L196.6 103.7L198.2 103.8L199.8 103.9L201.3 104L202.9 104L204.5 104.1L206.1 104.1L207.7 104.2L209.2 104.3L210.8 104.3L212.4 104.4L214 104.4" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M24 106L25.6 103.3L27.2 100.8L28.8 98.6L30.3 96.6L31.9 94.9L33.5 93.3L35.1 91.9L36.7 90.6L38.2 89.5L39.8 88.6L41.4 87.8L43 87.1L44.6 86.5L46.2 86L47.8 85.5L49.3 85.2L50.9 85L52.5 84.8L54.1 84.7L55.7 84.6L57.2 84.6L58.8 84.6L60.4 84.7L62 84.8L63.6 84.9L65.2 85.1L66.8 85.3L68.3 85.5L69.9 85.8L71.5 86.1L73.1 86.4L74.7 86.7L76.2 87L77.8 87.3L79.4 87.6L81 88L82.6 88.3L84.2 88.7L85.8 89L87.3 89.4L88.9 89.7L90.5 90.1L92.1 90.4L93.7 90.8L95.2 91.1L96.8 91.5L98.4 91.8L100 92.2L101.6 92.5L103.2 92.9L104.8 93.2L106.3 93.5L107.9 93.9L109.5 94.2L111.1 94.5L112.7 94.8L114.2 95.1L115.8 95.4L117.4 95.7L119 96L120.6 96.2L122.2 96.5L123.8 96.8L125.3 97.1L126.9 97.3L128.5 97.6L130.1 97.8L131.7 98L133.2 98.3L134.8 98.5L136.4 98.7L138 98.9L139.6 99.1L141.2 99.3L142.8 99.5L144.3 99.7L145.9 99.9L147.5 100.1L149.1 100.3L150.7 100.5L152.2 100.6L153.8 100.8L155.4 100.9L157 101.1L158.6 101.3L160.2 101.4L161.8 101.5L163.3 101.7L164.9 101.8L166.5 101.9L168.1 102.1L169.7 102.2L171.2 102.3L172.8 102.4L174.4 102.5L176 102.6L177.6 102.8L179.2 102.9L180.8 103L182.3 103.1L183.9 103.1L185.5 103.2L187.1 103.3L188.7 103.4L190.2 103.5L191.8 103.6L193.4 103.6L195 103.7L196.6 103.8L198.2 103.9L199.8 103.9L201.3 104L202.9 104.1L204.5 104.1L206.1 104.2L207.7 104.2L209.2 104.3L210.8 104.4L212.4 104.4L214 104.5" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="53.5" y="44.3" fill="var(--ink)"><tspan font-style="italic">x</tspan></text>
+<text x="85.8" y="100" fill="var(--move)" text-anchor="middle"><tspan font-style="italic">y</tspan></text>
+</svg>
+
+## What does a constant \(\mathbf{b}\) change?
+- \(\mathbf{x}'=A\mathbf{x}+\mathbf{b}\) → \(\mathbf{x}=\mathbf{x}_p+\mathbf{x}_h\), only one \(\mathbf{x}_p\) is missing
+- Try a constant: \(\mathbf{x}_p'=\mathbf{0}\) → \(\mathbf{0}=A\mathbf{x}_p+\mathbf{b}\)
+!copy \(\mathbf{x}_p=-A^{-1}\mathbf{b}\quad(\det A\ne0)\)
+- = **Equilibrium**: start there, stay there. The picture of \(\mathbf{x}'=A\mathbf{x}\) moves to \(\mathbf{x}_p\)
+- Triangular \(A\): no inverse needed, solve from the bottom row up
+<svg xmlns="http://www.w3.org/2000/svg" width="230" height="128" viewBox="0 0 230 128" role="img" aria-label="The portrait of the homogeneous system, moved from the origin to the equilibrium" font-size="14" fill="var(--ink)">
+<path d="M10 104L218 104" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M34 6L34 122" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="28" y="118" fill="var(--muted)" text-anchor="end">0</text>
+<path d="M34 104L126 65" fill="none" stroke="var(--arrow)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="74" y="78" fill="var(--arrow)" text-anchor="middle"><tspan font-weight="700">x</tspan><tspan dy="0.28em" font-size="75%">p</tspan></text>
+<path d="M170.5 116L89.5 8" fill="none" stroke="var(--plum)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M108.7 33.6L99.7 27.9L105.7 23.4Z" fill="var(--plum)" stroke="var(--plum)" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M151.3 90.4L160.3 96.2L154.3 100.7Z" fill="var(--plum)" stroke="var(--plum)" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M76 116L184 8" fill="none" stroke="var(--kaki)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M165.9 26.1L161.5 35.8L156.2 30.5Z" fill="var(--kaki)" stroke="var(--kaki)" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M94.1 97.9L98.5 88.2L103.8 93.5Z" fill="var(--kaki)" stroke="var(--kaki)" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M90.7 8.6 L92.6 11.0 L94.4 13.3 L96.2 15.5 L97.8 17.6 L99.5 19.6 L101.4 21.9 L103.3 24.0 L105.0 26.0 L106.7 27.9 L108.7 29.9 L110.6 31.7 L112.8 33.5 L114.9 35.1 L117.4 36.5 L119.9 37.5 L122.5 38.0 L125.4 38.0 L128.1 37.6 L130.8 36.7 L133.2 35.7 L135.9 34.4 L138.3 33.0 L140.9 31.4 L143.0 30.0 L145.3 28.4 L147.7 26.6 L150.4 24.5 L153.3 22.3 L155.3 20.6 L157.5 18.8 L159.7 16.9 L162.1 14.9 L164.7 12.7 L167.3 10.4 L168.7 9.2" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M132.2 36.6L124.8 41.6L123.3 35.5Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M158.6 18L154 25.7L150.1 20.8Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M88.9 8.1 L90.8 10.7 L92.5 13.2 L94.2 15.5 L95.8 17.8 L97.3 20.0 L98.7 22.1 L100.3 24.6 L101.9 27.0 L103.3 29.2 L104.6 31.4 L106.0 33.9 L107.2 36.3 L108.2 38.6 L109.2 41.3 L109.9 43.9 L110.4 46.5 L110.5 49.2 L110.3 52.0 L109.8 54.6 L109.0 57.3 L108.0 59.8 L106.7 62.5 L105.5 64.8 L104.0 67.3 L102.2 70.1 L100.7 72.3 L99.0 74.7 L97.1 77.2 L95.0 79.9 L92.6 82.9 L90.9 85.0 L89.1 87.2 L87.1 89.5 L85.0 92.0 L82.8 94.6 L80.4 97.3 L77.9 100.2 L75.2 103.2 L72.3 106.4 L70.8 108.1" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M105.5 65.1L106.3 56.2L112 59Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M82.3 95.2L85.4 86.7L90.2 90.9Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M171.1 115.9 L169.2 113.3 L167.5 110.8 L165.8 108.5 L164.2 106.2 L162.7 104.0 L161.3 101.9 L159.7 99.4 L158.1 97.0 L156.7 94.8 L155.4 92.6 L154.0 90.1 L152.8 87.7 L151.8 85.4 L150.8 82.7 L150.1 80.1 L149.6 77.5 L149.5 74.8 L149.7 72.0 L150.2 69.4 L151.0 66.7 L152.0 64.2 L153.3 61.5 L154.5 59.2 L156.0 56.7 L157.8 53.9 L159.3 51.7 L161.0 49.3 L162.9 46.8 L165.0 44.1 L167.4 41.1 L169.1 39.0 L170.9 36.8 L172.9 34.5 L175.0 32.0 L177.2 29.4 L179.6 26.7 L182.1 23.8 L184.8 20.8 L187.7 17.6 L189.2 15.9" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M154.5 58.9L153.7 67.8L148 65Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M177.7 28.8L174.6 37.3L169.8 33.1Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M169.3 115.4 L167.4 113.0 L165.6 110.7 L163.8 108.5 L162.2 106.4 L160.5 104.4 L158.6 102.1 L156.7 100.0 L155.0 98.0 L153.3 96.1 L151.3 94.1 L149.4 92.3 L147.2 90.5 L145.1 88.9 L142.6 87.5 L140.1 86.5 L137.5 86.0 L134.6 86.0 L131.9 86.4 L129.2 87.3 L126.8 88.3 L124.1 89.6 L121.7 91.0 L119.1 92.6 L117.0 94.0 L114.7 95.6 L112.3 97.4 L109.6 99.5 L106.7 101.7 L104.7 103.4 L102.5 105.2 L100.3 107.1 L97.9 109.1 L95.3 111.3 L92.7 113.6 L91.3 114.8" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M127.8 87.4L135.2 82.4L136.7 88.5Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M101.4 106L106 98.3L109.9 103.2Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="130" cy="62" r="3.5" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+
+## How do I solve it with an initial value?
+1. \(\mathbf{x}_h\) from the eigenvalues
+2. \(\mathbf{x}_p\). Check \(A\mathbf{x}_p=-\mathbf{b}\)
+3. Add them
+4. \(t=0\): \(c_1\mathbf{v}_1+c_2\mathbf{v}_2=\mathbf{x}(0)-\mathbf{x}_p\)
+### Example: \(A=\left(\begin{smallmatrix}2&3\\4&1\end{smallmatrix}\right)\), \(\mathbf{b}=\left(\begin{smallmatrix}1\\1\end{smallmatrix}\right)\), \(\mathbf{x}(0)=\left(\begin{smallmatrix}1\\2\end{smallmatrix}\right)\)
+1. \(\lambda^2-3\lambda-10=0\) → \(\lambda=-2,\,5\), \(\mathbf{v}=\left(\begin{smallmatrix}-3\\4\end{smallmatrix}\right),\left(\begin{smallmatrix}1\\1\end{smallmatrix}\right)\)
+2. \(\mathbf{x}_p=\frac1{10}\left(\begin{smallmatrix}1&-3\\-4&2\end{smallmatrix}\right)\left(\begin{smallmatrix}1\\1\end{smallmatrix}\right)=\left(\begin{smallmatrix}-1/5\\-1/5\end{smallmatrix}\right)\)
+3. \(\mathbf{x}=\left(\begin{smallmatrix}-1/5\\-1/5\end{smallmatrix}\right)+c_1e^{-2t}\left(\begin{smallmatrix}-3\\4\end{smallmatrix}\right)+c_2e^{5t}\left(\begin{smallmatrix}1\\1\end{smallmatrix}\right)\)
+4. \(c_1\left(\begin{smallmatrix}-3\\4\end{smallmatrix}\right)+c_2\left(\begin{smallmatrix}1\\1\end{smallmatrix}\right)=\left(\begin{smallmatrix}6/5\\11/5\end{smallmatrix}\right)\) → \(c_1=\frac17\), \(c_2=\frac{57}{35}\)
+
+## What if \(\lambda\) is complex?
+- Quadratic \(r^2+ar+b=0\) with real \(a,b\) and \(a^2\lt4b\): \(r=-\frac a2\pm\frac i2\sqrt{4b-a^2}\)
+- Real matrix \(A\) → complex \(\lambda\) come in pairs \(\alpha\pm i\beta\)
+!copy **Euler**: \(e^{i\theta}=\cos\theta+i\sin\theta\) → \(e^{(\alpha+i\beta)t}=e^{\alpha t}(\cos\beta t+i\sin\beta t)\)
+1. \(\mathbf{x}=e^{\lambda t}\mathbf{v}\) still solves, but is complex. Split it: \(\mathbf{x}=\mathbf{x}_R+i\,\mathbf{x}_I\)
+2. Put in: \(\mathbf{x}_R'+i\,\mathbf{x}_I'=A\mathbf{x}_R+i\,A\mathbf{x}_I\)
+3. \(A\) real → compare: \(\mathbf{x}_R'=A\mathbf{x}_R\), \(\mathbf{x}_I'=A\mathbf{x}_I\) → two independent real solutions
+
+## How do I get the real solutions?
+1. \(\mathbf{v}=\left(\begin{smallmatrix}b\\\lambda-a\end{smallmatrix}\right)\) for \(\alpha+i\beta\) only
+2. \(e^{\lambda t}\mathbf{v}=e^{\alpha t}(\cos\beta t+i\sin\beta t)\,\mathbf{v}\): expand each entry \(p+iq\) of \(\mathbf{v}\) as below, \(i^2=-1\)
+3. \(\mathbf{x}=c_1\,\mathrm{Re}+c_2\,\mathrm{Im}\): real and imaginary part of it, each with its \(e^{\alpha t}\)
+!eq \(\begin{aligned}&(p+iq)(\cos\beta t+i\sin\beta t)\\&=(p\cos\beta t-q\sin\beta t)\\&\quad+i\,(q\cos\beta t+p\sin\beta t)\end{aligned}\)
+<svg xmlns="http://www.w3.org/2000/svg" width="236" height="150" viewBox="0 0 236 150" role="img" aria-label="Real part 0: the solution repeats. Real part below 0: it dies out" font-size="14" fill="var(--ink)">
+<path d="M12 43L216 43" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M222 43L215 46L215 40Z" fill="var(--ink)"/><path d="M12 68L12 14" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 8L15 15L9 15Z" fill="var(--ink)"/><text x="226" y="48"><tspan font-style="italic">t</tspan></text>
+<path d="M12 20.3L13.7 20.5L15.3 21.1L17 22.1L18.7 23.4L20.3 25.1L22 27.2L23.7 29.5L25.3 32L27 34.8L28.7 37.7L30.3 40.6L32 43.7L33.7 46.7L35.3 49.6L37 52.5L38.7 55.1L40.3 57.6L42 59.8L43.7 61.7L45.3 63.2L47 64.4L48.7 65.2L50.3 65.7L52 65.7L53.7 65.3L55.3 64.5L57 63.4L58.7 61.9L60.3 60L62 57.9L63.7 55.4L65.3 52.8L67 50L68.7 47L70.3 44L72 41L73.7 38L75.3 35.1L77 32.4L78.7 29.8L80.3 27.4L82 25.4L83.7 23.6L85.3 22.2L87 21.2L88.7 20.5L90.3 20.3L92 20.4L93.7 21L95.3 21.9L97 23.2L98.7 24.9L100.3 26.9L102 29.2L103.7 31.7L105.3 34.4L107 37.3L108.7 40.3L110.3 43.3L112 46.3L113.7 49.3L115.3 52.1L117 54.8L118.7 57.3L120.3 59.5L122 61.4L123.7 63L125.3 64.3L127 65.2L128.7 65.6L130.3 65.7L132 65.4L133.7 64.7L135.3 63.5L137 62.1L138.7 60.3L140.3 58.1L142 55.7L143.7 53.1L145.3 50.3L147 47.4L148.7 44.4L150.3 41.4L152 38.4L153.7 35.5L155.3 32.7L157 30.1L158.7 27.7L160.3 25.6L162 23.8L163.7 22.4L165.3 21.3L167 20.6L168.7 20.3L170.3 20.4L172 20.9L173.7 21.8L175.3 23.1L177 24.7L178.7 26.6L180.3 28.9L182 31.4L183.7 34.1L185.3 36.9L187 39.9L188.7 42.9L190.3 45.9L192 48.9L193.7 51.8L195.3 54.5L197 57L198.7 59.2L200.3 61.2L202 62.9L203.7 64.2L205.3 65.1L207 65.6L208.7 65.7L210.3 65.4L212 64.8" fill="none" stroke="var(--move)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="120" y="12" text-anchor="middle"><tspan font-style="italic">λ</tspan> = ±2<tspan font-style="italic">i</tspan></text>
+<path d="M12 117L216 117" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M222 117L215 120L215 114Z" fill="var(--ink)"/><path d="M12 142L12 88" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 82L15 89L9 89Z" fill="var(--ink)"/><text x="226" y="122"><tspan font-style="italic">t</tspan></text>
+<path d="M12 94.3L13.7 95.2L15.3 96.5L17 98.3L18.7 100.3L20.3 102.6L22 105.1L23.7 107.7L25.3 110.4L27 113.1L28.7 115.7L30.3 118.1L32 120.4L33.7 122.5L35.3 124.4L37 125.9L38.7 127.2L40.3 128.2L42 128.9L43.7 129.2L45.3 129.3L47 129.1L48.7 128.6L50.3 127.9L52 127L53.7 125.9L55.3 124.7L57 123.4L58.7 122L60.3 120.6L62 119.2L63.7 117.8L65.3 116.5L67 115.3L68.7 114.1L70.3 113.2L72 112.3L73.7 111.6L75.3 111.1L77 110.7L78.7 110.5L80.3 110.5L82 110.6L83.7 110.8L85.3 111.2L87 111.6L88.7 112.2L90.3 112.8L92 113.5L93.7 114.3L95.3 115L97 115.8L98.7 116.5L100.3 117.2L102 117.9L103.7 118.5L105.3 119L107 119.5L108.7 119.8L110.3 120.1L112 120.3L113.7 120.4L115.3 120.5L117 120.4L118.7 120.3L120.3 120.1L122 119.9L123.7 119.6L125.3 119.2L127 118.9L128.7 118.5L130.3 118.1L132 117.7L133.7 117.3L135.3 116.9L137 116.6L138.7 116.2L140.3 116L142 115.7L143.7 115.5L145.3 115.3L147 115.2L148.7 115.2L150.3 115.2L152 115.2L153.7 115.2L155.3 115.3L157 115.5L158.7 115.6L160.3 115.8L162 116L163.7 116.2L165.3 116.4L167 116.6L168.7 116.8L170.3 117L172 117.2L173.7 117.4L175.3 117.5L177 117.7L178.7 117.8L180.3 117.9L182 117.9L183.7 118L185.3 118L187 118L188.7 117.9L190.3 117.9L192 117.8L193.7 117.7L195.3 117.6L197 117.5L198.7 117.4L200.3 117.3L202 117.2L203.7 117.1L205.3 117L207 116.9L208.7 116.8L210.3 116.7L212 116.6" fill="none" stroke="var(--move)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12 94.3L13.7 94.9L15.3 95.6L17 96.2L18.7 96.8L20.3 97.4L22 98L23.7 98.6L25.3 99.1L27 99.7L28.7 100.2L30.3 100.7L32 101.1L33.7 101.6L35.3 102.1L37 102.5L38.7 102.9L40.3 103.4L42 103.8L43.7 104.1L45.3 104.5L47 104.9L48.7 105.3L50.3 105.6L52 105.9L53.7 106.3L55.3 106.6L57 106.9L58.7 107.2L60.3 107.5L62 107.8L63.7 108L65.3 108.3L67 108.6L68.7 108.8L70.3 109L72 109.3L73.7 109.5L75.3 109.7L77 109.9L78.7 110.2L80.3 110.4L82 110.6L83.7 110.7L85.3 110.9L87 111.1L88.7 111.3L90.3 111.5L92 111.6L93.7 111.8L95.3 111.9L97 112.1L98.7 112.2L100.3 112.4L102 112.5L103.7 112.6L105.3 112.8L107 112.9L108.7 113L110.3 113.1L112 113.2L113.7 113.4L115.3 113.5L117 113.6L118.7 113.7L120.3 113.8L122 113.9L123.7 114L125.3 114L127 114.1L128.7 114.2L130.3 114.3L132 114.4L133.7 114.5L135.3 114.5L137 114.6L138.7 114.7L140.3 114.7L142 114.8L143.7 114.9L145.3 114.9L147 115L148.7 115.1L150.3 115.1L152 115.2L153.7 115.2L155.3 115.3L157 115.3L158.7 115.4L160.3 115.4L162 115.5L163.7 115.5L165.3 115.6L167 115.6L168.7 115.6L170.3 115.7L172 115.7L173.7 115.8L175.3 115.8L177 115.8L178.7 115.9L180.3 115.9L182 115.9L183.7 116L185.3 116L187 116L188.7 116.1L190.3 116.1L192 116.1L193.7 116.1L195.3 116.2L197 116.2L198.7 116.2L200.3 116.2L202 116.3L203.7 116.3L205.3 116.3L207 116.3L208.7 116.3L210.3 116.4L212 116.4" fill="none" stroke="var(--muted)" stroke-width="1" stroke-dasharray="4 3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12 139.7L13.7 139.1L15.3 138.4L17 137.8L18.7 137.2L20.3 136.6L22 136L23.7 135.4L25.3 134.9L27 134.3L28.7 133.8L30.3 133.3L32 132.9L33.7 132.4L35.3 131.9L37 131.5L38.7 131.1L40.3 130.6L42 130.2L43.7 129.9L45.3 129.5L47 129.1L48.7 128.7L50.3 128.4L52 128.1L53.7 127.7L55.3 127.4L57 127.1L58.7 126.8L60.3 126.5L62 126.2L63.7 126L65.3 125.7L67 125.4L68.7 125.2L70.3 125L72 124.7L73.7 124.5L75.3 124.3L77 124.1L78.7 123.8L80.3 123.6L82 123.4L83.7 123.3L85.3 123.1L87 122.9L88.7 122.7L90.3 122.5L92 122.4L93.7 122.2L95.3 122.1L97 121.9L98.7 121.8L100.3 121.6L102 121.5L103.7 121.4L105.3 121.2L107 121.1L108.7 121L110.3 120.9L112 120.8L113.7 120.6L115.3 120.5L117 120.4L118.7 120.3L120.3 120.2L122 120.1L123.7 120L125.3 120L127 119.9L128.7 119.8L130.3 119.7L132 119.6L133.7 119.5L135.3 119.5L137 119.4L138.7 119.3L140.3 119.3L142 119.2L143.7 119.1L145.3 119.1L147 119L148.7 118.9L150.3 118.9L152 118.8L153.7 118.8L155.3 118.7L157 118.7L158.7 118.6L160.3 118.6L162 118.5L163.7 118.5L165.3 118.4L167 118.4L168.7 118.4L170.3 118.3L172 118.3L173.7 118.2L175.3 118.2L177 118.2L178.7 118.1L180.3 118.1L182 118.1L183.7 118L185.3 118L187 118L188.7 117.9L190.3 117.9L192 117.9L193.7 117.9L195.3 117.8L197 117.8L198.7 117.8L200.3 117.8L202 117.7L203.7 117.7L205.3 117.7L207 117.7L208.7 117.7L210.3 117.6L212 117.6" fill="none" stroke="var(--muted)" stroke-width="1" stroke-dasharray="4 3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="120" y="86" text-anchor="middle">Re <tspan font-style="italic">λ</tspan> &lt; 0</text>
+</svg>
+
+### Example: \(A=\left(\begin{smallmatrix}1&1\\-5&-1\end{smallmatrix}\right)\), \(\mathbf{x}(0)=\left(\begin{smallmatrix}3\\4\end{smallmatrix}\right)\)
+- \(\lambda^2+4=0\) → \(\lambda=\pm2i\), \(\mathbf{v}=\left(\begin{smallmatrix}1\\-1+2i\end{smallmatrix}\right)\)
+- \(\mathbf{x}=c_1\left(\begin{smallmatrix}\cos2t\\-\cos2t-2\sin2t\end{smallmatrix}\right)+c_2\left(\begin{smallmatrix}\sin2t\\2\cos2t-\sin2t\end{smallmatrix}\right)\)
+- \(t=0\): \(c_1\left(\begin{smallmatrix}1\\-1\end{smallmatrix}\right)+c_2\left(\begin{smallmatrix}0\\2\end{smallmatrix}\right)=\left(\begin{smallmatrix}3\\4\end{smallmatrix}\right)\) → \(c_1=3\), \(c_2=\frac72\)
+- No \(e^{\alpha t}\) → repeats, period \(\pi\)
+### Example: \(A=\left(\begin{smallmatrix}-1&-5\\1&-1\end{smallmatrix}\right)\)
+- \(\lambda^2+2\lambda+6=0\) → \(\lambda=-1\pm i\sqrt5\), \(\mathbf{v}=\left(\begin{smallmatrix}-5\\i\sqrt5\end{smallmatrix}\right)\)
+- \(\mathbf{x}=c_1e^{-t}\left(\begin{smallmatrix}-5\cos\sqrt5t\\-\sqrt5\sin\sqrt5t\end{smallmatrix}\right)+c_2e^{-t}\left(\begin{smallmatrix}-5\sin\sqrt5t\\\sqrt5\cos\sqrt5t\end{smallmatrix}\right)\)
+- \(e^{-t}\to0\), the rest is bounded → every solution → \(\mathbf{0}\), turning
+
+## Don't mix up
+- Subtract \(\mathbf{x}_p\) *before* solving for \(c_1,c_2\)
+- \(iq\cdot i\sin\beta t=-q\sin\beta t\) belongs to the *real* part
+- \(\alpha-i\beta\) gives nothing new: skip it
+
+!sum Constant \(\mathbf{b}\): add \(-A^{-1}\mathbf{b}\). Complex \(\lambda\): real and imaginary part are the two solutions.
+
+# Repeated eigenvalues and phase portraits | Lecture 6 · 重特征值与相图
+
+## Does a solution grow or die out?
+- \(\lambda=\alpha+i\beta\): solution = \(e^{\alpha t}\) × bounded terms in \(\cos\beta t\), \(\sin\beta t\)
+!copy \(\mathrm{Re}\,\lambda\gt0\): grows. \(\mathrm{Re}\,\lambda\lt0\): decays. \(\mathrm{Im}\,\lambda\): only how fast it turns
+### Example: \(A=\left(\begin{smallmatrix}5&-9\\2&-1\end{smallmatrix}\right)\)
+- \(\lambda^2-4\lambda+13=0\) → \(\lambda=2\pm3i\) → \(|\mathbf{x}|=e^{2t}\) × (periodic, never 0) → ∞, unless \(\mathbf{x}=\mathbf{0}\)
+
+## When does a repeated \(\lambda\) make trouble?
+Two eigenvectors :: \(\left(\begin{smallmatrix}2&0\\0&2\end{smallmatrix}\right)\): \(\mathbf{x}=c_1e^{2t}\left(\begin{smallmatrix}1\\0\end{smallmatrix}\right)+c_2e^{2t}\left(\begin{smallmatrix}0\\1\end{smallmatrix}\right)\), nothing new
+Only one :: \(\left(\begin{smallmatrix}-1&1\\-4&3\end{smallmatrix}\right)\): \((\lambda-1)^2=0\), rows of \(A-I=\left(\begin{smallmatrix}-2&1\\-4&2\end{smallmatrix}\right)\) proportional → only \(\left(\begin{smallmatrix}1\\2\end{smallmatrix}\right)\)
+- Then \(A\) is **not diagonalizable**: no second solution of the form \(e^{\lambda t}\mathbf{v}\)
+
+## Where does the second solution come from?
+1. \((te^{\lambda t})'=e^{\lambda t}+\lambda te^{\lambda t}\), again the same two terms → try \(\mathbf{x}=e^{\lambda t}\mathbf{w}+te^{\lambda t}\mathbf{v}\)
+2. \(\mathbf{x}'=\lambda e^{\lambda t}\mathbf{w}+e^{\lambda t}\mathbf{v}+\lambda te^{\lambda t}\mathbf{v}\) must equal \(A\mathbf{x}=e^{\lambda t}A\mathbf{w}+te^{\lambda t}A\mathbf{v}\)
+3. \(te^{\lambda t}\) terms: \(A\mathbf{v}=\lambda\mathbf{v}\) → \(\mathbf{v}\) is the eigenvector
+4. \(e^{\lambda t}\) terms: \(\lambda\mathbf{w}+\mathbf{v}=A\mathbf{w}\)
+!copy \(\mathbf{x}_2=e^{\lambda t}\mathbf{w}+te^{\lambda t}\mathbf{v},\quad(A-\lambda I)\,\mathbf{w}=\mathbf{v}\)
+### Example: \(A=\left(\begin{smallmatrix}-1&1\\-4&3\end{smallmatrix}\right)\), \(\lambda=1\), \(\mathbf{v}=\left(\begin{smallmatrix}1\\2\end{smallmatrix}\right)\)
+- Both rows: \(-2w_1+w_2=1\) → take \(\mathbf{w}=\left(\begin{smallmatrix}0\\1\end{smallmatrix}\right)\). Any other only adds a multiple of \(\mathbf{x}_1\)
+- \(\mathbf{x}=c_1e^t\left(\begin{smallmatrix}1\\2\end{smallmatrix}\right)+c_2\left[e^t\left(\begin{smallmatrix}0\\1\end{smallmatrix}\right)+te^t\left(\begin{smallmatrix}1\\2\end{smallmatrix}\right)\right]\)
+- Independent: \(\det\left(\begin{smallmatrix}e^t&te^t\\2e^t&e^t+2te^t\end{smallmatrix}\right)=e^{2t}\ne0\)
+- Picture: **improper node**, one eigenline. Near the origin all other orbits touch it
+<svg xmlns="http://www.w3.org/2000/svg" width="170" height="152" viewBox="0 0 170 152" role="img" aria-label="An improper node: one eigenline; all other orbits leave the origin along it and turn" font-size="14" fill="var(--ink)">
+<path d="M10 76L160 76" fill="none" stroke="var(--muted)" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M85 6L85 146" fill="none" stroke="var(--muted)" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M50 146L120 6" fill="none" stroke="var(--kaki)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M108.2 29.5L107.1 40.1L100.4 36.8Z" fill="var(--kaki)" stroke="var(--kaki)" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M61.8 122.5L62.9 111.9L69.6 115.2Z" fill="var(--kaki)" stroke="var(--kaki)" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M84.9 76.2 L83.6 78.4 L82.4 80.6 L81.1 82.8 L79.7 85.0 L78.2 87.3 L76.7 89.4 L75.2 91.5 L73.5 93.4 L71.6 95.2 L69.3 95.2 L68.7 92.7 L68.9 89.7 L69.3 86.8 L69.8 83.8 L70.4 81.2 L71.1 78.2 L71.9 74.7 L72.6 72.1 L73.4 69.3 L74.2 66.2 L75.2 62.9 L76.2 59.3 L77.4 55.4 L78.7 51.2 L80.2 46.6 L80.9 44.2 L81.7 41.7 L82.6 39.1 L83.5 36.4 L84.4 33.6 L85.4 30.7 L86.4 27.7 L87.4 24.6 L88.5 21.4 L89.7 18.0 L90.9 14.5 L92.1 10.9 L93.4 7.2 L93.4 7.2" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M75.1 91.8L77.3 83.1L82.5 86.6Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M83 37.7L83.4 46.7L77.4 44.8Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M84.7 76.7 L83.4 78.9 L82.2 81.1 L80.9 83.3 L79.6 85.6 L78.3 87.9 L76.9 90.3 L75.6 92.5 L74.3 94.6 L72.8 97.1 L71.4 99.4 L70.0 101.5 L68.6 103.8 L67.0 106.2 L65.7 108.2 L64.2 110.4 L62.7 112.7 L61.1 114.9 L59.4 117.3 L57.6 119.6 L55.8 122.0 L53.9 124.2 L52.0 126.4 L50.1 128.5 L48.2 130.3 L45.9 132.2 L43.7 133.5 L41.0 134.0 L38.8 132.5 L37.7 129.7 L37.3 126.8 L37.2 124.0 L37.3 120.6 L37.5 117.9 L37.8 114.9 L38.2 111.5 L38.8 107.8 L39.5 103.6 L40.3 99.1 L40.8 96.6 L41.4 94.0 L42.0 91.3 L42.6 88.4 L43.3 85.5 L44.0 82.4 L44.8 79.1 L45.7 75.7 L46.6 72.1 L47.5 68.4 L48.5 64.5 L49.6 60.5 L50.8 56.2 L52.0 51.8 L53.3 47.2 L54.7 42.5 L56.1 37.5 L57.6 32.3 L59.2 26.9 L60.9 21.3 L62.7 15.4 L64.6 9.3 L64.6 9.3" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M61.2 114.8L63.4 106.1L68.6 109.6Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M51.9 52.2L52.7 61.1L46.6 59.5Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M85.1 75.8 L86.4 73.6 L87.6 71.4 L88.9 69.2 L90.3 67.0 L91.8 64.7 L93.3 62.6 L94.8 60.5 L96.5 58.6 L98.4 56.8 L100.7 56.8 L101.3 59.3 L101.1 62.3 L100.7 65.2 L100.2 68.2 L99.6 70.8 L98.9 73.8 L98.1 77.3 L97.4 79.9 L96.6 82.7 L95.8 85.8 L94.8 89.1 L93.8 92.7 L92.6 96.6 L91.3 100.8 L89.8 105.4 L89.1 107.8 L88.3 110.3 L87.4 112.9 L86.5 115.6 L85.6 118.4 L84.6 121.3 L83.6 124.3 L82.6 127.4 L81.5 130.6 L80.3 134.0 L79.1 137.5 L77.9 141.1 L76.6 144.8 L76.6 144.8" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M94.9 60.2L92.7 68.9L87.5 65.4Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M87 114.3L86.6 105.3L92.6 107.2Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M85.3 75.3 L86.6 73.1 L87.8 70.9 L89.1 68.7 L90.4 66.4 L91.7 64.1 L93.1 61.7 L94.4 59.5 L95.7 57.4 L97.2 54.9 L98.6 52.6 L100.0 50.5 L101.4 48.2 L103.0 45.8 L104.3 43.8 L105.8 41.6 L107.3 39.3 L108.9 37.1 L110.6 34.7 L112.4 32.4 L114.2 30.0 L116.1 27.8 L118.0 25.6 L119.9 23.5 L121.8 21.7 L124.1 19.8 L126.3 18.5 L129.0 18.0 L131.2 19.5 L132.3 22.3 L132.7 25.2 L132.8 28.0 L132.7 31.4 L132.5 34.1 L132.2 37.1 L131.8 40.5 L131.2 44.2 L130.5 48.4 L129.7 52.9 L129.2 55.4 L128.6 58.0 L128.0 60.7 L127.4 63.6 L126.7 66.5 L126.0 69.6 L125.2 72.9 L124.3 76.3 L123.4 79.9 L122.5 83.6 L121.5 87.5 L120.4 91.5 L119.2 95.8 L118.0 100.2 L116.7 104.8 L115.3 109.5 L113.9 114.5 L112.4 119.7 L110.8 125.1 L109.1 130.7 L107.3 136.6 L105.4 142.7 L105.4 142.7" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M108.8 37.2L106.6 45.9L101.4 42.4Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M118.1 99.8L117.3 90.9L123.4 92.5Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="85" cy="76" r="3.5" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+
+## How do I draw a node?
+- **Orbit**: curve of \((x(t),y(t))\), arrow = direction of time. **Phase portrait**: many orbits
+- \(A\mathbf{x}\) = tangent vector at \(\mathbf{x}\), as in a slope field
+- \(\mathbf{x}=c_1e^{2t}\left(\begin{smallmatrix}1\\-2\end{smallmatrix}\right)+c_2e^{7t}\left(\begin{smallmatrix}2\\1\end{smallmatrix}\right)\):
+1. One \(c=0\) → orbit stays on an eigenline. Both \(\lambda\gt0\) → arrows out
+2. \(t\to-\infty\): \(e^{2t}\) dominates → leaves the origin along \(\left(\begin{smallmatrix}1\\-2\end{smallmatrix}\right)\)
+3. \(t\to\infty\): \(e^{7t}\) dominates → turns parallel to \(\left(\begin{smallmatrix}2\\1\end{smallmatrix}\right)\)
+- = **Unstable proper node**. Both \(\lambda\lt0\): arrows reversed, **stable** one
+<svg xmlns="http://www.w3.org/2000/svg" width="274" height="176" viewBox="0 0 274 176" role="img" aria-label="An unstable proper node: orbits leave along the eigenline of 2 and bend toward that of 7" font-size="14" fill="var(--ink)">
+<path d="M25 88L225 88" fill="none" stroke="var(--muted)" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M125 8L125 168" fill="none" stroke="var(--muted)" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M85 8L165 168" fill="none" stroke="var(--kaki)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M151.2 140.5L143.4 133.2L150.1 129.9Z" fill="var(--kaki)" stroke="var(--kaki)" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M98.8 35.5L106.6 42.8L99.9 46.1Z" fill="var(--kaki)" stroke="var(--kaki)" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M25 138L225 38" fill="none" stroke="var(--kaki)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M189.5 55.8L182.2 63.6L178.9 56.9Z" fill="var(--kaki)" stroke="var(--kaki)" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M60.5 120.2L67.8 112.4L71.1 119.1Z" fill="var(--kaki)" stroke="var(--kaki)" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M125.0 88.1 L126.2 90.3 L127.3 92.6 L128.6 94.7 L130.0 96.9 L131.6 98.9 L133.5 100.7 L135.7 102.3 L138.0 103.4 L140.6 104.3 L143.3 105.0 L145.9 105.4 L149.1 105.6 L152.0 105.7 L155.2 105.6 L159.0 105.3 L161.9 105.0 L165.0 104.6 L168.5 104.0 L172.4 103.3 L176.6 102.5 L181.4 101.4 L183.9 100.8 L186.6 100.1 L189.4 99.4 L192.4 98.6 L195.6 97.7 L198.9 96.8 L202.4 95.8 L206.1 94.7 L210.0 93.5 L214.1 92.3 L218.4 90.9 L222.9 89.4 L222.9 89.4" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M180.7 101.6L173.2 106.4L171.9 100.2Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M125.0 88.1 L126.2 90.3 L127.3 92.6 L128.4 94.8 L129.6 97.1 L130.8 99.3 L132.1 101.7 L133.5 104.0 L135.0 106.4 L136.4 108.4 L138.1 110.7 L139.8 112.8 L141.9 115.0 L144.0 116.9 L146.4 118.9 L148.7 120.5 L151.4 122.1 L153.7 123.2 L156.2 124.4 L159.2 125.5 L162.5 126.5 L165.0 127.1 L167.7 127.7 L170.7 128.2 L173.9 128.6 L177.5 129.0 L181.4 129.2 L185.7 129.3 L190.4 129.3 L192.9 129.2 L195.6 129.1 L198.4 128.9 L201.3 128.7 L204.4 128.4 L207.7 128.1 L211.1 127.7 L214.6 127.2 L218.4 126.7 L222.4 126.1 L222.4 126.1" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M174.8 128.8L166 130.7L167 124.5Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M125.0 88.1 L126.2 90.3 L127.2 92.6 L128.3 94.9 L129.1 97.3 L129.8 99.9 L130.1 102.4 L130.0 105.1 L129.5 107.7 L128.7 110.3 L127.6 112.8 L126.4 115.2 L124.6 117.9 L123.0 120.2 L120.9 122.7 L118.4 125.6 L116.5 127.7 L114.2 130.0 L111.7 132.4 L108.8 135.1 L105.6 138.0 L101.9 141.1 L99.9 142.8 L97.7 144.6 L95.5 146.4 L93.0 148.3 L90.5 150.3 L87.7 152.4 L84.8 154.6 L81.7 156.9 L78.4 159.3 L75.0 161.8 L71.3 164.4 L67.4 167.2 L67.4 167.2" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M102.4 140.7L106.7 132.8L110.8 137.6Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M125.0 88.1 L126.2 90.3 L127.3 92.6 L128.4 94.8 L129.5 97.1 L130.6 99.4 L131.7 101.9 L132.7 104.4 L133.7 107.0 L134.5 109.4 L135.3 112.1 L135.9 114.7 L136.4 117.7 L136.7 120.5 L136.9 123.6 L136.8 126.4 L136.4 129.5 L136.0 132.1 L135.4 134.8 L134.5 137.8 L133.3 141.1 L132.3 143.5 L131.1 146.0 L129.8 148.6 L128.2 151.5 L126.3 154.5 L124.1 157.8 L121.7 161.3 L118.8 165.1 L117.2 167.0 L117.2 167.0" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M134.9 137.1L133.6 128.2L139.8 129.5Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M125.0 87.9 L123.8 85.7 L122.8 83.4 L121.7 81.1 L120.9 78.7 L120.2 76.1 L119.9 73.6 L120.0 70.9 L120.5 68.3 L121.3 65.7 L122.4 63.2 L123.6 60.8 L125.4 58.1 L127.0 55.8 L129.1 53.3 L131.6 50.4 L133.5 48.3 L135.8 46.0 L138.3 43.6 L141.2 40.9 L144.4 38.0 L148.1 34.9 L150.1 33.2 L152.3 31.4 L154.5 29.6 L157.0 27.7 L159.5 25.7 L162.3 23.6 L165.2 21.4 L168.3 19.1 L171.6 16.7 L175.0 14.2 L178.7 11.6 L182.6 8.8 L182.6 8.8" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M147.6 35.3L143.3 43.2L139.2 38.4Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M125.0 87.9 L123.8 85.7 L122.7 83.4 L121.6 81.2 L120.5 78.9 L119.4 76.6 L118.3 74.1 L117.3 71.6 L116.3 69.0 L115.5 66.6 L114.7 63.9 L114.1 61.3 L113.6 58.3 L113.3 55.5 L113.1 52.4 L113.2 49.6 L113.6 46.5 L114.0 43.9 L114.6 41.2 L115.5 38.2 L116.7 34.9 L117.7 32.5 L118.9 30.0 L120.2 27.4 L121.8 24.5 L123.7 21.5 L125.9 18.2 L128.3 14.7 L131.2 10.9 L132.8 9.0 L132.8 9.0" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M115.1 38.9L116.4 47.8L110.2 46.5Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M125.0 87.9 L123.8 85.7 L122.7 83.4 L121.4 81.3 L120.0 79.1 L118.4 77.1 L116.5 75.3 L114.3 73.7 L112.0 72.6 L109.4 71.7 L106.7 71.0 L104.1 70.6 L100.9 70.4 L98.0 70.3 L94.8 70.4 L91.0 70.7 L88.1 71.0 L85.0 71.4 L81.5 72.0 L77.6 72.7 L73.4 73.5 L68.6 74.6 L66.1 75.2 L63.4 75.9 L60.6 76.6 L57.6 77.4 L54.4 78.3 L51.1 79.2 L47.6 80.2 L43.9 81.3 L40.0 82.5 L35.9 83.7 L31.6 85.1 L27.1 86.6 L27.1 86.6" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M69.3 74.4L76.8 69.6L78.1 75.8Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M125.0 87.9 L123.8 85.7 L122.7 83.4 L121.6 81.2 L120.4 78.9 L119.2 76.7 L117.9 74.3 L116.5 72.0 L115.0 69.6 L113.6 67.6 L111.9 65.3 L110.2 63.2 L108.1 61.0 L106.0 59.1 L103.6 57.1 L101.3 55.5 L98.6 53.9 L96.3 52.8 L93.8 51.6 L90.8 50.5 L87.5 49.5 L85.0 48.9 L82.3 48.3 L79.3 47.8 L76.1 47.4 L72.5 47.0 L68.6 46.8 L64.3 46.7 L59.6 46.7 L57.1 46.8 L54.4 46.9 L51.6 47.1 L48.7 47.3 L45.6 47.6 L42.3 47.9 L38.9 48.3 L35.4 48.8 L31.6 49.3 L27.6 49.9 L27.6 49.9" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M75.2 47.2L84 45.3L83 51.5Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="125" cy="88" r="3.5" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="229" y="36" fill="var(--kaki)"><tspan font-style="italic">λ</tspan> = 7</text>
+<text x="172" y="170" fill="var(--kaki)"><tspan font-style="italic">λ</tspan> = 2</text>
+</svg>
+
+## And if the signs differ?
+- \(\mathbf{x}=c_1e^{-2t}\left(\begin{smallmatrix}-3\\4\end{smallmatrix}\right)+c_2e^{5t}\left(\begin{smallmatrix}1\\1\end{smallmatrix}\right)\)
+- Sign of \(\lambda\) → arrows on its line: \(-2\) in, \(5\) out
+- \(e^{-2t}\to0\) → other orbits come in along \(\left(\begin{smallmatrix}-3\\4\end{smallmatrix}\right)\), leave along \(\left(\begin{smallmatrix}1\\1\end{smallmatrix}\right)\)
+- **Saddle node**: always unstable, only the in-line reaches the origin
+- \(\det A=\lambda_1\lambda_2\lt0\) → saddle at once
+<svg xmlns="http://www.w3.org/2000/svg" width="196" height="172" viewBox="0 0 196 172" role="img" aria-label="A saddle: orbits come in along the eigenline of −2 and leave along that of 5" font-size="14" fill="var(--ink)">
+<path d="M10 94L174 94" fill="none" stroke="var(--muted)" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M92 20L92 168" fill="none" stroke="var(--muted)" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M147.5 168L36.5 20" fill="none" stroke="var(--plum)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M61.7 53.6L52.7 47.9L58.7 43.4Z" fill="var(--plum)" stroke="var(--plum)" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M122.3 134.4L131.3 140.2L125.3 144.7Z" fill="var(--plum)" stroke="var(--plum)" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M18 168L166 20" fill="none" stroke="var(--kaki)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M139.9 46.1L135.5 55.8L130.2 50.5Z" fill="var(--kaki)" stroke="var(--kaki)" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M44.1 141.9L48.5 132.2L53.8 137.5Z" fill="var(--kaki)" stroke="var(--kaki)" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M38.6 20.8 L40.4 23.0 L42.1 25.1 L43.8 27.2 L45.5 29.1 L47.9 32.0 L50.2 34.6 L52.4 37.1 L54.6 39.5 L56.7 41.7 L58.7 43.8 L60.7 45.7 L62.7 47.5 L64.6 49.1 L67.1 51.0 L69.7 52.7 L72.2 54.1 L74.8 55.2 L77.5 56.0 L80.3 56.5 L83.2 56.6 L86.3 56.3 L88.9 55.8 L91.6 55.1 L94.4 54.0 L97.6 52.7 L100.9 51.0 L103.4 49.6 L105.9 48.1 L108.7 46.4 L111.6 44.4 L114.7 42.3 L118.0 39.9 L121.5 37.2 L125.3 34.3 L127.3 32.7 L129.4 31.0 L131.6 29.3 L133.8 27.5 L136.1 25.5 L138.5 23.5 L141.0 21.4 L141.0 21.4" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M85.9 56.7L77.4 59.6L77.6 53.3Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M128.6 31.7L124 39.3L120.1 34.4Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M52.3 20.5 L54.5 21.8 L56.8 23.0 L59.1 24.1 L62.6 25.4 L66.2 26.4 L69.9 27.1 L72.4 27.4 L75.0 27.5 L77.7 27.4 L80.5 27.2 L83.4 26.8 L86.4 26.1 L89.5 25.3 L92.8 24.2 L96.3 22.9 L99.9 21.4 L101.8 20.5" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M80.5 27.4L72.2 30.7L72.1 24.4Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M35.2 20.1 L36.9 22.5 L38.5 24.9 L40.1 27.2 L41.6 29.4 L43.0 31.6 L44.4 33.7 L46.4 36.7 L48.3 39.7 L50.1 42.5 L51.7 45.3 L53.2 47.9 L54.6 50.5 L55.9 53.0 L57.1 55.5 L58.1 57.9 L59.0 60.2 L60.0 63.4 L60.8 66.5 L61.3 69.6 L61.5 72.8 L61.5 76.1 L61.2 78.6 L60.7 81.3 L60.0 84.0 L59.1 86.9 L57.9 90.0 L56.4 93.3 L55.2 95.6 L53.8 98.1 L52.3 100.6 L50.7 103.4 L48.8 106.2 L46.7 109.3 L44.4 112.5 L41.9 116.0 L39.1 119.6 L36.0 123.6 L34.4 125.6 L32.7 127.8 L30.9 130.0 L29.0 132.2 L27.0 134.6 L25.0 137.1 L22.8 139.6 L20.6 142.2 L18.2 144.9 L15.8 147.8 L13.2 150.7 L10.5 153.7 L10.5 153.7" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M58.9 88L58.2 79.1L64.2 80.9Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M22.3 140.3L25.3 131.8L30.1 135.9Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M27.8 21.1 L29.2 24.0 L30.5 26.9 L31.7 29.7 L32.8 32.5 L33.8 35.3 L34.7 38.1 L35.5 40.9 L36.2 43.7 L36.8 46.4 L37.2 49.2 L37.6 52.0 L37.8 54.8 L37.8 57.7 L37.8 60.6 L37.6 63.6 L37.2 66.6 L36.7 69.7 L36.0 72.9 L35.1 76.2 L34.1 79.6 L32.8 83.2 L31.3 86.9 L29.6 90.7 L27.6 94.7 L25.4 99.0 L24.2 101.2 L22.9 103.4 L21.5 105.8 L20.1 108.1 L18.5 110.6 L16.9 113.1 L15.2 115.7 L13.4 118.4 L11.5 121.1 L11.5 121.1" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M35 77L33.9 68.1L40 69.6Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M148.8 167.9 L147.1 165.5 L145.5 163.1 L143.9 160.8 L142.4 158.6 L141.0 156.4 L139.6 154.3 L137.6 151.3 L135.7 148.3 L133.9 145.5 L132.3 142.7 L130.8 140.1 L129.4 137.5 L128.1 135.0 L126.9 132.5 L125.9 130.1 L125.0 127.8 L124.0 124.6 L123.2 121.5 L122.7 118.4 L122.5 115.2 L122.5 111.9 L122.8 109.4 L123.3 106.7 L124.0 104.0 L124.9 101.1 L126.1 98.0 L127.6 94.7 L128.8 92.4 L130.2 89.9 L131.7 87.4 L133.3 84.6 L135.2 81.8 L137.3 78.7 L139.6 75.5 L142.1 72.0 L144.9 68.4 L148.0 64.4 L149.6 62.4 L151.3 60.2 L153.1 58.0 L155.0 55.8 L157.0 53.4 L159.0 50.9 L161.2 48.4 L163.4 45.8 L165.8 43.1 L168.2 40.2 L170.8 37.3 L173.5 34.3 L173.5 34.3" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M125.1 100L125.8 108.9L119.8 107.1Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M161.7 47.7L158.7 56.2L153.9 52.1Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M156.2 166.9 L154.8 164.0 L153.5 161.1 L152.3 158.3 L151.2 155.5 L150.2 152.7 L149.3 149.9 L148.5 147.1 L147.8 144.3 L147.2 141.6 L146.8 138.8 L146.4 136.0 L146.2 133.2 L146.2 130.3 L146.2 127.4 L146.4 124.4 L146.8 121.4 L147.3 118.3 L148.0 115.1 L148.9 111.8 L149.9 108.4 L151.2 104.8 L152.7 101.1 L154.4 97.3 L156.4 93.3 L158.6 89.0 L159.8 86.8 L161.1 84.6 L162.5 82.2 L163.9 79.9 L165.5 77.4 L167.1 74.9 L168.8 72.3 L170.6 69.6 L172.5 66.9 L172.5 66.9" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M149 111L150.1 119.9L144 118.4Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M145.4 167.2 L143.6 165.0 L141.9 162.9 L140.2 160.8 L138.5 158.9 L136.1 156.0 L133.8 153.4 L131.6 150.9 L129.4 148.5 L127.3 146.3 L125.3 144.2 L123.3 142.3 L121.3 140.5 L119.4 138.9 L116.9 137.0 L114.3 135.3 L111.8 133.9 L109.2 132.8 L106.5 132.0 L103.7 131.5 L100.8 131.4 L97.7 131.7 L95.1 132.2 L92.4 132.9 L89.6 134.0 L86.4 135.3 L83.1 137.0 L80.6 138.4 L78.1 139.9 L75.3 141.6 L72.4 143.6 L69.3 145.7 L66.0 148.1 L62.5 150.8 L58.7 153.7 L56.7 155.3 L54.6 157.0 L52.4 158.7 L50.2 160.5 L47.9 162.5 L45.5 164.5 L43.0 166.6 L43.0 166.6" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M98.1 131.3L106.6 128.4L106.4 134.7Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M55.4 156.3L60 148.7L63.9 153.6Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M131.7 167.5 L129.5 166.2 L127.2 165.0 L124.9 163.9 L121.4 162.6 L117.8 161.6 L114.1 160.9 L111.6 160.6 L109.0 160.5 L106.3 160.6 L103.5 160.8 L100.6 161.2 L97.6 161.9 L94.5 162.7 L91.2 163.8 L87.7 165.1 L84.1 166.6 L82.2 167.5" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M103.5 160.6L111.8 157.3L111.9 163.6Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="92" cy="94" r="3.5" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="168" y="13" fill="var(--kaki)" text-anchor="middle"><tspan font-style="italic">λ</tspan> = 5</text>
+<text x="36" y="13" fill="var(--plum)" text-anchor="middle"><tspan font-style="italic">λ</tspan> = −2</text>
+</svg>
+
+## Complex \(\lambda\): which way does it turn?
+- **Center**: \(\mathrm{Re}\,\lambda=0\) → closed ellipses
+- **Spiral**: \(\mathrm{Re}\,\lambda\lt0\) winds in, stable. \(\mathrm{Re}\,\lambda\gt0\) winds out, unstable
+- Velocity at \(\left(\begin{smallmatrix}1\\0\end{smallmatrix}\right)\) = first column \(\left(\begin{smallmatrix}a\\c\end{smallmatrix}\right)\) → \(c\) says up or down
+!copy \(c\gt0\): counterclockwise. \(c\lt0\): clockwise
+<svg xmlns="http://www.w3.org/2000/svg" width="352" height="170" viewBox="0 0 352 170" role="img" aria-label="Left: a center, closed ellipses, clockwise. Right: a stable spiral, winding in, counterclockwise" font-size="14" fill="var(--ink)">
+<path d="M10 94L160 94" fill="none" stroke="var(--muted)" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M85 22L85 166" fill="none" stroke="var(--muted)" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M98.0 107.0 L97.9 109.5 L97.7 112.2 L97.3 114.9 L96.5 117.5 L95.5 119.8 L93.9 121.9 L91.7 123.0 L89.2 122.8 L87.0 121.7 L85.0 120.0 L83.2 118.0 L81.6 115.7 L80.2 113.4 L79.0 111.1 L77.9 108.7 L76.8 106.1 L76.0 103.7 L75.2 101.3 L74.5 98.8 L73.9 96.2 L73.3 93.7 L72.9 91.1 L72.5 88.6 L72.2 86.1 L72.1 83.3 L72.0 80.7 L72.1 78.1 L72.3 75.5 L72.8 72.8 L73.5 70.3 L74.7 67.9 L76.3 65.9 L78.7 65.0 L81.3 65.4 L83.5 66.7 L85.5 68.5 L87.1 70.5 L88.5 72.5 L89.9 74.9 L91.1 77.2 L92.2 79.6 L93.3 82.3 L94.1 84.6 L94.9 87.1 L95.6 89.6 L96.2 92.1 L96.8 94.7 L97.2 97.2 L97.6 99.8 L97.8 102.6 L98.0 105.3 L98.0 107.0" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M90.2 124.6L95 117.1L98.8 122.2Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M79.8 63.4L75 70.9L71.2 65.8Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M107.8 116.8 L107.7 119.6 L107.6 122.3 L107.3 124.9 L107.0 127.8 L106.5 130.6 L105.8 133.2 L104.9 135.9 L103.9 138.2 L102.5 140.5 L100.8 142.6 L98.6 144.1 L96.2 144.8 L93.6 144.7 L91.2 144.0 L89.0 142.8 L86.7 141.1 L84.7 139.2 L83.0 137.3 L81.3 135.2 L79.6 132.8 L78.2 130.7 L76.9 128.4 L75.6 126.0 L74.3 123.4 L73.1 120.8 L71.9 118.0 L70.7 115.1 L69.8 112.8 L69.0 110.4 L68.2 107.9 L67.5 105.5 L66.8 103.0 L66.1 100.4 L65.5 97.9 L64.9 95.3 L64.4 92.8 L64.0 90.2 L63.5 87.7 L63.2 85.2 L62.9 82.7 L62.6 79.6 L62.4 76.5 L62.3 73.6 L62.3 70.7 L62.3 67.9 L62.5 65.2 L62.7 62.6 L63.1 59.7 L63.6 57.0 L64.3 54.4 L65.2 51.8 L66.3 49.5 L67.7 47.2 L69.4 45.3 L71.6 43.8 L74.0 43.2 L76.6 43.3 L79.1 44.1 L81.3 45.4 L83.6 47.2 L85.6 49.1 L87.3 51.0 L89.0 53.2 L90.7 55.6 L92.0 57.8 L93.4 60.1 L94.7 62.5 L96.0 65.1 L97.2 67.8 L98.4 70.6 L99.5 73.4 L100.4 75.8 L101.2 78.2 L102.0 80.7 L102.7 83.2 L103.4 85.7 L104.1 88.2 L104.7 90.7 L105.2 93.3 L105.7 95.9 L106.2 98.4 L106.5 100.9 L106.9 103.5 L107.2 106.0 L107.4 109.0 L107.6 112.1 L107.7 115.0 L107.7 116.8" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M96.6 145.8L101.4 138.2L105.2 143.3Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M73.4 42.2L68.6 49.8L64.8 44.7Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M116.2 125.2 L116.2 128.3 L116.0 131.3 L115.8 134.2 L115.6 137.0 L115.2 139.7 L114.8 142.3 L114.3 144.8 L113.6 147.7 L112.7 150.4 L111.8 152.9 L110.5 155.5 L109.0 157.8 L107.2 160.0 L105.2 161.8 L102.7 163.1 L100.0 163.7 L97.2 163.6 L94.6 163.0 L92.0 161.8 L89.7 160.4 L87.4 158.6 L85.4 156.8 L83.4 154.8 L81.5 152.5 L79.9 150.5 L78.4 148.4 L76.9 146.1 L75.4 143.7 L73.9 141.2 L72.4 138.5 L71.0 135.8 L69.6 132.9 L68.3 130.0 L67.0 126.9 L66.0 124.6 L65.1 122.2 L64.2 119.8 L63.4 117.3 L62.5 114.8 L61.7 112.3 L61.0 109.7 L60.2 107.2 L59.5 104.6 L58.9 102.0 L58.2 99.3 L57.7 96.7 L57.1 94.1 L56.6 91.5 L56.1 88.8 L55.7 86.2 L55.3 83.6 L55.0 81.0 L54.7 78.4 L54.4 75.9 L54.2 73.4 L54.0 70.9 L53.9 67.6 L53.8 64.4 L53.8 61.2 L53.9 58.2 L54.0 55.2 L54.3 52.4 L54.6 49.6 L55.0 47.0 L55.5 44.4 L56.1 41.4 L56.9 38.7 L57.9 36.1 L58.9 33.8 L60.2 31.3 L61.7 29.2 L63.6 27.2 L65.7 25.7 L68.3 24.6 L71.0 24.2 L73.5 24.5 L76.1 25.3 L78.4 26.4 L80.7 27.9 L83.0 29.8 L85.0 31.6 L87.0 33.7 L88.9 36.0 L90.5 38.0 L92.0 40.2 L93.5 42.5 L95.0 44.9 L96.5 47.5 L97.9 50.1 L99.3 52.9 L100.7 55.8 L102.0 58.8 L103.3 61.9 L104.3 64.2 L105.2 66.6 L106.1 69.1 L106.9 71.5 L107.7 74.0 L108.5 76.6 L109.3 79.1 L110.0 81.7 L110.7 84.3 L111.3 86.9 L112.0 89.5 L112.5 92.2 L113.1 94.8 L113.6 97.4 L114.0 100.0 L114.4 102.7 L114.8 105.3 L115.1 107.8 L115.4 110.4 L115.6 113.0 L115.8 115.5 L116.0 118.8 L116.2 122.0 L116.2 125.2 L116.2 125.2" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M102.1 164.1L107 156.5L110.7 161.6Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M67.9 23.9L63 31.5L59.3 26.4Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="85" cy="94" r="3.5" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M183 94L347 94" fill="none" stroke="var(--muted)" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M265 22L265 166" fill="none" stroke="var(--muted)" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M199.6 64.9 L198.0 66.9 L196.5 69.3 L195.3 71.6 L194.3 74.2 L193.6 76.7 L193.4 79.2 L193.6 82.0 L194.1 84.6 L195.1 87.1 L196.4 89.5 L198.0 91.8 L199.7 93.7 L201.7 95.6 L203.8 97.3 L206.1 98.9 L208.2 100.2 L210.4 101.4 L212.8 102.5 L215.2 103.6 L217.6 104.5 L220.2 105.4 L222.7 106.2 L225.3 106.9 L227.9 107.5 L230.5 108.1 L233.2 108.6 L235.8 108.9 L238.3 109.3 L240.9 109.5 L243.4 109.7 L246.2 109.8 L249.0 109.9 L251.7 109.8 L254.3 109.7 L256.8 109.5 L259.5 109.3 L262.0 108.9 L264.7 108.5 L267.2 107.9 L269.7 107.2 L272.2 106.4 L274.6 105.5 L277.0 104.3 L279.1 102.9 L281.0 101.2 L282.3 99.1 L282.5 96.6 L281.3 94.4 L279.3 92.7 L277.1 91.6 L274.7 90.8 L272.2 90.3 L269.6 90.1 L267.1 90.2 L264.6 90.6 L262.2 91.4 L260.7 93.2 L262.5 94.7 L265.0 94.9 L265.1 93.8 L264.9 93.8" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M194.2 86.4L189.8 78.6L196.1 77.6Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M254.6 109.8L246.2 113.1L246.1 106.8Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M330.4 123.1 L332.0 121.1 L333.5 118.7 L334.7 116.4 L335.7 113.8 L336.4 111.3 L336.6 108.8 L336.4 106.0 L335.9 103.4 L334.9 100.9 L333.6 98.5 L332.0 96.2 L330.3 94.3 L328.3 92.4 L326.2 90.7 L323.9 89.1 L321.8 87.8 L319.6 86.6 L317.2 85.5 L314.8 84.4 L312.4 83.5 L309.8 82.6 L307.3 81.8 L304.7 81.1 L302.1 80.5 L299.5 79.9 L296.8 79.4 L294.2 79.1 L291.7 78.7 L289.1 78.5 L286.6 78.3 L283.8 78.2 L281.0 78.1 L278.3 78.2 L275.7 78.3 L273.2 78.5 L270.5 78.7 L268.0 79.1 L265.3 79.5 L262.8 80.1 L260.3 80.8 L257.8 81.6 L255.4 82.5 L253.0 83.7 L250.9 85.1 L249.0 86.8 L247.7 88.9 L247.5 91.4 L248.7 93.6 L250.7 95.3 L252.9 96.4 L255.3 97.2 L257.8 97.7 L260.4 97.9 L262.9 97.8 L265.4 97.4 L267.8 96.6 L269.3 94.8 L267.5 93.3 L265.0 93.1 L264.9 94.2 L265.1 94.2" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M335.8 101.6L340.2 109.4L333.9 110.4Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M275.4 78.2L283.8 74.9L283.9 81.2Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="265" cy="94" r="3.5" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="85" y="14" text-anchor="middle">Center, <tspan font-style="italic">c</tspan> &lt; 0</text>
+<text x="265" y="14" text-anchor="middle">Stable spiral, <tspan font-style="italic">c</tspan> &gt; 0</text>
+</svg>
+
+## Which type is my matrix?
+- Trace, determinant → \(\lambda\) → type → eigenlines, arrows → rotation
+| Eigenvalues | Portrait | Example |
+|---|---|---|
+| Real, both \(\gt0\) | Unstable proper node | \(\left(\begin{smallmatrix}2&1\\1&2\end{smallmatrix}\right)\): 1, 3 |
+| Real, both \(\lt0\) | Stable proper node | \(\left(\begin{smallmatrix}-2&1\\1&-2\end{smallmatrix}\right)\): −1, −3 |
+| \(\lambda_1\lt0\lt\lambda_2\) | Saddle node | \(\left(\begin{smallmatrix}1&2\\2&1\end{smallmatrix}\right)\): −1, 3 |
+| Repeated, one eigenvector | Improper node | \(\left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)\): 1, 1, unstable |
+| \(\pm i\beta\) | Center node | \(\left(\begin{smallmatrix}1&1\\-5&-1\end{smallmatrix}\right)\): \(\pm2i\) |
+| \(\alpha\pm i\beta\), \(\alpha\ne0\) | Spiral node | \(\left(\begin{smallmatrix}0&1\\-5&-2\end{smallmatrix}\right)\): \(-1\pm2i\), stable, clockwise |
+- **Stable** \(\Leftrightarrow\) every \(\mathrm{Re}\,\lambda\lt0\)
+- Special: \(\left(\begin{smallmatrix}1&0\\0&1\end{smallmatrix}\right)\) → every direction is an eigenvector. \(\det A=0\), like \(\left(\begin{smallmatrix}1&2\\2&4\end{smallmatrix}\right)\) → a whole line of equilibria
+
+## Don't mix up
+- \((A-\lambda I)\mathbf{w}=\mathbf{v}\), not \(\mathbf{0}\): \(\mathbf{w}\) is no eigenvector. The eigenvector goes with \(t\)
+- Proper node: orbits bend from the smaller \(\lambda\)'s line to the larger one's. \(-7,-2\): into the origin along \(-2\)
+- A center is neither stable nor unstable here
+- Typos in the lecture notes: p. 26 means “*not* diagonalizable”, p. 27 \(\det=e^{2t}+2te^{2t}-2te^{2t}\)
+
+!sum Real part of \(\lambda\): in or out. Imaginary part: turning. Real eigenvectors: the straight lines.
+</script></main></div>
+</body>
+</html>

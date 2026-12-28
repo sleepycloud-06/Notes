@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="en" data-seal="晶">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chem 201, Unit 24: Energy Materials (notebook)</title>
+<script src="../../assets/theme.js"></script>
+<link rel="stylesheet" href="../../assets/note.css">
+<script src="../../assets/note.js" defer></script>
+</head>
+<body>
+<div class="shell"><main><script type="text/note">
+---
+title: Unit 24: Energy Materials
+kicker: Chem 201 · Notebook · Weller chapter 30
+lead: Bands, gaps, defects and oxidation states at work: solids that catch sunlight, carry ions, make magnets and store charge or hydrogen.
+---
+
+# Color and light | Weller 30.1 · pigments, clear conductors, phosphors
+
+## Where does a pigment's color come from?
+| Source | Strength | Examples |
+|---|---|---|
+| d–d | Weak: forbidden | {Cr2O3} green |
+| Charge transfer, band gap | Strong: allowed | {PbCrO4}, {BiVO4}, CdS yellow; {Fe2O3} red (O 2p → Fe 3d) |
+| Two states of one metal | Strong | Prussian blue: Fe(II) → Fe(III) |
+- {CoAl2O4} blue: {Co^2+} in a tetrahedron, no inversion center → stronger d–d band
+- Pigment = insoluble powder that stands sun, heat, rain
+
+## Which color does a gap give?
+!copy Absorption edge (nm) = 1240/E_g (eV)
+- Light above the gap is absorbed, we see the rest
+- O → S → Se → Te: less electronegative → anion p electrons (valence band) higher → gap ↓
+- Mixed {CdS_{0.5}Se_{0.5}} lies between: 2.1 eV, orange
+<svg xmlns="http://www.w3.org/2000/svg" width="328" height="114" viewBox="0 0 328 114" role="img" aria-label="Band gap and color: below 1.7 eV black, then red, orange, yellow, above 3.1 eV white" font-size="14" fill="var(--ink)">
+<rect x="14" y="52" width="70" height="24" fill="var(--ink)" fill-opacity="0.75" stroke="var(--ink)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="49" y="69" fill="var(--surface)" text-anchor="middle" font-size="12">Black</text>
+<rect x="84" y="52" width="70" height="24" fill="var(--move2)" fill-opacity="0.4" stroke="var(--ink)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="119" y="69" fill="var(--ink)" text-anchor="middle" font-size="12">Red, orange</text>
+<rect x="154" y="52" width="70" height="24" fill="var(--kaki)" fill-opacity="0.22" stroke="var(--ink)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="189" y="69" fill="var(--ink)" text-anchor="middle" font-size="12">Yellow</text>
+<rect x="224" y="52" width="90" height="24" fill="var(--surface)" fill-opacity="1" stroke="var(--ink)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="269" y="69" fill="var(--ink)" text-anchor="middle" font-size="12">White</text>
+<path d="M26 44L26 52" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="26" y="40" fill="var(--ink)" text-anchor="middle" font-size="12">Si</text>
+<path d="M84 44L84 52" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="84" y="40" fill="var(--ink)" text-anchor="middle" font-size="12">CdSe</text>
+<path d="M144 44L144 52" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="148" y="40" fill="var(--ink)" text-anchor="end" font-size="12">ZnTe</text>
+<path d="M154 26L154 52" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="154" y="22" fill="var(--ink)" text-anchor="middle" font-size="12">CdS</text>
+<path d="M184 44L184 52" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="184" y="40" fill="var(--ink)" text-anchor="middle" font-size="12">ZnSe</text>
+<path d="M234 26L234 52" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="234" y="22" fill="var(--ink)" text-anchor="middle" font-size="12">TiO<tspan dy="0.28em" font-size="75%">2</tspan></text>
+<path d="M254 44L254 52" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="254" y="40" fill="var(--ink)" text-anchor="middle" font-size="12">ZnO</text>
+<text x="14" y="92" fill="var(--muted)" text-anchor="middle" font-size="12">1</text>
+<text x="114" y="92" fill="var(--muted)" text-anchor="middle" font-size="12">2</text>
+<text x="214" y="92" fill="var(--muted)" text-anchor="middle" font-size="12">3</text>
+<text x="314" y="92" fill="var(--muted)" text-anchor="middle" font-size="12">4</text>
+<text x="164" y="109" fill="var(--muted)" text-anchor="middle" font-size="12">Gap (eV)</text>
+</svg>
+
+### Example: ZnO, ZnSe, ZnTe
+- 3.4 eV → 365 nm: only UV gone → white
+- 2.7 eV → 460 nm: violet, blue gone → pale yellow
+- 2.3 eV → 540 nm: green gone too → red
+
+## What makes white, black, pearl?
+- White = scattering. {TiO2} best: large gap, highest refractive index (2.7), 250 nm grains
+- Black absorbs all: carbon black, {CuCr2O4}
+- Pearl: {TiO2} layer on mica, light from front and back interferes
+
+## How can a clear solid conduct?
+- Gap above 3.1 eV → clear. A few electrons in the conduction band: enough to conduct, too few to absorb visible light
+- **ITO** (indium tin oxide): {Sn^4+} on {In^3+} brings one electron. Cheaper, as In is rare: {SnO2} with F, ZnO with Al
+
+## How does a phosphor work?
+- **Phosphor**: colorless host + a little activator ion. High-energy light in, lower-energy light out
+| Host | Activator | Light |
+|---|---|---|
+| {Y2O3}, {YVO4} | {Eu^3+} | Red, sharp: f–f, shielded → same in every host |
+| {Zn2SiO4} | {Mn^2+} | Green: d–d |
+| {Y3Al5O12} (YAG) | {Ce^3+} | Yellow, broad: 5d–4f, 5d feels the host |
+| {SrAl2O4} | {Eu^2+}, {Dy^3+} | Green for hours: {Dy^3+} traps electrons |
+- White LED: GaN chip (with In) under YAG:Ce
+- Warmer light: add a red phosphor ({Eu^2+} in a nitride)
+<svg xmlns="http://www.w3.org/2000/svg" width="270" height="68" viewBox="0 0 270 68" role="img" aria-label="A white LED: a blue chip under a coat of YAG with cerium. Part of the blue light becomes yellow, together it looks white" font-size="14" fill="var(--ink)">
+<rect x="8" y="20" width="70" height="42" fill="var(--kaki)" fill-opacity="0.25" stroke="var(--kaki)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="8" y="38" width="38" height="24" fill="var(--arrow)" fill-opacity="0.3" stroke="var(--arrow)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="27" y="55" fill="var(--arrow)" text-anchor="middle" font-size="12">GaN</text>
+<path d="M40 36L95.2 23.5" fill="none" stroke="var(--arrow)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M102 22L95 27.1L93.4 20.4Z" fill="var(--arrow)"/>
+<path d="M66 50L95 50" fill="none" stroke="var(--kaki)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M102 50L94 53.4L94 46.6Z" fill="var(--kaki)"/>
+<text x="43" y="14" fill="var(--kaki)" text-anchor="middle" font-size="12">YAG:Ce</text>
+<text x="108" y="26" fill="var(--arrow)" font-size="12">Blue, 450 nm</text>
+<text x="108" y="54" fill="var(--kaki)" font-size="12">Yellow</text>
+<path d="M190,16 Q197,16 197,26 Q197,37 204,37 Q197,37 197,48 Q197,58 190,58" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="210" y="41" fill="var(--ink)" font-size="12">White</text>
+</svg>
+
+## Don't mix up
+- A yellow solid absorbs blue and violet, not yellow
+- A {TiO2} crystal is clear, only the powder is white
+- A phosphor never gives more photons than it gets
+
+!sum The gap decides what is absorbed: above 3.1 eV white or clear, below 1.7 eV black.
+
+# Solar cells | Weller 30.2 · one gap, two sides, many materials
+
+## How does a cell separate the charges?
+- In a plain crystal an electron lifted by light falls back → heat
+- n side: extra electrons. p side: extra holes
+- Border: electrons move to the p side → n positive, p negative → field bends the bands
+- Electrons run down to n, holes up to p → 0.6–0.7 V per Si cell
+
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="210.4" viewBox="0 0 430 232" role="img" aria-label="A p–n junction in the light. A photon lifts an electron. The slope of the bands sends the electron to the n side and the hole to the p side" font-size="13.5" fill="var(--ink)"><path d="M22 56H150C190 56 200 108 240 108H408" fill="none" stroke="var(--arrow)" stroke-width="2.4" stroke-linejoin="round"/><path d="M22 126H150C190 126 200 178 240 178H408" fill="none" stroke="var(--move)" stroke-width="2.4" stroke-linejoin="round"/><text x="24" y="46" font-size="12.5" fill="var(--arrow)">conduction band</text><text x="24" y="146" font-size="12.5" fill="var(--move)">valence band</text><text x="78" y="210" text-anchor="middle" font-size="13" font-weight="700">p-type: B in Si</text><text x="338" y="210" text-anchor="middle" font-size="13" font-weight="700">n-type: P in Si</text><path d="M195 150L195 99" fill="none" stroke="var(--kaki)" stroke-width="2.2"/><path d="M195 92L198.8 101L191.2 101Z" fill="var(--kaki)"/><path d="M150 176q6 -8 12 0t12 0t12 0" fill="none" stroke="var(--kaki)" stroke-width="1.7" stroke-linejoin="round"/><text x="196" y="194" text-anchor="middle" font-size="12.5" fill="var(--kaki)" font-weight="700">light</text><circle cx="203" cy="74" r="7.5" fill="var(--arrow)" stroke="var(--arrow)" stroke-width="1.2" fill-opacity="1"/><text x="203" y="78" text-anchor="middle" font-size="13" fill="var(--surface)" font-weight="700">−</text><path d="M214 78L255.4 93.5" fill="none" stroke="var(--arrow)" stroke-width="1.8"/><path d="M262 96L252.2 96.4L254.9 89.3Z" fill="var(--arrow)"/><circle cx="186" cy="160" r="7.5" fill="var(--surface)" stroke="var(--move)" stroke-width="1.8"/><text x="186" y="164.5" text-anchor="middle" font-size="13" fill="var(--move)" font-weight="700">+</text><path d="M175 152L134.7 140" fill="none" stroke="var(--move)" stroke-width="1.8"/><path d="M128 138L137.7 136.9L135.5 144.2Z" fill="var(--move)"/><text x="330" y="92" text-anchor="middle" font-size="12.5" fill="var(--arrow)">electrons to the right</text><text x="86" y="174" text-anchor="middle" font-size="12.5" fill="var(--move)">holes to the left</text></svg>
+
+## Which gap is best?
+!copy 1.1–1.5 eV, at most 33 % of the light energy (**Shockley–Queisser limit**)
+- Too small: many photons, low voltage
+- Too large: high voltage, few photons. Those below the gap pass through
+- **Tandem**: large gap on top (1.7 eV) takes blue and green, small gap below (1.1 eV) the rest
+### Example: Silicon, 1.12 eV
+- 1240/1.12 = 1110 nm: all visible light, some infrared
+- 400 nm photon = 3.1 eV, still one pair → at best 1.12/3.1 = 36 % used, rest → heat
+
+## Why must silicon be thick?
+- A photon has almost no momentum → lifts only straight up
+- **Direct gap**: band bottom right above the top → thin film is enough
+- **Indirect gap**: bottom shifted → needs a lattice vibration at the same moment, rare
+- Long way → Si must be very pure, or electrons get lost. LEDs: GaAs, GaN, not Si
+
+<svg xmlns="http://www.w3.org/2000/svg" width="430" height="216" viewBox="0 0 430 216" role="img" aria-label="Direct and indirect band gap. In gallium arsenide the lowest point of the upper band lies above the highest point of the lower band. In silicon it is shifted, so a vibration has to help" font-size="13.5" fill="var(--ink)"><path d="M48 158.1L50.1 155.1L52.2 152.1L54.3 149.2L56.4 146.5L58.5 143.8L60.6 141.3L62.7 138.8L64.8 136.5L66.9 134.3L69 132.2L71.1 130.1L73.2 128.2L75.3 126.4L77.4 124.7L79.5 123.1L81.6 121.7L83.7 120.3L85.8 119L87.9 117.8L90 116.8L92.1 115.8L94.2 115L96.3 114.2L98.4 113.6L100.5 113.1L102.6 112.6L104.7 112.3L106.8 112.1L108.9 112L111.1 112L113.2 112.1L115.3 112.3L117.4 112.6L119.5 113.1L121.6 113.6L123.7 114.2L125.8 115L127.9 115.8L130 116.8L132.1 117.8L134.2 119L136.3 120.3L138.4 121.7L140.5 123.1L142.6 124.7L144.7 126.4L146.8 128.2L148.9 130.1L151 132.2L153.1 134.3L155.2 136.5L157.3 138.8L159.4 141.3L161.5 143.8L163.6 146.5L165.7 149.2L167.8 152.1L169.9 155.1L172 158.1" fill="none" stroke="var(--move)" stroke-width="2.4" stroke-linejoin="round"/><path d="M48 19.9L50.1 22.9L52.2 25.9L54.3 28.8L56.4 31.5L58.5 34.2L60.6 36.7L62.7 39.2L64.8 41.5L66.9 43.7L69 45.8L71.1 47.9L73.2 49.8L75.3 51.6L77.4 53.3L79.5 54.9L81.6 56.3L83.7 57.7L85.8 59L87.9 60.2L90 61.2L92.1 62.2L94.2 63L96.3 63.8L98.4 64.4L100.5 64.9L102.6 65.4L104.7 65.7L106.8 65.9L108.9 66L111.1 66L113.2 65.9L115.3 65.7L117.4 65.4L119.5 64.9L121.6 64.4L123.7 63.8L125.8 63L127.9 62.2L130 61.2L132.1 60.2L134.2 59L136.3 57.7L138.4 56.3L140.5 54.9L142.6 53.3L144.7 51.6L146.8 49.8L148.9 47.9L151 45.8L153.1 43.7L155.2 41.5L157.3 39.2L159.4 36.7L161.5 34.2L163.6 31.5L165.7 28.8L167.8 25.9L169.9 22.9L172 19.9" fill="none" stroke="var(--arrow)" stroke-width="2.4" stroke-linejoin="round"/><path d="M110 110L110 77" fill="none" stroke="var(--kaki)" stroke-width="2.1"/><path d="M110 70L113.8 79L106.2 79Z" fill="var(--kaki)"/><text x="110" y="176" text-anchor="middle" font-size="13" font-weight="700">direct: GaAs, CdTe, CsPbI<tspan dy="3.4" font-size="9.6">3</tspan></text><text x="110" y="195" text-anchor="middle" font-size="12.5" fill="var(--muted)">1 μm absorbs all</text><path d="M260 158.1L262.1 155.1L264.2 152.1L266.3 149.2L268.4 146.5L270.5 143.8L272.6 141.3L274.7 138.8L276.8 136.5L278.9 134.3L281 132.2L283.1 130.1L285.2 128.2L287.3 126.4L289.4 124.7L291.5 123.1L293.6 121.7L295.7 120.3L297.8 119L299.9 117.8L302 116.8L304.1 115.8L306.2 115L308.3 114.2L310.4 113.6L312.5 113.1L314.6 112.6L316.7 112.3L318.8 112.1L320.9 112L323.1 112L325.2 112.1L327.3 112.3L329.4 112.6L331.5 113.1L333.6 113.6L335.7 114.2L337.8 115L339.9 115.8L342 116.8L344.1 117.8L346.2 119L348.3 120.3L350.4 121.7L352.5 123.1L354.6 124.7L356.7 126.4L358.8 128.2L360.9 130.1L363 132.2L365.1 134.3L367.2 136.5L369.3 138.8L371.4 141.3L373.5 143.8L375.6 146.5L377.7 149.2L379.8 152.1L381.9 155.1L384 158.1" fill="none" stroke="var(--move)" stroke-width="2.4" stroke-linejoin="round"/><path d="M297.8 15.8L299.9 18.9L302 21.8L304.1 24.7L306.2 27.4L308.3 30.1L310.4 32.7L312.5 35.1L314.6 37.5L316.7 39.8L318.8 42L320.9 44.1L323.1 46.1L325.2 48L327.3 49.8L329.4 51.5L331.5 53.1L333.6 54.6L335.7 56.1L337.8 57.4L339.9 58.6L342 59.8L344.1 60.8L346.2 61.8L348.3 62.6L350.4 63.4L352.5 64L354.6 64.6L356.7 65.1L358.8 65.4L360.9 65.7L363 65.9L365.1 66L367.2 66L369.3 65.9L371.4 65.7L373.5 65.4L375.6 65L377.7 64.5L379.8 63.9L381.9 63.3L384 62.5" fill="none" stroke="var(--arrow)" stroke-width="2.4" stroke-linejoin="round"/><path d="M322 110L322 54" fill="none" stroke="var(--kaki)" stroke-width="2.1"/><path d="M322 47L325.8 56L318.2 56Z" fill="var(--kaki)"/><path d="M324 60L353.1 64.8" fill="none" stroke="var(--plum)" stroke-width="1.7" stroke-dasharray="3 2"/><path d="M360 66L350.5 68.3L351.7 60.8Z" fill="var(--plum)"/><text x="374" y="84" text-anchor="middle" font-size="12" fill="var(--plum)">vibration</text><text x="322" y="176" text-anchor="middle" font-size="13" font-weight="700">indirect: Si, Ge</text><text x="322" y="195" text-anchor="middle" font-size="12.5" fill="var(--muted)">100 μm are needed</text><text x="121" y="95" font-size="12.5" fill="var(--kaki)">light</text><text x="312" y="92" text-anchor="end" font-size="12.5" fill="var(--kaki)">light</text></svg>
+
+## Which materials compete?
+| Material | Gap (eV) | Good | Bad |
+|---|---|---|---|
+| Si crystal | 1.12 | Common, safe, 20–25 % | Thick, energy to make |
+| Si amorphous | 1.7 | Thin, cheap | 7 % |
+| GaAs | 1.42 | Best single cell | Expensive: satellites |
+| CdTe | 1.45 | Thin, 18–20 % | Cd toxic, Te rare |
+| {Cu(In,Ga)Se2} | 1.0–1.7 | Thin, bends | In, Ga expensive |
+| {Cu2ZnSnS4} | 1.0–1.5 | Common elements | 11–13 % |
+| {(CH3NH3)PbI3} | 1.6 | Printed; over 25 % in the lab | Pb, water, heat |
+- Amorphous Si: H closes dangling bonds, which catch charges
+- Lead halide perovskite: gap nearly direct, defects do little harm. Cl → gap ↑, I → gap ↓. Tandem on Si: over 30 %
+- Dye cell (Grätzel): Ru dye absorbs, {TiO2} takes the electron
+
+## What do Si, CdTe, {CuInSe2} share?
+- Diamond pattern (CdTe: zinc blende), on average four valence electrons per atom
+- 2 Si → Zn + S. 2 Cd → Cu + In. 2 In → Zn + Sn
+- Check {CuInSe2}: (1 + 3 + 2 × 6)/4 = 4
+
+## Don't mix up
+- The junction separates the pair, it does not make it
+- Larger gap: more voltage, less current. Power = product
+- 33 % holds for *one* gap, tandem cells go beyond
+
+!sum Light makes the pairs, the p–n field separates them, 1.1–1.5 eV gives most power.
+
+# Fuel from sunlight | Weller 30.3–30.4(a) · splitting water, cleaning windows, storing heat
+
+## What must a water splitter have?
+!eq 2 {H2O} -> 2 {H2} + {O2}
+!eq ΔG = +474 kJ, 1.23 V per electron
+1. Gap above 1.23 eV (1010 nm), in practice 1.8–2: both half-reactions are slow → extra voltage (overpotential)
+2. Conduction band above {H+}/{H2} (more negative than 0 V), valence band below {O2}/{H2O} (more positive than 1.23 V)
+3. Holes must oxidize water, not the solid. CdS fails: its {S^2-} → S, it dissolves
+
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="231.2" viewBox="0 0 436 252" role="img" aria-label="Water splitting. Left: one semiconductor must span both potentials, 0 volt for hydrogen and 1.23 for oxygen. Right: two smaller gaps in a row do it with visible light" font-size="13.5" fill="var(--ink)"><path d="M14 74L424 74" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4"/><path d="M14 120.7L424 120.7" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4"/><text x="14" y="68" font-size="12" fill="var(--muted)">2 H<tspan dy="-4.3" font-size="8.9">+</tspan><tspan dy="4.3">/H</tspan><tspan dy="3.1" font-size="8.9">2</tspan><tspan dy="-3.1">   0 V</tspan></text><text x="14" y="136.7" font-size="12" fill="var(--muted)">O<tspan dy="3.1" font-size="8.9">2</tspan><tspan dy="-3.1">/H</tspan><tspan dy="3.1" font-size="8.9">2</tspan><tspan dy="-3.1">O   1.23 V</tspan></text><rect x="132" y="44.5" width="48" height="20" rx="2" fill="var(--arrow)" stroke="var(--arrow)" stroke-width="1.3" fill-opacity=".25"/><rect x="132" y="186.1" width="48" height="20" rx="2" fill="var(--move)" stroke="var(--move)" stroke-width="1.3" fill-opacity=".55"/><path d="M156 184.1L156 74.5" fill="none" stroke="var(--kaki)" stroke-width="2.2"/><path d="M156 67.5L159.8 76.5L152.2 76.5Z" fill="var(--kaki)"/><text x="156" y="224" text-anchor="middle" font-size="12.5" font-weight="700">TiO<tspan dy="3.2" font-size="9.2">2</tspan></text><text x="156" y="242" text-anchor="middle" font-size="12" fill="var(--muted)">gap 3.2: UV only</text><rect x="258" y="71.1" width="48" height="20" rx="2" fill="var(--arrow)" stroke="var(--arrow)" stroke-width="1.3" fill-opacity=".25"/><rect x="258" y="163.3" width="48" height="20" rx="2" fill="var(--move)" stroke="var(--move)" stroke-width="1.3" fill-opacity=".55"/><path d="M282 161.3L282 101.1" fill="none" stroke="var(--kaki)" stroke-width="2.2"/><path d="M282 94.1L285.8 103.1L278.2 103.1Z" fill="var(--kaki)"/><text x="282" y="224" text-anchor="middle" font-size="12.5" font-weight="700">catalyst 1</text><rect x="360" y="27.4" width="48" height="20" rx="2" fill="var(--arrow)" stroke="var(--arrow)" stroke-width="1.3" fill-opacity=".25"/><rect x="360" y="112" width="48" height="20" rx="2" fill="var(--move)" stroke="var(--move)" stroke-width="1.3" fill-opacity=".55"/><path d="M384 110L384 57.4" fill="none" stroke="var(--kaki)" stroke-width="2.2"/><path d="M384 50.4L387.8 59.4L380.2 59.4Z" fill="var(--kaki)"/><text x="384" y="224" text-anchor="middle" font-size="12.5" font-weight="700">catalyst 2</text><text x="333" y="242" text-anchor="middle" font-size="12" fill="var(--muted)">two photons of visible light</text><path d="M308 83.1C330 83.1 334 121 358 121" fill="none" stroke="var(--plum)" stroke-width="2" stroke-linejoin="round"/><path d="M360 121L351 124.8L351 117.2Z" fill="var(--plum)"/></svg>
+
+## Which materials pass?
+| Solid | Gap (eV) | Result |
+|---|---|---|
+| {TiO2} | 3.2 | Edges fit, stable, but only below 390 nm: UV, 5 % of sunlight |
+| {SrTiO3} | 3.2 | Conduction band 0.2 V higher than {TiO2} → drives {H2} |
+| {Fe2O3} | 2.1 | Up to 590 nm, cheap. Conduction band +0.4 V: too low for {H2}, needs a second cell |
+| TaON | 2.5 | Edges fit, N lifts the valence band. Slowly oxidized |
+
+## Why two photons in a row?
+- **Z-scheme**, as in photosynthesis: two small gaps → orange or red light works
+- Catalyst 1 makes {O2}. Its electrons, too weak for {H2}, fill the holes of catalyst 2 → second photon → {H2}
+- One {H2} = 2 {e-}: 2 photons in one catalyst, 4 in a Z-scheme
+- Helpers: Pt or Ni compounds for {H2}; {IrO2}, Co or Ni oxides for {O2}, the bottleneck (4 {e-}, 4 {H+})
+- Pt tiny and few: it also catalyzes the reaction back, and shades
+- Solar panel + electrolyzer: more efficient, but two machines
+
+## How does a window clean itself?
+- 15 nm {TiO2}: holes turn water into OH radicals → burn grease to {CO2}, {H2O}; also poisons in water
+- Surface gets water-loving → rain forms a film, takes dirt away
+
+## How is sunlight used as heat?
+- Mirrors heat a melt of {NaNO3}, {KNO3} to 565 °C → makes steam at night
+- Even hotter: oxide cycle splits water in two steps, {H2} and {O2} never meet
+<svg xmlns="http://www.w3.org/2000/svg" width="290" height="104" viewBox="0 0 290 104" role="img" aria-label="Ceria loses oxygen at 1500 degrees and takes it back from water, which gives hydrogen" font-size="14" fill="var(--ink)">
+<text x="36" y="56" fill="var(--ink)" text-anchor="middle" font-size="14">CeO<tspan dy="0.28em" font-size="75%">2</tspan></text>
+<text x="250" y="56" fill="var(--ink)" text-anchor="middle" font-size="14">CeO<tspan dy="0.28em" font-size="75%">2−x</tspan></text>
+<path d="M50,38 Q140,8 226,36" fill="none" stroke="var(--move2)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M218 33L221.5 34.4" fill="none" stroke="var(--move2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M228 37L219.3 37.2L221.8 30.8Z" fill="var(--move2)"/>
+<path d="M232,66 Q140,96 58,66" fill="none" stroke="var(--arrow)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M66 69L61.6 67.4" fill="none" stroke="var(--arrow)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M55 65L63.7 64.5L61.3 71Z" fill="var(--arrow)"/>
+<text x="140" y="16" fill="var(--move2)" text-anchor="middle" font-size="12">1500 °C, gives O<tspan dy="0.28em" font-size="75%">2</tspan></text>
+<text x="140" y="98" fill="var(--arrow)" text-anchor="middle" font-size="12">+ H<tspan dy="0.28em" font-size="75%">2</tspan><tspan dy="-0.21em">O, gives H</tspan><tspan dy="0.28em" font-size="75%">2</tspan></text>
+</svg>
+
+## Don't mix up
+- A gap of 1.3 eV is enough only on paper
+- Right gap, wrong place: {WO3} (+0.4, +3.0 V) makes {O2}, not {H2}. {Fe^3+} can take its electrons
+- {TiO2} is a catalyst, not used up
+
+!sum Bands must enclose 0 and 1.23 V. One large gap needs UV, two small ones use visible light.
+
+# Moving ions, saving heat | Weller 25.7–25.8, 30.4–30.5 · solid electrolytes, fuel cells, thermoelectrics
+
+## When do ions run through a solid?
+- **Solid electrolyte** needs: empty places, low barriers (no narrow gate, soft neighbors), many mobile ions, low charge, right size
+| Solid | Runner | Open way |
+|---|---|---|
+| AgI above 147 °C, {RbAg4I5} | {Ag+} | 2 ions share 12 places, soft {I-} lattice |
+| β-Alumina | {Na+} | Loose layer between {Al2O3} blocks |
+| {Li7La3Zr2O12}, NASICON | {Li+}, {Na+} | Open framework |
+| {PbF2} | {F-} | Fluorite, interstitial places |
+| {ZrO2} with {Y2O3} (**YSZ**) | {O^2-} | Vacancies by doping |
+- {RbAg4I5} beats salt water at room temperature. {O^2-}: large, two charges → 700 °C and more
+
+## How many vacancies has YSZ?
+!copy 2 {Y^3+} for 2 {Zr^4+} → 1 {O^2-} missing: {Y_xZr_{1−x}O_{2−x/2}}
+- x = 0.16: O = 1.92 → 0.08/2 = 4 % empty. {Ca^2+}: one vacancy each
+- Doping also keeps cubic fluorite stable down to room temperature
+- Oxygen sensor in a car, air against exhaust = concentration cell: E = (RT/4F) ln (p_1/p_2)
+  - 700 °C, 0.21 against 10^-15 bar: 0.0210 × 33.0 = 0.69 V
+
+## How does a solid oxide fuel cell work?
+- Cathode: {O2} + 4 {e-} → 2 {O^2-}
+  - {(La,Sr)CoO3} conducts both: {Sr^2+} on {La^3+} → Co(IV) ({e-}) and vacancies ({O^2-}) → whole surface reacts
+- Electrolyte: YSZ, thin, gas-tight, no {e-}, or the cell is shorted
+- Anode: {H2} + {O^2-} → {H2O} + 2 {e-}. Hot → CO, {CH4} work too
+- Efficiency 60 %, with the heat used over 80 %
+- Too hot: seals, corrosion, slow start → for 500–600 °C: {CeO2} with Gd, {LaGaO3} with Sr, Mg, {Bi4V2O11} with Cu
+
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="207.3" viewBox="0 0 436 226" role="img" aria-label="Solid oxide fuel cell. At the cathode oxygen takes electrons and becomes oxide. The oxide ions move through zirconia. At the anode they burn hydrogen and leave the electrons behind" font-size="13.5" fill="var(--ink)"><rect x="132" y="66" width="34" height="112" rx="2" fill="var(--kaki)" stroke="var(--kaki)" stroke-width="1.4" fill-opacity=".45"/><rect x="166" y="66" width="104" height="112" rx="0" fill="var(--move)" stroke="var(--move)" stroke-width="1.4" fill-opacity=".12"/><rect x="270" y="66" width="34" height="112" rx="2" fill="var(--arrow)" stroke="var(--arrow)" stroke-width="1.4" fill-opacity=".35"/><text x="218" y="94" text-anchor="middle" font-size="12.5">zirconia</text><text x="218" y="110" text-anchor="middle" font-size="12.5">with Y<tspan dy="3.2" font-size="9.2">2</tspan><tspan dy="-3.2">O</tspan><tspan dy="3.2" font-size="9.2">3</tspan></text><text x="218" y="144" text-anchor="middle" font-size="14.5" fill="var(--arrow)" font-weight="700">O<tspan dy="-5.2" font-size="10.7">2−</tspan></text><path d="M180 158L249 158" fill="none" stroke="var(--arrow)" stroke-width="2.2"/><path d="M256 158L247 161.8L247 154.2Z" fill="var(--arrow)"/><text x="66" y="104" text-anchor="middle" font-size="13" font-weight="700">air</text><path d="M84 120L119 120" fill="none" stroke="var(--ink)" stroke-width="1.7"/><path d="M126 120L117 123.8L117 116.2Z" fill="var(--ink)"/><text x="66" y="124" text-anchor="middle" font-size="14" fill="var(--arrow)" font-weight="700">O<tspan dy="3.6" font-size="10.4">2</tspan></text><text x="368" y="94" text-anchor="middle" font-size="14" font-weight="700">H<tspan dy="3.6" font-size="10.4">2</tspan></text><path d="M352 102L316.8 110.4" fill="none" stroke="var(--ink)" stroke-width="1.7"/><path d="M310 112L317.9 106.2L319.6 113.6Z" fill="var(--ink)"/><text x="368" y="154" text-anchor="middle" font-size="14" font-weight="700">H<tspan dy="3.6" font-size="10.4">2</tspan><tspan dy="-3.6">O</tspan></text><path d="M310 138L339.3 146.1" fill="none" stroke="var(--ink)" stroke-width="1.7"/><path d="M346 148L336.3 149.3L338.3 141.9Z" fill="var(--ink)"/><path d="M287 62V26H149V54" fill="none" stroke="var(--plum)" stroke-width="1.9" stroke-linejoin="round"/><path d="M149 62L145.2 53L152.8 53Z" fill="var(--plum)"/><circle cx="218" cy="26" r="13" fill="var(--surface)" stroke="var(--plum)" stroke-width="1.8"/><text x="218" y="31" text-anchor="middle" font-size="13" fill="var(--plum)" font-weight="700">e<tspan dy="-4.7" font-size="9.6">−</tspan></text><text x="149" y="200" text-anchor="middle" font-size="13" font-weight="700">cathode</text><text x="287" y="200" text-anchor="middle" font-size="13" font-weight="700">anode</text><text x="149" y="217" text-anchor="middle" font-size="12" fill="var(--muted)">(La,Sr)MnO<tspan dy="3.1" font-size="8.9">3</tspan></text><text x="287" y="217" text-anchor="middle" font-size="12" fill="var(--muted)">Ni + zirconia</text></svg>
+
+## How do heat and pressure make current?
+- **Seebeck effect**: charges run to the cold end → voltage. **Peltier effect**: current → one end cold
+!copy zT = S²σT/κ (S: voltage per K, σ: electrical, κ: thermal conductivity)
+- Conflict: electrons carry heat too
+- Lower κ: heavy atoms, weak bonds ({Bi2Te3}, PbTe); layers, nanograins; rattling guests in large cages (clathrates)
+- Best zT 1–2.5. No moving parts → Voyager: SiGe on plutonium heat
+- n and p: opposite signs → pairs, electrically in a row, thermally side by side
+<svg xmlns="http://www.w3.org/2000/svg" width="210" height="122" viewBox="0 0 210 122" role="img" aria-label="One n-type and one p-type leg, joined at the hot side. Electrons and holes both run to the cold side" font-size="14" fill="var(--ink)">
+<rect x="40" y="24" width="130" height="10" fill="var(--move2)" fill-opacity="0.35" stroke="var(--move2)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="50" y="34" width="34" height="48" fill="var(--arrow)" fill-opacity="0.18" stroke="var(--arrow)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="67" y="52" fill="var(--arrow)" text-anchor="middle" font-size="13">n</text>
+<path d="M67 57L67 71" fill="none" stroke="var(--arrow)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M67 78L63.6 70L70.4 70Z" fill="var(--arrow)"/>
+<text x="79" y="72" fill="var(--arrow)" text-anchor="middle" font-size="13">−</text>
+<rect x="126" y="34" width="34" height="48" fill="var(--kaki)" fill-opacity="0.18" stroke="var(--kaki)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="143" y="52" fill="var(--kaki)" text-anchor="middle" font-size="13">p</text>
+<path d="M143 57L143 71" fill="none" stroke="var(--kaki)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M143 78L139.6 70L146.4 70Z" fill="var(--kaki)"/>
+<text x="155" y="72" fill="var(--kaki)" text-anchor="middle" font-size="13">+</text>
+<rect x="20" y="82" width="70" height="10" fill="var(--arrow)" fill-opacity="0.3" stroke="var(--arrow)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="120" y="82" width="70" height="10" fill="var(--arrow)" fill-opacity="0.3" stroke="var(--arrow)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="105" y="17" fill="var(--move2)" text-anchor="middle" font-size="12">Hot</text>
+<text x="105" y="110" fill="var(--arrow)" text-anchor="middle" font-size="12">Cold</text>
+</svg>
+
+- **Piezoelectric** (PZT): pressure → current, for sensors
+
+## Don't mix up
+- Cu conducts well, but heat too, and S is only 2 μV/K → poor thermoelectric
+- {H+} moves in a polymer cell, {O^2-} in the oxide cell → water at the *anode*
+- More doping: above x = 0.2 vacancies bind to Y → conductivity ↓
+
+!sum Vacancies carry ions, the outer wire electrons. A thermoelectric conducts electricity well and heat badly.
+
+# Magnets and superconductors | Weller 30.6–30.7 · loops, manganites, cuprates
+
+## Soft or hard magnet?
+- **Domains** = fully magnetized regions. A field makes the well-directed ones grow
+- Field off. **Soft**: domains fall back. **Hard**: they stay → permanent magnet
+- Loop area = heat lost per cycle → soft for transformers, coils: Fe with Si, {(Mn,Zn)Fe2O4}
+- **Remanence** = M left without field. **Coercivity** = reverse field that brings M to 0
+
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="208.4" viewBox="0 0 430 224" role="img" aria-label="Magnetization against field. A soft magnet follows the field with almost no loop. A hard magnet keeps its magnetization when the field is off and needs a strong field in the other direction to turn over" font-size="13.5" fill="var(--ink)"><path d="M16 92L197 92" fill="none" stroke="var(--muted)" stroke-width="1.3"/><path d="M204 92L195 95.8L195 88.2Z" fill="var(--muted)"/><path d="M108 172L108 17" fill="none" stroke="var(--muted)" stroke-width="1.3"/><path d="M108 10L111.8 19L104.2 19Z" fill="var(--muted)"/><text x="116" y="16" font-size="12.5" fill="var(--muted)">M</text><text x="204" y="108" text-anchor="end" font-size="12.5" fill="var(--muted)">H</text><path d="M24 154L25.9 154L27.8 154L29.7 154L31.6 154L33.4 154L35.3 154L37.2 154L39.1 154L41 154L42.9 154L44.8 154L46.7 154L48.5 154L50.4 154L52.3 153.9L54.2 153.9L56.1 153.9L58 153.9L59.9 153.9L61.8 153.8L63.6 153.8L65.5 153.7L67.4 153.6L69.3 153.5L71.2 153.4L73.1 153.3L75 153.1L76.9 152.8L78.7 152.5L80.6 152.1L82.5 151.6L84.4 151L86.3 150.2L88.2 149.3L90.1 148.1L92 146.6L93.8 144.8L95.7 142.5L97.6 139.8L99.5 136.6L101.4 132.7L103.3 128.3L105.2 123.1L107.1 117.3L108.9 111L110.8 104.1L112.7 97L114.6 89.7L116.5 82.4L118.4 75.4L120.3 68.9L122.2 62.9L124 57.5L125.9 52.8L127.8 48.7L129.7 45.3L131.6 42.4L133.5 40L135.4 38L137.3 36.4L139.1 35.1L141 34.1L142.9 33.2L144.8 32.6L146.7 32L148.6 31.6L150.5 31.3L152.4 31L154.2 30.8L156.1 30.6L158 30.5L159.9 30.4L161.8 30.3L163.7 30.2L165.6 30.2L167.5 30.2L169.3 30.1L171.2 30.1L173.1 30.1L175 30.1L176.9 30L178.8 30L180.7 30L182.6 30L184.4 30L186.3 30L188.2 30L190.1 30L192 30" fill="none" stroke="var(--arrow)" stroke-width="2.3" stroke-linejoin="round"/><path d="M24 154L25.9 154L27.8 154L29.7 154L31.6 154L33.4 154L35.3 154L37.2 154L39.1 154L41 153.9L42.9 153.9L44.8 153.9L46.7 153.9L48.5 153.8L50.4 153.8L52.3 153.8L54.2 153.7L56.1 153.6L58 153.5L59.9 153.4L61.8 153.2L63.6 153L65.5 152.7L67.4 152.4L69.3 152L71.2 151.4L73.1 150.8L75 149.9L76.9 148.9L78.7 147.6L80.6 146L82.5 144L84.4 141.6L86.3 138.7L88.2 135.3L90.1 131.2L92 126.5L93.8 121.1L95.7 115.1L97.6 108.6L99.5 101.6L101.4 94.3L103.3 87L105.2 79.9L107.1 73L108.9 66.7L110.8 60.9L112.7 55.7L114.6 51.3L116.5 47.4L118.4 44.2L120.3 41.5L122.2 39.2L124 37.4L125.9 35.9L127.8 34.7L129.7 33.8L131.6 33L133.5 32.4L135.4 31.9L137.3 31.5L139.1 31.2L141 30.9L142.9 30.7L144.8 30.6L146.7 30.5L148.6 30.4L150.5 30.3L152.4 30.2L154.2 30.2L156.1 30.1L158 30.1L159.9 30.1L161.8 30.1L163.7 30.1L165.6 30L167.5 30L169.3 30L171.2 30L173.1 30L175 30L176.9 30L178.8 30L180.7 30L182.6 30L184.4 30L186.3 30L188.2 30L190.1 30L192 30" fill="none" stroke="var(--arrow)" stroke-width="2.3" stroke-linejoin="round"/><text x="108" y="194" text-anchor="middle" font-weight="700">soft</text><text x="108" y="212" text-anchor="middle" font-size="12.5" fill="var(--muted)">transformer core</text><path d="M228 92L409 92" fill="none" stroke="var(--muted)" stroke-width="1.3"/><path d="M416 92L407 95.8L407 88.2Z" fill="var(--muted)"/><path d="M320 172L320 17" fill="none" stroke="var(--muted)" stroke-width="1.3"/><path d="M320 10L323.8 19L316.2 19Z" fill="var(--muted)"/><text x="328" y="16" font-size="12.5" fill="var(--muted)">M</text><text x="416" y="108" text-anchor="end" font-size="12.5" fill="var(--muted)">H</text><path d="M236 154L237.9 154L239.8 154L241.7 154L243.6 154L245.4 154L247.3 154L249.2 154L251.1 154L253 154L254.9 154L256.8 154L258.7 154L260.5 154L262.4 154L264.3 154L266.2 154L268.1 154L270 154L271.9 154L273.8 154L275.6 154L277.5 154L279.4 154L281.3 154L283.2 154L285.1 154L287 154L288.9 154L290.7 154L292.6 154L294.5 154L296.4 154L298.3 154L300.2 154L302.1 154L304 154L305.8 154L307.7 154L309.6 154L311.5 154L313.4 154L315.3 154L317.2 154L319.1 154L320.9 154L322.8 153.9L324.7 153.9L326.6 153.9L328.5 153.8L330.4 153.7L332.3 153.6L334.2 153.5L336 153.2L337.9 152.9L339.8 152.5L341.7 151.9L343.6 151L345.5 149.9L347.4 148.2L349.3 146L351.1 143.1L353 139.1L354.9 134L356.8 127.6L358.7 119.8L360.6 110.7L362.5 100.6L364.4 90L366.2 79.5L368.1 69.7L370 61.1L371.9 53.8L373.8 47.9L375.7 43.2L377.6 39.7L379.5 37L381.3 35.1L383.2 33.6L385.1 32.6L387 31.9L388.9 31.3L390.8 30.9L392.7 30.7L394.6 30.5L396.4 30.3L398.3 30.2L400.2 30.2L402.1 30.1L404 30.1" fill="none" stroke="var(--kaki)" stroke-width="2.3" stroke-linejoin="round"/><path d="M236 153.9L237.9 153.9L239.8 153.8L241.7 153.8L243.6 153.7L245.4 153.5L247.3 153.3L249.2 153.1L251.1 152.7L253 152.1L254.9 151.4L256.8 150.4L258.7 148.9L260.5 147L262.4 144.3L264.3 140.8L266.2 136.1L268.1 130.2L270 122.9L271.9 114.3L273.8 104.5L275.6 94L277.5 83.4L279.4 73.3L281.3 64.2L283.2 56.4L285.1 50L287 44.9L288.9 40.9L290.7 38L292.6 35.8L294.5 34.1L296.4 33L298.3 32.1L300.2 31.5L302.1 31.1L304 30.8L305.8 30.5L307.7 30.4L309.6 30.3L311.5 30.2L313.4 30.1L315.3 30.1L317.2 30.1L319.1 30L320.9 30L322.8 30L324.7 30L326.6 30L328.5 30L330.4 30L332.3 30L334.2 30L336 30L337.9 30L339.8 30L341.7 30L343.6 30L345.5 30L347.4 30L349.3 30L351.1 30L353 30L354.9 30L356.8 30L358.7 30L360.6 30L362.5 30L364.4 30L366.2 30L368.1 30L370 30L371.9 30L373.8 30L375.7 30L377.6 30L379.5 30L381.3 30L383.2 30L385.1 30L387 30L388.9 30L390.8 30L392.7 30L394.6 30L396.4 30L398.3 30L400.2 30L402.1 30L404 30" fill="none" stroke="var(--kaki)" stroke-width="2.3" stroke-linejoin="round"/><text x="320" y="194" text-anchor="middle" font-weight="700">hard</text><text x="320" y="212" text-anchor="middle" font-size="12.5" fill="var(--muted)">motor, loudspeaker</text><circle cx="320" cy="30" r="4" fill="var(--ink)" stroke="none" stroke-width="0"/><text x="312" y="24" text-anchor="end" font-size="12">remanence</text><circle cx="276" cy="92" r="4" fill="var(--ink)" stroke="none" stroke-width="0"/><text x="269" y="83" text-anchor="end" font-size="12">coercivity</text></svg>
+
+## What makes a magnet hard?
+- Spins tied to one crystal direction: one special axis + strong orbital moment (f electrons)
+| | {SrFe12O19} | {SmCo5} | {Nd2Fe14B} |
+|---|---|---|---|
+| Remanence | 0.3–0.4 T | 1.0 T | Up to 1.4 T |
+| Curie temperature | 450 °C | 720 °C | 315 °C |
+| Good | Cheap, stable | Hot places | Strongest |
+| Bad | Weak | Expensive | Rusts, weak when hot |
+- {Nd2Fe14B}: Fe many coupled spins, Nd ties them to the axis, B holds the structure. Some Dy for Nd → hard when warm
+
+## Why does doped {LaMnO3} conduct?
+- {LaMnO3}: only {Mn^3+} → antiferromagnetic insulator. 1/3 Ca or Sr on La → 1/3 of Mn is {Mn^4+}
+- **Double exchange**: e_g electron hops through O, keeps its spin. Hund: parallel to t_{2g} → only between parallel ions
+- Hopping lowers energy → ferromagnet and conductor together. {SrMnO3}: no e_g electron → no ferromagnet
+- **Colossal magnetoresistance**: just above the Curie temperature a field lines up the disordered spins → resistance ↓ by powers of ten
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="124" viewBox="0 0 300 124" role="img" aria-label="Double exchange: the e g electron of manganese three hops through oxygen to manganese four, if the spins are parallel" font-size="14" fill="var(--ink)">
+<path d="M38 40L82 40" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M60 49L60 36" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M60 31L62.6 37L57.4 37Z" fill="var(--move)"/>
+<path d="M30 88L90 88" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M53 97L53 84" fill="none" stroke="var(--arrow)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M53 79L55.6 85L50.4 85Z" fill="var(--arrow)"/><path d="M60 97L60 84" fill="none" stroke="var(--arrow)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M60 79L62.6 85L57.4 85Z" fill="var(--arrow)"/><path d="M67 97L67 84" fill="none" stroke="var(--arrow)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M67 79L69.6 85L64.4 85Z" fill="var(--arrow)"/>
+<path d="M208 40L252 40" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M200 88L260 88" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M223 97L223 84" fill="none" stroke="var(--arrow)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M223 79L225.6 85L220.4 85Z" fill="var(--arrow)"/><path d="M230 97L230 84" fill="none" stroke="var(--arrow)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M230 79L232.6 85L227.4 85Z" fill="var(--arrow)"/><path d="M237 97L237 84" fill="none" stroke="var(--arrow)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M237 79L239.6 85L234.4 85Z" fill="var(--arrow)"/>
+<path d="M88,34 Q145,8 198,32" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M192 29L196.9 31.6" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M203 35L194.3 34.2L197.6 28.1Z" fill="var(--move)"/>
+<text x="145" y="66" fill="var(--ink)" text-anchor="middle" font-size="14">O</text>
+<text x="60" y="117" fill="var(--ink)" text-anchor="middle" font-size="13">Mn<tspan dy="-0.50em" font-size="75%">3+</tspan></text>
+<text x="230" y="117" fill="var(--ink)" text-anchor="middle" font-size="13">Mn<tspan dy="-0.50em" font-size="75%">4+</tspan></text>
+<text x="294" y="45" fill="var(--muted)" text-anchor="end" font-size="12">e<tspan dy="0.28em" font-size="75%">g</tspan></text>
+<text x="294" y="93" fill="var(--muted)" text-anchor="end" font-size="12">t<tspan dy="0.28em" font-size="75%">2g</tspan></text>
+</svg>
+
+- *Giant* magnetoresistance: weaker, thin metal layers, reads hard disks
+
+## What is a superconductor?
+- Below T_c: zero resistance, magnetic field pushed out (**Meissner effect**)
+- Simple metals: first electron pulls the ions together, second follows → **Cooper pair**, not scattered
+- Heat, strong field or large current breaks pairs
+- **Type I**: lost at once in a weak field → no coils, their own field destroys it
+- **Type II** ({Nb3Sn}, cuprates): field enters in thin threads → stands strong fields → magnets
+
+<svg xmlns="http://www.w3.org/2000/svg" width="436" height="254" viewBox="0 0 436 254" role="img" aria-label="Critical temperatures by year of discovery: mercury 4 kelvin 1911, Nb3Ge 23, lanthanum cuprate 35 in 1986, YBCO 93, mercury cuprate 134, MgB2 39, iron arsenide 55. Hydrides under pressure reach 250" font-size="13.5" fill="var(--ink)"><path d="M44 22V208H428" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linejoin="round"/><text x="48" y="14" font-size="12.5" fill="var(--muted)">T<tspan dy="3.2" font-size="9.2">c</tspan><tspan dy="-3.2"> / K</tspan></text><text x="38" y="212" text-anchor="end" font-size="12" fill="var(--muted)">0</text><path d="M44 208L40 208" fill="none" stroke="var(--ink)" stroke-width="1.2"/><text x="38" y="142" text-anchor="end" font-size="12" fill="var(--muted)">100</text><path d="M44 138L40 138" fill="none" stroke="var(--ink)" stroke-width="1.2"/><text x="38" y="72" text-anchor="end" font-size="12" fill="var(--muted)">200</text><path d="M44 68L40 68" fill="none" stroke="var(--ink)" stroke-width="1.2"/><path d="M91.5 208L91.5 213" fill="none" stroke="var(--ink)" stroke-width="1.2"/><text x="91.5" y="227" text-anchor="middle" font-size="12" fill="var(--muted)">1920</text><path d="M218.2 208L218.2 213" fill="none" stroke="var(--ink)" stroke-width="1.2"/><text x="218.2" y="227" text-anchor="middle" font-size="12" fill="var(--muted)">1960</text><path d="M281.5 208L281.5 213" fill="none" stroke="var(--ink)" stroke-width="1.2"/><text x="281.5" y="227" text-anchor="middle" font-size="12" fill="var(--muted)">1980</text><path d="M344.8 208L344.8 213" fill="none" stroke="var(--ink)" stroke-width="1.2"/><text x="344.8" y="227" text-anchor="middle" font-size="12" fill="var(--muted)">2000</text><path d="M408.2 208L408.2 213" fill="none" stroke="var(--ink)" stroke-width="1.2"/><text x="408.2" y="227" text-anchor="middle" font-size="12" fill="var(--muted)">2020</text><path d="M44 154.1L424 154.1" fill="none" stroke="var(--arrow)" stroke-width="1.2" stroke-dasharray="5 4"/><text x="50" y="148.1" font-size="12" fill="var(--arrow)">liquid nitrogen, 77 K</text><circle cx="63" cy="205.1" r="4.6" fill="var(--ink)" stroke="none" stroke-width="0"/><text x="63" y="196.1" text-anchor="middle" font-size="12.5" font-weight="700">Hg</text><circle cx="199.2" cy="195.4" r="4.6" fill="var(--ink)" stroke="none" stroke-width="0"/><text x="205.2" y="185.4" text-anchor="end" font-size="12.5" font-weight="700">Nb<tspan dy="3.2" font-size="9.2">3</tspan><tspan dy="-3.2">Sn</tspan></text><circle cx="259.3" cy="191.9" r="4.6" fill="var(--ink)" stroke="none" stroke-width="0"/><text x="251.3" y="196.9" text-anchor="end" font-size="12.5" font-weight="700">Nb<tspan dy="3.2" font-size="9.2">3</tspan><tspan dy="-3.2">Ge</tspan></text><circle cx="300.5" cy="183.5" r="4.6" fill="var(--move)" stroke="none" stroke-width="0"/><text x="302.5" y="173.5" text-anchor="end" font-size="12.5" fill="var(--move)" font-weight="700">(La,Ba)<tspan dy="3.2" font-size="9.2">2</tspan><tspan dy="-3.2">CuO</tspan><tspan dy="3.2" font-size="9.2">4</tspan></text><circle cx="303.7" cy="142.9" r="4.6" fill="var(--move)" stroke="none" stroke-width="0"/><text x="295.7" y="137.9" text-anchor="end" font-size="12.5" fill="var(--move)" font-weight="700">YBa<tspan dy="3.2" font-size="9.2">2</tspan><tspan dy="-3.2">Cu</tspan><tspan dy="3.2" font-size="9.2">3</tspan><tspan dy="-3.2">O</tspan><tspan dy="3.2" font-size="9.2">7</tspan></text><circle cx="322.7" cy="114.2" r="4.6" fill="var(--move)" stroke="none" stroke-width="0"/><text x="314.7" y="114.2" text-anchor="end" font-size="12.5" fill="var(--move)" font-weight="700">Hg cuprate</text><circle cx="348" cy="180.7" r="4.6" fill="var(--kaki)" stroke="none" stroke-width="0"/><text x="348" y="198.7" text-anchor="middle" font-size="12.5" fill="var(--kaki)" font-weight="700">MgB<tspan dy="3.2" font-size="9.2">2</tspan></text><circle cx="370.2" cy="169.5" r="4.6" fill="var(--kaki)" stroke="none" stroke-width="0"/><text x="379.2" y="173.5" font-size="12.5" fill="var(--kaki)" font-weight="700">Fe–As</text><circle cx="392.3" cy="65.9" r="4.6" fill="var(--plum)" stroke="none" stroke-width="0"/><text x="384.3" y="67.9" text-anchor="end" font-size="12.5" fill="var(--plum)" font-weight="700">H<tspan dy="3.2" font-size="9.2">3</tspan><tspan dy="-3.2">S</tspan></text><circle cx="405" cy="33" r="4.6" fill="var(--plum)" stroke="none" stroke-width="0"/><text x="397" y="37" text-anchor="end" font-size="12.5" fill="var(--plum)" font-weight="700">LaH<tspan dy="3.2" font-size="9.2">10</tspan></text><text x="236" y="246" text-anchor="middle" font-size="12" fill="var(--plum)">violet: only under a pressure of more than 1.5 million bar</text></svg>
+
+## Why do cuprates superconduct?
+- Flat {CuO2} sheets. The layers between only take electrons out
+- No holes ({Cu^2+}, d^9): antiferromagnetic insulator. 0.16 per Cu: best. Too many: normal metal
+- More close sheets → T_c ↑, up to three: 134 K
+- Hot {YBa2Cu3O7} loses O from the chains → fewer holes → T_c ↓. So cool slowly in {O2}
+- Why the electrons pair: not settled, spins seem to help
+- Brittle ceramics → MRI coil still Nb–Ti at 4 K
+
+<svg xmlns="http://www.w3.org/2000/svg" width="430" height="226" viewBox="0 0 430 226" role="img" aria-label="The layers of YBa2Cu3O7. Two flat copper oxide sheets face each other across yttrium. Copper oxide chains between barium oxide layers take electrons out of the sheets" font-size="13.5" fill="var(--ink)"><path d="M140 20L300 20" fill="none" stroke="var(--kaki)" stroke-width="3"/><text x="128" y="24.5" text-anchor="end" font-size="13" fill="var(--kaki)" font-weight="700">Cu–O chains</text><text x="312" y="24.5" font-size="12.5" fill="var(--kaki)">take electrons away</text><path d="M140 47L300 47" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="9 5"/><text x="128" y="51.5" text-anchor="end" font-size="13" fill="var(--muted)">BaO</text><path d="M140 74L300 74" fill="none" stroke="var(--move)" stroke-width="6"/><text x="128" y="78.5" text-anchor="end" font-size="13" fill="var(--move)" font-weight="700">CuO<tspan dy="3.4" font-size="9.6">2</tspan><tspan dy="-3.4"> sheet</tspan></text><text x="312" y="78.5" font-size="12.5" fill="var(--move)">superconducting</text><path d="M140 101L300 101" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="2 7"/><text x="128" y="105.5" text-anchor="end" font-size="13" fill="var(--muted)">Y</text><path d="M140 128L300 128" fill="none" stroke="var(--move)" stroke-width="6"/><text x="128" y="132.5" text-anchor="end" font-size="13" fill="var(--move)" font-weight="700">CuO<tspan dy="3.4" font-size="9.6">2</tspan><tspan dy="-3.4"> sheet</tspan></text><text x="312" y="132.5" font-size="12.5" fill="var(--move)">superconducting</text><path d="M140 155L300 155" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="9 5"/><text x="128" y="159.5" text-anchor="end" font-size="13" fill="var(--muted)">BaO</text><path d="M140 182L300 182" fill="none" stroke="var(--kaki)" stroke-width="3"/><text x="128" y="186.5" text-anchor="end" font-size="13" fill="var(--kaki)" font-weight="700">Cu–O chains</text><path d="M180 66L180 35" fill="none" stroke="var(--plum)" stroke-width="1.8"/><path d="M180 28L183.8 37L176.2 37Z" fill="var(--plum)"/><text x="188" y="60" font-size="13" fill="var(--plum)" font-weight="700">e<tspan dy="-4.7" font-size="9.6">−</tspan></text><text x="220" y="214" text-anchor="middle" font-size="12.5" fill="var(--muted)">holes stay behind in the sheets: they carry the current</text></svg>
+
+### Example: Cu a little above +2?
+| Solid | (O − others)/Cu | T_c |
+|---|---|---|
+| {La2CuO4} | 8 − 6 = +2.00 | Insulator |
+| {La_{1.85}Sr_{0.15}CuO4} | 8 − 5.85 = +2.15 | 38 K |
+| {YBa2Cu3O_{6.9}} | (13.8 − 7)/3 = +2.27 | 92 K |
+| {YBa2Cu3O_{6.3}} | (12.6 − 7)/3 = +1.87 | None |
+| {HgBa2CuO_{4.1}} | 8.2 − 6 = +2.2 | 95 K |
+
+## Which others are there?
+- {MgB2}: simple, light, 39 K. {LaFeAsO_{1−x}F_x}: FeAs layers, up to 55 K, although magnetism usually kills superconductivity
+- {PbMo6S8}, {K3C60}. Above 1.5 million bar: {H3S} 203 K, {LaH10} 250 K. Light atoms vibrate fast → helps pairs
+
+## Don't mix up
+- Good conductors Cu, Ag never superconduct, poor ones like Pb, Nb do
+- {YBa2Cu3O7}: no {Cu^3+} ions, holes belong to a Cu–O band
+- Pure Nd is not magnetic at room temperature
+
+!sum One axis makes a magnet hard, parallel spins let manganites conduct, holes in {CuO2} sheets give superconductivity.
+
+# Batteries | Weller 25.8(d), 30.9 · two hosts and a small ion that commutes
+
+## What moves in a lithium-ion battery?
+- {Li+} slides from one layered host into another, {e-} goes outside. Nothing breaks → a thousand cycles
+- Discharge, anode: {LiC6} → {Li_{1−x}C6} + x {Li+} + x {e-}
+- Cathode: {Li_{1−x}CoO2} + x {Li+} + x {e-} → {LiCoO2}
+- Charge: all backward
+
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="216.5" viewBox="0 0 436 236" role="img" aria-label="Lithium-ion battery while it is used. Lithium ions leave graphite, cross the electrolyte and enter cobalt oxide. The electrons take the outer way" font-size="13.5" fill="var(--ink)"><path d="M44 84L130 84" fill="none" stroke="var(--ink)" stroke-width="3"/><path d="M306 84L392 84" fill="none" stroke="var(--kaki)" stroke-width="7"/><path d="M44 110L130 110" fill="none" stroke="var(--ink)" stroke-width="3"/><path d="M306 110L392 110" fill="none" stroke="var(--kaki)" stroke-width="7"/><path d="M44 136L130 136" fill="none" stroke="var(--ink)" stroke-width="3"/><path d="M306 136L392 136" fill="none" stroke="var(--kaki)" stroke-width="7"/><path d="M44 162L130 162" fill="none" stroke="var(--ink)" stroke-width="3"/><path d="M306 162L392 162" fill="none" stroke="var(--kaki)" stroke-width="7"/><circle cx="60" cy="97" r="5.2" fill="var(--arrow)" stroke="var(--arrow)" stroke-width="1" fill-opacity="1"/><circle cx="92" cy="97" r="5.2" fill="var(--arrow)" stroke="var(--arrow)" stroke-width="1" fill-opacity="1"/><circle cx="116" cy="97" r="5.2" fill="var(--arrow)" stroke="var(--arrow)" stroke-width="1" fill-opacity="1"/><circle cx="326" cy="97" r="5.2" fill="var(--arrow)" stroke="var(--arrow)" stroke-width="1" fill-opacity="1"/><circle cx="372" cy="97" r="5.2" fill="var(--arrow)" stroke="var(--arrow)" stroke-width="1" fill-opacity="1"/><circle cx="74" cy="123" r="5.2" fill="var(--arrow)" stroke="var(--arrow)" stroke-width="1" fill-opacity="1"/><circle cx="106" cy="123" r="5.2" fill="var(--arrow)" stroke="var(--arrow)" stroke-width="1" fill-opacity="1"/><circle cx="350" cy="123" r="5.2" fill="var(--arrow)" stroke="var(--arrow)" stroke-width="1" fill-opacity="1"/><circle cx="60" cy="149" r="5.2" fill="var(--arrow)" stroke="var(--arrow)" stroke-width="1" fill-opacity="1"/><circle cx="92" cy="149" r="5.2" fill="var(--arrow)" stroke="var(--arrow)" stroke-width="1" fill-opacity="1"/><circle cx="116" cy="149" r="5.2" fill="var(--arrow)" stroke="var(--arrow)" stroke-width="1" fill-opacity="1"/><circle cx="326" cy="149" r="5.2" fill="var(--arrow)" stroke="var(--arrow)" stroke-width="1" fill-opacity="1"/><circle cx="372" cy="149" r="5.2" fill="var(--arrow)" stroke="var(--arrow)" stroke-width="1" fill-opacity="1"/><path d="M142 123L287 123" fill="none" stroke="var(--arrow)" stroke-width="2.2"/><path d="M294 123L285 126.8L285 119.2Z" fill="var(--arrow)"/><text x="218" y="114" text-anchor="middle" font-size="14.5" fill="var(--arrow)" font-weight="700">Li<tspan dy="-5.2" font-size="10.7">+</tspan></text><text x="218" y="144" text-anchor="middle" font-size="12.5" fill="var(--muted)">electrolyte: LiPF<tspan dy="3.2" font-size="9.2">6</tspan></text><path d="M87 72V30H349V60" fill="none" stroke="var(--plum)" stroke-width="2" stroke-linejoin="round"/><path d="M349 70L345.2 61L352.8 61Z" fill="var(--plum)"/><circle cx="218" cy="30" r="14" fill="var(--surface)" stroke="var(--plum)" stroke-width="1.9"/><text x="218" y="35" text-anchor="middle" font-size="13" fill="var(--plum)" font-weight="700">e<tspan dy="-4.7" font-size="9.6">−</tspan></text><text x="87" y="192" text-anchor="middle" font-size="13" font-weight="700">graphite, LiC<tspan dy="3.4" font-size="9.6">6</tspan></text><text x="87" y="210" text-anchor="middle" font-size="12.5" fill="var(--muted)">gives electrons</text><text x="349" y="192" text-anchor="middle" font-size="13" font-weight="700">Li<tspan dy="3.4" font-size="9.6">1−x</tspan><tspan dy="-3.4">CoO</tspan><tspan dy="3.4" font-size="9.6">2</tspan></text><text x="349" y="210" text-anchor="middle" font-size="12.5" fill="var(--muted)">Co(IV) → Co(III)</text><text x="218" y="210" text-anchor="middle" font-size="14" font-weight="700">3.7 V</text></svg>
+
+## How much charge fits in?
+!copy Capacity = 26,800/M (mAh/g, one electron), energy = charge × voltage
+- 1 mol {e-} = 96,485/3600 = 26.8 Ah
+- {LiCoO2}: 26,800/97.9 = 274, used 140–160: beyond {Li_{0.5}CoO2} layers shift, {O2} can escape
+- {LiFePO4}: 26,800/157.8 = 170, nearly all usable
+- Same energy: 0.14 Ah × 3.9 V = 0.55, 0.16 × 3.4 = 0.54 Wh/g
+
+## Which cathode for what?
+| Host | V | mAh/g | Remark |
+|---|---|---|---|
+| {LiCoO2}, layers | 3.9 | 140 | Phones; Co expensive |
+| {Li(Ni,Mn,Co)O2}, layers | 3.8 | 160–200 | Cars, long range |
+| {LiMn2O4}, spinel | 4.0 | 110 | Cheap; Mn dissolves |
+| {LiFePO4}, olivine | 3.4 | 160 | Safe, long life, cheap |
+- Ni +2, +3 → +4 brings capacity, but {Ni^4+} can free {O2}. Mn stays +4: stability. Co: order
+- {LiMn2O4}, Mn +3.5: more Li in → more {Mn^3+} (d^4, Jahn–Teller) → cracks
+- {LiFePO4}: strong P–O → no {O2}. Tunnels in one direction, poor conductor → nanograins with carbon
+
+## Why has a phosphate more voltage?
+- Same couple Fe(III)/Fe(II), another anion
+- **Inductive effect**: P pulls electrons from O → Fe–O weaker, more ionic
+- So antibonding d level sinks → electron held tighter
+<svg xmlns="http://www.w3.org/2000/svg" width="270" height="96" viewBox="0 0 270 96" role="img" aria-label="The iron d level lies lower in the phosphate, so the voltage against lithium is higher: 3.4 instead of 2.5 volts" font-size="14" fill="var(--ink)">
+<path d="M15 18L255 18" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="135" y="13" fill="var(--muted)" text-anchor="middle" font-size="12">Li metal</text>
+<path d="M38 57L102 57" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M168 71L232 71" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M70 25L70 50" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M70 55L67.4 49L72.6 49Z" fill="var(--muted)"/><path d="M70 20L72.6 26L67.4 26Z" fill="var(--muted)"/>
+<path d="M200 25L200 64" fill="none" stroke="var(--move)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M200 69L197.4 63L202.6 63Z" fill="var(--move)"/><path d="M200 20L202.6 26L197.4 26Z" fill="var(--move)"/>
+<text x="77" y="42" fill="var(--ink)" font-size="12">2.5 V</text>
+<text x="207" y="49" fill="var(--move)" font-size="12">3.4 V</text>
+<text x="70" y="75" fill="var(--ink)" text-anchor="middle" font-size="12">Fe<tspan dy="0.28em" font-size="75%">2</tspan><tspan dy="-0.21em">O</tspan><tspan dy="0.28em" font-size="75%">3</tspan></text>
+<text x="200" y="89" fill="var(--move)" text-anchor="middle" font-size="12">LiFePO<tspan dy="0.28em" font-size="75%">4</tspan></text>
+</svg>
+
+## Which anode?
+| Anode | mAh/g | Trouble |
+|---|---|---|
+| Graphite, {LiC6} | 372 | Charged fast: Li metal on it |
+| Li metal | 3860 | **Dendrites**: needles, short circuit |
+| Si, {Li15Si4} | 3600 | Swells by 300 % |
+| {Li4Ti5O12} | 175 | Costs 1.5 V, but safe, fast |
+- **SEI** (solid electrolyte interphase): graphite, 0.1 V above Li, reduces electrolyte → skin passes {Li+}, protects the rest
+
+## Which electrolyte?
+- {LiPF6} in organic carbonates: conducts well, burns. Water: splits above 1.23 V, reduced by {LiC6}
+- Solid ({Li7La3Zr2O12}, {Li10GeP2S12}, NASICON): no fire, perhaps Li metal anode, but poor contact
+
+## What about Na and air?
+- Na: cheap, but heavier, larger (102, Li 76 pm), 0.3 V less → short-range cars, houses. Hard carbon, not graphite
+  - Cathodes: Fe, Mn layered oxides, phosphates, Prussian blue types
+- Li–air: 2 Li + {O2} → {Li2O2}, most energy in theory, but peroxide attacks everything
+- Fe–air: rust and back, heavy, cheap → days of storage for the grid
+
+## Don't mix up
+- Li stays {Li+} in both hosts. Co and the carbon layers do the redox
+- A healthy cell contains no Li metal
+- Highest capacity is not best: Si breaks after a few cycles
+
+!sum {Li+} commutes between two hosts. Metal couple and anion set the voltage, M the capacity.
+
+# Storing hydrogen | Weller 25.15, 30.8 · alloys, light hydrides, sponges
+
+## Why is hydrogen hard to store?
+- 1 kg {H2} = 120 MJ = 3 kg gasoline, but 12 m³ at 1 bar. A car needs 5 kg
+- 700 bar: tank 20 times heavier than the gas
+- Liquid, −253 °C: cooling costs a third of the energy, some boils off
+- Solid: in some hydrides H packs closer than in liquid {H2}
+- Wanted: over 6 % of the mass, release below 100 °C, refill in minutes, a thousand times
+
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="231.2" viewBox="0 0 436 252" role="img" aria-label="Hydrogen content against the temperature of release. Alloys work at room temperature but hold less than 2 percent. Light hydrides hold much but need heat. The wanted window lies between" font-size="13.5" fill="var(--ink)"><path d="M50 24V204H424" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linejoin="round"/><path d="M50 204L50 209" fill="none" stroke="var(--ink)" stroke-width="1.2"/><text x="50" y="222" text-anchor="middle" font-size="12" fill="var(--muted)">-200</text><path d="M155.7 204L155.7 209" fill="none" stroke="var(--ink)" stroke-width="1.2"/><text x="155.7" y="222" text-anchor="middle" font-size="12" fill="var(--muted)">0</text><path d="M261.4 204L261.4 209" fill="none" stroke="var(--ink)" stroke-width="1.2"/><text x="261.4" y="222" text-anchor="middle" font-size="12" fill="var(--muted)">200</text><path d="M367.1 204L367.1 209" fill="none" stroke="var(--ink)" stroke-width="1.2"/><text x="367.1" y="222" text-anchor="middle" font-size="12" fill="var(--muted)">400</text><path d="M50 204L416 204" fill="none" stroke="var(--muted)" stroke-width="0.7" stroke-dasharray="2 4"/><path d="M45 204L50 204" fill="none" stroke="var(--ink)" stroke-width="1.2"/><text x="42" y="208" text-anchor="end" font-size="12" fill="var(--muted)">0</text><path d="M50 147L416 147" fill="none" stroke="var(--muted)" stroke-width="0.7" stroke-dasharray="2 4"/><path d="M45 147L50 147" fill="none" stroke="var(--ink)" stroke-width="1.2"/><text x="42" y="151" text-anchor="end" font-size="12" fill="var(--muted)">5</text><path d="M50 90L416 90" fill="none" stroke="var(--muted)" stroke-width="0.7" stroke-dasharray="2 4"/><path d="M45 90L50 90" fill="none" stroke="var(--ink)" stroke-width="1.2"/><text x="42" y="94" text-anchor="end" font-size="12" fill="var(--muted)">10</text><path d="M50 33L416 33" fill="none" stroke="var(--muted)" stroke-width="0.7" stroke-dasharray="2 4"/><path d="M45 33L50 33" fill="none" stroke="var(--ink)" stroke-width="1.2"/><text x="42" y="37" text-anchor="end" font-size="12" fill="var(--muted)">15</text><text x="416" y="238" text-anchor="end" font-size="12.5" fill="var(--muted)">temperature of release / °C</text><text x="20" y="16" font-size="12.5" fill="var(--muted)">hydrogen / % of the mass</text><rect x="145.1" y="33" width="63.4" height="96.9" rx="3" fill="var(--move)" stroke="var(--move)" stroke-width="1.3" fill-opacity=".13" stroke-dasharray="5 4"/><text x="176.9" y="64.9" text-anchor="middle" font-size="12.5" fill="var(--move)" font-weight="700">wanted</text><text x="176.9" y="80.9" text-anchor="middle" font-size="12.5" fill="var(--move)" font-weight="700">for cars</text><circle cx="52.1" cy="135.6" r="5" fill="var(--arrow)" stroke="none" stroke-width="0"/><text x="60.1" y="128.6" font-size="12.5" fill="var(--arrow)" font-weight="700">MOFs</text><circle cx="168.9" cy="186.9" r="5" fill="var(--kaki)" stroke="none" stroke-width="0"/><text x="177.9" y="190.9" font-size="12.5" fill="var(--kaki)" font-weight="700">LaNi<tspan dy="3.2" font-size="9.2">5</tspan><tspan dy="-3.2">H</tspan><tspan dy="3.2" font-size="9.2">6</tspan></text><circle cx="171.6" cy="182.3" r="5" fill="var(--kaki)" stroke="none" stroke-width="0"/><text x="162.6" y="182.3" text-anchor="end" font-size="12.5" fill="var(--kaki)" font-weight="700">FeTiH<tspan dy="3.2" font-size="9.2">2</tspan></text><circle cx="261.4" cy="140.2" r="5" fill="var(--plum)" stroke="none" stroke-width="0"/><text x="270.4" y="144.2" font-size="12.5" fill="var(--plum)" font-weight="700">NaAlH<tspan dy="3.2" font-size="9.2">4</tspan></text><circle cx="314.3" cy="116.2" r="5" fill="var(--plum)" stroke="none" stroke-width="0"/><text x="323.3" y="120.2" font-size="12.5" fill="var(--plum)" font-weight="700">MgH<tspan dy="3.2" font-size="9.2">2</tspan></text><circle cx="367.1" cy="46.7" r="5" fill="var(--plum)" stroke="none" stroke-width="0"/><text x="358.1" y="50.7" text-anchor="end" font-size="12.5" fill="var(--plum)" font-weight="700">LiBH<tspan dy="3.2" font-size="9.2">4</tspan></text></svg>
+
+## Which heat is right?
+!copy T (1 bar) = ΔH/ΔS, ΔS ≈ 130 J/(K mol). For 25–100 °C: ΔH = 39–48 kJ/mol
+- ΔS always similar: a gas forms. At 1 bar ΔG = 0
+| Hydride | ΔH (kJ/mol) | T (1 bar) | % H |
+|---|---|---|---|
+| {MgH2} | 75 | 577 K: too hot | 2.0/26.3 = 7.7 |
+| {LaNi5H6} | 31 | 238 K (found: about 285 K): good | 6.0/438 = 1.4 |
+- Conflict: light metals bind H too strongly, heavy ones weigh too much
+- {MgH2} also slow: Mg has no d electrons to split {H2}, MgO covers it. Ni or Pd helps
+
+## How do alloys hold hydrogen?
+- La binds H strongly, Ni hardly → together just right. H sits in holes between the metal atoms
+| Type | Example | % H | Release |
+|---|---|---|---|
+| {AB5} | {LaNi5H6} | 1.4 | 2 bar at 25 °C |
+| AB | {FeTiH2} | 1.9 | 5 bar at 30 °C |
+| {AB2} (Laves) | {ZrFe2H_{3.5}} | 1.7 | Easy to tune |
+| {A2B} | {Mg2NiH4} | 3.6 | 1 bar at 280 °C |
+- Use: submarine, house, negative electrode of NiMH batteries
+- 5 kg {H2} = 139 kg {Mg2NiH4}: no better than a tank (120 kg)
+
+## What can light hydrides do?
+!eq 3 {NaAlH4} -> {Na3AlH6} + 2 Al + 3 {H2} (3.7 %)
+!eq 2 {Na3AlH6} -> 6 NaH + 2 Al + 3 {H2} (1.9 %)
+- 5.6 % of 7.4 % usable: NaH holds on up to 425 °C. 2 % Ti makes it reversible: 150 °C, 100 bar
+- {LiBH4}: 18.5 % (13.9 % usable, LiH stays), but 400 °C, hardly reversible: strong B–H, inert boron
+- Mix it with {MgH2}: product {MgB2} more stable than B → ΔH ↓
+- {LiNH2} + 2 LiH: {H^{δ+}} on N meets {H^{δ−}} → {H2}
+- Ball milling: nanograins, short ways → faster
+<svg xmlns="http://www.w3.org/2000/svg" width="310" height="122" viewBox="0 0 310 122" role="img" aria-label="Heat needed to release hydrogen: less if boron ends as magnesium boride" font-size="14" fill="var(--ink)">
+<path d="M15 100L125 100" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="70" y="117" fill="var(--ink)" text-anchor="middle" font-size="12">LiBH<tspan dy="0.28em" font-size="75%">4</tspan><tspan dy="-0.21em"> + MgH</tspan><tspan dy="0.28em" font-size="75%">2</tspan></text>
+<path d="M170 22L280 22" fill="none" stroke="var(--muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="225" y="15" fill="var(--muted)" text-anchor="middle" font-size="12">LiH + B + Mg</text>
+<path d="M170 62L280 62" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="225" y="79" fill="var(--move)" text-anchor="middle" font-size="12">LiH + MgB<tspan dy="0.28em" font-size="75%">2</tspan></text>
+<path d="M108 96L163.4 31.3" fill="none" stroke="var(--muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M168 26L165.4 34.3L160.2 29.8Z" fill="var(--muted)"/>
+<path d="M124 97L164.1 70.8" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M170 67L165.2 74.3L161.4 68.5Z" fill="var(--move)"/>
+<text x="152" y="103" fill="var(--move)" font-size="12">Less heat</text>
+</svg>
+
+## Why do sponges need cold?
+- MOFs, porous carbon, zeolites hold whole {H2} on their walls, only 4–10 kJ/mol → 7000/130 = 54 K → liquid {N2}
+- Ideal for whole molecules: 15–25 kJ/mol
+- Or a liquid carrier: {NH3}, 17.6 %, liquid at 9 bar
+
+## Don't mix up
+- Catalyst, milling: faster, but ΔH and so T (1 bar) stay
+- Too weak is bad too: {AlH3}, 7 kJ/mol → thousands of bar to refill
+- High content is not all: water has 11 %, but holds it
+- {H2} stores energy, it is no source
+
+!sum Storage needs 39–48 kJ/mol and over 6 %: alloys too heavy, light hydrides too stable, sponges too weak.
+</script></main></div>
+</body>
+</html>

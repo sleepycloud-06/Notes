@@ -411,7 +411,8 @@ window.CATALOG = {
           "covers": "Weller chapters 16 and 17 in detail: why nitrogen is inert, hydrazine, nitrides and azides, the oxides and acids of nitrogen, forms and compounds of phosphorus, condensed phosphates and phosphazenes, arsenic to bismuth, dioxygen and its spin states, ozone and peroxide, sulfur, selenium and tellurium, metal sulfides, sulfur–nitrogen rings and the oxoanions of sulfur, with problems in exam style.",
           "zh": "详讲 Weller 第 16 和 17 章：氮为什么惰性、肼、氮化物和叠氮化物、氮的氧化物和酸、磷的各种形式和化合物、多磷酸盐和磷腈、砷到铋、氧气和它的自旋态、臭氧和过氧化氢、硫、硒和碲、金属硫化物、硫氮环，以及硫的含氧酸根，附考试风格的题。",
           "topics": ["nitrogen", "ammonia", "hydrazine", "azide", "nitride", "nitric oxide", "nitrogen dioxide", "nitrite", "nitrate", "aqua regia", "phosphorus", "phosphine", "phosphorus pentachloride", "polyphosphate", "phosphazene", "phosphides", "arsenic", "antimony", "bismuth", "dioxygen", "singlet oxygen", "ozone", "hydrogen peroxide", "superoxide", "sulfur", "selenium", "tellurium", "sulfide", "sulfuric acid", "thiosulfate", "dithionite", "peroxodisulfate", "氮", "磷", "砷", "氧", "硫", "臭氧", "过氧化氢", "硝酸"],
-          "updated": "2026-12-23"
+          "updated": "2026-12-28",
+          "notebook": true
         },
         {
           "file": "unit17-halogens-noble-gases.html",
@@ -428,7 +429,8 @@ window.CATALOG = {
           "covers": "Weller chapter 20, all thirty metals of the d block: ores and recovery, trends in size, melting point and oxidation state, relativity, the oxo wall, then group by group from scandium to mercury, polyoxometallates, the many states of manganese and iron, cobalt and its ligands, coinage metals, mercury in nature, organometallic chemistry across the block and the 6d elements, with problems in exam style.",
           "zh": "Weller 第 20 章，d 区全部三十种金属：矿石和提取，大小、熔点和氧化态的趋势，相对论效应，氧墙，然后从钪到汞一族一族地讲，多金属氧酸盐，锰和铁的许多氧化态，钴和它的配体，铸币金属，自然界里的汞，整个 d 区的金属有机化学，以及 6d 元素，附考试风格的题。",
           "topics": ["d block", "transition metals", "ores", "melting point", "relativistic effects", "oxo wall", "titanium", "zirconium", "hafnium", "vanadium", "vanadyl", "chromium", "dichromate", "molybdenum", "tungsten", "polyoxometallate", "Keggin", "manganese", "permanganate", "technetium", "rhenium", "iron", "rust", "ruthenium", "osmium tetroxide", "cobalt", "nickel", "Mond process", "palladium", "platinum", "copper", "silver", "gold", "zinc", "cadmium", "mercury", "methylmercury", "cadmium yellow", "seaborgium", "d区元素", "过渡金属", "钒", "铬", "锰", "铁", "多金属氧酸盐", "汞"],
-          "updated": "2026-12-23"
+          "updated": "2026-12-23",
+          "notebook": true
         },
         {
           "file": "unit19-f-block.html",
@@ -436,7 +438,8 @@ window.CATALOG = {
           "covers": "Weller chapter 21: lanthanoids and actinoids, buried 4f and wider 5f orbitals, the lanthanoid contraction, oxidation states, separation, compounds and complexes, the uranyl ion, uranium chemistry, nuclear fuel and the heavy actinoids, with problems in exam style.",
           "zh": "Weller 第 21 章：镧系和锕系元素、埋在里面的 4f 和伸得更远的 5f 轨道、镧系收缩、氧化态、分离、化合物和配合物、铀酰离子、铀的化学、核燃料和重锕系元素，附考试风格的题。",
           "topics": ["lanthanoids", "lanthanides", "actinoids", "actinides", "rare earths", "4f orbitals", "5f orbitals", "lanthanoid contraction", "europium", "cerium", "ion exchange", "solvent extraction", "neodymium magnets", "uranyl", "Frost diagram", "uranium hexafluoride", "enrichment", "fission", "plutonium", "americium", "镧系元素", "锕系元素", "稀土", "镧系收缩", "铀酰离子", "核燃料"],
-          "updated": "2026-12-23"
+          "updated": "2026-12-28",
+          "notebook": true
         },
         {
           "file": "unit20-solid-state.html",
@@ -444,7 +447,8 @@ window.CATALOG = {
           "covers": "Weller chapter 25: making solids, solid solutions, alloys and Zintl phases, shear planes, 3d monoxides, corundum, spinels, rhenium trioxide, perovskites and layered cuprates, glasses, nitrides and fluorides, layered sulfides and intercalation, fullerides, one-dimensional metals and molecular magnets, with problems in exam style.",
           "zh": "Weller 第 25 章：固体的制备、固溶体、合金和 Zintl 相、剪切面、3d 金属的一氧化物、刚玉、尖晶石、三氧化铼、钙钛矿和层状铜酸盐、玻璃、氮化物和氟化物、层状硫化物和插层、富勒烯化物、一维金属和分子磁体，附考试风格的题。",
           "topics": ["solid-state synthesis", "chemical vapour transport", "hydrothermal synthesis", "solid solution", "alloy", "Zintl phase", "shear plane", "nonstoichiometry", "monoxides", "hopping", "antiferromagnetism", "corundum", "spinel", "rhenium trioxide", "tungsten bronze", "perovskite", "barium titanate", "ferroelectric", "piezoelectric", "cuprate", "glass", "Zachariasen", "nitride", "oxide-nitride", "intercalation", "Chevrel phase", "fulleride", "KCP", "Peierls", "single-molecule magnet", "固体化学", "钙钛矿", "尖晶石", "玻璃", "插层"],
-          "updated": "2026-12-23"
+          "updated": "2026-12-28",
+          "notebook": true
         },
         {
           "file": "unit21-life-and-medicine.html",
@@ -452,7 +456,8 @@ window.CATALOG = {
           "covers": "Weller chapters 26 and 32: ions across membranes, calcium signals, the ligands of proteins, iron uptake, hemoglobin, cytochromes, iron–sulfur clusters and blue copper, zinc enzymes, cytochrome P450, photosynthesis, vitamin B_{12}, hydrogenase and nitrogenase, and inorganic medicines from cisplatin to MRI, malaria, antiviral complexes and nanoparticles, with problems in exam style.",
           "zh": "Weller 第 26 和 32 章：跨膜的离子、钙信号、蛋白质的配体、铁的吸收、血红蛋白、细胞色素、铁硫簇和蓝铜、锌酶、细胞色素 P450、光合作用、维生素 B_{12}、氢化酶和固氮酶，以及从顺铂到 MRI、疟疾、抗病毒配合物和纳米颗粒的无机药物，附考试风格的题。",
           "topics": ["bioinorganic chemistry", "ion channel", "sodium pump", "calmodulin", "siderophore", "transferrin", "ferritin", "myoglobin", "hemoglobin", "cooperativity", "hemocyanin", "cytochrome", "iron–sulfur cluster", "blue copper", "carbonic anhydrase", "carboxypeptidase", "cytochrome P450", "compound I", "cytochrome c oxidase", "oxygen-evolving complex", "cobalamin", "hydrogenase", "nitrogenase", "FeMoco", "molybdenum enzymes", "zinc finger", "cisplatin", "gold drugs", "MRI contrast agent", "technetium", "chelation therapy", "malaria", "hemozoin", "ferroquine", "antiviral", "directed evolution", "drug delivery", "生物无机化学", "血红蛋白", "铁硫簇", "固氮酶", "顺铂"],
-          "updated": "2026-12-24"
+          "updated": "2026-12-28",
+          "notebook": true
         },
         {
           "file": "unit22-catalysis-green.html",
@@ -460,7 +465,8 @@ window.CATALOG = {
           "covers": "Weller chapters 27 and 31: the twelve principles, E-factor and atom economy, hazard and risk, alkene metathesis, asymmetric hydrogenation, hydroformylation, Wacker and Sharpless oxidation, palladium couplings, carbonylation, solid catalysts, ammonia, sulfuric acid and Fischer–Tropsch, the catalytic converter, zeolites and polymerization, with problems in exam style.",
           "zh": "Weller 第 27 和 31 章：十二条原则、E 因子和原子经济性、危害和风险、烯烃复分解、不对称氢化、氢甲酰化、Wacker 氧化和 Sharpless 氧化、钯偶联、羰基化、固体催化剂、氨、硫酸和 Fischer–Tropsch、汽车催化转化器、沸石和聚合，附考试风格的题。",
           "topics": ["green chemistry", "E-factor", "atom economy", "hazard", "risk", "supercritical CO2", "ionic liquid", "catalyst", "turnover frequency", "metathesis", "Grubbs", "hydrogenation", "enantiomeric excess", "hydroformylation", "Wacker process", "Sharpless epoxidation", "Heck", "Suzuki", "Monsanto process", "Cativa", "heterogeneous catalysis", "chemisorption", "volcano plot", "Haber–Bosch", "contact process", "Fischer–Tropsch", "catalytic converter", "zeolite", "shape selectivity", "Ziegler–Natta", "metallocene", "tacticity", "绿色化学", "催化", "原子经济性", "沸石", "聚合"],
-          "updated": "2026-12-23"
+          "updated": "2026-12-28",
+          "notebook": true
         },
         {
           "file": "unit23-nano-and-porous.html",
@@ -468,7 +474,8 @@ window.CATALOG = {
           "covers": "Weller chapters 28 and 29 (with 25.16 and 25.17): surface and size, nucleation and growth, gold and silver particles, quantum dots, plasmons, nanotubes, graphene, quantum wells, mesoporous silica and composites, zeolites and clays, metal–organic frameworks, isotherms, gas storage and carbon capture, with problems in exam style.",
           "zh": "Weller 第 28 和 29 章（加 25.16 和 25.17）：表面和大小、成核和生长、金和银的颗粒、量子点、等离激元、纳米管、石墨烯、量子阱、介孔二氧化硅和复合材料、沸石和黏土、金属有机框架、等温线、储气和碳捕集，附考试风格的题。",
           "topics": ["nanoparticle", "surface-to-volume ratio", "nucleation", "Ostwald ripening", "capping agent", "core–shell", "quantum dot", "quantum confinement", "plasmon", "carbon nanotube", "graphene", "quantum well", "superlattice", "mesoporous silica", "MCM-41", "zeolite", "Löwenstein rule", "structure-directing agent", "ion exchange", "molecular sieve", "clay", "titanosilicate", "ETS-10", "MOF", "MOF-5", "HKUST-1", "ZIF-8", "UiO-66", "COF", "HOF", "isotherm", "working capacity", "carbon capture", "纳米材料", "量子点", "石墨烯", "沸石", "金属有机框架", "吸附"],
-          "updated": "2026-12-24"
+          "updated": "2026-12-24",
+          "notebook": true
         },
         {
           "file": "unit24-energy.html",
@@ -476,7 +483,8 @@ window.CATALOG = {
           "covers": "Weller chapter 30 (with 25.7, 25.8 and 25.15): pigments, transparent conductors, phosphors and LEDs, solar cells, photocatalytic water splitting, thermoelectrics, ion conductors and fuel cells, permanent magnets, magnetoresistance, superconductors, lithium and sodium batteries, and hydrogen storage, with problems in exam style.",
           "zh": "Weller 第 30 章（加 25.7、25.8 和 25.15）：颜料、透明导体、荧光粉和 LED、太阳能电池、光催化分解水、热电材料、离子导体和燃料电池、永磁体、磁电阻、超导体、锂电池和钠电池，以及储氢，附考试风格的题。",
           "topics": ["pigment", "band gap", "charge transfer", "phosphor", "LED", "indium tin oxide", "solar cell", "p–n junction", "direct band gap", "perovskite solar cell", "photocatalyst", "water splitting", "Z-scheme", "thermoelectric", "ion conductor", "YSZ", "solid oxide fuel cell", "ferrite", "permanent magnet", "Nd2Fe14B", "magnetoresistance", "double exchange", "superconductor", "YBCO", "Meissner effect", "lithium-ion battery", "LiCoO2", "LiFePO4", "sodium-ion battery", "hydrogen storage", "MgH2", "NaAlH4", "能源材料", "太阳能电池", "超导体", "锂离子电池", "储氢"],
-          "updated": "2026-12-23"
+          "updated": "2026-12-28",
+          "notebook": true
         }
       ]
     },
@@ -495,7 +503,8 @@ window.CATALOG = {
           "covers": "Lectures 1–3: what a solution is, slope fields, equilibria, separation of variables, the logistic equation and harvesting, the integrating factor, and mixing problems.",
           "zh": "第 1–3 讲：什么是解、斜率场、平衡解、分离变量、逻辑斯谛方程和捕捞、积分因子，以及混合问题。",
           "topics": ["differential equations", "slope field", "equilibrium", "stability", "separation of variables", "logistic equation", "partial fractions", "integrating factor", "mixing problem", "微分方程", "斜率场", "平衡解", "分离变量", "积分因子"],
-          "updated": "2026-12-23"
+          "updated": "2026-12-28",
+          "notebook": true
         },
         {
           "file": "unit2-systems.html",
@@ -503,7 +512,8 @@ window.CATALOG = {
           "covers": "Lectures 4–6: linearity, systems with a 2×2 matrix, constant forcing, complex and repeated eigenvalues, and the phase portraits: node, saddle, spiral and center.",
           "zh": "第 4–6 讲：线性、2×2 矩阵的方程组、常数外力、复特征值和重特征值，以及各种相图：结点、鞍点、螺旋点和中心。",
           "topics": ["linearity", "superposition", "systems of ODEs", "eigenvalues", "eigenvectors", "complex eigenvalues", "repeated eigenvalues", "phase portrait", "node", "saddle", "spiral", "center", "方程组", "特征值", "特征向量", "相图"],
-          "updated": "2026-12-24"
+          "updated": "2026-12-24",
+          "notebook": true
         },
         {
           "file": "unit3-second-order.html",
@@ -511,7 +521,8 @@ window.CATALOG = {
           "covers": "Lectures 7–10: the characteristic equation, the Wronskian, simple harmonic motion, amplitude and phase, damping, undetermined coefficients, superposition and resonance.",
           "zh": "第 7–10 讲：特征方程、朗斯基行列式、简谐运动、振幅和相位、阻尼、待定系数法、叠加和共振。",
           "topics": ["second-order equations", "characteristic equation", "Wronskian", "harmonic motion", "amplitude and phase", "damping", "undetermined coefficients", "superposition", "resonance", "beats", "pendulum", "二阶方程", "简谐运动", "阻尼", "待定系数法", "共振"],
-          "updated": "2026-12-24"
+          "updated": "2026-12-24",
+          "notebook": true
         },
         {
           "file": "unit4-variation-and-series.html",
@@ -519,7 +530,8 @@ window.CATALOG = {
           "covers": "Lectures 11–13: variation of parameters, Euler equations, a first look at Green's functions, power series and recursions, the Airy and Legendre equations.",
           "zh": "第 11–13 讲：参数变易法、欧拉方程、初看格林函数、幂级数和递推、艾里方程和勒让德方程。",
           "topics": ["variation of parameters", "Wronskian", "Euler equation", "power series", "recursion", "reindexing", "Airy equation", "Legendre polynomials", "Hermite equation", "参数变易法", "欧拉方程", "幂级数", "递推", "勒让德"],
-          "updated": "2026-12-24"
+          "updated": "2026-12-28",
+          "notebook": true
         },
         {
           "file": "unit5-fourier-series-heat-wave.html",
@@ -527,7 +539,8 @@ window.CATALOG = {
           "covers": "Lectures 14–18: separation of variables, the heat equation with fixed, insulated and nonzero ends, Fourier series and convergence, sine and cosine series, the wave equation, and complex Fourier series.",
           "zh": "第 14–18 讲：分离变量，两端固定、绝热或不为 0 的热方程，傅里叶级数和它的收敛，正弦级数和余弦级数，波动方程，以及复傅里叶级数。",
           "topics": ["heat equation", "separation of variables", "boundary conditions", "steady state", "Fourier series", "orthogonality", "even and odd functions", "sine series", "cosine series", "wave equation", "standing waves", "complex Fourier series", "热方程", "分离变量法", "傅里叶级数", "波动方程", "稳态"],
-          "updated": "2026-12-24"
+          "updated": "2026-12-24",
+          "notebook": true
         },
         {
           "file": "unit6-fourier-transform.html",
@@ -535,7 +548,8 @@ window.CATALOG = {
           "covers": "Lectures 19–21: the Fourier transform and its rules, the delta function, convolution, Gaussians, d'Alembert's formula for waves, and the heat kernel.",
           "zh": "第 19–21 讲：傅里叶变换和它的规则、δ 函数、卷积、高斯函数、波的达朗贝尔公式，以及热核。",
           "topics": ["Fourier transform", "inverse transform", "delta function", "shift rule", "convolution", "Gaussian", "d'Alembert", "traveling waves", "heat kernel", "Poisson kernel", "傅里叶变换", "δ 函数", "卷积", "高斯函数", "达朗贝尔公式", "热核"],
-          "updated": "2026-12-23"
+          "updated": "2026-12-23",
+          "notebook": true
         },
         {
           "file": "unit7-laplace-green.html",
@@ -543,7 +557,8 @@ window.CATALOG = {
           "covers": "Lectures 22–25: the Laplace transform and its rules, initial value problems, partial fractions, step functions, impulses, Green's functions and convolution.",
           "zh": "第 22–25 讲：拉普拉斯变换和它的规则、初值问题、部分分式、阶跃函数、冲激、格林函数和卷积。",
           "topics": ["Laplace transform", "initial value problems", "partial fractions", "s-shift", "Heaviside step function", "delta function", "impulse response", "Green's functions", "convolution", "拉普拉斯变换", "部分分式", "阶跃函数", "冲激响应", "格林函数", "卷积"],
-          "updated": "2026-12-24"
+          "updated": "2026-12-24",
+          "notebook": true
         },
         {
           "file": "final-review.html",
@@ -586,7 +601,8 @@ window.CATALOG = {
           "covers": "The potential energy surface, four families of methods, hartree and kcal/mol, chemical accuracy, charge and multiplicity, input and output files, and water from start to finish.",
           "zh": "势能面、四类方法、hartree 和 kcal/mol、化学精度、电荷和多重度、输入和输出文件，以及从头到尾算一个水分子。",
           "topics": ["potential energy surface", "hartree", "chemical accuracy", "error cancellation", "input file", "charge and multiplicity", "functional", "basis set", "SCF", "geometry optimization", "势能面", "多重度"],
-          "updated": "2026-12-23"
+          "updated": "2026-12-28",
+          "notebook": true
         },
         {
           "file": "unit2-quantum-mechanics.html",

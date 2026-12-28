@@ -1,0 +1,439 @@
+// The Chinese of math-185/notebook-unit4-variation-and-series.html: a text of the note, and below it its Chinese. See AGENTS.md, “English and Chinese”.
+
+Math 185 · Notebook · Lectures 11–13
+= Math 185 · 手写笔记 · 第 11–13 讲
+
+Unit 4: Variation of Parameters and Power Series
+= 第 4 单元：参数变易法和幂级数
+
+Variation of parameters finds \(y_p\) for any continuous force, once two homogeneous solutions are known. Power series solve equations whose coefficients change with \(x\), even where the solution has no name.
+= 只要知道两个齐次解，参数变易法对任何连续的外力都能求出 \(y_p\)。幂级数用来解系数随 \(x\) 变化的方程，哪怕解是一个没有名字的函数。
+
+// ---------- Variation of parameters and Euler equations ----------
+
+Variation of parameters and Euler equations
+= 参数变易法和欧拉方程
+
+Lecture 11 · 参数变易法
+= 第 11 讲
+
+Which method for which equation?
+= 什么方程用什么方法？
+
+Linear → add simple solutions, then fit the conditions. \(y_h\): homogeneous, \(y_p\): particular, \(f\): force
+= 线性 → 把简单的解加起来，再用条件定常数。\(y_h\)：齐次解，\(y_p\)：特解，\(f\)：外力
+
+Find
+= 求
+
+Method
+= 方法
+
+Works for
+= 适用于
+
+Constant coefficients
+= 常系数
+
+Euler equations
+= 欧拉方程
+
+Power series
+= 幂级数
+
+Other coefficients that vary
+= 其他变系数
+
+Undetermined coefficients
+= 待定系数法
+
+Constant coefficients; \(f\) from polynomials, \(e^{kt}\), \(\cos\), \(\sin\) (sums, products)
+= 常系数；\(f\) 由多项式、\(e^{kt}\)、\(\cos\)、\(\sin\) 相加、相乘而成
+
+Variation of parameters
+= 参数变易法
+
+Any continuous \(f\), if \(y_1,y_2\) are known
+= 任何连续的 \(f\)，只要知道 \(y_1,y_2\)
+
+No guess for \(\sec t\), \(\tan t\), \(\ln t\), \(1/t\), \(e^t/(t+1)\): each derivative brings new functions
+= \(\sec t\)、\(\tan t\)、\(\ln t\)、\(1/t\)、\(e^t/(t+1)\) 猜不出来：每求一次导都出现新的函数
+
+Heat, wave equation (later): \(u=X(x)T(t)\) → two ODEs → boundary keeps \(\sin(n\pi x/L)\) → add all → initial condition gives Fourier coefficients
+= 热方程、波动方程（以后学）：\(u=X(x)T(t)\) → 两个常微分方程 → 边界条件只留下 \(\sin(n\pi x/L)\) → 全部相加 → 初始条件定出傅里叶系数
+
+There \(X''=\lambda X\): \(\lambda>0\), \(=0\), \(<0\) = real, repeated, complex roots
+= 其中 \(X''=\lambda X\)：\(\lambda>0\)、\(=0\)、\(<0\) 对应实根、重根、复根
+
+How do complex exponentials help?
+= 复指数有什么用？
+
+\(\cos\theta=\mathrm{Re}\,e^{i\theta}\), \(\sin\theta=\mathrm{Im}\,e^{i\theta}\). \(e^{cx}\) is easy: derivative \(\times c\), integral \(\div c\) (\(c\ne0\), also complex)
+= \(\cos\theta=\mathrm{Re}\,e^{i\theta}\)，\(\sin\theta=\mathrm{Im}\,e^{i\theta}\)。\(e^{cx}\) 很好算：求导 \(\times c\)，积分 \(\div c\)（\(c\ne0\)，复数也行）
+
+So \(e^{ax}\sin nx=\mathrm{Im}\,e^{(a+in)x}\) integrates in one step
+= 所以 \(e^{ax}\sin nx=\mathrm{Im}\,e^{(a+in)x}\) 一步就能积出来
+
+Clear \(i\) below: \(1/i=-i\), \(1/(a+ib)=(a-ib)/(a^2+b^2)\)
+= 去掉分母里的 \(i\)：\(1/i=-i\)，\(1/(a+ib)=(a-ib)/(a^2+b^2)\)
+
+\(y''+9y=\sin3t+160e^{-2t}\cos t\), one \(y_p\) for each piece
+= \(y''+9y=\sin3t+160e^{-2t}\cos t\)，每一块求一个 \(y_p\)
+
+\(e^{3it}\): \(3i\) is a root of \(r^2+9\) → guess \(Ate^{3it}\) → \(6iA=1\), \(A=-\frac i6\) → Im: \(-\frac16t\cos3t\)
+= \(e^{3it}\)：\(3i\) 是 \(r^2+9\) 的根 → 猜 \(Ate^{3it}\) → \(6iA=1\)，\(A=-\frac i6\) → 取虚部 Im：\(-\frac16t\cos3t\)
+
+\(e^{(-2+i)t}\): no root → divide by \((-2+i)^2+9=12-4i\): \(160/(12-4i)=12+4i\) → Re: \(e^{-2t}(12\cos t-4\sin t)\)
+= \(e^{(-2+i)t}\)：不是根 → 除以 \((-2+i)^2+9=12-4i\)：\(160/(12-4i)=12+4i\) → 取实部 Re：\(e^{-2t}(12\cos t-4\sin t)\)
+
+\(y_p\) = sum of both (lecture notes p. 54 misprint \(e^{2t}\) in the last term)
+= \(y_p\) = 两者之和（讲义第 54 页最后一项误印成 \(e^{2t}\)）
+
+How do varying constants give \(y_p\)?
+= 让常数变起来，怎么得到 \(y_p\)？
+
+\(y''+a(t)y'+b(t)y=f(t)\); \(y_1,y_2\) solve it for \(f=0\)
+= \(y''+a(t)y'+b(t)y=f(t)\)；\(y_1,y_2\) 是 \(f=0\) 时的解
+
+**Variation of parameters**: try \(y_p=c_1(t)\,y_1+c_2(t)\,y_2\), functions instead of constants
+= **参数变易法**（variation of parameters）：设 \(y_p=c_1(t)\,y_1+c_2(t)\,y_2\)，把常数换成函数
+
+Two unknowns, one equation → one condition is free. Choose \(c_1'y_1+c_2'y_2=0\)
+= 两个未知函数，一个方程 → 可以自由加一个条件。选 \(c_1'y_1+c_2'y_2=0\)
+
+So \(y_p'=c_1y_1'+c_2y_2'\), as with constants → no \(c''\) in \(y_p''=c_1y_1''+c_2y_2''+c_1'y_1'+c_2'y_2'\)
+= 于是 \(y_p'=c_1y_1'+c_2y_2'\)，和常数时一样 → \(y_p''=c_1y_1''+c_2y_2''+c_1'y_1'+c_2'y_2'\) 里没有 \(c''\)
+
+Plug in: \(c_1(y_1''+ay_1'+by_1)=0\), same for \(c_2\) → left over \(c_1'y_1'+c_2'y_2'=f\)
+= 代入：\(c_1(y_1''+ay_1'+by_1)=0\)，\(c_2\) 也一样 → 只剩 \(c_1'y_1'+c_2'y_2'=f\)
+
+Solve 2 and 4 for \(c_1',c_2'\). Determinant \(W\) (**Wronskian**) \(\ne0\), since \(y_1,y_2\) are independent
+= 由第 2、4 步解出 \(c_1',c_2'\)。行列式 \(W\)（**朗斯基行列式**，Wronskian）\(\ne0\)，因为 \(y_1,y_2\) 线性无关
+
+What are the steps?
+= 步骤是什么？
+
+Standard form: coefficient of \(y''\) is 1. Only then read off \(f\)
+= 标准形式：\(y''\) 的系数是 1。这时才读出 \(f\)
+
+Find \(y_1\), \(y_2\), then \(W\)
+= 求 \(y_1\)、\(y_2\)，再算 \(W\)
+
+Integrate \(c_1'\), \(c_2'\). No \(+C\): it would only add homogeneous terms
+= 积分 \(c_1'\)、\(c_2'\)。不用 \(+C\)：它只会多出齐次解
+
+\(y_p=c_1y_1+c_2y_2\), drop multiples of \(y_1,y_2\)
+= \(y_p=c_1y_1+c_2y_2\)，删掉 \(y_1,y_2\) 的倍数
+
+\(r=1\) twice: \(y_1=e^t\), \(y_2=te^t\), \(W=e^{2t}\)
+= \(r=1\) 是重根：\(y_1=e^t\)，\(y_2=te^t\)，\(W=e^{2t}\)
+
+\(c_1'=-t/(t+1)=-1+1/(t+1)\) → \(c_1=-t+\ln|t+1|\); \(c_2'=1/(t+1)\) → \(c_2=\ln|t+1|\)
+= \(c_1'=-t/(t+1)=-1+1/(t+1)\) → \(c_1=-t+\ln|t+1|\)；\(c_2'=1/(t+1)\) → \(c_2=\ln|t+1|\)
+
+Drop \(-te^t\): \(y=(1+t)e^t\ln|t+1|+C_1e^t+C_2te^t\)
+= 删掉 \(-te^t\)：\(y=(1+t)e^t\ln|t+1|+C_1e^t+C_2te^t\)
+
+Force → ∞: does \(y\) blow up too?
+= 外力 → ∞，\(y\) 也会吗？
+
+Not always: \(y''+y=\sec t\) on \((-\frac\pi2,\frac\pi2)\)
+= 不一定：\(y''+y=\sec t\)，区间 \((-\frac\pi2,\frac\pi2)\)
+
+\(c_1'=-\tan t\) → \(c_1=\ln(\cos t)\), as \(\cos t>0\) here; \(c_2'=1\) → \(c_2=t\)
+= \(c_1'=-\tan t\) → \(c_1=\ln(\cos t)\)，因为这里 \(\cos t>0\)；\(c_2'=1\) → \(c_2=t\)
+
+With \(y(0)=1\), \(y'(0)=0\): \(y=\cos t+y_p\). At the ends \(\cos t\ln(\cos t)\to0\), \(t\sin t\to\frac\pi2\) → bounded
+= 取 \(y(0)=1\)，\(y'(0)=0\)：\(y=\cos t+y_p\)。在两端 \(\cos t\ln(\cos t)\to0\)，\(t\sin t\to\frac\pi2\) → 有界
+
+How do I solve an Euler equation?
+= 欧拉方程怎么解？
+
+**Euler equation**: \(t^2y''+aty'+by=0\), \(t>0\). Power of \(t\) = order of derivative → with \(y=t^r\) every term is a multiple of \(t^r\)
+= **欧拉方程**（Euler equation）：\(t^2y''+aty'+by=0\)，\(t>0\)。\(t\) 的次数 = 导数的阶数 → 设 \(y=t^r\)，每一项都是 \(t^r\) 的倍数
+
+Roots
+= 根
+
+Solutions
+= 解
+
+\(r\) twice
+= \(r\) 重根
+
+Euler, in <tspan font-style="italic">t</tspan>
+= 欧拉方程，变量 <tspan font-style="italic">t</tspan>
+
+Constant coefficients, in <tspan font-style="italic">x</tspan>
+= 常系数方程，变量 <tspan font-style="italic">x</tspan>
+
+back
+= 换回来
+
+Divide by \(t^2\): \(f=1/t\)
+= 除以 \(t^2\)：\(f=1/t\)
+
+\(y=-\frac t4+C_1/t+C_2t^3\). Check: \(\frac t4+\frac{3t}4=t\)
+= \(y=-\frac t4+C_1/t+C_2t^3\)。检验：\(\frac t4+\frac{3t}4=t\)
+
+Force is itself a homogeneous solution → a \(\ln t\) appears, like resonance: \(t^2y''+ty'-y=t\) → \(y_p=\frac12t\ln t\)
+= 外力本身就是齐次解 → 会出现 \(\ln t\)，和共振一样：\(t^2y''+ty'-y=t\) → \(y_p=\frac12t\ln t\)
+
+What is a Green's function?
+= 格林函数是什么？
+
+Both integrals from \(t_0\) to \(t\), written as one: \[y_p(t)=\int_{t_0}^tG(t,s)\,f(s)\,ds\]
+= 两个积分都从 \(t_0\) 到 \(t\)，合写成一个：\[y_p(t)=\int_{t_0}^tG(t,s)\,f(s)\,ds\]
+
+**Green's function**: \(G(t,s)=\frac{y_1(s)\,y_2(t)-y_1(t)\,y_2(s)}{W(s)}\)
+= **格林函数**（Green's function）：\(G(t,s)=\frac{y_1(s)\,y_2(t)-y_1(t)\,y_2(s)}{W(s)}\)
+
+Depends on the equation, not on \(f\): one \(G\) for every force
+= 只由方程决定，与 \(f\) 无关：一个 \(G\) 对付所有外力
+
+Don't mix up
+= 别弄混
+
+Euler: \(r(r-1)\), not \(r^2\)
+= 欧拉方程：是 \(r(r-1)\)，不是 \(r^2\)
+
+\(c_1'\) has the minus sign and the *other* solution \(y_2\)
+= \(c_1'\) 带负号，用的是另一个解 \(y_2\)
+
+Force \(\sin\) → imaginary part, \(\cos\) → real part
+= 外力是 \(\sin\) → 取虚部，是 \(\cos\) → 取实部
+
+Two homogeneous solutions and two integrals give \(y_p\) for any continuous force; for Euler equations, try \(t^r\).
+= 两个齐次解加两个积分，任何连续的外力都能求出 \(y_p\)；欧拉方程的齐次解，设 \(t^r\) 来求。
+
+// ---------- Solutions as power series ----------
+
+Solutions as power series
+= 写成幂级数的解
+
+Lecture 12 · 幂级数解
+= 第 12 讲
+
+Euler equation with a force: all steps?
+= 欧拉方程加外力：完整的步骤？
+
+Euler: \(r^2-4=0\) → \(y_1=t^{-2}\), \(y_2=t^2\), \(W=4/t\). Standard form: \(f=16\ln t\)
+= 欧拉方程：\(r^2-4=0\) → \(y_1=t^{-2}\)，\(y_2=t^2\)，\(W=4/t\)。标准形式：\(f=16\ln t\)
+
+\(c_1'=-4t^3\ln t\) → by parts \(c_1=-t^4\ln t+\frac{t^4}4\)
+= \(c_1'=-4t^3\ln t\) → 分部积分 \(c_1=-t^4\ln t+\frac{t^4}4\)
+
+\(c_2'=4\ln t/t\) → \(c_2=2(\ln t)^2\) (p. 59 of the lecture notes misprints this integrand)
+= \(c_2'=4\ln t/t\) → \(c_2=2(\ln t)^2\)（讲义第 59 页这个被积函数印错了）
+
+Drop \(\frac{t^2}4\): \(y_p=2t^2(\ln t)^2-t^2\ln t\)
+= 删掉 \(\frac{t^2}4\)：\(y_p=2t^2(\ln t)^2-t^2\ln t\)
+
+Green's function: \(G(t,s)=\frac{t^2}{4s}-\frac{s^3}{4t^2}\)
+= 格林函数：\(G(t,s)=\frac{t^2}{4s}-\frac{s^3}{4t^2}\)
+
+How can a series solve an ODE?
+= 级数怎么能解微分方程？
+
+For coefficients that depend on \(x\), not Euler. Assume \(y=\sum_{n\ge0}a_nx^n\), the \(a_n\) unknown
+= 用于系数含 \(x\)、又不是欧拉方程的情况。设 \(y=\sum_{n\ge0}a_nx^n\)，\(a_n\) 未知
+
+A power series is 0 for all \(x\) \(\Leftrightarrow\) every coefficient is 0
+= 幂级数对所有 \(x\) 都为 0 \(\Leftrightarrow\) 每个系数都是 0
+
+So one equation for each \(x^n\) → **recursion**: later \(a_n\) from earlier ones
+= 所以每个 \(x^n\) 有一个方程 → **递推公式**（recursion）：由前面的 \(a_n\) 算后面的
+
+\(a_0=y(0)\), \(a_1=y'(0)\) stay free = the two constants
+= \(a_0=y(0)\)、\(a_1=y'(0)\) 保持任意 = 两个任意常数
+
+How does every sum get \(x^n\)?
+= 怎样把每个求和都化成 \(x^n\)？
+
+\(y''=\sum_{n\ge2}n(n-1)a_nx^{n-2}\): replace \(n\) by \(n+2\) everywhere, start 2 lower
+= \(y''=\sum_{n\ge2}n(n-1)a_nx^{n-2}\)：所有 \(n\) 换成 \(n+2\)，起点减 2
+
+\(xy=\sum_{n\ge0}a_nx^{n+1}\): \(n\) by \(n-1\), start 1 higher
+= \(xy=\sum_{n\ge0}a_nx^{n+1}\)：\(n\) 换成 \(n-1\)，起点加 1
+
+Term
+= 项
+
+Coefficient of \(x^n\)
+= \(x^n\) 的系数
+
+Starts at
+= 起点
+
+Convert every term with the table
+= 用表格转换每一项
+
+A sum starts later? Write the \(x^0\) (and \(x^1\)) equation separately
+= 有求和起点更晚？单独写 \(x^0\)（和 \(x^1\)）的方程
+
+Coefficient of \(x^n\) = 0, solve for the highest index
+= \(x^n\) 的系数 = 0，解出下标最大的那个
+
+Compute several \(a_n\) from \(a_0\), \(a_1\)
+= 从 \(a_0\)、\(a_1\) 算出几个 \(a_n\)
+
+Group: \(y=a_0y_1+a_1y_2\). \(y_1\): \((a_0,a_1)=(1,0)\), \(y_2\): \((0,1)\). Name them if you can
+= 分组：\(y=a_0y_1+a_1y_2\)。\(y_1\)：\((a_0,a_1)=(1,0)\)，\(y_2\)：\((0,1)\)。能认出函数就写出名字
+
+What if the recursion jumps by 2?
+= 递推一次跳 2 会怎样？
+
+Two separate chains; \(k\) steps multiply to
+= 两条互不相关的链；走 \(k\) 步连乘得
+
+\(y=a_0\cos3x+\frac{a_1}3\sin3x\), as from \(r=\pm3i\)
+= \(y=a_0\cos3x+\frac{a_1}3\sin3x\)，与 \(r=\pm3i\) 的结果一致
+
+Converges for all \(x\); more terms fit further from 0
+= 对所有 \(x\) 收敛；项数越多，离 0 越远也吻合
+
+4 terms
+= 4 项
+
+9 terms
+= 9 项
+
+And with three terms in it?
+= 递推里有三项呢？
+
+\(a_0\) and \(a_1\) both feed all later ones → no chains
+= \(a_0\) 和 \(a_1\) 都影响后面所有系数 → 不分链
+
+Which function is it?
+= 这是哪个函数？
+
+Coefficients
+= 系数
+
+Function
+= 函数
+
+\((-1)^n/(2n)!\), even powers
+= \((-1)^n/(2n)!\)，偶次幂
+
+\((-1)^n/(2n+1)!\), odd powers
+= \((-1)^n/(2n+1)!\)，奇次幂
+
+\(1/(2n+1)!\), odd powers
+= \(1/(2n+1)!\)，奇次幂
+
+\(\sum x^{2n}/(2^nn!)=e^{x^2/2}\): put \(x^2/2\) into \(e^z\). It solves \(y''-xy'-y=0\), where \(a_{n+2}=a_n/(n+2)\)
+= \(\sum x^{2n}/(2^nn!)=e^{x^2/2}\)：把 \(x^2/2\) 代入 \(e^z\)。它是 \(y''-xy'-y=0\) 的解，递推公式是 \(a_{n+2}=a_n/(n+2)\)
+
+Shift three things together: power, coefficient, start. Check: compare the first two terms
+= 三个地方一起换：指数、系数、起点。检查：对照前两项
+
+\(xy\) really starts at 1. \(xy'\) may start at 0: its first term is 0 anyway
+= \(xy\) 真的从 1 开始。\(xy'\) 可以从 0 写起：首项本来就是 0
+
+“First few terms” asked → stop there, no general formula needed
+= 题目只要“前几项” → 算到那里就停，不用找通项
+
+Put in \(\sum a_nx^n\), set each coefficient to 0, and the recursion builds the solution from \(a_0\) and \(a_1\).
+= 代入 \(\sum a_nx^n\)，令每个系数为 0，递推公式就从 \(a_0\) 和 \(a_1\) 造出解。
+
+// ---------- The Airy and Legendre equations ----------
+
+The Airy and Legendre equations
+= 艾里方程和勒让德方程
+
+Lecture 13 · 艾里方程与勒让德方程
+= 第 13 讲
+
+Same recursion, but \(y(0)=0\)?
+= 递推公式不变，换成 \(y(0)=0\)？
+
+\(y''-6y'+9y=0\), \(a_0=0\), \(a_1=1\): \(a_2=3\), \(a_3=\frac92\) → \(a_n=3^{n-1}/(n-1)!\) for \(n\ge1\)
+= \(y''-6y'+9y=0\)，这次 \(a_0=0\)，\(a_1=1\)：\(a_2=3\)，\(a_3=\frac92\) → \(n\ge1\) 时 \(a_n=3^{n-1}/(n-1)!\)
+
+Take out one \(x\), \(m=n-1\): \(y=x\sum(3x)^m/m!=xe^{3x}\), second solution of the repeated root 3
+= 提出一个 \(x\)，令 \(m=n-1\)：\(y=x\sum(3x)^m/m!=xe^{3x}\)，正是重根 3 的第二个解
+
+Airy \(y''-xy=0\): why is \(a_2=0\)?
+= 艾里方程 \(y''-xy=0\)：为什么 \(a_2=0\)？
+
+**Airy equation**: \(y''\) starts at \(x^0\), \(xy=\sum_{n\ge1}a_{n-1}x^n\) at \(x^1\)
+= **艾里方程**（Airy equation）：\(y''\) 从 \(x^0\) 开始，\(xy=\sum_{n\ge1}a_{n-1}x^n\) 从 \(x^1\) 开始
+
+\(x^0\): only \(y''\) → \(2a_2=0\) → third chain all 0
+= \(x^0\)：只有 \(y''\) → \(2a_2=0\) → 第三条链全是 0
+
+What do its solutions look like?
+= 它的解是什么样子？
+
+\(y=a_0y_1+a_1y_2\). Converges for all \(x\), no elementary function → the series is the answer
+= \(y=a_0y_1+a_1y_2\)。对所有 \(x\) 收敛，但不是初等函数 → 级数本身就是答案
+
+\(x<0\): \(y''=-|x|y\), a spring that stiffens to the left → faster oscillation
+= \(x<0\)：\(y''=-|x|y\)，越往左越硬的弹簧 → 振荡越来越快
+
+\(x>0\): \(y''\) has the sign of \(y\) → growth
+= \(x>0\)：\(y''\) 与 \(y\) 同号 → 增长
+
+\(a_2=0\), \(a_{n+2}=-a_{n-1}/((n+2)(n+1))\) for \(n\ge1\) → graph mirrored, oscillates for \(x>0\)
+= \(a_2=0\)，\(n\ge1\) 时 \(a_{n+2}=-a_{n-1}/((n+2)(n+1))\) → 图像左右对调，\(x>0\) 时振荡
+
+Legendre: which recursion?
+= 勒让德方程：递推是什么？
+
+**Legendre equation**: \((1-x^2)y''-2xy'+k(k+1)y=0\)
+= **勒让德方程**（Legendre equation）：\((1-x^2)y''-2xy'+k(k+1)y=0\)
+
+All four sums start at 0 → one recursion for all \(n\ge0\)
+= 四个求和都从 0 开始 → 一个递推公式对所有 \(n\ge0\) 成立
+
+\(-x^2y''\) and \(-2xy'\) together: \(-[n(n-1)+2n]\,a_n=-n(n+1)\,a_n\)
+= \(-x^2y''\) 和 \(-2xy'\) 合并：\(-[n(n-1)+2n]\,a_n=-n(n+1)\,a_n\)
+
+When does the series stop?
+= 级数什么时候会停？
+
+\(k\) a whole number: at \(n=k\) the bracket is 0 → \(a_{k+2}=a_{k+4}=\cdots=0\) → polynomial of degree \(k\)
+= \(k\) 是非负整数：\(n=k\) 时方括号为 0 → \(a_{k+2}=a_{k+4}=\cdots=0\) → \(k\) 次多项式
+
+The other chain goes on → switch it off: \(k\) even \(a_1=0\), \(k\) odd \(a_0=0\)
+= 另一条链不会停 → 把它关掉：\(k\) 为偶数时令 \(a_1=0\)，\(k\) 为奇数时令 \(a_0=0\)
+
+Polynomial
+= 多项式
+
+\(k=4\), \(k(k+1)=20\)
+= \(k=4\)，\(k(k+1)=20\)
+
+\(a_0=1\), \(a_1=0\) (swapped in lecture notes p. 69): \(a_2=-\frac{20}2=-10\), \(a_4=\frac{6-20}{12}(-10)=\frac{35}3\), \(a_6=0\)
+= \(a_0=1\)，\(a_1=0\)（讲义第 69 页写反了）：\(a_2=-\frac{20}2=-10\)，\(a_4=\frac{6-20}{12}(-10)=\frac{35}3\)，\(a_6=0\)
+
+Same trick, **Hermite equation** \(y''-2xy'+2ky=0\): \(a_{n+2}=2(n-k)a_n/((n+2)(n+1))\); \(k=2\): \(1-2x^2\), \(k=3\): \(x-\frac23x^3\)
+= 同样的办法，**埃尔米特方程**（Hermite equation）\(y''-2xy'+2ky=0\)：\(a_{n+2}=2(n-k)a_n/((n+2)(n+1))\)；\(k=2\)：\(1-2x^2\)，\(k=3\)：\(x-\frac23x^3\)
+
+Plan for any linear second-order equation?
+= 二阶线性方程的总体策略？
+
+\(y''+a(t)y'+b(t)y=f(t)\): find one homogeneous solution: constant coefficients, Euler or series
+= \(y''+a(t)y'+b(t)y=f(t)\)：先求一个齐次解：常系数、欧拉或级数
+
+A second, independent one the same way (or reduction of order, not required)
+= 用同样的办法求第二个线性无关的解（也可以用降阶法，不作要求）
+
+\(y_p\): undetermined coefficients or variation of parameters
+= \(y_p\)：待定系数法或参数变易法
+
+\(y=y_p+C_1y_1+C_2y_2\), then initial values
+= \(y=y_p+C_1y_1+C_2y_2\)，再代初值
+
+Legendre jumps by 2 → two chains, Airy by 3 → three
+= 跳 2（勒让德）→ 两条链，跳 3（艾里）→ 三条
+
+Only the chain with \(a_k\) stops, not the whole series
+= 只有含 \(a_k\) 的链会停，不是整个级数
+
+The table has multiples of the standard Legendre polynomials \(P_k\)
+= 表里的多项式是标准勒让德多项式 \(P_k\) 的常数倍
+
+With \(x\) in the coefficients the series itself can be the answer; for Legendre with whole \(k\) one chain ends as a polynomial.
+= 系数含 \(x\) 时，级数本身就可以是答案；勒让德方程的 \(k\) 是非负整数时，有一条链截断成多项式。
