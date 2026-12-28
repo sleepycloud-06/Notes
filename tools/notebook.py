@@ -169,7 +169,7 @@ def parse(draft):
         raw = re.sub(r"^\s*- (?=[^:|]+ :: )", "", raw)   # a labelled line, such as "Rate :: …", is no item of a list
         line = raw.strip()
         if re.match(r"= ", line):
-            line = re.sub(r"(\*{2,3}[^*].*?\*{2,3})|\*([^*]+)\*", lambda m: m[2] if m[2] and re.search(r"[\u3400-\u9fff]", m[2]) and m[2] not in ("叔", "仲") else m[0], line)   # Chinese words have no italics
+            line = re.sub(r"(\\\(.*?\\\)|\*{2,3}[^*].*?\*{2,3})|\*([^*]+)\*", lambda m: m[2] if m[2] and re.search(r"[\u3400-\u9fff]", m[2]) and m[2] not in ("叔", "仲") else m[0], line)   # Chinese words have no italics. A star in a formula stays
             if last is None:
                 errors.append(f"line {number}: a Chinese line without an English one above it")
                 continue
