@@ -25,7 +25,7 @@ The molecule can turn around its middle bond. Two flat forms keep the p orbitals
 !draw C=CC=C{s-trans, more stable} // s-trans
 !draw C=C1CCCCC1=C{s-cis, fixed by a ring} // s-cis
 
-"s" stands for the *single* bond. In the s-cis form two hydrogens on C1 and C4 bump into each other. So more than 95% of butadiene is s-trans at room temperature (the difference is about 12 kJ/mol). They change into each other billions of times per second, over a barrier of only about 25 kJ/mol. The s-cis form matters all the same: only it can do the Diels–Alder reaction.
+"s" stands for the *single* bond. In the s-cis form two hydrogens on C1 and C4 bump into each other. So more than 95% of butadiene is s-trans at room temperature (the difference is about 12 kJ/mol). They change into each other hundreds of millions of times per second, over a barrier of only about 25 kJ/mol. The s-cis form matters all the same: only it can do the Diels–Alder reaction.
 
 ## How much is conjugation worth? | Solomons 13.7
 Burn or hydrogenate, and compare. Two molecules of 1-butene give off 2 × 127 = 254 kJ/mol. Butadiene has two C=C bonds of the same kind but gives off only 239:

@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="en" data-seal="晶">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chem 201, Unit 1: Atoms and Periodic Trends (notebook)</title>
+<script src="../../assets/theme.js"></script>
+<link rel="stylesheet" href="../../assets/note.css">
+<script src="../../assets/note.js" defer></script>
+</head>
+<body>
+<div class="shell"><main><script type="text/note">
+---
+title: Unit 1: Atoms and Periodic Trends
+kicker: Chem 201 · Notebook · Weller chapters 1 and 9
+lead: An electron is a wave held by the nucleus. How close it gets to the nucleus and how well the others shield it decide size, ionization energy and electronegativity.
+---
+
+# Orbitals and their quantum numbers | Weller 1.1–1.3 · the shapes an electron can have
+
+## What names an orbital?
+- Electron = wave held in place by the nucleus → only certain shapes and energies. Each allowed shape: an **orbital**
+- **Quantum numbers**: n, l, m_l name the orbital, m_s belongs to the electron
+!copy
+| Number | Values | Sets |
+|---|---|---|
+| n, **shell** | 1, 2, 3 … | Size, most of the energy |
+| l, **subshell** | 0 to n − 1: s, p, d, f | Shape |
+| m_l | −l to +l | Direction |
+| m_s | +½ or −½ | Spin up or down |
+- 2l + 1 orbitals in a subshell, 2 electrons in each → blocks 2, 6, 10, 14 columns wide
+- Shell: n^2 orbitals, 2n^2 electrons (n = 4: 16 and 32)
+
+## Energy with only one electron?
+!copy One electron, nuclear charge Z: E = −13.6 eV × Z^2/n^2
+- Depends on n alone. Removing the electron of {He+}: 13.6 × 2^2 = 54.4 eV
+- He atom: only 24.6 eV, because the second electron repels and shields
+### Example: Hydrogen line n = 3 → 1
+- −1.51 − (−13.6) = 12.09 eV leaves as light → λ (nm) = 1240/E (eV) = 1240/12.09 = 102.6 nm, ultraviolet
+- Lines ending at n = 1: all ultraviolet. At n = 2: partly visible (3 → 2: red, 656 nm)
+
+## What do the orbitals look like?
+- s: ball. p: two lobes on one axis (p_x, p_y, p_z)
+- d **along** the axes: d_{z²}, d_{x²−y²}
+- d **between** the axes: d_{xy}, d_{xz}, d_{yz}
+- Ligands sit on the axes → the two groups differ → color, magnetism of the d block
+- Filled and empty lobe = opposite sign of the *wave*
+- Two atoms meet: same sign adds → bond, opposite signs cancel
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="208" viewBox="0 0 360 208" role="img" aria-label="Shapes: s is a ball, p has two lobes, four d orbitals have four lobes, dz2 has two lobes and a ring" font-size="14" fill="var(--ink)">
+<circle cx="42" cy="42" r="20" fill="var(--move)" stroke="var(--move)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="42" y="92" text-anchor="middle">s</text>
+<path d="M132 5L132 78" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M98 42L166 42" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="136" y="11" fill="var(--muted)" font-size="11"><tspan font-style="italic">z</tspan></text>
+<text x="169" y="46" fill="var(--muted)" font-size="11"><tspan font-style="italic">x</tspan></text>
+<path d="M132.0 42.0C119.6 25.0 118.0 13.9 132.0 14.0C146.0 13.9 144.4 25.0 132.0 42.0Z" fill="var(--move)" stroke="var(--move)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M132.0 42.0C144.4 59.0 146.0 70.1 132.0 70.0C118.0 70.1 119.6 59.0 132.0 42.0Z" fill="var(--surface)" stroke="var(--move)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="132" y="92" text-anchor="middle">p<tspan dy="0.28em" font-size="75%">z</tspan></text>
+<path d="M222 5L222 78" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M188 42L256 42" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="226" y="11" fill="var(--muted)" font-size="11"><tspan font-style="italic">z</tspan></text>
+<text x="259" y="46" fill="var(--muted)" font-size="11"><tspan font-style="italic">x</tspan></text>
+<path d="M222.0 42.0C209.2 24.4 207.5 12.9 222.0 13.0C236.5 12.9 234.8 24.4 222.0 42.0Z" fill="var(--move)" stroke="var(--move)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M222.0 42.0C234.8 59.6 236.5 71.1 222.0 71.0C207.5 71.1 209.2 59.6 222.0 42.0Z" fill="var(--move)" stroke="var(--move)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="222" cy="42" rx="17" ry="5" style="fill:var(--surface);stroke:var(--move);stroke-width:1.3"/>
+<text x="222" y="92" text-anchor="middle">d<tspan dy="0.28em" font-size="75%">z²</tspan></text>
+<path d="M312 5L312 78" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M278 42L346 42" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="316" y="11" fill="var(--muted)" font-size="11"><tspan font-style="italic">y</tspan></text>
+<text x="349" y="46" fill="var(--muted)" font-size="11"><tspan font-style="italic">x</tspan></text>
+<path d="M312.0 42.0C329.0 29.6 340.1 28.0 340.0 42.0C340.1 56.0 329.0 54.4 312.0 42.0Z" fill="var(--move)" stroke="var(--move)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M312.0 42.0C299.6 25.0 298.0 13.9 312.0 14.0C326.0 13.9 324.4 25.0 312.0 42.0Z" fill="var(--surface)" stroke="var(--move)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M312.0 42.0C295.0 54.4 283.9 56.0 284.0 42.0C283.9 28.0 295.0 29.6 312.0 42.0Z" fill="var(--move)" stroke="var(--move)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M312.0 42.0C324.4 59.0 326.0 70.1 312.0 70.0C298.0 70.1 299.6 59.0 312.0 42.0Z" fill="var(--surface)" stroke="var(--move)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="312" y="92" text-anchor="middle">d<tspan dy="0.28em" font-size="75%">x²−y²</tspan></text>
+<path d="M87 115L87 188" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M53 152L121 152" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="91" y="121" fill="var(--muted)" font-size="11"><tspan font-style="italic">y</tspan></text>
+<text x="124" y="156" fill="var(--muted)" font-size="11"><tspan font-style="italic">x</tspan></text>
+<path d="M87.0 152.0C90.4 130.5 97.3 121.2 107.5 131.5C117.8 141.7 108.5 148.6 87.0 152.0Z" fill="var(--move)" stroke="var(--move)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M87.0 152.0C65.5 148.6 56.2 141.7 66.5 131.5C76.7 121.2 83.6 130.5 87.0 152.0Z" fill="var(--surface)" stroke="var(--move)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M87.0 152.0C83.6 173.5 76.7 182.8 66.5 172.5C56.2 162.3 65.5 155.4 87.0 152.0Z" fill="var(--move)" stroke="var(--move)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M87.0 152.0C108.5 155.4 117.8 162.3 107.5 172.5C97.3 182.8 90.4 173.5 87.0 152.0Z" fill="var(--surface)" stroke="var(--move)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="87" y="202" text-anchor="middle">d<tspan dy="3.5" font-size="10">xy</tspan></text>
+<path d="M177 115L177 188" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M143 152L211 152" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="181" y="121" fill="var(--muted)" font-size="11"><tspan font-style="italic">z</tspan></text>
+<text x="214" y="156" fill="var(--muted)" font-size="11"><tspan font-style="italic">x</tspan></text>
+<path d="M177.0 152.0C180.4 130.5 187.3 121.2 197.5 131.5C207.8 141.7 198.5 148.6 177.0 152.0Z" fill="var(--move)" stroke="var(--move)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M177.0 152.0C155.5 148.6 146.2 141.7 156.5 131.5C166.7 121.2 173.6 130.5 177.0 152.0Z" fill="var(--surface)" stroke="var(--move)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M177.0 152.0C173.6 173.5 166.7 182.8 156.5 172.5C146.2 162.3 155.5 155.4 177.0 152.0Z" fill="var(--move)" stroke="var(--move)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M177.0 152.0C198.5 155.4 207.8 162.3 197.5 172.5C187.3 182.8 180.4 173.5 177.0 152.0Z" fill="var(--surface)" stroke="var(--move)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="177" y="202" text-anchor="middle">d<tspan dy="3.5" font-size="10">xz</tspan></text>
+<path d="M267 115L267 188" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M233 152L301 152" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="271" y="121" fill="var(--muted)" font-size="11"><tspan font-style="italic">z</tspan></text>
+<text x="304" y="156" fill="var(--muted)" font-size="11"><tspan font-style="italic">y</tspan></text>
+<path d="M267.0 152.0C270.4 130.5 277.3 121.2 287.5 131.5C297.8 141.7 288.5 148.6 267.0 152.0Z" fill="var(--move)" stroke="var(--move)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M267.0 152.0C245.5 148.6 236.2 141.7 246.5 131.5C256.7 121.2 263.6 130.5 267.0 152.0Z" fill="var(--surface)" stroke="var(--move)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M267.0 152.0C263.6 173.5 256.7 182.8 246.5 172.5C236.2 162.3 245.5 155.4 267.0 152.0Z" fill="var(--move)" stroke="var(--move)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M267.0 152.0C288.5 155.4 297.8 162.3 287.5 172.5C277.3 182.8 270.4 173.5 267.0 152.0Z" fill="var(--surface)" stroke="var(--move)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="267" y="202" text-anchor="middle">d<tspan dy="3.5" font-size="10">yz</tspan></text>
+</svg>
+
+## Where is the wave zero?
+- **Node**: surface where the wave is zero. The electron is never found there
+- **Angular nodes** go through the nucleus: planes (d_{z²}: two cones, 54.7° and 125.3° from z)
+- **Radial nodes**: spheres around the nucleus
+- More nodes → wave bends more → higher energy, in molecules too
+
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="146.7" viewBox="0 0 480 176" role="img" aria-label="Cross sections of 3s, 3p and 3d. 3s has two spherical nodes, 3p one spherical node and one plane, 3d two planes" font-size="13.5" fill="var(--ink)"><circle cx="80" cy="76" r="56" fill="var(--move)" stroke="var(--move)" stroke-width="1.5" fill-opacity="0.72"/><circle cx="80" cy="76" r="34" fill="var(--surface)" stroke="var(--move)" stroke-width="1.5"/><circle cx="80" cy="76" r="14" fill="var(--move)" stroke="var(--move)" stroke-width="1.5" fill-opacity="0.72"/><circle cx="80" cy="76" r="45" fill="none" stroke="var(--arrow)" stroke-width="1.4" stroke-dasharray="4 3"/><circle cx="80" cy="76" r="24" fill="none" stroke="var(--arrow)" stroke-width="1.4" stroke-dasharray="4 3"/><text x="80" y="152" text-anchor="middle">3s: 2 radial</text><path d="M194 56C190 10 290 10 286 56C266 38 214 38 194 56Z" fill="var(--move)" stroke="var(--move)" stroke-width="1.5" fill-opacity="0.72" stroke-linejoin="round"/><path d="M240 76C230.7 71.6 227.7 56.4 240 56C252.3 56.4 249.3 71.6 240 76Z" fill="var(--surface)" stroke="var(--move)" stroke-width="1.5" stroke-linejoin="round"/><path d="M194 96C190 142 290 142 286 96C266 114 214 114 194 96Z" fill="var(--surface)" stroke="var(--move)" stroke-width="1.5" stroke-linejoin="round"/><path d="M240 76C249.3 80.4 252.3 95.6 240 96C227.7 95.6 230.7 80.4 240 76Z" fill="var(--move)" stroke="var(--move)" stroke-width="1.5" fill-opacity="0.72" stroke-linejoin="round"/><path d="M178 76L302 76" fill="none" stroke="var(--arrow)" stroke-width="1.4" stroke-dasharray="4 3"/><path d="M190 68C214 44 266 44 290 68M190 84C214 108 266 108 290 84" fill="none" stroke="var(--arrow)" stroke-width="1.4" stroke-dasharray="4 3" stroke-linejoin="round"/><text x="240" y="152" text-anchor="middle">3p: 1 radial, 1 plane</text><path d="M400 76C394.7 51.4 423.2 13.3 443.8 32.2C462.7 52.8 424.6 81.3 400 76Z" fill="var(--move)" stroke="var(--move)" stroke-width="1.5" fill-opacity="0.72" stroke-linejoin="round"/><path d="M400 76C375.4 81.3 337.3 52.8 356.2 32.2C376.8 13.3 405.3 51.4 400 76Z" fill="var(--surface)" stroke="var(--move)" stroke-width="1.5" stroke-linejoin="round"/><path d="M400 76C405.3 100.6 376.8 138.7 356.2 119.8C337.3 99.2 375.4 70.7 400 76Z" fill="var(--move)" stroke="var(--move)" stroke-width="1.5" fill-opacity="0.72" stroke-linejoin="round"/><path d="M400 76C424.6 70.7 462.7 99.2 443.8 119.8C423.2 138.7 394.7 100.6 400 76Z" fill="var(--surface)" stroke="var(--move)" stroke-width="1.5" stroke-linejoin="round"/><path d="M340 76L460 76" fill="none" stroke="var(--arrow)" stroke-width="1.4" stroke-dasharray="4 3"/><path d="M400 16L400 136" fill="none" stroke="var(--arrow)" stroke-width="1.4" stroke-dasharray="4 3"/><text x="400" y="152" text-anchor="middle">3d: 2 planes</text><text x="240" y="172" text-anchor="middle" font-size="12" fill="var(--arrow)">blue dashes: nodes</text></svg>
+
+!copy Angular nodes = l · radial nodes = n − l − 1 · all nodes = n − 1
+### Example: Four lobes, one sign change on the way out
+- Two planes → l = 2. One sphere → n = 1 + 2 + 1 = 4 → 4d
+
+## Why no path for the electron?
+- De Broglie: matter has a wavelength λ = h/(m·v), h = 6.63 × 10^-34 J s
+- Football (0.43 kg, 20 m/s): 8 × 10^-35 m. Electron: about as long as an atom
+- Heisenberg: place and momentum are never both exact, Δx·Δp ≥ h/4π
+- In an atom (Δx = 100 pm) Δv = 5.8 × 10^5 m/s, speed itself about 2 × 10^6 → no path, only chances
+- Wavefunction ψ solves Schrödinger’s equation. ψ^2 = **probability** at a place
+- The wave must fit its space → fixed energies
+### Example: Old picture of H, 2.19 × 10^6 m/s at 52.9 pm
+- λ = 332 pm = 2π × 52.9 pm: one wave fits. Wavelength and energy right, path wrong
+
+## Don't mix up
+- Plus lobe: sign of the wave, not a charge
+- The electron does not jump through a node: the wave fills both lobes at once
+- d_{z²} has two angular nodes like every d orbital
+- No 1p, 2d, 3f: l stops at n − 1
+
+!sum n gives the size, l the shape and the angular nodes. More nodes, more energy.
+
+# How far out the electron is | Weller 1.3–1.4 · radial distribution and penetration
+
+## Where is a 1s electron most likely?
+- At one *point*: at the nucleus
+- At a *distance* r, in any direction: density × area of the sphere (grows as r^2) = **radial distribution function**
+- Starts at zero: a sphere with r = 0 has no area
+- H 1s: falling density and growing sphere balance at a_0, the **Bohr radius**
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="178" viewBox="0 0 320 178" role="img" aria-label="Chance of finding the electron at distance r for hydrogen 1s, 2s and 3s: one, two and three peaks" font-size="14" fill="var(--ink)">
+<text x="294" y="175" fill="var(--muted)" text-anchor="end" font-size="12"><tspan font-style="italic">r</tspan> / <tspan font-style="italic">a</tspan><tspan dy="0.28em" font-size="75%">0</tspan></text>
+<path d="M14 140L298 140" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M304 140L297 143L297 137Z" fill="var(--ink)"/><path d="M14 140L14 24" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 18L17 25L11 25Z" fill="var(--ink)"/><path d="M25.7 140L25.7 144" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="25.7" y="157" fill="var(--muted)" text-anchor="middle" font-size="12.5">1</text><path d="M72.3 140L72.3 144" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="72.3" y="157" fill="var(--muted)" text-anchor="middle" font-size="12.5">5</text><path d="M130.7 140L130.7 144" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="130.7" y="157" fill="var(--muted)" text-anchor="middle" font-size="12.5">10</text><path d="M189 140L189 144" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="189" y="157" fill="var(--muted)" text-anchor="middle" font-size="12.5">15</text><path d="M247.3 140L247.3 144" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="247.3" y="157" fill="var(--muted)" text-anchor="middle" font-size="12.5">20</text>
+<path d="M14 140L16.3 118.9L18.7 83.5L21 54.8L23.3 38.4L25.7 33.6L28 37.3L30.3 46.3L32.7 58L35 70.4L37.3 82.4L39.7 93.3L42 102.7L44.3 110.7L46.7 117.2L49 122.5L51.3 126.6L53.7 129.9L56 132.4L58.3 134.3L60.7 135.8L63 136.9L65.3 137.7L67.7 138.3L70 138.8L72.3 139.1L74.7 139.4L77 139.5L79.3 139.7L81.7 139.8L84 139.8L86.3 139.9L88.7 139.9L91 139.9L93.3 140L95.7 140L98 140L100.3 140L102.7 140L105 140L107.3 140L109.7 140L112 140L114.3 140L116.7 140L119 140L121.3 140L123.7 140L126 140L128.3 140L130.7 140L133 140L135.3 140L137.7 140L140 140L142.3 140L144.7 140L147 140L149.3 140L151.7 140L154 140L156.3 140L158.7 140L161 140L163.3 140L165.7 140L168 140L170.3 140L172.7 140L175 140L177.3 140L179.7 140L182 140L184.3 140L186.7 140L189 140L191.3 140L193.7 140L196 140L198.3 140L200.7 140L203 140L205.3 140L207.7 140L210 140L212.3 140L214.7 140L217 140L219.3 140L221.7 140L224 140L226.3 140L228.7 140L231 140L233.3 140L235.7 140L238 140L240.3 140L242.7 140L245 140L247.3 140L249.7 140L252 140L254.3 140L256.7 140L259 140L261.3 140L263.7 140L266 140L268.3 140L270.7 140L273 140L275.3 140L277.7 140L280 140L282.3 140L284.7 140L287 140L289.3 140L291.7 140L294 140" fill="none" stroke="var(--move)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M14 140L16.3 137.4L18.7 133.3L21 130.5L23.3 129.8L25.7 131L28 133.2L30.3 135.7L32.7 138L35 139.5L37.3 140L39.7 139.5L42 137.9L44.3 135.6L46.7 132.5L49 129L51.3 125.2L53.7 121.4L56 117.7L58.3 114.3L60.7 111.2L63 108.6L65.3 106.4L67.7 104.7L70 103.5L72.3 102.8L74.7 102.5L77 102.6L79.3 103.1L81.7 103.9L84 104.9L86.3 106.2L88.7 107.6L91 109.2L93.3 110.9L95.7 112.6L98 114.3L100.3 116L102.7 117.7L105 119.4L107.3 121L109.7 122.6L112 124L114.3 125.4L116.7 126.7L119 128L121.3 129.1L123.7 130.2L126 131.1L128.3 132L130.7 132.9L133 133.6L135.3 134.3L137.7 134.9L140 135.5L142.3 136L144.7 136.4L147 136.8L149.3 137.2L151.7 137.5L154 137.8L156.3 138.1L158.7 138.3L161 138.5L163.3 138.7L165.7 138.9L168 139L170.3 139.1L172.7 139.2L175 139.3L177.3 139.4L179.7 139.5L182 139.6L184.3 139.6L186.7 139.7L189 139.7L191.3 139.8L193.7 139.8L196 139.8L198.3 139.8L200.7 139.9L203 139.9L205.3 139.9L207.7 139.9L210 139.9L212.3 139.9L214.7 139.9L217 140L219.3 140L221.7 140L224 140L226.3 140L228.7 140L231 140L233.3 140L235.7 140L238 140L240.3 140L242.7 140L245 140L247.3 140L249.7 140L252 140L254.3 140L256.7 140L259 140L261.3 140L263.7 140L266 140L268.3 140L270.7 140L273 140L275.3 140L277.7 140L280 140L282.3 140L284.7 140L287 140L289.3 140L291.7 140L294 140" fill="none" stroke="var(--arrow)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M14 140L16.3 139.2L18.7 138L21 137.2L23.3 137.1L25.7 137.5L28 138.2L30.3 139L32.7 139.6L35 140L37.3 140L39.7 139.6L42 139L44.3 138.1L46.7 137.1L49 136.1L51.3 135L53.7 134.1L56 133.4L58.3 132.8L60.7 132.5L63 132.4L65.3 132.5L67.7 132.8L70 133.3L72.3 134L74.7 134.7L77 135.5L79.3 136.3L81.7 137.1L84 137.9L86.3 138.5L88.7 139.1L91 139.5L93.3 139.8L95.7 140L98 140L100.3 139.8L102.7 139.5L105 139.1L107.3 138.5L109.7 137.8L112 137L114.3 136.1L116.7 135.2L119 134.2L121.3 133.1L123.7 132L126 130.9L128.3 129.8L130.7 128.8L133 127.7L135.3 126.7L137.7 125.8L140 124.9L142.3 124.1L144.7 123.3L147 122.7L149.3 122.1L151.7 121.5L154 121.1L156.3 120.7L158.7 120.5L161 120.2L163.3 120.1L165.7 120.1L168 120.1L170.3 120.1L172.7 120.3L175 120.5L177.3 120.7L179.7 121L182 121.3L184.3 121.7L186.7 122.1L189 122.5L191.3 123L193.7 123.5L196 124L198.3 124.5L200.7 125L203 125.5L205.3 126.1L207.7 126.6L210 127.1L212.3 127.7L214.7 128.2L217 128.7L219.3 129.2L221.7 129.7L224 130.2L226.3 130.7L228.7 131.2L231 131.6L233.3 132L235.7 132.5L238 132.9L240.3 133.3L242.7 133.6L245 134L247.3 134.4L249.7 134.7L252 135L254.3 135.3L256.7 135.6L259 135.9L261.3 136.1L263.7 136.4L266 136.6L268.3 136.8L270.7 137L273 137.2L275.3 137.4L277.7 137.6L280 137.8L282.3 137.9L284.7 138.1L287 138.2L289.3 138.3L291.7 138.4L294 138.6" fill="none" stroke="var(--kaki)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="36.2" y="41.8" fill="var(--move)">1s</text>
+<text x="84" y="98.7" fill="var(--arrow)">2s</text>
+<text x="177.3" y="115.4" fill="var(--kaki)">3s</text>
+<text x="294" y="18" fill="var(--muted)" text-anchor="end" font-size="12">Hydrogen: chance at distance r</text>
+</svg>
+
+!copy 1s peak at r = a_0/Z, with a_0 = 52.9 pm · an orbital has n − l peaks
+- One peak more than radial nodes, the last peak is the largest
+- Why a_0/Z: 1s density falls as e^{−2Zr/a₀}, and the slope of r^2 e^{−2Zr/a₀} is zero there
+
+## What do Z and n do?
+- Larger Z → everything pulled in. Larger n → main peak out, roughly as n^2 → atoms grow down a group
+### Example: 1s of lead, Z = 82
+- 52.9/82 = 0.65 pm (atom: 175 pm) → held so tightly that it moves at over half the speed of light
+- Relativity makes s orbitals of heavy atoms smaller still → part of why gold is yellow and lead prefers +2
+
+## Why is 3s lower than 3d?
+- 3d has the closest *main* peak, but 3s has a small one right at the nucleus, inside the core
+- There almost the full charge acts: **penetration**
+- Short time in a very strong pull lowers the energy more than a long time in a weak one
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="178" viewBox="0 0 320 178" role="img" aria-label="Curves of 3s, 3p and 3d: 3s has a small peak next to the nucleus, 3d has none" font-size="14" fill="var(--ink)">
+<rect x="14" y="30" width="23.8" height="110" fill="var(--muted)" fill-opacity="0.22" stroke="var(--muted)" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="294" y="175" fill="var(--muted)" text-anchor="end" font-size="12"><tspan font-style="italic">r</tspan> / <tspan font-style="italic">a</tspan><tspan dy="0.28em" font-size="75%">0</tspan></text>
+<path d="M14 140L298 140" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M304 140L297 143L297 137Z" fill="var(--ink)"/><path d="M14 140L14 32" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 26L17 33L11 33Z" fill="var(--ink)"/><path d="M84 140L84 144" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="84" y="157" fill="var(--muted)" text-anchor="middle" font-size="12.5">5</text><path d="M154 140L154 144" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="154" y="157" fill="var(--muted)" text-anchor="middle" font-size="12.5">10</text><path d="M224 140L224 144" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="224" y="157" fill="var(--muted)" text-anchor="middle" font-size="12.5">15</text><path d="M294 140L294 144" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="294" y="157" fill="var(--muted)" text-anchor="middle" font-size="12.5">20</text>
+<path d="M14 140L16.3 137.6L18.7 133.2L21 129.6L23.3 127.8L25.7 127.9L28 129.5L30.3 132L32.7 134.7L35 137.2L37.3 139L39.7 139.9L42 139.8L44.3 138.7L46.7 136.7L49 134L51.3 130.7L53.7 127L56 123.3L58.3 119.7L60.7 116.4L63 113.4L65.3 111.1L67.7 109.3L70 108.2L72.3 107.8L74.7 108.1L77 108.9L79.3 110.3L81.7 112.2L84 114.5L86.3 117.1L88.7 119.8L91 122.7L93.3 125.6L95.7 128.4L98 131L100.3 133.3L102.7 135.4L105 137.2L107.3 138.5L109.7 139.4L112 139.9L114.3 140L116.7 139.6L119 138.7L121.3 137.4L123.7 135.7L126 133.7L128.3 131.3L130.7 128.5L133 125.5L135.3 122.3L137.7 118.9L140 115.3L142.3 111.5L144.7 107.7L147 103.9L149.3 100L151.7 96.2L154 92.5L156.3 88.8L158.7 85.2L161 81.8L163.3 78.6L165.7 75.5L168 72.6L170.3 69.9L172.7 67.5L175 65.3L177.3 63.2L179.7 61.5L182 59.9L184.3 58.7L186.7 57.6L189 56.7L191.3 56.1L193.7 55.7L196 55.5L198.3 55.6L200.7 55.8L203 56.1L205.3 56.7L207.7 57.4L210 58.3L212.3 59.3L214.7 60.4L217 61.7L219.3 63L221.7 64.5L224 66L226.3 67.6L228.7 69.3L231 71L233.3 72.8L235.7 74.6L238 76.4L240.3 78.3L242.7 80.2L245 82.1L247.3 84L249.7 85.8L252 87.7L254.3 89.6L256.7 91.4L259 93.2L261.3 95L263.7 96.8L266 98.5L268.3 100.2L270.7 101.9L273 103.5L275.3 105.1L277.7 106.6L280 108.1L282.3 109.6L284.7 111L287 112.3L289.3 113.6L291.7 114.9L294 116.1" fill="none" stroke="var(--move)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M14 140L16.3 140L18.7 139.9L21 139.5L23.3 138.8L25.7 137.5L28 135.7L30.3 133.3L32.7 130.4L35 127.2L37.3 123.9L39.7 120.5L42 117.2L44.3 114.2L46.7 111.6L49 109.4L51.3 107.9L53.7 106.9L56 106.6L58.3 106.9L60.7 107.8L63 109.2L65.3 111.1L67.7 113.4L70 115.9L72.3 118.7L74.7 121.6L77 124.5L79.3 127.3L81.7 130L84 132.5L86.3 134.7L88.7 136.5L91 138L93.3 139.1L95.7 139.8L98 140L100.3 139.8L102.7 139.1L105 138L107.3 136.5L109.7 134.6L112 132.4L114.3 129.8L116.7 126.9L119 123.8L121.3 120.4L123.7 116.9L126 113.3L128.3 109.5L130.7 105.7L133 101.8L135.3 98L137.7 94.2L140 90.5L142.3 86.9L144.7 83.4L147 80.1L149.3 76.9L151.7 73.9L154 71.1L156.3 68.6L158.7 66.2L161 64.1L163.3 62.2L165.7 60.6L168 59.1L170.3 57.9L172.7 57L175 56.2L177.3 55.7L179.7 55.4L182 55.3L184.3 55.4L186.7 55.7L189 56.2L191.3 56.8L193.7 57.6L196 58.5L198.3 59.6L200.7 60.7L203 62L205.3 63.4L207.7 64.9L210 66.5L212.3 68.1L214.7 69.8L217 71.6L219.3 73.4L221.7 75.2L224 77L226.3 78.9L228.7 80.8L231 82.7L233.3 84.6L235.7 86.5L238 88.3L240.3 90.2L242.7 92L245 93.8L247.3 95.6L249.7 97.4L252 99.1L254.3 100.8L256.7 102.4L259 104L261.3 105.6L263.7 107.1L266 108.6L268.3 110L270.7 111.4L273 112.8L275.3 114L277.7 115.3L280 116.5L282.3 117.7L284.7 118.8L287 119.9L289.3 120.9L291.7 121.9L294 122.8" fill="none" stroke="var(--arrow)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M14 140L16.3 140L18.7 140L21 140L23.3 140L25.7 140L28 140L30.3 139.9L32.7 139.8L35 139.7L37.3 139.5L39.7 139.2L42 138.9L44.3 138.3L46.7 137.7L49 136.9L51.3 135.9L53.7 134.7L56 133.3L58.3 131.7L60.7 129.9L63 127.9L65.3 125.7L67.7 123.3L70 120.8L72.3 118L74.7 115.1L77 112L79.3 108.9L81.7 105.6L84 102.3L86.3 98.9L88.7 95.5L91 92.1L93.3 88.8L95.7 85.5L98 82.2L100.3 79L102.7 76L105 73.1L107.3 70.3L109.7 67.6L112 65.2L114.3 62.9L116.7 60.8L119 58.9L121.3 57.2L123.7 55.7L126 54.4L128.3 53.3L130.7 52.4L133 51.8L135.3 51.3L137.7 51L140 50.9L142.3 51L144.7 51.3L147 51.7L149.3 52.3L151.7 53L154 53.9L156.3 55L158.7 56.1L161 57.4L163.3 58.7L165.7 60.2L168 61.7L170.3 63.3L172.7 65L175 66.8L177.3 68.6L179.7 70.4L182 72.3L184.3 74.1L186.7 76.1L189 78L191.3 79.9L193.7 81.8L196 83.8L198.3 85.7L200.7 87.6L203 89.5L205.3 91.3L207.7 93.2L210 95L212.3 96.7L214.7 98.5L217 100.2L219.3 101.8L221.7 103.4L224 105L226.3 106.6L228.7 108L231 109.5L233.3 110.9L235.7 112.2L238 113.6L240.3 114.8L242.7 116L245 117.2L247.3 118.3L249.7 119.4L252 120.5L254.3 121.5L256.7 122.4L259 123.3L261.3 124.2L263.7 125.1L266 125.9L268.3 126.6L270.7 127.4L273 128.1L275.3 128.7L277.7 129.4L280 130L282.3 130.5L284.7 131.1L287 131.6L289.3 132.1L291.7 132.5L294 133" fill="none" stroke="var(--kaki)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="112" y="54.3" fill="var(--kaki)" text-anchor="end">3d</text>
+<text x="170.8" y="46" fill="var(--arrow)" text-anchor="middle">3p</text>
+<text x="229.6" y="58.5" fill="var(--move)">3s</text>
+<text x="44" y="22" fill="var(--ink)" font-size="12">Small 3s peak</text>
+<path d="M58 28L28.2 117.8" fill="none" stroke="var(--ink)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M26.6 122.5L26 116L30.9 117.6Z" fill="var(--ink)"/>
+</svg>
+
+!copy Penetration: s > p > d > f. So with more than one electron, energy within a shell: s < p < d < f
+- Li: 2s is 1.85 eV below 2p → red flame
+- Penetrates well → held well, shields others well. 3d, 4f: shield badly → contractions (section 5)
+
+## Don't mix up
+- 3s below 3p: not in H, {He+}, {Li^2+}. One electron, no core → 3s = 3p = 3d
+- Only s orbitals have n peaks: 4s, 4p, 4d, 4f have 4, 3, 2, 1
+- 2p has its main peak further in (4 a_0) than 2s (5.2 a_0). The small 2s peak at 0.8 a_0 decides
+
+!sum The part of an orbital close to the nucleus sets its energy, the main peak its size.
+
+# The charge an electron feels | Weller 1.4 · shielding and Slater’s rules
+
+## What does an outer electron feel?
+- Inner electrons repel it → cancel part of the pull = **shielding constant** σ
+- What is left = **effective nuclear charge**
+!copy Z_{eff} = Z − σ
+- Na 3s: perfect shielding would give 11 − 10 = +1. It penetrates the core → +2.2
+
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="140.7" viewBox="0 0 430 168" role="img" aria-label="A sodium atom: the nucleus with charge plus 11, a cloud of ten core electrons, and the outer electron, which feels a charge of about plus 2.2" font-size="13.5" fill="var(--ink)"><circle cx="130" cy="84" r="58" fill="var(--arrow)" stroke="var(--arrow)" stroke-width="1.2" fill-opacity="0.13"/><circle cx="130" cy="84" r="30" fill="var(--arrow)" stroke="var(--arrow)" stroke-width="1.2" fill-opacity="0.16"/><circle cx="130" cy="84" r="12" fill="var(--kaki)" stroke="none" stroke-width="0"/><text x="130" y="88.5" text-anchor="middle" font-size="11" fill="var(--surface)" font-weight="700">+11</text><text x="130" y="160" text-anchor="middle" font-size="12.5" fill="var(--arrow)">10 core electrons</text><circle cx="300" cy="84" r="8" fill="var(--move)" stroke="none" stroke-width="0"/><text x="300" y="88.5" text-anchor="middle" font-size="13" fill="var(--surface)" font-weight="700">−</text><path d="M288 84L213 84" fill="none" stroke="var(--move)" stroke-width="2"/><path d="M206 84L215 80.2L215 87.8Z" fill="var(--move)"/><text x="246" y="74" text-anchor="middle" font-size="12.5" fill="var(--move)">pull</text><text x="314" y="80">3s electron</text><text x="314" y="97">feels about +2.2</text></svg>
+
+## Who shields whom?
+- Further in: well, almost always between you and the nucleus
+- Same shell: badly, beside you. Further out: not at all
+- One step along a row: +1 proton, the new electron cancels only a third → Z_{eff} +0.65
+- Li 1.30, C 3.25, F 5.20 → smaller atoms, tighter electrons, harder pull on bonds
+
+## How do I calculate σ?
+1. Groups: (1s)(2s, 2p)(3s, 3p)(3d)(4s, 4p)(4d)(4f)(5s, 5p) …
+2. Groups to the right of your electron: 0
+3. Add up the others (**Slater’s rules**):
+!copy
+| Your electron | Same group | Shell n − 1 | Deeper |
+|---|---|---|---|
+| s or p | 0.35 (1s: 0.30) | 0.85 | 1.00 |
+| d or f | 0.35 | 1.00 for all to the left | 1.00 |
+
+## Which electron does zinc lose first?
+- (1s)^2(2s, 2p)^8(3s, 3p)^8(3d)^{10}(4s)^2
+- 4s: σ = 0.35 + 18 × 0.85 + 10 = 25.65 → Z_{eff} = 4.35
+- 3d: σ = 9 × 0.35 + 18 = 21.15 → Z_{eff} = 8.85
+- 4s feels half as much and is further out → leaves first: {Zn^2+} = [Ar]3d^{10}
+
+## Same electrons, different nucleus?
+- Same σ → Z_{eff} +1 for each proton → smaller
+- 3p with 18 electrons: σ = 7 × 0.35 + 8 × 0.85 + 2 = 11.25
+- {Cl-} 5.75 (181 pm), Ar 6.75, {K+} 7.75 (138 pm)
+
+## What do ten 3d electrons change?
+- Ten protons more, badly shielded → Z_{eff} ↑
+- 4s: K 2.20, Cu 3.70 → Cu holds it better (745 against 419 kJ/mol), smaller, no reaction with water
+- Al 3p 3.50, Ga 4p 5.00: larger Z_{eff} makes up for the larger distance → almost the same ionization energy (578, 579 kJ/mol)
+
+## Don't mix up
+- Slater treats s and p alike → cannot explain why B loses an electron more easily than Be. Penetration does
+- Slater’s values are for comparing, not exact: Na 2.20, accurate 2.51
+- Z_{eff} is not the ion charge: neutral Cl, outer electron +6.1
+- For 3d, the 3s and 3p electrons count 1.00, 4s counts 0
+- Down a group Z_{eff} stays or rises, but the larger n wins
+
+!sum Protons count fully, neighbors in the shell shield only a third: Z_{eff} rises along a row.
+
+# Filling the orbitals | Weller 1.5 · configurations of atoms and ions
+
+## In what order do orbitals fill?
+- **Configuration**: occupied orbitals with their number of electrons
+- **Aufbau rule**: lowest free orbital first
+- **Pauli principle**: at most two in an orbital, opposite spins
+- **Hund’s rule**: equal energy → spread out, spins parallel, only then pair up
+!copy 1s 2s 2p 3s 3p **4s 3d** 4p **5s 4d** 5p **6s 4f 5d** 6p
+- Read it off the periodic table, row by row
+- Exceptions: Cr [Ar]3d^{5}4s^1, Cu [Ar]3d^{10}4s^1. More in the 4d and 5d rows: Pd [Kr]4d^{10}
+
+## Why 4s first in, first out?
+- K, Ca: 4s lower, because it penetrates and 3d does not
+- Each proton pulls compact 3d more than wide 4s → from Sc on 3d lower
+- Neutral atom still keeps two in 4s: crowding the small 3d costs energy
+- Ion: crowding is outweighed → 4s empty
+
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="180.8" viewBox="0 0 430 216" role="img" aria-label="Energies of the 4s and 3d orbitals from K to Zn, as a sketch. 4s is lower at K and Ca. From Sc on, 3d falls quickly below 4s" font-size="13.5" fill="var(--ink)"><path d="M44 24V180H412" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linejoin="round"/><path d="M61.3 180L61.3 185" fill="none" stroke="var(--ink)" stroke-width="1.2"/><text x="61.3" y="198" text-anchor="middle" font-size="12" fill="var(--muted)">K</text><path d="M93 180L93 185" fill="none" stroke="var(--ink)" stroke-width="1.2"/><text x="93" y="198" text-anchor="middle" font-size="12" fill="var(--muted)">Ca</text><path d="M124.6 180L124.6 185" fill="none" stroke="var(--ink)" stroke-width="1.2"/><text x="124.6" y="198" text-anchor="middle" font-size="12" fill="var(--muted)">Sc</text><path d="M242.7 180L242.7 185" fill="none" stroke="var(--ink)" stroke-width="1.2"/><text x="242.7" y="198" text-anchor="middle" font-size="12" fill="var(--muted)">Mn</text><path d="M389.6 180L389.6 185" fill="none" stroke="var(--ink)" stroke-width="1.2"/><text x="389.6" y="198" text-anchor="middle" font-size="12" fill="var(--muted)">Zn</text><text x="40" y="16" font-size="12.5" fill="var(--muted)">orbital energy</text><path d="M61 62C66.3 63.7 82.3 68.7 93 72C103.7 75.3 100 78 125 82C150 86 198.8 91 243 96C287.2 101 365.5 109.3 390 112" fill="none" stroke="var(--arrow)" stroke-width="2.2" stroke-linejoin="round"/><path d="M61 40C66.3 42.7 84.5 49.7 93 56C101.5 62.3 103.8 70.7 112 78C120.2 85.3 120.2 91 142 100C163.8 109 201.7 120.7 243 132C284.3 143.3 365.5 162 390 168" fill="none" stroke="var(--move)" stroke-width="2.2" stroke-linejoin="round"/><text x="396" y="104" text-anchor="end" fill="var(--arrow)" font-weight="700">4s</text><text x="396" y="154" text-anchor="end" fill="var(--move)" font-weight="700">3d</text><text x="130" y="52" font-size="12.5" fill="var(--muted)">the two cross near Sc</text></svg>
+
+## How many d electrons does an ion have?
+!copy d electrons of an ion = group number − oxidation state
+- s electrons leave first → all that stay in the valence shell are d
+| Ion | Count | Configuration | Unpaired |
+|---|---|---|---|
+| {V^3+} | 5 − 3 | [Ar]3d^2 | 2 |
+| {Mn^2+} | 7 − 2 | [Ar]3d^5 | 5 |
+| {Ni^2+} | 10 − 2 | [Ar]3d^8 | 2 |
+| {Ru^2+} | 8 − 2 | [Kr]4d^6 | 4 |
+| {Zn^2+} | 12 − 2 | [Ar]3d^{10} | 0 |
+- Unpaired: for the free ion. In a complex, ligands can force pairing
+- Backwards: [Kr]4d^6 with charge 3+ → group 6 + 3 = 9, second long row → {Rh^3+}
+
+## Why are parallel spins lower?
+- Different orbitals → further apart → less repulsion
+- Parallel spins avoid each other even more (quantum effect): each parallel pair lowers the energy = **exchange energy**
+
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="90" viewBox="0 0 480 108" role="img" aria-label="Two ways to put four electrons into five d orbitals: one in each with parallel spins, or two pairs. The first has six pairs of parallel spins, the second two" font-size="13.5" fill="var(--ink)"><path d="M37 46L63 46" fill="none" stroke="var(--ink)" stroke-width="2.2"/><path d="M50 54.4V34.4M50 34.4l-3.2 6M50 34.4l3.2 6" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round"/><path d="M71 46L97 46" fill="none" stroke="var(--ink)" stroke-width="2.2"/><path d="M84 54.4V34.4M84 34.4l-3.2 6M84 34.4l3.2 6" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round"/><path d="M105 46L131 46" fill="none" stroke="var(--ink)" stroke-width="2.2"/><path d="M118 54.4V34.4M118 34.4l-3.2 6M118 34.4l3.2 6" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round"/><path d="M139 46L165 46" fill="none" stroke="var(--ink)" stroke-width="2.2"/><path d="M152 54.4V34.4M152 34.4l-3.2 6M152 34.4l3.2 6" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round"/><path d="M173 46L199 46" fill="none" stroke="var(--ink)" stroke-width="2.2"/><text x="118" y="80" text-anchor="middle">4 parallel spins</text><text x="118" y="98" text-anchor="middle" font-size="12.5" fill="var(--move)">6 exchange pairs</text><path d="M279 46L305 46" fill="none" stroke="var(--ink)" stroke-width="2.2"/><path d="M287.4 54.4V34.4M287.4 34.4l-3.2 6M287.4 34.4l3.2 6" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round"/><path d="M296.6 34.4V54.4M296.6 54.4l-3.2 -6M296.6 54.4l3.2 -6" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round"/><path d="M313 46L339 46" fill="none" stroke="var(--ink)" stroke-width="2.2"/><path d="M321.4 54.4V34.4M321.4 34.4l-3.2 6M321.4 34.4l3.2 6" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round"/><path d="M330.6 34.4V54.4M330.6 54.4l-3.2 -6M330.6 54.4l3.2 -6" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round"/><path d="M347 46L373 46" fill="none" stroke="var(--ink)" stroke-width="2.2"/><path d="M381 46L407 46" fill="none" stroke="var(--ink)" stroke-width="2.2"/><path d="M415 46L441 46" fill="none" stroke="var(--ink)" stroke-width="2.2"/><text x="360" y="80" text-anchor="middle">2 up, 2 down</text><text x="360" y="98" text-anchor="middle" font-size="12.5" fill="var(--muted)">2 exchange pairs</text></svg>
+
+!copy n parallel electrons: n(n − 1)/2 exchange pairs
+- Half-filled d^5 (10 pairs): not magic. The *sixth* electron gains nothing and must pair up
+
+## Why is Fe(III) common, Mn(III) not?
+- {Mn^2+} → {Mn^3+}, 3248 kJ/mol: d^5 → d^4, 10 → 6 pairs, four lost. {Mn^3+}: strong oxidizing agent
+- {Fe^2+} → {Fe^3+}, 2957 kJ/mol: the lone down electron leaves, no pair lost, crowding gone
+- {Cr^2+} → {Cr^3+}, 2987 kJ/mol: d^4 → d^3, only three pairs lost → strong reducing agent, keep away from air
+
+## Don't mix up
+- {Fe^2+} is [Ar]3d^6, not 3d^{4}4s^2
+- d^n counts all valence electrons only in the *ion*. Fe atom: 3d^{6}4s^2, eight
+- Half-filled is a small effect: decides only when other energies nearly balance (Cr)
+
+!sum 4s fills first and leaves first, so all valence electrons of a d-block ion are d electrons.
+
+# The sizes of atoms and ions | Weller 1.7(a), 10.5 · radii and two contractions
+
+## How big is an atom?
+- A cloud without an edge → measure the distance between two nuclei and split it
+**Metallic radius** :: Half the distance between neighbors in a metal
+**Covalent radius** :: Half a single bond between equal atoms
+**Ionic radius** :: By agreement {O^2-} = 140 pm, the others follow from crystals
+- Along a row: Z_{eff} ↑ → smaller. Down a group: n ↑ → larger
+
+## Which ion is larger?
+- Cation < atom: often a whole shell is lost. Anion > atom: more repulsion
+- **Isoelectronic** = same number of electrons
+- More neighbors (**coordination number** ↑) → larger: {Na+} 102 pm with 6, 118 with 8. Compare at the same number
+
+<svg xmlns="http://www.w3.org/2000/svg" width="430" height="131" viewBox="0 0 440 134" role="img" aria-label="Six ions with ten electrons each, drawn to scale. The radius falls from nitride, 146 pm, to aluminum, 54 pm" font-size="13.5" fill="var(--ink)"><circle cx="40" cy="50" r="35" fill="var(--arrow)" stroke="var(--arrow)" stroke-width="1.3" fill-opacity="0.3"/><text x="40" y="54" text-anchor="middle" font-size="12" font-weight="700">7</text><text x="40" y="110" text-anchor="middle">N<tspan dy="-4.9" font-size="10">3−</tspan></text><text x="40" y="127" text-anchor="middle" font-size="12" fill="var(--muted)">146</text><circle cx="113" cy="50" r="33.6" fill="var(--arrow)" stroke="var(--arrow)" stroke-width="1.3" fill-opacity="0.3"/><text x="113" y="54" text-anchor="middle" font-size="12" font-weight="700">8</text><text x="113" y="110" text-anchor="middle">O<tspan dy="-4.9" font-size="10">2−</tspan></text><text x="113" y="127" text-anchor="middle" font-size="12" fill="var(--muted)">140</text><circle cx="186" cy="50" r="31.9" fill="var(--arrow)" stroke="var(--arrow)" stroke-width="1.3" fill-opacity="0.3"/><text x="186" y="54" text-anchor="middle" font-size="12" font-weight="700">9</text><text x="186" y="110" text-anchor="middle">F<tspan dy="-4.9" font-size="10">−</tspan></text><text x="186" y="127" text-anchor="middle" font-size="12" fill="var(--muted)">133</text><circle cx="259" cy="50" r="24.5" fill="var(--move)" stroke="var(--move)" stroke-width="1.3" fill-opacity="0.3"/><text x="259" y="54" text-anchor="middle" font-size="12" font-weight="700">11</text><text x="259" y="110" text-anchor="middle">Na<tspan dy="-4.9" font-size="10">+</tspan></text><text x="259" y="127" text-anchor="middle" font-size="12" fill="var(--muted)">102</text><circle cx="332" cy="50" r="17.3" fill="var(--move)" stroke="var(--move)" stroke-width="1.3" fill-opacity="0.3"/><text x="332" y="54" text-anchor="middle" font-size="12" font-weight="700">12</text><text x="332" y="110" text-anchor="middle">Mg<tspan dy="-4.9" font-size="10">2+</tspan></text><text x="332" y="127" text-anchor="middle" font-size="12" fill="var(--muted)">72</text><circle cx="405" cy="50" r="13" fill="var(--move)" stroke="var(--move)" stroke-width="1.3" fill-opacity="0.3"/><text x="405" y="54" text-anchor="middle" font-size="12" font-weight="700">13</text><text x="405" y="110" text-anchor="middle">Al<tspan dy="-4.9" font-size="10">3+</tspan></text><text x="405" y="127" text-anchor="middle" font-size="12" fill="var(--muted)">54</text></svg>
+!cap Ten electrons each. Inside: protons, below: radius in pm
+
+!copy Same number of electrons: the more protons, the smaller. Same element: the higher the charge, the smaller.
+- {Fe^2+} 78, {Fe^3+} 65 pm
+### Example: Order {Se^2-}, {Br-}, {Rb+}, {Sr^2+}
+- All 36 electrons, protons 34 < 35 < 37 < 38 → {Se^2-} 198 > {Br-} 196 > {Rb+} 152 > {Sr^2+} 118 pm
+- Big step {Br-} → {Rb+}: two protons more
+
+## Why is Hf as small as Zr?
+- 3d → 4d: most atoms about 10 pm larger. 4d → 5d: no growth
+- Between La and Hf: 14 protons and 14 4f electrons more
+- 4f does not penetrate, shields badly → outer electrons pulled in → cancels the new shell
+- This is the **lanthanide contraction**. Ions: {La^3+} 103 → {Lu^3+} 86 pm. Heaviest atoms: relativity adds
+<svg xmlns="http://www.w3.org/2000/svg" width="318" height="184" viewBox="0 0 318 184" role="img" aria-label="Metallic radii of groups 4 to 12: the 4d and 5d rows nearly coincide, the 3d row is smaller" font-size="14" fill="var(--ink)">
+<path d="M38 146L282 146" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M288 146L281 149L281 143Z" fill="var(--ink)"/><path d="M38 146L38 24" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M38 18L41 25L35 25Z" fill="var(--ink)"/><path d="M48.9 146L48.9 150" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="48.9" y="163" fill="var(--muted)" text-anchor="middle" font-size="12.5">4</text><path d="M103.5 146L103.5 150" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="103.5" y="163" fill="var(--muted)" text-anchor="middle" font-size="12.5">6</text><path d="M158 146L158 150" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="158" y="163" fill="var(--muted)" text-anchor="middle" font-size="12.5">8</text><path d="M212.5 146L212.5 150" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="212.5" y="163" fill="var(--muted)" text-anchor="middle" font-size="12.5">10</text><path d="M267.1 146L267.1 150" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="267.1" y="163" fill="var(--muted)" text-anchor="middle" font-size="12.5">12</text><path d="M34 146L38 146" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="31" y="150.5" fill="var(--muted)" text-anchor="end" font-size="12.5">120</text><path d="M34 89.8L38 89.8" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="31" y="94.3" fill="var(--muted)" text-anchor="end" font-size="12.5">140</text><path d="M34 33.6L38 33.6" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="31" y="38.1" fill="var(--muted)" text-anchor="end" font-size="12.5">160</text>
+<circle cx="48.9" cy="70.1" r="3" fill="var(--move)"/><circle cx="76.2" cy="103.9" r="3" fill="var(--move)"/><circle cx="103.5" cy="120.7" r="3" fill="var(--move)"/><circle cx="130.7" cy="98.2" r="3" fill="var(--move)"/><circle cx="158" cy="129.1" r="3" fill="var(--move)"/><circle cx="185.3" cy="132" r="3" fill="var(--move)"/><circle cx="212.5" cy="132" r="3" fill="var(--move)"/><circle cx="239.8" cy="123.5" r="3" fill="var(--move)"/><circle cx="267.1" cy="98.2" r="3" fill="var(--move)"/>
+<circle cx="48.9" cy="33.6" r="3" fill="var(--arrow)"/><circle cx="76.2" cy="70.1" r="3" fill="var(--arrow)"/><circle cx="103.5" cy="89.8" r="3" fill="var(--arrow)"/><circle cx="130.7" cy="103.9" r="3" fill="var(--arrow)"/><circle cx="158" cy="106.7" r="3" fill="var(--arrow)"/><circle cx="185.3" cy="106.7" r="3" fill="var(--arrow)"/><circle cx="212.5" cy="98.2" r="3" fill="var(--arrow)"/><circle cx="239.8" cy="78.6" r="3" fill="var(--arrow)"/><circle cx="267.1" cy="56.1" r="3" fill="var(--arrow)"/>
+<circle cx="48.9" cy="36.4" r="3" fill="var(--kaki)"/><circle cx="76.2" cy="70.1" r="3" fill="var(--kaki)"/><circle cx="103.5" cy="87" r="3" fill="var(--kaki)"/><circle cx="130.7" cy="98.2" r="3" fill="var(--kaki)"/><circle cx="158" cy="103.9" r="3" fill="var(--kaki)"/><circle cx="185.3" cy="101" r="3" fill="var(--kaki)"/><circle cx="212.5" cy="92.6" r="3" fill="var(--kaki)"/><circle cx="239.8" cy="78.6" r="3" fill="var(--kaki)"/><circle cx="267.1" cy="47.7" r="3" fill="var(--kaki)"/>
+<path d="M48.9 70.1L76.2 103.9L103.5 120.7L130.7 98.2L158 129.1L185.3 132L212.5 132L239.8 123.5L267.1 98.2" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M48.9 33.6L76.2 70.1L103.5 89.8L130.7 103.9L158 106.7L185.3 106.7L212.5 98.2L239.8 78.6L267.1 56.1" fill="none" stroke="var(--arrow)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M48.9 36.4L76.2 70.1L103.5 87L130.7 98.2L158 103.9L185.3 101L212.5 92.6L239.8 78.6L267.1 47.7" fill="none" stroke="var(--kaki)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="275.1" y="102.2" fill="var(--move)">3d</text>
+<text x="275.1" y="64.1" fill="var(--arrow)">4d</text>
+<text x="275.1" y="46.7" fill="var(--kaki)">5d</text>
+<text x="60.9" y="32.6" fill="var(--ink)" font-size="12">Zr 160, Hf 159</text>
+<text x="270" y="22" fill="var(--muted)" text-anchor="end" font-size="12">Radius / pm</text>
+<text x="278" y="180" fill="var(--muted)" text-anchor="end" font-size="12">Group</text>
+</svg>
+
+## What follows from it?
+- Twins: Zr/Hf, Nb/Ta, Mo/W: same size and charge → nearly same chemistry. Hf found only in 1923, in Zr minerals
+- 5d metals dense: twice the mass in the same space. Mo 10.3, W 19.3, Os 22.6 g/cm^3
+- 5d electrons held tightly → Ta to Au noble or hard to corrode
+- Small version: ten 3d electrons → Ga hardly larger than Al
+- Lanthanide ions shrink to the size of {Y^3+} at {Ho^3+} (90 pm), same charge → same minerals
+
+## Don't mix up
+- More electrons is not larger: F < Li, same shell, stronger pull
+- Lanthanides themselves are large. Small is what comes *after* them
+- {Zr^4+} 72, {Hf^4+} 71 pm, in spite of one shell more
+- No ion has just one radius: neighbors count, for some d ions also the spin
+
+!sum More Z_{eff} shrinks, more shells enlarge. Badly shielding 4f electrons make 5d as small as 4d.
+
+# Losing, gaining and sharing electrons | Weller 1.7 · ionization energy, electron affinity, electronegativity
+
+## How hard is it to remove an electron?
+- **First ionization energy**: energy to take one electron from an atom in the gas
+- Along a row ↑: Z_{eff} ↑, atom smaller
+- Down a group ↓: electron further out
+- Alkali metal: steep drop, new shell
+- Dip at B (801, Be 900), Al: a p electron leaves, penetrates less than s, higher in energy
+- Dip at O (1314, N 1402), S: the fourth p electron shares an orbital, its partner pushes, no exchange pair is lost
+<svg xmlns="http://www.w3.org/2000/svg" width="350" height="208" viewBox="0 0 350 208" role="img" aria-label="First ionization energy from H to Ca: rises along each row with dips at B, O, Al and S, falls at each alkali metal" font-size="14" fill="var(--ink)">
+<path d="M40 184L344 184" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M350 184L343 187L343 181Z" fill="var(--ink)"/><path d="M40 184L40 16" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M40 10L43 17L37 17Z" fill="var(--ink)"/><path d="M36 151.2L40 151.2" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="33" y="155.7" fill="var(--muted)" text-anchor="end" font-size="12.5">500</text><path d="M36 118.4L40 118.4" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="33" y="122.9" fill="var(--muted)" text-anchor="end" font-size="12.5">1000</text><path d="M36 85.6L40 85.6" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="33" y="90.1" fill="var(--muted)" text-anchor="end" font-size="12.5">1500</text><path d="M36 52.8L40 52.8" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="33" y="57.3" fill="var(--muted)" text-anchor="end" font-size="12.5">2000</text>
+<path d="M54.6 97.9L69.1 28.4L83.7 149.9L98.3 125L112.8 131.5L127.4 112.8L141.9 92L156.5 97.8L171.1 73.7L185.6 47.5L200.2 151.5L214.8 135.6L229.3 146.1L243.9 132.4L258.4 117.6L273 118.4L287.6 101.9L302.1 84.2L316.7 156.5L331.3 145.3" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="54.6" y="113.9" fill="var(--ink)" text-anchor="middle" font-size="12">H</text>
+<text x="69.1" y="21.4" fill="var(--ink)" text-anchor="middle" font-size="12">He</text>
+<text x="83.7" y="165.9" fill="var(--ink)" text-anchor="middle" font-size="12">Li</text>
+<text x="98.3" y="118" fill="var(--ink)" text-anchor="middle" font-size="12">Be</text>
+<text x="112.8" y="147.5" fill="var(--arrow)" text-anchor="middle" font-size="12">B</text>
+<text x="127.4" y="105.8" fill="var(--ink)" text-anchor="middle" font-size="12">C</text>
+<text x="141.9" y="85" fill="var(--ink)" text-anchor="middle" font-size="12">N</text>
+<text x="160.5" y="113.8" fill="var(--arrow)" text-anchor="middle" font-size="12">O</text>
+<text x="171.1" y="66.7" fill="var(--ink)" text-anchor="middle" font-size="12">F</text>
+<text x="185.6" y="40.5" fill="var(--ink)" text-anchor="middle" font-size="12">Ne</text>
+<text x="200.2" y="167.5" fill="var(--ink)" text-anchor="middle" font-size="12">Na</text>
+<text x="214.8" y="128.6" fill="var(--ink)" text-anchor="middle" font-size="12">Mg</text>
+<text x="229.3" y="162.1" fill="var(--arrow)" text-anchor="middle" font-size="12">Al</text>
+<text x="243.9" y="125.4" fill="var(--ink)" text-anchor="middle" font-size="12">Si</text>
+<text x="258.4" y="110.6" fill="var(--ink)" text-anchor="middle" font-size="12">P</text>
+<text x="277" y="134.4" fill="var(--arrow)" text-anchor="middle" font-size="12">S</text>
+<text x="287.6" y="94.9" fill="var(--ink)" text-anchor="middle" font-size="12">Cl</text>
+<text x="302.1" y="77.2" fill="var(--ink)" text-anchor="middle" font-size="12">Ar</text>
+<text x="316.7" y="172.5" fill="var(--ink)" text-anchor="middle" font-size="12">K</text>
+<text x="331.3" y="138.3" fill="var(--ink)" text-anchor="middle" font-size="12">Ca</text>
+<circle cx="54.6" cy="97.9" r="2.6" fill="var(--move)"/>
+<circle cx="69.1" cy="28.4" r="2.6" fill="var(--move)"/>
+<circle cx="83.7" cy="149.9" r="2.6" fill="var(--move)"/>
+<circle cx="98.3" cy="125" r="2.6" fill="var(--move)"/>
+<circle cx="112.8" cy="131.5" r="2.6" fill="var(--arrow)"/>
+<circle cx="127.4" cy="112.8" r="2.6" fill="var(--move)"/>
+<circle cx="141.9" cy="92" r="2.6" fill="var(--move)"/>
+<circle cx="156.5" cy="97.8" r="2.6" fill="var(--arrow)"/>
+<circle cx="171.1" cy="73.7" r="2.6" fill="var(--move)"/>
+<circle cx="185.6" cy="47.5" r="2.6" fill="var(--move)"/>
+<circle cx="200.2" cy="151.5" r="2.6" fill="var(--move)"/>
+<circle cx="214.8" cy="135.6" r="2.6" fill="var(--move)"/>
+<circle cx="229.3" cy="146.1" r="2.6" fill="var(--arrow)"/>
+<circle cx="243.9" cy="132.4" r="2.6" fill="var(--move)"/>
+<circle cx="258.4" cy="117.6" r="2.6" fill="var(--move)"/>
+<circle cx="273" cy="118.4" r="2.6" fill="var(--arrow)"/>
+<circle cx="287.6" cy="101.9" r="2.6" fill="var(--move)"/>
+<circle cx="302.1" cy="84.2" r="2.6" fill="var(--move)"/>
+<circle cx="316.7" cy="156.5" r="2.6" fill="var(--move)"/>
+<circle cx="331.3" cy="145.3" r="2.6" fill="var(--move)"/>
+<text x="340" y="16" fill="var(--muted)" text-anchor="end" font-size="12">kJ/mol</text>
+<text x="340" y="202" fill="var(--muted)" text-anchor="end" font-size="12">Atomic number 1 to 20</text>
+</svg>
+
+### Example: 578, 1817, 2745, 11577 kJ/mol. Which group?
+- Each step harder: ion more positive. Jump × 4 after the third → the fourth is a core electron → 3 valence electrons: group 13, Al
+
+## Which atoms want another electron?
+- **Electron affinity**: energy *set free* when an atom in the gas takes up an electron. Positive = released
+- Some tables give the enthalpy change: opposite sign
+- Halogens highest: shell completed, high Z_{eff}
+- N near zero: the new electron must pair up → C is higher
+- F below Cl: small 2p shell is crowded
+- Second electron always costs: onto {O-} about 750 kJ/mol. Oxides exist because the crystal pays it back
+
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="188.8" viewBox="0 0 428 202" role="img" aria-label="Electron affinities in the second and third row. Nitrogen is near zero, and chlorine is above fluorine" font-size="13.5" fill="var(--ink)"><rect x="22" y="133.4" width="26" height="8.6" rx="2" fill="var(--move)" stroke="none" stroke-width="0" fill-opacity="0.75"/><text x="35" y="160" text-anchor="middle">B</text><text x="35" y="128.4" text-anchor="middle" font-size="12.5" fill="var(--muted)">27</text><rect x="58" y="103" width="26" height="39" rx="2" fill="var(--move)" stroke="none" stroke-width="0" fill-opacity="0.75"/><text x="71" y="160" text-anchor="middle">C</text><text x="71" y="98" text-anchor="middle" font-size="12.5" fill="var(--muted)">122</text><rect x="94" y="142" width="26" height="2.5" rx="2" fill="var(--arrow)" stroke="none" stroke-width="0" fill-opacity="0.75"/><text x="107" y="160" text-anchor="middle">N</text><text x="107" y="137" text-anchor="middle" font-size="12.5" fill="var(--muted)">−7</text><rect x="130" y="96.9" width="26" height="45.1" rx="2" fill="var(--move)" stroke="none" stroke-width="0" fill-opacity="0.75"/><text x="143" y="160" text-anchor="middle">O</text><text x="143" y="91.9" text-anchor="middle" font-size="12.5" fill="var(--muted)">141</text><rect x="166" y="37" width="26" height="105" rx="2" fill="var(--move)" stroke="none" stroke-width="0" fill-opacity="0.75"/><text x="179" y="160" text-anchor="middle">F</text><text x="179" y="32" text-anchor="middle" font-size="12.5" fill="var(--muted)">328</text><path d="M14 142L200 142" fill="none" stroke="var(--ink)" stroke-width="1.3"/><rect x="234" y="128.6" width="26" height="13.4" rx="2" fill="var(--move)" stroke="none" stroke-width="0" fill-opacity="0.75"/><text x="247" y="160" text-anchor="middle">Al</text><text x="247" y="123.6" text-anchor="middle" font-size="12.5" fill="var(--muted)">42</text><rect x="270" y="99.1" width="26" height="42.9" rx="2" fill="var(--move)" stroke="none" stroke-width="0" fill-opacity="0.75"/><text x="283" y="160" text-anchor="middle">Si</text><text x="283" y="94.1" text-anchor="middle" font-size="12.5" fill="var(--muted)">134</text><rect x="306" y="119" width="26" height="23" rx="2" fill="var(--move)" stroke="none" stroke-width="0" fill-opacity="0.75"/><text x="319" y="160" text-anchor="middle">P</text><text x="319" y="114" text-anchor="middle" font-size="12.5" fill="var(--muted)">72</text><rect x="342" y="78" width="26" height="64" rx="2" fill="var(--move)" stroke="none" stroke-width="0" fill-opacity="0.75"/><text x="355" y="160" text-anchor="middle">S</text><text x="355" y="73" text-anchor="middle" font-size="12.5" fill="var(--muted)">200</text><rect x="378" y="30.3" width="26" height="111.7" rx="2" fill="var(--move)" stroke="none" stroke-width="0" fill-opacity="0.75"/><text x="391" y="160" text-anchor="middle">Cl</text><text x="391" y="25.3" text-anchor="middle" font-size="12.5" fill="var(--muted)">349</text><path d="M226 142L412 142" fill="none" stroke="var(--ink)" stroke-width="1.3"/><text x="214" y="180" text-anchor="middle" font-size="12.5" fill="var(--muted)">electron affinity / kJ mol<tspan dy="-4.5" font-size="9.2">−1</tspan><tspan dy="4.5">:</tspan></text><text x="214" y="196" text-anchor="middle" font-size="12.5" fill="var(--muted)">energy set free when the atom takes up an electron</text></svg>
+
+## Who pulls harder in a bond?
+- **Electronegativity** χ: pull of an atom on the *shared* electrons of a bond
+Pauling :: Bond A–B stronger than the average of A–A and B–B. Extra = unequal sharing
+Mulliken :: Average of ionization energy and electron affinity
+Allred–Rochow :: Z_{eff}/r^2, pull at the edge of the atom
+- All three rise to the upper right, to F. d metals 1.3–2.2, Au about 2.5
+
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="177.3" viewBox="0 0 420 196" role="img" aria-label="Pauling electronegativities of the main-group elements in the first four rows. They rise from potassium at the lower left to fluorine at the upper right" font-size="13.5" fill="var(--ink)"><rect x="8" y="6" width="54" height="43" rx="4" fill="var(--move)" stroke="var(--muted)" stroke-width="0.8" fill-opacity="0.42"/><text x="35" y="24" text-anchor="middle" font-weight="700">H</text><text x="35" y="40" text-anchor="middle" font-size="12">2.20</text><rect x="8" y="53" width="54" height="43" rx="4" fill="var(--move)" stroke="var(--muted)" stroke-width="0.8" fill-opacity="0.08"/><text x="35" y="71" text-anchor="middle" font-weight="700">Li</text><text x="35" y="87" text-anchor="middle" font-size="12">0.98</text><rect x="66" y="53" width="54" height="43" rx="4" fill="var(--move)" stroke="var(--muted)" stroke-width="0.8" fill-opacity="0.24"/><text x="93" y="71" text-anchor="middle" font-weight="700">Be</text><text x="93" y="87" text-anchor="middle" font-size="12">1.57</text><rect x="124" y="53" width="54" height="43" rx="4" fill="var(--move)" stroke="var(--muted)" stroke-width="0.8" fill-opacity="0.37"/><text x="151" y="71" text-anchor="middle" font-weight="700">B</text><text x="151" y="87" text-anchor="middle" font-size="12">2.04</text><rect x="182" y="53" width="54" height="43" rx="4" fill="var(--move)" stroke="var(--muted)" stroke-width="0.8" fill-opacity="0.51"/><text x="209" y="71" text-anchor="middle" font-weight="700">C</text><text x="209" y="87" text-anchor="middle" font-size="12">2.55</text><rect x="240" y="53" width="54" height="43" rx="4" fill="var(--move)" stroke="var(--muted)" stroke-width="0.8" fill-opacity="0.65"/><text x="267" y="71" text-anchor="middle" font-weight="700">N</text><text x="267" y="87" text-anchor="middle" font-size="12">3.04</text><rect x="298" y="53" width="54" height="43" rx="4" fill="var(--move)" stroke="var(--muted)" stroke-width="0.8" fill-opacity="0.76"/><text x="325" y="71" text-anchor="middle" fill="var(--surface)" font-weight="700">O</text><text x="325" y="87" text-anchor="middle" font-size="12" fill="var(--surface)">3.44</text><rect x="356" y="53" width="54" height="43" rx="4" fill="var(--move)" stroke="var(--muted)" stroke-width="0.8" fill-opacity="0.91"/><text x="383" y="71" text-anchor="middle" fill="var(--surface)" font-weight="700">F</text><text x="383" y="87" text-anchor="middle" font-size="12" fill="var(--surface)">3.98</text><rect x="8" y="100" width="54" height="43" rx="4" fill="var(--move)" stroke="var(--muted)" stroke-width="0.8" fill-opacity="0.06"/><text x="35" y="118" text-anchor="middle" font-weight="700">Na</text><text x="35" y="134" text-anchor="middle" font-size="12">0.93</text><rect x="66" y="100" width="54" height="43" rx="4" fill="var(--move)" stroke="var(--muted)" stroke-width="0.8" fill-opacity="0.17"/><text x="93" y="118" text-anchor="middle" font-weight="700">Mg</text><text x="93" y="134" text-anchor="middle" font-size="12">1.31</text><rect x="124" y="100" width="54" height="43" rx="4" fill="var(--move)" stroke="var(--muted)" stroke-width="0.8" fill-opacity="0.25"/><text x="151" y="118" text-anchor="middle" font-weight="700">Al</text><text x="151" y="134" text-anchor="middle" font-size="12">1.61</text><rect x="182" y="100" width="54" height="43" rx="4" fill="var(--move)" stroke="var(--muted)" stroke-width="0.8" fill-opacity="0.33"/><text x="209" y="118" text-anchor="middle" font-weight="700">Si</text><text x="209" y="134" text-anchor="middle" font-size="12">1.90</text><rect x="240" y="100" width="54" height="43" rx="4" fill="var(--move)" stroke="var(--muted)" stroke-width="0.8" fill-opacity="0.41"/><text x="267" y="118" text-anchor="middle" font-weight="700">P</text><text x="267" y="134" text-anchor="middle" font-size="12">2.19</text><rect x="298" y="100" width="54" height="43" rx="4" fill="var(--move)" stroke="var(--muted)" stroke-width="0.8" fill-opacity="0.52"/><text x="325" y="118" text-anchor="middle" font-weight="700">S</text><text x="325" y="134" text-anchor="middle" font-size="12">2.58</text><rect x="356" y="100" width="54" height="43" rx="4" fill="var(--move)" stroke="var(--muted)" stroke-width="0.8" fill-opacity="0.68"/><text x="383" y="118" text-anchor="middle" font-weight="700">Cl</text><text x="383" y="134" text-anchor="middle" font-size="12">3.16</text><rect x="8" y="147" width="54" height="43" rx="4" fill="var(--move)" stroke="var(--muted)" stroke-width="0.8" fill-opacity="0.04"/><text x="35" y="165" text-anchor="middle" font-weight="700">K</text><text x="35" y="181" text-anchor="middle" font-size="12">0.82</text><rect x="66" y="147" width="54" height="43" rx="4" fill="var(--move)" stroke="var(--muted)" stroke-width="0.8" fill-opacity="0.08"/><text x="93" y="165" text-anchor="middle" font-weight="700">Ca</text><text x="93" y="181" text-anchor="middle" font-size="12">1.00</text><rect x="124" y="147" width="54" height="43" rx="4" fill="var(--move)" stroke="var(--muted)" stroke-width="0.8" fill-opacity="0.31"/><text x="151" y="165" text-anchor="middle" font-weight="700">Ga</text><text x="151" y="181" text-anchor="middle" font-size="12">1.81</text><rect x="182" y="147" width="54" height="43" rx="4" fill="var(--move)" stroke="var(--muted)" stroke-width="0.8" fill-opacity="0.36"/><text x="209" y="165" text-anchor="middle" font-weight="700">Ge</text><text x="209" y="181" text-anchor="middle" font-size="12">2.01</text><rect x="240" y="147" width="54" height="43" rx="4" fill="var(--move)" stroke="var(--muted)" stroke-width="0.8" fill-opacity="0.41"/><text x="267" y="165" text-anchor="middle" font-weight="700">As</text><text x="267" y="181" text-anchor="middle" font-size="12">2.18</text><rect x="298" y="147" width="54" height="43" rx="4" fill="var(--move)" stroke="var(--muted)" stroke-width="0.8" fill-opacity="0.51"/><text x="325" y="165" text-anchor="middle" font-weight="700">Se</text><text x="325" y="181" text-anchor="middle" font-size="12">2.55</text><rect x="356" y="147" width="54" height="43" rx="4" fill="var(--move)" stroke="var(--muted)" stroke-width="0.8" fill-opacity="0.63"/><text x="383" y="165" text-anchor="middle" font-weight="700">Br</text><text x="383" y="181" text-anchor="middle" font-size="12">2.96</text></svg>
+
+### Example: Mulliken, in eV
+- F (17.4 + 3.4)/2 = 10.4 > Cl (13.0 + 3.6)/2 = 8.3 > I (10.5 + 3.1)/2 = 6.8. The ionization energy decides
+- Au holds 6s tightly (4f shields badly, relativity) → takes an electron from Cs: {Cs+}{Au-}
+
+## When is a salt partly covalent?
+- **Polarizability**: how easily a cloud is distorted. {F-} hard, {I-} easy
+- Small, highly charged cation ({Al^3+}) *polarizes*: pulls electrons between the two
+!copy **Fajans’ rules**: covalent character grows with a small, highly charged cation and a large anion.
+- {AlF3}: salt, solid to almost 1300 °C. {AlBr3}: molecules, melts at 98 °C
+- {FeCl3} evaporates as {Fe2Cl6} at about 300 °C, {FeCl2} melts near 680 °C
+
+## How strongly do metal atoms hold together?
+- **Enthalpy of atomization**: solid metal → single atoms
+- Highest at Groups 5, 6: most electrons in bonds. Then antibonding levels fill → ↓
+- Cr, Mn dip: free atom has half-filled 3d, much exchange energy → costs less to set free
+- Down the d block ↑: 4d, 5d reach further, overlap better
+- Down s and p blocks ↓: orbitals too large and thin
+- So W has the highest melting point of all metals, Hg is liquid
+- Many 4d, 5d metals noble: taking atoms out of the solid costs too much
+<svg xmlns="http://www.w3.org/2000/svg" width="310" height="192" viewBox="0 0 310 192" role="img" aria-label="Enthalpy of atomization of the d block: highest near groups 5 and 6, dips at Cr and Mn, rises from 3d to 5d" font-size="14" fill="var(--ink)">
+<path d="M38 156L282 156" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M288 156L281 159L281 153Z" fill="var(--ink)"/><path d="M38 156L38 16" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M38 10L41 17L35 17Z" fill="var(--ink)"/><path d="M47.8 156L47.8 160" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="47.8" y="173" fill="var(--muted)" text-anchor="middle" font-size="12.5">3</text><path d="M121.3 156L121.3 160" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="121.3" y="173" fill="var(--muted)" text-anchor="middle" font-size="12.5">6</text><path d="M194.7 156L194.7 160" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="194.7" y="173" fill="var(--muted)" text-anchor="middle" font-size="12.5">9</text><path d="M268.2 156L268.2 160" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="268.2" y="173" fill="var(--muted)" text-anchor="middle" font-size="12.5">12</text><path d="M34 127.4L38 127.4" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="31" y="131.9" fill="var(--muted)" text-anchor="end" font-size="12.5">200</text><path d="M34 98.7L38 98.7" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="31" y="103.2" fill="var(--muted)" text-anchor="end" font-size="12.5">400</text><path d="M34 70.1L38 70.1" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="31" y="74.6" fill="var(--muted)" text-anchor="end" font-size="12.5">600</text><path d="M34 41.5L38 41.5" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="31" y="46" fill="var(--muted)" text-anchor="end" font-size="12.5">800</text>
+<path d="M47.8 101.9L72.3 88.6L96.8 82.3L121.3 99.2L145.8 115.8L170.2 96.6L194.7 95L219.2 94.3L243.7 107.6L268.2 137.2" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M47.8 95.2L72.3 69.4L96.8 51.1L121.3 61.7L145.8 61.4L170.2 62.7L194.7 76.4L219.2 102L243.7 115.2L268.2 140" fill="none" stroke="var(--arrow)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M47.8 94.3L72.3 67.1L96.8 44.1L121.3 32.9L145.8 44.9L170.2 43L194.7 59.9L219.2 75.1L243.7 103.3L268.2 146.8" fill="none" stroke="var(--kaki)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="47.8" cy="101.9" r="3" fill="var(--move)"/><circle cx="72.3" cy="88.6" r="3" fill="var(--move)"/><circle cx="96.8" cy="82.3" r="3" fill="var(--move)"/><circle cx="121.3" cy="99.2" r="3" fill="var(--move)"/><circle cx="145.8" cy="115.8" r="3" fill="var(--move)"/><circle cx="170.2" cy="96.6" r="3" fill="var(--move)"/><circle cx="194.7" cy="95" r="3" fill="var(--move)"/><circle cx="219.2" cy="94.3" r="3" fill="var(--move)"/><circle cx="243.7" cy="107.6" r="3" fill="var(--move)"/><circle cx="268.2" cy="137.2" r="3" fill="var(--move)"/>
+<circle cx="47.8" cy="95.2" r="3" fill="var(--arrow)"/><circle cx="72.3" cy="69.4" r="3" fill="var(--arrow)"/><circle cx="96.8" cy="51.1" r="3" fill="var(--arrow)"/><circle cx="121.3" cy="61.7" r="3" fill="var(--arrow)"/><circle cx="145.8" cy="61.4" r="3" fill="var(--arrow)"/><circle cx="170.2" cy="62.7" r="3" fill="var(--arrow)"/><circle cx="194.7" cy="76.4" r="3" fill="var(--arrow)"/><circle cx="219.2" cy="102" r="3" fill="var(--arrow)"/><circle cx="243.7" cy="115.2" r="3" fill="var(--arrow)"/><circle cx="268.2" cy="140" r="3" fill="var(--arrow)"/>
+<circle cx="47.8" cy="94.3" r="3" fill="var(--kaki)"/><circle cx="72.3" cy="67.1" r="3" fill="var(--kaki)"/><circle cx="96.8" cy="44.1" r="3" fill="var(--kaki)"/><circle cx="121.3" cy="32.9" r="3" fill="var(--kaki)"/><circle cx="145.8" cy="44.9" r="3" fill="var(--kaki)"/><circle cx="170.2" cy="43" r="3" fill="var(--kaki)"/><circle cx="194.7" cy="59.9" r="3" fill="var(--kaki)"/><circle cx="219.2" cy="75.1" r="3" fill="var(--kaki)"/><circle cx="243.7" cy="103.3" r="3" fill="var(--kaki)"/><circle cx="268.2" cy="146.8" r="3" fill="var(--kaki)"/>
+<text x="121.3" y="25.9" fill="var(--kaki)" text-anchor="middle">W</text>
+<text x="103.8" y="72.1" fill="var(--arrow)" text-anchor="middle">Nb</text>
+<text x="115.3" y="115.2" fill="var(--move)" text-anchor="middle">Cr</text>
+<text x="145.8" y="131.8" fill="var(--move)" text-anchor="middle">Mn</text>
+<text x="224.2" y="70.1" fill="var(--kaki)">5d</text>
+<text x="188.7" y="90.4" fill="var(--arrow)" text-anchor="end">4d</text>
+<text x="60.8" y="114.9" fill="var(--move)" text-anchor="middle">3d</text>
+<text x="278" y="14" fill="var(--muted)" text-anchor="end" font-size="12">kJ/mol</text>
+<text x="278" y="190" fill="var(--muted)" text-anchor="end" font-size="12">Group</text>
+</svg>
+
+## Don't mix up
+- Highest electronegativity: F. Highest electron affinity: Cl
+- Affinity: free atom. Electronegativity: atom in a bond
+- *Second* ionization energy: Na (4562) far above Mg (1451), it comes from the core
+- B does not “want” to be like Be: its 2p electron is just higher than 2s
+
+!sum High Z_{eff}, small atom: hard to ionize, electronegative. Exceptions: ionization energy of B and O, affinity of N and F.
+</script></main></div>
+</body>
+</html>

@@ -25,7 +25,7 @@ They need three clusters one after the other:
 
 1. **[4Fe–4S]** in the small protein. It brings one electron at a time and burns two ATP for each.
 2. **P cluster, [8Fe–7S],** passes it on.
-3. **FeMoco, [Mo7Fe–9S–C],** binds {N2}. In its middle sits a single **carbon atom** with six Fe neighbors.
+3. **FeMoco, [Mo–7Fe–9S–C],** binds {N2}. In its middle sits a single **carbon atom** with six Fe neighbors.
 
 The cluster must first collect four electrons and four {H+}. It stores them as Fe–H–Fe hydrides. Then {N2} pushes out {H2} and takes its place. This is why one {H2} is always lost. After that, four more electrons finish the job. There are also nitrogenases with V or Fe in place of Mo. So the work is probably done by iron.
 

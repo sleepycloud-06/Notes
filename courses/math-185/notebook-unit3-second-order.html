@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en" data-seal="数">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Math 185, Unit 3: Second-Order Equations and Oscillations (notebook)</title>
+<script src="../../assets/theme.js"></script>
+<link rel="stylesheet" href="../../assets/note.css">
+<script src="../../assets/note.js" defer></script>
+</head>
+<body>
+<div class="shell"><main><script type="text/note">
+---
+title: Unit 3: Second-Order Equations and Oscillations
+kicker: Math 185 · Notebook · Lectures 7–10
+lead: Spring, pendulum, circuit: \(y''+ay'+by=f(t)\). The roots of a quadratic give \(y_h\), a guess shaped like \(f\) gives \(y_p\).
+---
+
+# Second-order linear equations | Lecture 7 · 二阶线性方程
+
+## What does a constant \(\mathbf{b}\) change?
+- \(\mathbf{x}'=A\mathbf{x}+\mathbf{b}\): whole portrait moves to the equilibrium \(\mathbf{x}_p=-A^{-1}\mathbf{b}\), same shape
+### Example: \(A=\left(\begin{smallmatrix}-3&2\\-2&-7\end{smallmatrix}\right)\), \(\mathbf{b}=\left(\begin{smallmatrix}5\\-5\end{smallmatrix}\right)\)
+1. \((\lambda+5)^2=0\) → \(\lambda=-5\) twice, only \(\mathbf{v}=\left(\begin{smallmatrix}-1\\1\end{smallmatrix}\right)\)
+2. Second solution: \((A+5I)\mathbf{w}=\mathbf{v}\) → \(\mathbf{w}=\left(\begin{smallmatrix}-1/2\\0\end{smallmatrix}\right)\). \(\mathbf{x}_p=\left(\begin{smallmatrix}1\\-1\end{smallmatrix}\right)\)
+3. \(\mathbf{x}=\mathbf{x}_p+e^{-5t}\big[c_1\mathbf{v}+c_2(\mathbf{w}+t\mathbf{v})\big]\)
+- Right of the center: \(A\left(\begin{smallmatrix}1\\0\end{smallmatrix}\right)=\left(\begin{smallmatrix}-3\\-2\end{smallmatrix}\right)\) → arrow down left. \(te^{-5t}\) outlasts \(e^{-5t}\) → orbits end tangent to the eigenline: **stable improper node**
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="160" viewBox="0 0 300 160" role="img" aria-label="Phase portrait of an improper node at the origin, and the same one moved to (1, -1)" font-size="14" fill="var(--ink)">
+<path d="M5 85L135 85" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M70 25L70 145" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M20.6 35.6L119.4 134.4" fill="none" stroke="var(--plum)" stroke-width="1.8" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/><path d="M103.8 61.6 L103.4 63.4 L102.9 65.1 L102.4 66.7 L101.9 68.2 L101.3 69.9 L100.6 71.5 L100.0 73.0 L99.3 74.4 L98.5 75.9 L97.7 77.3 L96.8 78.8 L95.8 80.0 L94.7 81.3 L93.7 82.5 L92.5 83.5 L91.2 84.5 L89.9 85.4 L88.4 86.2 L87.0 86.9 L85.5 87.4 L84.0 87.7 L82.5 87.9 L80.9 88.0 L79.4 88.0 L77.9 87.8 L76.4 87.6 L74.9 87.2 L73.5 86.7 L72.1 86.1 L70.7 85.5" fill="none" stroke="var(--move)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M98.5 75.9L100.5 72.8" fill="none" stroke="var(--move)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M96.8 78.8L98.1 70.2L103.9 73.8Z" fill="var(--move)"/><path d="M36.2 108.4 L36.6 106.6 L37.1 104.9 L37.6 103.3 L38.1 101.8 L38.7 100.1 L39.4 98.5 L40.0 97.0 L40.7 95.6 L41.5 94.1 L42.3 92.7 L43.2 91.2 L44.2 90.0 L45.3 88.7 L46.3 87.5 L47.5 86.5 L48.8 85.5 L50.1 84.6 L51.6 83.8 L53.0 83.1 L54.5 82.6 L56.0 82.3 L57.5 82.1 L59.1 82.0 L60.6 82.0 L62.1 82.2 L63.6 82.4 L65.1 82.8 L66.5 83.3 L67.9 83.9 L69.3 84.5" fill="none" stroke="var(--move)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M41.5 94.1L39.5 97.2" fill="none" stroke="var(--move)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M43.2 91.2L41.9 99.8L36.1 96.2Z" fill="var(--move)"/><circle cx="70" cy="85" r="3.5" fill="var(--ink)"/><text x="70" y="14" text-anchor="middle"><tspan font-weight="700">b</tspan> = 0</text>
+<path d="M165 85L295 85" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M230 25L230 145" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M223.5 78.5L288.5 143.5" fill="none" stroke="var(--plum)" stroke-width="1.8" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/><path d="M289.8 87.6 L289.4 89.4 L288.9 91.1 L288.4 92.7 L287.9 94.2 L287.3 95.9 L286.6 97.5 L286.0 99.0 L285.3 100.4 L284.5 101.9 L283.7 103.3 L282.8 104.8 L281.8 106.0 L280.7 107.3 L279.7 108.5 L278.5 109.5 L277.2 110.5 L275.9 111.4 L274.4 112.2 L273.0 112.9 L271.5 113.4 L270.0 113.7 L268.5 113.9 L266.9 114.0 L265.4 114.0 L263.9 113.8 L262.4 113.6 L260.9 113.2 L259.5 112.7 L258.1 112.1 L256.7 111.5" fill="none" stroke="var(--move)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M284.5 101.9L286.5 98.8" fill="none" stroke="var(--move)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M282.8 104.8L284.1 96.2L289.9 99.8Z" fill="var(--move)"/><path d="M222.2 134.4 L222.6 132.6 L223.1 130.9 L223.6 129.3 L224.1 127.8 L224.7 126.1 L225.4 124.5 L226.0 123.0 L226.7 121.6 L227.5 120.1 L228.3 118.7 L229.2 117.2 L230.2 116.0 L231.3 114.7 L232.3 113.5 L233.5 112.5 L234.8 111.5 L236.1 110.6 L237.6 109.8 L239.0 109.1 L240.5 108.6 L242.0 108.3 L243.5 108.1 L245.1 108.0 L246.6 108.0 L248.1 108.2 L249.6 108.4 L251.1 108.8 L252.5 109.3 L253.9 109.9 L255.3 110.5" fill="none" stroke="var(--move)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M227.5 120.1L225.5 123.2" fill="none" stroke="var(--move)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M229.2 117.2L227.9 125.8L222.1 122.2Z" fill="var(--move)"/><circle cx="256" cy="111" r="3.5" fill="var(--ink)"/><text x="230" y="14" text-anchor="middle">With <tspan font-weight="700">b</tspan></text>
+<text x="250" y="154" fill="var(--ink)" text-anchor="middle">(1, −1)</text>
+</svg>
+
+## Where does the equation come from?
+- \(y(t)\): displacement from equilibrium. Newton's law, divided by the mass \(m\):
+Spring :: \(-by\), \(b=k/m\gt0\) (Hooke, \(k\): stiffness): back toward 0
+Damping :: \(-ay'\), \(a\gt0\) (friction, air): ∝ velocity, against it
+Forcing :: \(f(t)\), like a motor. \(f=0\): **homogeneous**
+<svg xmlns="http://www.w3.org/2000/svg" width="250" height="112" viewBox="0 0 250 112" role="img" aria-label="A mass on a spring, pulled out by y, with the three forces" font-size="14" fill="var(--ink)">
+<path d="M12 25L12 85" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12 55L37 55" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M85 55L110 55" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M37 55A6 6 0 0 1 49 55A6 6 0 0 1 61 55A6 6 0 0 1 73 55A6 6 0 0 1 85 55" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="110" y="35" width="44" height="40" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="132" y="60" text-anchor="middle"><tspan font-style="italic">m</tspan></text>
+<path d="M110 24L77 24" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M70 24L78 20.6L78 27.4Z" fill="var(--move)"/>
+<text x="66" y="14" fill="var(--move)" text-anchor="middle">Spring −<tspan font-style="italic">by</tspan></text>
+<path d="M154 45L189 45" fill="none" stroke="var(--arrow)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M196 45L188 48.4L188 41.6Z" fill="var(--arrow)"/>
+<text x="200" y="49" fill="var(--arrow)"><tspan font-style="italic">f</tspan>(<tspan font-style="italic">t</tspan>)</text>
+<path d="M110 86L77 86" fill="none" stroke="var(--kaki)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M70 86L78 82.6L78 89.4Z" fill="var(--kaki)"/>
+<text x="80" y="104" fill="var(--kaki)" text-anchor="middle">Damping −<tspan font-style="italic">ay</tspan>′</text>
+<path d="M132 75L132 94" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M132 92L183 92" fill="none" stroke="var(--muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M190 92L182 95.4L182 88.6Z" fill="var(--muted)"/>
+<text x="196" y="96" fill="var(--ink)"><tspan font-style="italic">y</tspan></text>
+</svg>
+
+!copy \(y''+ay'+by=f(t)\). Linear → \(y=y_p+y_h\)
+- \(y_p\): one **particular solution**. \(y_h\): all solutions for \(f=0\)
+
+## Why is it a 2×2 system?
+1. Velocity as second unknown, \(z=y'\) → \(z'=-by-az\): \[\begin{pmatrix}y\\z\end{pmatrix}'=\begin{pmatrix}0&1\\-b&-a\end{pmatrix}\begin{pmatrix}y\\z\end{pmatrix}\]
+2. Trace \(-a\), determinant \(b\) → characteristic polynomial \(\lambda^2+a\lambda+b\) → all rules for systems hold
+3. Eigenvector \(\left(\begin{smallmatrix}1\\\lambda\end{smallmatrix}\right)\), portrait in the \((y,y')\) plane
+
+## How do I solve it for \(f=0\)?
+1. Try \(y=e^{rt}\) in \(y''+ay'+by=0\): \((r^2+ar+b)\,e^{rt}=0\), and \(e^{rt}\ne0\)
+2. **Characteristic equation**: \(r^2+ar+b=0\)
+3. Second order → dimension 2 → two independent solutions:
+!copy
+| Roots | General solution | Example |
+|---|---|---|
+| Real, \(r_1\ne r_2\) | \(c_1e^{r_1t}+c_2e^{r_2t}\) | \(y''-y'-2y=0\): \(r=-1,\,2\) |
+| \(\alpha\pm i\beta\) | \(e^{\alpha t}(c_1\cos\beta t+c_2\sin\beta t)\) | \(y''+2y'+10y=0\): \(r=-1\pm3i\) |
+| \(r\) twice | \((c_1+c_2t)\,e^{rt}\) | \(y''-6y'+9y=0\): \(r=3\) |
+- Complex: Re and Im of \(e^{(\alpha+i\beta)t}\) are the two real solutions
+- Twice: \(te^{3t}\) fits, \((6+9t)-6(1+3t)+9t=0\)
+
+## Are \(y_1\) and \(y_2\) independent?
+!copy **Wronskian**: \(W=\det\begin{pmatrix}y_1&y_2\\y_1'&y_2'\end{pmatrix}=y_1y_2'-y_1'y_2\ne0\) → independent
+- Its columns are the vector solutions \((y,y')\) of the system
+- In the examples: \(3e^t\), \(3e^{-2t}\), \(e^{6t}\). For \(\alpha\pm i\beta\): \(W=\beta e^{2\alpha t}\)
+
+## Don't mix up
+- \(y_1=e^{-t}\) → \(y_1'=-e^{-t}\): in \(W\) minus times minus = plus
+- Repeated root: just \(te^{rt}\), no \(\mathbf{w}\) to find as in systems
+- Real part \(\alpha\): growth or decay. Imaginary part \(\beta\): oscillation
+- Roots \(-1\pm3i\): \(W=3e^{-2t}\), not \(6e^{-2t}\) (lecture notes p. 36: slip)
+
+!sum Roots of \(r^2+ar+b\) → two independent solutions → every solution.
+
+# Harmonic motion and damping | Lecture 8 · 简谐运动与阻尼
+
+## Why two initial values?
+- Second order → two constants → \(y(0)\) and \(y'(0)\) needed
+1. Roots → general \(y\)
+2. Differentiate it (\(te^{rt}\): product rule)
+3. \(t=0\) in both → \(c_1,c_2\)
+### Example: \(y(0)=1\), \(y'(0)=2\)
+| Equation | Roots | At \(t=0\) | \(y\) |
+|---|---|---|---|
+| \(y''-y'-12y=0\) | \(4,\,-3\) | \(c_1+c_2=1\), \(4c_1-3c_2=2\) | \(\frac57e^{4t}+\frac27e^{-3t}\) |
+| \(y''-12y'+36y=0\) | \(6\) twice | \(c_1=1\), \(6c_1+c_2=2\) | \((1-4t)\,e^{6t}\) |
+| \(y''-6y'+10y=0\) | \(3\pm i\) | \(c_1=1\), \(3c_1+c_2=2\) | \(e^{3t}(\cos t-\sin t)\) |
+
+## What does an undamped spring do?
+- \(b=\omega^2\): \(y''=-\omega^2y\) → \(r=\pm i\omega\). No real part = no energy lost → swings forever (\(\omega\): angular frequency)
+!copy **Simple harmonic motion**: \(y=c_1\cos\omega t+c_2\sin\omega t\), period \(\frac{2\pi}\omega\)
+
+## Why clockwise in the phase plane?
+- Position \(y\) across, velocity \(y'\) up → closed ellipse (\(\omega=1\): circle), a center
+- At \((1,0)\): stretched, at rest. \(y''=-\omega^2\lt0\) → \(y'\) turns negative → down
+- Matrix \(\left(\begin{smallmatrix}0&1\\-\omega^2&0\end{smallmatrix}\right)\) says the same: lower left \(\lt0\) → clockwise
+- \(y=0\): fastest. \(y'=0\): farthest out
+<svg xmlns="http://www.w3.org/2000/svg" width="250" height="160" viewBox="0 0 250 160" role="img" aria-label="Simple harmonic motion in the plane of position and velocity: an ellipse, clockwise" font-size="14" fill="var(--ink)">
+<path d="M25 80L225 80" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M232 80L224 83.4L224 76.6Z" fill="var(--muted)"/>
+<path d="M125 150L125 17" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M125 10L128.4 18L121.6 18Z" fill="var(--muted)"/>
+<text x="238" y="95" fill="var(--ink)" text-anchor="end"><tspan font-style="italic">y</tspan></text>
+<text x="134" y="16" fill="var(--ink)"><tspan font-style="italic">y</tspan>′</text>
+<path d="M187.0 80.0 L186.8 76.0 L186.1 72.0 L184.9 68.1 L183.3 64.3 L181.2 60.6 L178.7 57.0 L175.8 53.6 L172.5 50.4 L168.8 47.5 L164.9 44.8 L160.6 42.3 L156.0 40.2 L151.2 38.3 L146.2 36.8 L141.0 35.6 L135.8 34.7 L130.4 34.2 L125.0 34.0 L119.6 34.2 L114.2 34.7 L109.0 35.6 L103.8 36.8 L98.8 38.3 L94.0 40.2 L89.4 42.3 L85.1 44.8 L81.2 47.5 L77.5 50.4 L74.2 53.6 L71.3 57.0 L68.8 60.6 L66.7 64.3 L65.1 68.1 L63.9 72.0 L63.2 76.0 L63.0 80.0 L63.2 84.0 L63.9 88.0 L65.1 91.9 L66.7 95.7 L68.8 99.4 L71.3 103.0 L74.2 106.4 L77.5 109.6 L81.2 112.5 L85.1 115.2 L89.4 117.7 L94.0 119.8 L98.8 121.7 L103.8 123.2 L109.0 124.4 L114.2 125.3 L119.6 125.8 L125.0 126.0 L130.4 125.8 L135.8 125.3 L141.0 124.4 L146.2 123.2 L151.2 121.7 L156.0 119.8 L160.6 117.7 L164.9 115.2 L168.8 112.5 L172.5 109.6 L175.8 106.4 L178.7 103.0 L181.2 99.4 L183.3 95.7 L184.9 91.9 L186.1 88.0 L186.8 84.0 L187.0 80.0" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M161.4 42.8L162.1 43.2" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M168.1 46.9L159.5 45.6L163.1 39.8Z" fill="var(--move)"/>
+<path d="M81.9 46.9L82.6 46.5" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M88.6 42.8L83.6 49.9L79.9 44.1Z" fill="var(--move)"/>
+<path d="M88.6 117.2L87.9 116.8" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M81.9 113.1L90.5 114.4L86.9 120.2Z" fill="var(--move)"/>
+<path d="M168.1 113.1L167.4 113.5" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M161.4 117.2L166.4 110.1L170.1 115.9Z" fill="var(--move)"/>
+<circle cx="187" cy="80" r="4" fill="var(--ink)"/>
+<text x="194" y="74" fill="var(--ink)">(1, 0)</text>
+<text x="125" y="62" fill="var(--muted)" text-anchor="middle" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Moves right</text>
+<text x="125" y="106" fill="var(--muted)" text-anchor="middle" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Moves left</text>
+</svg>
+
+## What are amplitude and phase?
+1. \(A\sin(\omega t+\varphi)=A\sin\varphi\cos\omega t+A\cos\varphi\sin\omega t\)
+2. Match: \(c_1=A\sin\varphi\), \(c_2=A\cos\varphi\). Square and add → \(A\)
+!copy \(A=\sqrt{c_1^2+c_2^2}\), \(\sin\varphi=\frac{c_1}A\), \(\cos\varphi=\frac{c_2}A\)
+- **Amplitude** \(A\): largest \(|y|\). **Phase** \(\varphi\): shift
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="130" viewBox="0 0 200 130" role="img" aria-label="The point (c2, c1) = (-1, 1) in the second quadrant, with distance A and angle phi" font-size="14" fill="var(--ink)">
+<path d="M15 105L183 105" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M190 105L182 108.4L182 101.6Z" fill="var(--muted)"/>
+<path d="M110 122L110 17" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M110 10L113.4 18L106.6 18Z" fill="var(--muted)"/>
+<text x="192" y="121" fill="var(--ink)" text-anchor="end"><tspan font-style="italic">A</tspan> cos <tspan font-style="italic">φ</tspan></text>
+<text x="118" y="18" fill="var(--ink)"><tspan font-style="italic">A</tspan> sin <tspan font-style="italic">φ</tspan></text>
+<path d="M110 105L45 40" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="45" cy="40" r="4" fill="var(--move)"/>
+<path d="M45 40L45 105" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M45 40L110 40" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="40" y="30" text-anchor="middle">(<tspan font-style="italic">c</tspan><tspan dy="0.28em" font-size="75%">2</tspan><tspan dy="-0.21em">, </tspan><tspan font-style="italic">c</tspan><tspan dy="0.28em" font-size="75%">1</tspan><tspan dy="-0.21em">)</tspan></text>
+<text x="68" y="84" fill="var(--move)" text-anchor="end"><tspan font-style="italic">A</tspan></text>
+<path d="M134 105A24 24 0 0 0 98.6 83.9" fill="none" stroke="var(--plum)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M93 88L97.6 80.6L101.5 86.2Z" fill="var(--plum)"/>
+<text x="137" y="84" fill="var(--plum)"><tspan font-style="italic">φ</tspan></text>
+</svg>
+
+### Example: \(\cos t-\sin t\)
+- \(A=\sqrt2\). \(\sin\varphi\gt0\), \(\cos\varphi\lt0\) → quadrant II, \(\varphi=\frac{3\pi}4\): \(\sqrt2\sin(t+\frac{3\pi}4)\). Check \(t=0\): 1
+
+## What does damping change?
+!eq \(y''+ay'+\omega^2y=0\), \(a\gt0\): \(r=\frac{-a\pm\sqrt{a^2-4\omega^2}}2\)
+!copy
+| Case | Roots | Solution | Portrait |
+|---|---|---|---|
+| \(a\lt2\omega\) **underdamped** | \(-\frac a2\pm i\frac\beta2\) | \(e^{-at/2}\big(c_1\cos\frac\beta2t+c_2\sin\frac\beta2t\big)\) | Spiral |
+| \(a=2\omega\) **critically damped** | \(-\frac a2\) twice | \((c_1+c_2t)\,e^{-at/2}\) | Improper node |
+| \(a\gt2\omega\) **overdamped** | Two real, both \(\lt0\) | \(c_1e^{r_1t}+c_2e^{r_2t}\) | Proper node |
+- \(\beta=\sqrt{4\omega^2-a^2}\). Only underdamped oscillates: period \(4\pi/\beta\), longer than undamped
+- \(\sqrt{a^2-4\omega^2}\lt a\) → real parts all negative → \(y\to0\), all three stable
+<svg xmlns="http://www.w3.org/2000/svg" width="330" height="140" viewBox="0 0 330 140" role="img" aria-label="Phase portraits for three strengths of damping: stable spiral, improper node, proper node" font-size="14" fill="var(--ink)">
+<path d="M3 60L107 60" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M55 5L55 115" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M100.5 60.0 L100.5 61.7 L100.4 63.3 L100.2 64.9 L100.0 66.5 L99.7 68.0 L99.4 69.5 L99.0 71.1 L98.5 72.6 L97.9 74.1 L97.3 75.6 L96.6 77.0 L95.8 78.3 L94.9 79.6 L93.9 81.0 L92.9 82.2 L91.8 83.3 L90.7 84.4 L89.5 85.3 L88.2 86.2 L87.0 87.0 L85.5 87.8 L84.0 88.5 L82.5 89.1 L80.9 89.6 L79.3 89.9 L77.7 90.2 L76.1 90.4 L74.5 90.5 L72.8 90.6 L71.2 90.5 L69.6 90.3 L68.0 90.1 L66.4 89.8 L64.8 89.4 L63.2 88.9 L61.7 88.4 L60.2 87.8 L58.7 87.2 L57.3 86.5 L55.9 85.8 L54.5 85.0 L53.2 84.1 L52.0 83.2 L50.8 82.3 L49.6 81.3 L48.4 80.3 L47.2 79.1 L46.1 78.0 L45.1 76.8 L44.2 75.7 L43.2 74.4 L42.3 73.0 L41.5 71.7 L40.8 70.3 L40.1 68.9 L39.5 67.5 L39.0 66.0 L38.6 64.5 L38.3 63.0 L38.1 61.4 L38.1 59.9 L38.1 58.3 L38.4 56.7 L38.8 55.3 L39.4 53.8 L40.2 52.5 L41.2 51.4 L42.4 50.4 L43.7 49.6 L45.2 49.1 L46.6 48.7 L48.2 48.6 L49.7 48.7 L51.2 49.0 L52.6 49.4 L54.0 50.1 L55.3 50.8 L56.6 51.7 L57.8 52.7 L58.8 53.9 L59.7 55.1 L60.4 56.5 L61.0 57.9 L61.3 59.4 L61.2 60.9 L60.8 62.3 L59.8 63.5 L58.5 64.1 L57.0 64.2 L55.5 63.8 L54.2 62.9 L53.2 61.8 L52.7 60.4 L53.0 58.9 L54.4 58.5 L55.6 59.3" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M72.8 90.6L76.6 90.8" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M69.6 90.3L77.8 87.4L77.3 94.3Z" fill="var(--move)"/><circle cx="55" cy="60" r="3.2" fill="var(--ink)"/><text x="55" y="132" text-anchor="middle"><tspan font-style="italic">a</tspan> &lt; 2<tspan font-style="italic">ω</tspan></text>
+<path d="M112 60L216 60" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M164 5L164 115" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M118.5 14.5L209.5 105.5" fill="none" stroke="var(--plum)" stroke-width="1.6" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/><path d="M206.0 60.0 L206.0 61.5 L205.9 63.1 L205.7 64.7 L205.4 66.4 L205.0 67.9 L204.4 69.4 L203.7 70.8 L202.8 72.1 L201.7 73.2 L200.5 74.1 L199.1 74.7 L197.6 75.2 L196.0 75.4 L194.4 75.4 L192.9 75.3 L191.3 75.1 L189.8 74.8 L188.4 74.4 L186.9 73.9 L185.5 73.3 L184.1 72.8 L182.7 72.2 L181.3 71.5 L179.9 70.8 L178.6 70.1 L177.2 69.3 L175.9 68.5 L174.6 67.7 L173.3 66.9 L172.1 66.1 L170.8 65.2 L169.5 64.3 L168.3 63.4 L167.1 62.5 L165.9 61.6 L164.8 60.7" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M199.1 74.7L202.9 73.9" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M196 75.4L203.1 70.4L204.6 77.1Z" fill="var(--move)"/><path d="M122.0 60.0 L122.0 58.5 L122.1 56.9 L122.3 55.3 L122.6 53.6 L123.0 52.1 L123.6 50.6 L124.3 49.2 L125.2 47.9 L126.3 46.8 L127.5 45.9 L128.9 45.3 L130.4 44.8 L132.0 44.6 L133.6 44.6 L135.1 44.7 L136.7 44.9 L138.2 45.2 L139.6 45.6 L141.1 46.1 L142.5 46.7 L143.9 47.2 L145.3 47.8 L146.7 48.5 L148.1 49.2 L149.4 49.9 L150.8 50.7 L152.1 51.5 L153.4 52.3 L154.7 53.1 L155.9 53.9 L157.2 54.8 L158.5 55.7 L159.7 56.6 L160.9 57.5 L162.1 58.4 L163.2 59.3" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M128.9 45.3L125.1 46.1" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M132 44.6L124.9 49.6L123.4 42.9Z" fill="var(--move)"/><circle cx="164" cy="60" r="3.2" fill="var(--ink)"/><text x="164" y="132" text-anchor="middle"><tspan font-style="italic">a</tspan> = 2<tspan font-style="italic">ω</tspan></text>
+<path d="M219 60L323 60" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M271 5L271 115" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M223.8 42L318.2 78" fill="none" stroke="var(--plum)" stroke-width="1.6" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/><path d="M253.6 14.5L288.4 105.5" fill="none" stroke="var(--plum)" stroke-width="1.6" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/><path d="M313.0 60.0 L313.0 61.7 L312.8 63.3 L312.6 64.9 L312.3 66.5 L311.7 67.9 L310.9 69.2 L309.8 70.3 L308.5 71.1 L307.0 71.5 L305.5 71.5 L303.9 71.4 L302.4 71.2 L301.0 70.9 L299.5 70.5 L298.0 70.0 L296.5 69.6 L295.1 69.1 L293.6 68.6 L292.2 68.1 L290.8 67.5 L289.4 67.0 L287.9 66.5 L286.5 65.9 L285.1 65.4 L283.7 64.8 L282.3 64.3 L280.9 63.8 L279.4 63.2 L278.0 62.7 L276.6 62.1 L275.2 61.6 L273.8 61.1 L272.4 60.5" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M305.5 71.5L309.4 72" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M302.4 71.2L310.8 68.7L310 75.5Z" fill="var(--move)"/><path d="M229.0 60.0 L229.0 58.3 L229.2 56.7 L229.4 55.1 L229.7 53.5 L230.3 52.1 L231.1 50.8 L232.2 49.7 L233.5 48.9 L235.0 48.5 L236.5 48.5 L238.1 48.6 L239.6 48.8 L241.0 49.1 L242.5 49.5 L244.0 50.0 L245.5 50.4 L246.9 50.9 L248.4 51.4 L249.8 51.9 L251.2 52.5 L252.6 53.0 L254.1 53.5 L255.5 54.1 L256.9 54.6 L258.3 55.2 L259.7 55.7 L261.1 56.2 L262.6 56.8 L264.0 57.3 L265.4 57.9 L266.8 58.4 L268.2 58.9 L269.6 59.5" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M236.5 48.5L232.6 48" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M239.6 48.8L231.2 51.3L232 44.5Z" fill="var(--move)"/><circle cx="271" cy="60" r="3.2" fill="var(--ink)"/><text x="271" y="132" text-anchor="middle"><tspan font-style="italic">a</tspan> &gt; 2<tspan font-style="italic">ω</tspan></text>
+</svg>
+
+## Which one returns fastest?
+- The root nearest 0 decides: \(-\omega\) if critical. Overdamped: \(\frac{-a+\sqrt{a^2-4\omega^2}}2\), closer to 0, and closer still as \(a\) ↑
+- So critical = fastest return without oscillation
+- Drawn: \(\omega=1\), released at 1 from rest
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="145" viewBox="0 0 300 145" role="img" aria-label="Position against time for small, critical and large damping, released at 1 from rest" font-size="14" fill="var(--ink)">
+<path d="M30 93.7L274 93.7" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M280 93.7L273 96.7L273 90.7Z" fill="var(--ink)"/><path d="M30 125L30 27" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 21L33 28L27 28Z" fill="var(--ink)"/><text x="284" y="98.7">t</text><text x="30" y="16" text-anchor="middle">y</text><path d="M26 31L30 31" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="23" y="35.5" fill="var(--muted)" text-anchor="end" font-size="12.5">1</text>
+<path d="M30 31L32 31.3L34 32.2L36 33.6L38 35.6L40 38L42 40.7L44 43.9L46 47.3L48 51L50 54.9L52 58.9L54 63.1L56 67.3L58 71.5L60 75.7L62 79.8L64 83.8L66 87.6L68 91.3L70 94.8L72 98.1L74 101.2L76 104L78 106.5L80 108.8L82 110.8L84 112.5L86 113.9L88 115.1L90 115.9L92 116.5L94 116.9L96 117L98 116.9L100 116.5L102 116L104 115.2L106 114.3L108 113.3L110 112.1L112 110.8L114 109.5L116 108L118 106.5L120 105L122 103.4L124 101.8L126 100.3L128 98.7L130 97.3L132 95.8L134 94.4L136 93.1L138 91.9L140 90.8L142 89.8L144 88.8L146 88L148 87.2L150 86.6L152 86.1L154 85.7L156 85.4L158 85.1L160 85L162 85L164 85L166 85.2L168 85.4L170 85.7L172 86L174 86.4L176 86.8L178 87.3L180 87.8L182 88.4L184 88.9L186 89.5L188 90.1L190 90.7L192 91.2L194 91.8L196 92.4L198 92.9L200 93.4L202 93.9L204 94.3L206 94.8L208 95.1L210 95.5L212 95.8L214 96.1L216 96.3L218 96.5L220 96.7L222 96.8L224 96.8L226 96.9L228 96.9L230 96.9L232 96.8L234 96.7L236 96.6L238 96.5L240 96.4L242 96.2L244 96L246 95.8L248 95.6L250 95.4L252 95.2L254 95L256 94.8L258 94.6L260 94.3L262 94.1L264 93.9L266 93.8L268 93.6L270 93.4" fill="none" stroke="var(--arrow)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M30 31L32 31.3L34 32.1L36 33.3L38 34.9L40 36.7L42 38.6L44 40.8L46 43L48 45.3L50 47.6L52 49.9L54 52.1L56 54.4L58 56.6L60 58.7L62 60.8L64 62.8L66 64.7L68 66.5L70 68.2L72 69.9L74 71.4L76 72.9L78 74.3L80 75.7L82 76.9L84 78.1L86 79.2L88 80.2L90 81.2L92 82.1L94 82.9L96 83.7L98 84.5L100 85.2L102 85.8L104 86.4L106 86.9L108 87.5L110 87.9L112 88.4L114 88.8L116 89.2L118 89.5L120 89.8L122 90.1L124 90.4L126 90.7L128 90.9L130 91.1L132 91.3L134 91.5L136 91.7L138 91.9L140 92L142 92.1L144 92.3L146 92.4L148 92.5L150 92.6L152 92.7L154 92.8L156 92.8L158 92.9L160 93L162 93L164 93.1L166 93.1L168 93.2L170 93.2L172 93.2L174 93.3L176 93.3L178 93.3L180 93.4L182 93.4L184 93.4L186 93.4L188 93.5L190 93.5L192 93.5L194 93.5L196 93.5L198 93.5L200 93.5L202 93.6L204 93.6L206 93.6L208 93.6L210 93.6L212 93.6L214 93.6L216 93.6L218 93.6L220 93.6L222 93.6L224 93.6L226 93.6L228 93.6L230 93.6L232 93.6L234 93.6L236 93.6L238 93.6L240 93.6L242 93.6L244 93.7L246 93.7L248 93.7L250 93.7L252 93.7L254 93.7L256 93.7L258 93.7L260 93.7L262 93.7L264 93.7L266 93.7L268 93.7L270 93.7" fill="none" stroke="var(--move)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M30 31L32 31.3L34 32L36 33.1L38 34.4L40 35.9L42 37.5L44 39.2L46 40.9L48 42.7L50 44.4L52 46.1L54 47.7L56 49.4L58 51L60 52.5L62 54L64 55.5L66 56.9L68 58.2L70 59.5L72 60.8L74 62L76 63.2L78 64.4L80 65.4L82 66.5L84 67.5L86 68.5L88 69.4L90 70.3L92 71.2L94 72.1L96 72.9L98 73.6L100 74.4L102 75.1L104 75.8L106 76.5L108 77.1L110 77.7L112 78.3L114 78.9L116 79.5L118 80L120 80.5L122 81L124 81.5L126 81.9L128 82.4L130 82.8L132 83.2L134 83.6L136 84L138 84.3L140 84.7L142 85L144 85.3L146 85.7L148 86L150 86.2L152 86.5L154 86.8L156 87.1L158 87.3L160 87.5L162 87.8L164 88L166 88.2L168 88.4L170 88.6L172 88.8L174 89L176 89.2L178 89.3L180 89.5L182 89.6L184 89.8L186 89.9L188 90.1L190 90.2L192 90.3L194 90.5L196 90.6L198 90.7L200 90.8L202 90.9L204 91L206 91.1L208 91.2L210 91.3L212 91.4L214 91.5L216 91.6L218 91.6L220 91.7L222 91.8L224 91.9L226 91.9L228 92L230 92.1L232 92.1L234 92.2L236 92.2L238 92.3L240 92.3L242 92.4L244 92.4L246 92.5L248 92.5L250 92.6L252 92.6L254 92.6L256 92.7L258 92.7L260 92.8L262 92.8L264 92.8L266 92.9L268 92.9L270 92.9" fill="none" stroke="var(--kaki)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="150" y="36" fill="var(--arrow)"><tspan font-style="italic">a</tspan> = 0.6: Swings</text>
+<text x="150" y="52" fill="var(--move)"><tspan font-style="italic">a</tspan> = 2: Critical</text>
+<text x="150" y="68" fill="var(--kaki)"><tspan font-style="italic">a</tspan> = 3: Creeps</text>
+</svg>
+
+## Don't mix up
+- \(\tan\varphi=c_1/c_2\) alone misses the quadrant: \(-\frac\pi4\) would give \(-1\) at \(t=0\)
+- \(c_1\) (with cos) belongs to \(\sin\varphi\), \(c_2\) to \(\cos\varphi\)
+- Imaginary part here: \(\beta/2\), not \(\beta\) → period \(4\pi/\beta\), not \(2\pi/\beta\)
+- More damping is not a faster return: beyond \(2\omega\) it gets slower (lecture notes p. 43 say the opposite)
+
+!sum Compare \(a\) with \(2\omega\): the roots tell whether the spring swings, returns fastest or creeps.
+
+# Undetermined coefficients | Lecture 9 · 待定系数法
+
+## How do I get \(\omega\) from a period?
+- Underdamped: period = \(2\pi\) / (imaginary part of the root)
+### Example: \(a=2\), period \(\pi\). Then undamped, \(y(0)=3\), \(y'(0)=3\sqrt{15}\)
+1. \(r=-1\pm i\sqrt{\omega^2-1}\) → \(2\pi/\sqrt{\omega^2-1}=\pi\) → \(\omega=\sqrt5\)
+2. Undamped: \(A\sin\varphi=3\), \(\sqrt5A\cos\varphi=3\sqrt{15}\) → \(A\cos\varphi=3\sqrt3\)
+3. \(A=\sqrt{9+27}=6\), \(\sin\varphi=\frac12\), \(\cos\varphi=\frac{\sqrt3}2\) → \(y=6\sin(\sqrt5t+\frac\pi6)\)
+
+## Why does a pendulum swing harmonically?
+- \(y\): angle from straight down. \(y''=-\sin y\), nonlinear
+- Only for small angles: \(\sin y\approx y\) → \(y''=-y\) → \(y\approx A\sin(t+\varphi)\)
+- Same near stable equilibria in general, not only springs
+<svg xmlns="http://www.w3.org/2000/svg" width="150" height="98" viewBox="0 0 150 98" role="img" aria-label="A pendulum at the angle y from straight down" font-size="14" fill="var(--ink)">
+<path d="M40 12L110 12" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M75 12L75 92" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M75 12L111 80" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="111" cy="80" r="8" fill="var(--surface)" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M75 58A46 46 0 0 0 90.2 55.4" fill="none" stroke="var(--plum)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M96.6 52.6L90.6 58.9L87.9 52.6Z" fill="var(--plum)"/>
+<text x="88" y="76" fill="var(--plum)" text-anchor="middle"><tspan font-style="italic">y</tspan></text>
+</svg>
+
+## What does the operator \(D\) do?
+- \(D=\frac d{dt}\): \(Dy=y'\), \(D^2y=y''\) → \(y''-2y'-15y=(D^2-2D-15)\,y\)
+- It factors like the characteristic polynomial (roots 5 and \(-3\)):
+!eq \(D^2-2D-15=(D-5)(D+3)\)
+- Check: \((D-5)(y'+3y)=y''+3y'-5y'-15y\)
+
+## How does repeated integration work?
+- \((D-5)(D+3)y=e^{6t}\) = two first-order linear equations (\(I\): integrating factor)
+1. \(g=(D+3)y\): \(g'-5g=e^{6t}\), \(I=e^{-5t}\) → \(g=e^{5t}\int e^t\,dt=e^{6t}+c_1e^{5t}\)
+2. \(y'+3y=g\), \(I=e^{3t}\) → \(y=e^{-3t}\int(e^{9t}+c_1e^{8t})\,dt\)
+<svg xmlns="http://www.w3.org/2000/svg" width="330" height="92" viewBox="0 0 330 92" role="img" aria-label="y goes through D+3 to g, then through D-5 to the forcing; solving goes backwards" font-size="14" fill="var(--ink)">
+<text x="20" y="50" text-anchor="middle"><tspan font-style="italic">y</tspan></text>
+<path d="M36 38L115 38" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M122 38L114 41.4L114 34.6Z" fill="var(--move)"/>
+<text x="79" y="28" text-anchor="middle"><tspan font-style="italic">D</tspan> + 3</text>
+<text x="140" y="50" text-anchor="middle"><tspan font-style="italic">g</tspan></text>
+<path d="M158 38L247 38" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M254 38L246 41.4L246 34.6Z" fill="var(--move)"/>
+<text x="206" y="28" text-anchor="middle"><tspan font-style="italic">D</tspan> − 5</text>
+<text x="284" y="50" text-anchor="middle"><tspan font-style="italic">e</tspan><tspan dy="-0.50em" font-size="75%">6<tspan font-style="italic">t</tspan></tspan></text>
+<path d="M254 54L165 54" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M158 54L166 50.6L166 57.4Z" fill="var(--move)"/>
+<text x="206" y="74" fill="var(--move)" text-anchor="middle">① Integrate</text>
+<path d="M122 54L43 54" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M36 54L44 50.6L44 57.4Z" fill="var(--move)"/>
+<text x="79" y="74" fill="var(--move)" text-anchor="middle">② Integrate</text>
+</svg>
+
+!eq \(y=\underbrace{\tfrac19e^{6t}}_{y_p}+\underbrace{c_1e^{5t}+c_2e^{-3t}}_{y_h}\) (\(c_1/8\) renamed \(c_1\))
+- Works for any \(f\) → a \(y_p\) always exists. But slow
+
+## What is the faster way?
+- **Undetermined coefficients**: exponentials, polynomials, sin and cos keep their type when differentiated → so guess that type
+!copy Guess for \(y_p\) = same type as \(f\), with every term that differentiating can produce
+1. \(y_h\) first: you need its roots
+2. Guess \(y_p\), plug in, match coefficients
+3. \(y=y_p+y_h\), then the initial values
+
+## Which guess for \(e^{kt}\), for a polynomial?
+\(e^{kt}\) :: \(Ae^{kt}\), if \(k\) is no root → \(A=1/(k^2+ak+b)\)
+Degree \(n\) :: Full polynomial of degree \(n\), constant included
+### Example: \(y''-2y'-15y=e^{6t}\)
+- \((36-12-15)A=1\) → \(A=\frac19\), as above
+### Example: \(y''-2y'-15y=-7t+30t^2\)
+1. \(y_p=A+Bt+Ct^2\), \(y_p'=B+2Ct\), \(y_p''=2C\)
+2. Top power first. \(t^2\): \(-15C=30\) → \(C=-2\)
+3. \(t\): \(-4C-15B=-7\) → \(B=1\). Constant: \(2C-2B-15A=0\) → \(A=-\frac25\)
+4. \(y=-\frac25+t-2t^2+c_1e^{5t}+c_2e^{-3t}\)
+
+## Don't mix up
+- Root 5 → factor \(D-5\), root \(-3\) → \(D+3\). Not \((D+5)(D-3)\), as lecture notes p. 46 first write
+- \(f=4t\) has no constant, the guess \(At+B\) needs one: \(y_p'\) produces constants
+- \(A,B,C\) come from the equation, \(c_1,c_2\) from the initial values
+
+!sum Guess \(y_p\) in the shape of \(f\), match coefficients, add \(y_h\).
+
+# Superposition and resonance | Lecture 10 · 外力、叠加与共振
+
+## Polynomial times exponential: which guess?
+- Full polynomial of the same degree, times the same exponential
+### Example: \(y''-2y'-15y=te^{6t}\)
+1. \(y_p=(A+Bt)\,e^{6t}\), \(y_p'=(B+6A+6Bt)\,e^{6t}\), \(y_p''=(12B+36A+36Bt)\,e^{6t}\)
+2. \(te^{6t}\): \(9B=1\). \(e^{6t}\): \(9A+10B=0\) → \(y_p=(-\frac{10}{81}+\frac t9)\,e^{6t}\)
+
+## Why guess both cos and sin?
+- The \(y'\) term turns cos into sin. Without \(y'\) they do not mix
+### Example: \(y''-2y'-15y=377\cos2t\)
+1. \(y_p=A\cos2t+B\sin2t\), \(y_p''=-4y_p\)
+2. cos: \(-19A-4B=377\). sin: \(4A-19B=0\) → \(y_p=-19\cos2t-4\sin2t\)
+
+## How does the complex way work?
+1. \(377\cos2t=\mathrm{Re}\,(377e^{2it})\). Guess \(Ke^{2it}\), \(K\) complex
+2. Each \(\frac d{dt}\) multiplies by \(2i\) → \(p(2i)\,K=377\), with \(p(r)=r^2+ar+b\)
+3. \(K=\frac{377}{-19-4i}=-19+4i\) (times the conjugate)
+4. Expand \(K(\cos2t+i\sin2t)\), take Re
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="128" viewBox="0 0 320 128" role="img" aria-label="The complex way: go to an exponential, divide, take the real part" font-size="14" fill="var(--ink)">
+<text x="60" y="28" text-anchor="middle">377 cos 2<tspan font-style="italic">t</tspan></text>
+<text x="260" y="28" text-anchor="middle"><tspan font-style="italic">y</tspan><tspan dy="0.28em" font-size="75%">p</tspan></text>
+<text x="60" y="110" text-anchor="middle">377 <tspan font-style="italic">e</tspan><tspan dy="-0.50em" font-size="75%">2<tspan font-style="italic">i</tspan><tspan font-style="italic">t</tspan></tspan></text>
+<text x="260" y="110" text-anchor="middle"><tspan font-style="italic">K</tspan><tspan font-style="italic">e</tspan><tspan dy="-0.50em" font-size="75%">2<tspan font-style="italic">i</tspan><tspan font-style="italic">t</tspan></tspan></text>
+<path d="M112 23L236 23" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="174" y="16" fill="var(--muted)" text-anchor="middle">two unknowns</text>
+<path d="M60 40L60 83" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M60 90L56.6 82L63.4 82Z" fill="var(--move)"/>
+<text x="68" y="69" fill="var(--move)">Im part added</text>
+<path d="M112 105L215 105" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M222 105L214 108.4L214 101.6Z" fill="var(--move)"/>
+<text x="167" y="122" fill="var(--move)" text-anchor="middle">÷ <tspan font-style="italic">p</tspan>(2<tspan font-style="italic">i</tspan>)</text>
+<path d="M260 90L260 47" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M260 40L263.4 48L256.6 48Z" fill="var(--move)"/>
+<text x="268" y="69" fill="var(--move)">Re</text>
+</svg>
+
+- For \(377\sin2t\) take Im: \(4\cos2t-19\sin2t\), no extra work. Works because \(a,b\) are real
+
+## What if \(f\) is a sum?
+!copy **Superposition**: \(y_1\) solves it for \(f\), \(y_2\) for \(g\) → \(c_1y_1+c_2y_2\) for \(c_1f+c_2g\)
+- Because the left side is linear. \(te^{6t}+377\cos2t\): add both \(y_p\) above, then \(y_h\) once
+
+## What if the guess is part of \(y_h\)?
+- \(f=e^{5t}\), 5 is a root → \(Ae^{5t}\) gives 0 on the left, never \(e^{5t}\)
+!copy Overlap with a root: guess × \(t\). Double root: × \(t^2\)
+### Example: One overlap, then two
+- \(y''-2y'-15y=e^{5t}\): \(Ate^{5t}\) → \(t\) terms cancel (5 is a root), \(10A-2A=1\) → \(y_p=\frac18te^{5t}\)
+- \(y''-2y'+y=e^t\), root 1 twice: \(e^t\) and \(te^t\) both in \(y_h\) → \(At^2e^t\) → \(2A=1\) → \(y=\frac12t^2e^t+(c_1+c_2t)\,e^t\)
+
+## Which guess for which forcing?
+1. \(y_h\) and its roots
+2. Split \(f\) into pieces, guess for each from the table
+3. Overlap → × \(t\), double root → × \(t^2\). Plug in, match
+4. Add all \(y_p\) and \(y_h\), then the initial values
+!copy
+| \(f(t)\) | Guess | Overlap if this is a root |
+|---|---|---|
+| \(e^{kt}\) | \(Ae^{kt}\) | \(k\) |
+| Polynomial, degree \(n\) | \(A_0+\dots+A_nt^n\) | \(0\) |
+| \(t^ne^{kt}\) | \((A_0+\dots+A_nt^n)\,e^{kt}\) | \(k\) |
+| \(\cos\omega t\), \(\sin\omega t\) | \(A\cos\omega t+B\sin\omega t\), or \(Ke^{i\omega t}\), then Re / Im | \(i\omega\) |
+| \(e^{\alpha t}\cos\beta t\) | \(e^{\alpha t}(A\cos\beta t+B\sin\beta t)\) | \(\alpha+i\beta\) |
+
+## What is resonance?
+- \(y''+4y=\cos\omega t\) from rest at 0. Roots \(\pm2i\) → natural frequency 2
+\(\omega\ne2\) :: \(K\cos\omega t\): \((4-\omega^2)K=1\). Initial values → \(y=(\cos\omega t-\cos2t)/(4-\omega^2)\), bounded. Near 2: large slow **beats** (amplitude swells and shrinks)
+\(\omega=2\) :: Overlap → guess \(t(A\cos2t+B\sin2t)\) → \(y=\frac14t\sin2t\)
+- **Resonance**: forced at the natural frequency, undamped → amplitude \(t/4\to\infty\)
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="130" viewBox="0 0 400 130" role="img" aria-label="From rest: bounded at the frequency 1, growing without bound at the natural frequency 2" font-size="14" fill="var(--ink)">
+<path d="M12 76L176 76" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M182 76L175 79L175 73Z" fill="var(--ink)"/><path d="M12 122L12 26" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 20L15 27L9 27Z" fill="var(--ink)"/><text x="186" y="81">t</text><text x="12" y="15" text-anchor="middle">y</text><path d="M12 76L13.3 75.8L14.7 75.4L16 74.8L17.3 74.1L18.7 73.6L20 73.2L21.3 73.2L22.7 73.5L24 74.3L25.3 75.4L26.7 76.7L28 78.1L29.3 79.4L30.7 80.4L32 81L33.3 81.1L34.7 80.7L36 79.8L37.3 78.7L38.7 77.3L40 75.9L41.3 74.7L42.7 73.8L44 73.3L45.3 73.1L46.7 73.4L48 73.9L49.3 74.5L50.7 75.2L52 75.7L53.3 76L54.7 75.9L56 75.6L57.3 75.1L58.7 74.4L60 73.8L61.3 73.3L62.7 73.1L64 73.3L65.3 73.9L66.7 74.9L68 76.1L69.3 77.5L70.7 78.9L72 80L73.3 80.8L74.7 81.1L76 80.9L77.3 80.2L78.7 79.2L80 77.9L81.3 76.5L82.7 75.2L84 74.1L85.3 73.4L86.7 73.1L88 73.2L89.3 73.6L90.7 74.3L92 74.9L93.3 75.5L94.7 75.9L96 76L97.3 75.8L98.7 75.3L100 74.7L101.3 74L102.7 73.5L104 73.2L105.3 73.2L106.7 73.6L108 74.5L109.3 75.6L110.7 77L112 78.3L113.3 79.6L114.7 80.5L116 81L117.3 81.1L118.7 80.6L120 79.7L121.3 78.4L122.7 77.1L124 75.7L125.3 74.5L126.7 73.7L128 73.2L129.3 73.1L130.7 73.4L132 74L133.3 74.7L134.7 75.3L136 75.8L137.3 76L138.7 75.9L140 75.6L141.3 75L142.7 74.3L144 73.7L145.3 73.3L146.7 73.1L148 73.4L149.3 74.1L150.7 75.1L152 76.4L153.3 77.8L154.7 79.1L156 80.2L157.3 80.9L158.7 81.1L160 80.8L161.3 80.1L162.7 79L164 77.6L165.3 76.3L166.7 75L168 74L169.3 73.4L170.7 73.1L172 73.3" fill="none" stroke="var(--move)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><text x="92" y="14" text-anchor="middle"><tspan font-style="italic">ω</tspan> = 1</text>
+<path d="M214 76L378 76" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M384 76L377 79L377 73Z" fill="var(--ink)"/><path d="M214 122L214 26" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M214 20L217 27L211 27Z" fill="var(--ink)"/><text x="388" y="81">t</text><text x="214" y="15" text-anchor="middle">y</text><path d="M214 76L215.3 75.9L216.7 75.5L218 74.9L219.3 74.5L220.7 74.3L222 74.4L223.3 75.1L224.7 76.2L226 77.5L227.3 78.9L228.7 80L230 80.6L231.3 80.4L232.7 79.4L234 77.6L235.3 75.3L236.7 72.8L238 70.5L239.3 69L240.7 68.4L242 69.1L243.3 71.1L244.7 74L246 77.6L247.3 81.2L248.7 84.3L250 86.2L251.3 86.5L252.7 85.1L254 82.2L255.3 78L256.7 73.2L258 68.5L259.3 64.8L260.7 62.7L262 62.7L263.3 64.8L264.7 68.9L266 74.4L267.3 80.4L268.7 86L270 90.3L271.3 92.4L272.7 92L274 89L275.3 83.7L276.7 76.9L278 69.7L279.3 63.2L280.7 58.5L282 56.5L283.3 57.5L284.7 61.6L286 68.1L287.3 76.2L288.7 84.5L290 91.8L291.3 96.8L292.7 98.6L294 96.8L295.3 91.6L296.7 83.8L298 74.4L299.3 64.9L300.7 57L302 51.9L303.3 50.4L304.7 53.1L306 59.5L307.3 68.7L308.7 79.4L310 89.8L311.3 98.4L312.7 103.5L314 104.4L315.3 100.8L316.7 93.1L318 82.4L319.3 70.5L320.7 59.1L322 50.1L323.3 45.1L324.7 44.9L326 49.7L327.3 58.8L328.7 70.8L330 84L331.3 96.2L332.7 105.5L334 110.2L335.3 109.6L336.7 103.6L338 93.1L339.3 79.6L340.7 65.2L342 52.3L343.3 42.8L344.7 38.5L346 40.1L347.3 47.4L348.7 59.5L350 74.4L351.3 89.9L352.7 103.4L354 112.9L355.3 116.6L356.7 114L358 105.2L359.3 91.6L360.7 75.3L362 58.7L363.3 44.7L364.7 35.4L366 32.3L367.3 36.2L368.7 46.5L370 61.7L371.3 79.4L372.7 96.9L374 111.3" fill="none" stroke="var(--move)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M214 76L215.3 75.6L216.7 75.2L218 74.8L219.3 74.5L220.7 74.1L222 73.7L223.3 73.3L224.7 72.9L226 72.6L227.3 72.2L228.7 71.8L230 71.4L231.3 71L232.7 70.6L234 70.2L235.3 69.9L236.7 69.5L238 69.1L239.3 68.7L240.7 68.3L242 67.9L243.3 67.6L244.7 67.2L246 66.8L247.3 66.4L248.7 66L250 65.7L251.3 65.3L252.7 64.9L254 64.5L255.3 64.1L256.7 63.7L258 63.3L259.3 63L260.7 62.6L262 62.2L263.3 61.8L264.7 61.4L266 61.1L267.3 60.7L268.7 60.3L270 59.9L271.3 59.5L272.7 59.1L274 58.8L275.3 58.4L276.7 58L278 57.6L279.3 57.2L280.7 56.8L282 56.5L283.3 56.1L284.7 55.7L286 55.3L287.3 54.9L288.7 54.5L290 54.2L291.3 53.8L292.7 53.4L294 53L295.3 52.6L296.7 52.2L298 51.8L299.3 51.5L300.7 51.1L302 50.7L303.3 50.3L304.7 49.9L306 49.5L307.3 49.2L308.7 48.8L310 48.4L311.3 48L312.7 47.6L314 47.2L315.3 46.9L316.7 46.5L318 46.1L319.3 45.7L320.7 45.3L322 45L323.3 44.6L324.7 44.2L326 43.8L327.3 43.4L328.7 43L330 42.7L331.3 42.3L332.7 41.9L334 41.5L335.3 41.1L336.7 40.7L338 40.3L339.3 40L340.7 39.6L342 39.2L343.3 38.8L344.7 38.4L346 38L347.3 37.7L348.7 37.3L350 36.9L351.3 36.5L352.7 36.1L354 35.8L355.3 35.4L356.7 35L358 34.6L359.3 34.2L360.7 33.8L362 33.5L363.3 33.1L364.7 32.7L366 32.3L367.3 31.9L368.7 31.5L370 31.2L371.3 30.8L372.7 30.4L374 30" fill="none" stroke="var(--kaki)" stroke-width="1.4" stroke-dasharray="4 3" stroke-linecap="round" stroke-linejoin="round"/><path d="M214 76L215.3 76.4L216.7 76.8L218 77.2L219.3 77.5L220.7 77.9L222 78.3L223.3 78.7L224.7 79.1L226 79.5L227.3 79.8L228.7 80.2L230 80.6L231.3 81L232.7 81.4L234 81.8L235.3 82.1L236.7 82.5L238 82.9L239.3 83.3L240.7 83.7L242 84L243.3 84.4L244.7 84.8L246 85.2L247.3 85.6L248.7 86L250 86.3L251.3 86.7L252.7 87.1L254 87.5L255.3 87.9L256.7 88.3L258 88.7L259.3 89L260.7 89.4L262 89.8L263.3 90.2L264.7 90.6L266 91L267.3 91.3L268.7 91.7L270 92.1L271.3 92.5L272.7 92.9L274 93.2L275.3 93.6L276.7 94L278 94.4L279.3 94.8L280.7 95.2L282 95.5L283.3 95.9L284.7 96.3L286 96.7L287.3 97.1L288.7 97.5L290 97.8L291.3 98.2L292.7 98.6L294 99L295.3 99.4L296.7 99.8L298 100.2L299.3 100.5L300.7 100.9L302 101.3L303.3 101.7L304.7 102.1L306 102.5L307.3 102.8L308.7 103.2L310 103.6L311.3 104L312.7 104.4L314 104.8L315.3 105.1L316.7 105.5L318 105.9L319.3 106.3L320.7 106.7L322 107L323.3 107.4L324.7 107.8L326 108.2L327.3 108.6L328.7 109L330 109.3L331.3 109.7L332.7 110.1L334 110.5L335.3 110.9L336.7 111.3L338 111.7L339.3 112L340.7 112.4L342 112.8L343.3 113.2L344.7 113.6L346 114L347.3 114.3L348.7 114.7L350 115.1L351.3 115.5L352.7 115.9L354 116.2L355.3 116.6L356.7 117L358 117.4L359.3 117.8L360.7 118.2L362 118.5L363.3 118.9L364.7 119.3L366 119.7L367.3 120.1L368.7 120.5L370 120.8L371.3 121.2L372.7 121.6L374 122" fill="none" stroke="var(--kaki)" stroke-width="1.4" stroke-dasharray="4 3" stroke-linecap="round" stroke-linejoin="round"/><text x="288" y="46" fill="var(--kaki)" text-anchor="middle"><tspan font-style="italic">t</tspan>/4</text><text x="294" y="14" text-anchor="middle"><tspan font-style="italic">ω</tspan> = 2</text>
+</svg>
+
+## Don't mix up
+- Initial values go into \(y_p+y_h\), not into \(y_h\) alone
+- \(f=5\) is \(5e^{0t}\): if 0 is a root, guess \(At\)
+- \(t\sin2t\) with roots \(\pm2i\): \(t\big[(A+Bt)\cos2t+(C+Dt)\sin2t\big]\), four unknowns
+
+!sum Split \(f\), guess each piece, multiply by \(t\) on overlap. Overlap at \(i\omega\) is resonance.
+</script></main></div>
+</body>
+</html>

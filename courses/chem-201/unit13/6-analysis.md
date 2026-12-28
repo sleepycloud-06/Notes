@@ -27,7 +27,7 @@ The two methods together are strong. A signal in DTA *with* loss of mass: someth
 
 1. **One water molecule** is 18.0/249.7 = 7.2 %.
 2. **So the steps** are 2, 2 and 1 water molecule.
-3. **The last one** needs 230 °C. It is not bound to copper but held by hydrogen bonds to sulfate. That it leaves last shows how strong these bonds are.
+3. **The last one** needs 230 °C. The usual explanation: in the blue crystal one of the five is not bound to copper but held by hydrogen bonds to sulfate.
 4. **Left:** 64 % white {CuSO4}.
 
 ## How many unpaired electrons? | Weller, Magnetometry

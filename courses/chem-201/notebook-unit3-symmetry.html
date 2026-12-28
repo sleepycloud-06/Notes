@@ -1,0 +1,704 @@
+<!doctype html>
+<html lang="en" data-seal="晶">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chem 201, Unit 3: Molecular Symmetry (notebook)</title>
+<script src="../../assets/theme.js"></script>
+<link rel="stylesheet" href="../../assets/note.css">
+<script src="../../assets/note.js" defer></script>
+</head>
+<body>
+<div class="shell"><main><script type="text/note">
+---
+title: Unit 3: Molecular Symmetry
+kicker: Chem 201 · Notebook · Weller chapter 3
+lead: The point group of a molecule says without calculation whether it is polar or chiral, how many infrared bands it shows, and which orbitals combine.
+---
+
+# Symmetry operations | Weller 3.1 · what you can do to a molecule
+
+## What is a symmetry operation?
+- **Symmetry operation** = movement after which the molecule looks the same
+- **Symmetry element** = the axis, plane or point it uses
+- E, identity: do nothing, every molecule has it
+- C_n, rotation by 360°/n: {NH3} has C_3, {H2O} C_2
+- σ, reflection in a mirror plane
+- i, inversion: each atom through the center, same distance beyond
+- S_n, improper rotation: turn by 360°/n, *then* reflect in the plane perpendicular to the axis. Only both together have to work
+
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="282.7" viewBox="0 0 436 316" role="img" aria-label="Four symmetry operations: rotation of ammonia by 120 degrees about C3, reflection of water in a mirror plane, inversion of trans-1,2-difluoroethene through its center, and improper rotation S4 of methane" font-size="13.5" fill="var(--ink)"><path d="M100 65L100 34" fill="none" stroke="var(--ink)" stroke-width="1.7"/><text x="100" y="30.4" text-anchor="middle">H</text><path d="M107.8 78.5L134.6 94" fill="none" stroke="var(--ink)" stroke-width="1.7"/><text x="137.6" y="102.9">H</text><path d="M92.2 78.5L65.4 94" fill="none" stroke="var(--ink)" stroke-width="1.7"/><text x="62.4" y="102.9" text-anchor="end">H</text><text x="100" y="79" text-anchor="middle" font-weight="700">N</text><path d="M111.9 18.2A57 57 0 0 1 156 84.9" fill="none" stroke="var(--move)" stroke-width="1.8" stroke-linejoin="round"/><path d="M154.2 91.6L151.8 82.1L159.7 83.4Z" fill="var(--move)"/><text x="162" y="48" font-size="12.5" fill="var(--move)">120°</text><text x="100" y="146" text-anchor="middle" font-weight="700">rotation C<tspan dy="3.5" font-size="10">3</tspan></text><path d="M313 22L331 12L331 112L313 122Z" fill="var(--move)" stroke="var(--move)" stroke-width="1" fill-opacity="0.20" stroke-linejoin="round"/><path d="M314.9 57.5L285.8 80.3" fill="none" stroke="var(--ink)" stroke-width="1.7"/><path d="M329.1 57.5L358.2 80.3" fill="none" stroke="var(--ink)" stroke-width="1.7"/><text x="322" y="57" text-anchor="middle" font-weight="700" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">O</text><text x="276" y="90" text-anchor="middle">H</text><text x="368" y="90" text-anchor="middle">H</text><path d="M295 86L349 86" fill="none" stroke="var(--move)" stroke-width="1.5" stroke-dasharray="4 3"/><path d="M288 86L297 82.2L297 89.8Z" fill="var(--move)"/><path d="M356 86L347 89.8L347 82.2Z" fill="var(--move)"/><text x="322" y="146" text-anchor="middle" font-weight="700">reflection σ</text><path d="M86 226L114 226" fill="none" stroke="var(--ink)" stroke-width="1.7"/><path d="M86 221.5L114 221.5" fill="none" stroke="var(--ink)" stroke-width="1.7"/><path d="M76 216L63 197" fill="none" stroke="var(--ink)" stroke-width="1.7"/><text x="56" y="192" text-anchor="middle" fill="var(--move)" font-weight="700">F</text><path d="M124 232L137 251" fill="none" stroke="var(--ink)" stroke-width="1.7"/><text x="144" y="264" text-anchor="middle" fill="var(--move)" font-weight="700">F</text><path d="M76 232L63 251" fill="none" stroke="var(--ink)" stroke-width="1.7"/><text x="56" y="264" text-anchor="middle">H</text><path d="M124 216L137 197" fill="none" stroke="var(--ink)" stroke-width="1.7"/><text x="144" y="192" text-anchor="middle">H</text><text x="80" y="229" text-anchor="middle" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">C</text><text x="120" y="229" text-anchor="middle" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">C</text><path d="M64 200L136 248" fill="none" stroke="var(--move)" stroke-width="1.3" stroke-dasharray="4 3"/><circle cx="100" cy="224" r="3.2" fill="var(--move)" stroke="var(--surface)" stroke-width="1"/><text x="100" y="302" text-anchor="middle" font-weight="700">inversion i</text><path d="M322 170L322 284" fill="none" stroke="var(--move)" stroke-width="1.2" stroke-dasharray="5 4"/><path d="M262 236L356 236L382 216L288 216Z" fill="var(--move)" stroke="var(--move)" stroke-width="0.9" fill-opacity="0.14" stroke-linejoin="round"/><path d="M314.4 221.2L284.7 202.7" fill="none" stroke="var(--ink)" stroke-width="1.7"/><text x="281.7" y="203" text-anchor="end">H</text><path d="M329.6 221.2L359.3 202.7" fill="none" stroke="var(--ink)" stroke-width="1.7"/><text x="362.3" y="203">H</text><path d="M326.2 233.9L339.5 266.5L345.8 263.2Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="0.6" stroke-linejoin="round"/><text x="345.7" y="277">H</text><path d="M314.6 237.9L316.3 238.8M311.9 242.1L314.3 243.4M309.1 246.3L312.3 248M306.4 250.5L310.4 252.7M303.6 254.7L308.4 257.3M300.9 259L306.5 261.9M298.2 263.2L304.5 266.5" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><text x="298.3" y="277" text-anchor="end">H</text><text x="322" y="231" text-anchor="middle" font-weight="700" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">C</text><text x="330" y="178" font-size="12" fill="var(--move)">90°, then reflect</text><text x="322" y="302" text-anchor="middle" font-weight="700">improper rotation S<tspan dy="3.5" font-size="10">4</tspan></text></svg>
+
+## Which molecules have i?
+- Every atom needs an equal partner opposite
+- Yes: {SF6}, {CO2}, benzene, staggered ethane, *trans*-{[CoCl2(NH3)4]+} (H ignored). No: {CH4}, {PF5}
+
+## What do two operations give together?
+- C_3, then C_3^2 = E. σ twice = E
+- S_4 twice = C_2 → every S_4 axis is also a C_2 axis
+- S_1 = σ, S_2 = i
+- Tetrahedron, {CCl4}: three S_4, each through the middles of two opposite edges
+
+## Which axis, which planes?
+- **Principal axis**: largest n, upright, along z
+- σ_h: perpendicular to it, at most one
+- σ_v: contains it
+- σ_d: contains it and runs between two C_2
+- {[PtCl4]^2-}: C_4, four C_2 in the plane, five mirror planes, i, S_4
+
+<svg xmlns="http://www.w3.org/2000/svg" width="350" height="203" viewBox="0 0 400 232" role="img" aria-label="The square-planar tetrachloroplatinate ion from above. The two sigma v planes run through the ligands, the two sigma d planes between them, and the plane of the paper is sigma h. The C4 axis stands on the paper" font-size="13.5" fill="var(--ink)"><path d="M42 112L62 112M84 112L115 112M145 112L176 112M198 112L218 112" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-dasharray="7 4"/><path d="M130 24L130 44M130 66L130 97M130 127L130 158M130 180L130 200" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-dasharray="7 4"/><path d="M67.8 49.8L119.4 101.4M140.6 122.6L192.2 174.2" fill="none" stroke="var(--arrow)" stroke-width="1.6" stroke-dasharray="3 3"/><path d="M192.2 49.8L140.6 101.4M119.4 122.6L67.8 174.2" fill="none" stroke="var(--arrow)" stroke-width="1.6" stroke-dasharray="3 3"/><path d="M130 103L130 66" fill="none" stroke="var(--ink)" stroke-width="1.7"/><path d="M140.2 112L176 112" fill="none" stroke="var(--ink)" stroke-width="1.7"/><path d="M130 121L130 158" fill="none" stroke="var(--ink)" stroke-width="1.7"/><path d="M119.8 112L84 112" fill="none" stroke="var(--ink)" stroke-width="1.7"/><text x="130" y="116.7" text-anchor="middle" font-weight="700">Pt</text><text x="130" y="60" text-anchor="middle">Cl</text><text x="187" y="117" text-anchor="middle">Cl</text><text x="130" y="174" text-anchor="middle">Cl</text><text x="73" y="117" text-anchor="middle">Cl</text><text x="252" y="60" fill="var(--move)"><tspan font-weight="700">σ</tspan><tspan dy="3.5" font-size="10" font-weight="700">v</tspan><tspan dy="-3.5"> through the ligands</tspan></text><text x="252" y="92" fill="var(--arrow)"><tspan font-weight="700">σ</tspan><tspan dy="3.5" font-size="10" font-weight="700">d</tspan><tspan dy="-3.5"> between them</tspan></text><text x="252" y="124"><tspan font-weight="700">σ</tspan><tspan dy="3.5" font-size="10" font-weight="700">h</tspan><tspan dy="-3.5"> the plane of</tspan></text><text x="252" y="140">the paper</text><text x="252" y="174"><tspan font-weight="700">C</tspan><tspan dy="3.5" font-size="10" font-weight="700">4</tspan><tspan dy="-3.5"> stands on the</tspan></text><text x="252" y="190">paper at Pt</text></svg>
+
+## How do I list all operations?
+| Molecule | Operations | Number |
+|---|---|---|
+| {H2O} | E, C_2, 2 σ_v | 4 |
+| {NH3} (pyramid), {CHCl3} | E, 2 C_3, 3 σ_v | 6 |
+| {BF3} (flat) | E, 2 C_3, 3 C_2, σ_h, 2 S_3, 3 σ_v | 12 |
+| {CO2} (linear) | E, C_{∞}, ∞ C_2, σ_h, i, S_{∞}, ∞ σ_v | ∞ |
+- Flat → more symmetry: also σ_h, C_2 along each B–F, S_3
+
+## Don't mix up
+- S_4 needs no C_4: {CH4}. But C_n with σ_h brings S_n
+- C_3: *one* axis, *two* operations, 120° and 240°
+- Plane of water is σ_v, not σ_h: principal axis lies in it
+- i needs no atom at the center: benzene, ethene
+
+!sum Five kinds of operation, E, C_n, σ, i, S_n; planes are named by their position to the principal axis.
+
+# Point groups | Weller 3.1 · one label for the whole molecule
+
+## How do I find the point group?
+- **Point group** = complete set of symmetry operations of a molecule
+- Draw the shape first, then ask in this order
+- D: also n flat C_2, perpendicular to C_n. C: main axis only
+- Test for D: turn the molecule over. Same look → D
+- h: horizontal plane. v (C groups), d (D groups): only vertical planes
+- T_d, O_h: regular tetrahedron, octahedron
+- {PF5}: C_3 through the axial F → C_2 along each equatorial P–F → σ_h → **D_{3h}**
+- {Mn(CO)5Br}: C_4 along Br–Mn–CO → turned over, Br is at the bottom: no D, no σ_h → four σ_v → **C_{4v}**
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="316" viewBox="0 0 400 316" role="img" aria-label="Decision tree for point groups" font-size="14" fill="var(--ink)">
+<rect x="2" y="4" width="170" height="30" rx="4" fill="none" stroke="var(--ink)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="87" y="23.5" text-anchor="middle">Linear?</text>
+<path d="M172 19L201 19" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M208 19L200 22.4L200 15.6Z" fill="var(--move)"/>
+<text x="190" y="14" fill="var(--move)" text-anchor="middle" font-size="11">yes</text>
+<text x="214" y="24" fill="var(--move)">With i: D<tspan dy="0.28em" font-size="75%">∞h</tspan><tspan dy="-0.21em">, without: C</tspan><tspan dy="0.28em" font-size="75%">∞v</tspan></text>
+<path d="M87 34L87 47" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M87 54L83.6 46L90.4 46Z" fill="var(--move)"/>
+<text x="93" y="45" fill="var(--ink)" font-size="11">no</text>
+<rect x="2" y="54" width="170" height="30" rx="4" fill="none" stroke="var(--ink)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="87" y="73.5" text-anchor="middle">≥ 2 axes C<tspan dy="0.28em" font-size="75%">3</tspan><tspan dy="-0.21em"> or higher?</tspan></text>
+<path d="M172 69L201 69" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M208 69L200 72.4L200 65.6Z" fill="var(--move)"/>
+<text x="190" y="64" fill="var(--move)" text-anchor="middle" font-size="11">yes</text>
+<text x="214" y="74" fill="var(--move)">T<tspan dy="0.28em" font-size="75%">d</tspan><tspan dy="-0.21em">, O</tspan><tspan dy="0.28em" font-size="75%">h</tspan></text>
+<path d="M87 84L87 97" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M87 104L83.6 96L90.4 96Z" fill="var(--move)"/>
+<text x="93" y="95" fill="var(--ink)" font-size="11">no</text>
+<rect x="2" y="104" width="170" height="30" rx="4" fill="none" stroke="var(--ink)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="87" y="123.5" text-anchor="middle">Any axis C<tspan dy="0.28em" font-size="75%">n</tspan><tspan dy="-0.21em">?</tspan></text>
+<path d="M172 119L201 119" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M208 119L200 122.4L200 115.6Z" fill="var(--move)"/>
+<text x="190" y="114" fill="var(--move)" text-anchor="middle" font-size="11">no</text>
+<text x="214" y="124" fill="var(--move)">σ: C<tspan dy="0.28em" font-size="75%">s</tspan><tspan dy="-0.21em">, i: C</tspan><tspan dy="0.28em" font-size="75%">i</tspan><tspan dy="-0.21em">, nothing: C</tspan><tspan dy="0.28em" font-size="75%">1</tspan></text>
+<path d="M87 134L87 147" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M87 154L83.6 146L90.4 146Z" fill="var(--move)"/>
+<text x="93" y="145" fill="var(--ink)" font-size="11">yes: highest n</text>
+<rect x="2" y="154" width="170" height="30" rx="4" fill="none" stroke="var(--ink)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="87" y="173.5" text-anchor="middle">n axes C<tspan dy="0.28em" font-size="75%">2</tspan><tspan dy="-0.21em"> ⊥ to it?</tspan></text>
+<path d="M87 184L87 199" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M87 206L83.6 198L90.4 198Z" fill="var(--move)"/>
+<text x="93" y="199" fill="var(--move)" font-size="11">yes</text>
+<path d="M172 169 H300 V204" fill="none" stroke="var(--arrow)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M300 196L300 199" fill="none" stroke="var(--arrow)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M300 206L296.6 198L303.4 198Z" fill="var(--arrow)"/>
+<text x="236" y="164" fill="var(--arrow)" text-anchor="middle" font-size="11">no</text>
+<rect x="2" y="208" width="190" height="104" rx="4" fill="none" stroke="var(--move)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="97" y="225" fill="var(--move)" text-anchor="middle">D group</text>
+<text x="12" y="244" fill="var(--ink)">σ<tspan dy="0.28em" font-size="75%">h</tspan></text>
+<text x="182" y="244" fill="var(--move)" text-anchor="end">D<tspan dy="0.28em" font-size="75%">n</tspan><tspan dy="0.00em" font-size="75%">h</tspan></text>
+<text x="12" y="263" fill="var(--ink)">σ<tspan dy="0.28em" font-size="75%">d</tspan><tspan dy="-0.21em">, no σ</tspan><tspan dy="0.28em" font-size="75%">h</tspan></text>
+<text x="182" y="263" fill="var(--move)" text-anchor="end">D<tspan dy="0.28em" font-size="75%">n</tspan><tspan dy="0.00em" font-size="75%">d</tspan></text>
+<text x="12" y="282" fill="var(--ink)">No planes</text>
+<text x="182" y="282" fill="var(--move)" text-anchor="end">D<tspan dy="0.28em" font-size="75%">n</tspan></text>
+<rect x="206" y="208" width="190" height="104" rx="4" fill="none" stroke="var(--arrow)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="301" y="225" fill="var(--arrow)" text-anchor="middle">C group</text>
+<text x="216" y="244" fill="var(--ink)">σ<tspan dy="0.28em" font-size="75%">h</tspan></text>
+<text x="386" y="244" fill="var(--arrow)" text-anchor="end">C<tspan dy="0.28em" font-size="75%">n</tspan><tspan dy="0.00em" font-size="75%">h</tspan></text>
+<text x="216" y="263" fill="var(--ink)">σ<tspan dy="0.28em" font-size="75%">v</tspan><tspan dy="-0.21em">, no σ</tspan><tspan dy="0.28em" font-size="75%">h</tspan></text>
+<text x="386" y="263" fill="var(--arrow)" text-anchor="end">C<tspan dy="0.28em" font-size="75%">n</tspan><tspan dy="0.00em" font-size="75%">v</tspan></text>
+<text x="216" y="282" fill="var(--ink)">Only S<tspan dy="0.28em" font-size="75%">2n</tspan></text>
+<text x="386" y="282" fill="var(--arrow)" text-anchor="end">S<tspan dy="0.28em" font-size="75%">2n</tspan></text>
+<text x="216" y="301" fill="var(--ink)">Nothing more</text>
+<text x="386" y="301" fill="var(--arrow)" text-anchor="end">C<tspan dy="0.28em" font-size="75%">n</tspan></text>
+</svg>
+
+## Which molecules should I know?
+| Group | Molecules |
+|---|---|
+| C_{2v} | {H2O}, {SO2}, {SF4}, {ClF3}, 1,2- and 1,3-difluorobenzene |
+| C_{3v}, C_{4v} | {NH3}, {S2O3^2-}; {SF5Cl}, {BrF5} |
+| D_{2h} | Ethene, 1,4-difluorobenzene |
+| D_{3h}, D_{4h}, D_{5h} | {BF3}, {PF5}; {XeF4}; {IF7} |
+| T_d, O_h | {CH4}; {SF6} |
+| C_{∞v}, D_{∞h} | HCN; {CO2} |
+| C_2, C_{2h}, C_{3h} | {H2O2}; *trans*-{N2F2}; {B(OH)3}: pinwheel, turned over it runs the other way |
+| C_s | {HSO4-}: its H destroys C_3 |
+- Ferrocene: eclipsed D_{5h}, staggered D_{5d} with i. Ethane: D_{3h}, D_{3d}
+
+## And octahedral complexes?
+- Usually look only at the donor atoms
+- {MA5B}: C_{4v}. {MA4B2}: *trans* D_{4h}, *cis* C_{2v}
+- {MA3B3}: *fac* = three equal on one face, *mer* = three in a plane with M, T-shaped
+- Three chelate rings: D_3
+<svg xmlns="http://www.w3.org/2000/svg" width="230" height="125" viewBox="0 0 230 125" role="img" aria-label="Fac and mer isomers of an octahedral complex MA3B3" font-size="14" fill="var(--ink)">
+<path d="M55 39L55 23" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="55" y="18.5" fill="var(--move)" text-anchor="middle" font-size="13">B</text>
+<path d="M55 57L55 73" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="55" y="86.5" fill="var(--ink)" text-anchor="middle" font-size="13">A</text>
+<path d="M47 43.7L46.6 44.8" fill="none" stroke="var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M44.3 42L43.4 44" fill="none" stroke="var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M41.6 40.2L40.3 43.1" fill="none" stroke="var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M38.9 38.5L37.2 42.2" fill="none" stroke="var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M36.2 36.7L34.1 41.3" fill="none" stroke="var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M33.4 35L31 40.4" fill="none" stroke="var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="24" y="38.5" fill="var(--ink)" text-anchor="middle" font-size="13">A</text>
+<path d="M63.4 44.8L63 43.7" fill="none" stroke="var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M66.6 44L65.7 42" fill="none" stroke="var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M69.7 43.1L68.4 40.2" fill="none" stroke="var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M72.8 42.2L71.1 38.5" fill="none" stroke="var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M75.9 41.3L73.8 36.7" fill="none" stroke="var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M79 40.4L76.6 35" fill="none" stroke="var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="86" y="38.5" fill="var(--ink)" text-anchor="middle" font-size="13">A</text>
+<path d="M46.6 51.2L31 55.6L33.4 61L47 52.3Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="24" y="66.5" fill="var(--move)" text-anchor="middle" font-size="13">B</text>
+<path d="M63 52.3L76.6 61L79 55.6L63.4 51.2Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="86" y="66.5" fill="var(--move)" text-anchor="middle" font-size="13">B</text>
+<text x="55" y="52.5" fill="var(--ink)" text-anchor="middle">M</text>
+<text x="55" y="108" fill="var(--ink)" text-anchor="middle" font-size="13"><tspan font-style="italic">fac</tspan>: C<tspan dy="0.28em" font-size="75%">3v</tspan></text>
+<path d="M170 39L170 23" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="170" y="18.5" fill="var(--move)" text-anchor="middle" font-size="13">B</text>
+<path d="M170 57L170 73" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="170" y="86.5" fill="var(--move)" text-anchor="middle" font-size="13">B</text>
+<path d="M162 43.7L161.6 44.8" fill="none" stroke="var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M159.3 42L158.4 44" fill="none" stroke="var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M156.6 40.2L155.3 43.1" fill="none" stroke="var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M153.9 38.5L152.2 42.2" fill="none" stroke="var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M151.2 36.7L149.1 41.3" fill="none" stroke="var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M148.4 35L146 40.4" fill="none" stroke="var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="139" y="38.5" fill="var(--ink)" text-anchor="middle" font-size="13">A</text>
+<path d="M178.4 44.8L178 43.7" fill="none" stroke="var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M181.6 44L180.7 42" fill="none" stroke="var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M184.7 43.1L183.4 40.2" fill="none" stroke="var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M187.8 42.2L186.1 38.5" fill="none" stroke="var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M190.9 41.3L188.8 36.7" fill="none" stroke="var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M194 40.4L191.6 35" fill="none" stroke="var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="201" y="38.5" fill="var(--ink)" text-anchor="middle" font-size="13">A</text>
+<path d="M161.6 51.2L146 55.6L148.4 61L162 52.3Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="139" y="66.5" fill="var(--ink)" text-anchor="middle" font-size="13">A</text>
+<path d="M178 52.3L191.6 61L194 55.6L178.4 51.2Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="201" y="66.5" fill="var(--move)" text-anchor="middle" font-size="13">B</text>
+<text x="170" y="52.5" fill="var(--ink)" text-anchor="middle">M</text>
+<text x="170" y="108" fill="var(--ink)" text-anchor="middle" font-size="13"><tspan font-style="italic">mer</tspan>: C<tspan dy="0.28em" font-size="75%">2v</tspan></text>
+</svg>
+
+## Don't mix up
+- *Trans*-dichloroethene C_{2h}: C_2 perpendicular to the plane. *Cis* C_{2v}: C_2 in the plane
+- *Mer*: three equal ligands, but no C_3
+- Found a C_2? Look for higher axes, then other C_2 (ethene: three)
+
+!sum Ask in order: linear, T_d or O_h, highest C_n, flat C_2 (D or C), then planes.
+
+# Polar? Chiral? | Weller 3.3–3.4 · two answers for free
+
+## When is a molecule polar?
+- Dipole = arrow from + to −. An operation leaves the molecule as it was → the arrow too
+- i reverses the arrow → no dipole
+- One C_n: only *along* the axis. Two axes in different directions → none
+- σ_h reverses an arrow along the axis → none
+
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="181" viewBox="0 0 420 200" role="img" aria-label="Cis and trans diamminedichloroplatinum. In the cis isomer the bond dipoles add up and the molecule is polar. In the trans isomer they cancel" font-size="13.5" fill="var(--ink)"><path d="M108 73L108 42" fill="none" stroke="var(--ink)" stroke-width="1.7"/><text x="108" y="38.4" text-anchor="middle" fill="var(--arrow)" font-weight="700">Cl</text><path d="M118.2 82L148 82" fill="none" stroke="var(--ink)" stroke-width="1.7"/><text x="151" y="86.7">NH<tspan dy="3.5" font-size="10">3</tspan></text><path d="M108 91L108 122" fill="none" stroke="var(--ink)" stroke-width="1.7"/><text x="108" y="135.1" text-anchor="middle">NH<tspan dy="3.5" font-size="10">3</tspan></text><path d="M97.8 82L68 82" fill="none" stroke="var(--ink)" stroke-width="1.7"/><text x="65" y="86.7" text-anchor="end" fill="var(--arrow)" font-weight="700">Cl</text><text x="108" y="86.7" text-anchor="middle" font-weight="700">Pt</text><path d="M82 56L54.9 28.9" fill="none" stroke="var(--move)" stroke-width="2.4"/><path d="M50 24L59.1 27.7L53.7 33.1Z" fill="var(--move)"/><text x="108" y="166" text-anchor="middle"><tspan font-style="italic">cis</tspan>: C<tspan dy="3.5" font-size="10">2v</tspan><tspan dy="-3.5">, polar</tspan></text><text x="46" y="20" text-anchor="end" fill="var(--move)" font-weight="700">μ</text><path d="M306 73L306 42" fill="none" stroke="var(--ink)" stroke-width="1.7"/><text x="306" y="38.4" text-anchor="middle" fill="var(--arrow)" font-weight="700">Cl</text><path d="M316.2 82L346 82" fill="none" stroke="var(--ink)" stroke-width="1.7"/><text x="349" y="86.7">NH<tspan dy="3.5" font-size="10">3</tspan></text><path d="M306 91L306 122" fill="none" stroke="var(--ink)" stroke-width="1.7"/><text x="306" y="135.1" text-anchor="middle" fill="var(--arrow)" font-weight="700">Cl</text><path d="M295.8 82L266 82" fill="none" stroke="var(--ink)" stroke-width="1.7"/><text x="263" y="86.7" text-anchor="end">H<tspan dy="3.5" font-size="10">3</tspan><tspan dy="-3.5">N</tspan></text><text x="306" y="86.7" text-anchor="middle" font-weight="700">Pt</text><text x="306" y="166" text-anchor="middle"><tspan font-style="italic">trans</tspan>: D<tspan dy="3.5" font-size="10">2h</tspan><tspan dy="-3.5">, not polar</tspan></text><text x="306" y="186" text-anchor="middle" font-size="12" fill="var(--muted)">two C<tspan dy="3.1" font-size="8.9">2</tspan><tspan dy="-3.1"> axes and i</tspan></text><text x="108" y="186" text-anchor="middle" font-size="12" fill="var(--muted)">one C<tspan dy="3.1" font-size="8.9">2</tspan><tspan dy="-3.1"> axis</tspan></text></svg>
+
+!copy Only **C_1, C_s, C_n, C_{nv}** can be polar
+- *Cis*-{[PtCl2(NH3)2]} = cisplatin, anticancer drug: polar → more soluble in water. Dipole moment tells it from *trans*
+- Polar: {SF4}, {OCS}, *fac*- and *mer*-{[RhCl3(NH3)3]}. Not: {XeF2}, {PCl3F2} (F axial), {S8} (D_{4d})
+
+## Tetrahedral or square {MA2B2}?
+- Tetrahedron: all corners are neighbors → one form, polar. Two forms, one with dipole 0 → square planar (Werner, Pt)
+
+## When is a molecule chiral?
+- **Chiral** = cannot be placed on its mirror image
+!copy Chiral = **no S_n**: no σ (S_1), no i (S_2), no S_4 → groups **C_1, C_n, D_n**
+- {[Co(en)3]^3+}, {[Fe(ox)3]^3-} (ox = oxalate): propellers, left-handed Λ, right-handed Δ
+- No σ, no i → nearly always chiral (S_4 alone: very rare)
+- CHFClBr: C_1. {H2O2}: C_2, but its two forms interconvert very fast
+
+<svg xmlns="http://www.w3.org/2000/svg" width="370" height="181.3" viewBox="0 0 400 196" role="img" aria-label="The two mirror images of a tris-chelate complex such as tris(ethylenediamine)cobalt(III). They cannot be placed on top of each other" font-size="13.5" fill="var(--ink)"><path d="M85.5 81.7L84.7 83.4M82.1 79.8L81.1 82.3M78.8 77.9L77.4 81.2M75.4 76L73.7 80.1M72.1 74.1L70 79M68.7 72.1L66.3 78M65.4 70.2L62.6 76.9" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><path d="M111.3 83.4L110.5 81.7M114.9 82.3L113.9 79.8M118.6 81.2L117.2 77.9M122.3 80.1L120.6 76M126 79L123.9 74.1M129.7 78L127.3 72.1M133.4 76.9L130.6 70.2" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><path d="M98 79L98 44" fill="none" stroke="var(--ink)" stroke-width="1.7"/><path d="M98 97L98 132" fill="none" stroke="var(--ink)" stroke-width="1.7"/><path d="M88.9 92.5L60 102.5L63.2 109Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="0.6" stroke-linejoin="round"/><path d="M107.1 92.5L132.8 109L136 102.5Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="0.6" stroke-linejoin="round"/><path d="M98 33.4Q59.9 22.6 55.8 70.1" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linejoin="round"/><path d="M52.9 110Q59.6 153.2 98 142.6" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linejoin="round"/><path d="M140.2 70.1Q173.6 91.5 143.1 110" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linejoin="round"/><text x="61" y="75" text-anchor="end" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">N</text><text x="135" y="75" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">N</text><text x="98" y="40.4" text-anchor="middle" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">N</text><text x="98" y="145.1" text-anchor="middle" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">N</text><text x="58.6" y="114.1" text-anchor="end" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">N</text><text x="137.4" y="114.1" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">N</text><text x="98" y="92.7" text-anchor="middle" font-weight="700">Co</text><path d="M289.5 81.7L288.7 83.4M286.1 79.8L285.1 82.3M282.8 77.9L281.4 81.2M279.4 76L277.7 80.1M276.1 74.1L274 79M272.7 72.1L270.3 78M269.4 70.2L266.6 76.9" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><path d="M315.3 83.4L314.5 81.7M318.9 82.3L317.9 79.8M322.6 81.2L321.2 77.9M326.3 80.1L324.6 76M330 79L327.9 74.1M333.7 78L331.3 72.1M337.4 76.9L334.6 70.2" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><path d="M302 79L302 44" fill="none" stroke="var(--ink)" stroke-width="1.7"/><path d="M302 97L302 132" fill="none" stroke="var(--ink)" stroke-width="1.7"/><path d="M292.9 92.5L264 102.5L267.2 109Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="0.6" stroke-linejoin="round"/><path d="M311.1 92.5L336.8 109L340 102.5Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="0.6" stroke-linejoin="round"/><path d="M302 33.4Q340.1 22.6 344.2 70.1" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linejoin="round"/><path d="M347.1 110Q340.4 153.2 302 142.6" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linejoin="round"/><path d="M259.8 70.1Q226.4 91.5 256.9 110" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linejoin="round"/><text x="265" y="75" text-anchor="end" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">N</text><text x="339" y="75" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">N</text><text x="302" y="40.4" text-anchor="middle" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">N</text><text x="302" y="145.1" text-anchor="middle" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">N</text><text x="262.6" y="114.1" text-anchor="end" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">N</text><text x="341.4" y="114.1" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">N</text><text x="302" y="92.7" text-anchor="middle" font-weight="700">Co</text><path d="M200 14L200 160" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-dasharray="6 4"/><text x="200" y="182" text-anchor="middle" font-size="12.5" fill="var(--move)">mirror</text><text x="98" y="182" text-anchor="middle">Λ, point group D<tspan dy="3.5" font-size="10">3</tspan></text><text x="302" y="182" text-anchor="middle">Δ, point group D<tspan dy="3.5" font-size="10">3</tspan></text></svg>
+
+## Which isomers does {[CoCl2(en)2]+} have?
+- en = {H2NCH2CH2NH2}, holds two neighboring places
+- *Trans*: plane of the rings is σ (small twists ignored) → not chiral; i → not polar
+- *Cis*: C_2 between the Cl, no planes → chiral *and* polar, Δ and Λ
+- 3 forms in all. Werner separated Δ and Λ of such a complex, 1911 → octahedron proved
+<svg xmlns="http://www.w3.org/2000/svg" width="250" height="130" viewBox="0 0 250 130" role="img" aria-label="Trans and cis isomers of the bis(ethylenediamine)dichlorocobalt(III) ion" font-size="14" fill="var(--ink)">
+<path d="M62 39L62 23" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="62" y="18.5" fill="var(--move)" text-anchor="middle" font-size="13">Cl</text>
+<path d="M62 57L62 73" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="62" y="86.5" fill="var(--move)" text-anchor="middle" font-size="13">Cl</text>
+<path d="M54 43.7L53.6 44.8" fill="none" stroke="var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M51.3 42L50.4 44" fill="none" stroke="var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M48.6 40.2L47.3 43.1" fill="none" stroke="var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M45.9 38.5L44.2 42.2" fill="none" stroke="var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M43.2 36.7L41.1 41.3" fill="none" stroke="var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M40.4 35L38 40.4" fill="none" stroke="var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="31" y="38.5" fill="var(--ink)" text-anchor="middle" font-size="13">N</text>
+<path d="M70.4 44.8L70 43.7" fill="none" stroke="var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M73.6 44L72.7 42" fill="none" stroke="var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M76.7 43.1L75.4 40.2" fill="none" stroke="var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M79.8 42.2L78.1 38.5" fill="none" stroke="var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M82.9 41.3L80.8 36.7" fill="none" stroke="var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M86 40.4L83.6 35" fill="none" stroke="var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="93" y="38.5" fill="var(--ink)" text-anchor="middle" font-size="13">N</text>
+<path d="M53.6 51.2L38 55.6L40.4 61L54 52.3Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="31" y="66.5" fill="var(--ink)" text-anchor="middle" font-size="13">N</text>
+<path d="M70 52.3L83.6 61L86 55.6L70.4 51.2Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="93" y="66.5" fill="var(--ink)" text-anchor="middle" font-size="13">N</text>
+<path d="M23 31 C4 34 4 62 23 65" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M101 31 C120 34 120 62 101 65" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="62" y="52.5" fill="var(--ink)" text-anchor="middle">Co</text>
+<text x="62" y="108" fill="var(--ink)" text-anchor="middle" font-size="13"><tspan font-style="italic">trans</tspan></text>
+<path d="M185 39L185 23" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="185" y="18.5" fill="var(--ink)" text-anchor="middle" font-size="13">N</text>
+<path d="M185 57L185 73" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="185" y="86.5" fill="var(--ink)" text-anchor="middle" font-size="13">N</text>
+<path d="M177 43.7L176.6 44.8" fill="none" stroke="var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M174.3 42L173.4 44" fill="none" stroke="var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M171.6 40.2L170.3 43.1" fill="none" stroke="var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M168.9 38.5L167.2 42.2" fill="none" stroke="var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M166.2 36.7L164.1 41.3" fill="none" stroke="var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M163.4 35L161 40.4" fill="none" stroke="var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="154" y="38.5" fill="var(--move)" text-anchor="middle" font-size="13">Cl</text>
+<path d="M193.4 44.8L193 43.7" fill="none" stroke="var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M196.6 44L195.7 42" fill="none" stroke="var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M199.7 43.1L198.4 40.2" fill="none" stroke="var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M202.8 42.2L201.1 38.5" fill="none" stroke="var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M205.9 41.3L203.8 36.7" fill="none" stroke="var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M209 40.4L206.6 35" fill="none" stroke="var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="216" y="38.5" fill="var(--ink)" text-anchor="middle" font-size="13">N</text>
+<path d="M176.6 51.2L161 55.6L163.4 61L177 52.3Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="154" y="66.5" fill="var(--move)" text-anchor="middle" font-size="13">Cl</text>
+<path d="M193 52.3L206.6 61L209 55.6L193.4 51.2Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="216" y="66.5" fill="var(--ink)" text-anchor="middle" font-size="13">N</text>
+<path d="M193 10 C209 2 225 10 219 25" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M193 86 C209 94 225 86 219 71" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="185" y="52.5" fill="var(--ink)" text-anchor="middle">Co</text>
+<text x="185" y="108" fill="var(--ink)" text-anchor="middle" font-size="13"><tspan font-style="italic">cis</tspan>: C<tspan dy="0.28em" font-size="75%">2</tspan></text>
+</svg>
+
+## Don't mix up
+- Chiral is not asymmetric (= no symmetry): {[Co(en)3]^3+} has six operations
+- Polar bonds, no dipole: {CF4}, {SF6}, flat {BF3}. Pyramid {NF3} is polar
+- C_s can be polar: the arrow lies in the plane
+- C_3: polar and chiral. C_{3v}: only polar. D_3: only chiral
+
+!sum Polar: C_1, C_s, C_n, C_{nv}. Chiral: C_1, C_n, D_n.
+
+# Character tables | Weller 3.2, 3.9 · symmetry as a table of numbers
+
+## What is a character?
+- **Character** = what an operation does to an orbital: unchanged 1, sign reversed −1, moved away 0
+- Its row of characters = **symmetry species** (irreducible representation)
+- Water: C_2 along z, molecule in yz
+!copy Only orbitals of the **same symmetry species** combine
+
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="220" viewBox="0 0 436 246" role="img" aria-label="The three p orbitals of the oxygen atom in water and what the four operations of C2v do to them" font-size="13.5" fill="var(--ink)"><text x="176" y="22" text-anchor="middle" font-weight="700">E</text><text x="232" y="22" text-anchor="middle" font-weight="700">C<tspan dy="3.5" font-size="10">2</tspan></text><text x="288" y="22" text-anchor="middle" font-weight="700">σ(xz)</text><text x="344" y="22" text-anchor="middle" font-weight="700">σ(yz)</text><text x="410" y="22" text-anchor="middle" font-size="12" fill="var(--muted)">species</text><path d="M24 83L60 83" fill="none" stroke="none" stroke-width="0"/><path d="M84 66L62 83" fill="none" stroke="var(--muted)" stroke-width="1.5"/><path d="M84 66L106 83" fill="none" stroke="var(--muted)" stroke-width="1.5"/><text x="56" y="90" text-anchor="middle" font-size="11.5" fill="var(--muted)">H</text><text x="112" y="90" text-anchor="middle" font-size="11.5" fill="var(--muted)">H</text><path d="M84 66C93.3 71.1 96.3 88.5 84 89C71.7 88.5 74.7 71.1 84 66Z" fill="var(--surface)" stroke="var(--move)" stroke-width="1.5" stroke-linejoin="round"/><path d="M84 66C74.7 60.9 71.7 43.5 84 43C96.3 43.5 93.3 60.9 84 66Z" fill="var(--move)" stroke="var(--move)" stroke-width="1.5" fill-opacity="0.72" stroke-linejoin="round"/><text x="24" y="71" text-anchor="middle" font-weight="700">p<tspan dy="3.5" font-size="10">z</tspan></text><text x="176" y="71" text-anchor="middle" font-size="15">1</text><text x="232" y="71" text-anchor="middle" font-size="15">1</text><text x="288" y="71" text-anchor="middle" font-size="15">1</text><text x="344" y="71" text-anchor="middle" font-size="15">1</text><text x="410" y="71" text-anchor="middle" font-size="15" fill="var(--move)" font-weight="700">A<tspan dy="3.9" font-size="11.1">1</tspan></text><path d="M12 100L428 100" fill="none" stroke="var(--muted)" stroke-width="0.7" opacity=".5"/><path d="M24 151L60 151" fill="none" stroke="none" stroke-width="0"/><path d="M84 134L62 151" fill="none" stroke="var(--muted)" stroke-width="1.5"/><path d="M84 134L106 151" fill="none" stroke="var(--muted)" stroke-width="1.5"/><text x="56" y="158" text-anchor="middle" font-size="11.5" fill="var(--muted)">H</text><text x="112" y="158" text-anchor="middle" font-size="11.5" fill="var(--muted)">H</text><circle cx="84" cy="134" r="10" fill="var(--move)" stroke="var(--move)" stroke-width="1.5" fill-opacity="0.72"/><path d="M71 138A14 14 0 0 0 97 138" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linejoin="round"/><text x="24" y="139" text-anchor="middle" font-weight="700">p<tspan dy="3.5" font-size="10">x</tspan></text><text x="176" y="139" text-anchor="middle" font-size="15">1</text><text x="232" y="139" text-anchor="middle" font-size="15" fill="var(--arrow)" font-weight="700">−1</text><text x="288" y="139" text-anchor="middle" font-size="15">1</text><text x="344" y="139" text-anchor="middle" font-size="15" fill="var(--arrow)" font-weight="700">−1</text><text x="410" y="139" text-anchor="middle" font-size="15" fill="var(--move)" font-weight="700">B<tspan dy="3.9" font-size="11.1">1</tspan></text><path d="M12 168L428 168" fill="none" stroke="var(--muted)" stroke-width="0.7" opacity=".5"/><path d="M24 219L60 219" fill="none" stroke="none" stroke-width="0"/><path d="M84 202L62 219" fill="none" stroke="var(--muted)" stroke-width="1.5"/><path d="M84 202L106 219" fill="none" stroke="var(--muted)" stroke-width="1.5"/><text x="56" y="226" text-anchor="middle" font-size="11.5" fill="var(--muted)">H</text><text x="112" y="226" text-anchor="middle" font-size="11.5" fill="var(--muted)">H</text><path d="M84 202C78.7 211.3 60.5 214.3 60 202C60.5 189.7 78.7 192.7 84 202Z" fill="var(--surface)" stroke="var(--move)" stroke-width="1.5" stroke-linejoin="round"/><path d="M84 202C89.3 192.7 107.5 189.7 108 202C107.5 214.3 89.3 211.3 84 202Z" fill="var(--move)" stroke="var(--move)" stroke-width="1.5" fill-opacity="0.72" stroke-linejoin="round"/><text x="24" y="207" text-anchor="middle" font-weight="700">p<tspan dy="3.5" font-size="10">y</tspan></text><text x="176" y="207" text-anchor="middle" font-size="15">1</text><text x="232" y="207" text-anchor="middle" font-size="15" fill="var(--arrow)" font-weight="700">−1</text><text x="288" y="207" text-anchor="middle" font-size="15" fill="var(--arrow)" font-weight="700">−1</text><text x="344" y="207" text-anchor="middle" font-size="15">1</text><text x="410" y="207" text-anchor="middle" font-size="15" fill="var(--move)" font-weight="700">B<tspan dy="3.9" font-size="11.1">2</tspan></text></svg>
+
+## How do I read a character table?
+| C_{2v} | E | C_2 | σ_v(xz) | σ_v(yz) | Functions |
+|---|---|---|---|---|---|
+| A_1 | 1 | 1 | 1 | 1 | z; x^2, y^2, z^2 |
+| A_2 | 1 | 1 | −1 | −1 | R_z; xy |
+| B_1 | 1 | −1 | 1 | −1 | x, R_y; xz |
+| B_2 | 1 | −1 | −1 | 1 | y, R_x; yz |
+
+| C_{3v} | E | 2C_3 | 3σ_v | Functions |
+|---|---|---|---|---|
+| A_1 | 1 | 1 | 1 | z; z^2, x^2 + y^2 |
+| A_2 | 1 | 1 | −1 | R_z |
+| E | 2 | −1 | 0 | (x, y), (R_x, R_y); (x^2 − y^2, xy), (xz, yz) |
+- Top row: classes, 2C_3 = two operations
+- A symmetric, B antisymmetric to the main axis. E: two, T: three of equal energy
+- g, u: about i. ′, ″: about σ_h. Column E: number of orbitals
+- x, y, z: p orbitals, dipole. Products: d. R: rotation of molecule. s: first row, a sphere
+- One bracket (x, y): mixed by rotation → same energy
+
+## Which species on the central atom?
+- From the last column, in small letters for orbitals
+| Group | s | p | d |
+|---|---|---|---|
+| C_{2v} | a_1 | a_1 + b_1 + b_2 | 2a_1 + a_2 + b_1 + b_2 |
+| C_{3v} | a_1 | a_1 + e | a_1 + 2e |
+| D_{3h} | a_1′ | a_2″ + e′ | a_1′ + e′ + e″ |
+| D_{4h} | a_{1g} | a_{2u} + e_u | a_{1g} + b_{1g} + b_{2g} + e_g |
+| T_d | a_1 | t_2 | e + t_2 |
+| O_h | a_{1g} | t_{1u} | e_g + t_{2g} |
+
+## What about several orbitals together?
+- s orbitals or bonds: count those that **stay in place**. Water, two H 1s: (2, 0, 0, 2) = A_1 + B_2
+- Sum of table rows = **reducible representation**. Reduce it, h = number of all operations:
+!copy How often a species occurs = (1/h) × sum of [number in class × your character × table character]
+- Check: whole numbers; A, B = 1, E = 2, T = 3 add up to the orbitals
+### Example: Three H 1s of {NH3}, h = 6
+- C_3 moves all, σ_v keeps one → (3, 0, 1)
+- A_1: (3 + 3·1)/6 = 1. A_2: (3 − 3·1)/6 = 0. E: 3·2/6 = 1 → A_1 + E
+- Four H 1s of {CH4}, T_d: (4, 1, 0, 0, 2) = A_1 + T_2 → fit 2s and the three 2p of C
+
+## Why do σ and π never mix?
+- Planar molecule, reflection in its plane: σ orbitals +1, π −1 → different species
+
+## Don't mix up
+- E on top: identity. On the left: pair of orbitals
+- 3σ_v counts three times
+- B_1 or B_2: depends on which plane you call xz
+
+!sum Characters sort orbitals into species; the reduction formula counts them.
+
+# Vibrations in infrared and Raman spectra | Weller 3.5, 3.9 · counting bands
+
+## How many vibrations are there?
+- N atoms, each along x, y, z: 3N movements
+- Minus 3 shifts, 3 turns → **3N − 6** vibrations
+- Linear: **3N − 5**
+- {H2O} 3, {NH3} 6, {SF6} 15; linear HCN and {CO2} 4
+
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="159.2" viewBox="0 0 436 178" role="img" aria-label="The three vibrations of water: symmetric stretch A1 at 3657, bend A1 at 1595 and antisymmetric stretch B2 at 3756 wavenumbers" font-size="13.5" fill="var(--ink)"><path d="M64.5 57.6L48.2 70.5" fill="none" stroke="var(--ink)" stroke-width="1.7"/><path d="M83.5 57.6L99.8 70.5" fill="none" stroke="var(--ink)" stroke-width="1.7"/><text x="74" y="55" text-anchor="middle" font-weight="700">O</text><text x="40" y="82" text-anchor="middle">H</text><path d="M32.3 83.3L23.4 90.6" fill="none" stroke="var(--move)" stroke-width="2"/><path d="M18 95L22.6 86.4L27.4 92.2Z" fill="var(--move)"/><text x="108" y="82" text-anchor="middle">H</text><path d="M115.7 83.3L124.6 90.6" fill="none" stroke="var(--move)" stroke-width="2"/><path d="M130 95L120.6 92.2L125.4 86.4Z" fill="var(--move)"/><path d="M74 40L74 35" fill="none" stroke="var(--move)" stroke-width="1.8"/><path d="M74 28L77.8 37L70.2 37Z" fill="var(--move)"/><text x="74" y="128" text-anchor="middle" font-weight="700">ν<tspan dy="3.5" font-size="10">1</tspan><tspan dy="-3.5">: A</tspan><tspan dy="3.5" font-size="10">1</tspan></text><text x="74" y="146" text-anchor="middle" font-size="12" fill="var(--muted)">3657 cm<tspan dy="-4.3" font-size="8.9">−1</tspan></text><path d="M208.5 57.6L192.2 70.5" fill="none" stroke="var(--ink)" stroke-width="1.7"/><path d="M227.5 57.6L243.8 70.5" fill="none" stroke="var(--ink)" stroke-width="1.7"/><text x="218" y="55" text-anchor="middle" font-weight="700">O</text><text x="184" y="82" text-anchor="middle">H</text><path d="M189.3 85.5L195.3 95.1" fill="none" stroke="var(--move)" stroke-width="2"/><path d="M199 101L191 95.4L197.5 91.4Z" fill="var(--move)"/><text x="252" y="82" text-anchor="middle">H</text><path d="M246.7 85.5L240.7 95.1" fill="none" stroke="var(--move)" stroke-width="2"/><path d="M237 101L238.5 91.4L245 95.4Z" fill="var(--move)"/><path d="M218 40L218 35" fill="none" stroke="var(--move)" stroke-width="1.8"/><path d="M218 28L221.8 37L214.2 37Z" fill="var(--move)"/><text x="218" y="128" text-anchor="middle" font-weight="700">ν<tspan dy="3.5" font-size="10">2</tspan><tspan dy="-3.5">: A</tspan><tspan dy="3.5" font-size="10">1</tspan></text><text x="218" y="146" text-anchor="middle" font-size="12" fill="var(--muted)">1595 cm<tspan dy="-4.3" font-size="8.9">−1</tspan></text><path d="M352.5 57.6L336.2 70.5" fill="none" stroke="var(--ink)" stroke-width="1.7"/><path d="M371.5 57.6L387.8 70.5" fill="none" stroke="var(--ink)" stroke-width="1.7"/><text x="362" y="55" text-anchor="middle" font-weight="700">O</text><text x="328" y="82" text-anchor="middle">H</text><path d="M335.7 70.6L343.2 64.5" fill="none" stroke="var(--move)" stroke-width="2"/><path d="M348.6 60L344.1 68.7L339.2 62.8Z" fill="var(--move)"/><text x="396" y="82" text-anchor="middle">H</text><path d="M403.7 83.3L412.6 90.6" fill="none" stroke="var(--move)" stroke-width="2"/><path d="M418 95L408.6 92.2L413.4 86.4Z" fill="var(--move)"/><path d="M352 50L347 50" fill="none" stroke="var(--move)" stroke-width="1.8"/><path d="M340 50L349 46.2L349 53.8Z" fill="var(--move)"/><text x="362" y="128" text-anchor="middle" font-weight="700">ν<tspan dy="3.5" font-size="10">3</tspan><tspan dy="-3.5">: B</tspan><tspan dy="3.5" font-size="10">2</tspan></text><text x="362" y="146" text-anchor="middle" font-size="12" fill="var(--muted)">3756 cm<tspan dy="-4.3" font-size="8.9">−1</tspan></text></svg>
+
+## Which ones does light excite?
+!copy
+| Active in | What must change | Species contains |
+|---|---|---|
+| Infrared | Dipole moment: the field of the light pushes it | x, y or z |
+| Raman | Polarizability | A product: x^2, z^2, xy … |
+- Water: A_1 has z, B_2 has y → all three in the infrared → water vapor absorbs the Earth's heat radiation
+
+## What does an inversion center change?
+- x, y, z are u, products g → **exclusion rule**: no band in both spectra
+- Backwards: no common band → very likely i. So {XeF4} is square planar
+- {CO2}: symmetric stretch keeps dipole 0 → only Raman. The other two change it → IR
+<svg xmlns="http://www.w3.org/2000/svg" width="325" height="140" viewBox="0 0 325 140" role="img" aria-label="The vibrations of carbon dioxide" font-size="14" fill="var(--ink)">
+<text x="30" y="23" text-anchor="middle">O</text>
+<text x="80" y="23" text-anchor="middle">C</text>
+<text x="130" y="23" text-anchor="middle">O</text>
+<path d="M39 15.5L70 15.5" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M90 15.5L121 15.5" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M39 20.5L70 20.5" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M90 20.5L121 20.5" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M20 18L9 18" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 18L10 14.6L10 21.4Z" fill="var(--move)"/>
+<path d="M140 18L151 18" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M158 18L150 21.4L150 14.6Z" fill="var(--move)"/>
+<text x="165" y="15" fill="var(--ink)">Symmetric stretch</text>
+<text x="165" y="31" fill="var(--move)" font-size="12">Raman, 1388 cm<tspan dy="-0.50em" font-size="75%">−1</tspan></text>
+<text x="30" y="71" text-anchor="middle">O</text>
+<text x="80" y="71" text-anchor="middle">C</text>
+<text x="130" y="71" text-anchor="middle">O</text>
+<path d="M39 63.5L70 63.5" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M90 63.5L121 63.5" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M39 68.5L70 68.5" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M90 68.5L121 68.5" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M20 66L9 66" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 66L10 62.6L10 69.4Z" fill="var(--move)"/>
+<path d="M139 53L128 53" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M121 53L129 49.6L129 56.4Z" fill="var(--move)"/>
+<path d="M71 53L82 53" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M89 53L81 56.4L81 49.6Z" fill="var(--move)"/>
+<text x="165" y="63" fill="var(--ink)">Antisymmetric stretch</text>
+<text x="165" y="79" fill="var(--move)" font-size="12">IR, 2349 cm<tspan dy="-0.50em" font-size="75%">−1</tspan></text>
+<text x="30" y="119" text-anchor="middle">O</text>
+<text x="80" y="119" text-anchor="middle">C</text>
+<text x="130" y="119" text-anchor="middle">O</text>
+<path d="M39 111.5L70 111.5" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M90 111.5L121 111.5" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M39 116.5L70 116.5" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M90 116.5L121 116.5" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M30 121L30 129" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 136L26.6 128L33.4 128Z" fill="var(--move)"/>
+<path d="M130 121L130 129" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M130 136L126.6 128L133.4 128Z" fill="var(--move)"/>
+<path d="M80 106L80 98" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M80 91L83.4 99L76.6 99Z" fill="var(--move)"/>
+<text x="165" y="111" fill="var(--ink)">Bend: two, equal energy</text>
+<text x="165" y="127" fill="var(--move)" font-size="12">IR, 667 cm<tspan dy="-0.50em" font-size="75%">−1</tspan></text>
+</svg>
+
+## How do I count CO bands?
+- C–O stretches: alone at 1800–2100 cm^{−1}, very strong → look only at the CO bonds
+1. Point group
+2. Count CO bonds that stay in place, for each class
+3. Reduce
+4. Count species with x, y or z
+- *Cis*: (2, 0, 0, 2) = A_1 + B_2, both active
+- *Trans*: in phase A_{1g}, only Raman; against each other A_{2u}, IR
+- *Fac*: (3, 0, 1) = A_1 + E → z and (x, y). *Mer*: 2A_1 + B
+- Higher symmetry → fewer bands
+
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="299.3" viewBox="0 0 430 330" role="img" aria-label="Number of carbonyl bands: a cis dicarbonyl shows two bands, a trans dicarbonyl one; a fac tricarbonyl two, a mer tricarbonyl three" font-size="13.5" fill="var(--ink)"><path d="M49.6 68.6L48.9 70.3M47.3 67.1L46.3 69.7M45 65.7L43.6 69M42.8 64.2L41 68.4M40.5 62.8L38.3 67.8M38.2 61.3L35.7 67.1M35.9 59.9L33.1 66.5" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><path d="M71.1 70.3L70.4 68.6M73.7 69.7L72.7 67.1M76.4 69L75 65.7M79 68.4L77.2 64.2M81.7 67.8L79.5 62.8M84.3 67.1L81.8 61.3M86.9 66.5L84.1 59.9" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><path d="M60 65L60 41" fill="none" stroke="var(--ink)" stroke-width="1.7"/><path d="M60 83L60 107" fill="none" stroke="var(--ink)" stroke-width="1.7"/><path d="M51.9 77.9L31.1 84.1L34.3 90.5Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="0.6" stroke-linejoin="round"/><path d="M68.1 77.9L85.7 90.5L88.9 84.1Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="0.6" stroke-linejoin="round"/><text x="31.5" y="64.5" text-anchor="end" font-size="12.5">L</text><text x="88.5" y="64.5" font-size="12.5">L</text><text x="60" y="37.6" text-anchor="middle" font-size="12.5" fill="var(--move)" font-weight="700">CO</text><text x="60" y="119.1" text-anchor="middle" font-size="12.5">L</text><text x="29.7" y="95.1" text-anchor="end" font-size="12.5">L</text><text x="90.3" y="95.1" font-size="12.5" fill="var(--move)" font-weight="700">CO</text><text x="60" y="78.4" text-anchor="middle" font-size="12.5" font-weight="700">M</text><text x="60" y="142" text-anchor="middle" font-size="13"><tspan font-style="italic">cis</tspan>, C<tspan dy="3.4" font-size="9.6">2v</tspan></text><path d="M16 182L104 182" fill="none" stroke="var(--muted)" stroke-width="1"/><path d="M16 188L17.5 188L18.9 188L20.4 188L21.9 188L23.3 188L24.8 188L26.3 188L27.7 188L29.2 188L30.7 188L32.1 188.1L33.6 188.4L35.1 190L36.5 194.8L38 205.8L39.5 223.4L40.9 241.4L42.4 249.2L43.9 241.4L45.3 223.4L46.8 205.8L48.3 194.8L49.7 190L51.2 188.4L52.7 188.1L54.1 188L55.6 188L57.1 188L58.5 188L60 188.1L61.5 188.4L62.9 189.8L64.4 194.4L65.9 205.7L67.3 225.1L68.8 247.1L70.3 259.6L71.7 253.9L73.2 234.2L74.7 212.6L76.1 197.9L77.6 191.1L79.1 188.7L80.5 188.1L82 188L83.5 188L84.9 188L86.4 188L87.9 188L89.3 188L90.8 188L92.3 188L93.7 188L95.2 188L96.7 188L98.1 188L99.6 188L101.1 188L102.5 188L104 188" fill="none" stroke="var(--move)" stroke-width="1.8" stroke-linejoin="round"/><text x="60" y="284" text-anchor="middle" fill="var(--move)" font-weight="700">2 bands</text><path d="M155.6 68.6L154.9 70.3M153.3 67.1L152.3 69.7M151 65.7L149.6 69M148.8 64.2L147 68.4M146.5 62.8L144.3 67.8M144.2 61.3L141.7 67.1M141.9 59.9L139.1 66.5" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><path d="M177.1 70.3L176.4 68.6M179.7 69.7L178.7 67.1M182.4 69L181 65.7M185 68.4L183.2 64.2M187.7 67.8L185.5 62.8M190.3 67.1L187.8 61.3M192.9 66.5L190.1 59.9" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><path d="M166 65L166 41" fill="none" stroke="var(--ink)" stroke-width="1.7"/><path d="M166 83L166 107" fill="none" stroke="var(--ink)" stroke-width="1.7"/><path d="M157.9 77.9L137.1 84.1L140.3 90.5Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="0.6" stroke-linejoin="round"/><path d="M174.1 77.9L191.7 90.5L194.9 84.1Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="0.6" stroke-linejoin="round"/><text x="137.5" y="64.5" text-anchor="end" font-size="12.5">L</text><text x="194.5" y="64.5" font-size="12.5">L</text><text x="166" y="37.6" text-anchor="middle" font-size="12.5" fill="var(--move)" font-weight="700">CO</text><text x="166" y="119.1" text-anchor="middle" font-size="12.5" fill="var(--move)" font-weight="700">CO</text><text x="135.7" y="95.1" text-anchor="end" font-size="12.5">L</text><text x="196.3" y="95.1" font-size="12.5">L</text><text x="166" y="78.4" text-anchor="middle" font-size="12.5" font-weight="700">M</text><text x="166" y="142" text-anchor="middle" font-size="13"><tspan font-style="italic">trans</tspan>, D<tspan dy="3.4" font-size="9.6">4h</tspan></text><path d="M122 182L210 182" fill="none" stroke="var(--muted)" stroke-width="1"/><path d="M122 188L123.5 188L124.9 188L126.4 188L127.9 188L129.3 188L130.8 188L132.3 188L133.7 188L135.2 188L136.7 188L138.1 188L139.6 188L141.1 188L142.5 188L144 188L145.5 188L146.9 188L148.4 188L149.9 188L151.3 188L152.8 188L154.3 188L155.7 188L157.2 188L158.7 188L160.1 188L161.6 188L163.1 188L164.5 188L166 188.1L167.5 188.4L168.9 190L170.4 195.4L171.9 208.3L173.3 230.6L174.8 256L176.3 260L177.7 260L179.2 241.1L180.7 216.2L182.1 199.4L183.6 191.5L185.1 188.8L186.5 188.1L188 188L189.5 188L190.9 188L192.4 188L193.9 188L195.3 188L196.8 188L198.3 188L199.7 188L201.2 188L202.7 188L204.1 188L205.6 188L207.1 188L208.5 188L210 188" fill="none" stroke="var(--move)" stroke-width="1.8" stroke-linejoin="round"/><text x="166" y="284" text-anchor="middle" fill="var(--move)" font-weight="700">1 band</text><path d="M261.6 68.6L260.9 70.3M259.3 67.1L258.3 69.7M257 65.7L255.6 69M254.8 64.2L253 68.4M252.5 62.8L250.3 67.8M250.2 61.3L247.7 67.1M247.9 59.9L245.1 66.5" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><path d="M283.1 70.3L282.4 68.6M285.7 69.7L284.7 67.1M288.4 69L287 65.7M291 68.4L289.2 64.2M293.7 67.8L291.5 62.8M296.3 67.1L293.8 61.3M298.9 66.5L296.1 59.9" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><path d="M272 65L272 41" fill="none" stroke="var(--ink)" stroke-width="1.7"/><path d="M272 83L272 107" fill="none" stroke="var(--ink)" stroke-width="1.7"/><path d="M263.9 77.9L243.1 84.1L246.3 90.5Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="0.6" stroke-linejoin="round"/><path d="M280.1 77.9L297.7 90.5L300.9 84.1Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="0.6" stroke-linejoin="round"/><text x="243.5" y="64.5" text-anchor="end" font-size="12.5">L</text><text x="300.5" y="64.5" font-size="12.5">L</text><text x="272" y="37.6" text-anchor="middle" font-size="12.5" fill="var(--move)" font-weight="700">CO</text><text x="272" y="119.1" text-anchor="middle" font-size="12.5">L</text><text x="241.7" y="95.1" text-anchor="end" font-size="12.5" fill="var(--move)" font-weight="700">CO</text><text x="302.3" y="95.1" font-size="12.5" fill="var(--move)" font-weight="700">CO</text><text x="272" y="78.4" text-anchor="middle" font-size="12.5" font-weight="700">M</text><text x="272" y="142" text-anchor="middle" font-size="13"><tspan font-style="italic">fac</tspan>, C<tspan dy="3.4" font-size="9.6">3v</tspan></text><path d="M228 182L316 182" fill="none" stroke="var(--muted)" stroke-width="1"/><path d="M228 188L229.5 188L230.9 188L232.4 188L233.9 188L235.3 188L236.8 188L238.3 188L239.7 188L241.2 188.1L242.7 188.8L244.1 191.2L245.6 197.7L247.1 210.8L248.5 228.5L250 242.8L251.5 244.3L252.9 232L254.4 214.1L255.9 199.8L257.3 192L258.8 189.1L260.3 188.2L261.7 188L263.2 188L264.7 188L266.1 188L267.6 188L269.1 188L270.5 188L272 188.1L273.5 188.4L274.9 189.9L276.4 195L277.9 207.4L279.3 228.8L280.8 253L282.3 260L283.7 260L285.2 238.8L286.7 215L288.1 198.9L289.6 191.4L291.1 188.8L292.5 188.1L294 188L295.5 188L296.9 188L298.4 188L299.9 188L301.3 188L302.8 188L304.3 188L305.7 188L307.2 188L308.7 188L310.1 188L311.6 188L313.1 188L314.5 188L316 188" fill="none" stroke="var(--move)" stroke-width="1.8" stroke-linejoin="round"/><text x="272" y="284" text-anchor="middle" fill="var(--move)" font-weight="700">2 bands</text><path d="M367.6 68.6L366.9 70.3M365.3 67.1L364.3 69.7M363 65.7L361.6 69M360.8 64.2L359 68.4M358.5 62.8L356.3 67.8M356.2 61.3L353.7 67.1M353.9 59.9L351.1 66.5" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><path d="M389.1 70.3L388.4 68.6M391.7 69.7L390.7 67.1M394.4 69L393 65.7M397 68.4L395.2 64.2M399.7 67.8L397.5 62.8M402.3 67.1L399.8 61.3M404.9 66.5L402.1 59.9" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><path d="M378 65L378 41" fill="none" stroke="var(--ink)" stroke-width="1.7"/><path d="M378 83L378 107" fill="none" stroke="var(--ink)" stroke-width="1.7"/><path d="M369.9 77.9L349.1 84.1L352.3 90.5Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="0.6" stroke-linejoin="round"/><path d="M386.1 77.9L403.7 90.5L406.9 84.1Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="0.6" stroke-linejoin="round"/><text x="349.5" y="64.5" text-anchor="end" font-size="12.5">L</text><text x="406.5" y="64.5" font-size="12.5">L</text><text x="378" y="37.6" text-anchor="middle" font-size="12.5" fill="var(--move)" font-weight="700">CO</text><text x="378" y="119.1" text-anchor="middle" font-size="12.5" fill="var(--move)" font-weight="700">CO</text><text x="347.7" y="95.1" text-anchor="end" font-size="12.5">L</text><text x="408.3" y="95.1" font-size="12.5" fill="var(--move)" font-weight="700">CO</text><text x="378" y="78.4" text-anchor="middle" font-size="12.5" font-weight="700">M</text><text x="378" y="142" text-anchor="middle" font-size="13"><tspan font-style="italic">mer</tspan>, C<tspan dy="3.4" font-size="9.6">2v</tspan></text><path d="M334 182L422 182" fill="none" stroke="var(--muted)" stroke-width="1"/><path d="M334 188L335.5 188L336.9 188L338.4 188L339.9 188L341.3 188L342.8 188.2L344.3 188.8L345.7 190.8L347.2 195.3L348.7 202.6L350.1 210L351.6 213.2L353.1 210L354.5 202.6L356 195.3L357.5 190.8L358.9 188.8L360.4 188.2L361.9 188L363.3 188L364.8 188L366.3 188L367.7 188L369.2 188.1L370.7 188.4L372.1 189.9L373.6 195L375.1 207.4L376.5 228.8L378 253L379.5 260L380.9 260L382.4 238.8L383.9 215L385.3 198.9L386.8 191.4L388.3 188.8L389.7 188.2L391.2 188.2L392.7 188.7L394.1 191L395.6 197.1L397.1 209.4L398.5 226L400 239.4L401.5 240.8L402.9 229.3L404.4 212.5L405.9 199.1L407.3 191.8L408.8 189L410.3 188.2L411.7 188L413.2 188L414.7 188L416.1 188L417.6 188L419.1 188L420.5 188L422 188" fill="none" stroke="var(--move)" stroke-width="1.8" stroke-linejoin="round"/><text x="378" y="284" text-anchor="middle" fill="var(--move)" font-weight="700">3 bands</text><text x="215" y="316" text-anchor="middle" font-size="12" fill="var(--muted)">infrared spectrum in the CO region, bands point down</text></svg>
+
+| Complex | Group | CO species | IR bands |
+|---|---|---|---|
+| {M(CO)6} | O_h | A_{1g} + E_g + T_{1u} | 1 |
+| {M(CO)5L} | C_{4v} | 2A_1 + B_1 + E | 3, sometimes only 2 seen |
+| {M(CO)5} | D_{3h} | 2A_1′ + A_2″ + E′ | 2 |
+| {M(CO)4} | T_d | A_1 + T_2 | 1 (Raman 2) |
+- *Cis*-{M(CO)4L2}: 4, *trans*: 1. {Fe(CO)5} shows 2 → trigonal bipyramid; a square pyramid would show 3
+
+## How do I get all vibrations?
+1. Count the **atoms** that stay in place, for each class
+2. Multiply by the factor: what happens to the arrows x, y, z of such an atom
+3. Reduce. Dimensions add up to 3N
+4. Take away shifts (x, y, z) and turns (R_x, R_y, R_z)
+!copy Factors: E 3, C_2 −1, C_3 0, C_4 1, i −3, σ 1, S_3 −2, S_4 −1
+- Why: σ keeps two arrows, turns one round: 1 + 1 − 1 = 1. C_2: 1 − 1 − 1 = −1
+### Example: Water, C_{2v}, in the yz plane
+- Atoms (3, 1, 1, 3) × (3, −1, 1, 1) = (9, −1, 1, 3) → 3A_1 + A_2 + 2B_1 + 3B_2, 9 = 3N
+- Minus shifts A_1 + B_1 + B_2, minus turns A_2 + B_1 + B_2 → 2A_1 + B_2
+
+## Don't mix up
+- Dipole must *change*, not exist at rest: nonpolar {CO2}, {CH4} absorb strongly
+- {N2}, {O2}: stretch makes no dipole → no IR, no greenhouse gas
+- E species: two vibrations, equal energy → *one* band
+- Number of bands = number of CO only if nothing is symmetric
+
+!sum Infrared needs x, y, z, Raman needs a product; the number of CO bands tells isomers apart.
+
+# Building orbitals with symmetry | Weller 3.6–3.11 · water, borane, ammonia
+
+## How do several atoms share orbitals?
+1. Point group, main axis along z
+2. Reduce the outer orbitals *together* → **SALCs**, symmetry-adapted linear combinations
+3. Look up the species of the central atom
+4. Combine equal species. No partner → nonbonding
+5. Draw levels, fill in electrons
+
+<svg xmlns="http://www.w3.org/2000/svg" width="430" height="188" viewBox="0 0 430 188" role="img" aria-label="The two combinations of the hydrogen 1s orbitals in water. In phase they have symmetry A1 and overlap with 2s and 2pz. Out of phase they have symmetry B2 and overlap with 2py" font-size="13.5" fill="var(--ink)"><path d="M62 46L32 72" fill="none" stroke="var(--muted)" stroke-width="1.4"/><path d="M62 46L92 72" fill="none" stroke="var(--muted)" stroke-width="1.4"/><circle cx="28" cy="76" r="11" fill="var(--move)" stroke="var(--move)" stroke-width="1.5" fill-opacity="0.72"/><circle cx="96" cy="76" r="11" fill="var(--move)" stroke="var(--move)" stroke-width="1.5" fill-opacity="0.72"/><circle cx="62" cy="46" r="13" fill="var(--move)" stroke="var(--move)" stroke-width="1.5" fill-opacity="0.72"/><path d="M166 46L136 72" fill="none" stroke="var(--muted)" stroke-width="1.4"/><path d="M166 46L196 72" fill="none" stroke="var(--muted)" stroke-width="1.4"/><circle cx="132" cy="76" r="11" fill="var(--move)" stroke="var(--move)" stroke-width="1.5" fill-opacity="0.72"/><circle cx="200" cy="76" r="11" fill="var(--move)" stroke="var(--move)" stroke-width="1.5" fill-opacity="0.72"/><path d="M166 46C156.1 40.5 152.9 21.5 166 21C179.1 21.5 175.9 40.5 166 46Z" fill="var(--surface)" stroke="var(--move)" stroke-width="1.5" stroke-linejoin="round"/><path d="M166 46C175.9 51.5 179.1 70.5 166 71C152.9 70.5 156.1 51.5 166 46Z" fill="var(--move)" stroke="var(--move)" stroke-width="1.5" fill-opacity="0.72" stroke-linejoin="round"/><path d="M284 46L254 72" fill="none" stroke="var(--muted)" stroke-width="1.4"/><path d="M284 46L314 72" fill="none" stroke="var(--muted)" stroke-width="1.4"/><circle cx="250" cy="76" r="11" fill="var(--move)" stroke="var(--move)" stroke-width="1.5" fill-opacity="0.72"/><circle cx="318" cy="76" r="11" fill="var(--surface)" stroke="var(--move)" stroke-width="1.5"/><path d="M284 46C289.5 36.1 308.5 32.9 309 46C308.5 59.1 289.5 55.9 284 46Z" fill="var(--surface)" stroke="var(--move)" stroke-width="1.5" stroke-linejoin="round"/><path d="M284 46C278.5 55.9 259.5 59.1 259 46C259.5 32.9 278.5 36.1 284 46Z" fill="var(--move)" stroke="var(--move)" stroke-width="1.5" fill-opacity="0.72" stroke-linejoin="round"/><text x="62" y="116" text-anchor="middle" font-size="13">a<tspan dy="3.4" font-size="9.6">1</tspan><tspan dy="-3.4"> with 2s</tspan></text><text x="166" y="116" text-anchor="middle" font-size="13">a<tspan dy="3.4" font-size="9.6">1</tspan><tspan dy="-3.4"> with 2p</tspan><tspan dy="3.4" font-size="9.6">z</tspan></text><text x="284" y="116" text-anchor="middle" font-size="13">b<tspan dy="3.4" font-size="9.6">2</tspan><tspan dy="-3.4"> with 2p</tspan><tspan dy="3.4" font-size="9.6">y</tspan></text><path d="M384 46L360 67" fill="none" stroke="var(--muted)" stroke-width="1.4"/><path d="M384 46L408 67" fill="none" stroke="var(--muted)" stroke-width="1.4"/><circle cx="384" cy="46" r="11" fill="var(--move)" stroke="var(--move)" stroke-width="1.5" fill-opacity="0.72"/><text x="384" y="116" text-anchor="middle" font-size="13">b<tspan dy="3.4" font-size="9.6">1</tspan><tspan dy="-3.4">: 2p</tspan><tspan dy="3.4" font-size="9.6">x</tspan></text><text x="384" y="134" text-anchor="middle" font-size="12" fill="var(--muted)">no partner</text><path d="M40 142L190 142" fill="none" stroke="var(--muted)" stroke-width="1"/><text x="115" y="160" text-anchor="middle" font-size="12" fill="var(--muted)">same sign on both H</text><path d="M244 142L324 142" fill="none" stroke="var(--muted)" stroke-width="1"/><text x="284" y="160" text-anchor="middle" font-size="12" fill="var(--muted)">opposite signs</text></svg>
+
+## What does the diagram of water say?
+- 8 electrons. 1a_1: mostly 2s
+- 1b_2: O–H bonding
+- 2a_1: lone pair, partly bonding, lower
+- 1b_1: lone pair, pure 2p_x, perpendicular to the molecule = highest filled orbital
+- So the two lone pairs are *not* equal
+- Evidence: photoelectron spectrum has *four* bands, equal pairs would give fewer: 1b_1 12.6, 2a_1 14.7, 1b_2 18.5, 1a_1 32 eV
+- Why bent? Linear: 2p_z has no partner either
+- Bent: 2p_z meets a_1 of H, mixes with 2s → 2a_1 sinks with its two electrons
+<svg xmlns="http://www.w3.org/2000/svg" width="345" height="278" viewBox="0 0 345 278" role="img" aria-label="Molecular orbital diagram of water" font-size="14" fill="var(--ink)">
+<path d="M297 96L194 24" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M297 96L194 50" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M297 96L194 152" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M297 96L194 184" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M297 96L194 238" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M94 128L166 24" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M94 128L166 50" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M94 128L166 128" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M94 128L166 152" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M94 128L166 184" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M66 222L166 238" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12 128L36 128" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M20.5 137L20.5 124" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M20.5 119L23.1 125L17.9 125Z" fill="var(--ink)"/><path d="M27.5 119L27.5 132" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M27.5 137L24.9 131L30.1 131Z" fill="var(--ink)"/>
+<path d="M40 128L64 128" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M52 137L52 124" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M52 119L54.6 125L49.4 125Z" fill="var(--ink)"/>
+<path d="M68 128L92 128" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M80 137L80 124" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M80 119L82.6 125L77.4 125Z" fill="var(--ink)"/>
+<text x="52" y="150" text-anchor="middle" font-size="12">2p: a<tspan dy="0.28em" font-size="75%">1</tspan><tspan dy="-0.21em">, b</tspan><tspan dy="0.28em" font-size="75%">1</tspan><tspan dy="-0.21em">, b</tspan><tspan dy="0.28em" font-size="75%">2</tspan></text>
+<path d="M39 222L65 222" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M48.5 231L48.5 218" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M48.5 213L51.1 219L45.9 219Z" fill="var(--ink)"/><path d="M55.5 213L55.5 226" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M55.5 231L52.9 225L58.1 225Z" fill="var(--ink)"/>
+<text x="52" y="244" text-anchor="middle" font-size="12">2s: a<tspan dy="0.28em" font-size="75%">1</tspan></text>
+<path d="M299 92L325 92" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M299 92L325 92" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M299 101L325 101" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="312" y="120" text-anchor="middle" font-size="12">a<tspan dy="0.28em" font-size="75%">1</tspan><tspan dy="-0.21em">, b</tspan><tspan dy="0.28em" font-size="75%">2</tspan></text>
+<path d="M167 24L193 24" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="162" y="20" fill="var(--ink)" text-anchor="end" font-size="12" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">2b<tspan dy="0.28em" font-size="75%">2</tspan><tspan dy="-0.21em">∗</tspan></text>
+<path d="M167 50L193 50" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="162" y="46" fill="var(--ink)" text-anchor="end" font-size="12" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">3a<tspan dy="0.28em" font-size="75%">1</tspan><tspan dy="-0.21em">∗</tspan></text>
+<path d="M167 128L193 128" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M176.5 137L176.5 124" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M176.5 119L179.1 125L173.9 125Z" fill="var(--move)"/><path d="M183.5 119L183.5 132" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M183.5 137L180.9 131L186.1 131Z" fill="var(--move)"/>
+<text x="162" y="124" fill="var(--move)" text-anchor="end" font-size="12" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">1b<tspan dy="0.28em" font-size="75%">1</tspan></text>
+<path d="M167 152L193 152" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M176.5 161L176.5 148" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M176.5 143L179.1 149L173.9 149Z" fill="var(--ink)"/><path d="M183.5 143L183.5 156" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M183.5 161L180.9 155L186.1 155Z" fill="var(--ink)"/>
+<text x="162" y="148" fill="var(--ink)" text-anchor="end" font-size="12" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">2a<tspan dy="0.28em" font-size="75%">1</tspan></text>
+<path d="M167 184L193 184" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M176.5 193L176.5 180" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M176.5 175L179.1 181L173.9 181Z" fill="var(--ink)"/><path d="M183.5 175L183.5 188" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M183.5 193L180.9 187L186.1 187Z" fill="var(--ink)"/>
+<text x="162" y="180" fill="var(--ink)" text-anchor="end" font-size="12" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">1b<tspan dy="0.28em" font-size="75%">2</tspan></text>
+<path d="M167 238L193 238" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M176.5 247L176.5 234" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M176.5 229L179.1 235L173.9 235Z" fill="var(--ink)"/><path d="M183.5 229L183.5 242" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M183.5 247L180.9 241L186.1 241Z" fill="var(--ink)"/>
+<text x="162" y="234" fill="var(--ink)" text-anchor="end" font-size="12" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">1a<tspan dy="0.28em" font-size="75%">1</tspan></text>
+<text x="52" y="272" text-anchor="middle">O</text>
+<text x="180" y="272" text-anchor="middle">H<tspan dy="0.28em" font-size="75%">2</tspan><tspan dy="-0.21em">O</tspan></text>
+<text x="312" y="272" text-anchor="middle">H + H</text>
+</svg>
+
+- {BeH2}: no electrons for 2a_1 → linear. With z along the axis: σ_g meets 2s, σ_u meets 2p_z
+- Its 2p_x, 2p_y stay empty → strong Lewis acid, H bridges in the solid
+
+## Which orbitals does {BH3} have?
+- D_{3h}, h = 12: E, 2C_3, 3C_2, σ_h, 2S_3, 3σ_v
+- Three H 1s: (3, 0, 1, 3, 0, 1)
+- A_1′ (all 1): (3 + 3 + 3 + 3)/12 = 1
+- E′ (2, −1, 0, 2, −1, 0): (6 + 6)/12 = 1
+- 2s makes one bonding orbital, 2p_x and 2p_y two more
+
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="208" viewBox="0 0 440 208" role="img" aria-label="Combinations of the three hydrogen 1s orbitals of BH3: one with all signs equal, A1 prime, and two of symmetry E prime, which fit the boron orbitals 2s, 2px and 2py" font-size="13.5" fill="var(--ink)"><path d="M66 70L66 34" fill="none" stroke="var(--muted)" stroke-width="1.3"/><path d="M66 70L97.2 88" fill="none" stroke="var(--muted)" stroke-width="1.3"/><path d="M66 70L34.8 88" fill="none" stroke="var(--muted)" stroke-width="1.3"/><circle cx="66" cy="34" r="11" fill="var(--move)" stroke="var(--move)" stroke-width="1.5" fill-opacity="0.72"/><circle cx="97.2" cy="88" r="11" fill="var(--move)" stroke="var(--move)" stroke-width="1.5" fill-opacity="0.72"/><circle cx="34.8" cy="88" r="11" fill="var(--move)" stroke="var(--move)" stroke-width="1.5" fill-opacity="0.72"/><circle cx="66" cy="70" r="13" fill="var(--move)" stroke="var(--move)" stroke-width="1.5" fill-opacity="0.72"/><path d="M180 70L180 34" fill="none" stroke="var(--muted)" stroke-width="1.3"/><path d="M180 70L211.2 88" fill="none" stroke="var(--muted)" stroke-width="1.3"/><path d="M180 70L148.8 88" fill="none" stroke="var(--muted)" stroke-width="1.3"/><circle cx="180" cy="34" r="13" fill="var(--move)" stroke="var(--move)" stroke-width="1.5" fill-opacity="0.72"/><circle cx="211.2" cy="88" r="8" fill="var(--surface)" stroke="var(--move)" stroke-width="1.5"/><circle cx="148.8" cy="88" r="8" fill="var(--surface)" stroke="var(--move)" stroke-width="1.5"/><path d="M180 70C189.3 75.3 192.3 93.5 180 94C167.7 93.5 170.7 75.3 180 70Z" fill="var(--surface)" stroke="var(--move)" stroke-width="1.5" stroke-linejoin="round"/><path d="M180 70C170.7 64.7 167.7 46.5 180 46C192.3 46.5 189.3 64.7 180 70Z" fill="var(--move)" stroke="var(--move)" stroke-width="1.5" fill-opacity="0.72" stroke-linejoin="round"/><path d="M284 70L284 34" fill="none" stroke="var(--muted)" stroke-width="1.3"/><path d="M284 70L315.2 88" fill="none" stroke="var(--muted)" stroke-width="1.3"/><path d="M284 70L252.8 88" fill="none" stroke="var(--muted)" stroke-width="1.3"/><circle cx="284" cy="34" r="2.6" fill="var(--ink)" stroke="none" stroke-width="0"/><circle cx="315.2" cy="88" r="12" fill="var(--move)" stroke="var(--move)" stroke-width="1.5" fill-opacity="0.72"/><circle cx="252.8" cy="88" r="12" fill="var(--surface)" stroke="var(--move)" stroke-width="1.5"/><path d="M284 70C278.7 79.3 260.5 82.3 260 70C260.5 57.7 278.7 60.7 284 70Z" fill="var(--surface)" stroke="var(--move)" stroke-width="1.5" stroke-linejoin="round"/><path d="M284 70C289.3 60.7 307.5 57.7 308 70C307.5 82.3 289.3 79.3 284 70Z" fill="var(--move)" stroke="var(--move)" stroke-width="1.5" fill-opacity="0.72" stroke-linejoin="round"/><path d="M386 70L386 40" fill="none" stroke="var(--muted)" stroke-width="1.3"/><path d="M386 70L412 85" fill="none" stroke="var(--muted)" stroke-width="1.3"/><path d="M386 70L360 85" fill="none" stroke="var(--muted)" stroke-width="1.3"/><circle cx="386" cy="70" r="11" fill="var(--move)" stroke="var(--move)" stroke-width="1.5" fill-opacity="0.72"/><text x="66" y="138" text-anchor="middle" font-weight="700">a<tspan dy="3.5" font-size="10">1</tspan><tspan dy="-3.5">′</tspan></text><text x="66" y="156" text-anchor="middle" font-size="12" fill="var(--muted)">with 2s</text><text x="232" y="138" text-anchor="middle" font-weight="700">e′</text><text x="232" y="156" text-anchor="middle" font-size="12" fill="var(--muted)">with 2p<tspan dy="3.1" font-size="8.9">y</tspan><tspan dy="-3.1"> and 2p</tspan><tspan dy="3.1" font-size="8.9">x</tspan></text><path d="M150 122L314 122" fill="none" stroke="var(--muted)" stroke-width="1"/><text x="386" y="138" text-anchor="middle" font-weight="700">a<tspan dy="3.5" font-size="10">2</tspan><tspan dy="-3.5">″</tspan></text><text x="386" y="156" text-anchor="middle" font-size="12" fill="var(--muted)">2p<tspan dy="3.1" font-size="8.9">z</tspan><tspan dy="-3.1"> has</tspan></text><text x="386" y="171" text-anchor="middle" font-size="12" fill="var(--muted)">no partner</text></svg>
+
+## Why is {BH3} an acid, {NH3} a base?
+- {BH3}: 6 electrons, all bonding. Lowest empty orbital 1a_2″ = bare 2p_z → takes electrons: **Lewis acid**
+- {NH3}: 8 electrons. Highest filled orbital 2a_1 = lone pair → gives electrons: **Lewis base**
+- Together: {H3N–BH3}
+- {BH3} flat: 2p_z is empty, bending gains nothing, bonds are farthest apart
+- {NH3} pyramid: 2p_z meets a_1 of H and mixes with 2s → its two electrons sink
+<svg xmlns="http://www.w3.org/2000/svg" width="434" height="244" viewBox="0 0 434 244" role="img" aria-label="Molecular orbital diagrams of borane and ammonia" font-size="14" fill="var(--ink)">
+<path d="M160 110L141 18" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M160 110L141 132" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M160 110L126 44" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M160 110L126 184" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M64 83L83 18" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M64 83L83 132" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M64 83L98 83" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M48 158L98 184" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M48 158L98 44" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M5.5 83L22.5 83" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M14 92L14 79" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 74L16.6 80L11.4 80Z" fill="var(--ink)"/>
+<path d="M162.5 110L177.5 110" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M170 119L170 106" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M170 101L172.6 107L167.4 107Z" fill="var(--ink)"/>
+<path d="M25.5 83L42.5 83" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M180.5 110L195.5 110" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M188 119L188 106" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M188 101L190.6 107L185.4 107Z" fill="var(--ink)"/>
+<path d="M45.5 83L62.5 83" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M198.5 110L213.5 110" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M206 119L206 106" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M206 101L208.6 107L203.4 107Z" fill="var(--ink)"/>
+<path d="M21 158L47 158" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M30.5 167L30.5 154" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M30.5 149L33.1 155L27.9 155Z" fill="var(--ink)"/><path d="M37.5 149L37.5 162" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M37.5 167L34.9 161L40.1 161Z" fill="var(--ink)"/>
+<text x="34" y="103" text-anchor="middle" font-size="12">2p</text>
+<text x="34" y="178" text-anchor="middle" font-size="12">2s</text>
+<text x="188" y="130" text-anchor="middle" font-size="12">3 H 1s</text>
+<path d="M85 18L109 18" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M115 18L139 18" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="112" y="32" fill="var(--ink)" text-anchor="middle" font-size="12">2e′∗</text>
+<path d="M99 44L125 44" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="112" y="58" fill="var(--ink)" text-anchor="middle" font-size="12">2a<tspan dy="0.28em" font-size="75%">1</tspan><tspan dy="-0.21em">′∗</tspan></text>
+<path d="M99 83L125 83" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="112" y="97" fill="var(--move)" text-anchor="middle" font-size="12">1a<tspan dy="0.28em" font-size="75%">2</tspan><tspan dy="-0.21em">″</tspan></text>
+<path d="M85 132L109 132" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M93.5 141L93.5 128" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M93.5 123L96.1 129L90.9 129Z" fill="var(--ink)"/><path d="M100.5 123L100.5 136" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M100.5 141L97.9 135L103.1 135Z" fill="var(--ink)"/>
+<path d="M115 132L139 132" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M123.5 141L123.5 128" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M123.5 123L126.1 129L120.9 129Z" fill="var(--ink)"/><path d="M130.5 123L130.5 136" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M130.5 141L127.9 135L133.1 135Z" fill="var(--ink)"/>
+<text x="112" y="154" fill="var(--ink)" text-anchor="middle" font-size="12">1e′</text>
+<path d="M99 184L125 184" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M108.5 193L108.5 180" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M108.5 175L111.1 181L105.9 181Z" fill="var(--ink)"/><path d="M115.5 175L115.5 188" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M115.5 193L112.9 187L118.1 187Z" fill="var(--ink)"/>
+<text x="112" y="206" fill="var(--ink)" text-anchor="middle" font-size="12">1a<tspan dy="0.28em" font-size="75%">1</tspan><tspan dy="-0.21em">′</tspan></text>
+<text x="112" y="238" text-anchor="middle">BH<tspan dy="0.28em" font-size="75%">3</tspan></text>
+<path d="M217 8L217 222" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M380 98L361 18" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M380 98L361 142" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M380 98L346 44" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M380 98L346 92" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M380 98L346 196" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M284 117L303 18" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M284 117L303 142" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M284 117L318 44" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M284 117L318 92" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M268 178L318 196" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M268 178L318 92" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M225.5 117L242.5 117" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M234 126L234 113" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M234 108L236.6 114L231.4 114Z" fill="var(--ink)"/>
+<path d="M382.5 98L397.5 98" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M390 107L390 94" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M390 89L392.6 95L387.4 95Z" fill="var(--ink)"/>
+<path d="M245.5 117L262.5 117" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M254 126L254 113" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M254 108L256.6 114L251.4 114Z" fill="var(--ink)"/>
+<path d="M400.5 98L415.5 98" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M408 107L408 94" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M408 89L410.6 95L405.4 95Z" fill="var(--ink)"/>
+<path d="M265.5 117L282.5 117" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M274 126L274 113" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M274 108L276.6 114L271.4 114Z" fill="var(--ink)"/>
+<path d="M418.5 98L433.5 98" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M426 107L426 94" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M426 89L428.6 95L423.4 95Z" fill="var(--ink)"/>
+<path d="M241 178L267 178" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M250.5 187L250.5 174" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M250.5 169L253.1 175L247.9 175Z" fill="var(--ink)"/><path d="M257.5 169L257.5 182" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M257.5 187L254.9 181L260.1 181Z" fill="var(--ink)"/>
+<text x="254" y="137" text-anchor="middle" font-size="12">2p</text>
+<text x="254" y="198" text-anchor="middle" font-size="12">2s</text>
+<text x="408" y="118" text-anchor="middle" font-size="12">3 H 1s</text>
+<path d="M305 18L329 18" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M335 18L359 18" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="332" y="32" fill="var(--ink)" text-anchor="middle" font-size="12">2e∗</text>
+<path d="M319 44L345 44" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="332" y="58" fill="var(--ink)" text-anchor="middle" font-size="12">3a<tspan dy="0.28em" font-size="75%">1</tspan><tspan dy="-0.21em">∗</tspan></text>
+<path d="M319 92L345 92" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M328.5 101L328.5 88" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M328.5 83L331.1 89L325.9 89Z" fill="var(--move)"/><path d="M335.5 83L335.5 96" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M335.5 101L332.9 95L338.1 95Z" fill="var(--move)"/>
+<text x="332" y="114" fill="var(--move)" text-anchor="middle" font-size="12">2a<tspan dy="0.28em" font-size="75%">1</tspan></text>
+<path d="M305 142L329 142" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M313.5 151L313.5 138" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M313.5 133L316.1 139L310.9 139Z" fill="var(--ink)"/><path d="M320.5 133L320.5 146" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M320.5 151L317.9 145L323.1 145Z" fill="var(--ink)"/>
+<path d="M335 142L359 142" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M343.5 151L343.5 138" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M343.5 133L346.1 139L340.9 139Z" fill="var(--ink)"/><path d="M350.5 133L350.5 146" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M350.5 151L347.9 145L353.1 145Z" fill="var(--ink)"/>
+<text x="332" y="164" fill="var(--ink)" text-anchor="middle" font-size="12">1e</text>
+<path d="M319 196L345 196" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M328.5 205L328.5 192" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M328.5 187L331.1 193L325.9 193Z" fill="var(--ink)"/><path d="M335.5 187L335.5 200" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M335.5 205L332.9 199L338.1 199Z" fill="var(--ink)"/>
+<text x="332" y="218" fill="var(--ink)" text-anchor="middle" font-size="12">1a<tspan dy="0.28em" font-size="75%">1</tspan></text>
+<text x="332" y="238" text-anchor="middle">NH<tspan dy="0.28em" font-size="75%">3</tspan></text>
+</svg>
+
+## What does a SALC look like?
+- **Projection operator**: take ψ_1 → write where *each single* operation sends it → multiply by the characters, add
+| {NH3} | E | C_3 | C_3^2 | σ | σ′ | σ″ |
+|---|---|---|---|---|---|---|
+| ψ_1 → | ψ_1 | ψ_2 | ψ_3 | ψ_1 | ψ_3 | ψ_2 |
+| A_1 | 1 | 1 | 1 | 1 | 1 | 1 |
+| E | 2 | −1 | −1 | 0 | 0 | 0 |
+- A_1: ψ_1 + ψ_2 + ψ_3, all in phase. E: 2ψ_1 − ψ_2 − ψ_3
+- Partner of E: results from ψ_2 and ψ_3, subtracted → ψ_2 − ψ_3, one H takes no part
+
+## How do SALCs show vibrations?
+- Read signs as movements: + bond longer, − shorter
+- {[PtCl4]^2-}: only E_u moves the center of charge → 1 IR band, 2 Raman bands, none in both (i)
+- {[PtCl6]^2-}: A_{1g}, E_g (Raman), T_{1u} (IR). Four Pt–Cl of *trans*-{[PtCl4Br2]^2-}: a square again
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="156" viewBox="0 0 390 156" role="img" aria-label="The Pt-Cl stretches of tetrachloroplatinate" font-size="14" fill="var(--ink)">
+<text x="62" y="64.5" text-anchor="middle">Pt</text>
+<path d="M62 49L62 36" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="62" y="31.5" text-anchor="middle" font-size="13">Cl</text>
+<path d="M62 18L62 9" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M62 2L65.4 10L58.6 10Z" fill="var(--move)"/>
+<path d="M73 60L86 60" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="95" y="64.5" text-anchor="middle" font-size="13">Cl</text>
+<path d="M104 60L113 60" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M120 60L112 63.4L112 56.6Z" fill="var(--move)"/>
+<path d="M62 71L62 84" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="62" y="97.5" text-anchor="middle" font-size="13">Cl</text>
+<path d="M62 102L62 111" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M62 118L58.6 110L65.4 110Z" fill="var(--move)"/>
+<path d="M51 60L38 60" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="29" y="64.5" text-anchor="middle" font-size="13">Cl</text>
+<path d="M20 60L11 60" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 60L12 56.6L12 63.4Z" fill="var(--move)"/>
+<text x="62" y="136" text-anchor="middle">A<tspan dy="0.28em" font-size="75%">1g</tspan></text>
+<text x="62" y="152" fill="var(--move)" text-anchor="middle" font-size="12">Raman</text>
+<text x="195" y="64.5" text-anchor="middle">Pt</text>
+<path d="M195 49L195 36" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="195" y="31.5" text-anchor="middle" font-size="13">Cl</text>
+<path d="M195 18L195 9" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M195 2L198.4 10L191.6 10Z" fill="var(--move)"/>
+<path d="M206 60L219 60" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="228" y="64.5" text-anchor="middle" font-size="13">Cl</text>
+<path d="M253 60L244 60" fill="none" stroke="var(--arrow)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M237 60L245 56.6L245 63.4Z" fill="var(--arrow)"/>
+<path d="M195 71L195 84" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="195" y="97.5" text-anchor="middle" font-size="13">Cl</text>
+<path d="M195 102L195 111" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M195 118L191.6 110L198.4 110Z" fill="var(--move)"/>
+<path d="M184 60L171 60" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="162" y="64.5" text-anchor="middle" font-size="13">Cl</text>
+<path d="M137 60L146 60" fill="none" stroke="var(--arrow)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M153 60L145 63.4L145 56.6Z" fill="var(--arrow)"/>
+<text x="195" y="136" text-anchor="middle">B<tspan dy="0.28em" font-size="75%">1g</tspan></text>
+<text x="195" y="152" fill="var(--move)" text-anchor="middle" font-size="12">Raman</text>
+<text x="328" y="64.5" text-anchor="middle">Pt</text>
+<path d="M328 49L328 36" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="328" y="31.5" text-anchor="middle" font-size="13">Cl</text>
+<path d="M339 60L352 60" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="361" y="64.5" text-anchor="middle" font-size="13">Cl</text>
+<path d="M370 60L379 60" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M386 60L378 63.4L378 56.6Z" fill="var(--move)"/>
+<path d="M328 71L328 84" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="328" y="97.5" text-anchor="middle" font-size="13">Cl</text>
+<path d="M317 60L304 60" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="295" y="64.5" text-anchor="middle" font-size="13">Cl</text>
+<path d="M270 60L279 60" fill="none" stroke="var(--arrow)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M286 60L278 63.4L278 56.6Z" fill="var(--arrow)"/>
+<text x="328" y="136" text-anchor="middle">E<tspan dy="0.28em" font-size="75%">u</tspan><tspan dy="-0.21em"> (one of two)</tspan></text>
+<text x="328" y="152" fill="var(--move)" text-anchor="middle" font-size="12">IR</text>
+</svg>
+
+## Which π bond does {CO3^2-} have?
+- D_{3h}, three O p_z: (3, 0, −1, −3, 0, 1) = A_2″ + E″
+- a_2″ meets 2p_z of C → *one* π bond over all three C–O. e″: lone pairs on O
+
+## Don't mix up
+- SALCs are not new orbitals, only the same ones sorted by symmetry
+- Equal bonds, unequal orbitals: {NH3} has 1a_1 and 1e; {CH4} has a_1 and t_2 → two bands, 23 and 14 eV
+- Lone pair of {NH3} is no pure p: mixed with 2s, points away from the H
+
+!sum Sort the outer orbitals into SALCs, match equal species; what finds no partner is a lone pair or empty.
+</script></main></div>
+</body>
+</html>

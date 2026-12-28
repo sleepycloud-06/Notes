@@ -15,7 +15,7 @@ window.notesHelp = (() => {
   const sky = () => { const course = document.documentElement.dataset.book || window.CATALOG?.courses[0]?.id; return cover(el('div', { className: 'art' }, window.plate?.(course) ?? ''), course); };
   const PIECES = [
     () => piece('reading', sky(), el('b'), ...lines(100, 62), el('div', { innerHTML: light })),
-    () => piece('copying', el('div', { className: 'frame', innerHTML: '<span><i>E</i> = <i>hν</i></span> <span><i>c</i> = <i>λν</i></span>' })),
+    () => piece('copying', el('div', { className: 'leaf', innerHTML: '<b><i>E</i>(<i>λ</i>) = ?</b><span><i>E</i> = <i>hν</i></span><span><i>c</i> = <i>λν</i></span>' })),
     () => piece('asking', el('p', { innerHTML: '<i>λ</i> = 500 nm, <i>E</i> = ?' }), el('p', { className: 'answer', innerHTML: '3.97 × 10<sup>−19</sup> J' }), el('p', {}, el('span', { className: 'key-off' }, say('Not yet')), el('span', { className: 'key-on' }, say('I had it')))),
     () => piece('finishing', el('span', { className: 'key-on' }, say('Section done')), squares(4, 6)),
   ];
@@ -24,7 +24,7 @@ window.notesHelp = (() => {
   const STAR = '<path d="M12 3.5l2.6 5.6 6 .8-4.4 4.1 1.1 6L12 17l-5.3 3 1.1-6L3.4 9.9l6-.8z"/>', DEVICES = '<path d="M12.5 17H3.5V5.5h15V8M2 20h10.5M15 11h6v9.5h-6z"/>';
   const steps = () => [
     [say('Read one section'), say('Take a pen and work through the examples on paper as you go.')],
-    [say('Copy the red frames'), say('Everything in a red frame is worth writing down by hand.')],
+    [say('Write it into your notebook'), say('“Notebook”, at the top of a note, has the whole chapter in short form, ready to copy by hand. There, “Recall” covers the notes, and the questions in the margin test you.')],
     [say('Answer the questions'), say('Work on paper first, then open the answer and say how it went. “Not yet” keeps a question on your review list. “I had it” brings it back after 1, 3, 7, 16 and 35 days.')],
     [say('Mark the section as done'), say('Its square on the homepage fills in. Next time, “Continue reading” takes you back to where you stopped.')],
   ];

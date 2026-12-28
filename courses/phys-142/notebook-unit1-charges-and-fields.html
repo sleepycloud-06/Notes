@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="en" data-seal="物">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phys 142, Unit 1: Charges, Fields and Gauss's Law (notebook)</title>
+<script src="../../assets/theme.js"></script>
+<link rel="stylesheet" href="../../assets/note.css">
+<script src="../../assets/note.js" defer></script>
+</head>
+<body>
+<div class="shell"><main><script type="text/note">
+---
+title: Unit 1: Charges, Fields and Gauss's Law
+kicker: Phys 142 · Notebook · Purcell chapter 1
+lead: Charge makes a field, and fields add like arrows. The flux out of a closed surface counts the charge inside, and the field itself holds the energy.
+---
+
+=== Part 1 · Purcell 1.1–1.6 | Charges and forces
+
+# The math you need first | Purcell 1.4 and 1.8 · Schey chapter I · used in every section after this one
+
+## From where to where?
+!copy **Separation vector** \(\mathbf{r}-\mathbf{r}'\) = field point − source point
+- **Source point** \(\mathbf{r}'\): the charge. **Field point** \(\mathbf{r}\): where you want the field
+- Length of the arrow = distance, in field formulas just \(r\)
+- Arrow ÷ length = **unit vector** \(\hat{\mathbf{r}}\): only the direction, source → you
+- Bold = vector, the same letter in italics = its size
+
+<svg xmlns="http://www.w3.org/2000/svg" width="290" height="155" viewBox="0 0 330 176" role="img" aria-label="Origin O, a charge at the source point r prime, and the field point r. The separation r minus r prime runs from the source to the field point" font-size="14" fill="var(--ink)"><path d="M36 146L172.8 137.3" stroke="var(--muted)" stroke-width="1.6"/><path d="M180 136.8L171.3 141.1L170.8 133.6Z" fill="var(--muted)"/><path d="M36 146L258.5 41.5" stroke="var(--muted)" stroke-width="1.6"/><path d="M265 38.4L258.5 45.6L255.2 38.8Z" fill="var(--muted)"/><path d="M199 127L260.6 47.9" stroke="var(--move)" stroke-width="2.6"/><path d="M266 41L262.9 52.5L255.6 46.8Z" fill="var(--move)"/><circle cx="36" cy="146" r="2.6" fill="var(--ink)"/><text x="22" y="160">O</text><circle cx="192" cy="136" r="10" fill="var(--kaki)"/><text x="192" y="140.1" fill="var(--surface)" text-anchor="middle" font-size="12.5" font-weight="700">+</text><circle cx="270" cy="36" r="4" fill="var(--ink)"/><text x="112" y="160" text-anchor="middle" font-size="15" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan font-weight="700">r</tspan>′</text><text x="142" y="84" text-anchor="middle" font-size="15" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan font-weight="700">r</tspan></text><text x="246" y="98" fill="var(--move)" font-size="15" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan font-weight="700">r</tspan> − <tspan font-weight="700">r</tspan>′</text><text x="192" y="166" fill="var(--muted)" text-anchor="middle" font-size="13">source</text><text x="270" y="22" fill="var(--muted)" text-anchor="middle" font-size="13">field point</text></svg>
+
+### Example: Source (1, 2, 0) m, field point (4, 6, 0) m
+- Arrow \((3,\,4,\,0)\,\mathrm{m}\), distance \(\sqrt{3^2+4^2}=5\,\mathrm{m}\) → \(\hat{\mathbf{r}}=(0.6,\,0.8,\,0)\), length \(\sqrt{0.36+0.64}=1\)
+
+## How do I multiply two vectors?
+**Dot product** :: \(\mathbf{A}\cdot\mathbf{B}=AB\cos\theta=A_xB_x+A_yB_y+A_zB_z\), a number (\(\theta\): angle between them)
+With a unit vector :: Part of \(\mathbf{A}\) along it → flux, section 6
+**Cross product** :: Size \(AB\sin\theta\), direction by the right hand (from Unit 6 on)
+
+## How do I cut up a charge?
+\(\lambda\) :: Charge per length, C/m: \(dq=\lambda\,dl\)
+\(\sigma\) :: Charge per area, C/m^2: \(dq=\sigma\,dA\)
+\(\rho\) :: Charge per volume, C/m^3: \(dq=\rho\,dV\)
+- Slices with the same density everywhere → only one variable left to integrate
+- Size of a slice = area × thickness
+!copy
+| Slice | Use it for | Size |
+|---|---|---|
+| Thin shell | Ball | \(dV=4\pi r^2\,dr\) |
+| Flat ring | Disk | \(dA=2\pi r\,dr\) |
+| Band | Sphere of radius \(R\) | \(dA=2\pi R^2\sin\theta\,d\theta\) |
+| Thin tube | Cylinder of length \(L\) | \(dV=2\pi rL\,dr\) |
+- Band: length \(2\pi R\sin\theta\) around the axis × width \(R\,d\theta\)
+
+<svg xmlns="http://www.w3.org/2000/svg" width="344" height="136" viewBox="0 0 344 136" role="img" aria-label="Three ways to slice: a thin spherical shell of radius r and thickness dr, a flat ring of radius r and width dr, and a band on a sphere at angle theta" font-size="13.5" fill="var(--ink)"><circle cx="56" cy="56" r="44" fill="var(--move)" fill-opacity="0.22" stroke="var(--move)" stroke-width="1.6"/><circle cx="56" cy="56" r="36" fill="var(--surface)" stroke="var(--move)" stroke-width="1.6"/><path d="M56 56L26.5 35.5" stroke="var(--ink)" stroke-width="1.2"/><circle cx="56" cy="56" r="2" fill="var(--ink)"/><text x="47" y="38" text-anchor="middle" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan font-style="italic">r</tspan></text><text x="56" y="124" fill="var(--muted)" text-anchor="middle">thin shell</text><circle cx="172" cy="56" r="46" fill="none" stroke="var(--ink)" stroke-width="1.4"/><circle cx="172" cy="56" r="32" fill="var(--move)" fill-opacity="0.22" stroke="var(--move)" stroke-width="1.6"/><circle cx="172" cy="56" r="24" fill="var(--surface)" stroke="var(--move)" stroke-width="1.6"/><path d="M172 56L191.2 41.6" stroke="var(--ink)" stroke-width="1.2"/><circle cx="172" cy="56" r="2" fill="var(--ink)"/><text x="178" y="45" text-anchor="middle" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan font-style="italic">r</tspan></text><text x="172" y="124" fill="var(--muted)" text-anchor="middle">flat ring</text><circle cx="286" cy="56" r="46" fill="none" stroke="var(--ink)" stroke-width="1.4"/><path d="M286 56L286 4" stroke="var(--muted)" stroke-width="1.1" stroke-dasharray="4 3"/><path d="M254 22.9A32 6.5 0 0 0 318 22.9A46 46 0 0 1 324.1 30.3A38.1 8 0 0 1 247.9 30.3A46 46 0 0 1 254 22.9Z" fill="var(--move)" stroke="var(--move)" stroke-width="1.5" fill-opacity="0.22"/><path d="M286 56L321.2 26.4" stroke="var(--ink)" stroke-width="1.2"/><path d="M286 43A13 13 0 0 1 296 47.6" fill="none" stroke="var(--ink)" stroke-width="1.4"/><text x="302" y="69" text-anchor="middle"><tspan font-style="italic">θ</tspan></text><circle cx="286" cy="56" r="2" fill="var(--ink)"/><text x="286" y="124" fill="var(--muted)" text-anchor="middle">band on a sphere</text></svg>
+
+### Example: Total charge of a ball with \(\rho=\rho_0r/R\)
+- Thin shells: \(\displaystyle Q=\int_0^R\rho_0\frac rR\,4\pi r^2\,dr=\pi\rho_0R^3\)
+- Check: \(\frac34\) of a ball with \(\rho_0\) everywhere, since the density is lower inside
+
+## What if there is no symmetry?
+Cartesian :: \(dV=dx\,dy\,dz\)
+Cylindrical :: \(dV=r\,dr\,d\phi\,dz\), \(r\) from the axis
+Spherical :: \(dV=r^2\sin\theta\,dr\,d\theta\,d\phi\), \(r\) from the center
+- \(\theta\) starts at the \(z\) axis, \(\phi\) goes around it (Schey: the other way round)
+
+## How do I approximate?
+!copy \((1+x)^n\approx1+nx\) for \(|x|\ll1\)
+- **Binomial approximation**: \((1+x)^{-2}\approx1-2x\), \((1+x)^{-1/2}\approx1-\frac12x\)
+- Needs 1 + something small, so take out the large part first: \((z+a)^{-2}=z^{-2}(1+a/z)^{-2}\)
+
+<svg xmlns="http://www.w3.org/2000/svg" width="282" height="164" viewBox="0 0 320 186" role="img" aria-label="The curve of (1 + x) to the power minus 2 and the straight line 1 minus 2x touch at x = 0 and stay close only while x is small" font-size="13" fill="var(--ink)"><rect x="100.5" y="22" width="44.3" height="134" fill="var(--move)" fill-opacity="0.13"/><path d="M34 156H300M122.7 156V22" fill="none" stroke="var(--ink)" stroke-width="1.4"/><path d="M40.7 26.1L49.1 40.6L57.6 52.8L66.1 63.1L74.6 72L83.1 79.7L95.9 89.3L108.6 97.3L117.1 101.8L125.6 105.8L138.4 111.1L155.4 116.9L172.4 121.6L193.6 126.4L214.8 130.3L240.3 134L265.8 137L295.6 139.7" fill="none" stroke="var(--ink)" stroke-width="2.2"/><path d="M40.7 66.3L233.5 156" stroke="var(--move)" stroke-width="2.2"/><circle cx="122.7" cy="104.5" r="3.6" fill="var(--ink)"/><text x="202.5" y="118.9" fill="var(--ink)" font-size="14" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">(1 + <tspan font-style="italic">x</tspan>)<tspan dy="-0.44em" font-size="75%">−2</tspan></text><text x="202.5" y="150.8" fill="var(--move)" text-anchor="end" font-size="14" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">1 − 2<tspan font-style="italic">x</tspan></text><text x="122.7" y="174" fill="var(--muted)" text-anchor="middle">0</text><text x="300" y="174" fill="var(--muted)" text-anchor="end"><tspan font-style="italic">x</tspan></text><text x="151.5" y="32" fill="var(--move)" font-size="12.5">good only while |<tspan font-style="italic">x</tspan>| is small</text></svg>
+
+### Example: \(1/(z-l/2)^2-1/(z+l/2)^2\) for \(z\gg l\)
+1. Take out \(1/z^2\): \(\displaystyle \frac{1}{z^2}\left[\left(1-\frac{l}{2z}\right)^{-2}-\left(1+\frac{l}{2z}\right)^{-2}\right]\)
+2. Expand: \(\displaystyle \frac{1}{z^2}\left[\left(1+\frac lz\right)-\left(1-\frac lz\right)\right]=\frac{2l}{z^3}\)
+- Large terms cancel → falls one power faster, as \(1/z^3\) (dipole, section 4)
+
+## Is my formula right?
+Far away :: Any finite charge \(Q\) looks like a point: \(E\to kQ/r^2\)
+Close to a very long or wide body :: Field of an infinite line or an infinite sheet
+Units :: N/C
+How far is far? :: Ring of radius \(R\): \(kQ/z^2\) is 1% off at \(z\approx12R\)
+
+## Don't mix up
+- Field point − source point. The other way round, every field points the wrong way
+- \(dV\) is not \(dr\,d\theta\,d\phi\): a turn by \(d\theta\) is a step of \(r\,d\theta\), by \(d\phi\) one of \(r\sin\theta\,d\phi\)
+- Small is not zero: if the large terms cancel, the small ones are all that is left. Expand first, then cancel, then drop
+
+!sum Arrow from the source to you, slices that follow the symmetry, then test the limits.
+
+# Charge and Coulomb's law | Purcell 1.1–1.4 · the force between two charges, and among many
+
+## What is charge like?
+Two kinds :: + and −. Like repel, unlike attract
+Conserved :: Total of an isolated system never changes. Photon → electron + positron: \(-e+e=0\)
+Quantized :: Free charge = whole number of \(e={1.602\times10^{-19}}\,\mathrm{C}\). Proton \(+e\), electron \(-e\)
+Invariant :: Same at any speed → magnetism, Unit 6
+Unit :: Coulomb: \(1\,\mathrm{C}\approx{6.24\times10^{18}}\,e\). Everyday static charge: nC to μC
+Conductor :: Some electrons move freely (metals)
+Insulator :: Charge stays where it is put
+
+## How strong is the force?
+!copy \(\mathbf{F}_2=k\,\frac{q_1q_2}{r_{12}^2}\,\hat{\mathbf{r}}_{12}\) with \(k=\frac{1}{4\pi\epsilon_0}={8.99\times10^{9}}\,\mathrm{N{\cdot}m^2/C^2}\)
+- **Coulomb's law**. \(\mathbf{F}_2\): force on \(q_2\) (N). \(r_{12}\): distance (m)
+- \(\hat{\mathbf{r}}_{12}\): from the source \(q_1\) to \(q_2\), which feels the force
+- \(\epsilon_0={8.85\times10^{-12}}\,\mathrm{C^2/(N{\cdot}m^2)}\)
+
+<svg xmlns="http://www.w3.org/2000/svg" width="340" height="104" viewBox="0 0 340 104" role="img" aria-label="Two positive point charges a distance r12 apart. The unit vector r-hat-12 points from q1 toward q2. The force on q2 points away from q1, and the force on q1 points the other way" font-size="14" fill="var(--ink)"><path d="M104 42L228 42" stroke="var(--muted)" stroke-width="1.1" stroke-dasharray="5 4"/><text x="166" y="33" text-anchor="middle" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan font-style="italic">r</tspan><tspan dy="0.28em" font-size="75%">12</tspan></text><path d="M148 66L178.8 66" stroke="var(--move2)" stroke-width="2.4"/><path d="M186 66L177 69.8L177 62.2Z" fill="var(--move2)"/><text x="163" y="90" fill="var(--move2)" font-size="15" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan font-weight="700">r</tspan><tspan dy="0.28em" font-size="75%">12</tspan></text><path d="M163.5 80.7L166.9 77.3L170.3 80.7" fill="none" stroke="var(--move2)" stroke-width="1.6"/><path d="M76 42L22.8 42" stroke="var(--plum)" stroke-width="2.6"/><path d="M14 42L25 37.4L25 46.6Z" fill="var(--plum)"/><text x="44" y="30" fill="var(--plum)" text-anchor="middle" font-size="15"><tspan font-weight="700">F</tspan><tspan dy="0.28em" font-size="75%">1</tspan></text><path d="M256 42L317.2 42" stroke="var(--plum)" stroke-width="2.6"/><path d="M326 42L315 46.6L315 37.4Z" fill="var(--plum)"/><text x="292" y="30" fill="var(--plum)" text-anchor="middle" font-size="15"><tspan font-weight="700">F</tspan><tspan dy="0.28em" font-size="75%">2</tspan></text><circle cx="90" cy="42" r="13" fill="var(--kaki)"/><text x="90" y="47.4" fill="var(--surface)" text-anchor="middle" font-size="16.2" font-weight="700">+</text><circle cx="242" cy="42" r="13" fill="var(--kaki)"/><text x="242" y="47.4" fill="var(--surface)" text-anchor="middle" font-size="16.2" font-weight="700">+</text><text x="90" y="78" text-anchor="middle"><tspan font-style="italic">q</tspan><tspan dy="0.28em" font-size="75%">1</tspan></text><text x="242" y="78" text-anchor="middle"><tspan font-style="italic">q</tspan><tspan dy="0.28em" font-size="75%">2</tspan></text></svg>
+
+## Push or pull?
+- Put the charges in *with* their signs → the direction comes out by itself
+Same sign :: Along \(\hat{\mathbf{r}}_{12}\) → push
+Opposite signs :: Against \(\hat{\mathbf{r}}_{12}\) → pull
+- \(\mathbf{F}_1=-\mathbf{F}_2\), however unequal the charges
+
+## Is the electric force stronger than gravity?
+- Two protons: \(\displaystyle \frac{F_e}{F_g}=\frac{ke^2}{Gm_p^2}\approx{1.2\times10^{36}}\) at any distance, because both fall as \(1/r^2\)
+- \(G={6.67\times10^{-11}}\,\mathrm{N{\cdot}m^2/kg^2}\), proton mass \(m_p={1.673\times10^{-27}}\,\mathrm{kg}\)
+- Rarely noticed: matter is almost exactly neutral → pushes and pulls cancel
+
+## What if there are more charges?
+!copy \(\mathbf{F}_0=\sum_ik\,\frac{q_0q_i}{r_{i0}^2}\,\hat{\mathbf{r}}_{i0}\)
+- **Superposition**: others nearby change nothing between two charges → add the forces as vectors (experiment, not logic)
+- \(q_0\) feels the force, \(\hat{\mathbf{r}}_{i0}\) runs from each \(q_i\) to it
+- At rest: sum = 0. Two equal balls on threads \(L\), each at \(\theta\) from the vertical, tension \(T\): \(T\cos\theta=mg\), \(T\sin\theta=F\) → \(F=mg\tan\theta\), distance \(2L\sin\theta\)
+### Example: Triangle, all sides \(a\): \(+q\), \(+q\), and the force on \(-q\)
+1. Draw every force, push or pull: two pulls of \(kq^2/a^2\) along the sides
+2. Cross out what cancels by symmetry: the sideways parts
+3. Add the rest: \(2\cdot\frac{\sqrt3}{2}\,kq^2/a^2=\sqrt3\,kq^2/a^2\), down
+4. Compare with the drawing: it points to the middle of the base
+
+<svg xmlns="http://www.w3.org/2000/svg" width="229" height="157" viewBox="0 0 260 178" role="img" aria-label="An equilateral triangle with positive charges at the two bottom corners and a negative charge at the top. The two attractions on the negative charge run along the sides; their sum points straight down" font-size="14" fill="var(--ink)"><path d="M60 142L200 142L130 20.8Z" fill="none" stroke="var(--muted)" stroke-width="1.2"/><path d="M100 72.8L130 124.8" stroke="var(--muted)" stroke-width="1.1" stroke-dasharray="4 3"/><path d="M160 72.8L130 124.8" stroke="var(--muted)" stroke-width="1.1" stroke-dasharray="4 3"/><path d="M130 20.8L104 65.9" stroke="var(--plum)" stroke-width="2.4"/><path d="M100 72.8L101.4 62L108.6 66.2Z" fill="var(--plum)"/><path d="M130 20.8L156 65.9" stroke="var(--plum)" stroke-width="2.4"/><path d="M160 72.8L151.4 66.2L158.6 62Z" fill="var(--plum)"/><path d="M130 20.8L130 115.2" stroke="var(--move)" stroke-width="3"/><path d="M130 124.8L125 112.8L135 112.8Z" fill="var(--move)"/><circle cx="60" cy="142" r="12" fill="var(--kaki)"/><text x="60" y="146.9" fill="var(--surface)" text-anchor="middle" font-size="15" font-weight="700">+</text><circle cx="200" cy="142" r="12" fill="var(--kaki)"/><text x="200" y="146.9" fill="var(--surface)" text-anchor="middle" font-size="15" font-weight="700">+</text><circle cx="130" cy="20.8" r="12" fill="var(--arrow)"/><text x="130" y="25.8" fill="var(--surface)" text-anchor="middle" font-size="15" font-weight="700">−</text><text x="84" y="62" fill="var(--plum)" text-anchor="end" font-size="15"><tspan font-weight="700">F</tspan><tspan dy="0.28em" font-size="75%">1</tspan></text><text x="176" y="62" fill="var(--plum)" font-size="15"><tspan font-weight="700">F</tspan><tspan dy="0.28em" font-size="75%">2</tspan></text><text x="139" y="112" fill="var(--move)" font-size="15" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan font-weight="700">F</tspan></text><text x="60" y="172" fill="var(--muted)" text-anchor="middle">+<tspan font-style="italic">q</tspan></text><text x="200" y="172" fill="var(--muted)" text-anchor="middle">+<tspan font-style="italic">q</tspan></text><text x="130" y="160" fill="var(--muted)" text-anchor="middle"><tspan font-style="italic">a</tspan></text><text x="150" y="20" fill="var(--muted)">−<tspan font-style="italic">q</tspan></text></svg>
+
+## Don't mix up
+- 3 N and 3 N can make 6 N, 0, or anything between: add components, not sizes
+- Twice as far → a *quarter* of the force
+- The larger charge pushes no harder: both forces have the same \(q_1q_2\). Only the accelerations can differ
+- \(\hat{\mathbf{r}}_{12}\) points *away* from the source
+
+!sum Each pair of charges: \(kq_1q_2/r^2\) along their line, same signs push. More charges: add the arrows.
+
+# The energy of a set of charges | Purcell 1.5–1.6 · the work it takes to bring charges together
+
+## Where does my work go?
+- Into **potential energy** \(U\) of the arrangement, in J. It comes back when you let go
+1. First charge, from far away: nothing pushes yet → no work
+2. Second one, against the first: \(\displaystyle W=-\int_\infty^{r_{12}}\frac{kq_1q_2}{r^2}\,dr=\frac{kq_1q_2}{r_{12}}\)
+3. Each further one, against all that are there → one term for every pair, in any order
+!copy \(U=\sum_{\text{pairs}}\frac{kq_iq_j}{r_{ij}}=\frac12\sum_i\sum_{j\ne i}\frac{kq_iq_j}{r_{ij}}\)
+
+## How many pairs?
+- \(N\) charges → \(N(N-1)/2\) pairs
+### Example: Square of side \(a\), \(+q\) at every corner
+- 4 sides \(a\), 2 diagonals \(\sqrt2\,a\): \(\displaystyle U=\left(4+\frac{2}{\sqrt2}\right)\frac{kq^2}{a}\approx5.41\,\frac{kq^2}{a}\)
+- With \(+,-,+,-\) around it: \((-4+\sqrt2)\,kq^2/a=-2.59\,kq^2/a\)
+
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="150" viewBox="0 0 250 170" role="img" aria-label="Four charges at the corners of a square: four sides and two diagonals make six pairs" font-size="14" fill="var(--ink)"><path d="M40 30L150 30" stroke="var(--ink)" stroke-width="1.6"/><path d="M150 30L150 140" stroke="var(--ink)" stroke-width="1.6"/><path d="M150 140L40 140" stroke="var(--ink)" stroke-width="1.6"/><path d="M40 140L40 30" stroke="var(--ink)" stroke-width="1.6"/><path d="M40 30L150 140" stroke="var(--move)" stroke-width="1.8" stroke-dasharray="6 4"/><path d="M150 30L40 140" stroke="var(--move)" stroke-width="1.8" stroke-dasharray="6 4"/><circle cx="40" cy="30" r="12" fill="var(--kaki)"/><text x="40" y="35" fill="var(--surface)" text-anchor="middle" font-size="15" font-weight="700">+</text><circle cx="150" cy="30" r="12" fill="var(--kaki)"/><text x="150" y="35" fill="var(--surface)" text-anchor="middle" font-size="15" font-weight="700">+</text><circle cx="150" cy="140" r="12" fill="var(--kaki)"/><text x="150" y="144.9" fill="var(--surface)" text-anchor="middle" font-size="15" font-weight="700">+</text><circle cx="40" cy="140" r="12" fill="var(--kaki)"/><text x="40" y="144.9" fill="var(--surface)" text-anchor="middle" font-size="15" font-weight="700">+</text><text x="95" y="22" text-anchor="middle"><tspan font-style="italic">a</tspan></text><text x="110" y="104" fill="var(--move)" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">√2 <tspan font-style="italic">a</tspan></text><text x="172" y="74">4 sides</text><text x="172" y="96" fill="var(--move)" font-size="13">2 diagonals</text></svg>
+
+## What does the sign of \(U\) say?
+\(U>0\) :: Let go → it flies apart
+\(U<0\) :: **Bound**: to pull it to pieces you must supply \(|U|\)
+### Example: Hydrogen, electron 0.53 × 10^-10 m from the proton
+- \(|U|=ke^2/r={4.35\times10^{-18}}\,\mathrm{J}=27.2\,\mathrm{eV}\) (1 eV = 1.602 × 10^-19 J)
+- Measured 13.6 eV: the electron already has the other half as kinetic energy
+
+## Why does a salt crystal hold together?
+- Half of the ions around each one repel it, but the nearest attract. Model: a row, spacing \(a\)
+
+<svg xmlns="http://www.w3.org/2000/svg" width="344" height="78" viewBox="0 0 344 78" role="img" aria-label="A row of ions, alternately plus and minus, equally spaced a distance a apart" font-size="14" fill="var(--ink)"><circle cx="43" cy="30" r="11" fill="var(--arrow)"/><text x="43" y="34.5" fill="var(--surface)" text-anchor="middle" font-size="13.8" font-weight="700">−</text><circle cx="86" cy="30" r="11" fill="var(--kaki)"/><text x="86" y="34.5" fill="var(--surface)" text-anchor="middle" font-size="13.8" font-weight="700">+</text><circle cx="129" cy="30" r="11" fill="var(--arrow)"/><text x="129" y="34.5" fill="var(--surface)" text-anchor="middle" font-size="13.8" font-weight="700">−</text><circle cx="172" cy="30" r="14" fill="var(--kaki)"/><text x="172" y="35.8" fill="var(--surface)" text-anchor="middle" font-size="17.5" font-weight="700">+</text><circle cx="215" cy="30" r="11" fill="var(--arrow)"/><text x="215" y="34.5" fill="var(--surface)" text-anchor="middle" font-size="13.8" font-weight="700">−</text><circle cx="258" cy="30" r="11" fill="var(--kaki)"/><text x="258" y="34.5" fill="var(--surface)" text-anchor="middle" font-size="13.8" font-weight="700">+</text><circle cx="301" cy="30" r="11" fill="var(--arrow)"/><text x="301" y="34.5" fill="var(--surface)" text-anchor="middle" font-size="13.8" font-weight="700">−</text><circle cx="172" cy="30" r="18" fill="none" stroke="var(--ink)" stroke-width="1.6"/><text x="17" y="35" fill="var(--muted)" text-anchor="middle" font-size="16">⋯</text><text x="327" y="35" fill="var(--muted)" text-anchor="middle" font-size="16">⋯</text><path d="M172 60L215 60M172 65L172 55M215 65L215 55" fill="none" stroke="var(--muted)" stroke-width="1.1"/><text x="193.5" y="75" fill="var(--muted)" text-anchor="middle" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan font-style="italic">a</tspan></text></svg>
+
+1. All ions see the same → take one. At distance \(na\): one neighbor on each side, relative sign \((-1)^n\)
+2. Add them up: \(\displaystyle \frac{2ke^2}{a}\left(-1+\frac12-\frac13+\cdots\right)=-2\ln2\,\frac{ke^2}{a}\)
+3. Times \(N\) ions, then half, because each pair was counted from both ends: \(\displaystyle U=-N\ln2\,\frac{ke^2}{a}\approx-0.693\,N\,\frac{ke^2}{a}\)
+4. Negative → bound. Real NaCl, in three dimensions: \(-0.874\,N\,ke^2/a\)
+
+## Don't mix up
+- A square has *six* pairs: the diagonals count
+- All \(i\) with all \(j\) counts every pair twice → that is the \(\frac12\)
+- Force \(1/r^2\), energy \(1/r\): energy is the force added up along the path
+- Opposite charges have *negative* energy: keep the signs
+
+!sum One term \(kq_iq_j/r_{ij}\) for every pair, with its sign: positive flies apart, negative is bound.
+
+=== Part 2 · Purcell 1.7–1.8 | The electric field
+
+# The electric field and the dipole | Purcell 1.7 · Schey chapter I · point charges, field lines, and two opposite charges close together
+
+## What does a field tell me?
+!copy \(\mathbf{E}=\sum_i\frac{kq_i}{r_i^2}\,\hat{\mathbf{r}}_i\) and \(\mathbf{F}=Q\,\mathbf{E}\)
+- **Electric field** \(\mathbf{E}\): force per unit charge at every point, whether a charge is there or not
+- Measured with a small test charge \(q\): \(\mathbf{E}=\mathbf{F}/q\), in N/C (= V/m)
+- One point charge: \(E=kq/r^2\), out of +, into −. Many: add the vectors (\(\hat{\mathbf{r}}_i\): from \(q_i\) to the point)
+- Then forget the sources: \(Q>0\) is pushed along \(\mathbf{E}\), \(Q<0\) against it
+
+<svg xmlns="http://www.w3.org/2000/svg" width="290" height="123" viewBox="0 0 330 140" role="img" aria-label="Field arrows around a positive charge point outward; around a negative charge they point inward" font-size="14" fill="var(--ink)"><path d="M106 70L134.8 70" stroke="var(--move)" stroke-width="2"/><path d="M142 70L133 73.8L133 66.2Z" fill="var(--move)"/><path d="M100.1 55.9L120.5 35.5" stroke="var(--move)" stroke-width="2"/><path d="M125.6 30.4L121.9 39.4L116.6 34.1Z" fill="var(--move)"/><path d="M86 50L86 21.2" stroke="var(--move)" stroke-width="2"/><path d="M86 14L89.8 23L82.2 23Z" fill="var(--move)"/><path d="M71.9 55.9L51.5 35.5" stroke="var(--move)" stroke-width="2"/><path d="M46.4 30.4L55.4 34.1L50.1 39.4Z" fill="var(--move)"/><path d="M66 70L37.2 70" stroke="var(--move)" stroke-width="2"/><path d="M30 70L39 66.2L39 73.8Z" fill="var(--move)"/><path d="M71.9 84.1L51.5 104.5" stroke="var(--move)" stroke-width="2"/><path d="M46.4 109.6L50.1 100.6L55.4 105.9Z" fill="var(--move)"/><path d="M86 90L86 118.8" stroke="var(--move)" stroke-width="2"/><path d="M86 126L82.2 117L89.8 117Z" fill="var(--move)"/><path d="M100.1 84.1L120.5 104.5" stroke="var(--move)" stroke-width="2"/><path d="M125.6 109.6L116.6 105.9L121.9 100.6Z" fill="var(--move)"/><circle cx="86" cy="70" r="13" fill="var(--kaki)"/><text x="86" y="75.4" fill="var(--surface)" text-anchor="middle" font-size="16.2" font-weight="700">+</text><path d="M304 70L273.2 70" stroke="var(--move)" stroke-width="2"/><path d="M266 70L275 66.2L275 73.8Z" fill="var(--move)"/><path d="M286.4 27.6L264.6 49.4" stroke="var(--move)" stroke-width="2"/><path d="M259.6 54.4L263.2 45.4L268.6 50.8Z" fill="var(--move)"/><path d="M244 10L244 40.8" stroke="var(--move)" stroke-width="2"/><path d="M244 48L240.2 39L247.8 39Z" fill="var(--move)"/><path d="M201.6 27.6L223.4 49.4" stroke="var(--move)" stroke-width="2"/><path d="M228.4 54.4L219.4 50.8L224.8 45.4Z" fill="var(--move)"/><path d="M184 70L214.8 70" stroke="var(--move)" stroke-width="2"/><path d="M222 70L213 73.8L213 66.2Z" fill="var(--move)"/><path d="M201.6 112.4L223.4 90.6" stroke="var(--move)" stroke-width="2"/><path d="M228.4 85.6L224.8 94.6L219.4 89.2Z" fill="var(--move)"/><path d="M244 130L244 99.2" stroke="var(--move)" stroke-width="2"/><path d="M244 92L247.8 101L240.2 101Z" fill="var(--move)"/><path d="M286.4 112.4L264.6 90.6" stroke="var(--move)" stroke-width="2"/><path d="M259.6 85.6L268.6 89.2L263.2 94.6Z" fill="var(--move)"/><circle cx="244" cy="70" r="13" fill="var(--arrow)"/><text x="244" y="75.4" fill="var(--surface)" text-anchor="middle" font-size="16.2" font-weight="700">−</text><text x="152" y="26" fill="var(--move)" text-anchor="end" font-size="15"><tspan font-weight="700">E</tspan></text><text x="180" y="26" fill="var(--move)" font-size="15"><tspan font-weight="700">E</tspan></text></svg>
+
+- Uniform field → constant acceleration \(a=QE/m\), from rest \(v=\sqrt{2ad}\) after a distance \(d\). Electron 1836 times lighter than proton → \(a\) 1836 times larger
+### Example: 0.10 m from +2.0 nC, then an electron there
+- \(\displaystyle E=\frac{({8.99\times10^{9}})({2.0\times10^{-9}})}{(0.10)^2}={1.80\times10^{3}}\,\mathrm{N/C}\), away from the charge
+- Force \(eE={2.9\times10^{-16}}\,\mathrm{N}\), against the field → toward the charge
+
+## How do I read field lines?
+- **Field lines** follow the arrows of the field
+Tangent :: Direction of \(\mathbf{E}\)
+Number :: In proportion to the charge. Crowded = strong field
+Ends :: From + to −, or to and from infinity. Never in empty space
+Never cross :: Each point has only one direction
+
+<svg xmlns="http://www.w3.org/2000/svg" width="282" height="176" viewBox="0 0 320 200" role="img" aria-label="Field lines of two point charges, plus q and minus q" font-size="13" fill="var(--ink)"><path d="M116 97.5L131 91.6L141.7 88.3L151.3 86.4L160.4 85.8L169.4 86.5L179 88.5L189.7 91.9L204.6 97.8" fill="none" stroke="var(--move)" stroke-width="1.3"/><path d="M152.7 86.2L146 89.9L145.4 84.1Z" fill="var(--move)"/><path d="M112.5 94L117.6 82.5L122.6 73.2L127.7 65.7L133.2 59.4L139.1 54.5L145.8 50.7L153.1 48.3L160.1 47.6L167 48.3L174.3 50.8L181 54.6L186.9 59.5L192.4 65.8L197.5 73.4L202.5 82.6L207.8 94.8" fill="none" stroke="var(--move)" stroke-width="1.3"/><path d="M149.1 49.4L143.4 54.4L141.5 48.9Z" fill="var(--move)"/><path d="M107.5 94L102 79.6L98.1 67.6L95.3 56.1L93.3 44.3L92.5 32.5L92.7 21.3L94 10.2L96.4 -0.1" fill="none" stroke="var(--move)" stroke-width="1.3"/><path d="M95.1 55.4L99.4 61.7L93.6 62.8Z" fill="var(--move)"/><path d="M104 97.5L75.8 85.2L50 72.6L24.8 58.8L-0.3 43.5" fill="none" stroke="var(--move)" stroke-width="1.3"/><path d="M59.3 77.4L66.9 77.9L64.3 83.1Z" fill="var(--move)"/><path d="M104 102.5L75.8 114.8L50 127.4L24.8 141.2L-0.3 156.5" fill="none" stroke="var(--move)" stroke-width="1.3"/><path d="M59.3 122.6L64.3 116.9L66.9 122.1Z" fill="var(--move)"/><path d="M107.5 106L102 120.4L98.1 132.4L95.3 143.9L93.3 155.7L92.5 167.5L92.7 178.7L94 189.8L96.4 200.1" fill="none" stroke="var(--move)" stroke-width="1.3"/><path d="M95.1 144.6L93.6 137.2L99.4 138.3Z" fill="var(--move)"/><path d="M112.5 106L117.6 117.5L122.6 126.8L127.7 134.3L133.2 140.6L139.1 145.5L145.8 149.3L153.1 151.7L160.1 152.4L167 151.7L174.3 149.2L181 145.4L186.9 140.5L192.4 134.2L197.5 126.6L202.5 117.4L207.8 105.2" fill="none" stroke="var(--move)" stroke-width="1.3"/><path d="M149.1 150.6L141.5 151.1L143.4 145.6Z" fill="var(--move)"/><path d="M116 102.5L131 108.4L141.7 111.7L151.3 113.6L160.4 114.2L169.4 113.5L179 111.5L189.7 108.1L204.6 102.2" fill="none" stroke="var(--move)" stroke-width="1.3"/><path d="M152.7 113.8L145.4 115.9L146 110.1Z" fill="var(--move)"/><path d="M320.3 43.5L295.2 58.8L270 72.6L244.2 85.2L216 97.5" fill="none" stroke="var(--move)" stroke-width="1.3"/><path d="M269.4 72.9L274.3 67.1L277 72.3Z" fill="var(--move)"/><path d="M223.6 -0.1L226 10.2L227.3 21.3L227.5 32.5L226.7 44.3L224.7 56.1L221.9 67.6L218 79.6L212.5 94" fill="none" stroke="var(--move)" stroke-width="1.3"/><path d="M226.2 47.8L224.3 40.5L230.1 41.3Z" fill="var(--move)"/><path d="M223.6 200.1L226 189.8L227.3 178.7L227.5 167.5L226.7 155.7L224.7 143.9L221.9 132.4L218 120.4L212.5 106" fill="none" stroke="var(--move)" stroke-width="1.3"/><path d="M226.2 152.2L230.1 158.7L224.3 159.5Z" fill="var(--move)"/><path d="M320.3 156.5L295.2 141.2L270 127.4L244.2 114.8L216 102.5" fill="none" stroke="var(--move)" stroke-width="1.3"/><path d="M269.4 127.1L277 127.7L274.3 132.9Z" fill="var(--move)"/><circle cx="110" cy="100" r="12" fill="var(--kaki)"/><text x="110" y="105" fill="var(--surface)" text-anchor="middle" font-size="15" font-weight="700">+</text><circle cx="210" cy="100" r="12" fill="var(--arrow)"/><text x="210" y="105" fill="var(--surface)" text-anchor="middle" font-size="15" font-weight="700">−</text></svg>
+
+## Where is the field zero?
+- Where both fields are equally strong *and* opposite. Directions first, then set the sizes equal
+Same signs :: Between the charges, nearer the smaller one
+Opposite signs :: Outside, on the side of the smaller one. Equal sizes: nowhere
+### Example: \(+q\) at \(x=0\), the other charge at \(x=d\)
+- \(+4q\): \(\displaystyle \frac{kq}{x^2}=\frac{4kq}{(d-x)^2}\) → \(d-x=2x\) → \(x=d/3\)
+- \(-4q\), at \(x=-s\): \(\displaystyle \frac{kq}{s^2}=\frac{4kq}{(d+s)^2}\) → \(d+s=2s\) → \(x=-d\)
+<svg xmlns="http://www.w3.org/2000/svg" width="290" height="138" viewBox="0 0 290 138" role="img" aria-label="Two charges on the x axis. With plus q at 0 and plus 4q at d the field is zero at d over 3, between them. With minus 4q at d it is zero at minus d, on the outer side of plus q" font-size="14" fill="var(--ink)"><path d="M8 30L286 30" stroke="var(--muted)" stroke-width="1.1" stroke-dasharray="5 4"/><path d="M176 30L166 30" stroke="var(--move)" stroke-width="2.2"/><path d="M159 30L167 26.2L167 33.8Z" fill="var(--move)"/><path d="M188 30L198 30" stroke="var(--move)" stroke-width="2.2"/><path d="M205 30L197 33.8L197 26.2Z" fill="var(--move)"/><circle cx="182" cy="30" r="4.6" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.8"/><circle cx="146" cy="30" r="10" fill="var(--kaki)"/><text x="146" y="34.5" fill="var(--surface)" text-anchor="middle" font-size="13.5" font-weight="700">+</text><circle cx="254" cy="30" r="14" fill="var(--kaki)"/><text x="254" y="34.4" fill="var(--surface)" text-anchor="middle" font-size="13" font-weight="700">+4</text><text x="146" y="60" fill="var(--muted)" text-anchor="middle" font-size="13">0</text><text x="254" y="60" fill="var(--muted)" text-anchor="middle"><tspan font-style="italic">d</tspan></text><text x="182" y="60" fill="var(--ink)" text-anchor="middle"><tspan font-style="italic">d</tspan>/3</text><path d="M8 100L286 100" stroke="var(--muted)" stroke-width="1.1" stroke-dasharray="5 4"/><path d="M32 100L22 100" stroke="var(--move)" stroke-width="2.2"/><path d="M15 100L23 96.2L23 103.8Z" fill="var(--move)"/><path d="M44 100L54 100" stroke="var(--move)" stroke-width="2.2"/><path d="M61 100L53 103.8L53 96.2Z" fill="var(--move)"/><circle cx="38" cy="100" r="4.6" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.8"/><circle cx="146" cy="100" r="10" fill="var(--kaki)"/><text x="146" y="104.5" fill="var(--surface)" text-anchor="middle" font-size="13.5" font-weight="700">+</text><circle cx="254" cy="100" r="14" fill="var(--arrow)"/><text x="254" y="104.4" fill="var(--surface)" text-anchor="middle" font-size="13" font-weight="700">−4</text><text x="146" y="130" fill="var(--muted)" text-anchor="middle" font-size="13">0</text><text x="254" y="130" fill="var(--muted)" text-anchor="middle"><tspan font-style="italic">d</tspan></text><text x="38" y="130" fill="var(--ink)" text-anchor="middle">−<tspan font-style="italic">d</tspan></text></svg>
+
+## What is a dipole?
+- **Dipole**: \(+q\) and \(-q\), a small distance \(l\) apart (water). Total charge 0, but the fields do not quite cancel
+- **Dipole moment** \(\mathbf{p}=q\mathbf{l}\), from − to +, in C·m
+!copy
+| Far away, \(r\gg l\) | Size of \(E\) | Direction |
+|---|---|---|
+| On the axis (A), \(r=z\) | \(2kp/r^3\) | Along \(\mathbf{p}\) |
+| On the bisector (B) | \(kp/r^3\) | Against \(\mathbf{p}\) |
+
+<svg xmlns="http://www.w3.org/2000/svg" width="299" height="181" viewBox="0 0 340 206" role="img" aria-label="A dipole on a horizontal axis with minus q on the left and plus q on the right. At A on the axis the field points along p; at B on the perpendicular bisector it points against p" font-size="14" fill="var(--ink)"><path d="M16 132L326 132" stroke="var(--muted)" stroke-width="1.1" stroke-dasharray="5 4"/><path d="M100 132L100 22" stroke="var(--muted)" stroke-width="1.1" stroke-dasharray="5 4"/><circle cx="76" cy="132" r="11" fill="var(--arrow)"/><text x="76" y="136.5" fill="var(--surface)" text-anchor="middle" font-size="13.8" font-weight="700">−</text><circle cx="124" cy="132" r="11" fill="var(--kaki)"/><text x="124" y="136.5" fill="var(--surface)" text-anchor="middle" font-size="13.8" font-weight="700">+</text><path d="M76 156L124 156M76 161L76 151M124 161L124 151" fill="none" stroke="var(--muted)" stroke-width="1.1"/><text x="100" y="172" fill="var(--muted)" text-anchor="middle" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan font-style="italic">l</tspan></text><path d="M78 110L116.8 110" stroke="var(--move2)" stroke-width="2.4"/><path d="M124 110L115 113.8L115 106.2Z" fill="var(--move2)"/><text x="134" y="115" fill="var(--move2)" font-size="15"><tspan font-weight="700">p</tspan></text><circle cx="262" cy="132" r="3.5" fill="var(--ink)"/><text x="262" y="152" text-anchor="middle">A</text><path d="M262 132L309.2 132" stroke="var(--move)" stroke-width="2.6"/><path d="M318 132L307 136.6L307 127.4Z" fill="var(--move)"/><text x="296" y="122" fill="var(--move)" text-anchor="middle" font-size="15"><tspan font-weight="700">E</tspan></text><circle cx="100" cy="34" r="3.5" fill="var(--ink)"/><text x="112" y="30">B</text><path d="M100 34L70 34" stroke="var(--move)" stroke-width="2.6"/><path d="M62 34L72 29.8L72 38.2Z" fill="var(--move)"/><text x="80" y="24" fill="var(--move)" text-anchor="middle" font-size="15"><tspan font-weight="700">E</tspan></text><path d="M100 184L262 184M100 189L100 179M262 189L262 179" fill="none" stroke="var(--muted)" stroke-width="1.1"/><text x="181" y="200" fill="var(--muted)" text-anchor="middle"><tspan font-style="italic">z</tspan></text><text x="110" y="82" fill="var(--muted)"><tspan font-style="italic">r</tspan></text></svg>
+
+## Why does it fall as \(1/r^3\)?
+1. A: the nearer charge is slightly stronger (section 1): \(\displaystyle \frac{kq}{(z-l/2)^2}-\frac{kq}{(z+l/2)^2}\approx\frac{2kql}{z^3}\)
+2. B: equally far, only the parts along the axis add: \(\displaystyle 2\cdot\frac{kq}{r^2+l^2/4}\cdot\frac{l/2}{\sqrt{r^2+l^2/4}}\approx\frac{kql}{r^3}\)
+- Each near cancellation costs one power: point \(1/r^2\), dipole \(1/r^3\), two opposite dipoles \(1/r^4\)
+
+## Don't mix up
+- Solving \(E=0\) also gives false roots: there both fields point the same way and cannot cancel
+- An electron is pushed *against* \(\mathbf{E}\)
+- Each charge of a dipole gives \(1/r^2\), both together \(1/r^3\)
+- Field lines show the force, not the path: a charge moving sideways crosses them
+
+!sum Field = force per charge, out of + and into −. A point falls as \(1/r^2\), a dipole as \(1/r^3\).
+
+# Continuous charge distributions | Purcell 1.8 · the rod, the ring and the disk
+
+## How do I add up a whole body?
+!copy \(\mathbf{E}=\int\frac{k\,dq}{r^2}\,\hat{\mathbf{r}}\), with \(r\) and \(\hat{\mathbf{r}}\) from the piece \(dq\) to the field point
+1. Choose \(dq\): \(\lambda\,dx\), \(\sigma\,dA\) or \(\rho\,dV\)
+2. Write the distance and the components of \(\hat{\mathbf{r}}\)
+3. Symmetry: which components cancel?
+4. Integrate only the one that survives
+5. Check the limits: far away, very large
+
+## Which two integrals do I need?
+!eq \(\int\frac{dx}{(x^2+b^2)^{3/2}}=\frac{x}{b^2\sqrt{x^2+b^2}}\) and \(\int\frac{x\,dx}{(x^2+b^2)^{3/2}}=-\frac{1}{\sqrt{x^2+b^2}}\)
+
+## How strong beside a rod?
+1. Rod of length \(2a\), P at \(y\) beside its middle. Pieces at \(x\) and \(-x\) cancel sideways → only \(E_y\)
+2. One piece, field × cosine: \(\displaystyle dE_y=\frac{k\lambda\,dx}{x^2+y^2}\cdot\frac{y}{\sqrt{x^2+y^2}}\)
+3. From \(-a\) to \(a\), first integral: \(\displaystyle E=\frac{2k\lambda a}{y\sqrt{y^2+a^2}}\)
+
+<svg xmlns="http://www.w3.org/2000/svg" width="299" height="181" viewBox="0 0 340 206" role="img" aria-label="A uniformly charged rod on the x axis from minus a to a. Two pieces at plus and minus x give fields at P whose x components cancel, so the total points straight up" font-size="14" fill="var(--ink)"><rect x="40" y="153" width="260" height="10" fill="var(--kaki)" rx="5" fill-opacity="0.35" stroke="var(--kaki)" stroke-width="1.3"/><path d="M170 158L170 16" stroke="var(--muted)" stroke-width="1.1" stroke-dasharray="5 4"/><rect x="79" y="153" width="14" height="10" fill="var(--kaki)"/><path d="M86 152L170 52" stroke="var(--muted)" stroke-width="1.1" stroke-dasharray="4 3"/><path d="M170 52L193.4 22.5" stroke="var(--move)" stroke-width="1.8"/><path d="M197.3 17.5L195 25.9L189.7 21.7Z" fill="var(--move)"/><rect x="247" y="153" width="14" height="10" fill="var(--kaki)"/><path d="M254 152L170 52" stroke="var(--muted)" stroke-width="1.1" stroke-dasharray="4 3"/><path d="M170 52L146.6 22.5" stroke="var(--move)" stroke-width="1.8"/><path d="M142.7 17.5L150.3 21.7L145 25.9Z" fill="var(--move)"/><path d="M170 52L170 12.8" stroke="var(--move)" stroke-width="3"/><path d="M170 4L174.6 15L165.4 15Z" fill="var(--move)"/><circle cx="170" cy="52" r="3.6" fill="var(--ink)"/><text x="182" y="62">P</text><text x="180" y="14" fill="var(--move)" font-size="15"><tspan font-weight="700">E</tspan></text><text x="134" y="22" fill="var(--move)" text-anchor="end" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan font-style="italic">d</tspan><tspan font-weight="700">E</tspan></text><text x="206" y="22" fill="var(--move)" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan font-style="italic">d</tspan><tspan font-weight="700">E</tspan></text><text x="178" y="112" fill="var(--muted)" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan font-style="italic">y</tspan></text><text x="86" y="182" text-anchor="middle">−<tspan font-style="italic">x</tspan></text><text x="254" y="182" text-anchor="middle"><tspan font-style="italic">x</tspan></text><text x="40" y="182" fill="var(--muted)" text-anchor="middle">−<tspan font-style="italic">a</tspan></text><text x="300" y="182" fill="var(--muted)" text-anchor="middle"><tspan font-style="italic">a</tspan></text><text x="170" y="200" fill="var(--kaki)" text-anchor="middle" font-size="13">charge per length <tspan font-style="italic">λ</tspan></text></svg>
+
+Very long, \(a\to\infty\) :: \(2k\lambda/y=\lambda/(2\pi\epsilon_0y)\): **infinite line**, falls only as \(1/y\)
+Far away, \(y\gg a\) :: \(kQ/y^2\), \(Q=2\lambda a\): a point charge
+
+## How strong on a ring's axis?
+1. All pieces equally far from P, at the same angle → nothing to integrate
+2. Sideways parts cancel, along the axis each gives \(\displaystyle \frac{k\,dq}{z^2+R^2}\cdot\frac{z}{\sqrt{z^2+R^2}}\)
+3. Together \(\int dq=Q\)
+!copy Ring on its axis: \(E_z=\frac{kQz}{(z^2+R^2)^{3/2}}\)
+
+<svg xmlns="http://www.w3.org/2000/svg" width="299" height="162" viewBox="0 0 340 184" role="img" aria-label="A charged ring seen from the side, with its axis to the right. Pieces at the top and the bottom are equally far from P; their sideways fields cancel and the parts along the axis add" font-size="14" fill="var(--ink)"><ellipse cx="70" cy="92" rx="18" ry="66" fill="none" stroke="var(--kaki)" stroke-width="3.2"/><path d="M70 92L330 92" stroke="var(--muted)" stroke-width="1.1" stroke-dasharray="5 4"/><circle cx="70" cy="26" r="5.5" fill="var(--kaki)"/><path d="M70 26L220 92" stroke="var(--muted)" stroke-width="1.2"/><path d="M220 92L263.6 111.2" stroke="var(--move)" stroke-width="1.8"/><path d="M269.4 113.7L260.8 113.6L263.5 107.5Z" fill="var(--move)"/><circle cx="70" cy="158" r="5.5" fill="var(--kaki)"/><path d="M70 158L220 92" stroke="var(--muted)" stroke-width="1.2"/><path d="M220 92L263.6 72.8" stroke="var(--move)" stroke-width="1.8"/><path d="M269.4 70.3L263.5 76.5L260.8 70.4Z" fill="var(--move)"/><path d="M220 92L309.2 92" stroke="var(--move)" stroke-width="3"/><path d="M318 92L307 96.6L307 87.4Z" fill="var(--move)"/><circle cx="220" cy="92" r="3.6" fill="var(--ink)"/><path d="M70 92L70 26" stroke="var(--muted)" stroke-width="1.1"/><text x="60" y="60" fill="var(--muted)" text-anchor="end" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan font-style="italic">R</tspan></text><text x="140" y="108" fill="var(--muted)" text-anchor="middle" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan font-style="italic">z</tspan></text><text x="160" y="48" fill="var(--muted)" text-anchor="middle" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">√(<tspan font-style="italic">z</tspan>² + <tspan font-style="italic">R</tspan>²)</text><text x="212" y="116" text-anchor="middle" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">P</text><text x="306" y="82" fill="var(--move)" text-anchor="middle" font-size="15"><tspan font-weight="700">E</tspan></text><text x="276" y="58" fill="var(--move)" text-anchor="middle" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan font-style="italic">d</tspan><tspan font-weight="700">E</tspan></text><text x="70" y="180" fill="var(--kaki)" text-anchor="middle" font-size="13">total charge <tspan font-style="italic">Q</tspan></text></svg>
+
+Center :: 0, opposite pieces cancel
+Largest :: Derivative 0 at \(z=R/\sqrt2\): \(E\approx0.385\,kQ/R^2\)
+Far away :: \(kQ/z^2\)
+
+## How strong on a disk's axis?
+1. Rings of radius \(s\) and width \(ds\): \(dq=\sigma\,2\pi s\,ds\)
+2. Add up the ring formula: \(\displaystyle E_z=2\pi k\sigma z\int_0^R\frac{s\,ds}{(z^2+s^2)^{3/2}}\)
+3. Second integral, with \(2\pi k=1/(2\epsilon_0)\)
+!copy Disk on its axis: \(E_z=\frac{\sigma}{2\epsilon_0}\left(1-\frac{z}{\sqrt{z^2+R^2}}\right)\)
+
+<svg xmlns="http://www.w3.org/2000/svg" width="299" height="215" viewBox="0 0 340 244" role="img" aria-label="Field on the axis against z over R for a point charge, a disk and a ring with the same charge. The ring starts at zero and peaks at 0.71 R; the disk starts at 2; beyond about 3 R all three agree" font-size="13" fill="var(--ink)"><path d="M40 160.9L326 160.9" stroke="var(--muted)" stroke-width="0.8" stroke-dasharray="2 4" opacity="0.55"/><text x="33" y="165.2" fill="var(--muted)" text-anchor="end" font-size="12.5">0.5</text><path d="M40 121.8L326 121.8" stroke="var(--muted)" stroke-width="0.8" stroke-dasharray="2 4" opacity="0.55"/><text x="33" y="126.1" fill="var(--muted)" text-anchor="end" font-size="12.5">1</text><path d="M40 82.7L326 82.7" stroke="var(--muted)" stroke-width="0.8" stroke-dasharray="2 4" opacity="0.55"/><text x="33" y="87" fill="var(--muted)" text-anchor="end" font-size="12.5">1.5</text><path d="M40 43.6L326 43.6" stroke="var(--muted)" stroke-width="0.8" stroke-dasharray="2 4" opacity="0.55"/><text x="33" y="47.9" fill="var(--muted)" text-anchor="end" font-size="12.5">2</text><path d="M40 200L40 204" stroke="var(--ink)" stroke-width="1.2"/><text x="40" y="218" fill="var(--muted)" text-anchor="middle" font-size="12.5">0</text><path d="M111.5 200L111.5 204" stroke="var(--ink)" stroke-width="1.2"/><text x="111.5" y="218" fill="var(--muted)" text-anchor="middle" font-size="12.5">1</text><path d="M183 200L183 204" stroke="var(--ink)" stroke-width="1.2"/><text x="183" y="218" fill="var(--muted)" text-anchor="middle" font-size="12.5">2</text><path d="M254.5 200L254.5 204" stroke="var(--ink)" stroke-width="1.2"/><text x="254.5" y="218" fill="var(--muted)" text-anchor="middle" font-size="12.5">3</text><path d="M326 200L326 204" stroke="var(--ink)" stroke-width="1.2"/><text x="326" y="218" fill="var(--muted)" text-anchor="middle" font-size="12.5">4</text><path d="M40 28V200H326" fill="none" stroke="var(--ink)" stroke-width="1.5"/><text x="326" y="234" fill="var(--muted)" text-anchor="end" font-size="12.5"><tspan font-style="italic">z</tspan> / <tspan font-style="italic">R</tspan></text><text x="10" y="16" fill="var(--muted)" font-size="12.5"><tspan font-style="italic">E</tspan> in <tspan font-style="italic">kQ</tspan>/<tspan font-style="italic">R</tspan>²</text><path d="M88.2 28L92.7 55.9L97.1 77.5L100.1 89.3L103.1 99.5L109 116.1L112 122.9L116.4 131.6L119.4 136.6L123.9 143.2L128.3 148.8L132.8 153.6L138.7 159L144.7 163.5L150.6 167.3L156.6 170.6L162.5 173.4L169.9 176.3L177.4 178.8L186.3 181.3L205.6 185.4L227.9 188.7L254.7 191.3L287.4 193.5L326 195.1" fill="none" stroke="var(--muted)" stroke-width="1.7" stroke-dasharray="5 4"/><path d="M40 43.6L52.5 70.6L63.2 92L74 110.7L82.9 124.1L88.3 131.1L93.6 137.5L99 143.1L104.4 148.2L109.7 152.8L116.9 158.1L122.2 161.6L129.4 165.7L136.5 169.3L143.7 172.4L159.8 177.9L177.6 182.4L199.1 186.3L224.1 189.4L252.7 191.9L286.7 193.8L326 195.3" fill="none" stroke="var(--move2)" stroke-width="2.2"/><path d="M40 200L48.9 190.5L54.3 185.3L59.7 180.7L65 177L70.4 174.1L77.5 171.5L82.9 170.4L90 169.9L97.2 170.2L106.1 171.4L145.5 179.6L161.6 182.7L181.2 185.8L202.7 188.4L227.7 190.7L256.3 192.7L288.5 194.3L326 195.5" fill="none" stroke="var(--move)" stroke-width="2.6"/><path d="M90.6 200L90.6 169.9" stroke="var(--move)" stroke-width="1.1" stroke-dasharray="3 3"/><circle cx="90.6" cy="169.9" r="3.6" fill="var(--move)"/><text x="110.1" y="98.4" fill="var(--muted)" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">point charge</text><text x="48.6" y="128.1" fill="var(--move2)" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">disk</text><text x="84.3" y="160.9" fill="var(--move)" text-anchor="middle" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">ring</text><text x="95.1" y="192.2" fill="var(--move)" font-size="12.5" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">0.71</text></svg>
+
+Close, \(z\ll R\) :: \(\sigma/2\epsilon_0\), an **infinite sheet**: the same at every distance
+Far away, \(z\gg R\) :: Bracket ≈ \(R^2/2z^2\) → \(kQ/z^2\). From about \(3R\) on, point, ring and disk of equal \(Q\) almost agree
+### Example: Disk with \(R\) = 10 cm: how much of \(\sigma/2\epsilon_0\) is left?
+- At 1.0 mm 0.99, at 1.0 cm 0.90, at 10 cm 0.29 → “infinite” = much closer than the edge
+
+## What about other shapes?
+Rod, on its own axis :: All pieces push the same way: \(\displaystyle E=\frac{kQ}{d(d+L)}\), \(d\) from the near end
+Half a ring, at its center :: \(dq=\lambda R\,d\theta\), times \(\cos\theta\): \(E=2k\lambda/R\) with \(\lambda=Q/\pi R\)
+Half a shell, at its center :: Rings: \(E=\sigma/4\epsilon_0\)
+Half a ball, at its center :: Half shells with \(\sigma=\rho\,dr\): \(E=\rho R/4\epsilon_0\)
+
+## Don't mix up
+- Add *components* of \(d\mathbf{E}\), not sizes: these arrows point different ways
+- Center of a ring: charge all around, field *zero*
+- Axis formulas hold only *on* the axis: off it, the pieces are not equally far
+- Infinite sheet: farther away each piece gives less, but more of them push nearly straight away → no change
+
+!sum Cut, let the symmetry cancel, integrate one component, then test far away and very large.
+
+=== Part 3 · Purcell 1.9–1.15 | Gauss's law and field energy
+
+# Flux | Purcell 1.9–1.10 · Schey pages 11–37 · how much field passes through a surface
+
+## What is flux?
+!copy \(\Phi=\int_S\mathbf{E}\cdot d\mathbf{A}\); uniform field, flat patch: \(\Phi=EA\cos\theta\)
+- **Flux** \(\Phi\), in N·m^2/C: number of field lines through a surface
+- **Normal** \(\hat{\mathbf{n}}\): straight out of the surface. It gives area a direction: \(d\mathbf{A}=\hat{\mathbf{n}}\,dA\)
+- Only the part of \(\mathbf{E}\) along the normal passes: \(E\cos\theta\)
+
+<svg xmlns="http://www.w3.org/2000/svg" width="290" height="155" viewBox="0 0 330 176" role="img" aria-label="Parallel field lines crossing a flat patch seen edge on. The normal n-hat makes an angle theta with the field" font-size="14" fill="var(--ink)"><path d="M18 28L305.6 28" stroke="var(--move)" stroke-width="1.4"/><path d="M312 28L304 31.4L304 24.6Z" fill="var(--move)"/><path d="M18 60L305.6 60" stroke="var(--move)" stroke-width="1.4"/><path d="M312 60L304 63.4L304 56.6Z" fill="var(--move)"/><path d="M18 92L305.6 92" stroke="var(--move)" stroke-width="1.4"/><path d="M312 92L304 95.4L304 88.6Z" fill="var(--move)"/><path d="M18 124L305.6 124" stroke="var(--move)" stroke-width="1.4"/><path d="M312 124L304 127.4L304 120.6Z" fill="var(--move)"/><path d="M18 156L305.6 156" stroke="var(--move)" stroke-width="1.4"/><path d="M312 156L304 159.4L304 152.6Z" fill="var(--move)"/><path d="M134.4 41.2L205.6 142.8" stroke="var(--move2)" stroke-width="6"/><path d="M170 92L224.1 54.1" stroke="var(--ink)" stroke-width="2.4"/><path d="M230.6 49.6L224.8 58.7L220 51.9Z" fill="var(--ink)"/><path d="M204 92A34 34 0 0 0 197.9 72.5" fill="none" stroke="var(--ink)" stroke-width="1.4"/><text x="214" y="83" font-size="15" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan font-style="italic">θ</tspan></text><text x="242.8" y="47.8" fill="var(--ink)" text-anchor="middle" font-size="15" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan font-weight="700">n</tspan></text><path d="M239.4 38.5L242.8 35.1L246.2 38.5" fill="none" stroke="var(--ink)" stroke-width="1.6"/><text x="300" y="20" fill="var(--move)" text-anchor="middle" font-size="15"><tspan font-weight="700">E</tspan></text><text x="110" y="146" fill="var(--move2)" text-anchor="middle" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">area <tspan font-style="italic">A</tspan></text></svg>
+
+### Example: 300 N/C through 0.20 m × 0.10 m, normal 60° from the field
+- \(\Phi=(300)(0.020)\cos60^\circ=3.0\,\mathrm{N{\cdot}m^2/C}\). Facing the field squarely: twice as much
+
+## How much flux comes from a charge?
+- **Closed surface** = has an inside (sphere, box). Normal always outward → lines out +, lines in −
+!copy \(\oint\mathbf{E}\cdot d\mathbf{A}=\frac{q}{\epsilon_0}\) if \(q\) is inside, and \(0\) if it is outside
+- Charge outside: every line that enters also leaves → net flux 0
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="146" viewBox="0 0 300 146" role="img" aria-label="Left: a charge inside a closed surface, every field line leaves through it. Right: a charge outside, every line that enters also leaves" font-size="14" fill="var(--ink)"><path d="M66 20C92 16 111 36 107 62C104 88 84 102 60 98C34 95 22 74 26 52C29 32 44 23 66 20Z" fill="var(--move2)" fill-opacity="0.12" stroke="var(--move2)" stroke-width="1.8"/><path d="M76.2 64.2L112.2 79.1" stroke="var(--move)" stroke-width="1.6"/><path d="M118.7 81.8L110 81.9L112.6 75.6Z" fill="var(--move)"/><path d="M70.2 70.2L85.1 106.2" stroke="var(--move)" stroke-width="1.6"/><path d="M87.8 112.7L81.6 106.6L87.9 104Z" fill="var(--move)"/><path d="M61.8 70.2L46.9 106.2" stroke="var(--move)" stroke-width="1.6"/><path d="M44.2 112.7L44.1 104L50.4 106.6Z" fill="var(--move)"/><path d="M55.8 64.2L19.8 79.1" stroke="var(--move)" stroke-width="1.6"/><path d="M13.3 81.8L19.4 75.6L22 81.9Z" fill="var(--move)"/><path d="M55.8 55.8L19.8 40.9" stroke="var(--move)" stroke-width="1.6"/><path d="M13.3 38.2L22 38.1L19.4 44.4Z" fill="var(--move)"/><path d="M61.8 49.8L46.9 13.8" stroke="var(--move)" stroke-width="1.6"/><path d="M44.2 7.3L50.4 13.4L44.1 16Z" fill="var(--move)"/><path d="M70.2 49.8L85.1 13.8" stroke="var(--move)" stroke-width="1.6"/><path d="M87.8 7.3L87.9 16L81.6 13.4Z" fill="var(--move)"/><path d="M76.2 55.8L112.2 40.9" stroke="var(--move)" stroke-width="1.6"/><path d="M118.7 38.2L112.6 44.4L110 38.1Z" fill="var(--move)"/><circle cx="66" cy="60" r="11" fill="var(--kaki)"/><text x="66" y="64.7" fill="var(--surface)" text-anchor="middle" font-size="14" font-weight="700">+</text><path d="M238 20C264 16 283 36 279 62C276 88 256 102 232 98C206 95 194 74 198 52C201 32 216 23 238 20Z" fill="var(--move2)" fill-opacity="0.12" stroke="var(--move2)" stroke-width="1.8"/><path d="M170 55.4L275.1 6.3" stroke="var(--move)" stroke-width="1.6"/><path d="M281.4 3.4L275.6 9.8L272.8 3.7Z" fill="var(--move)"/><path d="M170.9 58.3L285.4 40.1" stroke="var(--move)" stroke-width="1.6"/><path d="M292.4 39L285 43.6L283.9 36.9Z" fill="var(--move)"/><path d="M170.9 61.7L285.4 79.9" stroke="var(--move)" stroke-width="1.6"/><path d="M292.4 81L283.9 83.1L285 76.4Z" fill="var(--move)"/><path d="M170 64.6L275.1 113.7" stroke="var(--move)" stroke-width="1.6"/><path d="M281.4 116.6L272.8 116.3L275.6 110.2Z" fill="var(--move)"/><circle cx="160" cy="60" r="11" fill="var(--kaki)"/><text x="160" y="64.7" fill="var(--surface)" text-anchor="middle" font-size="14" font-weight="700">+</text><text x="66" y="138" text-anchor="middle">Inside: <tspan font-style="italic">q</tspan>/<tspan font-style="italic">ε</tspan><tspan dy="0.28em" font-size="75%">0</tspan></text><text x="226" y="138" text-anchor="middle">Outside: 0</text></svg>
+
+### Example: 1.0 nC in a closed surface of any shape
+- \(\Phi=({1.0\times10^{-9}})/({8.85\times10^{-12}})=113\,\mathrm{N{\cdot}m^2/C}\), without knowing the shape
+
+## Why do size and shape not matter?
+1. Sphere around \(q\): \(E\) is the same everywhere on it, and \(r\) cancels: \[\Phi=\frac{kq}{r^2}\cdot4\pi r^2=4\pi kq=\frac{q}{\epsilon_0}\]
+2. Any other shape: thin cones from \(q\). Farther out, area \(\propto r^2\) but field \(\propto1/r^2\) → same flux
+3. Tilted cut: area larger by \(1/\cos\theta\), but only \(E\cos\theta\) counts → same flux
+- Works only because the power in Coulomb's law is exactly 2. Otherwise \(r\) would not cancel
+
+<svg xmlns="http://www.w3.org/2000/svg" width="290" height="171" viewBox="0 0 330 194" role="img" aria-label="A narrow cone of field lines from a point charge cut by a small sphere, and by a larger tilted surface. The same lines pass through both cuts" font-size="14" fill="var(--ink)"><path d="M47.7 94.9L307.5 150.1" stroke="var(--move)" stroke-width="1.4"/><path d="M313.8 151.5L305.2 153.1L306.6 146.5Z" fill="var(--move)"/><path d="M47.9 93.5L312.1 121.2" stroke="var(--move)" stroke-width="1.4"/><path d="M318.4 121.9L310.1 124.4L310.8 117.7Z" fill="var(--move)"/><path d="M48 92L313.6 92" stroke="var(--move)" stroke-width="1.4"/><path d="M320 92L312 95.4L312 88.6Z" fill="var(--move)"/><path d="M47.9 90.5L312.1 62.8" stroke="var(--move)" stroke-width="1.4"/><path d="M318.4 62.1L310.8 66.3L310.1 59.6Z" fill="var(--move)"/><path d="M47.7 89.1L307.5 33.9" stroke="var(--move)" stroke-width="1.4"/><path d="M313.8 32.5L306.6 37.5L305.2 30.9Z" fill="var(--move)"/><path d="M133.5 122.4A104 104 0 0 0 133.5 61.6" fill="none" stroke="var(--move2)" stroke-width="3"/><text x="136" y="38" fill="var(--move2)" text-anchor="middle" font-size="13" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">area ∝ <tspan font-style="italic">r</tspan>²</text><text x="128" y="152" fill="var(--move)" text-anchor="middle" font-size="13" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan font-style="italic">E</tspan> ∝ 1/<tspan font-style="italic">r</tspan>²</text><path d="M202.2 40L269.8 144" stroke="var(--plum)" stroke-width="3"/><text x="326" y="170" fill="var(--plum)" text-anchor="end" font-size="12.5">tilted: larger area,</text><text x="326" y="186" fill="var(--plum)" text-anchor="end" font-size="12.5">but only <tspan font-style="italic">E</tspan> cos <tspan font-style="italic">θ</tspan> counts</text><circle cx="34" cy="92" r="12" fill="var(--kaki)"/><text x="34" y="97" fill="var(--surface)" text-anchor="middle" font-size="15" font-weight="700">+</text></svg>
+
+## How much through one face?
+Charge at the center of a cube :: Six equal faces → \(q/6\epsilon_0\) each
+At a corner :: Eight such cubes would surround it → \(q/8\epsilon_0\) for this one
+Its faces then :: The three that touch \(q\): 0, the field runs along them. The other three: \(q/24\epsilon_0\) each
+Disk, radius \(R\) :: \(q\) on its axis at \(d\): \(\displaystyle \frac{q}{2\epsilon_0}\left(1-\frac{d}{\sqrt{d^2+R^2}}\right)\), same integral as the disk's field
+Infinite plane :: \(R\to\infty\): half of all lines, \(q/2\epsilon_0\)
+
+## Don't mix up
+- \(\theta\) is measured from the *normal*. A field that grazes the surface: \(\theta=90^\circ\), no flux
+- Flux 0 is not field 0: a box in a uniform field has as much in as out
+- A bigger surface catches no more: the field there is weaker in the same proportion
+- A charge outside does change the field on the surface. Only its *net* flux is 0
+
+!sum Flux counts field lines: \(q/\epsilon_0\) out of any closed surface around \(q\), 0 if \(q\) is outside.
+
+# Gauss's law | Purcell 1.10–1.13 · spheres, long lines and wide sheets
+
+## What does Gauss's law say?
+!copy \(\oint_S\mathbf{E}\cdot d\mathbf{A}=\frac{Q_{\mathrm{enc}}}{\epsilon_0}\) for every closed surface \(S\)
+- **Gauss's law**: each charge inside adds \(q/\epsilon_0\), each one outside adds 0. \(Q_{\mathrm{enc}}\) = charge enclosed
+- Always true. But it *gives* \(E\) only if \(E\) can come out of the integral → sphere, infinite cylinder, infinite plane
+
+## How do I get \(E\) from it?
+1. Symmetry: direction of \(\mathbf{E}\), and what it depends on
+2. **Gaussian surface**: \(\mathbf{E}\) perpendicular to it and constant, or parallel to it
+3. Flux = \(E\) × area where \(\mathbf{E}\) is perpendicular (parallel: 0)
+4. \(Q_{\mathrm{enc}}\): only what is inside
+5. Solve for \(E\)
+
+## Why is a ball's field radial?
+1. Suppose \(\mathbf{E}\) had a sideways part at P
+2. Turn the ball about the line center–P: it looks the same → so must the field
+3. But the sideways part has turned with it → it must be 0
+4. Turns about the center bring any point of a sphere to any other → same \(E\) all over it, only \(r\) counts
+<svg xmlns="http://www.w3.org/2000/svg" width="250" height="124" viewBox="0 0 250 124" role="img" aria-label="A ball, the line from its center through the point P, and a sideways arrow at P. After half a turn about this line the arrow points the other way, although the ball looks the same" font-size="14" fill="var(--ink)"><circle cx="52" cy="62" r="40" fill="var(--kaki)" fill-opacity="0.2" stroke="var(--kaki)" stroke-width="1.6"/><path d="M52 62L232 62" stroke="var(--muted)" stroke-width="1.1" stroke-dasharray="5 4"/><circle cx="52" cy="62" r="2.6" fill="var(--ink)"/><path d="M140 62L140 30" stroke="var(--move)" stroke-width="2.4"/><path d="M140 22L144 31L136 31Z" fill="var(--move)"/><path d="M140 62V94" stroke="var(--move)" stroke-width="2.4" stroke-dasharray="5 4"/><path d="M140 102L136 93L144 93Z" fill="var(--move)"/><circle cx="140" cy="62" r="3.6" fill="var(--ink)"/><path d="M205.5 47A7 17 0 1 0 205.5 77" fill="none" stroke="var(--plum)" stroke-width="2"/><path d="M212 80.5L202.5 80L207 71.5Z" fill="var(--plum)"/><text x="128" y="78" text-anchor="end">P</text><text x="150" y="30" fill="var(--move)" font-size="13">Before</text><text x="150" y="104" fill="var(--move)" font-size="13">After half a turn</text></svg>
+
+## Which surface for which charge?
+!copy
+| Charge | Surface | Flux = \(Q_{\mathrm{enc}}/\epsilon_0\) | Field |
+|---|---|---|---|
+| Ball, shell | Sphere, radius \(r\) | \(E\cdot4\pi r^2=Q_{\mathrm{enc}}/\epsilon_0\) | \(kQ_{\mathrm{enc}}/r^2\) |
+| Infinite line, \(\lambda\) | Cylinder, radius \(r\), length \(L\) | \(E\cdot2\pi rL=\lambda L/\epsilon_0\) | \(\lambda/(2\pi\epsilon_0r)=2k\lambda/r\) |
+| Infinite sheet, \(\sigma\) | Pillbox, two caps \(A\) | \(2EA=\sigma A/\epsilon_0\) | \(\sigma/2\epsilon_0\) |
+- Cylinder: nothing through the ends, the field runs along them. \(L\) cancels, because you made it up
+- **Pillbox**: flat can through the sheet. Its height does not matter → same field at every distance
+<svg xmlns="http://www.w3.org/2000/svg" width="106" height="138" viewBox="0 0 106 138" role="img" aria-label="A charged ball of radius R with a dashed sphere of radius r around the same center" font-size="14" fill="var(--ink)"><circle cx="52" cy="58" r="46" fill="var(--kaki)" fill-opacity="0.16" stroke="var(--kaki)" stroke-width="1.6"/><circle cx="52" cy="58" r="28" fill="var(--kaki)" fill-opacity="0.3" stroke="var(--move2)" stroke-width="2" stroke-dasharray="6 4"/><path d="M52 58L74.2 41M52 58L15.2 85.6" stroke="var(--ink)" stroke-width="1.3"/><circle cx="52" cy="58" r="2.4" fill="var(--ink)"/><text x="58" y="45" text-anchor="middle" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan font-style="italic">r</tspan></text><text x="24" y="72" text-anchor="middle" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan font-style="italic">R</tspan></text><text x="52" y="132" fill="var(--muted)" text-anchor="middle" font-size="13.5">Sphere</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="138" viewBox="0 0 160 138" role="img" aria-label="A long charged line with a cylinder of radius r and length L around it; the field leaves only through the curved side" font-size="14" fill="var(--ink)"><path d="M54 32L54 14" stroke="var(--move)" stroke-width="1.9"/><path d="M54 7L57.6 15L50.4 15Z" fill="var(--move)"/><path d="M54 84L54 102" stroke="var(--move)" stroke-width="1.9"/><path d="M54 109L50.4 101L57.6 101Z" fill="var(--move)"/><path d="M78 32L78 14" stroke="var(--move)" stroke-width="1.9"/><path d="M78 7L81.6 15L74.4 15Z" fill="var(--move)"/><path d="M78 84L78 102" stroke="var(--move)" stroke-width="1.9"/><path d="M78 109L74.4 101L81.6 101Z" fill="var(--move)"/><path d="M102 32L102 14" stroke="var(--move)" stroke-width="1.9"/><path d="M102 7L105.6 15L98.4 15Z" fill="var(--move)"/><path d="M102 84L102 102" stroke="var(--move)" stroke-width="1.9"/><path d="M102 109L98.4 101L105.6 101Z" fill="var(--move)"/><path d="M34 32H122A8 26 0 0 1 122 84H34A8 26 0 0 1 34 32Z" fill="var(--move2)" fill-opacity="0.1" stroke="var(--move2)" stroke-width="1.8"/><path d="M34 32A8 26 0 0 1 34 84" fill="none" stroke="var(--move2)" stroke-width="1.4" stroke-dasharray="4 3"/><path d="M122 32A8 26 0 0 0 122 84" fill="none" stroke="var(--move2)" stroke-width="1.4"/><path d="M8 58L152 58" stroke="var(--kaki)" stroke-width="4"/><path d="M66 58L66 32" stroke="var(--ink)" stroke-width="1.2"/><text x="58" y="49" text-anchor="middle" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan font-style="italic">r</tspan></text><text x="144" y="50" fill="var(--kaki)" text-anchor="middle" font-size="15"><tspan font-style="italic">λ</tspan></text><text x="114" y="18" fill="var(--move)" text-anchor="middle" font-size="15"><tspan font-weight="700">E</tspan></text><path d="M38 73H71M85 73H116" stroke="var(--muted)" stroke-width="1.1"/><text x="78" y="78" fill="var(--muted)" text-anchor="middle"><tspan font-style="italic">L</tspan></text><text x="78" y="132" fill="var(--muted)" text-anchor="middle" font-size="13.5">Cylinder</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="138" height="138" viewBox="0 0 138 138" role="img" aria-label="A charged sheet seen edge on with a pillbox through it; the field leaves through both caps" font-size="14" fill="var(--ink)"><path d="M18 52L18 31" stroke="var(--move)" stroke-width="1.6"/><path d="M18 24L21.6 32L14.4 32Z" fill="var(--move)"/><path d="M18 64L18 85" stroke="var(--move)" stroke-width="1.6"/><path d="M18 92L14.4 84L21.6 84Z" fill="var(--move)"/><path d="M116 52L116 31" stroke="var(--move)" stroke-width="1.6"/><path d="M116 24L119.6 32L112.4 32Z" fill="var(--move)"/><path d="M116 64L116 85" stroke="var(--move)" stroke-width="1.6"/><path d="M116 92L112.4 84L119.6 84Z" fill="var(--move)"/><path d="M66 34L66 13" stroke="var(--move)" stroke-width="2.2"/><path d="M66 6L69.6 14L62.4 14Z" fill="var(--move)"/><path d="M66 88L66 104" stroke="var(--move)" stroke-width="2.2"/><path d="M66 111L62.4 103L69.6 103Z" fill="var(--move)"/><path d="M42 35A24 6 0 0 1 90 35V82A24 6 0 0 1 42 82Z" fill="var(--move2)" fill-opacity="0.12" stroke="var(--move2)" stroke-width="1.8"/><path d="M42 35A24 6 0 0 0 90 35" fill="none" stroke="var(--move2)" stroke-width="1.8"/><rect x="6" y="54" width="122" height="8" fill="var(--kaki)" fill-opacity="0.9"/><text x="128" y="47" fill="var(--kaki)" text-anchor="middle" font-size="15"><tspan font-style="italic">σ</tspan></text><text x="79" y="17" fill="var(--move)" text-anchor="middle" font-size="15"><tspan font-weight="700">E</tspan></text><text x="100" y="34" fill="var(--move2)" text-anchor="middle" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan font-style="italic">A</tspan></text><text x="66" y="132" fill="var(--muted)" text-anchor="middle" font-size="13.5">Pillbox</text></svg>
+
+### Example: Long wire with 2.0 nC/m
+- At 5.0 cm \(7.2\times10^2\,\mathrm{N/C}\), if the wire is much longer than that. At 10 cm half of it, since \(E\propto1/r\)
+
+## Which charge counts inside a ball?
+- Only charge closer to the center than you, the rest cancels. From outside: all of it, as if it sat at the center
+- Other \(\rho(r)\): add thin shells from 0 to \(r\) for \(Q_{\mathrm{enc}}\). At \(R\), inside and outside must agree if no surface charge sits there
+| Charge \(Q\), radius \(R\) | \(Q_{\mathrm{enc}}\) for \(r<R\) | Field inside | Field outside |
+|---|---|---|---|
+| Uniform ball | \(Q\,r^3/R^3\) | \(kQr/R^3\) | \(kQ/r^2\) |
+| Thin shell | 0 | 0 | \(kQ/r^2\) |
+| \(\rho=\rho_0r/R\) | \(Q\,r^4/R^4\) | \(kQr^2/R^4\) | \(kQ/r^2\) |
+<svg xmlns="http://www.w3.org/2000/svg" width="296" height="204" viewBox="0 0 296 204" role="img" aria-label="The field against r over R for a uniform ball, a thin shell and a ball with density proportional to r. Inside the three differ, outside all fall as one over r squared" font-size="13" fill="var(--ink)"><path d="M34 34L286 34" stroke="var(--muted)" stroke-width="0.8" stroke-dasharray="2 4"/><path d="M34 22V166H288" fill="none" stroke="var(--ink)" stroke-width="1.5"/><path d="M118 34L118.3 35.1L119.4 38.3L121.1 43.3L123.6 49.9L126.7 57.6L130.5 66L135 74.7L140.2 83.4L146.1 91.9L152.7 99.9L160 107.3L168 114.1L176.7 120.2L186 125.7L196.1 130.6L206.9 134.8L218.3 138.6L230.5 141.9L243.3 144.7L256.8 147.2L271.1 149.4L286 151.3" fill="none" stroke="var(--ink)" stroke-width="2.3"/><path d="M34 166L118 34" fill="none" stroke="var(--move)" stroke-width="2.3"/><path d="M34 166L39.2 165.5L44.5 163.9L49.8 161.4L55 157.8L60.2 153.1L65.5 147.4L70.8 140.7L76 133L81.2 124.2L86.5 114.4L91.8 103.6L97 91.8L102.2 78.9L107.5 64.9L112.8 50L118 34" fill="none" stroke="var(--move2)" stroke-width="2.3"/><path d="M34 164.600H118" stroke="var(--plum)" stroke-width="2.800"/><path d="M118 166L118 34" stroke="var(--plum)" stroke-width="1.6" stroke-dasharray="5 3"/><path d="M118 166V170" stroke="var(--ink)" stroke-width="1.2"/><text x="118" y="183" fill="var(--muted)" text-anchor="middle" font-size="12.5">1</text><path d="M202 166V170" stroke="var(--ink)" stroke-width="1.2"/><text x="202" y="183" fill="var(--muted)" text-anchor="middle" font-size="12.5">2</text><path d="M286 166V170" stroke="var(--ink)" stroke-width="1.2"/><text x="286" y="183" fill="var(--muted)" text-anchor="middle" font-size="12.5">3</text><text x="28" y="38" fill="var(--muted)" text-anchor="end" font-size="12.5">1</text><text x="288" y="199" fill="var(--muted)" text-anchor="end" font-size="12.5"><tspan font-style="italic">r</tspan> / <tspan font-style="italic">R</tspan></text><text x="4" y="13" fill="var(--muted)" font-size="12.5"><tspan font-style="italic">E</tspan> in <tspan font-style="italic">kQ</tspan>/<tspan font-style="italic">R</tspan>²</text><text x="74" y="74" fill="var(--move)" text-anchor="end" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Ball</text><text x="124" y="134" fill="var(--move2)" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan font-style="italic">ρ</tspan> ∝ <tspan font-style="italic">r</tspan></text><path d="M122 128L94.5 97.6" stroke="var(--move2)" stroke-width="1"/><text x="124" y="156" fill="var(--plum)" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Shell: 0 inside</text><text x="160" y="74" fill="var(--ink)" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan font-style="italic">kQ</tspan>/<tspan font-style="italic">r</tspan>²</text></svg>
+
+## What happens at a charged surface?
+- Shrink the pillbox to zero height on any charged surface, flat or curved: the sides drop out → the normal part of \(\mathbf{E}\) **jumps**
+!copy \(E_{\perp,\text{above}}-E_{\perp,\text{below}}=\frac{\sigma}{\epsilon_0}\)
+- Thin shell: from 0 to \(kQ/R^2=\sigma/\epsilon_0\)
+- Two sheets, \(+\sigma\) and \(-\sigma\): between them the fields add to \(\sigma/\epsilon_0\), outside they cancel (capacitor, Unit 3)
+<svg xmlns="http://www.w3.org/2000/svg" width="250" height="124" viewBox="0 0 250 124" role="img" aria-label="Two parallel sheets with charge plus sigma and minus sigma: between them the fields add, outside they cancel" font-size="14" fill="var(--ink)"><rect x="66" y="8" width="7" height="92" fill="var(--kaki)"/><rect x="176" y="8" width="7" height="92" fill="var(--arrow)"/><path d="M77 17L165 17" stroke="var(--move)" stroke-width="1.8"/><path d="M172 17L164 20.6L164 13.4Z" fill="var(--move)"/><path d="M77 33L165 33" stroke="var(--move)" stroke-width="1.8"/><path d="M172 33L164 36.6L164 29.4Z" fill="var(--move)"/><path d="M77 73L165 73" stroke="var(--move)" stroke-width="1.8"/><path d="M172 73L164 76.6L164 69.4Z" fill="var(--move)"/><path d="M77 89L165 89" stroke="var(--move)" stroke-width="1.8"/><path d="M172 89L164 92.6L164 85.4Z" fill="var(--move)"/><text x="125" y="58" fill="var(--move)" text-anchor="middle"><tspan font-style="italic">E</tspan> = <tspan font-style="italic">σ</tspan>/<tspan font-style="italic">ε</tspan><tspan dy="0.28em" font-size="75%">0</tspan></text><text x="32" y="58" fill="var(--muted)" text-anchor="middle"><tspan font-style="italic">E</tspan> = 0</text><text x="217" y="58" fill="var(--muted)" text-anchor="middle"><tspan font-style="italic">E</tspan> = 0</text><text x="70" y="118" fill="var(--kaki)" text-anchor="middle">+<tspan font-style="italic">σ</tspan></text><text x="180" y="118" fill="var(--arrow)" text-anchor="middle">−<tspan font-style="italic">σ</tspan></text></svg>
+
+## What else can it solve?
+Slab, \(-a<x<a\) :: Pillbox from \(-x\) to \(x\): \(\rho|x|/\epsilon_0\) inside, \(\rho a/\epsilon_0\) outside
+Solid cylinder :: Inside \(\rho r/2\epsilon_0\)
+Wire \(\lambda\) in a tube \(-\lambda\) :: Between them as for the wire alone, outside 0 (shielded cable)
+Hole in a body :: Full body + body of \(-\rho\) in the hole. In a cylinder: \(\rho\mathbf{d}/2\epsilon_0\) all over the hole (\(\mathbf{d}\): axis → axis of hole)
+
+## Don't mix up
+- \(E\cdot4\pi r^2\) only *after* the symmetry argument
+- Cube, short rod: the law holds, but \(E\) varies over every surface you could choose → only the total flux
+- One sheet \(\sigma/2\epsilon_0\), because the flux leaves through two caps. Two sheets, or a metal surface: \(\sigma/\epsilon_0\)
+- No net charge inside: total flux 0, but the field need not be 0
+
+!sum Ball, long line, wide sheet: field × area = enclosed charge ÷ \(\epsilon_0\).
+
+# The force on a charged surface, and the energy in the field | Purcell 1.14–1.15
+
+## Which field does a charged shell feel?
+- Inside 0, just outside \(\sigma/\epsilon_0\), and its own charge sits on the border
+- With a little thickness, the field rises steadily from \(E_1\) on one side to \(E_2\) on the other → the charge feels the *average*
+
+<svg xmlns="http://www.w3.org/2000/svg" width="290" height="132" viewBox="0 0 330 150" role="img" aria-label="Inside a layer of charge the normal field rises steadily from E1 on one side to E2 on the other; the average is halfway" font-size="13" fill="var(--ink)"><rect x="130" y="14" width="74" height="106" fill="var(--kaki)" fill-opacity="0.22"/><path d="M16 104H130L204 40H316" fill="none" stroke="var(--move)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M16 120L316 120" stroke="var(--ink)" stroke-width="1.4"/><text x="60" y="96" fill="var(--move)" text-anchor="middle" font-size="15"><tspan font-style="italic">E</tspan><tspan dy="0.28em" font-size="75%">1</tspan></text><text x="262" y="32" fill="var(--move)" text-anchor="middle" font-size="15"><tspan font-style="italic">E</tspan><tspan dy="0.28em" font-size="75%">2</tspan></text><text x="167" y="138" fill="var(--kaki)" text-anchor="middle" font-size="13">layer of charge <tspan font-style="italic">σ</tspan></text><path d="M16 72L167 72" stroke="var(--muted)" stroke-width="1.1" stroke-dasharray="4 3"/><circle cx="167" cy="72" r="4" fill="var(--ink)"/><text x="20" y="65" fill="var(--muted)" font-size="12.5">average ½(<tspan font-style="italic">E</tspan><tspan dy="0.28em" font-size="75%">1</tspan><tspan dy="-0.21em"> + </tspan><tspan font-style="italic">E</tspan><tspan dy="0.28em" font-size="75%">2</tspan><tspan dy="-0.21em">)</tspan></text><path d="M224 104L224 40M229 104L219 104M229 40L219 40" fill="none" stroke="var(--muted)" stroke-width="1.1"/><path d="M204 104L230 104" stroke="var(--muted)" stroke-width="1" stroke-dasharray="3 3"/><text x="234" y="78" fill="var(--muted)"><tspan font-style="italic">σ</tspan>/<tspan font-style="italic">ε</tspan><tspan dy="0.28em" font-size="75%">0</tspan></text></svg>
+
+!copy Force per area on a charged layer: \(f=\sigma\cdot\frac{E_1+E_2}{2}\). On a shell: \(\frac{\sigma^2}{2\epsilon_0}\), outward
+- With the jump \(E_2-E_1=\sigma/\epsilon_0\) also \(f=\frac12\epsilon_0(E_2^2-E_1^2)\), in N/m^2
+### Example: Shell with \(R\) = 0.10 m and 1.0 μC
+- \(\sigma=Q/4\pi R^2={7.96\times10^{-6}}\,\mathrm{C/m^2}\) → \(f=3.6\,\mathrm{N/m^2}\). Air presses with 10^5 N/m^2 → it does not burst
+
+## How hard do its halves push?
+- Forces within one half cancel in pairs. Of the pressure, only the parts along the axis add up
+- Sum = pressure × area of the opening: \(F=f\cdot\pi R^2=kQ^2/8R^2\)
+
+## Where is the energy stored?
+1. Squeeze a shell from \(R\) to \(R-dR\), against its pressure: \[dW=\frac{\sigma^2}{2\epsilon_0}\cdot4\pi R^2\,dR\]
+2. Only one thing has changed: the thin region it left now has the field \(E=\sigma/\epsilon_0\)
+3. So the work sits in the new field: \(\frac12\epsilon_0E^2\) × volume
+
+<svg xmlns="http://www.w3.org/2000/svg" width="290" height="150" viewBox="0 0 330 170" role="img" aria-label="A charged shell squeezed from radius R to R minus dR. The only new field is in the thin region between the two radii" font-size="14" fill="var(--ink)"><circle cx="100" cy="84" r="66" fill="var(--move)" fill-opacity="0.22" stroke="var(--kaki)" stroke-width="1.6" stroke-dasharray="5 4"/><circle cx="100" cy="84" r="52" fill="var(--surface)" stroke="var(--kaki)" stroke-width="3"/><path d="M175 84L162.4 84" stroke="var(--plum)" stroke-width="2"/><path d="M156 84L164 80.6L164 87.4Z" fill="var(--plum)"/><path d="M153 31L144.1 39.9" stroke="var(--plum)" stroke-width="2"/><path d="M139.6 44.4L142.9 36.4L147.6 41.1Z" fill="var(--plum)"/><path d="M100 9L100 21.6" stroke="var(--plum)" stroke-width="2"/><path d="M100 28L96.6 20L103.4 20Z" fill="var(--plum)"/><path d="M47 31L55.9 39.9" stroke="var(--plum)" stroke-width="2"/><path d="M60.4 44.4L52.4 41.1L57.1 36.4Z" fill="var(--plum)"/><path d="M25 84L37.6 84" stroke="var(--plum)" stroke-width="2"/><path d="M44 84L36 87.4L36 80.6Z" fill="var(--plum)"/><path d="M47 137L55.9 128.1" stroke="var(--plum)" stroke-width="2"/><path d="M60.4 123.6L57.1 131.6L52.4 126.9Z" fill="var(--plum)"/><path d="M100 159L100 146.4" stroke="var(--plum)" stroke-width="2"/><path d="M100 140L103.4 148L96.6 148Z" fill="var(--plum)"/><path d="M153 137L144.1 128.1" stroke="var(--plum)" stroke-width="2"/><path d="M139.6 123.6L147.6 126.9L142.9 131.6Z" fill="var(--plum)"/><path d="M100 84L141.6 115.2" stroke="var(--ink)" stroke-width="1.2"/><text x="96" y="122" text-anchor="middle" font-size="12.5" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan font-style="italic">R</tspan> − <tspan font-style="italic">dR</tspan></text><text x="100" y="70" fill="var(--muted)" text-anchor="middle"><tspan font-style="italic">E</tspan> = 0</text><text x="192" y="66" fill="var(--move)" font-size="13">new field in this</text><text x="192" y="83" fill="var(--move)" font-size="13">thin region:</text><text x="192" y="102" fill="var(--move)" font-size="14"><tspan font-style="italic">E</tspan> = <tspan font-style="italic">σ</tspan>/<tspan font-style="italic">ε</tspan><tspan dy="0.28em" font-size="75%">0</tspan></text><path d="M188 78L160 82" stroke="var(--move)" stroke-width="1"/><text x="192" y="134" fill="var(--plum)" font-size="13">push inward</text></svg>
+
+!copy \(U=\frac{\epsilon_0}{2}\int_{\text{all space}}E^2\,dV\)
+- Every static field holds \(\frac12\epsilon_0E^2\) per volume, in J/m^3
+
+## How much is in a charged ball?
+Outside :: \(\displaystyle \int_R^\infty\frac{\epsilon_0}{2}\left(\frac{kQ}{r^2}\right)^2\,4\pi r^2\,dr=\frac{kQ^2}{2R}\), all that a thin shell has
+Inside :: \(\displaystyle \int_0^R\frac{\epsilon_0}{2}\left(\frac{kQr}{R^3}\right)^2\,4\pi r^2\,dr=\frac{kQ^2}{10R}\)
+Together :: \(\displaystyle U=\frac{3kQ^2}{5R}\)
+- Second way, shell by shell: \(q=Qr^3/R^3\) is there, the next \(dq=3Qr^2\,dr/R^3\) costs \(kq\,dq/r\): \[U=\int_0^R\frac{3kQ^2}{R^6}\,r^4\,dr=\frac{3kQ^2}{5R}\]
+
+## How far out does it reach?
+- Beyond radius \(r\): \(kQ^2/2r\) → half of a shell's energy lies between \(R\) and \(2R\)
+- Air stands about 3 × 10^6 N/C → a shell of radius 10 cm holds at most 3.3 μC and 0.50 J
+
+## Don't mix up
+- A piece of the shell does not feel \(\sigma/\epsilon_0\): half of that is its own field, and nothing pushes itself
+- A negative shell is pushed outward too: \(\sigma^2\)
+- Not all of a ball's energy is around it: one sixth is inside
+- Energy of the charges and energy of the field are the *same* energy: never add them
+
+!sum A charged layer feels the average of both sides, and every field holds \(\frac12\epsilon_0E^2\) per volume.
+</script></main></div>
+</body>
+</html>

@@ -28,14 +28,20 @@ def layout(smiles):
 
     params = Chem.SmilesParserParams()
     params.removeHs = False
-    mol = Chem.MolFromSmiles(re.sub(r"\[([A-Z][\w′″]*)([+−-]?)(•?)\]", metal, smiles), params)
+    readable = re.sub(r"\[([A-Z][\w′″]*)([+−-]?)(•?)\]", metal, smiles)
+    mol = Chem.MolFromSmiles(readable, params)
     if not mol:
         return None
+    params.sanitize = False
+    written = [int(b.GetBondType()) for b in Chem.MolFromSmiles(readable, params).GetBonds()]
     rdCoordGen.AddCoords(mol)
     lines = Chem.MolToMolBlock(mol).split("\n")
     count, ties = int(lines[3][:3]), int(lines[3][3:6])
     atoms = [[line[31:34].strip(), float(line[:10]), -float(line[10:20]), 0, 0] for line in lines[4:4 + count]]
     bonds = [[int(line[:3]) - 1, int(line[3:6]) - 1, int(line[6:9]), int(line[9:12] or 0)] for line in lines[4 + count:4 + count + ties]]
+    for bond, order in zip(bonds, written):   # a ring such as C1=CC=CC=C1 keeps its double bonds where they are written: RDKit draws all its resonance forms as one
+        if order in (1, 2) and bond[2] in (1, 2):
+            bond[2] = order
     for line in lines:
         for at in range(9, len(line) - 6, 8) if line[:6] in ("M  ISO", "M  CHG", "M  RAD") else ():
             atom, value = atoms[int(line[at:at + 4]) - 1], int(line[at + 4:at + 8])

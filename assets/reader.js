@@ -408,7 +408,7 @@ window.reader = (() => {
   const settings = (...more) => { extras.push(...more); if (editbar.isConnected) return; document.body.append(editbar); };
 
   // ---------- stars, highlights and notes on paragraphs ----------
-  const BLOCKS = '.rcard p, .rcard li, .rcard dd, .rcard figure, .rcard .tablewrap, .rulesbox p, .rulesbox li';
+  const BLOCKS = '.rcard p, .rcard li, .rcard dd, .rcard figure, .rcard .tablewrap, .rulesbox p, .rulesbox li, .sum';
   const tidy = (s) => s.replace(/\s+/g, ' ').trim();
   /** The words by which a paragraph is known. A drawing is known by its description, without the places of its atoms. */
   const wordsOf = (node) => tidy((node.matches('figure') && [...node.querySelectorAll('[data-draw]')].map((d) => d.dataset.draw.replace(/(?:;\s*)?\bat(?:\s+-?[\d.]+(?:,-?[\d.]+)+)+/g, '').replace('{}', '')).join(' ')) || node.textContent || node.querySelector('svg')?.getAttribute('aria-label') || '');

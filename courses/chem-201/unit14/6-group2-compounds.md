@@ -7,7 +7,7 @@
 - **Small anion ({OH-}, {F-}):** the lattice enthalpy, ∝ 1/(r_+ + r_−), changes *much* when the cation grows. It falls faster than the hydration enthalpy: **more soluble** down the group.
 - **Large anion ({SO4^2-}, {CO3^2-}, {CrO4^2-}):** r_− is already large. The lattice hardly notices the cation. But the hydration of the cation falls: **less soluble** down the group.
 
-Salts with *singly* charged anions (except {F-}) dissolve well. Those with *doubly* charged ones do not, because the lattice enthalpy goes with the product of the charges.
+Salts with *singly* charged anions mostly dissolve well (exceptions: {F-}, {Mg(OH)2}). Those with *doubly* charged ones mostly do not (exception: {MgSO4}), because the lattice enthalpy goes with the product of the charges.
 
 ### Worked example: Separate {Mg^2+}, {Ca^2+} and {Ba^2+}
 1. **Add {CrO4^2-}** in weak acid: yellow {BaCrO4} falls out. {CaCrO4} is soluble.

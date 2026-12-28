@@ -5,7 +5,7 @@
 2. **Will the reaction work** on this ring? (No Friedel–Crafts on poor rings or with free {NH2}.)
 3. **Will the reagent destroy something else?** ({HNO3} oxidizes anilines, {KMnO4} eats side chains.)
 
-The simplest case: two groups, one *ortho/para* director and one *meta* director. If they stand *ortho* or *para* to each other, put the **donor first**. If they stand *meta*, put the **acceptor first**.
+The simplest case: two groups, one *ortho/para* director and one *meta* director. If they stand *ortho* or *para* to each other, put the ***ortho/para* director first**. If they stand *meta*, put the ***meta* director first**.
 
 !draw c1ccccc1 ->{1. Br2, FeBr3 / 2. HNO3, H2SO4} O=[N+]([O-])c1ccc(Br)cc1{+ ortho}
 !draw c1ccccc1 ->{1. HNO3, H2SO4 / 2. Br2, FeBr3} O=[N+]([O-])c1cccc(Br)c1

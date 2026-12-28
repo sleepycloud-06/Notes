@@ -1,0 +1,821 @@
+// The Chinese of comp-chem/notebook-unit1-first-calculation.html: a text of the note, and below it its Chinese. See AGENTS.md, “English and Chinese”.
+
+Comp Chem · Notebook · Unit 1
+= Comp Chem · 手写笔记 · 第 1 单元
+
+Unit 1: Your First Calculation
+= 第 1 单元：你的第一个计算
+
+A calculation gives one energy for each shape of a molecule. Chemistry lies in the small differences between such energies, if both sides are treated in the same way.
+= 计算为分子的每一种形状给出一个能量。化学就藏在这些能量的微小差值里，前提是两边用同样的方法处理。
+
+// ---------- What a calculation can tell you ----------
+
+What a calculation can tell you
+= 计算能告诉你什么
+
+energy as a landscape, and four ways to compute it
+= 把能量看成地形，以及计算它的四种办法
+
+What does the energy curve hold?
+= 能量曲线里藏着什么？
+
+Fix the nuclei, let the electrons settle → one energy for each distance
+= 固定原子核，让电子排布到最稳定 → 每个距离对应一个能量
+
+Bottom
+= 最低点
+
+**Bond length**: no force on the atoms there
+= **键长**（bond length）：原子在这里不受力
+
+Depth
+= 深度
+
+**Bond energy**: needed to pull the atoms apart
+= **键能**（bond energy）：把两个原子拉开所需的能量
+
+Steepness
+= 陡度
+
+How fast the atoms vibrate
+= 决定原子振动多快
+
+Energy (kcal/mol)
+= 能量 (kcal/mol)
+
+Distance (Å)
+= 距离 (Å)
+
+And with more atoms?
+= 原子更多时呢？
+
+**Potential energy surface**: a landscape in many dimensions
+= **势能面**（potential energy surface）：高维的地形图
+
+Valley
+= 山谷
+
+Stable molecule
+= 稳定的分子
+
+Lowest pass
+= 最低的山口
+
+Transition state between two valleys
+= 两个山谷之间的过渡态
+
+Program
+= 程序
+
+Tells height and downhill direction at one point, never the whole landscape
+= 只告诉你某一点有多高、哪边是下坡，给不出整张地形图
+
+Transition state
+= 过渡态
+
+Reactant
+= 反应物
+
+Product
+= 产物
+
+How does a question become an energy?
+= 怎样把问题变成能量？
+
+Choose definite structures. Nearly always a **difference** counts, a single energy has no chemical meaning
+= 先选定具体的结构。有意义的几乎都是**差值**，单独一个能量没有化学意义
+
+Question
+= 问题
+
+Calculate
+= 计算
+
+Stabler isomer?
+= 哪个异构体更稳定？
+
+E(A) − E(B), each at its best shape
+= E(A) − E(B)，各取最稳定的形状
+
+Reaction energy?
+= 反应放能吗？
+
+Products − reactants
+= 产物 − 反应物
+
+How fast?
+= 有多快？
+
+Transition state − reactants
+= 过渡态 − 反应物
+
+IR spectrum?
+= 红外光谱？
+
+Rise in energy when atoms move a little
+= 原子稍微移动时能量上升多少
+
+Acid?
+= 是酸吗？
+
+With and without {H+}, in a model of water
+= 有 {H+} 和没有 {H+}，放在水的模型里
+
+Color?
+= 什么颜色？
+
+Ground state → excited state
+= 基态 → 激发态
+
+Binding to a surface?
+= 与表面结合多强？
+
+Together − apart
+= 结合时 − 分开时
+
+Is this C–H bond easy to break?
+= 这根 C–H 键容易断吗？
+
+Optimize R–H and R•, then E(R•) + E(H•) − E(R–H). For two C–H bonds of one molecule, H• cancels
+= 优化 R–H 和 R•，再算 E(R•) + E(H•) − E(R–H)。比较同一分子的两根 C–H 键时，H• 会消掉
+
+Which energies may I compare?
+= 哪些能量可以比较？
+
+Only with the same atoms: inner electrons make most of the total energy
+= 只有原子相同才行：总能量的绝大部分来自内层电子
+
+Ethanol and dimethyl ether, both {C2H6O}: yes. Acetone, {C3H6O}: no
+= 乙醇和二甲醚都是 {C2H6O}：可以。丙酮是 {C3H6O}：不行
+
+Otherwise balance an equation: {NH3} + {H3O+} -> {NH4+} + {H2O}. Negative energy → {NH3} is the stronger base (in gas)
+= 否则要写配平的方程式：{NH3} + {H3O+} -> {NH4+} + {H2O}。能量为负 → {NH3} 的碱性更强（气相）
+
+Which method for which size?
+= 多大的体系用哪种方法？
+
+Family
+= 方法
+
+Electrons
+= 电子
+
+Atoms
+= 原子数
+
+Use
+= 用途
+
+**Force field**
+= **力场**（force field）
+
+None: balls and springs
+= 没有：小球和弹簧
+
+Motion of proteins. Bonds cannot break
+= 蛋白质的运动。键不能断
+
+**Semiempirical method** (xTB)
+= **半经验方法**（semiempirical method），如 xTB
+
+Rough, fitted numbers
+= 粗略，用拟合的参数
+
+Thousands
+= 几千
+
+First structures, searching shapes
+= 初始结构，搜索构象
+
+**DFT**, density functional theory
+= **DFT**，密度泛函理论（density functional theory）
+
+All, good accuracy
+= 全部，精度好
+
+Few hundred
+= 几百
+
+Molecules, solids, surfaces
+= 分子、固体、表面
+
+**Coupled cluster**
+= **耦合簇**（coupled cluster）
+
+Almost exact
+= 几乎精确
+
+Tens
+= 几十
+
+Referee for the others
+= 给其他方法当裁判
+
+Down the table: more accurate, more expensive
+= 表中越往下：越准，也越贵
+
+Enzyme breaks a bond → DFT on a small model of the active site, or DFT and force field combined (**QM/MM**)
+= 酶断开一根键 → 用 DFT 算活性位点的小模型，或把 DFT 和力场结合起来（**QM/MM**）
+
+The program does not find the molecule: it goes from your start to the nearest valley
+= 程序不会替你找到分子：它从你的初始结构下坡，走到最近的山谷
+
+Water −76, methane −40 hartree: says nothing about stability, the atoms differ
+= 水 −76、甲烷 −40 hartree：说明不了稳定性，因为原子不同
+
+Calculated is not exact: ask how large the error is for this kind of problem
+= 算出来的不等于精确的：要问这类问题的误差有多大
+
+Translate the question into energies of structures with the same atoms, then subtract.
+= 把问题翻译成原子相同的结构的能量，然后相减。
+
+// ---------- Energies and their size ----------
+
+Energies and their size
+= 能量和它们的大小
+
+hartree, kcal/mol, and how much a small difference matters
+= hartree、kcal/mol，以及小小的差别有多要紧
+
+How do I convert energies?
+= 能量单位怎么换算？
+
+**Hartree** (Eh): natural unit for electrons, printed by programs
+= **Hartree**（Eh）：描述电子的自然单位，程序输出用它
+
+1 hartree is
+= 1 hartree 等于
+
+Used for
+= 用途
+
+Reactions, barriers
+= 反应、能垒
+
+The same, in SI units
+= 同上，SI 单位
+
+Electrons, solids, colors
+= 电子、固体、颜色
+
+219,475 cm^-1
+= 219,475 cm^-1
+
+Vibrations
+= 振动
+
+Also 1 eV = 23.06 kcal/mol, 1 kcal/mol = 4.184 kJ/mol
+= 另外 1 eV = 23.06 kcal/mol，1 kcal/mol = 4.184 kJ/mol
+
+Light: wavelength = 1240 nm / \(E\), with \(E\) in eV. 400 nm → 3.10 eV = 71.5 kcal/mol, like a weak bond → can start reactions
+= 光：波长 = 1240 nm / \(E\)，\(E\) 用 eV。400 nm → 3.10 eV = 71.5 kcal/mol，相当于一根弱键 → 能引发反应
+
+Keep at least five decimals in hartree: 0.0001 Eh = 0.06 kcal/mol
+= hartree 至少保留五位小数：0.0001 Eh = 0.06 kcal/mol
+
+Bond energy of {H2} with PBE0
+= 用 PBE0 算 {H2} 的键能
+
+2(−0.50104) − (−1.16827) = 0.16619 Eh → 104.3 kcal/mol (measured 109.5)
+= 2(−0.50104) − (−1.16827) = 0.16619 Eh → 104.3 kcal/mol（实测 109.5）
+
+Why do small differences come out right?
+= 差值这么小，为什么还算得准？
+
+Water: −76.4 Eh = 48,000 kcal/mol in total. A hydrogen bond: 5
+= 水的总能量：−76.4 Eh = 48,000 kcal/mol。一个氢键：只有 5
+
+Most of the error sits in the inner electrons, which hardly change in a reaction
+= 误差大多来自内层电子，它们在反应中几乎不变
+
+Almost the same error on both sides → gone in the difference: **error cancellation**
+= 两边误差几乎相同 → 相减就消掉：**误差抵消**（error cancellation）
+
+Needs the same functional, basis set and grid on both sides, if possible the same kinds of bonds
+= 前提：两边的泛函、基组、格点相同，最好键的种类也相同
+
+Hydrogen bond
+= 氢键
+
+Barrier 22: hours
+= 能垒 22：几小时
+
+C–C bond 85
+= C–C 键 85
+
+Water, total
+= 水的总能量
+
+kcal/mol, each mark ten times more
+= kcal/mol，每一格大十倍
+
+Larger basis set for the product only → −45 instead of −8 kcal/mol: it lowers one side alone
+= 只给产物用更大的基组 → 得到 −45，而不是 −8 kcal/mol：只有一边的能量被压低
+
+How much is 1 kcal/mol?
+= 1 kcal/mol 有多大？
+
+Thermal energy \(RT\) = 0.59 kcal/mol at 298 K. Much smaller differences do not matter in a flask, larger ones decide
+= 298 K 时热能 \(RT\) = 0.59 kcal/mol。比它小得多的差别在烧瓶里不重要，比它大的起决定作用
+
+At 298 K: every 1.36 kcal/mol = a factor of 10, in an equilibrium and in a rate
+= 298 K 时：每 1.36 kcal/mol = 10 倍，平衡和速率都一样
+
+**Chemical accuracy**: 1 kcal/mol, the goal, still a factor of 5 in a rate
+= **化学精度**（chemical accuracy）：1 kcal/mol，是计算的目标，换成速率仍差 5 倍
+
+Colder → smaller \(RT\) → more selective: 2.0 kcal/mol gives 97 : 3 at 25 °C, 99.4 : 0.6 at −78 °C
+= 温度低 → \(RT\) 小 → 选择性更好：2.0 kcal/mol 在 25 °C 是 97 : 3，在 −78 °C 是 99.4 : 0.6
+
+How long does a barrier take?
+= 越过能垒要多久？
+
+Half-life at 25 °C: time until half of the molecules have crossed
+= 25 °C 的半衰期：一半分子越过能垒所需的时间
+
+15 kcal/mol: over before you look
+= 15 kcal/mol：还没看清就结束了
+
+30 kcal/mol: does not happen at room temperature
+= 30 kcal/mol：室温下不反应
+
+2.7 kcal/mol lower → 100 times faster
+= 低 2.7 kcal/mol → 快 100 倍
+
+10 ms
+= 10 毫秒
+
+1 minute
+= 1 分钟
+
+3 days
+= 3 天
+
+35 years
+= 35 年
+
+Half-life (log scale)
+= 半衰期（对数坐标）
+
+Barrier (kcal/mol)
+= 能垒 (kcal/mol)
+
+Is 0.5 kcal/mol a real preference?
+= 0.5 kcal/mol 算真正的偏好吗？
+
+Predicted: \(e^{0.5/0.593}=2.3\) → 70 : 30
+= 预测：\(e^{0.5/0.593}=2.3\) → 70 : 30
+
+Typical error 1 to 2 kcal/mol. With 1: anywhere from 1 : 2 to 13 : 1 → both form, which one more is unknown
+= 典型误差 1 到 2 kcal/mol。误差为 1 时就可能是 1 : 2 到 13 : 1 → 两种都生成，哪个更多说不准
+
+−76.3775 and −76.3745 Eh are not the same: 0.003 Eh is almost 2 kcal/mol
+= −76.3775 和 −76.3745 Eh 不一样：0.003 Eh 将近 2 kcal/mol
+
+kcal/mol counts a mole of molecules, eV a single one
+= kcal/mol 说的是一摩尔分子，eV 说的是一个分子
+
+Twice the difference → ratio squared, not doubled
+= 能量差加倍 → 比值变成平方，不是两倍
+
+Same settings on both sides → errors cancel, and every 1.36 kcal/mol means a factor of 10.
+= 两边设置相同 → 误差抵消；每 1.36 kcal/mol 就是 10 倍。
+
+// ---------- What goes into a calculation ----------
+
+What goes into a calculation
+= 计算需要输入什么
+
+five decisions in seven lines
+= 七行里的五个决定
+
+What must the program know?
+= 程序必须知道什么？
+
+The same five decisions in every program
+= 每个程序都要同样的五个决定
+
+One wrong → all results wrong, usually without an error message
+= 一个错了 → 结果全错，而且通常不报错
+
+ORCA: `!` line = recipe and task
+= ORCA：`!` 行 = 配方和任务
+
+Between the stars: charge and multiplicity, then each atom with its position in Å
+= 两个星号之间：先写电荷和多重度，再逐行写原子和坐标（Å）
+
+Atoms, positions
+= 原子、坐标
+
+Energy
+= 能量
+
+Charge, multiplicity
+= 电荷、多重度
+
+Best geometry
+= 最佳几何结构
+
+Functional
+= 泛函
+
+Vibrations, spectra
+= 振动、光谱
+
+Basis set
+= 基组
+
+Orbitals, density
+= 轨道、密度
+
+Task
+= 任务
+
+Charges, dipole
+= 电荷、偶极矩
+
+Water in ORCA:
+= 水，ORCA 写法：
+
+The same in PySCF:
+= 同样的内容，PySCF 写法：
+
+Where do the coordinates come from?
+= 坐标从哪里来？
+
+Drawing
+= 画出来
+
+Avogadro cleans up the shape. For organic molecules
+= 用 Avogadro 整理形状。适合有机分子
+
+Name, SMILES
+= 名称、SMILES
+
+RDKit. For many molecules at once
+= 用 RDKit。适合一次处理很多分子
+
+Crystal
+= 晶体结构
+
+For metal complexes. X-ray puts H about 0.1 Å too close to its neighbor → optimize at least the H
+= 适合金属配合物。X 射线定出的 H 离相邻原子近了约 0.1 Å → 至少要优化 H
+
+Improves a rough structure in seconds
+= 几秒钟改进粗略的结构
+
+Rough is fine, but right molecule, right shape: a chair stays a chair, a wrong stereocenter stays wrong. Look before and after
+= 粗略没关系，但分子和形状要对：椅式还是椅式，画错的手性中心还是错的。开始前、结束后都看一眼
+
+How do I find the multiplicity?
+= 多重度怎么数？
+
+**Charge** → how many electrons. **Multiplicity** → how many are unpaired
+= **电荷**（charge）→ 有多少电子。**多重度**（multiplicity）→ 有多少未成对
+
+A pair ↑↓ cancels, each unpaired electron adds ½ to the total spin \(S\)
+= 一对 ↑↓ 互相抵消，每个未成对电子给总自旋 \(S\) 加 ½
+
+Multiplicity = \(2S+1\) = unpaired electrons + 1
+= 多重度 = \(2S+1\) = 未成对电子数 + 1
+
+Fe<tspan dy="-0.50em" font-size="75%">3+</tspan><tspan dy="0.38em">, high spin</tspan>
+= Fe<tspan dy="-0.50em" font-size="75%">3+</tspan><tspan dy="0.38em">，高自旋</tspan>
+
+Unpaired
+= 未成对
+
+Multiplicity
+= 多重度
+
+Test: even number of electrons → odd multiplicity, odd number → even
+= 检查：电子数为偶 → 多重度为奇，电子数为奇 → 多重度为偶
+
+Does not fit → program stops. Fits but wrong → it calculates another state without a word ({O2} with 1: over 20 kcal/mol too high)
+= 不符合 → 程序停止。符合但选错 → 它不声不响地算另一个态（{O2} 写成 1：高出 20 多 kcal/mol）
+
+Complex from a crystal: count the ions outside. Two {Cl-} → complex +2. Then its d electrons → multiplicity
+= 晶体里的配合物：先数外面的离子，两个 {Cl-} → 配离子 +2；再数金属的 d 电子 → 多重度
+
+Superoxide, {O2-}
+= 超氧离子 {O2-}
+
+16 + 1 = 17 electrons → multiplicity even. Extra one pairs with one of two in π^{∗} → one alone → `* xyz -1 2`
+= 16 + 1 = 17 个电子 → 多重度为偶。多出的电子与 π^{∗} 中两个之一配对 → 剩一个 → `* xyz -1 2`
+
+What does the recipe say?
+= 配方里写了什么？
+
+**Functional** (PBE0): how the electrons avoid each other
+= **泛函**（functional，PBE0）：电子怎样互相避开
+
+**Basis set** (def2-TZVP): how finely the orbitals are drawn
+= **基组**（basis set，def2-TZVP）：轨道描绘得多细
+
+**Dispersion** (D4): weak attraction between distant parts, which most functionals miss
+= **色散**（dispersion，D4）：相距较远的部分之间的弱吸引，多数泛函漏掉了它
+
+**Level of theory** = all together: PBE0-D4/def2-TZVP
+= **理论水平**（level of theory）= 三者合起来：PBE0-D4/def2-TZVP
+
+Good default: `r2SCAN-3c`, functional, basis set and corrections in one word. Fast, reliable for structures
+= 很好的默认选择：`r2SCAN-3c`，一个词包含泛函、基组和校正。速度快，结构可靠
+
+Which task do I ask for?
+= 选哪种任务？
+
+You get
+= 得到什么
+
+Single point
+= 单点能
+
+Nothing, or `SP`
+= 不写，或 `SP`
+
+Energy at this structure
+= 这个结构的能量
+
+Optimization
+= 优化
+
+Nearest valley
+= 最近的山谷
+
+Spectrum, zero-point and free energy
+= 光谱、零点能、自由能
+
+Both
+= 两者都做
+
+Usual start of a project
+= 项目通常的第一步
+
+Organic does not mean charge 0: amino acids, carboxylates, ammonium ions. Check the form at the pH
+= 有机分子的电荷不一定是 0：氨基酸、羧酸根、铵离子。看实验 pH 下的形式
+
+Not every molecule pairs all its electrons: {O2} has multiplicity 3. Radicals and many metals too are not 1
+= 不是所有分子的电子都配对：{O2} 的多重度是 3，自由基和许多金属也不是 1
+
+ORCA wants the multiplicity, `spin` in PySCF is the number of unpaired electrons: `spin=1` is a doublet, not a singlet
+= ORCA 写多重度，PySCF 的 `spin` 写未成对电子数：`spin=1` 是二重态，不是单线态
+
+`Opt` finds the nearest valley. The deepest one needs a search
+= `Opt` 找到最近的山谷，最深的要靠搜索
+
+Atoms, charge and multiplicity, functional, basis set, task: check all five yourself.
+= 原子、电荷与多重度、泛函、基组、任务：这五项都要自己检查。
+
+// ---------- What comes out ----------
+
+What comes out
+= 输出什么
+
+two loops, and how to see that they finished
+= 两层循环，以及怎样看出它们都跑完了
+
+Which two loops run?
+= 哪两层循环在运行？
+
+Inner
+= 内层
+
+**Self-consistent field** (SCF): guess the electrons → field → better orbitals → again, until nothing changes. 8 to 20 rounds
+= **自洽场**（self-consistent field，SCF）：猜电子分布 → 求场 → 更好的轨道 → 再来，直到不变。8 到 20 圈
+
+Why a loop?
+= 为什么要循环？
+
+The field depends on the orbitals one wants to find
+= 场取决于正要求的轨道
+
+Outer
+= 外层
+
+Forces on the atoms = slope of the energy → a small step downhill → SCF again. 5 to 50 steps
+= 原子受的力 = 能量的坡度 → 向下坡走一小步 → 再做 SCF。5 到 50 步
+
+Geometry
+= 几何结构
+
+Forces
+= 力
+
+Step
+= 走一步
+
+Not zero
+= 不为零
+
+Near zero: done
+= 接近零：完成
+
+Did the job work?
+= 任务成功了吗？
+
+Search for
+= 搜索
+
+It tells you
+= 说明什么
+
+Ran to its end, last thing in the file
+= 正常结束，在文件最后
+
+Electrons settled
+= 电子收敛了
+
+Optimization reached a valley
+= 优化到达山谷
+
+Energy in hartree. Take the last one
+= 能量（hartree），取最后一个
+
+Vibrations. Minus sign = imaginary
+= 振动，负号 = 虚频
+
+Free energy at 298 K
+= 298 K 的自由能
+
+Then look at the structure: `water.xyz` in Avogadro
+= 然后看结构：用 Avogadro 打开 `water.xyz`
+
+What if something is missing?
+= 少了什么怎么办？
+
+No last line
+= 没有最后一行
+
+Stopped early (time, disk?) → read the end of the file. Converged parts before it are fine
+= 提前停了（时间、磁盘？）→ 读文件末尾。之前已收敛的部分可以用
+
+No `HURRAY`, energy falls
+= 没有 `HURRAY`，能量还在降
+
+Continue from the last structure, in a new folder
+= 从最后的结构继续，放新文件夹
+
+No `HURRAY`, energy up and down
+= 没有 `HURRAY`，能量忽上忽下
+
+Very flat landscape, or electrons badly described
+= 地形很平，或电子描述得不好
+
+First vibration −45 cm^-1
+= 第一个振动 −45 cm^-1
+
+On a low hill, often a methyl group turned the wrong way → move the atoms along this motion, optimize again
+= 在一个小山包上，常常是甲基转错了方向 → 沿这个振动挪动原子，再优化
+
+What do the orbitals of water show?
+= 水的轨道说明什么？
+
+Ten electrons, two in each orbital
+= 十个电子，每个轨道两个
+
+Lewis structure comes back: two orbitals for O–H bonds (3a_1 is part lone pair), one pure lone pair (1b_1)
+= 又看到 Lewis 结构：两个 O–H 键轨道（3a_1 混有孤对电子）、一个纯孤对电子（1b_1）
+
+**HOMO**: highest occupied orbital, here 1b_1
+= **HOMO**：最高占据轨道，这里是 1b_1
+
+**LUMO**: lowest empty one
+= **LUMO**：最低空轨道
+
+Lone pair, out of plane
+= 孤对电子，垂直于平面
+
+Lone pair, in plane
+= 孤对电子，在平面内
+
+O–H bonds
+= O–H 键
+
+Mostly 2s of O
+= 主要是 O 的 2s
+
+1s of O, far below
+= O 的 1s，低得多
+
+Energy (eV)
+= 能量 (eV)
+
+Finished is not right: the program only did what the input said
+= 跑完不等于正确：程序只是照输入做了
+
+First energy of an optimization = your guess, last = finished structure
+= 优化中第一个能量 = 你的猜测，最后一个 = 优化好的结构
+
+“Negative” frequency = imaginary: the force pushes the atoms away, not back
+= “负”频率 = 虚频：力把原子推开，而不是拉回来
+
+Electrons settle inside, atoms move outside. Check the end, both loops, vibrations and the structure.
+= 内层电子收敛，外层原子移动。检查结尾、两层循环、振动和结构。
+
+// ---------- Lab 1: Water from start to finish ----------
+
+Lab 1: Water from start to finish
+= 实验 1：从头到尾算一个水分子
+
+`lab01_water.py` · less than a minute of computing, one hour of thinking
+= `lab01_water.py` · 计算不到一分钟，思考一小时
+
+What are the four steps?
+= 是哪四步？
+
+Guess: O–H 1.0000 Å, 106.3°, too long
+= 猜一个结构：O–H 1.0000 Å，106.3°，键太长
+
+Energy of the guess: −76.374471 Eh
+= 算猜测结构的能量：−76.374471 Eh
+
+Optimize: −76.377487 Eh
+= 优化：−76.377487 Eh
+
+Vibrations: second derivatives of the energy. \(N\) atoms, not linear → \(3N-6\), here 3
+= 振动：能量的二阶导数。\(N\) 个原子的非线性分子有 \(3N-6\) 个，水有 3 个
+
+Guess 1.89 kcal/mol too high, 3 \(RT\) for 0.04 Å: bonds are stiff → first optimize, always with the same method
+= 猜测高了 1.89 kcal/mol，0.04 Å 就约 3 \(RT\)：键很硬 → 先优化，两个结构用同一方法
+
+How close to the measured molecule?
+= 和实测差多少？
+
+Water
+= 水
+
+PBE0-D4/def2-TZVP
+= PBE0-D4/def2-TZVP
+
+Measured (harmonic)
+= 实测（谐振）
+
+Bend (cm^-1)
+= 弯曲 (cm^-1)
+
+Symmetric stretch
+= 对称伸缩
+
+Asymmetric stretch
+= 不对称伸缩
+
+Dipole (D)
+= 偶极矩 (D)
+
+Structure: a few thousandths of an Å and about 0.5°, typical for DFT
+= 结构：误差千分之几 Å、约 0.5°，DFT 通常如此
+
+Why are the stretches 5% too high?
+= 伸缩振动为什么高 5%？
+
+Program: perfect springs (harmonic)
+= 程序：每根键都是理想弹簧（谐振子，harmonic）
+
+Real bond gets softer when stretched → lower
+= 真实的键拉长时变软 → 波数更低
+
+Measured without this effect (brackets): within 1 or 2%
+= 从实测值中扣除这个效应（括号里）→ 只差 1% 到 2%
+
+Perfect spring
+= 理想弹簧
+
+Real bond
+= 真实的键
+
+Bond length
+= 键长
+
+Why is the dipole 12% too large?
+= 偶极矩为什么大 12%？
+
+Basis set lacks **diffuse functions**, for the thin outer electron cloud
+= 基组缺少**弥散函数**（diffuse functions），它描述外层稀薄的电子云
+
+With them, same functional: 1.86 D → rule out the basis set before blaming the functional
+= 加上之后，同一个泛函得到 1.86 D → 先排除基组，再怪泛函
+
+How much energy at absolute zero?
+= 绝对零度时还有多少能量？
+
+Zero-point energy = (1623 + 3852 + 3960)/2 = 4718 cm^-1 = 0.02150 Eh = 13.49 kcal/mol
+= 零点能 = (1623 + 3852 + 3960)/2 = 4718 cm^-1 = 0.02150 Eh = 13.49 kcal/mol
+
+Does my ORCA work?
+= 我的 ORCA 装好了吗？
+
+`r2SCAN-3c` close to −76.4184 Eh (from Psi4). PBE0-D4 like PySCF, to about 0.0001 Eh
+= `r2SCAN-3c` 接近 −76.4184 Eh（来自 Psi4）。PBE0-D4 与 PySCF 一致，相差约 0.0001 Eh
+
+Compare the same quantity: harmonic with harmonic
+= 比较同一个量：谐振值对谐振值
+
+Right structure does not mean right dipole
+= 结构对，不等于偶极矩也对
+
+{H2S} is not like water: longer, weaker bonds → stretches only near 2700 cm^-1
+= {H2S} 和水不同：键更长、更弱 → 伸缩振动只在 2700 cm^-1 附近
+
+Guess, energy, optimize, vibrations. Then find the source of each error.
+= 猜结构、算能量、优化、算振动，然后找出每个误差的来源。

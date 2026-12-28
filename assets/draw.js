@@ -83,14 +83,15 @@ if (!window.bring && performance.now() > 1e4) location.reload(); // a tab from b
       if (k < 0) k = groups.push({ all, name, single }) - 1;
       return `[${METALS[k]}${charge.replace('−', '-')}]`;
     });
-    const mol = (await rdkit()).get_mol(readable, '{"removeHs":false}');
+    const engine = await rdkit(), mol = engine.get_mol(readable, '{"removeHs":false}');
     if (!mol) fail(`cannot read the structure ${smiles}`);
     mol.set_new_coords(true);
-    const L = mol.get_molblock().split('\n');
-    mol.delete();
+    const L = mol.get_molblock().split('\n'), own = engine.get_mol(readable, '{"removeHs":false,"sanitize":false}'), written = own.get_molblock().split('\n');
+    mol.delete(); own.delete();
     const n = +L[3].slice(0, 3), m = +L[3].slice(3, 6);
     const atoms = L.slice(4, 4 + n).map((l) => [l.slice(31, 34).trim(), +l.slice(0, 10), -l.slice(10, 20), 0, 0]);
     const bonds = L.slice(4 + n, 4 + n + m).map((l) => [+l.slice(0, 3) - 1, +l.slice(3, 6) - 1, +l.slice(6, 9), +l.slice(9, 12) || 0]);
+    bonds.forEach((b, k) => { const order = +written[4 + n + k].slice(6, 9); if (order < 3 && b[2] < 3) b[2] = order; }); // a ring such as C1=CC=CC=C1 keeps its double bonds where they are written: RDKit draws all its resonance forms as one
     for (const l of L) {
       if (l.startsWith('M  ISO')) for (let i = 9; i + 8 <= l.length + 1; i += 8) if (+l.slice(i + 4, i + 8) === 2) atoms[+l.slice(i, i + 4) - 1][0] = 'D'; // deuterium
       const k = { 'M  CHG': 3, 'M  RAD': 4 }[l.slice(0, 6)];
@@ -523,8 +524,9 @@ if (!window.bring && performance.now() > 1e4) location.reload(); // a tab from b
       if (m.like?.mirror && !given) lay(mol, m.like);
     }
     let x = 0;
+    const reacts = curved.length || parts.some((p) => p.sign && p.sign !== '+'); // without any arrow the line is a list of structures, and a plus would say that they react
     for (const m of parts) {
-      if (m.sign === '+') { row.push({ kind: '+', x: x + 5 }); x += 10 + GAP; continue; }
+      if (m.sign === '+') { if (reacts) row.push({ kind: '+', x: x + 5 }); x += 10 + GAP; continue; }
       if (m.sign) {
         const [above, below] = [0, 1].map((k) => (m.inner.split(/\s*\|\s*/)[k] ?? '').split(/\s+\/\s+/).map((s) => s.trim()).filter(Boolean));
         const length = max(48, ...[...above, ...below].map((s) => wide(s) + 16));

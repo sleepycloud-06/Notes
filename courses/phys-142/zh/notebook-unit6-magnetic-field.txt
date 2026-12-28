@@ -1,0 +1,1184 @@
+// The Chinese of phys-142/notebook-unit6-magnetic-field.html: a text of the note, and below it its Chinese. See AGENTS.md, “English and Chinese”.
+
+Phys 142 · Notebook · Purcell chapters 5 and 6
+= Phys 142 · 手写笔记 · Purcell 第 5 和第 6 章
+
+Unit 6: The Magnetic Field
+= 第 6 单元：磁场
+
+A current makes a field \(\mathbf{B}\) that swirls around it, and this field pushes moving charges sideways. It is the electric force between moving charges, seen from another frame.
+= 电流产生绕着它打转的场 \(\mathbf{B}\)，这个场把运动的电荷推向侧面。它其实就是运动电荷之间的电力，只是换了一个参考系来看。
+
+Part 1 · Purcell 5.1–5.9, 6.1, 6.7 and 6.9
+= 第 1 部分 · Purcell 5.1–5.9, 6.1, 6.7 和 6.9
+
+Forces on moving charges
+= 运动电荷受的力
+
+// ---------- The magnetic force ----------
+
+The magnetic force
+= 磁力
+
+Purcell 5.1–5.2 and 6.1 · a push that only moving charges feel
+= Purcell 5.1–5.2 和 6.1 · 只有运动的电荷才感受到的推力
+
+What feels a magnetic field?
+= 什么会感受到磁场？
+
+Oersted, 1820: current on → compass needle turns, though the wire is neutral
+= 奥斯特，1820 年：接通电流 → 指南针转动，虽然导线是中性的
+
+Charge at rest near the wire: nothing. Moving: a force, larger with speed, always perpendicular to the motion
+= 导线旁静止的电荷：没有反应。运动时：受力，速度越大力越大，而且总是垂直于运动方向
+
+**Magnetic field** \(\mathbf{B}\): the one vector at a point that explains the force for every velocity
+= **磁场**（magnetic field）\(\mathbf{B}\)：每一点上的一个矢量，能解释各种速度下的力
+
+**Lorentz force**: \(\mathbf{F}=q\mathbf{E}+q\,\mathbf{v}\times\mathbf{B}\)
+= **洛伦兹力**（Lorentz force）：\(\mathbf{F}=q\mathbf{E}+q\,\mathbf{v}\times\mathbf{B}\)
+
+\(q\): charge, C. \(\mathbf{v}\): its velocity, m/s. \(\mathbf{E}\) acts on every charge, \(\mathbf{B}\) only on moving ones
+= \(q\)：电荷，C。\(\mathbf{v}\)：它的速度，m/s。\(\mathbf{E}\) 作用于所有电荷，\(\mathbf{B}\) 只作用于运动的电荷
+
+turn <tspan font-weight="700">v</tspan> into <tspan font-weight="700">B</tspan>
+= 把 <tspan font-weight="700">v</tspan> 转向 <tspan font-weight="700">B</tspan>
+
+How large is 1 tesla?
+= 1 特斯拉有多大？
+
+**Tesla**: 1 C crossing 1 T at 1 m/s feels 1 N. **Gauss**: \(1\,\mathrm{G}=10^{-4}\,\mathrm{T}\)
+= **特斯拉**（tesla）：1 C 以 1 m/s 垂直穿过 1 T 的场，受力 1 N。**高斯**（gauss）：\(1\,\mathrm{G}=10^{-4}\,\mathrm{T}\)
+
+Earth
+= 地球
+
+Refrigerator magnet
+= 冰箱贴
+
+Motor, MRI
+= 电动机、MRI
+
+Neutron star
+= 中子星
+
+Up to 10^10 T
+= 最高 10^10 T
+
+Which way and how large?
+= 方向朝哪边，有多大？
+
+Size
+= 大小
+
+\(F=qvB\sin\theta\), \(\theta\): angle between \(\mathbf{v}\) and \(\mathbf{B}\). Only the part of \(\mathbf{v}\) across \(\mathbf{B}\) counts
+= \(F=qvB\sin\theta\)，\(\theta\)：\(\mathbf{v}\) 和 \(\mathbf{B}\) 的夹角。\(\mathbf{v}\) 里只有垂直于 \(\mathbf{B}\) 的部分起作用
+
+Direction
+= 方向
+
+Right hand: fingers along \(\mathbf{v}\), curl toward \(\mathbf{B}\) the shorter way → thumb
+= 右手：四指指向 \(\mathbf{v}\)，走较近的一边弯向 \(\mathbf{B}\) → 看拇指
+
+Negative charge
+= 负电荷
+
+The other way
+= 反过来
+
+Order
+= 次序
+
+dots: out of the page
+= 圆点：穿出纸面
+
+the tip of an arrow
+= 箭的尖端
+
+crosses: into the page
+= 叉：穿进纸面
+
+its feathers
+= 箭的尾羽
+
+\((\mathbf{v}\times\mathbf{B})_z=v_xB_y-v_yB_x\), for the others move every letter along \(x\to y\to z\to x\)
+= \((\mathbf{v}\times\mathbf{B})_z=v_xB_y-v_yB_x\)，其他分量把每个字母按 \(x\to y\to z\to x\) 换一位
+
+Proton with \(\mathbf{v}=(2,3,0)\times10^5\,\mathrm{m/s}\) in \(\mathbf{B}=(0,0,0.5)\,\mathrm{T}\)
+= 质子，\(\mathbf{v}=(2,3,0)\times10^5\,\mathrm{m/s}\)，\(\mathbf{B}=(0,0,0.5)\,\mathrm{T}\)
+
+\(\mathbf{v}\times\mathbf{B}=(1.5,-1.0,0)\times10^5\), times \(e\): \(\mathbf{F}=(2.4,-1.6,0)\times10^{-14}\,\mathrm{N}\)
+= \(\mathbf{v}\times\mathbf{B}=(1.5,-1.0,0)\times10^5\)，乘以 \(e\)：\(\mathbf{F}=(2.4,-1.6,0)\times10^{-14}\,\mathrm{N}\)
+
+Check \(\mathbf{F}\perp\mathbf{v}\): \(2.4\cdot2-1.6\cdot3=0\)
+= 检查 \(\mathbf{F}\perp\mathbf{v}\)：\(2.4\cdot2-1.6\cdot3=0\)
+
+How do I measure \(\mathbf{B}\)?
+= 怎样测量 \(\mathbf{B}\)？
+
+Find the direction of \(\mathbf{v}\) without a force → \(\mathbf{B}\) lies along this line
+= 找出不受力的 \(\mathbf{v}\) 方向 → \(\mathbf{B}\) 就在这条直线上
+
+Send the charge across it: \(B=F/qv\), and the right hand tells which way along the line
+= 让电荷垂直穿过这条线：\(B=F/qv\)，再用右手判断是朝线的哪一头
+
+Can it make a charge faster?
+= 它能让电荷变快吗？
+
+Power \(\mathbf{F}\cdot\mathbf{v}=q(\mathbf{v}\times\mathbf{B})\cdot\mathbf{v}=0\) → path bends, speed stays. Only \(\mathbf{E}\) changes the kinetic energy
+= 功率 \(\mathbf{F}\cdot\mathbf{v}=q(\mathbf{v}\times\mathbf{B})\cdot\mathbf{v}=0\) → 路径弯曲，速率不变。只有 \(\mathbf{E}\) 能改变动能
+
+A magnetic force does no work on a charge
+= 磁力对电荷不做功
+
+Fields constant in time → \(\frac12mv^2+q\phi\) stays constant, whatever \(\mathbf{B}\) is
+= 场不随时间变化 → \(\frac12mv^2+q\phi\) 保持不变，不管 \(\mathbf{B}\) 是什么
+
+Proton from rest through 5000 V, then through 0.2 T
+= 质子从静止经过 5000 V，再穿过 0.2 T
+
+\(v=\sqrt{2eV/m}={9.8\times10^{5}}\,\mathrm{m/s}\), and the same when it leaves the field
+= \(v=\sqrt{2eV/m}={9.8\times10^{5}}\,\mathrm{m/s}\)，离开磁场时还是这么快
+
+\(\mathbf{F}\) is perpendicular to \(\mathbf{B}\), not along it as with \(\mathbf{E}\)
+= \(\mathbf{F}\) 垂直于 \(\mathbf{B}\)，不像 \(\mathbf{E}\) 那样沿着场
+
+Moving is not enough: along \(\mathbf{B}\) there is no force
+= 光是运动还不够：沿着 \(\mathbf{B}\) 走就不受力
+
+A motor does work, but the source of the current pays. The magnetic force only passes energy from the charges to the wire
+= 电动机做功，但能量来自电源。磁力只是把能量从电荷转交给导线
+
+Weak field, still a strong push: an electron at 3.0 × 10^6 m/s across the Earth's field feels over 10^12 times its weight
+= 场很弱，推力却不小：3.0 × 10^6 m/s 的电子垂直穿过地磁场，受力超过自身重力的 10^12 倍
+
+\(\mathbf{B}\) pushes only moving charges, sideways, so it bends paths and never changes the speed.
+= \(\mathbf{B}\) 只推运动的电荷，而且是往侧面推，所以只弯曲路径，从不改变快慢。
+
+// ---------- Circles and crossed fields ----------
+
+Circles and crossed fields
+= 圆周和交叉场
+
+Purcell 6.29 and 6.26 · what a charge does in a magnetic field
+= Purcell 6.29 和 6.26 · 电荷在磁场里怎么运动
+
+Why does it run in a circle?
+= 为什么会走圆周？
+
+\(\mathbf{v}\perp\mathbf{B}\): force always at a right angle to the motion → constant speed, circle
+= \(\mathbf{v}\perp\mathbf{B}\)：力始终垂直于运动方向 → 速率不变，走圆周
+
+Magnetic force bends the path: \[qvB=\frac{mv^2}{r}\]
+= 磁力使路径弯曲：\[qvB=\frac{mv^2}{r}\]
+
+One turn takes \(T=2\pi r/v=2\pi m/qB\), and \(v\) drops out
+= 转一圈用时 \(T=2\pi r/v=2\pi m/qB\)，\(v\) 消掉了
+
+\(r=\frac{mv}{qB}\), **cyclotron frequency** \(\omega=\frac{2\pi}{T}=\frac{qB}{m}\)
+= \(r=\frac{mv}{qB}\)，**回旋频率**（cyclotron frequency）\(\omega=\frac{2\pi}{T}=\frac{qB}{m}\)
+
+\(m\): mass, kg. \(r\): radius, m. \(\omega\): rad/s
+= \(m\)：质量，kg。\(r\)：半径，m。\(\omega\)：rad/s
+
+<tspan font-weight="700">B</tspan> into
+= <tspan font-weight="700">B</tspan> 穿进
+
+the page
+= 纸面
+
+Fast → large circle, slow → small one, same time for one turn
+= 快 → 大圈，慢 → 小圈，转一圈的时间相同
+
+So a cyclotron can push at every half turn with one fixed frequency
+= 所以回旋加速器用一个固定的频率，就能每半圈推一把
+
+Same kinetic energy \(K\): \(r=\sqrt{2mK}/qB\) → proton and alpha particle (\(4m\), \(2q\)) get equal circles
+= 动能 \(K\) 相同：\(r=\sqrt{2mK}/qB\) → 质子和 α 粒子（\(4m\)，\(2q\)）的圆一样大
+
+Electron after 100 V, in 1.0 mT
+= 经过 100 V 的电子，在 1.0 mT 中
+
+\(v={5.9\times10^{6}}\,\mathrm{m/s}\) → \(r=0.034\,\mathrm{m}\), \(T={3.6\times10^{-8}}\,\mathrm{s}\). Energy × 100 → \(r\) × 10, same \(T\)
+= \(v={5.9\times10^{6}}\,\mathrm{m/s}\) → \(r=0.034\,\mathrm{m}\)，\(T={3.6\times10^{-8}}\,\mathrm{s}\)。能量 × 100 → \(r\) × 10，\(T\) 不变
+
+What if it also moves along \(\mathbf{B}\)?
+= 如果还沿着 \(\mathbf{B}\) 运动呢？
+
+Across, \(v_\perp\)
+= 垂直部分 \(v_\perp\)
+
+Circle, \(r=mv_\perp/qB\)
+= 圆周，\(r=mv_\perp/qB\)
+
+Along, \(v_\parallel\)
+= 平行部分 \(v_\parallel\)
+
+No force → goes on, \(v_\parallel T\) per turn
+= 不受力 → 匀速前进，每圈 \(v_\parallel T\)
+
+Together
+= 合起来
+
+**Helix** around a field line
+= 绕着磁感线的**螺旋线**（helix）
+
+Particles from the sun follow the Earth's lines to the poles and make the air glow: aurora
+= 来自太阳的粒子沿地磁场的磁感线走到两极，使空气发光：极光
+
+one turn
+= 一圈
+
+Electron, 1.0 × 10^7 m/s at 45° to 5.0 × 10^-5 T
+= 电子，1.0 × 10^7 m/s，与 5.0 × 10^-5 T 成 45°
+
+\(v_\perp=v_\parallel={7.1\times10^{6}}\,\mathrm{m/s}\) → \(r=0.80\,\mathrm{m}\), 5.1 m forward per turn
+= \(v_\perp=v_\parallel={7.1\times10^{6}}\,\mathrm{m/s}\) → \(r=0.80\,\mathrm{m}\)，每圈前进 5.1 m
+
+How do I select one speed?
+= 怎样选出一种速度？
+
+Crossed \(\mathbf{E}\) and \(\mathbf{B}\): \(qE\) is the same for all, \(qvB\) grows with \(v\) → they cancel at one speed
+= \(\mathbf{E}\) 和 \(\mathbf{B}\) 交叉：\(qE\) 对所有速度都一样，\(qvB\) 随 \(v\) 增大 → 只在一个速度下抵消
+
+Straight on if \(v=\frac EB\), for any \(q\) and \(m\)
+= 直行的条件：\(v=\frac EB\)，与 \(q\) 和 \(m\) 无关
+
+Faster: bent toward the magnetic side. Slower: toward the electric side. A slit lets only \(E/B\) out
+= 更快：偏向磁力一侧。更慢：偏向电力一侧。狭缝只放 \(E/B\) 出去
+
+Backward through it: \(q\mathbf{v}\times\mathbf{B}\) turns over, \(q\mathbf{E}\) does not → no speed passes
+= 反着穿过：\(q\mathbf{v}\times\mathbf{B}\) 反向，\(q\mathbf{E}\) 不变 → 没有速度能通过
+
+straight on only if <tspan font-style="italic">v</tspan> = <tspan font-style="italic">E</tspan>/<tspan font-style="italic">B</tspan>
+= 只有 <tspan font-style="italic">v</tspan> = <tspan font-style="italic">E</tspan>/<tspan font-style="italic">B</tspan> 时才直行
+
+How do I sort by mass?
+= 怎样按质量分开？
+
+**Mass spectrometer**: ions of one speed enter a field without \(\mathbf{E}\) → \(r=mv/qB\), heavier = larger circle
+= **质谱仪**（mass spectrometer）：同一速度的离子进入没有 \(\mathbf{E}\) 的磁场 → \(r=mv/qB\)，越重圆越大
+
+They land one diameter, \(2r\), from the entrance
+= 落点离入口一个直径 \(2r\)
+
+Light
+= 轻
+
+Heavy
+= 重
+
+Ions, speed <tspan font-style="italic">v</tspan>
+= 离子，速度 <tspan font-style="italic">v</tspan>
+
+<tspan font-weight="700">B</tspan> out
+= <tspan font-weight="700">B</tspan> 穿出
+
+{Cl+} with 35 u and 37 u, 1.0 × 10^5 m/s, 0.50 T
+= {Cl+}，35 u 和 37 u，1.0 × 10^5 m/s，0.50 T
+
+\(1\,\mathrm{u}={1.66\times10^{-27}}\,\mathrm{kg}\) → \(r\) = 7.3 and 7.7 cm, landing 0.83 cm apart
+= \(1\,\mathrm{u}={1.66\times10^{-27}}\,\mathrm{kg}\) → \(r\) = 7.3 和 7.7 cm，落点相距 0.83 cm
+
+Released at rest in crossed fields?
+= 在交叉场中从静止释放？
+
+Write \(\mathbf{v}=\mathbf{v}_d+\mathbf{w}\), with \(v_d=E/B\) perpendicular to both fields → its magnetic force cancels \(q\mathbf{E}\)
+= 写成 \(\mathbf{v}=\mathbf{v}_d+\mathbf{w}\)，\(v_d=E/B\) 垂直于两个场 → 它的磁力抵消 \(q\mathbf{E}\)
+
+Left for \(\mathbf{w}\): only \(\mathbf{B}\) → a circle. At the start \(\mathbf{v}=0\) → \(\mathbf{w}=-\mathbf{v}_d\), so its speed is \(E/B\)
+= \(\mathbf{w}\) 只受 \(\mathbf{B}\) 作用 → 圆周运动。开始时 \(\mathbf{v}=0\) → \(\mathbf{w}=-\mathbf{v}_d\)，所以速率是 \(E/B\)
+
+Together: arches of height \(2r=2mE/qB^2\), drifting sideways at \(E/B\), for any \(q\) and \(m\)
+= 合起来：高 \(2r=2mE/qB^2\) 的一排拱形，以 \(E/B\) 向侧面漂移，与 \(q\) 和 \(m\) 无关
+
+drift <tspan font-style="italic">E</tspan>/<tspan font-style="italic">B</tspan>
+= 漂移 <tspan font-style="italic">E</tspan>/<tspan font-style="italic">B</tspan>
+
+Faster does not mean less time per turn: the circle grows by the same factor
+= 更快不等于转一圈更省时：圆也按同样的倍数变大
+
+The filter sorts by speed, not mass. The second field sorts by mass
+= 速度选择器按速度分，不按质量分。第二个场才按质量分
+
+No spiral inward: a smaller circle needs a smaller speed, and the speed stays
+= 不会向里盘旋：圆要变小，速率得变小，而速率不变
+
+Crossed fields: in the long run no motion along \(\mathbf{E}\), but a drift across both
+= 交叉场：长时间看不沿 \(\mathbf{E}\) 走，而是垂直于两个场漂移
+
+Across \(\mathbf{B}\) a charge circles, always at \(\omega=qB/m\). With \(\mathbf{E}\) added, only \(v=E/B\) goes straight.
+= 垂直于 \(\mathbf{B}\) 时电荷做圆周运动，总是 \(\omega=qB/m\)。再加上 \(\mathbf{E}\)，只有 \(v=E/B\) 能直行。
+
+// ---------- Forces on wires ----------
+
+Forces on wires
+= 导线受的力
+
+Purcell 6.1 and 6.9 · many small pushes, one large one
+= Purcell 6.1 和 6.9 · 许多小推力，合成一个大推力
+
+Why is a wire pushed?
+= 导线为什么受力？
+
+Every carrier is pushed sideways but cannot leave → pushes the wire along
+= 每个载流子都被推向侧面，却出不去 → 带着导线一起走
+
+Piece \(dl\), cross-section \(A\): moving charge \(nqA\,dl\) (\(n\): carriers per volume)
+= 一小段 \(dl\)，截面积 \(A\)：运动的电荷 \(nqA\,dl\)（\(n\)：单位体积的载流子数）
+
+Force on it: \(d\mathbf{F}=(nqA\,dl)\,\mathbf{u}\times\mathbf{B}\) (\(\mathbf{u}\): drift velocity)
+= 它受的力：\(d\mathbf{F}=(nqA\,dl)\,\mathbf{u}\times\mathbf{B}\)（\(\mathbf{u}\)：漂移速度）
+
+\(I=nquA\), and \(d\mathbf{l}\) points along the current:
+= \(I=nquA\)，\(d\mathbf{l}\) 沿电流方向：
+
+\(d\mathbf{F}=I\,d\mathbf{l}\times\mathbf{B}\), straight wire: \(\mathbf{F}=I\,\mathbf{L}\times\mathbf{B}\)
+= \(d\mathbf{F}=I\,d\mathbf{l}\times\mathbf{B}\)，直导线：\(\mathbf{F}=I\,\mathbf{L}\times\mathbf{B}\)
+
+<tspan font-weight="700">B</tspan> into the page
+= <tspan font-weight="700">B</tspan> 穿进纸面
+
+Perpendicular: \(F=ILB\), 1 A · 1 m · 1 T = 1 N. Speed and sign of the carriers drop out
+= 垂直时：\(F=ILB\)，1 A · 1 m · 1 T = 1 N。载流子的速度和正负都消掉了
+
+Which current lifts 1 m of copper wire (8.9 g) in 0.50 T?
+= 0.50 T 中，多大的电流能托起 1 m 铜线（8.9 g）？
+
+\(ILB=mg\) → \(I=0.17\,\mathrm{A}\), in the direction that gives an upward force
+= \(ILB=mg\) → \(I=0.17\,\mathrm{A}\)，方向要使力向上
+
+Does the shape of the wire matter?
+= 导线的形状重要吗？
+
+Uniform field → \(\mathbf{B}\) comes out of the sum: \(\mathbf{F}=I\left(\int d\mathbf{l}\right)\times\mathbf{B}\)
+= 匀强磁场 → \(\mathbf{B}\) 可以提到积分外：\(\mathbf{F}=I\left(\int d\mathbf{l}\right)\times\mathbf{B}\)
+
+All steps added = straight arrow \(\mathbf{L}\) from start to end, whatever the way between
+= 所有小段加起来 = 从起点到终点的直线箭头 \(\mathbf{L}\)，中间怎么走都行
+
+Uniform \(\mathbf{B}\): \(\mathbf{F}=I\,\mathbf{L}\times\mathbf{B}\), closed loop: \(\mathbf{F}=0\)
+= \(\mathbf{B}\) 均匀时：\(\mathbf{F}=I\,\mathbf{L}\times\mathbf{B}\)，闭合回路：\(\mathbf{F}=0\)
+
+A loop can still be turned (Unit 7)
+= 回路仍然可以被转动（第 7 单元）
+
+<tspan font-weight="700">L</tspan> from a to b
+= <tspan font-weight="700">L</tspan>，从 a 到 b
+
+Loop on a balance, lower part in the field: vertical sides cancel, lower side (width \(w\)) shifts the reading by \(F\) → \(B=F/Iw\)
+= 线框挂在天平上，只有下部在磁场里：两条竖直边的力抵消，下边（宽 \(w\)）使读数改变 \(F\) → \(B=F/Iw\)
+
+Half circle of radius \(R\), field perpendicular to its plane
+= 半径 \(R\) 的半圆，场垂直于它所在的平面
+
+\(L=2R\) → \(F=2IRB\). The sum agrees: \(\int_0^\pi IBR\sin\theta\,d\theta=2IRB\)
+= \(L=2R\) → \(F=2IRB\)。逐段相加也一样：\(\int_0^\pi IBR\sin\theta\,d\theta=2IRB\)
+
+What is the Hall effect?
+= 什么是霍尔效应？
+
+Carriers in a strip are pushed to one edge, which gets charged
+= 金属条里的载流子被推向一边，这一边带上电
+
+A field \(\mathbf{E}_H\) grows across the strip, until \(eE_H=euB\) → the others run straight on
+= 横向的场 \(\mathbf{E}_H\) 逐渐增强，直到 \(eE_H=euB\) → 后面的载流子直着走
+
+\(\mathbf{E}_H\) also pulls the ions, in the direction of the magnetic push → so the force reaches the metal
+= \(\mathbf{E}_H\) 也拉离子，方向与磁场的推力相同 → 力就这样传给金属
+
+Voltage \(V_H=E_Hw=uBw\), with \(I=nqu\,wt\) (\(w\): width, \(t\): thickness of the strip)
+= 电压 \(V_H=E_Hw=uBw\)，而 \(I=nqu\,wt\)（\(w\)：宽度，\(t\)：厚度）
+
+**Hall effect**: \(E_H=uB\), \(V_H=\frac{IB}{nqt}\)
+= **霍尔效应**（Hall effect）：\(E_H=uB\)，\(V_H=\frac{IB}{nqt}\)
+
+Hall voltage <tspan font-style="italic">V</tspan><tspan dy="0.28em" font-size="75%">H</tspan>
+= 霍尔电压 <tspan font-style="italic">V</tspan><tspan dy="0.28em" font-size="75%">H</tspan>
+
+What does the Hall voltage tell?
+= 霍尔电压告诉我们什么？
+
+Number
+= 数量
+
+\(n=IB/qtV_H\): few carriers → large voltage
+= \(n=IB/qtV_H\)：载流子少 → 电压大
+
+Sign
+= 正负
+
+For the same \(I\), + and − go to the *same* edge → its sign is theirs. Resistance cannot show this
+= \(I\) 相同时，正的和负的都被推到同一边 → 这一边的正负就是载流子的正负。电阻看不出这一点
+
+Copper, 0.10 mm thick, 10 A, 1.0 T
+= 铜，厚 0.10 mm，10 A，1.0 T
+
+\(n={8\times10^{28}}\) per m^3 → \(V_H={7.8\times10^{-6}}\,\mathrm{V}\). Semiconductor: perhaps a million times fewer carriers → easy to measure, used as field sensor
+= 每 m^3 \(n={8\times10^{28}}\) 个 → \(V_H={7.8\times10^{-6}}\,\mathrm{V}\)。半导体：载流子可能少一百万倍 → 容易测量，用来测磁场
+
+Positive carriers exist: missing electrons in a semiconductor = **holes**
+= 正的载流子确实存在：半导体里缺失的电子 = **空穴**（hole）
+
+Who pays when a rod speeds up?
+= 导体棒加速，谁出能量？
+
+Rod on rails (distance \(w\)), \(F=IwB\) → it gains kinetic energy, though \(\mathbf{B}\) does no work
+= 导轨（间距 \(w\)）上的棒，\(F=IwB\) → 动能增加，虽然 \(\mathbf{B}\) 不做功
+
+The current source: a moving rod needs extra voltage (Unit 8), and this extra power = what the rod gains
+= 电流源：棒一动就需要额外的电压（第 8 单元），这份额外的功率 = 棒得到的功率
+
+The force on the wire needs only \(I\). The sign of the carriers shows only in \(V_H\)
+= 导线受的力只看 \(I\)。载流子的正负只在 \(V_H\) 里显出来
+
+Closed loop: no *net* force, and only in a uniform field. Each side still feels one
+= 闭合回路：没有净力，而且只限匀强磁场。每条边仍然受力
+
+Force on a wire: never along it, always perpendicular
+= 导线受的力：从不沿着导线，总是垂直
+
+\(\mathbf{E}_H\) points across the strip. The field that drives the current points along it
+= \(\mathbf{E}_H\) 横跨金属条。驱动电流的场沿着金属条
+
+The pushes on all carriers add up to \(I\,\mathbf{L}\times\mathbf{B}\), and the Hall voltage shows who carries the current.
+= 所有载流子受的推力加起来是 \(I\,\mathbf{L}\times\mathbf{B}\)，霍尔电压则告诉我们是谁在携带电流。
+
+// ---------- Where magnetism comes from ----------
+
+Where magnetism comes from
+= 磁从哪里来
+
+Purcell 5.4–5.9 and 6.7 · an electric force, seen from another frame
+= Purcell 5.4–5.9 和 6.7 · 从另一个参考系看到的电力
+
+Which facts from relativity do I need?
+= 需要相对论的哪些事实？
+
+Puzzle: move along with the charge → it is at rest, so it feels only \(\mathbf{E}\). But where is an \(\mathbf{E}\)?
+= 疑问：跟着电荷一起运动 → 它静止，只能感受到 \(\mathbf{E}\)。可是 \(\mathbf{E}\) 从哪来？
+
+**Charge does not depend on speed**: atoms are exactly neutral, though electrons move faster than protons
+= **电荷量与速度无关**：原子完全中性，虽然电子比质子跑得快得多
+
+**Moving things are shorter** along their motion, \(1/\gamma\) of the length → a moving row of charges is denser, \(\lambda=\gamma\lambda_0\)
+= **运动的物体沿运动方向变短**，长度变为 \(1/\gamma\) → 运动的一排电荷更密，\(\lambda=\gamma\lambda_0\)
+
+**Sideways force is largest in the particle's own frame**: \(F'\) there, \(F=F'/\gamma\) for others
+= **横向力在粒子自己的参考系里最大**：那里是 \(F'\)，别人测得 \(F=F'/\gamma\)
+
+\(\gamma=\frac{1}{\sqrt{1-v^2/c^2}}\) (\(c\): speed of light, \(\lambda\): charge per length, C/m)
+= \(\gamma=\frac{1}{\sqrt{1-v^2/c^2}}\)（\(c\)：光速，\(\lambda\)：单位长度的电荷，C/m）
+
+at rest: <tspan font-style="italic">λ</tspan><tspan dy="0.28em" font-size="75%">0</tspan>
+= 静止：<tspan font-style="italic">λ</tspan><tspan dy="0.28em" font-size="75%">0</tspan>
+
+moving: <tspan font-style="italic">γλ</tspan><tspan dy="0.28em" font-size="75%">0</tspan><tspan dy="-0.21em">, denser</tspan>
+= 运动：<tspan font-style="italic">γλ</tspan><tspan dy="0.28em" font-size="75%">0</tspan><tspan dy="-0.21em">，更密</tspan>
+
+\(v=0.6c\) → \(\gamma=1.25\). Electrons in a wire, below 1 mm/s: \(\gamma-1\approx v^2/2c^2={6\times10^{-24}}\)
+= \(v=0.6c\) → \(\gamma=1.25\)。导线中的电子，不到 1 mm/s：\(\gamma-1\approx v^2/2c^2={6\times10^{-24}}\)
+
+What does the moving charge see?
+= 运动的电荷看到什么？
+
+Lab: ions \(+\lambda\) at rest, electrons \(-\lambda\) move right at \(v\) → neutral. \(q\) moves right at \(v\) too
+= 实验室：离子 \(+\lambda\) 静止，电子 \(-\lambda\) 以 \(v\) 向右 → 中性。\(q\) 也以 \(v\) 向右
+
+Frame of \(q\): electrons at rest, ions run backward at \(v\)
+= \(q\) 的参考系：电子静止，离子以 \(v\) 向后跑
+
+Ions move now → denser, \(\gamma\lambda\). Electrons moved before → less dense now, \(\lambda/\gamma\)
+= 离子现在运动 → 更密，\(\gamma\lambda\)。电子原来在运动 → 现在更稀，\(\lambda/\gamma\)
+
+So the wire is **positive**: \(\gamma\lambda-\lambda/\gamma=\gamma\lambda v^2/c^2\)
+= 所以导线带**正电**：\(\gamma\lambda-\lambda/\gamma=\gamma\lambda v^2/c^2\)
+
+Field of a line charge pushes \(q\) away: \[E'=\frac{1}{2\pi\epsilon_0r}\,\gamma\lambda\,\frac{v^2}{c^2}\]
+= 线电荷的场把 \(q\) 推开：\[E'=\frac{1}{2\pi\epsilon_0r}\,\gamma\lambda\,\frac{v^2}{c^2}\]
+
+Back to the lab, \(F=qE'/\gamma\) and \(I=\lambda v\): \[F=qv\,\frac{I}{2\pi\epsilon_0c^2r}\] Compare \(F=qvB\) → the fraction is \(B\)
+= 回到实验室，\(F=qE'/\gamma\)，\(I=\lambda v\)：\[F=qv\,\frac{I}{2\pi\epsilon_0c^2r}\] 与 \(F=qvB\) 比较 → 分式就是 \(B\)
+
+lab: wire neutral,
+= 实验室：导线中性，
+
+<tspan font-style="italic">q</tspan> moves
+= <tspan font-style="italic">q</tspan> 在运动
+
+frame of <tspan font-style="italic">q</tspan>: at rest,
+= <tspan font-style="italic">q</tspan> 的参考系：它静止，
+
+wire positive
+= 导线带正电
+
+Also true when \(q\) and the electrons have different speeds. \(q>0\) moving *along* \(I\): the wire looks negative → pulls \(q\) in
+= \(q\) 和电子速度不同时也成立。\(q>0\) 顺着 \(I\) 运动：导线看起来带负电 → 把 \(q\) 拉过去
+
+How strong is the field of a wire?
+= 导线的磁场有多强？
+
+Long straight wire: \(B=\frac{\mu_0I}{2\pi r}\), \(\mu_0=\frac{1}{\epsilon_0c^2}=4\pi\times10^{-7}\,\mathrm{T{\cdot}m/A}\)
+= 长直导线：\(B=\frac{\mu_0I}{2\pi r}\)，\(\mu_0=\frac{1}{\epsilon_0c^2}=4\pi\times10^{-7}\,\mathrm{T{\cdot}m/A}\)
+
+\(r\): distance from the wire. Runs in circles: right thumb along \(I\), fingers curl along \(\mathbf{B}\)
+= \(r\)：到导线的距离。磁场绕圈走：右手拇指沿 \(I\)，四指弯曲的方向就是 \(\mathbf{B}\)
+
+5.0 A at 10 cm: \(({2\times10^{-7}})(5.0)/0.10={1.0\times10^{-5}}\,\mathrm{T}\), a fifth of the Earth's field
+= 5.0 A，相距 10 cm：\(({2\times10^{-7}})(5.0)/0.10={1.0\times10^{-5}}\,\mathrm{T}\)，地磁场的五分之一
+
+Why do we notice such a tiny effect?
+= 这么小的效应为什么看得见？
+
+\(v^2/c^2\le10^{-23}\), but the charge is huge: 13,000 C of free electrons in 1 m of copper (1 mm^2)
+= \(v^2/c^2\le10^{-23}\)，但电荷极多：1 m 铜线（1 mm^2）里有 13,000 C 自由电子
+
+Ions cancel the electric force *completely* → only the relativistic part is left: magnetism
+= 离子把电力完全抵消 → 只剩下相对论的那一点：磁
+
+This wire with 5.2 A, seen from \(q\): only one extra \(e\) on 7 m
+= 这根导线通过 5.2 A 时，在 \(q\) 看来：每 7 m 只多出一个 \(e\)
+
+How do two wires push each other?
+= 两根导线怎样互相作用？
+
+Wire 1 makes \(B=\mu_0I_1/2\pi r\) at wire 2
+= 导线 1 在导线 2 处产生 \(B=\mu_0I_1/2\pi r\)
+
+Wire 2 feels \(I_2LB\). Right hand → same direction attracts, opposite repels
+= 导线 2 受力 \(I_2LB\)。用右手 → 同向相吸，反向相斥
+
+10 A each, 1.0 cm apart: 2.0 × 10^-3 N on 1 m. Short circuit, 10,000 A: 2000 N, the cables jump apart
+= 各 10 A，相距 1.0 cm：1 m 上 2.0 × 10^-3 N。短路时 10,000 A：2000 N，电缆弹开
+
+Three in a row, same \(I\): middle one 0, outer ones pulled inward, \(3\mu_0I^2/4\pi d\) per length (\(d\): between neighbors)
+= 三根并排，\(I\) 相同：中间的为 0，外侧的被拉向里，单位长度 \(3\mu_0I^2/4\pi d\)（\(d\)：相邻间距）
+
+same direction:
+= 方向相同：
+
+they attract
+= 互相吸引
+
+opposite direction:
+= 方向相反：
+
+they repel
+= 互相排斥
+
+How do the fields change with the frame?
+= 换参考系时场怎样变？
+
+\(\mathbf{E}\) and \(\mathbf{B}\): two parts of one field. Who looks decides the split
+= \(\mathbf{E}\) 和 \(\mathbf{B}\)：同一个场的两部分。怎么划分，取决于谁在看
+
+Observer with \(v\ll c\): \(\mathbf{E}'=\mathbf{E}+\mathbf{v}\times\mathbf{B}\), \(\mathbf{B}'=\mathbf{B}-\frac{1}{c^2}\,\mathbf{v}\times\mathbf{E}\)
+= 观察者 \(v\ll c\)：\(\mathbf{E}'=\mathbf{E}+\mathbf{v}\times\mathbf{B}\)，\(\mathbf{B}'=\mathbf{B}-\frac{1}{c^2}\,\mathbf{v}\times\mathbf{E}\)
+
+Check, \(\mathbf{E}=0\) in the lab: a charge in its own frame feels \(q\mathbf{E}'=q\mathbf{v}\times\mathbf{B}\)
+= 检查，实验室里 \(\mathbf{E}=0\)：电荷在自己的参考系里受力 \(q\mathbf{E}'=q\mathbf{v}\times\mathbf{B}\)
+
+Near \(c\): the parts perpendicular to \(\mathbf{v}\) get an extra \(\gamma\)
+= 接近 \(c\) 时：垂直于 \(\mathbf{v}\) 的分量再乘 \(\gamma\)
+
+Two protons side by side at speed \(v\)
+= 两个质子以速率 \(v\) 并排飞行
+
+\(B=vE/c^2\) → they repel with \(eE\), attract with \(eE\,v^2/c^2\). At 0.1\(c\): 1%, a small correction
+= \(B=vE/c^2\) → 以 \(eE\) 相斥，以 \(eE\,v^2/c^2\) 相吸。0.1\(c\) 时：1%，只是小修正
+
+The wire is charged only for the *moving* charge. In the lab it is neutral, and a charge at rest feels nothing
+= 只有在运动的电荷看来，导线才带电。在实验室里它是中性的，静止的电荷不受力
+
+Denser is not more: the number of charges stays
+= 更密不等于更多：电荷的个数不变
+
+Relativity is not only for high speeds: every motor runs on it, below 1 mm/s
+= 相对论不只在高速时才有用：每台电动机都靠它，而漂移速度不到 1 mm/s
+
+Equal charges repel, equal currents attract: the wires are neutral
+= 同种电荷相斥，同向电流相吸：导线是中性的
+
+Magnetism is the relativistic part of the electric force, visible because the charges in a wire cancel exactly.
+= 磁力是电力中的相对论部分，因为导线里的正负电荷恰好抵消，我们才看得见它。
+
+Part 2 · Purcell 6.2–6.6
+= 第 2 部分 · Purcell 6.2–6.6
+
+The fields of currents
+= 电流的场
+
+// ---------- Ampère's law ----------
+
+Ampère's law
+= 安培定律
+
+Purcell 6.2 · Schey chapter III · walk around a current and add up the field
+= Purcell 6.2 · Schey 第 III 章 · 绕电流走一圈，把场加起来
+
+What do I get going around a wire?
+= 绕导线走一圈得到什么？
+
+Circle: \(\frac{\mu_0I}{2\pi r}\cdot2\pi r=\mu_0I\). Farther out: longer way, weaker field → same product
+= 圆：\(\frac{\mu_0I}{2\pi r}\cdot2\pi r=\mu_0I\)。越远：路越长，场越弱 → 乘积不变
+
+Any path = arcs + steps in and out. Steps \(\perp\mathbf{B}\) → 0, an arc counts only its angle
+= 任何路径 = 圆弧 + 向里、向外的小步。小步 \(\perp\mathbf{B}\) → 0，圆弧只看张角
+
+Once around → \(\mu_0I\). Wire not enclosed → net angle 0 → 0
+= 绕一圈 → \(\mu_0I\)。没包住导线 → 净角度 0 → 0
+
+**Ampère's law**: \(\oint\mathbf{B}\cdot d\mathbf{l}=\mu_0I_{\text{enclosed}}\)
+= **安培定律**（Ampère's law）：\(\oint\mathbf{B}\cdot d\mathbf{l}=\mu_0I_{\text{包住}}\)
+
+Sign: right fingers along the walk → currents along the thumb are plus. Several wires: add their currents
+= 正负号：右手四指沿行走方向 → 沿拇指方向的电流为正。有几根导线：电流相加
+
+Shown here for straight wires. For every steady current: a law of nature, from experiment
+= 这里只对直导线证明了。对所有稳恒电流都成立：这是由实验确认的自然定律
+
+1: around the wire,
+= 1：绕着导线，
+
+2: beside it, zero.
+= 2：在旁边，为零。
+
+The two arcs
+= 两段圆弧
+
+cancel.
+= 互相抵消。
+
+Walk counterclockwise, 3 A out and 5 A in enclosed, 2 A out outside
+= 逆时针走，包住 3 A 穿出和 5 A 穿进，圈外有 2 A 穿出
+
+\(\oint\mathbf{B}\cdot d\mathbf{l}=\mu_0(3-5)=-{2.5\times10^{-6}}\,\mathrm{T{\cdot}m}\). The 2 A change \(\mathbf{B}\) along the path, but not the sum
+= \(\oint\mathbf{B}\cdot d\mathbf{l}=\mu_0(3-5)=-{2.5\times10^{-6}}\,\mathrm{T{\cdot}m}\)。那 2 A 改变路上的 \(\mathbf{B}\)，但不改变总和
+
+How do I find \(\mathbf{B}\) with it?
+= 怎样用它求 \(\mathbf{B}\)？
+
+Symmetry: direction of \(\mathbf{B}\), and what it depends on
+= 对称性：\(\mathbf{B}\) 的方向，以及它取决于什么
+
+Loop: \(B\) constant and along it, or \(\mathbf{B}\) perpendicular to it
+= 回路：\(B\) 在上面不变且沿着它，或 \(\mathbf{B}\) 垂直于它
+
+Count the current through the loop
+= 数穿过回路的电流
+
+Thick wire of radius \(R\), \(I\) spread evenly. Inside, a circle encloses only \(Ir^2/R^2\)
+= 半径 \(R\) 的粗导线，\(I\) 均匀分布。在里面，圆只包住 \(Ir^2/R^2\)
+
+Inside: \(B=\frac{\mu_0I}{2\pi R^2}\,r\), outside: \(B=\frac{\mu_0I}{2\pi r}\)
+= 里面：\(B=\frac{\mu_0I}{2\pi R^2}\,r\)，外面：\(B=\frac{\mu_0I}{2\pi r}\)
+
+0 on the axis, largest at the surface. Half of that at \(R/2\), a tenth at \(10R\)
+= 轴上为 0，表面最大。\(R/2\) 处是它的一半，\(10R\) 处是十分之一
+
+\(R\) = 1.0 mm, 10 A: 2.0 × 10^-3 T at the surface
+= \(R\) = 1.0 mm，10 A：表面 2.0 × 10^-3 T
+
+What about a cable and a hole?
+= 同轴电缆和带孔的导线呢？
+
+Coaxial cable
+= 同轴电缆
+
+Between: \(\mu_0I/2\pi r\). Outside: \(I-I=0\) and symmetry → \(B=0\), so it neither disturbs nor is disturbed much
+= 两者之间：\(\mu_0I/2\pi r\)。外面：\(I-I=0\)，加上对称性 → \(B=0\)，所以不干扰别人，也不易受干扰
+
+Hole in a wire
+= 导线里的孔
+
+Full wire with \(\mathbf{J}\) + thin wire with \(-\mathbf{J}\), each \(\frac12\mu_0\mathbf{J}\times\mathbf{r}\) from its own axis
+= 带 \(\mathbf{J}\) 的整根导线 + 带 \(-\mathbf{J}\) 的细导线，各自从自己的轴算 \(\frac12\mu_0\mathbf{J}\times\mathbf{r}\)
+
+Field in the hole
+= 孔里的场
+
+\(\frac12\mu_0\mathbf{J}\times\mathbf{d}\), uniform (\(\mathbf{d}\): from axis to axis)
+= \(\frac12\mu_0\mathbf{J}\times\mathbf{d}\)，均匀（\(\mathbf{d}\)：从轴到轴）
+
+What holds at every single point?
+= 每一个点上成立什么？
+
+\(I=\int\mathbf{J}\cdot d\mathbf{A}\) through any surface with this edge (\(\mathbf{J}\): current per area, A/m^2)
+= \(I=\int\mathbf{J}\cdot d\mathbf{A}\)，穿过以回路为边的任何曲面（\(\mathbf{J}\)：单位面积的电流，A/m^2）
+
+Stokes: \(\oint\mathbf{B}\cdot d\mathbf{l}=\int(\nabla\times\mathbf{B})\cdot d\mathbf{A}\)
+= 斯托克斯定理：\(\oint\mathbf{B}\cdot d\mathbf{l}=\int(\nabla\times\mathbf{B})\cdot d\mathbf{A}\)
+
+Equal for every surface → the integrands are equal
+= 对每个曲面都相等 → 被积函数相等
+
+Lines of \(\mathbf{B}\) are closed → no magnetic charges. A magnet cut in two = two complete magnets
+= \(\mathbf{B}\) 的磁感线是闭合的 → 没有磁荷。磁铁切成两半 = 两块完整的磁铁
+
+<tspan font-weight="700">E</tspan> spreads
+= <tspan font-weight="700">E</tspan> 散开
+
+<tspan font-weight="700">B</tspan> swirls
+= <tspan font-weight="700">B</tspan> 打转
+
+Can it be a magnetic field?
+= 它可能是磁场吗？
+
+\((0,cx,0)\): divergence 0 → yes, with \(J=c/\mu_0\) along \(z\). \((cx,0,0)\): divergence \(c\) → never
+= \((0,cx,0)\)：散度 0 → 可以，需要沿 \(z\) 的 \(J=c/\mu_0\)。\((cx,0,0)\)：散度 \(c\) → 绝不可能
+
+\(c(x,y,-2z)\): divergence and curl 0 → yes, made by currents elsewhere
+= \(c(x,y,-2z)\)：散度和旋度都为 0 → 可以，由别处的电流产生
+
+No current enclosed → only the *sum* is 0. \(\mathbf{B}\) itself can be strong there
+= 没包住电流 → 只有总和是 0。那里的 \(\mathbf{B}\) 本身可以很强
+
+Lines do not end at the south pole: inside the magnet they run back
+= 磁感线不在南极终止：在磁铁里面又走回去
+
+True for every steady current, but solvable for \(\mathbf{B}\) only with symmetry. Otherwise: section 6
+= 对所有稳恒电流都成立，但只有对称时才能解出 \(\mathbf{B}\)。否则用第 6 节
+
+\(\mathbf{B}\) swirls around currents: once around gives \(\mu_0I\), and no line begins or ends.
+= \(\mathbf{B}\) 绕着电流打转：绕一圈得 \(\mu_0I\)，没有一条线有起点或终点。
+
+// ---------- The Biot–Savart law ----------
+
+The Biot–Savart law
+= 毕奥–萨伐尔定律
+
+Purcell 6.4–6.5 · the field of any wire, piece by piece
+= Purcell 6.4–6.5 · 任何导线的场，一段一段来
+
+What does one piece of wire add?
+= 一小段导线贡献多少？
+
+**Biot–Savart law**: \(d\mathbf{B}=\frac{\mu_0I}{4\pi}\,\frac{d\mathbf{l}\times\hat{\mathbf{r}}}{r^2}\)
+= **毕奥–萨伐尔定律**（Biot–Savart law）：\(d\mathbf{B}=\frac{\mu_0I}{4\pi}\,\frac{d\mathbf{l}\times\hat{\mathbf{r}}}{r^2}\)
+
+\(\hat{\mathbf{r}}\): unit vector from the piece to the point where you want \(\mathbf{B}\)
+= \(\hat{\mathbf{r}}\)：从这一小段指向要求 \(\mathbf{B}\) 的那一点的单位矢量
+
+Like Coulomb: \(1/r^2\), \(\mu_0/4\pi\) for \(1/4\pi\epsilon_0\), \(I\,d\mathbf{l}\) for the charge
+= 像库仑定律：\(1/r^2\)，\(\mu_0/4\pi\) 代替 \(1/4\pi\epsilon_0\)，\(I\,d\mathbf{l}\) 代替电荷
+
+New: the cross product → field *around* the piece, 0 straight ahead and behind
+= 新的是叉积 → 场绕着这一小段，正前方和正后方为 0
+
+Only for whole circuits: one piece of a steady current cannot exist alone
+= 只用于整个回路：稳恒电流的一小段不能单独存在
+
+<tspan font-style="italic">d</tspan><tspan font-weight="700">B</tspan> out of
+= <tspan font-style="italic">d</tspan><tspan font-weight="700">B</tspan> 穿出
+
+1.0 cm with 10 A, 1.0 m to the side: 1.0 × 10^-8 T. At 30° to the wire: half (\(\sin30^\circ\))
+= 1.0 cm，10 A，侧面 1.0 m 处：1.0 × 10^-8 T。与导线成 30° 时：一半（\(\sin30^\circ\)）
+
+What does a straight piece give?
+= 一段直导线给出多少？
+
+At P all pieces give a field into the page → sizes add
+= 在 P 点，每一小段的场都穿进纸面 → 大小直接相加
+
+One piece: \[dB=\frac{\mu_0I}{4\pi}\,\frac{dz\cos\theta}{r^2}\]
+= 一小段：\[dB=\frac{\mu_0I}{4\pi}\,\frac{dz\cos\theta}{r^2}\]
+
+Angle as variable, \(z=d\tan\theta\), \(r=d/\cos\theta\) → only \(\cos\theta\,d\theta/d\) is left
+= 用角度作变量，\(z=d\tan\theta\)，\(r=d/\cos\theta\) → 只剩 \(\cos\theta\,d\theta/d\)
+
+Add from end to end:
+= 从一端加到另一端：
+
+\(d\): distance of P from the wire. \(\theta_1\), \(\theta_2\): angles at P, from \(d\) to the two ends
+= \(d\)：P 到导线的距离。\(\theta_1\)、\(\theta_2\)：在 P 点从 \(d\) 量到两端的角
+
+Very long: both angles 90° → \(\mu_0I/2\pi d\) again
+= 很长时：两个角都是 90° → 又得到 \(\mu_0I/2\pi d\)
+
+<tspan font-style="italic">dz</tspan>
+= <tspan font-style="italic">dz</tspan>
+
+Center of a square loop with side \(s\)
+= 边长 \(s\) 的方形线圈的中心
+
+\(d=s/2\), 45° at both ends, four equal sides: \(B=2\sqrt2\,\mu_0I/\pi s=0.90\,\mu_0I/s\)
+= \(d=s/2\)，两端都是 45°，四条边相同：\(B=2\sqrt2\,\mu_0I/\pi s=0.90\,\mu_0I/s\)
+
+What does a ring give on its axis?
+= 圆环在轴线上给出多少？
+
+Every \(d\mathbf{l}\perp\mathbf{r}\), same distance → \(dB=\mu_0I\,dl/4\pi r^2\)
+= 每个 \(d\mathbf{l}\perp\mathbf{r}\)，距离相同 → \(dB=\mu_0I\,dl/4\pi r^2\)
+
+Sideways parts of opposite pieces cancel → keep the part along the axis, times \(b/r\)
+= 相对两段的横向分量抵消 → 只留沿轴的分量，乘 \(b/r\)
+
+\(dl\) adds up to \(2\pi b\), and \(r^2=b^2+z^2\) (\(b\): radius, \(z\): height above the center)
+= \(dl\) 加起来是 \(2\pi b\)，\(r^2=b^2+z^2\)（\(b\)：半径，\(z\)：离圆心的高度）
+
+Axis: \(B=\frac{\mu_0Ib^2}{2(b^2+z^2)^{3/2}}\), center: \(B=\frac{\mu_0I}{2b}\)
+= 轴线上：\(B=\frac{\mu_0Ib^2}{2(b^2+z^2)^{3/2}}\)，圆心：\(B=\frac{\mu_0I}{2b}\)
+
+sideways parts cancel,
+= 横向分量抵消，
+
+parts along the axis add
+= 沿轴的分量相加
+
+Electron ring in hydrogen, 1.06 mA, \(b={0.53\times10^{-10}}\,\mathrm{m}\)
+= 氢原子的电子环，1.06 mA，\(b={0.53\times10^{-10}}\,\mathrm{m}\)
+
+12.6 T at the proton, more than most laboratory magnets
+= 质子处 12.6 T，比大多数实验室磁铁还强
+
+How does its field look all around?
+= 它周围的场是什么样？
+
+Right hand: fingers along \(I\), thumb = \(\mathbf{B}\) on the axis
+= 右手：四指沿 \(I\)，拇指 = 轴线上的 \(\mathbf{B}\)
+
+\(z=0.77\,b\): half of the center value
+= \(z=0.77\,b\)：圆心值的一半
+
+\(z\gg b\): \(B=\mu_0Ib^2/2z^3\), falls as \(1/z^3\) like an electric dipole
+= \(z\gg b\)：\(B=\mu_0Ib^2/2z^3\)，像电偶极子一样按 \(1/z^3\) 减小
+
+A small current ring *is* a **magnetic dipole** (Unit 7)
+= 小电流环就是一个**磁偶极子**（magnetic dipole，第 7 单元）
+
+Lines: up through the ring, back outside, all closed
+= 磁感线：向上穿过圆环，从外面绕回来，全部闭合
+
+Any shortcuts for other shapes?
+= 其他形状有捷径吗？
+
+Wire pointing at P
+= 正对着 P 的导线
+
+\(d\mathbf{l}\times\hat{\mathbf{r}}=0\) → adds nothing
+= \(d\mathbf{l}\times\hat{\mathbf{r}}=0\) → 没有贡献
+
+Part of a ring
+= 圆环的一部分
+
+Same part of \(\mu_0I/2b\). Half circle: \(\mu_0I/4R\)
+= \(\mu_0I/2b\) 的同样一部分。半圆：\(\mu_0I/4R\)
+
+Same length of wire
+= 同样长的导线
+
+Square beats ring by 15%: middles of its sides are closer
+= 方形比圆环强 15%：边的中点离中心更近
+
+Spinning disk
+= 旋转圆盘
+
+Rings \(dI=\sigma\omega r\,dr\), each \(\frac12\mu_0\sigma\omega\,dr\) → center \(\frac12\mu_0\sigma\omega R\) (\(\sigma\): charge per area, \(\omega\): angular speed)
+= 圆环 \(dI=\sigma\omega r\,dr\)，各给 \(\frac12\mu_0\sigma\omega\,dr\) → 中心 \(\frac12\mu_0\sigma\omega R\)（\(\sigma\)：单位面积的电荷，\(\omega\)：角速度）
+
+\(d\mathbf{B}\) runs around the wire, not away from it as in Coulomb's law
+= \(d\mathbf{B}\) 绕着导线，不像库仑定律那样背离它
+
+\(\hat{\mathbf{r}}\) goes from source to point. Reversed → wrong sign
+= \(\hat{\mathbf{r}}\) 从源指向所求点。反过来 → 符号错
+
+Ring \(\mu_0I/2b\), wire \(\mu_0I/2\pi r\): the ring is \(\pi\) times stronger, as all its pieces are at the same small distance
+= 圆环 \(\mu_0I/2b\)，直导线 \(\mu_0I/2\pi r\)：圆环强 \(\pi\) 倍，因为每一段都在同样近的地方
+
+Sizes add only if all \(d\mathbf{B}\) point the same way
+= 只有所有 \(d\mathbf{B}\) 方向相同，大小才能直接相加
+
+Cut the wire into pieces, find the direction, drop what cancels, then add \(1/r^2\) parts.
+= 把导线切成小段，先定方向，去掉互相抵消的，再把 \(1/r^2\) 的贡献加起来。
+
+// ---------- Coils and sheets of current ----------
+
+Coils and sheets of current
+= 线圈和面电流
+
+Purcell 6.5–6.6 · strong and even fields
+= Purcell 6.5–6.6 · 又强又均匀的场
+
+What is the field of a long coil?
+= 长线圈的磁场是什么样？
+
+**Solenoid** = many rings in a row: inside the fields add, outside they nearly cancel
+= **螺线管**（solenoid）= 一排圆环：里面的场相加，外面几乎抵消
+
+Symmetry: \(\mathbf{B}\) along the coil, depends only on the distance from the axis
+= 对称性：\(\mathbf{B}\) 沿着线圈，只取决于到轴的距离
+
+Loop 1, inside: no current → \(B\) the same everywhere inside
+= 回路 1，在里面：没有电流 → 里面 \(B\) 处处相同
+
+Loop 2, outside: the same everywhere, and 0 far away → 0
+= 回路 2，在外面：处处相同，很远处为 0 → 0
+
+Loop 3, across the winding: only the inner side counts, \(Bl=\mu_0nlI\)
+= 回路 3，跨过绕组：只有里面那条边有贡献，\(Bl=\mu_0nlI\)
+
+Long coil: \(B=\mu_0nI\) inside, 0 outside (\(n\): turns per length, 1/m)
+= 长线圈：里面 \(B=\mu_0nI\)，外面 0（\(n\)：单位长度的匝数，1/m）
+
+Out
+= 穿出
+
+In
+= 穿进
+
+Radius and shape of the cross-section do not matter
+= 半径和截面形状都无关
+
+And at the ends of a real coil?
+= 真实线圈的两端呢？
+
+On the axis, sum of rings: \(\frac12\mu_0nI(\cos\theta_1-\cos\theta_2)\), angles from the axis to the two ends
+= 轴线上，把圆环加起来：\(\frac12\mu_0nI(\cos\theta_1-\cos\theta_2)\)，角度从轴量到两端
+
+At the end of a long coil half of the turns are missing → half of the field
+= 在长线圈的端口，少了一半的匝 → 场也只有一半
+
+Lines leaving at one end return to the other, spread out → weak outside
+= 从一端出来的磁感线回到另一端，散得很开 → 外面很弱
+
+Coil
+= 线圈
+
+<tspan font-style="italic">B</tspan> on the axis
+= 轴上的 <tspan font-style="italic">B</tspan>
+
+1000 turns on 20 cm, 2.0 A
+= 20 cm 上 1000 匝，2.0 A
+
+\(n=5000\) turns per meter → 0.013 T, 250 times the Earth's field. At the ends about half
+= 每米 \(n=5000\) 匝 → 0.013 T，地磁场的 250 倍。两端约一半
+
+What if the coil is bent into a ring?
+= 把线圈弯成环呢？
+
+**Toroid**: no ends. Circle inside the coil: all \(N\) turns pass through → \(B\cdot2\pi r=\mu_0NI\)
+= **螺绕环**（toroid）：没有端口。线圈里面的圆：\(N\) 匝全部穿过 → \(B\cdot2\pi r=\mu_0NI\)
+
+Toroid: \(B=\frac{\mu_0NI}{2\pi r}\) in the coil, 0 elsewhere
+= 螺绕环：线圈里 \(B=\frac{\mu_0NI}{2\pi r}\)，别处为 0
+
+In the hole: no current enclosed. Outside: every turn twice, up and down → 0
+= 环中间的空处：没包住电流。外面：每匝包住两次，一上一下 → 0
+
+A bit stronger on the inner side. Large and thin: \(N/2\pi r=n\) → long coil again
+= 靠内侧稍强。环大而细时：\(N/2\pi r=n\) → 又是长线圈
+
+500 turns, 2.0 A: 2.5 × 10^-3 T at 8.0 cm, 2.0 × 10^-3 T at 10 cm
+= 500 匝，2.0 A：8.0 cm 处 2.5 × 10^-3 T，10 cm 处 2.0 × 10^-3 T
+
+What does a sheet of current do?
+= 电流面有什么作用？
+
+\(\mathcal J\): current per width of the sheet, A/m. A flat loop across it encloses \(\mathcal Jl\)
+= \(\mathcal J\)：面上单位宽度的电流，A/m。跨过它的扁回路包住 \(\mathcal Jl\)
+
+Across the sheet, \(\mathbf{B}\) along it (perpendicular to the current) jumps by \(\mu_0\mathcal J\)
+= 穿过电流面时，\(\mathbf{B}\) 沿面的分量（垂直于电流）跳变 \(\mu_0\mathcal J\)
+
+Alone: \(\frac12\mu_0\mathcal J\) on each side, opposite directions, at any distance
+= 单独一张：两侧各 \(\frac12\mu_0\mathcal J\)，方向相反，与距离无关
+
+Perpendicular part: no jump, since \(\nabla\cdot\mathbf{B}=0\). Sheet of charge: this part of \(\mathbf{E}\) does jump, by \(\sigma/\epsilon_0\)
+= 垂直分量：不跳变，因为 \(\nabla\cdot\mathbf{B}=0\)。电荷面：跳变的正是 \(\mathbf{E}\) 的垂直分量，\(\sigma/\epsilon_0\)
+
+Coil wall = sheet rolled up, \(\mathcal J=nI\): from \(\mu_0nI\) to 0
+= 线圈壁 = 卷起来的电流面，\(\mathcal J=nI\)：从 \(\mu_0nI\) 到 0
+
+<tspan font-weight="700">B</tspan>, to the left
+= <tspan font-weight="700">B</tspan>，向左
+
+sheet, current
+= 平面，电流
+
+out of the page
+= 穿出纸面
+
+<tspan font-weight="700">B</tspan>, to the right
+= <tspan font-weight="700">B</tspan>，向右
+
+Why must strong magnets be so solid?
+= 强磁铁为什么要造得这么结实？
+
+The wall sits in the average of both sides, \(\frac12B\) → pushed outward:
+= 线圈壁处在两侧的平均场 \(\frac12B\) 中 → 被向外推：
+
+Force per area: \(\mathcal J\cdot\frac12B=\frac{B^2}{2\mu_0}\)
+= 单位面积的力：\(\mathcal J\cdot\frac12B=\frac{B^2}{2\mu_0}\)
+
+1 T: 4.0 × 10^5 Pa, four times air pressure. 10 T: a hundred times more → built like pressure tanks
+= 1 T：4.0 × 10^5 Pa，大气压的四倍。10 T：再大一百倍 → 要造得像压力罐
+
+How do I combine coils and sheets?
+= 怎样组合线圈和电流面？
+
+Setup
+= 装置
+
+Field
+= 磁场
+
+Two long coils, one axis, opposite \(I\) (\(n_1\): inner)
+= 两个同轴长线圈，\(I\) 相反（\(n_1\)：内线圈）
+
+Inside both \(\mu_0I(n_1-n_2)\), between only the outer coil, \(-\mu_0n_2I\), outside 0
+= 两者里面 \(\mu_0I(n_1-n_2)\)，两者之间只有外线圈，\(-\mu_0n_2I\)，外面 0
+
+Two sheets, opposite \(\mathcal J\)
+= 两张电流面，\(\mathcal J\) 相反
+
+Between \(\mu_0\mathcal J\), outside 0: like a capacitor, but \(\mathbf{B}\) parallel to the sheets
+= 之间 \(\mu_0\mathcal J\)，外面 0：像电容器，但 \(\mathbf{B}\) 平行于面
+
+Helmholtz: two rings, same direction of \(I\), distance = radius \(b\)
+= 亥姆霍兹线圈：两个圆环，\(I\) 同向，间距 = 半径 \(b\)
+
+Middle \(0.72\,\mu_0I/b\), very even: slopes cancel, curvatures are 0
+= 中点 \(0.72\,\mu_0I/b\)，非常均匀：斜率抵消，曲率为 0
+
+\(n\) is turns *per meter*, not turns. Longer with the same winding → not stronger
+= \(n\) 是每米的匝数，不是总匝数。绕法不变，加长 → 不会更强
+
+Wider long coil: same field, no radius in the formula
+= 更粗的长线圈：场一样，公式里没有半径
+
+Outside exactly 0 only for an endless coil. A real one has a weak field there
+= 只有无限长线圈外面才恰好是 0。真实线圈外面有很弱的场
+
+Loops across the winding give \(\mu_0nI\): strong and even inside a coil, nothing outside.
+= 跨过绕组的回路给出 \(\mu_0nI\)：线圈里又强又均匀，外面没有。
+
+// ---------- The vector potential ----------
+
+The vector potential
+= 矢势
+
+Purcell 6.3 · a potential for the magnetic field
+= Purcell 6.3 · 磁场的势
+
+Why can \(\mathbf{B}\) have a potential?
+= \(\mathbf{B}\) 为什么能有势？
+
+\(\mathbf{E}\) at rest: no curl → slope of \(\phi\). \(\mathbf{B}\): has a curl, but no divergence → curl of another field
+= 静电场 \(\mathbf{E}\)：没有旋度 → \(\phi\) 的坡度。\(\mathbf{B}\)：有旋度，但没有散度 → 另一个场的旋度
+
+**Vector potential** \(\mathbf{A}\): \(\mathbf{B}=\nabla\times\mathbf{A}\), unit \(\mathrm{T{\cdot}m}\)
+= **矢势**（vector potential）\(\mathbf{A}\)：\(\mathbf{B}=\nabla\times\mathbf{A}\)，单位 \(\mathrm{T{\cdot}m}\)
+
+Then \(\nabla\cdot\mathbf{B}=0\) by itself: divergence of a curl = 0
+= 这样 \(\nabla\cdot\mathbf{B}=0\) 自动成立：旋度的散度 = 0
+
+Long wire: \(\mathbf{A}\) parallel to \(I\), shorter farther out → a paddle wheel turns, its axis = \(\mathbf{B}\)
+= 长直导线：\(\mathbf{A}\) 平行于 \(I\)，越远越短 → 叶轮会转，转轴 = \(\mathbf{B}\)
+
+the stronger side
+= 较强的一边
+
+wins: it turns,
+= 占上风：它会转，
+
+so ∇×<tspan font-weight="700">A</tspan> ≠ 0
+= 所以 ∇×<tspan font-weight="700">A</tspan> ≠ 0
+
+Is there only one \(\mathbf{A}\)?
+= \(\mathbf{A}\) 只有一个吗？
+
+No: add any gradient, \(\mathbf{B}\) stays, because a gradient has no curl. Like the free constant in \(\phi\), but far more freedom
+= 不是：加上任意梯度，\(\mathbf{B}\) 不变，因为梯度没有旋度。像 \(\phi\) 的任意常数，但自由得多
+
+We use it to demand \(\nabla\cdot\mathbf{A}=0\)
+= 用这份自由要求 \(\nabla\cdot\mathbf{A}=0\)
+
+Two \(\mathbf{A}\) for one uniform \(B\) along \(z\)
+= 沿 \(z\) 的均匀 \(B\) 有两个 \(\mathbf{A}\)
+
+\((0,Bx,0)\) and \(\frac12B(-y,x,0)\) both have the curl \(B\). Their difference is the gradient of \(\frac12Bxy\)
+= \((0,Bx,0)\) 和 \(\frac12B(-y,x,0)\) 的旋度都是 \(B\)。两者之差是 \(\frac12Bxy\) 的梯度
+
+The second one: circles around \(z\), length \(\frac12Br\)
+= 第二个：绕 \(z\) 的圆，长度 \(\frac12Br\)
+
+How do I get \(\mathbf{A}\) from currents?
+= 怎样由电流求 \(\mathbf{A}\)？
+
+Ampère: \(\nabla\times(\nabla\times\mathbf{A})=\mu_0\mathbf{J}\)
+= 安培定律：\(\nabla\times(\nabla\times\mathbf{A})=\mu_0\mathbf{J}\)
+
+Double curl \(=\nabla(\nabla\cdot\mathbf{A})-\nabla^2\mathbf{A}\), first term 0 by choice
+= 两次旋度 \(=\nabla(\nabla\cdot\mathbf{A})-\nabla^2\mathbf{A}\)，第一项按约定为 0
+
+\(\nabla^2\mathbf{A}=-\mu_0\mathbf{J}\): for each component Poisson's equation, \(\mu_0J_x\) in place of \(\rho/\epsilon_0\)
+= \(\nabla^2\mathbf{A}=-\mu_0\mathbf{J}\)：每个分量都是泊松方程，\(\mu_0J_x\) 代替 \(\rho/\epsilon_0\)
+
+So the solution of Unit 2, with this exchange:
+= 所以照抄第 2 单元的解，换掉这一项：
+
+\(\mathbf{A}=\frac{\mu_0}{4\pi}\int\frac{\mathbf{J}\,dV}{r}\), thin wire: \(\frac{\mu_0I}{4\pi}\int\frac{d\mathbf{l}}{r}\)
+= \(\mathbf{A}=\frac{\mu_0}{4\pi}\int\frac{\mathbf{J}\,dV}{r}\)，细导线：\(\frac{\mu_0I}{4\pi}\int\frac{d\mathbf{l}}{r}\)
+
+Each piece adds an \(\mathbf{A}\) parallel to itself, \(\propto1/r\), no cross product. Its curl = Biot–Savart law
+= 每一小段贡献一个与自己平行的 \(\mathbf{A}\)，\(\propto1/r\)，没有叉积。它的旋度 = 毕奥–萨伐尔定律
+
+The other way needs only derivatives: \(\mathbf{A}\to\mathbf{B}\to\mathbf{J}\). \(A_z=-c(x^2+y^2)\) → \(B=2cr\), \(J=4c/\mu_0\): inside of a thick wire
+= 反过来只需求导：\(\mathbf{A}\to\mathbf{B}\to\mathbf{J}\)。\(A_z=-c(x^2+y^2)\) → \(B=2cr\)，\(J=4c/\mu_0\)：粗导线的里面
+
+Long wire
+= 长直导线
+
+\(-dA/dr=\mu_0I/2\pi r\) → \(A=-(\mu_0I/2\pi)\ln r+\text{const}\), the same function as \(\phi\) of a line of charge
+= \(-dA/dr=\mu_0I/2\pi r\) → \(A=-(\mu_0I/2\pi)\ln r+\text{常数}\)，和线电荷的 \(\phi\) 是同一个函数
+
+What is \(\mathbf{A}\) good for?
+= \(\mathbf{A}\) 有什么用？
+
+Stokes: once around the edge = field through the middle. **Magnetic flux** \(\Phi=\int\mathbf{B}\cdot d\mathbf{A}\), \(\mathrm{T{\cdot}m^2}\)
+= 斯托克斯定理：沿边走一圈 = 穿过中间的场。**磁通量**（magnetic flux）\(\Phi=\int\mathbf{B}\cdot d\mathbf{A}\)，\(\mathrm{T{\cdot}m^2}\)
+
+Long coil, radius \(R\), \(\mathbf{A}\) in circles like the current:
+= 长线圈，半径 \(R\)，\(\mathbf{A}\) 像电流一样绕圈：
+
+Inside
+= 里面
+
+Outside
+= 外面
+
+Flux stays \(B\pi R^2\) → \(A=BR^2/2r\)
+= 磁通量一直是 \(B\pi R^2\) → \(A=BR^2/2r\)
+
+<tspan font-weight="700">B</tspan> inside only
+= <tspan font-weight="700">B</tspan> 只在里面
+
+Flux between \(a\) and \(b\) from a long wire, length \(l\)
+= 长直导线旁，\(a\) 到 \(b\) 之间、长 \(l\) 的磁通量
+
+\(\Phi=[A(a)-A(b)]\,l=\frac{\mu_0Il}{2\pi}\ln\frac ba\). Only the two long sides count. Adding up \(B\,l\,dr\) gives the same
+= \(\Phi=[A(a)-A(b)]\,l=\frac{\mu_0Il}{2\pi}\ln\frac ba\)。只有两条长边有贡献。把 \(B\,l\,dr\) 加起来结果相同
+
+How can \(\mathbf{A}\ne0\) where \(\mathbf{B}=0\)?
+= \(\mathbf{B}=0\) 处怎么会 \(\mathbf{A}\ne0\)？
+
+Outside the coil: circles falling as \(1/r\) have no curl → \(\mathbf{B}=0\). The surface inside the loop cuts the coil, and there is the flux
+= 线圈外：按 \(1/r\) 减小的圆没有旋度 → \(\mathbf{B}=0\)。但回路里的曲面切过线圈，磁通就在那里
+
+No other choice makes it 0 there: a gradient adds 0 around a loop, so \(\Phi\) stays
+= 换一种选择也不能让它为 0：梯度绕一圈加起来是 0，所以 \(\Phi\) 不变
+
+Unit 8: changing current → outside an electric field \(-\partial\mathbf{A}/\partial t\) → more than a trick
+= 第 8 单元：电流变化 → 外面出现电场 \(-\partial\mathbf{A}/\partial t\) → 它不只是计算技巧
+
+\(\mathbf{A}\) is parallel to the current. \(\mathbf{B}\) circles around it
+= \(\mathbf{A}\) 平行于电流。\(\mathbf{B}\) 绕着它打转
+
+\(\mathbf{A}\): vector potential. \(d\mathbf{A}\): piece of area. Only the letter is the same
+= \(\mathbf{A}\)：矢势。\(d\mathbf{A}\)：一小块面积。只是字母相同
+
+Many \(\mathbf{A}\), but one \(\mathbf{B}\) and one flux through each loop
+= \(\mathbf{A}\) 有很多，但 \(\mathbf{B}\) 只有一个，每个回路的磁通量也只有一个
+
+\(\mathbf{B}\) is the curl of \(\mathbf{A}\), which follows the currents, and around a loop \(\mathbf{A}\) adds up to the flux.
+= \(\mathbf{B}\) 是 \(\mathbf{A}\) 的旋度，\(\mathbf{A}\) 跟着电流走，绕回路一圈加起来就是磁通量。

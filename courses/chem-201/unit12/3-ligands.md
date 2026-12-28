@@ -14,7 +14,7 @@ Both parts weaken the C=C bond. With little back-bonding the alkene stays nearly
 ### 讲解: 烯烃配位（Dewar–Chatt 模型）
 烯烃侧着配位。π 电子给金属（σ 给予），金属 d 电子反馈到 π^{∗}（π 反馈）。两者都让 C=C 变弱、变长。
 
-反馈弱：像一个完整的烯烃配在金属上。反馈强：像三元环（金属环丙烷），碳接近 sp^3。
+反馈弱：像一个完整的烯烃配在金属上。反馈强：像三元环（金属杂环丙烷），碳接近 sp^3。
 
 所以金属越富电子、烯烃上吸电子基越多，C–C 键越长。
 

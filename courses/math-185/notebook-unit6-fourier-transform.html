@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en" data-seal="数">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Math 185, Unit 6: The Fourier Transform (notebook)</title>
+<script src="../../assets/theme.js"></script>
+<link rel="stylesheet" href="../../assets/note.css">
+<script src="../../assets/note.js" defer></script>
+</head>
+<body>
+<div class="shell"><main><script type="text/note">
+---
+title: Unit 6: The Fourier Transform
+kicker: Math 185 · Notebook · Lectures 19–21
+lead: On the whole line a function needs waves of every frequency, so the Fourier sum becomes an integral. The transform turns derivatives into multiplication, and heat and wave equations become easy.
+---
+
+# From Fourier series to the transform | Lecture 19 · 傅里叶变换
+
+## Why transform an equation?
+- Derivative → multiplication, so a differential equation becomes algebra or a simpler equation
+1. Transform: \(\frac{d}{dx}\to is\) (Fourier), \(\frac{d}{dt}\to s\) (Laplace)
+2. Solve the easy equation
+3. Use the initial data: Laplace builds them in, for a PDE transform them too
+4. Transform back: inversion, or partial fractions + table
+<svg xmlns="http://www.w3.org/2000/svg" width="310" height="114" viewBox="0 0 310 114" role="img" aria-label="Transform, solve the easy equation, transform back" font-size="14" fill="var(--ink)">
+<rect x="4" y="8" width="104" height="26" fill="none" stroke="var(--ink)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="56" y="25" fill="var(--ink)" text-anchor="middle">Equation for <tspan font-style="italic">u</tspan></text>
+<rect x="206" y="8" width="100" height="26" fill="none" stroke="var(--move)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="256" y="25" fill="var(--move)" text-anchor="middle">Easy equation</text>
+<rect x="4" y="76" width="104" height="26" fill="none" stroke="var(--ink)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="56" y="93" fill="var(--ink)" text-anchor="middle">Solution <tspan font-style="italic">u</tspan></text>
+<rect x="206" y="76" width="100" height="26" fill="none" stroke="var(--move)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="256" y="93" fill="var(--move)" text-anchor="middle">Solution <tspan font-style="italic">û</tspan></text>
+<path d="M112 21L195 21" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M202 21L194 24.4L194 17.6Z" fill="var(--move)"/>
+<text x="157" y="14" fill="var(--move)" text-anchor="middle">transform</text>
+<path d="M256 37L256 66" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M256 73L252.6 65L259.4 65Z" fill="var(--move)"/>
+<text x="249" y="59" fill="var(--move)" text-anchor="end">solve</text>
+<path d="M202 89L119 89" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M112 89L120 85.6L120 92.4Z" fill="var(--move)"/>
+<text x="157" y="107" fill="var(--move)" text-anchor="middle">transform back</text>
+<path d="M56 37L56 73" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="63" y="59" fill="var(--muted)">hard</text>
+</svg>
+
+Fourier :: \(-\infty\lt x\lt\infty\), \(f\) decays at both ends: heat and waves on the whole line
+Laplace :: From \(t=0\) with initial values, may grow: switched-on forces, kicks
+Green :: Any force = sum of kicks. \(G(t,s)\): response at \(t\) to one kick at time \(s\) → particular solution \(y_p=\int G(t,s)f(s)\,ds\)
+
+## What if there is no period?
+- No period, no ends → every frequency \(s\in\mathbb R\) is allowed, not only \(n\in\mathbb Z\): \(\sum\to\int\)
+!copy
+| Periodic: series | Whole line: **Fourier transform** |
+|---|---|
+| \(\displaystyle c_n=\frac1{2\pi}\int_{-\pi}^{\pi}f\,e^{-inx}\,dx\) | \(\displaystyle \hat f(s)=\int_{-\infty}^{\infty}f(x)\,e^{-isx}\,dx\) |
+| \(\displaystyle f=\sum_{n=-\infty}^{\infty}c_n\,e^{inx}\) | \(\displaystyle f(x)=\frac1{2\pi}\int_{-\infty}^{\infty}\hat f(s)\,e^{isx}\,ds\) |
+- \(\hat f(s)\) = how much of frequency \(s\) is in \(f\). **Inversion** (second row) adds the waves up again
+- Needs \(f\to0\) at \(\pm\infty\): \(|e^{-isx}|=1\) never decays
+### Example: Periodic pulse, 1 on \(|x|\le T\), 0 on \(T\lt|x|\lt\pi\)
+- Only \([-T,T]\) counts: \(c_0=T/\pi\), \(c_n=\frac1{2\pi}\int_{-T}^{T}e^{-inx}dx=\sin(nT)/(n\pi)\)
+- Terms \(n\) and \(-n\) are conjugates → twice the real part. Even → only cosines:
+!eq \(f=\frac T\pi+\sum_{n\ge1}\frac{2\sin nT}{n\pi}\cos nx\)
+
+## Which tools do the integrals need?
+Exponentials :: \(e^{i\theta}+e^{-i\theta}=2\cos\theta\), \(e^{i\theta}-e^{-i\theta}=2i\sin\theta\)
+\(i\) below :: Times the conjugate: \(\frac1{a+is}=\frac{a-is}{a^2+s^2}\)
+Decay :: \(\int_0^\infty e^{-cx}dx=\frac1c\) if \(\mathrm{Re}\,c\gt0\): then the upper end gives 0
+Gaussian :: \(\int_{-\infty}^{\infty}e^{-ax^2}dx=\sqrt{\pi/a}\), from \(\int_{-\infty}^{\infty}e^{-u^2}du=\sqrt\pi\) with \(u=\sqrt a\,x\)
+
+## What does symmetry save?
+- \(e^{-isx}=\cos sx-i\sin sx\): even × odd is odd → that half integrates to 0
+!copy
+| \(f\) | \(\hat f\) | Formula |
+|---|---|---|
+| Even | Real, even | \(2\int_0^\infty f\cos sx\,dx\) |
+| Odd | Imaginary, odd | \(-2i\int_0^\infty f\sin sx\,dx\) |
+- Also a check: even \(f\), but an \(i\) left → error
+
+## How do I compute a transform?
+1. Split where the formula of \(f\) changes (\(|x|\), edges)
+2. Integrate, say why the ends give 0
+3. Simplify. Zero in a denominator → that \(s\) separately
+4. Check: symmetry, and \(\hat f(0)=\int f\,dx\) = area
+<svg xmlns="http://www.w3.org/2000/svg" width="324" height="106" viewBox="0 0 324 106" role="img" aria-label="A box from -T to T, an exponential that starts at 0, and an exponential on both sides" font-size="14" fill="var(--ink)">
+<path d="M4 86L95 86" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M102 86L94 89.4L94 82.6Z" fill="var(--muted)"/>
+<text x="100" y="99" fill="var(--muted)" text-anchor="middle"><tspan font-style="italic">x</tspan></text>
+<path d="M52 86L52 22" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M112 86L203 86" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M210 86L202 89.4L202 82.6Z" fill="var(--muted)"/>
+<text x="208" y="99" fill="var(--muted)" text-anchor="middle"><tspan font-style="italic">x</tspan></text>
+<path d="M160 86L160 22" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M220 86L311 86" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M318 86L310 89.4L310 82.6Z" fill="var(--muted)"/>
+<text x="316" y="99" fill="var(--muted)" text-anchor="middle"><tspan font-style="italic">x</tspan></text>
+<path d="M268 86L268 22" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M8 86L26 86L26 40L78 40L78 86L92 86" fill="none" stroke="var(--move)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="26" y="99" text-anchor="middle">−<tspan font-style="italic">T</tspan></text>
+<text x="76" y="99" text-anchor="middle"><tspan font-style="italic">T</tspan></text>
+<text x="45" y="36" fill="var(--ink)" text-anchor="end">1</text>
+<path d="M116 86L160 86" fill="none" stroke="var(--move)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M160 86L160 40" fill="none" stroke="var(--move)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M160.0 40.0 L160.3 40.9 L160.5 41.7 L160.8 42.5 L161.1 43.3 L161.3 44.1 L161.6 44.9 L161.8 45.7 L162.1 46.4 L162.4 47.1 L162.6 47.9 L162.9 48.6 L163.2 49.3 L163.4 50.0 L163.7 50.6 L163.9 51.3 L164.2 51.9 L164.5 52.6 L164.7 53.2 L165.0 53.8 L165.2 54.4 L165.5 55.0 L165.8 55.5 L166.0 56.1 L166.3 56.7 L166.6 57.2 L166.8 57.7 L167.1 58.3 L167.3 58.8 L167.6 59.3 L167.9 59.8 L168.1 60.3 L168.4 60.8 L168.7 61.2 L168.9 61.7 L169.2 62.1 L169.4 62.6 L169.7 63.0 L170.0 63.4 L170.2 63.9 L170.5 64.3 L170.8 64.7 L171.0 65.1 L171.3 65.5 L171.6 65.8 L171.8 66.2 L172.1 66.6 L172.3 66.9 L172.6 67.3 L172.9 67.6 L173.1 68.0 L173.4 68.3 L173.7 68.6 L173.9 69.0 L174.2 69.3 L174.4 69.6 L174.7 69.9 L175.0 70.2 L175.2 70.5 L175.5 70.8 L175.8 71.1 L176.0 71.3 L176.3 71.6 L176.5 71.9 L176.8 72.1 L177.1 72.4 L177.3 72.7 L177.6 72.9 L177.8 73.1 L178.1 73.4 L178.4 73.6 L178.6 73.8 L178.9 74.1 L179.2 74.3 L179.4 74.5 L179.7 74.7 L179.9 74.9 L180.2 75.1 L180.5 75.3 L180.7 75.5 L181.0 75.7 L181.3 75.9 L181.5 76.1 L181.8 76.3 L182.1 76.5 L182.3 76.7 L182.6 76.8 L182.8 77.0 L183.1 77.2 L183.4 77.3 L183.6 77.5 L183.9 77.6 L184.2 77.8 L184.4 78.0 L184.7 78.1 L184.9 78.3 L185.2 78.4 L185.5 78.5 L185.7 78.7 L186.0 78.8 L186.2 78.9 L186.5 79.1 L186.8 79.2 L187.0 79.3 L187.3 79.5 L187.6 79.6 L187.8 79.7 L188.1 79.8 L188.3 79.9 L188.6 80.0 L188.9 80.2 L189.1 80.3 L189.4 80.4 L189.7 80.5 L189.9 80.6 L190.2 80.7 L190.4 80.8 L190.7 80.9 L191.0 81.0 L191.2 81.1 L191.5 81.2 L191.8 81.2 L192.0 81.3 L192.3 81.4 L192.6 81.5 L192.8 81.6 L193.1 81.7 L193.3 81.7 L193.6 81.8 L193.9 81.9 L194.1 82.0 L194.4 82.1 L194.7 82.1 L194.9 82.2 L195.2 82.3 L195.4 82.3 L195.7 82.4 L196.0 82.5 L196.2 82.5 L196.5 82.6 L196.8 82.7 L197.0 82.7 L197.3 82.8 L197.5 82.9 L197.8 82.9 L198.1 83.0 L198.3 83.0 L198.6 83.1 L198.8 83.1 L199.1 83.2 L199.4 83.2 L199.6 83.3 L199.9 83.3 L200.2 83.4 L200.4 83.4 L200.7 83.5 L200.9 83.5 L201.2 83.6 L201.5 83.6 L201.7 83.7 L202.0 83.7" fill="none" stroke="var(--move)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M226.0 83.7 L226.5 83.6 L227.1 83.5 L227.6 83.4 L228.1 83.3 L228.6 83.2 L229.2 83.1 L229.7 83.0 L230.2 82.9 L230.7 82.8 L231.2 82.7 L231.8 82.5 L232.3 82.4 L232.8 82.3 L233.3 82.1 L233.9 82.0 L234.4 81.8 L234.9 81.7 L235.4 81.5 L236.0 81.3 L236.5 81.2 L237.0 81.0 L237.6 80.8 L238.1 80.6 L238.6 80.4 L239.1 80.2 L239.7 79.9 L240.2 79.7 L240.7 79.5 L241.2 79.2 L241.8 78.9 L242.3 78.7 L242.8 78.4 L243.3 78.1 L243.8 77.8 L244.4 77.5 L244.9 77.2 L245.4 76.8 L245.9 76.5 L246.5 76.1 L247.0 75.7 L247.5 75.3 L248.1 74.9 L248.6 74.5 L249.1 74.1 L249.6 73.6 L250.2 73.1 L250.7 72.7 L251.2 72.1 L251.7 71.6 L252.2 71.1 L252.8 70.5 L253.3 69.9 L253.8 69.3 L254.3 68.6 L254.9 68.0 L255.4 67.3 L255.9 66.6 L256.4 65.8 L257.0 65.1 L257.5 64.3 L258.0 63.4 L258.6 62.6 L259.1 61.7 L259.6 60.8 L260.1 59.8 L260.6 58.8 L261.2 57.7 L261.7 56.7 L262.2 55.5 L262.8 54.4 L263.3 53.2 L263.8 51.9 L264.3 50.6 L264.9 49.3 L265.4 47.9 L265.9 46.4 L266.4 44.9 L266.9 43.3 L267.5 41.7 L268.0 40.0 L268.5 41.7 L269.1 43.3 L269.6 44.9 L270.1 46.4 L270.6 47.9 L271.1 49.3 L271.7 50.6 L272.2 51.9 L272.7 53.2 L273.2 54.4 L273.8 55.5 L274.3 56.7 L274.8 57.7 L275.4 58.8 L275.9 59.8 L276.4 60.8 L276.9 61.7 L277.4 62.6 L278.0 63.4 L278.5 64.3 L279.0 65.1 L279.6 65.8 L280.1 66.6 L280.6 67.3 L281.1 68.0 L281.6 68.6 L282.2 69.3 L282.7 69.9 L283.2 70.5 L283.8 71.1 L284.3 71.6 L284.8 72.1 L285.3 72.7 L285.9 73.1 L286.4 73.6 L286.9 74.1 L287.4 74.5 L287.9 74.9 L288.5 75.3 L289.0 75.7 L289.5 76.1 L290.1 76.5 L290.6 76.8 L291.1 77.2 L291.6 77.5 L292.1 77.8 L292.7 78.1 L293.2 78.4 L293.7 78.7 L294.2 78.9 L294.8 79.2 L295.3 79.5 L295.8 79.7 L296.4 79.9 L296.9 80.2 L297.4 80.4 L297.9 80.6 L298.4 80.8 L299.0 81.0 L299.5 81.2 L300.0 81.3 L300.6 81.5 L301.1 81.7 L301.6 81.8 L302.1 82.0 L302.6 82.1 L303.2 82.3 L303.7 82.4 L304.2 82.5 L304.8 82.7 L305.3 82.8 L305.8 82.9 L306.3 83.0 L306.9 83.1 L307.4 83.2 L307.9 83.3 L308.4 83.4 L308.9 83.5 L309.5 83.6 L310.0 83.7" fill="none" stroke="var(--move)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="52" y="14" text-anchor="middle">Box</text>
+<text x="160" y="14" text-anchor="middle">One-sided</text>
+<text x="268" y="14" text-anchor="middle">Two-sided</text>
+</svg>
+
+Box :: \(\displaystyle\int_{-T}^{T}e^{-isx}dx=\frac{e^{-isT}-e^{isT}}{-is}\)
+One-sided :: \(\displaystyle\int_0^\infty e^{-(a+is)x}dx\), so \(c=a+is\)
+Two-sided :: \(|x|=-x\) on the left: \(\displaystyle\frac1{a-is}+\frac1{a+is}\)
+!copy
+| \(f\) (0 elsewhere, \(a\gt0\)) | \(\hat f(s)\) | \(\hat f(0)\) |
+|---|---|---|
+| 1 on \(\lvert x\rvert\le T\) | \(\displaystyle\frac{2\sin sT}{s}\) | \(2T\) |
+| \(e^{-ax}\), \(x\ge0\) | \(\displaystyle\frac1{a+is}\) | \(1/a\) |
+| \(e^{-a\lvert x\rvert}\) | \(\displaystyle\frac{2a}{a^2+s^2}\) | \(2/a\) |
+
+## And a shifted box, a cut cosine?
+### Example: 1 on \(0\le x\le2\)
+- Pull out the phase of the midpoint \(x=1\): \[\frac{1-e^{-2is}}{is}=e^{-is}\,\frac{e^{is}-e^{-is}}{is}=e^{-is}\,\frac{2\sin s}{s}\]
+- So it is the box with \(T=1\), moved right by 1
+### Example: \(\cos x\) on \(|x|\le\pi/2\)
+1. Even, and \(2\cos A\cos B=\cos(A-B)+\cos(A+B)\): \[\hat f=\int_0^{\pi/2}\left[\cos(1-s)x+\cos(1+s)x\right]dx\]
+2. Integrate. Both sines become \(\cos\frac{\pi s}2\), as \(\sin(\frac\pi2\pm\theta)=\cos\theta\): \[\hat f=\cos\frac{\pi s}2\left(\frac1{1-s}+\frac1{1+s}\right)=\frac{2\cos\frac{\pi s}2}{1-s^2}\]
+3. \(s=\pm1\): limit \(\pi/2\). Area \(\hat f(0)=2\)
+
+## How do the widths compare?
+- \(f\) wide → \(\hat f\) narrow, tall at \(s=0\) (height = area of \(f\)): slow changes need only low frequencies
+- \(f\) narrow → \(\hat f\) wide and low: a sharp peak needs many high frequencies
+- Extremes: constant 1 → only \(s=0\). Spike \(\delta\) → all \(s\) equally
+<svg xmlns="http://www.w3.org/2000/svg" width="316" height="142" viewBox="0 0 316 142" role="img" aria-label="A narrow box has a low, wide transform; a wide box has a high, narrow one" font-size="14" fill="var(--ink)">
+<path d="M4 54L117 54" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M124 54L116 57.4L116 50.6Z" fill="var(--muted)"/>
+<text x="122" y="67" fill="var(--muted)" text-anchor="middle"><tspan font-style="italic">x</tspan></text>
+<path d="M60 54L60 10" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M170 54L303 54" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M310 54L302 57.4L302 50.6Z" fill="var(--muted)"/>
+<text x="308" y="67" fill="var(--muted)" text-anchor="middle"><tspan font-style="italic">s</tspan></text>
+<path d="M238 54L238 6" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M6 54L56 54L56 24L64 24L64 54L112 54" fill="none" stroke="var(--move)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M173.2 55.3 L173.6 55.3 L174.1 55.4 L174.5 55.4 L174.9 55.5 L175.4 55.5 L175.8 55.5 L176.2 55.6 L176.7 55.6 L177.1 55.7 L177.5 55.7 L178.0 55.7 L178.4 55.8 L178.8 55.8 L179.2 55.8 L179.7 55.8 L180.1 55.9 L180.5 55.9 L181.0 55.9 L181.4 55.9 L181.8 55.9 L182.3 55.9 L182.7 55.9 L183.1 55.9 L183.6 56.0 L184.0 56.0 L184.4 56.0 L184.9 56.0 L185.3 55.9 L185.7 55.9 L186.2 55.9 L186.6 55.9 L187.0 55.9 L187.5 55.9 L187.9 55.9 L188.3 55.8 L188.8 55.8 L189.2 55.8 L189.6 55.7 L190.0 55.7 L190.5 55.7 L190.9 55.6 L191.3 55.6 L191.8 55.5 L192.2 55.5 L192.6 55.4 L193.1 55.4 L193.5 55.3 L193.9 55.2 L194.4 55.2 L194.8 55.1 L195.2 55.0 L195.7 55.0 L196.1 54.9 L196.5 54.8 L197.0 54.7 L197.4 54.6 L197.8 54.6 L198.3 54.5 L198.7 54.4 L199.1 54.3 L199.6 54.2 L200.0 54.1 L200.4 54.0 L200.8 53.9 L201.3 53.8 L201.7 53.7 L202.1 53.5 L202.6 53.4 L203.0 53.3 L203.4 53.2 L203.9 53.1 L204.3 53.0 L204.7 52.8 L205.2 52.7 L205.6 52.6 L206.0 52.4 L206.5 52.3 L206.9 52.2 L207.3 52.1 L207.8 51.9 L208.2 51.8 L208.6 51.6 L209.1 51.5 L209.5 51.4 L209.9 51.2 L210.4 51.1 L210.8 51.0 L211.2 50.8 L211.6 50.7 L212.1 50.5 L212.5 50.4 L212.9 50.3 L213.4 50.1 L213.8 50.0 L214.2 49.8 L214.7 49.7 L215.1 49.5 L215.5 49.4 L216.0 49.3 L216.4 49.1 L216.8 49.0 L217.3 48.9 L217.7 48.7 L218.1 48.6 L218.6 48.5 L219.0 48.3 L219.4 48.2 L219.9 48.1 L220.3 47.9 L220.7 47.8 L221.2 47.7 L221.6 47.6 L222.0 47.4 L222.4 47.3 L222.9 47.2 L223.3 47.1 L223.7 47.0 L224.2 46.9 L224.6 46.8 L225.0 46.7 L225.5 46.5 L225.9 46.4 L226.3 46.4 L226.8 46.3 L227.2 46.2 L227.6 46.1 L228.1 46.0 L228.5 45.9 L228.9 45.8 L229.4 45.8 L229.8 45.7 L230.2 45.6 L230.7 45.6 L231.1 45.5 L231.5 45.4 L232.0 45.4 L232.4 45.3 L232.8 45.3 L233.2 45.2 L233.7 45.2 L234.1 45.2 L234.5 45.1 L235.0 45.1 L235.4 45.1 L235.8 45.0 L236.3 45.0 L236.7 45.0 L237.1 45.0 L237.6 45.0 L238.0 45.0 L238.4 45.0 L238.9 45.0 L239.3 45.0 L239.7 45.0 L240.2 45.0 L240.6 45.1 L241.0 45.1 L241.5 45.1 L241.9 45.2 L242.3 45.2 L242.8 45.2 L243.2 45.3 L243.6 45.3 L244.0 45.4 L244.5 45.4 L244.9 45.5 L245.3 45.6 L245.8 45.6 L246.2 45.7 L246.6 45.8 L247.1 45.8 L247.5 45.9 L247.9 46.0 L248.4 46.1 L248.8 46.2 L249.2 46.3 L249.7 46.4 L250.1 46.4 L250.5 46.5 L251.0 46.7 L251.4 46.8 L251.8 46.9 L252.3 47.0 L252.7 47.1 L253.1 47.2 L253.6 47.3 L254.0 47.4 L254.4 47.6 L254.8 47.7 L255.3 47.8 L255.7 47.9 L256.1 48.1 L256.6 48.2 L257.0 48.3 L257.4 48.5 L257.9 48.6 L258.3 48.7 L258.7 48.9 L259.2 49.0 L259.6 49.1 L260.0 49.3 L260.5 49.4 L260.9 49.5 L261.3 49.7 L261.8 49.8 L262.2 50.0 L262.6 50.1 L263.1 50.3 L263.5 50.4 L263.9 50.5 L264.4 50.7 L264.8 50.8 L265.2 51.0 L265.6 51.1 L266.1 51.2 L266.5 51.4 L266.9 51.5 L267.4 51.6 L267.8 51.8 L268.2 51.9 L268.7 52.1 L269.1 52.2 L269.5 52.3 L270.0 52.4 L270.4 52.6 L270.8 52.7 L271.3 52.8 L271.7 53.0 L272.1 53.1 L272.6 53.2 L273.0 53.3 L273.4 53.4 L273.9 53.5 L274.3 53.7 L274.7 53.8 L275.2 53.9 L275.6 54.0 L276.0 54.1 L276.4 54.2 L276.9 54.3 L277.3 54.4 L277.7 54.5 L278.2 54.6 L278.6 54.6 L279.0 54.7 L279.5 54.8 L279.9 54.9 L280.3 55.0 L280.8 55.0 L281.2 55.1 L281.6 55.2 L282.1 55.2 L282.5 55.3 L282.9 55.4 L283.4 55.4 L283.8 55.5 L284.2 55.5 L284.7 55.6 L285.1 55.6 L285.5 55.7 L286.0 55.7 L286.4 55.7 L286.8 55.8 L287.2 55.8 L287.7 55.8 L288.1 55.9 L288.5 55.9 L289.0 55.9 L289.4 55.9 L289.8 55.9 L290.3 55.9 L290.7 55.9 L291.1 56.0 L291.6 56.0 L292.0 56.0 L292.4 56.0 L292.9 55.9 L293.3 55.9 L293.7 55.9 L294.2 55.9 L294.6 55.9 L295.0 55.9 L295.5 55.9 L295.9 55.9 L296.3 55.8 L296.8 55.8 L297.2 55.8 L297.6 55.8 L298.0 55.7 L298.5 55.7 L298.9 55.7 L299.3 55.6 L299.8 55.6 L300.2 55.5 L300.6 55.5 L301.1 55.5 L301.5 55.4 L301.9 55.4 L302.4 55.3 L302.8 55.3" fill="none" stroke="var(--kaki)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M130 36L153 36" fill="none" stroke="var(--ink)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M160 36L152 39.4L152 32.6Z" fill="var(--ink)"/>
+<path d="M4 126L117 126" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M124 126L116 129.4L116 122.6Z" fill="var(--muted)"/>
+<text x="122" y="139" fill="var(--muted)" text-anchor="middle"><tspan font-style="italic">x</tspan></text>
+<path d="M60 126L60 82" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M170 126L303 126" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M310 126L302 129.4L302 122.6Z" fill="var(--muted)"/>
+<text x="308" y="139" fill="var(--muted)" text-anchor="middle"><tspan font-style="italic">s</tspan></text>
+<path d="M238 126L238 78" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M6 126L40.2 126L40.2 96L79.8 96L79.8 126L112 126" fill="none" stroke="var(--move)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M173.2 124.4 L173.6 124.5 L174.1 124.7 L174.5 124.9 L174.9 125.1 L175.4 125.3 L175.8 125.6 L176.2 125.9 L176.7 126.2 L177.1 126.6 L177.5 126.8 L178.0 127.1 L178.4 127.4 L178.8 127.6 L179.2 127.7 L179.7 127.8 L180.1 127.9 L180.5 127.9 L181.0 127.8 L181.4 127.7 L181.8 127.5 L182.3 127.3 L182.7 127.0 L183.1 126.7 L183.6 126.4 L184.0 126.0 L184.4 125.7 L184.9 125.3 L185.3 125.0 L185.7 124.7 L186.2 124.4 L186.6 124.2 L187.0 124.0 L187.5 123.9 L187.9 123.8 L188.3 123.9 L188.8 123.9 L189.2 124.1 L189.6 124.3 L190.0 124.6 L190.5 124.9 L190.9 125.2 L191.3 125.6 L191.8 126.0 L192.2 126.5 L192.6 126.9 L193.1 127.2 L193.5 127.6 L193.9 127.9 L194.4 128.2 L194.8 128.4 L195.2 128.5 L195.7 128.5 L196.1 128.5 L196.5 128.4 L197.0 128.2 L197.4 128.0 L197.8 127.6 L198.3 127.3 L198.7 126.8 L199.1 126.4 L199.6 125.9 L200.0 125.4 L200.4 124.9 L200.8 124.4 L201.3 124.0 L201.7 123.6 L202.1 123.3 L202.6 123.1 L203.0 122.9 L203.4 122.9 L203.9 122.9 L204.3 123.1 L204.7 123.3 L205.2 123.6 L205.6 124.0 L206.0 124.5 L206.5 125.0 L206.9 125.6 L207.3 126.2 L207.8 126.9 L208.2 127.5 L208.6 128.1 L209.1 128.6 L209.5 129.1 L209.9 129.5 L210.4 129.8 L210.8 130.0 L211.2 130.0 L211.6 130.0 L212.1 129.8 L212.5 129.5 L212.9 129.0 L213.4 128.5 L213.8 127.9 L214.2 127.1 L214.7 126.4 L215.1 125.5 L215.5 124.7 L216.0 123.9 L216.4 123.1 L216.8 122.3 L217.3 121.7 L217.7 121.1 L218.1 120.7 L218.6 120.5 L219.0 120.4 L219.4 120.4 L219.9 120.7 L220.3 121.1 L220.7 121.7 L221.2 122.5 L221.6 123.4 L222.0 124.5 L222.4 125.6 L222.9 126.9 L223.3 128.2 L223.7 129.5 L224.2 130.7 L224.6 131.9 L225.0 133.0 L225.5 134.0 L225.9 134.7 L226.3 135.3 L226.8 135.5 L227.2 135.5 L227.6 135.2 L228.1 134.6 L228.5 133.6 L228.9 132.3 L229.4 130.6 L229.8 128.6 L230.2 126.4 L230.7 123.8 L231.1 121.0 L231.5 118.0 L232.0 114.8 L232.4 111.5 L232.8 108.1 L233.2 104.8 L233.7 101.4 L234.1 98.2 L234.5 95.2 L235.0 92.3 L235.4 89.7 L235.8 87.5 L236.3 85.5 L236.7 84.0 L237.1 82.9 L237.6 82.2 L238.0 82.0 L238.4 82.2 L238.9 82.9 L239.3 84.0 L239.7 85.5 L240.2 87.5 L240.6 89.7 L241.0 92.3 L241.5 95.2 L241.9 98.2 L242.3 101.4 L242.8 104.8 L243.2 108.1 L243.6 111.5 L244.0 114.8 L244.5 118.0 L244.9 121.0 L245.3 123.8 L245.8 126.4 L246.2 128.6 L246.6 130.6 L247.1 132.3 L247.5 133.6 L247.9 134.6 L248.4 135.2 L248.8 135.5 L249.2 135.5 L249.7 135.3 L250.1 134.7 L250.5 134.0 L251.0 133.0 L251.4 131.9 L251.8 130.7 L252.3 129.5 L252.7 128.2 L253.1 126.9 L253.6 125.6 L254.0 124.5 L254.4 123.4 L254.8 122.5 L255.3 121.7 L255.7 121.1 L256.1 120.7 L256.6 120.4 L257.0 120.4 L257.4 120.5 L257.9 120.7 L258.3 121.1 L258.7 121.7 L259.2 122.3 L259.6 123.1 L260.0 123.9 L260.5 124.7 L260.9 125.5 L261.3 126.4 L261.8 127.1 L262.2 127.9 L262.6 128.5 L263.1 129.0 L263.5 129.5 L263.9 129.8 L264.4 130.0 L264.8 130.0 L265.2 130.0 L265.6 129.8 L266.1 129.5 L266.5 129.1 L266.9 128.6 L267.4 128.1 L267.8 127.5 L268.2 126.9 L268.7 126.2 L269.1 125.6 L269.5 125.0 L270.0 124.5 L270.4 124.0 L270.8 123.6 L271.3 123.3 L271.7 123.1 L272.1 122.9 L272.6 122.9 L273.0 122.9 L273.4 123.1 L273.9 123.3 L274.3 123.6 L274.7 124.0 L275.2 124.4 L275.6 124.9 L276.0 125.4 L276.4 125.9 L276.9 126.4 L277.3 126.8 L277.7 127.3 L278.2 127.6 L278.6 128.0 L279.0 128.2 L279.5 128.4 L279.9 128.5 L280.3 128.5 L280.8 128.5 L281.2 128.4 L281.6 128.2 L282.1 127.9 L282.5 127.6 L282.9 127.2 L283.4 126.9 L283.8 126.5 L284.2 126.0 L284.7 125.6 L285.1 125.2 L285.5 124.9 L286.0 124.6 L286.4 124.3 L286.8 124.1 L287.2 123.9 L287.7 123.9 L288.1 123.8 L288.5 123.9 L289.0 124.0 L289.4 124.2 L289.8 124.4 L290.3 124.7 L290.7 125.0 L291.1 125.3 L291.6 125.7 L292.0 126.0 L292.4 126.4 L292.9 126.7 L293.3 127.0 L293.7 127.3 L294.2 127.5 L294.6 127.7 L295.0 127.8 L295.5 127.9 L295.9 127.9 L296.3 127.8 L296.8 127.7 L297.2 127.6 L297.6 127.4 L298.0 127.1 L298.5 126.8 L298.9 126.6 L299.3 126.2 L299.8 125.9 L300.2 125.6 L300.6 125.3 L301.1 125.1 L301.5 124.9 L301.9 124.7 L302.4 124.5 L302.8 124.4" fill="none" stroke="var(--kaki)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M130 108L153 108" fill="none" stroke="var(--ink)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M160 108L152 111.4L152 104.6Z" fill="var(--ink)"/>
+<text x="72" y="14" fill="var(--move)" text-anchor="middle"><tspan font-style="italic">f</tspan></text>
+<text x="252" y="14" fill="var(--kaki)" text-anchor="middle"><tspan font-style="italic">f</tspan></text>
+<path d="M249.5 4.5 L253 1.5 L256.5 4.5" fill="none" stroke="var(--kaki)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+
+## Don't mix up
+- Transform \(e^{-isx}\), inversion \(e^{+isx}\) and \(\frac1{2\pi}\). The textbook puts \(\frac1{2\pi}\) into the transform
+- \(e^{-ax}\) on all of \(\mathbb R\) blows up at \(-\infty\) → no transform
+- \(e^{-a|x|}\) has \(2a\) on top, not \(2s\): at \(s=0\) the area is \(2/a\)
+- \(\hat f\) of a real \(f\) is usually complex. Real only for even \(f\)
+
+!sum Without a period every frequency counts: \(\hat f(s)\) measures each one, inversion adds them up.
+
+# Rules, and the delta function | Lecture 20 · 性质与 δ 函数
+
+## What becomes of \(f'\) and \(xf\)?
+!copy Rule 1: \(\widehat{f'}=is\,\hat f\). Rule 2: \(\widehat{xf}=i\,\frac{d\hat f}{ds}\)
+- Repeat: \((is)^k\) for \(f^{(k)}\), so \(\widehat{f''}=-s^2\hat f\). And \(\widehat{x^nf}=i^n\,d^n\hat f/ds^n\)
+Rule 1 :: By parts: \(\int f'e^{-isx}dx=\left[f\,e^{-isx}\right]_{-\infty}^{\infty}+is\int f\,e^{-isx}dx\). Bracket 0, as \(f\to0\) at \(\pm\infty\). Sign: \(-(-is)=+is\)
+Rule 2 :: \(x\,e^{-isx}=i\frac{d}{ds}e^{-isx}\). Times \(f\), integrate, pull \(\frac{d}{ds}\) out (**differentiation under the integral sign**)
+
+## How do they save an integral?
+- Name a known pair, then the rule
+### Example: \(x\) on \(|x|\le T\), two ways
+- By parts: boundary \(\frac{2iT\cos sT}{s}\), plus \(\frac1{is}\) × box
+- Rule 2 on the box, no integral: \[i\frac{d}{ds}\left(\frac{2\sin sT}{s}\right)=i\,\frac{2sT\cos sT-2\sin sT}{s^2}\]
+### Example: From \(e^{-a|x|}\to2a/(a^2+s^2)\)
+- \(x\,e^{-a|x|}\to-4ias/(a^2+s^2)^2\), and \((e^{-|x|})'\to2is/(1+s^2)\). Odd → imaginary
+- Corner at 0 is fine: rule 1 needs \(f\) continuous and decaying
+
+## Why do we need \(\delta\)?
+1. Put \(\hat f(s)=\int f(y)e^{-isy}dy\) into the inversion, swap: \[f(x)=\int_{-\infty}^{\infty}f(y)\,K\,dy,\quad K=\frac1{2\pi}\int_{-\infty}^{\infty}e^{-i(y-x)s}ds\]
+2. \(K\) diverges, as \(|e^{-i(y-x)s}|=1\). It is \(\hat1/2\pi\) at \(y-x\)
+3. Yet the left is \(f(x)\) → \(K\) must pick out \(y=x\). Name it **delta function**: \(K=\delta(y-x)\), \(\hat1=2\pi\delta\)
+
+## What does \(\delta\) do?
+!copy **Sifting**: \(\int_{-\infty}^{\infty}f(x)\,\delta(x-a)\,dx=f(a)\)
+- 0 away from \(a\), infinite spike at \(a\), area 1. It means something only inside an integral
+1. Find the spike: bracket = 0
+2. Inside the range → plug in. Outside → 0
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="120" viewBox="0 0 220 120" role="img" aria-label="A function and a spike at x = a that picks out f(a)" font-size="14" fill="var(--ink)">
+<path d="M8 98L201 98" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M208 98L200 101.4L200 94.6Z" fill="var(--muted)"/>
+<text x="206" y="111" fill="var(--muted)" text-anchor="middle"><tspan font-style="italic">x</tspan></text>
+<path d="M14.0 43.5 L15.1 42.8 L16.2 42.1 L17.3 41.5 L18.4 40.9 L19.6 40.2 L20.7 39.7 L21.8 39.1 L22.9 38.5 L24.0 38.0 L25.1 37.5 L26.2 37.0 L27.4 36.6 L28.5 36.2 L29.6 35.8 L30.7 35.4 L31.8 35.1 L32.9 34.8 L34.0 34.5 L35.1 34.3 L36.2 34.1 L37.4 33.9 L38.5 33.8 L39.6 33.7 L40.7 33.6 L41.8 33.6 L42.9 33.6 L44.0 33.7 L45.1 33.7 L46.3 33.9 L47.4 34.0 L48.5 34.2 L49.6 34.4 L50.7 34.7 L51.8 35.0 L52.9 35.3 L54.0 35.7 L55.2 36.0 L56.3 36.5 L57.4 36.9 L58.5 37.4 L59.6 37.9 L60.7 38.4 L61.8 38.9 L63.0 39.5 L64.1 40.1 L65.2 40.7 L66.3 41.3 L67.4 42.0 L68.5 42.6 L69.6 43.3 L70.7 44.0 L71.8 44.7 L73.0 45.3 L74.1 46.1 L75.2 46.8 L76.3 47.5 L77.4 48.2 L78.5 48.9 L79.6 49.6 L80.8 50.3 L81.9 51.0 L83.0 51.7 L84.1 52.3 L85.2 53.0 L86.3 53.6 L87.4 54.3 L88.5 54.9 L89.7 55.5 L90.8 56.0 L91.9 56.6 L93.0 57.1 L94.1 57.6 L95.2 58.1 L96.3 58.6 L97.4 59.0 L98.5 59.4 L99.7 59.8 L100.8 60.1 L101.9 60.4 L103.0 60.7 L104.1 60.9 L105.2 61.1 L106.3 61.3 L107.5 61.4 L108.6 61.5 L109.7 61.6 L110.8 61.6 L111.9 61.6 L113.0 61.5 L114.1 61.5 L115.2 61.3 L116.3 61.2 L117.5 61.0 L118.6 60.8 L119.7 60.5 L120.8 60.3 L121.9 59.9 L123.0 59.6 L124.1 59.2 L125.2 58.8 L126.4 58.4 L127.5 57.9 L128.6 57.4 L129.7 56.9 L130.8 56.3 L131.9 55.8 L133.0 55.2 L134.2 54.6 L135.3 54.0 L136.4 53.3 L137.5 52.7 L138.6 52.0 L139.7 51.3 L140.8 50.6 L141.9 49.9 L143.1 49.2 L144.2 48.5 L145.3 47.8 L146.4 47.1 L147.5 46.4 L148.6 45.7 L149.7 45.0 L150.8 44.3 L151.9 43.6 L153.1 43.0 L154.2 42.3 L155.3 41.6 L156.4 41.0 L157.5 40.4 L158.6 39.8 L159.7 39.2 L160.8 38.7 L162.0 38.1 L163.1 37.6 L164.2 37.1 L165.3 36.7 L166.4 36.3 L167.5 35.9 L168.6 35.5 L169.8 35.1 L170.9 34.8 L172.0 34.6 L173.1 34.3 L174.2 34.1 L175.3 33.9 L176.4 33.8 L177.5 33.7 L178.7 33.6 L179.8 33.6 L180.9 33.6 L182.0 33.6 L183.1 33.7 L184.2 33.8 L185.3 34.0 L186.4 34.2 L187.6 34.4 L188.7 34.6 L189.8 34.9 L190.9 35.2 L192.0 35.6" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M120 98L120 21" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M120 14L123.4 22L116.6 22Z" fill="var(--move)"/>
+<circle cx="120" cy="60.5" r="3.5" fill="var(--kaki)"/>
+<text x="129" y="77.5" fill="var(--kaki)"><tspan font-style="italic">f</tspan>(<tspan font-style="italic">a</tspan>)</text>
+<text x="120" y="112" fill="var(--move)" text-anchor="middle"><tspan font-style="italic">a</tspan></text>
+<text x="128" y="20" fill="var(--move)"><tspan font-style="italic">δ</tspan>(<tspan font-style="italic">x</tspan> − <tspan font-style="italic">a</tspan>)</text>
+</svg>
+
+### Example: Spike inside, spike outside
+- \(\int_{-\infty}^{\infty}(x^2+1)\,\delta(x-2)\,dx=5\), but \(\int_0^5e^x\,\delta(x-7)\,dx=0\)
+
+## What do shift and product do?
+!copy
+| Rule | \(f\) | \(\hat f\) | Why |
+|---|---|---|---|
+| **Shift** | \(f(x-c)\) | \(e^{-ics}\hat f(s)\) | \(u=x-c\) |
+| **Modulation** | \(e^{icx}f\) | \(\hat f(s-c)\) | \(e^{-i(s-c)x}\) |
+| **Scaling** | \(f(bx)\) | \(\frac1{\lvert b\rvert}\hat f(\frac sb)\) | \(u=bx\) |
+| **Convolution** | \(f*g\) | \(\hat f\,\hat g\) | Homework proof |
+| **Spike** | \(\delta(x-a)\) | \(e^{-ias}\) | Sifting, \(\hat\delta=1\) |
+| **Wave** | \(e^{iax}\) | \(2\pi\delta(s-a)\) | \(\hat1\), modulated |
+!eq \((f*g)(x)=\int_{-\infty}^{\infty}f(x-y)\,g(y)\,dy\)
+### Example: Shift, then modulation
+- \(e^{-|x-3|}\to e^{-3is}\cdot2/(1+s^2)\)
+- \(\cos2x=\frac12(e^{2ix}+e^{-2ix})\) moves the peak to \(\pm2\): \[e^{-|x|}\cos2x\to\frac1{1+(s-2)^2}+\frac1{1+(s+2)^2}\]
+- \(\cos3x\to\pi\delta(s-3)+\pi\delta(s+3)\)
+- \(\sin2x\to-i\pi\delta(s-2)+i\pi\delta(s+2)\)
+<svg xmlns="http://www.w3.org/2000/svg" width="332" height="112" viewBox="0 0 332 112" role="img" aria-label="One peak at s = 0 becomes two peaks of half the height at s = -2 and s = 2" font-size="14" fill="var(--ink)">
+<path d="M4 92L137 92" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M144 92L136 95.4L136 88.6Z" fill="var(--muted)"/>
+<text x="142" y="105" fill="var(--muted)" text-anchor="middle"><tspan font-style="italic">s</tspan></text>
+<path d="M186 92L319 92" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M326 92L318 95.4L318 88.6Z" fill="var(--muted)"/>
+<text x="324" y="105" fill="var(--muted)" text-anchor="middle"><tspan font-style="italic">s</tspan></text>
+<path d="M72 92L72 18" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M254 92L254 18" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M9.0 90.2 L9.8 90.1 L10.6 90.1 L11.4 90.0 L12.1 90.0 L12.9 89.9 L13.7 89.9 L14.5 89.8 L15.3 89.7 L16.1 89.7 L16.9 89.6 L17.7 89.6 L18.5 89.5 L19.2 89.4 L20.0 89.3 L20.8 89.3 L21.6 89.2 L22.4 89.1 L23.2 89.0 L24.0 88.9 L24.8 88.8 L25.5 88.7 L26.3 88.6 L27.1 88.5 L27.9 88.4 L28.7 88.2 L29.5 88.1 L30.3 88.0 L31.1 87.8 L31.8 87.6 L32.6 87.5 L33.4 87.3 L34.2 87.1 L35.0 86.9 L35.8 86.7 L36.6 86.5 L37.4 86.3 L38.1 86.0 L38.9 85.8 L39.7 85.5 L40.5 85.2 L41.3 84.9 L42.1 84.5 L42.9 84.2 L43.6 83.8 L44.4 83.4 L45.2 82.9 L46.0 82.5 L46.8 81.9 L47.6 81.4 L48.4 80.8 L49.2 80.1 L50.0 79.4 L50.7 78.7 L51.5 77.8 L52.3 76.9 L53.1 76.0 L53.9 74.9 L54.7 73.7 L55.5 72.5 L56.2 71.1 L57.0 69.6 L57.8 67.9 L58.6 66.1 L59.4 64.1 L60.2 62.0 L61.0 59.7 L61.8 57.1 L62.5 54.4 L63.3 51.5 L64.1 48.5 L64.9 45.3 L65.7 42.0 L66.5 38.7 L67.3 35.5 L68.1 32.4 L68.9 29.6 L69.6 27.3 L70.4 25.5 L71.2 24.4 L72.0 24.0 L72.8 24.4 L73.6 25.5 L74.4 27.3 L75.1 29.6 L75.9 32.4 L76.7 35.5 L77.5 38.7 L78.3 42.0 L79.1 45.3 L79.9 48.5 L80.7 51.5 L81.5 54.4 L82.2 57.1 L83.0 59.7 L83.8 62.0 L84.6 64.1 L85.4 66.1 L86.2 67.9 L87.0 69.6 L87.8 71.1 L88.5 72.5 L89.3 73.7 L90.1 74.9 L90.9 76.0 L91.7 76.9 L92.5 77.8 L93.3 78.7 L94.0 79.4 L94.8 80.1 L95.6 80.8 L96.4 81.4 L97.2 81.9 L98.0 82.5 L98.8 82.9 L99.6 83.4 L100.3 83.8 L101.1 84.2 L101.9 84.5 L102.7 84.9 L103.5 85.2 L104.3 85.5 L105.1 85.8 L105.9 86.0 L106.7 86.3 L107.4 86.5 L108.2 86.7 L109.0 86.9 L109.8 87.1 L110.6 87.3 L111.4 87.5 L112.2 87.6 L113.0 87.8 L113.7 88.0 L114.5 88.1 L115.3 88.2 L116.1 88.4 L116.9 88.5 L117.7 88.6 L118.5 88.7 L119.2 88.8 L120.0 88.9 L120.8 89.0 L121.6 89.1 L122.4 89.2 L123.2 89.3 L124.0 89.3 L124.8 89.4 L125.5 89.5 L126.3 89.6 L127.1 89.6 L127.9 89.7 L128.7 89.7 L129.5 89.8 L130.3 89.9 L131.1 89.9 L131.8 90.0 L132.6 90.0 L133.4 90.1 L134.2 90.1 L135.0 90.2" fill="none" stroke="var(--move)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M191.0 89.5 L191.8 89.4 L192.6 89.3 L193.4 89.2 L194.2 89.1 L194.9 89.0 L195.7 88.9 L196.5 88.8 L197.3 88.7 L198.1 88.6 L198.9 88.4 L199.7 88.3 L200.4 88.1 L201.2 88.0 L202.0 87.8 L202.8 87.6 L203.6 87.4 L204.4 87.2 L205.2 87.0 L206.0 86.8 L206.8 86.5 L207.5 86.3 L208.3 86.0 L209.1 85.7 L209.9 85.3 L210.7 85.0 L211.5 84.6 L212.3 84.1 L213.1 83.7 L213.8 83.2 L214.6 82.6 L215.4 82.0 L216.2 81.4 L217.0 80.7 L217.8 79.9 L218.6 79.1 L219.3 78.2 L220.1 77.2 L220.9 76.1 L221.7 75.0 L222.5 73.7 L223.3 72.3 L224.1 70.9 L224.9 69.3 L225.7 67.7 L226.4 66.0 L227.2 64.3 L228.0 62.6 L228.8 61.0 L229.6 59.5 L230.4 58.2 L231.2 57.2 L231.9 56.4 L232.7 56.0 L233.5 56.0 L234.3 56.4 L235.1 57.1 L235.9 58.1 L236.7 59.3 L237.5 60.7 L238.2 62.2 L239.0 63.8 L239.8 65.3 L240.6 66.8 L241.4 68.2 L242.2 69.6 L243.0 70.8 L243.8 72.0 L244.6 73.0 L245.3 73.9 L246.1 74.8 L246.9 75.5 L247.7 76.1 L248.5 76.7 L249.3 77.2 L250.1 77.5 L250.8 77.9 L251.6 78.1 L252.4 78.3 L253.2 78.4 L254.0 78.4 L254.8 78.4 L255.6 78.3 L256.4 78.1 L257.1 77.9 L257.9 77.5 L258.7 77.2 L259.5 76.7 L260.3 76.1 L261.1 75.5 L261.9 74.8 L262.7 73.9 L263.4 73.0 L264.2 72.0 L265.0 70.8 L265.8 69.6 L266.6 68.2 L267.4 66.8 L268.2 65.3 L269.0 63.8 L269.8 62.2 L270.5 60.7 L271.3 59.3 L272.1 58.1 L272.9 57.1 L273.7 56.4 L274.5 56.0 L275.3 56.0 L276.1 56.4 L276.8 57.2 L277.6 58.2 L278.4 59.5 L279.2 61.0 L280.0 62.6 L280.8 64.3 L281.6 66.0 L282.4 67.7 L283.1 69.3 L283.9 70.9 L284.7 72.3 L285.5 73.7 L286.3 75.0 L287.1 76.1 L287.9 77.2 L288.6 78.2 L289.4 79.1 L290.2 79.9 L291.0 80.7 L291.8 81.4 L292.6 82.0 L293.4 82.6 L294.2 83.2 L294.9 83.7 L295.7 84.1 L296.5 84.6 L297.3 85.0 L298.1 85.3 L298.9 85.7 L299.7 86.0 L300.5 86.3 L301.2 86.5 L302.0 86.8 L302.8 87.0 L303.6 87.2 L304.4 87.4 L305.2 87.6 L306.0 87.8 L306.8 88.0 L307.6 88.1 L308.3 88.3 L309.1 88.4 L309.9 88.6 L310.7 88.7 L311.5 88.8 L312.3 88.9 L313.1 89.0 L313.9 89.1 L314.6 89.2 L315.4 89.3 L316.2 89.4 L317.0 89.5" fill="none" stroke="var(--move)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M142 50L173 50" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M180 50L172 53.4L172 46.6Z" fill="var(--ink)"/>
+<text x="161" y="42" fill="var(--ink)" text-anchor="middle">× cos 2<tspan font-style="italic">x</tspan></text>
+<text x="72" y="106" text-anchor="middle">0</text>
+<text x="233" y="106" text-anchor="middle">−2</text>
+<text x="275" y="106" text-anchor="middle">2</text>
+</svg>
+
+## Which integrals does inversion give?
+- Known pair, then choose \(x\): \[e^{-|x|}=\frac1{2\pi}\int_{-\infty}^{\infty}\frac{2\,e^{isx}}{1+s^2}\,ds\]
+\(x=0\) :: \(\displaystyle\int_{-\infty}^{\infty}\frac{ds}{1+s^2}=\pi\)
+\(x=1\) :: \(\displaystyle\int_{-\infty}^{\infty}\frac{\cos s}{1+s^2}\,ds=\frac\pi e\), the \(\sin s\) part is odd → 0
+Box, \(x=0\) :: \(\displaystyle\int_{-\infty}^{\infty}\frac{\sin s}{s}\,ds=\pi\), from \(T=1\)
+
+## How do I transform a triangle?
+- \(f=1-|x|\) on \(|x|\le1\) = overlap of two boxes of half-width \(\frac12\) → square of the box:
+!eq \(\hat f=\left(\frac{2\sin(s/2)}{s}\right)^2\)
+- Direct: \(2\int_0^1(1-x)\cos sx\,dx=2(1-\cos s)/s^2\), the same, as \(1-\cos s=2\sin^2\frac s2\)
+<svg xmlns="http://www.w3.org/2000/svg" width="306" height="92" viewBox="0 0 306 92" role="img" aria-label="A box convolved with itself is a triangle" font-size="14" fill="var(--ink)">
+<path d="M4 72L81 72" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M88 72L80 75.4L80 68.6Z" fill="var(--muted)"/>
+<text x="86" y="85" fill="var(--muted)" text-anchor="middle"><tspan font-style="italic">x</tspan></text>
+<path d="M8 72L32 72L32 44L60 44L60 72L80 72" fill="none" stroke="var(--move)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="32" y="86" text-anchor="middle">−½</text>
+<text x="59" y="86" text-anchor="middle">½</text>
+<text x="101" y="60" fill="var(--ink)" text-anchor="middle">∗</text>
+<path d="M112 72L189 72" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M196 72L188 75.4L188 68.6Z" fill="var(--muted)"/>
+<text x="194" y="85" fill="var(--muted)" text-anchor="middle"><tspan font-style="italic">x</tspan></text>
+<path d="M116 72L140 72L140 44L168 44L168 72L188 72" fill="none" stroke="var(--move)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="140" y="86" text-anchor="middle">−½</text>
+<text x="167" y="86" text-anchor="middle">½</text>
+<text x="208" y="60" fill="var(--ink)" text-anchor="middle">=</text>
+<path d="M218 72L295 72" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M302 72L294 75.4L294 68.6Z" fill="var(--muted)"/>
+<text x="300" y="85" fill="var(--muted)" text-anchor="middle"><tspan font-style="italic">x</tspan></text>
+<path d="M220 72L232 72L260 44L288 72L296 72" fill="none" stroke="var(--kaki)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="232" y="86" text-anchor="middle">−1</text>
+<text x="285" y="86" text-anchor="middle">1</text>
+<text x="260" y="38" text-anchor="middle">1</text>
+</svg>
+
+## Don't mix up
+- \(\widehat{xf}=+i\hat f'\), not \(-i\)
+- Right shift, \(x-c\) → minus: \(e^{-ics}\). Modulation has plus: \(e^{+icx}\)
+- \(\hat\delta=1\), but \(\hat1=2\pi\delta\)
+- \(\hat f\,\hat g\) belongs to \(f*g\), not to \(f\cdot g\)
+
+!sum Know a few pairs, let the rules make the rest, and let \(\delta\) pick out one value.
+
+# Heat and waves on the whole line | Lecture 21 · 整条直线上的 PDE
+
+## What does a Gaussian become?
+- Integral is hard → transform its ODE instead
+1. \(f=e^{-ax^2}\) → \(f'=-2ax\,f\)
+2. Rule 1 left, rule 2 right: \(is\,\hat f=-2a\,i\,d\hat f/ds\)
+3. Separate: \(d\hat f/ds=-\frac{s}{2a}\hat f\) → \(\hat f=C\,e^{-s^2/4a}\)
+4. \(C=\hat f(0)=\int e^{-ax^2}dx=\sqrt{\pi/a}\)
+!copy \(e^{-ax^2}\;\longrightarrow\;\sqrt{\frac\pi a}\;e^{-s^2/4a}\)
+- Large \(a\): narrow \(f\), wide \(\hat f\). \(a=\frac12\): keeps its shape, \(e^{-x^2/2}\to\sqrt{2\pi}\,e^{-s^2/2}\)
+### Example: Family of \(e^{-x^2}\to\sqrt\pi\,e^{-s^2/4}\)
+- Shift: \(e^{-(x-2)^2}\to\sqrt\pi\,e^{-2is}e^{-s^2/4}\)
+- Rule 2: \(x\,e^{-x^2}\to-\frac i2\sqrt\pi\,s\,e^{-s^2/4}\). Twice: \(x^2e^{-x^2}\to\sqrt\pi\left(\frac12-\frac{s^2}4\right)e^{-s^2/4}\)
+
+## Why is \(\hat1=2\pi\delta\)?
+- \(a\to0^+\): \(e^{-ax^2}\to1\), while \(\sqrt{\pi/a}\,e^{-s^2/4a}\) gets taller and narrower
+- Its area stays \(\sqrt{\pi/a}\cdot\sqrt{4\pi a}=2\pi\) → \(2\pi\delta(s)\)
+
+## How do I solve the wave equation?
+- \(u_{tt}=v^2u_{xx}\) on \(\mathbb R\), \(u(x,0)=f\), \(u_t(x,0)=0\)
+1. Transform only \(x\), frequency \(y\): \(x\) fills \(\mathbb R\), \(t\) starts at 0
+2. ODE in \(t\), \(y\) constant: \(\hat u_{tt}=(iy)^2v^2\hat u=-v^2y^2\hat u\)
+3. \(\hat u=c_1e^{ivyt}+c_2e^{-ivyt}\)
+4. Start: \(c_1+c_2=\hat f\), at rest → \(c_1=c_2=\frac12\hat f\)
+5. Back by the shift rule: \(e^{\pm ivyt}\hat f\) ↔ \(f(x\pm vt)\)
+<svg xmlns="http://www.w3.org/2000/svg" width="374" height="114" viewBox="0 0 374 114" role="img" aria-label="A bump splits into two halves that move apart" font-size="14" fill="var(--ink)">
+<path d="M4 94L169 94" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M176 94L168 97.4L168 90.6Z" fill="var(--muted)"/>
+<text x="174" y="107" fill="var(--muted)" text-anchor="middle"><tspan font-style="italic">x</tspan></text>
+<path d="M196 94L361 94" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M368 94L360 97.4L360 90.6Z" fill="var(--muted)"/>
+<text x="366" y="107" fill="var(--muted)" text-anchor="middle"><tspan font-style="italic">x</tspan></text>
+<path d="M10.0 94.0 L11.0 94.0 L12.0 94.0 L12.9 94.0 L13.9 94.0 L14.9 94.0 L15.9 94.0 L16.8 94.0 L17.8 94.0 L18.8 94.0 L19.8 94.0 L20.7 94.0 L21.7 94.0 L22.7 94.0 L23.6 94.0 L24.6 94.0 L25.6 94.0 L26.6 94.0 L27.5 94.0 L28.5 94.0 L29.5 94.0 L30.5 94.0 L31.5 94.0 L32.4 94.0 L33.4 94.0 L34.4 94.0 L35.4 94.0 L36.3 94.0 L37.3 94.0 L38.3 94.0 L39.2 94.0 L40.2 94.0 L41.2 94.0 L42.2 94.0 L43.1 94.0 L44.1 94.0 L45.1 94.0 L46.1 94.0 L47.1 94.0 L48.0 94.0 L49.0 94.0 L50.0 94.0 L50.9 94.0 L51.9 94.0 L52.9 94.0 L53.9 93.9 L54.9 93.9 L55.8 93.9 L56.8 93.8 L57.8 93.7 L58.8 93.6 L59.7 93.4 L60.7 93.2 L61.7 92.9 L62.6 92.6 L63.6 92.1 L64.6 91.5 L65.6 90.7 L66.5 89.8 L67.5 88.6 L68.5 87.3 L69.5 85.6 L70.5 83.7 L71.4 81.4 L72.4 78.8 L73.4 75.9 L74.3 72.7 L75.3 69.3 L76.3 65.5 L77.3 61.6 L78.2 57.5 L79.2 53.4 L80.2 49.3 L81.2 45.4 L82.1 41.7 L83.1 38.4 L84.1 35.5 L85.1 33.2 L86.0 31.4 L87.0 30.4 L88.0 30.0 L89.0 30.4 L90.0 31.4 L90.9 33.2 L91.9 35.5 L92.9 38.4 L93.9 41.7 L94.8 45.4 L95.8 49.3 L96.8 53.4 L97.8 57.5 L98.7 61.6 L99.7 65.5 L100.7 69.3 L101.7 72.7 L102.6 75.9 L103.6 78.8 L104.6 81.4 L105.5 83.7 L106.5 85.6 L107.5 87.3 L108.5 88.6 L109.5 89.8 L110.4 90.7 L111.4 91.5 L112.4 92.1 L113.3 92.6 L114.3 92.9 L115.3 93.2 L116.3 93.4 L117.2 93.6 L118.2 93.7 L119.2 93.8 L120.2 93.9 L121.2 93.9 L122.1 93.9 L123.1 94.0 L124.1 94.0 L125.0 94.0 L126.0 94.0 L127.0 94.0 L128.0 94.0 L128.9 94.0 L129.9 94.0 L130.9 94.0 L131.9 94.0 L132.8 94.0 L133.8 94.0 L134.8 94.0 L135.8 94.0 L136.8 94.0 L137.7 94.0 L138.7 94.0 L139.7 94.0 L140.7 94.0 L141.6 94.0 L142.6 94.0 L143.6 94.0 L144.6 94.0 L145.5 94.0 L146.5 94.0 L147.5 94.0 L148.4 94.0 L149.4 94.0 L150.4 94.0 L151.4 94.0 L152.3 94.0 L153.3 94.0 L154.3 94.0 L155.3 94.0 L156.2 94.0 L157.2 94.0 L158.2 94.0 L159.2 94.0 L160.2 94.0 L161.1 94.0 L162.1 94.0 L163.1 94.0 L164.1 94.0 L165.0 94.0 L166.0 94.0" fill="none" stroke="var(--muted)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10.0 94.0 L11.0 94.0 L12.0 94.0 L12.9 94.0 L13.9 94.0 L14.9 94.0 L15.9 94.0 L16.8 94.0 L17.8 94.0 L18.8 94.0 L19.8 94.0 L20.7 94.0 L21.7 94.0 L22.7 94.0 L23.6 94.0 L24.6 94.0 L25.6 94.0 L26.6 94.0 L27.5 94.0 L28.5 94.0 L29.5 94.0 L30.5 94.0 L31.5 94.0 L32.4 94.0 L33.4 94.0 L34.4 94.0 L35.4 94.0 L36.3 94.0 L37.3 94.0 L38.3 94.0 L39.2 94.0 L40.2 94.0 L41.2 94.0 L42.2 94.0 L43.1 94.0 L44.1 93.9 L45.1 93.9 L46.1 93.9 L47.1 93.8 L48.0 93.7 L49.0 93.6 L50.0 93.5 L50.9 93.3 L51.9 93.0 L52.9 92.7 L53.9 92.4 L54.9 91.9 L55.8 91.3 L56.8 90.6 L57.8 89.8 L58.8 88.8 L59.7 87.7 L60.7 86.4 L61.7 85.0 L62.6 83.4 L63.6 81.6 L64.6 79.7 L65.6 77.8 L66.5 75.7 L67.5 73.6 L68.5 71.6 L69.5 69.6 L70.5 67.7 L71.4 65.9 L72.4 64.4 L73.4 63.0 L74.3 62.0 L75.3 61.2 L76.3 60.7 L77.3 60.5 L78.2 60.6 L79.2 60.9 L80.2 61.4 L81.2 62.0 L82.1 62.7 L83.1 63.4 L84.1 64.1 L85.1 64.7 L86.0 65.1 L87.0 65.4 L88.0 65.5 L89.0 65.4 L90.0 65.1 L90.9 64.7 L91.9 64.1 L92.9 63.4 L93.9 62.7 L94.8 62.0 L95.8 61.4 L96.8 60.9 L97.8 60.6 L98.7 60.5 L99.7 60.7 L100.7 61.2 L101.7 62.0 L102.6 63.0 L103.6 64.4 L104.6 65.9 L105.5 67.7 L106.5 69.6 L107.5 71.6 L108.5 73.6 L109.5 75.7 L110.4 77.8 L111.4 79.7 L112.4 81.6 L113.3 83.4 L114.3 85.0 L115.3 86.4 L116.3 87.7 L117.2 88.8 L118.2 89.8 L119.2 90.6 L120.2 91.3 L121.2 91.9 L122.1 92.4 L123.1 92.7 L124.1 93.0 L125.0 93.3 L126.0 93.5 L127.0 93.6 L128.0 93.7 L128.9 93.8 L129.9 93.9 L130.9 93.9 L131.9 93.9 L132.8 94.0 L133.8 94.0 L134.8 94.0 L135.8 94.0 L136.8 94.0 L137.7 94.0 L138.7 94.0 L139.7 94.0 L140.7 94.0 L141.6 94.0 L142.6 94.0 L143.6 94.0 L144.6 94.0 L145.5 94.0 L146.5 94.0 L147.5 94.0 L148.4 94.0 L149.4 94.0 L150.4 94.0 L151.4 94.0 L152.3 94.0 L153.3 94.0 L154.3 94.0 L155.3 94.0 L156.2 94.0 L157.2 94.0 L158.2 94.0 L159.2 94.0 L160.2 94.0 L161.1 94.0 L162.1 94.0 L163.1 94.0 L164.1 94.0 L165.0 94.0 L166.0 94.0" fill="none" stroke="var(--move)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M202.0 94.0 L203.0 94.0 L203.9 94.0 L204.9 94.0 L205.9 94.0 L206.9 94.0 L207.9 94.0 L208.8 94.0 L209.8 94.0 L210.8 94.0 L211.8 94.0 L212.7 94.0 L213.7 94.0 L214.7 94.0 L215.6 94.0 L216.6 94.0 L217.6 94.0 L218.6 94.0 L219.6 94.0 L220.5 94.0 L221.5 94.0 L222.5 94.0 L223.4 94.0 L224.4 94.0 L225.4 94.0 L226.4 94.0 L227.3 94.0 L228.3 94.0 L229.3 94.0 L230.3 94.0 L231.2 94.0 L232.2 94.0 L233.2 94.0 L234.2 94.0 L235.2 94.0 L236.1 94.0 L237.1 94.0 L238.1 94.0 L239.1 94.0 L240.0 94.0 L241.0 94.0 L242.0 94.0 L242.9 94.0 L243.9 94.0 L244.9 94.0 L245.9 93.9 L246.8 93.9 L247.8 93.9 L248.8 93.8 L249.8 93.7 L250.8 93.6 L251.7 93.4 L252.7 93.2 L253.7 92.9 L254.7 92.6 L255.6 92.1 L256.6 91.5 L257.6 90.7 L258.6 89.8 L259.5 88.6 L260.5 87.3 L261.5 85.6 L262.4 83.7 L263.4 81.4 L264.4 78.8 L265.4 75.9 L266.4 72.7 L267.3 69.3 L268.3 65.5 L269.3 61.6 L270.2 57.5 L271.2 53.4 L272.2 49.3 L273.2 45.4 L274.1 41.7 L275.1 38.4 L276.1 35.5 L277.1 33.2 L278.1 31.4 L279.0 30.4 L280.0 30.0 L281.0 30.4 L281.9 31.4 L282.9 33.2 L283.9 35.5 L284.9 38.4 L285.9 41.7 L286.8 45.4 L287.8 49.3 L288.8 53.4 L289.8 57.5 L290.7 61.6 L291.7 65.5 L292.7 69.3 L293.6 72.7 L294.6 75.9 L295.6 78.8 L296.6 81.4 L297.6 83.7 L298.5 85.6 L299.5 87.3 L300.5 88.6 L301.4 89.8 L302.4 90.7 L303.4 91.5 L304.4 92.1 L305.4 92.6 L306.3 92.9 L307.3 93.2 L308.3 93.4 L309.2 93.6 L310.2 93.7 L311.2 93.8 L312.2 93.9 L313.1 93.9 L314.1 93.9 L315.1 94.0 L316.1 94.0 L317.1 94.0 L318.0 94.0 L319.0 94.0 L320.0 94.0 L320.9 94.0 L321.9 94.0 L322.9 94.0 L323.9 94.0 L324.9 94.0 L325.8 94.0 L326.8 94.0 L327.8 94.0 L328.8 94.0 L329.7 94.0 L330.7 94.0 L331.7 94.0 L332.6 94.0 L333.6 94.0 L334.6 94.0 L335.6 94.0 L336.6 94.0 L337.5 94.0 L338.5 94.0 L339.5 94.0 L340.4 94.0 L341.4 94.0 L342.4 94.0 L343.4 94.0 L344.4 94.0 L345.3 94.0 L346.3 94.0 L347.3 94.0 L348.2 94.0 L349.2 94.0 L350.2 94.0 L351.2 94.0 L352.1 94.0 L353.1 94.0 L354.1 94.0 L355.1 94.0 L356.1 94.0 L357.0 94.0 L358.0 94.0" fill="none" stroke="var(--muted)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M202.0 94.0 L203.0 94.0 L203.9 94.0 L204.9 94.0 L205.9 94.0 L206.9 94.0 L207.9 94.0 L208.8 93.9 L209.8 93.9 L210.8 93.9 L211.8 93.8 L212.7 93.7 L213.7 93.6 L214.7 93.5 L215.6 93.3 L216.6 93.0 L217.6 92.7 L218.6 92.4 L219.6 91.9 L220.5 91.3 L221.5 90.6 L222.5 89.8 L223.4 88.8 L224.4 87.7 L225.4 86.4 L226.4 85.0 L227.3 83.4 L228.3 81.6 L229.3 79.8 L230.3 77.8 L231.2 75.8 L232.2 73.7 L233.2 71.7 L234.2 69.7 L235.2 67.9 L236.1 66.2 L237.1 64.8 L238.1 63.6 L239.1 62.7 L240.0 62.2 L241.0 62.0 L242.0 62.2 L242.9 62.7 L243.9 63.6 L244.9 64.8 L245.9 66.2 L246.8 67.9 L247.8 69.7 L248.8 71.7 L249.8 73.7 L250.8 75.8 L251.7 77.8 L252.7 79.8 L253.7 81.6 L254.7 83.4 L255.6 85.0 L256.6 86.4 L257.6 87.7 L258.6 88.8 L259.5 89.8 L260.5 90.6 L261.5 91.3 L262.4 91.9 L263.4 92.4 L264.4 92.7 L265.4 93.0 L266.4 93.3 L267.3 93.5 L268.3 93.6 L269.3 93.7 L270.2 93.8 L271.2 93.9 L272.2 93.9 L273.2 93.9 L274.1 94.0 L275.1 94.0 L276.1 94.0 L277.1 94.0 L278.1 94.0 L279.0 94.0 L280.0 94.0 L281.0 94.0 L281.9 94.0 L282.9 94.0 L283.9 94.0 L284.9 94.0 L285.9 94.0 L286.8 93.9 L287.8 93.9 L288.8 93.9 L289.8 93.8 L290.7 93.7 L291.7 93.6 L292.7 93.5 L293.6 93.3 L294.6 93.0 L295.6 92.7 L296.6 92.4 L297.6 91.9 L298.5 91.3 L299.5 90.6 L300.5 89.8 L301.4 88.8 L302.4 87.7 L303.4 86.4 L304.4 85.0 L305.4 83.4 L306.3 81.6 L307.3 79.8 L308.3 77.8 L309.2 75.8 L310.2 73.7 L311.2 71.7 L312.2 69.7 L313.1 67.9 L314.1 66.2 L315.1 64.8 L316.1 63.6 L317.1 62.7 L318.0 62.2 L319.0 62.0 L320.0 62.2 L320.9 62.7 L321.9 63.6 L322.9 64.8 L323.9 66.2 L324.9 67.9 L325.8 69.7 L326.8 71.7 L327.8 73.7 L328.8 75.8 L329.7 77.8 L330.7 79.8 L331.7 81.6 L332.6 83.4 L333.6 85.0 L334.6 86.4 L335.6 87.7 L336.6 88.8 L337.5 89.8 L338.5 90.6 L339.5 91.3 L340.4 91.9 L341.4 92.4 L342.4 92.7 L343.4 93.0 L344.4 93.3 L345.3 93.5 L346.3 93.6 L347.3 93.7 L348.2 93.8 L349.2 93.9 L350.2 93.9 L351.2 93.9 L352.1 94.0 L353.1 94.0 L354.1 94.0 L355.1 94.0 L356.1 94.0 L357.0 94.0 L358.0 94.0" fill="none" stroke="var(--move)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="124" y="42" fill="var(--move)"><tspan font-style="italic">t</tspan> = 0.9</text>
+<text x="316" y="42" fill="var(--move)"><tspan font-style="italic">t</tspan> = 3</text>
+<text x="66" y="34" fill="var(--muted)" text-anchor="end"><tspan font-style="italic">f</tspan></text>
+<text x="258" y="34" fill="var(--muted)" text-anchor="end"><tspan font-style="italic">f</tspan></text>
+<path d="M241 56L226 56" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M219 56L227 52.6L227 59.4Z" fill="var(--move)"/>
+<path d="M319 56L334 56" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M341 56L333 59.4L333 52.6Z" fill="var(--move)"/>
+</svg>
+
+- Two half-height copies run apart with speed \(v\) (drawn: \(v=1\)), shape unchanged. No ends → no reflection
+### Example: \(u_{tt}=4u_{xx}\), \(f=e^{-x^2}\), at rest
+- \(\hat u=\sqrt\pi\,e^{-y^2/4}\cos2yt=\sqrt\pi\,e^{-y^2/4}\cdot\frac12(e^{2iyt}+e^{-2iyt})\)
+- \(u=\frac12e^{-(x+2t)^2}+\frac12e^{-(x-2t)^2}\). Check: \(t=0\) gives \(e^{-x^2}\)
+
+## And with an initial velocity \(g\)?
+1. \(\hat u=A\cos vyt+B\sin vyt\). Start: \(A=\hat f\), \(B\,vy=\hat g\)
+2. \(\hat f\cos vyt\) → the two half copies, as before
+3. \(\hat g\,\frac{\sin vyt}{vy}\): \(\frac{\sin vyt}{vy}\) = transform of a box of height \(\frac1{2v}\) on \(|x|\le vt\). Product → convolution: \(g\) summed over the box
+!copy **d'Alembert**: \(u=\frac{f(x+vt)+f(x-vt)}2+\frac1{2v}\int_{x-vt}^{x+vt}g(z)\,dz\)
+- Check: \(t=0\) gives \(f\), and \(u_t(x,0)=\frac1{2v}(vg+vg)=g\)
+### Example: \(v=1\), \(f=0\), \(g=2x\,e^{-x^2}\)
+- \(u=\frac12\left[e^{-(x-t)^2}-e^{-(x+t)^2}\right]\): hill runs right, valley left
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="54" viewBox="0 0 220 54" role="img" aria-label="A hill moves right and a valley moves left" font-size="14" fill="var(--ink)">
+<path d="M8 27L205 27" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M212 27L204 30.4L204 23.6Z" fill="var(--muted)"/>
+<text x="210" y="40" fill="var(--muted)" text-anchor="middle"><tspan font-style="italic">x</tspan></text>
+<path d="M18.0 27.0 L19.1 27.0 L20.2 27.0 L21.4 27.0 L22.5 27.0 L23.6 27.0 L24.8 27.0 L25.9 27.0 L27.0 27.1 L28.1 27.1 L29.2 27.1 L30.4 27.2 L31.5 27.2 L32.6 27.3 L33.8 27.4 L34.9 27.6 L36.0 27.8 L37.1 28.0 L38.2 28.3 L39.4 28.7 L40.5 29.1 L41.6 29.6 L42.8 30.2 L43.9 30.9 L45.0 31.7 L46.1 32.6 L47.2 33.6 L48.4 34.7 L49.5 35.9 L50.6 37.1 L51.8 38.4 L52.9 39.7 L54.0 41.0 L55.1 42.2 L56.2 43.3 L57.4 44.4 L58.5 45.3 L59.6 46.0 L60.8 46.6 L61.9 46.9 L63.0 47.0 L64.1 46.9 L65.2 46.6 L66.4 46.0 L67.5 45.3 L68.6 44.4 L69.8 43.3 L70.9 42.2 L72.0 41.0 L73.1 39.7 L74.2 38.4 L75.4 37.1 L76.5 35.9 L77.6 34.7 L78.8 33.6 L79.9 32.6 L81.0 31.7 L82.1 30.9 L83.2 30.2 L84.4 29.6 L85.5 29.1 L86.6 28.7 L87.8 28.3 L88.9 28.0 L90.0 27.8 L91.1 27.6 L92.2 27.4 L93.4 27.3 L94.5 27.2 L95.6 27.2 L96.8 27.1 L97.9 27.1 L99.0 27.1 L100.1 27.0 L101.2 27.0 L102.4 27.0 L103.5 27.0 L104.6 27.0 L105.8 27.0 L106.9 27.0 L108.0 27.0 L109.1 27.0 L110.2 27.0 L111.4 27.0 L112.5 27.0 L113.6 27.0 L114.8 27.0 L115.9 27.0 L117.0 26.9 L118.1 26.9 L119.2 26.9 L120.4 26.8 L121.5 26.8 L122.6 26.7 L123.8 26.6 L124.9 26.4 L126.0 26.2 L127.1 26.0 L128.2 25.7 L129.4 25.3 L130.5 24.9 L131.6 24.4 L132.8 23.8 L133.9 23.1 L135.0 22.3 L136.1 21.4 L137.2 20.4 L138.4 19.3 L139.5 18.1 L140.6 16.9 L141.8 15.6 L142.9 14.3 L144.0 13.0 L145.1 11.8 L146.2 10.7 L147.4 9.6 L148.5 8.7 L149.6 8.0 L150.8 7.4 L151.9 7.1 L153.0 7.0 L154.1 7.1 L155.2 7.4 L156.4 8.0 L157.5 8.7 L158.6 9.6 L159.8 10.7 L160.9 11.8 L162.0 13.0 L163.1 14.3 L164.2 15.6 L165.4 16.9 L166.5 18.1 L167.6 19.3 L168.8 20.4 L169.9 21.4 L171.0 22.3 L172.1 23.1 L173.2 23.8 L174.4 24.4 L175.5 24.9 L176.6 25.3 L177.8 25.7 L178.9 26.0 L180.0 26.2 L181.1 26.4 L182.2 26.6 L183.4 26.7 L184.5 26.8 L185.6 26.8 L186.8 26.9 L187.9 26.9 L189.0 26.9 L190.1 27.0 L191.2 27.0 L192.4 27.0 L193.5 27.0 L194.6 27.0 L195.8 27.0 L196.9 27.0 L198.0 27.0" fill="none" stroke="var(--move)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M174 13L193 13" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M200 13L192 16.4L192 9.6Z" fill="var(--move)"/>
+<path d="M42 41L23 41" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 41L24 37.6L24 44.4Z" fill="var(--move)"/>
+<text x="108" y="42" text-anchor="middle">0</text>
+<path d="M108 30L108 24" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+
+## How does one hot point spread?
+- \(u_t=\alpha^2u_{xx}\), \(u(x,0)=\delta(x)\): all heat, 1, at one point. \(\alpha^2\): diffusivity
+1. \(\hat u_t=-\alpha^2y^2\hat u\) → \(\hat u=C\,e^{-\alpha^2y^2t}\), \(C=\hat\delta=1\)
+2. Gaussian pair backwards: \(\frac1{4a}=\alpha^2t\), divide by \(\sqrt{\pi/a}\)
+!copy **Heat kernel**: \(G(x,t)=\frac1{\sqrt{4\pi\alpha^2t}}\,e^{-x^2/4\alpha^2t}\)
+- Area always 1: heat is conserved. \(t\to0^+\): \(G\to\delta\)
+- Width \(\propto\sqrt t\): time × 4 → width × 2, peak ÷ 2
+<svg xmlns="http://www.w3.org/2000/svg" width="270" height="150" viewBox="0 0 270 150" role="img" aria-label="The heat kernel gets lower and wider with time" font-size="14" fill="var(--ink)">
+<path d="M6 130L255 130" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M262 130L254 133.4L254 126.6Z" fill="var(--muted)"/>
+<text x="260" y="143" fill="var(--muted)" text-anchor="middle"><tspan font-style="italic">x</tspan></text>
+<path d="M130 130L130 12" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M11.2 130.0 L12.7 130.0 L14.2 130.0 L15.7 130.0 L17.1 130.0 L18.6 130.0 L20.1 130.0 L21.6 130.0 L23.1 130.0 L24.6 130.0 L26.0 130.0 L27.5 130.0 L29.0 130.0 L30.5 130.0 L32.0 130.0 L33.5 130.0 L35.0 130.0 L36.4 130.0 L37.9 130.0 L39.4 130.0 L40.9 130.0 L42.4 130.0 L43.9 130.0 L45.4 130.0 L46.8 130.0 L48.3 130.0 L49.8 130.0 L51.3 130.0 L52.8 130.0 L54.3 130.0 L55.7 130.0 L57.2 130.0 L58.7 130.0 L60.2 130.0 L61.7 130.0 L63.2 130.0 L64.7 130.0 L66.1 130.0 L67.6 130.0 L69.1 130.0 L70.6 130.0 L72.1 130.0 L73.6 130.0 L75.1 130.0 L76.5 130.0 L78.0 130.0 L79.5 130.0 L81.0 130.0 L82.5 130.0 L84.0 130.0 L85.4 130.0 L86.9 130.0 L88.4 130.0 L89.9 130.0 L91.4 130.0 L92.9 130.0 L94.4 130.0 L95.8 130.0 L97.3 130.0 L98.8 130.0 L100.3 130.0 L101.8 130.0 L103.3 129.9 L104.8 129.8 L106.2 129.7 L107.7 129.3 L109.2 128.7 L110.7 127.6 L112.2 125.8 L113.7 122.9 L115.1 118.6 L116.6 112.5 L118.1 104.2 L119.6 93.6 L121.1 81.1 L122.6 67.2 L124.1 52.9 L125.5 39.6 L127.0 28.7 L128.5 21.5 L130.0 19.0 L131.5 21.5 L133.0 28.7 L134.5 39.6 L135.9 52.9 L137.4 67.2 L138.9 81.1 L140.4 93.6 L141.9 104.2 L143.4 112.5 L144.9 118.6 L146.3 122.9 L147.8 125.8 L149.3 127.6 L150.8 128.7 L152.3 129.3 L153.8 129.7 L155.2 129.8 L156.7 129.9 L158.2 130.0 L159.7 130.0 L161.2 130.0 L162.7 130.0 L164.2 130.0 L165.6 130.0 L167.1 130.0 L168.6 130.0 L170.1 130.0 L171.6 130.0 L173.1 130.0 L174.5 130.0 L176.0 130.0 L177.5 130.0 L179.0 130.0 L180.5 130.0 L182.0 130.0 L183.5 130.0 L184.9 130.0 L186.4 130.0 L187.9 130.0 L189.4 130.0 L190.9 130.0 L192.4 130.0 L193.9 130.0 L195.3 130.0 L196.8 130.0 L198.3 130.0 L199.8 130.0 L201.3 130.0 L202.8 130.0 L204.2 130.0 L205.7 130.0 L207.2 130.0 L208.7 130.0 L210.2 130.0 L211.7 130.0 L213.2 130.0 L214.6 130.0 L216.1 130.0 L217.6 130.0 L219.1 130.0 L220.6 130.0 L222.1 130.0 L223.6 130.0 L225.0 130.0 L226.5 130.0 L228.0 130.0 L229.5 130.0 L231.0 130.0 L232.5 130.0 L233.9 130.0 L235.4 130.0 L236.9 130.0 L238.4 130.0 L239.9 130.0 L241.4 130.0 L242.9 130.0 L244.3 130.0 L245.8 130.0 L247.3 130.0 L248.8 130.0" fill="none" stroke="var(--muted)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M11.2 130.0 L12.7 130.0 L14.2 130.0 L15.7 130.0 L17.1 130.0 L18.6 130.0 L20.1 130.0 L21.6 130.0 L23.1 130.0 L24.6 130.0 L26.0 130.0 L27.5 130.0 L29.0 130.0 L30.5 130.0 L32.0 130.0 L33.5 130.0 L35.0 130.0 L36.4 130.0 L37.9 130.0 L39.4 130.0 L40.9 130.0 L42.4 130.0 L43.9 130.0 L45.4 130.0 L46.8 130.0 L48.3 130.0 L49.8 130.0 L51.3 130.0 L52.8 130.0 L54.3 130.0 L55.7 130.0 L57.2 130.0 L58.7 130.0 L60.2 130.0 L61.7 130.0 L63.2 130.0 L64.7 130.0 L66.1 130.0 L67.6 130.0 L69.1 130.0 L70.6 130.0 L72.1 130.0 L73.6 129.9 L75.1 129.9 L76.5 129.9 L78.0 129.8 L79.5 129.7 L81.0 129.7 L82.5 129.5 L84.0 129.4 L85.4 129.2 L86.9 128.9 L88.4 128.6 L89.9 128.2 L91.4 127.7 L92.9 127.1 L94.4 126.4 L95.8 125.5 L97.3 124.5 L98.8 123.3 L100.3 122.0 L101.8 120.4 L103.3 118.7 L104.8 116.7 L106.2 114.5 L107.7 112.2 L109.2 109.7 L110.7 107.0 L112.2 104.2 L113.7 101.4 L115.1 98.5 L116.6 95.7 L118.1 92.9 L119.6 90.3 L121.1 87.9 L122.6 85.7 L124.1 83.8 L125.5 82.3 L127.0 81.2 L128.5 80.6 L130.0 80.4 L131.5 80.6 L133.0 81.2 L134.5 82.3 L135.9 83.8 L137.4 85.7 L138.9 87.9 L140.4 90.3 L141.9 92.9 L143.4 95.7 L144.9 98.5 L146.3 101.4 L147.8 104.2 L149.3 107.0 L150.8 109.7 L152.3 112.2 L153.8 114.5 L155.2 116.7 L156.7 118.7 L158.2 120.4 L159.7 122.0 L161.2 123.3 L162.7 124.5 L164.2 125.5 L165.6 126.4 L167.1 127.1 L168.6 127.7 L170.1 128.2 L171.6 128.6 L173.1 128.9 L174.5 129.2 L176.0 129.4 L177.5 129.5 L179.0 129.7 L180.5 129.7 L182.0 129.8 L183.5 129.9 L184.9 129.9 L186.4 129.9 L187.9 130.0 L189.4 130.0 L190.9 130.0 L192.4 130.0 L193.9 130.0 L195.3 130.0 L196.8 130.0 L198.3 130.0 L199.8 130.0 L201.3 130.0 L202.8 130.0 L204.2 130.0 L205.7 130.0 L207.2 130.0 L208.7 130.0 L210.2 130.0 L211.7 130.0 L213.2 130.0 L214.6 130.0 L216.1 130.0 L217.6 130.0 L219.1 130.0 L220.6 130.0 L222.1 130.0 L223.6 130.0 L225.0 130.0 L226.5 130.0 L228.0 130.0 L229.5 130.0 L231.0 130.0 L232.5 130.0 L233.9 130.0 L235.4 130.0 L236.9 130.0 L238.4 130.0 L239.9 130.0 L241.4 130.0 L242.9 130.0 L244.3 130.0 L245.8 130.0 L247.3 130.0 L248.8 130.0" fill="none" stroke="var(--kaki)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M11.2 130.0 L12.7 130.0 L14.2 130.0 L15.7 130.0 L17.1 130.0 L18.6 130.0 L20.1 130.0 L21.6 129.9 L23.1 129.9 L24.6 129.9 L26.0 129.9 L27.5 129.9 L29.0 129.9 L30.5 129.9 L32.0 129.8 L33.5 129.8 L35.0 129.8 L36.4 129.7 L37.9 129.7 L39.4 129.6 L40.9 129.6 L42.4 129.5 L43.9 129.5 L45.4 129.4 L46.8 129.3 L48.3 129.2 L49.8 129.1 L51.3 129.0 L52.8 128.9 L54.3 128.7 L55.7 128.6 L57.2 128.4 L58.7 128.2 L60.2 128.0 L61.7 127.8 L63.2 127.5 L64.7 127.3 L66.1 127.0 L67.6 126.7 L69.1 126.3 L70.6 126.0 L72.1 125.6 L73.6 125.2 L75.1 124.8 L76.5 124.3 L78.0 123.8 L79.5 123.3 L81.0 122.8 L82.5 122.3 L84.0 121.7 L85.4 121.1 L86.9 120.5 L88.4 119.8 L89.9 119.2 L91.4 118.5 L92.9 117.8 L94.4 117.1 L95.8 116.4 L97.3 115.7 L98.8 115.0 L100.3 114.3 L101.8 113.5 L103.3 112.8 L104.8 112.1 L106.2 111.5 L107.7 110.8 L109.2 110.1 L110.7 109.5 L112.2 108.9 L113.7 108.4 L115.1 107.8 L116.6 107.4 L118.1 106.9 L119.6 106.5 L121.1 106.2 L122.6 105.9 L124.1 105.6 L125.5 105.4 L127.0 105.3 L128.5 105.2 L130.0 105.2 L131.5 105.2 L133.0 105.3 L134.5 105.4 L135.9 105.6 L137.4 105.9 L138.9 106.2 L140.4 106.5 L141.9 106.9 L143.4 107.4 L144.9 107.8 L146.3 108.4 L147.8 108.9 L149.3 109.5 L150.8 110.1 L152.3 110.8 L153.8 111.5 L155.2 112.1 L156.7 112.8 L158.2 113.5 L159.7 114.3 L161.2 115.0 L162.7 115.7 L164.2 116.4 L165.6 117.1 L167.1 117.8 L168.6 118.5 L170.1 119.2 L171.6 119.8 L173.1 120.5 L174.5 121.1 L176.0 121.7 L177.5 122.3 L179.0 122.8 L180.5 123.3 L182.0 123.8 L183.5 124.3 L184.9 124.8 L186.4 125.2 L187.9 125.6 L189.4 126.0 L190.9 126.3 L192.4 126.7 L193.9 127.0 L195.3 127.3 L196.8 127.5 L198.3 127.8 L199.8 128.0 L201.3 128.2 L202.8 128.4 L204.2 128.6 L205.7 128.7 L207.2 128.9 L208.7 129.0 L210.2 129.1 L211.7 129.2 L213.2 129.3 L214.6 129.4 L216.1 129.5 L217.6 129.5 L219.1 129.6 L220.6 129.6 L222.1 129.7 L223.6 129.7 L225.0 129.8 L226.5 129.8 L228.0 129.8 L229.5 129.9 L231.0 129.9 L232.5 129.9 L233.9 129.9 L235.4 129.9 L236.9 129.9 L238.4 129.9 L239.9 130.0 L241.4 130.0 L242.9 130.0 L244.3 130.0 L245.8 130.0 L247.3 130.0 L248.8 130.0" fill="none" stroke="var(--move)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="144" y="34" fill="var(--muted)"><tspan font-style="italic">α</tspan><tspan dy="-0.50em" font-size="75%">2</tspan><tspan font-style="italic" dy="0.38em">t</tspan> = 0.05</text>
+<text x="152" y="88" fill="var(--kaki)">0.25</text>
+<text x="178" y="112" fill="var(--move)">1</text>
+</svg>
+
+## And from any starting temperature?
+- Start = sum of hot points at the places \(s\): \(u=\int_{-\infty}^{\infty}G(x-s,t)\,f(s)\,ds\)
+- Rod with ends: \(\sum c_ne^{-\alpha^2n^2t}\sin nx\). Here \(y\) replaces \(n\), an integral the sum
+### Example: Start \(e^{-x^2}\)
+1. \(\hat u=\sqrt\pi\,e^{-y^2/4}e^{-\alpha^2y^2t}=\sqrt\pi\,e^{-y^2/4b}\) with \(b=1/(1+4\alpha^2t)\)
+2. The pair needs \(\sqrt{\pi/b}\) in front → factor \(\sqrt b\) is left:
+!eq \(u=\sqrt b\,e^{-bx^2}=\frac1{\sqrt{1+4\alpha^2t}}\,e^{-x^2/(1+4\alpha^2t)}\)
+- Check: total heat \(\sqrt\pi\) at all times
+
+## Does it work for Laplace's equation?
+- \(u_{xx}+u_{yy}=0\) for \(y\gt0\), \(u(x,0)=\delta(x)\), bounded. Now \(y\) is a place, frequency \(k\)
+1. \(\hat u_{yy}=k^2\hat u\) → \(\hat u=e^{-|k|y}\): \(e^{+|k|y}\) grows, \(\hat\delta=1\)
+2. Back, split at \(k=0\): \(u=\frac1{2\pi}\left(\frac1{y-ix}+\frac1{y+ix}\right)\)
+!eq **Poisson kernel**: \(u=\frac{y}{\pi(x^2+y^2)}\)
+- Area 1 for every \(y\), \(\to\delta(x)\) as \(y\to0^+\)
+
+## Don't mix up
+- \(u_{tt}=4u_{xx}\) → \(v=2\), not 4
+- \(e^{+iyc}\hat f\) ↔ \(f(x+c)\): plus = to the left
+- Wave: second order in \(t\), shapes travel. Heat: first order, shapes flatten
+
+!sum Transform \(x\), solve the ODE in \(t\), transform back: waves split, heat spreads.
+</script></main></div>
+</body>
+</html>

@@ -7,7 +7,7 @@ window.keepOffline = async (root, courses, tell) => {
   const cache = await caches.open('notes-1'), text = (url) => fetch(url).then((r) => (r.ok ? r.text() : ''));
   const list = ['', 'index.html', 'study.html', 'map.html', 'catalog.js', 'outline.js', 'points.js', 'links.js', 'titles.js', 'structures.json', 'icon.svg', 'manifest.webmanifest', ...[
     'theme.js', 'note.js', 'reader.js', 'home.js', 'search.js', 'study.js', 'draw.js', 'build.js', 'shell.js', 'study-page.js', 'tools.js', 'data.js', 'zh.js', 'bilingual.js', 'sync.js', 'help.js', 'connect.js', 'looks.js', 'why.js', 'map.js', 'paper.js',
-    'note.css', 'reader.css', 'home.css', 'study.css', 'tools.css', 'map.css', 'moved.json',
+    'notebook.js', 'note.css', 'notebook.css', 'reader.css', 'home.css', 'study.css', 'tools.css', 'map.css', 'moved.json',
   ].map((f) => `assets/${f}`)].map((f) => root + f);
   const styles = window.styleFiles();
   list.push(...styles.all);
@@ -18,6 +18,7 @@ window.keepOffline = async (root, courses, tell) => {
       const page = `${root}courses/${course.id}/${note.file}`, chinese = `${root}courses/${course.id}/zh/${note.file.replace(/\.html$/, '.txt')}`, parts = /data-parts="([^"]*)"/.exec(await text(page))?.[1] ?? '';
       if (await text(chinese)) list.push(chinese);
       list.push(page, ...parts.split(/\s+/).filter(Boolean).map((p) => `${root}courses/${course.id}/${p}`));
+      if (note.notebook) list.push(`${root}courses/${course.id}/notebook-${note.file}`, `${root}courses/${course.id}/zh/notebook-${note.file.replace(/\.html$/, '.txt')}`);
     }
   }
   // what draws formulas comes from another address, and a page only asks for it when it needs it
@@ -138,7 +139,7 @@ window.practiceRoom = ({ root, build }) => {
   return { start, session };
 };
 
-window.noteStudy = ({ main, hero, here, root, course, build, setView, search, index }) => {
+window.noteStudy = ({ main, hero, here, root, course, build, setView, search, index, book }) => {
   const { el, button, due, popup, close, settings, watch, toast } = window.reader;
   const all = [...main.querySelectorAll('.q')].filter((q) => q.querySelector('.ans'));
   const entry = (q) => window.reader.mine.tries[here]?.[q.dataset.try];
@@ -177,10 +178,11 @@ window.noteStudy = ({ main, hero, here, root, course, build, setView, search, in
     target?.scrollIntoView();
   };
   const KEYS = [['/', say('Search every note'), search], ['j', say('Next card'), () => step(1)], ['k', say('Card before'), () => step(-1)],
-    ['p', say('Practice one by one'), () => all.length && chooser(hero.querySelector('.practise').getBoundingClientRect().bottom > 0 && hero.querySelector('.practise').offsetParent ? hero.querySelector('.practise') : document.querySelector('.views'))],
-    ['m', say('Star, highlight or write next to a paragraph; arrows move on'), () => {}], ['n', say('Only the key points, or everything'), () => setView(main.dataset.view === 'copy' ? 'all' : 'copy')], ['i', say('Show or hide the index'), () => index()], ['?', say('This list'), () => help()]];
+    ...(book ? [] : [['p', say('Practice one by one'), () => all.length && chooser(hero.querySelector('.practise').getBoundingClientRect().bottom > 0 && hero.querySelector('.practise').offsetParent ? hero.querySelector('.practise') : document.querySelector('.views'))]]),
+    ['m', say('Star, highlight or write next to a paragraph; arrows move on'), () => {}],
+    book ? ['r', say('Cover the notes, or show them'), () => setView(main.dataset.view === 'recall' ? 'all' : 'recall')] : ['n', say('Only the key points, or everything'), () => setView(main.dataset.view === 'copy' ? 'all' : 'copy')], ['i', say('Show or hide the index'), () => index()], ['?', say('This list'), () => help()]];
   const help = () => popup(el('div', { className: 'keys' }, el('b', {}, say('Keyboard shortcuts')), el('dl', {}, ...KEYS.flatMap(([key, label]) => [el('dt', {}, el('kbd', {}, key)), el('dd', {}, label)])),
-    el('p', {}, say('In a practice session: space shows the answer, 1 is “Not yet”, 2 is “I had it”.'))), document.querySelector('.gear'), say('Keyboard shortcuts'));
+    book ? '' : el('p', {}, say('In a practice session: space shows the answer, 1 is “Not yet”, 2 is “I had it”.'))), document.querySelector('.gear'), say('Keyboard shortcuts'));
   addEventListener('keydown', (e) => {
     if (e.metaKey || e.ctrlKey || e.altKey || e.key === '/' || e.target.closest?.('input, textarea, select, dialog') || document.querySelector('dialog[open]')) return;
     const found = KEYS.find(([key]) => key === e.key);

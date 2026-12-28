@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en" data-seal="化">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chem 220, Chapter 5: Stereochemistry (notebook)</title>
+<script src="../../assets/theme.js"></script>
+<link rel="stylesheet" href="../../assets/note.css">
+<script src="../../assets/note.js" defer></script>
+</head>
+<body>
+<div class="shell"><main><script type="text/note">
+---
+title: Stereochemistry
+kicker: Chem 220 · Notebook · Chapter 5
+lead: Same atoms, same connections, and still two molecules. Find the chiral centers, name each *R* or *S*, compare the labels.
+---
+
+# Left and right | Solomons 5.1–5.6 · What makes a molecule handed
+
+## What makes a molecule chiral?
+- **Chiral**: not identical to its mirror image. **Achiral**: identical to it
+- Four different groups on a tetrahedron: exactly two arrangements, mirror images of each other
+- **Enantiomers**: such a pair. No turning makes them match
+!draw CC[C@@](C)([H])O{(S); show 2} + CC[C@](C)([H])O{(R); show 2}
+
+## Which kinds of isomers are there?
+- **Isomers**: different compounds, same formula
+- **Constitutional isomers**: butane and 2-methylpropane
+- **Stereoisomers**: same connections. **Diastereomers**: *cis*- and *trans*-2-butene
+<svg xmlns="http://www.w3.org/2000/svg" width="330" height="136" viewBox="0 0 330 136" role="img" aria-label="Isomers divide into constitutional isomers and stereoisomers, and stereoisomers into enantiomers and diastereomers" font-size="14" fill="var(--ink)">
+<text x="130" y="14" text-anchor="middle">Isomers</text>
+<path d="M120 20L72 38" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M140 20L205 38" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="66" y="53" text-anchor="middle">Constitutional</text>
+<text x="66" y="69" fill="var(--muted)" text-anchor="middle" font-size="11">Connected differently</text>
+<text x="218" y="53" text-anchor="middle">Stereoisomers</text>
+<text x="218" y="69" fill="var(--muted)" text-anchor="middle" font-size="11">Differ only in space</text>
+<path d="M208 76L160 96" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M228 76L272 96" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="150" y="111" fill="var(--move)" text-anchor="middle">Enantiomers</text>
+<text x="150" y="127" fill="var(--muted)" text-anchor="middle" font-size="11">Mirror images</text>
+<text x="272" y="111" fill="var(--move)" text-anchor="middle">Diastereomers</text>
+<text x="272" y="127" fill="var(--muted)" text-anchor="middle" font-size="11">All the others</text>
+</svg>
+
+## How do I find chiral centers?
+- **Chiral center** (stereogenic center): carbon with four different groups
+1. Cross out {CH3} and {CH2}: identical H
+2. Cross out sp^2 and sp: fewer than four groups
+3. Compare the rest as *whole pieces*, not by first atoms: {CH3} ≠ {CH2CH3}
+- N with a lone pair does not count: it turns inside out many times per second, the two forms cannot be separated
+
+## And in a ring?
+- Walk around the ring from the carbon, both ways
+- Same things in same order → identical groups → no center: methylcyclohexane
+- One path meets C=O sooner → different → center (*): 3-methylcyclohexanone
+!draw CC1CCCCC1 + O=C1CCCC(C)C1{tag 5:*}
+
+## Is there a quicker test?
+- **Plane of symmetry**: cuts the molecule into two mirror halves → achiral
+- Exactly one chiral center → never such a plane → always chiral. Two or more: check
+
+## Why does it matter?
+- Body: chiral pieces, all of one hand → a receptor fits only one enantiomer well
+- Carvone: two enantiomers, two smells
+- Medicine: often one enantiomer works, the other does nothing or something unwanted
+!draw CC(=C)[C@@H]1CC=C(C)C(=O)C1{Spearmint} + CC(=C)[C@H]1CC=C(C)C(=O)C1{Caraway}
+
+## Don't mix up
+- Drawings that match after turning: same molecule, not enantiomers
+- CH of an isopropyl group: no center, two {CH3}
+- Chiral without a chiral center: rare, but possible (section 5)
+
+!sum Four different groups make a chiral center; a mirror plane makes the whole molecule achiral.
+
+# Naming the two hands: R and S | Solomons 5.7 · A recipe that never fails
+
+## How do I get *R* or *S*?
+- For each center (Cahn–Ingold–Prelog system):
+1. Rank the four groups, 1 = highest
+2. Look from opposite group 4: it points away from you
+3. Go 1 → 2 → 3. Clockwise **R** (*rectus*), counterclockwise **S** (*sinister*)
+<svg xmlns="http://www.w3.org/2000/svg" width="250" height="142" viewBox="0 0 250 142" role="img" aria-label="Group 4 points away; 1 to 2 to 3 clockwise is R, counterclockwise is S" font-size="14" fill="var(--ink)">
+<path d="M62 50L62 32" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="62" y="28" text-anchor="middle">1</text><path d="M67.2 59L82.8 68" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="90.6" y="77.5" text-anchor="middle">2</text><path d="M56.8 59L41.2 68" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="33.4" y="77.5" text-anchor="middle">3</text><circle cx="62" cy="56" r="5" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M74.1 13.7A44 44 0 0 1 105.8 59.7" fill="none" stroke="var(--move)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M104.7 66.6L102.5 58.2L109.3 59.3Z" fill="var(--move)"/><path d="M92.6 87.7A44 44 0 0 1 36.8 92.1" fill="none" stroke="var(--move)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M31.4 87.7L39.8 90L35.5 95.3Z" fill="var(--move)"/>
+<path d="M186 50L186 32" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="186" y="28" text-anchor="middle">1</text><path d="M180.8 59L165.2 68" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="157.4" y="77.5" text-anchor="middle">2</text><path d="M191.2 59L206.8 68" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="214.6" y="77.5" text-anchor="middle">3</text><circle cx="186" cy="56" r="5" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M173.9 13.7A44 44 0 0 0 142.2 59.7" fill="none" stroke="var(--move)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M143.3 66.6L138.7 59.3L145.5 58.2Z" fill="var(--move)"/><path d="M155.4 87.7A44 44 0 0 0 211.2 92.1" fill="none" stroke="var(--move)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M216.6 87.7L212.5 95.3L208.2 90Z" fill="var(--move)"/>
+<text x="62" y="118" fill="var(--move)" text-anchor="middle"><tspan font-style="italic">R</tspan></text>
+<text x="186" y="118" fill="var(--move)" text-anchor="middle"><tspan font-style="italic">S</tspan></text>
+<text x="62" y="134" fill="var(--muted)" text-anchor="middle" font-size="11">Clockwise</text>
+<text x="186" y="134" fill="var(--muted)" text-anchor="middle" font-size="11">Counterclockwise</text>
+</svg>
+
+## Which group ranks higher?
+!copy I > Br > Cl > S > F > O > N > C > H
+- Rule 1: atoms on the center, higher atomic number wins
+- Rule 2: tie → list the three atoms one step outward, highest first. First difference decides; none → go further out
+- Rule 3: double bond = two single bonds to that kind of atom, triple bond = three
+!copy
+| Highest | Atoms on it | Then | Atoms on it |
+|---|---|---|---|
+| 1. {–CH2Cl} | Cl, H, H | 5. {–C(CH3)3} | C, C, C |
+| 2. {–CHO} | O, O, H | 6. {–CH(CH3)2}, {–CH=CH2} | C, C, H |
+| 3. {–CH2OH} | O, H, H | 7. {–CH2CH3} | C, H, H |
+| 4. –C≡N | N, N, N | 8. {–CH3} | H, H, H |
+
+## Where is H in the drawing?
+- H on a hash (or not drawn, another group on a wedge): read directly
+- H on a wedge (or not drawn, another group on a hash): points at you → read, then *reverse*
+### Example: Alanine and 2-butanol
+- Alanine: N 1, {CO2H} (O, O, O) 2, {CH3} 3. H is behind → counterclockwise = *S*
+- 2-Butanol: OH 1, ethyl 2, {CH3} 3. Counterclockwise, but H in front → *R*
+!draw C[C@H](N)C(=O)O{(S)} + CC[C@](C)([H])O{(R); show 2}
+
+## And if H lies in the plane?
+- Swap H with the group on the hash, read, then reverse
+- Why: one swap always turns a center into its mirror image
+<svg xmlns="http://www.w3.org/2000/svg" width="250" height="108" viewBox="0 0 250 108" role="img" aria-label="H in the plane is swapped with the group on the hash" font-size="14" fill="var(--ink)">
+<path d="M48 50L48 26" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="48" y="21" fill="var(--move)" text-anchor="middle">H</text><path d="M48 50L24 62" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="16" y="70" text-anchor="middle">1</text><path d="M52.2 49.7L52.1 51" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M56.4 49.4L56.2 51.9" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M60.7 49.1L60.3 52.9" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M64.9 48.8L64.5 53.9" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M69.1 48.5L68.6 54.8" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M73.3 48.2L72.7 55.8" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><text x="82" y="57" fill="var(--ink)" text-anchor="middle">2</text><path d="M48 50L58.9 74.9L65.1 71.1Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><text x="68" y="86" text-anchor="middle">3</text>
+<path d="M98 50L135 50" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M142 50L134 53.4L134 46.6Z" fill="var(--ink)"/>
+<text x="120" y="42" text-anchor="middle" font-size="11">swap</text>
+<path d="M192 50L192 26" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="192" y="21" fill="var(--ink)" text-anchor="middle">2</text><path d="M192 50L168 62" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="160" y="70" text-anchor="middle">1</text><path d="M196.2 49.7L196.1 51" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M200.4 49.4L200.2 51.9" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M204.7 49.1L204.3 52.9" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M208.9 48.8L208.5 53.9" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M213.1 48.5L212.6 54.8" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M217.3 48.2L216.7 55.8" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><text x="226" y="57" fill="var(--move)" text-anchor="middle">H</text><path d="M192 50L202.9 74.9L209.1 71.1Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><text x="212" y="86" text-anchor="middle">3</text>
+<text x="48" y="104" fill="var(--move)" text-anchor="middle" font-size="12">So it is <tspan font-style="italic">S</tspan></text>
+<text x="188" y="104" text-anchor="middle" font-size="12">Reads <tspan font-style="italic">R</tspan></text>
+</svg>
+
+## Don't mix up
+- Size does not count: {–CH2Cl} beats {–C(CH3)3}
+- *R* does not mean "turns light right": measure that
+- {CH3} → {CH2Br}, nothing moves, yet the label can change with the ranks. Assign again
+
+!sum Rank, group 4 in the back, 1 → 2 → 3: clockwise *R*, counterclockwise *S*.
+
+# Optical activity and racemates | Solomons 5.8–5.11 · How to tell the hands apart
+
+## When do two enantiomers differ?
+- Same melting point, boiling point, solubility, IR: all distances and angles are equal
+- So distillation cannot separate them: that needs something chiral
+- Different only with something chiral (enzyme, receptor, chiral reagent) and in plane-polarized light
+
+## What happens to polarized light?
+- **Plane-polarized light**: a filter lets one direction through
+- **Optically active**: turns this plane. (+) right, (−) left
+- Other enantiomer: same angle, opposite direction
+- The angle grows with the amount of compound in the way → standard value, **specific rotation** [α]
+<svg xmlns="http://www.w3.org/2000/svg" width="412" height="118" viewBox="0 0 412 118" role="img" aria-label="Light passes a filter and a sample of one enantiomer, which turns its plane by the angle alpha" font-size="14" fill="var(--ink)">
+<path d="M21 52L55 52" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M26 40L50 64" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M38 35L38 69" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M50 40L26 64" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M61 52L79 52" fill="none" stroke="var(--arrow)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M86 52L78 55.4L78 48.6Z" fill="var(--arrow)"/>
+<rect x="92" y="22" width="14" height="60" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M99 28L99 76" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M114 52L135 52" fill="none" stroke="var(--arrow)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M142 52L134 55.4L134 48.6Z" fill="var(--arrow)"/>
+<path d="M154 30L154 74" fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M166 52L185 52" fill="none" stroke="var(--arrow)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M192 52L184 55.4L184 48.6Z" fill="var(--arrow)"/>
+<rect x="200" y="34" width="90" height="36" rx="6" fill="var(--surface)" fill-opacity="1" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="245" y="57" text-anchor="middle" font-size="12">Sample</text>
+<path d="M298 52L319 52" fill="none" stroke="var(--arrow)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M326 52L318 55.4L318 48.6Z" fill="var(--arrow)"/>
+<path d="M358 26L358 78" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M344 74L372 30" fill="none" stroke="var(--move)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M358 22A30 30 0 0 1 373.9 26.6" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="372" y="19" fill="var(--move)" text-anchor="middle"><tspan font-style="italic">α</tspan></text>
+<text x="38" y="102" fill="var(--muted)" text-anchor="middle" font-size="11">All directions</text>
+<text x="99" y="14" fill="var(--muted)" text-anchor="middle" font-size="11">Filter</text>
+<text x="154" y="102" fill="var(--muted)" text-anchor="middle" font-size="11">One plane</text>
+<text x="358" y="102" fill="var(--muted)" text-anchor="middle" font-size="11">Turned plane</text>
+</svg>
+
+!copy [α] = α / (c × l)
+- α measured angle, c in g/mL, l (path length) in dm
+- (*S*)-2-Butanol +13.5, (*R*)-2-butanol −13.5. For other compounds *S* can be (−)
+
+## What is in a mixture?
+- **Racemate** (racemic mixture, ±): 1 : 1. Turns cancel → inactive, though every molecule is chiral
+- **Enantiomeric excess**, ee: how much one of them dominates
+!copy ee = % major − % minor = (measured [α] / [α] of pure compound) × 100
+### Example: 2-Butanol with [α] = +6.76, pure *S* +13.52
+- ee = 6.76/13.52 = 50% → 50% extra *S* + 50% racemate → 75% *S*, 25% *R*
+- Backward: 90% *R*, 10% *S*, pure *R* −40 → ee 80%, [α] = 0.80 × (−40) = −32
+<svg xmlns="http://www.w3.org/2000/svg" width="270" height="62" viewBox="0 0 270 62" role="img" aria-label="Fifty percent extra S, twenty-five percent S and twenty-five percent R" font-size="14" fill="var(--ink)">
+<rect x="5" y="8" width="130" height="26" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="70" y="26" fill="var(--move)" text-anchor="middle" font-size="12">50% extra <tspan font-style="italic">S</tspan></text>
+<rect x="135" y="8" width="65" height="26" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="167" y="26" text-anchor="middle" font-size="12">25% <tspan font-style="italic">S</tspan></text>
+<rect x="200" y="8" width="65" height="26" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="232" y="26" text-anchor="middle" font-size="12">25% <tspan font-style="italic">R</tspan></text>
+<text x="70" y="52" fill="var(--move)" text-anchor="middle" font-size="12">ee</text>
+<text x="200" y="52" fill="var(--muted)" text-anchor="middle" font-size="12">Racemic</text>
+</svg>
+
+## Why do reactions give racemates?
+- Flat C=O, C=C or cation: attacked equally from above and below
+- One enantiomer in excess: needs a chiral catalyst, chiral reagent or enzyme (enzymes are chiral)
+!draw CCC(C)=O ->{H2 | Ni} CC[C@H](C)O{50% (S)} + CC[C@@H](C)O{50% (R)}
+!copy Achiral starting materials + achiral reagents → achiral or racemic products
+
+## Don't mix up
+- (+)/(−) is an experiment, *R*/*S* a rule for drawings: no connection
+- No rotation: achiral *or* a racemate
+- New chiral center ≠ optically active: 1-butene + HBr → racemic 2-bromobutane
+
+!sum Enantiomers differ only toward chiral things and polarized light; without a chiral influence you get no excess.
+
+# More than one chiral center | Solomons 5.12 · Diastereomers and meso compounds
+
+## How many stereoisomers, and how related?
+- Each center *R* or *S* → n centers: at most 2^n
+- 2,3-Dichloropentane: all four exist
+!copy
+| Centers reversed | Relation |
+|---|---|
+| All | Enantiomers |
+| Some | Diastereomers |
+| None | Same compound |
+<svg xmlns="http://www.w3.org/2000/svg" width="310" height="142" viewBox="0 0 310 142" role="img" aria-label="The four stereoisomers: every label reversed gives enantiomers, one label reversed gives diastereomers" font-size="14" fill="var(--ink)">
+<text x="46" y="27" text-anchor="middle">2<tspan font-style="italic">S</tspan>,3<tspan font-style="italic">S</tspan></text>
+<text x="264" y="27" text-anchor="middle">2<tspan font-style="italic">R</tspan>,3<tspan font-style="italic">R</tspan></text>
+<text x="46" y="127" text-anchor="middle">2<tspan font-style="italic">S</tspan>,3<tspan font-style="italic">R</tspan></text>
+<text x="264" y="127" text-anchor="middle">2<tspan font-style="italic">R</tspan>,3<tspan font-style="italic">S</tspan></text>
+<path d="M85 22L225 22" fill="none" stroke="var(--move)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M230 22L224 24.6L224 19.4Z" fill="var(--move)"/><path d="M80 22L86 19.4L86 24.6Z" fill="var(--move)"/>
+<text x="155" y="14" fill="var(--move)" text-anchor="middle" font-size="12">Enantiomers</text>
+<path d="M85 122L225 122" fill="none" stroke="var(--move)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M230 122L224 124.6L224 119.4Z" fill="var(--move)"/><path d="M80 122L86 119.4L86 124.6Z" fill="var(--move)"/>
+<text x="155" y="138" fill="var(--move)" text-anchor="middle" font-size="12">Enantiomers</text>
+<path d="M46 41L46 103" fill="none" stroke="var(--arrow)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M46 108L43.4 102L48.6 102Z" fill="var(--arrow)"/><path d="M46 36L48.6 42L43.4 42Z" fill="var(--arrow)"/>
+<path d="M264 41L264 103" fill="none" stroke="var(--arrow)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M264 108L261.4 102L266.6 102Z" fill="var(--arrow)"/><path d="M264 36L266.6 42L261.4 42Z" fill="var(--arrow)"/>
+<path d="M84.5 36.3L225.5 107.7" fill="none" stroke="var(--arrow)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M230 110L223.5 109.6L225.8 105Z" fill="var(--arrow)"/><path d="M80 34L86.5 34.4L84.2 39Z" fill="var(--arrow)"/>
+<path d="M84.5 107.7L225.5 36.3" fill="none" stroke="var(--arrow)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M230 34L225.8 39L223.5 34.4Z" fill="var(--arrow)"/><path d="M80 110L84.2 105L86.5 109.6Z" fill="var(--arrow)"/>
+<text x="155" y="58" fill="var(--arrow)" text-anchor="middle" font-size="12" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Diastereomers</text>
+</svg>
+
+- Diastereomers: different distances between atoms → different melting point, boiling point, solubility → separable by ordinary methods
+
+## Why only three 2,3-dibromobutanes?
+- Two centers → 4 expected
+- But both ends are alike → *R*,*S* and *S*,*R* are the same molecule, read from the other side
+!draw C[C@H](Br)[C@@H](Br)C{(S,S)} + C[C@@H](Br)[C@H](Br)C{(R,R)} + C[C@H](Br)[C@H](Br)C{(S,R): meso}
+
+## How do I recognize a meso compound?
+- **Meso**: has chiral centers, but also a mirror plane → achiral
+- Signs: both centers carry the same four groups, one is *R*, the other *S*
+- No rotation: one half cancels the other
+- Tartaric acid, {HO2C–CH(OH)–CH(OH)–CO2H}: also three, (*R*,*R*), (*S*,*S*) and meso
+<svg xmlns="http://www.w3.org/2000/svg" width="210" height="122" viewBox="0 0 210 122" role="img" aria-label="Meso-2,3-dibromobutane turned so that both Br are on the same side: a mirror plane runs through the middle" font-size="14" fill="var(--ink)">
+<path d="M80 58L130 58" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M80 58L80 34" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="80" y="29" text-anchor="middle">Br</text><path d="M76.1 59.3L75.9 58" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M72.2 60.6L71.8 58.1" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M68.3 61.9L67.7 58.1" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M64.4 63.2L63.6 58.2" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M60.5 64.5L59.5 58.2" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M56.6 65.7L55.4 58.3" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><text x="40" y="68" text-anchor="middle">CH<tspan dy="0.28em" font-size="75%">3</tspan></text><path d="M80 58L63.9 79.2L70.1 82.8Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><text x="63" y="94" text-anchor="middle">H</text>
+<path d="M130 58L130 34" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="130" y="29" text-anchor="middle">Br</text><path d="M134.1 58L133.9 59.3" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M138.2 58.1L137.8 60.6" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M142.3 58.1L141.7 61.9" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M146.4 58.2L145.6 63.2" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M150.5 58.2L149.5 64.5" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M154.6 58.3L153.4 65.7" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><text x="170" y="68" text-anchor="middle">CH<tspan dy="0.28em" font-size="75%">3</tspan></text><path d="M130 58L139.9 82.8L146.1 79.2Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><text x="147" y="94" text-anchor="middle">H</text>
+<path d="M105 8L105 100" fill="none" stroke="var(--move)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="105" y="116" fill="var(--move)" text-anchor="middle" font-size="12">Mirror plane</text>
+<text x="62" y="48" fill="var(--muted)" text-anchor="middle" font-size="12"><tspan font-style="italic">S</tspan></text>
+<text x="148" y="48" fill="var(--muted)" text-anchor="middle" font-size="12"><tspan font-style="italic">R</tspan></text>
+</svg>
+
+## How are two drawings related?
+1. Same formula, same connections? If not: constitutional isomers or no isomers
+2. Assign *R* or *S* to every center, do not turn in your head
+3. Count the differences
+### Example: Two 3-chloro-2-butanols
+- Same connections. C–Cl is *S* and *R*, C–OH both times *S*
+- One of two differs → diastereomers
+!draw C[C@H](Cl)[C@@H](O)C{tag 1:S,3:S} + C[C@@H](Cl)[C@@H](O)C{tag 1:R,3:S}
+
+## Don't mix up
+- Two chiral centers do not make it chiral: look for the plane
+- Enantiomer of (2*R*,3*S*,4*R*) is (2*S*,3*R*,4*S*). One reversed: a diastereomer
+- 2-Bromo-3-chlorobutane: different groups → no meso, four stereoisomers
+
+!sum Compare labels: all reversed enantiomers, some reversed diastereomers; equal ends with *R*,*S* are meso.
+
+# Rings, and chirality without a center | Solomons 5.14, 5.18 · Applying it to rings
+
+## Which 1,2-disubstituted rings are chiral?
+- Draw the ring flat, look for a mirror plane
+- *Cis*-1,2-dimethylcyclopentane: plane between the two {CH3} → meso
+- *Trans*: no plane → a pair of enantiomers. Three stereoisomers in all
+
+!draw C[C@@H]1CCC[C@@H]1C{Cis: meso} + C[C@H]1CCC[C@@H]1C{Trans} + C[C@@H]1CCC[C@H]1C{Trans, its mirror image}
+
+## What changes with 1,3 and 1,4?
+!copy
+| Two equal groups on cyclohexane | *Cis* | *Trans* |
+|---|---|---|
+| 1,2 and 1,3 | Meso | Two enantiomers |
+| 1,4 | Achiral | Achiral |
+- 1,4: plane through C1, C4 and both groups. Ring paths equal → no chiral centers
+- *Cis*- and *trans*-1,4: diastereomers
+<svg xmlns="http://www.w3.org/2000/svg" width="290" height="142" viewBox="0 0 290 142" role="img" aria-label="Mirror planes: between the two groups of the cis-1,2 ring, through C1 and C4 of the 1,4 ring" font-size="14" fill="var(--ink)">
+<path d="M103 60L89 35.8L61 35.8L47 60L61 84.2L89 84.2Z" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M89 35.8L103 20.7L97 16.8Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M61 35.8L53 16.8L47 20.7Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="116" y="15.8" text-anchor="middle">CH<tspan dy="0.28em" font-size="75%">3</tspan></text>
+<text x="33" y="15.8" text-anchor="middle">CH<tspan dy="0.28em" font-size="75%">3</tspan></text>
+<path d="M75 6L75 106" fill="none" stroke="var(--move)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="75" y="132" text-anchor="middle" font-size="12"><tspan font-style="italic">Cis</tspan>-1,2: meso</text>
+<path d="M215 32L190.8 46L190.8 74L215 88L239.2 74L239.2 46Z" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M215 32L215 18" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M215 88L215 100" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="233" y="18" text-anchor="middle">CH<tspan dy="0.28em" font-size="75%">3</tspan></text>
+<text x="233" y="108" text-anchor="middle">CH<tspan dy="0.28em" font-size="75%">3</tspan></text>
+<path d="M215 4L215 114" fill="none" stroke="var(--move)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="207" y="50" fill="var(--muted)" text-anchor="middle" font-size="11">1</text>
+<text x="207" y="78" fill="var(--muted)" text-anchor="middle" font-size="11">4</text>
+<text x="215" y="132" text-anchor="middle" font-size="12">1,4: achiral</text>
+</svg>
+
+## And with two different groups?
+- 1,2 and 1,3: plane gone → *cis* is a pair of enantiomers too → 2^2 = 4: a *cis* and a *trans* pair
+- 1,4: plane stays → only *cis* and *trans*, both achiral
+
+## But a chair has no plane?
+- *Cis*-1,2-dimethylcyclohexane: one {CH3} axial, one equatorial → this chair is chiral
+- Ring flip gives its mirror image, 10^5 times per second → inseparable → counts as achiral
+!draw chair 2u=CH3 3u=CH3 // One chair
+!draw chair 2u=CH3 3u=CH3 flip // Its mirror image
+
+## Can there be chirality without a center?
+- Yes: the whole shape decides
+- **Allene**, C=C=C: end groups in planes at right angles. Two different groups on each end → chiral: 2,3-pentadiene
+- Also two benzene rings on a single bond, if bulky groups stop the turning
+<svg xmlns="http://www.w3.org/2000/svg" width="230" height="96" viewBox="0 0 230 96" role="img" aria-label="2,3-Pentadiene: the groups at the two ends lie in planes at right angles" font-size="14" fill="var(--ink)">
+<text x="82" y="53" text-anchor="middle">C</text>
+<text x="118" y="53" text-anchor="middle">C</text>
+<text x="154" y="53" text-anchor="middle">C</text>
+<path d="M89 45.5L111 45.5" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M89 50.5L111 50.5" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M125 45.5L147 45.5" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M125 50.5L147 50.5" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M71.1 41L71.9 40" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M67.3 39L68.7 37" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M63.4 37L65.6 34" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M59.5 35.1L62.5 30.9" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M55.7 33.1L59.3 27.9" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M51.8 31.1L56.2 24.9" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="44" y="26" text-anchor="middle">H</text>
+<path d="M75 54L51.8 67.1L56.2 72.9Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="38" y="82" text-anchor="middle">CH<tspan dy="0.28em" font-size="75%">3</tspan></text>
+<path d="M161 42L180 24" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="196" y="24" text-anchor="middle">CH<tspan dy="0.28em" font-size="75%">3</tspan></text>
+<path d="M161 54L180 72" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="188" y="82" text-anchor="middle">H</text>
+</svg>
+
+## Don't mix up
+- *Cis* is meso only if both groups are the same
+- Dimethylcyclobutanes: only *trans*-1,2 is chiral (1,3: no chiral centers)
+- *Cis* + *trans* from an achiral synthesis: meso + racemate → no rotation
+
+!sum Flat ring with a mirror plane: achiral. Without one: a pair of enantiomers.
+</script></main></div>
+</body>
+</html>

@@ -17,7 +17,7 @@ If A is a little too small, the octahedra tilt around it. This bends the B–O�
 - **Dielectric:** just around the change {BaTiO3} is extremely easy to polarize. A capacitor filled with it holds about 1000 times more charge than with air. Every phone contains hundreds of them.
 - **Piezoelectric:** squeeze a polar crystal, and a voltage appears. Apply a voltage, and it changes its length. This gives the spark in a gas lighter, ultrasound pictures, and the fine movement of the tip in a scanning tunneling microscope.
 
-All three need a structure **without an inversion center**. The cubic form above 120 °C has one and can do none of this. (For the electrons: a d^0 ion such as {Ti^4+} or {Nb^5+} moves off center, because its empty d orbitals make a stronger bond to one O atom.)
+Ferroelectrics and piezoelectrics need a structure **without an inversion center**. The cubic form above 120 °C has one and can do neither, although it is still easy to polarize. (For the electrons: a d^0 ion such as {Ti^4+} or {Nb^5+} moves off center, because its empty d orbitals make a stronger bond to one O atom.)
 
 ### 讲解: 铁电、压电、介电
 钛酸钡在 120 °C 以下，{Ti^4+} 偏离八面体中心，正负电荷中心不重合，晶体有极性。
@@ -28,7 +28,7 @@ All three need a structure **without an inversion center**. The cubic form above
 
 **高介电常数**：极化很容易 → 电容器。
 
-共同条件：**没有对称中心**。温度高于 120 °C 变成立方相，有对称中心，这些性质就消失。
+铁电和压电的共同条件：**没有对称中心**。温度高于 120 °C 变成立方相，有对称中心，这两种性质就消失。
 
 ## Sheets of perovskite | Weller 25.11(d)
 Cut the perovskite into slices one octahedron thick and put extra A ions between them. This is the {K2NiF4} structure, {A2BX4}. Slices of two or three layers give {A3B2X7} and {A4B3X10} (**Ruddlesden–Popper** series).

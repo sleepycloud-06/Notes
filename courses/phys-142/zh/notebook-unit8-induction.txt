@@ -1,0 +1,1184 @@
+// The Chinese of phys-142/notebook-unit8-induction.html: a text of the note, and below it its Chinese. See AGENTS.md, “English and Chinese”.
+
+Phys 142 · Notebook · Purcell chapter 7
+= Phys 142 · 手写笔记 · Purcell 第 7 章
+
+Unit 8: Electromagnetic Induction
+= 第 8 单元：电磁感应
+
+Changing magnetic flux makes an emf that works against the change. It drives generators and transformers, and it makes a coil resist every change of its current.
+= 变化的磁通量产生电动势，它总是反抗这个变化。发电机和变压器靠它工作，线圈也因此反抗自己电流的每一个变化。
+
+Part 1 · Purcell 7.1–7.5
+= 第 1 部分 · Purcell 7.1–7.5
+
+A changing flux makes a voltage
+= 变化的磁通量产生电压
+
+// ---------- A wire that moves through a field ----------
+
+A wire that moves through a field
+= 穿过磁场运动的导线
+
+Purcell 7.2 and Problem 7.2 · the magnetic force as a battery
+= Purcell 7.2 和题 7.2 · 把磁力当作电池
+
+How does a moving rod become a battery?
+= 运动的棒怎样变成电池？
+
+Rod, length \(L\) (m), moves with \(v\) (m/s) in \(B\) (T) → its charges move too → force \(qvB\) along the rod
+= 棒长 \(L\)（m），以 \(v\)（m/s）在 \(B\)（T）中运动 → 电荷跟着动 → 受到沿棒的力 \(qvB\)
+
+Ends become + (where \(\mathbf{v}\times\mathbf{B}\) points) and − → their field pushes back, until \(qE=qvB\)
+= 两端变成 +（\(\mathbf{v}\times\mathbf{B}\) 所指的一端）和 − → 它们的电场往回推，直到 \(qE=qvB\)
+
+Voltage = \(EL\)
+= 电压 = \(EL\)
+
+Voltage between the ends: \(BLv\)
+= 两端之间的电压：\(BLv\)
+
+If rod, \(\mathbf{v}\) and \(\mathbf{B}\) are all perpendicular. Otherwise only the part of \(\mathbf{v}\times\mathbf{B}\) along the rod counts
+= 条件：棒、\(\mathbf{v}\)、\(\mathbf{B}\) 两两垂直。否则只算 \(\mathbf{v}\times\mathbf{B}\) 沿棒的分量
+
+In a metal the electrons move instead → same result
+= 金属里移动的其实是电子 → 结果一样
+
+Seen from the rod: no magnetic force, but a field \(\mathbf{E}'=\mathbf{v}\times\mathbf{B}\) → same voltage
+= 跟着棒一起看：没有磁力，但有电场 \(\mathbf{E}'=\mathbf{v}\times\mathbf{B}\) → 电压相同
+
+<tspan font-weight="700">B</tspan> into the page
+= <tspan font-weight="700">B</tspan> 进纸面
+
+When does a current flow?
+= 什么时候有电流？
+
+Closed circuit, *and* a part of it stays behind. Otherwise the charges only separate
+= 回路闭合，而且有一部分不跟着动。否则电荷只是分开
+
+In a flowing liquid \(\mathbf{v}\times\mathbf{B}\) takes the place of \(\mathbf{E}\) in Ohm's law: \(J=\sigma vB\) (\(J\): A/m^2, \(\sigma\): conductivity)
+= 在流动的液体里，\(\mathbf{v}\times\mathbf{B}\) 代替欧姆定律里的 \(\mathbf{E}\)：\(J=\sigma vB\)（\(J\)：A/m^2，\(\sigma\)：电导率）
+
+It lasts only if charge can flow back through liquid at rest
+= 电荷能从静止的液体流回来，电流才能持续
+
+Wings, 60 m, at 250 m/s, vertical field 4.0 × 10^-5 T
+= 机翼 60 m，速度 250 m/s，竖直磁场 4.0 × 10^-5 T
+
+\(BLv=0.60\,\mathrm{V}\), but no lamp on board lights: its wires get the same push, and the two cancel
+= \(BLv=0.60\,\mathrm{V}\)，但机上的灯不会亮：它的导线受到同样的推动，两者抵消
+
+What happens on rails?
+= 放在导轨上会怎样？
+
+Rod = battery. **Motional emf** \(\mathcal E=BLv\) (V): work per charge for one trip around the loop
+= 棒 = 电池。**动生电动势**（motional emf）\(\mathcal E=BLv\)（V）：绕回路一圈对单位电荷做的功
+
+Current \(I=BLv/R\) (\(R\): resistor, Ω)
+= 电流 \(I=BLv/R\)（\(R\)：电阻，Ω）
+
+Current in a field → force \(IBL\), *against* the motion
+= 电流在磁场里 → 受力 \(IBL\)，和运动相反
+
+Constant speed → the hand pulls just as hard. Its power \(Fv=I^2R\) → all heat
+= 匀速 → 手用同样大的力拉。功率 \(Fv=I^2R\) → 全部变成热
+
+Rod on rails: \(\mathcal E=BLv\), \(F=\frac{B^2L^2v}{R}\)
+= 导轨上的棒：\(\mathcal E=BLv\)，\(F=\frac{B^2L^2v}{R}\)
+
+0.80 T, 0.50 m, 0.60 Ω, 3.0 m/s
+= 0.80 T、0.50 m、0.60 Ω、3.0 m/s
+
+1.2 V → 2.0 A → 0.80 N. Hand 2.4 W = heat 2.4 W
+= 1.2 V → 2.0 A → 0.80 N。手 2.4 W = 热 2.4 W
+
+What if nobody pulls?
+= 没人拉会怎样？
+
+Falls, no friction
+= 下落，无摩擦
+
+Vertical rails, mass \(m\): brake \(\propto v\) → constant speed when it equals the weight: \(v=mgR/B^2L^2\)
+= 竖直导轨，质量 \(m\)：阻力 \(\propto v\) → 等于重力时匀速：\(v=mgR/B^2L^2\)
+
+One push \(v_0\)
+= 推一下 \(v_0\)
+
+\(v=v_0e^{-t/\tau}\), \(\tau=mR/B^2L^2\). Gets only the distance \(v_0\tau\) far, all of \(\frac12mv_0^2\) is heat
+= \(v=v_0e^{-t/\tau}\)，\(\tau=mR/B^2L^2\)。总共只走 \(v_0\tau\) 这段路，\(\frac12mv_0^2\) 全部变成热
+
+Magnetic forces do no work. Who does?
+= 磁力不做功，那是谁在做功？
+
+Charge has two velocities: \(v\) with the rod, \(u\) along it
+= 电荷有两个速度：随棒的 \(v\)，沿棒的 \(u\)
+
+So two forces: \(qvB\) along the rod, \(quB\) backward
+= 所以有两个力：沿棒的 \(qvB\)，向后的 \(quB\)
+
+Powers \((qvB)u-(quB)v=0\) → the force only passes work on, like a smooth ramp
+= 功率 \((qvB)u-(quB)v=0\) → 磁力只是转手，像光滑的斜面
+
+The rod pushes the charge on, the hand pushes the rod → **the hand** does all the work
+= 棒推着电荷走，手推着棒走 → 功全部由**手**来做
+
+<tspan font-style="italic">quB</tspan>
+= <tspan font-style="italic">quB</tspan>
+
+<tspan font-style="italic">qvB</tspan>
+= <tspan font-style="italic">qvB</tspan>
+
+velocities
+= 速度
+
+forces
+= 力
+
+Why does a motor draw most at the start?
+= 电动机为什么启动时电流最大？
+
+**Motor**: battery drives \(I\), and \(IBL\) moves the rod. Moving rod → **back emf** \(BLv\) against the battery
+= **电动机**（motor）：电池驱动电流 \(I\)，\(IBL\) 推动棒。棒一动 → 产生和电池相反的**反电动势**（back emf）\(BLv\)
+
+Battery pays \(BLvI\) extra = mechanical power \(Fv\)
+= 电池多付出 \(BLvI\) = 机械功率 \(Fv\)
+
+Motor: battery voltage = \(IR\) + back emf
+= 电动机：电池电压 = \(IR\) + 反电动势
+
+12 V, winding 2.0 Ω
+= 12 V，绕组 2.0 Ω
+
+Start or blocked: back emf 0 → 6.0 A, 72 W of heat → burns out
+= 启动或卡住：反电动势为 0 → 6.0 A，72 W 的热 → 烧坏
+
+Full speed: back emf 10 V → 1.0 A. Of 12 W, 2 W heat, 10 W work
+= 全速：反电动势 10 V → 1.0 A。12 W 中 2 W 是热，10 W 做功
+
+Generator: force on the current *against* the motion. Helping it would give energy for nothing
+= 发电机：电流受的力和运动相反。如果帮忙，就会凭空得到能量
+
+Motor: more speed → more back emf → *less* current
+= 电动机：转得越快 → 反电动势越大 → 电流越小
+
+Motion through a field gives a voltage, but not always a current
+= 在磁场里运动会有电压，但不一定有电流
+
+A moving rod is a battery with \(BLv\), and whoever moves it pays for the energy.
+= 运动的棒是一节 \(BLv\) 的电池，能量由推动它的人付出。
+
+// ---------- Faraday's law ----------
+
+Faraday's law
+= 法拉第定律
+
+Purcell 7.1 and 7.3–7.5 · one law for every kind of change
+= Purcell 7.1 和 7.3–7.5 · 一条定律管所有的变化
+
+What drives current around a moving loop?
+= 运动的线圈里，电流从哪里来？
+
+Uniform field: both sides push equally, like two batteries face to face → nothing
+= 均匀磁场：两边推得一样，像两节对着接的电池 → 没有电流
+
+Uneven field: \(\mathcal E=B_1wv-B_2wv\) (\(w\): length of these sides)
+= 不均匀磁场：\(\mathcal E=B_1wv-B_2wv\)（\(w\)：这两条边的长度）
+
+**Flux** \(\Phi=\int\mathbf{B}\cdot d\mathbf{a}\). In \(dt\), one strip gained, one lost: \(d\Phi=(B_2-B_1)\,wv\,dt\)
+= **磁通量**（flux）\(\Phi=\int\mathbf{B}\cdot d\mathbf{a}\)。\(dt\) 内得到一条、失去一条：\(d\Phi=(B_2-B_1)\,wv\,dt\)
+
+Compare: \(\mathcal E=-d\Phi/dt\), true for any shape and motion
+= 比较：\(\mathcal E=-d\Phi/dt\)，对任何形状和运动都成立
+
+Slanted or bent wire in a uniform field: only the straight line between its ends counts
+= 均匀磁场里的斜导线或弯导线：只看两端之间的直线
+
+Unit **weber**: 1 Wb = 1 T·m^2 = 1 V·s. Any surface with this edge will do: field lines never end
+= 单位**韦伯**（weber）：1 Wb = 1 T·m^2 = 1 V·s。以它为边的任何曲面都行：磁感线没有终点
+
+lost
+= 失去
+
+gained: <tspan font-style="italic">w·v dt</tspan>
+= 得到：<tspan font-style="italic">w·v dt</tspan>
+
+Square frame, 10 cm, 0.020 Ω, leaves 0.50 T at 2.0 m/s
+= 方框 10 cm、0.020 Ω，以 2.0 m/s 离开 0.50 T 的磁场
+
+One side still inside: \(Bwv=0.10\,\mathrm{V}\) → 5.0 A → \(IwB=0.25\,\mathrm{N}\). All in or all out: nothing
+= 只剩一边在里面：\(Bwv=0.10\,\mathrm{V}\) → 5.0 A → \(IwB=0.25\,\mathrm{N}\)。全在里面或全在外面：都为零
+
+What do Faraday's three experiments share?
+= 法拉第的三个实验有什么共同点？
+
+Loop moves: magnetic force drives its charges
+= 线圈动：磁力推动电荷
+
+Coil moves: relative motion is the same. But charges at rest feel no magnetic force → there must be an electric field
+= 螺线管动：相对运动相同。但静止的电荷不受磁力 → 一定有电场
+
+Nothing moves, only \(I\) changes (Faraday, 1831): the field at the loop weakens as in 2
+= 都不动，只有 \(I\) 在变（法拉第，1831）：线圈处的磁场和 2 一样变弱
+
+Same change of the field at the loop → same current
+= 线圈处磁场的变化相同 → 电流相同
+
+1 Loop moves
+= 1 线圈动
+
+2 Coil moves
+= 2 螺线管动
+
+3 Current falls
+= 3 电流减小
+
+How large is the emf?
+= 电动势有多大？
+
+**Faraday's law**: \(\mathcal E=-N\,\frac{d\Phi}{dt}\)
+= **法拉第定律**（Faraday's law）：\(\mathcal E=-N\,\frac{d\Phi}{dt}\)
+
+\(N\) turns = \(N\) loops in series. \(\Phi\): flux of *one* turn
+= \(N\) 匝 = \(N\) 个线圈串联。\(\Phi\)：一匝的磁通量
+
+Uniform field: \(\Phi=BA\cos\theta\) → change field, area or angle (\(\theta\): from \(\mathbf{B}\) to the normal)
+= 均匀磁场：\(\Phi=BA\cos\theta\) → 改变磁场、面积或角度（\(\theta\)：\(\mathbf{B}\) 与法线的夹角）
+
+Charge that flows: \(Q=N\Delta\Phi/R\), fast (large current, short time) or slow → a way to measure \(B\)
+= 流过的电荷：\(Q=N\Delta\Phi/R\)，快（电流大、时间短）慢都一样 → 可以用来测 \(B\)
+
+200 turns, 12 cm^2, 0.30 T switched off
+= 200 匝、12 cm^2，关掉 0.30 T 的磁场
+
+In 20 ms: \(NBA/\Delta t=3.6\,\mathrm{V}\). In 2 ms: 36 V
+= 20 ms 内：\(NBA/\Delta t=3.6\,\mathrm{V}\)。2 ms 内：36 V
+
+Which way does the current run?
+= 电流朝哪边？
+
+**Lenz's law**: the induced current works against the *change* of the flux
+= **楞次定律**（Lenz's law）：感应电流总是反抗磁通量的变化
+
+Field lines through the loop: which way?
+= 磁感线朝哪边穿过线圈？
+
+Flux grows or shrinks?
+= 磁通量增大还是减小？
+
+Own field: grows → against the lines, shrinks → along them
+= 自己的磁场：增大 → 和原磁场相反，减小 → 相同
+
+Right thumb along own field → fingers show the current
+= 右手拇指沿自己的磁场 → 四指就是电流方向
+
+Reason: energy. A ring that pulled the magnet in would make it faster and faster, for nothing
+= 来拒去留，理由是能量。如果圆环把磁铁吸进来，磁铁就会越来越快，凭空得到能量
+
+Own field
+= 自己的磁场
+
+Comes: pushed away
+= 靠近：推开
+
+Leaves: pulled back
+= 离开：拉住
+
+What does a loop beside a wire do?
+= 导线旁边的线圈会怎样？
+
+Wire current up → \(\mathbf{B}\) into the page at the loop, weaker farther away
+= 导线电流向上 → 线圈处 \(\mathbf{B}\) 指向纸内，越远越弱
+
+Change
+= 变化
+
+Flux
+= 磁通量
+
+Current
+= 电流
+
+\(I\) falls, or loop moves away
+= \(I\) 减小，或线圈远离
+
+Shrinks
+= 减小
+
+Clockwise
+= 顺时针
+
+\(I\) grows, or loop comes closer
+= \(I\) 增大，或线圈靠近
+
+Grows
+= 增大
+
+Counterclockwise
+= 逆时针
+
+Loop moves along the wire
+= 线圈沿导线移动
+
+Same
+= 不变
+
+None
+= 没有
+
+loop
+= 回路
+
+Leaving the wire: \(\mathcal E=\frac{\mu_0Ibv}{2\pi}\left(\frac1r-\frac1{r+a}\right)\)
+= 离开导线时：\(\mathcal E=\frac{\mu_0Ibv}{2\pi}\left(\frac1r-\frac1{r+a}\right)\)
+
+\(b\): sides along the wire, at \(r\) and \(r+a\). Emf = near side − far side
+= \(b\)：平行于导线的边长，距离为 \(r\) 和 \(r+a\)。电动势 = 近边 − 远边
+
+Strong field ≠ large emf. Steady field, loop at rest → no emf
+= 磁场强 ≠ 电动势大。磁场稳定、线圈静止 → 没有电动势
+
+Induced field: against the *change*, not always against the field
+= 感应磁场：反抗的是变化，不一定和原磁场相反
+
+Moving in a uniform field without turning → flux constant → no current
+= 在均匀磁场里平移、不转动 → 磁通量不变 → 没有电流
+
+The emf is how fast the flux changes, and its current works against that change.
+= 电动势就是磁通量变化的快慢，它的电流反抗这个变化。
+
+// ---------- Generators, motors and brakes ----------
+
+Generators, motors and brakes
+= 发电机、电动机和制动器
+
+Purcell 7.3 and 7.11 · induction at work
+= Purcell 7.3 和 7.11 · 感应的应用
+
+How do you make an alternating voltage?
+= 怎样产生交流电压？
+
+Turn a coil: normal at the angle \(\omega t\) to \(\mathbf{B}\) → \(\Phi=BA\cos\omega t\) per turn
+= 转动线圈：法线和 \(\mathbf{B}\) 成角 \(\omega t\) → 每匝 \(\Phi=BA\cos\omega t\)
+
+Faraday, \(N\) turns: \(\mathcal E=-N\,d\Phi/dt\) → slope of the cosine
+= 法拉第定律，\(N\) 匝：\(\mathcal E=-N\,d\Phi/dt\) → 余弦的斜率
+
+Generator: \(\mathcal E=NBA\,\omega\sin\omega t\)
+= 发电机：\(\mathcal E=NBA\,\omega\sin\omega t\)
+
+\(\omega\): angular speed, 2π × turns per second (s^-1). Faster → also a higher peak
+= \(\omega\)：角速度，2π × 每秒转数（s^-1）。转得越快 → 峰值也越高
+
+Changes direction twice per turn = **alternating**
+= 每转一圈变向两次 = **交流**（alternating）
+
+\(\Phi\) largest → flat → \(\mathcal E=0\). \(\Phi=0\) → steepest → \(\mathcal E\) largest
+= \(\Phi\) 最大 → 曲线平 → \(\mathcal E=0\)。\(\Phi=0\) → 最陡 → \(\mathcal E\) 最大
+
+Axis must be perpendicular to \(\mathbf{B}\). Along \(\mathbf{B}\), the flux never changes
+= 转轴要垂直于 \(\mathbf{B}\)。沿着 \(\mathbf{B}\)，磁通量不变
+
+normal
+= 法线
+
+100 turns, 0.030 m^2, 0.15 T, 60 turns per second
+= 100 匝、0.030 m^2、0.15 T，每秒 60 转
+
+\(\omega=377\,\mathrm{s^{-1}}\) → peak 170 V, as in an American wall socket (“120 V”)
+= \(\omega=377\,\mathrm{s^{-1}}\) → 峰值 170 V，就是美国插座的电压（“120 V”）
+
+Why is it hard to turn under load?
+= 接上负载为什么难转？
+
+Current → coil is a dipole \(NIA\) → torque \(NIAB\sin\omega t\), against the rotation (Lenz)
+= 有电流 → 线圈是磁偶极子 \(NIA\) → 力矩 \(NIAB\sin\omega t\)，阻碍转动（楞次定律）
+
+Torque × \(\omega\) = \(\mathcal E\,I\)
+= 力矩 × \(\omega\) = \(\mathcal E\,I\)
+
+So every watt comes from water, steam or wind. Nothing connected → turns easily
+= 所以每一瓦都来自水、蒸汽或风。什么都不接 → 很容易转
+
+Backward = motor. An electric car brakes with its motor as generator → charges the battery
+= 反过来 = 电动机。电动车刹车时让电动机当发电机 → 给电池充电
+
+17 Ω on this generator
+= 给这台发电机接 17 Ω
+
+Peak: 10 A, 1700 W, torque \(1700/377=4.5\,\mathrm{N{\cdot}m}\). Average 850 W, since \(\sin^2\) averages ½
+= 峰值：10 A、1700 W，力矩 \(1700/377=4.5\,\mathrm{N{\cdot}m}\)。平均 850 W，因为 \(\sin^2\) 的平均值是 ½
+
+What are eddy currents good for?
+= 涡流有什么用？
+
+**Eddy currents**: loops that the current finds by itself in solid metal
+= **涡流**（eddy currents）：电流在整块金属里自己绕成的圈
+
+Always brake, force \(\propto v\) → smooth, no wear, but no hold at rest
+= 总是阻碍运动，力 \(\propto v\) → 平稳、无磨损，但静止时没有力
+
+Wanted
+= 有用
+
+Brakes of trains and roller coasters, induction cooker (heat), metal detector (listens for their field)
+= 火车和过山车的刹车、电磁炉（发热）、金属探测器（探测涡流的磁场）
+
+Unwanted
+= 有害
+
+Transformer core → stack of thin insulated sheets cuts the large loops
+= 变压器铁芯 → 用互相绝缘的薄片切断大圈
+
+solid: strong brake
+= 实心：制动强
+
+slits: hardly any
+= 开缝：几乎没有
+
+Magnet, 15 g, sinks through a copper pipe at 0.10 m/s
+= 15 g 的磁铁以 0.10 m/s 在铜管中下沉
+
+1.0 m takes 10 s, outside 0.45 s. Constant speed → \(mgv=15\,\mathrm{mW}\), all heat in the copper
+= 1.0 m 要 10 s，在管外只要 0.45 s。匀速 → \(mgv=15\,\mathrm{mW}\)，全部变成铜里的热
+
+What does a falling magnet show?
+= 下落的磁铁穿过线圈时看到什么？
+
+In: flux grows. Out: it shrinks → opposite signs
+= 进：磁通量增大。出：减小 → 符号相反
+
+Faster on the way out → second peak higher and narrower
+= 出去时更快 → 第二个峰更高更窄
+
+Area \(\int\mathcal E\,dt\) = total change of flux → both equal
+= 面积 \(\int\mathcal E\,dt\) = 磁通量的总变化 → 两个相等
+
+In
+= 进
+
+Out, faster
+= 出，更快
+
+What drives Faraday's disk?
+= 法拉第圆盘靠什么发电？
+
+At \(r\), metal moves with \(\omega r\) → push per charge \(\omega rB\) outward. Sum from axis to rim (radius \(a\)):
+= 在 \(r\) 处金属速度为 \(\omega r\) → 单位电荷受到向外的推力 \(\omega rB\)。从轴加到边缘（半径 \(a\)）：
+
+Flux through the disk is constant. But the loop must move *with* the metal: a painted radius sweeps \(\frac12a^2\omega\) per second → same emf
+= 穿过圆盘的磁通量不变。但回路要跟着金属走：画在盘上的一条半径每秒扫过 \(\frac12a^2\omega\) → 电动势相同
+
+<tspan font-weight="700">B</tspan> out of
+= <tspan font-weight="700">B</tspan> 穿出
+
+the page
+= 纸面
+
+When does a motor give most power?
+= 电动机什么时候功率最大？
+
+\(P=\mathcal E_b(V-\mathcal E_b)/R\) (\(\mathcal E_b\): back emf) → largest at \(\mathcal E_b=V/2\)
+= \(P=\mathcal E_b(V-\mathcal E_b)/R\)（\(\mathcal E_b\)：反电动势）→ \(\mathcal E_b=V/2\) 时最大
+
+Share that becomes work: \(\mathcal E_b/V\). 12 V, 2.0 Ω: 18 W at 50%, or 10 W at 83%
+= 变成功的比例：\(\mathcal E_b/V\)。12 V、2.0 Ω：50% 时 18 W，83% 时 10 W
+
+Emf follows the *slope* of the flux, not its height
+= 电动势看磁通量的斜率，不看高度
+
+A generator makes no energy, it converts it
+= 发电机不产生能量，只是转换能量
+
+Copper is not magnetic. A magnet at rest feels nothing from it
+= 铜没有磁性。静止的磁铁不受它的力
+
+Turn a coil and its flux swings: the slope is the voltage, the torque is the price.
+= 转动线圈，磁通量就来回变：斜率是电压，力矩是代价。
+
+// ---------- An electric field that runs in circles ----------
+
+An electric field that runs in circles
+= 绕圈的电场
+
+Purcell 7.5 and Problems 7.4 and 7.6 · what really pushes the charges
+= Purcell 7.5 和题 7.4、7.6 · 真正推动电荷的是什么
+
+What pushes charges that are at rest?
+= 什么推动静止的电荷？
+
+No charge nearby, no magnetic force → a new kind of electric field, made by changing \(\mathbf{B}\)
+= 附近没有电荷，也没有磁力 → 一种新的电场，由变化的 \(\mathbf{B}\) 产生
+
+Its lines are closed circles around the changing flux. It is there without a wire, too
+= 场线是绕着变化磁通量的闭合圆圈。没有导线，它也在
+
+Around a loop: \(\oint\mathbf{E}\cdot d\mathbf{l}=-\frac{d\Phi}{dt}\), at every point: \(\nabla\times\mathbf{E}=-\frac{\partial\mathbf{B}}{\partial t}\)
+= 沿回路：\(\oint\mathbf{E}\cdot d\mathbf{l}=-\frac{d\Phi}{dt}\)，每一点：\(\nabla\times\mathbf{E}=-\frac{\partial\mathbf{B}}{\partial t}\)
+
+Second from the first by Stokes. For charges at rest, the right side was 0
+= 由斯托克斯定理从第一式得到第二式。静电场时右边是 0
+
+How strong is it around a long coil?
+= 长螺线管周围它有多强？
+
+Like Ampère's law: symmetry, then a circle of radius \(r\). Coil radius \(R\)
+= 和安培定律一样：用对称性，取半径 \(r\) 的圆。螺线管半径 \(R\)
+
+Inside, part of the flux: \(E\cdot2\pi r=\pi r^2\,dB/dt\)
+= 里面，只有一部分磁通量：\(E\cdot2\pi r=\pi r^2\,dB/dt\)
+
+Outside, all of it: \(E\cdot2\pi r=\pi R^2\,dB/dt\)
+= 外面，包住全部：\(E\cdot2\pi r=\pi R^2\,dB/dt\)
+
+Inside \(E=\frac r2\,\frac{dB}{dt}\), outside \(E=\frac{R^2}{2r}\,\frac{dB}{dt}\)
+= 里面 \(E=\frac r2\,\frac{dB}{dt}\)，外面 \(E=\frac{R^2}{2r}\,\frac{dB}{dt}\)
+
+Direction: a current along \(\mathbf{E}\) would work against the change (Lenz). Same value at \(R/2\) and \(2R\)
+= 方向：沿 \(\mathbf{E}\) 的电流会反抗这个变化（楞次定律）。\(R/2\) 和 \(2R\) 处数值相同
+
+<tspan font-weight="700">B</tspan> grows, only inside
+= <tspan font-weight="700">B</tspan> 增大，只在里面
+
+Induction cooker, 25,000 swings per second, 2.0 mT
+= 电磁炉，每秒振荡 25,000 次，2.0 mT
+
+\(dB/dt\) at most \(\omega B_0=310\,\mathrm{T/s}\) → at 10 cm \(E=16\,\mathrm{V/m}\), × 63 cm = 9.9 V around
+= \(dB/dt\) 最大 \(\omega B_0=310\,\mathrm{T/s}\) → 10 cm 处 \(E=16\,\mathrm{V/m}\)，× 63 cm = 绕一圈 9.9 V
+
+Heats the metal pan. Glass and hand conduct badly → cool
+= 加热金属锅。玻璃和手导电很差 → 不热
+
+Why do two voltmeters disagree?
+= 两个电压表为什么读数不同？
+
+Loop rule now: voltages add up to \(-d\Phi/dt\), not 0
+= 回路规则现在是：电压之和为 \(-d\Phi/dt\)，不是 0
+
+Ring around the flux: \(I=\mathcal E/(R_1+R_2)\)
+= 绕着磁通量的环：\(I=\mathcal E/(R_1+R_2)\)
+
+Left meter + \(R_1\): no changing flux between → reads \(IR_1\)
+= 左表 + \(R_1\)：中间没有变化的磁通量 → 读数 \(IR_1\)
+
+Right meter + \(R_2\): reads \(IR_2\) with the other sign (current runs the other way)
+= 右表 + \(R_2\)：读数 \(IR_2\)，符号相反（电流方向相反）
+
+So a voltage depends on which side of the flux the leads run
+= 所以电压取决于导线从磁通量的哪一侧走
+
+100 Ω, 200 Ω, emf 0.30 V
+= 100 Ω、200 Ω，电动势 0.30 V
+
+1.0 mA → left +0.10 V, right −0.20 V. Difference = emf
+= 1.0 mA → 左 +0.10 V，右 −0.20 V。差 = 电动势
+
+Both leads on *one* point: 0.30 V if they go around the coil, 0 if not, 1.5 V with five turns
+= 两根表笔接同一点：绕过螺线管时 0.30 V，不绕时 0，绕五圈时 1.5 V
+
+How does a potential fit in?
+= 怎样用势来表示？
+
+Put \(\mathbf{B}=\nabla\times\mathbf{A}\) (vector potential) into the law: \(\nabla\times\left(\mathbf{E}+\partial\mathbf{A}/\partial t\right)=0\)
+= 把 \(\mathbf{B}=\nabla\times\mathbf{A}\)（矢势）代入定律：\(\nabla\times\left(\mathbf{E}+\partial\mathbf{A}/\partial t\right)=0\)
+
+No curl → gradient of a potential, \(-\nabla\phi\)
+= 旋度为零 → 是势的梯度 \(-\nabla\phi\)
+
+First part from charges, second from changing currents
+= 第一项来自电荷，第二项来自变化的电流
+
+Outside a long coil \(\mathbf{B}=0\), but \(A=BR^2/2r\) changes → \(E\) as above
+= 长螺线管外 \(\mathbf{B}=0\)，但 \(A=BR^2/2r\) 在变 → 得到上面的 \(E\)
+
+What does it do to free charges?
+= 它对自由的电荷有什么作用？
+
+Charged ring
+= 带电圆环
+
+Charge \(q\), mass \(m\), radius \(a\), field \(B\) switched off → \(E\) gives angular momentum \(\frac12qa^2B\) → turns with \(\omega=qB/2m\), however fast \(B\) falls
+= 电荷 \(q\)，质量 \(m\)，半径 \(a\)，关掉磁场 \(B\) → \(E\) 给它角动量 \(\frac12qa^2B\) → 以 \(\omega=qB/2m\) 转动，和 \(B\) 减小的快慢无关
+
+Diamagnetism
+= 抗磁性
+
+Same kick for an electron in an atom, \(\Delta v=eBr/2m_e\) (Unit 7)
+= 原子里的电子受到同样的推动，\(\Delta v=eBr/2m_e\)（第 7 单元）
+
+Betatron
+= 电子感应加速器（betatron）
+
+Average field inside gives speed: \(dp/dt=\frac12er\,dB_{\text{av}}/dt\). Field \(B\) at the orbit bends: \(p=erB\), \(r\) fixed → \(B=\frac12B_{\text{av}}\)
+= 圆内平均磁场负责加速：\(dp/dt=\frac12er\,dB_{\text{av}}/dt\)。轨道上的磁场 \(B\) 负责拐弯：\(p=erB\)，\(r\) 不变 → \(B=\frac12B_{\text{av}}\)
+
+\(\mathbf{B}=0\) at the wire does not mean no emf: flux *inside* the loop counts
+= 导线处 \(\mathbf{B}=0\) 不等于没有电动势：算的是回路里面的磁通量
+
+On the axis \(dB/dt\) is as large as elsewhere inside, but \(E=0\): no flux in a circle with \(r=0\)
+= 轴上 \(dB/dt\) 和里面别处一样大，但 \(E=0\)：\(r=0\) 的圆里没有磁通量
+
+One voltage between two points: only while no flux changes
+= 两点间只有一个电压：只在磁通量不变时成立
+
+Changing \(\mathbf{B}\) makes an electric field in closed circles, with or without a wire.
+= 变化的 \(\mathbf{B}\) 产生闭合成圈的电场，有没有导线都一样。
+
+Part 2 · Purcell 7.6–7.11
+= 第 2 部分 · Purcell 7.6–7.11
+
+Coils in circuits
+= 电路中的线圈
+
+// ---------- Two coils: mutual inductance ----------
+
+Two coils: mutual inductance
+= 两个线圈：互感
+
+Purcell 7.6, 7.7 and 7.11 · how one circuit reaches another
+= Purcell 7.6、7.7 和 7.11 · 一个电路怎样影响另一个
+
+How does one coil reach another?
+= 一个线圈怎样影响另一个？
+
+\(I_1\) → field \(\propto I_1\) → flux through all turns of coil 2: \(\Phi_2=MI_1\)
+= \(I_1\) → 磁场 \(\propto I_1\) → 穿过线圈 2 所有匝的磁通量：\(\Phi_2=MI_1\)
+
+**Mutual inductance** \(M=\frac{\Phi_2}{I_1}\), \(\mathcal E_2=-M\,\frac{dI_1}{dt}\)
+= **互感**（mutual inductance）\(M=\frac{\Phi_2}{I_1}\)，\(\mathcal E_2=-M\,\frac{dI_1}{dt}\)
+
+Unit **henry**: 1 H = 1 V·s/A. Usual: mH, μH
+= 单位**亨利**（henry）：1 H = 1 V·s/A。常见：mH、μH
+
+\(M\): only shape, turns, position and iron, not the current
+= \(M\)：只看形状、匝数、位置和铁芯，与电流无关
+
+coil 1:
+= 线圈 1：
+
+sends
+= 发送
+
+coil 2:
+= 线圈 2：
+
+receives
+= 接收
+
+100 turns, \(R_1\) = 20 cm. In its middle 200 turns, \(R_2\) = 1.0 cm
+= 100 匝，\(R_1\) = 20 cm。中间放 200 匝，\(R_2\) = 1.0 cm
+
+Field in the middle almost uniform: \[M=\frac{\mu_0N_1N_2\,\pi R_2^2}{2R_1}={2.0\times10^{-5}}\,\mathrm{H}\]
+= 中间的磁场几乎均匀：\[M=\frac{\mu_0N_1N_2\,\pi R_2^2}{2R_1}={2.0\times10^{-5}}\,\mathrm{H}\]
+
+5.0 A in 1 ms → 0.10 V
+= 1 ms 内变 5.0 A → 0.10 V
+
+Other coils, 50 mH: 2.0 A cut off in 10 μs → 10,000 V (ignition coil)
+= 另一对线圈，50 mH：10 μs 内切断 2.0 A → 10,000 V（点火线圈）
+
+Why is \(M\) the same both ways?
+= 为什么两个方向的 \(M\) 相同？
+
+Flux from the vector potential: \(\Phi_2=\oint\mathbf{A}_1\cdot d\mathbf{l}_2\)
+= 用矢势求磁通量：\(\Phi_2=\oint\mathbf{A}_1\cdot d\mathbf{l}_2\)
+
+Loop 1 makes \(\mathbf{A}_1=(\mu_0I_1/4\pi)\oint d\mathbf{l}_1/r\)
+= 回路 1 产生 \(\mathbf{A}_1=(\mu_0I_1/4\pi)\oint d\mathbf{l}_1/r\)
+
+Together: exchange 1 and 2, nothing changes
+= 合起来：交换 1 和 2，什么都不变
+
+\(M_{12}=M_{21}\) → calculate the easy direction
+= \(M_{12}=M_{21}\) → 算容易的方向
+
+coil 1
+= 线圈 1
+
+coil 2
+= 线圈 2
+
+Which direction is easy?
+= 哪个方向容易算？
+
+Short coil in a long one
+= 短线圈在长螺线管里
+
+Current through the long one: \(M=\mu_0n_2N_1\pi a_1^2\) (\(n_2\): turns per m, \(a_1\): radius of the *inner* coil)
+= 让长的通电：\(M=\mu_0n_2N_1\pi a_1^2\)（\(n_2\)：每米匝数，\(a_1\)：里面线圈的半径）
+
+Frame beside a cable
+= 电缆旁的矩形框
+
+Current through the cable: \(M=N(\mu_0l/2\pi)\ln(b/a)\)
+= 让电缆通电：\(M=N(\mu_0l/2\pi)\ln(b/a)\)
+
+Two rings far apart
+= 相距很远的两个圆环
+
+Radius \(a\), distance \(z\): \(M=\mu_0\pi a^4/2z^3\). \(z\) × 2 → \(M\) / 8 → wireless charger must be close
+= 半径 \(a\)，距离 \(z\)：\(M=\mu_0\pi a^4/2z^3\)。\(z\) × 2 → \(M\) / 8 → 无线充电要贴近
+
+Small ring, far field
+= 小圆环的远场
+
+\(M\) with a huge ring \(R\), then \(R\) a little larger: change of flux gives \(B=-\mu_0m/4\pi R^3\) in its plane, against its moment \(m\)
+= 先求与大圆环 \(R\) 的 \(M\)，再让 \(R\) 大一点：由磁通量的变化得到平面里 \(B=-\mu_0m/4\pi R^3\)，与磁矩 \(m\) 相反
+
+Frame, 100 turns, \(l\) = 20 cm, from \(a\) = 5.0 to \(b\) = 15 cm
+= 矩形框 100 匝，\(l\) = 20 cm，从 \(a\) = 5.0 到 \(b\) = 15 cm
+
+\(M={4.4\times10^{-6}}\,\mathrm{H}\). Cable with 10 A at 60 Hz: up to 3800 A/s → 17 mV → current measured without cutting
+= \(M={4.4\times10^{-6}}\,\mathrm{H}\)。电缆 10 A、60 Hz：最多 3800 A/s → 17 mV → 不剪断就能测电流
+
+What does a transformer do?
+= 变压器做什么？
+
+Closed iron core → same \(\Phi\) in every turn of both coils → same voltage \(d\Phi/dt\) per turn
+= 闭合铁芯 → 两个线圈每匝的 \(\Phi\) 相同 → 每匝电压 \(d\Phi/dt\) 相同
+
+\(\frac{V_2}{V_1}=\frac{N_2}{N_1}\), without losses \(V_1I_1=V_2I_2\)
+= \(\frac{V_2}{V_1}=\frac{N_2}{N_1}\)，没有损耗时 \(V_1I_1=V_2I_2\)
+
+Power line: high voltage → small current → little heat \(I^2R\)
+= 输电线：高电压 → 小电流 → 热 \(I^2R\) 少
+
+Needs a *changing* flux → why grids use alternating current
+= 需要变化的磁通量 → 所以电网用交流电
+
+7200 V to 240 V, house draws 100 A
+= 7200 V 变 240 V，房子用 100 A
+
+30 to 1, 24 kW → only 3.3 A in the line → heat 900 times smaller
+= 30 比 1，24 kW → 线路上只有 3.3 A → 热只有 1/900
+
+Steady current in coil 1 → nothing in coil 2
+= 线圈 1 电流稳定 → 线圈 2 什么也没有
+
+Large on small = small on large: one \(M\)
+= 大对小 = 小对大：同一个 \(M\)
+
+Higher voltage is no extra energy: the current falls by the same factor
+= 电压升高不等于多出能量：电流减小同样的倍数
+
+\(M\) says how much flux one ampere sends to the other coil, the same both ways.
+= \(M\) 表示一安培给另一个线圈送去多少磁通量，两个方向相同。
+
+// ---------- One coil: self-inductance ----------
+
+One coil: self-inductance
+= 一个线圈：自感
+
+Purcell 7.8 · why a coil resists every change of its current
+= Purcell 7.8 · 为什么线圈抵抗自己电流的每一次变化
+
+Why does a coil resist changes?
+= 线圈为什么反抗变化？
+
+Own current → flux through own turns, \(\Phi=LI\). Current changes → emf \(-L\,dI/dt\) against it
+= 自己的电流 → 磁通量穿过自己，\(\Phi=LI\)。电流变 → 电动势 \(-L\,dI/dt\) 反抗它
+
+**Self-inductance** \(L=\frac{\Phi}{I}\) (H, all turns), \(V=L\,\frac{dI}{dt}\)
+= **自感**（self-inductance）\(L=\frac{\Phi}{I}\)（H，算所有匝），\(V=L\,\frac{dI}{dt}\)
+
+Like \(F=m\,dv/dt\): \(L\) is the inertia of the current
+= 像 \(F=m\,dv/dt\)：\(L\) 是电流的惯性
+
+Current grows → the end where it enters is +. Shrinks → that end is −: coil pushes on like a battery
+= 电流增大 → 流入端为 +。减小 → 流入端为 −：线圈像电池一样继续推
+
+Steady current → no voltage
+= 电流稳定 → 没有电压
+
+current grows
+= 电流增大
+
+current shrinks
+= 电流减小
+
+Ideal coil of 40 mH
+= 40 mH 的理想线圈
+
+12 V → \(V/L=300\,\mathrm{A/s}\) → 3.0 A after 10 ms, and it goes on
+= 12 V → \(V/L=300\,\mathrm{A/s}\) → 10 ms 后 3.0 A，还会继续增大
+
+2.0 A → 0 in 2 ms: \(V=-40\,\mathrm{V}\)
+= 2 ms 内 2.0 A → 0：\(V=-40\,\mathrm{V}\)
+
+How do you calculate \(L\)?
+= 怎样计算 \(L\)？
+
+Send \(I\) through it, find the field. Long coil (length \(l\), cross-section \(A\)): \(B=\mu_0NI/l\)
+= 通电流 \(I\)，求磁场。长线圈（长 \(l\)，截面积 \(A\)）：\(B=\mu_0NI/l\)
+
+Flux of one turn: \(BA\)
+= 一匝的磁通量：\(BA\)
+
+All turns: \(\Phi=NBA\)
+= 所有匝：\(\Phi=NBA\)
+
+Divide by \(I\). It must drop out
+= 除以 \(I\)。电流一定消掉
+
+Long coil: \(L=\frac{\mu_0N^2A}{l}\)
+= 长线圈：\(L=\frac{\mu_0N^2A}{l}\)
+
+\(N^2\): turns make the field *and* catch it
+= \(N^2\)：匝数既产生磁场，又接收它
+
+Iron core: \(\mu\) for \(\mu_0\) → up to thousands of times larger
+= 铁芯：用 \(\mu\) 代替 \(\mu_0\) → 可以大几千倍
+
+Given wire length \(w\), one layer: \(L=\mu_0w^2/4\pi l\) for any radius (thin tube: more turns, less area)
+= 导线长度 \(w\) 给定、绕一层：\(L=\mu_0w^2/4\pi l\)，与半径无关（管子细：匝数多，面积小）
+
+500 turns, 20 cm long, radius 2.0 cm
+= 500 匝，长 20 cm，半径 2.0 cm
+
+\(L=2.0\,\mathrm{mH}\). 5.0 A switched off in 1 ms → 10 V
+= \(L=2.0\,\mathrm{mH}\)。1 ms 内切断 5.0 A → 10 V
+
+And if the field is not uniform?
+= 磁场不均匀怎么办？
+
+Cut the cross-section into strips \(dr\), \(B\propto1/r\) → integral gives \(\ln\)
+= 把截面切成细条 \(dr\)，\(B\propto1/r\) → 积分得到 \(\ln\)
+
+Ring coil \(L=\frac{\mu_0N^2h}{2\pi}\ln\frac ba\), cable \(\frac Ll=\frac{\mu_0}{2\pi}\ln\frac ba\)
+= 环形线圈 \(L=\frac{\mu_0N^2h}{2\pi}\ln\frac ba\)，同轴电缆 \(\frac Ll=\frac{\mu_0}{2\pi}\ln\frac ba\)
+
+Ring: from radius \(a\) to \(b\), height \(h\). Cable: wire \(a\) in a tube \(b\)
+= 环：半径从 \(a\) 到 \(b\)，高 \(h\)。电缆：导线 \(a\) 在管 \(b\) 中
+
+Cable with vacuum: \(C/l=2\pi\epsilon_0/\ln(b/a)\) → \((L/l)(C/l)=\mu_0\epsilon_0\) → signals run at \(1/\sqrt{\mu_0\epsilon_0}={3.0\times10^{8}}\,\mathrm{m/s}\), speed of light
+= 电缆里是真空：\(C/l=2\pi\epsilon_0/\ln(b/a)\) → \((L/l)(C/l)=\mu_0\epsilon_0\) → 信号速度 \(1/\sqrt{\mu_0\epsilon_0}={3.0\times10^{8}}\,\mathrm{m/s}\)，就是光速
+
+Ring of infinitely thin wire: flux infinite → thickness matters
+= 无限细导线的圆环：磁通量无穷大 → 粗细有影响
+
+<tspan font-style="italic">dr</tspan>
+= <tspan font-style="italic">dr</tspan>
+
+What do two coils give together?
+= 两个线圈合起来是多少？
+
+In series: \(L=L_1+L_2\pm2M\)
+= 串联：\(L=L_1+L_2\pm2M\)
+
+Each gets \(M\,dI/dt\) from its partner. Fields along each other +, opposite −, far apart \(M=0\)
+= 每个从对方得到 \(M\,dI/dt\)。磁场同向取 +，反向取 −，离得远 \(M=0\)
+
+Parallel, far apart: \(1/L=1/L_1+1/L_2\)
+= 并联、离得远：\(1/L=1/L_1+1/L_2\)
+
+Measure both ways: difference \(4M\), average \(L_1+L_2\)
+= 两种接法都测：差是 \(4M\)，平均是 \(L_1+L_2\)
+
+Two equal coils, one on top of the other: \(M=L\)
+= 两个相同的线圈叠在一起：\(M=L\)
+
+Same way: \(4L\) (twice the turns). Backward: 0 → resistor without inductance: wind a folded wire
+= 同向：\(4L\)（匝数加倍）。反向：0 → 无自感的电阻：把导线对折再绕
+
+A coil resists the *change*, not the current
+= 线圈反抗的是变化，不是电流
+
+Twice the turns at the same length → 4 times \(L\)
+= 长度相同、匝数加倍 → \(L\) 变成 4 倍
+
+Steady 100 A → no voltage. Current passing through 0 → perhaps a large one
+= 稳定的 100 A → 没有电压。电流正好过零 → 电压可能很大
+
+Not only coils: straight wire ≈ 10 nH per cm
+= 不只是线圈：直导线 ≈ 每厘米 10 nH
+
+\(L\) is the inertia of a current: only a change of \(I\) needs a voltage.
+= \(L\) 是电流的惯性：只有 \(I\) 变化才需要电压。
+
+// ---------- Switching a coil on and off ----------
+
+Switching a coil on and off
+= 接通和断开线圈
+
+Purcell 7.9 · a current that cannot jump
+= Purcell 7.9 · 不能跳变的电流
+
+What holds at the start and end?
+= 开头和结尾是什么情形？
+
+Jump of \(I\) = infinite \(dI/dt\) = infinite voltage → impossible
+= \(I\) 突变 = \(dI/dt\) 无穷大 = 电压无穷大 → 不可能
+
+Switch closed: \(\mathcal E=L\,\frac{dI}{dt}+RI\)
+= 合上开关：\(\mathcal E=L\,\frac{dI}{dt}+RI\)
+
+Loop rule holds: all changing flux is inside the coil
+= 回路规则成立：变化的磁通量全在线圈里面
+
+Time
+= 时刻
+
+Coil
+= 线圈
+
+Capacitor
+= 电容器
+
+At once
+= 刚合上
+
+Gap
+= 断路
+
+0, grows with \(\mathcal E/L\)
+= 0，增大率 \(\mathcal E/L\)
+
+Wire
+= 导线
+
+Much later
+= 很久以后
+
+12 V, 4 Ω, then 8 Ω parallel to an ideal coil
+= 12 V、4 Ω，再接 8 Ω 和理想线圈的并联
+
+Just closed: 1.0 A in both resistors, coil 0. Later: 3.0 A in 4 Ω and coil, 8 Ω gets 0
+= 刚合上：两个电阻都是 1.0 A，线圈 0。很久以后：4 Ω 和线圈 3.0 A，8 Ω 为 0
+
+Just opened: coil keeps 3.0 A, back through the 8 Ω → 24 V
+= 刚断开：线圈保持 3.0 A，经 8 Ω 流回 → 24 V
+
+How does the current grow?
+= 电流怎样增大？
+
+Look at what is missing: \(i=\mathcal E/R-I\)
+= 看还差多少：\(i=\mathcal E/R-I\)
+
+Put it in: \(di/dt=-(R/L)\,i\) → shrinks in proportion to itself
+= 代入：\(di/dt=-(R/L)\,i\) → 减小的快慢和自身成正比
+
+So \(i\) dies away exponentially, \(I\) is the rest
+= 所以 \(i\) 按指数减小，剩下的就是 \(I\)
+
+\(I=\frac{\mathcal E}{R}\left(1-e^{-t/\tau}\right)\), **time constant** \(\tau=\frac LR\)
+= \(I=\frac{\mathcal E}{R}\left(1-e^{-t/\tau}\right)\)，**时间常数**（time constant）\(\tau=\frac LR\)
+
+After \(\tau\) (s): 63%, after \(3\tau\): 95%. Half at \(\tau\ln2\)
+= \(\tau\)（s）后 63%，\(3\tau\) 后 95%。\(\tau\ln2\) 时一半
+
+Check: first slope × \(\tau\) = final current
+= 检查：开头的斜率 × \(\tau\) = 最终电流
+
+current
+= 电流
+
+voltage of the coil
+= 线圈的电压
+
+0.20 H, 4.0 Ω, 12 V
+= 0.20 H、4.0 Ω、12 V
+
+Starts with 60 A/s, ends at 3.0 A, \(\tau=50\,\mathrm{ms}\). 90% at \(\tau\ln10=115\,\mathrm{ms}\)
+= 开头 60 A/s，最终 3.0 A，\(\tau=50\,\mathrm{ms}\)。\(\tau\ln10=115\,\mathrm{ms}\) 时到 90%
+
+Why does switching off make sparks?
+= 断开时为什么有火花？
+
+Battery gone, only the coil drives: \(L\,dI/dt=-RI\)
+= 电池没了，只有线圈在推：\(L\,dI/dt=-RI\)
+
+Switching off: \(I=I_0\,e^{-t/\tau}\)
+= 断开时：\(I=I_0\,e^{-t/\tau}\)
+
+\(I\) keeps its size at first → the voltage takes any value it needs
+= \(I\) 一开始大小不变 → 电压需要多高就有多高
+
+No way left → spark across the switch. Used in ignition coils. Protection: an easy way around the coil
+= 没有路 → 开关处跳火花。点火线圈利用它。保护：给线圈并联一条退路
+
+just opened
+= 刚断开
+
+This coil with 3.0 A, 200 Ω across it, switch opens
+= 这个线圈带 3.0 A，并联 200 Ω，断开开关
+
+3.0 A through 200 Ω → 600 V from a 12 V battery! \(\tau=0.20/204=0.98\,\mathrm{ms}\) (204 Ω with the coil's own 4)
+= 3.0 A 流过 200 Ω → 12 V 的电池造出 600 V！\(\tau=0.20/204=0.98\,\mathrm{ms}\)（204 Ω 包括线圈自己的 4 Ω）
+
+What if \(R\) is almost zero?
+= \(R\) 几乎为零会怎样？
+
+Superconducting ring
+= 超导环
+
+\(L\) = 1.3 × 10^-7 H. Less than 0.1% lost in a year → \(\tau\) > 1000 years → \(R=L/\tau\) < 4 × 10^-18 Ω.
+= \(L\) = 1.3 × 10^-7 H。一年损失不到 0.1% → \(\tau\) > 1000 年 → \(R=L/\tau\) < 4 × 10^-18 Ω
+
+Copper ring
+= 铜环
+
+Same \(L\), 1.0 mΩ: \(\tau\) = 0.13 ms
+= \(L\) 相同，1.0 mΩ：\(\tau\) = 0.13 ms
+
+Bar on rails with \(L\)
+= 导轨上的棒接 \(L\)
+
+Mass \(m\), rails \(l\) apart. No \(R\) → emf = coil voltage → \(Blx=LI\) → force \(-(B^2l^2/L)\,x\), a spring → swings with \(\omega=Bl/\sqrt{mL}\). Small \(R\) → swings die out
+= 质量 \(m\)，导轨相距 \(l\)。没有 \(R\) → 电动势 = 线圈电压 → \(Blx=LI\) → 力 \(-(B^2l^2/L)\,x\)，像弹簧 → 以 \(\omega=Bl/\sqrt{mL}\) 振动。有小的 \(R\) → 振动逐渐停下
+
+Coil: current cannot jump, voltage can. Capacitor: the other way around
+= 线圈：电流不能突变，电压可以。电容器：正好相反
+
+\(\tau=L/R\): more \(R\) → faster. With \(RC\): slower
+= \(\tau=L/R\)：\(R\) 越大 → 越快。\(RC\) 电路：越慢
+
+\(\mathcal E/R\) is the *last* current, not the first
+= \(\mathcal E/R\) 是最后的电流，不是开头的
+
+The current in a coil never jumps: it follows \(e^{-t/\tau}\) with \(\tau=L/R\).
+= 线圈里的电流从不突变：它按 \(e^{-t/\tau}\) 变化，\(\tau=L/R\)。
+
+// ---------- Energy in the magnetic field ----------
+
+Energy in the magnetic field
+= 磁场中的能量
+
+Purcell 7.10 · what it costs to start a current
+= Purcell 7.10 · 建立电流的代价
+
+What does it cost to start a current?
+= 建立电流要付出多少？
+
+Coil holds against with \(L\,dI/dt\) → battery power \(VI=LI\,dI/dt\)
+= 线圈用 \(L\,dI/dt\) 顶住 → 电池功率 \(VI=LI\,dI/dt\)
+
+Add up from 0 to \(I\): \(\int_0^ILI\,dI\)
+= 从 0 加到 \(I\)：\(\int_0^ILI\,dI\)
+
+Energy of a coil: \(U=\frac12LI^2\) (J)
+= 线圈的能量：\(U=\frac12LI^2\)（J）
+
+However long it took. Switching off gives all of it back: \(\int_0^\infty RI_0^2e^{-2t/\tau}\,dt=\frac12LI_0^2\)
+= 与花多长时间无关。断开时全部还回来：\(\int_0^\infty RI_0^2e^{-2t/\tau}\,dt=\frac12LI_0^2\)
+
+Like \(\frac12mv^2\). Capacitor \(\frac12CV^2\): stores in a voltage, coil in a current
+= 像 \(\frac12mv^2\)。电容器 \(\frac12CV^2\)：靠电压储能，线圈靠电流
+
+The spark coil, 0.20 H, 3.0 A, 204 Ω
+= 产生火花的线圈，0.20 H、3.0 A、204 Ω
+
+0.90 J, gone in about 1 ms → at first \(I^2R=1.8\,\mathrm{kW}\)
+= 0.90 J，约 1 ms 放完 → 开头 \(I^2R=1.8\,\mathrm{kW}\)
+
+Where is the energy?
+= 能量在哪里？
+
+In the field. Long coil, with \(L=\mu_0N^2A/l\) and \(B=\mu_0NI/l\): \(\frac12LI^2=(B^2/2\mu_0)(Al)\), and \(Al\) = volume of the field
+= 在场里。长线圈，用 \(L=\mu_0N^2A/l\) 和 \(B=\mu_0NI/l\)：\(\frac12LI^2=(B^2/2\mu_0)(Al)\)，\(Al\) = 有场的体积
+
+Energy per volume, any magnetic field: \(\frac{B^2}{2\mu_0}\) (J/m^3)
+= 单位体积的能量，任何磁场：\(\frac{B^2}{2\mu_0}\)（J/m^3）
+
+Also the pressure of the field on the winding, since J/m^3 = N/m^2
+= 也是磁场对绕组的压强，因为 J/m^3 = N/m^2
+
+1 T: 400,000 J/m^3. Electric field at 3 × 10^6 V/m, where air breaks down: only 40 J/m^3 → motors use magnetic fields
+= 1 T：400,000 J/m^3。空气击穿时的电场 3 × 10^6 V/m：只有 40 J/m^3 → 电动机用磁场
+
+Equal energies need \(E=B/\sqrt{\mu_0\epsilon_0}=cB\)
+= 能量相等时 \(E=B/\sqrt{\mu_0\epsilon_0}=cB\)
+
+½<tspan font-style="italic">ε</tspan><tspan dy="0.28em" font-size="75%">0</tspan><tspan font-style="italic" dy="-0.21em">E</tspan><tspan dy="-0.44em" font-size="75%">2</tspan><tspan dy="0.33em"> per volume</tspan>
+= 每单位体积 ½<tspan font-style="italic">ε</tspan><tspan dy="0.28em" font-size="75%">0</tspan><tspan font-style="italic" dy="-0.21em">E</tspan><tspan dy="-0.44em" font-size="75%">2</tspan>
+
+<tspan font-style="italic">B</tspan><tspan dy="-0.44em" font-size="75%">2</tspan><tspan dy="0.33em">/2</tspan><tspan font-style="italic">μ</tspan><tspan dy="0.28em" font-size="75%">0</tspan><tspan dy="-0.21em"> per volume</tspan>
+= 每单位体积 <tspan font-style="italic">B</tspan><tspan dy="-0.44em" font-size="75%">2</tspan><tspan dy="0.33em">/2</tspan><tspan font-style="italic">μ</tspan><tspan dy="0.28em" font-size="75%">0</tspan>
+
+MRI, 1.5 T, 1.26 m^3
+= MRI 扫描仪，1.5 T，1.26 m^3
+
+9.0 × 10^5 J/m^3 → 1.1 MJ, like a car of 1500 kg at 140 km/h. If the superconducting coil gets warm, all becomes heat
+= 9.0 × 10^5 J/m^3 → 1.1 MJ，相当于 1500 kg 的汽车开到 140 km/h。超导线圈一旦变热，全部变成热
+
+How does energy give \(L\) and \(M\)?
+= 怎样由能量求 \(L\) 和 \(M\)？
+
+Cable, per meter
+= 电缆，每米
+
+Tubes \(2\pi r\,dr\): \((\mu_0I^2/4\pi)\ln(b/a)=\frac12L'I^2\) → \(L'\) as in section 6
+= 薄圆筒 \(2\pi r\,dr\)：\((\mu_0I^2/4\pi)\ln(b/a)=\frac12L'I^2\) → \(L'\) 和第 6 节相同
+
+Inside the wire
+= 导线内部
+
+Adds \(\mu_0/8\pi\) = 50 nH per meter for any thickness, if the current fills it evenly
+= 再加 \(\mu_0/8\pi\) = 每米 50 nH，与粗细无关（电流均匀分布时）
+
+Two coils
+= 两个线圈
+
+\(U=\frac12L_1I_1^2+\frac12L_2I_2^2+MI_1I_2\), never negative, not even at its smallest (\(I_2=-MI_1/L_2\)) → \(M^2\le L_1L_2\) (=: all flux shared)
+= \(U=\frac12L_1I_1^2+\frac12L_2I_2^2+MI_1I_2\)，最小时（\(I_2=-MI_1/L_2\)）也不会是负的 → \(M^2\le L_1L_2\)（取等号：磁通量全部共有）
+
+Why does iron get warm?
+= 铁为什么发热？
+
+Iron ring (length \(l\), cross-section \(A\)), \(B\) changes → coil voltage \(NA\,dB/dt\)
+= 铁环（长 \(l\)，截面积 \(A\)），\(B\) 变化 → 线圈电压 \(NA\,dB/dt\)
+
+× \(I\), with \(H=NI/l\) (A/m) → power \((Al)\,H\,dB/dt\)
+= × \(I\)，用 \(H=NI/l\)（A/m）→ 功率 \((Al)\,H\,dB/dt\)
+
+Per volume \(H\,dB\) = one strip in the diagram
+= 单位体积 \(H\,dB\) = 图上的一条
+
+Work per volume: \(\int H\,dB\)
+= 单位体积的功：\(\int H\,dB\)
+
+On the way back only a part returns → heat per cycle = area of the hysteresis loop
+= 返回时只还回一部分 → 每个循环的热 = 磁滞回线的面积
+
+\(B=\mu H\): same line up and back → all returns, energy per volume \(B^2/2\mu\)
+= \(B=\mu H\)：来回同一条线 → 全部还回，单位体积能量 \(B^2/2\mu\)
+
+Iron ring, 600 mm, \(\mu/\mu_0=3000\), gap 1.0 mm
+= 铁环 600 mm，\(\mu/\mu_0=3000\)，缝隙 1.0 mm
+
+Same \(B\) → iron counts like \(600/3000=0.2\,\mathrm{mm}\) → 83% of the energy is in the gap. To store energy, leave a gap
+= \(B\) 相同 → 铁相当于 \(600/3000=0.2\,\mathrm{mm}\) → 83% 的能量在缝隙里。要储能，就留缝隙
+
+How hard does an electromagnet pull?
+= 电磁铁的拉力有多大？
+
+Plate moves away by \(dx\), \(B\) constant → new field in two gaps, \(2A\,dx\) (\(A\): area of one pole)
+= 铁板移开 \(dx\)，\(B\) 不变 → 两个缝隙里多出磁场 \(2A\,dx\)（\(A\)：一个磁极的面积）
+
+Flux unchanged → battery adds nothing, so \(F\,dx\) pays: \(F\,dx=(B^2/2\mu_0)\,2A\,dx\)
+= 磁通量不变 → 电池不出力，由 \(F\,dx\) 付出：\(F\,dx=(B^2/2\mu_0)\,2A\,dx\)
+
+Both poles: \(F=\frac{B^2A}{\mu_0}\)
+= 两个磁极一起：\(F=\frac{B^2A}{\mu_0}\)
+
+1.0 T, 10 cm^2 per pole: 800 N → holds 80 kg
+= 1.0 T，每极 10 cm^2：800 N → 能吊 80 kg
+
+area <tspan font-style="italic">A</tspan>
+= 面积 <tspan font-style="italic">A</tspan>
+
+of each pole
+= 每个磁极
+
+Ideal coil takes energy only while \(I\) grows. Steady heat comes from the wire's resistance
+= 理想线圈只在 \(I\) 增大时吸收能量。一直发热的是导线的电阻
+
+Energy sits in the field, not in the wire
+= 能量在场里，不在导线里
+
+Twice the current → 4 times the energy
+= 电流加倍 → 能量变成 4 倍
+
+A magnet that lifts iron does not run down: pulling it off puts the energy back
+= 吸起铁的磁铁不会耗尽：把铁拉开时，能量又放了回去
+
+A current stores \(\frac12LI^2\), spread over its field with \(B^2/2\mu_0\) per volume.
+= 电流储存 \(\frac12LI^2\)，分布在它的磁场里，单位体积 \(B^2/2\mu_0\)。

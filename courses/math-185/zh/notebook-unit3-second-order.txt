@@ -1,0 +1,594 @@
+// The Chinese of math-185/notebook-unit3-second-order.html: a text of the note, and below it its Chinese. See AGENTS.md, “English and Chinese”.
+
+Math 185 · Notebook · Lectures 7–10
+= Math 185 · 手写笔记 · 第 7–10 讲
+
+Unit 3: Second-Order Equations and Oscillations
+= 第 3 单元：二阶方程和振动
+
+Spring, pendulum, circuit: \(y''+ay'+by=f(t)\). The roots of a quadratic give \(y_h\), a guess shaped like \(f\) gives \(y_p\).
+= 弹簧、单摆、电路：\(y''+ay'+by=f(t)\)。二次方程的根决定 \(y_h\)，照着 \(f\) 的样子猜出 \(y_p\)。
+
+// ---------- Second-order linear equations ----------
+
+Second-order linear equations
+= 二阶线性方程
+
+Lecture 7 · 二阶线性方程
+= 第 7 讲
+
+What does a constant \(\mathbf{b}\) change?
+= 加上常数项 \(\mathbf{b}\) 会怎样？
+
+\(\mathbf{x}'=A\mathbf{x}+\mathbf{b}\): whole portrait moves to the equilibrium \(\mathbf{x}_p=-A^{-1}\mathbf{b}\), same shape
+= \(\mathbf{x}'=A\mathbf{x}+\mathbf{b}\)：相图整体平移到平衡点 \(\mathbf{x}_p=-A^{-1}\mathbf{b}\)，形状不变
+
+Example
+= 例子
+
+\(A=\left(\begin{smallmatrix}-3&2\\-2&-7\end{smallmatrix}\right)\), \(\mathbf{b}=\left(\begin{smallmatrix}5\\-5\end{smallmatrix}\right)\)
+= \(A=\left(\begin{smallmatrix}-3&2\\-2&-7\end{smallmatrix}\right)\)，\(\mathbf{b}=\left(\begin{smallmatrix}5\\-5\end{smallmatrix}\right)\)
+
+\((\lambda+5)^2=0\) → \(\lambda=-5\) twice, only \(\mathbf{v}=\left(\begin{smallmatrix}-1\\1\end{smallmatrix}\right)\)
+= \((\lambda+5)^2=0\) → 二重根 \(\lambda=-5\)，只有 \(\mathbf{v}=\left(\begin{smallmatrix}-1\\1\end{smallmatrix}\right)\)
+
+Second solution: \((A+5I)\mathbf{w}=\mathbf{v}\) → \(\mathbf{w}=\left(\begin{smallmatrix}-1/2\\0\end{smallmatrix}\right)\). \(\mathbf{x}_p=\left(\begin{smallmatrix}1\\-1\end{smallmatrix}\right)\)
+= 第二个解：\((A+5I)\mathbf{w}=\mathbf{v}\) → \(\mathbf{w}=\left(\begin{smallmatrix}-1/2\\0\end{smallmatrix}\right)\)。\(\mathbf{x}_p=\left(\begin{smallmatrix}1\\-1\end{smallmatrix}\right)\)
+
+Right of the center: \(A\left(\begin{smallmatrix}1\\0\end{smallmatrix}\right)=\left(\begin{smallmatrix}-3\\-2\end{smallmatrix}\right)\) → arrow down left. \(te^{-5t}\) outlasts \(e^{-5t}\) → orbits end tangent to the eigenline: **stable improper node**
+= 中心右边：\(A\left(\begin{smallmatrix}1\\0\end{smallmatrix}\right)=\left(\begin{smallmatrix}-3\\-2\end{smallmatrix}\right)\) → 箭头指向左下。\(te^{-5t}\) 比 \(e^{-5t}\) 衰减得慢 → 轨线最后与特征直线相切：**稳定退化结点**（stable improper node）
+
+With <tspan font-weight="700">b</tspan>
+= 加上 <tspan font-weight="700">b</tspan>
+
+Where does the equation come from?
+= 这个方程从哪里来？
+
+\(y(t)\): displacement from equilibrium. Newton's law, divided by the mass \(m\):
+= \(y(t)\)：离开平衡位置的位移。牛顿第二定律，两边除以质量 \(m\)：
+
+Spring
+= 弹簧
+
+\(-by\), \(b=k/m\gt0\) (Hooke, \(k\): stiffness): back toward 0
+= \(-by\)，\(b=k/m\gt0\)（胡克定律，\(k\)：劲度系数）：拉回 0
+
+Damping
+= 阻尼
+
+\(-ay'\), \(a\gt0\) (friction, air): ∝ velocity, against it
+= \(-ay'\)，\(a\gt0\)（摩擦、空气）：与速度成正比，方向相反
+
+Forcing
+= 外力
+
+\(f(t)\), like a motor. \(f=0\): **homogeneous**
+= \(f(t)\)，例如马达。\(f=0\)：**齐次**（homogeneous）
+
+Spring −<tspan font-style="italic">by</tspan>
+= 弹簧 −<tspan font-style="italic">by</tspan>
+
+Damping −<tspan font-style="italic">ay</tspan>′
+= 阻尼 −<tspan font-style="italic">ay</tspan>′
+
+\(y''+ay'+by=f(t)\). Linear → \(y=y_p+y_h\)
+= \(y''+ay'+by=f(t)\)。线性 → \(y=y_p+y_h\)
+
+\(y_p\): one **particular solution**. \(y_h\): all solutions for \(f=0\)
+= \(y_p\)：一个**特解**（particular solution）。\(y_h\)：\(f=0\) 时的全部解
+
+Why is it a 2×2 system?
+= 为什么它就是 2×2 方程组？
+
+Velocity as second unknown, \(z=y'\) → \(z'=-by-az\): \[\begin{pmatrix}y\\z\end{pmatrix}'=\begin{pmatrix}0&1\\-b&-a\end{pmatrix}\begin{pmatrix}y\\z\end{pmatrix}\]
+= 把速度当作第二个未知函数，\(z=y'\) → \(z'=-by-az\)：\[\begin{pmatrix}y\\z\end{pmatrix}'=\begin{pmatrix}0&1\\-b&-a\end{pmatrix}\begin{pmatrix}y\\z\end{pmatrix}\]
+
+Trace \(-a\), determinant \(b\) → characteristic polynomial \(\lambda^2+a\lambda+b\) → all rules for systems hold
+= 迹 \(-a\)，行列式 \(b\) → 特征多项式 \(\lambda^2+a\lambda+b\) → 方程组的结论全部适用
+
+Eigenvector \(\left(\begin{smallmatrix}1\\\lambda\end{smallmatrix}\right)\), portrait in the \((y,y')\) plane
+= 特征向量 \(\left(\begin{smallmatrix}1\\\lambda\end{smallmatrix}\right)\)，相图画在 \((y,y')\) 平面
+
+How do I solve it for \(f=0\)?
+= \(f=0\) 时怎样解？
+
+Try \(y=e^{rt}\) in \(y''+ay'+by=0\): \((r^2+ar+b)\,e^{rt}=0\), and \(e^{rt}\ne0\)
+= 把 \(y=e^{rt}\) 代入 \(y''+ay'+by=0\)：\((r^2+ar+b)\,e^{rt}=0\)，而 \(e^{rt}\ne0\)
+
+**Characteristic equation**: \(r^2+ar+b=0\)
+= **特征方程**（characteristic equation）：\(r^2+ar+b=0\)
+
+Second order → dimension 2 → two independent solutions:
+= 二阶 → 解空间二维 → 要两个独立解：
+
+Roots
+= 根
+
+General solution
+= 通解
+
+Real, \(r_1\ne r_2\)
+= 实根，\(r_1\ne r_2\)
+
+\(y''-y'-2y=0\): \(r=-1,\,2\)
+= \(y''-y'-2y=0\)：\(r=-1,\,2\)
+
+\(y''+2y'+10y=0\): \(r=-1\pm3i\)
+= \(y''+2y'+10y=0\)：\(r=-1\pm3i\)
+
+\(r\) twice
+= 二重根 \(r\)
+
+\(y''-6y'+9y=0\): \(r=3\)
+= \(y''-6y'+9y=0\)：\(r=3\)
+
+Complex: Re and Im of \(e^{(\alpha+i\beta)t}\) are the two real solutions
+= 复根：\(e^{(\alpha+i\beta)t}\) 的实部和虚部就是两个实解
+
+Twice: \(te^{3t}\) fits, \((6+9t)-6(1+3t)+9t=0\)
+= 重根：\(te^{3t}\) 满足方程，\((6+9t)-6(1+3t)+9t=0\)
+
+Are \(y_1\) and \(y_2\) independent?
+= \(y_1\) 和 \(y_2\) 独立吗？
+
+**Wronskian**: \(W=\det\begin{pmatrix}y_1&y_2\\y_1'&y_2'\end{pmatrix}=y_1y_2'-y_1'y_2\ne0\) → independent
+= **朗斯基行列式**（Wronskian）：\(W=\det\begin{pmatrix}y_1&y_2\\y_1'&y_2'\end{pmatrix}=y_1y_2'-y_1'y_2\ne0\) → 独立
+
+Its columns are the vector solutions \((y,y')\) of the system
+= 两列就是方程组的向量解 \((y,y')\)
+
+In the examples: \(3e^t\), \(3e^{-2t}\), \(e^{6t}\). For \(\alpha\pm i\beta\): \(W=\beta e^{2\alpha t}\)
+= 上面三例：\(3e^t\)，\(3e^{-2t}\)，\(e^{6t}\)。根为 \(\alpha\pm i\beta\) 时：\(W=\beta e^{2\alpha t}\)
+
+Don't mix up
+= 别弄混
+
+\(y_1=e^{-t}\) → \(y_1'=-e^{-t}\): in \(W\) minus times minus = plus
+= \(y_1=e^{-t}\) → \(y_1'=-e^{-t}\)：\(W\) 里负负得正
+
+Repeated root: just \(te^{rt}\), no \(\mathbf{w}\) to find as in systems
+= 重根：直接写 \(te^{rt}\)，不用像方程组那样求 \(\mathbf{w}\)
+
+Real part \(\alpha\): growth or decay. Imaginary part \(\beta\): oscillation
+= 实部 \(\alpha\)：增长或衰减。虚部 \(\beta\)：振荡
+
+Roots \(-1\pm3i\): \(W=3e^{-2t}\), not \(6e^{-2t}\) (lecture notes p. 36: slip)
+= 根 \(-1\pm3i\)：\(W=3e^{-2t}\)，不是 \(6e^{-2t}\)（讲义第 36 页算错了）
+
+Roots of \(r^2+ar+b\) → two independent solutions → every solution.
+= \(r^2+ar+b\) 的根 → 两个独立解 → 全部解。
+
+// ---------- Harmonic motion and damping ----------
+
+Harmonic motion and damping
+= 简谐运动和阻尼
+
+Lecture 8 · 简谐运动与阻尼
+= 第 8 讲
+
+Why two initial values?
+= 为什么要两个初值？
+
+Second order → two constants → \(y(0)\) and \(y'(0)\) needed
+= 二阶 → 两个常数 → 需要 \(y(0)\) 和 \(y'(0)\)
+
+Roots → general \(y\)
+= 求根 → 通解 \(y\)
+
+Differentiate it (\(te^{rt}\): product rule)
+= 求导（\(te^{rt}\) 用乘积法则）
+
+\(t=0\) in both → \(c_1,c_2\)
+= 两式都代 \(t=0\) → \(c_1,c_2\)
+
+\(y(0)=1\), \(y'(0)=2\)
+= \(y(0)=1\)，\(y'(0)=2\)
+
+Equation
+= 方程
+
+At \(t=0\)
+= \(t=0\) 时
+
+\(c_1+c_2=1\), \(4c_1-3c_2=2\)
+= \(c_1+c_2=1\)，\(4c_1-3c_2=2\)
+
+\(6\) twice
+= 二重根 \(6\)
+
+\(c_1=1\), \(6c_1+c_2=2\)
+= \(c_1=1\)，\(6c_1+c_2=2\)
+
+\(c_1=1\), \(3c_1+c_2=2\)
+= \(c_1=1\)，\(3c_1+c_2=2\)
+
+What does an undamped spring do?
+= 没有阻尼的弹簧怎样运动？
+
+\(b=\omega^2\): \(y''=-\omega^2y\) → \(r=\pm i\omega\). No real part = no energy lost → swings forever (\(\omega\): angular frequency)
+= \(b=\omega^2\)：\(y''=-\omega^2y\) → \(r=\pm i\omega\)。实部为 0 = 能量不损失 → 永远振动（\(\omega\)：角频率）
+
+**Simple harmonic motion**: \(y=c_1\cos\omega t+c_2\sin\omega t\), period \(\frac{2\pi}\omega\)
+= **简谐运动**（simple harmonic motion）：\(y=c_1\cos\omega t+c_2\sin\omega t\)，周期 \(\frac{2\pi}\omega\)
+
+Why clockwise in the phase plane?
+= 相图为什么是顺时针？
+
+Position \(y\) across, velocity \(y'\) up → closed ellipse (\(\omega=1\): circle), a center
+= 横轴位置 \(y\)，纵轴速度 \(y'\) → 闭合的椭圆（\(\omega=1\)：圆），即中心
+
+At \((1,0)\): stretched, at rest. \(y''=-\omega^2\lt0\) → \(y'\) turns negative → down
+= 在 \((1,0)\)：拉开、静止。\(y''=-\omega^2\lt0\) → \(y'\) 变负 → 往下走
+
+Matrix \(\left(\begin{smallmatrix}0&1\\-\omega^2&0\end{smallmatrix}\right)\) says the same: lower left \(\lt0\) → clockwise
+= 矩阵 \(\left(\begin{smallmatrix}0&1\\-\omega^2&0\end{smallmatrix}\right)\) 也说明这一点：左下角 \(\lt0\) → 顺时针
+
+\(y=0\): fastest. \(y'=0\): farthest out
+= \(y=0\)：最快。\(y'=0\)：最远
+
+Moves right
+= 向右动
+
+Moves left
+= 向左动
+
+What are amplitude and phase?
+= 振幅和相位怎么求？
+
+Match: \(c_1=A\sin\varphi\), \(c_2=A\cos\varphi\). Square and add → \(A\)
+= 比较系数：\(c_1=A\sin\varphi\)，\(c_2=A\cos\varphi\)。平方相加 → \(A\)
+
+\(A=\sqrt{c_1^2+c_2^2}\), \(\sin\varphi=\frac{c_1}A\), \(\cos\varphi=\frac{c_2}A\)
+= \(A=\sqrt{c_1^2+c_2^2}\)，\(\sin\varphi=\frac{c_1}A\)，\(\cos\varphi=\frac{c_2}A\)
+
+**Amplitude** \(A\): largest \(|y|\). **Phase** \(\varphi\): shift
+= **振幅**（amplitude）\(A\)：最大的 \(|y|\)。**相位**（phase）\(\varphi\)：平移
+
+\(A=\sqrt2\). \(\sin\varphi\gt0\), \(\cos\varphi\lt0\) → quadrant II, \(\varphi=\frac{3\pi}4\): \(\sqrt2\sin(t+\frac{3\pi}4)\). Check \(t=0\): 1
+= \(A=\sqrt2\)。\(\sin\varphi\gt0\)，\(\cos\varphi\lt0\) → 第二象限，\(\varphi=\frac{3\pi}4\)：\(\sqrt2\sin(t+\frac{3\pi}4)\)。检查 \(t=0\)：1
+
+What does damping change?
+= 加上阻尼会怎样？
+
+\(y''+ay'+\omega^2y=0\), \(a\gt0\): \(r=\frac{-a\pm\sqrt{a^2-4\omega^2}}2\)
+= \(y''+ay'+\omega^2y=0\)，\(a\gt0\)：\(r=\frac{-a\pm\sqrt{a^2-4\omega^2}}2\)
+
+Case
+= 情形
+
+Solution
+= 解
+
+Portrait
+= 相图
+
+\(a\lt2\omega\) **underdamped**
+= \(a\lt2\omega\) **欠阻尼**（underdamped）
+
+Spiral
+= 螺旋点
+
+\(a=2\omega\) **critically damped**
+= \(a=2\omega\) **临界阻尼**（critically damped）
+
+\(-\frac a2\) twice
+= 二重根 \(-\frac a2\)
+
+Improper node
+= 退化结点
+
+\(a\gt2\omega\) **overdamped**
+= \(a\gt2\omega\) **过阻尼**（overdamped）
+
+Two real, both \(\lt0\)
+= 两个实根，都 \(\lt0\)
+
+Proper node
+= 正常结点
+
+\(\beta=\sqrt{4\omega^2-a^2}\). Only underdamped oscillates: period \(4\pi/\beta\), longer than undamped
+= \(\beta=\sqrt{4\omega^2-a^2}\)。只有欠阻尼会振荡：周期 \(4\pi/\beta\)，比无阻尼长
+
+\(\sqrt{a^2-4\omega^2}\lt a\) → real parts all negative → \(y\to0\), all three stable
+= \(\sqrt{a^2-4\omega^2}\lt a\) → 实部都是负的 → \(y\to0\)，三种都稳定
+
+Which one returns fastest?
+= 哪一种回得最快？
+
+The root nearest 0 decides: \(-\omega\) if critical. Overdamped: \(\frac{-a+\sqrt{a^2-4\omega^2}}2\), closer to 0, and closer still as \(a\) ↑
+= 最靠近 0 的根决定快慢：临界阻尼是 \(-\omega\)。过阻尼是 \(\frac{-a+\sqrt{a^2-4\omega^2}}2\)，更靠近 0，\(a\) ↑ 时还要更近
+
+So critical = fastest return without oscillation
+= 所以临界阻尼 = 不振荡时回得最快
+
+Drawn: \(\omega=1\), released at 1 from rest
+= 图中：\(\omega=1\)，从 1 处静止释放
+
+<tspan font-style="italic">a</tspan> = 0.6: Swings
+= <tspan font-style="italic">a</tspan> = 0.6：来回摆
+
+<tspan font-style="italic">a</tspan> = 2: Critical
+= <tspan font-style="italic">a</tspan> = 2：临界
+
+<tspan font-style="italic">a</tspan> = 3: Creeps
+= <tspan font-style="italic">a</tspan> = 3：慢慢爬回
+
+\(\tan\varphi=c_1/c_2\) alone misses the quadrant: \(-\frac\pi4\) would give \(-1\) at \(t=0\)
+= 只看 \(\tan\varphi=c_1/c_2\) 定不出象限：\(-\frac\pi4\) 在 \(t=0\) 会得到 \(-1\)
+
+\(c_1\) (with cos) belongs to \(\sin\varphi\), \(c_2\) to \(\cos\varphi\)
+= \(c_1\)（cos 的系数）对应 \(\sin\varphi\)，\(c_2\) 对应 \(\cos\varphi\)
+
+Imaginary part here: \(\beta/2\), not \(\beta\) → period \(4\pi/\beta\), not \(2\pi/\beta\)
+= 这里的虚部是 \(\beta/2\)，不是 \(\beta\) → 周期是 \(4\pi/\beta\)，不是 \(2\pi/\beta\)
+
+More damping is not a faster return: beyond \(2\omega\) it gets slower (lecture notes p. 43 say the opposite)
+= 阻尼更大不等于回得更快：超过 \(2\omega\) 反而更慢（讲义第 43 页写反了）
+
+Compare \(a\) with \(2\omega\): the roots tell whether the spring swings, returns fastest or creeps.
+= 比较 \(a\) 和 \(2\omega\)：根告诉你弹簧是来回摆、最快返回，还是慢慢爬回。
+
+// ---------- Undetermined coefficients ----------
+
+Undetermined coefficients
+= 待定系数法
+
+Lecture 9 · 待定系数法
+= 第 9 讲
+
+How do I get \(\omega\) from a period?
+= 怎样由周期求 \(\omega\)？
+
+Underdamped: period = \(2\pi\) / (imaginary part of the root)
+= 欠阻尼：周期 = \(2\pi\) /（根的虚部）
+
+\(a=2\), period \(\pi\). Then undamped, \(y(0)=3\), \(y'(0)=3\sqrt{15}\)
+= \(a=2\)，周期 \(\pi\)。再去掉阻尼，\(y(0)=3\)，\(y'(0)=3\sqrt{15}\)
+
+Undamped: \(A\sin\varphi=3\), \(\sqrt5A\cos\varphi=3\sqrt{15}\) → \(A\cos\varphi=3\sqrt3\)
+= 无阻尼：\(A\sin\varphi=3\)，\(\sqrt5A\cos\varphi=3\sqrt{15}\) → \(A\cos\varphi=3\sqrt3\)
+
+\(A=\sqrt{9+27}=6\), \(\sin\varphi=\frac12\), \(\cos\varphi=\frac{\sqrt3}2\) → \(y=6\sin(\sqrt5t+\frac\pi6)\)
+= \(A=\sqrt{9+27}=6\)，\(\sin\varphi=\frac12\)，\(\cos\varphi=\frac{\sqrt3}2\) → \(y=6\sin(\sqrt5t+\frac\pi6)\)
+
+Why does a pendulum swing harmonically?
+= 单摆为什么近似简谐？
+
+\(y\): angle from straight down. \(y''=-\sin y\), nonlinear
+= \(y\)：偏离竖直向下的角度。\(y''=-\sin y\)，非线性
+
+Only for small angles: \(\sin y\approx y\) → \(y''=-y\) → \(y\approx A\sin(t+\varphi)\)
+= 只在小角度时：\(\sin y\approx y\) → \(y''=-y\) → \(y\approx A\sin(t+\varphi)\)
+
+Same near stable equilibria in general, not only springs
+= 稳定平衡点附近的小振动一般都这样，不只是弹簧
+
+What does the operator \(D\) do?
+= 算子 \(D\) 有什么用？
+
+\(D=\frac d{dt}\): \(Dy=y'\), \(D^2y=y''\) → \(y''-2y'-15y=(D^2-2D-15)\,y\)
+= \(D=\frac d{dt}\)：\(Dy=y'\)，\(D^2y=y''\) → \(y''-2y'-15y=(D^2-2D-15)\,y\)
+
+It factors like the characteristic polynomial (roots 5 and \(-3\)):
+= 它像特征多项式一样因式分解（根是 5 和 \(-3\)）：
+
+Check: \((D-5)(y'+3y)=y''+3y'-5y'-15y\)
+= 检查：\((D-5)(y'+3y)=y''+3y'-5y'-15y\)
+
+How does repeated integration work?
+= 逐次积分怎么做？
+
+\((D-5)(D+3)y=e^{6t}\) = two first-order linear equations (\(I\): integrating factor)
+= \((D-5)(D+3)y=e^{6t}\) = 两个一阶线性方程（\(I\)：积分因子）
+
+\(g=(D+3)y\): \(g'-5g=e^{6t}\), \(I=e^{-5t}\) → \(g=e^{5t}\int e^t\,dt=e^{6t}+c_1e^{5t}\)
+= \(g=(D+3)y\)：\(g'-5g=e^{6t}\)，\(I=e^{-5t}\) → \(g=e^{5t}\int e^t\,dt=e^{6t}+c_1e^{5t}\)
+
+\(y'+3y=g\), \(I=e^{3t}\) → \(y=e^{-3t}\int(e^{9t}+c_1e^{8t})\,dt\)
+= \(y'+3y=g\)，\(I=e^{3t}\) → \(y=e^{-3t}\int(e^{9t}+c_1e^{8t})\,dt\)
+
+① Integrate
+= ① 积分
+
+② Integrate
+= ② 积分
+
+\(y=\underbrace{\tfrac19e^{6t}}_{y_p}+\underbrace{c_1e^{5t}+c_2e^{-3t}}_{y_h}\) (\(c_1/8\) renamed \(c_1\))
+= \(y=\underbrace{\tfrac19e^{6t}}_{y_p}+\underbrace{c_1e^{5t}+c_2e^{-3t}}_{y_h}\)（\(c_1/8\) 仍记作 \(c_1\)）
+
+Works for any \(f\) → a \(y_p\) always exists. But slow
+= 对任何 \(f\) 都行 → \(y_p\) 总存在。但很慢
+
+What is the faster way?
+= 更快的方法是什么？
+
+**Undetermined coefficients**: exponentials, polynomials, sin and cos keep their type when differentiated → so guess that type
+= **待定系数法**（undetermined coefficients）：指数、多项式、sin 和 cos 求导后还是同一类 → 就猜这一类
+
+Guess for \(y_p\) = same type as \(f\), with every term that differentiating can produce
+= \(y_p\) 的猜测 = 与 \(f\) 同类，并包括求导能产生的所有项
+
+\(y_h\) first: you need its roots
+= 先求 \(y_h\)：后面要用它的根
+
+Guess \(y_p\), plug in, match coefficients
+= 猜 \(y_p\)，代入，比较系数
+
+\(y=y_p+y_h\), then the initial values
+= \(y=y_p+y_h\)，最后代初值
+
+Which guess for \(e^{kt}\), for a polynomial?
+= \(e^{kt}\) 和多项式各猜什么？
+
+\(Ae^{kt}\), if \(k\) is no root → \(A=1/(k^2+ak+b)\)
+= \(Ae^{kt}\)，\(k\) 不是根时 → \(A=1/(k^2+ak+b)\)
+
+Degree \(n\)
+= \(n\) 次多项式
+
+Full polynomial of degree \(n\), constant included
+= 完整的 \(n\) 次多项式，包括常数项
+
+\((36-12-15)A=1\) → \(A=\frac19\), as above
+= \((36-12-15)A=1\) → \(A=\frac19\)，和上面一样
+
+\(y_p=A+Bt+Ct^2\), \(y_p'=B+2Ct\), \(y_p''=2C\)
+= \(y_p=A+Bt+Ct^2\)，\(y_p'=B+2Ct\)，\(y_p''=2C\)
+
+Top power first. \(t^2\): \(-15C=30\) → \(C=-2\)
+= 从最高次开始。\(t^2\)：\(-15C=30\) → \(C=-2\)
+
+\(t\): \(-4C-15B=-7\) → \(B=1\). Constant: \(2C-2B-15A=0\) → \(A=-\frac25\)
+= \(t\)：\(-4C-15B=-7\) → \(B=1\)。常数：\(2C-2B-15A=0\) → \(A=-\frac25\)
+
+Root 5 → factor \(D-5\), root \(-3\) → \(D+3\). Not \((D+5)(D-3)\), as lecture notes p. 46 first write
+= 根 5 → 因式 \(D-5\)，根 \(-3\) → \(D+3\)。不是讲义第 46 页开头写的 \((D+5)(D-3)\)
+
+\(f=4t\) has no constant, the guess \(At+B\) needs one: \(y_p'\) produces constants
+= \(f=4t\) 没有常数项，猜测 \(At+B\) 却要有：\(y_p'\) 会产生常数
+
+\(A,B,C\) come from the equation, \(c_1,c_2\) from the initial values
+= \(A,B,C\) 由方程决定，\(c_1,c_2\) 由初值决定
+
+Guess \(y_p\) in the shape of \(f\), match coefficients, add \(y_h\).
+= 照 \(f\) 的样子猜 \(y_p\)，比较系数，再加 \(y_h\)。
+
+// ---------- Superposition and resonance ----------
+
+Superposition and resonance
+= 叠加和共振
+
+Lecture 10 · 外力、叠加与共振
+= 第 10 讲
+
+Polynomial times exponential: which guess?
+= 多项式乘指数：猜什么？
+
+Full polynomial of the same degree, times the same exponential
+= 同次数的完整多项式，乘同一个指数
+
+\(y_p=(A+Bt)\,e^{6t}\), \(y_p'=(B+6A+6Bt)\,e^{6t}\), \(y_p''=(12B+36A+36Bt)\,e^{6t}\)
+= \(y_p=(A+Bt)\,e^{6t}\)，\(y_p'=(B+6A+6Bt)\,e^{6t}\)，\(y_p''=(12B+36A+36Bt)\,e^{6t}\)
+
+\(te^{6t}\): \(9B=1\). \(e^{6t}\): \(9A+10B=0\) → \(y_p=(-\frac{10}{81}+\frac t9)\,e^{6t}\)
+= \(te^{6t}\)：\(9B=1\)。\(e^{6t}\)：\(9A+10B=0\) → \(y_p=(-\frac{10}{81}+\frac t9)\,e^{6t}\)
+
+Why guess both cos and sin?
+= 为什么 cos 和 sin 都要猜？
+
+The \(y'\) term turns cos into sin. Without \(y'\) they do not mix
+= \(y'\) 项把 cos 变成 sin。没有 \(y'\) 项时两者不混合
+
+\(y_p=A\cos2t+B\sin2t\), \(y_p''=-4y_p\)
+= \(y_p=A\cos2t+B\sin2t\)，\(y_p''=-4y_p\)
+
+cos: \(-19A-4B=377\). sin: \(4A-19B=0\) → \(y_p=-19\cos2t-4\sin2t\)
+= cos：\(-19A-4B=377\)。sin：\(4A-19B=0\) → \(y_p=-19\cos2t-4\sin2t\)
+
+How does the complex way work?
+= 复数方法怎么做？
+
+\(377\cos2t=\mathrm{Re}\,(377e^{2it})\). Guess \(Ke^{2it}\), \(K\) complex
+= \(377\cos2t=\mathrm{Re}\,(377e^{2it})\)。猜 \(Ke^{2it}\)，\(K\) 是复数
+
+Each \(\frac d{dt}\) multiplies by \(2i\) → \(p(2i)\,K=377\), with \(p(r)=r^2+ar+b\)
+= 每求一次 \(\frac d{dt}\) 就乘 \(2i\) → \(p(2i)\,K=377\)，其中 \(p(r)=r^2+ar+b\)
+
+\(K=\frac{377}{-19-4i}=-19+4i\) (times the conjugate)
+= \(K=\frac{377}{-19-4i}=-19+4i\)（分子分母同乘共轭）
+
+Expand \(K(\cos2t+i\sin2t)\), take Re
+= 展开 \(K(\cos2t+i\sin2t)\)，取实部
+
+two unknowns
+= 两个未知数
+
+Im part added
+= 补上虚部
+
+For \(377\sin2t\) take Im: \(4\cos2t-19\sin2t\), no extra work. Works because \(a,b\) are real
+= 外力是 \(377\sin2t\) 就取虚部：\(4\cos2t-19\sin2t\)，不用再算。前提：\(a,b\) 是实数
+
+What if \(f\) is a sum?
+= \(f\) 是几项之和怎么办？
+
+**Superposition**: \(y_1\) solves it for \(f\), \(y_2\) for \(g\) → \(c_1y_1+c_2y_2\) for \(c_1f+c_2g\)
+= **叠加原理**（superposition）：外力 \(f\) 的解是 \(y_1\)，外力 \(g\) 的解是 \(y_2\) → 外力 \(c_1f+c_2g\) 的解是 \(c_1y_1+c_2y_2\)
+
+Because the left side is linear. \(te^{6t}+377\cos2t\): add both \(y_p\) above, then \(y_h\) once
+= 因为左边是线性的。\(te^{6t}+377\cos2t\)：把上面两个 \(y_p\) 相加，\(y_h\) 只加一次
+
+What if the guess is part of \(y_h\)?
+= 猜测恰好在 \(y_h\) 里怎么办？
+
+\(f=e^{5t}\), 5 is a root → \(Ae^{5t}\) gives 0 on the left, never \(e^{5t}\)
+= \(f=e^{5t}\)，5 是根 → \(Ae^{5t}\) 代入左边得 0，不可能等于 \(e^{5t}\)
+
+Overlap with a root: guess × \(t\). Double root: × \(t^2\)
+= 与根重合：猜测乘 \(t\)。二重根：乘 \(t^2\)
+
+One overlap, then two
+= 重合一次，重合两次
+
+\(y''-2y'-15y=e^{5t}\): \(Ate^{5t}\) → \(t\) terms cancel (5 is a root), \(10A-2A=1\) → \(y_p=\frac18te^{5t}\)
+= \(y''-2y'-15y=e^{5t}\)：\(Ate^{5t}\) → 含 \(t\) 的项抵消（5 是根），\(10A-2A=1\) → \(y_p=\frac18te^{5t}\)
+
+\(y''-2y'+y=e^t\), root 1 twice: \(e^t\) and \(te^t\) both in \(y_h\) → \(At^2e^t\) → \(2A=1\) → \(y=\frac12t^2e^t+(c_1+c_2t)\,e^t\)
+= \(y''-2y'+y=e^t\)，1 是二重根：\(e^t\) 和 \(te^t\) 都在 \(y_h\) 里 → \(At^2e^t\) → \(2A=1\) → \(y=\frac12t^2e^t+(c_1+c_2t)\,e^t\)
+
+Which guess for which forcing?
+= 什么外力猜什么？
+
+\(y_h\) and its roots
+= 求 \(y_h\) 和根
+
+Split \(f\) into pieces, guess for each from the table
+= 把 \(f\) 拆开，每一项照表猜
+
+Overlap → × \(t\), double root → × \(t^2\). Plug in, match
+= 重合 → 乘 \(t\)，二重根 → 乘 \(t^2\)。代入，比较系数
+
+Add all \(y_p\) and \(y_h\), then the initial values
+= 加上所有 \(y_p\) 和 \(y_h\)，最后代初值
+
+Guess
+= 猜测
+
+Overlap if this is a root
+= 是特征根就重合
+
+Polynomial, degree \(n\)
+= \(n\) 次多项式
+
+\(\cos\omega t\), \(\sin\omega t\)
+= \(\cos\omega t\)，\(\sin\omega t\)
+
+\(A\cos\omega t+B\sin\omega t\), or \(Ke^{i\omega t}\), then Re / Im
+= \(A\cos\omega t+B\sin\omega t\)，或 \(Ke^{i\omega t}\) 再取实部 / 虚部
+
+What is resonance?
+= 什么是共振？
+
+\(y''+4y=\cos\omega t\) from rest at 0. Roots \(\pm2i\) → natural frequency 2
+= \(y''+4y=\cos\omega t\)，从 0 处静止开始。根 \(\pm2i\) → 固有频率 2
+
+\(K\cos\omega t\): \((4-\omega^2)K=1\). Initial values → \(y=(\cos\omega t-\cos2t)/(4-\omega^2)\), bounded. Near 2: large slow **beats** (amplitude swells and shrinks)
+= \(K\cos\omega t\)：\((4-\omega^2)K=1\)。代初值 → \(y=(\cos\omega t-\cos2t)/(4-\omega^2)\)，有界。靠近 2：又大又慢的**拍**（beats，振幅时大时小）
+
+Overlap → guess \(t(A\cos2t+B\sin2t)\) → \(y=\frac14t\sin2t\)
+= 重合 → 猜 \(t(A\cos2t+B\sin2t)\) → \(y=\frac14t\sin2t\)
+
+**Resonance**: forced at the natural frequency, undamped → amplitude \(t/4\to\infty\)
+= **共振**（resonance）：外力频率 = 固有频率，无阻尼 → 振幅 \(t/4\to\infty\)
+
+Initial values go into \(y_p+y_h\), not into \(y_h\) alone
+= 初值代入 \(y_p+y_h\)，不是只代入 \(y_h\)
+
+\(f=5\) is \(5e^{0t}\): if 0 is a root, guess \(At\)
+= \(f=5\) 就是 \(5e^{0t}\)：0 是根时猜 \(At\)
+
+\(t\sin2t\) with roots \(\pm2i\): \(t\big[(A+Bt)\cos2t+(C+Dt)\sin2t\big]\), four unknowns
+= \(t\sin2t\)，根 \(\pm2i\)：\(t\big[(A+Bt)\cos2t+(C+Dt)\sin2t\big]\)，四个未知数
+
+Split \(f\), guess each piece, multiply by \(t\) on overlap. Overlap at \(i\omega\) is resonance.
+= 拆开 \(f\)，逐项猜，重合就乘 \(t\)。在 \(i\omega\) 处重合就是共振。

@@ -74,7 +74,7 @@ CaO + {H2O} :: {Ca(OH)2}, hot
 
 ## [practice] Check yourself | try first, then open the answer
 ? Which solution is more acidic at the same concentration, {BeCl2} or {CaCl2}? Write the reaction behind it. | charge density
-: **{BeCl2}**: {[Be(OH2)4]^2+} + {H2O} <=> {[Be(OH)(OH2)3]+} + {H3O+}, pK_a 5.4. {Be^2+} is tiny (27 pm) and pulls hard on the electrons of its water molecules. {Ca^2+} (100 pm) hardly does, pK_a 12.8.
+: **{BeCl2}**: {[Be(OH2)4]^2+} + {H2O} <=> {[Be(OH)(OH2)3]+} + {H3O+}, pK_a 5.7. {Be^2+} is tiny (27 pm) and pulls hard on the electrons of its water molecules. {Ca^2+} (100 pm) hardly does, pK_a 12.8.
 
 ? Predict the structures of BeS and SrS ({S^2-} 184 pm). | radius ratio
 : BeS: 27/184 = 0.15. This is even too small for four neighbors, but the bonds are largely covalent (sp^3): **zinc blende** (4). SrS: 118/184 = 0.64: **NaCl** (6).

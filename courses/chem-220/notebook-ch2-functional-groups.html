@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en" data-seal="化">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chem 220, Chapter 2: Functional Groups, Forces and IR (notebook)</title>
+<script src="../../assets/theme.js"></script>
+<link rel="stylesheet" href="../../assets/note.css">
+<script src="../../assets/note.js" defer></script>
+</head>
+<body>
+<div class="shell"><main><script type="text/note">
+---
+title: Functional Groups, Forces and IR
+kicker: Chem 220 · Notebook · Chapter 2
+lead: Few atoms decide how a molecule reacts, boils and dissolves: its functional groups. Infrared light shows which ones are there.
+---
+
+=== Part 1 · 2.1–2.14 | Groups and what they do
+
+# Polar molecules | Solomons 2.1–2.3 · From polar bonds to polar molecules
+
+## Which hydrocarbons are there?
+- **Hydrocarbon** = only C and H
+- Alkane, only sp^3: C–H and C–C strong, not polar → nearly inert
+- Alkene C=C, alkyne C≡C: exposed π electrons → react
+- Benzene: π electrons too, but resonance stabilizes them → unlike alkenes
+!copy
+| Side group | Formula |
+|---|---|
+| Phenyl, Ph | {C6H5–} |
+| Benzyl, Bn | {C6H5CH2–} |
+| Vinyl | {CH2=CH–} |
+| Allyl | {CH2=CHCH2–} |
+!draw CC{Alkane} + C=C{Alkene} + C#C{Alkyne} + c1ccccc1{Aromatic}
+
+## Is the molecule polar?
+- **Dipole moment** μ, in debye (D): how strongly + and − are separated. Molecule = sum of arrows
+1. Each polar bond: arrow toward the more electronegative atom
+2. Each lone pair: one more arrow
+3. Real shape: equal and opposite arrows cancel
+
+!draw O=C=O{μ = 0} + C(Cl)(Cl)(Cl)Cl{μ = 0} + Cl/C=C/Cl{Trans: μ = 0} + Cl/C=C\Cl{Cis: μ = 1.9 D}
+
+- Cancel too: {BF3} (flat triangle), 1,4-dichlorobenzene
+- Polar: {CH3OH}; {CH2Cl2}, both C–Cl on one side; {CHF3}: three F unbalanced ({CF4} cancels)
+
+## What does a lone pair change?
+- Negative cloud on one side → counts as an arrow. {H2O}: 1.85 D
+- {NH3}: N is the negative end → bonds and lone pair point the same way
+- {NF3}: N–F is more polar, but F is the negative end → bonds point against the lone pair
+<svg xmlns="http://www.w3.org/2000/svg" width="270" height="158" viewBox="0 0 270 158" role="img" aria-label="In ammonia the three bond dipoles and the lone pair point the same way, in nitrogen trifluoride they point opposite ways" font-size="14" fill="var(--ink)">
+<path d="M65 58 C39 36 49 14 65 14 C81 14 91 36 65 58" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="58" cy="27" r="2" fill="var(--ink)"/>
+<circle cx="72" cy="27" r="2" fill="var(--ink)"/>
+<path d="M65 54L65 25" fill="none" stroke="var(--plum)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M65 18L68.4 26L61.6 26Z" fill="var(--plum)"/>
+<text x="65" y="75" text-anchor="middle">N</text>
+<text x="19" y="112" text-anchor="middle">H</text>
+<path d="M29 101L49.8 82.6" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M55 78L51.3 85.9L46.7 80.7Z" fill="var(--move)"/>
+<text x="65" y="128" text-anchor="middle">H</text>
+<path d="M65 112L65 89" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M65 82L68.4 90L61.6 90Z" fill="var(--move)"/>
+<text x="111" y="112" text-anchor="middle">H</text>
+<path d="M101 101L80.2 82.6" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M75 78L83.3 80.7L78.7 85.9Z" fill="var(--move)"/>
+<text x="65" y="150" text-anchor="middle">Add up: 1.47 D</text>
+<path d="M205 58 C179 36 189 14 205 14 C221 14 231 36 205 58" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="198" cy="27" r="2" fill="var(--ink)"/>
+<circle cx="212" cy="27" r="2" fill="var(--ink)"/>
+<path d="M205 54L205 25" fill="none" stroke="var(--plum)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M205 18L208.4 26L201.6 26Z" fill="var(--plum)"/>
+<text x="205" y="75" text-anchor="middle">N</text>
+<text x="159" y="112" text-anchor="middle">F</text>
+<path d="M195 78L174.2 96.4" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M169 101L172.7 93.1L177.3 98.3Z" fill="var(--move)"/>
+<text x="205" y="128" text-anchor="middle">F</text>
+<path d="M205 82L205 105" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M205 112L201.6 104L208.4 104Z" fill="var(--move)"/>
+<text x="251" y="112" text-anchor="middle">F</text>
+<path d="M215 78L235.8 96.4" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M241 101L232.7 98.3L237.3 93.1Z" fill="var(--move)"/>
+<text x="205" y="150" text-anchor="middle">Nearly cancel: 0.24 D</text>
+</svg>
+
+## Don't mix up
+- Polar bonds ≠ polar molecule: look at the shape
+- No polar bonds: usually no dipole. Check lone pairs
+- Phenyl is the ring itself, benzyl has a {CH2} in between
+
+!sum A molecule is polar if the arrows of its bonds and lone pairs do not cancel in its real shape.
+
+# Functional groups | Solomons 2.4–2.12 · The parts that react
+
+## What is a functional group?
+- **Functional group** = π bond or atom other than C, H → reactions happen here
+- Behaves alike in every molecule → rest = R
+- C–X, C–O, C–N: C is δ^+ → electrons attack it
+
+## Which family, which name?
+!copy
+| Family | Group | Name ending or prefix | Example |
+|---|---|---|---|
+| # Carbon and hydrogen |
+| Alkene | C=C | -ene | {CH3CH=CH2}, propene |
+| Alkyne | C≡C | -yne | HC≡CH, ethyne |
+| # Single bonds |
+| Alkyl halide | C–X | chloro-, bromo- | {CH3CH2Br}, bromoethane |
+| Alcohol | C–OH | -ol | {CH3CH2OH}, ethanol |
+| Ether | C–O–C | alkoxy- | {CH3OCH3}, dimethyl ether |
+| Amine | C–N | -amine | {CH3NH2}, methylamine |
+| # C=O and C≡N |
+| Aldehyde | CHO | -al | {CH3CHO}, ethanal |
+| Ketone | C–CO–C | -one | {CH3COCH3}, propanone (acetone) |
+| Carboxylic acid | {CO2H} | -oic acid | {CH3CO2H}, ethanoic (acetic) acid |
+| Ester | {CO2R} | -oate | {CH3CO2CH3}, methyl ethanoate |
+| Amide | {CONR2} | -amide | {CH3CONH2}, ethanamide |
+| Nitrile | C≡N | -nitrile | {CH3CN}, ethanenitrile |
+- **Phenol**: OH on benzene ring, Ar–OH. **Nitrile**: {R–C≡N}
+
+## What else is on the C=O carbon?
+- **Carbonyl group** = C=O. Neighbors decide the family
+
+!draw CC=O{Aldehyde: one H} + CC(C)=O{Ketone: two carbons} + CC(=O)O{Carboxylic acid: OH} + CC(=O)OC{Ester: OR} + CC(N)=O{Amide: N}
+
+- In a ring: **epoxide** = three-membered ether, **lactone** = ester, **lactam** = amide
+
+!draw C1CO1{Epoxide} + O=C1CCCO1{Lactone} + O=C1CCCN1{Lactam}
+
+## 1°, 2°, 3°: what do I count?
+- **Primary, secondary, tertiary**: carbon with one, two, three other carbons
+- Halide, alcohol: carbon with X or OH
+- Amine: count carbons on *N*
+- Decides how halides react: 3° bulky, 1° open
+!draw CCCl{1°} + CC(C)Cl{2°} + CC(C)(C)Cl{3°} // Count on C
+!draw CC(C)(C)N{1° amine} + CNC{2° amine} + CN(C)C{3° amine} // Count on N
+
+## Which carbons are special?
+- **Allylic**: next to C=C. **Benzylic**: next to benzene ring. Resonance → fast in many reactions
+- **Vinylic**: on the C=C itself → hardly reacts
+!draw C=CC{tag 0:Vinylic,2:Allylic} + Cc1ccccc1{tag 0:Benzylic; rot 90}
+
+## How do I find every group?
+- Stop at all but plain C–C and C–H single bonds. Name the largest group
+- Aspirin: aromatic ring, ester, carboxylic acid. No ketone or alcohol: parts of larger groups
+- {C3H6O}, DoU (degree of unsaturation) 1: aldehyde, ketone, or C=C or ring plus alcohol or ether
+!draw CC(=O)Oc1ccccc1C(=O)O{Aspirin}
+
+## Don't mix up
+- Ester ≠ ketone + ether, acid ≠ ketone + alcohol: neighbor changes behavior
+- Amide ≠ amine: N shares its lone pair with C=O → flat, hardly basic
+- Tertiary carbon ≠ tertiary amine: {(CH3)3C–NH2} is 1°
+
+!sum π bonds and atoms other than C and H name the family and predict its reactions.
+
+# Forces between molecules | Solomons 2.13–2.14 · Why things boil
+
+## What breaks when water boils?
+- Attraction *between* molecules, no O–H: steam is still {H2O}
+- Boiling point shows its strength
+
+## Which three forces are there?
+**Dispersion forces** :: All molecules. Electrons move → brief dipole → matching dipole next door. Weak, but long molecules have many contacts
+**Dipole–dipole forces** :: Polar molecules: + end to − end
+**Hydrogen bond** :: Strongest. H on O, N, F: no inner electrons, almost bare + → drawn to a lone pair
+
+## What does a hydrogen bond need?
+- **Donor**: H on O, N or F
+- **Acceptor**: lone pair on O, N or F
+- Acetone: only acceptor → none with itself, but with water
+- Acetic acid: pairs, two hydrogen bonds
+!draw CCO[H]~O([H])CC{lp 2:2,4:2} // Ethanol
+!draw CC1=O~[H]OC(C)=O~[H]O1 // Acetic acid
+
+## Which boils higher?
+1. Strongest force: hydrogen bond > dipole > dispersion. O–H > N–H: O pulls harder on its H
+2. More such groups: diol > alcohol
+3. Same family: longer chain → more dispersion
+4. Less branched: round molecules touch less
+!copy
+| Compound | Boils at (°C) | What holds it together |
+|---|---|---|
+| # Dispersion only |
+| 2,2-Dimethylpropane | 9.5 | A ball: little contact |
+| Pentane | 36 | A chain: more contact |
+| # With a dipole |
+| Diethyl ether | 35 | A weak dipole |
+| Butanal, 2-butanone | 75, 80 | A strong C=O dipole |
+| # With hydrogen bonds |
+| Butylamine | 78 | N–H···N |
+| 1-Butanol | 118 | O–H···O, stronger |
+| Propanoic acid | 141 | Pairs of molecules |
+| Propanamide | 213 | Several N–H bonds and a large dipole |
+- All 72–74 g/mol → only the forces differ
+### Example: Four compounds of 58–60 g/mol
+- Branched < chain < dipole < hydrogen bond
+!draw CC(C)C{−12 °C} + CCCC{0 °C} + CCC=O{49 °C} + CCCO{97 °C}
+
+## What decides the melting point?
+- Also packing: round, symmetrical molecules stack well → higher. 2,2-Dimethylpropane −17 °C, pentane −130 °C
+
+## What dissolves in water?
+- **Like dissolves like**: water is held by hydrogen bonds → guest must offer these or charges
+- Roughly, one polar group carries 3–4 C: 1-propanol mixes, 1-hexanol hardly dissolves
+- Soap: tails hide inside, heads face the water → **micelle**, carries grease away
+<svg xmlns="http://www.w3.org/2000/svg" width="270" height="150" viewBox="0 0 270 150" role="img" aria-label="A micelle: ionic heads outside in the water, greasy tails inside around the grease" font-size="14" fill="var(--ink)">
+<path d="M143.3 87.9 L136.7 89.3 L131.5 81.7 L123.2 85.7 L118.7 79.3" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="148.1" cy="89.2" r="5.5" fill="var(--surface)" stroke="var(--arrow)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M130.4 110.4 L124.0 108.2 L123.3 99.0 L114.1 98.3 L113.4 90.6" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="133.9" cy="113.9" r="5.5" fill="var(--surface)" stroke="var(--arrow)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M107.9 123.3 L103.5 118.3 L107.5 110.0 L99.9 104.8 L103.1 97.7" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="109.2" cy="128.1" r="5.5" fill="var(--surface)" stroke="var(--arrow)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M82.1 123.3 L80.7 116.7 L88.3 111.5 L84.3 103.2 L90.7 98.7" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="80.8" cy="128.1" r="5.5" fill="var(--surface)" stroke="var(--arrow)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M59.6 110.4 L61.8 104.0 L71.0 103.3 L71.7 94.1 L79.4 93.4" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="56.1" cy="113.9" r="5.5" fill="var(--surface)" stroke="var(--arrow)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M46.7 87.9 L51.7 83.5 L60.0 87.5 L65.2 79.9 L72.3 83.1" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="41.9" cy="89.2" r="5.5" fill="var(--surface)" stroke="var(--arrow)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M46.7 62.1 L53.3 60.7 L58.5 68.3 L66.8 64.3 L71.3 70.7" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="41.9" cy="60.8" r="5.5" fill="var(--surface)" stroke="var(--arrow)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M59.6 39.6 L66.0 41.8 L66.7 51.0 L75.9 51.7 L76.6 59.4" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="56.1" cy="36.1" r="5.5" fill="var(--surface)" stroke="var(--arrow)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M82.1 26.7 L86.5 31.7 L82.5 40.0 L90.1 45.2 L86.9 52.3" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="80.8" cy="21.9" r="5.5" fill="var(--surface)" stroke="var(--arrow)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M107.9 26.7 L109.3 33.3 L101.7 38.5 L105.7 46.8 L99.3 51.3" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="109.2" cy="21.9" r="5.5" fill="var(--surface)" stroke="var(--arrow)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M130.4 39.6 L128.2 46.0 L119.0 46.7 L118.3 55.9 L110.6 56.6" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="133.9" cy="36.1" r="5.5" fill="var(--surface)" stroke="var(--arrow)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M143.3 62.1 L138.3 66.5 L130.0 62.5 L124.8 70.1 L117.7 66.9" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="148.1" cy="60.8" r="5.5" fill="var(--surface)" stroke="var(--arrow)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="95" y="79" fill="var(--kaki)" text-anchor="middle">Grease</text>
+<text x="172" y="40" fill="var(--arrow)">Ionic head</text>
+<path d="M168 38L143 45" fill="none" stroke="var(--arrow)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="172" y="80" fill="var(--ink)">Greasy tail</text>
+<path d="M168 77L134 84" fill="none" stroke="var(--ink)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="172" y="122" fill="var(--muted)">Water outside</text>
+</svg>
+
+## Don't mix up
+- H on C is no donor: {(CH3)3N} boils at 3 °C, propylamine at 48 °C
+- Bonds with *itself* → boiling point, with *water* → solubility: dimethyl ether (−24 °C) and ethanol (78 °C) both mix
+- Heavier boils higher only within a family: bromoethane (109 g/mol) 38 °C
+
+!sum Strongest force first, then number of groups, length, branching.
+
+=== Part 2 · 2.15–2.17 | Seeing functional groups
+
+# How infrared spectroscopy works | Solomons 2.15 · Bonds as springs
+
+## How does an IR spectrum arise?
+- Bond = spring: stretches and bends at its own frequency
+- **IR spectrometer** sends in one frequency after another. The bond takes up its own → a dip in the graph
+- Position in **wavenumbers** (cm^{−1}): higher = faster vibration
+- Each kind of bond has its narrow range → the dips list the functional groups
+
+## Why does a band lie higher?
+- **Stiffer** bond: triple > double > single
+!eq C≡C about 2150 > C=C about 1650 > C–C about 1200 cm^{−1}
+- **Lighter** atoms: H is lightest → bonds to H above 2700. Deuterium, twice as heavy: C–H 3000 → C–D 2200
+- More s character → stronger C–H → higher. Just above **3000**: alkene or benzene ring
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="92" viewBox="0 0 300 92" role="img" aria-label="C–H bands around the line at 3000: sp at 3300, sp2 at 3050, sp3 at 2900" font-size="14" fill="var(--ink)">
+<path d="M10 62L290 62" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M205 8L205 74" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="205" y="88" fill="var(--muted)" text-anchor="middle">3000</text>
+<path d="M50 34L50 62" fill="none" stroke="var(--move)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="50" y="26" text-anchor="middle">≡C–H</text>
+<text x="50" y="80" text-anchor="middle">3300</text>
+<path d="M165 34L165 62" fill="none" stroke="var(--move)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="165" y="26" text-anchor="middle">=C–H</text>
+<text x="165" y="80" text-anchor="middle">3050</text>
+<path d="M250 34L250 62" fill="none" stroke="var(--move)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="250" y="26" text-anchor="middle">C–H, sp³</text>
+<text x="250" y="80" text-anchor="middle">2900</text>
+</svg>
+
+## Where do I look for which bond?
+- Scan from left to right
+- **Fingerprint region**: below 1500, crowded
+<svg xmlns="http://www.w3.org/2000/svg" width="430" height="102" viewBox="0 0 430 102" role="img" aria-label="The four regions of an infrared spectrum, from 4000 on the left to below 1500 on the right" font-size="14" fill="var(--ink)">
+<rect x="6" y="28" width="120" height="48" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="66" y="20" fill="var(--move)" text-anchor="middle">Single bonds to H</text>
+<text x="66" y="57" text-anchor="middle">O–H, N–H, C–H</text>
+<text x="6" y="93" fill="var(--muted)">4000</text>
+<text x="126" y="93" fill="var(--muted)" text-anchor="end">2700</text>
+<rect x="146" y="28" width="68" height="48" fill="none" stroke="var(--arrow)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="180" y="20" fill="var(--arrow)" text-anchor="middle">Triple</text>
+<text x="180" y="49" text-anchor="middle">C≡N</text>
+<text x="180" y="67" text-anchor="middle">C≡C</text>
+<text x="146" y="93" fill="var(--muted)">2300</text>
+<text x="214" y="93" fill="var(--muted)" text-anchor="end">2100</text>
+<rect x="234" y="28" width="68" height="48" fill="none" stroke="var(--plum)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="268" y="20" fill="var(--plum)" text-anchor="middle">Double</text>
+<text x="268" y="49" text-anchor="middle">C=O</text>
+<text x="268" y="67" text-anchor="middle">C=C</text>
+<text x="234" y="93" fill="var(--muted)">1800</text>
+<text x="302" y="93" fill="var(--muted)" text-anchor="end">1600</text>
+<rect x="322" y="28" width="102" height="48" fill="none" stroke="var(--kaki)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="373" y="20" fill="var(--kaki)" text-anchor="middle">Fingerprint</text>
+<text x="373" y="49" text-anchor="middle">C–O, C–C,</text>
+<text x="373" y="67" text-anchor="middle">bending</text>
+<text x="322" y="93" fill="var(--muted)">1500</text>
+<text x="424" y="93" fill="var(--muted)" text-anchor="end"></text>
+</svg>
+
+## Why is a band deep or missing?
+- Light acts only on a bond whose *dipole changes* as it stretches
+- C=O very polar → deep. C=C hardly polar → weak. C≡N polar → stronger than C≡C
+- Both sides equal (2-butyne, 3-hexyne) → no dip at all
+!draw CCCCC#C{Small band at 2120} + CCC#CCC{No band}
+
+## Why is O–H so broad?
+- Hydrogen bonds hold each O–H a little differently → many close dips → one round valley
+
+## Don't mix up
+- Deeper dip: mostly a more polar bond, not more of them
+- High wavenumber = strong bond only for the same atoms. O–H is high because H is light
+- Missing band ≠ missing bond: it may be symmetrical
+
+!sum Stiff bonds and light atoms move a band left, a changing dipole makes it deep, hydrogen bonds make it broad.
+
+# Reading an IR spectrum | Solomons 2.16–2.17 · From dips to structures
+
+## Which bands do I need?
+!copy
+| Bond | Position (cm^{−1}) | What it looks like |
+|---|---|---|
+| # Left end: bonds to H |
+| O–H of an alcohol | 3200–3550 | Strong, broad, round |
+| O–H of a carboxylic acid | 2500 to over 3000 | Very broad, runs over the C–H bands |
+| N–H | 3300–3500 | Medium; {NH2} gives two teeth, NH one |
+| ≡C–H | 3300 | Strong and sharp |
+| =C–H, aromatic C–H | 3000–3100 | Just left of 3000 |
+| sp^3 C–H | 2850–2960 | Just right of 3000; almost always there |
+| Aldehyde C–H | 2720 and 2820 | Two small teeth |
+| # Middle: triple bonds |
+| C≡N | 2220–2260 | Medium, sharp |
+| C≡C | 2100–2260 | Weak, or missing if symmetrical |
+| # Double bonds |
+| C=O | 1630–1780 | Strong; usually the deepest band |
+| C=C | 1620–1680 | Weak to medium |
+| C=C of benzene | 1600 and 1500 | Sharp |
+| # Right |
+| C–O | 1000–1300 | Strong |
+
+## What gives each family away?
+Alcohol :: Round valley, no C=O
+Acid :: Valley *and* C=O at 1710
+Amine :: Small teeth, but {NR2} has none
+Aldehyde :: 1725, near ketone 1715 → two teeth decide
+Ester :: High C=O, strong C–O, no O–H
+Alkyne :: Terminal: 3300 *and* 2120
+Nitrile :: Lone band, 2250
+<svg xmlns="http://www.w3.org/2000/svg" width="410" height="258" viewBox="0 0 410 258" role="img" aria-label="Six infrared spectra under each other, with the band that gives each family away" font-size="14" fill="var(--ink)">
+<text x="92" y="24" fill="var(--ink)" text-anchor="end">1-Butanol</text>
+<path d="M100 12L100.9 12L101.7 12L102.6 12L103.4 12L104.3 12L105.1 12L106 12L106.9 12L107.7 12L108.6 12L109.4 12L110.3 12L111.1 12L112 12L112.9 12L113.7 12L114.6 12L115.4 12L116.3 12L117.1 12L118 12L118.9 12L119.7 12L120.6 12L121.4 12L122.3 12L123.1 12L124 12L124.9 12L125.7 12L126.6 12L127.4 12L128.3 12L129.1 12.1L130 12.1L130.9 12.1L131.7 12.2L132.6 12.2L133.4 12.3L134.3 12.4L135.1 12.6L136 12.8L136.9 13.1L137.7 13.4L138.6 13.9L139.4 14.4L140.3 15L141.1 15.8L142 16.7L142.9 17.7L143.7 18.8L144.6 20.1L145.4 21.5L146.3 23.1L147.1 24.7L148 26.3L148.9 27.9L149.7 29.5L150.6 31.1L151.4 32.5L152.3 33.7L153.1 34.7L154 35.4L154.9 35.8L155.7 36L156.6 35.8L157.4 35.4L158.3 34.7L159.1 33.7L160 32.5L160.9 31.1L161.7 29.5L162.6 27.9L163.4 26.3L164.3 24.7L165.1 23.1L166 21.5L166.9 20.1L167.7 18.8L168.6 17.7L169.4 16.7L170.3 15.8L171.1 15L172 14.4L172.9 13.9L173.7 13.4L174.6 13.1L175.4 12.8L176.3 12.6L177.1 12.4L178 12.3L178.9 12.2L179.7 12.2L180.6 12.1L181.4 12.1L182.3 12.1L183.1 12L184 12L184.9 12L185.7 12.1L186.6 12.2L187.4 13L188.3 15.1L189.1 19.6L190 26.4L190.9 33.1L191.7 36L192.6 33.1L193.4 26.4L194.3 19.6L195.1 15.1L196 13L196.9 12.2L197.7 12L198.6 12L199.4 12L200.3 12L201.1 12L202 12L202.9 12L203.7 12L204.6 12L205.4 12L206.3 12L207.1 12L208 12L208.9 12L209.7 12L210.6 12L211.4 12L212.3 12L213.1 12L214 12L214.9 12L215.7 12L216.6 12L217.4 12L218.3 12L219.1 12L220 12L220.9 12L221.7 12L222.6 12L223.4 12L224.3 12L225.1 12L226 12L226.9 12L227.7 12L228.6 12L229.4 12L230.3 12L231.1 12L232 12L232.9 12L233.7 12L234.6 12L235.4 12L236.3 12L237.1 12L238 12L238.9 12L239.7 12L240.6 12L241.4 12L242.3 12L243.1 12L244 12L244.9 12L245.7 12L246.6 12L247.4 12L248.3 12L249.1 12L250 12L250.9 12L251.7 12L252.6 12L253.4 12L254.3 12L255.1 12L256 12L256.9 12L257.7 12L258.6 12L259.4 12L260.3 12L261.1 12L262 12L262.9 12L263.7 12L264.6 12L265.4 12L266.3 12L267.1 12L268 12L268.9 12L269.7 12L270.6 12L271.4 12L272.3 12L273.1 12L274 12L274.9 12L275.7 12L276.6 12L277.4 12L278.3 12L279.1 12L280 12L280.9 12L281.7 12L282.6 12L283.4 12L284.3 12L285.1 12L286 12L286.9 12L287.7 12L288.6 12L289.4 12L290.3 12L291.1 12L292 12L292.9 12L293.7 12L294.6 12L295.4 12L296.3 12L297.1 12L298 12L298.9 12L299.7 12L300.6 12L301.4 12L302.3 12L303.1 12L304 12L304.9 12L305.7 12L306.6 12L307.4 12L308.3 12L309.1 12L310 12L310.9 12L311.7 12L312.6 12L313.4 12L314.3 12L315.1 12L316 12L316.9 12L317.7 12L318.6 12L319.4 12L320.3 12L321.1 12L322 12L322.9 12L323.7 12L324.6 12L325.4 12L326.3 12L327.1 12L328 12L328.9 12L329.7 12L330.6 12L331.4 12L332.3 12L333.1 12L334 12L334.9 12L335.7 12L336.6 12L337.4 12L338.3 12L339.1 12L340 12L340.9 12L341.7 12L342.6 12L343.4 12L344.3 12L345.1 12L346 12.2L346.9 13L347.7 15.1L348.6 19.6L349.4 26.4L350.3 33.1L351.1 36L352 33.1L352.9 26.4L353.7 19.6L354.6 15.1L355.4 13L356.3 12.2L357.1 12L358 12L358.9 12L359.7 12L360.6 12L361.4 12L362.3 12L363.1 12L364 12L364.9 12L365.7 12L366.6 12L367.4 12L368.3 12L369.1 12L370 12L370.9 12L371.7 12L372.6 12L373.4 12L374.3 12L375.1 12L376 12L376.9 12L377.7 12L378.6 12L379.4 12L380.3 12L381.1 12L382 12L382.9 12L383.7 12L384.6 12L385.4 12L386.3 12L387.1 12L388 12L388.9 12L389.7 12L390.6 12L391.4 12L392.3 12L393.1 12L394 12L394.9 12L395.7 12L396.6 12L397.4 12L398.3 12L399.1 12L400 12" fill="none" stroke="var(--move)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="131.7" y="34" fill="var(--ink)" text-anchor="end" font-size="10.5">O–H</text>
+<text x="357.1" y="34" fill="var(--ink)" font-size="10.5">C–O</text>
+<text x="92" y="61" fill="var(--ink)" text-anchor="end">Butanoic acid</text>
+<path d="M100 49L100.9 49L101.7 49L102.6 49L103.4 49L104.3 49L105.1 49L106 49L106.9 49L107.7 49L108.6 49L109.4 49L110.3 49L111.1 49L112 49L112.9 49L113.7 49L114.6 49L115.4 49L116.3 49L117.1 49L118 49L118.9 49L119.7 49L120.6 49L121.4 49L122.3 49L123.1 49L124 49L124.9 49L125.7 49L126.6 49L127.4 49L128.3 49L129.1 49L130 49L130.9 49L131.7 49L132.6 49L133.4 49L134.3 49L135.1 49L136 49L136.9 49L137.7 49L138.6 49L139.4 49L140.3 49L141.1 49L142 49L142.9 49L143.7 49L144.6 49L145.4 49.1L146.3 49.1L147.1 49.1L148 49.1L148.9 49.1L149.7 49.2L150.6 49.2L151.4 49.2L152.3 49.3L153.1 49.4L154 49.4L154.9 49.5L155.7 49.6L156.6 49.8L157.4 49.9L158.3 50.1L159.1 50.3L160 50.5L160.9 50.7L161.7 51L162.6 51.4L163.4 51.7L164.3 52.1L165.1 52.6L166 53.1L166.9 53.6L167.7 54.2L168.6 54.8L169.4 55.5L170.3 56.2L171.1 57L172 57.8L172.9 58.7L173.7 59.6L174.6 60.5L175.4 61.5L176.3 62.4L177.1 63.4L178 64.4L178.9 65.4L179.7 66.3L180.6 67.2L181.4 68.1L182.3 69L183.1 69.8L184 70.5L184.9 71.1L185.7 71.7L186.6 72.1L187.4 72.5L188.3 72.8L189.1 72.9L190 73L190.9 72.9L191.7 72.8L192.6 72.5L193.4 72.1L194.3 71.7L195.1 71.1L196 70.5L196.9 69.8L197.7 69L198.6 68.1L199.4 67.2L200.3 66.3L201.1 65.4L202 64.4L202.9 63.4L203.7 62.4L204.6 61.5L205.4 60.5L206.3 59.6L207.1 58.7L208 57.8L208.9 57L209.7 56.2L210.6 55.5L211.4 54.8L212.3 54.2L213.1 53.6L214 53.1L214.9 52.6L215.7 52.1L216.6 51.7L217.4 51.4L218.3 51L219.1 50.7L220 50.5L220.9 50.3L221.7 50.1L222.6 49.9L223.4 49.8L224.3 49.6L225.1 49.5L226 49.4L226.9 49.4L227.7 49.3L228.6 49.2L229.4 49.2L230.3 49.2L231.1 49.1L232 49.1L232.9 49.1L233.7 49.1L234.6 49.1L235.4 49L236.3 49L237.1 49L238 49L238.9 49L239.7 49L240.6 49L241.4 49L242.3 49L243.1 49L244 49L244.9 49L245.7 49L246.6 49L247.4 49L248.3 49L249.1 49L250 49L250.9 49L251.7 49L252.6 49L253.4 49L254.3 49L255.1 49L256 49L256.9 49L257.7 49L258.6 49L259.4 49L260.3 49L261.1 49L262 49L262.9 49L263.7 49L264.6 49L265.4 49L266.3 49L267.1 49L268 49L268.9 49L269.7 49L270.6 49L271.4 49L272.3 49L273.1 49L274 49L274.9 49L275.7 49L276.6 49L277.4 49L278.3 49L279.1 49L280 49L280.9 49L281.7 49L282.6 49L283.4 49L284.3 49L285.1 49L286 49L286.9 49L287.7 49L288.6 49L289.4 49L290.3 49L291.1 49.2L292 50L292.9 52.1L293.7 56.6L294.6 63.4L295.4 70.1L296.3 73L297.1 70.1L298 63.4L298.9 56.6L299.7 52.1L300.6 50L301.4 49.2L302.3 49L303.1 49L304 49L304.9 49L305.7 49L306.6 49L307.4 49L308.3 49L309.1 49L310 49L310.9 49L311.7 49L312.6 49L313.4 49L314.3 49L315.1 49L316 49L316.9 49L317.7 49L318.6 49L319.4 49L320.3 49L321.1 49L322 49L322.9 49L323.7 49L324.6 49L325.4 49L326.3 49L327.1 49L328 49L328.9 49L329.7 49L330.6 49L331.4 49L332.3 49L333.1 49.2L334 49.9L334.9 51.9L335.7 56L336.6 62.2L337.4 68.4L338.3 71L339.1 68.4L340 62.2L340.9 56L341.7 51.9L342.6 49.9L343.4 49.2L344.3 49L345.1 49L346 49L346.9 49L347.7 49L348.6 49L349.4 49L350.3 49L351.1 49L352 49L352.9 49L353.7 49L354.6 49L355.4 49L356.3 49L357.1 49L358 49L358.9 49L359.7 49L360.6 49L361.4 49L362.3 49L363.1 49L364 49L364.9 49L365.7 49L366.6 49L367.4 49L368.3 49L369.1 49L370 49L370.9 49L371.7 49L372.6 49L373.4 49L374.3 49L375.1 49L376 49L376.9 49L377.7 49L378.6 49L379.4 49L380.3 49L381.1 49L382 49L382.9 49L383.7 49L384.6 49L385.4 49L386.3 49L387.1 49L388 49L388.9 49L389.7 49L390.6 49L391.4 49L392.3 49L393.1 49L394 49L394.9 49L395.7 49L396.6 49L397.4 49L398.3 49L399.1 49L400 49" fill="none" stroke="var(--move)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="152" y="71" fill="var(--ink)" text-anchor="end" font-size="10.5">O–H</text>
+<text x="302.3" y="71" fill="var(--ink)" font-size="10.5">C=O</text>
+<text x="344.3" y="71" fill="var(--ink)" font-size="10.5">C–O</text>
+<text x="92" y="98" fill="var(--ink)" text-anchor="end">Propylamine</text>
+<path d="M100 86L100.9 86L101.7 86L102.6 86L103.4 86L104.3 86L105.1 86L106 86L106.9 86L107.7 86L108.6 86L109.4 86L110.3 86L111.1 86L112 86L112.9 86L113.7 86L114.6 86L115.4 86L116.3 86L117.1 86L118 86L118.9 86L119.7 86L120.6 86L121.4 86L122.3 86L123.1 86L124 86L124.9 86L125.7 86L126.6 86L127.4 86L128.3 86L129.1 86L130 86L130.9 86L131.7 86L132.6 86L133.4 86L134.3 86L135.1 86L136 86L136.9 86L137.7 86L138.6 86L139.4 86L140.3 86L141.1 86L142 86L142.9 86L143.7 86L144.6 86L145.4 86L146.3 86L147.1 86L148 86L148.9 86L149.7 86L150.6 86.2L151.4 87.2L152.3 90L153.1 94.6L154 97L154.9 94.6L155.7 90L156.6 87.2L157.4 86.4L158.3 87.2L159.1 90L160 94.6L160.9 97L161.7 94.6L162.6 90L163.4 87.2L164.3 86.2L165.1 86L166 86L166.9 86L167.7 86L168.6 86L169.4 86L170.3 86L171.1 86L172 86L172.9 86L173.7 86L174.6 86L175.4 86L176.3 86L177.1 86L178 86L178.9 86L179.7 86L180.6 86L181.4 86L182.3 86L183.1 86L184 86.2L184.9 87L185.7 89.1L186.6 93.6L187.4 100.4L188.3 107.1L189.1 110L190 107.1L190.9 100.4L191.7 93.6L192.6 89.1L193.4 87L194.3 86.2L195.1 86L196 86L196.9 86L197.7 86L198.6 86L199.4 86L200.3 86L201.1 86L202 86L202.9 86L203.7 86L204.6 86L205.4 86L206.3 86L207.1 86L208 86L208.9 86L209.7 86L210.6 86L211.4 86L212.3 86L213.1 86L214 86L214.9 86L215.7 86L216.6 86L217.4 86L218.3 86L219.1 86L220 86L220.9 86L221.7 86L222.6 86L223.4 86L224.3 86L225.1 86L226 86L226.9 86L227.7 86L228.6 86L229.4 86L230.3 86L231.1 86L232 86L232.9 86L233.7 86L234.6 86L235.4 86L236.3 86L237.1 86L238 86L238.9 86L239.7 86L240.6 86L241.4 86L242.3 86L243.1 86L244 86L244.9 86L245.7 86L246.6 86L247.4 86L248.3 86L249.1 86L250 86L250.9 86L251.7 86L252.6 86L253.4 86L254.3 86L255.1 86L256 86L256.9 86L257.7 86L258.6 86L259.4 86L260.3 86L261.1 86L262 86L262.9 86L263.7 86L264.6 86L265.4 86L266.3 86L267.1 86L268 86L268.9 86L269.7 86L270.6 86L271.4 86L272.3 86L273.1 86L274 86L274.9 86L275.7 86L276.6 86L277.4 86L278.3 86L279.1 86L280 86L280.9 86L281.7 86L282.6 86L283.4 86L284.3 86L285.1 86L286 86L286.9 86L287.7 86L288.6 86L289.4 86L290.3 86L291.1 86L292 86L292.9 86L293.7 86L294.6 86L295.4 86L296.3 86L297.1 86L298 86L298.9 86L299.7 86L300.6 86L301.4 86L302.3 86L303.1 86L304 86L304.9 86L305.7 86L306.6 86L307.4 86L308.3 86L309.1 86L310 86L310.9 86L311.7 86L312.6 86L313.4 86L314.3 86L315.1 86L316 86L316.9 86L317.7 86L318.6 86L319.4 86L320.3 86L321.1 86L322 86L322.9 86L323.7 86L324.6 86L325.4 86L326.3 86L327.1 86L328 86L328.9 86L329.7 86L330.6 86L331.4 86L332.3 86L333.1 86L334 86L334.9 86L335.7 86L336.6 86L337.4 86L338.3 86L339.1 86L340 86L340.9 86L341.7 86L342.6 86L343.4 86L344.3 86L345.1 86L346 86L346.9 86L347.7 86L348.6 86L349.4 86L350.3 86L351.1 86L352 86L352.9 86L353.7 86L354.6 86L355.4 86L356.3 86L357.1 86L358 86L358.9 86L359.7 86L360.6 86L361.4 86L362.3 86L363.1 86L364 86L364.9 86L365.7 86L366.6 86L367.4 86L368.3 86L369.1 86L370 86L370.9 86L371.7 86L372.6 86L373.4 86L374.3 86L375.1 86L376 86L376.9 86L377.7 86L378.6 86L379.4 86L380.3 86L381.1 86L382 86L382.9 86L383.7 86L384.6 86L385.4 86L386.3 86L387.1 86L388 86L388.9 86L389.7 86L390.6 86L391.4 86L392.3 86L393.1 86L394 86L394.9 86L395.7 86L396.6 86L397.4 86L398.3 86L399.1 86L400 86" fill="none" stroke="var(--move)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="154.9" y="108" fill="var(--ink)" text-anchor="end" font-size="10.5">N–H</text>
+<text x="92" y="135" fill="var(--ink)" text-anchor="end">Butanal</text>
+<path d="M100 123L100.9 123L101.7 123L102.6 123L103.4 123L104.3 123L105.1 123L106 123L106.9 123L107.7 123L108.6 123L109.4 123L110.3 123L111.1 123L112 123L112.9 123L113.7 123L114.6 123L115.4 123L116.3 123L117.1 123L118 123L118.9 123L119.7 123L120.6 123L121.4 123L122.3 123L123.1 123L124 123L124.9 123L125.7 123L126.6 123L127.4 123L128.3 123L129.1 123L130 123L130.9 123L131.7 123L132.6 123L133.4 123L134.3 123L135.1 123L136 123L136.9 123L137.7 123L138.6 123L139.4 123L140.3 123L141.1 123L142 123L142.9 123L143.7 123L144.6 123L145.4 123L146.3 123L147.1 123L148 123L148.9 123L149.7 123L150.6 123L151.4 123L152.3 123L153.1 123L154 123L154.9 123L155.7 123L156.6 123L157.4 123L158.3 123L159.1 123L160 123L160.9 123L161.7 123L162.6 123L163.4 123L164.3 123L165.1 123L166 123L166.9 123L167.7 123L168.6 123L169.4 123L170.3 123L171.1 123L172 123L172.9 123L173.7 123L174.6 123L175.4 123L176.3 123L177.1 123L178 123L178.9 123L179.7 123L180.6 123L181.4 123L182.3 123L183.1 123L184 123.2L184.9 124L185.7 126.1L186.6 130.6L187.4 137.4L188.3 144.1L189.1 147L190 144.1L190.9 137.4L191.7 130.6L192.6 126.1L193.4 124L194.3 123.2L195.1 123L196 123L196.9 123L197.7 123.1L198.6 123.5L199.4 125.3L200.3 128.9L201.1 131L202 128.9L202.9 125.3L203.7 123.5L204.6 123.1L205.4 123L206.3 123.1L207.1 123.5L208 125.3L208.9 128.9L209.7 131L210.6 128.9L211.4 125.3L212.3 123.5L213.1 123.1L214 123L214.9 123L215.7 123L216.6 123L217.4 123L218.3 123L219.1 123L220 123L220.9 123L221.7 123L222.6 123L223.4 123L224.3 123L225.1 123L226 123L226.9 123L227.7 123L228.6 123L229.4 123L230.3 123L231.1 123L232 123L232.9 123L233.7 123L234.6 123L235.4 123L236.3 123L237.1 123L238 123L238.9 123L239.7 123L240.6 123L241.4 123L242.3 123L243.1 123L244 123L244.9 123L245.7 123L246.6 123L247.4 123L248.3 123L249.1 123L250 123L250.9 123L251.7 123L252.6 123L253.4 123L254.3 123L255.1 123L256 123L256.9 123L257.7 123L258.6 123L259.4 123L260.3 123L261.1 123L262 123L262.9 123L263.7 123L264.6 123L265.4 123L266.3 123L267.1 123L268 123L268.9 123L269.7 123L270.6 123L271.4 123L272.3 123L273.1 123L274 123L274.9 123L275.7 123L276.6 123L277.4 123L278.3 123L279.1 123L280 123L280.9 123L281.7 123L282.6 123L283.4 123L284.3 123L285.1 123L286 123L286.9 123L287.7 123L288.6 123L289.4 123.1L290.3 123.5L291.1 124.9L292 128.2L292.9 134.3L293.7 141.8L294.6 147.2L295.4 147.2L296.3 141.8L297.1 134.3L298 128.2L298.9 124.9L299.7 123.5L300.6 123.1L301.4 123L302.3 123L303.1 123L304 123L304.9 123L305.7 123L306.6 123L307.4 123L308.3 123L309.1 123L310 123L310.9 123L311.7 123L312.6 123L313.4 123L314.3 123L315.1 123L316 123L316.9 123L317.7 123L318.6 123L319.4 123L320.3 123L321.1 123L322 123L322.9 123L323.7 123L324.6 123L325.4 123L326.3 123L327.1 123L328 123L328.9 123L329.7 123L330.6 123L331.4 123L332.3 123L333.1 123L334 123L334.9 123L335.7 123L336.6 123L337.4 123L338.3 123L339.1 123L340 123L340.9 123L341.7 123L342.6 123L343.4 123L344.3 123L345.1 123L346 123L346.9 123L347.7 123L348.6 123L349.4 123L350.3 123L351.1 123L352 123L352.9 123L353.7 123L354.6 123L355.4 123L356.3 123L357.1 123L358 123L358.9 123L359.7 123L360.6 123L361.4 123L362.3 123L363.1 123L364 123L364.9 123L365.7 123L366.6 123L367.4 123L368.3 123L369.1 123L370 123L370.9 123L371.7 123L372.6 123L373.4 123L374.3 123L375.1 123L376 123L376.9 123L377.7 123L378.6 123L379.4 123L380.3 123L381.1 123L382 123L382.9 123L383.7 123L384.6 123L385.4 123L386.3 123L387.1 123L388 123L388.9 123L389.7 123L390.6 123L391.4 123L392.3 123L393.1 123L394 123L394.9 123L395.7 123L396.6 123L397.4 123L398.3 123L399.1 123L400 123" fill="none" stroke="var(--move)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="215.7" y="145" fill="var(--ink)" font-size="10.5">CHO</text>
+<text x="301" y="145" fill="var(--ink)" font-size="10.5">C=O</text>
+<text x="92" y="172" fill="var(--ink)" text-anchor="end">1-Hexyne</text>
+<path d="M100 160L100.9 160L101.7 160L102.6 160L103.4 160L104.3 160L105.1 160L106 160L106.9 160L107.7 160L108.6 160L109.4 160L110.3 160L111.1 160L112 160L112.9 160L113.7 160L114.6 160L115.4 160L116.3 160L117.1 160L118 160L118.9 160L119.7 160L120.6 160L121.4 160L122.3 160L123.1 160L124 160L124.9 160L125.7 160L126.6 160L127.4 160L128.3 160L129.1 160L130 160L130.9 160L131.7 160L132.6 160L133.4 160L134.3 160L135.1 160L136 160L136.9 160L137.7 160L138.6 160L139.4 160L140.3 160L141.1 160L142 160L142.9 160L143.7 160L144.6 160L145.4 160L146.3 160L147.1 160L148 160L148.9 160L149.7 160L150.6 160L151.4 160L152.3 160L153.1 160L154 160L154.9 160L155.7 160L156.6 160.7L157.4 164.6L158.3 174.9L159.1 182L160 174.9L160.9 164.6L161.7 160.7L162.6 160L163.4 160L164.3 160L165.1 160L166 160L166.9 160L167.7 160L168.6 160L169.4 160L170.3 160L171.1 160L172 160L172.9 160L173.7 160L174.6 160L175.4 160L176.3 160L177.1 160L178 160L178.9 160L179.7 160L180.6 160L181.4 160L182.3 160L183.1 160L184 160L184.9 160L185.7 160.2L186.6 161L187.4 163.1L188.3 167.6L189.1 174.4L190 181.1L190.9 184L191.7 181.1L192.6 174.4L193.4 167.6L194.3 163.1L195.1 161L196 160.2L196.9 160L197.7 160L198.6 160L199.4 160L200.3 160L201.1 160L202 160L202.9 160L203.7 160L204.6 160L205.4 160L206.3 160L207.1 160L208 160L208.9 160L209.7 160L210.6 160L211.4 160L212.3 160L213.1 160L214 160L214.9 160L215.7 160L216.6 160L217.4 160L218.3 160L219.1 160L220 160L220.9 160L221.7 160L222.6 160L223.4 160L224.3 160L225.1 160L226 160L226.9 160L227.7 160L228.6 160L229.4 160L230.3 160L231.1 160L232 160L232.9 160L233.7 160L234.6 160L235.4 160L236.3 160L237.1 160L238 160L238.9 160L239.7 160L240.6 160L241.4 160L242.3 160L243.1 160L244 160L244.9 160L245.7 160L246.6 160L247.4 160L248.3 160L249.1 160L250 160L250.9 160L251.7 160L252.6 160L253.4 160L254.3 160L255.1 160L256 160L256.9 160L257.7 160L258.6 160.2L259.4 161.7L260.3 165.4L261.1 168L262 165.4L262.9 161.7L263.7 160.2L264.6 160L265.4 160L266.3 160L267.1 160L268 160L268.9 160L269.7 160L270.6 160L271.4 160L272.3 160L273.1 160L274 160L274.9 160L275.7 160L276.6 160L277.4 160L278.3 160L279.1 160L280 160L280.9 160L281.7 160L282.6 160L283.4 160L284.3 160L285.1 160L286 160L286.9 160L287.7 160L288.6 160L289.4 160L290.3 160L291.1 160L292 160L292.9 160L293.7 160L294.6 160L295.4 160L296.3 160L297.1 160L298 160L298.9 160L299.7 160L300.6 160L301.4 160L302.3 160L303.1 160L304 160L304.9 160L305.7 160L306.6 160L307.4 160L308.3 160L309.1 160L310 160L310.9 160L311.7 160L312.6 160L313.4 160L314.3 160L315.1 160L316 160L316.9 160L317.7 160L318.6 160L319.4 160L320.3 160L321.1 160L322 160L322.9 160L323.7 160L324.6 160L325.4 160L326.3 160L327.1 160L328 160L328.9 160L329.7 160L330.6 160L331.4 160L332.3 160L333.1 160L334 160L334.9 160L335.7 160L336.6 160L337.4 160L338.3 160L339.1 160L340 160L340.9 160L341.7 160L342.6 160L343.4 160L344.3 160L345.1 160L346 160L346.9 160L347.7 160L348.6 160L349.4 160L350.3 160L351.1 160L352 160L352.9 160L353.7 160L354.6 160L355.4 160L356.3 160L357.1 160L358 160L358.9 160L359.7 160L360.6 160L361.4 160L362.3 160L363.1 160L364 160L364.9 160L365.7 160L366.6 160L367.4 160L368.3 160L369.1 160L370 160L370.9 160L371.7 160L372.6 160L373.4 160L374.3 160L375.1 160L376 160L376.9 160L377.7 160L378.6 160L379.4 160L380.3 160L381.1 160L382 160L382.9 160L383.7 160L384.6 160L385.4 160L386.3 160L387.1 160L388 160L388.9 160L389.7 160L390.6 160L391.4 160L392.3 160L393.1 160L394 160L394.9 160L395.7 160L396.6 160L397.4 160L398.3 160L399.1 160L400 160" fill="none" stroke="var(--move)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="153.1" y="182" fill="var(--ink)" text-anchor="end" font-size="10.5">≡C–H</text>
+<text x="261.1" y="180" fill="var(--ink)" text-anchor="middle" font-size="10.5">C≡C</text>
+<text x="92" y="209" fill="var(--ink)" text-anchor="end">Butanenitrile</text>
+<path d="M100 197L100.9 197L101.7 197L102.6 197L103.4 197L104.3 197L105.1 197L106 197L106.9 197L107.7 197L108.6 197L109.4 197L110.3 197L111.1 197L112 197L112.9 197L113.7 197L114.6 197L115.4 197L116.3 197L117.1 197L118 197L118.9 197L119.7 197L120.6 197L121.4 197L122.3 197L123.1 197L124 197L124.9 197L125.7 197L126.6 197L127.4 197L128.3 197L129.1 197L130 197L130.9 197L131.7 197L132.6 197L133.4 197L134.3 197L135.1 197L136 197L136.9 197L137.7 197L138.6 197L139.4 197L140.3 197L141.1 197L142 197L142.9 197L143.7 197L144.6 197L145.4 197L146.3 197L147.1 197L148 197L148.9 197L149.7 197L150.6 197L151.4 197L152.3 197L153.1 197L154 197L154.9 197L155.7 197L156.6 197L157.4 197L158.3 197L159.1 197L160 197L160.9 197L161.7 197L162.6 197L163.4 197L164.3 197L165.1 197L166 197L166.9 197L167.7 197L168.6 197L169.4 197L170.3 197L171.1 197L172 197L172.9 197L173.7 197L174.6 197L175.4 197L176.3 197L177.1 197L178 197L178.9 197L179.7 197L180.6 197L181.4 197L182.3 197L183.1 197.2L184 198L184.9 200.1L185.7 204.6L186.6 211.4L187.4 218.1L188.3 221L189.1 218.1L190 211.4L190.9 204.6L191.7 200.1L192.6 198L193.4 197.2L194.3 197L195.1 197L196 197L196.9 197L197.7 197L198.6 197L199.4 197L200.3 197L201.1 197L202 197L202.9 197L203.7 197L204.6 197L205.4 197L206.3 197L207.1 197L208 197L208.9 197L209.7 197L210.6 197L211.4 197L212.3 197L213.1 197L214 197L214.9 197L215.7 197L216.6 197L217.4 197L218.3 197L219.1 197L220 197L220.9 197L221.7 197L222.6 197L223.4 197L224.3 197L225.1 197L226 197L226.9 197L227.7 197L228.6 197L229.4 197L230.3 197L231.1 197L232 197L232.9 197L233.7 197L234.6 197L235.4 197L236.3 197L237.1 197L238 197L238.9 197L239.7 197L240.6 197L241.4 197L242.3 197L243.1 197L244 197L244.9 197L245.7 197L246.6 197.1L247.4 197.9L248.3 201.4L249.1 208L250 212L250.9 208L251.7 201.4L252.6 197.9L253.4 197.1L254.3 197L255.1 197L256 197L256.9 197L257.7 197L258.6 197L259.4 197L260.3 197L261.1 197L262 197L262.9 197L263.7 197L264.6 197L265.4 197L266.3 197L267.1 197L268 197L268.9 197L269.7 197L270.6 197L271.4 197L272.3 197L273.1 197L274 197L274.9 197L275.7 197L276.6 197L277.4 197L278.3 197L279.1 197L280 197L280.9 197L281.7 197L282.6 197L283.4 197L284.3 197L285.1 197L286 197L286.9 197L287.7 197L288.6 197L289.4 197L290.3 197L291.1 197L292 197L292.9 197L293.7 197L294.6 197L295.4 197L296.3 197L297.1 197L298 197L298.9 197L299.7 197L300.6 197L301.4 197L302.3 197L303.1 197L304 197L304.9 197L305.7 197L306.6 197L307.4 197L308.3 197L309.1 197L310 197L310.9 197L311.7 197L312.6 197L313.4 197L314.3 197L315.1 197L316 197L316.9 197L317.7 197L318.6 197L319.4 197L320.3 197L321.1 197L322 197L322.9 197L323.7 197L324.6 197L325.4 197L326.3 197L327.1 197L328 197L328.9 197L329.7 197L330.6 197L331.4 197L332.3 197L333.1 197L334 197L334.9 197L335.7 197L336.6 197L337.4 197L338.3 197L339.1 197L340 197L340.9 197L341.7 197L342.6 197L343.4 197L344.3 197L345.1 197L346 197L346.9 197L347.7 197L348.6 197L349.4 197L350.3 197L351.1 197L352 197L352.9 197L353.7 197L354.6 197L355.4 197L356.3 197L357.1 197L358 197L358.9 197L359.7 197L360.6 197L361.4 197L362.3 197L363.1 197L364 197L364.9 197L365.7 197L366.6 197L367.4 197L368.3 197L369.1 197L370 197L370.9 197L371.7 197L372.6 197L373.4 197L374.3 197L375.1 197L376 197L376.9 197L377.7 197L378.6 197L379.4 197L380.3 197L381.1 197L382 197L382.9 197L383.7 197L384.6 197L385.4 197L386.3 197L387.1 197L388 197L388.9 197L389.7 197L390.6 197L391.4 197L392.3 197L393.1 197L394 197L394.9 197L395.7 197L396.6 197L397.4 197L398.3 197L399.1 197L400 197" fill="none" stroke="var(--move)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="250" y="224" fill="var(--ink)" text-anchor="middle" font-size="10.5">C≡N</text>
+<path d="M185.7 4L185.7 238" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M100 238L400 238" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M100 238L100 242" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="100" y="254" fill="var(--muted)" text-anchor="middle">4000</text>
+<path d="M185.7 238L185.7 242" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="185.7" y="254" fill="var(--muted)" text-anchor="middle">3000</text>
+<path d="M271.4 238L271.4 242" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="271.4" y="254" fill="var(--muted)" text-anchor="middle">2000</text>
+<path d="M357.1 238L357.1 242" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="357.1" y="254" fill="var(--muted)" text-anchor="middle">1000</text>
+</svg>
+
+## What moves the C=O band?
+!copy Amide 1630–1690 < conjugated ketone 1685 < acid 1710 < ketone 1715 < aldehyde 1725 < ester 1735–1750
+- Down, **resonance**: C=C (**conjugation**) or N next door → partly single → softer
+- Up, **pull**: ester O holds its lone pair tighter than N → stiffer
+- Up, **ring strain**: cyclopentanone 1745, cyclobutanone 1780
+!draw CC(=O)C=C{lp 2:2} <-> CC([O-])=C[CH2+]{lp 2:3} | 0:3-4>0:1-3 0:1-2>0:2
+!draw CC(N)=O{lp 2:1,3:2} <-> CC(=[NH2+])[O-]{lp 3:3} | 0:2>0:1-2 0:1-3>0:3
+
+## From formula to structure?
+1. DoU from formula: ring or π bond = 1, C≡C = 2
+2. C=O? Exact position
+3. Left end: O–H, N–H, ≡C–H, above 3000?
+4. 2100–2300: triple?
+5. Draw, then check: strong bands explained, expected bands there?
+### Example: {C4H8O2}, 2500–3300 very broad, 1710 strong
+- DoU = (8 + 2 − 8)/2 = 1: the C=O → open chain. Acid + three C: IR cannot decide
+
+!draw CCCC(=O)O + CC(C)C(=O)O
+
+---
+### Example: {C5H8O}, 1745, no C=C, no teeth
+- DoU 2 = C=O + ring. Ketone at 1745 → cyclopentanone
+
+## Don't mix up
+- Broad below 3000 plus C=O: acid, not alcohol
+- C=O alone proves little: ketone, ester, amide?
+- Absent bands count: none near 3300 → no alcohol or N–H
+
+!sum DoU, C=O position, left end, triple bonds: then check.
+</script></main></div>
+</body>
+</html>

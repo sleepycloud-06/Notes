@@ -1,0 +1,618 @@
+// The Chinese of math-185/notebook-unit7-laplace-green.html: a text of the note, and below it its Chinese. See AGENTS.md, “English and Chinese”.
+
+Math 185 · Notebook · Lectures 22–25
+= Math 185 · 手写笔记 · 第 22–25 讲
+
+Unit 7: The Laplace Transform and Green's Functions
+= 第 7 单元：拉普拉斯变换和格林函数
+
+The Laplace transform turns an initial value problem into algebra, initial values included. Forces that switch on or strike are no harder. And the response to one kick gives the solution for every force.
+= 拉普拉斯变换把初值问题变成代数题，初值也一起带进去。突然打开的力、瞬间的冲击并不更难。知道系统对一次冲击的响应，就能写出任何外力下的解。
+
+// ---------- The Laplace transform ----------
+
+The Laplace transform
+= 拉普拉斯变换
+
+Lecture 22 · 拉普拉斯变换
+= 第 22 讲
+
+Why not the Fourier transform?
+= 为什么不用傅里叶变换？
+
+Solutions of ODEs often grow: \(y'=y\) → \(y=ce^t\) → the Fourier integral diverges
+= ODE 的解常常增长：\(y'=y\) → \(y=ce^t\) → 傅里叶积分发散
+
+Way out: start at \(t=0\), like every initial value problem, and multiply by the real, decaying \(e^{-st}\)
+= 办法：和初值问题一样从 \(t=0\) 开始，再乘上会衰减的实数因子 \(e^{-st}\)
+
+**Laplace transform**: \(\mathcal L[f](s)=\int_0^\infty f(t)\,e^{-st}\,dt\)
+= **拉普拉斯变换**（Laplace transform）：\(\mathcal L[f](s)=\int_0^\infty f(t)\,e^{-st}\,dt\)
+
+Exists for large \(s\): if \(f\) grows like \(e^{at}\), for \(s\gt a\)
+= \(s\) 够大时才存在：\(f\) 像 \(e^{at}\) 那样增长，就要 \(s\gt a\)
+
+Short: \(F(s)\) for \(f\), \(Y(s)\) for \(y\)
+= 简写：\(f\) 的变换是 \(F(s)\)，\(y\) 的是 \(Y(s)\)
+
+<tspan font-style="italic">f</tspan> grows
+= <tspan font-style="italic">f</tspan> 增长
+
+Times <tspan font-style="italic">e</tspan><tspan dy="-0.50em" font-size="75%">−<tspan font-style="italic">st</tspan></tspan>
+= 乘上 <tspan font-style="italic">e</tspan><tspan dy="-0.50em" font-size="75%">−<tspan font-style="italic">st</tspan></tspan>
+
+Which transforms do I need?
+= 要会哪些变换？
+
+From
+= 来自
+
+1 from \(T\) on, 0 before
+= 从 \(T\) 起是 1，之前是 0
+
+Integral starts at \(T\)
+= 积分从 \(T\) 开始
+
+By parts: boundary term 0, leaves \(\frac1s\mathcal L[1]\)
+= 分部积分：边界项是 0，剩下 \(\frac1s\mathcal L[1]\)
+
+\(t\)-rule (below), \(n\) times
+= 乘 \(t\) 规则（见下），用 \(n\) 次
+
+\(t\)-rule
+= 乘 \(t\) 规则
+
+On from <tspan font-style="italic">T</tspan>
+= 从 <tspan font-style="italic">T</tspan> 起打开
+
+Linear → term by term: \(\mathcal L[5+3t-2e^{-t}]=\frac5s+\frac3{s^2}-\frac2{s+1}\)
+= 线性 → 逐项查表：\(\mathcal L[5+3t-2e^{-t}]=\frac5s+\frac3{s^2}-\frac2{s+1}\)
+
+What becomes of a derivative?
+= 导数变成什么？
+
+By parts: \[\int_0^\infty f'e^{-st}dt=\left[f\,e^{-st}\right]_0^\infty+s\int_0^\infty f\,e^{-st}dt\]
+= 分部积分：\[\int_0^\infty f'e^{-st}dt=\left[f\,e^{-st}\right]_0^\infty+s\int_0^\infty f\,e^{-st}dt\]
+
+Boundary term \(0-f(0)\), because the integral starts at 0
+= 边界项是 \(0-f(0)\)，因为积分从 0 开始
+
+For \(f''\), use the rule twice: \(s\left(sF-f(0)\right)-f'(0)\)
+= 求 \(f''\) 时，规则用两次：\(s\left(sF-f(0)\right)-f'(0)\)
+
+Compare Fourier: \(\widehat{f'}=is\,\hat f\). New is only \(-f(0)\) → initial values enter by themselves
+= 对比傅里叶：\(\widehat{f'}=is\,\hat f\)。新的只有 \(-f(0)\) → 初值自动进入方程
+
+And of a factor \(t\)?
+= 乘 \(t\) 呢？
+
+Because \(t\,e^{-st}=-\frac{d}{ds}e^{-st}\): differentiate under the integral. Fourier: \(\widehat{xf}=i\hat f'\)
+= 因为 \(t\,e^{-st}=-\frac{d}{ds}e^{-st}\)：在积分号下求导。傅里叶：\(\widehat{xf}=i\hat f'\)
+
+Two factors → \((-1)^2=1\): \(\mathcal L[t^2e^{-t}]=\frac{d^2}{ds^2}\frac1{s+1}=\frac2{(s+1)^3}\)
+= 乘两次 → \((-1)^2=1\)：\(\mathcal L[t^2e^{-t}]=\frac{d^2}{ds^2}\frac1{s+1}=\frac2{(s+1)^3}\)
+
+Can I avoid the integral?
+= 能不积分吗？
+
+Yes: transform an equation that \(f\) satisfies
+= 能：对 \(f\) 满足的方程做变换
+
+Don't mix up
+= 别弄混
+
+\(e^{at}\to\frac1{s-a}\), with minus. So \(e^{-3t}\to\frac1{s+3}\)
+= \(e^{at}\to\frac1{s-a}\)，是减号。所以 \(e^{-3t}\to\frac1{s+3}\)
+
+\(f''\) has three terms: do not lose \(-s\,f(0)\)
+= \(f''\) 有三项：别丢了 \(-s\,f(0)\)
+
+\(\sinh\): \(s^2-b^2\) below. \(\sin\): \(s^2+b^2\)
+= \(\sinh\)：分母是 \(s^2-b^2\)。\(\sin\)：是 \(s^2+b^2\)
+
+Integrate from 0 against \(e^{-st}\): derivatives become factors \(s\), and initial values come along.
+= 从 0 开始乘 \(e^{-st}\) 积分：求导变成乘 \(s\)，初值也一起带进来。
+
+// ---------- Solving equations with the Laplace transform ----------
+
+Solving equations with the Laplace transform
+= 用拉普拉斯变换解方程
+
+Lecture 23 · 用拉普拉斯变换解 ODE
+= 第 23 讲
+
+How do I get cosine and sine?
+= 余弦和正弦的变换怎么求？
+
+One integral for both: \(e^{ibt}=\cos bt+i\sin bt\), so \(a=ib\): \[\frac1{s-ib}=\frac{s+ib}{s^2+b^2}\]
+= 一次积分求两个：\(e^{ibt}=\cos bt+i\sin bt\)，也就是 \(a=ib\)：\[\frac1{s-ib}=\frac{s+ib}{s^2+b^2}\]
+
+\(\mathcal L\) is linear → real part is cosine, imaginary part sine
+= \(\mathcal L\) 是线性的 → 实部是余弦，虚部是正弦
+
+With the \(t\)-rule: \[\mathcal L[t\sin bt]=\frac{2bs}{(s^2+b^2)^2}\] \[\mathcal L[t\cos bt]=\frac{s^2-b^2}{(s^2+b^2)^2}\]
+= 再用乘 \(t\) 规则：\[\mathcal L[t\sin bt]=\frac{2bs}{(s^2+b^2)^2}\] \[\mathcal L[t\cos bt]=\frac{s^2-b^2}{(s^2+b^2)^2}\]
+
+What does a factor \(e^{at}\) do?
+= 乘 \(e^{at}\) 会怎样？
+
+\(s\)-shift: \(\mathcal L[e^{at}f(t)]=F(s-a)\)
+= \(s\) 平移：\(\mathcal L[e^{at}f(t)]=F(s-a)\)
+
+Why: \(e^{at}e^{-st}=e^{-(s-a)t}\). Not in the lecture notes → write this line with it. Formula sheet of the final: “first shift”
+= 原因：\(e^{at}e^{-st}=e^{-(s-a)t}\)。讲义里没有 → 用时写上这一行。期末公式表上叫“first shift”
+
+For complex roots: \(\mathcal L[e^{-t}\cos2t]=\frac{s+1}{(s+1)^2+4}\), \(\mathcal L[e^{-t}\sin2t]=\frac2{(s+1)^2+4}\)
+= 复根要用：\(\mathcal L[e^{-t}\cos2t]=\frac{s+1}{(s+1)^2+4}\)，\(\mathcal L[e^{-t}\sin2t]=\frac2{(s+1)^2+4}\)
+
+How do I solve an ODE with it?
+= 怎样用它解 ODE？
+
+**Transform** both sides, initial values included
+= 两边**变换**，带上初值
+
+**Solve** for \(Y\). Its factor is the characteristic polynomial
+= **解出** \(Y\)。它前面的系数就是特征多项式
+
+**Split** into table entries. Complex roots: complete the square
+= **拆成**表里有的项。复根要配方
+
+**Invert** each term, then check \(y(0)\) and \(y'(0)\)
+= 逐项**逆变换**，再检查 \(y(0)\) 和 \(y'(0)\)
+
+ODE for <tspan font-style="italic">y</tspan>(<tspan font-style="italic">t</tspan>)
+= <tspan font-style="italic">y</tspan>(<tspan font-style="italic">t</tspan>) 的 ODE
+
+Equation for <tspan font-style="italic">Y</tspan>
+= <tspan font-style="italic">Y</tspan> 的方程
+
+<tspan font-style="italic">Y</tspan>(<tspan font-style="italic">s</tspan>), split
+= <tspan font-style="italic">Y</tspan>(<tspan font-style="italic">s</tspan>)，拆开
+
+<tspan font-style="italic">y</tspan>(0), <tspan font-style="italic">y</tspan>′(0) go in at 1
+= 第 1 步代入 <tspan font-style="italic">y</tspan>(0), <tspan font-style="italic">y</tspan>′(0)
+
+How do I split \(Y\)?
+= 怎样拆开 \(Y\)？
+
+Simple \(s-r\)
+= 单根 \(s-r\)
+
+**Cover-up**: cover \(s-r\), put \(s=r\) into the rest. (Times \(s-r\), then \(s=r\) kills the other terms)
+= **遮盖法**（cover-up）：遮住 \(s-r\)，其余部分代 \(s=r\)。（两边乘 \(s-r\)，再代 \(s=r\)，其他项都消失）
+
+Repeated \((s-r)^2\)
+= 重根 \((s-r)^2\)
+
+Two terms, \(\frac A{s-r}+\frac B{(s-r)^2}\). Cover-up gives \(B\). For \(A\): times \(s\), then \(s\to\infty\) (left side → 0)
+= 要两项，\(\frac A{s-r}+\frac B{(s-r)^2}\)。遮盖法求出 \(B\)。求 \(A\)：乘 \(s\)，再令 \(s\to\infty\)（左边 → 0）
+
+Quadratic \(s^2+\omega^2\)
+= 二次因子 \(s^2+\omega^2\)
+
+\(\frac{Bs+C}{s^2+\omega^2}\), compare powers of \(s\)
+= \(\frac{Bs+C}{s^2+\omega^2}\)，比较 \(s\) 的同次项
+
+\(\frac1{(s+1)(s+2)}=\frac1{s+1}-\frac1{s+2}\): cover \(s+1\), put \(s=-1\) → \(\frac1{-1+2}=1\)
+= \(\frac1{(s+1)(s+2)}=\frac1{s+1}-\frac1{s+2}\)：遮住 \(s+1\)，代 \(s=-1\) → \(\frac1{-1+2}=1\)
+
+Only \(s^2\) in it? Cover-up with \(u=s^2\): \(\frac1{(s^2+1)(s^2+4)}=\frac13\left(\frac1{s^2+1}-\frac1{s^2+4}\right)\)
+= 只含 \(s^2\)？令 \(u=s^2\) 再遮盖：\(\frac1{(s^2+1)(s^2+4)}=\frac13\left(\frac1{s^2+1}-\frac1{s^2+4}\right)\)
+
+At the end, test one value, such as \(s=0\)
+= 最后代一个值检验，比如 \(s=0\)
+
+Which roots give which answer?
+= 什么根对应什么答案？
+
+Roots
+= 根
+
+In \(Y(s)\)
+= \(Y(s)\) 里
+
+In \(y(t)\)
+= \(y(t)\) 里
+
+Simple \(a\)
+= 单根 \(a\)
+
+Repeated \(a\)
+= 重根 \(a\)
+
+\(\pm ib\), force \(\cos bt\)
+= \(\pm ib\)，外力 \(\cos bt\)
+
+Simple, \(y''+y'-2y=0\), \(y_0=y(0)\), \(y_1=y'(0)\). Cover-up at \(s=1\) and \(s=-2\): \[Y=\frac{sy_0+y_0+y_1}{(s-1)(s+2)}\] \[y=\frac{2y_0+y_1}3e^t+\frac{y_0-y_1}3e^{-2t}\]
+= 单根，\(y''+y'-2y=0\)，\(y_0=y(0)\)，\(y_1=y'(0)\)。在 \(s=1\) 和 \(s=-2\) 用遮盖法：\[Y=\frac{sy_0+y_0+y_1}{(s-1)(s+2)}\] \[y=\frac{2y_0+y_1}3e^t+\frac{y_0-y_1}3e^{-2t}\]
+
+Repeated, \(y''-2y'+y=e^{2t}\), \(y(0)=0\), \(y'(0)=2\). With \(\frac1{(s-1)^2(s-2)}=-\frac1{s-1}-\frac1{(s-1)^2}+\frac1{s-2}\): \[Y=\frac2{(s-1)^2}+\frac1{(s-1)^2(s-2)}\] \[=\frac1{(s-1)^2}-\frac1{s-1}+\frac1{s-2}\] \[y=t\,e^t-e^t+e^{2t}\]
+= 重根，\(y''-2y'+y=e^{2t}\)，\(y(0)=0\)，\(y'(0)=2\)。用 \(\frac1{(s-1)^2(s-2)}=-\frac1{s-1}-\frac1{(s-1)^2}+\frac1{s-2}\)：\[Y=\frac2{(s-1)^2}+\frac1{(s-1)^2(s-2)}\] \[=\frac1{(s-1)^2}-\frac1{s-1}+\frac1{s-2}\] \[y=t\,e^t-e^t+e^{2t}\]
+
+What if the roots are complex?
+= 复根怎么办？
+
+\(y''+2y'+5y=0\), \(y(0)=1\), \(y'(0)=0\)
+= \(y''+2y'+5y=0\)，\(y(0)=1\)，\(y'(0)=0\)
+
+\((s^2+2s+5)Y=s+2\), roots \(-1\pm2i\)
+= \((s^2+2s+5)Y=s+2\)，根是 \(-1\pm2i\)
+
+Complete the square, *and* write the numerator with \(s+1\): \[Y=\frac{(s+1)+1}{(s+1)^2+4}\]
+= 配方，并且把分子也写成 \(s+1\) 的形式：\[Y=\frac{(s+1)+1}{(s+1)^2+4}\]
+
+What is resonance?
+= 什么是共振？
+
+**Resonance**: force at the natural frequency → squared denominator → \(t\sin bt\), grows without bound
+= **共振**（resonance）：外力频率等于固有频率 → 分母出现平方 → \(t\sin bt\)，无限增大
+
+\(y''+y=\cos t\), \(y(0)=1\), \(y'(0)=0\): \[Y=\frac s{s^2+1}+\frac s{(s^2+1)^2}\] \[y=\cos t+\frac t2\sin t\]
+= \(y''+y=\cos t\)，\(y(0)=1\)，\(y'(0)=0\)：\[Y=\frac s{s^2+1}+\frac s{(s^2+1)^2}\] \[y=\cos t+\frac t2\sin t\]
+
+\(\frac1{s^2+4}\) is \(\frac12\sin2t\), not \(\sin2t\): sine needs \(b\) on top
+= \(\frac1{s^2+4}\) 是 \(\frac12\sin2t\)，不是 \(\sin2t\)：正弦的分子要有 \(b\)
+
+\(\mathcal L[-3y']=-3sY+3y(0)\): the sign of \(y(0)\) turns
+= \(\mathcal L[-3y']=-3sY+3y(0)\)：\(y(0)\) 的符号变了
+
+\(\frac{s+2}{s^2+4}\): only split the numerator → \(\cos2t+\sin2t\)
+= \(\frac{s+2}{s^2+4}\)：只要拆分子 → \(\cos2t+\sin2t\)
+
+Transform, solve for \(Y\), split, invert: the denominator of \(Y\) already shows the form of \(y\).
+= 变换、解出 \(Y\)、拆开、逆变换：看 \(Y\) 的分母就知道 \(y\) 的样子。
+
+// ---------- Steps and impulses ----------
+
+Steps and impulses
+= 阶跃和冲激
+
+Lecture 24 · 阶跃与冲激
+= 第 24 讲
+
+How do I write “switched on at \(T\)”?
+= “在 \(T\) 时打开”怎么写？
+
+**Heaviside step function**: \(H(t)=1\) for \(t\gt0\), 0 for \(t\lt0\). So \(H(t-T)\) switches on at \(T\)
+= **单位阶跃函数**（Heaviside step function）：\(t\gt0\) 时 \(H(t)=1\)，\(t\lt0\) 时是 0。所以 \(H(t-T)\) 在 \(T\) 时打开
+
+\(T=0\): \(\frac1s\), the same as for 1, because \(\mathcal L\) sees only \(t\ge0\)
+= \(T=0\)：\(\frac1s\)，和 1 的变换一样，因为 \(\mathcal L\) 只看 \(t\ge0\)
+
+On from 1 to 2 only: \(H(t-1)-H(t-2)\)
+= 只在 1 到 2 之间打开：\(H(t-1)-H(t-2)\)
+
+What does \(e^{-sT}\) mean?
+= \(e^{-sT}\) 是什么意思？
+
+Delay by \(T\), and nothing before (\(T\ge0\)):
+= 推迟 \(T\)，之前是 0（\(T\ge0\)）：
+
+**Time shift**: \(\mathcal L[f(t-T)\,H(t-T)]=e^{-sT}F(s)\)
+= **时移**（time shift）：\(\mathcal L[f(t-T)\,H(t-T)]=e^{-sT}F(s)\)
+
+Proof: integral starts at \(T\), put \(u=t-T\) → \(e^{-st}=e^{-sT}e^{-su}\)
+= 证明：积分从 \(T\) 开始，令 \(u=t-T\) → \(e^{-st}=e^{-sT}e^{-su}\)
+
+Backwards:
+= 反过来用：
+
+Leave out \(e^{-sT}\), invert the rest: \(f(t)\)
+= 先不管 \(e^{-sT}\)，把其余部分逆变换：\(f(t)\)
+
+\(t\to t-T\), times \(H(t-T)\)
+= \(t\to t-T\)，再乘 \(H(t-T)\)
+
+\(\frac1{s^2+1}\to\sin t\), so \(\sin(t-2)\,H(t-2)\)
+= \(\frac1{s^2+1}\to\sin t\)，所以是 \(\sin(t-2)\,H(t-2)\)
+
+\(f\) not shifted? Rewrite it first: \(t\,H(t-3)=(t-3)H(t-3)+3H(t-3)\) → \(e^{-3s}\left(\frac1{s^2}+\frac3s\right)\)
+= \(f\) 没有平移？先改写：\(t\,H(t-3)=(t-3)H(t-3)+3H(t-3)\) → \(e^{-3s}\left(\frac1{s^2}+\frac3s\right)\)
+
+A constant force from \(t=1\) on?
+= 从 \(t=1\) 起加恒力？
+
+First piece, initial values: \(y(0)\cos\omega t+\frac{y'(0)}\omega\sin\omega t\)
+= 第一部分，来自初值：\(y(0)\cos\omega t+\frac{y'(0)}\omega\sin\omega t\)
+
+Second, the force: \(\frac1{\omega^2}(1-\cos\omega t)\), then delay by 1: \[\frac1{\omega^2}\left[1-\cos\omega(t-1)\right]H(t-1)\]
+= 第二部分，来自外力：\(\frac1{\omega^2}(1-\cos\omega t)\)，再推迟 1：\[\frac1{\omega^2}\left[1-\cos\omega(t-1)\right]H(t-1)\]
+
+From rest: swings between 0 and \(2/\omega^2\), around the new rest position \(1/\omega^2\)
+= 从静止开始：在 0 和 \(2/\omega^2\) 之间，绕新的平衡位置 \(1/\omega^2\) 振动
+
+Starts smoothly: a finite force changes only the acceleration at once → bracket 0 at \(t=1\) (lecture notes: \(+\cos\), a typo)
+= 平滑地开始：有限的力只能让加速度突变 → \(t=1\) 时方括号是 0（讲义写 \(+\cos\)，是笔误）
+
+Force
+= 外力
+
+What is \(\delta(t-t_0)\)?
+= \(\delta(t-t_0)\) 是什么？
+
+\(H'=\delta\): a jump of 1 → a spike of area 1
+= \(H'=\delta\)：跳 1 → 面积为 1 的尖峰
+
+As a force: an **impulse**, a kick of total size 1, all at \(t_0\). \(m\,\delta\): size \(m\)
+= 作为外力：**冲激**（impulse），总量为 1 的一次冲击，全在 \(t_0\) 那一瞬间。\(m\,\delta\)：强度是 \(m\)
+
+\(\int_a^bf(t)\,\delta(t-t_0)\,dt=f(t_0)\) if \(a\lt t_0\lt b\), 0 if \(t_0\notin[a,b]\)
+= \(\int_a^bf(t)\,\delta(t-t_0)\,dt=f(t_0)\)，如果 \(a\lt t_0\lt b\)；\(t_0\notin[a,b]\) 时为 0
+
+With \(f=e^{-st}\): \(\mathcal L[\delta(t-t_0)]=e^{-st_0}\) for \(t_0\gt0\)
+= 取 \(f=e^{-st}\)：\(\mathcal L[\delta(t-t_0)]=e^{-st_0}\)，\(t_0\gt0\)
+
+\(\int_0^\infty e^{-2t}\delta(t-3)\,dt=e^{-6}\), but \(\int_0^\infty t\,\delta(t+1)\,dt=0\): spike at \(-1\)
+= \(\int_0^\infty e^{-2t}\delta(t-3)\,dt=e^{-6}\)，但 \(\int_0^\infty t\,\delta(t+1)\,dt=0\)：尖峰在 \(-1\)
+
+How does a system answer a kick?
+= 系统受到冲击会怎样？
+
+**Impulse response**: at rest, then one unit kick at \(t_0\)
+= **冲激响应**（impulse response）：原来静止，在 \(t_0\) 受一次单位冲击
+
+2nd order: position unchanged (\(\sin0=0\)), velocity jumps by 1 (\(\cos0=1\), a corner), then free motion
+= 二阶：位置不变（\(\sin0=0\)），速度跳 1（\(\cos0=1\)，出现折角），之后自由运动
+
+Undamped
+= 无阻尼
+
+Damped
+= 有阻尼
+
+A kick that stops the motion
+= 让运动停下来的一次冲击
+
+\(y''+y=\delta(t-\pi)\), \(y(0)=0\), \(y'(0)=1\) → \(y=\sin t+\sin(t-\pi)H(t-\pi)\)
+= \(y''+y=\delta(t-\pi)\)，\(y(0)=0\)，\(y'(0)=1\) → \(y=\sin t+\sin(t-\pi)H(t-\pi)\)
+
+\(\sin(t-\pi)=-\sin t\) → piecewise: \(\sin t\) before \(\pi\), 0 after
+= \(\sin(t-\pi)=-\sin t\) → 分段写：\(\pi\) 之前是 \(\sin t\)，之后是 0
+
+At \(\pi\): \(y=0\), \(y'=-1\), the kick adds 1 → at rest for good
+= 在 \(\pi\)：\(y=0\)，\(y'=-1\)，冲击加 1 → 从此静止
+
+Kick +1
+= 冲击 +1
+
+Without kick
+= 没有冲击
+
+What jumps, what stays continuous?
+= 什么会跳，什么连续？
+
+Jumps
+= 跳变
+
+Continuous
+= 连续
+
+Step, 2nd order
+= 阶跃，二阶
+
+Step, 1st order
+= 阶跃，一阶
+
+Impulse, 2nd order
+= 冲激，二阶
+
+\(y'\) by 1
+= \(y'\) 跳 1
+
+Impulse, 1st order
+= 冲激，一阶
+
+\(y\) by 1
+= \(y\) 跳 1
+
+Kick of size \(m\) → jump by \(m\)
+= 冲击强度为 \(m\) → 跳 \(m\)
+
+\(y''+3y'+2y=H(t-1)\), from rest
+= \(y''+3y'+2y=H(t-1)\)，从静止开始
+
+Check: at \(t=1\) bracket and slope are 0. Later \(y\to\frac12\), where \(2y=1\)
+= 检查：\(t=1\) 时方括号和斜率都是 0。以后 \(y\to\frac12\)，即 \(2y=1\)
+
+And any other force?
+= 其他任何外力呢？
+
+Sifting: spike at \(s=t\). So \(f\) = kicks at every time \(s\), strength \(f(s)\). Linear → add the responses (section 4)
+= 筛选：尖峰在 \(s=t\)。所以 \(f\) = 每个时刻 \(s\) 都有一次冲击，强度 \(f(s)\)。方程是线性的 → 把响应加起来（第 4 节）
+
+Without \(H(t-T)\) the system would move before the force comes. The lecture notes leave it out
+= 没有 \(H(t-T)\)，外力还没来系统就动了。讲义里省略了它
+
+\(\mathcal L[t\,H(t-3)]\) is not \(e^{-3s}/s^2\)
+= \(\mathcal L[t\,H(t-3)]\) 不是 \(e^{-3s}/s^2\)
+
+Initial values not 0 → their own terms, without \(H\)
+= 初值不是 0 → 有自己的项，不乘 \(H\)
+
+A factor \(e^{-sT}\) is a delay. A step bends the motion smoothly, a kick makes the velocity jump.
+= 因子 \(e^{-sT}\) 表示推迟。阶跃让运动平滑地改变，冲击让速度跳变。
+
+// ---------- Green's functions ----------
+
+Green's functions
+= 格林函数
+
+Lecture 25 · 格林函数
+= 第 25 讲
+
+What does a periodic \(f\) transform into?
+= 周期函数 \(f\) 的变换是什么？
+
+Shift by one period \(2\pi\): \(f\) stays the same, the shift rule gives a factor → \(\hat f(s)=e^{2\pi is}\hat f(s)\)
+= 平移一个周期 \(2\pi\)：\(f\) 不变，而平移规则多出一个因子 → \(\hat f(s)=e^{2\pi is}\hat f(s)\)
+
+So \(\hat f=0\), unless \(e^{2\pi is}=1\): \(s=n\), a whole number
+= 所以 \(\hat f=0\)，除非 \(e^{2\pi is}=1\)：\(s=n\)，整数
+
+There, infinitely many periods add \(2\pi c_n\) each → spike (\(c_n\): complex Fourier coefficients)
+= 在那里，无穷多个周期各贡献 \(2\pi c_n\) → 尖峰（\(c_n\)：复傅里叶系数）
+
+From \(\widehat{e^{iax}}=2\pi\delta(s-a)\): \(\widehat{\cos x}=\pi\delta(s-1)+\pi\delta(s+1)\), \(\widehat{\sin x}=-i\pi\delta(s-1)+i\pi\delta(s+1)\)
+= 由 \(\widehat{e^{iax}}=2\pi\delta(s-a)\)：\(\widehat{\cos x}=\pi\delta(s-1)+\pi\delta(s+1)\)，\(\widehat{\sin x}=-i\pi\delta(s-1)+i\pi\delta(s+1)\)
+
+So Fourier series = Fourier transform of a periodic function
+= 所以傅里叶级数 = 周期函数的傅里叶变换
+
+What is a Green's function?
+= 什么是格林函数？
+
+Write the ODE as \(L(y)=f\), with \(D=\frac d{dt}\): \(y''+3y'+2y\) has \(L=D^2+3D+2\)
+= 把 ODE 写成 \(L(y)=f\)，\(D=\frac d{dt}\)：\(y''+3y'+2y\) 就是 \(L=D^2+3D+2\)
+
+**Green's function** \(G(t,s)\): solves \(L(y)=\delta(t-s)\) with \(y(0)=y'(0)=0\)
+= **格林函数**（Green's function）\(G(t,s)\)：\(L(y)=\delta(t-s)\) 在 \(y(0)=y'(0)=0\) 时的解
+
+In words: impulse response at time \(t\) to a kick at time \(s\)
+= 就是说：在时刻 \(s\) 冲击一次，时刻 \(t\) 的冲激响应
+
+Why does it solve every force?
+= 为什么有了它，什么外力都能解？
+
+\(G(t,s)\) solves \(L(y)=\delta(t-s)\)
+= \(G(t,s)\) 是 \(L(y)=\delta(t-s)\) 的解
+
+\(L\) linear → \(G(t,s)f(s)\) solves \(L(y)=f(s)\,\delta(t-s)\)
+= \(L\) 是线性的 → \(G(t,s)f(s)\) 是 \(L(y)=f(s)\,\delta(t-s)\) 的解
+
+Add up over all \(s\): right side is \(\int f(s)\,\delta(t-s)\,ds=f(t)\)
+= 对所有 \(s\) 相加：右边是 \(\int f(s)\,\delta(t-s)\,ds=f(t)\)
+
+From rest: \(y_p(t)=\int_0^tG(t,s)\,f(s)\,ds\)
+= 从静止开始：\(y_p(t)=\int_0^tG(t,s)\,f(s)\,ds\)
+
+Ends at \(t\): later kicks have no effect yet, \(H(t-s)=0\) (lecture notes: up to \(\infty\), without \(H\))
+= 积到 \(t\) 为止：更晚的冲击还没有作用，\(H(t-s)=0\)（讲义积到 \(\infty\)，没写 \(H\)）
+
+Drawn: \(f=1\) on \([0,2]\) as 4 kicks of 0.5. More and smaller kicks → exact solution
+= 图：\([0,2]\) 上的 \(f=1\) 换成 4 次 0.5 的冲击。冲击越多越小 → 越接近精确解
+
+Sum
+= 总和
+
+4 kicks
+= 4 次冲击
+
+How do I find \(G\)?
+= 怎样求 \(G\)？
+
+Constant coefficients → same curve, only delayed: \(G(t,s)=g(t-s)\) for \(t\gt s\)
+= 常系数 → 同一条曲线，只是推迟：\(t\gt s\) 时 \(G(t,s)=g(t-s)\)
+
+\(g\): kick at 0, so \(p(s)Y=1\) with the characteristic polynomial \(p\) → \(\mathcal L[g]=\frac1{p(s)}\)
+= \(g\)：在 0 时冲击，所以 \(p(s)Y=1\)，\(p\) 是特征多项式 → \(\mathcal L[g]=\frac1{p(s)}\)
+
+\(y_p\) is then a **convolution**
+= 这时 \(y_p\) 是**卷积**（convolution）
+
+Fits Laplace: from rest \(p(s)Y=F\), so \(Y=\frac1{p(s)}F\)
+= 和拉普拉斯方法一致：从静止开始 \(p(s)Y=F\)，所以 \(Y=\frac1{p(s)}F\)
+
+2nd order, any coefficients: variation of parameters has the form \(\int(\cdots)f(s)\,ds\). The bracket is \(G\), for \(t\gt s\):
+= 二阶，系数任意：参数变易法的公式就是 \(\int(\cdots)f(s)\,ds\)。括号里就是 \(G\)，\(t\gt s\)：
+
+\(y_1,y_2\): homogeneous solutions. Wronskian \(W=y_1y_2'-y_2y_1'\)
+= \(y_1,y_2\)：齐次解。朗斯基行列式 \(W=y_1y_2'-y_2y_1'\)
+
+\(\cos\omega t\), \(\sin\omega t\): \(W=\omega\) → \(\frac1\omega\sin\left(\omega(t-s)\right)\), as with Laplace
+= \(\cos\omega t\)，\(\sin\omega t\)：\(W=\omega\) → \(\frac1\omega\sin\left(\omega(t-s)\right)\)，和拉普拉斯方法一样
+
+Find \(g\), write \(y=\int_0^tg(t-s)f(s)\,ds\)
+= 求出 \(g\)，写成 \(y=\int_0^tg(t-s)f(s)\,ds\)
+
+Pull factors with only \(t\) out, integrate over \(s\)
+= 把只含 \(t\) 的因子提出来，对 \(s\) 积分
+
+Check with \(\mathcal L\): product of the transforms. \(1*1=t\), as \(\frac1s\cdot\frac1s=\frac1{s^2}\)
+= 用 \(\mathcal L\) 检查：变换相乘。\(1*1=t\)，因为 \(\frac1s\cdot\frac1s=\frac1{s^2}\)
+
+\(\frac d{ds}\cos(t-s)=\sin(t-s)\), no minus. So by parts \(\int_0^t\sin(t-s)\,s\,ds=t-\sin t\), which solves \(y''+y=t\)
+= \(\frac d{ds}\cos(t-s)=\sin(t-s)\)，没有负号。于是分部积分 \(\int_0^t\sin(t-s)\,s\,ds=t-\sin t\)，就是 \(y''+y=t\) 的解
+
+\(y''+3y'+2y=e^{-t}\), from rest
+= \(y''+3y'+2y=e^{-t}\)，从静止开始
+
+Convolve with \(g=e^{-t}-e^{-2t}\): \[\begin{aligned}y&=\int_0^t\left[e^{-(t-s)}-e^{-2(t-s)}\right]e^{-s}\,ds\\&=e^{-t}\int_0^tds-e^{-2t}\int_0^te^s\,ds\\&=t\,e^{-t}-e^{-t}+e^{-2t}\end{aligned}\]
+= 和 \(g=e^{-t}-e^{-2t}\) 作卷积：\[\begin{aligned}y&=\int_0^t\left[e^{-(t-s)}-e^{-2(t-s)}\right]e^{-s}\,ds\\&=e^{-t}\int_0^tds-e^{-2t}\int_0^te^s\,ds\\&=t\,e^{-t}-e^{-t}+e^{-2t}\end{aligned}\]
+
+\(t\,e^{-t}\) appears: the force matches a homogeneous solution
+= 出现 \(t\,e^{-t}\)：外力和齐次解重合
+
+A force that ends
+= 中途停止的外力
+
+Force 1 on \([0,2]\), then 0 → integrate only to \(\min(t,2)\)
+= \([0,2]\) 上外力为 1，之后为 0 → 只积到 \(\min(t,2)\)
+
+\(y''+y=f\), \(g=\sin t\), from rest: \[y=\begin{cases}1-\cos t&t\le2\\\cos(t-2)-\cos t&t\ge2\end{cases}\]
+= \(y''+y=f\)，\(g=\sin t\)，从静止开始：\[y=\begin{cases}1-\cos t&t\le2\\\cos(t-2)-\cos t&t\ge2\end{cases}\]
+
+Afterwards free: \(2\sin1\,\sin(t-1)\), amplitude 1.68
+= 之后自由振动：\(2\sin1\,\sin(t-1)\)，振幅 1.68
+
+Not from rest? Linear → homogeneous solution carries the initial values, the integral carries the force
+= 一开始不静止？方程是线性的 → 齐次解负责初值，积分负责外力
+
+\(y''+\omega^2y=f\), \(y(0)=a\), \(y'(0)=b\):
+= \(y''+\omega^2y=f\)，\(y(0)=a\)，\(y'(0)=b\)：
+
+Does it work for PDEs?
+= PDE 也行吗？
+
+Yes. **Fundamental solution**: start from \(\delta\), then add up
+= 可以。**基本解**（fundamental solution）：初始条件取 \(\delta\)，再叠加
+
+Heat
+= 热方程
+
+\(\displaystyle G(x,t)=\frac1{\sqrt{4\pi\alpha^2t}}\,e^{-x^2/4\alpha^2t}\) for \(u_t=\alpha^2u_{xx}\), \(\alpha^2\): diffusivity
+= \(\displaystyle G(x,t)=\frac1{\sqrt{4\pi\alpha^2t}}\,e^{-x^2/4\alpha^2t}\)，对应 \(u_t=\alpha^2u_{xx}\)，\(\alpha^2\)：热扩散率
+
+Start \(u(x,0)=f(x)\)
+= 初始 \(u(x,0)=f(x)\)
+
+Wave, \(u_t=0\) at first
+= 波动，开始时 \(u_t=0\)
+
+\(\frac12\left[\delta(x-vt)+\delta(x+vt)\right]\), \(v\): wave speed (d'Alembert)
+= \(\frac12\left[\delta(x-vt)+\delta(x+vt)\right]\)，\(v\)：波速（达朗贝尔公式）
+
+Laplace's equation
+= 拉普拉斯方程
+
+Poisson kernel
+= 泊松核
+
+\(G\) of heat has area 1 → uniform start \(f=1\) stays \(u=1\)
+= 热方程的 \(G\) 面积为 1 → 均匀的初始温度 \(f=1\) 保持 \(u=1\)
+
+Heat: spreads
+= 热：散开
+
+Wave: splits
+= 波：分成两半
+
+What is \(G\) in linear algebra?
+= 在线性代数里 \(G\) 是什么？
+
+\(A\mathbf x=\mathbf b\) → \(x_i=\sum_j(A^{-1})_{ij}\,b_j\). In the same way \(L(y)=f\) → \(y(t)=\int G(t,s)f(s)\,ds\)
+= \(A\mathbf x=\mathbf b\) → \(x_i=\sum_j(A^{-1})_{ij}\,b_j\)。同样 \(L(y)=f\) → \(y(t)=\int G(t,s)f(s)\,ds\)
+
+So \(L^{-1}\) is an integral, \(G(t,s)\) its entry in row \(t\), column \(s\)
+= 所以 \(L^{-1}\) 是一个积分，\(G(t,s)\) 是它第 \(t\) 行、第 \(s\) 列的元素
+
+In \(G(t,s)\), \(s\) is the time of the kick, not the Laplace variable
+= \(G(t,s)\) 里的 \(s\) 是冲击的时刻，不是拉普拉斯变量
+
+\(t-s\) goes into one factor only: \(g(t-s)f(s)\) or \(g(s)f(t-s)\)
+= \(t-s\) 只放进一个因子：\(g(t-s)f(s)\) 或 \(g(s)f(t-s)\)
+
+This convolution runs from 0 to \(t\), the Fourier one from \(-\infty\) to \(\infty\)
+= 这里的卷积从 0 积到 \(t\)，傅里叶的从 \(-\infty\) 到 \(\infty\)
+
+Know the response to one kick, add it up over the force, and you have every solution.
+= 知道对一次冲击的响应，按外力叠加起来，就得到所有的解。

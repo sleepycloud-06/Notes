@@ -1,0 +1,1152 @@
+// The Chinese of phys-142/notebook-unit5-currents-and-circuits.html: a text of the note, and below it its Chinese. See AGENTS.md, “English and Chinese”.
+
+Phys 142 · Notebook · Purcell chapter 4
+= Phys 142 · 手写笔记 · Purcell 第 4 章
+
+Unit 5: Currents and Circuits
+= 第 5 单元：电流和电路
+
+A battery keeps a field in the wire, the field makes charge drift, and collisions keep the drift steady: Ohm's law. Charge conservation and one potential at every point then solve any circuit, also one with a capacitor.
+= 电池让导线里一直有场，场使电荷漂移，碰撞使漂移保持稳定：这就是欧姆定律。再加上电荷守恒，以及每一点只有一个电势，就能解任何电路，包括带电容器的电路。
+
+Part 1 · Purcell 4.1–4.5
+= 第 1 部分 · Purcell 4.1–4.5
+
+Charge in motion
+= 运动的电荷
+
+// ---------- Current and current density ----------
+
+Current and current density
+= 电流和电流密度
+
+Purcell 4.1–4.2 · how much charge moves, and which way
+= Purcell 4.1–4.2 · 有多少电荷在动，往哪边动
+
+What is a current?
+= 什么是电流？
+
+\(I=\frac{dQ}{dt}\), and \(1\,\mathrm{A}=1\,\mathrm{C/s}\)
+= \(I=\frac{dQ}{dt}\)，\(1\,\mathrm{A}=1\,\mathrm{C/s}\)
+
+**Current** \(I\): charge that passes a mark per second. Unit: **ampere** (A)
+= **电流**（current）\(I\)：每秒通过某个截面的电荷。单位：**安培**（ampere，A）
+
+Arrow = the way + would go. Minus to the left also makes the right side more positive → same \(I\)
+= 箭头 = 正电荷会走的方向。负电荷向左走，也使右边更正 → 同样的 \(I\)
+
+Metal: electrons move, *against* the arrow
+= 金属：动的是电子，逆着箭头
+
+Only net charge counts: flowing water carries as much + as − → \(I=0\)
+= 只算净电荷：流动的水带着一样多的 + 和 − → \(I=0\)
+
+Electron: 1.60 × 10^-19 C → 1 A = 6.2 × 10^18 electrons per second
+= 电子：1.60 × 10^-19 C → 1 A = 每秒 6.2 × 10^18 个电子
+
+both make the right side more positive
+= 两者都使右边变得更正
+
+Charge on a circle
+= 沿圆周转动的电荷
+
+\(Q\) passes once per turn: \(I=Q\omega/2\pi\), for any radius (\(\omega\): angular speed). Electron in hydrogen: about 1 mA
+= 每转一圈 \(Q\) 通过一次：\(I=Q\omega/2\pi\)，与半径无关（\(\omega\)：角速度）。氢原子里的电子：约 1 mA
+
+How much flows at each point?
+= 每一点流过多少？
+
+\(n\): carriers per volume (m^-3). \(q\): charge of each. \(\mathbf{u}\): their *average* velocity, random parts cancel
+= \(n\)：单位体积的载流子数（m^-3）。\(q\)：每个的电荷。\(\mathbf{u}\)：它们的平均速度，杂乱的部分抵消
+
+Through a small frame (area vector \(\mathbf{a}\)) in \(\Delta t\): all carriers in the slanted box of length \(u\,\Delta t\)
+= 在 \(\Delta t\) 内穿过小框（面积矢量 \(\mathbf{a}\)）的：长 \(u\,\Delta t\) 的斜盒子里的全部载流子
+
+Volume of the box: \(\mathbf{a}\cdot\mathbf{u}\,\Delta t\)
+= 盒子的体积：\(\mathbf{a}\cdot\mathbf{u}\,\Delta t\)
+
+Times \(nq\), divided by \(\Delta t\): \(I=nq\,\mathbf{u}\cdot\mathbf{a}\)
+= 乘 \(nq\)，除以 \(\Delta t\)：\(I=nq\,\mathbf{u}\cdot\mathbf{a}\)
+
+**Current density** \(\mathbf{J}=nq\mathbf{u}\): current per area straight across the flow. Negative carriers: \(\mathbf{J}\) against \(\mathbf{u}\)
+= **电流密度**（current density）\(\mathbf{J}=nq\mathbf{u}\)：垂直于流动方向的单位面积上的电流。负载流子：\(\mathbf{J}\) 与 \(\mathbf{u}\) 相反
+
+frame
+= 框
+
+\(\mathbf{J}=\sum_kn_kq_k\mathbf{u}_k\) in A/m^2, and \(I=\int_S\mathbf{J}\cdot d\mathbf{A}\)
+= \(\mathbf{J}=\sum_kn_kq_k\mathbf{u}_k\)，单位 A/m^2；\(I=\int_S\mathbf{J}\cdot d\mathbf{A}\)
+
+Do plus and minus ions cancel?
+= 正负离子会抵消吗？
+
+No, they add: opposite charge *and* opposite velocity, \((-e)(-u)=+eu\)
+= 不会，是相加：电荷相反，速度也相反，\((-e)(-u)=+eu\)
+
+Salt water, 0.5 mol/L
+= 盐水，0.5 mol/L
+
+\(n={3.0\times10^{26}}\,\mathrm{m^{-3}}\) of each ion. {Na+} 5 μm/s to the right, {Cl-} 8 μm/s to the left
+= 每种离子 \(n={3.0\times10^{26}}\,\mathrm{m^{-3}}\)。{Na+} 向右 5 μm/s，{Cl-} 向左 8 μm/s
+
+\(J=ne(u_++u_-)=({4.8\times10^{7}})({13\times10^{-6}})=620\,\mathrm{A/m^2}\), to the right. Through 1 cm^2: 0.062 A
+= \(J=ne(u_++u_-)=({4.8\times10^{7}})({13\times10^{-6}})=620\,\mathrm{A/m^2}\)，向右。穿过 1 cm^2：0.062 A
+
+Different directions → add \(nq\mathbf{u}\) of each kind as vectors
+= 方向不同 → 把每一种的 \(nq\mathbf{u}\) 按矢量相加
+
+What does charge conservation tell me?
+= 电荷守恒说明什么？
+
+Per second, flow out = loss inside (\(\rho\): charge density, C/m^3): \[\oint_S\mathbf{J}\cdot d\mathbf{A}=-\frac{d}{dt}\int_V\rho\,dV\]
+= 每秒流出的 = 里面减少的（\(\rho\)：电荷密度，C/m^3）：\[\oint_S\mathbf{J}\cdot d\mathbf{A}=-\frac{d}{dt}\int_V\rho\,dV\]
+
+Gauss's theorem: left side \(=\int\nabla\cdot\mathbf{J}\,dV\)
+= 高斯定理：左边 \(=\int\nabla\cdot\mathbf{J}\,dV\)
+
+True for every region → equal at every point: **continuity equation**
+= 对每个区域都成立 → 每一点都相等：**连续性方程**（continuity equation）
+
+current out
+= 流出的电流
+
+charge inside
+= 里面的电荷
+
+goes down
+= 减少
+
+closed surface
+= 闭合面
+
+\(\nabla\cdot\mathbf{J}=-\frac{\partial\rho}{\partial t}\); steady current: \(\nabla\cdot\mathbf{J}=0\)
+= \(\nabla\cdot\mathbf{J}=-\frac{\partial\rho}{\partial t}\)；稳恒电流：\(\nabla\cdot\mathbf{J}=0\)
+
+**Steady**: nothing changes with time → no charge piles up → same \(I\) all along a wire
+= **稳恒的**（steady）：什么都不随时间变化 → 没有电荷堆积 → 整条导线上 \(I\) 相同
+
+Electrons speed up in a vacuum tube
+= 真空管里电子加速
+
+Steady → \(J=\rho u\) the same everywhere → dense where slow. \(u\propto\sqrt V\) → at 25 V half the speed of 100 V, twice the density
+= 稳恒 → \(J=\rho u\) 处处相同 → 慢的地方密。\(u\propto\sqrt V\) → 25 V 处速度是 100 V 处的一半，密度是两倍
+
+Ball whose charge fades, \(\rho=\rho_0e^{-t/\tau}\)
+= 电荷衰减的球，\(\rho=\rho_0e^{-t/\tau}\)
+
+Sphere of radius \(r\) loses \(q/\tau\) per second → \(J=q/4\pi r^2\tau=\rho r/3\tau\). Check: \(\nabla\cdot\mathbf{J}=\rho/\tau=-\partial\rho/\partial t\)
+= 半径 \(r\) 的球每秒失去 \(q/\tau\) → \(J=q/4\pi r^2\tau=\rho r/3\tau\)。检验：\(\nabla\cdot\mathbf{J}=\rho/\tau=-\partial\rho/\partial t\)
+
+Don't mix up
+= 别弄混
+
+A lamp uses up energy, not current: as much charge comes out as goes in
+= 灯消耗的是能量，不是电流：进去多少电荷，就出来多少
+
+Large current ≠ fast charges: in \(J=nqu\), a metal has a huge \(n\) and a tiny \(u\)
+= 电流大 ≠ 电荷快：\(J=nqu\) 里，金属的 \(n\) 极大，\(u\) 极小
+
+\(\nabla\cdot\mathbf{J}=0\) only if steady. On the plates of a charging capacitor, charge does pile up
+= \(\nabla\cdot\mathbf{J}=0\) 只在稳恒时成立。电容器充电时，极板上确实有电荷堆积
+
+1 mm^2 = 10^-6 m^2, not 10^-3
+= 1 mm^2 = 10^-6 m^2，不是 10^-3
+
+\(\mathbf{J}=nq\mathbf{u}\) says how much charge flows and which way. None gets lost on the way.
+= \(\mathbf{J}=nq\mathbf{u}\) 说明多少电荷在流、往哪边流。一路上一点也不会丢。
+
+// ---------- Ohm's law and resistance ----------
+
+Ohm's law and resistance
+= 欧姆定律和电阻
+
+Purcell 4.3 · from a material to a piece of wire
+= Purcell 4.3 · 从一种材料到一段导线
+
+Why is there a field in a wire?
+= 导线里为什么有场？
+
+Metal cut off: charge piles up at the ends → \(\mathbf{E}=0\) inside, almost at once
+= 孤立的金属：电荷堆积在两端 → 里面几乎立刻 \(\mathbf{E}=0\)
+
+Battery: takes electrons out at one end, feeds them in at the other → no pile → field and current stay
+= 接上电池：从一端取走电子，从另一端送进来 → 不堆积 → 场和电流都保持
+
+cut off: at rest
+= 断开：静止
+
+fed by a battery: a current
+= 由电池供电：有电流
+
+What does Ohm's law say?
+= 欧姆定律说什么？
+
+\(\mathbf{J}=\sigma\mathbf{E}\), or \(\mathbf{E}=\rho\,\mathbf{J}\) with \(\rho=1/\sigma\)
+= \(\mathbf{J}=\sigma\mathbf{E}\)，或 \(\mathbf{E}=\rho\,\mathbf{J}\)，其中 \(\rho=1/\sigma\)
+
+\(\sigma\): **conductivity**, (Ω·m)^-1. \(\rho\): **resistivity**, Ω·m (no longer charge densities!)
+= \(\sigma\)：**电导率**（conductivity），(Ω·m)^-1。\(\rho\)：**电阻率**（resistivity），Ω·m（不再是电荷密度！）
+
+**Ohm's law**: twice the field, twice the current. Describes most materials, but is no basic law like Gauss's
+= **欧姆定律**（Ohm's law）：场加倍，电流加倍。描述大多数材料，但不是高斯定律那样的基本定律
+
+Material
+= 材料
+
+\(\rho\) in Ω·m
+= \(\rho\)，单位 Ω·m
+
+Copper
+= 铜
+
+1.56 × 10^-8 (0 °C), 2.24 × 10^-8 (100 °C)
+= 1.56 × 10^-8（0 °C），2.24 × 10^-8（100 °C）
+
+Seawater
+= 海水
+
+Germanium
+= 锗
+
+2 (0 °C)
+= 2（0 °C）
+
+Pure water
+= 纯水
+
+2.5 × 10^5 (18 °C), 10^13 times copper. Good insulators: higher still
+= 2.5 × 10^5（18 °C），铜的 10^13 倍。好的绝缘体还要高
+
+How does \(V=IR\) follow?
+= 怎样得到 \(V=IR\)？
+
+Current spreads evenly over the cross-section \(A\): \(J=I/A\)
+= 电流在截面 \(A\) 上均匀分布：\(J=I/A\)
+
+Voltage drops evenly along the length \(L\): \(E=V/L\)
+= 电压沿长度 \(L\) 均匀下降：\(E=V/L\)
+
+\(E=\rho J\) → \(V/L=\rho\,I/A\). Solve for \(V\)
+= \(E=\rho J\) → \(V/L=\rho\,I/A\)。解出 \(V\)
+
+\(V=IR\) with \(R=\frac{\rho L}{A}\)
+= \(V=IR\)，其中 \(R=\frac{\rho L}{A}\)
+
+**Resistance** \(R\), in **ohms**: 1 Ω = 1 V/A. Bends do not matter: no current leaks into the air
+= **电阻**（resistance）\(R\)，单位**欧姆**（ohm）：1 Ω = 1 V/A。弯曲不影响：没有电流漏进空气
+
+Same volume, new shape
+= 体积不变，形状改变
+
+Stretched by 10%: \(L\) ×1.10, \(A\) ÷1.10 → \(R\propto L^2\) → +21%. Strain gauge: measures a stretch this way
+= 拉长 10%：\(L\) ×1.10，\(A\) ÷1.10 → \(R\propto L^2\) → +21%。应变片就这样测量伸长
+
+Drawn to twice the diameter: \(A\) ×4, \(L\) ÷4 → \(R\) ÷16
+= 直径变成两倍：\(A\) ×4，\(L\) ÷4 → \(R\) ÷16
+
+How strong is the field in a wire?
+= 导线里的场有多强？
+
+Copper, 10 m, 1 mm^2: 0.17 Ω. 10 A need only 0.17 V/m → a wire is nearly one potential
+= 铜线，10 m，1 mm^2：0.17 Ω。10 A 只需要 0.17 V/m → 导线几乎处处等势
+
+And if the current spreads out?
+= 电流散开时怎么办？
+
+Slice across the flow, so thin that each slice is a short wire: \(dR=\rho\,dr/\text{area}\)
+= 垂直于电流切片，薄到每片都是一段短导线：\(dR=\rho\,dr/\text{面积}\)
+
+Same current through all slices → resistances add. Sphere, area \(4\pi r^2\): \[R=\int_a^b\frac{\rho\,dr}{4\pi r^2}=\frac{\rho}{4\pi}\left(\frac1a-\frac1b\right)\]
+= 同一电流依次穿过所有薄片 → 电阻相加。球，面积 \(4\pi r^2\)：\[R=\int_a^b\frac{\rho\,dr}{4\pi r^2}=\frac{\rho}{4\pi}\left(\frac1a-\frac1b\right)\]
+
+Outer sphere far away, \(b\to\infty\): \(R=\rho/4\pi a\)
+= 外球很远，\(b\to\infty\)：\(R=\rho/4\pi a\)
+
+one slice:
+= 一片：
+
+area 4π<tspan font-style="italic">r</tspan><tspan dy="-0.44em" font-size="75%">2</tspan>
+= 面积 4π<tspan font-style="italic">r</tspan><tspan dy="-0.44em" font-size="75%">2</tspan>
+
+thickness <tspan font-style="italic">dr</tspan>
+= 厚度 <tspan font-style="italic">dr</tspan>
+
+outer sphere,
+= 外球面，
+
+radius <tspan font-style="italic">b</tspan>
+= 半径 <tspan font-style="italic">b</tspan>
+
+Ball of radius 10 cm in the sea
+= 海里半径 10 cm 的球
+
+\(R=0.25/(4\pi\cdot0.10)=0.20\,\Omega\) for the whole ocean, half of it in the first 10 cm → the sea can be the second wire of a cable
+= 整个海洋 \(R=0.25/(4\pi\cdot0.10)=0.20\,\Omega\)，一半在最近的 10 cm 里 → 海可以当电缆的第二根导线
+
+Leaky cable
+= 漏电的电缆
+
+\(R=(\rho/2\pi\ell)\ln(b/a)\): from the wire (radius \(a\)) out to the tube (\(b\)), area \(2\pi r\ell\) → longer cable \(\ell\) = wider path → smaller \(R\)
+= \(R=(\rho/2\pi\ell)\ln(b/a)\)：从内导线（半径 \(a\)）流到外管（\(b\)），面积 \(2\pi r\ell\) → 电缆 \(\ell\) 越长 = 通路越宽 → \(R\) 越小
+
+Slim cone
+= 细长圆锥
+
+\(R=\rho h/\pi ab\) (length \(h\), end radii \(a\), \(b\)). It has to widen slowly
+= \(R=\rho h/\pi ab\)（长 \(h\)，两端半径 \(a\)、\(b\)）。必须慢慢变宽
+
+What sits where two conductors meet?
+= 两种导体的接头处有什么？
+
+Current from 1 into 2, steady → same \(J\) → poorer conductor needs the stronger field, \(E=\rho J\)
+= 电流从 1 流进 2，稳恒 → \(J\) 相同 → 较差的导体需要更强的场，\(E=\rho J\)
+
+Extra field lines start on charge at the joint: \(\epsilon_0(E_2-E_1)\) per area
+= 多出的电场线从接头处的电荷出发：单位面积 \(\epsilon_0(E_2-E_1)\)
+
+It piled up at first, until both currents were equal
+= 它是一开始堆积起来的，直到两边电流相等
+
+Charge at a joint: \(Q=\epsilon_0I(\rho_2-\rho_1)\)
+= 接头处的电荷：\(Q=\epsilon_0I(\rho_2-\rho_1)\)
+
+good conductor
+= 良导体
+
+poor conductor
+= 不良导体
+
+weak <tspan font-weight="700">E</tspan>
+= 弱 <tspan font-weight="700">E</tspan>
+
+strong <tspan font-weight="700">E</tspan>
+= 强 <tspan font-weight="700">E</tspan>
+
+charge at the joint
+= 接头处的电荷
+
+Same on the surface of every wire: a little charge steers the field around the bends
+= 每根导线的表面也一样：少量电荷引导场拐弯
+
+1.0 A from copper into nichrome, 1.1 × 10^-6 Ω·m
+= 1.0 A 从铜流进镍铬合金，1.1 × 10^-6 Ω·m
+
+\(Q={9.7\times10^{-18}}\,\mathrm{C}\), only about 60 electrons
+= \(Q={9.7\times10^{-18}}\,\mathrm{C}\)，只有约 60 个电子
+
+\(\mathbf{E}=0\) in a conductor: only with charges at rest
+= 导体里 \(\mathbf{E}=0\)：只在电荷静止时
+
+\(\rho\) belongs to the material, \(R\) to this one piece. A long, thin copper wire can have a large \(R\)
+= \(\rho\) 属于材料，\(R\) 属于这一根。又长又细的铜线，\(R\) 可以很大
+
+\(R=V/I\) is always possible. Ohm's law says more: the same \(R\) for every \(I\). Not so in a lamp, whose wire gets hot
+= \(R=V/I\) 总可以算。欧姆定律说得更多：对每个 \(I\)，\(R\) 都相同。灯丝会变热，就不是这样
+
+\(\mathbf{J}=\sigma\mathbf{E}\) at every point becomes \(V=IR\) for a wire. Other shapes: slice and add.
+= 每一点的 \(\mathbf{J}=\sigma\mathbf{E}\)，对导线就是 \(V=IR\)。其他形状：切片再相加。
+
+// ---------- Why Ohm's law works ----------
+
+Why Ohm's law works
+= 为什么欧姆定律成立
+
+Purcell 4.4–4.5 · electrons that collide
+= Purcell 4.4–4.5 · 会碰撞的电子
+
+Why don't electrons get faster and faster?
+= 电子为什么不会越来越快？
+
+No field: about 10^5 m/s in all directions, average zero → no current
+= 没有场：约 10^5 m/s，朝各个方向，平均为零 → 没有电流
+
+Field: pulls each electron a little the same way between collisions
+= 有场：在两次碰撞之间，把每个电子朝同一方向拉一点
+
+Collision: new random direction, the gain is forgotten
+= 碰撞：方向又变得随机，得到的速度“忘掉”了
+
+So the whole crowd creeps with a small, constant **drift velocity** \(\mathbf{u}\)
+= 于是整群电子以很小的、不变的**漂移速度**（drift velocity）\(\mathbf{u}\) 缓缓移动
+
+drift
+= 漂移
+
+start
+= 起点
+
+dashed: no field
+= 虚线：没有场
+
+How do collisions give Ohm's law?
+= 碰撞怎样导出欧姆定律？
+
+Between collisions: acceleration \(q\mathbf{E}/m\) (\(m\): mass of a carrier)
+= 两次碰撞之间：加速度 \(q\mathbf{E}/m\)（\(m\)：载流子的质量）
+
+At any moment, the last collision was on average \(\tau\) ago (s) → gained \(q\mathbf{E}\tau/m\)
+= 任一时刻，上次碰撞平均发生在 \(\tau\)（s）之前 → 得到 \(q\mathbf{E}\tau/m\)
+
+Velocities right after a collision: random, average zero → the gain is the drift
+= 刚碰撞后的速度：随机，平均为零 → 得到的就是漂移速度
+
+Put \(\mathbf{u}\) into \(\mathbf{J}=nq\mathbf{u}\) → \(\mathbf{J}=(nq^2\tau/m)\,\mathbf{E}\)
+= 把 \(\mathbf{u}\) 代入 \(\mathbf{J}=nq\mathbf{u}\) → \(\mathbf{J}=(nq^2\tau/m)\,\mathbf{E}\)
+
+\(\mathbf{u}=\frac{q\tau}{m}\,\mathbf{E}\) and \(\sigma=\frac{nq^2\tau}{m}\)
+= \(\mathbf{u}=\frac{q\tau}{m}\,\mathbf{E}\)，\(\sigma=\frac{nq^2\tau}{m}\)
+
+\(J\propto E\) because \(n\) and \(\tau\) do not depend on \(E\)
+= \(J\propto E\)，因为 \(n\) 和 \(\tau\) 与 \(E\) 无关
+
+Holds while drift ≪ random speed. Very strong field, as in a spark → Ohm's law fails
+= 条件：漂移 ≪ 杂乱运动的速度。场很强时，比如火花里 → 欧姆定律失效
+
+\(q^2\): negative carriers drift the other way, but add to the current
+= \(q^2\)：负载流子朝反方向漂移，但对电流的贡献相加
+
+How slow is the drift?
+= 漂移有多慢？
+
+5.0 A in copper wire of 1.0 mm^2
+= 1.0 mm^2 的铜线里 5.0 A
+
+\(J={5.0\times10^{6}}\,\mathrm{A/m^2}\), \(n={8\times10^{28}}\,\mathrm{m^{-3}}\) → \(u=J/ne={3.9\times10^{-4}}\,\mathrm{m/s}\) = 1.4 m per hour
+= \(J={5.0\times10^{6}}\,\mathrm{A/m^2}\)，\(n={8\times10^{28}}\,\mathrm{m^{-3}}\) → \(u=J/ne={3.9\times10^{-4}}\,\mathrm{m/s}\) = 每小时 1.4 m
+
+5 m from switch to lamp: 3.5 hours
+= 从开关到灯 5 m：3.5 小时
+
+But the *field* fills the wire at almost light speed → all electrons start together → light at once
+= 但场几乎以光速传遍导线 → 所有电子一起动 → 灯立刻亮
+
+Thicker wire, same \(V\) and \(L\)
+= 导线变粗，\(V\) 和 \(L\) 不变
+
+Same \(E\) → same \(u\). Twice the area → twice the electrons → twice the current
+= \(E\) 相同 → \(u\) 相同。面积加倍 → 电子加倍 → 电流加倍
+
+\(\tau\) falls by 10%
+= \(\tau\) 减小 10%
+
+\(u\) and \(I\) fall by 10%
+= \(u\) 和 \(I\) 都减小 10%
+
+What makes a good conductor?
+= 好导体要有什么？
+
+Many carriers (large \(n\)) and a long \(\tau\). Materials differ mostly in \(n\)
+= 载流子多（\(n\) 大），\(\tau\) 长。材料的差别主要在 \(n\)
+
+Carriers per m^3
+= 每 m^3 的载流子
+
+Metal
+= 金属
+
+10^28 to 10^29 electrons, about one per atom
+= 10^28 到 10^29 个电子，每个原子约一个
+
+Salt water
+= 盐水
+
+About 10^26 ions, heavy, collide all the time
+= 约 10^26 个离子，很重，不停地碰撞
+
+6 × 10^19 of {H+} and of {OH-}: pH 7, two molecules in a billion split
+= {H+} 和 {OH-} 各 6 × 10^19：pH 7，十亿个分子里约两个电离
+
+Gas
+= 气体
+
+None, until light or radiation makes some
+= 没有，直到光或辐射产生一些
+
+Ions: \(\sigma\) roughly ∝ concentration → measures it. 0.10 mol/L salt: about 1 (Ω·m)^-1, pure water 4.0 × 10^-6
+= 离子：\(\sigma\) 大致 ∝ 浓度 → 可以测浓度。0.10 mol/L 的盐：约 1 (Ω·m)^-1，纯水 4.0 × 10^-6
+
+{H+} and {OH-} are faster than {Na+} and {Cl-}: protons are handed on along hydrogen bonds
+= {H+} 和 {OH-} 比 {Na+} 和 {Cl-} 快：质子沿着氢键一个接一个地传递
+
+What does heat change?
+= 加热改变什么？
+
+\(n\) fixed, atoms shake more → \(\tau\) ↓ → \(\rho\) ↑
+= \(n\) 固定，原子抖动更厉害 → \(\tau\) ↓ → \(\rho\) ↑
+
+Semiconductor
+= 半导体
+
+Heat frees tied electrons (silicon) → \(n\) ↑, \(\rho\) ↓ fast
+= 热使束缚的电子挣脱（硅）→ \(n\) ↑，\(\rho\) 快速 ↓
+
+**Superconductor**
+= **超导体**（superconductor）
+
+Lead below 7.2 K: \(\rho=0\) exactly, a current in a ring runs for years
+= 7.2 K 以下的铅：\(\rho=0\)，完全没有电阻，环里的电流能流很多年
+
+metal
+= 金属
+
+semiconductor
+= 半导体
+
+How do electrons pass ten atoms?
+= 电子怎样飞过十个原子？
+
+Copper: \(\tau=\sigma m/ne^2={2.6\times10^{-14}}\,\mathrm{s}\) → at 10^5 m/s 2.6 nm = ten atoms in a row
+= 铜：\(\tau=\sigma m/ne^2={2.6\times10^{-14}}\,\mathrm{s}\) → 以 10^5 m/s 飞 2.6 nm = 一连十个原子
+
+Electron = wave: regular rows do not scatter it. Shaking and foreign atoms do → heat and impurities raise \(\rho\)
+= 电子 = 波：规则的排列不散射它，抖动和杂质原子才会 → 热和杂质使 \(\rho\) 增大
+
+Why \(\tau\) and not \(\tau/2\)?
+= 为什么是 \(\tau\)，不是 \(\tau/2\)？
+
+Collisions are random: chance \(dt/\tau\) in each \(dt\) → no collision for a time \(t\): \(e^{-t/\tau}\)
+= 碰撞是随机的：每段 \(dt\) 里概率 \(dt/\tau\) → 时间 \(t\) 内没有碰撞：\(e^{-t/\tau}\)
+
+Average time since the last one: \[\int_0^\infty t\,e^{-t/\tau}\,\frac{dt}{\tau}=\tau\]
+= 距上次碰撞的平均时间：\[\int_0^\infty t\,e^{-t/\tau}\,\frac{dt}{\tau}=\tau\]
+
+Next one: also \(\tau\) away → the flight you hit lasts \(2\tau\), an average flight \(\tau\)
+= 离下一次也是 \(\tau\) → 你碰上的那次飞行长 \(2\tau\)，平均一次是 \(\tau\)
+
+No contradiction: a random moment falls more often into a long flight
+= 不矛盾：随机的时刻更常落在长的飞行里
+
+Three speeds: random 10^5 m/s, drift < 1 mm/s, field almost light speed
+= 三种速度：杂乱运动 10^5 m/s，漂移 < 1 mm/s，场接近光速
+
+Heat raises \(\rho\) in metals, but lowers it in semiconductors and salt water
+= 加热使金属的 \(\rho\) 增大，却使半导体和盐水的减小
+
+Thick wire: more electrons side by side, not faster ones
+= 粗导线：并排走的电子更多，不是更快
+
+The field adds speed, collisions wipe it out → steady drift, proportional to \(E\): Ohm's law.
+= 场增加速度，碰撞把它抹掉 → 稳定的漂移，与 \(E\) 成正比：欧姆定律。
+
+Part 2 · Purcell 4.7–4.11
+= 第 2 部分 · Purcell 4.7–4.11
+
+Circuits
+= 电路
+
+// ---------- Series, parallel and symmetry ----------
+
+Series, parallel and symmetry
+= 串联、并联和对称性
+
+Purcell 4.7 · from many resistors to one
+= Purcell 4.7 · 把许多电阻变成一个
+
+Series or parallel: what is shared?
+= 串联和并联：什么相同？
+
+Plain line = wire without resistance = one potential
+= 一条普通的线 = 没有电阻的导线 = 一个电势
+
+Series
+= 串联
+
+One way → same \(I\), voltages add: \(V=IR_1+IR_2\)
+= 只有一条路 → \(I\) 相同，电压相加：\(V=IR_1+IR_2\)
+
+Parallel
+= 并联
+
+Both ends joined → same \(V\), currents add: \(I=V/R_1+V/R_2\)
+= 两端都相连 → \(V\) 相同，电流相加：\(I=V/R_1+V/R_2\)
+
+Series: \(R=R_1+R_2\)
+= 串联：\(R=R_1+R_2\)
+
+Parallel: \(\frac1R=\frac1{R_1}+\frac1{R_2}\), so \(R=\frac{R_1R_2}{R_1+R_2}\)
+= 并联：\(\frac1R=\frac1{R_1}+\frac1{R_2}\)，所以 \(R=\frac{R_1R_2}{R_1+R_2}\)
+
+in series
+= 串联
+
+one current
+= 同一个电流
+
+voltages add
+= 电压相加
+
+in parallel
+= 并联
+
+one voltage
+= 同一个电压
+
+currents add
+= 电流相加
+
+Parallel = one more way → total *smaller* than the smallest. \(N\) equal ones: \(R/N\)
+= 并联 = 多一条路 → 总电阻比最小的还小。\(N\) 个相同的：\(R/N\)
+
+3 Ω and 6 Ω on 9 V
+= 3 Ω 和 6 Ω 接 9 V
+
+Series: 1 A, 3 V and 6 V → larger \(R\), larger share of \(V\)
+= 串联：1 A，3 V 和 6 V → \(R\) 大的分到的 \(V\) 多
+
+Parallel: 3 A and 1.5 A → larger \(R\), smaller share of \(I\). Total 4.5 A, as with 2 Ω
+= 并联：3 A 和 1.5 A → \(R\) 大的分到的 \(I\) 少。共 4.5 A，相当于 2 Ω
+
+How do I find all the currents?
+= 怎样求出所有电流？
+
+Combine the group farthest from the battery. Repeat until one resistor is left
+= 合并离电池最远的一组。重复，直到只剩一个电阻
+
+Go back in the opposite order: current → its voltage → what is left for the rest
+= 按相反的顺序退回去：电流 → 它的电压 → 剩给后面的电压
+
+Check: in = out at each node
+= 检查：每个节点流进 = 流出
+
+First the pair at the right end becomes 2 Ω. Together with the 4 Ω it makes 6 Ω, and this is parallel to the 12 Ω.
+= 先把右端的一对变成 2 Ω。加上 4 Ω 是 6 Ω，它与 12 Ω 并联。
+
+The currents here
+= 这里的电流
+
+Battery sees 2 + 4 = 6 Ω → 3 A. The 2 Ω takes 6 V → 12 V left
+= 电池看到 2 + 4 = 6 Ω → 3 A。2 Ω 用去 6 V → 剩 12 V
+
+12 Ω: 1 A. Branch: 12/6 = 2 A, its 4 Ω takes 8 V → 4 V left → 6 Ω: 0.67 A, 3 Ω: 1.33 A
+= 12 Ω：1 A。支路：12/6 = 2 A，其中 4 Ω 用去 8 V → 剩 4 V → 6 Ω：0.67 A，3 Ω：1.33 A
+
+What happens to a divider under load?
+= 分压器接上负载会怎样？
+
+Two 1 kΩ on 10 V: 5 V each. Load of 1 kΩ across one → 500 Ω there → only 3.3 V
+= 两个 1 kΩ 接 10 V：各 5 V。其中一个并上 1 kΩ 的负载 → 那里变成 500 Ω → 只有 3.3 V
+
+It holds its voltage only if the load ≫ the divider's resistance
+= 只有负载 ≫ 分压器的电阻，电压才保持得住
+
+No group to combine: what now?
+= 没有可以合并的组怎么办？
+
+Points at the same potential may be joined, or cut apart
+= 电势相同的点可以连起来，也可以断开
+
+Why: no current would flow between them anyway
+= 原因：它们之间本来就没有电流
+
+Symmetry: ways that look alike share the current equally
+= 对称：看起来一样的几条路平分电流
+
+Cube, \(R\) on each edge: \(\frac56R\) between opposite corners, because \[V=\frac I3R+\frac I6R+\frac I3R=\frac56\,IR\]
+= 立方体，每条棱 \(R\)：对角的两个顶点之间是 \(\frac56R\)，因为 \[V=\frac I3R+\frac I6R+\frac I3R=\frac56\,IR\]
+
+Balanced bridge: both branches divide the voltage in the same ratio → no current in the middle resistor → leave it out
+= 平衡电桥：两条支路分压的比例相同 → 中间的电阻没有电流 → 拿掉它
+
+Endless grid, neighbors: \(I\) in at A gives \(I/4\) in the edge AB, \(I\) out at B another \(I/4\). Add: \(I/2\) → \(R/2\)
+= 无穷网格，相邻节点：\(I\) 从 A 流入，棱 AB 上有 \(I/4\)；\(I\) 从 B 流出，又有 \(I/4\)。相加：\(I/2\) → \(R/2\)
+
+How do I add an endless ladder?
+= 无穷长的梯子怎么算？
+
+Cut off the first cell: what is left is the same ladder, again \(R\)
+= 去掉第一节：剩下的还是同样的梯子，仍然是 \(R\)
+
+Put \(R\) in its place: \[R=r+\frac{rR}{r+R}\]
+= 用 \(R\) 代替它：\[R=r+\frac{rR}{r+R}\]
+
+\(R^2-rR-r^2=0\) → positive solution \(R=\frac{1+\sqrt5}2\,r=1.618\,r\)
+= \(R^2-rR-r^2=0\) → 正的解 \(R=\frac{1+\sqrt5}2\,r=1.618\,r\)
+
+Plausible: more than the first \(r\), less than \(2r\), because the second \(r\) has other ways beside it
+= 合理：大于第一个 \(r\)，小于 \(2r\)，因为第二个 \(r\) 旁边还并着别的路
+
+Capacitors: the other way around. \(R\) = how hard it flows, \(C\) = how much is stored
+= 电容器：正好相反。\(R\) = 多难流过去，\(C\) = 能存多少
+
+Current takes *all* ways, more through small \(R\), not only the easiest
+= 电流走所有的路，\(R\) 小的多一些，不是只走最容易的
+
+Drawn side by side ≠ parallel: both ends must be joined by plain wire
+= 画得并排 ≠ 并联：两端都要用导线连在一起
+
+Series shares the current, parallel the voltage. If neither is there, look for equal potentials.
+= 串联电流相同，并联电压相同。两者都不是，就找等势点。
+
+// ---------- Power and batteries ----------
+
+Power and batteries
+= 功率和电池
+
+Purcell 4.8–4.9 · where the energy goes, and where it comes from
+= Purcell 4.8–4.9 · 能量去哪里，又从哪里来
+
+Where does the energy go?
+= 能量去了哪里？
+
+\(dQ\) falls through \(V\) → loses \(V\,dQ\), per second \(P=IV\), in **watts** (W)
+= \(dQ\) 降下电压 \(V\) → 失去 \(V\,dQ\)，每秒 \(P=IV\)，单位**瓦特**（watt，W）
+
+Field → carriers → collisions → atoms: heat
+= 场 → 载流子 → 碰撞 → 原子：热
+
+Inside a material: \(\mathbf{J}\cdot\mathbf{E}\) = power per volume
+= 材料里面：\(\mathbf{J}\cdot\mathbf{E}\) = 单位体积的功率
+
+Power line, 1.0 Ω, village needs 10 kW
+= 输电线 1.0 Ω，村子需要 10 kW
+
+200 V: 50 A → 2500 W lost. 10,000 V: 1.0 A → 1.0 W lost. So: high voltage
+= 200 V：50 A → 损失 2500 W。10,000 V：1.0 A → 损失 1.0 W。所以用高电压
+
+Which resistor gets hotter?
+= 哪个电阻更热？
+
+Use the formula with the quantity that is the same for all
+= 用含有相同量的那个公式
+
+Same \(I\) → \(I^2R\): the larger one
+= \(I\) 相同 → \(I^2R\)：大的那个
+
+Same \(V\) → \(V^2/R\): the smaller one
+= \(V\) 相同 → \(V^2/R\)：小的那个
+
+The watts on a lamp hold only at its rated voltage. Fixed is \(R=V^2/P\)
+= 灯上标的瓦数只在额定电压下成立。不变的是 \(R=V^2/P\)
+
+in series: 2<tspan font-style="italic">R</tspan> is brighter
+= 串联：2<tspan font-style="italic">R</tspan> 更亮
+
+use <tspan font-style="italic">I</tspan><tspan dy="-0.44em" font-size="75%">2</tspan><tspan font-style="italic" dy="0.33em">R</tspan>
+= 用 <tspan font-style="italic">I</tspan><tspan dy="-0.44em" font-size="75%">2</tspan><tspan font-style="italic" dy="0.33em">R</tspan>
+
+in parallel: <tspan font-style="italic">R</tspan> is brighter
+= 并联：<tspan font-style="italic">R</tspan> 更亮
+
+use <tspan font-style="italic">V</tspan><tspan dy="-0.44em" font-size="75%">2</tspan><tspan dy="0.33em">/</tspan><tspan font-style="italic">R</tspan>
+= 用 <tspan font-style="italic">V</tspan><tspan dy="-0.44em" font-size="75%">2</tspan><tspan dy="0.33em">/</tspan><tspan font-style="italic">R</tspan>
+
+Lamps of 60 W and 100 W at 120 V, now in series
+= 120 V 下 60 W 和 100 W 的灯，现在串联
+
+\(R\): 240 Ω and 144 Ω. \(I=120/384=0.31\,\mathrm{A}\) → 23 W and 14 W: the 60 W lamp is brighter
+= \(R\)：240 Ω 和 144 Ω。\(I=120/384=0.31\,\mathrm{A}\) → 23 W 和 14 W：60 W 的灯更亮
+
+Why does a circuit need a battery?
+= 电路为什么需要电池？
+
+\(\oint\mathbf{E}\cdot d\mathbf{l}=0\): on the way up, a static field takes back all it gave
+= \(\oint\mathbf{E}\cdot d\mathbf{l}=0\)：往上走时，静电场把给出的全部收回
+
+Something else must push *against* the field: chemistry, or a coil turning in a magnetic field
+= 必须有别的东西逆着场推：化学反应，或在磁场里转动的线圈
+
+**Electromotive force (emf)** \(\mathcal E\): energy per charge from the source, in volts
+= **电动势**（electromotive force，emf）\(\mathcal E\)：电源给每单位电荷的能量，单位伏特
+
+Around a loop: \(\mathcal E=\sum IR\)
+= 绕回路一圈：\(\mathcal E=\sum IR\)
+
+One cell gives only a few volts: an electron gains a few eV in a reaction
+= 一节电池只有几伏：反应里一个电子得到几个 eV
+
+12 V car battery: six cells of 2 V in a row
+= 12 V 汽车电池：六节 2 V 串联
+
+2.1 V of a car battery cell
+= 汽车电池的一节，2.1 V
+
+2.1 eV per electron → × 6.02 × 10^23: 200 kJ/mol. In chemistry: \(\Delta G=-nF\mathcal E\), \(F=96{,}500\,\mathrm{C/mol}\), \(n\) electrons
+= 每个电子 2.1 eV → × 6.02 × 10^23：200 kJ/mol。化学里：\(\Delta G=-nF\mathcal E\)，\(F=96{,}500\,\mathrm{C/mol}\)，\(n\) 个电子
+
+Why does a real battery sag?
+= 真实电池的电压为什么下降？
+
+Current also passes the liquid and plates of the battery: **internal resistance** \(R_i\), in series
+= 电流也要通过电池自己的液体和极板：**内阻**（internal resistance）\(R_i\)，串联
+
+\(I=\frac{\mathcal E}{R+R_i}\) and \(V=\mathcal E-IR_i\)
+= \(I=\frac{\mathcal E}{R+R_i}\)，\(V=\mathcal E-IR_i\)
+
+Open
+= 开路
+
+\(I=0\) → \(V=\mathcal E\): measures the emf
+= \(I=0\) → \(V=\mathcal E\)：可以测电动势
+
+Shorted
+= 短路
+
+**Short-circuit current** \(\mathcal E/R_i\), \(V=0\). All heat stays inside: dangerous
+= **短路电流**（short-circuit current）\(\mathcal E/R_i\)，\(V=0\)。热全部留在里面：危险
+
+Charging
+= 充电
+
+\(I\) runs against \(\mathcal E\) → \(V=\mathcal E+IR_i\). Stored: \(I\mathcal E\), heat: \(I^2R_i\)
+= \(I\) 逆着 \(\mathcal E\) → \(V=\mathcal E+IR_i\)。存下：\(I\mathcal E\)，热：\(I^2R_i\)
+
+the real battery
+= 真实的电池
+
+Old battery: mainly \(R_i\) has grown, the emf hardly changes
+= 旧电池：主要是 \(R_i\) 变大，电动势变化不大
+
+1.50 V open, 1.40 V with 10 Ω
+= 开路 1.50 V，接 10 Ω 时 1.40 V
+
+0.14 A, 0.10 V lost inside → \(R_i=0.71\,\Omega\), short circuit 2.1 A
+= 0.14 A，里面损失 0.10 V → \(R_i=0.71\,\Omega\)，短路电流 2.1 A
+
+Which \(R\) takes the most power?
+= 多大的 \(R\) 得到最大功率？
+
+\(P=I^2R=\mathcal E^2R/(R+R_i)^2\). Small \(R\): no voltage. Large \(R\): no current
+= \(P=I^2R=\mathcal E^2R/(R+R_i)^2\)。\(R\) 小：没有电压。\(R\) 大：没有电流
+
+Derivative = 0: \((R+R_i)^2-2R(R+R_i)=0\) → \(R=R_i\)
+= 导数 = 0：\((R+R_i)^2-2R(R+R_i)=0\) → \(R=R_i\)
+
+Maximum \(P=\mathcal E^2/4R_i\), but as much heat inside: half is lost. To save energy: \(R\gg R_i\)
+= 最大值 \(P=\mathcal E^2/4R_i\)，但里面同样多的热：损失一半。要省能量：\(R\gg R_i\)
+
+Emf is no force, but energy per charge
+= 电动势不是力，是每单位电荷的能量
+
+A battery keeps its *voltage* nearly fixed, not its current
+= 电池几乎不变的是电压，不是电流
+
+Outside, current runs + → −. Inside, the battery lifts it − → +
+= 在外面电流 + → −。在里面，电池把它从 − 抬到 +
+
+mAh is charge: 1 Ah = 3600 C. Times volts = energy. 4000 mAh at 3.8 V: 5.5 × 10^4 J
+= mAh 是电荷：1 Ah = 3600 C。乘伏特 = 能量。4000 mAh，3.8 V：5.5 × 10^4 J
+
+The battery lifts charge by \(\mathcal E\), resistors turn it into heat, \(P=IV\), also inside the battery.
+= 电池把电荷抬高 \(\mathcal E\)，电阻把能量变成热，\(P=IV\)，电池内部也一样。
+
+// ---------- Any circuit: Kirchhoff and Thévenin ----------
+
+Any circuit: Kirchhoff and Thévenin
+= 任何电路：基尔霍夫和戴维南
+
+Purcell 4.7 and 4.10 · when nothing can be combined
+= Purcell 4.7 和 4.10 · 什么都不能合并时
+
+Which two rules always work?
+= 哪两条规则总是成立？
+
+**Kirchhoff's rules**, for any circuit:
+= **基尔霍夫定律**（Kirchhoff's rules），对任何电路：
+
+Node rule
+= 节点规则
+
+In = out, because no charge piles up (\(\nabla\cdot\mathbf{J}=0\))
+= 流进 = 流出，因为没有电荷堆积（\(\nabla\cdot\mathbf{J}=0\)）
+
+Loop rule
+= 回路规则
+
+Steps in potential add to 0, because you are back at the same height (\(\oint\mathbf{E}\cdot d\mathbf{l}=0\))
+= 电势的升降加起来是 0，因为你回到了同一高度（\(\oint\mathbf{E}\cdot d\mathbf{l}=0\)）
+
+node: in = out
+= 节点：进 = 出
+
+loop: ups = downs
+= 回路：升 = 降
+
+Which sign does each step get?
+= 每一步取什么符号？
+
+Battery
+= 电池
+
+− to +: \(+\mathcal E\). + to −: \(-\mathcal E\). Only your walk decides
+= 从 − 到 +：\(+\mathcal E\)。从 + 到 −：\(-\mathcal E\)。只由你的走向决定
+
+Resistor
+= 电阻
+
+Along the current: \(-IR\), because current runs from high to low. Against it: \(+IR\)
+= 顺着电流：\(-IR\)，因为电流从高电势流向低电势。逆着：\(+IR\)
+
+Top arrow in the drawing = your walk
+= 图里上面的箭头 = 你的走向
+
+In what order do I work?
+= 按什么顺序做？
+
+Draw an arrow for the current in every branch. Any guess will do
+= 给每条支路画一个电流箭头。随便猜
+
+Node rule → fewer unknowns
+= 节点规则 → 未知数变少
+
+One loop equation for each window. More say nothing new
+= 每个窗格一个回路方程。再多也没有新内容
+
+Solve. Negative = it flows against your arrow, no mistake
+= 解方程。负号 = 逆着你的箭头流，不是错误
+
+Check: power given = power used
+= 检查：给出的功率 = 用掉的功率
+
+Two batteries
+= 两个电池
+
+Node: \(I_3=I_1+I_2\)
+= 节点：\(I_3=I_1+I_2\)
+
+Left: \(12-2I_1-3(I_1+I_2)=0\). Right: \(5-1I_2-3(I_1+I_2)=0\)
+= 左：\(12-2I_1-3(I_1+I_2)=0\)。右：\(5-1I_2-3(I_1+I_2)=0\)
+
+\(I_1=3\,\mathrm{A}\), \(I_2=-1\,\mathrm{A}\), \(I_3=2\,\mathrm{A}\) → the 5 V battery is being charged
+= \(I_1=3\,\mathrm{A}\)，\(I_2=-1\,\mathrm{A}\)，\(I_3=2\,\mathrm{A}\) → 5 V 的电池在被充电
+
+Given 36 W = resistors 18 + 1 + 12 W, right battery 5 W
+= 给出 36 W = 电阻 18 + 1 + 12 W，右边电池 5 W
+
+Voltage across a branch = its emf → no current in it
+= 支路两端的电压 = 它的电动势 → 里面没有电流
+
+Can I take one battery at a time?
+= 可以一次只算一个电池吗？
+
+Yes: equations are linear → superposition. Others → plain wire, but keep their \(R_i\). Then add the currents
+= 可以：方程是线性的 → 叠加。其他电池 → 导线，但保留 \(R_i\)。然后把电流相加
+
+Current in the 3 Ω above
+= 上面 3 Ω 里的电流
+
+Only 12 V: 2 Ω + (1 Ω parallel to 3 Ω) = 2.75 Ω → 4.36 A, a quarter of it: 1.09 A
+= 只有 12 V：2 Ω +（1 Ω 与 3 Ω 并联）= 2.75 Ω → 4.36 A，其中四分之一：1.09 A
+
+Only 5 V: 1 Ω + (2 Ω parallel to 3 Ω) = 2.2 Ω → 2.27 A, two fifths of it: 0.91 A. Sum: 2.00 A
+= 只有 5 V：1 Ω +（2 Ω 与 3 Ω 并联）= 2.2 Ω → 2.27 A，其中五分之二：0.91 A。总和：2.00 A
+
+What can replace a whole box?
+= 什么能代替整个盒子？
+
+Linear → \(V\) falls along a straight line with \(I\), as for one real battery: **Thévenin's theorem**
+= 线性 → \(V\) 随 \(I\) 沿直线下降，和一个真实电池一样：**戴维南定理**（Thévenin's theorem）
+
+Any two-terminal box: \(V=\mathcal E_{\text{eq}}-IR_{\text{eq}}\)
+= 任何有两个端点的盒子：\(V=\mathcal E_{\text{eq}}-IR_{\text{eq}}\)
+
+Voltage between the *open* terminals
+= 开路时两端的电压
+
+Resistance between them, every battery → wire. Or \(\mathcal E_{\text{eq}}/I_{\text{sc}}\) (\(I_{\text{sc}}\): short-circuit current)
+= 每个电池 → 导线，两端之间的电阻。或 \(\mathcal E_{\text{eq}}/I_{\text{sc}}\)（\(I_{\text{sc}}\)：短路电流）
+
+batteries and
+= 电池和
+
+resistors
+= 电阻
+
+<tspan font-style="italic">ℰ</tspan><tspan dy="0.28em" font-size="75%">eq</tspan>
+= <tspan font-style="italic">ℰ</tspan><tspan dy="0.28em" font-size="75%">eq</tspan>
+
+<tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="75%">eq</tspan>
+= <tspan font-style="italic">R</tspan><tspan dy="0.28em" font-size="75%">eq</tspan>
+
+the outside cannot tell them apart
+= 从外面分不出两者
+
+Use it when only one element matters, or changes often. Most power: load \(=R_{\text{eq}}\)
+= 只关心一个元件，或它常要更换时用。最大功率：负载 \(=R_{\text{eq}}\)
+
+The 3 Ω once more, taken out
+= 再算 3 Ω，先把它拿出来
+
+Outer loop: \((12-5)/(2+1)=2.33\,\mathrm{A}\) → \(\mathcal E_{\text{eq}}=12-2(2.33)=7.33\,\mathrm{V}\)
+= 外圈：\((12-5)/(2+1)=2.33\,\mathrm{A}\) → \(\mathcal E_{\text{eq}}=12-2(2.33)=7.33\,\mathrm{V}\)
+
+2 Ω and 1 Ω parallel: 0.667 Ω. Put it back: \(I=7.33/3.667=2.00\,\mathrm{A}\)
+= 2 Ω 和 1 Ω 并联：0.667 Ω。放回去：\(I=7.33/3.667=2.00\,\mathrm{A}\)
+
+Bridge on 10 V, left 2 Ω over 3 Ω, right 3 Ω over 2 Ω, 1.6 Ω between
+= 10 V 的电桥，左边 2 Ω 在上 3 Ω 在下，右边 3 Ω 在上 2 Ω 在下，中间 1.6 Ω
+
+Without the 1.6 Ω: middles at 6 V and 4 V → 2 V. \(R_{\text{eq}}=1.2+1.2=2.4\,\Omega\) → \(2/(2.4+1.6)=0.50\,\mathrm{A}\), left to right
+= 拿掉 1.6 Ω：两个中点 6 V 和 4 V → 2 V。\(R_{\text{eq}}=1.2+1.2=2.4\,\Omega\) → \(2/(2.4+1.6)=0.50\,\mathrm{A}\)，从左到右
+
+Add currents and voltages, never powers: \(P\propto I^2\)
+= 可以把电流和电压相加，功率绝不行：\(P\propto I^2\)
+
+Sign of \(\mathcal E\): from your walk. Sign of \(IR\): from walk *and* current
+= \(\mathcal E\) 的符号：看走向。\(IR\) 的符号：既看走向，也看电流
+
+Thévenin's box is the same only from outside. The heat inside differs
+= 戴维南的盒子只有从外面看才一样。里面的热不同
+
+Two batteries, plus to plus: emfs subtract, the weaker one is charged
+= 两个电池正极对正极：电动势相减，弱的被充电
+
+Node: in = out. Loop: ups = downs. For one element alone, shrink the rest to a battery.
+= 节点：流进 = 流出。回路：升 = 降。只看一个元件时，把其余的缩成一个电池。
+
+// ---------- Capacitors charge and discharge ----------
+
+Capacitors charge and discharge
+= 电容器的充电和放电
+
+Purcell 4.11 · currents that change with time
+= Purcell 4.11 · 随时间变化的电流
+
+How does a capacitor empty?
+= 电容器怎样放电？
+
+\(C\) and \(R\) share both ends → same voltage: \(Q/C=IR\)
+= \(C\) 和 \(R\) 两端相连 → 电压相同：\(Q/C=IR\)
+
+Current = charge that leaves: \(I=-dQ/dt\)
+= 电流 = 离开的电荷：\(I=-dQ/dt\)
+
+Together: \(dQ/dt=-Q/RC\). Less charge left → slower
+= 合起来：\(dQ/dt=-Q/RC\)。剩得越少 → 越慢
+
+Slope ∝ function itself → exponential (\(Q_0\): charge at the start)
+= 斜率 ∝ 函数自己 → 指数（\(Q_0\)：开始时的电荷）
+
+\(Q=Q_0e^{-t/RC}\) and \(I=\frac{Q_0}{RC}\,e^{-t/RC}\)
+= \(Q=Q_0e^{-t/RC}\)，\(I=\frac{Q_0}{RC}\,e^{-t/RC}\)
+
+What does \(RC\) tell me?
+= \(RC\) 告诉我什么？
+
+**Time constant** \(RC\), in seconds: 37% = \(1/e\) left. After \(5RC\): < 1%. At the first slope it would be empty after one \(RC\)
+= **时间常数**（time constant）\(RC\)，单位秒：还剩 37% = \(1/e\)。\(5RC\) 之后：< 1%。若保持最初的斜率，一个 \(RC\) 就放完
+
+Larger \(C\): more to give. Larger \(R\): lets it out more slowly
+= \(C\) 大：要放的多。\(R\) 大：放得慢
+
+\(V\) and \(I\) follow the same curve. Time to reach \(V\): \(t=RC\ln(V_0/V)\)
+= \(V\) 和 \(I\) 走同样的曲线。降到 \(V\) 的时间：\(t=RC\ln(V_0/V)\)
+
+100 μF at 300 V, with 10 kΩ across it
+= 100 μF 充到 300 V，两端并着 10 kΩ
+
+\(RC=1.0\,\mathrm{s}\) → after 5 s \(300\,e^{-5}=2.0\,\mathrm{V}\): safe. So large capacitors have such a resistor built in
+= \(RC=1.0\,\mathrm{s}\) → 5 s 后 \(300\,e^{-5}=2.0\,\mathrm{V}\)：安全。所以大电容器里装有这样的电阻
+
+How does it charge?
+= 它怎样充电？
+
+Loop rule: \(\mathcal E=IR+Q/C\), now \(I=+dQ/dt\)
+= 回路规则：\(\mathcal E=IR+Q/C\)，现在 \(I=+dQ/dt\)
+
+In the end \(I=0\) → final charge \(C\mathcal E\)
+= 最后 \(I=0\) → 最终电荷 \(C\mathcal E\)
+
+What is missing, \(q=C\mathcal E-Q\), obeys \(dq/dt=-q/RC\) → it dies away exponentially
+= 还缺的 \(q=C\mathcal E-Q\) 满足 \(dq/dt=-q/RC\) → 按指数消失
+
+\(Q=C\mathcal E\,(1-e^{-t/RC})\) and \(I=\frac{\mathcal E}{R}\,e^{-t/RC}\)
+= \(Q=C\mathcal E\,(1-e^{-t/RC})\)，\(I=\frac{\mathcal E}{R}\,e^{-t/RC}\)
+
+charge
+= 电荷
+
+current
+= 电流
+
+Can I skip the equation?
+= 可以不解方程吗？
+
+Start
+= 开头
+
+Empty capacitor = plain wire
+= 空的电容器 = 导线
+
+End
+= 结尾
+
+Full capacitor = gap
+= 充满的电容器 = 断开
+
+Between
+= 中间
+
+Exponential with \(RC\), \(R\) as seen from the capacitor, batteries → wires
+= 指数，时间常数 \(RC\)，\(R\) 从电容器看出去，电池 → 导线
+
+12 V, 2 kΩ, then 4 kΩ parallel to 3 μF
+= 12 V，2 kΩ，然后 4 kΩ 与 3 μF 并联
+
+Start: 4 kΩ bridged → 12/2000 = 6.0 mA. End: 12/6000 = 2.0 mA, capacitor at 8.0 V
+= 开头：4 kΩ 被短接 → 12/2000 = 6.0 mA。结尾：12/6000 = 2.0 mA，电容器 8.0 V
+
+Seen from it: 2 kΩ and 4 kΩ parallel = 1.33 kΩ → \(RC=4.0\,\mathrm{ms}\)
+= 从电容器看：2 kΩ 与 4 kΩ 并联 = 1.33 kΩ → \(RC=4.0\,\mathrm{ms}\)
+
+Where does half the energy go?
+= 一半能量去了哪里？
+
+Battery gives \(Q\mathcal E=C\mathcal E^2\), capacitor holds \(\frac12C\mathcal E^2\). Rest = heat: \[\int_0^\infty I^2R\,dt=\frac{\mathcal E^2}{R}\int_0^\infty e^{-2t/RC}\,dt=\frac12C\mathcal E^2\]
+= 电池给出 \(Q\mathcal E=C\mathcal E^2\)，电容器存下 \(\frac12C\mathcal E^2\)。其余 = 热：\[\int_0^\infty I^2R\,dt=\frac{\mathcal E^2}{R}\int_0^\infty e^{-2t/RC}\,dt=\frac12C\mathcal E^2\]
+
+\(R\) cancels: small \(R\) = large current, short time
+= \(R\) 消去：\(R\) 小 = 电流大，时间短
+
+Full \(C\) onto an equal empty one: \(Q_0/2\) each, time constant \(RC/2\) (the two \(C\) are in series), again half lost
+= 充满的 \(C\) 接到相同的空电容器：各 \(Q_0/2\)，时间常数 \(RC/2\)（两个 \(C\) 串联），又损失一半
+
+How fast does charge leave a conductor?
+= 电荷多快离开导体内部？
+
+Conservation (\(\rho_q\): charge density): \(\partial\rho_q/\partial t=-\nabla\cdot\mathbf{J}\)
+= 电荷守恒（\(\rho_q\)：电荷密度）：\(\partial\rho_q/\partial t=-\nabla\cdot\mathbf{J}\)
+
+Ohm: \(\nabla\cdot\mathbf{J}=\sigma\nabla\cdot\mathbf{E}\). Gauss: \(\nabla\cdot\mathbf{E}=\rho_q/\epsilon_0\)
+= 欧姆：\(\nabla\cdot\mathbf{J}=\sigma\nabla\cdot\mathbf{E}\)。高斯：\(\nabla\cdot\mathbf{E}=\rho_q/\epsilon_0\)
+
+Together: \(\partial\rho_q/\partial t=-(\sigma/\epsilon_0)\,\rho_q\): exponential, time constant \(\epsilon_0/\sigma=\epsilon_0\rho\) (\(\rho\): resistivity)
+= 合起来：\(\partial\rho_q/\partial t=-(\sigma/\epsilon_0)\,\rho_q\)：指数，时间常数 \(\epsilon_0/\sigma=\epsilon_0\rho\)（\(\rho\)：电阻率）
+
+Relaxation time \(\epsilon_0\rho\), or \(\kappa\epsilon_0\rho\) in a dielectric (\(\kappa\): dielectric constant)
+= 弛豫时间 \(\epsilon_0\rho\)，在电介质中是 \(\kappa\epsilon_0\rho\)（\(\kappa\)：介电常数）
+
+two sheets of charge
+= 两层电荷
+
+the cloud has shifted
+= 电子云移动了
+
+Any size and shape: the whole cloud shifts a little at once. Same as \(RC\): \(R=\rho s/A\), \(C=\kappa\epsilon_0A/s\) → \(\kappa\epsilon_0\rho\)
+= 与大小、形状无关：整片电子云同时移动一点点。和 \(RC\) 一样：\(R=\rho s/A\)，\(C=\kappa\epsilon_0A/s\) → \(\kappa\epsilon_0\rho\)
+
+Time
+= 时间
+
+Good plastic
+= 好的塑料
+
+1.8 × 10^5 s, two days
+= 1.8 × 10^5 s，两天
+
+“Conductor or insulator?” depends on how long you wait. Metal: 10^-19 s, less than the time between two collisions → not to be taken literally
+= “导体还是绝缘体？”取决于你等多久。金属：10^-19 s，比两次碰撞的间隔还短 → 不能照字面理解
+
+After \(RC\) it is not empty: 37% is left
+= 经过 \(RC\) 并没有放完：还剩 37%
+
+Charging current jumps to its largest value, then falls (a coil: the other way around)
+= 充电电流一下子跳到最大，然后下降（线圈正好相反）
+
+No charge crosses the gap, yet the wires carry a real current: in on one plate, out of the other
+= 没有电荷越过间隙，但导线里有真实的电流：一块极板流进，另一块流出
+
+Larger \(R\): slower, but not less heat
+= \(R\) 更大：更慢，但热并不更少
+
+Start like a wire, end like a gap, in between an exponential with the time constant \(RC\).
+= 开头像导线，结尾像断开，中间是时间常数为 \(RC\) 的指数。

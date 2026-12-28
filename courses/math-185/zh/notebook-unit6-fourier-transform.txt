@@ -1,0 +1,580 @@
+// The Chinese of math-185/notebook-unit6-fourier-transform.html: a text of the note, and below it its Chinese. See AGENTS.md, “English and Chinese”.
+
+Math 185 · Notebook · Lectures 19–21
+= Math 185 · 手写笔记 · 第 19–21 讲
+
+Unit 6: The Fourier Transform
+= 第 6 单元：傅里叶变换
+
+On the whole line a function needs waves of every frequency, so the Fourier sum becomes an integral. The transform turns derivatives into multiplication, and heat and wave equations become easy.
+= 在整条直线上，一个函数需要所有频率的波，傅里叶级数的求和就变成积分。这个变换把求导变成乘法，热方程和波动方程随之变得容易。
+
+// ---------- From Fourier series to the transform ----------
+
+From Fourier series to the transform
+= 从傅里叶级数到傅里叶变换
+
+Lecture 19 · 傅里叶变换
+= 第 19 讲
+
+Why transform an equation?
+= 为什么要对方程做变换？
+
+Derivative → multiplication, so a differential equation becomes algebra or a simpler equation
+= 求导变成乘法，微分方程就变成代数方程，或更简单的方程
+
+Transform: \(\frac{d}{dx}\to is\) (Fourier), \(\frac{d}{dt}\to s\) (Laplace)
+= 变换：\(\frac{d}{dx}\to is\)（傅里叶），\(\frac{d}{dt}\to s\)（拉普拉斯）
+
+Solve the easy equation
+= 解这个简单的方程
+
+Use the initial data: Laplace builds them in, for a PDE transform them too
+= 用初始条件：拉普拉斯变换自动带入；解 PDE 时要把它们也变换
+
+Transform back: inversion, or partial fractions + table
+= 变换回来：逆变换公式，或部分分式 + 查表
+
+Equation for <tspan font-style="italic">u</tspan>
+= <tspan font-style="italic">u</tspan> 的方程
+
+Easy equation
+= 简单的方程
+
+Solution <tspan font-style="italic">u</tspan>
+= 解 <tspan font-style="italic">u</tspan>
+
+Solution <tspan font-style="italic">û</tspan>
+= 解 <tspan font-style="italic">û</tspan>
+
+transform
+= 变换
+
+solve
+= 求解
+
+transform back
+= 变换回来
+
+hard
+= 难
+
+Fourier
+= 傅里叶
+
+\(-\infty\lt x\lt\infty\), \(f\) decays at both ends: heat and waves on the whole line
+= \(-\infty\lt x\lt\infty\)，\(f\) 在两端衰减：整条直线上的热方程、波动方程
+
+Laplace
+= 拉普拉斯
+
+From \(t=0\) with initial values, may grow: switched-on forces, kicks
+= 从 \(t=0\) 开始，有初值，解可以增长：突然接通的外力、冲击
+
+Green
+= 格林
+
+Any force = sum of kicks. \(G(t,s)\): response at \(t\) to one kick at time \(s\) → particular solution \(y_p=\int G(t,s)f(s)\,ds\)
+= 任何外力 = 许多冲击之和。\(G(t,s)\)：时刻 \(s\) 的一个冲击在 \(t\) 时引起的反应 → 特解 \(y_p=\int G(t,s)f(s)\,ds\)
+
+What if there is no period?
+= 没有周期怎么办？
+
+No period, no ends → every frequency \(s\in\mathbb R\) is allowed, not only \(n\in\mathbb Z\): \(\sum\to\int\)
+= 没有周期，也没有边界 → 任何频率 \(s\in\mathbb R\) 都允许，不再只有 \(n\in\mathbb Z\)：\(\sum\to\int\)
+
+Periodic: series
+= 周期函数：级数
+
+Whole line: **Fourier transform**
+= 整条直线：**傅里叶变换**（Fourier transform）
+
+\(\hat f(s)\) = how much of frequency \(s\) is in \(f\). **Inversion** (second row) adds the waves up again
+= \(\hat f(s)\) = \(f\) 里频率 \(s\) 的成分有多少。**逆变换**（inversion，第二行）把所有的波加回去
+
+Needs \(f\to0\) at \(\pm\infty\): \(|e^{-isx}|=1\) never decays
+= 在 \(\pm\infty\) 处需要 \(f\to0\)：\(|e^{-isx}|=1\)，它自己不会衰减
+
+Periodic pulse, 1 on \(|x|\le T\), 0 on \(T\lt|x|\lt\pi\)
+= 周期脉冲，\(|x|\le T\) 上为 1，\(T\lt|x|\lt\pi\) 上为 0
+
+Only \([-T,T]\) counts: \(c_0=T/\pi\), \(c_n=\frac1{2\pi}\int_{-T}^{T}e^{-inx}dx=\sin(nT)/(n\pi)\)
+= 只有 \([-T,T]\) 有贡献：\(c_0=T/\pi\)，\(c_n=\frac1{2\pi}\int_{-T}^{T}e^{-inx}dx=\sin(nT)/(n\pi)\)
+
+Terms \(n\) and \(-n\) are conjugates → twice the real part. Even → only cosines:
+= \(n\) 和 \(-n\) 两项互为共轭 → 实部的两倍。偶函数 → 只有余弦：
+
+Which tools do the integrals need?
+= 这些积分要用哪些工具？
+
+Exponentials
+= 复指数
+
+\(e^{i\theta}+e^{-i\theta}=2\cos\theta\), \(e^{i\theta}-e^{-i\theta}=2i\sin\theta\)
+= \(e^{i\theta}+e^{-i\theta}=2\cos\theta\)，\(e^{i\theta}-e^{-i\theta}=2i\sin\theta\)
+
+\(i\) below
+= 分母有 \(i\)
+
+Times the conjugate: \(\frac1{a+is}=\frac{a-is}{a^2+s^2}\)
+= 乘以共轭：\(\frac1{a+is}=\frac{a-is}{a^2+s^2}\)
+
+Decay
+= 衰减
+
+\(\int_0^\infty e^{-cx}dx=\frac1c\) if \(\mathrm{Re}\,c\gt0\): then the upper end gives 0
+= \(\int_0^\infty e^{-cx}dx=\frac1c\)，条件 \(\mathrm{Re}\,c\gt0\)：这时上限贡献 0
+
+Gaussian
+= 高斯
+
+\(\int_{-\infty}^{\infty}e^{-ax^2}dx=\sqrt{\pi/a}\), from \(\int_{-\infty}^{\infty}e^{-u^2}du=\sqrt\pi\) with \(u=\sqrt a\,x\)
+= \(\int_{-\infty}^{\infty}e^{-ax^2}dx=\sqrt{\pi/a}\)，由 \(\int_{-\infty}^{\infty}e^{-u^2}du=\sqrt\pi\) 换元 \(u=\sqrt a\,x\) 得到
+
+What does symmetry save?
+= 对称性能省什么？
+
+\(e^{-isx}=\cos sx-i\sin sx\): even × odd is odd → that half integrates to 0
+= \(e^{-isx}=\cos sx-i\sin sx\)：偶 × 奇 = 奇 → 那一半积分为 0
+
+Formula
+= 公式
+
+Even
+= 偶
+
+Real, even
+= 实，偶
+
+Odd
+= 奇
+
+Imaginary, odd
+= 纯虚，奇
+
+Also a check: even \(f\), but an \(i\) left → error
+= 也能检查：\(f\) 是偶函数，结果里却还有 \(i\) → 算错了
+
+How do I compute a transform?
+= 怎样计算一个变换？
+
+Split where the formula of \(f\) changes (\(|x|\), edges)
+= 在 \(f\) 的表达式改变的地方拆开（\(|x|\)、边缘）
+
+Integrate, say why the ends give 0
+= 积分，说明为什么无穷远处为 0
+
+Simplify. Zero in a denominator → that \(s\) separately
+= 化简。分母会为 0 → 那个 \(s\) 单独算
+
+Check: symmetry, and \(\hat f(0)=\int f\,dx\) = area
+= 检查：奇偶性，以及 \(\hat f(0)=\int f\,dx\) = 面积
+
+Box
+= 盒子
+
+One-sided
+= 单边
+
+Two-sided
+= 双边
+
+\(\displaystyle\int_0^\infty e^{-(a+is)x}dx\), so \(c=a+is\)
+= \(\displaystyle\int_0^\infty e^{-(a+is)x}dx\)，即 \(c=a+is\)
+
+\(|x|=-x\) on the left: \(\displaystyle\frac1{a-is}+\frac1{a+is}\)
+= 左半边 \(|x|=-x\)：\(\displaystyle\frac1{a-is}+\frac1{a+is}\)
+
+\(f\) (0 elsewhere, \(a\gt0\))
+= \(f\)（其他地方为 0，\(a\gt0\)）
+
+1 on \(\lvert x\rvert\le T\)
+= \(\lvert x\rvert\le T\) 上为 1
+
+And a shifted box, a cut cosine?
+= 平移的盒子、截断的余弦呢？
+
+1 on \(0\le x\le2\)
+= \(0\le x\le2\) 上为 1
+
+Pull out the phase of the midpoint \(x=1\): \[\frac{1-e^{-2is}}{is}=e^{-is}\,\frac{e^{is}-e^{-is}}{is}=e^{-is}\,\frac{2\sin s}{s}\]
+= 提出中点 \(x=1\) 的相位：\[\frac{1-e^{-2is}}{is}=e^{-is}\,\frac{e^{is}-e^{-is}}{is}=e^{-is}\,\frac{2\sin s}{s}\]
+
+So it is the box with \(T=1\), moved right by 1
+= 这就是 \(T=1\) 的盒子右移 1
+
+\(\cos x\) on \(|x|\le\pi/2\)
+= \(|x|\le\pi/2\) 上的 \(\cos x\)
+
+Even, and \(2\cos A\cos B=\cos(A-B)+\cos(A+B)\): \[\hat f=\int_0^{\pi/2}\left[\cos(1-s)x+\cos(1+s)x\right]dx\]
+= 偶函数，且 \(2\cos A\cos B=\cos(A-B)+\cos(A+B)\)：\[\hat f=\int_0^{\pi/2}\left[\cos(1-s)x+\cos(1+s)x\right]dx\]
+
+Integrate. Both sines become \(\cos\frac{\pi s}2\), as \(\sin(\frac\pi2\pm\theta)=\cos\theta\): \[\hat f=\cos\frac{\pi s}2\left(\frac1{1-s}+\frac1{1+s}\right)=\frac{2\cos\frac{\pi s}2}{1-s^2}\]
+= 积分。两个正弦都变成 \(\cos\frac{\pi s}2\)，因为 \(\sin(\frac\pi2\pm\theta)=\cos\theta\)：\[\hat f=\cos\frac{\pi s}2\left(\frac1{1-s}+\frac1{1+s}\right)=\frac{2\cos\frac{\pi s}2}{1-s^2}\]
+
+\(s=\pm1\): limit \(\pi/2\). Area \(\hat f(0)=2\)
+= \(s=\pm1\)：极限 \(\pi/2\)。面积 \(\hat f(0)=2\)
+
+How do the widths compare?
+= 两边的宽度有什么关系？
+
+\(f\) wide → \(\hat f\) narrow, tall at \(s=0\) (height = area of \(f\)): slow changes need only low frequencies
+= \(f\) 宽 → \(\hat f\) 窄，在 \(s=0\) 处高（高度 = \(f\) 的面积）：变化慢，只需要低频
+
+\(f\) narrow → \(\hat f\) wide and low: a sharp peak needs many high frequencies
+= \(f\) 窄 → \(\hat f\) 宽而低：很窄的尖峰需要很多高频
+
+Extremes: constant 1 → only \(s=0\). Spike \(\delta\) → all \(s\) equally
+= 极端情况：常数 1 → 只有 \(s=0\)。尖峰 \(\delta\) → 所有 \(s\) 一样多
+
+Don't mix up
+= 别弄混
+
+Transform \(e^{-isx}\), inversion \(e^{+isx}\) and \(\frac1{2\pi}\). The textbook puts \(\frac1{2\pi}\) into the transform
+= 变换是 \(e^{-isx}\)，逆变换是 \(e^{+isx}\) 和 \(\frac1{2\pi}\)。课本把 \(\frac1{2\pi}\) 放在变换里
+
+\(e^{-ax}\) on all of \(\mathbb R\) blows up at \(-\infty\) → no transform
+= 整个 \(\mathbb R\) 上的 \(e^{-ax}\) 在 \(-\infty\) 处爆炸增长 → 没有变换
+
+\(e^{-a|x|}\) has \(2a\) on top, not \(2s\): at \(s=0\) the area is \(2/a\)
+= \(e^{-a|x|}\) 的分子是 \(2a\)，不是 \(2s\)：\(s=0\) 时面积是 \(2/a\)
+
+\(\hat f\) of a real \(f\) is usually complex. Real only for even \(f\)
+= 实函数 \(f\) 的 \(\hat f\) 一般是复数。只有 \(f\) 是偶函数时才是实数
+
+Without a period every frequency counts: \(\hat f(s)\) measures each one, inversion adds them up.
+= 没有周期，每个频率都要算：\(\hat f(s)\) 量出每一个有多少，逆变换再把它们加起来。
+
+// ---------- Rules, and the delta function ----------
+
+Rules, and the delta function
+= 规则和 δ 函数
+
+Lecture 20 · 性质与 δ 函数
+= 第 20 讲
+
+What becomes of \(f'\) and \(xf\)?
+= \(f'\) 和 \(xf\) 变成什么？
+
+Rule 1: \(\widehat{f'}=is\,\hat f\). Rule 2: \(\widehat{xf}=i\,\frac{d\hat f}{ds}\)
+= 规则 1：\(\widehat{f'}=is\,\hat f\)。规则 2：\(\widehat{xf}=i\,\frac{d\hat f}{ds}\)
+
+Repeat: \((is)^k\) for \(f^{(k)}\), so \(\widehat{f''}=-s^2\hat f\). And \(\widehat{x^nf}=i^n\,d^n\hat f/ds^n\)
+= 重复使用：\(f^{(k)}\) 对应 \((is)^k\)，所以 \(\widehat{f''}=-s^2\hat f\)。还有 \(\widehat{x^nf}=i^n\,d^n\hat f/ds^n\)
+
+Rule 1
+= 规则 1
+
+By parts: \(\int f'e^{-isx}dx=\left[f\,e^{-isx}\right]_{-\infty}^{\infty}+is\int f\,e^{-isx}dx\). Bracket 0, as \(f\to0\) at \(\pm\infty\). Sign: \(-(-is)=+is\)
+= 分部积分：\(\int f'e^{-isx}dx=\left[f\,e^{-isx}\right]_{-\infty}^{\infty}+is\int f\,e^{-isx}dx\)。在 \(\pm\infty\) 处 \(f\to0\)，方括号为 0。符号：\(-(-is)=+is\)
+
+Rule 2
+= 规则 2
+
+\(x\,e^{-isx}=i\frac{d}{ds}e^{-isx}\). Times \(f\), integrate, pull \(\frac{d}{ds}\) out (**differentiation under the integral sign**)
+= \(x\,e^{-isx}=i\frac{d}{ds}e^{-isx}\)。乘 \(f\)，积分，把 \(\frac{d}{ds}\) 提出来（**积分号下求导**，differentiation under the integral sign）
+
+How do they save an integral?
+= 它们怎样省掉积分？
+
+Name a known pair, then the rule
+= 先认出已知的变换对，再用规则
+
+\(x\) on \(|x|\le T\), two ways
+= \(|x|\le T\) 上的 \(x\)，两种方法
+
+By parts: boundary \(\frac{2iT\cos sT}{s}\), plus \(\frac1{is}\) × box
+= 分部积分：边界项 \(\frac{2iT\cos sT}{s}\)，加上 \(\frac1{is}\) × 盒子的变换
+
+Rule 2 on the box, no integral: \[i\frac{d}{ds}\left(\frac{2\sin sT}{s}\right)=i\,\frac{2sT\cos sT-2\sin sT}{s^2}\]
+= 对盒子用规则 2，不用积分：\[i\frac{d}{ds}\left(\frac{2\sin sT}{s}\right)=i\,\frac{2sT\cos sT-2\sin sT}{s^2}\]
+
+From \(e^{-a|x|}\to2a/(a^2+s^2)\)
+= 从 \(e^{-a|x|}\to2a/(a^2+s^2)\) 出发
+
+\(x\,e^{-a|x|}\to-4ias/(a^2+s^2)^2\), and \((e^{-|x|})'\to2is/(1+s^2)\). Odd → imaginary
+= \(x\,e^{-a|x|}\to-4ias/(a^2+s^2)^2\)，\((e^{-|x|})'\to2is/(1+s^2)\)。奇函数 → 纯虚
+
+Corner at 0 is fine: rule 1 needs \(f\) continuous and decaying
+= 0 处的尖角没关系：规则 1 只需要 \(f\) 连续、衰减
+
+Why do we need \(\delta\)?
+= 为什么需要 \(\delta\)？
+
+Put \(\hat f(s)=\int f(y)e^{-isy}dy\) into the inversion, swap: \[f(x)=\int_{-\infty}^{\infty}f(y)\,K\,dy,\quad K=\frac1{2\pi}\int_{-\infty}^{\infty}e^{-i(y-x)s}ds\]
+= 把 \(\hat f(s)=\int f(y)e^{-isy}dy\) 代进逆变换公式，交换积分顺序：\[f(x)=\int_{-\infty}^{\infty}f(y)\,K\,dy,\quad K=\frac1{2\pi}\int_{-\infty}^{\infty}e^{-i(y-x)s}ds\]
+
+\(K\) diverges, as \(|e^{-i(y-x)s}|=1\). It is \(\hat1/2\pi\) at \(y-x\)
+= \(K\) 不收敛，因为 \(|e^{-i(y-x)s}|=1\)。它就是 \(\hat1/2\pi\) 在 \(y-x\) 处的值
+
+Yet the left is \(f(x)\) → \(K\) must pick out \(y=x\). Name it **delta function**: \(K=\delta(y-x)\), \(\hat1=2\pi\delta\)
+= 但左边是 \(f(x)\) → \(K\) 必须挑出 \(y=x\) 处的值。给它起名 **δ 函数**（delta function）：\(K=\delta(y-x)\)，\(\hat1=2\pi\delta\)
+
+What does \(\delta\) do?
+= \(\delta\) 起什么作用？
+
+**Sifting**: \(\int_{-\infty}^{\infty}f(x)\,\delta(x-a)\,dx=f(a)\)
+= **筛选性质**（sifting property）：\(\int_{-\infty}^{\infty}f(x)\,\delta(x-a)\,dx=f(a)\)
+
+0 away from \(a\), infinite spike at \(a\), area 1. It means something only inside an integral
+= \(a\) 以外为 0，在 \(a\) 处是无穷高的尖峰，面积为 1。只在积分里有意义
+
+Find the spike: bracket = 0
+= 找尖峰：让括号 = 0
+
+Inside the range → plug in. Outside → 0
+= 在积分区间里 → 代进去。不在 → 0
+
+Spike inside, spike outside
+= 尖峰在区间里，尖峰在区间外
+
+\(\int_{-\infty}^{\infty}(x^2+1)\,\delta(x-2)\,dx=5\), but \(\int_0^5e^x\,\delta(x-7)\,dx=0\)
+= \(\int_{-\infty}^{\infty}(x^2+1)\,\delta(x-2)\,dx=5\)，但 \(\int_0^5e^x\,\delta(x-7)\,dx=0\)
+
+What do shift and product do?
+= 平移和乘积变成什么？
+
+Rule
+= 规则
+
+Why
+= 理由
+
+**Shift**
+= **平移**（shift）
+
+**Modulation**
+= **调制**（modulation）
+
+**Scaling**
+= **缩放**（scaling）
+
+**Convolution**
+= **卷积**（convolution）
+
+Homework proof
+= 作业里证
+
+**Spike**
+= **尖峰**
+
+Sifting, \(\hat\delta=1\)
+= 筛选，\(\hat\delta=1\)
+
+**Wave**
+= **波**
+
+\(\hat1\), modulated
+= \(\hat1\) 加调制
+
+Shift, then modulation
+= 平移，再看调制
+
+\(\cos2x=\frac12(e^{2ix}+e^{-2ix})\) moves the peak to \(\pm2\): \[e^{-|x|}\cos2x\to\frac1{1+(s-2)^2}+\frac1{1+(s+2)^2}\]
+= \(\cos2x=\frac12(e^{2ix}+e^{-2ix})\) 把峰移到 \(\pm2\)：\[e^{-|x|}\cos2x\to\frac1{1+(s-2)^2}+\frac1{1+(s+2)^2}\]
+
+Which integrals does inversion give?
+= 逆变换能算出哪些积分？
+
+Known pair, then choose \(x\): \[e^{-|x|}=\frac1{2\pi}\int_{-\infty}^{\infty}\frac{2\,e^{isx}}{1+s^2}\,ds\]
+= 取一个已知的变换对，再选 \(x\)：\[e^{-|x|}=\frac1{2\pi}\int_{-\infty}^{\infty}\frac{2\,e^{isx}}{1+s^2}\,ds\]
+
+\(\displaystyle\int_{-\infty}^{\infty}\frac{\cos s}{1+s^2}\,ds=\frac\pi e\), the \(\sin s\) part is odd → 0
+= \(\displaystyle\int_{-\infty}^{\infty}\frac{\cos s}{1+s^2}\,ds=\frac\pi e\)，\(\sin s\) 那部分是奇函数 → 0
+
+Box, \(x=0\)
+= 盒子，\(x=0\)
+
+\(\displaystyle\int_{-\infty}^{\infty}\frac{\sin s}{s}\,ds=\pi\), from \(T=1\)
+= \(\displaystyle\int_{-\infty}^{\infty}\frac{\sin s}{s}\,ds=\pi\)，取 \(T=1\)
+
+How do I transform a triangle?
+= 三角形函数怎样变换？
+
+\(f=1-|x|\) on \(|x|\le1\) = overlap of two boxes of half-width \(\frac12\) → square of the box:
+= \(|x|\le1\) 上的 \(f=1-|x|\) = 两个半宽 \(\frac12\) 的盒子的重叠长度 → 盒子变换的平方：
+
+Direct: \(2\int_0^1(1-x)\cos sx\,dx=2(1-\cos s)/s^2\), the same, as \(1-\cos s=2\sin^2\frac s2\)
+= 直接算：\(2\int_0^1(1-x)\cos sx\,dx=2(1-\cos s)/s^2\)，结果相同，因为 \(1-\cos s=2\sin^2\frac s2\)
+
+\(\widehat{xf}=+i\hat f'\), not \(-i\)
+= \(\widehat{xf}=+i\hat f'\)，不是 \(-i\)
+
+Right shift, \(x-c\) → minus: \(e^{-ics}\). Modulation has plus: \(e^{+icx}\)
+= 右移 \(x-c\) → 负号：\(e^{-ics}\)。调制是正号：\(e^{+icx}\)
+
+\(\hat\delta=1\), but \(\hat1=2\pi\delta\)
+= \(\hat\delta=1\)，但 \(\hat1=2\pi\delta\)
+
+\(\hat f\,\hat g\) belongs to \(f*g\), not to \(f\cdot g\)
+= \(\hat f\,\hat g\) 对应 \(f*g\)，不是 \(f\cdot g\)
+
+Know a few pairs, let the rules make the rest, and let \(\delta\) pick out one value.
+= 记住几个变换对，其余的用规则推出来；\(\delta\) 负责挑出一个值。
+
+// ---------- Heat and waves on the whole line ----------
+
+Heat and waves on the whole line
+= 整条直线上的热方程和波动方程
+
+Lecture 21 · 整条直线上的 PDE
+= 第 21 讲
+
+What does a Gaussian become?
+= 高斯函数变成什么？
+
+Integral is hard → transform its ODE instead
+= 直接积分很难 → 改为变换它满足的 ODE
+
+\(f=e^{-ax^2}\) → \(f'=-2ax\,f\)
+= 由 \(f=e^{-ax^2}\) 得 \(f'=-2ax\,f\)
+
+Rule 1 left, rule 2 right: \(is\,\hat f=-2a\,i\,d\hat f/ds\)
+= 左边用规则 1，右边用规则 2：\(is\,\hat f=-2a\,i\,d\hat f/ds\)
+
+Separate: \(d\hat f/ds=-\frac{s}{2a}\hat f\) → \(\hat f=C\,e^{-s^2/4a}\)
+= 分离变量：\(d\hat f/ds=-\frac{s}{2a}\hat f\) → \(\hat f=C\,e^{-s^2/4a}\)
+
+Large \(a\): narrow \(f\), wide \(\hat f\). \(a=\frac12\): keeps its shape, \(e^{-x^2/2}\to\sqrt{2\pi}\,e^{-s^2/2}\)
+= \(a\) 大：\(f\) 窄，\(\hat f\) 宽。\(a=\frac12\)：形状不变，\(e^{-x^2/2}\to\sqrt{2\pi}\,e^{-s^2/2}\)
+
+Family of \(e^{-x^2}\to\sqrt\pi\,e^{-s^2/4}\)
+= \(e^{-x^2}\to\sqrt\pi\,e^{-s^2/4}\) 的一族
+
+Shift: \(e^{-(x-2)^2}\to\sqrt\pi\,e^{-2is}e^{-s^2/4}\)
+= 平移：\(e^{-(x-2)^2}\to\sqrt\pi\,e^{-2is}e^{-s^2/4}\)
+
+Rule 2: \(x\,e^{-x^2}\to-\frac i2\sqrt\pi\,s\,e^{-s^2/4}\). Twice: \(x^2e^{-x^2}\to\sqrt\pi\left(\frac12-\frac{s^2}4\right)e^{-s^2/4}\)
+= 规则 2：\(x\,e^{-x^2}\to-\frac i2\sqrt\pi\,s\,e^{-s^2/4}\)。用两次：\(x^2e^{-x^2}\to\sqrt\pi\left(\frac12-\frac{s^2}4\right)e^{-s^2/4}\)
+
+Why is \(\hat1=2\pi\delta\)?
+= 为什么 \(\hat1=2\pi\delta\)？
+
+\(a\to0^+\): \(e^{-ax^2}\to1\), while \(\sqrt{\pi/a}\,e^{-s^2/4a}\) gets taller and narrower
+= \(a\to0^+\)：\(e^{-ax^2}\to1\)，而 \(\sqrt{\pi/a}\,e^{-s^2/4a}\) 越来越高、越来越窄
+
+Its area stays \(\sqrt{\pi/a}\cdot\sqrt{4\pi a}=2\pi\) → \(2\pi\delta(s)\)
+= 它的面积一直是 \(\sqrt{\pi/a}\cdot\sqrt{4\pi a}=2\pi\) → \(2\pi\delta(s)\)
+
+How do I solve the wave equation?
+= 怎样解波动方程？
+
+\(u_{tt}=v^2u_{xx}\) on \(\mathbb R\), \(u(x,0)=f\), \(u_t(x,0)=0\)
+= \(\mathbb R\) 上 \(u_{tt}=v^2u_{xx}\)，\(u(x,0)=f\)，\(u_t(x,0)=0\)
+
+Transform only \(x\), frequency \(y\): \(x\) fills \(\mathbb R\), \(t\) starts at 0
+= 只对 \(x\) 做变换，频率记作 \(y\)：\(x\) 取遍 \(\mathbb R\)，\(t\) 从 0 开始
+
+ODE in \(t\), \(y\) constant: \(\hat u_{tt}=(iy)^2v^2\hat u=-v^2y^2\hat u\)
+= 关于 \(t\) 的 ODE，\(y\) 是常数：\(\hat u_{tt}=(iy)^2v^2\hat u=-v^2y^2\hat u\)
+
+Start: \(c_1+c_2=\hat f\), at rest → \(c_1=c_2=\frac12\hat f\)
+= 初始条件：\(c_1+c_2=\hat f\)，初速度为 0 → \(c_1=c_2=\frac12\hat f\)
+
+Back by the shift rule: \(e^{\pm ivyt}\hat f\) ↔ \(f(x\pm vt)\)
+= 用平移规则变回来：\(e^{\pm ivyt}\hat f\) ↔ \(f(x\pm vt)\)
+
+Two half-height copies run apart with speed \(v\) (drawn: \(v=1\)), shape unchanged. No ends → no reflection
+= 两个半高的波以速度 \(v\) 分开（图中 \(v=1\)），形状不变。没有端点 → 没有反射
+
+\(u_{tt}=4u_{xx}\), \(f=e^{-x^2}\), at rest
+= \(u_{tt}=4u_{xx}\)，\(f=e^{-x^2}\)，初速度为 0
+
+\(u=\frac12e^{-(x+2t)^2}+\frac12e^{-(x-2t)^2}\). Check: \(t=0\) gives \(e^{-x^2}\)
+= \(u=\frac12e^{-(x+2t)^2}+\frac12e^{-(x-2t)^2}\)。检查：\(t=0\) 时是 \(e^{-x^2}\)
+
+And with an initial velocity \(g\)?
+= 有初速度 \(g\) 呢？
+
+\(\hat u=A\cos vyt+B\sin vyt\). Start: \(A=\hat f\), \(B\,vy=\hat g\)
+= \(\hat u=A\cos vyt+B\sin vyt\)。初始条件：\(A=\hat f\)，\(B\,vy=\hat g\)
+
+\(\hat f\cos vyt\) → the two half copies, as before
+= \(\hat f\cos vyt\) → 两个半高的波，和前面一样
+
+\(\hat g\,\frac{\sin vyt}{vy}\): \(\frac{\sin vyt}{vy}\) = transform of a box of height \(\frac1{2v}\) on \(|x|\le vt\). Product → convolution: \(g\) summed over the box
+= \(\hat g\,\frac{\sin vyt}{vy}\)：\(\frac{\sin vyt}{vy}\) = \(|x|\le vt\) 上高 \(\frac1{2v}\) 的盒子的变换。乘积 → 卷积：把 \(g\) 在盒子范围内积分
+
+**d'Alembert**: \(u=\frac{f(x+vt)+f(x-vt)}2+\frac1{2v}\int_{x-vt}^{x+vt}g(z)\,dz\)
+= **达朗贝尔公式**（d'Alembert）：\(u=\frac{f(x+vt)+f(x-vt)}2+\frac1{2v}\int_{x-vt}^{x+vt}g(z)\,dz\)
+
+Check: \(t=0\) gives \(f\), and \(u_t(x,0)=\frac1{2v}(vg+vg)=g\)
+= 检查：\(t=0\) 时是 \(f\)，且 \(u_t(x,0)=\frac1{2v}(vg+vg)=g\)
+
+\(v=1\), \(f=0\), \(g=2x\,e^{-x^2}\)
+= \(v=1\)，\(f=0\)，\(g=2x\,e^{-x^2}\)
+
+\(u=\frac12\left[e^{-(x-t)^2}-e^{-(x+t)^2}\right]\): hill runs right, valley left
+= \(u=\frac12\left[e^{-(x-t)^2}-e^{-(x+t)^2}\right]\)：正的波向右，负的波向左
+
+How does one hot point spread?
+= 一个热点怎样扩散？
+
+\(u_t=\alpha^2u_{xx}\), \(u(x,0)=\delta(x)\): all heat, 1, at one point. \(\alpha^2\): diffusivity
+= \(u_t=\alpha^2u_{xx}\)，\(u(x,0)=\delta(x)\)：总热量 1 全在一个点上。\(\alpha^2\)：热扩散率
+
+\(\hat u_t=-\alpha^2y^2\hat u\) → \(\hat u=C\,e^{-\alpha^2y^2t}\), \(C=\hat\delta=1\)
+= 由 \(\hat u_t=-\alpha^2y^2\hat u\) 得 \(\hat u=C\,e^{-\alpha^2y^2t}\)，\(C=\hat\delta=1\)
+
+Gaussian pair backwards: \(\frac1{4a}=\alpha^2t\), divide by \(\sqrt{\pi/a}\)
+= 高斯变换对反过来用：\(\frac1{4a}=\alpha^2t\)，再除以 \(\sqrt{\pi/a}\)
+
+**Heat kernel**: \(G(x,t)=\frac1{\sqrt{4\pi\alpha^2t}}\,e^{-x^2/4\alpha^2t}\)
+= **热核**（heat kernel）：\(G(x,t)=\frac1{\sqrt{4\pi\alpha^2t}}\,e^{-x^2/4\alpha^2t}\)
+
+Area always 1: heat is conserved. \(t\to0^+\): \(G\to\delta\)
+= 面积始终为 1：热量守恒。\(t\to0^+\)：\(G\to\delta\)
+
+Width \(\propto\sqrt t\): time × 4 → width × 2, peak ÷ 2
+= 宽度 \(\propto\sqrt t\)：时间 × 4 → 宽度 × 2，峰高 ÷ 2
+
+And from any starting temperature?
+= 任意初始温度呢？
+
+Start = sum of hot points at the places \(s\): \(u=\int_{-\infty}^{\infty}G(x-s,t)\,f(s)\,ds\)
+= 初始温度 = 各个位置 \(s\) 上的热点之和：\(u=\int_{-\infty}^{\infty}G(x-s,t)\,f(s)\,ds\)
+
+Rod with ends: \(\sum c_ne^{-\alpha^2n^2t}\sin nx\). Here \(y\) replaces \(n\), an integral the sum
+= 有端点的杆：\(\sum c_ne^{-\alpha^2n^2t}\sin nx\)。这里 \(y\) 代替 \(n\)，积分代替求和
+
+Start \(e^{-x^2}\)
+= 初始温度 \(e^{-x^2}\)
+
+\(\hat u=\sqrt\pi\,e^{-y^2/4}e^{-\alpha^2y^2t}=\sqrt\pi\,e^{-y^2/4b}\) with \(b=1/(1+4\alpha^2t)\)
+= \(\hat u=\sqrt\pi\,e^{-y^2/4}e^{-\alpha^2y^2t}=\sqrt\pi\,e^{-y^2/4b}\)，其中 \(b=1/(1+4\alpha^2t)\)
+
+The pair needs \(\sqrt{\pi/b}\) in front → factor \(\sqrt b\) is left:
+= 变换对的系数是 \(\sqrt{\pi/b}\) → 多出因子 \(\sqrt b\)：
+
+Check: total heat \(\sqrt\pi\) at all times
+= 检查：总热量一直是 \(\sqrt\pi\)
+
+Does it work for Laplace's equation?
+= 拉普拉斯方程也能这样解吗？
+
+\(u_{xx}+u_{yy}=0\) for \(y\gt0\), \(u(x,0)=\delta(x)\), bounded. Now \(y\) is a place, frequency \(k\)
+= \(y\gt0\) 上 \(u_{xx}+u_{yy}=0\)，\(u(x,0)=\delta(x)\)，有界。这里 \(y\) 是位置，频率记作 \(k\)
+
+\(\hat u_{yy}=k^2\hat u\) → \(\hat u=e^{-|k|y}\): \(e^{+|k|y}\) grows, \(\hat\delta=1\)
+= 由 \(\hat u_{yy}=k^2\hat u\) 得 \(\hat u=e^{-|k|y}\)：舍去增长的 \(e^{+|k|y}\)，且 \(\hat\delta=1\)
+
+Back, split at \(k=0\): \(u=\frac1{2\pi}\left(\frac1{y-ix}+\frac1{y+ix}\right)\)
+= 在 \(k=0\) 处拆开，变换回来：\(u=\frac1{2\pi}\left(\frac1{y-ix}+\frac1{y+ix}\right)\)
+
+**Poisson kernel**: \(u=\frac{y}{\pi(x^2+y^2)}\)
+= **泊松核**（Poisson kernel）：\(u=\frac{y}{\pi(x^2+y^2)}\)
+
+Area 1 for every \(y\), \(\to\delta(x)\) as \(y\to0^+\)
+= 对每个 \(y\) 面积都是 1，\(y\to0^+\) 时 \(\to\delta(x)\)
+
+\(u_{tt}=4u_{xx}\) → \(v=2\), not 4
+= \(u_{tt}=4u_{xx}\) → \(v=2\)，不是 4
+
+\(e^{+iyc}\hat f\) ↔ \(f(x+c)\): plus = to the left
+= \(e^{+iyc}\hat f\) ↔ \(f(x+c)\)：正号 = 左移
+
+Wave: second order in \(t\), shapes travel. Heat: first order, shapes flatten
+= 波动：对 \(t\) 二阶，形状会传播。热：一阶，形状会变平
+
+Transform \(x\), solve the ODE in \(t\), transform back: waves split, heat spreads.
+= 对 \(x\) 做变换，解关于 \(t\) 的 ODE，再变换回来：波一分为二，热向外扩散。

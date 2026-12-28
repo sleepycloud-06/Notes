@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en" data-seal="化">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chem 220, Chapter 7: Alkenes and Alkynes, Making Them (notebook)</title>
+<script src="../../assets/theme.js"></script>
+<link rel="stylesheet" href="../../assets/note.css">
+<script src="../../assets/note.js" defer></script>
+</head>
+<body>
+<div class="shell"><main><script type="text/note">
+---
+title: Alkenes and Alkynes, Making Them
+kicker: Chem 220 · Notebook · Chapter 7
+lead: A base takes a β-hydrogen, a leaving group goes: alkenes and alkynes. Which base, which halide and which geometry decide the product, and with alkynides you can build longer chains.
+---
+
+# Alkenes: shapes and stability | Solomons 7.1–7.4 · What we want to make
+
+## E or Z?
+- C=C cannot rotate → fixed places. *Cis*, *trans* are clear only if each C has one H. Otherwise E, Z
+1. On *each* C of C=C: which of its two groups ranks higher (Chapter 5)?
+2. Higher groups on the same side → **Z** (*zusammen*). On opposite sides → **E** (*entgegen*)
+
+!draw C/C=C\C{Cis or Z} + C/C=C/C{Trans or E} + CC/C(Br)=C(/C)Cl{E; tag 2:1,5:2}
+
+- Third molecule: Br > ethyl, Cl > {CH3}. Br and Cl on opposite sides → E
+
+## How is stability measured?
+- **Heat of hydrogenation**: all three butenes + {H2} → butane. More heat = started higher = less stable
+- Values in kcal/mol. In kJ/mol: 127, 120, 115
+
+!draw C=CCC{1-Butene: 30.3} + C/C=C\C{cis-2-Butene: 28.6} + C/C=C/C{trans-2-Butene: 27.6}
+
+### Example: *Cis*- and *trans*-2-butene at 25 °C
+- 1.0 kcal/mol apart → 10^{1.0/1.36} = 5.4 → 84% *trans*, 16% *cis*
+
+## Which alkene is more stable?
+!copy Tetra- > tri- > di- > monosubstituted, *trans* > *cis*
+- Carbon groups lend electrons to the π bond, as they do to a carbocation
+- *Cis* is worse: its two groups bump into each other
+- Count the C atoms attached to C=C, not the size of the molecule. A ring carbon counts too
+
+!draw CC(C)=C(C)C{Tetra} + CC=C(C)C{Tri} + CC(C)=C{Di} + CC=C{Mono}
+
+## Which double bonds fit into a ring?
+- Up to 7 members: only *cis*. The chain is too short to reach across a *trans* bond
+- *Trans*-cyclooctene: smallest stable enough to keep, badly strained. Smaller ones last only an instant
+
+## Don't mix up
+- Z is usually *cis*, not always: the drawing is Z (ethyl > {CH3}), yet its two {CH3} are on opposite sides
+- H is not a substituent: only carbon groups count
+- High heat of hydrogenation = *less* stable
+
+!draw C/C=C(/C)CC
+
+!sum More carbon groups on C=C and *trans* mean more stable. E and Z compare the higher-ranking groups.
+
+# E2: everything at once | Solomons 7.5–7.7 · A base, a proton and a leaving group
+
+## What does an elimination need?
+- **Elimination**: base takes H from the *neighboring* C, its pair becomes the π bond, X leaves → H–X is gone
+- α: C with the leaving group. β: its neighbors
+- No β-H, no elimination: {(CH3)3CCH2Br}
+!draw CC(Br)C{tag 1:α,0:β,3:β}
+
+## How does E2 work?
+- Three arrows, *one* step
+!copy Rate = k [RX] [base]
+- Both are in the slow step → **E2**: elimination, 2 molecules
+
+!draw CC[O-]{lp 2:3} + [H]CC(C)(C)Br{lp 5:3} -> CCO + C=C(C)C + [Br-]{lp 0:4} | 0:2>1:0 1:0-1>1:1-2~-0.4 1:2-5>1:5
+
+- Strong bases: {HO−}, {CH3O−}, {CH3CH2O−}, *tert*-butoxide. Alkoxide in its own alcohol: NaOEt in ethanol, KO*t*-Bu in *tert*-butyl alcohol
+
+## Which hydrogen goes?
+- Small base → more substituted alkene: **Zaitsev's rule**. C=C is half formed in the transition state → more stable alkene, lower hill
+- Bulky base → less substituted: cannot reach the crowded middle, takes H from the {CH3} at the edge
+
+!draw CCC(C)(C)Br ->{NaOEt | ethanol} CC=C(C)C{69%} + CCC(=C)C{31%}
+!draw CCC(C)(C)Br ->{KOt-Bu | t-BuOH} CC=C(C)C{28%} + CCC(=C)C{72%}
+
+## Where must H and X stand?
+- Orbitals of C–H and C–X must be parallel → best in one plane, opposite directions, 180°: **anti-periplanar**
+- Turn H and X anti. Same side in this Newman projection → same side of C=C
+- Each stereoisomer gives its own alkene: **stereospecific**
+!draw newman front=H*,C6H5,CH3 back=Br*,CH3,H turn=180 // (2S,3S): only E
+!draw newman front=H*,C6H5,CH3 back=Br*,H,CH3 turn=180 // (2R,3S): only Z
+!cap 2-Bromo-3-phenylbutane
+
+## And in a ring?
+- Anti = H and X both **axial**
+- *Cis*-1-bromo-2-methylcyclohexane: axial H on both sides → Zaitsev decides: 1-methylcyclohexene
+- *Trans*: axial H only on the far side → 3-methylcyclohexene. Geometry beats Zaitsev
+- *tert*-Butyl stays equatorial: *cis*-1-bromo-4-*tert*-butylcyclohexane has Br axial → about 500 times faster than *trans* (Br equatorial, must flip first)
+!draw chair 1u=Br* 2d=H* 6d=H* 2u=CH3 // Cis
+!draw chair 1u=Br* 2d=CH3 6d=H* // Trans
+!draw C[C@H]1CCCC[C@@H]1Br ->{NaOEt} CC1CCCC=C1 // Trans: only this alkene
+
+## Don't mix up
+- Base takes the β-H, not the H on the carbon with X
+- First look which H can be anti, then use Zaitsev
+- X equatorial: no E2 until the ring flips
+
+!sum E2 is one step: strong base, β-H and leaving group anti. A small base follows Zaitsev, a bulky one does not.
+
+# E1, and the great competition | Solomons 7.8–7.9 · Four mechanisms, one halide
+
+## How does E1 work?
+1. Slow: X leaves → carbocation, as in S_N1
+2. Fast: a weak base ({H2O}, ROH) takes a β-H, the C–H pair becomes the π bond
+- Rate = k [RX] → the base does not matter for the speed
+- Flat cation → no anti rule. Zaitsev product, may rearrange
+!draw CC(C)(C)Cl{lp 4:3} ->{slow} C[C+](C)C + [Cl-]{lp 0:4} | 0:1-4>0:4
+!draw O{lp 0:2} + [H]C[C+](C)C{flip x} ->{fast} [OH3+]{lp 0:1} + C=C(C)C | 0:0>1:0~-0.4 1:0-1>1:1-2~-0.5
+
+## S_N1 or E1?
+- Always together. Only the balance shifts: **heat favors elimination**
+- Two particles become three → entropy ↑ → −TΔS° counts more when hot
+
+## Which of the four wins?
+!copy
+| Reagent | Methyl, 1° | 2° | 3° |
+|---|---|---|---|
+| Weak base, weak nucleophile: {H2O}, ROH | Nothing | Slow S_N1, E1 | S_N1, E1 |
+| Good nucleophile, weak base: {I−}, {CN−}, {N3−}, {RS−}, {RCO2−} | S_N2 | S_N2 | S_N1, some E1 |
+| Strong, small base: {HO−}, {CH3O−}, {CH3CH2O−} | S_N2 (1°: some E2) | E2, some S_N2 | E2 |
+| Strong, bulky base: *t*-{BuO−} | Methyl S_N2, 1° E2 | E2 | E2 |
+
+## Which three ideas give this table?
+1. Crowding hurts S_N2 (must reach C), not E2 (H is outside)
+2. Strong bases eliminate, weak bases substitute
+3. No strong reagent → wait for a cation: 3°, allylic or benzylic
+### Example: 2-Bromopropane
+- NaOEt, hot ethanol: E2, some ether
+- Warm water: slow S_N1, E1
+!draw CC(C)Br ->{NaI | acetone} CC(C)I // S_N2
+!draw CC(C)Br ->{KOt-Bu} CC=C // E2
+
+## How do I get what I want?
+Substitution :: 1° halide, nucleophile that is no strong base, aprotic solvent, cool
+Elimination :: Strong base (bulky if the halide is 1°), heat
+One product :: Avoid 2° halide + small strong base → mixture
+Ether :: Alkoxide + the 1° halide: isopropoxide + 1-bromopropane, not the reverse
+
+## Don't mix up
+- {HO−} + 1° halide: S_N2. With 2° or 3° mostly a base
+- 3° + strong base is E2, not E1: the base does not wait for the cation
+- Good nucleophile ≠ strong base: {I−}, {CN−}, {N3−}
+
+!sum Strong base: E2, but S_N2 on methyl and (small base) 1°. Weak base: S_N2 with a good nucleophile, S_N1 + E1 on 3°.
+
+# From alcohols to alkenes, and cations that rearrange | Solomons 7.10–7.11 · Dehydration
+
+## How do I remove water?
+- **Dehydration**: alcohol + strong acid + heat → alkene
+- Ease 3° > 2° > 1° = order of carbocation stability
+| Alcohol | Conditions |
+|---|---|
+| 1° | Concentrated {H2SO4}, 180 °C |
+| 2° | 85% {H3PO4}, 165–170 °C |
+| 3° | 20% {H2SO4}, 85 °C |
+
+!draw OC1CCCCC1 ->{H3PO4 | heat} C1=CCCCC1 + O
+
+## What are the steps?
+1. Fast: OH takes {H+} → can leave as water
+2. Slow: water leaves → cation (may rearrange)
+3. Fast: water or alcohol takes a β-H → mostly the most substituted alkene
+- So E1 with water as leaving group. Acid comes back → **catalyst**
+- 1°: water and β-H leave in one step, a free 1° cation is too unstable
+!draw CC(C)(C)O{lp 4:2} + [H][OH2+]{lp 1:1} ->{fast} CC(C)(C)[OH2+]{lp 4:1} + O{lp 0:2} | 0:4>1:0 1:0-1>1:1
+!draw CC(C)(C)[OH2+]{lp 4:1} ->{slow} C[C+](C)C + O{lp 0:2} | 0:1-4>0:4
+!draw O{lp 0:2} + [H]C[C+](C)C{flip x} ->{fast} [OH3+]{lp 0:1} + C=C(C)C | 0:0>1:0~-0.4 1:0-1>1:1-2~-0.5
+- Every step is reversible. To alkene: hot concentrated acid, distill it off. Back to alcohol: dilute acid, much water
+
+## Why does the skeleton change?
+- **1,2-shift**: a group on the *next* C moves to {C+} with its pair → the C it left is now positive
+- Arrow: from the bond that moves to {C+}
+- H with its pair: **hydride shift**
+- A ring bond moves to {C+} beside the ring: ring grows by one C
+!draw [H]C(C)(C)[CH+]C{2°} ->{hydride shift} C[C+](C)CC{3°; flip x} | 0:0-1>0:4
+!draw CC(C)(C)[CH+]C{2°} ->{methyl shift} C[C+](C)C(C)C{3°; flip x} | 0:1-0>0:4
+
+## When does what shift?
+When :: Cation gets more stable (2° → 3°, next to benzene ring or O), or ring strain drops (4-ring 26 → 5-ring 6 kcal/mol)
+What :: Usually H, if there is one; otherwise a carbon group ({CH3}, a ring bond)
+Where :: Any free cation: S_N1, E1, dehydration, some additions. Never S_N2, E2
+!draw CC1(CCC1)[CH+]C{2°} ->{1,2-alkyl shift} CC1CCC[C+]1C{3°} | 0:1-2>0:5
+### Example: 3,3-Dimethyl-2-butanol
+- Water leaves → 2°. {CH3} shifts → 3°. Lose {H+} → most substituted alkene
+
+!draw CC(C)(C)C(C)O ->{H3PO4 | heat} CC(C)=C(C)C{Main product} + C=C(C)C(C)C{Some of this}
+
+## Don't mix up
+- Charge and group move in *opposite* directions. Count C before and after
+- 2° → 2° is no gain: {(CH3)2CHCH2CH^+CH3} reaches 3° only by two shifts, so only some does
+- In acid the base is water, never {HO−}
+
+!sum Dehydration is E1 with water leaving. Any free cation shifts H or carbon from the next atom if that leads downhill.
+
+# Alkynes: an acid you can build with | Solomons 7.12–7.14 · Making longer chains
+
+## Why is a terminal alkyne acidic?
+- The pair left behind sits in an sp orbital, close to the nucleus
+- Base: sodium amide, {NaNH2}, in liquid {NH3}. {HO−}, {RO−} far too weak (p*K*_a 16 against 25)
+- **Alkynide ion**: full charge and lone pair on C → very strong nucleophile
+
+!draw CC#C[H]{pK_a 25} + [NH2-]{lp 0:2} -> CC#[C-]{lp 2:1} + N{pK_a 38; lp 0:1} | 1:0>0:3 0:2-3>0:2~-0.4
+
+## How do I join two carbon chains?
+- S_N2 with a methyl or 1° halide → new C–C bond
+- 2° or 3° halide: alkynide is a strong base → E2
+
+!draw CC#[C-]{lp 2:1} + CCBr{lp 2:3; flip x} -> CC#CCC{new 2-3} + [Br-]{lp 0:4} | 0:2>1:1 1:1-2>1:2
+
+- Ethyne has two acidic H → grows on both sides, one after the other
+
+!draw C#C ->{1. NaNH2 / 2. CH3CH2Br} C#CCC ->{1. NaNH2 / 2. CH3Br} CC#CCC
+
+## Which pieces do I need?
+### Example: 2-Hexyne from propyne
+- 6 C − 3 C → three more. Cut between C≡C and {CH2} → propynide + 1-bromopropane
+
+!draw CC#C ->{1. NaNH2 / 2. CH3CH2CH2Br} CC#CCCC
+
+## How do I make a triple bond? | Optional
+- Alkene + {Br2} → Br on two neighboring C → two HBr leave
+- Third {NaNH2}: takes the H of the new terminal alkyne. {H2O} gives it back
+
+!draw CC=C ->{Br2} CC(Br)CBr ->{1. NaNH2 (3 equiv) / 2. H2O} CC#C
+
+## Don't mix up
+- 1-Butyne: reacts with {NaNH2}. IR 3300 (≡C–H, sharp), 2120 (C≡C, weak). 2-Butyne: no ≡C–H, symmetrical → none of these
+- 4-Methyl-2-pentyne: not propynide + 2-bromopropane (→ propene), but the alkynide of 3-methyl-1-butyne + {CH3I}
+- NaOH + alkyne: water is the stronger acid → equilibrium stays on the left
+
+!sum {NaNH2} turns a terminal alkyne into a nucleophile that joins to methyl and primary halides.
+
+# Adding hydrogen, and a first look at synthesis | Solomons 7.15–7.18 · Choosing how far and which side
+
+## What does the metal do?
+- {H2} + alkene alone: hill too high. Pd or Pt surface takes H–H apart and holds the H
+- Alkene lies on the surface → both H add to the same face: **syn addition**. Gives off heat
+
+!draw CC1=C(C)CCCC1 ->{H2 | Pd/C} C[C@@H]1CCCC[C@@H]1C{Cis}
+
+## How far does an alkyne go?
+!copy
+| Reagents | Product | H atoms add |
+|---|---|---|
+| {H2}, Pd/C or Pt | Alkane | – |
+| {H2}, Lindlar's catalyst | *Cis* alkene | Same side |
+| Li or Na, liquid {NH3} | *Trans* alkene | Opposite sides |
+
+!draw CCC#CCC ->{H2 | Lindlar} CC/C=C\CC{Cis}
+!draw CCC#CCC ->{Li | NH3} CC/C=C/CC{Trans}
+!draw CCC#CCC ->{H2 | Pd/C} CCCCCC
+
+## Why *cis*, why *trans*?
+- **Lindlar's catalyst**: Pd poisoned with lead salts and quinoline. Too weak to hold an alkene, an alkyne still sticks → stops after one {H2}
+- Li, Na: no surface. Metal gives electrons one at a time, {NH3} gives {H+}. Before the second H the groups move far apart → *trans*
+- {D2} or {ND3}: D goes exactly where H would
+- Ordinary C=C elsewhere survives Lindlar and Li, not Pd/C
+!draw C=CCC#CC ->{H2 | Lindlar} C=CC/C=C\C
+
+## How do I plan a synthesis?
+1. Count C: is a new C–C bond needed?
+2. Go backwards from the target, one step at a time: **retrosynthetic analysis**. => means "can be made from"
+3. Write it forward with every reagent
+### Example: *Cis*-2-pentene from ethyne
+!draw C/C=C\CC => CC#CCC => C#CCC => C#C
+!draw C#C ->{1. NaNH2 / 2. CH3CH2Br} C#CCC ->{1. NaNH2 / 2. CH3Br} CC#CCC ->{H2 | Lindlar} C/C=C\CC
+- *Trans*-2-pentene: only the last step changes, Li in {NH3}
+
+## Don't mix up
+- Alkyne + Pd/C does not stop at the alkene
+- *Syn* says how the H add, *cis* what the product looks like
+- => runs from target to starting material, -> from starting material to product
+
+!sum Pd/C goes to the alkane, Lindlar stops at *cis*, lithium in ammonia at *trans*. Plan backwards, write forwards.
+</script></main></div>
+</body>
+</html>

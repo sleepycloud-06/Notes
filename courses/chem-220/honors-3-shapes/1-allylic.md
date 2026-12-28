@@ -23,7 +23,7 @@ With only an H on that side (a *trans* alkene, or a {CH2=} end) nothing collides
 ## Why chemists love it: one open face
 Look at the locked shape again. The H lies in the plane. So the two other groups of the allylic carbon stand **one above and one below** the plane of the C=C. If one of them is large and the other small, a reagent comes from the small side. One stereocenter controls the next two.
 
-A special case is an OH group. mCPBA and many metals *hold on to it* by a hydrogen bond, so the oxygen is delivered on the side of the **OH**:
+A special case is an OH group. mCPBA *holds on to it* by a hydrogen bond, and many metals bind its oxygen directly. So the oxygen is delivered on the side of the **OH**:
 
 !draw C\C=C/[C@H](C)O{Z: locked, racemic} ->{mCPBA} C[C@H](O)[C@H]1O[C@H]1C{About 95 : 5}
 

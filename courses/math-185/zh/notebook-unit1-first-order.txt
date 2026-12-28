@@ -1,0 +1,526 @@
+// The Chinese of math-185/notebook-unit1-first-order.html: a text of the note, and below it its Chinese. See AGENTS.md, “English and Chinese”.
+
+Math 185 · Notebook · Lectures 1–3
+= Math 185 · 手写笔记 · 第 1–3 讲
+
+Unit 1: First-Order Equations
+= 第 1 单元：一阶方程
+
+A differential equation says how fast something changes and asks what it is. Read the answer from the signs first, then solve: separate the variables, or multiply by an integrating factor.
+= 微分方程告诉你一个量变化得多快，问的是这个量本身。先从符号看出解的去向，再动手解：分离变量，或者乘上积分因子。
+
+// ---------- What a differential equation says ----------
+
+What a differential equation says
+= 微分方程说了什么
+
+Lecture 1 · 微分方程与斜率场
+= 第 1 讲 · 微分方程与斜率场
+
+What are the two big ideas?
+= 两个核心想法是什么？
+
+Linear
+= 线性
+
+Works like \(A\mathbf{x}=\mathbf{b}\): all solutions = one particular \(y_p\) + all homogeneous \(y_h\)
+= 和 \(A\mathbf{x}=\mathbf{b}\) 一样：全部解 = 一个特解 \(y_p\) + 全部齐次解 \(y_h\)
+
+Guess
+= 猜
+
+Constant coefficients → try \(e^{\lambda t}\): \(\frac{d}{dt}e^{\lambda t}=\lambda e^{\lambda t}\), so calculus becomes algebra
+= 常系数 → 试 \(e^{\lambda t}\)：\(\frac{d}{dt}e^{\lambda t}=\lambda e^{\lambda t}\)，微积分变成代数
+
+Equation
+= 方程
+
+Method
+= 方法
+
+Separate
+= 分离变量
+
+Integrating factor
+= 积分因子
+
+\(\mathbf{x}'=A\mathbf{x}\) (system)
+= \(\mathbf{x}'=A\mathbf{x}\)（方程组）
+
+Eigenvalues \(\lambda\), eigenvectors \(\mathbf{v}\) → \(e^{\lambda t}\mathbf{v}\), phase portrait
+= 特征值 \(\lambda\)，特征向量 \(\mathbf{v}\) → \(e^{\lambda t}\mathbf{v}\)，相图
+
+Roots of \(r^2+ar+b\) → \(y_h\), guess shaped like \(f\) → \(y_p\)
+= \(r^2+ar+b\) 的根 → \(y_h\)，按 \(f\) 的样子猜 → \(y_p\)
+
+The same three cases each time (\(\lambda\): eigenvalue or root):
+= 每次都是这三种情况（\(\lambda\)：特征值或根）：
+
+Solutions
+= 解
+
+Picture
+= 相图
+
+Real, \(\lambda_1\ne\lambda_2\)
+= 实数，\(\lambda_1\ne\lambda_2\)
+
+\(e^{\lambda_1t}\), \(e^{\lambda_2t}\)
+= \(e^{\lambda_1t}\)，\(e^{\lambda_2t}\)
+
+Node or saddle
+= 结点或鞍点
+
+Complex, \(\alpha\pm i\beta\)
+= 复数，\(\alpha\pm i\beta\)
+
+\(e^{\alpha t}\cos\beta t\), \(e^{\alpha t}\sin\beta t\)
+= \(e^{\alpha t}\cos\beta t\)，\(e^{\alpha t}\sin\beta t\)
+
+Center or spiral
+= 中心或螺旋点
+
+Repeated
+= 重根
+
+\(e^{\lambda t}\), \(te^{\lambda t}\)
+= \(e^{\lambda t}\)，\(te^{\lambda t}\)
+
+Improper node
+= 退化结点
+
+What kind of equation is it?
+= 这是哪一类方程？
+
+ODE
+= 常微分方程
+
+Unknown \(y(x)\), one variable. **PDE**: several, \(u(x,t)\), as in \(u_t=\alpha\,u_{xx}\) (heat, linear)
+= （ODE）未知函数 \(y(x)\) 只有一个变量。**偏微分方程**（PDE）：有几个变量，\(u(x,t)\)，如 \(u_t=\alpha\,u_{xx}\)（热方程，线性）
+
+Order
+= 阶
+
+Highest derivative that appears
+= （order）出现的最高阶导数
+
+\(y,y',y'',\dots\) only to first power: not squared, not inside \(\sin\), not multiplied together
+= （linear）\(y,y',y'',\dots\) 只以一次方出现：不平方，不放进 \(\sin\)，不互相相乘
+
+Homogeneous
+= 齐次
+
+(Linear only) every term contains \(y\). A term without \(y\) = **forcing term** → inhomogeneous
+= （homogeneous）只对线性方程：每一项都含 \(y\)。不含 \(y\) 的项 = **外力项**（forcing term）→ 非齐次
+
+Type
+= 类型
+
+Linear, homogeneous
+= 线性，齐次
+
+Linear, inhomogeneous
+= 线性，非齐次
+
+\(y'=\sin y\), \((y')^2=y\), \(yy'=x\)
+= \(y'=\sin y\)，\((y')^2=y\)，\(yy'=x\)
+
+Nonlinear
+= 非线性
+
+Nonlinear: usually no formula for the solution → approximate by a linear equation
+= 非线性：一般解不出来 → 用线性方程近似
+
+What is a solution?
+= 什么是解？
+
+A *function*, not a number, that makes the equation true. Check: substitute, compare both sides
+= 使方程成立的函数，不是一个数。验证：代入，比较两边
+
+\(x=\sin t\), \(y=\cos t\) solve \(x'=y\), \(y'=-x\): \(x'=\cos t=y\), \(y'=-\sin t=-x\)
+= \(x=\sin t\)，\(y=\cos t\) 满足 \(x'=y\)，\(y'=-x\)：\(x'=\cos t=y\)，\(y'=-\sin t=-x\)
+
+One equation → a whole family. An **initial value** picks one (2nd order needs two)
+= 一个方程 → 一整族解。**初值**（initial value）从中挑出一个（二阶要两个）
+
+What does a slope field show?
+= 斜率场告诉你什么？
+
+\(y'=f(x,y)\) = slope of the solution through \((x,y)\)
+= \(y'=f(x,y)\) = 过 \((x,y)\) 的解的斜率
+
+**Slope field**: short segment with this slope at each grid point. Solutions follow the segments
+= **斜率场**（slope field）：在每个格点画一小段这样斜率的线段。解顺着线段走
+
+\(y'=y\): slope = height → the higher, the steeper → exponential
+= \(y'=y\)：斜率 = 高度 → 越高越陡 → 指数函数
+
+\(f\) without \(x\) (**autonomous**) → same slope along each horizontal line
+= \(f\) 不含 \(x\)（**自治方程**，autonomous）→ 同一条水平线上斜率相同
+
+\(y'=x-y\): slope \(m\) along the line \(y=x-m\). For \(m=1\) the line itself has slope 1 → \(y=x-1\) is a solution
+= \(y'=x-y\)：直线 \(y=x-m\) 上斜率都是 \(m\)。\(m=1\) 时直线自己的斜率也是 1 → \(y=x-1\) 是解
+
+Where do solutions of \(y'=f(y)\) go?
+= \(y'=f(y)\) 的解往哪里去？
+
+**Equilibrium**: constant solution \(y=c\) ⇔ \(f(c)=0\), because a constant has \(y'=0\)
+= **平衡解**（equilibrium）：常数解 \(y=c\) ⇔ \(f(c)=0\)，因为常数的 \(y'=0\)
+
+Sign of \(f\) between them → arrows on the **phase line**: \(f>0\) ↑, \(f<0\) ↓
+= 看平衡解之间 \(f\) 的符号 → 在**相线**（phase line）上画箭头：\(f>0\) ↑，\(f<0\) ↓
+
+Arrows point to it → attracts (**stable**). Away from it → repels (**unstable**)
+= 箭头指向它 → 吸引（**稳定**，stable）。背离它 → 排斥（**不稳定**，unstable）
+
+Logistic \(y'=4y-y^2=y(4-y)\), equilibria 0 and 4
+= 逻辑斯谛方程 \(y'=4y-y^2=y(4-y)\)，平衡解 0 和 4
+
+\(y(0)>0\) → 4, \(y(0)<0\) → \(-\infty\)
+= \(y(0)>0\) → 4，\(y(0)<0\) → \(-\infty\)
+
+Never cross an equilibrium: one slope, one solution through each point (\(f\) smooth)
+= 解不会穿过平衡线：每一点只有一个斜率、一个解（\(f\) 光滑时）
+
+4 attracts
+= 4 吸引
+
+0 repels
+= 0 排斥
+
+\(y<-2\): + ↑, between: − ↓, \(y>2\): + ↑ → \(-2\) attracts, 2 repels
+= \(y<-2\)：+ ↑，中间：− ↓，\(y>2\)：+ ↑ → \(-2\) 吸引，2 排斥
+
+\(y(0)=0\) → \(-2\). \(y(0)=3\) → \(\infty\), nothing above stops it
+= \(y(0)=0\) → \(-2\)。\(y(0)=3\) → \(\infty\)，上面没有平衡解挡住它
+
+Quick check: \(f'(c)<0\) attracts, \(f'(c)>0\) repels. Here \(f'(-2)=-4\), \(f'(2)=4\)
+= 快速检查：\(f'(c)<0\) 吸引，\(f'(c)>0\) 排斥。这里 \(f'(-2)=-4\)，\(f'(2)=4\)
+
+How do I find all solutions of \(y'=y\)?
+= 怎样求出 \(y'=y\) 的全部解？
+
+Separate: \(dy/y=dx\). Divided by \(y\) → \(y=0\) is still to check
+= 分离：\(dy/y=dx\)。除以了 \(y\) → \(y=0\) 还要单独检查
+
+Integrate: \(\ln|y|=x+C\), one constant is enough
+= 积分：\(\ln|y|=x+C\)，一个常数就够
+
+\(|y|=e^Ce^x\) → \(y=Ae^x\), \(A\ne0\)
+= \(|y|=e^Ce^x\) → \(y=Ae^x\)，\(A\ne0\)
+
+\(y=0\) solves it too: the case \(A=0\)
+= \(y=0\) 也是解：就是 \(A=0\)
+
+\(y'=y\) ⇔ \(y=ce^x\), \(c\) any constant
+= \(y'=y\) ⇔ \(y=ce^x\)，\(c\) 是任意常数
+
+\(y(0)=2\) → \(c=2\), \(y=2e^x\)
+= \(y(0)=2\) → \(c=2\)，\(y=2e^x\)
+
+Don't mix up
+= 别弄混
+
+Linear is about \(y\), not \(x\): \(x^2y'+e^xy=0\) is linear
+= 线性看的是 \(y\)，不是 \(x\)：\(x^2y'+e^xy=0\) 是线性的
+
+“\(ce^x\) is a solution” (substitute) ≠ “every solution is \(ce^x\)” (needs the method)
+= “\(ce^x\) 是解”（代入就行）≠“所有解都是 \(ce^x\)”（要用方法推出）
+
+\(f(c)=0\) only gives the equilibrium. The signs beside it tell if it attracts
+= \(f(c)=0\) 只说明它是平衡解，吸不吸引要看两边的符号
+
+The equation gives slopes: signs show where solutions go, separating finds them all.
+= 方程给的是斜率：看符号知道解往哪里去，分离变量求出全部解。
+
+// ---------- Separable equations ----------
+
+Separable equations
+= 可分离变量的方程
+
+Lecture 2 · 可分离方程
+= 第 2 讲
+
+When and how do I separate?
+= 什么时候能分离，怎么做？
+
+**Separable**: \(y'=g(x)\,h(y)\), a product. \(4y-y^2\) (\(g=1\)) and \(e^{x-y}=e^xe^{-y}\) are, \(x+y\) is not
+= **可分离**（separable）：\(y'=g(x)\,h(y)\)，是乘积。\(4y-y^2\)（\(g=1\)）和 \(e^{x-y}=e^xe^{-y}\) 可以，\(x+y\) 不行
+
+\(\displaystyle\frac{dy}{h(y)}=g(x)\,dx\), needs \(h(y)\ne0\)
+= \(\displaystyle\frac{dy}{h(y)}=g(x)\,dx\)，要求 \(h(y)\ne0\)
+
+Integrate both sides, one constant \(C\)
+= 两边积分，只加一个常数 \(C\)
+
+Solve for \(y\)
+= 解出 \(y\)
+
+Add back the constants \(y=c\) with \(h(c)=0\): step 1 divided them away
+= 补回 \(h(c)=0\) 的常数解 \(y=c\)：第 1 步把它们除掉了
+
+Initial value → the constant
+= 用初值定常数
+
+Check: differentiate the answer, compare its long run with the equilibria
+= 检查：对答案求导，再把长期行为和平衡解比较
+
+How do I get rid of the log?
+= 怎样去掉对数？
+
+\(\ln|y|=F(x)+C\) (\(F\): integral of the \(x\) side) → \(|y|=e^Ce^{F(x)}\)
+= \(\ln|y|=F(x)+C\)（\(F\)：含 \(x\) 一边的积分）→ \(|y|=e^Ce^{F(x)}\)
+
+\(y=\pm e^Ce^{F(x)}=Ae^{F(x)}\), \(A\ne0\): \(\pm e^C\) is any nonzero number
+= \(y=\pm e^Ce^{F(x)}=Ae^{F(x)}\)，\(A\ne0\)：\(\pm e^C\) 是任意非零数
+
+Check \(A=0\): often the lost constant solution
+= 检查 \(A=0\)：常常就是丢掉的常数解
+
+**Relabel**: \(2C\), \(-C\), \(4C\), \(\pm e^C\) are all just some constant → new name, and say so
+= **重新命名**（relabel）：\(2C\)，\(-C\)，\(4C\)，\(\pm e^C\) 都只是某个常数 → 换个名字，并写明
+
+Does the lost solution fit the formula?
+= 丢掉的解能并进公式吗？
+
+\(y=2/(-2C-x^2)\), relabel \(-2C\) as \(C\)
+= \(y=2/(-2C-x^2)\)，把 \(-2C\) 重新叫作 \(C\)
+
+\(y=0\) solves it too, but no \(C\) gives 0 → list it separately
+= \(y=0\) 也是解，但 \(C\) 取什么都得不到 0 → 单独列出
+
+\(y=\frac{2}{C-x^2}\) and \(y=0\)
+= \(y=\frac{2}{C-x^2}\) 和 \(y=0\)
+
+Check \(C=1\): \(y'=4x/(1-x^2)^2=xy^2\)
+= 验证 \(C=1\)：\(y'=4x/(1-x^2)^2=xy^2\)
+
+\(y(0)=1\) → \(C=2\): exists only for \(|x|<\sqrt2\), at both ends \(y\to\infty\)
+= \(y(0)=1\) → \(C=2\)：只在 \(|x|<\sqrt2\) 上存在，在两端 \(y\to\infty\)
+
+How do I split \(\frac{1}{y(4-y)}\)?
+= 怎样拆开 \(\frac{1}{y(4-y)}\)？
+
+**Partial fractions**: \[\frac1{y(4-y)}=\frac Ay+\frac B{4-y}\]
+= **部分分式**（partial fractions）：\[\frac1{y(4-y)}=\frac Ay+\frac B{4-y}\]
+
+**Cover-up**: for \(A\) cover \(y\), set \(y=0\) in the rest: \(1/(4-0)=\frac14\). For \(B\) cover \(4-y\), set \(y=4\): \(\frac14\)
+= **遮盖法**（cover-up）：求 \(A\)，遮住 \(y\)，其余代 \(y=0\)：\(1/(4-0)=\frac14\)。求 \(B\)，遮住 \(4-y\)，代 \(y=4\)：\(\frac14\)
+
+Why: times \(y\), then \(y=0\) → the \(B\) term vanishes
+= 原因：两边乘 \(y\)，再令 \(y=0\) → 含 \(B\) 的项消失
+
+Check one value, \(y=2\): \(\frac14=\frac14(\frac12+\frac12)\)
+= 代一个值检查，\(y=2\)：\(\frac14=\frac14(\frac12+\frac12)\)
+
+How do I solve \(y'=4y-y^2\)?
+= 怎样解 \(y'=4y-y^2\)？
+
+Separate (\(y\ne0,4\)), split, integrate: \(\frac14(\ln|y|-\ln|4-y|)=x+C\)
+= 分离（\(y\ne0,4\)），拆开，积分：\(\frac14(\ln|y|-\ln|4-y|)=x+C\)
+
+Times 4, one log, exponentiate: \[\frac{y}{4-y}=Ae^{4x}\]
+= 乘 4，合成一个对数，取指数：\[\frac{y}{4-y}=Ae^{4x}\]
+
+Collect \(y\): \(y(1+Ae^{4x})=4Ae^{4x}\)
+= 把 \(y\) 合到一起：\(y(1+Ae^{4x})=4Ae^{4x}\)
+
+\(y=\frac{4Ae^{4x}}{1+Ae^{4x}}\) (any \(A\)) and \(y=4\)
+= \(y=\frac{4Ae^{4x}}{1+Ae^{4x}}\)（任意 \(A\)）和 \(y=4\)
+
+\(A=0\) gives \(y=0\), but no \(A\) gives 4 → list it
+= \(A=0\) 就是 \(y=0\)，但 \(A\) 取什么都得不到 4 → 单独列出
+
+\(A>0\), \(x\to\infty\): \(y=4/(1+e^{-4x}/A)\to4\), as the signs say
+= \(A>0\)，\(x\to\infty\)：\(y=4/(1+e^{-4x}/A)\to4\)，和符号判断一致
+
+What does harvesting change?
+= 捕捞改变了什么？
+
+\(4y\): births ∝ population → growth. \(-y^2\): crowding, grows faster than \(y\) → caps it
+= \(4y\)：出生数 ∝ 种群大小 → 增长。\(-y^2\)：拥挤，比 \(y\) 增长得快 → 限制种群
+
+Remove 3 fish per unit time: \(y'=4y-y^2-3=(y-1)(3-y)\)
+= 单位时间捕走 3 条鱼：\(y'=4y-y^2-3=(y-1)(3-y)\)
+
+3 = **carrying capacity**, 1 = threshold: \(y(0)<1\) → dies out
+= 3 = **环境容纳量**（carrying capacity），1 = 阈值：\(y(0)<1\) → 灭绝
+
+The same with \(y(0)=2\)
+= 同一方程，\(y(0)=2\)
+
+Cover-up: both \(\frac12\) → \(\ln\left|\frac{y-1}{3-y}\right|=2x+C\)
+= 遮盖法：两个都是 \(\frac12\) → \(\ln\left|\frac{y-1}{3-y}\right|=2x+C\)
+
+\(\frac{y-1}{3-y}=Ae^{2x}\). Put in \(y(0)=2\) now, it is easier: \(A=1\)
+= \(\frac{y-1}{3-y}=Ae^{2x}\)。现在就代 \(y(0)=2\)，更简单：\(A=1\)
+
+\(y=(1+3e^{2x})/(1+e^{2x})\): → 3 for \(x\to\infty\), → 1 for \(x\to-\infty\)
+= \(y=(1+3e^{2x})/(1+e^{2x})\)：\(x\to\infty\) 时 → 3，\(x\to-\infty\) 时 → 1
+
+3 attracts
+= 3 吸引
+
+1 repels
+= 1 排斥
+
+Which sign does the root get?
+= 开方取哪个符号？
+
+The initial point decides about \(\pm\) and \(|x|\)
+= \(\pm\) 和 \(|x|\) 都由初值点决定
+
+\(2xyy'=1+y^2\), \(y(2)=3\)
+= \(2xyy'=1+y^2\)，\(y(2)=3\)
+
+\(\frac{2y}{1+y^2}\,dy=\frac{dx}{x}\). Nothing lost: \(1+y^2>0\)
+= \(\frac{2y}{1+y^2}\,dy=\frac{dx}{x}\)。没有丢解：\(1+y^2>0\)
+
+\(u=1+y^2\): \(\ln(1+y^2)=\ln|x|+C\) → \(y=\pm\sqrt{A|x|-1}\), \(A=e^C>0\)
+= \(u=1+y^2\)：\(\ln(1+y^2)=\ln|x|+C\) → \(y=\pm\sqrt{A|x|-1}\)，\(A=e^C>0\)
+
+\(y(2)=3>0\) → +, and \(|x|=x\) near 2. \(9=2A-1\) → \(A=5\), \(y=\sqrt{5x-1}\)
+= \(y(2)=3>0\) → 取 +，在 2 附近 \(|x|=x\)。\(9=2A-1\) → \(A=5\)，\(y=\sqrt{5x-1}\)
+
+Check: \(2xyy'=5x=1+y^2\)
+= 验证：\(2xyy'=5x=1+y^2\)
+
+\(\ln y\) instead of \(\ln|y|\) loses all negative solutions
+= 把 \(\ln|y|\) 写成 \(\ln y\)，负的解就全丢了
+
+\(y=0\) is in \(y=ce^x\), but not in \(2/(C-x^2)\): say each time if it fits
+= \(y=0\) 在 \(y=ce^x\) 里，却不在 \(2/(C-x^2)\) 里：每次都要说明能不能并入
+
+With harvesting, a population above 1 tends to 3, no longer to 4
+= 有捕捞时，大于 1 的种群趋于 3，不再是 4
+
+Product on the right → separate, integrate, solve, and add back what you divided away.
+= 右边是乘积 → 分离，积分，求解，再补回除掉的解。
+
+// ---------- First-order linear equations ----------
+
+First-order linear equations
+= 一阶线性方程
+
+Lecture 3 · 一阶线性方程
+= 第 3 讲
+
+How do I set up a mixing tank?
+= 混合问题怎样列方程？
+
+\(y'\) = rate in − rate out, rate = flow × concentration
+= \(y'\) = 流入速率 − 流出速率，速率 = 流量 × 浓度
+
+\(y(t)\): grams of sugar in the tank, 5 g at the start
+= \(y(t)\)：罐里糖的克数，开始时 5 g
+
+In: \(4\cdot\frac34=3\) g/min
+= 流入：\(4\cdot\frac34=3\) g/min
+
+Volume: as much in as out → stays 2 L
+= 体积：进出一样多 → 一直是 2 L
+
+Out: \(4\cdot\frac y2=2y\) g/min
+= 流出：\(4\cdot\frac y2=2y\) g/min
+
+\(y'=3-2y\), \(y(0)=5\)
+= \(y'=3-2y\)，\(y(0)=5\)
+
+<tspan font-style="italic">y</tspan> grams
+= <tspan font-style="italic">y</tspan> 克
+
+Where does the tank end up?
+= 罐里最后有多少糖？
+
+Separate (\(y\ne\frac32\)): \(-\frac12\ln|3-2y|=t+C\)
+= 分离（\(y\ne\frac32\)）：\(-\frac12\ln|3-2y|=t+C\)
+
+\(3-2y=Ae^{-2t}\), \(y(0)=5\) → \(A=-7\)
+= \(3-2y=Ae^{-2t}\)，\(y(0)=5\) → \(A=-7\)
+
+Same from any start: \(\frac32\) is the equilibrium = inflow concentration × volume, \(\frac34\cdot2\)
+= 从多少开始都一样：\(\frac32\) 是平衡解 = 流入浓度 × 体积，\(\frac34\cdot2\)
+
+What if the volume changes?
+= 体积变化怎么办？
+
+4 L/min in, 3 L/min out → \(V\) grows by 1 L/min, out: \(3\cdot y/V(t)\)
+= 流入 4 L/min，流出 3 L/min → \(V\) 每分钟增加 1 L，流出：\(3\cdot y/V(t)\)
+
+With \(V=t\) (empty at \(t=0\)): \(y'=3-\frac3t\,y\), no product → not separable, but linear:
+= 取 \(V=t\)（\(t=0\) 时是空的）：\(y'=3-\frac3t\,y\)，不是乘积 → 不可分离，但是线性：
+
+**Standard form**: \(y'+p(x)\,y=q(x)\)
+= **标准形式**（standard form）：\(y'+p(x)\,y=q(x)\)
+
+Where does the integrating factor come from?
+= 积分因子是怎么来的？
+
+Multiply by \(I(x)\), so that the left side is one derivative: \(Iy'+pIy=(Iy)'=Iy'+I'y\)
+= 乘上 \(I(x)\)，让左边成为一个导数：\(Iy'+pIy=(Iy)'=Iy'+I'y\)
+
+Needs \(I'=pI\), separable → **integrating factor** \(I=e^{\int p\,dx}\)
+= 需要 \(I'=pI\)，可分离 → **积分因子**（integrating factor）\(I=e^{\int p\,dx}\)
+
+What remains: \((Iy)'=Iq\). Integrate, then divide by \(I\)
+= 剩下 \((Iy)'=Iq\)。积分，再除以 \(I\)
+
+How do I use it?
+= 怎么用？
+
+Coefficient of \(y'\) must be 1: \(xy'+2y=x^3\) → \(y'+\frac2xy=x^2\)
+= \(y'\) 的系数要是 1：\(xy'+2y=x^3\) → \(y'+\frac2xy=x^2\)
+
+\(I=e^{\int p\,dx}\), any one antiderivative, no constant
+= \(I=e^{\int p\,dx}\)，任取一个原函数，不加常数
+
+\((Iy)'=Iq\), integrate, \(+C\)
+= \((Iy)'=Iq\)，积分，\(+C\)
+
+Divide by \(I\), last the initial value
+= 除以 \(I\)，最后代初值
+
+\(y'+\frac2xy=3\), \(x>0\)
+= \(y'+\frac2xy=3\)，\(x>0\)
+
+\(x\): particular solution. \(C/x^2\): solves \(y'+\frac2xy=0\)
+= \(x\)：特解。\(C/x^2\)：\(y'+\frac2xy=0\) 的解
+
+How do I solve a growing tank?
+= 体积增加的罐怎么解？
+
+10 L pure water, in 3 L/min with 2 g/L, out 2 L/min
+= 10 L 纯水，流入 3 L/min、2 g/L，流出 2 L/min
+
+\(V=10+t\) → \(y'+\frac{2}{10+t}\,y=6\), \(y(0)=0\)
+= \(V=10+t\) → \(y'+\frac{2}{10+t}\,y=6\)，\(y(0)=0\)
+
+\(I=(10+t)^2\) → \((10+t)^2y=2(10+t)^3+C\), \(C=-2000\)
+= \(I=(10+t)^2\) → \((10+t)^2y=2(10+t)^3+C\)，\(C=-2000\)
+
+Which integrals come up?
+= 会遇到哪些积分？
+
+First: \(I\) cancels the exponential in \(q\)
+= 第一个：\(I\) 抵消 \(q\) 里的指数函数
+
+Second: substitute \(u=\sin t\). \(C=0\) → constant solution \(y=1\)
+= 第二个：换元 \(u=\sin t\)。\(C=0\) → 常数解 \(y=1\)
+
+Third: substitute \(u=-1/x\). With \(y(1)=0\): \(C=-e^{-1}\), \(y=e^{-2/x}-e^{-1}e^{-1/x}\)
+= 第三个：换元 \(u=-1/x\)。初值 \(y(1)=0\)：\(C=-e^{-1}\)，\(y=e^{-2/x}-e^{-1}e^{-1/x}\)
+
+Fourth: \(p=-1\), the sign belongs to \(p\). Integrate by parts
+= 第四个：\(p=-1\)，负号也属于 \(p\)。用分部积分
+
+Outflow has the concentration of the *tank*, \(y/V\), not of the inflow
+= 流出液的浓度是罐里的 \(y/V\)，不是流入液的
+
+\(C\) is divided by \(I\) too: \(\frac1I\int Iq\,dx+\frac CI\)
+= \(C\) 也要除以 \(I\)：\(\frac1I\int Iq\,dx+\frac CI\)
+
+Product → separate, \(y'+py=q\) → integrating factor. \(y'=3-2y\) is both: \(I=e^{2t}\)
+= 乘积 → 分离变量，\(y'+py=q\) → 积分因子。\(y'=3-2y\) 两种都行：\(I=e^{2t}\)
+
+Every first-order linear equation: multiply by \(e^{\int p\,dx}\), and the left side is one derivative.
+= 一阶线性方程都这样解：乘上 \(e^{\int p\,dx}\)，左边就成了一个导数。

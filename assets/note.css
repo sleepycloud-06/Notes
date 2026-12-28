@@ -424,8 +424,8 @@ mark { padding: 0 1px; color: inherit; background: color-mix(in srgb, #f5c400 38
   .shell { grid-template-columns: minmax(0, 1fr); }
   [data-plate] .shell > .frieze { grid-column: 1; height: 190px; margin-top: 56px; }
   [data-plate] .shell > .frieze ~ main { padding-top: 276px; }
-  .paged .shell:has(> main[data-view="all"] > .hero.past) > .frieze { display: none; } /* only with the title */
-  .paged .shell:has(> main[data-view="all"] > .hero.past) > main { padding-top: 80px; }
+  .paged .shell:has(> main:is([data-view="all"], [data-view="recall"]) > .hero.past) > .frieze { display: none; } /* only with the title */
+  .paged .shell:has(> main:is([data-view="all"], [data-view="recall"]) > .hero.past) > main { padding-top: 80px; }
   .shell > main { grid-column: 1; padding-top: 80px; padding-bottom: calc(var(--bar) + 40px); gap: 64px; }
   .topbar { position: fixed; z-index: 6; inset: 0 0 auto; display: flex; align-items: center; gap: 2px; height: 56px; box-sizing: border-box; padding: 0 6px 0 8px; background: var(--side); border-bottom: 1px solid var(--line); }
   .now { flex: 1; min-width: 0; overflow: hidden; padding-left: 6px; font: var(--sub-w) 17px/1.2 var(--sub); color: var(--ink); text-decoration: none; text-overflow: ellipsis; white-space: nowrap; }
@@ -469,8 +469,8 @@ mark { padding: 0 1px; color: inherit; background: color-mix(in srgb, #f5c400 38
   .finder { width: 100%; height: 100dvh; margin: 0; border-radius: 0; }
 }
 /* a phone shows one section of a note at a time */
-.paged main[data-view="all"] > .hero.past { display: none; }
-.paged main[data-view="all"] > :is(section, .partdiv, footer, .turn):not(.shown) { display: none; }
+.paged main:is([data-view="all"], [data-view="recall"]) > .hero.past { display: none; }
+.paged main:is([data-view="all"], [data-view="recall"]) > :is(section, .partdiv, footer, .turn):not(.shown) { display: none; }
 @media (max-width: 640px) { html .katex-display { overflow: auto hidden; margin-block: 4px; padding-block: 4px; } html .katex.long { white-space: normal; } .katex-base { margin: .12em 0; } table:has(.katex) :is(th, td) { padding: 9px 7px; } } /* a phone may also break a long formula in a sentence */
 @media (max-width: 345px) { html .katex { font-size: .95em; } .katex .sign { font-size: calc(1em / .95); } } /* the smallest phones: long products do not break */
 @media (pointer: coarse) { .howto summary { padding-block: 10px; } }

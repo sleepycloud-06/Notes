@@ -241,11 +241,12 @@
     const select = (key, label, options) => { const s = aria(el('select', { onchange: () => { filter[key] = s.value; paint(); } }, ...options.map(([value, words]) => el('option', { value, selected: filter[key] === value }, words))), { label }); return s; };
     const has = (m, kind) => !kind || (kind.length === 1 ? m[kind] : m.c === kind || m.h?.some((p) => p.c === kind));
     const bar = el('div', { className: 'choices' }, select('course', say('Course'), [['', say('All courses')], ...courses.map((c) => [c.id, c.name])]), select('kind', say('Kind of mark'), KINDS));
+    const pages = all.flatMap((x) => (x.note.notebook ? [x, { ...x, of: x, page: x.page.replace('/', '/notebook-'), href: x.href.replace(/[^/]+$/, 'notebook-$&') }] : [x])); // a note, and the short form of it
     const paint = () => {
-      const { mine } = window.reader, any = all.some((x) => mine.marks[x.page]);
-      const groups = all.filter((x) => !filter.course || x.course.id === filter.course).map((x) => [x, Object.entries(mine.marks[x.page] ?? {}).filter(([, m]) => has(m, filter.kind))]).filter(([, ms]) => ms.length);
+      const { mine } = window.reader, any = pages.some((x) => mine.marks[x.page]);
+      const groups = pages.filter((x) => !filter.course || x.course.id === filter.course).map((x) => [x, Object.entries(mine.marks[x.page] ?? {}).filter(([, m]) => has(m, filter.kind))]).filter(([, ms]) => ms.length);
       bar.hidden = !any;
-      list.replaceChildren(...(groups.length ? groups.map(([x, ms]) => cover(el('section', { className: 'group' }, el('div', { className: 'group-head' }, el('h2', {}, el('a', { href: x.href }, name(x))), el('span', { className: 'sum' }, plural(ms.length, 'mark'))),
+      list.replaceChildren(...(groups.length ? groups.map(([x, ms]) => cover(el('section', { className: 'group' }, el('div', { className: 'group-head' }, el('h2', {}, el('a', { href: x.href }, name(x.of ?? x)), x.of ? el('span', { className: 'which' }, say('Notebook')) : ''), el('span', { className: 'sum' }, plural(ms.length, 'mark'))),
         el('ul', {}, ...ms.map(([id, m]) => {
           const words = !m.c && !m.s && m.h?.length ? m.h.map((p) => p.q).join(' … ') : m.t ?? '';
           const signs = aria(el('span', { className: 'signs' }, m.s ? '★' : '', ...[...new Set([m.c, ...(m.h ?? []).map((p) => p.c)])].filter(Boolean).map((c) => el('i', { className: `dot ${c}` }))), { hidden: true });

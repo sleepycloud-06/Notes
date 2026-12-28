@@ -58,7 +58,7 @@ Ethylmagnesium bromide with (*S*)-methyloxirane: attack at {CH2}, the free end. 
 
 ## What a Grignard reagent does not do | Honors · Honest limits
 - **It does not do S_N2 with ordinary alkyl halides.** {RMgX} + R′Br gives mostly nothing or a mixture. (It works with allylic and benzylic halides, and with copper, section 8.) This is the most common mistake in synthesis answers.
-- **It is not simply RMgX.** In ether, {2 RMgX <-> R2Mg + MgX2}, the *Schlenk equilibrium*, and the molecules stick together in pairs.
+- **It is not simply RMgX.** In ether, {2 RMgX <=> R2Mg + MgX2}, the *Schlenk equilibrium*, and the molecules stick together in pairs.
 - **Butyllithium comes as clusters**, six molecules in hexane, four in ether. TMEDA, a diamine that grips lithium, breaks them up and makes the reagent stronger.
 - **RLi against RMgX:** RLi is the stronger base and nucleophile. It even attacks carboxylate ions, which RMgX does not.
 - **Three butyllithiums:** *n*-BuLi (p*K*_a of its acid about 50), *s*-BuLi (51), *t*-BuLi (53). Each additional alkyl group makes the carbanion less stable and the base stronger. *t*-BuLi burns by itself in air.

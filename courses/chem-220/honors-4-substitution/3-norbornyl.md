@@ -19,7 +19,7 @@ Norbornane is a cage of seven carbons. On C2 a group can stand on two sides: ***
 Both pictures predict the same products. The argument went on for three decades, in hundreds of papers, and not always politely. An ion with a bond like this was called **nonclassical**.
 
 ## How it was settled
-- **George Olah** made the ion in "superacid" and kept it cold. In the NMR spectrum C1 and C2 stayed equal down to −150 °C and later to 5 K (−268 °C). An exchange between two valleys should have frozen. (Olah received the Nobel Prize in 1994 for his work on carbocations.)
+- **George Olah** made the ion in "superacid" and kept it cold. In the NMR spectrum C1 and C2 stayed equal down to −150 °C. Later others measured the solid, down to 5 K (−268 °C): still equal. An exchange between two valleys should have frozen. (Olah received the Nobel Prize in 1994 for his work on carbocations.)
 - **2013:** a German team finally grew a crystal of a salt of the ion at 40 K. X-rays show C6 at equal distance from C1 and C2, about 1.80 Å. A normal C–C bond has 1.54 Å.
 
 **Winstein was right.** The ion is a single, bridged species.

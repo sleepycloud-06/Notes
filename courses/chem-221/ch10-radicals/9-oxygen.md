@@ -10,11 +10,11 @@ If oxygen picks up one electron, it becomes **superoxide**, {O2^{•}−}. A few
 ## Autoxidation: how butter goes rancid | Solomons 10.12C
 **Autoxidation** is the slow chain reaction of organic compounds with air. Something makes a first radical. Then two steps repeat:
 
-!draw C=CC[CH]C=C{flip y} + [O][O] -> C=CCC(O[O])C=C{A peroxy radical} | half 0:3>0:3+1:0 1:0>0:3+1:0
+!draw C=C[CH]C=C + [O][O] -> C=CC=CCO[O]{A peroxy radical} | half 0:2>0:2-3 0:3-4>0:2-3 0:3-4>0:4+1:0 1:0>0:4+1:0
 
-!draw C=CCC(O[O])C=C + [H]C(C=C)C=C{Next molecule} -> C=CCC(OO)C=C{A hydroperoxide} + [CH](C=C)C=C
+!draw C=CC=CCO[O] + [H]C(C=C)C=C{Next molecule} -> C=CC=CCOO{A hydroperoxide} + [CH](C=C)C=C
 
-The first step is extremely fast. The second one decides, and it needs a weak C–H bond. The {CH2} group *between two double bonds* in the fatty acids of plant oils is the perfect victim: its C–H bond costs only about 76 kcal/mol, because the radical is spread over five carbons. The hydroperoxides break down to small aldehydes and acids, which smell rancid. The same reaction makes oil paint dry.
+The first step is extremely fast. The second one decides, and it needs a weak C–H bond. The {CH2} group *between two double bonds* in the fatty acids of plant oils is the perfect victim: its C–H bond costs only about 76 kcal/mol, because the radical is spread over five carbons. Oxygen takes an end of the five, so the two double bonds of the product are conjugated. The hydroperoxides break down to small aldehydes and acids, which smell rancid. The same reaction makes oil paint dry.
 
 **A warning for the laboratory.** Ethers do the same, at the C–H bond next to oxygen. Diethyl ether, THF and above all diisopropyl ether that stand in air for months contain **peroxides**. These do not evaporate. If you distill such an ether to dryness, they stay behind and explode. So: date the bottle, test it, and never distill to the last drop.
 
@@ -50,7 +50,7 @@ A few bacteria have built this into a weapon. Their molecules, such as calicheam
 
 ## [copy] In your notebook
 ### Autoxidation (wide)
-!draw C=CC[CH]C=C{flip y} + [O][O] -> C=CCC(O[O])C=C | half 0:3>0:3+1:0 1:0>0:3+1:0
+!draw C=C[CH]C=C + [O][O] -> C=CC=CCO[O] | half 0:2>0:2-3 0:3-4>0:2-3 0:3-4>0:4+1:0 1:0>0:4+1:0
 
 Then :: ROO^{•} takes the weakest H of the next molecule
 Victims :: {CH2} between two C=C; C–H next to O in ethers

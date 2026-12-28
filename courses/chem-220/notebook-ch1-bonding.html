@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en" data-seal="化">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chem 220, Chapter 1: Bonding and Molecular Structure (notebook)</title>
+<script src="../../assets/theme.js"></script>
+<link rel="stylesheet" href="../../assets/note.css">
+<script src="../../assets/note.js" defer></script>
+</head>
+<body>
+<div class="shell"><main><script type="text/note">
+---
+title: Bonding and Molecular Structure
+kicker: Chem 220 · Notebook · Chapter 1
+lead: Atoms bond to reach full outer shells. Count electrons and you get the drawing, count groups around an atom and you get the hybridization, the shape and the angles.
+---
+
+=== Part 1 · 1.1–1.7 | The drawing language
+
+# Why atoms bond | Solomons 1.1–1.3 · The octet rule and polar bonds
+
+## Why is carbon special?
+- 4 outer electrons: giving away 4 or taking 4 costs too much → C *shares*
+- Bonds well to other C → chains, branches, rings of any size. H, O, N, S, halogens attach to them
+
+## How many bonds does each atom make?
+- **Valence electrons** = outer electrons, the only ones that bond. Main elements: last digit of the group number
+!copy
+| Neutral atom | Valence electrons | Bonds | Lone pairs |
+|---|---|---|---|
+| H | 1 | 1 | 0 |
+| B | 3 | 3 | 0 (only 6 electrons) |
+| C | 4 | 4 | 0 |
+| N | 5 | 3 | 1 |
+| O, S | 6 | 2 | 2 |
+| F, Cl, Br, I | 7 | 1 | 3 |
+- From C down: bonds + lone pairs = 4. Same column, same numbers: {H2S} like {H2O}
+
+## How do atoms reach eight?
+- **Octet rule**: 8 outer electrons (H: 2), as in the noble gases = lowest energy
+- **Ionic bond**: very different atoms, one hands electrons over → {Na+} and {Cl−} attract
+- **Covalent bond**: a shared pair, counts for both atoms. Drawn as a line
+- **Lone pair**: belongs to one atom alone. Drawn as two dots
+
+!draw [H]C([H])([H])[H]{Methane; all} + [H][N]([H])[H]{Ammonia; lp 1:1} + [H]O[H]{Water; lp 1:2} + [H]F{Hydrogen fluoride; lp 1:3}
+
+## When is it not eight?
+- Fewer: B in {BF3} and C^+ with three bonds have 6 → electron-deficient, accept a lone pair
+- More: P, S and atoms below them are large → 10 or 12 possible
+- C, N, O, F: *never* more than 8, only four valence orbitals
+
+!draw N{lp 0:1} + FB(F)F -> [NH3+][B-](F)(F)F{new 0-1} | 0:0>1:1
+
+## Who pulls the shared pair harder?
+- **Electronegativity**: how strongly an atom pulls shared electrons. ↑ toward the top right of the table
+- Higher number: δ^− (small extra charge). Its partner: δ^+
+- Difference, rough guide: < 0.5 nonpolar (C–H 0.4), 0.5–2 **polar covalent**, > 2 ionic
+
+!draw [H]C([H])([H])Cl{Chloromethane; all; lp 4:3; tag 1:δ^+,4:δ^−}
+
+!copy F 4.0 > O 3.5 > N 3.0 = Cl 3.0 > Br 2.8 > C 2.5 = S 2.5 = I 2.5 > H 2.1
+- C bonded to O, N or halogen is δ^+ → electron-rich partners attack there
+- C bonded to a metal (Mg 1.2) is δ^− → electron-rich C, makes new C–C bonds
+### Example: Most polar bond of carbon?
+- Subtract 2.5: C–F 1.5 > C–O 1.0 > C–N 0.5 > C–Br 0.3
+
+## Don't mix up
+- Polarity says *where* a reaction happens, not how fast: C–Br is much weaker than C–F, so it reacts far more easily
+- δ^+ is a fraction of a charge, not an ion: the bond is still shared
+- H never makes two bonds: two electrons fill its shell
+- Atoms do not "want" eight, it is just the lowest energy
+
+!sum C, N, O and halogens make 4, 3, 2 and 1 bonds, and electrons go where carbon is δ^+.
+
+# Lewis structures and formal charge | Solomons 1.4–1.5 · The accounting behind every mechanism
+
+## How do I draw any Lewis structure?
+- **Lewis structure** = every atom, every bond, every lone pair
+1. Count valence electrons: add 1 for each −, take away 1 for each +
+2. Skeleton of single bonds: C inside, H and halogens outside (they make one bond)
+3. Fill octets with the rest, outer atoms first
+4. An atom still short? A neighbor's lone pair becomes a bond
+5. **Formal charges**: do they add up to the total charge?
+### Example: Nitromethane, {CH3NO2}
+- 4 + 3 + 5 + 12 = 24 electrons. Six bonds use 12, six dots on each O use 12
+- N has only 6 → a lone pair of one O comes down: N=O
+
+!draw [H]C([H])([H])[N+](=O)[O-]{all; lp 5:2,6:3}
+
+## How do I get the formal charge?
+!copy **Formal charge = valence electrons − (dots + lines)**
+- Idea: share every bond evenly, then compare with the free atom
+- Nitromethane: N 5 − 4 = +1, O of N–O 6 − 7 = −1, O of N=O 6 − 6 = 0
+- Tells electrons given or taken, not where the real charge is: in {NH4+} mostly on the H
+
+## Can I see the charge at once?
+- Pair = lone pair
+!copy
+| Atom | +1 | Neutral | −1 |
+|---|---|---|---|
+| C | 3 bonds, no pair | 4 bonds | 3 bonds, 1 pair |
+| N | 4 bonds | 3 bonds, 1 pair | 2 bonds, 2 pairs |
+| O | 3 bonds, 1 pair | 2 bonds, 2 pairs | 1 bond, 3 pairs |
+| Halogen | 2 bonds, 2 pairs | 1 bond, 3 pairs | 4 pairs |
+| B | Never | 3 bonds | 4 bonds |
+- N, O, halogens: one bond more than usual = +1, one fewer = −1
+!draw [CH3+]{Carbocation} + [CH3-]{Carbanion; lp 0:1} + [NH4+]{Ammonium}
+!draw C[NH-]{Amide ion; lp 1:2} + [OH3+]{Oxonium; lp 0:1} + C[O-]{Alkoxide; lp 1:3}
+!draw F[B-](F)(F)F{Borate} + [Br-]{Bromide; lp 0:4}
+- Two more neutral C: **radical** (3 bonds, 1 single electron), **carbene** (2 bonds, 1 pair)
+
+## What do carbonate and ozone look like?
+- {CO3^2-}: 24 electrons, one C=O, two O^−
+- {O3}, bent: 18 electrons, middle O +1, single-bonded end −1, the other 0
+!draw [O-]C(=O)[O-]{lp 0:3,2:2,3:3} + [O-][O+]=O{lp 0:3,1:1,2:2; at 0,0 1.3,0.7 2.6,0}
+
+## Don't mix up
+- Nitro group: never two N=O, that is 10 electrons on N
+- {(CH3)2SO}: S=O is allowed as well as S^+–O^−, S can hold 10
+- Four bonds: N is +1, but B is −1 (it starts with only 3)
+- {H3O+} still has one lone pair
+
+!sum Count, connect, fill, fix, then check the charges: valence electrons minus dots minus lines.
+
+# Drawing molecules and counting isomers | Solomons 1.6–1.7, 4.17 · How chemists actually write
+
+## How do I read a bond-line formula?
+- **Bond-line formula**: every corner and every end = C
+- H on C not drawn: 4 − bonds you see. Other atoms are written, with their H
+- **Condensed formula**, on one line: {CH3CH2CH(CH3)CH2OH}. Parentheses hang on the C before them
+- {CO2H} acid, {CO2R} ester, CHO aldehyde, CN nitrile
+!draw CCC(C)CO{2-Methyl-1-butanol} + CC(=O)CC(C)C{4-Methyl-2-pentanone}
+### Example: Formula of 4-methyl-2-pentanone
+- From the left: {CH3}, C, {CH2}, CH, two {CH3} → 6 C, 3 + 0 + 2 + 1 + 6 = 12 H → {C6H12O}
+
+## How is depth shown on paper?
+- C with four single bonds = tetrahedron. Two plain lines lie in the page
+- **Wedge**: toward you. **Hashed line**: away from you
+- Plain lines side by side, wedge and hash side by side
+- Only a wedge drawn → the H not shown is a hash, and the other way round
+
+!draw N[C@@](F)(Cl)Br{show 1} // Two plain bonds, one wedge, one hash
+!draw C[C@H](O)F{} // The fourth group, H, is often left out
+
+## Same compound or isomer?
+- **Constitutional isomers**: same formula, connected differently → different compounds, different properties
+- Test: which atom is bonded to which? Same name = same compound
+- Both {C2H6O}, but one is a liquid, the other a gas
+
+!draw CCO{Ethanol, boils at 78 °C} + COC{Dimethyl ether, boils at −24 °C}
+
+## What does the formula tell me?
+- Open chain, only single bonds: 2n + 2 H for n C. Each ring and each π bond (second bond of C=C) costs 2 H
+- **Degree of unsaturation**, DoU (textbook: index of hydrogen deficiency) = rings + π bonds
+!copy **DoU = (2C + 2 + N − H − X) / 2**
+- Halogen X replaces an H. N brings room for one H more. O and S change nothing
+- Ring 1, C=C 1, C≡C 2, benzene 4
+### Example: Isomers of {C3H5NO}
+- (6 + 2 + 1 − 5)/2 = 2 → spend two units in different ways (two rings work too)
+
+!draw C=CC(N)=O{Two double bonds} + OCCC#N{One triple bond} + O=C1CCN1{A ring and a double bond}
+
+## How do I find all isomers?
+- DoU first, then move the pieces: chain, branch, ring
+- {C3H8O}, DoU 0: O at the end, on the middle C, between two C → 3
+- {C4H8}, DoU 1: three alkenes, two rings → 5
+
+!draw C=CCC + CC=CC + C=C(C)C + C1CCC1 + CC1CC1
+
+## Don't mix up
+- A bent or turned chain is no new isomer
+- *Cis*- and *trans*-2-butene: same connections → not constitutional isomers
+- H you cannot see are still there, and many reactions remove one
+
+!sum Corners are carbons, H fill up to four bonds, and DoU counts rings and π bonds.
+
+=== Part 2 · 1.8 | When one drawing is not enough
+
+# Resonance | Solomons 1.8 · Electrons that spread out
+
+## Why is one drawing not enough?
+- Acetate: both C–O bonds equally long, between single and double
+- Electron pairs spread over several atoms = **delocalized**. A line cannot show that
+- **Resonance contributors**: the drawings. **Resonance hybrid**: their average, the one real structure
+- Acetate: −½ on each O
+
+!draw CC(=O)[O-]{lp 2:2,3:3} <-> CC([O-])=O{lp 2:3,3:2} | 0:3>0:1-3 0:1-2>0:2
+
+## What may move?
+- **Curved arrow** = a pair moves: from a lone pair or bond → to an atom or between two atoms
+- Only lone pairs and π electrons. Never atoms, never single bonds
+- Never above an octet: C already has four bonds → push one pair in, another out
+- Total charge stays. Giver: one more +, receiver: one more −
+
+## Which patterns do I look for?
+- All neighbors in an unbroken row: {CH3–CH=CH–NH2} yes
+- An sp^3 C (four single bonds) between them stops everything: {CH2=CH–CH2–NH2} no
+- Pattern 1: lone pair next to a π bond → it moves in, the π bond moves on to the far atom
+- Pattern 2: π bond next to C^+ → the charge jumps to the other end
+!draw C=C(C)[O-]{lp 3:3} <-> [CH2-]C(C)=O{lp 0:1,3:2} | 0:3>0:1-3 0:0-1>0:0 // Pattern 1
+!draw C=C[CH2+] <-> [CH2+]C=C | 0:0-1>0:1-2 // Pattern 2
+- Pattern 3: lone pair next to C^+ → fills the gap
+- Pattern 4: polar π bond alone → the pair moves onto the more electronegative atom
+!draw CO[CH2+]{lp 1:2} <-> C[O+]=C{lp 1:1} | 0:1>0:1-2 // Pattern 3
+!draw CC(C)=O{lp 3:2} <-> C[C+](C)[O-]{lp 3:3} | 0:1-3>0:3 // Pattern 4
+- **Amide** = patterns 1 + 4: N pushes, O pulls. Benzene: every π bond moves one place on
+!draw CC(N)=O{lp 2:1,3:2} <-> CC(=[NH2+])[O-]{lp 3:3} | 0:2>0:1-2 0:1-3>0:3 // Amide
+!draw C1=CC=CC=C1 <-> C1C=CC=CC=1 | 0:0-1>0:1-2 0:2-3>0:3-4 0:4-5>0:5-0 // Benzene
+
+## Which contributor counts most?
+!copy **1. Full octets  2. Few charges  3. Negative charge on the more electronegative atom**
+- In this order. So {CH3O^+=CH2} beats {CH3O–CH2+}: there C has only 6
+- Acetone: the form without charges. Enolate (pattern 1): the form with O^−
+- Equivalent forms count the same. More good forms → electrons more spread → more stable
+
+## Where does the charge of phenoxide go?
+- Push O^− in, π bond moves on to the next C, repeat → two **ortho** C (next to C–O) and **para** (opposite), never **meta**
+- O^− with intact benzene ring counts most. Spread charge → phenol far more acidic than an ordinary alcohol
+
+!draw [O-]c1ccccc1{lp 0:3} <-> O=C1C=CC=C[CH-]1{lp 0:2,6:1} <-> O=C1C=C[CH-]C=C1{lp 0:2,4:1} <-> O=C1[CH-]C=CC=C1{lp 0:2,2:1}
+
+## What does resonance explain?
+- Lengths: benzene C–C all 1.39 Å (single 1.54, double 1.34). Nitrite {NO2−}: two equal N–O
+- Stability: ions with spread charge form more easily. {CH3OCH2+} is more stable than {CH3CH2+}: O shares a lone pair
+- Shape: amide N is flat, its lone pair is part of a double bond
+- Reactivity: C of C=O is electron-poor → reactions happen there. In an enone (C=C–C=O) also the far end of C=C
+
+!draw CC(=O)C=C{lp 2:2} <-> C[C+]([O-])C=C{lp 2:3} <-> CC([O-])=C[CH2+]{lp 2:3}
+
+## Don't mix up
+- <-> is not <=>: nothing switches back and forth
+- Minor contributor = small part of the description all the time, not a short time
+- An H has changed places → different compound, not resonance
+
+!sum Only lone pairs and π electrons move; the real molecule is one average, most like its best contributor.
+
+=== Part 3 · 1.9–1.16 | Where the shapes come from
+
+# Orbitals: where the electrons are | Solomons 1.9–1.11 · Background for the next two sections
+
+## What is an orbital?
+- Electron in an atom = standing wave. **Orbital** = one allowed pattern: where the electron probably is. Holds at most 2
+- Colors = phases of the wave (crest, trough)
+- s: a ball. p: two lobes, gap at the nucleus
+!draw orbital s // s orbital
+!draw orbital p // p orbital
+
+## Why eight, and who fills first?
+- Second row: one s + three p (along x, y, z) → 4 × 2 = 8
+- s slightly lower than p: it reaches right to the nucleus
+- Lowest first; equal energy: spread out before pairing
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="92" viewBox="0 0 200 92" role="img" aria-label="The four outer electrons of carbon: two in 2s, one each in two 2p orbitals" font-size="14" fill="var(--ink)">
+<text x="14" y="76" fill="var(--ink)">2s</text>
+<text x="14" y="32" fill="var(--ink)">2p</text>
+<path d="M53 70L87 70" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M66.5 79L66.5 66" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M66.5 61L69.1 67L63.9 67Z" fill="var(--move)"/><path d="M73.5 61L73.5 74" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M73.5 79L70.9 73L76.1 73Z" fill="var(--move)"/>
+<path d="M53 26L87 26" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M70 35L70 22" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M70 17L72.6 23L67.4 23Z" fill="var(--move)"/>
+<path d="M98 26L132 26" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M115 35L115 22" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M115 17L117.6 23L112.4 23Z" fill="var(--move)"/>
+<path d="M143 26L177 26" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="150" y="74" fill="var(--muted)" text-anchor="middle">Carbon</text>
+</svg>
+
+## What holds two atoms together?
+- **Bonding orbital**: waves in phase add up → electrons between the nuclei → lower energy
+- **Antibonding orbital** (∗): waves cancel between the nuclei → higher energy, normally empty
+- Electrons pushed into it → the bond breaks (S_N2)
+- {H2}: 104 kcal/mol (436 kJ/mol) to separate
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="164" viewBox="0 0 300 164" role="img" aria-label="Two 1s orbitals of hydrogen combine to a filled bonding and an empty antibonding orbital" font-size="14" fill="var(--ink)">
+<path d="M20 80L70 80" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M45 89L45 76" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M45 71L47.6 77L42.4 77Z" fill="var(--move)"/>
+<path d="M230 80L280 80" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M255 89L255 76" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M255 71L257.6 77L252.4 77Z" fill="var(--move)"/>
+<path d="M122 28L178 28" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M122 128L178 128" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M146.5 137L146.5 124" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M146.5 119L149.1 125L143.9 125Z" fill="var(--move)"/><path d="M153.5 119L153.5 132" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M153.5 137L150.9 131L156.1 131Z" fill="var(--move)"/>
+<path d="M70 80L122 28" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M70 80L122 128" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M230 80L178 28" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M230 80L178 128" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="150" y="16" text-anchor="middle">Antibonding, σ∗</text>
+<text x="150" y="158" fill="var(--move)" text-anchor="middle">Bonding, σ</text>
+<text x="45" y="106" text-anchor="middle">H</text>
+<text x="255" y="106" text-anchor="middle">H</text>
+</svg>
+
+## σ or π?
+- **σ bond**: every first bond. Head-on overlap, strong, free to rotate
+- **π bond**: second and third bond. Side by side, weaker, cannot rotate
+- In reactions π breaks first: poorer overlap, and its electrons lie open above and below
+!draw orbital sigma // σ bond
+!draw orbital pi // π bond
+### Example: {CH3–CH=CH–C≡N}
+- σ: 5 C–H + 3 C–C + 1 C–N = 9. π: 1 + 2 = 3
+
+## Don't mix up
+- Two lobes = *one* orbital. Its electron is in both at once
+- Colors are not charges. Only like colors make a bond
+- C=C is σ + π, not two π
+
+!sum Orbitals in phase make a bond: σ head-on and free to turn, π side by side and fixed.
+
+# Hybrid orbitals: sp^3, sp^2 and sp | Solomons 1.12–1.15 · Why carbon has the shapes it has
+
+## Why does carbon mix its orbitals?
+- Two half-filled p would give two bonds at 90°. Real methane: four equal bonds, 109.5°
+- **Hybrid orbitals** = s and p mixed. Mix four → get four
+- One big lobe toward the partner → better overlap, stronger bonds: pays for the mixing
+
+## What are sp^3, sp^2 and sp?
+- sp^3 = s + 3 p: four single bonds, all σ → parts turn freely
+- sp^2 = s + 2 p: the p left over stands upright → one π bond → C=C
+- sp = s + p: two p left over → two π bonds → C≡C (ethyne: all 4 atoms on one line), or C=C=C
+!draw orbital sp3 // sp^3
+!draw orbital sp2 // sp^2
+!draw orbital sp // sp
+
+## How do I find the hybridization?
+- Groups = neighboring atoms + lone pairs. A double or triple bond is *one* group
+!copy
+| Groups | Hybrid | Shape | Seen in |
+|---|---|---|---|
+| 4 | sp^3 | Tetrahedral, 109.5° | Alkane C, O of water and alcohols, amine N |
+| 3 | sp^2 | Flat, 120° | C=C, both atoms of C=O, carbocation |
+| 2 | sp | Straight, 180° | C≡C, both atoms of C≡N, middle of C=C=C |
+
+!draw C=O{lp 1:2; tag 0:sp^2} + CC#C{tag 0:sp^3,1:sp,2:sp} + C=C=C{tag 0:sp^2,1:sp,2:sp^2} + CC#N{lp 2:1; tag 0:sp^3,1:sp}
+
+- **Exception**: lone pair next to a π bond joins the resonance, needs a p orbital → sp^2, flat
+- So amide N is sp^2, and the single-bonded O of an ester too: *both* its O are sp^2
+
+## Why can C=C not turn?
+- Turn by 90° → p orbitals no longer side by side → π breaks: 63 kcal/mol, too much at room temperature
+- So two separate compounds: **cis** ({CH3} on the same side), **trans** (opposite sides)
+!draw orbital ethene // Ethene: all six atoms lie in one plane
+!draw C/C=C\C // *Cis*
+!draw C/C=C/C // *Trans*
+- Allene {CH2=C=CH2}: middle C is sp, its two p are perpendicular → two π and the two {CH2} perpendicular as well
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="104" viewBox="0 0 220 104" role="img" aria-label="Allene: one CH2 lies in the page, the other stands across it" font-size="14" fill="var(--ink)">
+<text x="70" y="45" text-anchor="middle">C</text>
+<text x="112" y="45" text-anchor="middle">C</text>
+<text x="154" y="45" text-anchor="middle">C</text>
+<path d="M78 37L104 37" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M78 43L104 43" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M120 37L146 37" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M120 43L146 43" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M62 35L42 20" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M62 45L42 60" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="34" y="20" text-anchor="middle">H</text>
+<text x="34" y="70" text-anchor="middle">H</text>
+<path d="M165.7 33L164.9 32" fill="none" stroke="var(--ink)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M169.5 31.1L167.9 28.9" fill="none" stroke="var(--ink)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M173.2 29.1L170.8 25.9" fill="none" stroke="var(--ink)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M176.9 27.1L173.7 22.9" fill="none" stroke="var(--ink)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M180.7 25.2L176.7 19.8" fill="none" stroke="var(--ink)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M184.4 23.2L179.6 16.8" fill="none" stroke="var(--ink)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M162 45L179.6 63.2L184.4 56.8Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="192" y="20" text-anchor="middle">H</text>
+<text x="192" y="70" text-anchor="middle">H</text>
+<text x="50" y="96" fill="var(--muted)" text-anchor="middle">In the page</text>
+<text x="172" y="96" fill="var(--muted)" text-anchor="middle">Front and back</text>
+</svg>
+
+## What does more s character do?
+- s part: sp^3 25%, sp^2 33%, sp 50%. s is closer to the nucleus → bond shorter, stronger, C more electronegative
+- So H on an sp C can leave as {H+}: terminal alkynes are surprisingly acidic
+| Bond | Length (Å) |
+|---|---|
+| C–H on sp^3, sp^2, sp | 1.10, 1.08, 1.06 |
+| C–C sp^3–sp^3, sp^3–sp^2 | 1.54, 1.50 |
+| C–C sp^2–sp^2, sp^2–sp | 1.47, 1.43 |
+| C=C, C≡C | 1.34, 1.20 |
+- Ranking lengths: bond order first (more shared pairs pull harder), then s character
+
+## Don't mix up
+- N with three bonds and a lone pair is not always sp^3: check the neighbors for C=O or C=C
+- Single bonds are not all 1.54 Å
+- Hybridization describes the bonds that are there. The shape comes first
+
+!sum Count groups: four sp^3, three sp^2, two sp. Each p left over can make one π bond.
+
+# Shapes from electron pairs | Solomons 1.16 · VSEPR
+
+## Which shape does a molecule have?
+- **VSEPR** (valence shell electron pair repulsion): electrons repel → groups as far apart as possible
+- Groups = neighbors + lone pairs. The name of the shape describes only where the *atoms* are
+!copy
+| Groups | Lone pairs | Shape | Examples |
+|---|---|---|---|
+| 4 | 0 | Tetrahedral, 109.5° | {CH4}, {NH4+}, {BF4−} |
+| 4 | 1 | Pyramid, ≈ 107° | {NH3}, {H3O+}, {CH3−} |
+| 4 | 2 | Bent, ≈ 104.5° | {H2O}, alcohols, ethers |
+| 3 | 0 | Flat triangle, 120° | {BF3}, {CH3+}, {CH2O} |
+| 2 | 0 | Straight, 180° | {CO2}, HC≡CH, {N3−} |
+
+## Why do the angles shrink?
+- Lone pair: held by one nucleus only → spreads out more → pushes the bonds together
+- Big groups push back: C–O–C in {CH3OCH3} ≈ 112°, more than in water
+- C=O holds 4 electrons, pushes harder. {CH2O}: H–C–O just above 120°, H–C–H just below
+!draw [H]C([H])([H])[H]{109.5°; all} + [H][N]([H])[H]{107°; lp 1:1} + [H]O[H]{104.5°; lp 1:2}
+
+## Carbocation or carbanion: which is flat?
+- {R3C+}: three groups → flat, empty p above and below → a lone pair can come from either side
+- {R3C−}: the lone pair is a fourth group → pyramid
+<svg xmlns="http://www.w3.org/2000/svg" width="270" height="136" viewBox="0 0 270 136" role="img" aria-label="A flat carbocation with an empty p orbital, and a pyramidal carbanion with a lone pair" font-size="14" fill="var(--ink)">
+<path d="M70 60 C52 38 56 12 70 12 C84 12 88 38 70 60Z" fill="var(--move)" fill-opacity="0.45" stroke="var(--ink)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M70 60 C52 82 56 108 70 108 C84 108 88 82 70 60Z" fill="var(--kaki)" fill-opacity="0.45" stroke="var(--ink)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M70 60L32 60" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M75.9 58.6L75.4 57.4" fill="none" stroke="var(--ink)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M81.8 57.3L80.9 54.7" fill="none" stroke="var(--ink)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M87.7 55.9L86.3 52.1" fill="none" stroke="var(--ink)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M93.6 54.5L91.8 49.5" fill="none" stroke="var(--ink)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M99.4 53.1L97.2 46.9" fill="none" stroke="var(--ink)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M105.3 51.8L102.7 44.2" fill="none" stroke="var(--ink)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M70 60L100 81.5L104 74.5Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="22" y="65" text-anchor="middle">R</text>
+<text x="114" y="50" text-anchor="middle">R</text>
+<text x="112" y="86" text-anchor="middle">R</text>
+<text x="88" y="22" fill="var(--move)">Empty p</text>
+<text x="70" y="130" text-anchor="middle">R<tspan dy="0.28em" font-size="75%">3</tspan><tspan dy="-0.21em">C</tspan><tspan dy="-0.50em" font-size="75%">+</tspan></text>
+<text x="206" y="57" text-anchor="middle">C</text>
+<circle cx="202" cy="38" r="1.8" fill="var(--ink)"/>
+<circle cx="210" cy="38" r="1.8" fill="var(--ink)"/>
+<circle cx="224" cy="40" r="5.5" fill="none" stroke="var(--ink)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M221 40L227 40" fill="none" stroke="var(--ink)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="52" cy="48" r="5.5" fill="none" stroke="var(--ink)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M49 48L55 48" fill="none" stroke="var(--ink)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M52 45L52 51" fill="none" stroke="var(--ink)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M198 58L174 76" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M207 62L210.1 91L217.9 89Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M217.6 60.1L218.4 58.9" fill="none" stroke="var(--ink)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M221.3 63.1L222.7 60.9" fill="none" stroke="var(--ink)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M224.9 66.2L227.1 62.8" fill="none" stroke="var(--ink)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M228.6 69.3L231.4 64.7" fill="none" stroke="var(--ink)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M232.2 72.3L235.8 66.7" fill="none" stroke="var(--ink)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M235.9 75.4L240.1 68.6" fill="none" stroke="var(--ink)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="164" y="86" text-anchor="middle">R</text>
+<text x="217" y="105" text-anchor="middle">R</text>
+<text x="248" y="82" text-anchor="middle">R</text>
+<text x="206" y="130" text-anchor="middle">R<tspan dy="0.28em" font-size="75%">3</tspan><tspan dy="-0.21em">C</tspan><tspan dy="-0.50em" font-size="75%">−</tspan></text>
+</svg>
+
+## Polar bonds, nonpolar molecule?
+- {CO2}: two polar bonds, but straight → two equal pulls in opposite directions cancel
+
+## Don't mix up
+- Water: four groups, but the *molecule* is bent, not tetrahedral
+- {BF3} is flat, {NF3} a pyramid: N has a lone pair
+- Bond-line drawings hide lone pairs: put them back first
+
+!sum Groups spread to 109.5°, 120° or 180°; lone pairs take room but are not named.
+</script></main></div>
+</body>
+</html>

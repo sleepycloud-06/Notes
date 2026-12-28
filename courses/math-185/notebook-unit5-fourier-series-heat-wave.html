@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="en" data-seal="数">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Math 185, Unit 5: Heat, Waves and Fourier Series (notebook)</title>
+<script src="../../assets/theme.js"></script>
+<link rel="stylesheet" href="../../assets/note.css">
+<script src="../../assets/note.js" defer></script>
+</head>
+<body>
+<div class="shell"><main><script type="text/note">
+---
+title: Unit 5: Heat, Waves and Fourier Series
+kicker: Math 185 · Notebook · Lectures 14–18
+lead: Separate the variables, and a heat or wave problem falls apart into modes: a sine in space times a factor in time. Fourier series say how much of each mode the start contains.
+---
+
+# The heat equation | Lecture 14 · 热方程与分离变量法
+
+## What does the heat equation say?
+!eq \(u_t=\alpha^2u_{xx},\quad 0\lt x\lt L\)
+- \(u(x,t)\): temperature in a rod with insulated sides. \(\alpha^2\): how well it conducts
+- Peak: \(u_{xx}\lt0\) → \(u_t\lt0\), cools. Valleys warm up
+Boundary conditions (BCs) :: \(u(0,t)=0=u(L,t)\) for all \(t\)
+Initial condition (IC) :: \(u(x,0)=f(x)\)
+- Partial differential equation (PDE) and BCs linear and homogeneous → sums of solutions are solutions
+
+## How do I separate the variables?
+1. Try \(u=X(x)\,T(t)\): \(XT'=\alpha^2X''T\)
+2. Divide by \(\alpha^2XT\). Left has only \(t\), right only \(x\) → both are one constant \(\lambda\): \[\frac{T'}{\alpha^2T}=\frac{X''}X=\lambda\]
+3. \(X(0)\,T(t)=0\) for all \(t\), but \(T\not\equiv0\) → \(X(0)=0\). Same way \(X(L)=0\)
+4. IC has to wait: one \(X\) alone rarely fits \(f\)
+- Extra \(+u\) in the PDE changes only the \(T\) equation
+
+## Which \(X\) are 0 at both ends?
+| \(X''=\lambda X\) | \(X\) | Ends at 0 |
+|---|---|---|
+| \(\lambda\gt0\) | \(c_1e^{\sqrt\lambda x}+c_2e^{-\sqrt\lambda x}\) | \(c_2=-c_1\), then \(c_1=0\), as \(e^{\sqrt\lambda L}\ne e^{-\sqrt\lambda L}\) |
+| \(\lambda=0\) | \(c_1+c_2x\) | Only \(X=0\) |
+| \(\lambda=-k^2\) | \(c_1\cos kx+c_2\sin kx\) | \(c_1=0\), \(\sin kL=0\) |
+<svg xmlns="http://www.w3.org/2000/svg" width="230" height="132" viewBox="0 0 230 132" role="img" aria-label="The first three modes between 0 and L: half a wave, one wave, one and a half" font-size="14" fill="var(--ink)">
+<path d="M24 66L198 66" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M204 66L197 69L197 63Z" fill="var(--ink)"/><path d="M24 112L24 16" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 10L27 17L21 17Z" fill="var(--ink)"/>
+<path d="M24 66L25.4 64.9L26.8 63.8L28.2 62.7L29.7 61.6L31.1 60.5L32.5 59.5L33.9 58.4L35.3 57.3L36.8 56.2L38.2 55.2L39.6 54.1L41 53.1L42.4 52L43.8 51L45.2 50L46.7 49L48.1 48L49.5 47L50.9 46L52.3 45.1L53.8 44.2L55.2 43.2L56.6 42.3L58 41.4L59.4 40.5L60.8 39.7L62.2 38.8L63.7 38L65.1 37.2L66.5 36.4L67.9 35.7L69.3 34.9L70.8 34.2L72.2 33.5L73.6 32.8L75 32.2L76.4 31.5L77.8 30.9L79.2 30.3L80.7 29.8L82.1 29.2L83.5 28.7L84.9 28.3L86.3 27.8L87.8 27.4L89.2 27L90.6 26.6L92 26.2L93.4 25.9L94.8 25.6L96.2 25.3L97.7 25.1L99.1 24.9L100.5 24.7L101.9 24.5L103.3 24.4L104.8 24.3L106.2 24.2L107.6 24.2L109 24.2L110.4 24.2L111.8 24.2L113.2 24.3L114.7 24.4L116.1 24.5L117.5 24.7L118.9 24.9L120.3 25.1L121.7 25.3L123.2 25.6L124.6 25.9L126 26.2L127.4 26.6L128.8 27L130.2 27.4L131.7 27.8L133.1 28.3L134.5 28.7L135.9 29.2L137.3 29.8L138.8 30.3L140.2 30.9L141.6 31.5L143 32.2L144.4 32.8L145.8 33.5L147.2 34.2L148.7 34.9L150.1 35.7L151.5 36.4L152.9 37.2L154.3 38L155.8 38.8L157.2 39.7L158.6 40.5L160 41.4L161.4 42.3L162.8 43.2L164.2 44.2L165.7 45.1L167.1 46L168.5 47L169.9 48L171.3 49L172.8 50L174.2 51L175.6 52L177 53.1L178.4 54.1L179.8 55.2L181.2 56.2L182.7 57.3L184.1 58.4L185.5 59.5L186.9 60.5L188.3 61.6L189.8 62.7L191.2 63.8L192.6 64.9L194 66" fill="none" stroke="var(--move)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M24 66L25.4 63.8L26.8 61.6L28.2 59.5L29.7 57.3L31.1 55.2L32.5 53.1L33.9 51L35.3 49L36.8 47L38.2 45.1L39.6 43.2L41 41.4L42.4 39.7L43.8 38L45.2 36.4L46.7 34.9L48.1 33.5L49.5 32.2L50.9 30.9L52.3 29.8L53.8 28.7L55.2 27.8L56.6 27L58 26.2L59.4 25.6L60.8 25.1L62.2 24.7L63.7 24.4L65.1 24.2L66.5 24.2L67.9 24.2L69.3 24.4L70.8 24.7L72.2 25.1L73.6 25.6L75 26.2L76.4 27L77.8 27.8L79.2 28.7L80.7 29.8L82.1 30.9L83.5 32.2L84.9 33.5L86.3 34.9L87.8 36.4L89.2 38L90.6 39.7L92 41.4L93.4 43.2L94.8 45.1L96.2 47L97.7 49L99.1 51L100.5 53.1L101.9 55.2L103.3 57.3L104.8 59.5L106.2 61.6L107.6 63.8L109 66L110.4 68.2L111.8 70.4L113.2 72.5L114.7 74.7L116.1 76.8L117.5 78.9L118.9 81L120.3 83L121.7 85L123.2 86.9L124.6 88.8L126 90.6L127.4 92.3L128.8 94L130.2 95.6L131.7 97.1L133.1 98.5L134.5 99.8L135.9 101.1L137.3 102.2L138.8 103.3L140.2 104.2L141.6 105L143 105.8L144.4 106.4L145.8 106.9L147.2 107.3L148.7 107.6L150.1 107.8L151.5 107.8L152.9 107.8L154.3 107.6L155.8 107.3L157.2 106.9L158.6 106.4L160 105.8L161.4 105L162.8 104.2L164.2 103.3L165.7 102.2L167.1 101.1L168.5 99.8L169.9 98.5L171.3 97.1L172.8 95.6L174.2 94L175.6 92.3L177 90.6L178.4 88.8L179.8 86.9L181.2 85L182.7 83L184.1 81L185.5 78.9L186.9 76.8L188.3 74.7L189.8 72.5L191.2 70.4L192.6 68.2L194 66" fill="none" stroke="var(--kaki)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M24 66L25.4 62.7L26.8 59.5L28.2 56.2L29.7 53.1L31.1 50L32.5 47L33.9 44.2L35.3 41.4L36.8 38.8L38.2 36.4L39.6 34.2L41 32.2L42.4 30.3L43.8 28.7L45.2 27.4L46.7 26.2L48.1 25.3L49.5 24.7L50.9 24.3L52.3 24.2L53.8 24.3L55.2 24.7L56.6 25.3L58 26.2L59.4 27.4L60.8 28.7L62.2 30.3L63.7 32.2L65.1 34.2L66.5 36.4L67.9 38.8L69.3 41.4L70.8 44.2L72.2 47L73.6 50L75 53.1L76.4 56.2L77.8 59.5L79.2 62.7L80.7 66L82.1 69.3L83.5 72.5L84.9 75.8L86.3 78.9L87.8 82L89.2 85L90.6 87.8L92 90.6L93.4 93.2L94.8 95.6L96.2 97.8L97.7 99.8L99.1 101.7L100.5 103.3L101.9 104.6L103.3 105.8L104.8 106.7L106.2 107.3L107.6 107.7L109 107.8L110.4 107.7L111.8 107.3L113.2 106.7L114.7 105.8L116.1 104.6L117.5 103.3L118.9 101.7L120.3 99.8L121.7 97.8L123.2 95.6L124.6 93.2L126 90.6L127.4 87.8L128.8 85L130.2 82L131.7 78.9L133.1 75.8L134.5 72.5L135.9 69.3L137.3 66L138.8 62.7L140.2 59.5L141.6 56.2L143 53.1L144.4 50L145.8 47L147.2 44.2L148.7 41.4L150.1 38.8L151.5 36.4L152.9 34.2L154.3 32.2L155.8 30.3L157.2 28.7L158.6 27.4L160 26.2L161.4 25.3L162.8 24.7L164.2 24.3L165.7 24.2L167.1 24.3L168.5 24.7L169.9 25.3L171.3 26.2L172.8 27.4L174.2 28.7L175.6 30.3L177 32.2L178.4 34.2L179.8 36.4L181.2 38.8L182.7 41.4L184.1 44.2L185.5 47L186.9 50L188.3 53.1L189.8 56.2L191.2 59.5L192.6 62.7L194 66" fill="none" stroke="var(--plum)" stroke-width="2.2" stroke-dasharray="5 3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="16" y="70" text-anchor="middle">0</text>
+<text x="205" y="84" text-anchor="middle"><tspan font-style="italic">L</tspan></text>
+<text x="109" y="14" fill="var(--move)" text-anchor="middle"><tspan font-style="italic">n</tspan> = 1</text>
+<text x="66" y="14" fill="var(--kaki)" text-anchor="middle">2</text>
+<text x="190" y="38" fill="var(--plum)" text-anchor="middle">3</text>
+</svg>
+
+- So \(k=n\pi/L\): **eigenvalues** \(\lambda_n\) with **eigenfunctions** \(X_n\). \(n=0\) gives 0, \(-n\) only flips the sign
+!copy \(\lambda_n=-\frac{n^2\pi^2}{L^2},\quad X_n=\sin\frac{n\pi x}L,\quad n=1,2,3,\dots\)
+
+## How do the modes add up to \(u\)?
+1. \(T'=\alpha^2\lambda_nT\) → \(T_n=e^{-\alpha^2n^2\pi^2t/L^2}\)
+2. Each **mode** \(T_nX_n\) solves PDE and BCs → add all:
+!copy \(u=\sum_{n=1}^\infty c_n\,e^{-\alpha^2n^2\pi^2t/L^2}\sin\frac{n\pi x}L\)
+- A mode keeps its shape, shrinks \(n^2\) times as fast as the first → soon only \(n=1\)
+<svg xmlns="http://www.w3.org/2000/svg" width="230" height="134" viewBox="0 0 230 134" role="img" aria-label="Decay of the first three modes for alpha = L = 1" font-size="14" fill="var(--ink)">
+<path d="M30 110L214 110" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M220 110L213 113L213 107Z" fill="var(--ink)"/><path d="M30 110L30 14" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 8L33 15L27 15Z" fill="var(--ink)"/><text x="224" y="115"><tspan font-style="italic">t</tspan></text><path d="M26 18L30 18" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="23" y="22.5" fill="var(--muted)" text-anchor="end" font-size="12.5">1</text>
+<path d="M30 18L31.5 19.1L33 20.2L34.5 21.3L36 22.4L37.5 23.5L39 24.6L40.5 25.6L42 26.6L43.5 27.7L45 28.7L46.5 29.7L48 30.7L49.5 31.6L51 32.6L52.5 33.5L54 34.5L55.5 35.4L57 36.3L58.5 37.2L60 38.1L61.5 39L63 39.9L64.5 40.7L66 41.6L67.5 42.4L69 43.2L70.5 44.1L72 44.9L73.5 45.7L75 46.5L76.5 47.2L78 48L79.5 48.8L81 49.5L82.5 50.3L84 51L85.5 51.7L87 52.4L88.5 53.1L90 53.8L91.5 54.5L93 55.2L94.5 55.9L96 56.5L97.5 57.2L99 57.8L100.5 58.5L102 59.1L103.5 59.7L105 60.4L106.5 61L108 61.6L109.5 62.2L111 62.7L112.5 63.3L114 63.9L115.5 64.5L117 65L118.5 65.6L120 66.1L121.5 66.7L123 67.2L124.5 67.7L126 68.2L127.5 68.7L129 69.2L130.5 69.7L132 70.2L133.5 70.7L135 71.2L136.5 71.7L138 72.2L139.5 72.6L141 73.1L142.5 73.5L144 74L145.5 74.4L147 74.9L148.5 75.3L150 75.7L151.5 76.1L153 76.5L154.5 77L156 77.4L157.5 77.8L159 78.2L160.5 78.5L162 78.9L163.5 79.3L165 79.7L166.5 80.1L168 80.4L169.5 80.8L171 81.1L172.5 81.5L174 81.9L175.5 82.2L177 82.5L178.5 82.9L180 83.2L181.5 83.5L183 83.9L184.5 84.2L186 84.5L187.5 84.8L189 85.1L190.5 85.4L192 85.7L193.5 86L195 86.3L196.5 86.6L198 86.9L199.5 87.2L201 87.5L202.5 87.7L204 88L205.5 88.3L207 88.5L208.5 88.8L210 89.1" fill="none" stroke="var(--move)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M30 18L31.5 22.4L33 26.6L34.5 30.7L36 34.5L37.5 38.1L39 41.6L40.5 44.9L42 48L43.5 51L45 53.8L46.5 56.5L48 59.1L49.5 61.6L51 63.9L52.5 66.1L54 68.2L55.5 70.2L57 72.2L58.5 74L60 75.7L61.5 77.4L63 78.9L64.5 80.4L66 81.9L67.5 83.2L69 84.5L70.5 85.7L72 86.9L73.5 88L75 89.1L76.5 90.1L78 91L79.5 91.9L81 92.8L82.5 93.6L84 94.4L85.5 95.2L87 95.9L88.5 96.6L90 97.2L91.5 97.8L93 98.4L94.5 99L96 99.5L97.5 100L99 100.5L100.5 101L102 101.4L103.5 101.8L105 102.2L106.5 102.6L108 102.9L109.5 103.3L111 103.6L112.5 103.9L114 104.2L115.5 104.5L117 104.7L118.5 105L120 105.2L121.5 105.5L123 105.7L124.5 105.9L126 106.1L127.5 106.3L129 106.5L130.5 106.6L132 106.8L133.5 106.9L135 107.1L136.5 107.2L138 107.4L139.5 107.5L141 107.6L142.5 107.7L144 107.8L145.5 107.9L147 108L148.5 108.1L150 108.2L151.5 108.3L153 108.4L154.5 108.5L156 108.5L157.5 108.6L159 108.7L160.5 108.7L162 108.8L163.5 108.9L165 108.9L166.5 109L168 109L169.5 109.1L171 109.1L172.5 109.2L174 109.2L175.5 109.2L177 109.3L178.5 109.3L180 109.3L181.5 109.4L183 109.4L184.5 109.4L186 109.5L187.5 109.5L189 109.5L190.5 109.5L192 109.6L193.5 109.6L195 109.6L196.5 109.6L198 109.6L199.5 109.7L201 109.7L202.5 109.7L204 109.7L205.5 109.7L207 109.7L208.5 109.7L210 109.8" fill="none" stroke="var(--kaki)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M30 18L31.5 27.7L33 36.3L34.5 44.1L36 51L37.5 57.2L39 62.7L40.5 67.7L42 72.2L43.5 76.1L45 79.7L46.5 82.9L48 85.7L49.5 88.3L51 90.6L52.5 92.6L54 94.4L55.5 96.1L57 97.5L58.5 98.8L60 100L61.5 101.1L63 102L64.5 102.8L66 103.6L67.5 104.3L69 104.9L70.5 105.4L72 105.9L73.5 106.3L75 106.7L76.5 107.1L78 107.4L79.5 107.6L81 107.9L82.5 108.1L84 108.3L85.5 108.5L87 108.6L88.5 108.8L90 108.9L91.5 109L93 109.1L94.5 109.2L96 109.3L97.5 109.4L99 109.4L100.5 109.5L102 109.6L103.5 109.6L105 109.6L106.5 109.7L108 109.7L109.5 109.7L111 109.8L112.5 109.8L114 109.8L115.5 109.8L117 109.9L118.5 109.9L120 109.9L121.5 109.9L123 109.9L124.5 109.9L126 109.9L127.5 109.9L129 109.9L130.5 109.9L132 110L133.5 110L135 110L136.5 110L138 110L139.5 110L141 110L142.5 110L144 110L145.5 110L147 110L148.5 110L150 110L151.5 110L153 110L154.5 110L156 110L157.5 110L159 110L160.5 110L162 110L163.5 110L165 110L166.5 110L168 110L169.5 110L171 110L172.5 110L174 110L175.5 110L177 110L178.5 110L180 110L181.5 110L183 110L184.5 110L186 110L187.5 110L189 110L190.5 110L192 110L193.5 110L195 110L196.5 110L198 110L199.5 110L201 110L202.5 110L204 110L205.5 110L207 110L208.5 110L210 110" fill="none" stroke="var(--plum)" stroke-width="2.2" stroke-dasharray="5 3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="116" y="54" fill="var(--move)"><tspan font-style="italic">n</tspan> = 1</text>
+<text x="76" y="74" fill="var(--kaki)" text-anchor="middle">2</text>
+<text x="39" y="101" fill="var(--plum)" text-anchor="middle">3</text>
+</svg>
+
+## How does \(f\) fix the \(c_n\)?
+- \(t=0\): \(\sum c_n\sin(n\pi x/L)=f\) → sine coefficients of \(f\):
+!copy \(c_n=\frac2L\int_0^Lf(x)\sin\frac{n\pi x}L\,dx\)
+### Example: \(u_t=2u_{xx}\), \(L=\pi\), \(f=5\sin x-3\sin4x\)
+- Already sines → read off: \(u=5e^{-2t}\sin x-3e^{-32t}\sin4x\)
+### Example: \(u_t=u_{xx}\), \(L=1\), \(f=4x(1-x)\)
+- \(c_n=32/(\pi^3n^3)\) for odd \(n\), else 0 (section 3): \[u=\frac{32}{\pi^3}\sum_{n\text{ odd}}\frac{e^{-n^2\pi^2t}\sin n\pi x}{n^3}\]
+
+## What if an end is insulated?
+- No heat flows through → \(u_x=0\) there → \(X'=0\). Redo only \(X\), then \(T=e^{-\alpha^2k^2t}\)
+| Ends | \(X_n\) | \(n\) |
+|---|---|---|
+| Both at 0 | \(\sin\frac{n\pi x}L\) | 1, 2, … |
+| Both insulated | \(\cos\frac{n\pi x}L\) | 0, 1, … |
+| 0 left, insulated right | \(\sin\frac{(2n-1)\pi x}{2L}\) | 1, 2, … |
+| Insulated left, 0 right | \(\cos\frac{(2n-1)\pi x}{2L}\) | 1, 2, … |
+<svg xmlns="http://www.w3.org/2000/svg" width="222" height="250" viewBox="0 0 222 250" role="img" aria-label="Temperature at the start (dashed) and later: with ends at 0 it sinks to 0, with insulated ends it goes to the average" font-size="14" fill="var(--ink)">
+<text x="108" y="14" text-anchor="middle">Both at 0</text>
+<path d="M28 102L192 102" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M198 102L191 105L191 99Z" fill="var(--ink)"/><path d="M28 102L28 22" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 16L31 23L25 23Z" fill="var(--ink)"/><text x="202" y="107"><tspan font-style="italic">x</tspan></text>
+<path d="M28 102L29.3 99.6L30.7 97.3L32 94.9L33.3 92.7L34.7 90.4L36 88.2L37.3 86.1L38.7 84L40 81.9L41.3 79.9L42.7 77.9L44 75.9L45.3 74L46.7 72.2L48 70.3L49.3 68.5L50.7 66.8L52 65.1L53.3 63.4L54.7 61.8L56 60.2L57.3 58.7L58.7 57.1L60 55.7L61.3 54.2L62.7 52.9L64 51.5L65.3 50.2L66.7 48.9L68 47.7L69.3 46.5L70.7 45.4L72 44.3L73.3 43.2L74.7 42.2L76 41.2L77.3 40.3L78.7 39.4L80 38.5L81.3 37.7L82.7 36.9L84 36.1L85.3 35.4L86.7 34.8L88 34.1L89.3 33.6L90.7 33L92 32.5L93.3 32.1L94.7 31.6L96 31.2L97.3 30.9L98.7 30.6L100 30.3L101.3 30.1L102.7 29.9L104 29.8L105.3 29.7L106.7 29.6L108 29.6L109.3 29.6L110.7 29.7L112 29.8L113.3 29.9L114.7 30.1L116 30.3L117.3 30.6L118.7 30.9L120 31.2L121.3 31.6L122.7 32.1L124 32.5L125.3 33L126.7 33.6L128 34.1L129.3 34.8L130.7 35.4L132 36.1L133.3 36.9L134.7 37.7L136 38.5L137.3 39.4L138.7 40.3L140 41.2L141.3 42.2L142.7 43.2L144 44.3L145.3 45.4L146.7 46.5L148 47.7L149.3 48.9L150.7 50.2L152 51.5L153.3 52.9L154.7 54.2L156 55.7L157.3 57.1L158.7 58.7L160 60.2L161.3 61.8L162.7 63.4L164 65.1L165.3 66.8L166.7 68.5L168 70.3L169.3 72.2L170.7 74L172 75.9L173.3 77.9L174.7 79.9L176 81.9L177.3 84L178.7 86.1L180 88.2L181.3 90.4L182.7 92.7L184 94.9L185.3 97.3L186.7 99.6L188 102" fill="none" stroke="var(--arrow)" stroke-width="2.2" stroke-dasharray="5 3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M28 102L29.3 100.5L30.7 99.1L32 97.6L33.3 96.1L34.7 94.7L36 93.2L37.3 91.8L38.7 90.3L40 88.9L41.3 87.5L42.7 86.1L44 84.7L45.3 83.3L46.7 81.9L48 80.6L49.3 79.2L50.7 77.9L52 76.6L53.3 75.3L54.7 74L56 72.8L57.3 71.6L58.7 70.3L60 69.2L61.3 68L62.7 66.9L64 65.8L65.3 64.7L66.7 63.6L68 62.6L69.3 61.6L70.7 60.6L72 59.7L73.3 58.7L74.7 57.9L76 57L77.3 56.2L78.7 55.4L80 54.6L81.3 53.9L82.7 53.2L84 52.5L85.3 51.9L86.7 51.3L88 50.7L89.3 50.2L90.7 49.7L92 49.3L93.3 48.9L94.7 48.5L96 48.1L97.3 47.8L98.7 47.5L100 47.3L101.3 47.1L102.7 46.9L104 46.8L105.3 46.7L106.7 46.7L108 46.6L109.3 46.7L110.7 46.7L112 46.8L113.3 46.9L114.7 47.1L116 47.3L117.3 47.5L118.7 47.8L120 48.1L121.3 48.5L122.7 48.9L124 49.3L125.3 49.7L126.7 50.2L128 50.7L129.3 51.3L130.7 51.9L132 52.5L133.3 53.2L134.7 53.9L136 54.6L137.3 55.4L138.7 56.2L140 57L141.3 57.9L142.7 58.7L144 59.7L145.3 60.6L146.7 61.6L148 62.6L149.3 63.6L150.7 64.7L152 65.8L153.3 66.9L154.7 68L156 69.2L157.3 70.3L158.7 71.6L160 72.8L161.3 74L162.7 75.3L164 76.6L165.3 77.9L166.7 79.2L168 80.6L169.3 81.9L170.7 83.3L172 84.7L173.3 86.1L174.7 87.5L176 88.9L177.3 90.3L178.7 91.8L180 93.2L181.3 94.7L182.7 96.1L184 97.6L185.3 99.1L186.7 100.5L188 102" fill="none" stroke="var(--move)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="120" y="142" text-anchor="middle">Both insulated</text>
+<path d="M28 232L192 232" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M198 232L191 235L191 229Z" fill="var(--ink)"/><path d="M28 232L28 152" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 146L31 153L25 153Z" fill="var(--ink)"/><text x="202" y="237"><tspan font-style="italic">x</tspan></text>
+<path d="M108 159.6L108.7 160.2L109.3 160.8L110 161.4L110.7 162L111.3 162.6L112 163.2L112.7 163.8L113.3 164.4L114 165L114.7 165.7L115.3 166.3L116 166.9L116.7 167.5L117.3 168.1L118 168.7L118.7 169.3L119.3 169.9L120 170.5L120.7 171.1L121.3 171.7L122 172.3L122.7 172.9L123.3 173.5L124 174.1L124.7 174.7L125.3 175.3L126 175.9L126.7 176.5L127.3 177.1L128 177.7L128.7 178.3L129.3 178.9L130 179.5L130.7 180.1L131.3 180.7L132 181.3L132.7 181.9L133.3 182.5L134 183.1L134.7 183.7L135.3 184.3L136 185L136.7 185.6L137.3 186.2L138 186.8L138.7 187.4L139.3 188L140 188.6L140.7 189.2L141.3 189.8L142 190.4L142.7 191L143.3 191.6L144 192.2L144.7 192.8L145.3 193.4L146 194L146.7 194.6L147.3 195.2L148 195.8L148.7 196.4L149.3 197L150 197.6L150.7 198.2L151.3 198.8L152 199.4L152.7 200L153.3 200.6L154 201.2L154.7 201.8L155.3 202.4L156 203L156.7 203.7L157.3 204.3L158 204.9L158.7 205.5L159.3 206.1L160 206.7L160.7 207.3L161.3 207.9L162 208.5L162.7 209.1L163.3 209.7L164 210.3L164.7 210.9L165.3 211.5L166 212.1L166.7 212.7L167.3 213.3L168 213.9L168.7 214.5L169.3 215.1L170 215.7L170.7 216.3L171.3 216.9L172 217.5L172.7 218.1L173.3 218.7L174 219.3L174.7 219.9L175.3 220.5L176 221.1L176.7 221.7L177.3 222.3L178 223L178.7 223.6L179.3 224.2L180 224.8L180.7 225.4L181.3 226L182 226.6L182.7 227.2L183.3 227.8L184 228.4L184.7 229L185.3 229.6L186 230.2L186.7 230.8L187.3 231.4L188 232" fill="none" stroke="var(--arrow)" stroke-width="2.2" stroke-dasharray="5 3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M108 232L108 159.6" fill="none" stroke="var(--arrow)" stroke-width="1" stroke-dasharray="5 3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M28 232L29.3 232L30.7 232L32 232L33.3 232L34.7 232L36 232L37.3 232L38.7 232L40 232L41.3 232L42.7 232L44 232L45.3 232L46.7 231.9L48 231.9L49.3 231.9L50.7 231.9L52 231.9L53.3 231.8L54.7 231.8L56 231.7L57.3 231.7L58.7 231.6L60 231.5L61.3 231.4L62.7 231.3L64 231.2L65.3 231L66.7 230.8L68 230.6L69.3 230.4L70.7 230.1L72 229.8L73.3 229.5L74.7 229.1L76 228.7L77.3 228.2L78.7 227.7L80 227.1L81.3 226.4L82.7 225.7L84 225L85.3 224.1L86.7 223.2L88 222.3L89.3 221.3L90.7 220.2L92 219.1L93.3 217.9L94.7 216.7L96 215.4L97.3 214.1L98.7 212.7L100 211.3L101.3 209.9L102.7 208.5L104 207.1L105.3 205.7L106.7 204.3L108 202.9L109.3 201.5L110.7 200.2L112 199L113.3 197.8L114.7 196.7L116 195.6L117.3 194.6L118.7 193.8L120 193L121.3 192.3L122.7 191.7L124 191.2L125.3 190.7L126.7 190.4L128 190.2L129.3 190.2L130.7 190.1L132 190.2L133.3 190.4L134.7 190.7L136 191.1L137.3 191.5L138.7 192L140 192.6L141.3 193.2L142.7 193.9L144 194.7L145.3 195.5L146.7 196.3L148 197.2L149.3 198.1L150.7 199L152 199.9L153.3 200.9L154.7 201.9L156 202.8L157.3 203.8L158.7 204.8L160 205.8L161.3 206.7L162.7 207.6L164 208.6L165.3 209.5L166.7 210.3L168 211.1L169.3 211.9L170.7 212.7L172 213.4L173.3 214.1L174.7 214.7L176 215.3L177.3 215.8L178.7 216.3L180 216.7L181.3 217.1L182.7 217.3L184 217.6L185.3 217.7L186.7 217.8L188 217.9" fill="none" stroke="var(--move)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M28 213.9L188 213.9" fill="none" stroke="var(--kaki)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="60" y="206" fill="var(--kaki)" text-anchor="middle">Average</text>
+<text x="18" y="28" text-anchor="middle"><tspan font-style="italic">u</tspan></text>
+<text x="18" y="158" text-anchor="middle"><tspan font-style="italic">u</tspan></text>
+</svg>
+
+- Last two rows: \(\cos kL=0\) → \(kL\) = odd multiple of \(\pi/2\)
+- Coefficients: \(\frac2L\int_0^Lf\,X_n\,dx\)
+- Both insulated: \(\lambda=0\) now allows \(X_0=1\) → a constant term
+!eq \(u=\frac{a_0}2+\sum_{n\ge1}a_n\,e^{-\alpha^2n^2\pi^2t/L^2}\cos\frac{n\pi x}L\)
+- \(u\to a_0/2\), the average of \(f\): the heat cannot leave
+
+## What if the ends are not at 0?
+- Ends \(A\), \(B\): two solutions add up to \(2A\), \(2B\) → subtract the **steady state** first
+1. \(u_t=0\) → \(y''=0\) → straight line \(y=A+(B-A)\,x/L\)
+2. \(w=u-y\): same PDE, ends at 0, start \(f-y\) → solve as before
+3. \(u=y+w\), and \(u\to y\)
+### Example: \(u_t=u_{xx}\), \(u(0,t)=0\), \(u(\pi,t)=\pi\), \(f=x+3\sin2x\)
+- \(y=x\), \(w(x,0)=3\sin2x\) → \(u=x+3e^{-4t}\sin2x\)
+
+## Don't mix up
+- BCs first, on \(X\). IC last, on the sum
+- Only ends at 0 give \(u\to0\). Insulated: keep \(a_0/2\)
+- Decay rate: \(\alpha^2n^2\) only for \(L=\pi\), else \(\alpha^2n^2\pi^2/L^2\)
+
+!sum Separate, let the ends choose \(X_n\), add all modes, fit \(f\) last.
+
+# Fourier series | Lecture 15 · 傅里叶级数
+
+## Which integrals come up every time?
+- By parts, \(\int u\,dv=uv-\int v\,du\): differentiate the polynomial, integrate sin or cos. \(x^2\): twice
+!eq \(\int x\sin kx\,dx=-\frac{x\cos kx}k+\frac{\sin kx}{k^2}\) (\(k\ne0\))
+!eq \(\int x\cos kx\,dx=\frac{x\sin kx}k+\frac{\cos kx}{k^2}\)
+- On \([0,\pi]\) with \(k=n\): \[\int_0^\pi x\sin nx\,dx=\frac{\pi(-1)^{n+1}}n\] \[\int_0^\pi x\cos nx\,dx=\frac{(-1)^n-1}{n^2}\]
+
+## What do sin and cos give at \(n\pi\)?
+!copy \(n\) an integer: \(\sin n\pi=0\), \(\cos n\pi=e^{in\pi}=(-1)^n\)
+- \(1-(-1)^n\): 0 for even \(n\), 2 for odd \(n\)
+- Half multiples repeat every 4: \(\sin(n\pi/2)\) = 0, 1, 0, −1 and \(\cos(n\pi/2)\) = 1, 0, −1, 0 for \(n\) = 0, 1, 2, 3
+
+## What do even and odd do to integrals?
+Even :: \(f(-x)=f(x)\): \(x^2\), \(|x|\), \(\cos kx\), constants
+Odd :: \(f(-x)=-f(x)\): \(x\), \(x^3\), \(\sin kx\)
+Product :: Like signs: odd · odd = even · even = even, even · odd = odd
+!eq \(\int_{-L}^Lf\,dx=\begin{cases}2\int_0^Lf\,dx&f\text{ even}\\0&f\text{ odd (halves cancel)}\end{cases}\)
+- Any \(f\) = even part + odd part, like \(x^2+x\)
+
+## Can every PDE be separated?
+### Example: \(u_t=u_{xx}-2xu_x\)
+- \(u=XT\), divide by \(XT\): \[\frac{T'}T=\frac{X''-2xX'}X=\lambda\]
+- \(T'=\lambda T\) and \(X''-2xX'=\lambda X\): Hermite's equation, solved by a power series
+---
+- Not if a coefficient mixes \(x\) and \(t\), like the term \(xt\,u\)
+
+## What is the Fourier series of \(f\)?
+!eq \(f(x)=\frac{a_0}2+\sum_{n=1}^\infty\left(a_n\cos\frac{n\pi x}L+b_n\sin\frac{n\pi x}L\right)\)
+!copy \(a_n=\frac1L\int_{-L}^Lf(x)\cos\frac{n\pi x}L\,dx,\quad b_n=\frac1L\int_{-L}^Lf(x)\sin\frac{n\pi x}L\,dx\)
+- \(f\) has the period \(2L\), so \(L\) is **half** of it: period \(2\pi\) → \(L=\pi\)
+- \(a_0/2\) = average of \(f\). With the ½, one formula covers \(n=0\) too
+
+## Why do these formulas work?
+- \(C_n=\cos(n\pi x/L)\) and \(S_n=\sin(n\pi x/L)\) are **orthogonal**: over \([-L,L]\), \(\int C_nC_m=\int S_nS_m=0\) for \(n\ne m\), \(\int S_nC_m=0\) always
+- \(n=m\ge1\): \(\int C_n^2=\int S_n^2=L\). But \(\int C_0^2=2L\)
+1. Multiply the series by \(C_m\), integrate → only \(n=m\) is left: \(\int fC_m=a_mL\)
+2. Divide by \(L\). With \(S_m\) the same gives \(b_m\)
+- Like \(v_1=\mathbf v\cdot\mathbf e_1\): \(\int fg\,dx\) is a dot product of functions
+
+## How do I compute a series?
+1. Period \(2L\) → \(L\)
+2. \(a_0\) alone: the general \(a_n\) usually has \(n\) below
+3. \(a_n\), \(b_n\): split a piecewise \(f\), by parts for \(x\) · trig
+4. Simplify with \(\sin n\pi\), \(\cos n\pi\)
+5. Write the series, first terms as a check
+### Example: Square wave, 0 on \([-1,0)\), 1 on \([0,1)\), \(L=1\)
+- Only \(\int_0^1\) counts: \(a_0=1\), \(a_n=0\), \(b_n=(1-(-1)^n)/(n\pi)\): \[f=\frac12+\frac2\pi\Big(\sin\pi x+\frac{\sin3\pi x}3+\cdots\Big)\]
+
+## What does it give at a jump?
+!copy \(f\) continuous at \(x\): \(f(x)\). Jump: average of the left and right limits
+- Beside a jump the sums overshoot by about 9%. More terms: narrower, not lower (Gibbs)
+- The ends \(\pm L\) can be jumps too: at \(L\), take the right limit from the next period
+<svg xmlns="http://www.w3.org/2000/svg" width="290" height="134" viewBox="0 0 290 134" role="img" aria-label="Square wave with the sum of four sine terms; at each jump the sum passes through one half" font-size="14" fill="var(--ink)">
+<path d="M26 102.2L260 102.2" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M266 102.2L259 105.2L259 99.2Z" fill="var(--ink)"/><path d="M141 112L141 20" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M141 14L144 21L138 21Z" fill="var(--ink)"/><text x="270" y="107.2"><tspan font-style="italic">x</tspan></text><path d="M83.5 102.2L83.5 106.2" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="83.5" y="119.2" fill="var(--muted)" text-anchor="middle" font-size="12.5">−1</text><path d="M198.5 102.2L198.5 106.2" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="198.5" y="119.2" fill="var(--muted)" text-anchor="middle" font-size="12.5">1</text><path d="M137 37L141 37" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="134" y="41.5" fill="var(--muted)" text-anchor="end" font-size="12.5">1</text>
+<path d="M26 37L83.5 37" fill="none" stroke="var(--arrow)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M83.5 102.2L141 102.2" fill="none" stroke="var(--arrow)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M141 37L198.5 37" fill="none" stroke="var(--arrow)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M198.5 102.2L256 102.2" fill="none" stroke="var(--arrow)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M26 69.6L27.9 52.9L29.8 39.8L31.8 32.5L33.7 31.2L35.6 33.9L37.5 37.7L39.4 40.2L41.3 40.3L43.2 38.3L45.2 35.7L47.1 34.3L49 34.8L50.9 36.7L52.8 38.7L54.8 39.6L56.7 38.7L58.6 36.7L60.5 34.8L62.4 34.3L64.3 35.7L66.2 38.3L68.2 40.3L70.1 40.2L72 37.7L73.9 33.9L75.8 31.2L77.8 32.5L79.7 39.8L81.6 52.9L83.5 69.6L85.4 86.4L87.3 99.5L89.2 106.7L91.2 108.1L93.1 105.4L95 101.5L96.9 99L98.8 99L100.8 101L102.7 103.5L104.6 104.9L106.5 104.5L108.4 102.6L110.3 100.5L112.2 99.7L114.2 100.5L116.1 102.6L118 104.5L119.9 104.9L121.8 103.5L123.8 101L125.7 99L127.6 99L129.5 101.5L131.4 105.4L133.3 108.1L135.2 106.7L137.2 99.5L139.1 86.4L141 69.6L142.9 52.9L144.8 39.8L146.8 32.5L148.7 31.2L150.6 33.9L152.5 37.7L154.4 40.2L156.3 40.3L158.2 38.3L160.2 35.7L162.1 34.3L164 34.8L165.9 36.7L167.8 38.7L169.8 39.6L171.7 38.7L173.6 36.7L175.5 34.8L177.4 34.3L179.3 35.7L181.2 38.3L183.2 40.3L185.1 40.2L187 37.7L188.9 33.9L190.8 31.2L192.8 32.5L194.7 39.8L196.6 52.9L198.5 69.6L200.4 86.4L202.3 99.5L204.2 106.7L206.2 108.1L208.1 105.4L210 101.5L211.9 99L213.8 99L215.8 101L217.7 103.5L219.6 104.9L221.5 104.5L223.4 102.6L225.3 100.5L227.2 99.7L229.2 100.5L231.1 102.6L233 104.5L234.9 104.9L236.8 103.5L238.8 101L240.7 99L242.6 99L244.5 101.5L246.4 105.4L248.3 108.1L250.2 106.7L252.2 99.5L254.1 86.4L256 69.6" fill="none" stroke="var(--move)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="83.5" cy="69.6" r="3" fill="var(--plum)"/>
+<circle cx="141" cy="69.6" r="3" fill="var(--plum)"/>
+<circle cx="198.5" cy="69.6" r="3" fill="var(--plum)"/>
+<text x="206" y="40" fill="var(--move)">4 sine terms</text>
+</svg>
+
+### Example: A sum of numbers from the square wave
+- \(x=\frac12\), \(f=1\): \(1=\frac12+\frac2\pi(1-\frac13+\frac15-\cdots)\) → **Leibniz series** \(\frac\pi4=1-\frac13+\frac15-\cdots\)
+
+## Don't mix up
+- Before you put in an \(x\) to get a sum: is it a jump?
+- \(\int\sin kx\,dx=-\cos(kx)/k\) has the minus, \(\int\cos kx\,dx\) has none
+- \(\sin(n\pi/2)\) is no \((-1)^n\): 0 for even \(n\), then 1, −1, 1 … for odd
+
+!sum Multiply by one cosine or sine, integrate, divide by \(L\): that is its share of \(f\).
+
+# Even, odd, sine and cosine series | Lecture 16 · 奇偶性、正弦与余弦级数
+
+## What is the series of \(x\)?
+1. On \([-\pi,\pi)\), \(L=\pi\). \(x\) is odd → every \(a_n=0\), \(a_0\) too
+2. \(x\sin nx\) is even → \[b_n=\frac2\pi\int_0^\pi x\sin nx\,dx=\frac{2(-1)^{n+1}}n\]
+!copy \(x=2\left(\sin x-\frac{\sin2x}2+\frac{\sin3x}3-\cdots\right)\)
+- Jump at \(\pi\): the series gives 0, the average. Jumps → \(b_n\sim1/n\), slow
+<svg xmlns="http://www.w3.org/2000/svg" width="264" height="140" viewBox="0 0 264 140" role="img" aria-label="The periodic extension of x (dashed) and the sum of its first five terms" font-size="14" fill="var(--ink)">
+<path d="M14 68L248 68" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M254 68L247 71L247 65Z" fill="var(--ink)"/><path d="M129 122L129 10" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M129 4L132 11L126 11Z" fill="var(--ink)"/>
+<path d="M14 68L71.5 24.5" fill="none" stroke="var(--arrow)" stroke-width="1.4" stroke-dasharray="5 3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M71.5 111.5L186.5 24.5" fill="none" stroke="var(--arrow)" stroke-width="1.4" stroke-dasharray="5 3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M186.5 111.5L244 68" fill="none" stroke="var(--arrow)" stroke-width="1.4" stroke-dasharray="5 3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="71.5" y="134" text-anchor="middle">−π</text>
+<text x="186.5" y="134" text-anchor="middle">π</text>
+<text x="254" y="58" text-anchor="middle"><tspan font-style="italic">x</tspan></text>
+<path d="M14 68L15.9 65.2L17.8 62.8L19.8 61.2L21.7 60.3L23.6 60.1L25.5 60.2L27.4 60L29.3 59.1L31.2 57.4L33.2 54.8L35.1 51.7L37 48.6L38.9 46.1L40.8 44.5L42.8 44L44.7 44.4L46.6 45.1L48.5 45.5L50.4 44.9L52.3 42.8L54.2 39.2L56.2 34.5L58.1 29.6L60 25.7L61.9 24.2L63.8 26L65.8 31.7L67.7 41.2L69.6 53.8L71.5 68L73.4 82.2L75.3 94.8L77.2 104.3L79.2 110L81.1 111.8L83 110.3L84.9 106.4L86.8 101.5L88.8 96.8L90.7 93.2L92.6 91.1L94.5 90.5L96.4 90.9L98.3 91.6L100.2 92L102.2 91.5L104.1 89.9L106 87.4L107.9 84.3L109.8 81.2L111.8 78.6L113.7 76.9L115.6 76L117.5 75.8L119.4 75.9L121.3 75.7L123.2 74.8L125.2 73.2L127.1 70.8L129 68L130.9 65.2L132.8 62.8L134.8 61.2L136.7 60.3L138.6 60.1L140.5 60.2L142.4 60L144.3 59.1L146.2 57.4L148.2 54.8L150.1 51.7L152 48.6L153.9 46.1L155.8 44.5L157.8 44L159.7 44.4L161.6 45.1L163.5 45.5L165.4 44.9L167.3 42.8L169.2 39.2L171.2 34.5L173.1 29.6L175 25.7L176.9 24.2L178.8 26L180.8 31.7L182.7 41.2L184.6 53.8L186.5 68L188.4 82.2L190.3 94.8L192.2 104.3L194.2 110L196.1 111.8L198 110.3L199.9 106.4L201.8 101.5L203.8 96.8L205.7 93.2L207.6 91.1L209.5 90.5L211.4 90.9L213.3 91.6L215.2 92L217.2 91.5L219.1 89.9L221 87.4L222.9 84.3L224.8 81.2L226.8 78.6L228.7 76.9L230.6 76L232.5 75.8L234.4 75.9L236.3 75.7L238.2 74.8L240.2 73.2L242.1 70.8L244 68" fill="none" stroke="var(--move)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+
+## And the series of \(x^2\)?
+1. Even → every \(b_n=0\). \(a_0=2\pi^2/3\)
+2. By parts twice, only \(2x\cos nx/n^2\) is left at \(\pi\): \[a_n=\frac2\pi\int_0^\pi x^2\cos nx\,dx=\frac{4(-1)^n}{n^2}\]
+!copy \(x^2=\frac{\pi^2}3+\sum_{n\ge1}\frac{4(-1)^n}{n^2}\cos nx\)
+- No jump → \(1/n^2\), a few terms are enough
+<svg xmlns="http://www.w3.org/2000/svg" width="264" height="126" viewBox="0 0 264 126" role="img" aria-label="The periodic extension of x squared (dashed) and the sum of its first five terms" font-size="14" fill="var(--ink)">
+<path d="M14 104L248 104" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M254 104L247 107L247 101Z" fill="var(--ink)"/><path d="M129 104L129 12" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M129 6L132 13L126 13Z" fill="var(--ink)"/><path d="M71.5 104L71.5 108" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="71.5" y="121" fill="var(--muted)" text-anchor="middle" font-size="12.5">−π</text><path d="M186.5 104L186.5 108" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="186.5" y="121" fill="var(--muted)" text-anchor="middle" font-size="12.5">π</text>
+<text x="254" y="96" text-anchor="middle"><tspan font-style="italic">x</tspan></text>
+<path d="M14 104L14.5 104L15 104L15.4 103.9L15.9 103.9L16.4 103.9L16.9 103.8L17.4 103.7L17.8 103.6L18.3 103.5L18.8 103.4L19.3 103.3L19.8 103.2L20.2 103L20.7 102.9L21.2 102.7L21.7 102.5L22.1 102.3L22.6 102.1L23.1 101.9L23.6 101.7L24.1 101.4L24.5 101.2L25 100.9L25.5 100.7L26 100.4L26.5 100.1L26.9 99.8L27.4 99.5L27.9 99.1L28.4 98.8L28.9 98.4L29.3 98.1L29.8 97.7L30.3 97.3L30.8 96.9L31.2 96.5L31.7 96.1L32.2 95.6L32.7 95.2L33.2 94.7L33.6 94.3L34.1 93.8L34.6 93.3L35.1 92.8L35.6 92.3L36 91.7L36.5 91.2L37 90.6L37.5 90.1L38 89.5L38.4 88.9L38.9 88.3L39.4 87.7L39.9 87.1L40.4 86.5L40.8 85.8L41.3 85.2L41.8 84.5L42.3 83.8L42.8 83.1L43.2 82.4L43.7 81.7L44.2 81L44.7 80.2L45.1 79.5L45.6 78.7L46.1 78L46.6 77.2L47.1 76.4L47.5 75.6L48 74.8L48.5 73.9L49 73.1L49.5 72.2L49.9 71.4L50.4 70.5L50.9 69.6L51.4 68.7L51.9 67.8L52.3 66.9L52.8 65.9L53.3 65L53.8 64L54.2 63.1L54.7 62.1L55.2 61.1L55.7 60.1L56.2 59.1L56.6 58.1L57.1 57L57.6 56L58.1 54.9L58.6 53.8L59 52.8L59.5 51.7L60 50.6L60.5 49.4L61 48.3L61.4 47.2L61.9 46L62.4 44.8L62.9 43.7L63.4 42.5L63.8 41.3L64.3 40.1L64.8 38.8L65.3 37.6L65.8 36.4L66.2 35.1L66.7 33.8L67.2 32.5L67.7 31.3L68.1 29.9L68.6 28.6L69.1 27.3L69.6 26L70.1 24.6L70.5 23.2L71 21.9L71.5 20.5" fill="none" stroke="var(--arrow)" stroke-width="1.4" stroke-dasharray="5 3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M71.5 20.5L72.5 23.2L73.4 26L74.4 28.6L75.3 31.3L76.3 33.8L77.2 36.4L78.2 38.8L79.2 41.3L80.1 43.7L81.1 46L82 48.3L83 50.6L84 52.8L84.9 54.9L85.9 57L86.8 59.1L87.8 61.1L88.8 63.1L89.7 65L90.7 66.9L91.6 68.7L92.6 70.5L93.5 72.2L94.5 73.9L95.5 75.6L96.4 77.2L97.4 78.7L98.3 80.2L99.3 81.7L100.2 83.1L101.2 84.5L102.2 85.8L103.1 87.1L104.1 88.3L105 89.5L106 90.6L107 91.7L107.9 92.8L108.9 93.8L109.8 94.7L110.8 95.6L111.8 96.5L112.7 97.3L113.7 98.1L114.6 98.8L115.6 99.5L116.5 100.1L117.5 100.7L118.5 101.2L119.4 101.7L120.4 102.1L121.3 102.5L122.3 102.9L123.2 103.2L124.2 103.4L125.2 103.6L126.1 103.8L127.1 103.9L128 104L129 104L130 104L130.9 103.9L131.9 103.8L132.8 103.6L133.8 103.4L134.8 103.2L135.7 102.9L136.7 102.5L137.6 102.1L138.6 101.7L139.5 101.2L140.5 100.7L141.5 100.1L142.4 99.5L143.4 98.8L144.3 98.1L145.3 97.3L146.2 96.5L147.2 95.6L148.2 94.7L149.1 93.8L150.1 92.8L151 91.7L152 90.6L153 89.5L153.9 88.3L154.9 87.1L155.8 85.8L156.8 84.5L157.8 83.1L158.7 81.7L159.7 80.2L160.6 78.7L161.6 77.2L162.5 75.6L163.5 73.9L164.5 72.2L165.4 70.5L166.4 68.7L167.3 66.9L168.3 65L169.2 63.1L170.2 61.1L171.2 59.1L172.1 57L173.1 54.9L174 52.8L175 50.6L176 48.3L176.9 46L177.9 43.7L178.8 41.3L179.8 38.8L180.8 36.4L181.7 33.8L182.7 31.3L183.6 28.6L184.6 26L185.5 23.2L186.5 20.5" fill="none" stroke="var(--arrow)" stroke-width="1.4" stroke-dasharray="5 3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M186.5 20.5L187 21.9L187.5 23.2L187.9 24.6L188.4 26L188.9 27.3L189.4 28.6L189.9 29.9L190.3 31.3L190.8 32.5L191.3 33.8L191.8 35.1L192.2 36.4L192.7 37.6L193.2 38.8L193.7 40.1L194.2 41.3L194.6 42.5L195.1 43.7L195.6 44.8L196.1 46L196.6 47.2L197 48.3L197.5 49.4L198 50.6L198.5 51.7L199 52.8L199.4 53.8L199.9 54.9L200.4 56L200.9 57L201.4 58.1L201.8 59.1L202.3 60.1L202.8 61.1L203.3 62.1L203.8 63.1L204.2 64L204.7 65L205.2 65.9L205.7 66.9L206.1 67.8L206.6 68.7L207.1 69.6L207.6 70.5L208.1 71.4L208.5 72.2L209 73.1L209.5 73.9L210 74.8L210.5 75.6L210.9 76.4L211.4 77.2L211.9 78L212.4 78.7L212.9 79.5L213.3 80.2L213.8 81L214.3 81.7L214.8 82.4L215.2 83.1L215.7 83.8L216.2 84.5L216.7 85.2L217.2 85.8L217.6 86.5L218.1 87.1L218.6 87.7L219.1 88.3L219.6 88.9L220 89.5L220.5 90.1L221 90.6L221.5 91.2L222 91.7L222.4 92.3L222.9 92.8L223.4 93.3L223.9 93.8L224.4 94.3L224.8 94.7L225.3 95.2L225.8 95.6L226.3 96.1L226.8 96.5L227.2 96.9L227.7 97.3L228.2 97.7L228.7 98.1L229.1 98.4L229.6 98.8L230.1 99.1L230.6 99.5L231.1 99.8L231.5 100.1L232 100.4L232.5 100.7L233 100.9L233.5 101.2L233.9 101.4L234.4 101.7L234.9 101.9L235.4 102.1L235.9 102.3L236.3 102.5L236.8 102.7L237.3 102.9L237.8 103L238.2 103.2L238.7 103.3L239.2 103.4L239.7 103.5L240.2 103.6L240.6 103.7L241.1 103.8L241.6 103.9L242.1 103.9L242.6 103.9L243 104L243.5 104L244 104" fill="none" stroke="var(--arrow)" stroke-width="1.4" stroke-dasharray="5 3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M14 104.5L15.9 104.4L17.8 103.8L19.8 103.1L21.7 102.1L23.6 101.1L25.5 100.1L27.4 99.1L29.3 98L31.2 96.8L33.2 95.3L35.1 93.4L37 91.1L38.9 88.5L40.8 85.6L42.8 82.5L44.7 79.5L46.6 76.5L48.5 73.6L50.4 70.7L52.3 67.6L54.2 64.2L56.2 60.2L58.1 55.6L60 50.4L61.9 44.9L63.8 39.3L65.8 34.3L67.7 30.2L69.6 27.5L71.5 26.6L73.4 27.5L75.3 30.2L77.2 34.3L79.2 39.3L81.1 44.9L83 50.4L84.9 55.6L86.8 60.2L88.8 64.2L90.7 67.6L92.6 70.7L94.5 73.6L96.4 76.5L98.3 79.5L100.2 82.5L102.2 85.6L104.1 88.5L106 91.1L107.9 93.4L109.8 95.3L111.8 96.8L113.7 98L115.6 99.1L117.5 100.1L119.4 101.1L121.3 102.1L123.2 103.1L125.2 103.8L127.1 104.4L129 104.5L130.9 104.4L132.8 103.8L134.8 103.1L136.7 102.1L138.6 101.1L140.5 100.1L142.4 99.1L144.3 98L146.2 96.8L148.2 95.3L150.1 93.4L152 91.1L153.9 88.5L155.8 85.6L157.8 82.5L159.7 79.5L161.6 76.5L163.5 73.6L165.4 70.7L167.3 67.6L169.2 64.2L171.2 60.2L173.1 55.6L175 50.4L176.9 44.9L178.8 39.3L180.8 34.3L182.7 30.2L184.6 27.5L186.5 26.6L188.4 27.5L190.3 30.2L192.2 34.3L194.2 39.3L196.1 44.9L198 50.4L199.9 55.6L201.8 60.2L203.8 64.2L205.7 67.6L207.6 70.7L209.5 73.6L211.4 76.5L213.3 79.5L215.2 82.5L217.2 85.6L219.1 88.5L221 91.1L222.9 93.4L224.8 95.3L226.8 96.8L228.7 98L230.6 99.1L232.5 100.1L234.4 101.1L236.3 102.1L238.2 103.1L240.2 103.8L242.1 104.4L244 104.5" fill="none" stroke="var(--move)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+
+### Example: Put in \(x=\pi\)
+- Continuous, \(\cos n\pi=(-1)^n\): \(\pi^2=\pi^2/3+\sum4/n^2\) → \(\sum1/n^2=\pi^2/6\)
+
+## What does symmetry save?
+Even \(f\) :: \(f\) · sin is odd → \(b_n=0\). \(f\) · cos is even → twice the half: \(\displaystyle a_n=\frac2L\int_0^Lf\cos\frac{n\pi x}L\,dx\)
+Odd \(f\) :: \(f\) · cos is odd → \(a_n=0\). \(f\) · sin is even: \(\displaystyle b_n=\frac2L\int_0^Lf\sin\frac{n\pi x}L\,dx\)
+Neither :: Split and add: \(x+x^2\) has both series above
+
+## What if \(f\) lives only on \([0,L]\)?
+- As in a rod: you choose the values on \((-L,0)\)
+Odd extension :: **Fourier sine series**: the \(b_n\) above
+Even extension :: **Fourier cosine series**: the \(a_n\) above, with \(a_0/2\)
+- Both equal \(f\) on \((0,L)\), they differ outside
+<svg xmlns="http://www.w3.org/2000/svg" width="280" height="172" viewBox="0 0 280 172" role="img" aria-label="x on [0, L], shaded, continued as an odd function and as an even function with period 2L" font-size="14" fill="var(--ink)">
+<rect x="155" y="10" width="52.5" height="138" fill="var(--move)" fill-opacity="0.12" stroke="var(--surface)" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M50 48L264 48" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M270 48L263 51L263 45Z" fill="var(--ink)"/><path d="M155 84L155 8" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M155 2L158 9L152 9Z" fill="var(--ink)"/>
+<path d="M50 148L264 148" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M270 148L263 151L263 145Z" fill="var(--ink)"/><path d="M155 148L155 98" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M155 92L158 99L152 99Z" fill="var(--ink)"/>
+<text x="24" y="52" text-anchor="middle">Odd</text>
+<text x="24" y="130" text-anchor="middle">Even</text>
+<path d="M50 48L102.5 16.7" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M102.5 79.3L207.5 16.7" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M207.5 79.3L260 48" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M50 148L102.5 108" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M102.5 108L155 148" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M155 148L207.5 108" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M207.5 108L260 148" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="102.5" y="164" text-anchor="middle">−<tspan font-style="italic">L</tspan></text>
+<text x="155" y="164" text-anchor="middle">0</text>
+<text x="207.5" y="164" text-anchor="middle"><tspan font-style="italic">L</tspan></text>
+</svg>
+
+### Example: \(f=4x(1-x)\), \(L=1\)
+1. Sine series, by parts: \[\int_0^1x\sin n\pi x\,dx=\frac{-(-1)^n}{n\pi}\] \[\int_0^1x^2\sin n\pi x\,dx=\frac{-(-1)^n}{n\pi}+\frac{2((-1)^n-1)}{(n\pi)^3}\]
+2. Subtract, times \(2\cdot4\): \[b_n=\frac{16(1-(-1)^n)}{\pi^3n^3}\]
+- Even \(n\): 0. Odd \(n\): \(32/(\pi^3n^3)\), converges fast
+- Cosine series, same way: \[a_0=\frac43,\quad a_n=\frac{-8(1+(-1)^n)}{\pi^2n^2}\]
+
+## Which series does a PDE need?
+- BCs choose \(X_n\), \(X_n\) chooses the series: ends at 0 → sine, insulated → cosine
+
+## Don't mix up
+- \(2/L\) with \(\int_0^L\), but \(1/L\) with \(\int_{-L}^L\)
+- An odd \(f\) with some \(a_n\ne0\): a mistake
+- Not “heat = sine series”: look at the ends
+
+!sum Odd → sines, even → cosines. For \(f\) on \([0,L]\), the boundary conditions decide.
+
+# The wave equation | Lecture 17 · 波动方程
+
+## How do I treat a piecewise \(f\)?
+- Integrate only where \(f\ne0\)
+### Example: 0 on \((0,1]\), \(2-x\) on \((1,2)\), so \(L=2\), \(2/L=1\)
+- By parts, \(u=2-x\): \[b_n=\int_1^2(2-x)\sin\frac{n\pi x}2\,dx=\frac2{\pi^2n^2}\Big(\pi n\cos\frac{n\pi}2+2\sin\frac{n\pi}2\Big)\]
+- Cosine series, same way: \[a_0=\frac12,\quad a_n=-\frac2{\pi^2n^2}\Big(\pi n\sin\frac{n\pi}2+2\cos n\pi-2\cos\frac{n\pi}2\Big)\]
+- Leave \(\sin(n\pi/2)\), \(\cos(n\pi/2)\) as they are
+
+## What does the wave equation say?
+!eq \(u_{tt}=v^2u_{xx},\quad u(0,t)=0=u(L,t)\)
+- \(u\): displacement of a string fixed at both ends, \(v\): wave speed. More bent → pulled back harder, like a spring
+- Second order in \(t\) → two ICs: position \(u(x,0)=f\), velocity \(u_t(x,0)=g\)
+
+## Which solutions does it have?
+1. \(u=XT\): \[\frac{T''}{v^2T}=\frac{X''}X=\lambda\]
+2. Same \(X\) problem as heat → \(X_n=\sin(n\pi x/L)\), \(\lambda_n=-n^2\pi^2/L^2\)
+3. \(T''=-\omega_n^2T\), \(\omega_n=vn\pi/L\): simple harmonic motion
+!copy \(u=\sum_{n=1}^\infty\left[a_n\cos\omega_nt+b_n\sin\omega_nt\right]\sin\frac{n\pi x}L,\quad\omega_n=\frac{vn\pi}L\)
+
+## How do \(f\) and \(g\) fix the coefficients?
+1. \(t=0\): \(\sum a_nX_n=f\)
+2. Differentiate in \(t\), then \(t=0\): \(\sum b_n\omega_nX_n=g\)
+!copy \(a_n=\frac2L\int_0^Lf\sin\frac{n\pi x}L\,dx,\quad b_n\,\omega_n=\frac2L\int_0^Lg\sin\frac{n\pi x}L\,dx\)
+
+## How does a plucked string move?
+### Example: \(u_{tt}=u_{xx}\), \(L=1\), \(f=4x(1-x)\), \(g=0\)
+- \(g=0\) → \(b_n=0\). \(a_n\) from section 3: \[u=\frac{32}{\pi^3}\sum_{n\text{ odd}}\frac{\cos n\pi t\,\sin n\pi x}{n^3}\]
+- Flips down and back, period \(2L/v=2\). Mostly mode 1, as \(a_n\sim1/n^3\)
+<svg xmlns="http://www.w3.org/2000/svg" width="264" height="132" viewBox="0 0 264 132" role="img" aria-label="The string at t = 0, 0.3 and 0.8: it flips to the other side" font-size="14" fill="var(--ink)">
+<path d="M20 67L204 67" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M210 67L203 70L203 64Z" fill="var(--ink)"/><path d="M20 122L20 8" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 2L23 9L17 9Z" fill="var(--ink)"/>
+<path d="M20 67L21.5 65.3L23 63.7L24.5 62.1L26 60.6L27.5 59L29 57.5L30.5 56L32 54.6L33.5 53.1L35 51.7L36.5 50.3L38 49L39.5 47.7L41 46.4L42.5 45.1L44 43.9L45.5 42.7L47 41.5L48.5 40.3L50 39.2L51.5 38.1L53 37.1L54.5 36L56 35L57.5 34L59 33.1L60.5 32.1L62 31.2L63.5 30.3L65 29.5L66.5 28.7L68 27.9L69.5 27.1L71 26.4L72.5 25.7L74 25L75.5 24.3L77 23.7L78.5 23.1L80 22.6L81.5 22L83 21.5L84.5 21L86 20.6L87.5 20.1L89 19.7L90.5 19.3L92 19L93.5 18.7L95 18.4L96.5 18.1L98 17.9L99.5 17.7L101 17.5L102.5 17.3L104 17.2L105.5 17.1L107 17.1L108.5 17L110 17L111.5 17L113 17.1L114.5 17.1L116 17.2L117.5 17.3L119 17.5L120.5 17.7L122 17.9L123.5 18.1L125 18.4L126.5 18.7L128 19L129.5 19.3L131 19.7L132.5 20.1L134 20.6L135.5 21L137 21.5L138.5 22L140 22.6L141.5 23.1L143 23.7L144.5 24.3L146 25L147.5 25.7L149 26.4L150.5 27.1L152 27.9L153.5 28.7L155 29.5L156.5 30.3L158 31.2L159.5 32.1L161 33.1L162.5 34L164 35L165.5 36L167 37.1L168.5 38.1L170 39.2L171.5 40.3L173 41.5L174.5 42.7L176 43.9L177.5 45.1L179 46.4L180.5 47.7L182 49L183.5 50.3L185 51.7L186.5 53.1L188 54.6L189.5 56L191 57.5L192.5 59L194 60.6L195.5 62.1L197 63.7L198.5 65.3L200 67" fill="none" stroke="var(--arrow)" stroke-width="2.2" stroke-dasharray="5 3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M20 67L21.5 66.3L23 65.7L24.5 65L26 64.3L27.5 63.7L29 63L30.5 62.3L32 61.7L33.5 61L35 60.3L36.5 59.7L38 59L39.5 58.3L41 57.7L42.5 57L44 56.3L45.5 55.7L47 55L48.5 54.3L50 53.7L51.5 53L53 52.3L54.5 51.7L56 51L57.5 50.3L59 49.7L60.5 49L62 48.3L63.5 47.7L65 47L66.5 46.3L68 45.7L69.5 45L71 44.3L72.5 43.7L74 43L75.5 42.3L77 41.7L78.5 41.1L80 40.6L81.5 40L83 39.5L84.5 39L86 38.6L87.5 38.1L89 37.7L90.5 37.3L92 37L93.5 36.7L95 36.4L96.5 36.1L98 35.9L99.5 35.7L101 35.5L102.5 35.3L104 35.2L105.5 35.1L107 35.1L108.5 35L110 35L111.5 35L113 35.1L114.5 35.1L116 35.2L117.5 35.3L119 35.5L120.5 35.7L122 35.9L123.5 36.1L125 36.4L126.5 36.7L128 37L129.5 37.3L131 37.7L132.5 38.1L134 38.6L135.5 39L137 39.5L138.5 40L140 40.6L141.5 41.1L143 41.7L144.5 42.3L146 43L147.5 43.7L149 44.3L150.5 45L152 45.7L153.5 46.3L155 47L156.5 47.7L158 48.3L159.5 49L161 49.7L162.5 50.3L164 51L165.5 51.7L167 52.3L168.5 53L170 53.7L171.5 54.3L173 55L174.5 55.7L176 56.3L177.5 57L179 57.7L180.5 58.3L182 59L183.5 59.7L185 60.3L186.5 61L188 61.7L189.5 62.3L191 63L192.5 63.7L194 64.3L195.5 65L197 65.7L198.5 66.3L200 67" fill="none" stroke="var(--move)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M20 67L21.5 68L23 69L24.5 70L26 71L27.5 72L29 73L30.5 74L32 75L33.5 76L35 77L36.5 78L38 79L39.5 80L41 81L42.5 82L44 83L45.5 84L47 85L48.5 86L50 87L51.5 88L53 89L54.5 90L56 91L57.5 92L59 92.9L60.5 93.9L62 94.8L63.5 95.7L65 96.5L66.5 97.3L68 98.1L69.5 98.9L71 99.6L72.5 100.3L74 101L75.5 101.7L77 102.3L78.5 102.9L80 103.4L81.5 104L83 104.5L84.5 105L86 105.4L87.5 105.9L89 106.3L90.5 106.7L92 107L93.5 107.3L95 107.6L96.5 107.9L98 108.1L99.5 108.3L101 108.5L102.5 108.7L104 108.8L105.5 108.9L107 108.9L108.5 109L110 109L111.5 109L113 108.9L114.5 108.9L116 108.8L117.5 108.7L119 108.5L120.5 108.3L122 108.1L123.5 107.9L125 107.6L126.5 107.3L128 107L129.5 106.7L131 106.3L132.5 105.9L134 105.4L135.5 105L137 104.5L138.5 104L140 103.4L141.5 102.9L143 102.3L144.5 101.7L146 101L147.5 100.3L149 99.6L150.5 98.9L152 98.1L153.5 97.3L155 96.5L156.5 95.7L158 94.8L159.5 93.9L161 92.9L162.5 92L164 91L165.5 90L167 89L168.5 88L170 87L171.5 86L173 85L174.5 84L176 83L177.5 82L179 81L180.5 80L182 79L183.5 78L185 77L186.5 76L188 75L189.5 74L191 73L192.5 72L194 71L195.5 70L197 69L198.5 68L200 67" fill="none" stroke="var(--kaki)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="20" cy="67" r="3" fill="var(--ink)"/>
+<circle cx="200" cy="67" r="3" fill="var(--ink)"/>
+<text x="204" y="26" fill="var(--arrow)"><tspan font-style="italic">t</tspan> = 0</text>
+<text x="204" y="46" fill="var(--move)"><tspan font-style="italic">t</tspan> = 0.3</text>
+<text x="204" y="100" fill="var(--kaki)"><tspan font-style="italic">t</tspan> = 0.8</text>
+</svg>
+
+### Example: Same \(f\), but \(g=5x\)
+- \(a_n\) stay. \(\omega_n=n\pi\): \[b_n\cdot n\pi=2\int_0^15x\sin n\pi x\,dx=\frac{-10(-1)^n}{n\pi}\]
+- \(b_n=-10(-1)^n/(n^2\pi^2)\). Right side rises faster → not symmetric
+<svg xmlns="http://www.w3.org/2000/svg" width="264" height="132" viewBox="0 0 264 132" role="img" aria-label="The string with starting velocity 5x at t = 0, 0.3 and 0.8: not symmetric" font-size="14" fill="var(--ink)">
+<path d="M20 67L204 67" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M210 67L203 70L203 64Z" fill="var(--ink)"/><path d="M20 122L20 8" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 2L23 9L17 9Z" fill="var(--ink)"/>
+<path d="M20 67L21.5 65.9L23 64.7L24.5 63.6L26 62.6L27.5 61.5L29 60.5L30.5 59.4L32 58.4L33.5 57.5L35 56.5L36.5 55.6L38 54.6L39.5 53.7L41 52.8L42.5 52L44 51.1L45.5 50.3L47 49.5L48.5 48.7L50 47.9L51.5 47.1L53 46.4L54.5 45.7L56 45L57.5 44.3L59 43.7L60.5 43L62 42.4L63.5 41.8L65 41.2L66.5 40.7L68 40.1L69.5 39.6L71 39.1L72.5 38.6L74 38.1L75.5 37.7L77 37.2L78.5 36.8L80 36.4L81.5 36.1L83 35.7L84.5 35.4L86 35.1L87.5 34.8L89 34.5L90.5 34.2L92 34L93.5 33.8L95 33.6L96.5 33.4L98 33.2L99.5 33.1L101 33L102.5 32.9L104 32.8L105.5 32.7L107 32.7L108.5 32.6L110 32.6L111.5 32.6L113 32.7L114.5 32.7L116 32.8L117.5 32.9L119 33L120.5 33.1L122 33.2L123.5 33.4L125 33.6L126.5 33.8L128 34L129.5 34.2L131 34.5L132.5 34.8L134 35.1L135.5 35.4L137 35.7L138.5 36.1L140 36.4L141.5 36.8L143 37.2L144.5 37.7L146 38.1L147.5 38.6L149 39.1L150.5 39.6L152 40.1L153.5 40.7L155 41.2L156.5 41.8L158 42.4L159.5 43L161 43.7L162.5 44.3L164 45L165.5 45.7L167 46.4L168.5 47.1L170 47.9L171.5 48.7L173 49.5L174.5 50.3L176 51.1L177.5 52L179 52.8L180.5 53.7L182 54.6L183.5 55.6L185 56.5L186.5 57.5L188 58.4L189.5 59.4L191 60.5L192.5 61.5L194 62.6L195.5 63.6L197 64.7L198.5 65.9L200 67" fill="none" stroke="var(--arrow)" stroke-width="2.2" stroke-dasharray="5 3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M20 67L21.5 66.1L23 65.2L24.5 64.3L26 63.4L27.5 62.6L29 61.7L30.5 60.8L32 59.9L33.5 59L35 58.1L36.5 57.2L38 56.3L39.5 55.5L41 54.6L42.5 53.7L44 52.8L45.5 51.9L47 51L48.5 50.1L50 49.2L51.5 48.4L53 47.5L54.5 46.6L56 45.7L57.5 44.8L59 43.9L60.5 43L62 42.1L63.5 41.2L65 40.4L66.5 39.5L68 38.6L69.5 37.7L71 36.8L72.5 35.9L74 35L75.5 34.2L77 33.3L78.5 32.5L80 31.6L81.5 30.8L83 30L84.5 29.3L86 28.5L87.5 27.8L89 27.1L90.5 26.4L92 25.8L93.5 25.1L95 24.5L96.5 23.9L98 23.3L99.5 22.7L101 22.1L102.5 21.6L104 21.1L105.5 20.6L107 20.1L108.5 19.7L110 19.2L111.5 18.8L113 18.4L114.5 18L116 17.7L117.5 17.3L119 17L120.5 16.7L122 16.4L123.5 16.1L125 15.9L126.5 15.6L128 15.4L129.5 15.2L131 15.1L132.5 14.9L134 14.8L135.5 14.7L137 14.6L138.5 14.5L140 14.4L141.5 14.4L143 14.4L144.5 14.4L146 14.5L147.5 15.9L149 17.3L150.5 18.8L152 20.2L153.5 21.7L155 23.2L156.5 24.6L158 26.1L159.5 27.6L161 29L162.5 30.5L164 31.9L165.5 33.4L167 34.9L168.5 36.3L170 37.8L171.5 39.2L173 40.7L174.5 42.2L176 43.6L177.5 45.1L179 46.5L180.5 48L182 49.5L183.5 50.9L185 52.4L186.5 53.9L188 55.3L189.5 56.8L191 58.2L192.5 59.7L194 61.2L195.5 62.6L197 64.1L198.5 65.5L200 67" fill="none" stroke="var(--move)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M20 67L21.5 66.5L23 66.1L24.5 65.6L26 65.2L27.5 64.7L29 64.2L30.5 63.8L32 63.3L33.5 62.9L35 62.4L36.5 62L38 61.5L39.5 61L41 60.6L42.5 60.1L44 59.7L45.5 59.2L47 58.7L48.5 58.3L50 57.8L51.5 57.4L53 56.9L54.5 56.5L56 56.1L57.5 57L59 57.9L60.5 58.8L62 59.7L63.5 60.6L65 61.5L66.5 62.4L68 63.2L69.5 64L71 64.8L72.5 65.6L74 66.3L75.5 67L77 67.8L78.5 68.5L80 69.1L81.5 69.8L83 70.4L84.5 71.1L86 71.7L87.5 72.2L89 72.8L90.5 73.3L92 73.9L93.5 74.4L95 74.9L96.5 75.3L98 75.8L99.5 76.2L101 76.6L102.5 77L104 77.4L105.5 77.7L107 78.1L108.5 78.4L110 78.7L111.5 79L113 79.2L114.5 79.5L116 79.7L117.5 79.9L119 80.1L120.5 80.2L122 80.4L123.5 80.5L125 80.6L126.5 80.7L128 80.7L129.5 80.8L131 80.8L132.5 80.8L134 80.8L135.5 80.8L137 80.8L138.5 80.7L140 80.6L141.5 80.5L143 80.4L144.5 80.2L146 80.1L147.5 79.9L149 79.7L150.5 79.5L152 79.2L153.5 79L155 78.7L156.5 78.4L158 78.1L159.5 77.7L161 77.4L162.5 77L164 76.6L165.5 76.2L167 75.8L168.5 75.4L170 75L171.5 74.6L173 74.2L174.5 73.8L176 73.4L177.5 73L179 72.6L180.5 72.2L182 71.8L183.5 71.4L185 71L186.5 70.6L188 70.2L189.5 69.8L191 69.4L192.5 69L194 68.6L195.5 68.2L197 67.8L198.5 67.4L200 67" fill="none" stroke="var(--kaki)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="20" cy="67" r="3" fill="var(--ink)"/>
+<circle cx="200" cy="67" r="3" fill="var(--ink)"/>
+<text x="204" y="46" fill="var(--arrow)"><tspan font-style="italic">t</tspan> = 0</text>
+<text x="204" y="26" fill="var(--move)"><tspan font-style="italic">t</tspan> = 0.3</text>
+<text x="204" y="100" fill="var(--kaki)"><tspan font-style="italic">t</tspan> = 0.8</text>
+</svg>
+
+## How do heat and wave differ?
+| | Heat | Wave |
+|---|---|---|
+| Time, \(k_n=n\pi/L\) | \(T'=-\alpha^2k_n^2T\) | \(T''=-v^2k_n^2T\) |
+| Each mode | Decays | Oscillates, no damping |
+| Long run | 0 or the average | Repeats after \(2L/v\) |
+- Each term is a **standing wave**: fixed shape, \(n\) times the frequency of mode 1 (overtones)
+- \(u_{tt}=u_{xx}-u\), \(L=\pi\): \(\omega_n=\sqrt{n^2+1}\), no whole multiples → not periodic
+
+## Don't mix up
+- \(b_n\) is not the sine coefficient of \(g\): divide by \(\omega_n\)
+- \(f\) fixes only \(a_n\), \(g\) only \(b_n\)
+- The equation has \(v^2\), \(\omega_n\) has \(v\): \(u_{tt}=4u_{xx}\) → \(v=2\)
+
+!sum Same shapes as heat, but each mode swings forever: \(a_n\) from position, \(b_n\omega_n\) from velocity.
+
+# Complex Fourier series | Lecture 18 · 复傅里叶级数
+
+## How do I solve a full wave problem?
+### Example: \(u_{tt}=16u_{xx}\), ends 0 and \(\pi\) fixed → \(\omega_n=4n\)
+1. \(f=e^x\), \(g=0\): \(b_n=0\), \[a_n=\frac2\pi\int_0^\pi e^x\sin nx\,dx=\frac{2n(1-e^\pi(-1)^n)}{\pi(1+n^2)}\]
+2. \(f=0\), \(g=30(\pi-x)\): \(a_n=0\), \(\int_0^\pi(\pi-x)\sin nx\,dx=\pi/n\) → \(4n\,b_n=60/n\) → \(b_n=15/n^2\)
+3. Both: add the two solutions
+
+## How do I integrate \(e^x\sin nx\) in one step?
+1. \(\sin\) → imaginary part Im (\(\cos\) → real part Re): \(e^x\sin nx=\mathrm{Im}\,e^{(1+in)x}\)
+2. Integrate, \(e^{in\pi}=(-1)^n\): \[\int_0^\pi e^x\sin nx\,dx=\mathrm{Im}\,\frac{(-1)^ne^\pi-1}{1+in}\]
+3. Times the conjugate \(1-in\), above and below, then Im: \[=\frac{n(1-(-1)^ne^\pi)}{1+n^2}\]
+- For \(e^{ax}\): conjugate \(a-in\), denominator \(a^2+n^2\)
+
+## How strong is each frequency?
+!eq \(a_n\cos\omega_nt+b_n\sin\omega_nt=A_n\sin(\omega_nt+\varphi_n),\quad A_n=\sqrt{a_n^2+b_n^2}\)
+- \(A_n\): share of frequency \(\omega_n\). With phase \(\varphi_n\): **complex amplitude** \(c_n=A_ne^{i\varphi_n}\)
+- Shorthand for \(L=\pi\), not an equation: \(u\leftrightarrow\sum c_n\,e^{in(x+vt)}\), each sine read as an imaginary part
+
+## What is the complex Fourier series?
+!copy \(f(x)=\sum_{n=-\infty}^\infty c_n\,e^{inx},\quad c_n=\frac1{2\pi}\int_{-\pi}^\pi f(x)\,e^{-inx}\,dx\)
+- One formula for \(a_n\) and \(b_n\), but \(n\) runs over all integers. Compute \(c_0\) = average separately
+- Period \(2L\): \(e^{in\pi x/L}\), and \(\frac1{2L}\int_{-L}^Lf\,e^{-in\pi x/L}\,dx\)
+
+## Why \(e^{-inx}\), with a minus?
+- Complex dot product: conjugate the second function
+!eq \(\int_{-\pi}^\pi e^{inx}e^{-imx}\,dx=\begin{cases}2\pi&n=m\\0&n\ne m\end{cases}\)
+- \(n\ne m\): the antiderivative \(e^{i(n-m)x}/(i(n-m))\) is the same at \(\pm\pi\) → 0
+- Series times \(e^{-imx}\), integrate → only \(2\pi c_m\) is left
+### Example: \(f=x\) on \([-\pi,\pi]\)
+- \(c_0=0\). By parts (\(\int e^{-inx}=0\) over a period): \[c_n=\frac1{2\pi}\cdot\frac{-2\pi(-1)^n}{in}=\frac{i(-1)^n}n\]
+
+## How do I change to \(a_n\) and \(b_n\)?
+- Put in \(\cos nx=\frac12(e^{inx}+e^{-inx})\), \(\sin nx=\frac1{2i}(e^{inx}-e^{-inx})\), collect:
+!copy \(c_0=\frac{a_0}2,\quad c_{\pm n}=\frac{a_n\mp ib_n}2,\quad a_n=c_n+c_{-n},\quad b_n=i(c_n-c_{-n})\)
+- Real \(f\): \(c_{-n}=\overline{c_n}\) → \(a_n=2\,\mathrm{Re}\,c_n\), \(b_n=-2\,\mathrm{Im}\,c_n\)
+<svg xmlns="http://www.w3.org/2000/svg" width="170" height="124" viewBox="0 0 170 124" role="img" aria-label="c_n and c_-n, mirror images in the real axis" font-size="14" fill="var(--ink)">
+<path d="M14 62L143 62" fill="none" stroke="var(--ink)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M150 62L142 65.4L142 58.6Z" fill="var(--ink)"/>
+<path d="M30 116L30 15" fill="none" stroke="var(--ink)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 8L33.4 16L26.6 16Z" fill="var(--ink)"/>
+<text x="158" y="54" text-anchor="middle">Re</text>
+<text x="46" y="14" text-anchor="middle">Im</text>
+<path d="M30 62L91.7 31.1" fill="none" stroke="var(--kaki)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M98 28L92.4 34.7L89.3 28.5Z" fill="var(--kaki)"/>
+<path d="M30 62L91.7 92.9" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M98 96L89.3 95.5L92.4 89.3Z" fill="var(--move)"/>
+<path d="M98 28L98 96" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="104" y="26" fill="var(--kaki)"><tspan font-style="italic">c</tspan><tspan dy="0.28em" font-size="75%">−<tspan font-style="italic">n</tspan></tspan></text>
+<text x="104" y="102" fill="var(--move)"><tspan font-style="italic">c</tspan><tspan dy="0.28em" font-size="75%"><tspan font-style="italic">n</tspan></tspan></text>
+</svg>
+
+### Example: \(c_3=2-i\), \(f\) real
+- \(c_{-3}=2+i\), terms \(4\cos3x+2\sin3x\)
+
+## What do the \(|c_n|\) show?
+- Share of frequency \(n\) in \(f\). Real \(f\): \(|c_{-n}|=|c_n|\)
+Jumps :: \(\sim1/n\), slow. Also a jump at \(\pm\pi\), as for \(x\)
+Corners :: \(\sim1/n^2\), if \(f\) is continuous
+Smoother :: Faster still
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="128" viewBox="0 0 390 128" role="img" aria-label="Sizes of c_n from -8 to 8 for f = x and for the square wave" font-size="14" fill="var(--ink)">
+<path d="M10 104L180 104" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="95" y="16" text-anchor="middle"><tspan font-style="italic">f</tspan> = <tspan font-style="italic">x</tspan></text>
+<rect x="12" y="95" width="6" height="9" fill="var(--move)" stroke="var(--move)" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="22" y="93.7" width="6" height="10.3" fill="var(--move)" stroke="var(--move)" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="32" y="91.9" width="6" height="12.1" fill="var(--move)" stroke="var(--move)" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="42" y="89.5" width="6" height="14.5" fill="var(--move)" stroke="var(--move)" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="52" y="85.9" width="6" height="18.1" fill="var(--move)" stroke="var(--move)" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="62" y="79.9" width="6" height="24.1" fill="var(--move)" stroke="var(--move)" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="72" y="67.8" width="6" height="36.2" fill="var(--move)" stroke="var(--move)" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="82" y="31.6" width="6" height="72.4" fill="var(--move)" stroke="var(--move)" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="102" y="31.6" width="6" height="72.4" fill="var(--move)" stroke="var(--move)" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="112" y="67.8" width="6" height="36.2" fill="var(--move)" stroke="var(--move)" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="122" y="79.9" width="6" height="24.1" fill="var(--move)" stroke="var(--move)" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="132" y="85.9" width="6" height="18.1" fill="var(--move)" stroke="var(--move)" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="142" y="89.5" width="6" height="14.5" fill="var(--move)" stroke="var(--move)" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="152" y="91.9" width="6" height="12.1" fill="var(--move)" stroke="var(--move)" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="162" y="93.7" width="6" height="10.3" fill="var(--move)" stroke="var(--move)" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="172" y="95" width="6" height="9" fill="var(--move)" stroke="var(--move)" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="45" y="120" text-anchor="middle">−5</text>
+<text x="95" y="120" text-anchor="middle">0</text>
+<text x="145" y="120" text-anchor="middle">5</text>
+<path d="M206 104L376 104" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="291" y="16" text-anchor="middle">Square wave</text>
+<rect x="218" y="97.4" width="6" height="6.6" fill="var(--move)" stroke="var(--move)" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="238" y="94.7" width="6" height="9.3" fill="var(--move)" stroke="var(--move)" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="258" y="88.5" width="6" height="15.5" fill="var(--move)" stroke="var(--move)" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="278" y="57.5" width="6" height="46.5" fill="var(--move)" stroke="var(--move)" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="288" y="30.9" width="6" height="73.1" fill="var(--kaki)" stroke="var(--kaki)" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="298" y="57.5" width="6" height="46.5" fill="var(--move)" stroke="var(--move)" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="318" y="88.5" width="6" height="15.5" fill="var(--move)" stroke="var(--move)" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="338" y="94.7" width="6" height="9.3" fill="var(--move)" stroke="var(--move)" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="358" y="97.4" width="6" height="6.6" fill="var(--move)" stroke="var(--move)" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="241" y="120" text-anchor="middle">−5</text>
+<text x="291" y="120" text-anchor="middle">0</text>
+<text x="341" y="120" text-anchor="middle">5</text>
+<text x="320" y="44" fill="var(--kaki)" text-anchor="middle"><tspan font-style="italic">c</tspan><tspan dy="0.28em" font-size="75%">0</tspan></text>
+</svg>
+
+## Don't mix up
+- Series: \(e^{+inx}\). Coefficient: \(e^{-inx}\)
+- \(b_n=-2\,\mathrm{Im}\,c_n\), with the minus
+- Two different \(c_n\): amplitude \(A_ne^{i\varphi_n}\), coefficient of \(e^{inx}\)
+
+!sum One formula, all integers \(n\): \(|c_n|\) says how strong frequency \(n\) is.
+</script></main></div>
+</body>
+</html>

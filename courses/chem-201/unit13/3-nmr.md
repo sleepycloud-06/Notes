@@ -59,7 +59,7 @@ This is a quick test. In {[PtCl2(PR3)2]} J is about 3500 Hz for *cis* (P opposit
 
 No. The axial and equatorial CO change places many times in a second (Berry pseudorotation, [Unit 8](https://sleepycloud-06.github.io/Notes/courses/chem-201/unit8-coordination-compounds.html)). Infrared is fast enough to see single positions, NMR is slow and shows the average. Such a molecule is called **fluxional**.
 
-Cooling slows the motion down. If it is slower than about a thousandth of a second, separate signals appear. From the temperature at which they melt together one can calculate the rate.
+Cooling slows the motion down. If it is slower than about a thousandth of a second, separate signals appear. From the temperature at which they melt together one can calculate the rate. ({[Fe(CO)5]} itself exchanges too fast even in the cold.)
 
 ### 讲解: 为什么 NMR 只有一个峰，红外却有两个
 两种方法的“快门”不同。红外约 10^{−12} s，看得到每个瞬间；NMR 约 10^{−3} s，看到的是平均。

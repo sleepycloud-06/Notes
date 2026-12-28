@@ -31,7 +31,7 @@ All four are aromatic with six electrons. But they get them in two ways, and thi
 ## Imidazole: both kinds in one ring | Solomons 14.12
 !draw c1c[nH]cn1{tag 2:N1 ; tag 4:N3} ->{H^+} c1c[nH]c[nH+]1 <-> c1c[nH+]c[nH]1{Two equal forms}
 
-N1 (with the H) is of the pyrrole type: no base. N3 is of the pyridine type: it takes the proton. The cation is still aromatic, and its charge is spread over *both* nitrogens. That makes imidazole a hundred times more basic than pyridine, with p*K*_a 7.0, exactly the pH of life.
+N1 (with the H) is of the pyrrole type: no base. N3 is of the pyridine type: it takes the proton. The cation is still aromatic, and its charge is spread over *both* nitrogens. That makes imidazole about sixty times more basic than pyridine (p*K*_a 7.0 against 5.2), and 7.0 is exactly the pH of life.
 
 - The amino acid **histidine** carries an imidazole ring. At pH 7 it can give *and* take a proton. This is why it sits in the active center of so many enzymes.
 - Neutral imidazole has an N–H on one side and a free lone pair on the other. So it is a hydrogen-bond *donor and acceptor*. Its molecules line up in chains, N–H···N–H···N. Crystal engineers use such rings to build porous networks that are held together by hydrogen bonds only.

@@ -100,7 +100,7 @@ neutrons :: see nuclei; H, Li, O, neighbors in the table, magnetic order
 : **Neutron diffraction** with **D** in place of H, because H also scatters neutrons in all directions and gives a high background. (Natural boron absorbs neutrons, so one takes ^{11}B.)
 
 ? A cubic powder pattern has its first three lines at 2θ = 40.3°, 58.3° and 73.2° (λ = 154.2 pm). Find the lattice type and a. | ratios
-: sin^2 θ = 0.1187, 0.2373, 0.3555: ratio 1 : 2 : 3. This fits primitive (1, 2, 3) or body-centered (2, 4, 6). Metals are not primitive, so **body-centered**, (110): d = 154.2/(2 × 0.3445) = 223.8 pm, a = √2 × 223.8 = **316.5 pm**. It is tungsten.
+: sin^2 θ = 0.1187, 0.2373, 0.3555: ratio 1 : 2 : 3. This fits primitive (1, 2, 3) or body-centered (2, 4, 6). Metals are practically never primitive (only polonium is), so **body-centered**, (110): d = 154.2/(2 × 0.3445) = 223.8 pm, a = √2 × 223.8 = **316.5 pm**. It is tungsten.
 
 ? The pattern of a new pigment shows the right peaks, but all of them are very broad. What does this tell? | size
 : The compound is the right one, but its crystals are **very small** (some nanometers). Heating lets them grow, and the peaks get sharp.

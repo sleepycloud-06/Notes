@@ -86,7 +86,7 @@ At the center \[\phi(0)=\frac{3kQ}{2R}\] one and a half times the value at the s
 ### Worked example: An infinite line with charge \(\lambda\) per length
 The field is \(2k\lambda/r\), so \[\phi(r)-\phi(r_0)=-\int_{r_0}^{r}\frac{2k\lambda}{r'}\,dr'=-2k\lambda\ln\frac{r}{r_0}\]
 
-This grows without limit as \(r\to\infty\), so \(\phi\) cannot be zero there. Choose any finite \(r_0\) as the zero.
+Its size grows without limit as \(r\to\infty\), so \(\phi\) cannot be zero there. Choose any finite \(r_0\) as the zero.
 
 ### 讲解: 先走到表面，再往里走
 均匀带电球内部的电势要**分段积分**：从无穷远走到表面用外面的场 \(kQ/r^2\)，再从表面走到 \(r\) 用里面的场 \(kQr/R^3\)。所以先写出表面的电势 \(kQ/R\)，再往里加。球心的电势是表面的 1.5 倍。
@@ -96,7 +96,7 @@ This grows without limit as \(r\to\infty\), so \(\phi\) cannot be zero there. Ch
 ## Common confusions | why each one is tempting
 - **“\(\phi\) rises along \(\mathbf{E}\).”** The field pushes a positive charge forward, so it seems to lead up. But it leads downhill: \(\phi\) falls along \(\mathbf{E}\). This is what the minus sign in the definition says.
 - **“Inside the ball, use \(kQ/r\).”** That formula was found with the outside field. Inside, start from \(kQ/R\) at the surface and go on with the inside field.
-- **“\(\phi\) is zero at infinity.”** This is a choice, and it works only if the charge lies in a finite region. For an infinite line or sheet \(\phi\) grows without limit, so put the zero somewhere else.
+- **“\(\phi\) is zero at infinity.”** This is a choice, and it works only if the charge lies in a finite region. For an infinite line or sheet \(|\phi|\) grows without limit, so put the zero somewhere else.
 - **“No potential, so no field.”** Halfway between \(+q\) and \(-q\) the potential is zero and the field is strong. Height and slope are different things.
 - **“An electron volt is a voltage.”** The name misleads. It is an energy: the charge \(e\) times one volt.
 

@@ -5,6 +5,7 @@
   const main = document.querySelector('main');
   const text = (node) => node?.textContent.trim() ?? '';
   const [folder, file] = location.pathname.split('/').slice(-2), here = `${folder}/${file}`;
+  const book = file.startsWith('notebook-') && file.slice(9); // a page of the notebook: the note it belongs to
 
   // A reload and the Back button come back to the line that stood at the top. A browser would remember pixels, but the page grows while it is built.
   const SPOTS = 'notes-spots', spots = () => { try { return JSON.parse(sessionStorage.getItem(SPOTS)) ?? {}; } catch { return {}; } };
@@ -19,11 +20,12 @@
     .catch(() => missing(name, say('Long notes only work on the website, not when the file is opened directly.')))));
   window.bilingual?.of(here);
   // reader.js holds what this page shares with the homepage; catalog.js knows the course and its other notes
-  await bring('assets/reader.css', 'assets/study.css', 'catalog.js', 'links.js', ...['reader', 'study', 'connect', 'build', 'shell'].map((name) => `assets/${name}.js`)).catch(() => { /* a note also stands without the catalog */ });
+  await bring('assets/reader.css', 'assets/study.css', 'catalog.js', 'links.js', ...['reader', 'study', 'connect', 'build', 'shell'].map((name) => `assets/${name}.js`), ...(book ? ['assets/notebook.css', 'assets/notebook.js'] : [])).catch(() => { /* a note also stands without the catalog */ });
   const { el, aria, button, inline, title: named, seal, cover, change, watch, hash, due, study, trim } = window.reader;
   const { search: find, seek, seat, icon, small } = window.shell;
   cover(document.documentElement, folder); // the whole page wears the color of its course
-  const course = window.CATALOG?.courses.find((c) => c.id === folder), listed = !!course?.notes.some((note) => note.file === file); // only what the catalog has is on the map
+  const course = window.CATALOG?.courses.find((c) => c.id === folder), entry = course?.notes.find((note) => note.file === (book || file));
+  const listed = !!entry && !book; // only what the catalog has is on the map
   /** The same heading in another place, such as the index: it changes along. */
   const twin = (node, tag = 'span') => (node?.dataset.key ? named(el(tag), node.dataset.key, node.dataset.src, false, node.show) : el(tag, {}, ...(node ? [...node.cloneNode(true).childNodes] : [])));
 
@@ -34,7 +36,7 @@
     const made = await build.pageOf(source, here);
     about = made.about;
     main.replaceChildren(...made.page);
-    if (window.CHINESE) document.title = sayTitle(made.title);
+    if (window.CHINESE || book) document.title = sayTitle(made.title) + (book ? ` | ${say('Notebook')}` : '');
   }
   const hero = main.querySelector('.hero');
   build.answers(main, here);
@@ -63,7 +65,7 @@
   const doneKey = (section) => hash(section.querySelector('h2').dataset.src);
   /** Its heading, as it is stored: the reader's own, or the one of the note. */
   const headline = (node) => { const h = node?.querySelector('h1, h2, h3'); return h ? window.reader.mine.titles[h.dataset.key] ?? h.dataset.src ?? '' : ''; };
-  const VIEWS = { all: say('Read'), copy: say('Key points'), practice: say('Questions') };
+  const VIEWS = book ? { all: say('Read'), recall: say('Recall') } : { all: say('Read'), copy: say('Key points'), practice: say('Questions') };
   const viewers = [];
   const setView = (view) => {
     main.dataset.view = view;
@@ -82,13 +84,17 @@
   const drawn = [...main.querySelectorAll('[data-draw]')].some((d) => / \| \d+:/.test(d.dataset.draw)) || main.querySelector('svg [stroke="var(--arrow)"]');
   const ink = (color, label) => { const mark = el('span', { className: 'sw' }); mark.style.setProperty('--c', `var(--${color})`); return el('li', {}, mark, label); };
   const howto = el('details', { className: 'howto' }, el('summary', {}, say('How this page works')), el('ul', {},
-    main.querySelector('.copy') ? ink('copy', say('Everything in a red frame is worth writing down by hand. “Key points” shows only these.')) : '',
+    ...(book ? [
+      el('li', {}, say('One sheet for each section of the course note, with the same number. Copy it by hand after you have read that section.')),
+      el('li', {}, say('The questions stand in the margin and the notes beside them. “Recall” covers the notes: answer first, then click the lines to look.'))] : []),
+    listed && entry.notebook ? el('li', {}, say('“Notebook” has this whole note in short form, to copy by hand.')) : '',
+    main.querySelector('.copy') ? ink('copy', book ? say('What stands in a red frame is worth knowing by heart.') : say('Everything in a red frame is worth writing down by hand. “Key points” shows only these.')) : '',
     drawn ? ink('arrow', say('Curved arrows in this color show where a pair of electrons goes.')) : '',
     ink('move', say('This color in a drawing marks the part to look at.')),
     el('li', {}, say('Point at a paragraph, or tap it on a phone, to star it, highlight it or write a note next to it. Select a few words to highlight only those.')),
     el('li', {}, say('On a wide screen, the handle beside the index hides it. The same handle at the left edge pulls it out when you need it, and it goes back once you have chosen a section.')),
     el('li', {}, say('On a wide screen your notes stand beside the text. The handle at the right edge folds them, and then they stand below their paragraphs.')),
-    el('li', {}, say('Rate each answer. What went well comes back after 1, 3, 7, 16 and 35 days, and the homepage tells you when.')),
+    book ? '' : el('li', {}, say('Rate each answer. What went well comes back after 1, 3, 7, 16 and 35 days, and the homepage tells you when.')),
     el('li', {}, say('Press / to search every note, and ? for all shortcuts.')),
     about ? el('li', { innerHTML: inline(about) }) : ''));
   const progress = () => {
@@ -99,7 +105,9 @@
     });
     return node;
   };
-  hero.append(el('div', { className: 'desk' }, listed ? el('a', { className: 'plain', href: `${root}map.html#${here}` }, icon('map'), say('On the map')) : ''), howto);
+  const notebook = (section) => el('a', { className: 'plain', href: `notebook-${file}${section ? `#${section.id}` : ''}` }, icon('notebook'), say('Notebook'));
+  hero.append(el('div', { className: 'desk' }, listed ? el('a', { className: 'plain', href: `${root}map.html#${here}` }, icon('map'), say('On the map')) : '',
+    book ? el('a', { className: 'plain', href: book }, icon('read'), say('Course note')) : entry?.notebook ? notebook() : ''), howto);
 
   // ---------- the end of a section: tick it off, go on ----------
   sections.forEach((section, i) => {
@@ -112,10 +120,10 @@
     watch((mine) => {
       const done = !!mine.done[here]?.[key];
       tick.setAttribute('aria-pressed', done);
-      tick.textContent = done ? say('Section done') : say('Mark this section as done');
+      tick.textContent = book ? (done ? say('Written down') : say('Mark as written down')) : done ? say('Section done') : say('Mark this section as done');
       section.classList.toggle('finished', done);
     });
-    section.append(el('div', { className: 'sec-end' }, tick, next ? el('a', { href: `#${next.id}` }, say('Go on to'), say(' '), twin(next.querySelector('h2'))) : ''));
+    section.append(el('div', { className: 'sec-end' }, tick, listed && entry.notebook && !/^(exam-style|honors) problems$/i.test(section.querySelector('h2').dataset.src) ? notebook(section) : '', next ? el('a', { href: `#${next.id}` }, say('Go on to'), say(' '), twin(next.querySelector('h2'))) : ''));
   });
 
   // ---------- index ----------
@@ -142,7 +150,7 @@
     const sheets = [`${root}assets/styles/clear.css`, ...[...document.querySelectorAll('link[rel="stylesheet"]:not(.style-sheet)')].map((l) => l.href).filter((url) => url.startsWith(root))]; // always in Clear: a file has no fonts and no pictures
     const css = (await Promise.all(sheets.map((url) => fetch(url).then((r) => r.text())))).join('\n').replace(/@import[^\n]*\n/g, '');
     const copy = document.documentElement.cloneNode(true);
-    copy.querySelectorAll('script, link, dialog, .sidebar, .topbar, .tabs, .fold, .skip, .gear, .pop, .editbar, .markbar, .drawer, .toast, .reveal, .rate, .desk, .session, .sec-end, .ties, .howto, .frieze, main > nav').forEach((n) => n.remove());
+    copy.querySelectorAll('script, link, dialog, .sidebar, .topbar, .tabs, .fold, .skip, .gear, .pop, .editbar, .markbar, .drawer, .toast, .reveal, .rate, .desk, .session, .sec-end, .ties, .howto, .frieze, .veil, .full, main > nav').forEach((n) => n.remove());
     copy.querySelectorAll('.my-note, .noted').forEach((n) => { n.removeAttribute('style'); n.classList.remove('noted'); });
     copy.classList.remove('paged');
     copy.querySelectorAll('.zh.shut').forEach((n) => n.classList.remove('shut'));
@@ -197,10 +205,11 @@
   let current = null; // the card or section being read
   const index = aria(button(icon('list'), () => toggle(!side.classList.contains('open')), 'tab'), { controls: 'sidebar' });
   index.append(say('Contents'));
-  const tabs = aria(el('nav', { className: 'tabs' }, index, tab('read', VIEWS.all, 'all'), tab('keys', VIEWS.copy, 'copy'), tab('exam', VIEWS.practice, 'practice')), { label: say('What to show') });
+  const tabs = aria(el('nav', { className: 'tabs' }, index, tab('read', VIEWS.all, 'all'), ...(book ? [tab('recall', VIEWS.recall, 'recall')] : [tab('keys', VIEWS.copy, 'copy'), tab('exam', VIEWS.practice, 'practice')])), { label: say('What to show') });
   /** After a change of view: the bar names what stands at the top now. */
+  const inFull = () => !!book || main.dataset.view === 'all'; // the covers of a notebook hide the notes, not the page
   const where = () => {
-    const leaf = main.dataset.view === 'all' && document.documentElement.matches('.paged') && hero.matches('.past') && main.querySelector(':scope > section.shown');
+    const leaf = inFull() && document.documentElement.matches('.paged') && hero.matches('.past') && main.querySelector(':scope > section.shown');
     now.replaceChildren(twin((leaf || hero).querySelector('h1, h2')));
     current = null;
   };
@@ -288,7 +297,8 @@
   const search = () => { toggle(false); find(folder); };
   addEventListener('keydown', (e) => e.key === 'Escape' && !document.querySelector('.pop, dialog[open]') && toggle(false, true), true); // a window that stands over it goes first
 
-  window.noteStudy({ main, hero, here, root, course, build, setView, search, index: slide });
+  if (book) window.noteBook({ main, book, icon });
+  window.noteStudy({ main, hero, here, root, course, build, setView, search, index: slide, book });
 
   // ---------- a phone shows one section at a time ----------
   const leaves = [...main.children].filter((n) => n.matches('section, .partdiv, footer, .turn'));
@@ -345,7 +355,7 @@
   const opened = Date.now(); // a glance at a note does not count as reading it
   addEventListener('scroll', () => { // remembered once the page rests
     clearTimeout(resting);
-    resting = setTimeout(() => { if (current && main.dataset.view === 'all' && (scrollY > hero.offsetHeight || hero.matches('.past')) && Date.now() - opened > 8000) window.reader.place(here, { id: current.id, h: headline(current), at: own = Date.now() }); }, 600);
+    resting = setTimeout(() => { if (current && inFull() && (scrollY > hero.offsetHeight || hero.matches('.past')) && Date.now() - opened > 8000) window.reader.place(here, { id: current.id, h: headline(current), at: own = Date.now() }); }, 600);
   }, { passive: true });
   const offer = (place, lead) => {
     const back = document.getElementById(place?.id ?? '');
@@ -364,8 +374,8 @@
   });
 
   // ---------- the notes before and after this one in its course ----------
-  const notes = course?.notes ?? [], at = notes.findIndex((n) => n.file === file);
-  const turn = (note, word, side) => (note ? el('a', { className: side, href: note.file }, el('span', {}, word), named(el('b'), `title:${folder}/${note.file}`, note.title), named(el('small'), `covers:${folder}/${note.file}`, note.covers)) : '');
+  const notes = (course?.notes ?? []).filter((n) => !book || n.notebook), at = notes.findIndex((n) => n.file === (book || file));
+  const turn = (note, word, side) => (note ? el('a', { className: side, href: (book ? 'notebook-' : '') + note.file }, el('span', {}, word), named(el('b'), `title:${folder}/${note.file}`, note.title), named(el('small'), `covers:${folder}/${note.file}`, note.covers)) : '');
   if (at >= 0 && notes.length > 1) main.append(aria(el('nav', { className: 'turn' }, turn(notes[at - 1], say('Before this'), 'prev'), turn(notes[at + 1], say('Next'), 'next')), { label: say('More of this course') }));
 
   // ---------- drawings, from their descriptions ----------

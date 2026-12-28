@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en" data-seal="物">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phys 142, Unit 7: Magnetic Dipoles and Magnetic Materials (notebook)</title>
+<script src="../../assets/theme.js"></script>
+<link rel="stylesheet" href="../../assets/note.css">
+<script src="../../assets/note.js" defer></script>
+</head>
+<body>
+<div class="shell"><main><script type="text/note">
+---
+title: Unit 7: Magnetic Dipoles and Magnetic Materials
+kicker: Phys 142 · Notebook · Purcell chapter 11
+lead: A small loop of current is a magnetic dipole: it turns in a field and is pulled where the field changes. Atoms are full of such loops, and from them follow diamagnetism, paramagnetism and iron.
+---
+
+=== Part 1 · Purcell 11.1–11.7 | Loops, atoms and three kinds of magnetism
+
+# A loop in a magnetic field | Purcell 11.3 and 11.6 · torque, energy and the field of a loop
+
+## Why does a loop turn?
+- Loop with the sides \(a\) and \(b\), current \(I\) (A), uniform field \(\mathbf{B}\) (T). \(\theta\): from \(\mathbf{B}\) to the normal of the loop
+1. The two sides \(b\) feel \(IbB\), in opposite directions → no net force
+2. But along different lines, each with the lever arm \(\frac12a\sin\theta\) → torque \(IabB\sin\theta\)
+3. The other two sides are pulled along the axis, in opposite directions → no effect
+
+<svg xmlns="http://www.w3.org/2000/svg" width="290" height="181" viewBox="0 0 330 206" role="img" aria-label="A rectangular loop seen from the side, tilted in a field that points to the right. The current comes out of the page at the upper end and goes in at the lower one. The two forces are equal and opposite and turn the loop until its moment m points along the field" font-size="14" fill="var(--ink)"><path d="M8 18L315.6 18" style="stroke:var(--arrow)" stroke-width="1.2" opacity="0.4"/><path d="M322 18L314 21.4L314 14.6Z" fill="var(--arrow)" opacity="0.4"/><path d="M8 60L315.6 60" style="stroke:var(--arrow)" stroke-width="1.2" opacity="0.4"/><path d="M322 60L314 63.4L314 56.6Z" fill="var(--arrow)" opacity="0.4"/><path d="M8 102L315.6 102" style="stroke:var(--arrow)" stroke-width="1.2" opacity="0.4"/><path d="M322 102L314 105.4L314 98.6Z" fill="var(--arrow)" opacity="0.4"/><path d="M8 144L315.6 144" style="stroke:var(--arrow)" stroke-width="1.2" opacity="0.4"/><path d="M322 144L314 147.4L314 140.6Z" fill="var(--arrow)" opacity="0.4"/><path d="M8 186L315.6 186" style="stroke:var(--arrow)" stroke-width="1.2" opacity="0.4"/><path d="M322 186L314 189.4L314 182.6Z" fill="var(--arrow)" opacity="0.4"/><path d="M102.5 64.1L197.5 143.9" stroke="var(--kaki)" stroke-width="3.4"/><path d="M150 104L180.3 67.8" stroke="var(--move2)" stroke-width="3"/><path d="M186 61.1L182.5 72.5L175.4 66.6Z" fill="var(--move2)"/><text x="191.9" y="58.5" fill="var(--move2)" font-size="16" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan font-weight="700">m</tspan></text><path d="M150 104L234 104" stroke="var(--muted)" stroke-width="1.1" stroke-dasharray="5 4"/><path d="M180 104A30 30 0 0 0 169.3 81" fill="none" stroke="var(--ink)" stroke-width="1.4"/><text x="188" y="92" font-size="15" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan font-style="italic">θ</tspan></text><path d="M102.5 53.1L102.5 30.9" stroke="var(--plum)" stroke-width="3"/><path d="M102.5 22.1L107.1 33.1L97.9 33.1Z" fill="var(--plum)"/><path d="M197.5 154.9L197.5 179.1" stroke="var(--plum)" stroke-width="3"/><path d="M197.5 187.9L192.9 176.9L202.1 176.9Z" fill="var(--plum)"/><circle cx="102.5" cy="64.1" r="9" fill="var(--surface)" stroke="var(--kaki)" stroke-width="2"/><circle cx="102.5" cy="64.1" r="2.9" fill="var(--kaki)"/><circle cx="197.5" cy="143.9" r="9" fill="var(--surface)" stroke="var(--kaki)" stroke-width="2"/><path d="M191.9 138.3L203.1 149.4M203.1 138.3L191.9 149.4" fill="none" stroke="var(--kaki)" stroke-width="2"/><text x="92.5" y="40.1" fill="var(--plum)" text-anchor="end" font-size="16" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan font-weight="700">F</tspan></text><text x="207.5" y="179.9" fill="var(--plum)" font-size="16" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">−<tspan font-weight="700">F</tspan></text><text x="312" y="50" fill="var(--arrow)" text-anchor="end" font-size="16" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan font-weight="700">B</tspan></text><text x="133.3" y="78.1" fill="var(--muted)" font-size="14" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">½<tspan font-style="italic">a</tspan></text></svg>
+
+## What describes the loop?
+!copy **Magnetic moment**: \(\mathbf{m}=I\mathbf{A}\), in A·m^2
+- Perpendicular to the loop: right-hand fingers follow the current, thumb = \(\mathbf{m}\). \(N\) turns → \(N\) times as much
+- Any flat shape: cut it into small rectangles, the currents on inner cuts cancel
+
+## Which torque, which energy?
+!copy Torque \(\mathbf{N}=\mathbf{m}\times\mathbf{B}\), energy \(U=-\mathbf{m}\cdot\mathbf{B}\)
+- As for the electric dipole, with \(\mathbf{m}\) for \(\mathbf{p}\). It turns until \(\mathbf{m}\) is along \(\mathbf{B}\), like a compass needle
+- From along to against the field: work \(2mB\)
+- Needle, moment of inertia \(J\), small angles: \(J\ddot\theta=-mB\theta\) → \(T=2\pi\sqrt{J/mB}\). Swings four times as fast → field 16 times as strong
+### Example: Motor coil, 100 turns, 2.0 cm × 3.0 cm, 1.5 A, 0.20 T
+- \(m=NIA=0.090\,\mathrm{A{\cdot}m^2}\), largest torque \(mB=0.018\,\mathrm{N{\cdot}m}\). Along the field it is 0 → there the motor reverses its current
+
+## Which field does the loop make?
+- Ring of radius \(b\), at the distance \(z\) on its axis, far away: \(\mu_0Ib^2/2z^3\), with \(m=I\pi b^2\):
+!copy Far away, on the axis: \(B=\frac{\mu_0}{4\pi}\,\frac{2m}{z^3}\)
+- Electric dipole: the same with \(1/\epsilon_0\) and \(p\). Other directions (\(\theta\) from \(\mathbf{m}\)), from \(\mathbf{A}=(\mu_0/4\pi)\,\mathbf{m}\times\hat{\mathbf{r}}/r^2\):
+!eq \(B_r=\frac{\mu_0m}{4\pi r^3}\,2\cos\theta\), \(B_\theta=\frac{\mu_0m}{4\pi r^3}\,\sin\theta\)
+### Example: Magnet with 0.14 A·m^2, 10 cm away
+- \({2.8\times10^{-5}}\,\mathrm{T}\), half the Earth's field. At 20 cm eight times weaker
+
+## Loop or two charges: who can tell?
+- Far away: no difference
+- Between charges: \(\mathbf{E}\) *against* \(\mathbf{p}\), lines end on them
+- In the ring: \(\mathbf{B}\) *along* \(\mathbf{m}\), lines go through and close
+
+<svg xmlns="http://www.w3.org/2000/svg" width="148" height="148" viewBox="0 0 168 168" role="img" aria-label="Field lines of a small current ring. In the middle of the ring the field points along m" font-size="14" fill="var(--ink)"><path d="M150.3 0L137.7 8.5L125.8 18.2L115.3 28.4L105.9 39.9L98.4 51.2L92.7 62.7L90.7 68.3L89.1 73.9L88.3 79L88 84L88.3 89L89.1 94.1L90.7 99.7L92.7 105.3L98.4 116.8L105.9 128.1L115.3 139.6L125.8 149.8L137.7 159.5L150.3 168" fill="none" style="stroke:var(--arrow)" stroke-width="1.4"/><path d="M121.8 112L127.7 112.5L133.7 112.1L139.7 110.8L145.1 108.6L150.1 105.5L154.1 101.9L157.5 97.4L160 92.4L161.2 87.4L161.3 81.8L160.3 76.7L158.2 71.7L155.1 67.2L151.1 63.3L146.6 60.2L141.2 57.7L134.2 56L126.7 55.5L119.3 56.5L112.3 58.6L105.9 61.9L99.9 66.5L95.4 71.9L92.7 77.3L91.6 82.9L92.1 88.5L93.9 93.6L97.4 98.8L101.9 103.2L107.9 107.3L114.3 110.2L121.8 112" fill="none" style="stroke:var(--arrow)" stroke-width="1.4"/><path d="M105.3 95.2L109.8 95.3L114.3 93.9L117.9 91.3L120.2 87.4L120.7 82.9L119.5 79L116.7 75.6L112.3 73.2L109.8 72.7L106.9 72.6L101.9 73.9L99.4 75.3L97.4 77.1L96.1 79L95.1 81.2L94.7 83.4L94.9 85.7L95.5 87.9L96.8 90.2L100.4 93.4L105.3 95.2" fill="none" style="stroke:var(--arrow)" stroke-width="1.4"/><path d="M100.7 88.5L102.4 88.8L104.4 88.4L106.1 87.4L107.2 85.7L107.5 84L107.2 82.3L106.1 80.6L104.4 79.6L102.4 79.2L100.4 79.6L98.9 80.6L97.7 82.3L97.4 84L97.9 86.1L98.9 87.4L100.7 88.5" fill="none" style="stroke:var(--arrow)" stroke-width="1.4"/><path d="M17.7 0L30.3 8.5L42.2 18.2L52.7 28.4L62.1 39.9L69.6 51.2L75.3 62.7L77.3 68.3L78.9 73.9L79.7 79L80 84L79.7 89L78.9 94.1L77.3 99.7L75.3 105.3L69.6 116.8L62.1 128.1L52.7 139.6L42.2 149.8L30.3 159.5L17.7 168" fill="none" style="stroke:var(--arrow)" stroke-width="1.4"/><path d="M46.2 112L40.3 112.5L34.3 112.1L28.3 110.8L22.9 108.6L17.9 105.5L13.9 101.9L10.5 97.4L8 92.4L6.8 87.4L6.7 81.8L7.7 76.7L9.8 71.7L12.9 67.2L16.9 63.3L21.4 60.2L26.8 57.7L33.8 56L41.3 55.5L48.7 56.5L55.7 58.6L62.1 61.9L68.1 66.5L72.6 71.9L75.3 77.3L76.4 82.9L75.9 88.5L74.1 93.6L70.6 98.8L66.1 103.2L60.1 107.3L53.7 110.2L46.2 112" fill="none" style="stroke:var(--arrow)" stroke-width="1.4"/><path d="M62.7 95.2L58.2 95.3L53.7 93.9L50.1 91.3L47.8 87.4L47.3 82.9L48.5 79L51.3 75.6L55.7 73.2L58.2 72.7L61.1 72.6L66.1 73.9L68.6 75.3L70.6 77.1L71.9 79L72.9 81.2L73.3 83.4L73.1 85.7L72.5 87.9L71.2 90.2L67.6 93.4L62.7 95.2" fill="none" style="stroke:var(--arrow)" stroke-width="1.4"/><path d="M67.3 88.5L65.6 88.8L63.6 88.4L61.9 87.4L60.8 85.7L60.5 84L60.8 82.3L61.9 80.6L63.6 79.6L65.6 79.2L67.6 79.6L69.1 80.6L70.3 82.3L70.6 84L70.1 86.1L69.1 87.4L67.3 88.5" fill="none" style="stroke:var(--arrow)" stroke-width="1.4"/><path d="M84 6L84 164" style="stroke:var(--arrow)" stroke-width="1.4"/><path d="M84 16L87.4 24L80.6 24Z" fill="var(--arrow)"/><path d="M84 81L87.4 89L80.6 89Z" fill="var(--arrow)"/><path d="M84 130.7L87.4 138.7L80.6 138.7Z" fill="var(--arrow)"/><circle cx="67.3" cy="84" r="7" fill="var(--surface)" stroke="var(--kaki)" stroke-width="2"/><circle cx="67.3" cy="84" r="2.2" fill="var(--kaki)"/><circle cx="100.7" cy="84" r="7" fill="var(--surface)" stroke="var(--kaki)" stroke-width="2"/><path d="M96.4 79.7L105.1 88.3M105.1 79.7L96.4 88.3" fill="none" stroke="var(--kaki)" stroke-width="2"/><path d="M14 158L14 128.8" stroke="var(--move2)" stroke-width="3"/><path d="M14 120L18.6 131L9.4 131Z" fill="var(--move2)"/><text x="22" y="146" fill="var(--move2)" font-size="16" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan font-weight="700">m</tspan></text></svg>
+
+## Don't mix up
+- Loop faces the field → torque 0. Largest when its plane contains the field
+- \(\mathbf{m}\) is perpendicular to the loop, not in its plane
+- No net force is not no effect: the loop still turns
+- Close to the wire the field is that of a wire, not of a dipole
+
+!sum A loop is a dipole \(\mathbf{m}=I\mathbf{A}\): it turns along \(\mathbf{B}\), and its far field falls as \(1/r^3\).
+
+# The pull on a dipole | Purcell 11.1 and 11.4 · why magnets attract some things
+
+## When is a dipole pulled?
+- Only if the field changes from place to place. Ring of radius \(r\), field along \(z\), lines spread upward:
+1. Lines spread → outward part \(B_r\) at the wire
+2. \(B_r\) pushes every piece of the ring down: \(F=2\pi r\,IB_r\)
+3. \(\nabla\cdot\mathbf{B}=0\) in a flat cylinder: what leaves at the side is missing at the top, \(2\pi r\,\Delta z\,B_r=-\pi r^2\,\Delta B_z\)
+4. Together, up positive: \(F=\pi r^2I\,dB_z/dz\)
+
+<svg xmlns="http://www.w3.org/2000/svg" width="290" height="181" viewBox="0 0 330 206" role="img" aria-label="A current ring seen from the side in a field whose lines spread upward. The outward part of the field pushes both sides of the ring down, toward the stronger field" font-size="14" fill="var(--ink)"><path d="M91 200L89.6 182.9L86.4 162L81.8 139.2L76.1 116.4L69.1 91.7L60.5 65.1L51 38.5L40 10" fill="none" style="stroke:var(--arrow)" stroke-width="1.4" opacity="0.75"/><path d="M55.9 51.8L61.7 58.2L55.4 60.5Z" fill="var(--arrow)" opacity="0.75"/><path d="M106 200L105.1 182.9L103 162L99.8 139.2L96.1 116.4L91.4 91.7L85.7 65.1L79.4 38.5L72 10" fill="none" style="stroke:var(--arrow)" stroke-width="1.4" opacity="0.75"/><path d="M82.6 51.8L87.7 58.8L81.2 60.4Z" fill="var(--arrow)" opacity="0.75"/><path d="M121 200L119.5 162L116 116.4L110.8 65.1L104 10" fill="none" style="stroke:var(--arrow)" stroke-width="1.4" opacity="0.75"/><path d="M109.3 51.8L113.6 59.3L106.9 60.1Z" fill="var(--arrow)" opacity="0.75"/><path d="M136 200L136 10" fill="none" style="stroke:var(--arrow)" stroke-width="1.4" opacity="0.75"/><path d="M136 51.8L139.4 59.8L132.6 59.8Z" fill="var(--arrow)" opacity="0.75"/><path d="M151 200L152.5 162L156 116.4L161.2 65.1L168 10" fill="none" style="stroke:var(--arrow)" stroke-width="1.4" opacity="0.75"/><path d="M162.7 51.8L165.1 60.1L158.4 59.3Z" fill="var(--arrow)" opacity="0.75"/><path d="M166 200L166.9 182.9L169 162L172.2 139.2L175.9 116.4L180.6 91.7L186.3 65.1L192.6 38.5L200 10" fill="none" style="stroke:var(--arrow)" stroke-width="1.4" opacity="0.75"/><path d="M189.4 51.8L190.8 60.4L184.3 58.8Z" fill="var(--arrow)" opacity="0.75"/><path d="M181 200L182.4 182.9L185.6 162L190.2 139.2L195.9 116.4L202.9 91.7L211.5 65.1L221 38.5L232 10" fill="none" style="stroke:var(--arrow)" stroke-width="1.4" opacity="0.75"/><path d="M216.1 51.8L216.6 60.5L210.3 58.2Z" fill="var(--arrow)" opacity="0.75"/><path d="M78 96L194 96" stroke="var(--kaki)" stroke-width="1.4" stroke-dasharray="4 3"/><path d="M78 106L78 141.2" stroke="var(--plum)" stroke-width="3"/><path d="M78 150L73.4 139L82.6 139Z" fill="var(--plum)"/><path d="M78 96L51.2 96" style="stroke:var(--arrow)" stroke-width="2.2"/><path d="M44 96L53 92.2L53 99.8Z" fill="var(--arrow)"/><path d="M194 106L194 141.2" stroke="var(--plum)" stroke-width="3"/><path d="M194 150L189.4 139L198.6 139Z" fill="var(--plum)"/><path d="M194 96L220.8 96" style="stroke:var(--arrow)" stroke-width="2.2"/><path d="M228 96L219 99.8L219 92.2Z" fill="var(--arrow)"/><circle cx="78" cy="96" r="9" fill="var(--surface)" stroke="var(--kaki)" stroke-width="2"/><circle cx="78" cy="96" r="2.9" fill="var(--kaki)"/><circle cx="194" cy="96" r="9" fill="var(--surface)" stroke="var(--kaki)" stroke-width="2"/><path d="M188.4 90.4L199.6 101.6M199.6 90.4L188.4 101.6" fill="none" stroke="var(--kaki)" stroke-width="2"/><text x="234" y="101" fill="var(--arrow)" font-size="15" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan font-style="italic">B</tspan><tspan dy="0.28em" font-size="75%">r</tspan></text><path d="M136 92L136 56.8" stroke="var(--move2)" stroke-width="3"/><path d="M136 48L140.6 59L131.4 59Z" fill="var(--move2)"/><text x="145" y="58" fill="var(--move2)" font-size="16" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan font-weight="700">m</tspan></text><text x="203" y="146" fill="var(--plum)" font-size="16" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan font-weight="700">F</tspan></text><text x="248" y="178" fill="var(--arrow)" font-size="13">strong field</text><text x="248" y="30" fill="var(--arrow)" font-size="13">weak field</text></svg>
+
+!copy \(F=m\,\frac{dB_z}{dz}\), in general \(\mathbf{F}=\nabla(\mathbf{m}\cdot\mathbf{B})\)
+
+## Which way is it pulled?
+\(\mathbf{m}\) along \(\mathbf{B}\) :: Toward the stronger field: there \(-\mathbf{m}\cdot\mathbf{B}\) is lower
+\(\mathbf{m}\) against \(\mathbf{B}\) :: Toward the weaker field
+### Example: Hold a magnet in the air, 0.14 A·m^2, 7.0 g
+- \(m\,dB_z/dz=0.069\,\mathrm{N}\) → 0.49 T/m = 5 mT per cm, easy near another magnet
+
+## How do two magnets pull each other?
+- On one axis, moments the same way → attract: each lies along the other's field. Also: parallel currents attract
+- Field \(\propto1/z^3\), force = \(m_2\) times its slope:
+!eq \(F=\frac{3\mu_0}{2\pi}\,\frac{m_1m_2}{z^4}\)
+- Half the distance → 16 times the force, so magnets snap together
+
+## Which three kinds of matter?
+- Force on 1 kg at 1.8 T, 17 T/m:
+**Diamagnetic** :: Almost everything. Moments against \(\mathbf{B}\) → pushed out, weakly: water 0.22 N, salt 0.15 N, diamond 0.16 N, copper 0.026 N
+**Paramagnetic** :: Some. Moments slightly along \(\mathbf{B}\) → pulled in, weakly: aluminum 0.17 N, {CuCl2} 2.8 N, liquid {O2} 75 N
+**Ferromagnetic** :: Fe, Co, Ni. Moments lined up already → pulled in strongly: iron 4000 N
+
+<svg xmlns="http://www.w3.org/2000/svg" width="303" height="157" viewBox="0 0 344 178" role="img" aria-label="Three kinds of atoms before a field is applied and in the field. Diamagnetic: no moments, then small ones against the field. Paramagnetic: random moments, then slightly lined up. Ferromagnetic: lined up already" font-size="14" fill="var(--ink)"><rect x="8" y="8" width="100" height="62" fill="var(--muted)" rx="5" fill-opacity="0.08" stroke="var(--muted)" stroke-width="1"/><circle cx="28" cy="21" r="3" fill="var(--muted)"/><circle cx="58" cy="21" r="3" fill="var(--muted)"/><circle cx="88" cy="21" r="3" fill="var(--muted)"/><circle cx="28" cy="39" r="3" fill="var(--muted)"/><circle cx="58" cy="39" r="3" fill="var(--muted)"/><circle cx="88" cy="39" r="3" fill="var(--muted)"/><circle cx="28" cy="57" r="3" fill="var(--muted)"/><circle cx="58" cy="57" r="3" fill="var(--muted)"/><circle cx="88" cy="57" r="3" fill="var(--muted)"/><rect x="8" y="86" width="100" height="62" fill="var(--muted)" rx="5" fill-opacity="0.08" stroke="var(--muted)" stroke-width="1"/><path d="M34 99L26.8 99" stroke="var(--move2)" stroke-width="1.8"/><path d="M22 99L28 96.5L28 101.5Z" fill="var(--move2)"/><path d="M64 99L56.8 99" stroke="var(--move2)" stroke-width="1.8"/><path d="M52 99L58 96.5L58 101.5Z" fill="var(--move2)"/><path d="M94 99L86.8 99" stroke="var(--move2)" stroke-width="1.8"/><path d="M82 99L88 96.5L88 101.5Z" fill="var(--move2)"/><path d="M34 117L26.8 117" stroke="var(--move2)" stroke-width="1.8"/><path d="M22 117L28 114.5L28 119.5Z" fill="var(--move2)"/><path d="M64 117L56.8 117" stroke="var(--move2)" stroke-width="1.8"/><path d="M52 117L58 114.5L58 119.5Z" fill="var(--move2)"/><path d="M94 117L86.8 117" stroke="var(--move2)" stroke-width="1.8"/><path d="M82 117L88 114.5L88 119.5Z" fill="var(--move2)"/><path d="M34 135L26.8 135" stroke="var(--move2)" stroke-width="1.8"/><path d="M22 135L28 132.5L28 137.5Z" fill="var(--move2)"/><path d="M64 135L56.8 135" stroke="var(--move2)" stroke-width="1.8"/><path d="M52 135L58 132.5L58 137.5Z" fill="var(--move2)"/><path d="M94 135L86.8 135" stroke="var(--move2)" stroke-width="1.8"/><path d="M82 135L88 132.5L88 137.5Z" fill="var(--move2)"/><text x="58" y="168" text-anchor="middle" font-size="13">diamagnetic</text><rect x="122" y="8" width="100" height="62" fill="var(--muted)" rx="5" fill-opacity="0.08" stroke="var(--muted)" stroke-width="1"/><path d="M135.1 25.8L144.3 19.4" stroke="var(--move2)" stroke-width="2.2"/><path d="M148.9 16.2L144.8 22.6L141.5 17.8Z" fill="var(--move2)"/><path d="M180.5 18.4L168.9 21.9" stroke="var(--move2)" stroke-width="2.2"/><path d="M163.5 23.6L169.4 18.7L171.1 24.3Z" fill="var(--move2)"/><path d="M196.2 15.3L203.8 22.8" stroke="var(--move2)" stroke-width="2.2"/><path d="M207.8 26.7L200.7 23.9L204.9 19.7Z" fill="var(--move2)"/><path d="M142.8 46.5L141.8 37.1" stroke="var(--move2)" stroke-width="2.2"/><path d="M141.2 31.5L144.9 38.2L139 38.8Z" fill="var(--move2)"/><path d="M175.1 32L171.2 40.9" stroke="var(--move2)" stroke-width="2.2"/><path d="M168.9 46L169 38.5L174.4 40.8Z" fill="var(--move2)"/><path d="M209.8 42.8L199.3 37.7" stroke="var(--move2)" stroke-width="2.2"/><path d="M194.2 35.2L201.8 35.6L199.2 40.9Z" fill="var(--move2)"/><path d="M133.3 58.9L145.2 56.3" stroke="var(--move2)" stroke-width="2.2"/><path d="M150.7 55.1L144.5 59.5L143.2 53.7Z" fill="var(--move2)"/><path d="M170.4 49.6L172.4 58.9" stroke="var(--move2)" stroke-width="2.2"/><path d="M173.6 64.4L169.2 58.1L175 56.9Z" fill="var(--move2)"/><path d="M206.5 63.5L200.7 55.1" stroke="var(--move2)" stroke-width="2.2"/><path d="M197.5 50.5L203.9 54.6L199.1 57.9Z" fill="var(--move2)"/><rect x="122" y="86" width="100" height="62" fill="var(--muted)" rx="5" fill-opacity="0.08" stroke="var(--muted)" stroke-width="1"/><path d="M133.7 101.8L145 98" stroke="var(--move2)" stroke-width="2.2"/><path d="M150.3 96.2L144.7 101.2L142.8 95.6Z" fill="var(--move2)"/><path d="M175.4 92.1L171.1 100.9" stroke="var(--move2)" stroke-width="2.2"/><path d="M168.6 105.9L169 98.4L174.3 101Z" fill="var(--move2)"/><path d="M194.1 95.5L204.8 100.3" stroke="var(--move2)" stroke-width="2.2"/><path d="M209.9 102.5L202.4 102.4L204.7 97Z" fill="var(--move2)"/><path d="M136.8 123.1L143.6 115.1" stroke="var(--move2)" stroke-width="2.2"/><path d="M147.2 110.9L144.9 118.1L140.4 114.3Z" fill="var(--move2)"/><path d="M168.1 110.3L173.1 118.9" stroke="var(--move2)" stroke-width="2.2"/><path d="M175.9 123.7L169.9 119.2L174.9 116.2Z" fill="var(--move2)"/><path d="M203.2 124.4L201.7 115.1" stroke="var(--move2)" stroke-width="2.2"/><path d="M200.8 109.6L204.8 116L199 116.9Z" fill="var(--move2)"/><path d="M133.1 136.1L145.3 134.6" stroke="var(--move2)" stroke-width="2.2"/><path d="M150.9 133.9L144.3 137.7L143.6 131.8Z" fill="var(--move2)"/><path d="M165.7 129.7L174 136.7" stroke="var(--move2)" stroke-width="2.2"/><path d="M178.3 140.3L171.1 138.1L174.9 133.6Z" fill="var(--move2)"/><path d="M199.1 142.1L202.8 133.1" stroke="var(--move2)" stroke-width="2.2"/><path d="M204.9 127.9L205 135.5L199.5 133.2Z" fill="var(--move2)"/><text x="172" y="168" text-anchor="middle" font-size="13">paramagnetic</text><rect x="236" y="8" width="100" height="62" fill="var(--muted)" rx="5" fill-opacity="0.08" stroke="var(--muted)" stroke-width="1"/><path d="M247.5 23.6L259.1 20.1" stroke="var(--move2)" stroke-width="2.2"/><path d="M264.5 18.4L258.6 23.3L256.9 17.7Z" fill="var(--move2)"/><path d="M277.5 23.6L289.1 20.1" stroke="var(--move2)" stroke-width="2.2"/><path d="M294.5 18.4L288.6 23.3L286.9 17.7Z" fill="var(--move2)"/><path d="M307.5 23.6L319.1 20.1" stroke="var(--move2)" stroke-width="2.2"/><path d="M324.5 18.4L318.6 23.3L316.9 17.7Z" fill="var(--move2)"/><path d="M247.5 41.6L259.1 38.1" stroke="var(--move2)" stroke-width="2.2"/><path d="M264.5 36.4L258.6 41.3L256.9 35.7Z" fill="var(--move2)"/><path d="M277.5 41.6L289.1 38.1" stroke="var(--move2)" stroke-width="2.2"/><path d="M294.5 36.4L288.6 41.3L286.9 35.7Z" fill="var(--move2)"/><path d="M307.5 41.6L319.1 38.1" stroke="var(--move2)" stroke-width="2.2"/><path d="M324.5 36.4L318.6 41.3L316.9 35.7Z" fill="var(--move2)"/><path d="M247.5 59.6L259.1 56.1" stroke="var(--move2)" stroke-width="2.2"/><path d="M264.5 54.4L258.6 59.3L256.9 53.7Z" fill="var(--move2)"/><path d="M277.5 59.6L289.1 56.1" stroke="var(--move2)" stroke-width="2.2"/><path d="M294.5 54.4L288.6 59.3L286.9 53.7Z" fill="var(--move2)"/><path d="M307.5 59.6L319.1 56.1" stroke="var(--move2)" stroke-width="2.2"/><path d="M324.5 54.4L318.6 59.3L316.9 53.7Z" fill="var(--move2)"/><rect x="236" y="86" width="100" height="62" fill="var(--muted)" rx="5" fill-opacity="0.08" stroke="var(--muted)" stroke-width="1"/><path d="M247 99L259.4 99" stroke="var(--move2)" stroke-width="2.2"/><path d="M265 99L258 101.9L258 96.1Z" fill="var(--move2)"/><path d="M277 99L289.4 99" stroke="var(--move2)" stroke-width="2.2"/><path d="M295 99L288 101.9L288 96.1Z" fill="var(--move2)"/><path d="M307 99L319.4 99" stroke="var(--move2)" stroke-width="2.2"/><path d="M325 99L318 101.9L318 96.1Z" fill="var(--move2)"/><path d="M247 117L259.4 117" stroke="var(--move2)" stroke-width="2.2"/><path d="M265 117L258 119.9L258 114.1Z" fill="var(--move2)"/><path d="M277 117L289.4 117" stroke="var(--move2)" stroke-width="2.2"/><path d="M295 117L288 119.9L288 114.1Z" fill="var(--move2)"/><path d="M307 117L319.4 117" stroke="var(--move2)" stroke-width="2.2"/><path d="M325 117L318 119.9L318 114.1Z" fill="var(--move2)"/><path d="M247 135L259.4 135" stroke="var(--move2)" stroke-width="2.2"/><path d="M265 135L258 137.9L258 132.1Z" fill="var(--move2)"/><path d="M277 135L289.4 135" stroke="var(--move2)" stroke-width="2.2"/><path d="M295 135L288 137.9L288 132.1Z" fill="var(--move2)"/><path d="M307 135L319.4 135" stroke="var(--move2)" stroke-width="2.2"/><path d="M325 135L318 137.9L318 132.1Z" fill="var(--move2)"/><text x="286" y="168" text-anchor="middle" font-size="13">ferromagnetic</text></svg>
+!cap Top: no field. Bottom: field to the right
+
+## Half the coil current: what happens?
+Dia-, paramagnetic :: Force ¼: the field makes (or lines up) the moment *and* pulls it, \(F\propto B\,dB/dz\)
+Iron :: Force ½: the moments are complete already
+- Electricity has no such repulsion: a charge attracts every neutral thing → something new acts in atoms (section 3)
+### Example: Floating water
+- Weight of 1 kg 9.8 N = 45 × 0.22 N → \(B\,dB/dz\) from 31 to about 1400 T^2/m, for example 14 T with 100 T/m
+
+## Don't mix up
+- Strong field is not strong pull: in the middle of a coil it is uniform → 0. Pull is strongest near the ends
+- Magnets attract iron, nickel, cobalt, not all metals. Copper is pushed out, weakly
+- Both poles attract iron: the field turns its moments along itself, either way
+- \((\mathbf{m}\cdot\nabla)\mathbf{B}\), copied from the electric dipole, can be wrong. Use \(\nabla(\mathbf{m}\cdot\mathbf{B})\)
+
+!sum Force = moment times slope of the field: along \(\mathbf{B}\) pulled in, against \(\mathbf{B}\) pushed out.
+
+# Where the moments come from | Purcell 11.5–11.7 · orbits, spins, and the fight against heat
+
+## How large is an orbit's moment?
+- Electron: charge \(-e\), mass \(m_e\), speed \(v\), orbit radius \(r\)
+1. One charge per turn: \(I=ev/2\pi r\)
+2. Current × area: \(m=I\pi r^2=\frac12evr\)
+3. Angular momentum \(L=m_evr\) → \(m/L=e/2m_e\) for every orbit. Negative charge → \(\mathbf{m}\) against \(\mathbf{L}\)
+!copy \(\mathbf{m}=-\frac{e}{2m_e}\,\mathbf{L}\)
+
+<svg xmlns="http://www.w3.org/2000/svg" width="264" height="137" viewBox="0 0 300 156" role="img" aria-label="An electron on a circular orbit. Its angular momentum L points up, its magnetic moment m points down, because its charge is negative" font-size="14" fill="var(--ink)"><path d="M44 78A84 26 0 0 1 212 78" fill="none" stroke="var(--ink)" stroke-width="1.4" opacity="0.6"/><path d="M44 78A84 26 0 0 0 212 78" fill="none" stroke="var(--ink)" stroke-width="2.2"/><circle cx="128" cy="78" r="9" fill="var(--kaki)"/><text x="128" y="81.7" fill="var(--surface)" text-anchor="middle" font-size="11.2" font-weight="700">+</text><circle cx="172" cy="100" r="9" fill="var(--arrow)"/><text x="172" y="103.7" fill="var(--surface)" text-anchor="middle" font-size="11.2" font-weight="700">−</text><path d="M182 98L209.4 85.9" stroke="var(--ink)" stroke-width="2.4"/><path d="M216 83L209.3 90.1L206.2 83.2Z" fill="var(--ink)"/><text x="220" y="100" font-size="15" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan font-weight="700">v</tspan></text><path d="M108 72L108 18.8" stroke="var(--move)" stroke-width="2.8"/><path d="M108 10L112.6 21L103.4 21Z" fill="var(--move)"/><text x="98" y="24" fill="var(--move)" text-anchor="end" font-size="16"><tspan font-weight="700">L</tspan></text><path d="M108 114L108 141.2" stroke="var(--move2)" stroke-width="3"/><path d="M108 150L103.4 139L112.6 139Z" fill="var(--move2)"/><text x="98" y="142" fill="var(--move2)" text-anchor="end" font-size="16"><tspan font-weight="700">m</tspan></text><text x="138" y="142" fill="var(--kaki)" font-size="13">current <tspan font-style="italic">I</tspan> runs against <tspan font-weight="700">v</tspan></text></svg>
+
+## What is the natural unit?
+- \(L\) comes in portions of \(\hbar={1.05\times10^{-34}}\,\mathrm{J{\cdot}s}\) → **Bohr magneton** \(e\hbar/2m_e={9.3\times10^{-24}}\,\mathrm{A{\cdot}m^2}\)
+- **Spin**: every electron's own moment, one Bohr magneton. Only its direction can change, never its size
+
+## What does a field do to pairs?
+- Paired electrons: spins cancel, orbits too → nothing without a field. Then switch on \(\mathbf{B}\):
+1. Extra force \(evB\), toward the nucleus or away from it, depending on the direction of the orbit
+2. Radius stays → \(m_ev^2/r\) must change by as much: \(2m_ev\,\Delta v/r=evB\) → \(\Delta v=eBr/2m_e\)
+3. \(m=\frac12evr\) → change \(\frac12er\,\Delta v\), *against* \(\mathbf{B}\) in both orbits
+!copy Each electron: \(\Delta\mathbf{m}=-\frac{e^2r^2}{4m_e}\,\mathbf{B}\)
+
+<svg xmlns="http://www.w3.org/2000/svg" width="290" height="151" viewBox="0 0 330 172" role="img" aria-label="Two electrons on opposite orbits, before and after a field out of the page is switched on. One gets faster and one slower. Both changes of the moment point into the page, against the field" font-size="14" fill="var(--ink)"><circle cx="84" cy="72" r="48" fill="var(--arrow)" fill-opacity="0.06"/><circle cx="52" cy="40" r="2.2" fill="var(--arrow)"/><circle cx="84" cy="40" r="2.2" fill="var(--arrow)"/><circle cx="116" cy="40" r="2.2" fill="var(--arrow)"/><circle cx="52" cy="72" r="2.2" fill="var(--arrow)"/><circle cx="116" cy="72" r="2.2" fill="var(--arrow)"/><circle cx="52" cy="104" r="2.2" fill="var(--arrow)"/><circle cx="84" cy="104" r="2.2" fill="var(--arrow)"/><circle cx="116" cy="104" r="2.2" fill="var(--arrow)"/><circle cx="84" cy="72" r="48" fill="none" stroke="var(--ink)" stroke-width="2"/><path d="M56.1 32.7L62 24.9L65.8 31.5Z" fill="var(--ink)"/><path d="M111.9 111.3L106 119.1L102.2 112.5Z" fill="var(--ink)"/><circle cx="84" cy="72" r="8" fill="var(--kaki)"/><text x="84" y="75.3" fill="var(--surface)" text-anchor="middle" font-size="10" font-weight="700">+</text><circle cx="132" cy="72" r="8" fill="var(--arrow)"/><text x="132" y="75.3" fill="var(--surface)" text-anchor="middle" font-size="10" font-weight="700">−</text><text x="84" y="142" text-anchor="middle" font-size="13.5">faster</text><text x="84" y="160" fill="var(--move2)" text-anchor="middle" font-size="13.5">Δ<tspan font-weight="700">m</tspan> into the page</text><circle cx="246" cy="72" r="48" fill="var(--arrow)" fill-opacity="0.06"/><circle cx="214" cy="40" r="2.2" fill="var(--arrow)"/><circle cx="246" cy="40" r="2.2" fill="var(--arrow)"/><circle cx="278" cy="40" r="2.2" fill="var(--arrow)"/><circle cx="214" cy="72" r="2.2" fill="var(--arrow)"/><circle cx="278" cy="72" r="2.2" fill="var(--arrow)"/><circle cx="214" cy="104" r="2.2" fill="var(--arrow)"/><circle cx="246" cy="104" r="2.2" fill="var(--arrow)"/><circle cx="278" cy="104" r="2.2" fill="var(--arrow)"/><circle cx="246" cy="72" r="48" fill="none" stroke="var(--ink)" stroke-width="2"/><path d="M273.9 32.7L264.2 31.5L268 24.9Z" fill="var(--ink)"/><path d="M218.1 111.3L227.8 112.5L224 119.1Z" fill="var(--ink)"/><circle cx="246" cy="72" r="8" fill="var(--kaki)"/><text x="246" y="75.3" fill="var(--surface)" text-anchor="middle" font-size="10" font-weight="700">+</text><circle cx="294" cy="72" r="8" fill="var(--arrow)"/><text x="294" y="75.3" fill="var(--surface)" text-anchor="middle" font-size="10" font-weight="700">−</text><text x="246" y="142" text-anchor="middle" font-size="13.5">slower</text><text x="246" y="160" fill="var(--move2)" text-anchor="middle" font-size="13.5">Δ<tspan font-weight="700">m</tspan> into the page</text></svg>
+!cap Field out of the page
+
+## What is typical of diamagnetism?
+- **Diamagnetism**: in all matter, weak, hardly depends on temperature. A change sets up currents against it (Unit 8)
+- Hydrogen orbit, 1.8 T: \(\Delta v=8.4\,\mathrm{m/s}\) of \({2.2\times10^{6}}\,\mathrm{m/s}\), 4 parts in a million
+- Orbits are about equally large → \(\mu_0M/B\approx-10^{-5}\) for all diamagnetic solids and liquids (\(M\): moment per volume)
+- Water: −8.2 × 10^-6 from the formula, −9.0 × 10^-6 measured
+
+## Which matter has single electrons?
+Single → pulled in :: NO (odd number), {O2} (two), {Cu^2+}, {Ni^2+}
+Only pairs → pushed out :: {N2}, NaCl, {CH4}
+- **Paramagnetism**: single spins turn along \(\mathbf{B}\), heat mixes them again. Colder → stronger
+
+## How many spins line up?
+- Two positions only, \(2mB\) apart in energy. Thermal energy \(kT\gg mB\) → surplus \(mB/kT\), average moment \(m\cdot mB/kT\)
+!copy \(N\) spins per volume, \(mB\ll kT\): \(M\approx\frac{Nm^2}{kT}\,B\)
+- Exact average: \(m\tanh(mB/kT)\). Share along \(\mathbf{B}\): \(\frac12(1+\tanh(mB/kT))\). At 3.0 T: 50.3% at 300 K, 73% at 4.0 K
+
+<svg xmlns="http://www.w3.org/2000/svg" width="290" height="132" viewBox="0 0 330 150" role="img" aria-label="Twenty spins that can point only along the field or against it. Without a field there are ten of each kind. In a field a few more point along it" font-size="14" fill="var(--ink)"><rect x="8" y="8" width="146" height="106" fill="var(--muted)" rx="5" fill-opacity="0.07" stroke="var(--muted)" stroke-width="1"/><path d="M25 31L25 19.4" stroke="var(--move2)" stroke-width="2.3"/><path d="M25 13L28.4 21L21.6 21Z" fill="var(--move2)"/><path d="M53 31L53 19.4" stroke="var(--move2)" stroke-width="2.3"/><path d="M53 13L56.4 21L49.6 21Z" fill="var(--move2)"/><path d="M81 31L81 19.4" stroke="var(--move2)" stroke-width="2.3"/><path d="M81 13L84.4 21L77.6 21Z" fill="var(--move2)"/><path d="M109 31L109 19.4" stroke="var(--move2)" stroke-width="2.3"/><path d="M109 13L112.4 21L105.6 21Z" fill="var(--move2)"/><path d="M137 13L137 24.6" stroke="var(--move2)" stroke-width="2.3" opacity="0.55"/><path d="M137 31L133.6 23L140.4 23Z" fill="var(--move2)" opacity="0.55"/><path d="M25 39L25 50.6" stroke="var(--move2)" stroke-width="2.3" opacity="0.55"/><path d="M25 57L21.6 49L28.4 49Z" fill="var(--move2)" opacity="0.55"/><path d="M53 39L53 50.6" stroke="var(--move2)" stroke-width="2.3" opacity="0.55"/><path d="M53 57L49.6 49L56.4 49Z" fill="var(--move2)" opacity="0.55"/><path d="M81 57L81 45.4" stroke="var(--move2)" stroke-width="2.3"/><path d="M81 39L84.4 47L77.6 47Z" fill="var(--move2)"/><path d="M109 57L109 45.4" stroke="var(--move2)" stroke-width="2.3"/><path d="M109 39L112.4 47L105.6 47Z" fill="var(--move2)"/><path d="M137 39L137 50.6" stroke="var(--move2)" stroke-width="2.3" opacity="0.55"/><path d="M137 57L133.6 49L140.4 49Z" fill="var(--move2)" opacity="0.55"/><path d="M25 65L25 76.6" stroke="var(--move2)" stroke-width="2.3" opacity="0.55"/><path d="M25 83L21.6 75L28.4 75Z" fill="var(--move2)" opacity="0.55"/><path d="M53 83L53 71.4" stroke="var(--move2)" stroke-width="2.3"/><path d="M53 65L56.4 73L49.6 73Z" fill="var(--move2)"/><path d="M81 65L81 76.6" stroke="var(--move2)" stroke-width="2.3" opacity="0.55"/><path d="M81 83L77.6 75L84.4 75Z" fill="var(--move2)" opacity="0.55"/><path d="M109 83L109 71.4" stroke="var(--move2)" stroke-width="2.3"/><path d="M109 65L112.4 73L105.6 73Z" fill="var(--move2)"/><path d="M137 65L137 76.6" stroke="var(--move2)" stroke-width="2.3" opacity="0.55"/><path d="M137 83L133.6 75L140.4 75Z" fill="var(--move2)" opacity="0.55"/><path d="M25 109L25 97.4" stroke="var(--move2)" stroke-width="2.3"/><path d="M25 91L28.4 99L21.6 99Z" fill="var(--move2)"/><path d="M53 91L53 102.6" stroke="var(--move2)" stroke-width="2.3" opacity="0.55"/><path d="M53 109L49.6 101L56.4 101Z" fill="var(--move2)" opacity="0.55"/><path d="M81 91L81 102.6" stroke="var(--move2)" stroke-width="2.3" opacity="0.55"/><path d="M81 109L77.6 101L84.4 101Z" fill="var(--move2)" opacity="0.55"/><path d="M109 109L109 97.4" stroke="var(--move2)" stroke-width="2.3"/><path d="M109 91L112.4 99L105.6 99Z" fill="var(--move2)"/><path d="M137 91L137 102.6" stroke="var(--move2)" stroke-width="2.3" opacity="0.55"/><path d="M137 109L133.6 101L140.4 101Z" fill="var(--move2)" opacity="0.55"/><text x="81" y="136" text-anchor="middle" font-size="13">no field: 10 up, 10 down</text><rect x="176" y="8" width="146" height="106" fill="var(--muted)" rx="5" fill-opacity="0.07" stroke="var(--muted)" stroke-width="1"/><path d="M193 31L193 19.4" stroke="var(--move2)" stroke-width="2.3"/><path d="M193 13L196.4 21L189.6 21Z" fill="var(--move2)"/><path d="M221 31L221 19.4" stroke="var(--move2)" stroke-width="2.3"/><path d="M221 13L224.4 21L217.6 21Z" fill="var(--move2)"/><path d="M249 31L249 19.4" stroke="var(--move2)" stroke-width="2.3"/><path d="M249 13L252.4 21L245.6 21Z" fill="var(--move2)"/><path d="M277 13L277 24.6" stroke="var(--move2)" stroke-width="2.3" opacity="0.55"/><path d="M277 31L273.6 23L280.4 23Z" fill="var(--move2)" opacity="0.55"/><path d="M305 13L305 24.6" stroke="var(--move2)" stroke-width="2.3" opacity="0.55"/><path d="M305 31L301.6 23L308.4 23Z" fill="var(--move2)" opacity="0.55"/><path d="M193 57L193 45.4" stroke="var(--move2)" stroke-width="2.3"/><path d="M193 39L196.4 47L189.6 47Z" fill="var(--move2)"/><path d="M221 57L221 45.4" stroke="var(--move2)" stroke-width="2.3"/><path d="M221 39L224.4 47L217.6 47Z" fill="var(--move2)"/><path d="M249 39L249 50.6" stroke="var(--move2)" stroke-width="2.3" opacity="0.55"/><path d="M249 57L245.6 49L252.4 49Z" fill="var(--move2)" opacity="0.55"/><path d="M277 57L277 45.4" stroke="var(--move2)" stroke-width="2.3"/><path d="M277 39L280.4 47L273.6 47Z" fill="var(--move2)"/><path d="M305 57L305 45.4" stroke="var(--move2)" stroke-width="2.3"/><path d="M305 39L308.4 47L301.6 47Z" fill="var(--move2)"/><path d="M193 65L193 76.6" stroke="var(--move2)" stroke-width="2.3" opacity="0.55"/><path d="M193 83L189.6 75L196.4 75Z" fill="var(--move2)" opacity="0.55"/><path d="M221 65L221 76.6" stroke="var(--move2)" stroke-width="2.3" opacity="0.55"/><path d="M221 83L217.6 75L224.4 75Z" fill="var(--move2)" opacity="0.55"/><path d="M249 83L249 71.4" stroke="var(--move2)" stroke-width="2.3"/><path d="M249 65L252.4 73L245.6 73Z" fill="var(--move2)"/><path d="M277 83L277 71.4" stroke="var(--move2)" stroke-width="2.3"/><path d="M277 65L280.4 73L273.6 73Z" fill="var(--move2)"/><path d="M305 83L305 71.4" stroke="var(--move2)" stroke-width="2.3"/><path d="M305 65L308.4 73L301.6 73Z" fill="var(--move2)"/><path d="M193 91L193 102.6" stroke="var(--move2)" stroke-width="2.3" opacity="0.55"/><path d="M193 109L189.6 101L196.4 101Z" fill="var(--move2)" opacity="0.55"/><path d="M221 109L221 97.4" stroke="var(--move2)" stroke-width="2.3"/><path d="M221 91L224.4 99L217.6 99Z" fill="var(--move2)"/><path d="M249 109L249 97.4" stroke="var(--move2)" stroke-width="2.3"/><path d="M249 91L252.4 99L245.6 99Z" fill="var(--move2)"/><path d="M277 109L277 97.4" stroke="var(--move2)" stroke-width="2.3"/><path d="M277 91L280.4 99L273.6 99Z" fill="var(--move2)"/><path d="M305 91L305 102.6" stroke="var(--move2)" stroke-width="2.3" opacity="0.55"/><path d="M305 109L301.6 101L308.4 101Z" fill="var(--move2)" opacity="0.55"/><text x="249" y="136" text-anchor="middle" font-size="13">in a field: a few more up</text></svg>
+
+### Example: 10,000 spins, 300 K, 1.0 T
+- \(mB/kT=0.0022\) → 5011 along, 4989 against. The pull on a sample counts the single electrons of each ion
+- Liquid {O2}, 90 K, 1.8 T: 1.3% surplus. The measured 75 N gives the same: 75/17 = 4.4 of at most 350 A·m^2 per kg
+
+## Don't mix up
+- Diamagnetic atoms have no moments to turn: the field *makes* them
+- The electron is no spinning ball: its surface would have to be faster than light
+- Paramagnetic matter is diamagnetic too. The stronger effect hides the weaker one
+
+!sum Pairs answer weakly against the field, single spins along it, and heat leaves only a small surplus.
+
+=== Part 2 · Purcell 11.8–11.11 | Magnetized matter
+
+# A magnet is a current around the edge | Purcell 11.8–11.9 · magnetization and bound currents
+
+## What do the atomic loops add up to?
+- **Magnetization** \(\mathbf{M}\) = magnetic moment per volume, in A/m
+1. Slice of thickness \(dz\), perpendicular to \(\mathbf{M}\). A tile of area \(da\) has the moment \(M\,da\,dz\)
+2. Same moment: current \(M\,dz\) around its edge (current × area)
+3. Inner edges: neighbors run opposite ways → cancel
+4. Left: \(M\,dz\) around the slice → current per width \(\mathcal J=M\) on the sides
+
+<svg xmlns="http://www.w3.org/2000/svg" width="290" height="150" viewBox="0 0 330 170" role="img" aria-label="A thin magnetized slice cut into small tiles. A current runs around each tile. At every inner edge two currents cancel, and only the one around the outside is left" font-size="14" fill="var(--ink)"><rect x="14" y="14" width="30" height="30" fill="var(--move2)" fill-opacity="0.07" stroke="var(--muted)" stroke-width="0.8"/><circle cx="29" cy="29" r="9.5" fill="none" stroke="var(--kaki)" stroke-width="1.5"/><path d="M33.6 20.2L39.6 22.6L36.1 26.2Z" fill="var(--kaki)"/><rect x="14" y="44" width="30" height="30" fill="var(--move2)" fill-opacity="0.07" stroke="var(--muted)" stroke-width="0.8"/><circle cx="29" cy="59" r="9.5" fill="none" stroke="var(--kaki)" stroke-width="1.5"/><path d="M33.6 50.2L39.6 52.6L36.1 56.2Z" fill="var(--kaki)"/><rect x="14" y="74" width="30" height="30" fill="var(--move2)" fill-opacity="0.07" stroke="var(--muted)" stroke-width="0.8"/><circle cx="29" cy="89" r="9.5" fill="none" stroke="var(--kaki)" stroke-width="1.5"/><path d="M33.6 80.2L39.6 82.6L36.1 86.2Z" fill="var(--kaki)"/><rect x="14" y="104" width="30" height="30" fill="var(--move2)" fill-opacity="0.07" stroke="var(--muted)" stroke-width="0.8"/><circle cx="29" cy="119" r="9.5" fill="none" stroke="var(--kaki)" stroke-width="1.5"/><path d="M33.6 110.2L39.6 112.6L36.1 116.2Z" fill="var(--kaki)"/><rect x="44" y="14" width="30" height="30" fill="var(--move2)" fill-opacity="0.07" stroke="var(--muted)" stroke-width="0.8"/><circle cx="59" cy="29" r="9.5" fill="none" stroke="var(--kaki)" stroke-width="1.5"/><path d="M63.6 20.2L69.6 22.6L66.1 26.2Z" fill="var(--kaki)"/><rect x="44" y="44" width="30" height="30" fill="var(--move2)" fill-opacity="0.07" stroke="var(--muted)" stroke-width="0.8"/><circle cx="59" cy="59" r="9.5" fill="none" stroke="var(--kaki)" stroke-width="1.5"/><path d="M63.6 50.2L69.6 52.6L66.1 56.2Z" fill="var(--kaki)"/><rect x="44" y="74" width="30" height="30" fill="var(--move2)" fill-opacity="0.07" stroke="var(--muted)" stroke-width="0.8"/><circle cx="59" cy="89" r="9.5" fill="none" stroke="var(--kaki)" stroke-width="1.5"/><path d="M63.6 80.2L69.6 82.6L66.1 86.2Z" fill="var(--kaki)"/><rect x="44" y="104" width="30" height="30" fill="var(--move2)" fill-opacity="0.07" stroke="var(--muted)" stroke-width="0.8"/><circle cx="59" cy="119" r="9.5" fill="none" stroke="var(--kaki)" stroke-width="1.5"/><path d="M63.6 110.2L69.6 112.6L66.1 116.2Z" fill="var(--kaki)"/><rect x="74" y="14" width="30" height="30" fill="var(--move2)" fill-opacity="0.07" stroke="var(--muted)" stroke-width="0.8"/><circle cx="89" cy="29" r="9.5" fill="none" stroke="var(--kaki)" stroke-width="1.5"/><path d="M93.6 20.2L99.6 22.6L96.1 26.2Z" fill="var(--kaki)"/><rect x="74" y="44" width="30" height="30" fill="var(--move2)" fill-opacity="0.07" stroke="var(--muted)" stroke-width="0.8"/><circle cx="89" cy="59" r="9.5" fill="none" stroke="var(--kaki)" stroke-width="1.5"/><path d="M93.6 50.2L99.6 52.6L96.1 56.2Z" fill="var(--kaki)"/><rect x="74" y="74" width="30" height="30" fill="var(--move2)" fill-opacity="0.07" stroke="var(--muted)" stroke-width="0.8"/><circle cx="89" cy="89" r="9.5" fill="none" stroke="var(--kaki)" stroke-width="1.5"/><path d="M93.6 80.2L99.6 82.6L96.1 86.2Z" fill="var(--kaki)"/><rect x="74" y="104" width="30" height="30" fill="var(--move2)" fill-opacity="0.07" stroke="var(--muted)" stroke-width="0.8"/><circle cx="89" cy="119" r="9.5" fill="none" stroke="var(--kaki)" stroke-width="1.5"/><path d="M93.6 110.2L99.6 112.6L96.1 116.2Z" fill="var(--kaki)"/><rect x="104" y="14" width="30" height="30" fill="var(--move2)" fill-opacity="0.07" stroke="var(--muted)" stroke-width="0.8"/><circle cx="119" cy="29" r="9.5" fill="none" stroke="var(--kaki)" stroke-width="1.5"/><path d="M123.6 20.2L129.6 22.6L126.1 26.2Z" fill="var(--kaki)"/><rect x="104" y="44" width="30" height="30" fill="var(--move2)" fill-opacity="0.07" stroke="var(--muted)" stroke-width="0.8"/><circle cx="119" cy="59" r="9.5" fill="none" stroke="var(--kaki)" stroke-width="1.5"/><path d="M123.6 50.2L129.6 52.6L126.1 56.2Z" fill="var(--kaki)"/><rect x="104" y="74" width="30" height="30" fill="var(--move2)" fill-opacity="0.07" stroke="var(--muted)" stroke-width="0.8"/><circle cx="119" cy="89" r="9.5" fill="none" stroke="var(--kaki)" stroke-width="1.5"/><path d="M123.6 80.2L129.6 82.6L126.1 86.2Z" fill="var(--kaki)"/><rect x="104" y="104" width="30" height="30" fill="var(--move2)" fill-opacity="0.07" stroke="var(--muted)" stroke-width="0.8"/><circle cx="119" cy="119" r="9.5" fill="none" stroke="var(--kaki)" stroke-width="1.5"/><path d="M123.6 110.2L129.6 112.6L126.1 116.2Z" fill="var(--kaki)"/><text x="152" y="80" text-anchor="middle" font-size="22">=</text><rect x="172" y="14" width="120" height="120" fill="var(--move2)" fill-opacity="0.1" stroke="var(--kaki)" stroke-width="3.2"/><path d="M242.5 134L229.5 139.5L229.5 128.5Z" fill="var(--kaki)"/><path d="M292 63.5L297.5 76.5L286.5 76.5Z" fill="var(--kaki)"/><path d="M221.5 14L234.5 8.5L234.5 19.5Z" fill="var(--kaki)"/><path d="M172 84.5L166.5 71.5L177.5 71.5Z" fill="var(--kaki)"/><circle cx="232" cy="74" r="3.4" fill="var(--move2)"/><circle cx="232" cy="74" r="10" fill="none" stroke="var(--move2)" stroke-width="1.8"/><text x="248" y="79" fill="var(--move2)" font-size="16"><tspan font-weight="700">M</tspan></text><text x="74" y="156" text-anchor="middle" font-size="13">atomic loops</text><text x="232" y="156" text-anchor="middle" font-size="13">one current around the edge</text></svg>
+
+## Where do bound currents run?
+!copy **Bound current**: on the surface \(\mathbf{M}\times\hat{\mathbf{n}}\), inside \(\mathbf{J}_b=\nabla\times\mathbf{M}\)
+- \(\hat{\mathbf{n}}\): normal, outward. Uniform \(\mathbf{M}\) → nothing inside. Changing \(\mathbf{M}\) → neighbors do not cancel exactly
+- No electron travels around the magnet, yet the field is that of a real current
+### Example: Small round magnet, radius and height 5.0 mm, \(M={1.0\times10^{6}}\,\mathrm{A/m}\)
+- Around its side: \(M\) × height = 5000 A. Moment: \(M\) × volume = 0.39 A·m^2
+- Middle of the end face, as for a short coil: \(\frac12\mu_0M\cos\theta=0.44\,\mathrm{T}\) with \(\cos\theta=5/\sqrt{5^2+5^2}=0.71\)
+
+## How does a magnet differ from a polarized rod?
+Outside :: The same field, so calculating with charges at the ends works
+Inside :: \(\mathbf{E}\) from + to −, against \(\mathbf{P}\). \(\mathbf{B}\) along \(\mathbf{M}\), its lines close
+Source :: Charge on the end faces. Current around the sides
+Poles :: **North pole** = where the lines come out, **south pole** = where they go in
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="180" viewBox="0 0 300 180" role="img" aria-label="Two rods. The upper one is polarized to the right: plus charges on its right face, minus on its left. Inside, E points left, against P; outside at the ends it points right. The lower one is magnetized to the right: a current runs around its side, and B points right inside and outside" font-size="14" fill="var(--ink)">
+<rect x="80" y="22" width="140" height="50" fill="var(--muted)" fill-opacity="0.16" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="150" y="14" fill="var(--muted)" text-anchor="middle" font-size="13">Polarized rod</text>
+<text x="212" y="36" fill="var(--kaki)" text-anchor="middle" font-size="14">+</text>
+<text x="212" y="52" fill="var(--kaki)" text-anchor="middle" font-size="14">+</text>
+<text x="212" y="68" fill="var(--kaki)" text-anchor="middle" font-size="14">+</text>
+<text x="89" y="36" fill="var(--arrow)" text-anchor="middle" font-size="14">−</text>
+<text x="89" y="52" fill="var(--arrow)" text-anchor="middle" font-size="14">−</text>
+<text x="89" y="68" fill="var(--arrow)" text-anchor="middle" font-size="14">−</text>
+<path d="M120 38L151 38" fill="none" stroke="var(--kaki)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M158 38L150 41.4L150 34.6Z" fill="var(--kaki)"/>
+<text x="165" y="43" fill="var(--kaki)"><tspan font-weight="700">P</tspan></text>
+<path d="M180 59L149 59" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M142 59L150 55.6L150 62.4Z" fill="var(--move)"/>
+<text x="135" y="64" fill="var(--move)" text-anchor="end"><tspan font-weight="700">E</tspan></text>
+<path d="M226 47L261 47" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M268 47L260 50.4L260 43.6Z" fill="var(--move)"/>
+<text x="275" y="52" fill="var(--move)"><tspan font-weight="700">E</tspan></text>
+<path d="M32 47L67 47" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M74 47L66 50.4L66 43.6Z" fill="var(--move)"/>
+<rect x="80" y="112" width="140" height="50" fill="var(--muted)" fill-opacity="0.16" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="150" y="98" fill="var(--muted)" text-anchor="middle" font-size="13">Magnet</text>
+<circle cx="90" cy="112" r="5" fill="none" stroke="var(--move)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="90" cy="112" r="1.6" fill="var(--move)"/>
+<circle cx="110" cy="112" r="5" fill="none" stroke="var(--move)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="110" cy="112" r="1.6" fill="var(--move)"/>
+<circle cx="130" cy="112" r="5" fill="none" stroke="var(--move)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="130" cy="112" r="1.6" fill="var(--move)"/>
+<circle cx="150" cy="112" r="5" fill="none" stroke="var(--move)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="150" cy="112" r="1.6" fill="var(--move)"/>
+<circle cx="170" cy="112" r="5" fill="none" stroke="var(--move)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="170" cy="112" r="1.6" fill="var(--move)"/>
+<circle cx="190" cy="112" r="5" fill="none" stroke="var(--move)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="190" cy="112" r="1.6" fill="var(--move)"/>
+<circle cx="210" cy="112" r="5" fill="none" stroke="var(--move)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="210" cy="112" r="1.6" fill="var(--move)"/>
+<circle cx="90" cy="162" r="5" fill="none" stroke="var(--move)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M86.5 158.5L93.5 165.5M86.5 165.5L93.5 158.5" fill="none" stroke="var(--move)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="110" cy="162" r="5" fill="none" stroke="var(--move)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M106.5 158.5L113.5 165.5M106.5 165.5L113.5 158.5" fill="none" stroke="var(--move)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="130" cy="162" r="5" fill="none" stroke="var(--move)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M126.5 158.5L133.5 165.5M126.5 165.5L133.5 158.5" fill="none" stroke="var(--move)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="150" cy="162" r="5" fill="none" stroke="var(--move)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M146.5 158.5L153.5 165.5M146.5 165.5L153.5 158.5" fill="none" stroke="var(--move)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="170" cy="162" r="5" fill="none" stroke="var(--move)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M166.5 158.5L173.5 165.5M166.5 165.5L173.5 158.5" fill="none" stroke="var(--move)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="190" cy="162" r="5" fill="none" stroke="var(--move)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M186.5 158.5L193.5 165.5M186.5 165.5L193.5 158.5" fill="none" stroke="var(--move)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="210" cy="162" r="5" fill="none" stroke="var(--move)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M206.5 158.5L213.5 165.5M206.5 165.5L213.5 158.5" fill="none" stroke="var(--move)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="92" y="142" fill="var(--ink)" text-anchor="middle" font-size="13">S</text>
+<text x="208" y="142" fill="var(--ink)" text-anchor="middle" font-size="13">N</text>
+<path d="M120 130L151 130" fill="none" stroke="var(--kaki)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M158 130L150 133.4L150 126.6Z" fill="var(--kaki)"/>
+<text x="165" y="135" fill="var(--kaki)"><tspan font-weight="700">M</tspan></text>
+<path d="M120 148L151 148" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M158 148L150 151.4L150 144.6Z" fill="var(--move)"/>
+<text x="165" y="153" fill="var(--move)"><tspan font-weight="700">B</tspan></text>
+<path d="M226 137L261 137" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M268 137L260 140.4L260 133.6Z" fill="var(--move)"/>
+<text x="275" y="142" fill="var(--move)"><tspan font-weight="700">B</tspan></text>
+<path d="M32 137L67 137" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M74 137L66 140.4L66 133.6Z" fill="var(--move)"/>
+</svg>
+
+## How strong is a bar magnet?
+- Like a coil with \(nI=M\) (\(n\): turns per length)
+!copy Long rod: \(B=\mu_0M\) in the middle, half of it at the ends
+- \(M={1.0\times10^{6}}\,\mathrm{A/m}\) → 1.26 T and 0.63 T. In a long polarized rod \(\mathbf{E}\approx0\): its charges are far away
+- Large thin plate, \(\mathbf{M}\) perpendicular: current only at the far edge → \(\mathbf{B}\approx0\). Polarized: \(\mathbf{E}=-\mathbf{P}/\epsilon_0\) inside, 0 outside
+- Long cylinder, \(M(r)\) along its axis: \(J_b=-dM/dr\) in circles = coils inside each other → \(B=\mu_0M(r)\)
+
+## What if you break it?
+Across :: Each half has its current, so two poles again. Currents in the same sense → attract. Narrow gap: \(B=\mu_0M\)
+Lengthwise :: Opposite currents at the cut → repel
+
+## Don't mix up
+- Bound *charge* sits on the end faces, bound *current* runs on the sides, parallel to \(\mathbf{M}\)
+- Poles carry no magnetic charge: the lines go on inside
+- The bound current makes no heat: nothing flows through a resistance
+- Magnet twice as large, same shape and \(\mathbf{M}\) → same field at its surface, it only reaches farther
+
+!sum Atomic loops cancel inside; the current \(\mathcal J=M\) around the sides makes a magnet act like a coil.
+
+# The field H | Purcell 11.10 · counting only the currents you control
+
+## Why a second field?
+- The ammeter shows the free current in the wire, not the bound current in the iron → leave that out
+1. All currents, free and bound: \(\nabla\times\mathbf{B}=\mu_0(\mathbf{J}_f+\nabla\times\mathbf{M})\)
+2. \(\mathbf{M}\) to the left: \(\nabla\times(\mathbf{B}/\mu_0-\mathbf{M})=\mathbf{J}_f\)
+3. Name the bracket \(\mathbf{H}\), in A/m:
+!copy \(\mathbf{H}=\frac{\mathbf{B}}{\mu_0}-\mathbf{M}\), \(\oint\mathbf{H}\cdot d\mathbf{l}=I_{\text{free}}\) enclosed
+- Like \(\mathbf{D}\), but more useful: free currents are easy to control, free charges are not
+
+## How do I use it?
+- Always: free current → \(H\), material → \(B\), then \(M=B/\mu_0-H\)
+### Example: Iron ring, \(r\) = 10 cm, 400 turns, 0.47 A
+- Circle in the iron: \(H\cdot2\pi r=NI\) → \(H=300\,\mathrm{A/m}\), for any material
+- Without iron \(\mu_0H={3.8\times10^{-4}}\,\mathrm{T}\), with iron about 1 T, 3000 times as much
+- \(H\) is tiny beside \(M\): nearly all of \(B\) in iron comes from the bound currents
+
+<svg xmlns="http://www.w3.org/2000/svg" width="303" height="167" viewBox="0 0 344 190" role="img" aria-label="An iron ring with a coil of N turns wound around one side. A circle inside the iron links all N turns" font-size="14" fill="var(--ink)"><circle cx="112" cy="95" r="80" fill="var(--muted)" fill-opacity="0.28" stroke="var(--ink)" stroke-width="1.5"/><circle cx="112" cy="95" r="44" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/><circle cx="112" cy="95" r="62" fill="none" stroke="var(--move2)" stroke-width="2.2"/><path d="M117.8 33.1L128.4 30.7L127 38.9Z" fill="var(--move2)"/><path d="M127.7 155.2L118.6 161.1L117.1 152.8Z" fill="var(--move2)"/><path d="M78.2 75.5L36 57" stroke="var(--kaki)" stroke-width="3"/><path d="M75.4 81.7L30.5 70.8" stroke="var(--kaki)" stroke-width="3"/><path d="M73.6 88.2L27.6 85.3" stroke="var(--kaki)" stroke-width="3"/><path d="M73 95L27.2 100.1" stroke="var(--kaki)" stroke-width="3"/><path d="M73.6 101.8L29.3 114.8" stroke="var(--kaki)" stroke-width="3"/><path d="M75.4 108.3L34 128.8" stroke="var(--kaki)" stroke-width="3"/><path d="M78.2 114.5L41.1 141.8" stroke="var(--kaki)" stroke-width="3"/><path d="M112 95L157.4 52.7" stroke="var(--ink)" stroke-width="1.2"/><text x="132" y="69" text-anchor="middle" font-size="15" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan font-style="italic">r</tspan></text><circle cx="112" cy="95" r="2.4" fill="var(--ink)"/><text x="212" y="54" fill="var(--move2)" font-size="15">∮<tspan font-weight="700">H</tspan>·<tspan font-style="italic">d</tspan><tspan font-weight="700">l</tspan> = <tspan font-style="italic">NI</tspan></text><text x="212" y="82" font-size="13">counts only the coil,</text><text x="212" y="99" font-size="13">not the iron</text><text x="212" y="140" fill="var(--move2)" font-size="14"><tspan font-style="italic">H</tspan> = <tspan font-style="italic">NI</tspan>/2π<tspan font-style="italic">r</tspan></text><text x="212" y="162" fill="var(--arrow)" font-size="14"><tspan font-weight="700">B</tspan> = <tspan font-style="italic">μ</tspan><tspan font-weight="700">H</tspan></text></svg>
+
+## What does the material do?
+!copy Linear: \(\mathbf{M}=\chi_m\mathbf{H}\), \(\mathbf{B}=\mu\mathbf{H}\), \(\mu=\mu_0(1+\chi_m)\)
+- \(\chi_m\): **magnetic susceptibility**, a pure number. \(\mu\): **permeability**
+| Matter | \(\chi_m\) | Note |
+|---|---|---|
+| Diamagnetic | About −10^-5 | \(\mu<\mu_0\). Dielectrics: always \(\kappa>1\) |
+| Paramagnetic | 10^-5 to 10^-2 | Colder → larger |
+| Iron | \(\mu/\mu_0\) in the thousands | Not linear, changes with the field |
+- All except iron and its relatives: take \(\mu=\mu_0\)
+- Wire in a paramagnetic liquid: bound current \(\chi_mI\) along \(I\) → acts like \((1+\chi_m)I\)
+
+## What happens at a boundary?
+Flat box :: \(\nabla\cdot\mathbf{B}=0\) → \(B_\perp\) the same
+Thin rectangle :: No free current on the surface → \(H_\parallel\) the same
+Into iron :: \(B_\perp\) stays, \(B_\parallel\) grows \(\mu/\mu_0\) times → line almost parallel to the surface. Iron leads field lines
+Iron tube :: Lines run around the hollow → inside \(\mathbf{B}\approx0\), shielded
+
+<svg xmlns="http://www.w3.org/2000/svg" width="290" height="132" viewBox="0 0 330 150" role="img" aria-label="Two thin loops at a boundary between air and iron. A flat box shows that the perpendicular part of B is the same on both sides; a flat rectangle shows that the parallel part of H is the same" font-size="14" fill="var(--ink)"><rect x="8" y="78" width="314" height="64" fill="var(--muted)" fill-opacity="0.24"/><path d="M8 78L322 78" stroke="var(--ink)" stroke-width="1.6"/><text x="18" y="24" font-size="13.5">air</text><text x="18" y="134" font-size="13.5">iron</text><ellipse cx="104" cy="69" rx="26" ry="6" fill="var(--move2)" fill-opacity="0.15" stroke="var(--move2)" stroke-width="1.6"/><path d="M78 69L78 87A26 6 0 0 0 130 87L130 69" fill="none" stroke="var(--move2)" stroke-width="1.6"/><path d="M104 64L104 38" style="stroke:var(--arrow)" stroke-width="2.6"/><path d="M104 30L108.2 40L99.8 40Z" fill="var(--arrow)"/><path d="M104 126L104 100" style="stroke:var(--arrow)" stroke-width="2.6"/><path d="M104 92L108.2 102L99.8 102Z" fill="var(--arrow)"/><text x="98" y="24" fill="var(--arrow)" font-size="13.5"><tspan font-style="italic">B</tspan><tspan dy="0.28em" font-size="75%">⊥</tspan><tspan dy="-0.21em"> the same</tspan></text><rect x="192" y="69" width="68" height="18" fill="none" stroke="var(--move2)" stroke-width="1.8"/><path d="M194 102L252 102" stroke="var(--ink)" stroke-width="2.6"/><path d="M260 102L250 106.2L250 97.8Z" fill="var(--ink)"/><path d="M194 58L252 58" stroke="var(--ink)" stroke-width="2.6"/><path d="M260 58L250 62.2L250 53.8Z" fill="var(--ink)"/><text x="228" y="124" text-anchor="middle" font-size="13.5"><tspan font-style="italic">H</tspan><tspan dy="0.28em" font-size="75%">∥</tspan><tspan dy="-0.21em"> the same</tspan></text></svg>
+
+## What does a small gap cost?
+- Iron ring of length \(l\), gap of width \(g\), coil with \(NI\). \(B\) is the same in iron and gap
+- So \(H=B/\mu\) in the iron, but \(B/\mu_0\) in the gap: thousands of times larger
+- Once around: \[\frac{B}{\mu}\,l+\frac{B}{\mu_0}\,g=NI\]
+
+<svg xmlns="http://www.w3.org/2000/svg" width="290" height="155" viewBox="0 0 330 176" role="img" aria-label="An iron ring with a small gap of width g. The field lines cross the gap straight and with the same strength of B" font-size="14" fill="var(--ink)"><circle cx="100" cy="88" r="78" fill="var(--muted)" fill-opacity="0.28" stroke="var(--ink)" stroke-width="1.5"/><circle cx="100" cy="88" r="44" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/><rect x="141" y="81" width="43" height="14" fill="var(--surface)"/><path d="M143.6 81L177.6 81" stroke="var(--ink)" stroke-width="1.5"/><path d="M143.6 95L177.6 95" stroke="var(--ink)" stroke-width="1.5"/><path d="M151.6 81.7A52 52 0 1 0 151.6 94.3" fill="none" style="stroke:var(--arrow)" stroke-width="1.4"/><path d="M151.6 81.5L151.6 94.5" style="stroke:var(--arrow)" stroke-width="1.4"/><path d="M100 36L108 32.6L108 39.4Z" fill="var(--arrow)"/><path d="M160.5 80.6A61 61 0 1 0 160.5 95.4" fill="none" style="stroke:var(--arrow)" stroke-width="1.4"/><path d="M160.6 81.5L160.6 94.5" style="stroke:var(--arrow)" stroke-width="1.4"/><path d="M100 27L108 23.6L108 30.4Z" fill="var(--arrow)"/><path d="M169.5 79.5A70 70 0 1 0 169.5 96.5" fill="none" style="stroke:var(--arrow)" stroke-width="1.4"/><path d="M169.6 81.5L169.6 94.5" style="stroke:var(--arrow)" stroke-width="1.4"/><path d="M100 18L108 14.6L108 21.4Z" fill="var(--arrow)"/><path d="M66.2 68.5L25.8 50.9" stroke="var(--kaki)" stroke-width="3"/><path d="M63.4 74.7L20.4 64.3" stroke="var(--kaki)" stroke-width="3"/><path d="M61.6 81.2L17.5 78.5" stroke="var(--kaki)" stroke-width="3"/><path d="M61 88L17.1 93" stroke="var(--kaki)" stroke-width="3"/><path d="M61.6 94.8L19.3 107.3" stroke="var(--kaki)" stroke-width="3"/><path d="M63.4 101.3L23.8 121" stroke="var(--kaki)" stroke-width="3"/><path d="M66.2 107.5L30.7 133.7" stroke="var(--kaki)" stroke-width="3"/><path d="M190 81L190 95M186 81L194 81M186 95L194 95" fill="none" stroke="var(--muted)" stroke-width="1.1"/><text x="198" y="93" fill="var(--muted)" font-size="14">gap <tspan font-style="italic">g</tspan></text><text x="200" y="34" font-size="13">iron: large <tspan font-style="italic">μ</tspan>, small <tspan font-style="italic">H</tspan></text><text x="200" y="146" font-size="13">gap: <tspan font-style="italic">H</tspan> = <tspan font-style="italic">B</tspan>/<tspan font-style="italic">μ</tspan><tspan dy="0.28em" font-size="75%">0</tspan><tspan dy="-0.21em">, large</tspan></text></svg>
+
+### Example: \(l\) = 60 cm, \(\mu/\mu_0\) = 3000, \(g\) = 1.0 mm, \(NI\) = 1000 A
+- \(B=\mu_0NI/(l\mu_0/\mu+g)=1.05\,\mathrm{T}\). The iron counts like 0.2 mm of air → the gap takes 5 times as much of \(NI\)
+
+## And in magnets and iron balls?
+- Bar magnet: \(\oint\mathbf{H}\cdot d\mathbf{l}=0\), outside positive → inside \(\mathbf{H}\) *against* \(\mathbf{B}\) and \(\mathbf{M}\)
+- No free current: \(\mathbf{H},\mathbf{B}\) obey the laws of \(\mathbf{E},\mathbf{D}\) → take over the results for balls (Unit 4)
+- Iron ball in \(B_0\): \(B=3(\mu/\mu_0)B_0/(\mu/\mu_0+2)\approx3B_0\), the shape sets the limit. Ball with fixed \(\mathbf{M}\): \(\mathbf{H}=-\frac13\mathbf{M}\) → \(\mathbf{B}=\frac23\mu_0\mathbf{M}\)
+
+## Don't mix up
+- \(\mathbf{H}\) is not just the field of free currents: \(\nabla\cdot\mathbf{H}=-\nabla\cdot\mathbf{M}\), so it also has sources where \(\mathbf{M}\) begins or ends
+- Iron core in a long coil: \(H=nI\) stays, \(B\) changes
+- Forces on charges come from \(\mathbf{B}\). \(\mathbf{H}\) is a tool for calculating
+
+!sum Free current gives \(\mathbf{H}\), the material gives \(\mathbf{B}\); at a boundary \(B_\perp\) and \(H_\parallel\) stay.
+
+# Iron | Purcell 11.11 · magnets that stay magnets
+
+## Why do spins in iron line up?
+- **Ferromagnetism**: neighboring spins hold each other in one direction, even without a field
+- Cause: quantum mechanics + electric repulsion of the electrons, thousands of times stronger than magnetic forces
+- **Curie temperature** (iron: 770 °C): above it heat wins, order breaks down suddenly → ordinary paramagnet
+
+## Why is a nail not a magnet?
+- **Domain**: region where all spins agree. Different domains point in different directions → cancel
+- One large domain would have a strong field around it → costs more energy
+- In a field: domains along it grow, their walls move. A weak field is enough, the spins are lined up already
+- **Saturated**: every spin along the field, nothing more to gain. Iron: near 2 T
+
+<svg xmlns="http://www.w3.org/2000/svg" width="303" height="125" viewBox="0 0 344 142" role="img" aria-label="Domains in iron. Left: without a field, the domains point in different directions and cancel. Middle: in a weak field the domains that point along it have grown. Right: in a strong field everything points along it" font-size="14" fill="var(--ink)"><rect x="6" y="10" width="100" height="92" fill="var(--muted)" fill-opacity="0.12" stroke="var(--ink)" stroke-width="1.4"/><path d="M6 10L56 56" stroke="var(--ink)" stroke-width="1"/><path d="M56 56L106 10" stroke="var(--ink)" stroke-width="1"/><path d="M56 38.3L56 21.1" stroke="var(--move2)" stroke-width="3.2"/><path d="M56 12.3L60.6 23.3L51.4 23.3Z" fill="var(--move2)"/><path d="M6 10L56 56" stroke="var(--ink)" stroke-width="1"/><path d="M56 56L6 102" stroke="var(--ink)" stroke-width="1"/><path d="M35.7 56L18.5 56" stroke="var(--move2)" stroke-width="3.2"/><path d="M9.7 56L20.7 51.4L20.7 60.6Z" fill="var(--move2)"/><path d="M6 102L56 56" stroke="var(--ink)" stroke-width="1"/><path d="M56 56L106 102" stroke="var(--ink)" stroke-width="1"/><path d="M56 73.7L56 90.9" stroke="var(--move2)" stroke-width="3.2"/><path d="M56 99.7L51.4 88.7L60.6 88.7Z" fill="var(--move2)"/><path d="M106 10L56 56" stroke="var(--ink)" stroke-width="1"/><path d="M56 56L106 102" stroke="var(--ink)" stroke-width="1"/><path d="M76.3 56L93.5 56" stroke="var(--move2)" stroke-width="3.2"/><path d="M102.3 56L91.3 60.6L91.3 51.4Z" fill="var(--move2)"/><text x="56" y="120" text-anchor="middle" font-size="13">no field</text><rect x="122" y="10" width="100" height="92" fill="var(--muted)" fill-opacity="0.12" stroke="var(--ink)" stroke-width="1.4"/><path d="M122 10L144 56" stroke="var(--ink)" stroke-width="1"/><path d="M144 56L222 10" stroke="var(--ink)" stroke-width="1"/><path d="M162.7 38.3L162.7 21.1" stroke="var(--move2)" stroke-width="3.2"/><path d="M162.7 12.3L167.3 23.3L158 23.3Z" fill="var(--move2)"/><path d="M122 10L144 56" stroke="var(--ink)" stroke-width="1"/><path d="M144 56L122 102" stroke="var(--ink)" stroke-width="1"/><path d="M137.3 56L126.9 56" stroke="var(--move2)" stroke-width="2.2"/><path d="M121.3 56L128.3 53.1L128.3 58.9Z" fill="var(--move2)"/><path d="M122 102L144 56" stroke="var(--ink)" stroke-width="1"/><path d="M144 56L222 102" stroke="var(--ink)" stroke-width="1"/><path d="M162.7 73.7L162.7 90.9" stroke="var(--move2)" stroke-width="3.2"/><path d="M162.7 99.7L158 88.7L167.3 88.7Z" fill="var(--move2)"/><path d="M222 10L144 56" stroke="var(--ink)" stroke-width="1"/><path d="M144 56L222 102" stroke="var(--ink)" stroke-width="1"/><path d="M170 56L213.2 56" stroke="var(--move2)" stroke-width="3.2"/><path d="M222 56L211 60.6L211 51.4Z" fill="var(--move2)"/><text x="172" y="120" text-anchor="middle" font-size="13">weak field</text><path d="M160 134L177.6 134" style="stroke:var(--arrow)" stroke-width="2.2"/><path d="M184 134L176 137.4L176 130.6Z" fill="var(--arrow)"/><rect x="238" y="10" width="100" height="92" fill="var(--muted)" fill-opacity="0.12" stroke="var(--ink)" stroke-width="1.4"/><path d="M258 56L309.2 56" stroke="var(--move2)" stroke-width="3.2"/><path d="M318 56L307 60.6L307 51.4Z" fill="var(--move2)"/><text x="288" y="120" text-anchor="middle" font-size="13">strong field</text><path d="M260 134L309.6 134" style="stroke:var(--arrow)" stroke-width="2.2"/><path d="M316 134L308 137.4L308 130.6Z" fill="var(--arrow)"/></svg>
+
+- Nail at a magnet → becomes a magnet itself, lifts the next nail, only while in the field
+
+## How much can iron give?
+### Example: 1 kg of iron, 4000 N at 17 T/m
+1. Moment \(4000/17=235\,\mathrm{A{\cdot}m^2}\), with 7800 kg/m^3 → \(M={1.8\times10^{6}}\,\mathrm{A/m}\), \(\mu_0M=2.3\,\mathrm{T}\)
+2. Divide by the Bohr magneton: 2.0 × 10^29 spins per m^3, on 8.4 × 10^28 atoms → about 2 per atom
+---
+- Nickel: 0.58 per atom. Not whole: outer electrons belong to the whole crystal
+- Beyond saturation only the coil adds, \(\mu_0H\) → for 3 T: superconducting coils without iron
+
+## Why does iron remember?
+- **Hysteresis**: \(B\) depends on the history, not only on \(H\)
+- Domain walls get caught at impurities and flaws → current off, iron stays magnetized
+- Back to zero → needs a reverse field
+- Blows or heat free the walls → magnet gets weaker
+!copy Heat per volume and cycle = area of the loop \(=\oint H\,dB\)
+
+<svg xmlns="http://www.w3.org/2000/svg" width="290" height="181" viewBox="0 0 330 206" role="img" aria-label="Magnetization of iron against the field of the coil. The first curve starts at zero. When the field is lowered the iron stays magnetized. The full cycle encloses an area" font-size="14" fill="var(--ink)"><path d="M16 100L285.6 100" stroke="var(--ink)" stroke-width="1.4"/><path d="M292 100L284 103.4L284 96.6Z" fill="var(--ink)"/><path d="M150 198L150 14.4" stroke="var(--ink)" stroke-width="1.4"/><path d="M150 8L153.4 16L146.6 16Z" fill="var(--ink)"/><text x="292" y="117" text-anchor="end" font-size="15"><tspan font-style="italic">H</tspan></text><text x="159" y="18" fill="var(--arrow)" font-size="16"><tspan font-style="italic">B</tspan></text><path d="M30.4 169.3L75.3 168.7L90.2 167.9L102.2 166.8L111.1 165.3L120.1 163.1L129.1 159.7L135.1 156.6L141 152.5L147 147.5L153 141.2L159 133.7L167.9 120.2L188.9 83.5L194.8 73.7L203.8 61.1L206.8 57.5L212.8 51.2L218.8 46.1L224.8 42.1L230.7 39L236.7 36.5L242.7 34.7L251.7 32.8L260.6 31.5L269.6 30.7L224.8 31.3L209.8 32.1L197.8 33.2L188.9 34.7L179.9 36.9L170.9 40.3L164.9 43.4L159 47.5L153 52.5L147 58.8L141 66.3L132.1 79.8L111.1 116.5L105.2 126.3L96.2 138.9L93.2 142.5L87.2 148.8L81.2 153.9L75.3 157.9L69.3 161L63.3 163.5L57.3 165.3L48.3 167.2L39.4 168.5L30.4 169.3Z" fill="var(--arrow)" fill-opacity="0.1"/><path d="M30.4 169.3L75.3 168.7L90.2 167.9L102.2 166.8L111.1 165.3L120.1 163.1L129.1 159.7L135.1 156.6L141 152.5L147 147.5L153 141.2L159 133.7L167.9 120.2L188.9 83.5L194.8 73.7L203.8 61.1L212.8 51.2L218.8 46.1L224.8 42.1L230.7 39L236.7 36.5L242.7 34.7L251.7 32.8L269.6 30.7" fill="none" style="stroke:var(--arrow)" stroke-width="2.4"/><path d="M179.9 99.3L178.7 110.1L171.3 106Z" fill="var(--arrow)"/><path d="M269.6 30.7L224.8 31.3L209.8 32.1L197.8 33.2L188.9 34.7L179.9 36.9L170.9 40.3L164.9 43.4L159 47.5L153 52.5L147 58.8L141 66.3L132.1 79.8L111.1 116.5L105.2 126.3L96.2 138.9L87.2 148.8L81.2 153.9L75.3 157.9L69.3 161L63.3 163.5L57.3 165.3L48.3 167.2L30.4 169.3" fill="none" style="stroke:var(--arrow)" stroke-width="2.4"/><path d="M138 70.6L140.2 59.9L147.2 64.7Z" fill="var(--arrow)"/><path d="M150 100L153 99.3L156 97.8L159 95.8L164.9 90.6L173.9 80.5L188.9 61.4L194.8 54.4L203.8 45.6L212.8 39.4L221.8 35.4L227.7 33.7L233.7 32.5L248.7 31.2L269.6 30.7" fill="none" stroke="var(--ink)" stroke-width="1.8"/><path d="M209.8 41.2L204.9 48.4L201.3 42.7Z" fill="var(--ink)"/><circle cx="150" cy="55.5" r="4" fill="var(--kaki)"/><text x="140" y="49.5" fill="var(--kaki)" text-anchor="end" font-size="13" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">stays magnetized</text><circle cx="120.1" cy="100" r="4" fill="var(--kaki)"/><text x="114.1" y="118" fill="var(--kaki)" text-anchor="end" font-size="13" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">needs a</text><text x="114.1" y="134" fill="var(--kaki)" text-anchor="end" font-size="13" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">reverse field</text><text x="216" y="80" font-size="13" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">first time</text></svg>
+
+## Soft or hard?
+| | Soft iron | Hard material |
+|---|---|---|
+| Loop | Narrow | Wide |
+| Magnetize, turn around | Easy, little heat | Difficult, but stays |
+| Used for | Transformers, motors | Permanent magnets, hard disks |
+### Example: Rectangular loop, \(\pm B\) = 1.0 T, \(\pm H_c\): area \(4BH_c\)
+- Transformer, 2.0 × 10^-4 m^3, 60 cycles per second. \(H_c\) = 50 A/m: 200 J/m^3 → 2.4 W. Hard steel, 5000 A/m: 240 W, it burns
+
+## Why were old magnets long?
+Long rod :: \(\mathbf{B}=\mu_0\mathbf{M}\) → \(\mathbf{H}=0\) in the middle, stable
+Flat disk :: \(\mathbf{B}\approx0\) → \(\mathbf{H}\approx-\mathbf{M}\), a reverse field: it demagnetizes itself unless very hard
+
+## Don't mix up
+- The field does not create the moments in iron. It only decides which domains win
+- Twice the current gives twice the field only when weak. Near saturation even ten times adds little
+- \(\mu\) of iron is no fixed number: it depends on field and history. Tables give a typical or largest value
+
+!sum Iron's spins are lined up in domains; a field moves the walls, and caught walls make a permanent magnet.
+</script></main></div>
+</body>
+</html>

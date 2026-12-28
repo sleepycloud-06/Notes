@@ -50,7 +50,7 @@ An ester takes two carbon groups because the ketone appears *while the reagent i
 The amide of *N,O*-dimethylhydroxylamine, a **Weinreb amide**, has an {OCH3} group in just the right place. It holds the metal together with the alkoxide in a ring of five atoms. {NR2} cannot leave. Only when acid destroys the reagent *and* the ring at the same moment does the ketone form, and by then no RMgX is left. With DIBAL or {LiAlH4} instead of RMgX the same amide gives an **aldehyde**.
 
 ### Worked example: Four ways from an acid to a ketone
-{RCO2H} -> R–CO–{CH3}. (1) {SOCl2}, then {(CH3)2CuLi}. (2) Weinreb amide, then {CH3MgBr}. (3) {LiAlH4}, PCC, {CH3MgBr}, PCC: four steps, but only chemistry of this chapter. (4) Two equivalents of {CH3Li} on the acid itself. The first makes {RCO2−Li+}, the second adds to it. The dianion is stable until water comes.
+{RCO2H} -> R–CO–{CH3}. (1) {SOCl2}, then {(CH3)2CuLi}. (2) Weinreb amide, then {CH3MgBr}. (3) {LiAlH4}, PCC, {CH3MgBr}, PCC: four steps, but only chemistry of this chapter. (4) Two equivalents of {CH3Li} on the acid itself. The first makes {RCO2^−Li^+}, the second adds to it. The dianion is stable until water comes.
 
 ## Zinc: silent until a ligand speaks | Honors
 Diethylzinc hardly reacts with benzaldehyde. Add 2% of a chiral amino alcohol, and the reaction runs fast, but *only* through the zinc that carries the chiral ligand. The slow racemic background does not matter anymore.

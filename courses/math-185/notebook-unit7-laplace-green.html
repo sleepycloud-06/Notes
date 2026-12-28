@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en" data-seal="数">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Math 185, Unit 7: The Laplace Transform and Green's Functions (notebook)</title>
+<script src="../../assets/theme.js"></script>
+<link rel="stylesheet" href="../../assets/note.css">
+<script src="../../assets/note.js" defer></script>
+</head>
+<body>
+<div class="shell"><main><script type="text/note">
+---
+title: Unit 7: The Laplace Transform and Green's Functions
+kicker: Math 185 · Notebook · Lectures 22–25
+lead: The Laplace transform turns an initial value problem into algebra, initial values included. Forces that switch on or strike are no harder. And the response to one kick gives the solution for every force.
+---
+
+# The Laplace transform | Lecture 22 · 拉普拉斯变换
+
+## Why not the Fourier transform?
+- Solutions of ODEs often grow: \(y'=y\) → \(y=ce^t\) → the Fourier integral diverges
+- Way out: start at \(t=0\), like every initial value problem, and multiply by the real, decaying \(e^{-st}\)
+!copy **Laplace transform**: \(\mathcal L[f](s)=\int_0^\infty f(t)\,e^{-st}\,dt\)
+- Exists for large \(s\): if \(f\) grows like \(e^{at}\), for \(s\gt a\)
+- Short: \(F(s)\) for \(f\), \(Y(s)\) for \(y\)
+<svg xmlns="http://www.w3.org/2000/svg" width="262" height="146" viewBox="0 0 262 146" role="img" aria-label="A growing exponential, the factor that decays, and their product with a finite area" font-size="14" fill="var(--ink)">
+<path d="M30.0,118.0 L30.0,89.8 L33.3,91.3 L36.7,92.7 L40.0,94.1 L43.3,95.3 L46.7,96.6 L50.0,97.7 L53.3,98.8 L56.7,99.8 L60.0,100.8 L63.3,101.7 L66.7,102.6 L70.0,103.4 L73.3,104.2 L76.7,104.9 L80.0,105.6 L83.3,106.3 L86.7,106.9 L90.0,107.5 L93.3,108.1 L96.7,108.6 L100.0,109.1 L103.3,109.6 L106.7,110.0 L110.0,110.5 L113.3,110.9 L116.7,111.2 L120.0,111.6 L123.3,111.9 L126.7,112.3 L130.0,112.6 L133.3,112.9 L136.7,113.1 L140.0,113.4 L143.3,113.6 L146.7,113.9 L150.0,114.1 L153.3,114.3 L156.7,114.5 L160.0,114.7 L163.3,114.9 L166.7,115.0 L170.0,115.2 L173.3,115.3 L176.7,115.5 L180.0,115.6 L183.3,115.8 L186.7,115.9 L190.0,116.0 L193.3,116.1 L196.7,116.2 L200.0,116.3 L203.3,116.4 L206.7,116.5 L210.0,116.6 L213.3,116.6 L216.7,116.7 L220.0,116.8 L223.3,116.8 L226.7,116.9 L230.0,117.0 L230.0,118.0 Z" fill="var(--move)" fill-opacity="0.15" stroke="var(--move)" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M30 118L234 118" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M240 118L233 121L233 115Z" fill="var(--ink)"/><path d="M30 118L30 18" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 12L33 19L27 19Z" fill="var(--ink)"/><text x="244" y="123"><tspan font-style="italic">t</tspan></text>
+<path d="M30 89.8L30.7 89.5L31.5 89.2L32.2 88.9L32.9 88.6L33.7 88.3L34.4 88L35.1 87.7L35.9 87.4L36.6 87.1L37.3 86.8L38.1 86.5L38.8 86.2L39.5 85.9L40.3 85.6L41 85.2L41.7 84.9L42.5 84.6L43.2 84.3L43.9 83.9L44.7 83.6L45.4 83.2L46.1 82.9L46.9 82.5L47.6 82.2L48.3 81.8L49.1 81.5L49.8 81.1L50.5 80.7L51.3 80.4L52 80L52.7 79.6L53.5 79.2L54.2 78.9L54.9 78.5L55.7 78.1L56.4 77.7L57.1 77.3L57.9 76.9L58.6 76.5L59.3 76L60.1 75.6L60.8 75.2L61.5 74.8L62.3 74.4L63 73.9L63.7 73.5L64.5 73L65.2 72.6L65.9 72.1L66.7 71.7L67.4 71.2L68.1 70.8L68.9 70.3L69.6 69.8L70.3 69.3L71.1 68.8L71.8 68.4L72.5 67.9L73.3 67.4L74 66.9L74.7 66.4L75.5 65.8L76.2 65.3L76.9 64.8L77.7 64.3L78.4 63.7L79.1 63.2L79.9 62.6L80.6 62.1L81.3 61.5L82.1 61L82.8 60.4L83.5 59.8L84.3 59.3L85 58.7L85.7 58.1L86.5 57.5L87.2 56.9L87.9 56.3L88.7 55.7L89.4 55L90.1 54.4L90.9 53.8L91.6 53.1L92.3 52.5L93.1 51.8L93.8 51.2L94.5 50.5L95.3 49.9L96 49.2L96.7 48.5L97.5 47.8L98.2 47.1L98.9 46.4L99.7 45.7L100.4 45L101.1 44.2L101.9 43.5L102.6 42.8L103.3 42L104.1 41.3L104.8 40.5L105.5 39.7L106.3 38.9L107 38.2L107.7 37.4L108.5 36.6L109.2 35.7L109.9 34.9L110.7 34.1L111.4 33.3L112.1 32.4L112.9 31.6L113.6 30.7L114.3 29.8L115.1 29L115.8 28.1L116.5 27.2L117.3 26.3L118 25.4" fill="none" stroke="var(--plum)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M30 89.8L31.7 90.5L33.3 91.3L35 92L36.7 92.7L38.3 93.4L40 94.1L41.7 94.7L43.3 95.3L45 96L46.7 96.6L48.3 97.1L50 97.7L51.7 98.3L53.3 98.8L55 99.3L56.7 99.8L58.3 100.3L60 100.8L61.7 101.3L63.3 101.7L65 102.2L66.7 102.6L68.3 103L70 103.4L71.7 103.8L73.3 104.2L75 104.6L76.7 104.9L78.3 105.3L80 105.6L81.7 106L83.3 106.3L85 106.6L86.7 106.9L88.3 107.2L90 107.5L91.7 107.8L93.3 108.1L95 108.3L96.7 108.6L98.3 108.9L100 109.1L101.7 109.3L103.3 109.6L105 109.8L106.7 110L108.3 110.2L110 110.5L111.7 110.7L113.3 110.9L115 111.1L116.7 111.2L118.3 111.4L120 111.6L121.7 111.8L123.3 111.9L125 112.1L126.7 112.3L128.3 112.4L130 112.6L131.7 112.7L133.3 112.9L135 113L136.7 113.1L138.3 113.3L140 113.4L141.7 113.5L143.3 113.6L145 113.8L146.7 113.9L148.3 114L150 114.1L151.7 114.2L153.3 114.3L155 114.4L156.7 114.5L158.3 114.6L160 114.7L161.7 114.8L163.3 114.9L165 115L166.7 115L168.3 115.1L170 115.2L171.7 115.3L173.3 115.3L175 115.4L176.7 115.5L178.3 115.6L180 115.6L181.7 115.7L183.3 115.8L185 115.8L186.7 115.9L188.3 115.9L190 116L191.7 116L193.3 116.1L195 116.1L196.7 116.2L198.3 116.2L200 116.3L201.7 116.3L203.3 116.4L205 116.4L206.7 116.5L208.3 116.5L210 116.6L211.7 116.6L213.3 116.6L215 116.7L216.7 116.7L218.3 116.7L220 116.8L221.7 116.8L223.3 116.8L225 116.9L226.7 116.9L228.3 116.9L230 117" fill="none" stroke="var(--move)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="129.3" y="33.3" fill="var(--plum)"><tspan font-style="italic">f</tspan> grows</text>
+<text x="106.7" y="97.7" fill="var(--move)">Times <tspan font-style="italic">e</tspan><tspan dy="-0.50em" font-size="75%">−<tspan font-style="italic">st</tspan></tspan></text>
+<text x="30" y="138" fill="var(--ink)" text-anchor="middle">0</text>
+</svg>
+
+## Which transforms do I need?
+!copy
+| \(f(t)\) | \(F(s)\) | From |
+| --- | --- | --- |
+| \(1\) | \(\frac1s\) | \([-e^{-st}/s]_0^\infty\), \(s\gt0\) |
+| 1 from \(T\) on, 0 before | \(\frac{e^{-sT}}s\) | Integral starts at \(T\) |
+| \(e^{at}\) | \(\frac1{s-a}\) | \(\int_0^\infty e^{(a-s)t}dt\), \(s\gt a\) |
+| \(t\) | \(\frac1{s^2}\) | By parts: boundary term 0, leaves \(\frac1s\mathcal L[1]\) |
+| \(t^n\) | \(\frac{n!}{s^{n+1}}\) | \(t\)-rule (below), \(n\) times |
+| \(t\,e^{at}\) | \(\frac1{(s-a)^2}\) | \(t\)-rule |
+| \(\sinh bt\) | \(\frac b{s^2-b^2}\) | \(\frac12(e^{bt}-e^{-bt})\) |
+| \(\cosh bt\) | \(\frac s{s^2-b^2}\) | \(\frac12(e^{bt}+e^{-bt})\) |
+<svg xmlns="http://www.w3.org/2000/svg" width="250" height="122" viewBox="0 0 250 122" role="img" aria-label="A signal that is 1 from time T on" font-size="14" fill="var(--ink)">
+<path d="M30 92L224 92" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M230 92L223 95L223 89Z" fill="var(--ink)"/><path d="M30 92L30 16" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 10L33 17L27 17Z" fill="var(--ink)"/><text x="234" y="97"><tspan font-style="italic">t</tspan></text>
+<path d="M30 92L93.3 92" fill="none" stroke="var(--move)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M93.3 92L93.3 34.4" fill="none" stroke="var(--move)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M93.3 34.4L220 34.4" fill="none" stroke="var(--move)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="93.3" y="112" text-anchor="middle"><tspan font-style="italic">T</tspan></text>
+<text x="20" y="38.4" text-anchor="middle">1</text>
+<text x="156.7" y="56.4" fill="var(--move)" text-anchor="middle">On from <tspan font-style="italic">T</tspan></text>
+</svg>
+
+- Linear → term by term: \(\mathcal L[5+3t-2e^{-t}]=\frac5s+\frac3{s^2}-\frac2{s+1}\)
+
+## What becomes of a derivative?
+1. By parts: \[\int_0^\infty f'e^{-st}dt=\left[f\,e^{-st}\right]_0^\infty+s\int_0^\infty f\,e^{-st}dt\]
+2. Boundary term \(0-f(0)\), because the integral starts at 0
+3. For \(f''\), use the rule twice: \(s\left(sF-f(0)\right)-f'(0)\)
+!copy \(\begin{aligned}\mathcal L[f']&=s\,F-f(0)\\\mathcal L[f'']&=s^2F-s\,f(0)-f'(0)\end{aligned}\)
+- Compare Fourier: \(\widehat{f'}=is\,\hat f\). New is only \(-f(0)\) → initial values enter by themselves
+
+## And of a factor \(t\)?
+!eq \(\mathcal L[t\,f]=-\frac{dF}{ds}\)
+- Because \(t\,e^{-st}=-\frac{d}{ds}e^{-st}\): differentiate under the integral. Fourier: \(\widehat{xf}=i\hat f'\)
+- Two factors → \((-1)^2=1\): \(\mathcal L[t^2e^{-t}]=\frac{d^2}{ds^2}\frac1{s+1}=\frac2{(s+1)^3}\)
+
+## Can I avoid the integral?
+- Yes: transform an equation that \(f\) satisfies
+\(e^{at}\) :: \(f'=af\), \(f(0)=1\) → \(sF-1=aF\) → \(F=\frac1{s-a}\)
+\(\sin bt\) :: \(f''=-b^2f\), \(f(0)=0\), \(f'(0)=b\) → \(s^2F-b=-b^2F\) → \(F=\frac b{s^2+b^2}\)
+
+## Don't mix up
+- \(e^{at}\to\frac1{s-a}\), with minus. So \(e^{-3t}\to\frac1{s+3}\)
+- \(f''\) has three terms: do not lose \(-s\,f(0)\)
+- \(\sinh\): \(s^2-b^2\) below. \(\sin\): \(s^2+b^2\)
+
+!sum Integrate from 0 against \(e^{-st}\): derivatives become factors \(s\), and initial values come along.
+
+# Solving equations with the Laplace transform | Lecture 23 · 用拉普拉斯变换解 ODE
+
+## How do I get cosine and sine?
+1. One integral for both: \(e^{ibt}=\cos bt+i\sin bt\), so \(a=ib\): \[\frac1{s-ib}=\frac{s+ib}{s^2+b^2}\]
+2. \(\mathcal L\) is linear → real part is cosine, imaginary part sine
+!copy \(\mathcal L[\cos bt]=\frac s{s^2+b^2}\qquad\mathcal L[\sin bt]=\frac b{s^2+b^2}\)
+- With the \(t\)-rule: \[\mathcal L[t\sin bt]=\frac{2bs}{(s^2+b^2)^2}\] \[\mathcal L[t\cos bt]=\frac{s^2-b^2}{(s^2+b^2)^2}\]
+
+## What does a factor \(e^{at}\) do?
+!copy \(s\)-shift: \(\mathcal L[e^{at}f(t)]=F(s-a)\)
+- Why: \(e^{at}e^{-st}=e^{-(s-a)t}\). Not in the lecture notes → write this line with it. Formula sheet of the final: “first shift”
+- For complex roots: \(\mathcal L[e^{-t}\cos2t]=\frac{s+1}{(s+1)^2+4}\), \(\mathcal L[e^{-t}\sin2t]=\frac2{(s+1)^2+4}\)
+
+## How do I solve an ODE with it?
+1. **Transform** both sides, initial values included
+2. **Solve** for \(Y\). Its factor is the characteristic polynomial
+3. **Split** into table entries. Complex roots: complete the square
+4. **Invert** each term, then check \(y(0)\) and \(y'(0)\)
+<svg xmlns="http://www.w3.org/2000/svg" width="330" height="150" viewBox="0 0 330 150" role="img" aria-label="From the differential equation to an algebraic equation, to Y and back to y" font-size="14" fill="var(--ink)">
+<rect x="8" y="14" width="128" height="34" rx="5" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><text x="72" y="36" fill="var(--ink)" text-anchor="middle">ODE for <tspan font-style="italic">y</tspan>(<tspan font-style="italic">t</tspan>)</text>
+<rect x="194" y="14" width="128" height="34" rx="5" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><text x="258" y="36" fill="var(--ink)" text-anchor="middle">Equation for <tspan font-style="italic">Y</tspan></text>
+<rect x="194" y="102" width="128" height="34" rx="5" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><text x="258" y="124" fill="var(--ink)" text-anchor="middle"><tspan font-style="italic">Y</tspan>(<tspan font-style="italic">s</tspan>), split</text>
+<rect x="8" y="102" width="128" height="34" rx="5" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><text x="72" y="124" fill="var(--move)" text-anchor="middle"><tspan font-style="italic">y</tspan>(<tspan font-style="italic">t</tspan>)</text>
+<path d="M138 31L185 31" fill="none" stroke="var(--arrow)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M192 31L184 34.4L184 27.6Z" fill="var(--arrow)"/>
+<path d="M258 50L258 93" fill="none" stroke="var(--arrow)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M258 100L254.6 92L261.4 92Z" fill="var(--arrow)"/>
+<path d="M192 119L145 119" fill="none" stroke="var(--arrow)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M138 119L146 115.6L146 122.4Z" fill="var(--arrow)"/>
+<text x="165" y="24" fill="var(--arrow)" text-anchor="middle">1</text>
+<text x="248" y="80" fill="var(--arrow)" text-anchor="end">2, 3</text>
+<text x="165" y="112" fill="var(--arrow)" text-anchor="middle">4</text>
+<text x="72" y="66" fill="var(--muted)" text-anchor="middle"><tspan font-style="italic">y</tspan>(0), <tspan font-style="italic">y</tspan>′(0) go in at 1</text>
+</svg>
+
+## How do I split \(Y\)?
+Simple \(s-r\) :: **Cover-up**: cover \(s-r\), put \(s=r\) into the rest. (Times \(s-r\), then \(s=r\) kills the other terms)
+Repeated \((s-r)^2\) :: Two terms, \(\frac A{s-r}+\frac B{(s-r)^2}\). Cover-up gives \(B\). For \(A\): times \(s\), then \(s\to\infty\) (left side → 0)
+Quadratic \(s^2+\omega^2\) :: \(\frac{Bs+C}{s^2+\omega^2}\), compare powers of \(s\)
+- \(\frac1{(s+1)(s+2)}=\frac1{s+1}-\frac1{s+2}\): cover \(s+1\), put \(s=-1\) → \(\frac1{-1+2}=1\)
+- Only \(s^2\) in it? Cover-up with \(u=s^2\): \(\frac1{(s^2+1)(s^2+4)}=\frac13\left(\frac1{s^2+1}-\frac1{s^2+4}\right)\)
+!eq \(\frac1{s(s^2+\omega^2)}=\frac1{\omega^2}\left(\frac1s-\frac s{s^2+\omega^2}\right)\)
+- At the end, test one value, such as \(s=0\)
+### Example: \(y'+2y=4t\)
+1. \(sY-y(0)+2Y=\frac4{s^2}\)
+2. \(Y=\frac{y(0)}{s+2}+\frac4{s^2(s+2)}\)
+3. \(\frac As+\frac B{s^2}+\frac C{s+2}\): \(B=\frac42=2\), \(C=\frac4{(-2)^2}=1\), \(0=A+C\) → \(A=-1\)
+4. \(y=\left(y(0)+1\right)e^{-2t}+2t-1\)
+
+## Which roots give which answer?
+!copy
+| Roots | In \(Y(s)\) | In \(y(t)\) |
+| --- | --- | --- |
+| Simple \(a\) | \(\frac1{s-a}\) | \(e^{at}\) |
+| Repeated \(a\) | \(\frac1{(s-a)^2}\) | \(t\,e^{at}\) |
+| \(\pm ib\) | \(\frac s{s^2+b^2}\), \(\frac b{s^2+b^2}\) | \(\cos bt\), \(\sin bt\) |
+| \(a\pm ib\) | \(\frac{s-a}{(s-a)^2+b^2}\), \(\frac b{(s-a)^2+b^2}\) | \(e^{at}\cos bt\), \(e^{at}\sin bt\) |
+| \(\pm ib\), force \(\cos bt\) | \(\frac s{(s^2+b^2)^2}\) | \(\frac t{2b}\sin bt\) |
+- Simple, \(y''+y'-2y=0\), \(y_0=y(0)\), \(y_1=y'(0)\). Cover-up at \(s=1\) and \(s=-2\): \[Y=\frac{sy_0+y_0+y_1}{(s-1)(s+2)}\] \[y=\frac{2y_0+y_1}3e^t+\frac{y_0-y_1}3e^{-2t}\]
+- Repeated, \(y''-2y'+y=e^{2t}\), \(y(0)=0\), \(y'(0)=2\). With \(\frac1{(s-1)^2(s-2)}=-\frac1{s-1}-\frac1{(s-1)^2}+\frac1{s-2}\): \[Y=\frac2{(s-1)^2}+\frac1{(s-1)^2(s-2)}\] \[=\frac1{(s-1)^2}-\frac1{s-1}+\frac1{s-2}\] \[y=t\,e^t-e^t+e^{2t}\]
+
+## What if the roots are complex?
+### Example: \(y''+2y'+5y=0\), \(y(0)=1\), \(y'(0)=0\)
+1. \((s^2+2s+5)Y=s+2\), roots \(-1\pm2i\)
+2. Complete the square, *and* write the numerator with \(s+1\): \[Y=\frac{(s+1)+1}{(s+1)^2+4}\]
+3. \(y=e^{-t}\left(\cos2t+\frac12\sin2t\right)\)
+
+## What is resonance?
+- **Resonance**: force at the natural frequency → squared denominator → \(t\sin bt\), grows without bound
+- \(y''+y=\cos t\), \(y(0)=1\), \(y'(0)=0\): \[Y=\frac s{s^2+1}+\frac s{(s^2+1)^2}\] \[y=\cos t+\frac t2\sin t\]
+<svg xmlns="http://www.w3.org/2000/svg" width="280" height="134" viewBox="0 0 280 134" role="img" aria-label="An oscillation that grows without bound" font-size="14" fill="var(--ink)">
+<path d="M26 67L260 67" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M266 67L259 70L259 64Z" fill="var(--ink)"/><path d="M26 120L26 10" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 4L29 11L23 11Z" fill="var(--ink)"/><text x="270" y="72"><tspan font-style="italic">t</tspan></text>
+<path d="M26 67L27.9 66.6L29.8 66.1L31.8 65.7L33.7 65.2L35.6 64.8L37.5 64.3L39.4 63.9L41.3 63.5L43.2 63L45.2 62.6L47.1 62.1L49 61.7L50.9 61.3L52.8 60.8L54.8 60.4L56.7 59.9L58.6 59.5L60.5 59.1L62.4 58.6L64.3 58.2L66.2 57.7L68.2 57.3L70.1 56.8L72 56.4L73.9 56L75.8 55.5L77.8 55.1L79.7 54.6L81.6 54.2L83.5 53.8L85.4 53.3L87.3 52.9L89.2 52.4L91.2 52L93.1 51.5L95 51.1L96.9 50.7L98.8 50.2L100.8 49.8L102.7 49.3L104.6 48.9L106.5 48.4L108.4 48L110.3 47.6L112.2 47.1L114.2 46.7L116.1 46.2L118 45.8L119.9 45.4L121.8 44.9L123.8 44.5L125.7 44L127.6 43.6L129.5 43.2L131.4 42.7L133.3 42.3L135.2 41.8L137.2 41.4L139.1 40.9L141 40.5L142.9 40.1L144.8 39.6L146.8 39.2L148.7 38.7L150.6 38.3L152.5 37.8L154.4 37.4L156.3 37L158.2 36.5L160.2 36.1L162.1 35.6L164 35.2L165.9 34.8L167.8 34.3L169.8 33.9L171.7 33.4L173.6 33L175.5 32.6L177.4 32.1L179.3 31.7L181.2 31.2L183.2 30.8L185.1 30.3L187 29.9L188.9 29.5L190.8 29L192.8 28.6L194.7 28.1L196.6 27.7L198.5 27.2L200.4 26.8L202.3 26.4L204.2 25.9L206.2 25.5L208.1 25L210 24.6L211.9 24.2L213.8 23.7L215.8 23.3L217.7 22.8L219.6 22.4L221.5 21.9L223.4 21.5L225.3 21.1L227.2 20.6L229.2 20.2L231.1 19.7L233 19.3L234.9 18.9L236.8 18.4L238.8 18L240.7 17.5L242.6 17.1L244.5 16.7L246.4 16.2L248.3 15.8L250.2 15.3L252.2 14.9L254.1 14.4L256 14" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="4 3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M26 67L27.9 67.4L29.8 67.9L31.8 68.3L33.7 68.8L35.6 69.2L37.5 69.7L39.4 70.1L41.3 70.5L43.2 71L45.2 71.4L47.1 71.9L49 72.3L50.9 72.7L52.8 73.2L54.8 73.6L56.7 74.1L58.6 74.5L60.5 75L62.4 75.4L64.3 75.8L66.2 76.3L68.2 76.7L70.1 77.2L72 77.6L73.9 78L75.8 78.5L77.8 78.9L79.7 79.4L81.6 79.8L83.5 80.2L85.4 80.7L87.3 81.1L89.2 81.6L91.2 82L93.1 82.5L95 82.9L96.9 83.3L98.8 83.8L100.8 84.2L102.7 84.7L104.6 85.1L106.5 85.5L108.4 86L110.3 86.4L112.2 86.9L114.2 87.3L116.1 87.8L118 88.2L119.9 88.6L121.8 89.1L123.8 89.5L125.7 90L127.6 90.4L129.5 90.8L131.4 91.3L133.3 91.7L135.2 92.2L137.2 92.6L139.1 93.1L141 93.5L142.9 93.9L144.8 94.4L146.8 94.8L148.7 95.3L150.6 95.7L152.5 96.2L154.4 96.6L156.3 97L158.2 97.5L160.2 97.9L162.1 98.4L164 98.8L165.9 99.2L167.8 99.7L169.8 100.1L171.7 100.6L173.6 101L175.5 101.5L177.4 101.9L179.3 102.3L181.2 102.8L183.2 103.2L185.1 103.7L187 104.1L188.9 104.5L190.8 105L192.8 105.4L194.7 105.9L196.6 106.3L198.5 106.8L200.4 107.2L202.3 107.6L204.2 108.1L206.2 108.5L208.1 109L210 109.4L211.9 109.8L213.8 110.3L215.8 110.7L217.7 111.2L219.6 111.6L221.5 112L223.4 112.5L225.3 112.9L227.2 113.4L229.2 113.8L231.1 114.3L233 114.7L234.9 115.1L236.8 115.6L238.8 116L240.7 116.5L242.6 116.9L244.5 117.3L246.4 117.8L248.3 118.2L250.2 118.7L252.2 119.1L254.1 119.6L256 120" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="4 3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M26 61.7L27.9 61.7L29.8 61.7L31.8 61.7L33.7 61.7L35.6 61.8L37.5 61.9L39.4 62.1L41.3 62.3L43.2 62.7L45.2 63.1L47.1 63.7L49 64.4L50.9 65.2L52.8 66.2L54.8 67.3L56.7 68.5L58.6 69.8L60.5 71.1L62.4 72.5L64.3 73.9L66.2 75.2L68.2 76.5L70.1 77.6L72 78.5L73.9 79.2L75.8 79.6L77.8 79.8L79.7 79.6L81.6 79.1L83.5 78.2L85.4 77L87.3 75.4L89.2 73.5L91.2 71.4L93.1 68.9L95 66.4L96.9 63.6L98.8 60.9L100.8 58.1L102.7 55.5L104.6 53L106.5 50.8L108.4 49L110.3 47.5L112.2 46.5L114.2 46.1L116.1 46.1L118 46.8L119.9 48L121.8 49.8L123.8 52.2L125.7 55.1L127.6 58.3L129.5 62L131.4 65.9L133.3 70L135.2 74.2L137.2 78.3L139.1 82.2L141 85.9L142.9 89.1L144.8 91.9L146.8 94L148.7 95.5L150.6 96.2L152.5 96.1L154.4 95.3L156.3 93.6L158.2 91.1L160.2 87.9L162.1 84L164 79.6L165.9 74.7L167.8 69.4L169.8 63.9L171.7 58.4L173.6 52.9L175.5 47.7L177.4 42.9L179.3 38.7L181.2 35.1L183.2 32.3L185.1 30.4L187 29.5L188.9 29.6L190.8 30.8L192.8 33L194.7 36.1L196.6 40.2L198.5 45.2L200.4 50.8L202.3 57.1L204.2 63.7L206.2 70.6L208.1 77.5L210 84.3L211.9 90.7L213.8 96.6L215.8 101.8L217.7 106.2L219.6 109.5L221.5 111.8L223.4 112.8L225.3 112.6L227.2 111.1L229.2 108.3L231.1 104.4L233 99.3L234.9 93.3L236.8 86.4L238.8 78.8L240.7 70.8L242.6 62.5L244.5 54.2L246.4 46.1L248.3 38.5L250.2 31.5L252.2 25.4L254.1 20.3L256 16.5" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="85.8" y="35.2" fill="var(--muted)" text-anchor="middle">± <tspan font-style="italic">t</tspan>/2</text>
+</svg>
+
+## Don't mix up
+- \(\frac1{s^2+4}\) is \(\frac12\sin2t\), not \(\sin2t\): sine needs \(b\) on top
+- \(\mathcal L[-3y']=-3sY+3y(0)\): the sign of \(y(0)\) turns
+- \(\frac{s+2}{s^2+4}\): only split the numerator → \(\cos2t+\sin2t\)
+
+!sum Transform, solve for \(Y\), split, invert: the denominator of \(Y\) already shows the form of \(y\).
+
+# Steps and impulses | Lecture 24 · 阶跃与冲激
+
+## How do I write “switched on at \(T\)”?
+- **Heaviside step function**: \(H(t)=1\) for \(t\gt0\), 0 for \(t\lt0\). So \(H(t-T)\) switches on at \(T\)
+!eq \(\mathcal L[H(t-T)]=\frac{e^{-sT}}s\)
+- \(T=0\): \(\frac1s\), the same as for 1, because \(\mathcal L\) sees only \(t\ge0\)
+- On from 1 to 2 only: \(H(t-1)-H(t-2)\)
+
+## What does \(e^{-sT}\) mean?
+- Delay by \(T\), and nothing before (\(T\ge0\)):
+!copy **Time shift**: \(\mathcal L[f(t-T)\,H(t-T)]=e^{-sT}F(s)\)
+- Proof: integral starts at \(T\), put \(u=t-T\) → \(e^{-st}=e^{-sT}e^{-su}\)
+- Backwards:
+1. Leave out \(e^{-sT}\), invert the rest: \(f(t)\)
+2. \(t\to t-T\), times \(H(t-T)\)
+<svg xmlns="http://www.w3.org/2000/svg" width="285" height="134" viewBox="0 0 285 134" role="img" aria-label="A curve and the same curve delayed by T, zero before" font-size="14" fill="var(--ink)">
+<path d="M26 104L260 104" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M266 104L259 107L259 101Z" fill="var(--ink)"/><path d="M26 104L26 16" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 10L29 17L23 17Z" fill="var(--ink)"/><text x="270" y="109"><tspan font-style="italic">t</tspan></text>
+<path d="M26 104L27.8 99.3L29.5 94.9L31.3 90.8L33.1 86.9L34.8 83.4L36.6 80.1L38.3 77.1L40.1 74.3L41.9 71.7L43.6 69.3L45.4 67.2L47.2 65.2L48.9 63.4L50.7 61.7L52.5 60.2L54.2 58.9L56 57.7L57.7 56.7L59.5 55.7L61.3 54.9L63 54.2L64.8 53.6L66.6 53.1L68.3 52.7L70.1 52.4L71.8 52.1L73.6 51.9L75.4 51.8L77.1 51.8L78.9 51.8L80.7 51.9L82.4 52.1L84.2 52.3L86 52.5L87.7 52.8L89.5 53.1L91.2 53.5L93 53.9L94.8 54.3L96.5 54.7L98.3 55.2L100.1 55.7L101.8 56.3L103.6 56.8L105.3 57.4L107.1 57.9L108.9 58.5L110.6 59.2L112.4 59.8L114.2 60.4L115.9 61L117.7 61.7L119.5 62.3L121.2 63L123 63.6L124.7 64.3L126.5 65L128.3 65.6L130 66.3L131.8 66.9L133.6 67.6L135.3 68.3L137.1 68.9L138.9 69.6L140.6 70.2L142.4 70.9L144.1 71.5L145.9 72.1L147.7 72.8L149.4 73.4L151.2 74L153 74.6L154.7 75.2L156.5 75.8L158.2 76.4L160 77L161.8 77.5L163.5 78.1L165.3 78.7L167.1 79.2L168.8 79.8L170.6 80.3L172.4 80.8L174.1 81.3L175.9 81.8L177.6 82.3L179.4 82.8L181.2 83.3L182.9 83.8L184.7 84.3L186.5 84.7L188.2 85.2L190 85.6L191.8 86L193.5 86.5L195.3 86.9L197 87.3L198.8 87.7L200.6 88.1L202.3 88.5L204.1 88.8L205.9 89.2L207.6 89.6L209.4 89.9L211.1 90.3L212.9 90.6L214.7 90.9L216.4 91.3L218.2 91.6L220 91.9L221.7 92.2L223.5 92.5L225.3 92.8L227 93.1L228.8 93.4L230.5 93.6L232.3 93.9L234.1 94.1L235.8 94.4L237.6 94.6" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="5 3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M26 104L99.6 104" fill="none" stroke="var(--move)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M99.6 104L100.9 100.5L102.2 97.1L103.5 93.9L104.8 90.9L106.1 88.1L107.4 85.4L108.7 82.8L110 80.4L111.3 78.1L112.6 76L113.9 73.9L115.2 72L116.5 70.2L117.8 68.6L119.1 67L120.5 65.5L121.8 64.1L123.1 62.9L124.4 61.7L125.7 60.6L127 59.5L128.3 58.6L129.6 57.7L130.9 56.9L132.2 56.2L133.5 55.5L134.8 54.9L136.1 54.4L137.4 53.9L138.7 53.5L140 53.1L141.3 52.8L142.6 52.5L143.9 52.3L145.2 52.1L146.5 52L147.8 51.9L149.1 51.8L150.4 51.8L151.7 51.8L153 51.9L154.3 51.9L155.6 52L156.9 52.2L158.2 52.3L159.6 52.5L160.9 52.7L162.2 52.9L163.5 53.2L164.8 53.5L166.1 53.7L167.4 54L168.7 54.4L170 54.7L171.3 55.1L172.6 55.4L173.9 55.8L175.2 56.2L176.5 56.6L177.8 57L179.1 57.4L180.4 57.8L181.7 58.3L183 58.7L184.3 59.2L185.6 59.6L186.9 60.1L188.2 60.6L189.5 61L190.8 61.5L192.1 62L193.4 62.5L194.7 63L196 63.4L197.3 63.9L198.7 64.4L200 64.9L201.3 65.4L202.6 65.9L203.9 66.4L205.2 66.9L206.5 67.3L207.8 67.8L209.1 68.3L210.4 68.8L211.7 69.3L213 69.8L214.3 70.2L215.6 70.7L216.9 71.2L218.2 71.7L219.5 72.1L220.8 72.6L222.1 73.1L223.4 73.5L224.7 74L226 74.4L227.3 74.9L228.6 75.3L229.9 75.8L231.2 76.2L232.5 76.6L233.8 77L235.1 77.5L236.5 77.9L237.8 78.3L239.1 78.7L240.4 79.1L241.7 79.5L243 79.9L244.3 80.3L245.6 80.7L246.9 81.1L248.2 81.5L249.5 81.8L250.8 82.2L252.1 82.6L253.4 82.9L254.7 83.3L256 83.6" fill="none" stroke="var(--move)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="74.3" y="43.5" fill="var(--muted)" text-anchor="middle"><tspan font-style="italic">f</tspan>(<tspan font-style="italic">t</tspan>)</text>
+<text x="191.6" y="43.5" fill="var(--move)" text-anchor="middle"><tspan font-style="italic">f</tspan>(<tspan font-style="italic">t</tspan> − <tspan font-style="italic">T</tspan>) <tspan font-style="italic">H</tspan></text>
+<text x="99.6" y="124" text-anchor="middle"><tspan font-style="italic">T</tspan></text>
+</svg>
+
+### Example: \(\frac{e^{-2s}}{s^2+1}\)
+- \(\frac1{s^2+1}\to\sin t\), so \(\sin(t-2)\,H(t-2)\)
+---
+- \(f\) not shifted? Rewrite it first: \(t\,H(t-3)=(t-3)H(t-3)+3H(t-3)\) → \(e^{-3s}\left(\frac1{s^2}+\frac3s\right)\)
+!eq \(\mathcal L[g(t)\,H(t-T)]=e^{-sT}\,\mathcal L[g(t+T)]\)
+
+## A constant force from \(t=1\) on?
+1. \(y''+\omega^2y=H(t-1)\) → \[Y=\frac{s\,y(0)+y'(0)}{s^2+\omega^2}+\frac{e^{-s}}{s(s^2+\omega^2)}\]
+2. First piece, initial values: \(y(0)\cos\omega t+\frac{y'(0)}\omega\sin\omega t\)
+3. Second, the force: \(\frac1{\omega^2}(1-\cos\omega t)\), then delay by 1: \[\frac1{\omega^2}\left[1-\cos\omega(t-1)\right]H(t-1)\]
+- From rest: swings between 0 and \(2/\omega^2\), around the new rest position \(1/\omega^2\)
+- Starts smoothly: a finite force changes only the acceleration at once → bracket 0 at \(t=1\) (lecture notes: \(+\cos\), a typo)
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="142" viewBox="0 0 300 142" role="img" aria-label="A spring at rest gets a constant force at t = 1 and swings around the new rest position" font-size="14" fill="var(--ink)">
+<path d="M34 116L264 116" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M270 116L263 119L263 113Z" fill="var(--ink)"/><path d="M34 116L34 12" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M34 6L37 13L31 13Z" fill="var(--ink)"/><text x="274" y="121"><tspan font-style="italic">t</tspan></text>
+<path d="M52.8 116L52.8 29" fill="none" stroke="var(--arrow)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M52.8 29L260 29" fill="none" stroke="var(--arrow)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M34 77.4L260 77.4" fill="none" stroke="var(--kaki)" stroke-width="1.3" stroke-dasharray="2 3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M34 116L52.8 116" fill="none" stroke="var(--move)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M52.8 116L54.6 115.6L56.3 114.5L58 112.8L59.7 110.3L61.5 107.2L63.2 103.6L64.9 99.4L66.6 94.9L68.4 90L70.1 84.9L71.8 79.6L73.6 74.3L75.3 69L77 63.9L78.7 59.1L80.5 54.6L82.2 50.5L83.9 47L85.6 44L87.4 41.6L89.1 39.9L90.8 39L92.5 38.7L94.3 39.2L96 40.4L97.7 42.3L99.4 44.8L101.2 48L102.9 51.7L104.6 55.9L106.4 60.5L108.1 65.5L109.8 70.6L111.5 75.9L113.3 81.2L115 86.4L116.7 91.5L118.4 96.3L120.2 100.7L121.9 104.7L123.6 108.2L125.3 111.1L127.1 113.4L128.8 115L130.5 115.8L132.2 116L134 115.4L135.7 114.1L137.4 112.1L139.2 109.4L140.9 106.2L142.6 102.4L144.3 98.1L146.1 93.4L147.8 88.5L149.5 83.3L151.2 78L153 72.7L154.7 67.5L156.4 62.4L158.1 57.7L159.9 53.3L161.6 49.4L163.3 46L165 43.2L166.8 41L168.5 39.6L170.2 38.8L172 38.8L173.7 39.5L175.4 40.9L177.1 43L178.9 45.7L180.6 49.1L182.3 53L184 57.3L185.8 62L187.5 67L189.2 72.2L190.9 77.5L192.7 82.8L194.4 88L196.1 93L197.8 97.7L199.6 102L201.3 105.9L203 109.2L204.8 111.9L206.5 113.9L208.2 115.3L209.9 115.9L211.7 115.9L213.4 115.1L215.1 113.5L216.8 111.3L218.6 108.5L220.3 105.1L222 101.1L223.7 96.7L225.5 91.9L227.2 86.9L228.9 81.7L230.7 76.4L232.4 71.1L234.1 65.9L235.8 61L237.6 56.3L239.3 52.1L241 48.3L242.7 45.1L244.5 42.5L246.2 40.5L247.9 39.3L249.6 38.7L251.4 38.9L253.1 39.8L254.8 41.5L256.5 43.8L258.3 46.7L260 50.2" fill="none" stroke="var(--move)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="156.4" y="24" fill="var(--arrow)" text-anchor="middle">Force</text>
+<text x="30" y="81.4" fill="var(--kaki)" text-anchor="end" font-size="11">1/<tspan font-style="italic">ω</tspan><tspan dy="-0.50em" font-size="75%">2</tspan></text>
+<text x="52.8" y="134" text-anchor="middle">1</text>
+</svg>
+
+## What is \(\delta(t-t_0)\)?
+- \(H'=\delta\): a jump of 1 → a spike of area 1
+- As a force: an **impulse**, a kick of total size 1, all at \(t_0\). \(m\,\delta\): size \(m\)
+!copy \(\int_a^bf(t)\,\delta(t-t_0)\,dt=f(t_0)\) if \(a\lt t_0\lt b\), 0 if \(t_0\notin[a,b]\)
+- With \(f=e^{-st}\): \(\mathcal L[\delta(t-t_0)]=e^{-st_0}\) for \(t_0\gt0\)
+- \(\int_0^\infty e^{-2t}\delta(t-3)\,dt=e^{-6}\), but \(\int_0^\infty t\,\delta(t+1)\,dt=0\): spike at \(-1\)
+
+## How does a system answer a kick?
+- **Impulse response**: at rest, then one unit kick at \(t_0\)
+\(y''+\omega^2y\) :: \(Y=\frac{e^{-st_0}}{s^2+\omega^2}\) → \(y=\frac1\omega\sin\left(\omega(t-t_0)\right)H(t-t_0)\)
+\(y''+3y'+2y\) :: \(Y=\frac{e^{-st_0}}{(s+1)(s+2)}\) → \(y=\left[e^{-(t-t_0)}-e^{-2(t-t_0)}\right]H(t-t_0)\)
+\(y'+2y\) :: \(Y=\frac{e^{-st_0}}{s+2}\) → \(y=e^{-2(t-t_0)}H(t-t_0)\)
+- 2nd order: position unchanged (\(\sin0=0\)), velocity jumps by 1 (\(\cos0=1\), a corner), then free motion
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="132" viewBox="0 0 400 132" role="img" aria-label="Response to a kick: a lasting oscillation without damping, one hump with damping" font-size="14" fill="var(--ink)">
+<path d="M14 62.7L180 62.7" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M186 62.7L179 65.7L179 59.7Z" fill="var(--ink)"/><path d="M14 100L14 12" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 6L17 13L11 13Z" fill="var(--ink)"/><text x="190" y="67.7"><tspan font-style="italic">t</tspan></text><path d="M14 62.7L50 62.7" fill="none" stroke="var(--move)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 62.7L50 24.4" fill="none" stroke="var(--arrow)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 17.4L53.4 25.4L46.6 25.4Z" fill="var(--arrow)"/><path d="M50 62.7L51 59L52.1 55.5L53.1 52L54.2 48.7L55.2 45.5L56.3 42.6L57.4 40L58.4 37.7L59.5 35.7L60.5 34.1L61.5 32.8L62.6 32L63.6 31.6L64.7 31.6L65.8 32.1L66.8 32.9L67.8 34.2L68.9 35.8L70 37.8L71 40.2L72 42.8L73.1 45.7L74.2 48.9L75.2 52.2L76.2 55.7L77.3 59.3L78.4 62.9L79.4 66.5L80.4 70.1L81.5 73.6L82.5 76.9L83.6 80L84.7 82.9L85.7 85.5L86.7 87.8L87.8 89.8L88.8 91.4L89.9 92.6L91 93.4L92 93.7L93 93.7L94.1 93.2L95.1 92.3L96.2 91.1L97.2 89.4L98.3 87.4L99.4 85L100.4 82.3L101.5 79.4L102.5 76.2L103.5 72.8L104.6 69.4L105.7 65.8L106.7 62.1L107.8 58.5L108.8 55L109.8 51.5L110.9 48.2L112 45.1L113 42.2L114 39.6L115.1 37.4L116.1 35.4L117.2 33.9L118.2 32.7L119.3 31.9L120.3 31.6L121.4 31.7L122.5 32.2L123.5 33.1L124.5 34.4L125.6 36.1L126.7 38.1L127.7 40.5L128.8 43.2L129.8 46.2L130.8 49.4L131.9 52.7L132.9 56.2L134 59.8L135.1 63.5L136.1 67.1L137.2 70.6L138.2 74.1L139.2 77.4L140.3 80.5L141.3 83.3L142.4 85.9L143.4 88.1L144.5 90L145.6 91.6L146.6 92.7L147.7 93.4L148.7 93.8L149.8 93.7L150.8 93.1L151.8 92.2L152.9 90.8L154 89.1L155 87L156.1 84.6L157.1 81.9L158.1 78.9L159.2 75.7L160.2 72.3L161.3 68.8L162.3 65.2L163.4 61.6L164.5 58L165.5 54.5L166.6 51L167.6 47.7L168.7 44.7L169.7 41.8L170.7 39.3L171.8 37.1L172.8 35.2L173.9 33.7L174.9 32.6L176 31.8" fill="none" stroke="var(--move)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="43" y="27.7" fill="var(--arrow)" text-anchor="end"><tspan font-style="italic">δ</tspan></text><text x="104" y="122" fill="var(--ink)" text-anchor="middle">Undamped</text>
+<g transform="translate(200,0)"><path d="M14 100L180 100" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M186 100L179 103L179 97Z" fill="var(--ink)"/><path d="M14 100L14 12" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 6L17 13L11 13Z" fill="var(--ink)"/><text x="190" y="105"><tspan font-style="italic">t</tspan></text><path d="M14 100L50 100" fill="none" stroke="var(--move)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 100L50 25.5" fill="none" stroke="var(--arrow)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 18.5L53.4 26.5L46.6 26.5Z" fill="var(--arrow)"/><path d="M50 100L51 86.4L52.1 75.1L53.1 65.7L54.2 58.1L55.2 51.9L56.3 47L57.4 43.3L58.4 40.5L59.5 38.5L60.5 37.2L61.5 36.5L62.6 36.4L63.6 36.6L64.7 37.2L65.8 38.1L66.8 39.3L67.8 40.6L68.9 42.1L70 43.7L71 45.4L72 47.2L73.1 49L74.2 50.9L75.2 52.7L76.2 54.6L77.3 56.4L78.4 58.2L79.4 60L80.4 61.7L81.5 63.5L82.5 65.1L83.6 66.7L84.7 68.3L85.7 69.8L86.7 71.2L87.8 72.6L88.8 74L89.9 75.3L91 76.5L92 77.7L93 78.8L94.1 79.9L95.1 81L96.2 82L97.2 82.9L98.3 83.8L99.4 84.6L100.4 85.5L101.5 86.2L102.5 87L103.5 87.7L104.6 88.3L105.7 89L106.7 89.6L107.8 90.1L108.8 90.7L109.8 91.2L110.9 91.7L112 92.1L113 92.5L114 93L115.1 93.3L116.1 93.7L117.2 94.1L118.2 94.4L119.3 94.7L120.3 95L121.4 95.3L122.5 95.5L123.5 95.8L124.5 96L125.6 96.2L126.7 96.5L127.7 96.6L128.8 96.8L129.8 97L130.8 97.2L131.9 97.3L132.9 97.5L134 97.6L135.1 97.8L136.1 97.9L137.2 98L138.2 98.1L139.2 98.2L140.3 98.3L141.3 98.4L142.4 98.5L143.4 98.6L144.5 98.7L145.6 98.7L146.6 98.8L147.7 98.9L148.7 98.9L149.8 99L150.8 99.1L151.8 99.1L152.9 99.2L154 99.2L155 99.3L156.1 99.3L157.1 99.3L158.1 99.4L159.2 99.4L160.2 99.4L161.3 99.5L162.3 99.5L163.4 99.5L164.5 99.6L165.5 99.6L166.6 99.6L167.6 99.6L168.7 99.7L169.7 99.7L170.7 99.7L171.8 99.7L172.8 99.7L173.9 99.7L174.9 99.8L176 99.8" fill="none" stroke="var(--move)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="43" y="37" fill="var(--arrow)" text-anchor="end"><tspan font-style="italic">δ</tspan></text><text x="104" y="122" fill="var(--ink)" text-anchor="middle">Damped</text></g>
+</svg>
+
+### Example: A kick that stops the motion
+- \(y''+y=\delta(t-\pi)\), \(y(0)=0\), \(y'(0)=1\) → \(y=\sin t+\sin(t-\pi)H(t-\pi)\)
+- \(\sin(t-\pi)=-\sin t\) → piecewise: \(\sin t\) before \(\pi\), 0 after
+- At \(\pi\): \(y=0\), \(y'=-1\), the kick adds 1 → at rest for good
+<svg xmlns="http://www.w3.org/2000/svg" width="275" height="112" viewBox="0 0 275 112" role="img" aria-label="A sine that stops at pi because of the kick" font-size="14" fill="var(--ink)">
+<path d="M26 51.8L244 51.8" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M250 51.8L243 54.8L243 48.7Z" fill="var(--ink)"/><path d="M26 82L26 12" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 6L29 13L23 13Z" fill="var(--ink)"/><text x="254" y="56.8"><tspan font-style="italic">t</tspan></text>
+<path d="M123.3 51.8L124.1 52.5L124.9 53.2L125.7 53.9L126.5 54.6L127.3 55.3L128.1 56.1L128.9 56.8L129.8 57.5L130.6 58.2L131.4 58.9L132.2 59.6L133 60.2L133.8 60.9L134.6 61.6L135.4 62.3L136.2 62.9L137.1 63.6L137.9 64.2L138.7 64.9L139.5 65.5L140.3 66.1L141.1 66.7L141.9 67.3L142.7 67.9L143.5 68.5L144.3 69.1L145.2 69.6L146 70.2L146.8 70.7L147.6 71.2L148.4 71.7L149.2 72.2L150 72.7L150.8 73.1L151.6 73.6L152.5 74L153.3 74.4L154.1 74.8L154.9 75.2L155.7 75.6L156.5 75.9L157.3 76.3L158.1 76.6L158.9 76.9L159.7 77.2L160.6 77.4L161.4 77.7L162.2 77.9L163 78.1L163.8 78.3L164.6 78.5L165.4 78.6L166.2 78.8L167 78.9L167.9 79L168.7 79.1L169.5 79.2L170.3 79.2L171.1 79.2L171.9 79.2L172.7 79.2L173.5 79.2L174.3 79.2L175.2 79.1L176 79L176.8 78.9L177.6 78.8L178.4 78.6L179.2 78.5L180 78.3L180.8 78.1L181.6 77.9L182.4 77.7L183.3 77.4L184.1 77.2L184.9 76.9L185.7 76.6L186.5 76.3L187.3 75.9L188.1 75.6L188.9 75.2L189.7 74.8L190.6 74.4L191.4 74L192.2 73.6L193 73.1L193.8 72.7L194.6 72.2L195.4 71.7L196.2 71.2L197 70.7L197.8 70.2L198.7 69.6L199.5 69.1L200.3 68.5L201.1 67.9L201.9 67.3L202.7 66.7L203.5 66.1L204.3 65.5L205.1 64.9L206 64.2L206.8 63.6L207.6 62.9L208.4 62.3L209.2 61.6L210 60.9L210.8 60.2L211.6 59.6L212.4 58.9L213.2 58.2L214.1 57.5L214.9 56.8L215.7 56.1L216.5 55.3L217.3 54.6L218.1 53.9L218.9 53.2L219.7 52.5L220.5 51.8" fill="none" stroke="var(--muted)" stroke-width="1.3" stroke-dasharray="4 3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M26 51.8L26.8 51L27.6 50.3L28.4 49.6L29.2 48.9L30.1 48.2L30.9 47.4L31.7 46.7L32.5 46L33.3 45.3L34.1 44.6L34.9 43.9L35.7 43.3L36.5 42.6L37.3 41.9L38.2 41.2L39 40.6L39.8 39.9L40.6 39.3L41.4 38.6L42.2 38L43 37.4L43.8 36.8L44.6 36.2L45.5 35.6L46.3 35L47.1 34.4L47.9 33.9L48.7 33.3L49.5 32.8L50.3 32.3L51.1 31.8L51.9 31.3L52.8 30.8L53.6 30.4L54.4 29.9L55.2 29.5L56 29.1L56.8 28.7L57.6 28.3L58.4 27.9L59.2 27.6L60 27.2L60.9 26.9L61.7 26.6L62.5 26.3L63.3 26.1L64.1 25.8L64.9 25.6L65.7 25.4L66.5 25.2L67.3 25L68.2 24.9L69 24.7L69.8 24.6L70.6 24.5L71.4 24.4L72.2 24.3L73 24.3L73.8 24.3L74.6 24.3L75.4 24.3L76.3 24.3L77.1 24.3L77.9 24.4L78.7 24.5L79.5 24.6L80.3 24.7L81.1 24.9L81.9 25L82.7 25.2L83.6 25.4L84.4 25.6L85.2 25.8L86 26.1L86.8 26.3L87.6 26.6L88.4 26.9L89.2 27.2L90 27.6L90.8 27.9L91.7 28.3L92.5 28.7L93.3 29.1L94.1 29.5L94.9 29.9L95.7 30.4L96.5 30.8L97.3 31.3L98.1 31.8L99 32.3L99.8 32.8L100.6 33.3L101.4 33.9L102.2 34.4L103 35L103.8 35.6L104.6 36.2L105.4 36.8L106.2 37.4L107.1 38L107.9 38.6L108.7 39.3L109.5 39.9L110.3 40.6L111.1 41.2L111.9 41.9L112.7 42.6L113.5 43.3L114.4 43.9L115.2 44.6L116 45.3L116.8 46L117.6 46.7L118.4 47.4L119.2 48.2L120 48.9L120.8 49.6L121.7 50.3L122.5 51L123.3 51.7" fill="none" stroke="var(--move)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M123.3 51.8L235.1 51.8" fill="none" stroke="var(--move)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M123.3 51.8L123.3 24.4" fill="none" stroke="var(--arrow)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M123.3 17.4L126.7 25.4L119.8 25.4Z" fill="var(--arrow)"/>
+<text x="131.3" y="29.8" fill="var(--arrow)">Kick +1</text>
+<text x="115.3" y="66.9" text-anchor="middle"><tspan font-style="italic">π</tspan></text>
+<text x="193.3" y="106" fill="var(--muted)" text-anchor="middle">Without kick</text>
+</svg>
+
+## What jumps, what stays continuous?
+!copy
+| Force | Jumps | Continuous |
+| --- | --- | --- |
+| Step, 2nd order | \(y''\) | \(y\), \(y'\) |
+| Step, 1st order | \(y'\) | \(y\) |
+| Impulse, 2nd order | \(y'\) by 1 | \(y\) |
+| Impulse, 1st order | \(y\) by 1 | – |
+- Kick of size \(m\) → jump by \(m\)
+### Example: \(y''+3y'+2y=H(t-1)\), from rest
+- \(\frac1{s(s+1)(s+2)}=\frac{1/2}s-\frac1{s+1}+\frac{1/2}{s+2}\) → \(y=\left[\frac12-e^{-(t-1)}+\frac12e^{-2(t-1)}\right]H(t-1)\)
+- Check: at \(t=1\) bracket and slope are 0. Later \(y\to\frac12\), where \(2y=1\)
+
+## And any other force?
+!eq \(f(t)=\int_{-\infty}^\infty f(s)\,\delta(t-s)\,ds\)
+- Sifting: spike at \(s=t\). So \(f\) = kicks at every time \(s\), strength \(f(s)\). Linear → add the responses (section 4)
+
+## Don't mix up
+- Without \(H(t-T)\) the system would move before the force comes. The lecture notes leave it out
+- \(\mathcal L[t\,H(t-3)]\) is not \(e^{-3s}/s^2\)
+- Initial values not 0 → their own terms, without \(H\)
+
+!sum A factor \(e^{-sT}\) is a delay. A step bends the motion smoothly, a kick makes the velocity jump.
+
+# Green's functions | Lecture 25 · 格林函数
+
+## What does a periodic \(f\) transform into?
+1. Shift by one period \(2\pi\): \(f\) stays the same, the shift rule gives a factor → \(\hat f(s)=e^{2\pi is}\hat f(s)\)
+2. So \(\hat f=0\), unless \(e^{2\pi is}=1\): \(s=n\), a whole number
+3. There, infinitely many periods add \(2\pi c_n\) each → spike (\(c_n\): complex Fourier coefficients)
+<svg xmlns="http://www.w3.org/2000/svg" width="272" height="104" viewBox="0 0 272 104" role="img" aria-label="Spikes at the whole numbers" font-size="14" fill="var(--ink)">
+<path d="M14 78L246 78" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="256" y="82" fill="var(--ink)"><tspan font-style="italic">s</tspan></text>
+<path d="M28 78L28 71" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 64L31.4 72L24.6 72Z" fill="var(--move)"/>
+<text x="28" y="95" text-anchor="middle">−3</text>
+<path d="M62 78L62 61" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M62 54L65.4 62L58.6 62Z" fill="var(--move)"/>
+<text x="62" y="95" text-anchor="middle">−2</text>
+<path d="M96 78L96 45" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M96 38L99.4 46L92.6 46Z" fill="var(--move)"/>
+<text x="96" y="95" text-anchor="middle">−1</text>
+<path d="M130 78L130 31" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M130 24L133.4 32L126.6 32Z" fill="var(--move)"/>
+<text x="130" y="95" text-anchor="middle">0</text>
+<path d="M164 78L164 45" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M164 38L167.4 46L160.6 46Z" fill="var(--move)"/>
+<text x="164" y="95" text-anchor="middle">1</text>
+<path d="M198 78L198 61" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M198 54L201.4 62L194.6 62Z" fill="var(--move)"/>
+<text x="198" y="95" text-anchor="middle">2</text>
+<path d="M232 78L232 71" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M232 64L235.4 72L228.6 72Z" fill="var(--move)"/>
+<text x="232" y="95" text-anchor="middle">3</text>
+<text x="172" y="30" fill="var(--move)">2<tspan font-style="italic">πc</tspan><tspan dy="0.28em" font-size="75%">n</tspan></text>
+</svg>
+
+!eq \(\hat f(s)=\sum_{n=-\infty}^\infty2\pi c_n\,\delta(s-n)\)
+- From \(\widehat{e^{iax}}=2\pi\delta(s-a)\): \(\widehat{\cos x}=\pi\delta(s-1)+\pi\delta(s+1)\), \(\widehat{\sin x}=-i\pi\delta(s-1)+i\pi\delta(s+1)\)
+- So Fourier series = Fourier transform of a periodic function
+
+## What is a Green's function?
+- Write the ODE as \(L(y)=f\), with \(D=\frac d{dt}\): \(y''+3y'+2y\) has \(L=D^2+3D+2\)
+!copy **Green's function** \(G(t,s)\): solves \(L(y)=\delta(t-s)\) with \(y(0)=y'(0)=0\)
+- In words: impulse response at time \(t\) to a kick at time \(s\)
+
+## Why does it solve every force?
+1. \(G(t,s)\) solves \(L(y)=\delta(t-s)\)
+2. \(L\) linear → \(G(t,s)f(s)\) solves \(L(y)=f(s)\,\delta(t-s)\)
+3. Add up over all \(s\): right side is \(\int f(s)\,\delta(t-s)\,ds=f(t)\)
+!copy From rest: \(y_p(t)=\int_0^tG(t,s)\,f(s)\,ds\)
+- Ends at \(t\): later kicks have no effect yet, \(H(t-s)=0\) (lecture notes: up to \(\infty\), without \(H\))
+- Drawn: \(f=1\) on \([0,2]\) as 4 kicks of 0.5. More and smaller kicks → exact solution
+<svg xmlns="http://www.w3.org/2000/svg" width="310" height="136" viewBox="0 0 310 136" role="img" aria-label="Four kicks, their four responses and the sum" font-size="14" fill="var(--ink)">
+<path d="M28 68L282 68" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M288 68L281 71L281 65Z" fill="var(--ink)"/><path d="M28 122L28 10" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 4L31 11L25 11Z" fill="var(--ink)"/><text x="292" y="73"><tspan font-style="italic">t</tspan></text>
+<path d="M33.2 68L35.2 66.6L37.3 65.2L39.3 63.9L41.4 62.6L43.4 61.3L45.4 60.1L47.5 59L49.5 58L51.6 57L53.6 56.2L55.6 55.5L57.7 54.9L59.7 54.4L61.8 54.1L63.8 53.9L65.8 53.8L67.9 53.9L69.9 54L72 54.4L74 54.8L76 55.4L78.1 56.1L80.1 57L82.2 57.9L84.2 58.9L86.2 60L88.3 61.2L90.3 62.5L92.4 63.8L94.4 65.1L96.4 66.5L98.5 67.9L100.5 69.3L102.6 70.6L104.6 72L106.6 73.3L108.7 74.6L110.7 75.8L112.8 76.9L114.8 77.9L116.8 78.9L118.9 79.7L120.9 80.5L123 81.1L125 81.5L127 81.9L129.1 82.1L131.1 82.2L133.2 82.2L135.2 82L137.2 81.7L139.3 81.2L141.3 80.6L143.4 79.9L145.4 79.1L147.4 78.2L149.5 77.2L151.5 76.1L153.6 74.9L155.6 73.6L157.6 72.3L159.7 71L161.7 69.6L163.8 68.2L165.8 66.8L167.8 65.5L169.9 64.1L171.9 62.8L174 61.5L176 60.3L178 59.2L180.1 58.1L182.1 57.2L184.2 56.3L186.2 55.6L188.2 55L190.3 54.5L192.3 54.1L194.4 53.9L196.4 53.8L198.4 53.8L200.5 54L202.5 54.3L204.6 54.8L206.6 55.3L208.6 56L210.7 56.8L212.7 57.7L214.8 58.7L216.8 59.8L218.8 61L220.9 62.3L222.9 63.5L225 64.9L227 66.3L229 67.6L231.1 69L233.1 70.4L235.2 71.8L237.2 73.1L239.2 74.4L241.3 75.6L243.3 76.7L245.4 77.8L247.4 78.7L249.4 79.6L251.5 80.3L253.5 81L255.6 81.5L257.6 81.9L259.6 82.1L261.7 82.2L263.7 82.2L265.8 82L267.8 81.7L269.8 81.3L271.9 80.7L273.9 80.1L276 79.3L278 78.4" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M43.6 68L45.6 66.7L47.5 65.4L49.5 64.1L51.4 62.8L53.4 61.6L55.3 60.4L57.3 59.3L59.2 58.3L61.2 57.4L63.2 56.5L65.1 55.8L67.1 55.2L69 54.7L71 54.3L72.9 54L74.9 53.8L76.8 53.8L78.8 53.9L80.7 54.1L82.7 54.4L84.6 54.9L86.6 55.5L88.5 56.2L90.5 56.9L92.5 57.8L94.4 58.8L96.4 59.9L98.3 61L100.3 62.2L102.2 63.4L104.2 64.7L106.1 66L108.1 67.3L110 68.7L112 70L113.9 71.3L115.9 72.6L117.8 73.8L119.8 75L121.8 76.1L123.7 77.2L125.7 78.2L127.6 79L129.6 79.8L131.5 80.5L133.5 81.1L135.4 81.5L137.4 81.9L139.3 82.1L141.3 82.2L143.2 82.2L145.2 82L147.1 81.7L149.1 81.3L151 80.8L153 80.2L155 79.5L156.9 78.6L158.9 77.7L160.8 76.7L162.8 75.6L164.7 74.4L166.7 73.2L168.6 72L170.6 70.7L172.5 69.4L174.5 68L176.4 66.7L178.4 65.4L180.3 64.1L182.3 62.8L184.2 61.6L186.2 60.4L188.2 59.4L190.1 58.3L192.1 57.4L194 56.6L196 55.8L197.9 55.2L199.9 54.7L201.8 54.3L203.8 54L205.7 53.8L207.7 53.8L209.6 53.9L211.6 54.1L213.5 54.4L215.5 54.9L217.5 55.5L219.4 56.1L221.4 56.9L223.3 57.8L225.3 58.8L227.2 59.8L229.2 61L231.1 62.1L233.1 63.4L235 64.7L237 66L238.9 67.3L240.9 68.6L242.8 70L244.8 71.3L246.8 72.5L248.7 73.8L250.7 75L252.6 76.1L254.6 77.2L256.5 78.1L258.5 79L260.4 79.8L262.4 80.5L264.3 81.1L266.3 81.5L268.2 81.9L270.2 82.1L272.1 82.2L274.1 82.2L276 82L278 81.8" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M54 68L55.9 66.7L57.8 65.5L59.6 64.2L61.5 63L63.4 61.8L65.2 60.7L67.1 59.7L69 58.7L70.8 57.7L72.7 56.9L74.6 56.2L76.4 55.5L78.3 54.9L80.2 54.5L82 54.2L83.9 53.9L85.8 53.8L87.6 53.8L89.5 53.9L91.4 54.1L93.2 54.5L95.1 54.9L97 55.5L98.8 56.1L100.7 56.9L102.6 57.7L104.4 58.6L106.3 59.6L108.2 60.6L110 61.8L111.9 62.9L113.8 64.1L115.6 65.4L117.5 66.6L119.4 67.9L121.2 69.2L123.1 70.4L125 71.7L126.8 72.9L128.7 74.1L130.6 75.2L132.4 76.3L134.3 77.3L136.2 78.2L138 79L139.9 79.8L141.8 80.5L143.6 81L145.5 81.5L147.4 81.8L149.2 82.1L151.1 82.2L153 82.2L154.8 82.1L156.7 81.9L158.6 81.6L160.4 81.1L162.3 80.6L164.2 79.9L166 79.2L167.9 78.4L169.8 77.5L171.6 76.5L173.5 75.4L175.4 74.3L177.2 73.1L179.1 71.9L181 70.7L182.8 69.4L184.7 68.2L186.6 66.9L188.4 65.6L190.3 64.4L192.1 63.2L194 62L195.9 60.9L197.7 59.8L199.6 58.8L201.5 57.9L203.3 57L205.2 56.3L207.1 55.6L208.9 55L210.8 54.6L212.7 54.2L214.5 53.9L216.4 53.8L218.3 53.8L220.1 53.9L222 54.1L223.9 54.4L225.7 54.8L227.6 55.4L229.5 56L231.3 56.7L233.2 57.6L235.1 58.5L236.9 59.4L238.8 60.5L240.7 61.6L242.5 62.8L244.4 64L246.3 65.2L248.1 66.5L250 67.7L251.9 69L253.7 70.3L255.6 71.5L257.5 72.7L259.3 73.9L261.2 75L263.1 76.1L264.9 77.1L266.8 78.1L268.7 78.9L270.5 79.7L272.4 80.4L274.3 80.9L276.1 81.4L278 81.8" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M64.5 68L66.2 66.8L68 65.6L69.8 64.4L71.6 63.2L73.4 62.1L75.1 61L76.9 60L78.7 59L80.5 58.1L82.3 57.3L84 56.5L85.8 55.9L87.6 55.3L89.4 54.8L91.2 54.4L92.9 54.1L94.7 53.9L96.5 53.8L98.3 53.8L100 53.9L101.8 54.1L103.6 54.5L105.4 54.9L107.2 55.4L108.9 56L110.7 56.7L112.5 57.5L114.3 58.3L116.1 59.2L117.8 60.2L119.6 61.3L121.4 62.4L123.2 63.5L125 64.7L126.7 65.8L128.5 67.1L130.3 68.3L132.1 69.5L133.9 70.7L135.6 71.9L137.4 73L139.2 74.1L141 75.2L142.8 76.2L144.5 77.2L146.3 78.1L148.1 78.9L149.9 79.6L151.7 80.3L153.4 80.8L155.2 81.3L157 81.7L158.8 82L160.6 82.1L162.3 82.2L164.1 82.2L165.9 82L167.7 81.8L169.4 81.5L171.2 81L173 80.5L174.8 79.9L176.6 79.1L178.3 78.4L180.1 77.5L181.9 76.6L183.7 75.6L185.5 74.5L187.2 73.4L189 72.3L190.8 71.1L192.6 69.9L194.4 68.7L196.1 67.5L197.9 66.3L199.7 65.1L201.5 63.9L203.3 62.7L205 61.6L206.8 60.6L208.6 59.6L210.4 58.6L212.2 57.7L213.9 56.9L215.7 56.2L217.5 55.6L219.3 55L221.1 54.6L222.8 54.2L224.6 54L226.4 53.8L228.2 53.8L230 53.8L231.7 54L233.5 54.3L235.3 54.6L237.1 55.1L238.9 55.6L240.6 56.3L242.4 57L244.2 57.8L246 58.7L247.7 59.7L249.5 60.7L251.3 61.7L253.1 62.9L254.9 64L256.6 65.2L258.4 66.4L260.2 67.6L262 68.8L263.8 70L265.5 71.2L267.3 72.4L269.1 73.5L270.9 74.6L272.7 75.7L274.4 76.6L276.2 77.6L278 78.4" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M28 68L30.1 68L32.2 68L34.2 67.3L36.3 65.9L38.4 64.5L40.5 63.1L42.6 61.8L44.7 59.9L46.8 57.3L48.8 54.8L50.9 52.5L53 50.3L55.1 47.5L57.2 44.3L59.2 41.3L61.3 38.6L63.4 36.2L65.5 33.3L67.6 30.1L69.7 27.3L71.8 24.9L73.8 23L75.9 21.4L78 20.4L80.1 19.8L82.2 19.7L84.2 20.1L86.3 20.9L88.4 22.3L90.5 24.1L92.6 26.3L94.7 28.9L96.7 32L98.8 35.4L100.9 39.1L103 43.1L105.1 47.3L107.2 51.8L109.2 56.4L111.3 61.2L113.4 66L115.5 70.8L117.6 75.6L119.7 80.4L121.8 85L123.8 89.4L125.9 93.6L128 97.6L130.1 101.2L132.2 104.6L134.2 107.5L136.3 110.1L138.4 112.3L140.5 114L142.6 115.2L144.7 116L146.8 116.3L148.8 116.1L150.9 115.5L153 114.3L155.1 112.7L157.2 110.7L159.2 108.2L161.3 105.3L163.4 102.1L165.5 98.5L167.6 94.6L169.7 90.5L171.8 86.1L173.8 81.5L175.9 76.8L178 72L180.1 67.2L182.2 62.4L184.2 57.6L186.3 52.9L188.4 48.4L190.5 44.1L192.6 40L194.7 36.2L196.7 32.8L198.8 29.6L200.9 26.9L203 24.6L205.1 22.7L207.2 21.2L209.2 20.2L211.3 19.7L213.4 19.7L215.5 20.2L217.6 21.1L219.7 22.5L221.8 24.4L223.8 26.7L225.9 29.4L228 32.5L230.1 36L232.2 39.7L234.3 43.8L236.3 48.1L238.4 52.6L240.5 57.2L242.6 62L244.7 66.8L246.8 71.6L248.8 76.4L250.9 81.1L253 85.7L255.1 90.1L257.2 94.3L259.2 98.2L261.3 101.8L263.4 105.1L265.5 108L267.6 110.5L269.7 112.6L271.8 114.2L273.8 115.4L275.9 116.1L278 116.3" fill="none" stroke="var(--move)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M33.2 68L33.2 46.6" fill="none" stroke="var(--arrow)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M33.2 39.6L36.6 47.6L29.8 47.6Z" fill="var(--arrow)"/>
+<path d="M43.6 68L43.6 46.6" fill="none" stroke="var(--arrow)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M43.6 39.6L47.1 47.6L40.2 47.6Z" fill="var(--arrow)"/>
+<path d="M54 68L54 46.6" fill="none" stroke="var(--arrow)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M54 39.6L57.5 47.6L50.6 47.6Z" fill="var(--arrow)"/>
+<path d="M64.5 68L64.5 46.6" fill="none" stroke="var(--arrow)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M64.5 39.6L67.9 47.6L61 47.6Z" fill="var(--arrow)"/>
+<text x="103" y="22.5" fill="var(--move)">Sum</text>
+<text x="35" y="12.6" fill="var(--arrow)">4 kicks</text>
+<text x="144.7" y="112.1" fill="var(--muted)" text-anchor="middle"></text>
+</svg>
+
+## How do I find \(G\)?
+1. Constant coefficients → same curve, only delayed: \(G(t,s)=g(t-s)\) for \(t\gt s\)
+2. \(g\): kick at 0, so \(p(s)Y=1\) with the characteristic polynomial \(p\) → \(\mathcal L[g]=\frac1{p(s)}\)
+3. \(y_p\) is then a **convolution**
+!copy \(y_p=(g*f)(t)=\int_0^tg(t-s)f(s)\,ds,\quad\mathcal L[g*f]=\mathcal L[g]\,\mathcal L[f]\)
+- Fits Laplace: from rest \(p(s)Y=F\), so \(Y=\frac1{p(s)}F\)
+| \(L\) | \(g(t)\) |
+| --- | --- |
+| \(D-a\) | \(e^{at}\) |
+| \((D-a)^2\) | \(t\,e^{at}\) |
+| \(D^2+\omega^2\) | \(\frac1\omega\sin\omega t\) |
+| \(D^2-\omega^2\) | \(\frac1\omega\sinh\omega t\) |
+| \(D^2+3D+2\) | \(e^{-t}-e^{-2t}\) |
+- 2nd order, any coefficients: variation of parameters has the form \(\int(\cdots)f(s)\,ds\). The bracket is \(G\), for \(t\gt s\):
+!eq \(G=\frac{y_1(s)\,y_2(t)-y_1(t)\,y_2(s)}{W(s)}\)
+- \(y_1,y_2\): homogeneous solutions. Wronskian \(W=y_1y_2'-y_2y_1'\)
+- \(\cos\omega t\), \(\sin\omega t\): \(W=\omega\) → \(\frac1\omega\sin\left(\omega(t-s)\right)\), as with Laplace
+
+## How do I solve an ODE with it?
+1. Find \(g\), write \(y=\int_0^tg(t-s)f(s)\,ds\)
+2. Pull factors with only \(t\) out, integrate over \(s\)
+3. Check with \(\mathcal L\): product of the transforms. \(1*1=t\), as \(\frac1s\cdot\frac1s=\frac1{s^2}\)
+- \(\frac d{ds}\cos(t-s)=\sin(t-s)\), no minus. So by parts \(\int_0^t\sin(t-s)\,s\,ds=t-\sin t\), which solves \(y''+y=t\)
+### Example: \(y''+3y'+2y=e^{-t}\), from rest
+- Convolve with \(g=e^{-t}-e^{-2t}\): \[\begin{aligned}y&=\int_0^t\left[e^{-(t-s)}-e^{-2(t-s)}\right]e^{-s}\,ds\\&=e^{-t}\int_0^tds-e^{-2t}\int_0^te^s\,ds\\&=t\,e^{-t}-e^{-t}+e^{-2t}\end{aligned}\]
+- \(t\,e^{-t}\) appears: the force matches a homogeneous solution
+### Example: A force that ends
+- Force 1 on \([0,2]\), then 0 → integrate only to \(\min(t,2)\)
+- \(y''+y=f\), \(g=\sin t\), from rest: \[y=\begin{cases}1-\cos t&t\le2\\\cos(t-2)-\cos t&t\ge2\end{cases}\]
+- Afterwards free: \(2\sin1\,\sin(t-1)\), amplitude 1.68
+---
+- Not from rest? Linear → homogeneous solution carries the initial values, the integral carries the force
+- \(y''+\omega^2y=f\), \(y(0)=a\), \(y'(0)=b\):
+!eq \(y=a\cos\omega t+\frac b\omega\sin\omega t+\frac1\omega\int_0^t\sin\left(\omega(t-s)\right)f(s)\,ds\)
+
+## Does it work for PDEs?
+- Yes. **Fundamental solution**: start from \(\delta\), then add up
+Heat :: \(\displaystyle G(x,t)=\frac1{\sqrt{4\pi\alpha^2t}}\,e^{-x^2/4\alpha^2t}\) for \(u_t=\alpha^2u_{xx}\), \(\alpha^2\): diffusivity
+Start \(u(x,0)=f(x)\) :: \(\displaystyle u=\int_{-\infty}^\infty G(x-s,t)\,f(s)\,ds\)
+Wave, \(u_t=0\) at first :: \(\frac12\left[\delta(x-vt)+\delta(x+vt)\right]\), \(v\): wave speed (d'Alembert)
+Laplace's equation :: Poisson kernel
+- \(G\) of heat has area 1 → uniform start \(f=1\) stays \(u=1\)
+<svg xmlns="http://www.w3.org/2000/svg" width="310" height="112" viewBox="0 0 310 112" role="img" aria-label="A spike of heat spreads into a bell; a spike of a wave splits into two halves that run apart" font-size="14" fill="var(--ink)">
+<path d="M8 74L140 74" fill="none" stroke="var(--ink)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M74 74L74 19" fill="none" stroke="var(--arrow)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M74 12L77.4 20L70.6 20Z" fill="var(--arrow)"/>
+<path d="M20.0,74.0 L22.0,74.0 L24.0,74.0 L26.0,74.0 L28.0,74.0 L30.0,74.0 L32.0,74.0 L34.0,74.0 L36.0,74.0 L38.0,74.0 L40.0,74.0 L42.0,74.0 L44.0,74.0 L46.0,73.9 L48.0,73.9 L50.0,73.7 L52.0,73.3 L54.0,72.5 L56.0,71.3 L58.0,69.2 L60.0,66.1 L62.0,61.8 L64.0,56.5 L66.0,50.4 L68.0,44.3 L70.0,39.0 L72.0,35.3 L74.0,34.0 L76.0,35.3 L78.0,39.0 L80.0,44.3 L82.0,50.4 L84.0,56.5 L86.0,61.8 L88.0,66.1 L90.0,69.2 L92.0,71.3 L94.0,72.5 L96.0,73.3 L98.0,73.7 L100.0,73.9 L102.0,73.9 L104.0,74.0 L106.0,74.0 L108.0,74.0 L110.0,74.0 L112.0,74.0 L114.0,74.0 L116.0,74.0 L118.0,74.0 L120.0,74.0 L122.0,74.0 L124.0,74.0 L126.0,74.0 L128.0,74.0" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M20.0,73.7 L22.0,73.7 L24.0,73.5 L26.0,73.4 L28.0,73.2 L30.0,72.9 L32.0,72.6 L34.0,72.2 L36.0,71.8 L38.0,71.2 L40.0,70.6 L42.0,69.8 L44.0,69.0 L46.0,68.0 L48.0,67.0 L50.0,65.9 L52.0,64.7 L54.0,63.5 L56.0,62.2 L58.0,61.0 L60.0,59.8 L62.0,58.6 L64.0,57.6 L66.0,56.7 L68.0,56.0 L70.0,55.4 L72.0,55.1 L74.0,55.0 L76.0,55.1 L78.0,55.4 L80.0,56.0 L82.0,56.7 L84.0,57.6 L86.0,58.6 L88.0,59.8 L90.0,61.0 L92.0,62.2 L94.0,63.5 L96.0,64.7 L98.0,65.9 L100.0,67.0 L102.0,68.0 L104.0,69.0 L106.0,69.8 L108.0,70.6 L110.0,71.2 L112.0,71.8 L114.0,72.2 L116.0,72.6 L118.0,72.9 L120.0,73.2 L122.0,73.4 L124.0,73.5 L126.0,73.7 L128.0,73.7" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="74" y="98" text-anchor="middle">Heat: spreads</text>
+<path d="M166 74L302 74" fill="none" stroke="var(--ink)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M234 74L234 19" fill="none" stroke="var(--arrow)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M234 12L237.4 20L230.6 20Z" fill="var(--arrow)"/>
+<path d="M196 74L196 50" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M196 43L199.4 51L192.6 51Z" fill="var(--move)"/>
+<path d="M272 74L272 50" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M272 43L275.4 51L268.6 51Z" fill="var(--move)"/>
+<path d="M190 60L179 60" fill="none" stroke="var(--move)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M172 60L180 56.6L180 63.4Z" fill="var(--move)"/>
+<path d="M278 60L289 60" fill="none" stroke="var(--move)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M296 60L288 63.4L288 56.6Z" fill="var(--move)"/>
+<text x="234" y="98" text-anchor="middle">Wave: splits</text>
+</svg>
+
+## What is \(G\) in linear algebra?
+- \(A\mathbf x=\mathbf b\) → \(x_i=\sum_j(A^{-1})_{ij}\,b_j\). In the same way \(L(y)=f\) → \(y(t)=\int G(t,s)f(s)\,ds\)
+- So \(L^{-1}\) is an integral, \(G(t,s)\) its entry in row \(t\), column \(s\)
+
+## Don't mix up
+- In \(G(t,s)\), \(s\) is the time of the kick, not the Laplace variable
+- \(t-s\) goes into one factor only: \(g(t-s)f(s)\) or \(g(s)f(t-s)\)
+- This convolution runs from 0 to \(t\), the Fourier one from \(-\infty\) to \(\infty\)
+
+!sum Know the response to one kick, add it up over the force, and you have every solution.
+</script></main></div>
+</body>
+</html>
