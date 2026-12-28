@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en" data-seal="计">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comp Chem, Unit 10: Molecules Together and in Solution (notebook)</title>
+<script src="../../assets/theme.js"></script>
+<link rel="stylesheet" href="../../assets/note.css">
+<script src="../../assets/note.js" defer></script>
+</head>
+<body>
+<div class="shell"><main><script type="text/note">
+---
+title: Unit 10: Molecules Together and in Solution
+kicker: Comp Chem · Notebook · Unit 10
+lead: Four forces hold molecules together, and dispersion must always be added. A continuum replaces the solvent, except where single solvent molecules take part. Ions are the hard case: calculate them against a relative.
+---
+
+# Four forces between molecules | and how large each one is
+
+## What are the four forces?
+Electrostatics :: Fixed clouds and nuclei attract or repel: positive H looks for negative O
+Exchange repulsion :: Clouds overlap, electrons of equal spin get in each other's way. Gives molecules their size
+Induction :: Field of one shifts the electrons of the other → dipole, attraction, a little charge transfer
+Dispersion :: Chance dipoles that induce each other (Unit 6)
+- **SAPT** (symmetry-adapted perturbation theory) calculates them one by one
+
+## Which force holds which pair?
+| kcal/mol | Electrostatics | Repulsion | Induction | Dispersion | Sum |
+|---|---|---|---|---|---|
+| Water | −8.8 | +7.1 | −2.1 | −1.3 | −5.1 |
+| Ammonia | −5.2 | +4.4 | −0.8 | −1.2 | −2.8 |
+| Formic acid | −33.5 | +36.0 | −16.7 | −6.2 | −20.4 |
+| Benzene and water | −3.2 | +3.1 | −0.9 | −2.1 | −3.1 |
+| Methane | −0.1 | +0.5 | 0.0 | −0.5 | −0.2 |
+| Benzene, stacked | −2.9 | +9.2 | −1.0 | −8.1 | −2.8 |
+- Hydrogen bond: electrostatics largest, repulsion takes most of it away, dispersion still a quarter of the sum
+- Methane: only dispersion is left. Stack: dispersion almost 3 × electrostatics
+- SAPT0, the simplest version: sums right to 0.4, except formic acid (accurate −18.8)
+
+## How far does each reach?
+!copy
+| Between | Falls off as | At 5 Å in vacuum (kcal/mol) |
+|---|---|---|
+| Ion, ion | \(1/R\) | 66 |
+| Ion, dipole | \(1/R^2\) | 5 (water) |
+| Dipole, dipole | \(1/R^3\) | 0.8 (two waters in line) |
+| Dispersion | \(1/R^6\) | Some tenths |
+| Exchange repulsion | Exponential | 0 |
+!copy \(\displaystyle E=\frac{332\,q_1q_2}{\varepsilon R}\) kcal/mol, \(R\) in Å
+### Example: {Na+} and {Cl-} at 2.8 Å
+- Vacuum −119, more than a C–H bond. Toluene (\(\varepsilon=2.4\)) −49, water (78.4) −1.5
+- So salts dissolve in water and stay paired in toluene. Ask first: which solvent, counterion attached or free?
+- In water the energy falls to \(RT\) at 7.2 Å (Bjerrum length). Farther out heat wins
+
+## What is cooperativity?
+- **Cooperativity**: three waters in a chain bind more than three separate pairs. The first hydrogen bond makes the middle one more polar → the second is stronger
+- Liquid water: + 15–20%. Fixed charges of a force field cannot show it
+
+## Don't mix up
+- Hydrogen bond ≠ only plus and minus: electrostatics + repulsion give a third of it for water, induction and dispersion the rest
+- Benzene rings stack by dispersion. Overlap of π clouds is repulsion
+- Only the sum can be measured. The four parts are a way of thinking
+- Ion + molecule in the gas phase says little about water: there the ion first gives up its water shell
+
+!sum Charges reach far, dispersion is everywhere, and repulsion gives the size.
+
+# Hydrogen bonds and stacks | how well DFT does
+
+## How well does DFT do?
+- S22: 22 pairs with coupled cluster values. From the lab, in kcal/mol:
+| | Accurate | HF | B3LYP | B3LYP-D4 | PBE-D4 |
+|---|---|---|---|---|---|
+| Water, 1 bond | −5.0 | −4.3 | −5.5 | −6.1 | −6.4 |
+| Formic acid, 2 bonds | −18.8 | −15.4 | −17.9 | −20.3 | −20.3 |
+| Benzene, T-shaped | −2.7 | 1.3 | 0.7 | −2.9 | −2.9 |
+| Benzene, stacked | −2.6 | 5.1 | 3.4 | −3.5 | −3.2 |
+| Methane | −0.5 | 0.3 | 0.3 | −0.5 | −0.7 |
+| Mean error, nine pairs | | 2.7 | 1.9 | 0.6 | 0.7 |
+1. Without dispersion only hydrogen bonds hold, all other pairs repel
+2. With D4 every sign is right. Functional hardly matters: r2SCAN 0.5, PBE0 0.6
+3. The rest is the basis set: close molecules borrow functions (Unit 4) → hydrogen bonds 0.5–1.9 too strong. Dispersion pairs only 0.3 off, the stack up to 0.9
+- Benzene crystal without dispersion: would not exist. Really it melts at 5.5 °C
+
+## What do I use?
+!copy
+| For | Take |
+|---|---|
+| Functional | With dispersion: ωB97M-V. r2SCAN-3c is nearly as good, very fast |
+| Basis set | Triple-ζ with diffuse or many polarization functions, or counterpoise |
+| Reference | Coupled cluster at the limit. Not MP2: stacked rings almost twice too strong |
+
+## Which shape is best?
+- Flat surfaces: stacked and T-shaped benzene only 0.1 kcal/mol apart, change into each other all the time
+- Never one start: 5–10 positions, or CREST with `--nci`
+<svg xmlns="http://www.w3.org/2000/svg" width="250" height="116" viewBox="0 0 250 116" role="img" aria-label="Two shapes of the benzene dimer: two parallel rings shifted against each other, and one ring standing on the other like a T" font-size="14" fill="var(--ink)">
+<path d="M14 72L33 63L71 63L90 72L71 81L33 81Z" fill="none" stroke="var(--move)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M26.9 72.0 L39.5 66.4 L64.5 66.4 L77.1 72.0 L64.5 77.6 L39.5 77.6 Z" fill="none" stroke="var(--move)" stroke-width="1" stroke-dasharray="3 3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M38 32L57 23L95 23L114 32L95 41L57 41Z" fill="none" stroke="var(--arrow)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M50.9 32.0 L63.5 26.4 L88.5 26.4 L101.1 32.0 L88.5 37.6 L63.5 37.6 Z" fill="none" stroke="var(--arrow)" stroke-width="1" stroke-dasharray="3 3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M58 62L70 42" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M148 82L167 73L205 73L224 82L205 91L167 91Z" fill="none" stroke="var(--move)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M160.9 82.0 L173.5 76.4 L198.5 76.4 L211.1 82.0 L198.5 87.6 L173.5 87.6 Z" fill="none" stroke="var(--move)" stroke-width="1" stroke-dasharray="3 3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M186 10L195 24L195 52L186 66L177 52L177 24Z" fill="none" stroke="var(--arrow)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M186.0 19.5 L191.6 28.8 L191.6 47.2 L186.0 56.5 L180.4 47.2 L180.4 28.8 Z" fill="none" stroke="var(--arrow)" stroke-width="1" stroke-dasharray="3 3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="64" y="111" fill="var(--muted)" text-anchor="middle" font-size="11">Stacked, shifted</text>
+<text x="186" y="111" fill="var(--muted)" text-anchor="middle" font-size="11">T-shaped</text>
+</svg>
+
+### Example: Drug on a phenyl ring or at an amide?
+- Models benzene and N-methylacetamide, five best shapes each, r2SCAN-3c, then ωB97M-V: ring −6.9, amide −9.4
+- In water, amide and drug must first give up their hydrogen bonds to water → the order may turn around
+
+## Why is formic acid so strong?
+- 9.4 for each bond: its O–H is more positive, and each bond makes the other C=O more negative
+
+## Don't mix up
+- Strong hydrogen bonds ≠ functional does not matter: up to 1.4 off for each, and a protein has thousands
+- Best pair in the gas phase ≠ best in solution: the solvent competes for the same places
+- Structure found ≠ bound: entropy costs about 10 kcal/mol, most small pairs do not exist at room temperature
+
+!sum Dispersion always, enough basis functions, many starting positions, then the solvent.
+
+# Water as a continuum | the cheapest solvent
+
+## What is a continuum model?
+- Averages over all places of the solvent at once: a **continuous medium** that can be polarized, with the molecule in a cavity
+- Molecule polarizes the medium, medium acts back inside the SCF → molecule more polar, little extra cost
+PCM, C-PCM, COSMO :: Variants of this idea
+SMD :: Adds cavity and contact terms, almost 200 solvents. Good standard
+COSMO-RS :: Often best for neutral molecules, mixtures
+
+<svg xmlns="http://www.w3.org/2000/svg" width="446" height="196" viewBox="0 0 446 196" role="img" aria-label="A chloride ion in a cavity of a polarizable medium: positive charge collects on the wall of the cavity" font-size="13.5" fill="var(--ink)"><rect x="20" y="14" width="250" height="168" rx="8" fill="var(--arrow)" fill-opacity="0.16"/><circle cx="145" cy="98" r="56" fill="var(--surface)" stroke="var(--arrow)" stroke-width="1.8"/><circle cx="145" cy="98" r="22" fill="var(--move)" fill-opacity="0.8"/><text x="145" y="103" text-anchor="middle" fill="var(--surface)" font-size="14" font-weight="700">Cl<tspan dy="-5" font-size="10.4">−</tspan></text><text x="212" y="103" text-anchor="middle" fill="var(--kaki)" font-size="17" font-weight="700">+</text><text x="203" y="136.5" text-anchor="middle" fill="var(--kaki)" font-size="17" font-weight="700">+</text><text x="178.5" y="161" text-anchor="middle" fill="var(--kaki)" font-size="17" font-weight="700">+</text><text x="145" y="170" text-anchor="middle" fill="var(--kaki)" font-size="17" font-weight="700">+</text><text x="111.5" y="161" text-anchor="middle" fill="var(--kaki)" font-size="17" font-weight="700">+</text><text x="87" y="136.5" text-anchor="middle" fill="var(--kaki)" font-size="17" font-weight="700">+</text><text x="78" y="103" text-anchor="middle" fill="var(--kaki)" font-size="17" font-weight="700">+</text><text x="87" y="69.5" text-anchor="middle" fill="var(--kaki)" font-size="17" font-weight="700">+</text><text x="111.5" y="45" text-anchor="middle" fill="var(--kaki)" font-size="17" font-weight="700">+</text><text x="145" y="36" text-anchor="middle" fill="var(--kaki)" font-size="17" font-weight="700">+</text><text x="178.5" y="45" text-anchor="middle" fill="var(--kaki)" font-size="17" font-weight="700">+</text><text x="203" y="69.5" text-anchor="middle" fill="var(--kaki)" font-size="17" font-weight="700">+</text><text x="290" y="52" font-size="13">medium with <tspan font-style="italic">ε</tspan> = 78:</text><text x="290" y="70" font-size="13">positive charge gathers</text><text x="290" y="88" font-size="13">at the wall and holds</text><text x="290" y="106" font-size="13">the ion in place</text><text x="290" y="142" fill="var(--muted)" font-size="13">radius of the cavity:</text><text x="290" y="160" fill="var(--muted)" font-size="13">2.2 Å</text></svg>
+
+## What is an ion worth?
+!copy \(\displaystyle\Delta G_{\mathrm{solv}}=-166\,\frac{q^2}{R}\left(1-\frac1\varepsilon\right)\) kcal/mol, \(R\) in Å (Born)
+- Bracket: water 0.987, methanol 0.97, {CH2Cl2} 0.89, hexane 0.47 → polar solvents are alike, the big step is from nonpolar to polar
+### Example: {Cl-} in water, measured −74.5
+- \(R=166\times0.987/74.5=2.20\) Å: between crystal radius (1.8) and O of water (3.2)
+- Charge 2, same size: 4 × as much, −298. An error of 5% for {Cl-} is already 4 kcal/mol
+
+## How good is SMD?
+| In water (kcal/mol) | SMD | Measured |
+|---|---|---|
+| Water | −7.3 | −6.3 |
+| Methanol | −4.1 | −5.1 |
+| Ammonia | −3.2 | −4.3 |
+| Methane | +2.1 | +2.0 |
+| {NH4+} | −82.3 | −85.2 |
+| {Cl-} | −64.8 | −74.5 |
+| {OH-} | −92.9 | −104.7 |
+- Neutral: about 1 off. Ions: here 3–12, over many ions 4
+- Small anions worst: concentrated charge, and nearest waters hold them with real hydrogen bonds
+
+## Why does water slow the S_N2 reaction?
+| {Cl-} + {CH3Cl} (kcal/mol) | Start | Complex | Pass |
+|---|---|---|---|
+| Gas phase | 0 | −10.9 | 0.2 |
+| Water | 0 | −0.3 | 17.1 |
+| Solvation of the ion | −64.8 | −55.0 | −48.8 |
+- Start: charge on one Cl, held tightly. Pass: spread over two, held less → start sinks more → + 17, rate ÷ 10^14
+- True free energies: 7 in the gas phase, 26.6 in water
+!copy Solvent slows a reaction that spreads charge, speeds up one that creates or concentrates it
+- {NH3} + {CH3Cl} -> {CH3NH3+} + {Cl-}: over 100 uphill in the gas phase, runs in polar solvents, because both ions are solvated
+
+## Don't mix up
+- Continuum ≠ hydrogen bonds: only their average electrostatic effect, no direction, no special atom
+- \(\varepsilon\) is not all: methanol and nitromethane nearly equal, only methanol gives hydrogen bonds to anions. SMD knows a little of this, PCM nothing
+- Gas phase against an experiment in solution: fine for a neutral Diels–Alder reaction (about 1), never with ions
+
+!sum A continuum costs nothing and gets neutral molecules right. Small ions need more.
+
+# When the solvent takes part | explicit molecules
+
+## When does a continuum fail?
+1. Strong hydrogen bonds to small ions: {OH-}, {F-}, {H3O+}, metal ions
+2. Solvent is a reactant: hydrolysis, acids and bases, every moving proton
+3. Solvent bridges: it passes a proton on, a strained ring of 4 becomes a ring of 6
+- Then one or a few real molecules inside the continuum: **cluster–continuum**
+
+<svg xmlns="http://www.w3.org/2000/svg" width="446" height="196" viewBox="0 0 446 196" role="img" aria-label="Proton transfer without and with a water molecule: a strained ring of four atoms becomes a ring of six" font-size="13.5" fill="var(--ink)"><path d="M74.3 58.3L133.7 58.3" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linejoin="round"/><path d="M133.7 58.3L133.7 117.7" fill="none" stroke="var(--arrow)" stroke-width="1.8" stroke-dasharray="4 4" stroke-linejoin="round"/><path d="M133.7 117.7L74.3 117.7" fill="none" stroke="var(--arrow)" stroke-width="1.8" stroke-dasharray="4 4" stroke-linejoin="round"/><path d="M74.3 117.7L74.3 58.3" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linejoin="round"/><circle cx="74.3" cy="58.3" r="11" fill="var(--surface)"/><text x="74.3" y="63.3" text-anchor="middle" font-size="14">C</text><circle cx="133.7" cy="58.3" r="11" fill="var(--surface)"/><text x="133.7" y="63.3" text-anchor="middle" font-size="14">O</text><circle cx="133.7" cy="117.7" r="11" fill="var(--surface)"/><text x="133.7" y="122.7" text-anchor="middle" font-size="14" font-weight="700">H</text><circle cx="74.3" cy="117.7" r="11" fill="var(--surface)"/><text x="74.3" y="122.7" text-anchor="middle" font-size="14">N</text><path d="M275.5 60.5L322.6 34" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linejoin="round"/><path d="M322.6 34L369 61.5" fill="none" stroke="var(--arrow)" stroke-width="1.8" stroke-dasharray="4 4" stroke-linejoin="round"/><path d="M369 61.5L368.5 115.5" fill="none" stroke="var(--arrow)" stroke-width="1.8" stroke-dasharray="4 4" stroke-linejoin="round"/><path d="M368.5 115.5L321.4 142" fill="none" stroke="var(--arrow)" stroke-width="1.8" stroke-dasharray="4 4" stroke-linejoin="round"/><path d="M321.4 142L275 114.5" fill="none" stroke="var(--arrow)" stroke-width="1.8" stroke-dasharray="4 4" stroke-linejoin="round"/><path d="M275 114.5L275.5 60.5" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linejoin="round"/><circle cx="275.5" cy="60.5" r="11" fill="var(--surface)"/><text x="275.5" y="65.5" text-anchor="middle" font-size="14">C</text><circle cx="322.6" cy="34" r="11" fill="var(--surface)"/><text x="322.6" y="39" text-anchor="middle" font-size="14">O</text><circle cx="369" cy="61.5" r="11" fill="var(--surface)"/><text x="369" y="66.5" text-anchor="middle" font-size="14" font-weight="700">H</text><circle cx="368.5" cy="115.5" r="11" fill="var(--surface)"/><text x="368.5" y="120.5" text-anchor="middle" font-size="14">O</text><circle cx="321.4" cy="142" r="11" fill="var(--surface)"/><text x="321.4" y="147" text-anchor="middle" font-size="14" font-weight="700">H</text><circle cx="275" cy="114.5" r="11" fill="var(--surface)"/><text x="275" y="119.5" text-anchor="middle" font-size="14">N</text><text x="104" y="164" text-anchor="middle" font-size="13">alone: ring of 4</text><text x="104" y="183" text-anchor="middle" fill="var(--muted)" font-size="13">strained, high barrier</text><text x="322" y="164" text-anchor="middle" font-size="13">with one water: ring of 6</text><text x="322" y="183" text-anchor="middle" fill="var(--muted)" font-size="13">comfortable, low barrier</text><path d="M212 20L212 186" fill="none" stroke="var(--muted)" stroke-width="1" stroke-dasharray="4 4" stroke-linejoin="round"/></svg>
+
+## How many molecules?
+- As few as possible: with five waters the search for conformers is a project of its own
+1. One, where chemistry says that it matters. Barrier moves by more than 2 → keep it
+2. A second. Nothing changes → stop
+3. Result never settles → wrong tool, simulate many molecules (Unit 15)
+- Barriers 25, 21, 20.5, 20.7 with 0, 1, 2, 3 waters: report 21 with one
+
+## What does the solvent molecule lose?
+- Joining costs about 10 kcal/mol at 1 atm. But in the liquid it was not free: 55.5 mol/L, not 1
+!copy Subtract \(RT\ln55.5=2.4\) kcal/mol for each water that comes from the liquid
+- Toluene (9.4 mol/L): 1.3
+### Example: Proton transfer, 34.0 alone, \(\Delta E=17.5\) with one water
+1. Vibrations, 1 atm: 17.5 + 9.0 = 26.5
+2. 1 mol/L: − 1.9 = 24.6
+3. Water from the liquid: − 2.4 = 22.2 → the bridge wins by 12, a factor of 10^9
+
+## Do I need real molecules here?
+Ester + {OH-} in water :: Yes: small ion, and water takes part
+Acidity of phenol :: Perhaps. Better against a similar acid (sheet 5)
+Nonpolar dye in hexane :: No
+
+## Don't mix up
+- More ≠ better: three badly placed molecules are worse than none
+- Same atoms on both sides: reactant with the water too, or beside a separate one in the right standard state
+- Real molecules do not replace the continuum: the first shell is only a small part of an ion's solvation
+
+!sum One real molecule where it acts, the continuum around it, and its price in free energy.
+
+# Acids and electrode potentials | two thermodynamic cycles
+
+## Why is the direct way bad?
+!copy HA -> {A-} + {H+}: \(\displaystyle\mathrm{p}K_a=\frac{\Delta G}{2.303\,RT}=\frac{\Delta G}{1.364}\) (25 °C, kcal/mol)
+- Proton has no electron → from experiment: −6.3 in the gas phase, −265.9 for the solvation
+- Solvation of {A-} is about −70, off by 3–5 → p\(K_a\) wrong by **3–4 units**: cannot tell acetic acid from phenol. (HA: −5 to −10, off by less than 1)
+
+## What is the better way?
+- Let a relative compete for the proton: HA + {B-} -> {A-} + HB. One similar ion on each side → errors cancel → 0.5–1 unit
+!copy \(\displaystyle\mathrm{p}K_a(\mathrm{HA})=\mathrm{p}K_a(\mathrm{HB})+\frac{\Delta G}{1.364}\)
+- Acid against acid, phenol against phenol. Phenol against acetic acid: 11.3, measured 10.0, because phenolate spreads its charge into the ring
+
+<svg xmlns="http://www.w3.org/2000/svg" width="446" height="150" viewBox="0 0 446 150" role="img" aria-label="Exchange of a proton between two similar acids: similar ions on both sides, so the errors of the solvent model cancel" font-size="13.5" fill="var(--ink)"><rect x="26" y="28" width="72" height="40" rx="6" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.4"/><text x="62" y="52.7" text-anchor="middle" font-size="15">HA</text><rect x="122" y="28" width="72" height="40" rx="6" fill="var(--surface)" stroke="var(--arrow)" stroke-width="1.4"/><text x="158" y="52.7" text-anchor="middle" font-size="15">B<tspan dy="-5.4" font-size="11.1">−</tspan></text><rect x="252" y="28" width="72" height="40" rx="6" fill="var(--surface)" stroke="var(--arrow)" stroke-width="1.4"/><text x="288" y="52.7" text-anchor="middle" font-size="15">A<tspan dy="-5.4" font-size="11.1">−</tspan></text><rect x="348" y="28" width="72" height="40" rx="6" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.4"/><text x="384" y="52.7" text-anchor="middle" font-size="15">HB</text><text x="110" y="53" text-anchor="middle" font-size="16">+</text><text x="336" y="53" text-anchor="middle" font-size="16">+</text><path d="M204 48L235.6 48" fill="none" stroke="var(--move)" stroke-width="1.8" stroke-linejoin="round"/><path d="M242 48L234 51.4L234 44.6Z" fill="var(--move)"/><path d="M158 74V96H288V74" fill="none" stroke="var(--arrow)" stroke-width="1.4" stroke-dasharray="4 4" stroke-linejoin="round"/><text x="223" y="114" text-anchor="middle" fill="var(--arrow)" font-size="13">similar ions: errors cancel</text><text x="223" y="138" text-anchor="middle" fill="var(--muted)" font-size="13">pK<tspan dy="3.1" font-size="9.6">a</tspan><tspan dy="-3.1"> of HB is known</tspan></text></svg>
+
+### Example: Chloroacetic acid against acetic acid (4.76)
+- \(\Delta G=-2.89\) in water → \(4.76-2.89/1.364=2.64\), measured 2.87
+- Negative: the proton prefers acetate → chloroacetic acid is stronger, Cl pulls electrons
+- Gas phase −10.8: water weakens the effect of Cl almost 4 ×, it holds the concentrated charge of acetate better
+- Cancelled: solvation of acetate −70.5, measured −77.6. Alone that is 5 units
+
+## How do I get an electrode potential?
+!copy Ox + \(n\,e^-\) -> Red: \(\displaystyle E^\circ=-\frac{\Delta G}{nF}-E_{\mathrm{ref}}\), \(F=23.06\) kcal/(mol V)
+- \(E_{\mathrm{ref}}\) of the hydrogen electrode: 4.28 V (with −265.9 for the proton) or 4.44 V (IUPAC). Say which one
+- 1 kcal/mol = 43 mV. Good calculation: 0.1–0.2 V off → again against a relative, the reference drops out
+- {CH3} replaced by {CF3}: + 0.25 V = 5.8 kcal/mol. Reduced form more stable, {CF3} pulls electrons
+### Example: Quinone, one electron, \(\Delta G=-96.2\)
+- 96.2/23.06 = 4.17 V, − 4.28 = −0.11 V
+- A relative: calculated −0.38, measured −0.51 → 0.13 too positive → corrected −0.24 V
+
+## Don't mix up
+- LUMO energy ≠ reduction potential: same trend within one family only, and it depends on the functional (Unit 5)
+- p\(K_a\) 9 instead of 5 ≠ bad functional: 5.5 kcal/mol is the normal error for an ion
+- Protons and electrons often move together: then one needs the potential against the pH
+
+!sum Never one ion alone: exchange with a relative, and the error of the solvent cancels.
+
+# Lab 10: Weak forces and strong solvents | `lab10_dimers.py` and `lab10_solvent.py` · about 30 and 5 minutes
+
+## What does program 1 add?
+- `lab10_dimers.py`, 30 min: nine pairs of S22 from ASE, with references
+<pre>out[name]         = mf.e_tot
+out[name + "-D4"] = mf.e_tot + mf.get_dispersion("d4")</pre>
+
+- D4 leaves the orbitals alone → one SCF for both numbers
+- Benzene with B3LYP: T-shaped +0.7, stacked +3.4. D4 brings −3.6 and −6.9 = the whole attraction
+
+## What does program 2 show?
+- `lab10_solvent.py`, 5 min: two lines switch on water
+<pre>wet = dft_method(molecule(atoms, basis=BASIS, charge=charge)).SMD()
+wet.with_solvent.solvent = "water"</pre>
+
+- Solvation free energy = wet − gas, same structure
+- On the way to the pass {Cl-} loses 16.0 of it and {CH3Cl} 0.9 → 16.9 = exactly 17.1 − 0.2
+
+## Why 17.1 and not 26.6?
+1. 17.1 has no entropy: + 6.5 (9.3 − 2.8, Unit 8)
+2. 1 atm to 1 mol/L: − 1.9 → 21.7
+3. PBE0 puts this pass 2.3 too low → 24
+4. Rest, about 2.6: the continuum
+
+## How do I do it in ORCA?
+<pre>! PBE0 D4 def2-TZVPD TightSCF
+%cpcm smd true
+      SMDsolvent "water" end
+* xyzfile -1 1 sn2_ts.xyz</pre>
+
+- Once with `%cpcm`, once without: the difference is the solvation free energy
+
+## Don't mix up
+- Same error for all functionals with D4 → it comes from the basis set, the same for all
+- Ion ≈ 15 × neutral molecule: Born's formula has the charge squared, a neutral one only acts through its dipole
+
+!sum Add D4 after the SCF, switch on SMD, and count what is still missing.
+</script></main></div>
+</body>
+</html>
