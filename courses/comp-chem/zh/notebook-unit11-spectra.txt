@@ -1,0 +1,832 @@
+// The Chinese of comp-chem/notebook-unit11-spectra.html: a text of the note, and below it its Chinese. See AGENTS.md, “English and Chinese”.
+
+Comp Chem · Notebook · Unit 11
+= Comp Chem · 手写笔记 · 第 11 单元
+
+Unit 11: Spectra and Properties
+= 第 11 单元：光谱和性质
+
+Charges depend on the recipe, spectra do not. NMR shifts are the answer of the electrons to a magnet, colors their answer to light. TDDFT gets local excitations right and fails when the electron goes far away.
+= 电荷取决于算法，光谱不会。NMR 位移是电子对磁场的回答，颜色是电子对光的回答。TDDFT 能算好局部激发，电子跑远时就会失败。
+
+// ---------- Charges and maps ----------
+
+Charges and maps
+= 电荷和电势图
+
+where the electrons are
+= 电子在哪里
+
+Why is there no charge of an atom?
+= 为什么没有“原子的电荷”？
+
+Density = one cloud without borders between the atoms → each recipe divides it differently
+= 密度是一整片云，原子之间没有边界 → 每种算法分得不同
+
+Mulliken
+= Mulliken
+
+By basis functions. Simple, always printed, jumps with the basis set
+= 按基函数分。简单，程序总会输出，随基组乱跳
+
+Hirshfeld
+= Hirshfeld
+
+Each point of space in the ratio of the free atoms. Stable, small numbers
+= 空间每一点按自由原子的密度之比分。稳定，数值小
+
+NPA (natural population)
+= NPA（自然布居）
+
+Best atomic orbitals first, then count. Close to chemical ideas
+= 先造最好的原子轨道，再数电子。接近化学直觉
+
+Bader (QTAIM)
+= Bader（QTAIM）
+
+Cuts the density along its valleys. Large numbers
+= 沿密度的低谷切开。数值大
+
+ESP, CHELPG, RESP
+= ESP、CHELPG、RESP
+
+Point charges that give the right potential around the molecule → for force fields
+= 能重现分子周围静电势的点电荷 → 用于力场
+
+O in water, PBE0
+= 水里的 O，PBE0
+
+Dipole (D)
+= 偶极矩（D）
+
+def2-SVP
+= def2-SVP
+
+def2-TZVP
+= def2-TZVP
+
+def2-QZVP
+= def2-QZVP
+
+aug-cc-pVQZ
+= aug-cc-pVQZ
+
+Mulliken never settles. The others do, each at its own number. Dipole → 1.86 D, measured 1.85
+= Mulliken 永远稳定不下来。其他的会，但各停在自己的数上。偶极矩 → 1.86 D，实测 1.85
+
+Compare charges only from the same recipe, functional and basis set, and only as differences between similar molecules
+= 只比较同一算法、泛函和基组的电荷，而且只看相似分子之间的差
+
+What is real?
+= 什么是真实的？
+
+Measurable: the **dipole moment** and the **electrostatic potential** = energy of a small positive charge at each point
+= 可以测量的：**偶极矩**（dipole moment）和**静电势**（electrostatic potential）= 小正电荷在每一点的能量
+
+Map on the surface: red mostly negative (rich in electrons), blue positive → shows hydrogen bonds at a glance
+= 表面上的图：红色通常为负（电子多），蓝色为正 → 一眼看出氢键
+
+**σ-hole**: the outer tip of Br or I in C–Br and C–I is positive, although the whole atom is negative
+= **σ 空穴**（σ-hole）：C–Br、C–I 里 Br 或 I 的外端为正，虽然整个原子为负
+
+Its p electrons are drawn into the bond, its lone pairs sit around the belt → binds to O and N along the axis: halogen bond
+= p 电子被拉进键里，孤对电子围在腰上 → 沿键轴和 O、N 结合：卤键
+
+Colors depend on the scale and the surface (density 0.001) → read the numbers at the color bar
+= 颜色取决于标尺和表面（密度 0.001）→ 要读色条上的数字
+
+water
+= 水
+
+positive
+= 正的
+
+negative
+= 负的
+
+Where will it react?
+= 它会在哪里反应？
+
+**Fukui functions**: add an electron, and the density grows where a nucleophile attacks. Remove one, and it falls where an electrophile attacks
+= **Fukui 函数**（Fukui function）：加一个电子，密度增加处受亲核试剂进攻。拿走一个，密度减少处受亲电试剂进攻
+
+Almost the squares of LUMO and HOMO, plus the rearrangement of the other electrons. A quick guide: barriers decide
+= 几乎就是 LUMO 和 HOMO 的平方，再加上其他电子的重排。只是快速参考：能垒说了算
+
+Which tool shows bonds?
+= 哪种工具能看键？
+
+Tool
+= 工具
+
+Gives
+= 给出
+
+For
+= 用于
+
+Bond order (Wiberg, Mayer)
+= 键级（Wiberg、Mayer）
+
+About 1, 2, 3
+= 约 1、2、3
+
+Bonds in a series, transition states
+= 一系列分子里的键、过渡态
+
+Orbitals of bonds and lone pairs, how much they give each other
+= 键和孤对电子的轨道，互相给出多少
+
+Hyperconjugation, hydrogen bonds
+= 超共轭、氢键
+
+NCI plot
+= NCI 图
+
+Colored map of weak contacts
+= 弱接触的彩色图
+
+Where dispersion acts
+= 色散在哪里起作用
+
+Paths of high density
+= 密度高的路径
+
+Unusual bonds, metal–metal
+= 特殊的键、金属–金属
+
+EDA, SAPT
+= EDA、SAPT
+
+Electrostatics, repulsion, orbital part, dispersion
+= 静电、排斥、轨道部分、色散
+
+Why two pieces hold together (Unit 10)
+= 两部分为什么结合（第 10 单元）
+
+One density, and still they can disagree about whether there is a bond. Even a bond with nice pictures can be weak: ask the energy
+= 同一个密度，对有没有键却可能意见不同。图再漂亮，键也可能很弱：要问能量
+
+Is O negative in CO?
+= CO 里的 O 带负电吗？
+
+All recipes make C positive: +0.1 (Mulliken, Hirshfeld), +0.5 (NPA), over +1 (Bader)
+= 所有算法都说 C 为正：+0.1（Mulliken、Hirshfeld），+0.5（NPA），超过 +1（Bader）
+
+Measured dipole only 0.11 D (calculated 0.10), negative end at C, because its lone pair points outward
+= 实测偶极矩只有 0.11 D（计算 0.10），负端在 C，因为它的孤对电子朝外
+
+A charge does not say where in the atom the electrons sit
+= 电荷不说明电子待在原子的哪里
+
+Chemistry follows the lone pair: CO binds to metals with C
+= 化学跟着孤对电子走：CO 用 C 和金属结合
+
+Don't mix up
+= 别弄混
+
+Oxidation state ≠ charge: Mn in {MnO4-} is +7, calculated +1 to +2
+= 氧化态 ≠ 电荷：{MnO4-} 里的 Mn 是 +7，算出来是 +1 到 +2
+
+New Mulliken charge in a larger basis ≠ density not converged: the recipe failed
+= 基组变大后 Mulliken 电荷变了 ≠ 密度没收敛：是算法失效
+
+One metal with +0.4 here and +1.3 there: both can be right, from two recipes
+= 同一个金属，这里 +0.4，那里 +1.3：都可能对，算法不同
+
+Red ≠ proton attacks there: it is only attracted from far away. Strongest base: calculate the protonated forms
+= 红色 ≠ 质子进攻那里：只是从远处被吸引。找最强的碱：计算各种质子化形式
+
+Charges are recipes. The dipole moment and the potential are real.
+= 电荷是算法的产物，偶极矩和静电势才是真实的。
+
+// ---------- NMR shifts ----------
+
+NMR shifts
+= NMR 化学位移
+
+the magnet's view of the density
+= 磁铁眼里的密度
+
+What is calculated?
+= 计算的是什么？
+
+In a magnet the electrons circulate. Their own small field weakens or strengthens the outer one at each nucleus: **shielding** \(\sigma\), some millionths → ppm
+= 在磁场里电子环流。它们自己的小磁场使每个原子核处的外磁场减弱或增强：**屏蔽**（shielding）\(\sigma\)，百万分之几 → ppm
+
+TMS with the same method and basis: most of the error is common to all C and cancels
+= TMS 用同样的方法和基组：大部分误差是所有 C 共有的，会抵消
+
+GIAO: orbitals that carry the field with them, so the origin does not matter. All programs use it
+= GIAO：自带磁场的轨道，于是原点选在哪里都一样。所有程序都用它
+
+\(186.5-131.2=55.3\) ppm: C next to O, such as methoxy
+= \(186.5-131.2=55.3\) ppm：挨着 O 的 C，例如甲氧基
+
+How good are the shifts?
+= 位移有多准？
+
+{^13C} (ppm), PBE0
+= {^13C}（ppm），PBE0
+
+Calculated
+= 计算值
+
+Measured
+= 测量值
+
+Difference
+= 差
+
+Methane
+= 甲烷
+
+Ethane
+= 乙烷
+
+Methanol
+= 甲醇
+
+Acetonitrile, CN
+= 乙腈，CN
+
+Ethylene
+= 乙烯
+
+Benzene
+= 苯
+
+Propene, =CH
+= 丙烯，=CH
+
+Acetone, C=O
+= 丙酮，C=O
+
+Mean error 3.4 ppm on a scale of 210, without {CH2Cl2}. C=C and rings 5–10 too high, all others right to 4
+= 平均误差 3.4 ppm，标尺宽 210，不算 {CH2Cl2}。C=C 和芳环偏高 5–10，其他都准到 4
+
+Such a pattern goes away with a straight line through known molecules: \(0.972\,x-0.8\) → 2.0 ppm
+= 这样的规律用一条穿过已知分子的直线就能去掉：\(0.972\,x-0.8\) → 2.0 ppm
+
+No cheating: the line is fixed before the unknown comes, and is the same for every candidate
+= 这不是作弊：直线在未知物之前就定好，对每个候选都一样
+
+With similar molecules: 1–3 ppm for C, 0.1–0.2 for H
+= 用相似的分子：C 准到 1–3 ppm，H 准到 0.1–0.2
+
+Which structure is it?
+= 是哪个结构？
+
+Errors are 100 × those of the instrument, but enough to choose: mean error 1.8 against 5.1 ppm is clear
+= 误差是仪器的 100 倍，但足够做选择：平均误差 1.8 对 5.1 ppm，很清楚
+
+1.9 against 2.2 is noise → add H shifts, couplings, better conformers or an NOE
+= 1.9 对 2.2 只是噪声 → 再看 H 的位移、偶合、更好的构象或 NOE
+
+Corrected many natural products with wrong published structures. DP4: the same with statistics
+= 许多天然产物发表的错误结构就这样改正。DP4：同样的比较，加上统计
+
+{C3H6O} with 6.0, 37.3, 202.8 ppm
+= {C3H6O}，6.0、37.3、202.8 ppm
+
+Acetone and oxetane are symmetric, only two signals → out. For the rest: all shapes, Boltzmann weights, straight line
+= 丙酮和氧杂环丁烷对称，只有两个信号 → 排除。其余的：所有构象、Boltzmann 权重、直线校正
+
+Mean error
+= 平均误差
+
+Propanal
+= 丙醛
+
+Methyloxirane
+= 甲基环氧乙烷
+
+Allyl alcohol
+= 烯丙醇
+
+Propanal. Near 200 only C=O, so here one look is enough. With 25 C and four stereocenters it is not
+= 是丙醛。200 附近只有 C=O，所以这里看一眼就够。有 25 个 C 和四个手性中心时就不够了
+
+What must I watch?
+= 要注意什么？
+
+Conformers
+= 构象
+
+Average over all shapes (Unit 7). One C of allyl alcohol moves by up to 7 ppm
+= 对所有构象求平均（第 7 单元）。烯丙醇的同一个 C 可差 7 ppm
+
+Heavy neighbors
+= 重的邻居
+
+C next to Br or I: 10–100 ppm wrong without relativity (spin–orbit coupling, Unit 12). Cl: several
+= 挨着 Br 或 I 的 C：不算相对论会错 10–100 ppm（自旋–轨道耦合，第 12 单元）。Cl：几个 ppm
+
+O–H, N–H
+= O–H、N–H
+
+Depend on hydrogen bonds and concentration → leave them out
+= 取决于氢键和浓度 → 不参加比较
+
+Solvent
+= 溶剂
+
+Continuum for polar molecules
+= 极性分子用连续介质
+
+More electrons ≠ always a lower shift: acetylene 72, ethylene 123. Currents along the axis shield acetylene. A shift is a response, not a charge
+= 电子越多 ≠ 位移总是越小：乙炔 72，乙烯 123。沿键轴的电流屏蔽了乙炔。位移是响应，不是电荷
+
+Crystal structure ≠ best structure: C–H bonds from X-rays are too short. Optimize
+= 晶体结构 ≠ 最好的结构：X 射线给的 C–H 键太短。要优化
+
+Compare the sorted lists first, not the assignment in the paper: it may be wrong
+= 先比较排好序的数列，不要先看论文的归属：它可能是错的
+
+Subtract from TMS, correct with a line, then let the errors choose the structure.
+= 用 TMS 减，用直线校正，再让误差来选结构。
+
+// ---------- Light ----------
+
+Light
+= 光
+
+excited states with TDDFT
+= 用 TDDFT 计算激发态
+
+Why a new method for light?
+= 光为什么需要新方法？
+
+The theorems of DFT (Unit 5) hold for the ground state. An excited state is another solution of the Schrödinger equation
+= DFT 的定理（第 5 单元）只管基态。激发态是薛定谔方程的另一个解
+
+**Time-dependent DFT** (TDDFT): shake the ground state with weak light. Frequencies at which the density swings strongly = excitation energies, like the tones of a bell
+= **含时 DFT**（time-dependent DFT，TDDFT）：用弱光摇动基态。密度剧烈摆动的频率 = 激发能，就像钟的音
+
+For each state: energy, **oscillator strength** \(f\) (how strongly it absorbs), composition (70% HOMO → LUMO, 25% HOMO−1 → LUMO+1)
+= 每个态给出：能量、**振子强度**（oscillator strength）\(f\)（吸收多强）、组成（70% HOMO → LUMO、25% HOMO−1 → LUMO+1）
+
+\(f<0.001\) = dark: not in the spectrum, but the molecule can end up there (fluorescence, photochemistry)
+= \(f<0.001\) = 暗态：谱里看不到，但分子可能落进去（荧光、光化学）
+
+Why is the gap not the answer?
+= 为什么能隙不是答案？
+
+\(\omega\approx(\varepsilon_a-\varepsilon_i)+(\text{electron–hole interaction})\), and several jumps mix
+= \(\omega\approx(\varepsilon_a-\varepsilon_i)+(\text{电子–空穴相互作用})\)，并且几种跳跃会混合
+
+The electron meets the hole it left, and the rest of the density reacts: up to several eV in small molecules
+= 电子遇到自己留下的空穴，其余的密度也作出反应：小分子里可达几个 eV
+
+Butadiene (eV)
+= 丁二烯（eV）
+
+HOMO–LUMO gap
+= HOMO–LUMO 能隙
+
+Strong band, TDDFT
+= 强谱带，TDDFT
+
+Measured 5.92. The gap changes by 6 eV, the excitation only by 0.4
+= 实测 5.92。能隙变了 6 eV，激发能只变 0.4
+
+PBE + 1.7: no attraction to a distant hole, what remains is the repulsion of the swinging charge with itself
+= PBE + 1.7：没有对远处空穴的吸引，只剩摆动的电荷对自己的排斥
+
+ωB97X − 4.2: its LUMO is for an extra electron, which sees a neutral molecule. In the excitation it sees the hole
+= ωB97X − 4.2：它的 LUMO 属于一个外加的电子，看到的是中性分子。激发时看到的是空穴
+
+What does a longer chain do?
+= 链变长会怎样？
+
+Strong band (eV)
+= 强谱带（eV）
+
+Box
+= 盒子
+
+Ethylene, 1 C=C
+= 乙烯，1 个 C=C
+
+Butadiene, 2
+= 丁二烯，2
+
+Hexatriene, 3
+= 己三烯，3
+
+Octatetraene, 4
+= 辛四烯，4
+
+Each double bond moves the band toward the visible. Box (Unit 2): right direction, starts much too high, ends much too low
+= 每多一个双键，谱带就移向可见光。盒子（第 2 单元）：方向对，起点高太多，终点低太多
+
+Error from 1 to 4: PBE +0.2 → −0.6, PBE0 +0.2 → −0.3, ωB97X always within 0.15
+= 误差从 1 到 4：PBE +0.2 → −0.6，PBE0 +0.2 → −0.3，ωB97X 始终在 0.15 以内
+
+Reason: in a long chain the electron can go farther from its hole, and too little exact exchange makes this too cheap
+= 原因：长链里电子能离空穴更远，精确交换太少，这就算得太便宜
+
+How do lines become a spectrum?
+= 线怎样变成谱？
+
+Molecules vibrate, each one has a slightly different structure → bands 0.3–0.5 eV wide
+= 分子在振动，每个的结构略有不同 → 谱带宽 0.3–0.5 eV
+
+Replace each line by a bell curve, 0.3 eV wide, height as \(f\), and add them up
+= 每条线换成钟形曲线，宽 0.3 eV，高度正比于 \(f\)，再加起来
+
+**Vertical** excitation: nuclei have no time to move. Band maximum mostly 0.1–0.2 eV lower
+= **垂直**激发（vertical）：原子核来不及动。谱带最高点通常低 0.1–0.2 eV
+
+Beginning of the band and fluorescence are lower still: the excited molecule relaxes
+= 谱带的起点和荧光还要低：激发后的分子会松弛
+
+energy of the light (eV)
+= 光的能量（eV）
+
+absorption
+= 吸收
+
+bright state
+= 亮态
+
+short lines:
+= 短线：
+
+dark or weak states
+= 暗态或弱的态
+
+Rydberg state, the electron far outside: needs diffuse functions (def2-TZVPD, aug-cc-pVTZ), or it comes out much too high (Unit 4)
+= 里德伯态，电子远在外面：需要弥散函数（def2-TZVPD、aug-cc-pVTZ），否则算得高很多（第 4 单元）
+
+Dye, strong excitation at 2.45 eV
+= 染料，强激发在 2.45 eV
+
+\(1240/2.45=506\) nm. Usual shift → 2.3 eV, 540 nm: absorbs green, looks purple to red
+= \(1240/2.45=506\) nm。通常的位移 → 2.3 eV，540 nm：吸收绿光，看起来紫到红
+
+± 0.3 eV = 480 to 620 nm: the color is uncertain, the order of similar dyes is not
+= ± 0.3 eV = 480 到 620 nm：颜色不确定，相似染料的次序是确定的
+
+First excited state ≠ always HOMO → LUMO: it can be dark, and the color comes from the second or third
+= 第一激发态 ≠ 总是 HOMO → LUMO：它可能是暗态，颜色来自第二或第三个
+
+\(f=1.1\) ≠ 110% absorbed: compares with a classical oscillating electron, may be above 1
+= \(f=1.1\) ≠ 吸收 110%：是和经典的振荡电子相比，可以大于 1
+
+TDDFT ≠ motion after the absorption: only energies at one structure
+= TDDFT ≠ 吸收之后的运动：只有一个结构上的能量
+
+Two states, 3.1 (\(f=0.0002\)) and 3.6 eV (\(f=0.4\)): one band near 3.5 eV, 350 nm
+= 两个态，3.1（\(f=0.0002\)）和 3.6 eV（\(f=0.4\)）：一条谱带，约 3.5 eV，350 nm
+
+Shake the density. It answers with energies and strengths. Never read a color from the gap.
+= 摇动密度，它回答能量和强度。绝不从能隙读颜色。
+
+// ---------- Where TDDFT fails ----------
+
+Where TDDFT fails
+= TDDFT 在哪里失败
+
+four cases to recognize
+= 要认得出的四种情形
+
+What does a far jump cost?
+= 跳得远要花多少？
+
+**Charge transfer**: light moves an electron from donor to acceptor. Take it out, put it in, win back the attraction over the distance \(R\)
+= **电荷转移**（charge transfer）：光把电子从给体移到受体。拿出来，放进去，再赚回距离 \(R\) 上的吸引
+
+PBE gives only the difference of two orbital energies: 5 eV too low for ethylene → {C2F4}, and the same at every distance
+= PBE 只给出两个轨道能量之差：乙烯 → {C2F4} 低了 5 eV，而且每个距离都一样
+
+Self-interaction: the electron still feels itself on the donor. PBE looks only where the orbitals overlap, so \(-1/R\) is missing
+= 自相互作用：电子仍觉得自己在给体上。PBE 只看轨道重叠处，所以缺了 \(-1/R\)
+
+Exact exchange contains \(-1/R\) → 100% of it at long distance: ωB97X-D, ωB97M-V, CAM-B3LYP
+= 精确交换包含 \(-1/R\) → 长程用 100%：ωB97X-D、ωB97M-V、CAM-B3LYP
+
+distance of the two molecules (Å)
+= 两个分子的距离（Å）
+
+energy (eV)
+= 能量（eV）
+
+10 Å apart, \(I=7.5\), \(A=1.0\): \(7.5-1.0-14.4/10=5.06\) eV (\(1/R\) is 14.4 eV Å). PBE would say 2–3
+= 相距 10 Å，\(I=7.5\)，\(A=1.0\)：\(7.5-1.0-14.4/10=5.06\) eV（\(1/R\) 相当于 14.4 eV Å）。PBE 会说 2–3
+
+How do I notice it?
+= 怎样发现它？
+
+Plot both orbitals: do they sit on different parts?
+= 画出两个轨道：是不是在不同的部分？
+
+Overlap \(\Lambda\) below 0.3: no trust in a normal functional
+= 重叠 \(\Lambda\) 低于 0.3：普通泛函不可信
+
+Simplest: PBE0 and a range-separated functional. State moves by more than 0.5 eV → charge transfer
+= 最简单：PBE0 和一个长程校正泛函。态移动超过 0.5 eV → 电荷转移
+
+Dye in a protein, B3LYP: ten states below 2.5 eV from a carboxylate = ghost states, 20% exact exchange is too little
+= 蛋白质里的染料，B3LYP：2.5 eV 以下十个来自羧酸根的态 = 幽灵态，20% 精确交换太少
+
+What else goes wrong?
+= 还有什么会出错？
+
+**Double excitation**: two electrons move at once. A weak field moves only one (first order) → the state is missing, without a warning
+= **双激发**（double excitation）：两个电子同时动。弱场只能动一个（一阶）→ 这个态不出现，也没有警告
+
+Long chains have such a dark state. In octatetraene it lies below the bright one
+= 长链有这样的暗态。辛四烯里它在亮态之下
+
+Ground state with static correlation: excitations wrong, triplets above all, far too low or imaginary
+= 基态有静态相关：激发算错，三线态尤其如此，低得离谱或是虚数
+
+**Tamm–Dancoff approximation** (TDA): simpler, more robust here, default in ORCA (`TDA true`). For normal molecules 0.1–0.3 eV different
+= **Tamm–Dancoff 近似**（Tamm–Dancoff approximation，TDA）：更简单，在这里更稳健，ORCA 默认（`TDA true`）。对正常分子差 0.1–0.3 eV
+
+Can I trust the number?
+= 这个数能信吗？
+
+Excitation
+= 激发
+
+TDDFT with PBE0
+= 用 PBE0 的 TDDFT
+
+Better
+= 更好的选择
+
+Local, bright π → π*
+= 局部的亮 π → π*
+
+Good, 0.2–0.3 eV
+= 好，0.2–0.3 eV
+
+Charge transfer
+= 电荷转移
+
+1–4 eV too low
+= 低 1–4 eV
+
+ωB97X-D, CAM-B3LYP
+= ωB97X-D、CAM-B3LYP
+
+Rydberg
+= 里德伯态
+
+0.5–1 eV too low
+= 低 0.5–1 eV
+
+ω functional, diffuse functions
+= ω 泛函加弥散函数
+
+Double
+= 双激发
+
+Missing
+= 没有
+
+Multireference, CC3
+= 多参考方法、CC3
+
+Cyanine dyes
+= 花菁染料
+
+0.3–0.5 eV too high
+= 高 0.3–0.5 eV
+
+ADC(2), CC2
+= ADC(2)、CC2
+
+3d metals, d → d
+= 3d 金属，d → d
+
+Uncertain
+= 不确定
+
+Several functionals, multireference
+= 几个泛函、多参考方法
+
+Amine and nitro group in one dye
+= 同一染料里有氨基和硝基
+
+PBE 2.05, PBE0 2.72, measured 2.95, ωB97X-D 3.28 eV. Spread 1.2 → charge transfer, only partial: HOMO (amine) and LUMO (nitro) overlap in the ring
+= PBE 2.05，PBE0 2.72，实测 2.95，ωB97X-D 3.28 eV。差距 1.2 → 电荷转移，但只是部分：HOMO（氨基）和 LUMO（硝基）在环里重叠
+
+For a series: five similar dyes with known spectra, then the functional with the most constant error, often a range-separated one
+= 对一系列分子：算五个谱已知的相似染料，选误差最恒定的泛函，常常是长程校正的
+
+PBE0 right for one dye ≠ right for all: a longer bridge means more charge transfer and more error
+= PBE0 对一个染料准 ≠ 对全部都准：桥更长，电荷转移更多，误差更大
+
+Not in the output ≠ does not exist: double excitations are invisible
+= 输出里没有 ≠ 不存在：双激发看不见
+
+Wavefunction ≠ always better: CIS is worse than TDDFT. ADC(2) and CC2 are good and cost more
+= 波函数方法 ≠ 总是更好：CIS 比 TDDFT 差。ADC(2) 和 CC2 好，但更贵
+
+Electron far away: range-separated. Two electrons at once: TDDFT is blind.
+= 电子跑远：用长程校正。两个电子一起动：TDDFT 看不见。
+
+// ---------- Other instruments ----------
+
+Other instruments
+= 其他仪器
+
+a short tour
+= 快速浏览一遍
+
+What do I calculate for it?
+= 为它计算什么？
+
+Instrument
+= 仪器
+
+Calculate
+= 计算
+
+Accuracy
+= 准确度
+
+Infrared
+= 红外
+
+Hessian, dipole derivatives (Unit 7)
+= Hessian、偶极导数（第 7 单元）
+
+10–30 cm^-1, scaled
+= 校正后 10–30 cm^-1
+
+Raman
+= 拉曼
+
+Hessian, change of the polarizability
+= Hessian、极化率的变化
+
+The same
+= 同上
+
+UV/Vis
+= 紫外–可见
+
+TDDFT with rotatory strengths
+= TDDFT 加旋转强度
+
+Sign of the main bands
+= 主要谱带的符号
+
+Fluorescence
+= 荧光
+
+TDDFT at the relaxed excited state
+= 在松弛后的激发态上做 TDDFT
+
+Shieldings, couplings
+= 屏蔽、偶合
+
+{^13C} 1–3 ppm, \(J\) 10%
+= {^13C} 1–3 ppm，\(J\) 10%
+
+g tensor, hyperfine coupling
+= g 张量、超精细耦合
+
+Mössbauer (Fe)
+= Mössbauer（Fe）
+
+Density at the nucleus, field gradient
+= 原子核处的密度、电场梯度
+
+0.05–0.1 mm/s
+= 0.05–0.1 毫米/秒
+
+Ionization energies by ΔSCF
+= 用 ΔSCF 求电离能
+
+Core hole by ΔSCF
+= 用 ΔSCF 求内层空穴
+
+Shifts 0.3 eV
+= 位移 0.3 eV
+
+TDDFT from core orbitals
+= 从内层轨道出发的 TDDFT
+
+Shape, constant shift
+= 形状，整体平移
+
+Ion mobility
+= 离子淌度
+
+Shapes, cross sections
+= 形状、碰撞截面
+
+EPR also tells where a radical sits: on O the g value is larger, and the couplings to nearby H differ
+= EPR 还能说明自由基在哪里：在 O 上 g 值更大，和附近 H 的耦合也不同
+
+Left or right hand?
+= 左手还是右手？
+
+**Circular dichroism** (CD): mirror images absorb left- and right-circular light differently, with opposite signs
+= **圆二色谱**（circular dichroism，CD）：两个镜像对左旋和右旋圆偏振光的吸收不同，符号相反
+
+Calculate one form. Same signs → you have it. All opposite → the other: calculated (*R*) + − +, measured − + − → (*S*)
+= 计算其中一种。符号一致 → 就是它。全反 → 是另一种：计算 (*R*) + − +，实测 − + − → (*S*)
+
+Check first: all conformers, because each can have its own sign, and a second functional
+= 先检查：所有构象，因为每个的符号都可能不同，再加第二个泛函
+
+What do core electrons tell?
+= 内层电子说明什么？
+
+1s energy depends on the surroundings: the four C of {CF3COOCH2CH3} give four lines over 8 eV
+= 1s 的能量取决于周围环境：{CF3COOCH2CH3} 的四个 C 给出四条线，跨 8 eV
+
+ΔSCF: molecule with a hole in 1s minus neutral molecule
+= ΔSCF：1s 有空穴的分子减去中性分子
+
+Shifts are easy: relativity and self-interaction of the core are the same for all atoms of an element and cancel
+= 位移容易算：相对论和内层的自相互作用对同一元素的原子都一样，会抵消
+
+N in doped carbon, 398.4 and 401.2 eV
+= 掺杂碳里的 N，398.4 和 401.2 eV
+
+Flakes of 40 C, against pyridine-like N at an edge: pyrrole-like + 1.6, graphitic (three C neighbors) + 2.7
+= 40 个 C 的薄片，以边缘的吡啶型 N 为准：吡咯型 + 1.6，石墨型（三个 C 邻居）+ 2.7
+
+Measured + 2.8 → pyridine-like and graphitic
+= 实测 + 2.8 → 吡啶型和石墨型
+
+Printed spectrum ≠ measured one: which shift, scale and width were used?
+= 程序输出的谱 ≠ 实测的谱：用了什么位移、校正因子和线宽？
+
+Better functional ≠ better spectrum: conformers, solvent and crystal neighbors matter more
+= 更好的泛函 ≠ 更好的谱：构象、溶剂和晶体里的邻居更重要
+
+A calculation gives candidates: bands alike in position and strength cannot be told apart
+= 计算给出的是候选：位置和强度相近的谱带分不开
+
+Ask what the instrument measures, then calculate that response.
+= 先问仪器测的是什么，再计算那种响应。
+
+// ---------- Lab 11: Colors and shifts ----------
+
+Lab 11: Colors and shifts
+= 实验 11：颜色和化学位移
+
+`lab11_polyenes.py` and `lab11_nmr.py` · about an hour, and 15 minutes
+= `lab11_polyenes.py` 和 `lab11_nmr.py` · 分别约一小时和 15 分钟
+
+How do I calculate a color?
+= 怎样计算颜色？
+
+`lab11_polyenes.py`, about an hour: three lines after a normal calculation
+= `lab11_polyenes.py`，约一小时：在普通计算之后加三行
+
+The strongest state is the band you see. Ethylene needs `nstates = 5`: some states lie below it
+= 最强的态就是你看到的谱带。乙烯要 `nstates = 5`：有些态在它下面
+
+PBE0: \(f\) = 0.36, 0.68, 1.09, 1.51 for 1–4 double bonds. A longer chain is a longer antenna
+= PBE0：1–4 个双键的 \(f\) = 0.36、0.68、1.09、1.51。链越长，天线越长
+
+Ethylene: all functionals agree, because electron and hole share two atoms
+= 乙烯：各泛函一致，因为电子和空穴同在两个原子上
+
+Endless chain: the box says 0, really about 2 eV. Long and short bonds alternate and keep a gap (Unit 13)
+= 无限长的链：盒子说 0，实际约 2 eV。长短键交替，能隙一直开着（第 13 单元）
+
+How do I get shifts?
+= 怎样得到位移？
+
+`lab11_nmr.py`, 15 min: SMILES → force field → PBE0-D4/def2-SVP structure → PBE0/def2-TZVP shieldings
+= `lab11_nmr.py`，15 分钟：SMILES → 力场 → PBE0-D4/def2-SVP 结构 → PBE0/def2-TZVP 屏蔽
+
+TMS: 186.6 ppm. Shift = 186.6 − shielding
+= TMS：186.6 ppm。位移 = 186.6 − 屏蔽
+
+Then × 0.972, − 0.8. The line was made without {CH2Cl2}
+= 再 × 0.972，− 0.8。做这条直线时没用 {CH2Cl2}
+
+Pattern first: + 7 at C=C is no reason to doubt a structure
+= 先看规律：C=C 上 + 7 不是怀疑结构的理由
+
+{CH2Cl2} + 12: several ppm are spin–orbit coupling at Cl, which the program leaves out, the rest is the functional
+= {CH2Cl2} + 12：几个 ppm 来自 Cl 的自旋–轨道耦合，程序没有算，其余来自泛函
+
+What does ORCA need?
+= ORCA 要什么？
+
+That was the absorption. Shieldings take one line:
+= 这是吸收谱。屏蔽只要一行：
+
+Look for `ABSORPTION SPECTRUM VIA TRANSITION ELECTRIC DIPOLE MOMENTS` and `CHEMICAL SHIELDING SUMMARY`
+= 找 `ABSORPTION SPECTRUM VIA TRANSITION ELECTRIC DIPOLE MOMENTS` 和 `CHEMICAL SHIELDING SUMMARY`
+
+Lowest state ≠ the band: sort by strength
+= 最低的态 ≠ 看到的谱带：按强度找
+
+Shielding of TMS from a table ≠ yours: only the same functional, basis and kind of structure cancel the error
+= 表里的 TMS 屏蔽 ≠ 你的：只有泛函、基组和结构类型都相同，误差才抵消
+
+Three lines for a color, one reference for all shifts.
+= 三行代码得到颜色，一个参考算出所有位移。

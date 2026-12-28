@@ -691,7 +691,8 @@ window.CATALOG = {
           "covers": "Atomic charges, electrostatic potential and bond analysis, NMR shifts, excited states with TDDFT, charge-transfer failures and range-separated functionals, and what to calculate for other instruments.",
           "zh": "原子电荷、静电势和键的分析、NMR 化学位移、用 TDDFT 算激发态、电荷转移的失败和长程校正泛函，以及为其他仪器算什么。",
           "topics": ["atomic charges", "Mulliken", "electrostatic potential", "sigma hole", "NBO", "NMR shift", "GIAO", "TDDFT", "excited states", "oscillator strength", "charge transfer", "UV/Vis", "circular dichroism", "XPS", "激发态", "化学位移", "电荷布居"],
-          "updated": "2026-12-23"
+          "updated": "2026-12-23",
+          "notebook": true
         },
         {
           "file": "unit12-metals.html",
