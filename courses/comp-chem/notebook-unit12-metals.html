@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en" data-seal="计">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comp Chem, Unit 12: Transition Metals (notebook)</title>
+<script src="../../assets/theme.js"></script>
+<link rel="stylesheet" href="../../assets/note.css">
+<script src="../../assets/note.js" defer></script>
+</head>
+<body>
+<div class="shell"><main><script type="text/note">
+---
+title: Unit 12: Transition Metals
+kicker: Comp Chem · Notebook · Unit 12
+lead: One complex can have several spin states, and the share of exact exchange decides which one DFT prefers. So calibrate with a known relative. Heavy atoms need relativity, and most of it is already inside the core potential.
+---
+
+# One complex, several states | high spin and low spin
+
+## Pair or spread?
+- Octahedral field: three d orbitals lower (\(t_{2g}\)), two higher (\(e_g\)), \(\Delta\) apart
+- **Low spin**: pairs in the lower ones. Fe(II), d^6: none unpaired, multiplicity 1
+- **High spin**: spread over all five. Fe(II): four unpaired, multiplicity 5
+- \(\Delta\) pulls down, exchange energy pays for parallel spins
+- Strong ligands (CO, {CN-}): large \(\Delta\), low spin. Weak ones ({H2O}, {Cl-}): high spin
+
+<svg xmlns="http://www.w3.org/2000/svg" width="446" height="196" viewBox="0 0 446 196" role="img" aria-label="Six d electrons in an octahedral field: low spin with three pairs in the lower orbitals, high spin with four unpaired electrons" font-size="13.5" fill="var(--ink)"><path d="M54 134L90 134" fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round"/><path d="M100 134L136 134" fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round"/><path d="M146 134L182 134" fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round"/><path d="M77 34L113 34" fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round"/><path d="M123 34L159 34" fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round"/><path d="M67.4 131.5V112.5M64.2 118L67.4 112.5L70.6 118" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linejoin="round"/><path d="M76.6 112.5V131.5M73.4 126L76.6 131.5L79.8 126" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linejoin="round"/><path d="M113.4 131.5V112.5M110.2 118L113.4 112.5L116.6 118" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linejoin="round"/><path d="M122.6 112.5V131.5M119.4 126L122.6 131.5L125.8 126" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linejoin="round"/><path d="M159.4 131.5V112.5M156.2 118L159.4 112.5L162.6 118" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linejoin="round"/><path d="M168.6 112.5V131.5M165.4 126L168.6 131.5L171.8 126" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linejoin="round"/><path d="M36 129.2L36 38.8" fill="none" stroke="var(--muted)" stroke-width="1.3" stroke-linejoin="round"/><path d="M36 34L38.5 40L33.5 40Z" fill="var(--muted)"/><path d="M36 134L33.5 128L38.5 128Z" fill="var(--muted)"/><text x="30" y="89" text-anchor="end" fill="var(--muted)" font-size="14">Δ</text><text x="118" y="164" text-anchor="middle" font-weight="700">low spin</text><text x="118" y="183" text-anchor="middle" fill="var(--muted)" font-size="13">strong ligands, short bonds</text><path d="M268 118L304 118" fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round"/><path d="M314 118L350 118" fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round"/><path d="M360 118L396 118" fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round"/><path d="M291 58L327 58" fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round"/><path d="M337 58L373 58" fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round"/><path d="M281.4 115.5V96.5M278.2 102L281.4 96.5L284.6 102" fill="none" stroke="var(--arrow)" stroke-width="1.6" stroke-linejoin="round"/><path d="M290.6 96.5V115.5M287.4 110L290.6 115.5L293.8 110" fill="none" stroke="var(--arrow)" stroke-width="1.6" stroke-linejoin="round"/><path d="M332 115.5V96.5M328.8 102L332 96.5L335.2 102" fill="none" stroke="var(--arrow)" stroke-width="1.6" stroke-linejoin="round"/><path d="M378 115.5V96.5M374.8 102L378 96.5L381.2 102" fill="none" stroke="var(--arrow)" stroke-width="1.6" stroke-linejoin="round"/><path d="M309 55.5V36.5M305.8 42L309 36.5L312.2 42" fill="none" stroke="var(--arrow)" stroke-width="1.6" stroke-linejoin="round"/><path d="M355 55.5V36.5M351.8 42L355 36.5L358.2 42" fill="none" stroke="var(--arrow)" stroke-width="1.6" stroke-linejoin="round"/><path d="M250 113.2L250 62.8" fill="none" stroke="var(--muted)" stroke-width="1.3" stroke-linejoin="round"/><path d="M250 58L252.5 64L247.5 64Z" fill="var(--muted)"/><path d="M250 118L247.5 112L252.5 112Z" fill="var(--muted)"/><text x="244" y="93" text-anchor="end" fill="var(--muted)" font-size="14">Δ</text><text x="332" y="164" text-anchor="middle" font-weight="700">high spin</text><text x="332" y="183" text-anchor="middle" fill="var(--muted)" font-size="13">weak ligands, long bonds</text></svg>
+
+## What does the bond length tell?
+- High spin puts two electrons into \(e_g\), which points at the ligands and pushes them away → bonds 0.15–0.25 Å longer
+!copy
+| Fe(II)–N | Low spin | High spin |
+|---|---|---|
+| Å | 1.95–2.00 | 2.15–2.25 |
+- Far more than any error of a structure: 2.18 calculated, 1.97 in the crystal = wrong state
+- **Spin crossover**: 1.98 Å at 100 K, 2.17 at 300 K. High spin has softer bonds, more spin orientations, more entropy → wins when warm
+
+## Which states do I check?
+!copy
+| Electrons | Examples | Multiplicities |
+|---|---|---|
+| d^3 | Cr(III), Mn(IV) | 4 (2) |
+| d^4 | Mn(III), Cr(II), Fe(IV) | 5, 3 (1) |
+| d^5 | Fe(III), Mn(II) | 6, 4, 2 |
+| d^6 | Fe(II), Co(III) | 5, 3, 1 |
+| d^7 | Co(II), Ni(III) | 4, 2 |
+| d^8 | Ni(II), Pd(II), Pt(II) | 3, 1 |
+| d^9 | Cu(II) | 2 |
+| d^0, d^10 | Ti(IV), Zn(II), Cu(I) | 1 |
+- 3d metals from V to Ni need the whole list. 4d and 5d: splitting much larger → low spin, one state is enough
+- Ni(II): square planar = singlet (one d orbital very high, empty), tetrahedral = triplet (small splitting) → start from each
+### Example: [Mn(H_2O)_6]^2+
+- 7 valence electrons − 2 = d^5, weak ligand → 5 unpaired, multiplicity 6: `* xyz 2 6`. Check \(\langle S^2\rangle=\frac52\cdot\frac72=8.75\)
+
+## Don't mix up
+- Diamagnetic in the book ≠ only the singlet matters: intermediates can have other spins
+- One crystal structure for all spins: favors its own state by 10 kcal/mol or more. Optimize each
+- Spin on the metal ≠ whole number: some moves to the ligands, 3.7 for four electrons is normal
+
+!sum Try every spin state, each at its own structure. The bond length shows which one you have.
+
+# The functional decides | why spin states are the hardest test
+
+## Why does the functional decide?
+- Exchange acts only between equal spins, and high spin has more such pairs → more exact exchange favors high spin
+- Without it, self-interaction spreads the d electrons over the ligands → covalent bonds, low spin favored
+- HF is the extreme: paired electrons lack their correlation energy and come out too high
+
+<svg xmlns="http://www.w3.org/2000/svg" width="446" height="236" viewBox="0 0 446 236" role="img" aria-label="Energy of low-spin and high-spin hexaammine iron(II) against the Fe–N distance, without and with 25% exact exchange. The high-spin valley lies at a longer distance; exact exchange lowers it compared with the low-spin valley" font-size="13.5" fill="var(--ink)"><path d="M52 30V190H224" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><path d="M81.9 190L81.9 194" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linejoin="round"/><text x="81.9" y="207" text-anchor="middle" fill="var(--muted)" font-size="12.5">2</text><path d="M119.3 190L119.3 194" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linejoin="round"/><text x="119.3" y="207" text-anchor="middle" fill="var(--muted)" font-size="12.5">2.1</text><path d="M156.7 190L156.7 194" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linejoin="round"/><text x="156.7" y="207" text-anchor="middle" fill="var(--muted)" font-size="12.5">2.2</text><path d="M194.1 190L194.1 194" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linejoin="round"/><text x="194.1" y="207" text-anchor="middle" fill="var(--muted)" font-size="12.5">2.3</text><text x="46" y="179.5" text-anchor="end" fill="var(--muted)" font-size="12.5">0</text><path d="M52 175.5L224 175.5" fill="none" stroke="var(--muted)" stroke-width="0.5" stroke-linejoin="round"/><text x="46" y="143.1" text-anchor="end" fill="var(--muted)" font-size="12.5">10</text><path d="M52 139.1L224 139.1" fill="none" stroke="var(--muted)" stroke-width="0.5" stroke-linejoin="round"/><text x="46" y="106.7" text-anchor="end" fill="var(--muted)" font-size="12.5">20</text><path d="M52 102.7L224 102.7" fill="none" stroke="var(--muted)" stroke-width="0.5" stroke-linejoin="round"/><text x="46" y="70.4" text-anchor="end" fill="var(--muted)" font-size="12.5">30</text><path d="M52 66.4L224 66.4" fill="none" stroke="var(--muted)" stroke-width="0.5" stroke-linejoin="round"/><text x="46" y="34" text-anchor="end" fill="var(--muted)" font-size="12.5">40</text><path d="M52 30L224 30" fill="none" stroke="var(--muted)" stroke-width="0.5" stroke-linejoin="round"/><path d="M55.7 115.5L58 119.7L60.3 123.7L62.6 127.6L64.9 131.3L67.2 134.8L69.5 138.1L71.8 141.3L74.1 144.3L76.4 147.1L78.7 149.7L81.1 152.1L83.4 154.4L85.7 156.5L88 158.4L90.3 160.1L92.6 161.6L94.9 163L97.2 164.2L99.5 165.2L101.8 166L104.1 166.7L106.4 167.1L108.7 167.4L111 167.5L113.3 167.5L115.6 167.2L117.9 166.8L120.2 166.2L122.5 165.4L124.8 164.5L127.1 163.3L129.4 162L131.7 160.5L134 158.8L136.3 157L138.6 154.9L140.9 152.7L143.2 150.3L145.5 147.7" fill="none" stroke="var(--move)" stroke-width="2.2" stroke-linejoin="round"/><circle cx="63.2" cy="128.5" r="3.6" fill="var(--move)" stroke="var(--surface)" stroke-width="1.2"/><circle cx="100.6" cy="165.6" r="3.6" fill="var(--move)" stroke="var(--surface)" stroke-width="1.2"/><circle cx="138" cy="155.5" r="3.6" fill="var(--move)" stroke="var(--surface)" stroke-width="1.2"/><path d="M130.5 131.1L132.8 134.5L135.1 137.8L137.4 140.9L139.7 143.9L142 146.7L144.3 149.4L146.6 152L148.9 154.4L151.2 156.7L153.5 158.9L155.8 161L158.1 162.9L160.4 164.6L162.7 166.3L165 167.8L167.3 169.2L169.6 170.4L171.9 171.5L174.2 172.5L176.5 173.3L178.8 174L181.1 174.6L183.4 175L185.7 175.3L188 175.5L190.3 175.5L192.6 175.4L194.9 175.2L197.3 174.9L199.6 174.4L201.9 173.7L204.2 173L206.5 172.1L208.8 171L211.1 169.9L213.4 168.6L215.7 167.1L218 165.6L220.3 163.9" fill="none" stroke="var(--arrow)" stroke-width="2.2" stroke-linejoin="round"/><circle cx="138" cy="141.6" r="3.6" fill="var(--arrow)" stroke="var(--surface)" stroke-width="1.2"/><circle cx="175.4" cy="172.9" r="3.6" fill="var(--arrow)" stroke="var(--surface)" stroke-width="1.2"/><circle cx="212.8" cy="168.9" r="3.6" fill="var(--arrow)" stroke="var(--surface)" stroke-width="1.2"/><text x="138" y="18" text-anchor="middle" font-size="13.2" font-weight="700">PBE-D4: no exact exchange</text><path d="M258 30V190H430" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><path d="M287.9 190L287.9 194" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linejoin="round"/><text x="287.9" y="207" text-anchor="middle" fill="var(--muted)" font-size="12.5">2</text><path d="M325.3 190L325.3 194" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linejoin="round"/><text x="325.3" y="207" text-anchor="middle" fill="var(--muted)" font-size="12.5">2.1</text><path d="M362.7 190L362.7 194" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linejoin="round"/><text x="362.7" y="207" text-anchor="middle" fill="var(--muted)" font-size="12.5">2.2</text><path d="M400.1 190L400.1 194" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linejoin="round"/><text x="400.1" y="207" text-anchor="middle" fill="var(--muted)" font-size="12.5">2.3</text><path d="M258 175.5L430 175.5" fill="none" stroke="var(--muted)" stroke-width="0.5" stroke-linejoin="round"/><path d="M258 139.1L430 139.1" fill="none" stroke="var(--muted)" stroke-width="0.5" stroke-linejoin="round"/><path d="M258 102.7L430 102.7" fill="none" stroke="var(--muted)" stroke-width="0.5" stroke-linejoin="round"/><path d="M258 66.4L430 66.4" fill="none" stroke="var(--muted)" stroke-width="0.5" stroke-linejoin="round"/><path d="M258 30L430 30" fill="none" stroke="var(--muted)" stroke-width="0.5" stroke-linejoin="round"/><path d="M264 34L266.3 38.8L268.6 43.4L270.9 47.8L273.2 52.1L275.5 56.1L277.8 60L280.1 63.6L282.4 67.1L284.7 70.4L287.1 73.4L289.4 76.3L291.7 79L294 81.5L296.3 83.8L298.6 85.9L300.9 87.9L303.2 89.6L305.5 91.1L307.8 92.5L310.1 93.6L312.4 94.6L314.7 95.3L317 95.9L319.3 96.3L321.6 96.5L323.9 96.5L326.2 96.3L328.5 95.9L330.8 95.3L333.1 94.5L335.4 93.5L337.7 92.4L340 91L342.3 89.5L344.6 87.7L346.9 85.8L349.2 83.7L351.5 81.3" fill="none" stroke="var(--move)" stroke-width="2.2" stroke-linejoin="round"/><circle cx="269.2" cy="44.5" r="3.6" fill="var(--move)" stroke="var(--surface)" stroke-width="1.2"/><circle cx="306.6" cy="91.8" r="3.6" fill="var(--move)" stroke="var(--surface)" stroke-width="1.2"/><circle cx="344" cy="88.2" r="3.6" fill="var(--move)" stroke="var(--surface)" stroke-width="1.2"/><path d="M336.5 131.3L338.8 134.8L341.1 138.1L343.4 141.2L345.7 144.3L348 147.1L350.3 149.9L352.6 152.5L354.9 154.9L357.2 157.3L359.5 159.4L361.8 161.5L364.1 163.4L366.4 165.2L368.7 166.8L371 168.3L373.3 169.6L375.6 170.9L377.9 171.9L380.2 172.9L382.5 173.7L384.8 174.3L387.1 174.8L389.4 175.2L391.7 175.4L394 175.5L396.3 175.5L398.6 175.3L400.9 175L403.3 174.5L405.6 173.9L407.9 173.2L410.2 172.3L412.5 171.3L414.8 170.2L417.1 168.9L419.4 167.4L421.7 165.9L424 164.2L426.3 162.3" fill="none" stroke="var(--arrow)" stroke-width="2.2" stroke-linejoin="round"/><circle cx="344" cy="142" r="3.6" fill="var(--arrow)" stroke="var(--surface)" stroke-width="1.2"/><circle cx="381.4" cy="173.3" r="3.6" fill="var(--arrow)" stroke="var(--surface)" stroke-width="1.2"/><circle cx="418.8" cy="167.8" r="3.6" fill="var(--arrow)" stroke="var(--surface)" stroke-width="1.2"/><text x="344" y="18" text-anchor="middle" font-size="13.2" font-weight="700">PBE0-D4: 25%</text><text x="2" y="18" fill="var(--muted)" font-size="12">kcal/mol</text><text x="140" y="232" text-anchor="middle" fill="var(--muted)" font-size="13">Fe–N distance (Å)</text><text x="344" y="232" text-anchor="middle" fill="var(--muted)" font-size="13">green: low spin, blue: high spin</text></svg>
+
+| \([\mathrm{Fe(NH_3)_6}]^{2+}\) | Exact exchange | Fe–N low, high (Å) | \(E_{\mathrm{high}}-E_{\mathrm{low}}\) (kcal/mol) |
+|---|---|---|---|
+| PBE-D4 | 0% | 2.08, 2.29 | −2.2 |
+| TPSSh-D4 | 10% | 2.09, 2.29 | −7.5 |
+| B3LYP-D4 | 20% | 2.11, 2.29 | −12.6 |
+| PBE0-D4 | 25% | 2.09, 2.29 | −21.7 |
+- Distances agree to 0.03 Å, energies differ by 20. PBE and PBE0 differ only in the 25%
+- Really high spin, so all are right here. With a ligand somewhat stronger, PBE would say low and PBE0 high
+!copy 10% more exact exchange shifts Fe(II) by 5–8 kcal/mol toward high spin
+
+## So which one do I take?
+- None is right for all. Good record: TPSSh (10%), B3LYP with 15%, r2SCAN, OPBE
+1. **Calibrate**: one or two known complexes with the same metal, oxidation state and similar ligands
+2. Three functionals with 0, 10 and 20–25%
+3. Keep the one that is right, then do yours and report the others, too
+- All three agree on the ground state → safe ground
+
+## Who is the judge?
+- Coupled cluster with one determinant: 3d metals often have static correlation. CASPT2, NEVPT2: own errors of 2–5 kcal/mol
+- So experiments: bond lengths, spin crossover, magnetic moment. For \(n\) unpaired electrons:
+!eq \(\mu=\sqrt{n(n+2)}\) Bohr magnetons: 1.73, 2.83, 3.87 for \(n=1,2,3\)
+- Co(II) with 1.9: one electron, a doublet. PBE says so, PBE0 (quartet) favors high spin too much
+### Example: Spin crossover at 220 K, \(\Delta S=13\) cal/(mol K)
+- Midpoint: \(\Delta G=0\) → \(\Delta H=220\times13=2.9\) kcal/mol. High spin has 2 less zero-point energy → \(\Delta E\approx4.9\) for low spin
+- PBE may give 15 for low spin, 25% gives 5 for high spin → 10–15% comes close
+### Example: Where are both states equal?
+- PBE: low spin by 14, PBE0: high spin by 8 → equal at \(25\times14/22=16\%\), only an experiment can decide
+
+## Don't mix up
+- Best for organic barriers ≠ best here: M06-2X (54%) is useless for 3d metals, ωB97M-V (15% at short range) reasonable
+- Average of two functionals ≠ truth. Calibrate
+- Spin of the start ≠ spin of the whole reaction: another spin surface can have the lower barrier (**two-state reactivity**, common for iron)
+- Trust ligand A against ligand B, not the size of each gap: the error is the same and cancels
+
+!sum Exact exchange pays for parallel spins. Calibrate with a complex whose answer is known.
+
+# Two metals that talk to each other | broken symmetry
+
+## How do two spins talk?
+- Two or more metals with unpaired electrons, O or S between them: enzymes, molecular magnets
+- Parallel = **ferromagnetic**. Opposite = **antiferromagnetic**: total spin can be 0 with ten unpaired electrons
+!copy \(\hat H=-2J\,\hat{\mathbf S}_A\cdot\hat{\mathbf S}_B\qquad J<0\): antiferromagnetic, \(J>0\): ferromagnetic
+- Some authors write \(-J\), then the number is twice as large: \(-90\) and \(-180\) cm^-1 can be the same
+
+## What is broken symmetry?
+- True singlet = up–down and down–up, equal weight. One determinant cannot contain both
+- **Broken-symmetry** state: only one of them, up on one metal, down on the other
+- Ask for it, or you get the closed shell, mostly much higher
+
+<svg xmlns="http://www.w3.org/2000/svg" width="446" height="158" viewBox="0 0 446 158" role="img" aria-label="Two metal ions connected by an oxygen atom: high-spin state with all spins up, broken-symmetry state with spins up on one and down on the other" font-size="13.5" fill="var(--ink)"><path d="M84 59L116 40" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linejoin="round"/><path d="M116 40L148 59" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linejoin="round"/><circle cx="116" cy="40" r="12" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.4"/><text x="116" y="45" text-anchor="middle" font-size="13">O</text><circle cx="58" cy="74" r="30" fill="var(--kaki)" fill-opacity="0.2"/><path d="M38 86V62M34.8 67.5L38 62L41.2 67.5" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linejoin="round"/><path d="M48 86V62M44.8 67.5L48 62L51.2 67.5" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linejoin="round"/><path d="M58 86V62M54.8 67.5L58 62L61.2 67.5" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linejoin="round"/><path d="M68 86V62M64.8 67.5L68 62L71.2 67.5" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linejoin="round"/><path d="M78 86V62M74.8 67.5L78 62L81.2 67.5" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linejoin="round"/><circle cx="174" cy="74" r="30" fill="var(--kaki)" fill-opacity="0.2"/><path d="M154 86V62M150.8 67.5L154 62L157.2 67.5" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linejoin="round"/><path d="M164 86V62M160.8 67.5L164 62L167.2 67.5" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linejoin="round"/><path d="M174 86V62M170.8 67.5L174 62L177.2 67.5" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linejoin="round"/><path d="M184 86V62M180.8 67.5L184 62L187.2 67.5" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linejoin="round"/><path d="M194 86V62M190.8 67.5L194 62L197.2 67.5" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linejoin="round"/><text x="58" y="118" text-anchor="middle" fill="var(--muted)" font-size="13">metal A</text><text x="174" y="118" text-anchor="middle" fill="var(--muted)" font-size="13">metal B</text><text x="116" y="144" text-anchor="middle" font-size="13.4" font-weight="700">high-spin state</text><path d="M298 59L330 40" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linejoin="round"/><path d="M330 40L362 59" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linejoin="round"/><circle cx="330" cy="40" r="12" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.4"/><text x="330" y="45" text-anchor="middle" font-size="13">O</text><circle cx="272" cy="74" r="30" fill="var(--kaki)" fill-opacity="0.2"/><path d="M252 86V62M248.8 67.5L252 62L255.2 67.5" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linejoin="round"/><path d="M262 86V62M258.8 67.5L262 62L265.2 67.5" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linejoin="round"/><path d="M272 86V62M268.8 67.5L272 62L275.2 67.5" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linejoin="round"/><path d="M282 86V62M278.8 67.5L282 62L285.2 67.5" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linejoin="round"/><path d="M292 86V62M288.8 67.5L292 62L295.2 67.5" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linejoin="round"/><circle cx="388" cy="74" r="30" fill="var(--kaki)" fill-opacity="0.2"/><path d="M368 62V86M364.8 80.5L368 86L371.2 80.5" fill="none" stroke="var(--arrow)" stroke-width="1.6" stroke-linejoin="round"/><path d="M378 62V86M374.8 80.5L378 86L381.2 80.5" fill="none" stroke="var(--arrow)" stroke-width="1.6" stroke-linejoin="round"/><path d="M388 62V86M384.8 80.5L388 86L391.2 80.5" fill="none" stroke="var(--arrow)" stroke-width="1.6" stroke-linejoin="round"/><path d="M398 62V86M394.8 80.5L398 86L401.2 80.5" fill="none" stroke="var(--arrow)" stroke-width="1.6" stroke-linejoin="round"/><path d="M408 62V86M404.8 80.5L408 86L411.2 80.5" fill="none" stroke="var(--arrow)" stroke-width="1.6" stroke-linejoin="round"/><text x="272" y="118" text-anchor="middle" fill="var(--muted)" font-size="13">metal A</text><text x="388" y="118" text-anchor="middle" fill="var(--muted)" font-size="13">metal B</text><text x="330" y="144" text-anchor="middle" font-size="13.4" font-weight="700">broken symmetry</text></svg>
+
+## How do I get \(J\)?
+!copy \(\displaystyle J=-\frac{E_{\mathrm{HS}}-E_{\mathrm{BS}}}{\langle S^2\rangle_{\mathrm{HS}}-\langle S^2\rangle_{\mathrm{BS}}}\) (Yamaguchi)
+- HS, all parallel. Two Fe(III): \(S=5\), \(\langle S^2\rangle=5\times6=30\). BS: about half the unpaired electrons, 5
+<pre>! TPSSh def2-TZVP
+%scf BrokenSym 5,5 end
+* xyzfile 0 11 dimer.xyz</pre>
+
+- 5,5 = unpaired electrons of each metal. 11 = multiplicity of the high-spin state
+### Example: Copper dimer, one electron on each
+- \(E_{\mathrm{HS}}-E_{\mathrm{BS}}=0.000920\times219{,}475=202\) cm^-1, \(J=-202/(2.005-1.003)=-202\): antiferromagnetic
+- Singlet to triplet \(-2J\approx400\) cm^-1 = 1.15 kcal/mol, \(RT\) = 207 → weakly magnetic, not at all when cold
+- Tiny energies → SCF to \(10^{-8}\) hartree, same grid for both states
+
+## How good is DFT here?
+| H–He–H, \(J\) in cm^-1 | Exact | HF | PBE | PBE0 | B3LYP | BHandHLYP |
+|---|---|---|---|---|---|---|
+| 1.25 Å | −2415 | −1874 | −3564 | −3158 | −3558 | −3054 |
+| 1.63 Å | −261 | −208 | −468 | −385 | −499 | −398 |
+| 2.00 Å | −25 | −21 | −46 | −37 | −56 | −43 |
+- Four electrons, so full CI is possible. Every method finds the sign and the fall: 0.4 Å more → 10 × weaker
+- HF 20% too weak, functionals 1.3–2.2 × too strong: with little exact exchange the electrons spread too far onto the atom between
+
+## Don't mix up
+- Broken symmetry ≠ singlet: \(\langle S^2\rangle\) is about 1 for two electrons, the energy lies between singlet and triplet
+- Spins + 4 and − 4 on the metals ≠ real: in the true singlet the spin density is zero everywhere. They only show the arrangement
+
+!sum Two energies, high spin and broken symmetry, give the coupling of two metals.
+
+# Heavy atoms are fast | relativity
+
+## What does speed do?
+- 1s electron moves at \(Z/137\) of the speed of light: C 4%, Fe 19%, Au 58%
+- **Direct relativistic effect**: a fast electron is heavier → inner s and p orbitals shrink. Pt: \(78/137=0.57\), mass × 1.22
+- 6s comes close to the nucleus, so it shrinks and sinks as well
+- d and f never come close: the shrunken shells shield the nucleus better → they **expand** and rise
+
+<svg xmlns="http://www.w3.org/2000/svg" width="446" height="224" viewBox="0 0 446 224" role="img" aria-label="Energies of the 5d and 6s orbitals of gold without and with relativity: 6s sinks, 5d rises, the gap becomes smaller" font-size="13.5" fill="var(--ink)"><path d="M92 43L172 43" fill="none" stroke="var(--move)" stroke-width="3.2" stroke-linejoin="round"/><text x="82" y="48" text-anchor="end" fill="var(--move)" font-size="13.4">6s  −4.3</text><path d="M92 179.1L172 179.1" fill="none" stroke="var(--arrow)" stroke-width="3.2" stroke-linejoin="round"/><text x="82" y="184.1" text-anchor="end" fill="var(--arrow)" font-size="13.4">5d  −7.9</text><text x="132" y="206" text-anchor="middle" font-size="13.2" font-weight="700">without relativity</text><path d="M132 171.3L132 50.8" fill="none" stroke="var(--muted)" stroke-width="1.3" stroke-linejoin="round"/><path d="M132 46L134.5 52L129.5 52Z" fill="var(--muted)"/><path d="M132 176.1L129.5 170.1L134.5 170.1Z" fill="var(--muted)"/><path d="M274 103.8L354 103.8" fill="none" stroke="var(--move)" stroke-width="3.2" stroke-linejoin="round"/><text x="364" y="108.8" fill="var(--move)" font-size="13.4">6s  −5.9</text><path d="M274 132.3L354 132.3" fill="none" stroke="var(--arrow)" stroke-width="3.2" stroke-linejoin="round"/><text x="364" y="137.3" fill="var(--arrow)" font-size="13.4">5d  −6.6</text><text x="314" y="206" text-anchor="middle" font-size="13.2" font-weight="700">with relativity</text><path d="M314 124.5L314 111.6" fill="none" stroke="var(--muted)" stroke-width="1.3" stroke-linejoin="round"/><path d="M314 106.8L316.5 112.8L311.5 112.8Z" fill="var(--muted)"/><path d="M314 129.3L311.5 123.3L316.5 123.3Z" fill="var(--muted)"/><path d="M172 43L274 103.8" fill="none" stroke="var(--muted)" stroke-width="1" stroke-dasharray="4 4" stroke-linejoin="round"/><path d="M172 179.1L274 132.3" fill="none" stroke="var(--muted)" stroke-width="1" stroke-dasharray="4 4" stroke-linejoin="round"/><text x="14" y="14" fill="var(--muted)" font-size="13">orbital energy (eV)</text></svg>
+
+## What does gold show?
+| PBE, single atoms | d (eV) | s (eV) | Gap (eV) | Radius of s (Å) |
+|---|---|---|---|---|
+| Ag, with relativity | −7.4 | −4.7 | 2.7 | 1.79 |
+| Au, without | −7.9 | −4.3 | 3.6 | 1.88 |
+| Au, with | −6.6 | −5.9 | 0.8 | 1.63 |
+- 6s 13% smaller and 1.6 eV lower, 5d 1.2 higher. Without this, gold would be a heavier copy of silver
+- Gold is yellow: small gap absorbs blue. Mercury is liquid: its 6s pair hardly bonds. Lead battery: most of its voltage
+- Au is as small as Ag with 32 more electrons: contracted 6s, and 4f shields poorly (lanthanide contraction)
+
+## How do I include it?
+Scalar effects :: Contraction and expansion, from the 4d metals on
+→ Effective core potential :: In def2 from Rb on, fitted to relativistic atoms. Nothing to do
+→ All-electron method :: ZORA, DKH2, X2C with their own basis sets. For properties near the nucleus: NMR of heavy atoms, EPR, Mössbauer, X-rays
+Spin–orbit coupling :: Spin of an electron with its own orbital motion. Mixes states of different spin
+
+## What does my atom need?
+!copy
+| Atom | Scalar | Spin–orbit |
+|---|---|---|
+| H to Ar | Negligible | Negligible |
+| 3d metals, Br | Small, 1–2 kcal/mol | Magnetic properties |
+| 4d metals, I | Needed | Spectra |
+| 5d metals, Pb, Bi | Essential | Spectra, often energies |
+| Lanthanides, actinides | Essential | Essential |
+- Barrier with Pd: core potential is enough. Fe, only energies: none, about 1 kcal/mol cancels in differences
+- {^13C} next to I: spin–orbit coupling dominates → ZORA with it, all-electron basis
+- Ir complex in an OLED: energies with a core potential. Lifetime of the phosphorescence (forbidden light of a triplet) needs spin–orbit coupling
+
+## Don't mix up
+- Relativity ≠ only for physicists: every calculation with Pd or I contains it
+- ZORA with plain def2-TZVP = mismatch, large errors → ZORA-def2-TZVP
+- Core potential ≠ less accurate: 0.1–0.5 kcal/mol. In I it replaces 28 electrons. No all-electron set for another heavy atom beside it
+
+!sum Fast electrons: s shrinks, d grows. The core potential already knows it.
+
+# A protocol for a new complex | step by step
+
+## How do I start?
+1. Count: oxidation state, d electrons, total charge
+2. List the spin states (sheet 1) and the possible geometries
+3. Starting structure from a crystal database: drawing programs are bad at metals
+4. Quick optimization of all with r2SCAN-3c, conformers of the ligands too
+5. Check \(\langle S^2\rangle\), spin on the metal, bond lengths
+6. Vibrations for the survivors
+7. Energies: 2–3 functionals with different exact exchange, def2-TZVPP
+8. Stability of the wavefunction, several starting guesses
+9. Solvent, and counterions if it is not polar
+10. Compare one number with an experiment, then predict
+
+## What does CO report?
+- CO gives its lone pair to the metal: C–O hardly changes
+- Metal gives back into the empty π* of CO, antibonding → C–O weaker, band lower
+- More electrons on the metal → lower band
+
+<svg xmlns="http://www.w3.org/2000/svg" width="446" height="178" viewBox="0 0 446 178" role="img" aria-label="Bonding of CO to a metal: the lone pair of carbon goes to the metal, d electrons go back into the π* orbital of CO and weaken the C–O bond" font-size="13.5" fill="var(--ink)"><circle cx="70" cy="50" r="15" fill="var(--kaki)" stroke="var(--surface)" stroke-width="1.5"/><text x="70" y="55" text-anchor="middle" fill="var(--surface)" font-size="14" font-weight="700">M</text><circle cx="158" cy="50" r="12" fill="var(--muted)" stroke="var(--surface)" stroke-width="1.5"/><text x="158" y="55" text-anchor="middle" fill="var(--surface)" font-size="13" font-weight="700">C</text><circle cx="212" cy="50" r="12" fill="var(--muted)" stroke="var(--surface)" stroke-width="1.5"/><text x="212" y="55" text-anchor="middle" fill="var(--surface)" font-size="13" font-weight="700">O</text><path d="M171 45L199 45" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linejoin="round"/><path d="M171 50L199 50" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linejoin="round"/><path d="M171 55L199 55" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linejoin="round"/><ellipse cx="128" cy="50" rx="19" ry="10" fill="var(--arrow)" fill-opacity="0.45"/><path d="M116 50L97.4 50" fill="none" stroke="var(--arrow)" stroke-width="1.8" stroke-linejoin="round"/><path d="M91 50L99 46.6L99 53.4Z" fill="var(--arrow)"/><text x="256" y="46" fill="var(--arrow)" font-size="13.4">CO gives its lone pair</text><text x="256" y="64" fill="var(--muted)" font-size="13">C–O bond: hardly changed</text><circle cx="70" cy="124" r="15" fill="var(--kaki)" stroke="var(--surface)" stroke-width="1.5"/><text x="70" y="129" text-anchor="middle" fill="var(--surface)" font-size="14" font-weight="700">M</text><circle cx="158" cy="124" r="12" fill="var(--muted)" stroke="var(--surface)" stroke-width="1.5"/><text x="158" y="129" text-anchor="middle" fill="var(--surface)" font-size="13" font-weight="700">C</text><circle cx="212" cy="124" r="12" fill="var(--muted)" stroke="var(--surface)" stroke-width="1.5"/><text x="212" y="129" text-anchor="middle" fill="var(--surface)" font-size="13" font-weight="700">O</text><path d="M171 120.5L199 120.5" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linejoin="round"/><path d="M171 127.5L199 127.5" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linejoin="round"/><ellipse cx="96" cy="110" rx="15" ry="8" fill="var(--move)" fill-opacity="0.45" transform="rotate(-25 96 110)"/><ellipse cx="150" cy="108" rx="11" ry="7" fill="var(--move)" fill-opacity="0.45"/><ellipse cx="220" cy="108" rx="10" ry="6" fill="var(--move)" fill-opacity="0.15"/><ellipse cx="96" cy="138" rx="15" ry="8" fill="var(--move)" fill-opacity="0.15" transform="rotate(25 96 138)"/><ellipse cx="150" cy="140" rx="11" ry="7" fill="var(--move)" fill-opacity="0.15"/><ellipse cx="220" cy="140" rx="10" ry="6" fill="var(--move)" fill-opacity="0.45"/><path d="M112 106L129.6 106" fill="none" stroke="var(--move)" stroke-width="1.8" stroke-linejoin="round"/><path d="M136 106L128 109.4L128 102.6Z" fill="var(--move)"/><text x="256" y="120" fill="var(--move)" font-size="13.4">metal gives back into π*</text><text x="256" y="138" fill="var(--muted)" font-size="13">C–O bond weaker, band lower</text></svg>
+
+| Complex (PBE-D4) | M–C (Å) | C–O (Å) | Band (cm^-1) | Measured |
+|---|---|---|---|---|
+| \([\mathrm{V(CO)_6}]^-\) | 1.950 | 1.173 | 1915 | 1859 |
+| \(\mathrm{Cr(CO)_6}\) | 1.894 | 1.157 | 2017 | 2000 |
+| \([\mathrm{Mn(CO)_6}]^+\) | 1.878 | 1.144 | 2108 | 2095 |
+| Free CO | | 1.142 | 2143 | 2143 |
+- Each charge moves the band by about 100 cm^-1 (measured 141, 95). \([\mathrm{Ti(CO)_6}]^{2-}\) 1748. \([\mathrm{Fe(CO)_6}]^{2+}\) 2204, above free CO: almost no back-donation
+- Anion 56 too high: diffuse functions take off 16, and a solvent lowers bands (Cr: 2000 in the gas, 1985 in cyclohexane)
+### Example: Ni catalyst with a band at 1950
+- Calculated with a chelating phosphine: Ni(0) with one CO 1955, with two 2003 and 1945, Ni(II) 2098
+- Ni(II) gives little back → out. Two CO would show two bands → Ni(0) with one
+
+## What may I leave out?
+Phosphines :: {PMe3} for {PPh3} at first. Final numbers with the real one: bulk and dispersion
+*tert*-Butyl :: Methyl, if far from the metal
+Counterions :: {BF4-} not needed in polar solvents. {CH2Cl2}, toluene: check one case with it
+Empty site :: Never leave it empty: water, acetonitrile or THF sits there and must leave first. Forgotten → barrier too low (by 6, for example)
+
+## Don't mix up
+- Calculated charge ≠ oxidation state: spin density and CO band are better guides
+- Largest possible system ≠ best: with 150 atoms you cannot check all spins and conformers. Start small
+
+!sum Count, try all states, check each one, and let a CO band or a magnet judge.
+
+# Lab 12: Metals put DFT to the test | `lab12_spin_states.py` and `lab12_carbonyls.py` · about 30 and 25 minutes
+
+## How does iron converge?
+- `lab12_spin_states.py`, 30 min: each spin state at three Fe–N distances, a parabola through them
+<pre>for shift, limit in ((0.2, 1e-3), (0.0, 1e-5)):
+    mf.level_shift, mf.conv_tol = shift, limit
+    mf.kernel(dm0=density)
+    density = mf.make_rdm1()</pre>
+
+- Level shift: empty orbitals up by 0.2 hartree, or the 3d electrons jump back and forth. Then finish without it
+- Start from the density of a similar calculation (PBE for the others, one distance for the next) → same state all the way
+
+## Why is one structure not enough?
+| PBE-D4 (kcal/mol) | 1.95 Å | 2.05 | 2.15 | 2.25 | 2.35 |
+|---|---|---|---|---|---|
+| Low spin | 12.9 | 2.7 | 5.5 | | |
+| High spin | | | 9.3 | 0.7 | 1.8 |
+- At 2.15 Å low spin wins, 5.5 against 9.3. When each state chooses its own distance, high spin wins
+- Distances hardly depend on the functional → optimize with a fast one, spend the effort on energies
+
+## How do I get the CO band fast?
+- `lab12_carbonyls.py`, 25 min. The full Hessian has 39 rows and takes hours, symmetry makes it 5 × 5
+- In infrared vibrations equal atoms move together along one axis: metal, C and O on it, C and O beside it
+1. Move one group a little, read the forces on all groups
+2. Divide by the masses, solve the small matrix
+3. Free CO 2159, measured 2143 → scale by 0.9927
+- \(\mathrm{Cr(CO)_6}\): −1, 103, 472, 709, 2032. Measured 98, 441, 668, 2000
+- Infrared sees 3 of the 6 CO stretches (\(T_{1u}\)): in \(A_{1g}\) and \(E_g\) the dipole changes cancel, center of symmetry
+
+## What does ORCA need?
+<pre>! TPSSh D4 def2-SVP def2/J SlowConv TightSCF Opt
+%scf MaxIter 300
+     Shift Shift 0.2 ErrOff 0.1 end end
+* xyzfile 2 5 fe_nh3_6.xyz</pre>
+
+- Then read `UHF SPIN CONTAMINATION` and the spin on Fe
+
+## Don't mix up
+- −1 cm^-1 ≠ mistake: motion of the whole molecule, should be 0 and nearly is. A test of the program
+- Four functionals right here ≠ four good functionals: only a complex near the balance can separate them
+
+!sum Push the empty orbitals up, start from a known density, use symmetry.
+</script></main></div>
+</body>
+</html>
