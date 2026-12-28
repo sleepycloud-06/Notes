@@ -25,7 +25,7 @@ BINOL and its phosphorus cousin **BINAP** are among the most successful chiral h
 - **Silicon and quaternary nitrogen** ({R4N^+}) work just like carbon.
 - **Sulfoxides** have a lone pair as the fourth group. Sulfur does not turn over at room temperature (barrier about 35 to 40 kcal/mol), so they can be separated. The drug esomeprazole is the *S* form of such a sulfoxide.
 - **Phosphines,** {R3P}, hold their shape as well (about 30 to 35).
-- **Amines do not.** The nitrogen flips like an umbrella, billions of times per second (barrier about 6). An amine with three different groups is a racemate that you can never separate, unless a ring holds the nitrogen.
+- **Amines do not.** The nitrogen flips like an umbrella, hundreds of millions of times per second (barrier about 6). An amine with three different groups is a racemate that you can never separate, unless a ring holds the nitrogen.
 
 ## Fischer projections | Solomons 5.13
 Sugars and amino acids have several centers in a row. For them Emil Fischer invented a drawing in 1891 that uses only crosses. Each crossing is a carbon:

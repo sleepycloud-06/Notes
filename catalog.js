@@ -93,7 +93,8 @@ window.CATALOG = {
           "covers": "Solomons chapter 7: E and Z names, alkene stability, E2 and E1, substitution against elimination, dehydration and rearrangements, alkynes, hydrogenation, and a first look at synthesis.",
           "zh": "Solomons 第 7 章：E 和 Z 命名、烯烃的稳定性、E2 和 E1、取代与消除的竞争、脱水和重排、炔烃、加氢，以及初看合成。",
           "topics": ["E and Z", "E1", "E2", "Zaitsev's rule", "elimination", "dehydration", "carbocation rearrangements", "alkynide ions", "Lindlar's catalyst", "hydrogenation", "消除反应", "烯烃"],
-          "updated": "2026-12-24"
+          "updated": "2026-12-28",
+          "notebook": true
         },
         {
           "file": "ch8-additions.html",
@@ -101,7 +102,8 @@ window.CATALOG = {
           "covers": "Solomons chapter 8: adding HX and water, oxymercuration, hydroboration, halogens and halohydrins, oxidation and ozone, the same reactions on alkynes, and planning a synthesis.",
           "zh": "Solomons 第 8 章：加 HX 和加水、羟汞化、硼氢化、卤素和卤代醇、氧化和臭氧、炔烃的同样反应，以及规划合成。",
           "topics": ["Markovnikov's rule", "hydration", "oxymercuration", "hydroboration", "bromination", "halohydrins", "diols", "ozonolysis", "tautomers", "synthesis planning", "加成反应", "炔烃"],
-          "updated": "2026-12-24"
+          "updated": "2026-12-24",
+          "notebook": true
         },
         {
           "file": "honors-1-orbitals.html",
@@ -109,7 +111,8 @@ window.CATALOG = {
           "covers": "Honors supplement to Chapters 1, 3 and 6: molecular orbitals, bonding and antibonding, HOMO and LUMO, the orbital picture of S_N2, E2 and additions, hyperconjugation, the gauche effect, hard and soft acids and bases, nucleophiles with two ends.",
           "zh": "第 1、3、6 章的荣誉补充：分子轨道、成键和反键、HOMO 和 LUMO、S_N2、E2 和加成的轨道图像、超共轭、邻交叉效应、硬软酸碱、有两端的亲核试剂。",
           "topics": ["molecular orbitals", "antibonding orbital", "HOMO", "LUMO", "frontier orbitals", "stereoelectronic effects", "hyperconjugation", "gauche effect", "anomeric effect", "HSAB", "ambident nucleophiles", "分子轨道", "前线轨道", "软硬酸碱", "荣誉补充"],
-          "updated": "2026-12-24"
+          "updated": "2026-12-24",
+          "notebook": true
         },
         {
           "file": "honors-2-energy.html",
@@ -117,7 +120,8 @@ window.CATALOG = {
           "covers": "Honors supplement to Chapters 3, 6 and 7: rate laws and the slow step, steady state and the common-ion effect, the Eyring equation and half-lives, enthalpy and entropy of activation, the Hammond postulate, kinetic and thermodynamic control, the Curtin–Hammett principle, isotope effects and other evidence for mechanisms.",
           "zh": "第 3、6、7 章的荣誉补充：速率方程和慢步骤、稳态和同离子效应、Eyring 方程和半衰期、活化焓和活化熵、Hammond 假说、动力学控制和热力学控制、Curtin–Hammett 原理、同位素效应和机理的其他证据。",
           "topics": ["rate law", "rate-determining step", "steady state", "common-ion effect", "Eyring equation", "activation energy", "half-life", "activation entropy", "Hammond postulate", "kinetic control", "thermodynamic control", "Curtin–Hammett principle", "kinetic isotope effect", "reaction mechanism evidence", "反应动力学", "过渡态", "动力学控制", "同位素效应", "荣誉补充"],
-          "updated": "2026-12-24"
+          "updated": "2026-12-24",
+          "notebook": true
         },
         {
           "file": "honors-3-shapes.html",
@@ -125,7 +129,8 @@ window.CATALOG = {
           "covers": "Honors supplement to Chapters 4 and 5: allylic strain, half-chairs, twist-boats, medium rings and Bredt's rule, A values, prochirality with pro-R, pro-S, Re and Si, chirality of an axis, sulfoxides and amines, Fischer projections, resolution, kinetic resolution and asymmetric synthesis.",
           "zh": "第 4、5 章的荣誉补充：烯丙位张力、半椅式、扭船式、中等大小的环和 Bredt 规则、A 值、前手性与 pro-R、pro-S、Re 和 Si、手性轴、亚砜和胺、Fischer 投影式、拆分、动力学拆分和不对称合成。",
           "topics": ["allylic strain", "syn-pentane interaction", "half-chair", "twist-boat", "A values", "medium rings", "Bredt's rule", "topicity", "prochirality", "pro-R and pro-S", "Re and Si faces", "atropisomers", "axial chirality", "Fischer projection", "D and L", "resolution of enantiomers", "kinetic resolution", "enantiomeric excess", "构象分析", "烯丙基张力", "前手性", "轴手性", "费歇尔投影式", "拆分", "荣誉补充"],
-          "updated": "2026-12-24"
+          "updated": "2026-12-28",
+          "notebook": true
         },
         {
           "file": "honors-4-substitution.html",
@@ -133,7 +138,8 @@ window.CATALOG = {
           "covers": "Honors supplement to Chapters 6 and 7: ion pairs and the border between S_N1 and S_N2, S_N2 prime, neighboring group participation by carboxylate, acetate, aryl and alkene, phenonium ions, the 2-norbornyl cation, the scale from E1 to E1cB, leaving groups and Zaitsev or Hofmann products, stereospecific eliminations and dehalogenation.",
           "zh": "第 6、7 章的荣誉补充：离子对和 S_N1 与 S_N2 的边界、S_N2′、羧酸根、乙酸酯、芳基和烯烃的邻基参与、苯鎓离子、2-降冰片基正离子、从 E1 到 E1cB 的标尺、离去基团与 Zaitsev 或 Hofmann 产物、立体专一的消除和脱卤。",
           "topics": ["ion pairs", "borderline SN1 SN2", "SN2 prime", "neighboring group participation", "anchimeric assistance", "phenonium ion", "nonclassical ion", "norbornyl cation", "E1cB", "variable transition state", "Hofmann product", "stereospecific elimination", "dehalogenation", "离子对", "邻基参与", "非经典碳正离子", "消除反应", "荣誉补充"],
-          "updated": "2026-12-24"
+          "updated": "2026-12-28",
+          "notebook": true
         },
         {
           "file": "honors-5-additions.html",
@@ -269,7 +275,8 @@ window.CATALOG = {
           "covers": "Weller chapters 1 and 9: orbitals and nodes, radial functions and penetration, effective nuclear charge and Slater's rules, electron configurations of atoms and ions, radii, ionization energy, electron affinity, electronegativity and enthalpies of atomization, with problems in exam style.",
           "zh": "Weller 第 1 和 9 章：轨道和节点、径向函数和穿透、有效核电荷和 Slater 规则、原子和离子的电子排布、半径、电离能、电子亲和能、电负性和原子化焓，附考试风格的题。",
           "topics": ["quantum numbers", "orbitals", "nodes", "radial distribution function", "penetration", "shielding", "effective nuclear charge", "Slater's rules", "electron configuration", "Hund's rule", "exchange energy", "ionic radius", "lanthanide contraction", "ionization energy", "electron affinity", "electronegativity", "de Broglie wavelength", "uncertainty principle", "wavefunction", "原子轨道", "屏蔽效应", "有效核电荷", "镧系收缩", "电离能"],
-          "updated": "2026-12-23"
+          "updated": "2026-12-23",
+          "notebook": true
         },
         {
           "file": "unit2-molecular-orbitals.html",
@@ -763,7 +770,7 @@ window.CATALOG = {
           "covers": "Solomons chapter 13: allyl radical and cation, resonance rules, dienes, molecular orbitals of butadiene, UV–Vis, 1,2- and 1,4-addition, kinetic and thermodynamic control, the Diels–Alder reaction. Honors: Hückel for chains, Woodward–Fieser rules, frontier orbitals, regiochemistry, hetero- and intramolecular Diels–Alder reactions.",
           "zh": "Solomons 第 13 章：烯丙基自由基和正离子，共振规则，二烯，丁二烯的分子轨道，紫外–可见光谱，1,2- 和 1,4-加成，动力学与热力学控制，Diels–Alder 反应。荣誉：链的 Hückel 方法、Woodward–Fieser 规则、前线轨道、区域化学、杂原子和分子内 Diels–Alder 反应。",
           "topics": ["conjugation", "allyl system", "resonance structures", "HOMO and LUMO", "butadiene molecular orbitals", "Hückel", "UV–Vis", "Beer–Lambert", "Woodward–Fieser", "1", "2- and 1", "4-addition", "kinetic control", "thermodynamic control", "Diels–Alder", "endo rule", "dienophile", "regiochemistry", "共轭", "分子轨道", "紫外可见光谱", "动力学控制", "狄尔斯–阿尔德反应"],
-          "updated": "2026-12-24",
+          "updated": "2026-12-28",
           "notebook": true
         },
         {

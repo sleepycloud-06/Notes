@@ -23,7 +23,7 @@ You know the first two steps from Chapter 3. **Protonate** the OH, so that it ca
 **Water leaves** (slow), and **a base takes a β-proton** (fast). It is E1 with water as the leaving group:
 
 !draw CC(C)(C)[OH2+]{lp 4:1} ->{slow} C[C+](C)C + O{lp 0:2} | 0:1-4>0:4
-!draw O{lp 0:2} + [H]C[C+](C)C ->{fast} [OH3+]{lp 0:1} + C=C(C)C | 0:0>1:0 1:0-1>1:1-2
+!draw O{lp 0:2} + [H]C[C+](C)C{flip x} ->{fast} [OH3+]{lp 0:1} + C=C(C)C | 0:0>1:0 1:0-1>1:1-2
 
 The acid comes back at the end, so it is a **catalyst**. The base in the last step is water or the alcohol. There is no hydroxide in an acidic solution.
 
@@ -53,7 +53,7 @@ And a ring bond can shift, which makes the ring larger:
 1. The new cation is more stable (2° to 3°, or next to a benzene ring or an oxygen).
 2. Ring strain is released (a four-membered ring becomes a five-membered one).
 
-**What moves?** Hydrogen goes most easily, then methyl, then larger carbon groups. It always comes from the carbon *directly next to* the cation.
+**What moves?** Usually a hydrogen, if there is one. Otherwise a carbon group: a methyl, a larger group or a bond of the ring. It always comes from the carbon *directly next to* the cation.
 
 **Where can it happen?** Wherever a free carbocation exists: in S_N1, E1, dehydration and some additions of Chapter 8. Never in S_N2 or E2.
 
@@ -79,7 +79,7 @@ And a ring bond can shift, which makes the ring larger:
 !draw CC(C)(C)[CH+]C{2°} ->{methyl shift} C[C+](C)C(C)C{3°; flip x} | 0:1-0>0:4
 Arrow :: From the bond that moves to the positive carbon
 Why :: A more stable cation, or less ring strain
-What :: H > {CH3} > larger groups, from the next carbon only
+What :: Usually H, if there is one; otherwise a carbon group ({CH3}, a ring bond). From the next carbon only
 ### Dehydration
 Ease :: 3° > 2° > 1°
 Steps :: Protonate, lose water (slow), maybe shift, lose {H+}

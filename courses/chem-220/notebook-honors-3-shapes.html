@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en" data-seal="化">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chem 220, Honors 3: Shapes and Stereochemistry in Depth (notebook)</title>
+<script src="../../assets/theme.js"></script>
+<link rel="stylesheet" href="../../assets/note.css">
+<script src="../../assets/note.js" defer></script>
+</head>
+<body>
+<div class="shell"><main><script type="text/note">
+---
+title: Honors 3: Shapes and Stereochemistry in Depth
+kicker: Chem 220 · Honors supplement 3 of 5 · Notebook
+lead: Shape decides which side of a molecule is open, which of two equal H an enzyme takes, and how one enantiomer is separated from the other.
+---
+
+# Strain in chains and next to a double bond | Builds on Solomons 4.9, 7.3 · Two bumps that shape molecules
+
+## Which bump do chains avoid?
+- One gauche turn, as in butane: 0.9 kcal/mol
+- Pentane, two gauche turns in the *same* direction: ends pass at a distance → 1.8
+- *Opposite* directions: end {CH3} groups point at each other → ***syn*-pentane contact**, 3.7. Hardly any molecule does this
+- Same geometry and price as two axial {CH3} on one side of a chair
+- Drawing a chain: zigzag. Never let groups five atoms apart point the same way
+!draw chair 1u=CH3 3u=CH3 {3.7 kcal/mol}
+
+## How does a *cis* alkene lock its neighbor?
+- Allylic carbon with H and two larger groups, *cis* group at the other end of C=C
+!copy H of the allylic carbon lies in the plane and points at the *cis* group
+- {CH3} inward would hit the *cis* group: about +4 kcal/mol, factor 1000 → single bond practically locked
+- **Allylic 1,3-strain**, A^{1,3}: the two groups sit on atoms 1 and 3 of the allyl system
+
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="190" viewBox="0 0 440 190" role="img" aria-label="Allylic 1,3-strain in cis-4-methyl-2-pentene: in the good conformer the hydrogen of the allylic carbon points at the cis methyl group in the plane; in the bad one a methyl group does" font-size="12.5" fill="var(--ink)"><path d="M70 55.4L128 55.4" fill="none" stroke="var(--ink)" stroke-width="1.8"/><path d="M75 61.2L123 61.2" fill="none" stroke="var(--ink)" stroke-width="1.8"/><path d="M70 58L50 24" fill="none" stroke="var(--ink)" stroke-width="1.7"/><text x="46" y="19" text-anchor="middle" font-size="13">H</text><path d="M128 58L148 24" fill="none" stroke="var(--ink)" stroke-width="1.7"/><text x="152" y="19" text-anchor="middle" font-size="13">H</text><path d="M70 58L46 98" fill="none" stroke="var(--ink)" stroke-width="1.8"/><text x="44" y="113" text-anchor="middle" font-size="13" font-weight="700">CH<tspan dy="3.4" font-size="9.6">3</tspan></text><path d="M128 58L152 98" fill="none" stroke="var(--ink)" stroke-width="1.8"/><path d="M152 98L112 102" fill="none" stroke="var(--move)" stroke-width="2.4"/><text x="107" y="107" text-anchor="end" font-size="13" fill="var(--move)" font-weight="700">H</text><path d="M152 98L183 89.4L180.3 82.7Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="0.6" stroke-linejoin="round"/><text x="186" y="87" font-size="13">CH<tspan dy="3.4" font-size="9.6">3</tspan></text><path d="M154.8 101.8L156 100.4M157.9 105.1L159.7 103.1M161 108.5L163.4 105.8M164.1 111.9L167.1 108.5M167.2 115.3L170.8 111.3M170.3 118.7L174.5 114M173.4 122.1L178.2 116.7" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><text x="179" y="129" font-size="13">CH<tspan dy="3.4" font-size="9.6">3</tspan></text><text x="99" y="154" text-anchor="middle" font-size="12.8" fill="var(--move)" font-weight="700">Good: H points inward</text><text x="99" y="172" text-anchor="middle" font-size="12">Nothing collides</text><path d="M288 55.4L346 55.4" fill="none" stroke="var(--ink)" stroke-width="1.8"/><path d="M293 61.2L341 61.2" fill="none" stroke="var(--ink)" stroke-width="1.8"/><path d="M288 58L268 24" fill="none" stroke="var(--ink)" stroke-width="1.7"/><text x="264" y="19" text-anchor="middle" font-size="13">H</text><path d="M346 58L366 24" fill="none" stroke="var(--ink)" stroke-width="1.7"/><text x="370" y="19" text-anchor="middle" font-size="13">H</text><path d="M288 58L264 98" fill="none" stroke="var(--ink)" stroke-width="1.8"/><text x="262" y="113" text-anchor="middle" font-size="13" font-weight="700">CH<tspan dy="3.4" font-size="9.6">3</tspan></text><path d="M346 58L370 98" fill="none" stroke="var(--ink)" stroke-width="1.8"/><path d="M370 98L330 102" fill="none" stroke="var(--arrow)" stroke-width="2.4"/><text x="325" y="107" text-anchor="end" font-size="13" fill="var(--arrow)" font-weight="700">CH<tspan dy="3.4" font-size="9.6">3</tspan></text><path d="M370 98L401 89.4L398.3 82.7Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="0.6" stroke-linejoin="round"/><text x="404" y="87" font-size="13">CH<tspan dy="3.4" font-size="9.6">3</tspan></text><path d="M372.8 101.8L374 100.4M375.9 105.1L377.7 103.1M379 108.5L381.4 105.8M382.1 111.9L385.1 108.5M385.2 115.3L388.8 111.3M388.3 118.7L392.5 114M391.4 122.1L396.2 116.7" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><text x="397" y="129" font-size="13">H</text><text x="317" y="154" text-anchor="middle" font-size="12.8" fill="var(--arrow)" font-weight="700">Bad: CH<tspan dy="3.3" font-size="9.5">3</tspan><tspan dy="-3.3"> points inward</tspan></text><text x="317" y="172" text-anchor="middle" font-size="12">About 4 kcal/mol higher</text></svg>
+
+- Only H on that side (*trans*, or {CH2=} end) → several shapes, no lock. Two {CH3} at the far end → one is always *cis* → locked
+
+## Which face is open then?
+- H in plane → one group above, one below → reagent comes from the side of the small one
+- Exception OH: holds mCPBA (hydrogen bond) and many metals → O arrives on the OH side
+- *E* isomer: two shapes of nearly equal energy, OH on different faces → only about 2 : 1
+
+!draw C\C=C/[C@H](C)O{Z: locked, racemic} ->{mCPBA} C[C@H](O)[C@H]1O[C@H]1C{About 95 : 5}
+
+### Example: (*Z*)-4-phenyl-2-pentene + bulky borane
+- H in plane toward the *cis* {CH3}, {CH3} in front, phenyl behind → boron comes from the {CH3} side
+
+## What does A^{1,2} do in rings?
+- Large group on the C=C carbon *next to* the allylic one: crowding between atoms 1 and 2
+- Six-membered ring: group next to such a C=C prefers *axial*, because there it leaves the plane
+- So in enamines, and on the carbon next to N in *N*-acyl piperidines (amide C–N is partly double)
+
+## Don't mix up
+- Smallest group goes *in*, where room is least, not outward
+- A^{1,3} in Chem 220: 1,3-diaxial contacts. In most literature: allylic strain
+- Selective is not enantiopure: racemic starting material → racemic product
+
+!sum With a *cis* group, the allylic H lies in the plane, so one face of the C=C stays open.
+
+# Rings that are not simple chairs | Builds on Solomons 4.10–4.14, 7.4 · Half-chairs, twists, large rings, bridges
+
+## How much does each group dislike axial?
+- **A value**: energy of axial minus equatorial on cyclohexane, in kcal/mol
+!copy
+| Group | A | Group | A |
+|---|---|---|---|
+| F, CN | 0.2 | {CH3} | 1.7 |
+| Cl, Br, I | 0.5 | {C2H5} | 1.8 |
+| {OCH3} | 0.6 | {CH(CH3)2} | 2.2 |
+| OH | 0.6 to 0.9 | {C6H5} | 2.8 |
+| {CO2R} | 1.3 | {C(CH3)3} | 5 |
+- CN: thin needle, slips between the axial H
+- Ethyl, isopropyl turn an H inward. *tert*-Butyl cannot
+- A values add only if groups do not touch. Neighbors: plus their gauche contact
+### Example: *trans*-1-Bromo-4-methylcyclohexane, 25 °C
+- Diaxial costs 1.7 + 0.5 = 2.2 → 10^{2.2/1.36} = 41 → 98% diequatorial
+- *Cis*-1-isopropyl-4-methyl: {CH3} axial, smaller A. By 0.5 → 2.3 : 1
+
+## When does a ring leave the chair?
+- *Trans*-1,3-di-*tert*-butyl: one group axial in any chair, 5
+- **Twist-boat**: 5.5, but both groups find good places → it wins
+- Same for *cis*-1,4. *Cis*-1,3: both equatorial, normal chair
+!draw chair 1u=C(CH3)3 3d=C(CH3)3
+
+## What shape is cyclohexene?
+- **Half-chair**: four carbons flat, one above, one below
+- Flips at 5 kcal/mol, chair 11
+- Fewer axial H → equatorial matters less. Same with O or C=O in the ring: axial *tert*-butyl on C5 of 1,3-dioxane costs only 1.4
+- {CH2} next to C=C: **pseudoaxial**, **pseudoequatorial**
+- Pseudoaxial bond ∥ π orbitals → leaving group goes from there, nucleophile or base arrives there
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="176" viewBox="0 0 300 176" role="img" aria-label="Half-chair of cyclohexene: four carbons lie in one plane, one carbon is above and one below it" font-size="14" fill="var(--ink)">
+<path d="M126.5 105.5L60.7 108.5L24.4 95.7L45.7 78.5Z" fill="var(--move)" stroke="var(--move)" stroke-width="0.1" stroke-linecap="round" stroke-linejoin="round" fill-opacity="0.18"/>
+<path d="M24.4 95.7L45.7 78.5" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M45.7 78.5L111.3 90.8" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M111.3 90.8L147.4 73.1" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M147.4 73.1L126.5 105.5" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M126.5 105.5L60.7 108.5" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M60 112.5L23.7 99.7" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M60.7 108.5L24.4 95.7" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M45.7 78.5L35.9 25.8" fill="none" stroke="var(--arrow)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="36" y="20" fill="var(--arrow)" text-anchor="middle">a′</text>
+<path d="M126.5 105.5L145.9 155.9" fill="none" stroke="var(--arrow)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="147" y="170" fill="var(--arrow)" text-anchor="middle">a′</text>
+<path d="M111.3 90.8L118.6 143.5" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="117" y="158" text-anchor="middle">a</text>
+<path d="M147.4 73.1L143 19.7" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="143" y="15" text-anchor="middle">a</text>
+<text x="172" y="60" fill="var(--ink)">a: axial</text>
+<text x="172" y="80" fill="var(--arrow)">a′: pseudoaxial</text>
+<text x="172" y="100" fill="var(--move)">Green: flat</text>
+</svg>
+
+## Which ring sizes are strained?
+| Ring | Strain, kcal/mol | Reason |
+|---|---|---|
+| 3, 4 | 27, 26 | Angles |
+| 5, 7 | 6 | Eclipsed bonds |
+| 8 to 11 | 10 to 13 | H bump across the ring |
+| 6; 14 and more | 0; about 0 | Chair; two zigzag chains |
+- 8 to 11: **transannular strain** → hardest to close: ends must meet *and* strain builds up
+- Cyclobutane: bent about 30°, has axial and equatorial places. Cyclopentane: envelope, flap wanders
+
+## Where can a ring hold C=C?
+- *Trans* C=C: smallest stable ring *trans*-cyclooctene, about 11 kcal/mol above *cis*
+- Its chain goes around C=C like a handle → chiral without a center. Barrier 35 → separable. In a ring of ten it swings past
+- **Bredt's rule**: no C=C at a **bridgehead** of a small bicycle, its p orbitals would stand at almost 90°
+- Or: one ring would hold a *trans* C=C → allowed from eight atoms on (Taxol)
+
+!draw Br[C@@H]1C[C@H]2CC[C@@H]1C2{at 2.18,-.09,.62 .79,-.53,.09 .54,-.02,-1 -.51,.59,-.79 -1.42,-.22,-.6 -1.15,-.67,.52 -.11,-.09,.81 -.32,1.02,.34} ->{KOC(CH3)3} C1=CC2CCC1C2{at -1.07,-.25,-.43 -.83,-.66,.53 .18,-.11,.9 1.11,-.51,.2 .83,-.04,-.92 -.22,.57,-.7 -.01,1,.43}
+
+- Base takes H on C3, not on bridgehead C1
+
+## Don't mix up
+- 1,3 on rings of four and six: *cis* is more stable, not *trans*
+- 1,3-Diaxial groups on one side touch: far more than sum of A values
+- Bigger atom, not always bigger A: Br = Cl, longer bond
+
+!sum A ring takes its least crowded shape, and leaves the chair if two *tert*-butyl groups cannot both be equatorial.
+
+# Which hydrogen, which face? | Builds on Solomons 5.4, 5.10, 9.8 · How an enzyme sees a molecule without a chiral center
+
+## Are the two H of {CH2} equal?
+- Replace each H (or equal group) in turn by D ({CD3}), compare the products
+!copy
+| Products | The H are | Example |
+|---|---|---|
+| Same compound | Homotopic | {CH2Cl2}, {CH3} |
+| Enantiomers | Enantiotopic | {CH2} of ethanol |
+| Diastereomers | Diastereotopic | {CH2} next to a chiral center |
+- D in its place gives *R* → ***pro-R*** H. The other: ***pro-S***
+- **Prochiral** carbon: one replacement away from a chiral center
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="140" viewBox="0 0 180 140" role="img" aria-label="Ethanol with its two enantiotopic hydrogens, pro-R and pro-S" font-size="14" fill="var(--ink)">
+<path d="M70 62L70 26" fill="none" stroke="var(--ink)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="70" y="20" text-anchor="middle">OH</text>
+<path d="M70 62L36 82" fill="none" stroke="var(--ink)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="32" y="93" fill="var(--ink)" text-anchor="end">CH<tspan dy="0.28em" font-size="75%">3</tspan></text>
+<path d="M75.3 62.9L75 64" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M80.6 63.8L80 66" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M85.9 64.6L85 67.9" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M91.2 65.5L90 69.9" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M96.5 66.4L94.9 71.9" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M101.8 67.3L99.9 73.9" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M107.1 68.1L104.9 75.9" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="111" y="77" fill="var(--move)">H</text>
+<text x="126" y="77" fill="var(--move)">pro-R</text>
+<path d="M70 62L80.3 99.4L87.7 96.6Z" fill="var(--arrow)" stroke="var(--arrow)" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="88" y="112" fill="var(--arrow)" text-anchor="middle">H</text>
+<text x="98" y="112" fill="var(--arrow)">pro-S</text>
+</svg>
+
+## What are *Re* and *Si*?
+- Flat C=O or C=C: look at one face, follow the three groups by priority
+- Clockwise: ***Re***. Counterclockwise: ***Si***
+- Achiral reagent hits both equally → racemate. Chiral reagent, catalyst or enzyme prefers one
+<svg xmlns="http://www.w3.org/2000/svg" width="270" height="132" viewBox="0 0 270 132" role="img" aria-label="The two faces of acetaldehyde: O, CH3, H clockwise is Re, counterclockwise is Si" font-size="14" fill="var(--ink)">
+<path d="M63.5 60L63.5 28" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M68.5 60L68.5 28" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="66" y="22" text-anchor="middle">O</text>
+<path d="M66 60L36 80" fill="none" stroke="var(--ink)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M66 60L96 80" fill="none" stroke="var(--ink)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="32" y="92" fill="var(--ink)" text-anchor="middle">H</text>
+<text x="102" y="92" fill="var(--ink)" text-anchor="middle">CH<tspan dy="0.28em" font-size="75%">3</tspan></text>
+<path d="M72.5 42.1A19 19 0 1 1 55.4 75.8" fill="none" stroke="var(--move)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M50.4 70.9L58.6 73.8L53.9 78.9Z" fill="var(--move)"/>
+<path d="M197.5 60L197.5 28" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M202.5 60L202.5 28" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="200" y="22" text-anchor="middle">O</text>
+<path d="M200 60L170 80" fill="none" stroke="var(--ink)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M200 60L230 80" fill="none" stroke="var(--ink)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="166" y="92" fill="var(--ink)" text-anchor="middle">CH<tspan dy="0.28em" font-size="75%">3</tspan></text>
+<text x="236" y="92" fill="var(--ink)" text-anchor="middle">H</text>
+<path d="M193.5 42.1A19 19 0 1 0 210.6 75.8" fill="none" stroke="var(--arrow)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M215.6 70.9L212.1 78.9L207.4 73.8Z" fill="var(--arrow)"/>
+<text x="66" y="120" fill="var(--move)" text-anchor="middle"><tspan font-style="italic">Re</tspan>: clockwise</text>
+<text x="200" y="120" fill="var(--arrow)" text-anchor="middle"><tspan font-style="italic">Si</tspan>: the other way</text>
+</svg>
+
+### Example: D from {NaBD4} on the *Re* face of {CH3CHO}
+- O, {CH3}, H clockwise, D toward you, H bent back. Now O > {CH3} > D > H: clockwise → *R*
+- Butanone + hydride, *Re* face: new H is lowest and points at you → reverse → *S*. So *R* comes from *Si*
+
+## How does an enzyme tell them apart?
+- Three contact points at once (Ogston, 1948): OH and {CH3} fit → only one H reaches the active spot
+- Alcohol dehydrogenase: *pro-R* H of ethanol goes to {NAD^+}. Reverse: hydride to the *Re* face
+- It takes the *place*, not the isotope: (*R*)-{CH3CHD(OH)} loses D, *S* loses H
+- Citric acid: aconitase always works on the same one of two equal {–CH2CO2H} arms
+<svg xmlns="http://www.w3.org/2000/svg" width="250" height="150" viewBox="0 0 250 150" role="img" aria-label="Three contact points: the pocket holds OH, CH3 and one H; the other H points away" font-size="14" fill="var(--ink)">
+<path d="M120 52L120 20" fill="none" stroke="var(--ink)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="120" y="15" fill="var(--arrow)" text-anchor="middle">H <tspan font-style="italic">pro-S</tspan>: points away</text>
+<path d="M120 52L62 88" fill="none" stroke="var(--ink)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M120 52L178 88" fill="none" stroke="var(--ink)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M120 52L116 90L124 90Z" fill="var(--move)" stroke="var(--move)" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="56" y="102" text-anchor="middle">CH<tspan dy="0.28em" font-size="75%">3</tspan></text>
+<text x="184" y="102" text-anchor="middle">OH</text>
+<text x="120" y="105" fill="var(--move)" text-anchor="middle">H</text>
+<text x="130" y="105" fill="var(--move)" font-size="12">pro-R</text>
+<rect x="16" y="112" width="218" height="32" fill="var(--surface)" stroke="var(--muted)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="125" y="133" fill="var(--ink)" text-anchor="middle">Pocket: three places that fit</text>
+</svg>
+
+## Why start from a *meso* compound?
+- **Desymmetrization**: enzyme or chiral catalyst attacks one of two enantiotopic *groups*
+- Works on *every* molecule → up to 100%. Racemate: half is the wrong enantiomer from the start → 50%
+
+!draw CC(=O)O[C@H]1C=C[C@@H](OC(C)=O)C1{Meso} ->{enzyme | H2O} CC(=O)O[C@H]1C=C[C@@H](O)C1{One enantiomer}
+
+## Don't mix up
+- *Re* and *Si* name the face, *R* and *S* the product: no fixed link
+- Enantiotopic H: only something chiral tells them apart. Diastereotopic H: even NMR
+- H atoms are never chiral. The words describe two *places*, and in a chiral pocket these become diastereotopic
+
+!sum Replace each H by D: if mirror images result, only a chiral partner can choose between them.
+
+# Handed without a center, and flat drawings of handed molecules | Builds on Solomons 5.13, 5.17–5.18 · Axes, other atoms, Fischer projections
+
+## Chiral without a chiral center?
+- **Biaryl** = two benzene rings on one single bond, twisted. Large *ortho* groups → cannot turn past each other
+- This is a **chiral axis**. Isomers only because a single bond cannot turn: **atropisomers**
+- Look along the axis: front (black) A > B, then the short way to A′ behind (gray, A′ > B′). Clockwise = *R*
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="164" viewBox="0 0 300 164" role="img" aria-label="Looking along the axis of a twisted biaryl: front ring upright, back ring flat; mirror images" font-size="14" fill="var(--ink)">
+<path d="M30 72L114 72" fill="none" stroke="var(--muted)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M72 30L72 114" fill="none" stroke="var(--ink)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="72" y="23" text-anchor="middle"><tspan font-weight="700">A</tspan></text>
+<text x="72" y="132" text-anchor="middle"><tspan font-weight="700">B</tspan></text>
+<text x="18" y="77" fill="var(--muted)" text-anchor="middle"><tspan font-weight="700">B′</tspan></text>
+<text x="127" y="77" fill="var(--muted)" text-anchor="middle"><tspan font-weight="700">A′</tspan></text>
+<text x="72" y="156" fill="var(--arrow)" text-anchor="middle" font-size="14"><tspan font-style="italic">S</tspan></text>
+<path d="M184 72L268 72" fill="none" stroke="var(--muted)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M226 30L226 114" fill="none" stroke="var(--ink)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="226" y="23" text-anchor="middle"><tspan font-weight="700">A</tspan></text>
+<text x="226" y="132" text-anchor="middle"><tspan font-weight="700">B</tspan></text>
+<text x="172" y="77" fill="var(--muted)" text-anchor="middle"><tspan font-weight="700">A′</tspan></text>
+<text x="281" y="77" fill="var(--muted)" text-anchor="middle"><tspan font-weight="700">B′</tspan></text>
+<text x="226" y="156" fill="var(--move)" text-anchor="middle" font-size="14"><tspan font-style="italic">R</tspan></text>
+<path d="M149 20L149 140" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+
+- **Allenes** {C=C=C}, rings with C=C outside: end groups in planes at 90° → chiral if *each* end has two different groups
+
+## Is the barrier high enough?
+| Biaryl | Barrier, kcal/mol | Separable? |
+|---|---|---|
+| Biphenyl | About 2 | No |
+| 3 or 4 small *ortho* groups | 20 to 30 | Often |
+| BINOL (1,1′-bi-2-naphthol) | About 37 | Yes |
+- Above 23 → two bottles. Drug: near or above 30 (years), or below 20 (one compound). At 24: half-life about 12 h at 25 °C
+- BINOL and its phosphorus cousin BINAP: twist shapes a chiral pocket (Noyori's catalysts)
+
+!draw Oc1ccc2ccccc2c1-c1c(O)ccc2ccccc12{BINOL; new 10-11}
+
+## Which other atoms hold their shape?
+- Si and {R4N^+} (quaternary N): like carbon
+- Lone pair as fourth group: sulfoxides hold (barrier 35 to 40; esomeprazole is *S*), phosphines {R3P} too (30 to 35)
+- Amines flip: barrier about 6, about 10^8 times per second → never separable, unless a ring holds N
+
+## How do I read a Fischer projection?
+- Each crossing = a carbon. Chain upright, C1 (more oxidized end) on top
+!copy Vertical bonds go away from you, horizontal bonds come toward you
+- Allowed: turn by 180°, swap groups *twice*
+- Reverses the center: turn by 90°, *one* swap. Never lift and flip the drawing
+- *R* or *S*: H horizontal → points at you → read 1, 2, 3, take the opposite. H vertical → as read
+<svg xmlns="http://www.w3.org/2000/svg" width="290" height="150" viewBox="0 0 290 150" role="img" aria-label="Fischer projection of (R)-glyceraldehyde and what it means: vertical away, horizontal toward you" font-size="14" fill="var(--ink)">
+<path d="M66 28L66 104" fill="none" stroke="var(--ink)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M30 66L102 66" fill="none" stroke="var(--ink)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="66" y="22" text-anchor="middle">CHO</text>
+<text x="66" y="119" text-anchor="middle">CH<tspan dy="0.28em" font-size="75%">2</tspan><tspan dy="-0.21em">OH</tspan></text>
+<text x="106" y="71" fill="var(--ink)">OH</text>
+<text x="25" y="71" fill="var(--ink)" text-anchor="end">H</text>
+<text x="143" y="72" fill="var(--ink)" text-anchor="middle" font-size="18">=</text>
+<path d="M209.4 60.6L210.6 60.6" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M208.9 55.1L211.1 55.1" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M208.3 49.7L211.7 49.7" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M207.7 44.3L212.3 44.3" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M207.1 38.9L212.9 38.9" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M206.6 33.4L213.4 33.4" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M206 28L214 28" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M210.6 71.4L209.4 71.4" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M211.1 76.9L208.9 76.9" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M211.7 82.3L208.3 82.3" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M212.3 87.7L207.7 87.7" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M212.9 93.1L207.1 93.1" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M213.4 98.6L206.6 98.6" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M214 104L206 104" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M210 66L246 70L246 62Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M210 66L174 62L174 70Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="210" y="22" text-anchor="middle">CHO</text>
+<text x="210" y="119" text-anchor="middle">CH<tspan dy="0.28em" font-size="75%">2</tspan><tspan dy="-0.21em">OH</tspan></text>
+<text x="250" y="71" fill="var(--ink)">OH</text>
+<text x="169" y="71" fill="var(--ink)" text-anchor="end">H</text>
+<text x="143" y="143" fill="var(--muted)" text-anchor="middle" font-size="12.5">(<tspan font-style="italic">R</tspan>)-Glyceraldehyde = D</text>
+</svg>
+
+### Example: Tartaric acid, C2 of the first drawing
+- OH right, {CO2H} top, C3 below: counterclockwise. H horizontal → reverse → *R*
+- Both OH on one side: mirror plane → *meso*
+<svg xmlns="http://www.w3.org/2000/svg" width="330" height="118" viewBox="0 0 330 118" role="img" aria-label="Fischer projections of the three tartaric acids: 2R,3R with OH right then left, 2S,3S with OH left then right, meso with both on the right" font-size="14" fill="var(--ink)">
+<path d="M52 20L52 78" fill="none" stroke="var(--ink)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="52" y="15" text-anchor="middle">CO<tspan dy="0.28em" font-size="75%">2</tspan><tspan dy="-0.21em">H</tspan></text>
+<text x="52" y="92" text-anchor="middle">CO<tspan dy="0.28em" font-size="75%">2</tspan><tspan dy="-0.21em">H</tspan></text>
+<text x="52" y="112" fill="var(--ink)" text-anchor="middle" font-size="12.5">(2<tspan font-style="italic">R</tspan>,3<tspan font-style="italic">R</tspan>)</text>
+<path d="M32 36L72 36" fill="none" stroke="var(--ink)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="76" y="41" fill="var(--move)">OH</text>
+<text x="28" y="41" fill="var(--ink)" text-anchor="end">H</text>
+<path d="M32 62L72 62" fill="none" stroke="var(--ink)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="76" y="67" fill="var(--ink)">H</text>
+<text x="28" y="67" fill="var(--move)" text-anchor="end">HO</text>
+<path d="M164 20L164 78" fill="none" stroke="var(--ink)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="164" y="15" text-anchor="middle">CO<tspan dy="0.28em" font-size="75%">2</tspan><tspan dy="-0.21em">H</tspan></text>
+<text x="164" y="92" text-anchor="middle">CO<tspan dy="0.28em" font-size="75%">2</tspan><tspan dy="-0.21em">H</tspan></text>
+<text x="164" y="112" fill="var(--ink)" text-anchor="middle" font-size="12.5">(2<tspan font-style="italic">S</tspan>,3<tspan font-style="italic">S</tspan>)</text>
+<path d="M144 36L184 36" fill="none" stroke="var(--ink)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="188" y="41" fill="var(--ink)">H</text>
+<text x="140" y="41" fill="var(--move)" text-anchor="end">HO</text>
+<path d="M144 62L184 62" fill="none" stroke="var(--ink)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="188" y="67" fill="var(--move)">OH</text>
+<text x="140" y="67" fill="var(--ink)" text-anchor="end">H</text>
+<path d="M276 20L276 78" fill="none" stroke="var(--ink)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="276" y="15" text-anchor="middle">CO<tspan dy="0.28em" font-size="75%">2</tspan><tspan dy="-0.21em">H</tspan></text>
+<text x="276" y="92" text-anchor="middle">CO<tspan dy="0.28em" font-size="75%">2</tspan><tspan dy="-0.21em">H</tspan></text>
+<text x="276" y="112" fill="var(--ink)" text-anchor="middle" font-size="12.5">(2<tspan font-style="italic">R</tspan>,3<tspan font-style="italic">S</tspan>), <tspan font-style="italic">meso</tspan></text>
+<path d="M256 36L296 36" fill="none" stroke="var(--ink)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="300" y="41" fill="var(--move)">OH</text>
+<text x="252" y="41" fill="var(--ink)" text-anchor="end">H</text>
+<path d="M256 62L296 62" fill="none" stroke="var(--ink)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="300" y="67" fill="var(--move)">OH</text>
+<text x="252" y="67" fill="var(--ink)" text-anchor="end">H</text>
+<path d="M236 49L316 49" fill="none" stroke="var(--arrow)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+
+## What do D and L mean?
+- Sugar, lowest chiral center: OH right = **D**, left = **L**. Amino acid: {NH2} left = L
+- Nature: almost all sugars D, amino acids L
+
+## Don't mix up
+- D, L say nothing about (+), (−): rotation must be measured
+- D is not *R*. L-Cysteine is *R*, other chiral L amino acids of proteins *S*, because sulfur outranks oxygen
+- Amine with three different groups: racemate. Four groups on N: separable
+
+!sum A twisted axis can be chiral too; in a Fischer projection, horizontal means toward you.
+
+# One hand only: separating and making enantiomers | Solomons 5.11, 5.16 · Resolution, kinetic resolution, asymmetric synthesis
+
+## Why hard to separate, and how pure?
+- Enantiomers: same melting point, boiling point, solubility → ordinary methods fail. The body can tell → drug often one hand only
+!copy ee (enantiomeric excess) = % major − % minor. % major = (100 + ee)/2
+- Measure: rotation, NMR with a chiral partner, best a chiral column
+### Example: 2-Butanol, +9.5°; pure *S* has +13.5°
+- 9.5/13.5 = 70% ee → 85 : 15, *S* : *R*
+
+## How does a resolution work?
+- **Resolution**: turn enantiomers into *diastereomers* temporarily
+1. Racemic acid + *one* enantiomer of an amine → two salts, no covalent bond to break later
+2. One crystallizes better → filter. {H3O+} frees the acid
+- Helpers, found by trying: brucine, quinine, tartaric acid, 1-phenylethylamine
+
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="222" viewBox="0 0 440 222" role="img" aria-label="Resolution: a racemic acid and one enantiomer of an amine give two diastereomeric salts, which are separated by crystallization; acid then frees each enantiomer" font-size="12.5" fill="var(--ink)"><rect x="8" y="74" width="92" height="48" rx="6" fill="var(--muted)" stroke="var(--muted)" stroke-width="1.3" fill-opacity="0.12"/><text x="54" y="94.5" text-anchor="middle">(<tspan font-style="italic">R</tspan>)-Acid</text><text x="54" y="110.5" text-anchor="middle">(<tspan font-style="italic">S</tspan>)-acid</text><text x="54" y="66" text-anchor="middle" font-size="11.8" fill="var(--muted)">Racemic</text><path d="M104 98L151 98" fill="none" stroke="var(--ink)" stroke-width="1.5"/><path d="M158 98L149 101.8L149 94.2Z" fill="var(--ink)"/><text x="131" y="90" text-anchor="middle" font-size="11.8">(<tspan font-style="italic">R</tspan>)-amine</text><rect x="164" y="28" width="118" height="44" rx="6" fill="var(--move)" stroke="var(--move)" stroke-width="1.3" fill-opacity="0.12"/><text x="223" y="54.5" text-anchor="middle">(<tspan font-style="italic">R</tspan>)-Acid·(<tspan font-style="italic">R</tspan>)-amine</text><rect x="164" y="124" width="118" height="44" rx="6" fill="var(--arrow)" stroke="var(--arrow)" stroke-width="1.3" fill-opacity="0.12"/><text x="223" y="150.5" text-anchor="middle">(<tspan font-style="italic">S</tspan>)-Acid·(<tspan font-style="italic">R</tspan>)-amine</text><text x="223" y="94" text-anchor="middle" font-size="12" font-weight="700">Diastereomers:</text><text x="223" y="110" text-anchor="middle" font-size="12">different solubility</text><path d="M288 50L333 50" fill="none" stroke="var(--ink)" stroke-width="1.5"/><path d="M340 50L331 53.8L331 46.2Z" fill="var(--ink)"/><text x="314" y="42" text-anchor="middle" font-size="11.8">H<tspan dy="3.1" font-size="8.7">3</tspan><tspan dy="-3.1">O</tspan><tspan dy="-4.2" font-size="8.7">+</tspan></text><path d="M288 146L333 146" fill="none" stroke="var(--ink)" stroke-width="1.5"/><path d="M340 146L331 149.8L331 142.2Z" fill="var(--ink)"/><text x="314" y="138" text-anchor="middle" font-size="11.8">H<tspan dy="3.1" font-size="8.7">3</tspan><tspan dy="-3.1">O</tspan><tspan dy="-4.2" font-size="8.7">+</tspan></text><rect x="346" y="28" width="86" height="44" rx="6" fill="var(--move)" stroke="var(--move)" stroke-width="1.3" fill-opacity="0.12"/><text x="389" y="54.5" text-anchor="middle">Pure (<tspan font-style="italic">R</tspan>)-acid</text><rect x="346" y="124" width="86" height="44" rx="6" fill="var(--arrow)" stroke="var(--arrow)" stroke-width="1.3" fill-opacity="0.12"/><text x="389" y="150.5" text-anchor="middle">Pure (<tspan font-style="italic">S</tspan>)-acid</text><text x="223" y="18" text-anchor="middle" font-size="11.8" fill="var(--muted)">Crystals</text><text x="223" y="184" text-anchor="middle" font-size="11.8" fill="var(--muted)">Stays in solution</text><text x="220" y="212" text-anchor="middle" font-size="12" fill="var(--muted)">The amine is recovered and used again.</text></svg>
+
+- Racemic amine: chiral acid, then NaOH. Alcohol: first a half ester
+- Chiral column (modified cellulose): one enantiomer sticks better, comes out later
+- Crystallizing raises ee (90 → over 99%): minor form stays in solution
+### Example: 20 g racemate → 7.6 g with 97% ee
+- 98.5 : 1.5 → 7.5 g right, 0.1 g wrong. 7.5/10 = 75% of the possible, 38% of the racemate
+
+## What if one enantiomer reacts faster?
+- **Kinetic resolution**: chiral catalyst or enzyme, stop midway → one hand is product, the other left
+- *s* = ratio of the two rates. Longer → rest purer, but less
+- *s* = 100: 99% ee at 53% conversion. *s* = 5: 90% only at 75%
+- *s* above 100: almost 50% of each, nearly pure. Different compounds now → separate as usual
+- **Dynamic kinetic resolution**: starting material racemizes meanwhile → *all* becomes one product (Curtin–Hammett)
+<svg xmlns="http://www.w3.org/2000/svg" width="290" height="192" viewBox="0 0 290 192" role="img" aria-label="Kinetic resolution: ee of the starting material that is left, against conversion, for s = 5, 20, 100" font-size="14" fill="var(--ink)">
+<path d="M48 150L252 150" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M258 150L251 153L251 147Z" fill="var(--ink)"/><path d="M48 150L48 30" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M48 24L51 31L45 31Z" fill="var(--ink)"/><path d="M48 150L48 154" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="48" y="167" fill="var(--muted)" text-anchor="middle" font-size="12.5">0</text><path d="M148 150L148 154" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="148" y="167" fill="var(--muted)" text-anchor="middle" font-size="12.5">50</text><path d="M248 150L248 154" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="248" y="167" fill="var(--muted)" text-anchor="middle" font-size="12.5">100</text><path d="M44 92L48 92" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="41" y="96.5" fill="var(--muted)" text-anchor="end" font-size="12.5">50</text><path d="M44 34L48 34" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="41" y="38.5" fill="var(--muted)" text-anchor="end" font-size="12.5">100</text>
+<path d="M148 150L148 34" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M48 150L56.4 145L64 140.1L71.1 135.2L77.6 130.4L83.5 125.6L89 120.9L94 116.3L98.6 111.8L102.8 107.5L106.7 103.2L110.3 99.2L113.5 95.2L116.6 91.5L119.3 87.8L121.9 84.4L124.3 81.1L126.4 78L128.4 75L130.2 72.2L131.9 69.5L133.5 67L134.9 64.7L136.2 62.5L137.5 60.4L138.6 58.5L139.6 56.7L140.6 55L141.5 53.4L142.3 51.9L143.1 50.6L143.8 49.3L144.4 48.1L145 47L145.6 46L146.1 45.1L146.6 44.2L147 43.4L147.5 42.7L147.9 42L148.2 41.4L148.6 40.8L148.9 40.2L149.2 39.7L149.5 39.3L149.8 38.8L150 38.5L150.2 38.1L150.5 37.8L150.7 37.5L150.9 37.2L151.1 36.9L151.3 36.7L151.4 36.5L151.6 36.3L151.8 36.1L151.9 35.9L152.1 35.8L152.2 35.6L152.4 35.5L152.5 35.4L152.6 35.3L152.7 35.2L152.9 35.1L153 35L153.1 34.9L153.2 34.8L153.3 34.8L153.4 34.7L153.5 34.6L153.6 34.6L153.7 34.5L153.8 34.5L153.9 34.5L154 34.4L154.1 34.4L154.2 34.3L154.3 34.3L154.4 34.3L154.5 34.3L154.6 34.2L154.7 34.2L154.8 34.2L154.8 34.2L154.9 34.2L155 34.2L155.1 34.1L155.2 34.1L155.3 34.1L155.4 34.1L155.4 34.1L155.5 34.1L155.6 34.1L155.7 34.1L155.8 34.1L155.8 34.1L155.9 34.1L156 34.1L156.1 34.1L156.2 34L156.3 34L156.3 34L156.4 34L156.5 34L156.6 34L156.7 34L156.7 34L156.8 34L156.9 34L157 34L157.1 34L157.1 34L157.2 34L157.3 34L157.4 34L157.4 34L157.5 34L157.6 34L157.7 34L157.8 34L157.8 34L157.9 34L158 34L158.1 34L158.2 34L158.2 34L158.3 34L158.4 34L158.5 34L158.5 34L158.6 34L158.7 34L158.8 34L158.8 34L158.9 34L159 34L159.1 34L159.2 34L159.2 34L159.3 34L159.4 34L159.5 34L159.5 34L159.6 34L159.7 34L159.8 34L159.8 34L159.9 34L160 34L160.1 34L160.1 34L160.2 34L160.3 34L160.4 34L160.5 34L160.5 34L160.6 34L160.7 34L160.8 34L160.8 34L160.9 34" fill="none" stroke="var(--move)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M48 150L56.7 145.2L64.7 140.5L72.1 135.8L78.9 131.1L85.2 126.5L91 122L96.3 117.6L101.3 113.2L105.8 109L110.1 104.9L114 100.9L117.6 97.1L120.9 93.4L124 89.9L126.9 86.5L129.6 83.2L132 80.1L134.3 77.1L136.5 74.3L138.5 71.7L140.4 69.2L142.1 66.8L143.7 64.5L145.3 62.4L146.7 60.4L148 58.6L149.3 56.8L150.5 55.2L151.6 53.7L152.6 52.2L153.6 50.9L154.6 49.7L155.5 48.5L156.3 47.4L157.2 46.4L157.9 45.5L158.7 44.6L159.4 43.8L160 43.1L160.7 42.4L161.3 41.8L161.9 41.2L162.5 40.6L163.1 40.1L163.6 39.6L164.1 39.2L164.6 38.8L165.1 38.4L165.6 38.1L166.1 37.8L166.5 37.5L167 37.2L167.4 37L167.9 36.7L168.3 36.5L168.7 36.3L169.1 36.1L169.5 36L169.9 35.8L170.3 35.7L170.6 35.5L171 35.4L171.4 35.3L171.7 35.2L172.1 35.1L172.5 35L172.8 34.9L173.2 34.9L173.5 34.8L173.8 34.7L174.2 34.7L174.5 34.6L174.9 34.6L175.2 34.5L175.5 34.5L175.8 34.5L176.2 34.4L176.5 34.4L176.8 34.4L177.1 34.3L177.4 34.3L177.7 34.3L178 34.3L178.3 34.2L178.7 34.2L179 34.2L179.3 34.2L179.6 34.2L179.9 34.2L180.2 34.1L180.5 34.1L180.7 34.1L181 34.1L181.3 34.1L181.6 34.1L181.9 34.1L182.2 34.1L182.5 34.1L182.8 34.1L183 34.1L183.3 34.1L183.6 34.1L183.9 34L184.2 34L184.4 34L184.7 34L185 34L185.3 34L185.5 34L185.8 34L186.1 34L186.3 34L186.6 34L186.9 34L187.1 34L187.4 34L187.7 34L187.9 34L188.2 34L188.4 34L188.7 34L188.9 34L189.2 34L189.5 34L189.7 34L190 34L190.2 34L190.5 34L190.7 34L190.9 34L191.2 34L191.4 34L191.7 34L191.9 34L192.2 34L192.4 34L192.6 34L192.9 34L193.1 34L193.4 34L193.6 34L193.8 34L194.1 34L194.3 34L194.5 34L194.8 34L195 34L195.2 34L195.4 34L195.7 34L195.9 34L196.1 34L196.3 34L196.6 34L196.8 34L197 34L197.2 34L197.4 34L197.7 34L197.9 34" fill="none" stroke="var(--arrow)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M48 150L55.1 147.2L61.9 144.3L68.3 141.5L74.5 138.7L80.3 135.9L85.8 133.1L91 130.3L96 127.6L100.7 124.9L105.2 122.2L109.5 119.5L113.6 116.9L117.5 114.3L121.2 111.8L124.8 109.3L128.1 106.8L131.4 104.4L134.5 102L137.4 99.7L140.2 97.4L142.9 95.2L145.5 93L148 90.9L150.3 88.8L152.6 86.8L154.8 84.8L156.9 82.9L158.9 81.1L160.8 79.2L162.7 77.5L164.5 75.8L166.2 74.1L167.9 72.5L169.5 71L171 69.5L172.5 68.1L173.9 66.7L175.3 65.3L176.7 64L178 62.8L179.2 61.6L180.5 60.4L181.6 59.3L182.8 58.2L183.9 57.1L185 56.1L186 55.2L187.1 54.3L188 53.4L189 52.5L189.9 51.7L190.9 50.9L191.8 50.2L192.6 49.5L193.5 48.8L194.3 48.1L195.1 47.5L195.9 46.9L196.7 46.3L197.4 45.7L198.1 45.2L198.9 44.7L199.6 44.2L200.3 43.7L200.9 43.3L201.6 42.9L202.2 42.5L202.9 42.1L203.5 41.7L204.1 41.3L204.7 41L205.3 40.7L205.9 40.4L206.4 40.1L207 39.8L207.5 39.5L208.1 39.3L208.6 39L209.1 38.8L209.6 38.6L210.1 38.3L210.6 38.1L211.1 37.9L211.6 37.8L212.1 37.6L212.5 37.4L213 37.3L213.4 37.1L213.9 37L214.3 36.8L214.7 36.7L215.1 36.6L215.6 36.4L216 36.3L216.4 36.2L216.8 36.1L217.2 36L217.6 35.9L217.9 35.8L218.3 35.7L218.7 35.7L219.1 35.6L219.4 35.5L219.8 35.4L220.1 35.4L220.5 35.3L220.8 35.2L221.1 35.2L221.5 35.1L221.8 35.1L222.1 35L222.4 35L222.8 34.9L223.1 34.9L223.4 34.8L223.7 34.8L224 34.8L224.3 34.7L224.6 34.7L224.9 34.7L225.1 34.6L225.4 34.6L225.7 34.6L226 34.5L226.2 34.5L226.5 34.5L226.8 34.5L227 34.4L227.3 34.4L227.5 34.4L227.8 34.4L228 34.4L228.3 34.3L228.5 34.3L228.8 34.3L229 34.3L229.2 34.3L229.5 34.3L229.7 34.3L229.9 34.2L230.1 34.2L230.3 34.2L230.6 34.2L230.8 34.2L231 34.2L231.2 34.2L231.4 34.2L231.6 34.2L231.8 34.2L232 34.2L232.2 34.1L232.4 34.1L232.6 34.1L232.8 34.1L232.9 34.1L233.1 34.1L233.3 34.1L233.5 34.1L233.7 34.1L233.8 34.1" fill="none" stroke="var(--plum)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="118" y="62" fill="var(--move)" text-anchor="end" font-size="12"><tspan font-style="italic">s</tspan> = 100</text>
+<text x="168" y="78" fill="var(--arrow)" font-size="12">20</text>
+<text x="176" y="100" fill="var(--plum)" font-size="12">5</text>
+<text x="30" y="16" fill="var(--ink)" font-size="12">ee of the rest (%)</text>
+<text x="148" y="186" fill="var(--ink)" text-anchor="middle" font-size="12">Conversion (%)</text>
+</svg>
+
+## How do I make only one?
+- All achiral → mirror-image transition states, same energy → racemate
+- Something chiral → *diastereomeric* ones → different energies
+!copy ΔΔG^‡ at 25 °C: 1.7 kcal/mol → 90% ee, 2.7 → 98% (99 : 1)
+<svg xmlns="http://www.w3.org/2000/svg" width="270" height="150" viewBox="0 0 270 150" role="img" aria-label="Two diastereomeric transition states with different heights" font-size="14" fill="var(--ink)">
+<path d="M30 116L32.8 115.8L35.7 115.2L38.5 114.3L41.3 112.9L44.2 111.3L47 109.2L49.8 106.9L52.7 104.3L55.5 101.4L58.3 98.3L61.2 95L64 91.6L66.8 88.1L69.7 84.5L72.5 80.8L75.3 77.2L78.2 73.6L81 70.1L83.8 66.8L86.7 63.7L89.5 60.7L92.3 58.1L95.2 55.7L98 53.6L100.8 51.9L103.7 50.5L106.5 49.5L109.3 48.9L112.2 48.8L115 49L117.8 49.7L120.7 50.7L123.5 52.2L126.3 54.1L129.2 56.3L132 58.9L134.8 61.9L137.7 65.1L140.5 68.6L143.3 72.3L146.2 76.3L149 80.4L151.8 84.6L154.7 88.9L157.5 93.2L160.3 97.5L163.2 101.7L166 105.9L168.8 109.9L171.7 113.7L174.5 117.2L177.3 120.6L180.2 123.6L183 126.2L185.8 128.6L188.7 130.5L191.5 132L194.3 133.1L197.2 133.8L200 134" fill="none" stroke="var(--move)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M30 116L32.8 115.7L35.7 115L38.5 113.7L41.3 111.9L44.2 109.7L47 107L49.8 103.8L52.7 100.3L55.5 96.5L58.3 92.3L61.2 87.9L64 83.3L66.8 78.6L69.7 73.7L72.5 68.8L75.3 63.9L78.2 59.1L81 54.4L83.8 49.9L86.7 45.7L89.5 41.7L92.3 38L95.2 34.7L98 31.9L100.8 29.5L103.7 27.5L106.5 26.1L109.3 25.2L112.2 24.8L115 25L117.8 25.7L120.7 27L123.5 28.8L126.3 31.1L129.2 33.9L132 37.2L134.8 40.9L137.7 45.1L140.5 49.5L143.3 54.3L146.2 59.4L149 64.7L151.8 70.1L154.7 75.6L157.5 81.2L160.3 86.7L163.2 92.2L166 97.6L168.8 102.7L171.7 107.7L174.5 112.3L177.3 116.6L180.2 120.5L183 123.9L185.8 126.9L188.7 129.4L191.5 131.4L194.3 132.8L197.2 133.7L200 134" fill="none" stroke="var(--arrow)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M115 25L212 25" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M115 49L212 49" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M206 30L206 44" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M206 49L203.4 43L208.6 43Z" fill="var(--muted)"/><path d="M206 25L208.6 31L203.4 31Z" fill="var(--muted)"/>
+<text x="214" y="42" fill="var(--ink)">ΔΔG<tspan dy="-0.50em" font-size="75%">‡</tspan></text>
+<text x="115" y="88" fill="var(--move)" text-anchor="middle">to <tspan font-style="italic">R</tspan></text>
+<text x="66" y="40" fill="var(--arrow)" text-anchor="end">to <tspan font-style="italic">S</tspan></text>
+<text x="115" y="146" fill="var(--muted)" text-anchor="middle" font-size="12.5">With a chiral catalyst</text>
+</svg>
+
+- **Chiral pool**: sugars, amino acids, terpenes as starting material
+- **Auxiliary**: chiral group put on, later taken off (enolates)
+- **Catalyst**, best: one molecule makes thousands (Sharpless epoxidation, Noyori hydrogenation, enzymes)
+### Example: 80% ee at 25 °C, what at −40 °C?
+- 90 : 10 = 9 → ΔΔG^‡ = 1.36 log 9 = 1.30. At 233 K: 10^{1.30/(0.00458 × 233)} = 16.6 → 89% ee: cold helps
+
+## Don't mix up
+- 90% ee means 95% major
+- Racemic helper: four salts, two mirror-image pairs → no gain
+- Limit 50%: simple or kinetic resolution, unless the wrong hand is racemized. 100%: dynamic, *meso*, asymmetric catalyst
+
+!sum One hand needs something chiral: through diastereomers, a race, or unequal transition states.
+</script></main></div>
+</body>
+</html>

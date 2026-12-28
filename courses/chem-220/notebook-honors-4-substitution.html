@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en" data-seal="化">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chem 220, Honors 4: Substitution and Elimination in Depth (notebook)</title>
+<script src="../../assets/theme.js"></script>
+<link rel="stylesheet" href="../../assets/note.css">
+<script src="../../assets/note.js" defer></script>
+</head>
+<body>
+<div class="shell"><main><script type="text/note">
+---
+title: Honors 4: Substitution and Elimination in Depth
+kicker: Chem 220 · Honors supplement 4 of 5 · Notebook
+lead: S_N1, S_N2, E1 and E2 are corners of one map. In between: ion pairs, neighbors that help from inside, and eliminations that lean to one side.
+---
+
+# Between S_N1 and S_N2 | Builds on Solomons 6.12–6.13 · How free is the cation?
+
+## Why is racemization rarely complete?
+- 1-Phenylethyl chloride in water: about 80% racemized, the rest inverted. Many secondary substrates: more inversion
+- Reason: leaving group still covers its old side
+- **Contact ion pair**: nothing between → attack only from behind
+- **Solvent-separated pair**: one solvent molecule between → both faces open, not equally
+- **Free ions**: racemization complete
+- Stable cation, {(C6H5)3C^+}: gets there. Plain secondary: caught early
+
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="196" viewBox="0 0 440 196" role="img" aria-label="From a covalent halide over two kinds of ion pairs to free ions; the later the nucleophile comes, the more racemization" font-size="12.5" fill="var(--ink)"><text x="44" y="52" text-anchor="middle" font-size="14.5" font-weight="700">R–X</text><text x="44" y="88" text-anchor="middle" font-size="12" fill="var(--muted)">Covalent</text><text x="152" y="52" text-anchor="middle" font-size="14.5" font-weight="700">R<tspan dy="-5.2" font-size="10.7">+</tspan><tspan dy="5.2"> X</tspan><tspan dy="-5.2" font-size="10.7">−</tspan></text><text x="152" y="88" text-anchor="middle" font-size="12" fill="var(--muted)">In contact</text><text x="250" y="52" text-anchor="middle" font-size="14.5" font-weight="700">R<tspan dy="-5.2" font-size="10.7">+</tspan></text><text x="296" y="52" text-anchor="middle" font-size="14.5" font-weight="700">X<tspan dy="-5.2" font-size="10.7">−</tspan></text><ellipse cx="272" cy="47" rx="7" ry="10" fill="var(--move)" stroke="var(--move)" stroke-width="1.2" fill-opacity="0.25"/><text x="272" y="88" text-anchor="middle" font-size="12" fill="var(--muted)">Solvent between</text><text x="372" y="52" text-anchor="middle" font-size="14.5" font-weight="700">R<tspan dy="-5.2" font-size="10.7">+</tspan></text><text x="418" y="40" text-anchor="middle" font-size="14.5" font-weight="700">X<tspan dy="-5.2" font-size="10.7">−</tspan></text><text x="392" y="88" text-anchor="middle" font-size="12" fill="var(--muted)">Free</text><path d="M119 32 h66 a6 6 0 0 1 6 6 v18 a6 6 0 0 1 -6 6 h-66 a6 6 0 0 1 -6 -6 v-18 a6 6 0 0 1 6 -6 Z" fill="none" stroke="var(--muted)" stroke-width="1.1" stroke-dasharray="3 3" stroke-linejoin="round"/><path d="M74 44L99 44" fill="none" stroke="var(--ink)" stroke-width="1.3"/><path d="M104 44L97 47L97 41Z" fill="var(--ink)"/><path d="M104 51L79 51" fill="none" stroke="var(--ink)" stroke-width="1.3"/><path d="M74 51L81 48L81 54Z" fill="var(--ink)"/><path d="M198 44L225 44" fill="none" stroke="var(--ink)" stroke-width="1.3"/><path d="M230 44L223 47L223 41Z" fill="var(--ink)"/><path d="M230 51L203 51" fill="none" stroke="var(--ink)" stroke-width="1.3"/><path d="M198 51L205 48L205 54Z" fill="var(--ink)"/><path d="M316 44L347 44" fill="none" stroke="var(--ink)" stroke-width="1.3"/><path d="M352 44L345 47L345 41Z" fill="var(--ink)"/><path d="M352 51L321 51" fill="none" stroke="var(--ink)" stroke-width="1.3"/><path d="M316 51L323 48L323 54Z" fill="var(--ink)"/><path d="M44 98L44 119" fill="none" stroke="var(--arrow)" stroke-width="1.6"/><path d="M44 124L41 117L47 117Z" fill="var(--arrow)"/><text x="44" y="142" text-anchor="middle" font-size="12.3" fill="var(--arrow)" font-weight="700">Only</text><text x="44" y="157.5" text-anchor="middle" font-size="12.3" fill="var(--arrow)" font-weight="700">inversion</text><path d="M152 98L152 119" fill="none" stroke="var(--arrow)" stroke-width="1.6"/><path d="M152 124L149 117L155 117Z" fill="var(--arrow)"/><text x="152" y="142" text-anchor="middle" font-size="12.3" fill="var(--arrow)" font-weight="700">Mostly</text><text x="152" y="157.5" text-anchor="middle" font-size="12.3" fill="var(--arrow)" font-weight="700">inversion</text><path d="M272 98L272 119" fill="none" stroke="var(--plum)" stroke-width="1.6"/><path d="M272 124L269 117L275 117Z" fill="var(--plum)"/><text x="272" y="142" text-anchor="middle" font-size="12.3" fill="var(--plum)" font-weight="700">Some</text><text x="272" y="157.5" text-anchor="middle" font-size="12.3" fill="var(--plum)" font-weight="700">inversion</text><path d="M392 98L392 119" fill="none" stroke="var(--move)" stroke-width="1.6"/><path d="M392 124L389 117L395 117Z" fill="var(--move)"/><text x="392" y="142" text-anchor="middle" font-size="12.3" fill="var(--move)" font-weight="700">Both faces</text><text x="392" y="157.5" text-anchor="middle" font-size="12.3" fill="var(--move)" font-weight="700">equally</text><text x="12" y="116" font-size="13" font-weight="700">Nu</text><text x="220" y="188" text-anchor="middle" font-size="12.2" fill="var(--muted)">The longer the cation lives, the farther to the right</text></svg>
+
+### Example: 60% inverted, 40% retained
+- 40 + 40 cancel → 80% racemized, 20% net inversion
+
+## How do we know the pair is real?
+- Mark one O of a carboxylate leaving group with {^{18}O}, stop solvolysis half-way
+- Leftover starting material: label on *both* O → C–O broke and closed again, more often than product formed
+
+## What moves a reaction along the scale?
+!copy
+| Toward S_N2 | Toward S_N1 |
+|---|---|
+| Strong nucleophile, concentrated | Weak nucleophile, only solvent |
+| {CH3}, primary | Tertiary, benzylic, allylic |
+| DMSO, acetone | Water, formic acid, {CF3CH2OH} |
+| Inversion | Racemization |
+- Border case, secondary halide in water or alcohol: solvent pushes while the bond breaks → both names fair
+
+## Why is the secondary halide slowest?
+| R in R–Br | I^− in acetone | Formic acid |
+|---|---|---|
+| {CH3} | 221,000 | 0.6 |
+| {C2H5} | 1,350 | 1 |
+| {(CH3)2CH} | 1 | 26 |
+| {(CH3)3C} | Almost 0 | 100,000,000 |
+- Relative rates. Acetone: S_N2, room counts. Formic acid: S_N1, cation stability counts
+- In 80% ethanol both add up → {CH3} and *tert*-butyl fast, secondary slowest
+- {(CH3)3CCH2Br}: slow in both, back blocked and cation primary
+
+## Can a nucleophile attack the far end?
+- **S_N2′**, one step: Nu adds to the far C of C=C, the C=C shifts, halide leaves
+- When: normal carbon crowded, far end open. Favorite path of cuprates, {(CH3)2CuLi}
+- Side: amines mostly *syn* to the leaving group, cuprates *anti*
+
+!draw N#[C-]{lp 1:1} + C=CC(C)(C)Cl -> N#CCC=C(C)C + [Cl-] | 0:1>1:0 1:0-1>1:1-2 1:2-5>1:5
+
+## Don't mix up
+- Some inversion ≠ some S_N2. Added nucleophile does not change the rate → ion pairs
+- More polar solvent → more racemization, if the cation lives long enough
+- Retention from an ion pair: if the nucleophile sits on the leaving group ({SOCl2} without pyridine, S_Ni)
+- Allylic halide, primary: normal fast S_N2. By S_N1: free allyl cation, attacked at both ends
+
+!sum The longer the cation lives, the farther its leaving group, the more racemization.
+
+# Help from inside: carboxylate, aryl, C=C | Builds on Solomons problems 6.43–6.45 · Neighboring groups without a simple lone pair
+
+## What does a helping neighbor do?
+- **Anchimeric assistance**: group on the next C (S, N, O^−, Br) pushes the leaving group out from behind → ring
+- Nucleophile opens the ring from behind → two inversions = retention
+!copy
+| You see | It means |
+|---|---|
+| Fast + retention | Neighbor at work |
+| Fast + racemic (scrambling) | Neighbor, symmetrical bridge |
+| Only *anti* (*trans*) isomer fast | Neighbor must reach the back |
+
+## How does an ester group help?
+- *Trans*-2-acetoxycyclohexyl tosylate in acetic acid: 670 times faster than *cis*, only *trans* diacetate
+1. C=O oxygen attacks C–OTs from behind → *cis* ring of five
+2. Acetate opens it from behind, at either C → *trans*
+!draw CC(=O)O[C@@H]1CCCC[C@H]1[OTs]{lp 2:2} -> CC1=[O+][C@@H]2CCCC[C@@H]2O1{Mirror plane} ->{CH3CO2^−} CC(=O)O[C@@H]1CCCC[C@H]1OC(C)=O{Racemic} | 0:2>0:9 0:9-10>0:10
+- One enantiomer in, racemate out = best proof of the symmetrical ion
+- Unequal bridge, {CH3CH(OTs)CH2OAc}: opened at CH → retention, at {CH2} (faster) → inversion. Partly racemic
+
+## And a carboxylate?
+- (*S*)-2-Bromopropanoate: {Ag+} pulls {Br−}, O^− closes an α-lactone, {HO−} opens it → two inversions, still (*S*)
+- Part of Walden's cycle (1896)
+!draw C[C@H](Br)C(=O)[O-]{(S)} ->{Ag^+} C[C@H]1OC1=O{α-Lactone} ->{HO^−} C[C@H](O)C(=O)[O-]{(S)}
+
+## How can a benzene ring help?
+- π electrons attack from behind, as in Friedel–Crafts → bridged **phenonium ion**
+- 3-Phenyl-2-butyl tosylates (Cram 1949). {CH3} *cis* in the ion: *meso* → racemate
+- Other diastereomer: {CH3} *trans*, ion chiral → optically active, full retention
+!draw C[C@H]([OTs])[C@@H](c1ccccc1)C -> C[C@@H]1[C@H](C)C12C=C[CH+]C=C2{Meso} ->{CH3CO2H} C[C@H]([OAc])[C@@H](c1ccccc1)C{+ mirror image} | 0:4-5>0:1 0:1-2>0:2
+- {OCH3} on the ring helps more (feeds the plus), {NO2} hardly helps
+- {C6H5CH2CH2OTs}: ethanol attacks directly. Formic acid, poor nucleophile → phenyl is faster
+
+## And a C=C?
+- 7-Norbornenyl tosylate: C=C exactly behind OTs → 10^{11} times faster than without it, retention
+- 2 π electrons over 3 C (C7, both alkene C): three-center, two-electron bond, as in diborane
+
+!draw [OTs][C@H]1[C@@H]2C=C[C@H]1CC2{C=C behind C–OTs; at .74,1.61,.5 -.14,.78,.37 -.32,.34,-.77 -1.17,-.48,-.51 -.92,-.89,.45 .08,-.34,.83 1.01,-.75,.12 .73,-.28,-.99} ->{CH3CO2H} [OAc][C@H]1[C@@H]2C=C[C@H]1CC2{Retention; at .74,1.61,.5 -.14,.78,.37 -.32,.34,-.77 -1.17,-.48,-.51 -.92,-.89,.45 .08,-.34,.83 1.01,-.75,.12 .73,-.28,-.99}
+
+## Don't mix up
+- Racemic ≠ free cation. Fast as well → symmetrical bridge
+- *Cis* neighbor on a ring never reaches the back. *Trans* does, in the diaxial chair
+- A bridge opens at both ends → two products if they differ
+- Phenonium ion: no intact benzene ring. Bridge carbon *sp*^3, plus in the ring
+
+!sum A neighbor attacks from behind and forms a bridge: fast, with retention or a racemate.
+
+# One ion or two? The story of the 2-norbornyl cation | How a small cation divided chemistry for 30 years
+
+## What did Winstein find in 1949?
+- Norbornane: cage of 7 C. On C2: ***exo*** = short-bridge side, ***endo*** = under the cage
+- 2-Brosylates (OBs, like OTs) in acetic acid: *exo* 350 times faster than *endo*
+- Both give only *exo* acetate
+
+!draw [OBs][C@@H]1C[C@H]2CC[C@@H]1C2{Exo, one enantiomer; at 1.94,-.2,.51 .83,-.51,.11 .57,0,-.99 -.48,.61,-.77 -1.38,-.2,-.58 -1.12,-.66,.53 -.08,-.07,.83 -.29,1.04,.36} ->{CH3CO2H} [OAc][C@@H]1C[C@H]2CC[C@@H]1C2{Exo only, racemic; at 1.94,-.2,.51 .83,-.51,.11 .57,0,-.99 -.48,.61,-.77 -1.38,-.2,-.58 -1.12,-.66,.53 -.08,-.07,.83 -.29,1.04,.36}
+
+## One ion or two?
+- **Winstein**: C1–C6 bond lies behind the *exo* group, gives its electrons to C2
+- → **Nonclassical ion**: C6 shared by C1 and C2, 2 electrons for 3 C
+- Explains speed (help from behind) and only *exo* (C6 covers the *endo* side)
+- Racemate: mirror plane through C4, C5, C6, middle of C1–C2 → C1 and C2 attacked equally
+- **Brown**: two mirror-image cations, fast exchange. *Endo* slow: OBs bumps into the cage
+
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="196" viewBox="0 0 440 196" role="img" aria-label="The 2-norbornyl cation: not two classical cations that exchange quickly, but one bridged ion in which carbon 6 is shared by carbons 1 and 2" font-size="12.5" fill="var(--ink)"><path d="M35.9 62.7L18.1 97.4" fill="none" stroke="var(--ink)" stroke-width="1.9"/><path d="M18.1 97.4L56.9 104.2" fill="none" stroke="var(--ink)" stroke-width="2.2"/><path d="M56.9 104.2L92.1 72.5" fill="none" stroke="var(--ink)" stroke-width="2.2"/><path d="M92.1 72.5L109.9 91.1" fill="none" stroke="var(--ink)" stroke-width="2.2"/><path d="M109.9 91.1L71.1 84.3" fill="none" stroke="var(--ink)" stroke-width="1.9"/><path d="M92.1 72.5L64 33.8" fill="none" stroke="var(--ink)" stroke-width="2.2"/><path d="M64 33.8L35.9 62.7" fill="none" stroke="var(--ink)" stroke-width="1.9"/><path d="M35.9 62.7L71.1 84.3" fill="none" stroke="var(--ink)" stroke-width="2"/><text x="4.1" y="103.4" text-anchor="middle" font-size="18" fill="var(--arrow)" font-weight="700">+</text><text x="34.9" y="55.7" text-anchor="middle" font-size="11.5" fill="var(--muted)">1</text><text x="16.1" y="113.4" text-anchor="middle" font-size="11.5" fill="var(--muted)">2</text><text x="76.1" y="79.3" text-anchor="middle" font-size="11.5" fill="var(--muted)">6</text><path d="M167.9 62.7L150.1 97.4" fill="none" stroke="var(--ink)" stroke-width="1.9"/><path d="M150.1 97.4L188.9 104.2" fill="none" stroke="var(--ink)" stroke-width="2.2"/><path d="M188.9 104.2L224.1 72.5" fill="none" stroke="var(--ink)" stroke-width="2.2"/><path d="M224.1 72.5L241.9 91.1" fill="none" stroke="var(--ink)" stroke-width="2.2"/><path d="M241.9 91.1L203.1 84.3" fill="none" stroke="var(--ink)" stroke-width="1.9"/><path d="M224.1 72.5L196 33.8" fill="none" stroke="var(--ink)" stroke-width="2.2"/><path d="M196 33.8L167.9 62.7" fill="none" stroke="var(--ink)" stroke-width="1.9"/><path d="M150.1 97.4L203.1 84.3" fill="none" stroke="var(--ink)" stroke-width="2"/><text x="153.9" y="68.7" text-anchor="middle" font-size="18" fill="var(--arrow)" font-weight="700">+</text><text x="166.9" y="55.7" text-anchor="middle" font-size="11.5" fill="var(--muted)">1</text><text x="148.1" y="113.4" text-anchor="middle" font-size="11.5" fill="var(--muted)">2</text><text x="208.1" y="79.3" text-anchor="middle" font-size="11.5" fill="var(--muted)">6</text><path d="M319.6 60.4L299.1 100.4" fill="none" stroke="var(--ink)" stroke-width="1.9"/><path d="M299.1 100.4L343.8 108.2" fill="none" stroke="var(--ink)" stroke-width="2.2"/><path d="M343.8 108.2L384.4 71.7" fill="none" stroke="var(--ink)" stroke-width="2.2"/><path d="M384.4 71.7L404.9 93.1" fill="none" stroke="var(--ink)" stroke-width="2.2"/><path d="M404.9 93.1L360.2 85.3" fill="none" stroke="var(--ink)" stroke-width="1.9"/><path d="M384.4 71.7L352 27.1" fill="none" stroke="var(--ink)" stroke-width="2.2"/><path d="M352 27.1L319.6 60.4" fill="none" stroke="var(--ink)" stroke-width="1.9"/><path d="M319.6 60.4L360.2 85.3" fill="none" stroke="var(--arrow)" stroke-width="2.2" stroke-dasharray="4 3"/><path d="M299.1 100.4L360.2 85.3" fill="none" stroke="var(--arrow)" stroke-width="2.2" stroke-dasharray="4 3"/><text x="325.3" y="88" text-anchor="middle" font-size="16" fill="var(--arrow)" font-weight="700">+</text><text x="318.6" y="53.4" text-anchor="middle" font-size="11.5" fill="var(--muted)">1</text><text x="297.1" y="116.4" text-anchor="middle" font-size="11.5" fill="var(--muted)">2</text><text x="365.2" y="80.3" text-anchor="middle" font-size="11.5" fill="var(--muted)">6</text><path d="M118 78L135 78" fill="none" stroke="var(--ink)" stroke-width="1.4"/><path d="M140 78L133 81L133 75Z" fill="var(--ink)"/><path d="M140 85L123 85" fill="none" stroke="var(--ink)" stroke-width="1.4"/><path d="M118 85L125 82L125 88Z" fill="var(--ink)"/><path d="M262 20L262 150" fill="none" stroke="var(--muted)" stroke-width="1" stroke-dasharray="4 4"/><text x="127" y="160" text-anchor="middle" font-weight="700">Brown: two cations,</text><text x="127" y="177" text-anchor="middle" font-size="12.2">a very fast exchange</text><text x="352" y="160" text-anchor="middle" fill="var(--move)" font-weight="700">Winstein: one ion,</text><text x="352" y="177" text-anchor="middle" font-size="12.2">C6 bound to C1 <tspan font-style="italic">and</tspan> C2</text></svg>
+
+## How was it settled?
+- Both predict the same products → experiment must be able to say *no*
+- Olah, NMR in superacid: C1 = C2 down to −150 °C; others, on the solid: down to 5 K. An exchange would have frozen
+- 2013, crystal at 40 K: C6 equally far from C1 and C2, about 1.80 Å (normal C–C 1.54 Å)
+- → **Winstein was right**
+
+## What does it teach for other cations?
+!copy A C–C σ bond *anti* to the leaving group can help like a lone pair
+- Bridged form: transition state in a 1,2-shift, valley in norbornyl. 2-Butyl: bridged and open almost equal
+- Cyclopropylmethyl chloride, very fast: bent ring bonds, rich in *p*, give electrons
+
+## Don't mix up
+- Nonclassical ≠ resonance: a σ bond is shared, C6 really sits in the middle
+- C6: five neighbors, not ten electrons → octet rule holds
+- Most secondary cations: hardly bridged. Here the cage holds C6 in place
+
+!sum The 2-norbornyl cation is one bridged ion: a σ bond helps from behind.
+
+# From E1 to E1cB: the sliding scale of elimination | Builds on Solomons 7.5–7.9 · Which bond breaks first?
+
+## Which bond breaks first?
+- **E1**: C–X breaks completely, then C–H → cation
+- **E2**: one step, but one bond can be ahead. Base, leaving group and substrate shift the transition state
+- **E1cB** (elimination, unimolecular, conjugate base): C–H completely, then C–X → anion
+
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="232" viewBox="0 0 440 232" role="img" aria-label="Three transition states of elimination: C–X bond almost broken, both bonds half broken, C–H bond almost broken" font-size="12.5" fill="var(--ink)"><path d="M60 92L88 92" fill="none" stroke="var(--ink)" stroke-width="2"/><path d="M61 87L87 87" fill="none" stroke="var(--move)" stroke-width="1.5" stroke-dasharray="3 3"/><text x="52" y="97" text-anchor="middle" font-size="14" font-weight="700">C</text><text x="96" y="97" text-anchor="middle" font-size="14" font-weight="700">C</text><path d="M52 82L52 70" fill="none" stroke="var(--ink)" stroke-width="1.8"/><text x="52" y="66" text-anchor="middle" font-size="13.5" font-weight="700">H</text><text x="39" y="66" text-anchor="end" font-size="13" fill="var(--muted)">B</text><path d="M41 61L46 61" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="2 2"/><path d="M96 102L96 132" fill="none" stroke="var(--arrow)" stroke-width="1.8" stroke-dasharray="3 3"/><text x="96" y="145" text-anchor="middle" font-size="13.5" font-weight="700">X</text><text x="74" y="20" text-anchor="middle" font-size="13" font-weight="700">Like E1</text><text x="113" y="89" text-anchor="middle" font-size="13" fill="var(--arrow)" font-weight="700">δ+</text><text x="74" y="176" text-anchor="middle" font-size="12">Good leaving group,</text><text x="74" y="192" text-anchor="middle" font-size="12">3° carbon, weak base</text><text x="74" y="208" text-anchor="middle" font-size="12"><tspan font-weight="700">Zaitsev</tspan></text><path d="M206 92L234 92" fill="none" stroke="var(--ink)" stroke-width="2"/><path d="M207 87L233 87" fill="none" stroke="var(--move)" stroke-width="1.5" stroke-dasharray="3 3"/><text x="198" y="97" text-anchor="middle" font-size="14" font-weight="700">C</text><text x="242" y="97" text-anchor="middle" font-size="14" font-weight="700">C</text><path d="M198 82L198 60" fill="none" stroke="var(--arrow)" stroke-width="1.8" stroke-dasharray="3 3"/><text x="198" y="56" text-anchor="middle" font-size="13.5" font-weight="700">H</text><text x="185" y="56" text-anchor="end" font-size="13" fill="var(--muted)">B</text><path d="M187 51L192 51" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="2 2"/><path d="M242 102L242 124" fill="none" stroke="var(--arrow)" stroke-width="1.8" stroke-dasharray="3 3"/><text x="242" y="137" text-anchor="middle" font-size="13.5" font-weight="700">X</text><text x="220" y="20" text-anchor="middle" font-size="13" fill="var(--move)" font-weight="700">Middle: E2</text><text x="220" y="176" text-anchor="middle" font-size="12">Strong base,</text><text x="220" y="192" text-anchor="middle" font-size="12">halides</text><text x="220" y="208" text-anchor="middle" font-size="12"><tspan font-weight="700">Zaitsev</tspan></text><path d="M352 92L380 92" fill="none" stroke="var(--ink)" stroke-width="2"/><path d="M353 87L379 87" fill="none" stroke="var(--move)" stroke-width="1.5" stroke-dasharray="3 3"/><text x="344" y="97" text-anchor="middle" font-size="14" font-weight="700">C</text><text x="388" y="97" text-anchor="middle" font-size="14" font-weight="700">C</text><path d="M344 82L344 52" fill="none" stroke="var(--arrow)" stroke-width="1.8" stroke-dasharray="3 3"/><text x="344" y="48" text-anchor="middle" font-size="13.5" font-weight="700">H</text><text x="331" y="48" text-anchor="end" font-size="13" fill="var(--muted)">B</text><path d="M333 43L338 43" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="2 2"/><path d="M388 102L388 114" fill="none" stroke="var(--ink)" stroke-width="1.8"/><text x="388" y="127" text-anchor="middle" font-size="13.5" font-weight="700">X</text><text x="366" y="20" text-anchor="middle" font-size="13" font-weight="700">Like E1cB</text><text x="327" y="89" text-anchor="middle" font-size="13" fill="var(--arrow)" font-weight="700">δ−</text><text x="366" y="176" text-anchor="middle" font-size="12">Poor leaving group,</text><text x="366" y="192" text-anchor="middle" font-size="12">acidic H, strong base</text><text x="366" y="208" text-anchor="middle" font-size="12"><tspan font-weight="700">Less substituted</tspan></text></svg>
+
+## Why does fluoride break Zaitsev's rule?
+- 2-Halohexane + {CH3ONa} in methanol:
+| X | 1-Hexene | 2-Hexenes |
+|---|---|---|
+| I | 19% | 81% |
+| Br | 28% | 72% |
+| Cl | 33% | 67% |
+| F | **70%** | 30% |
+- Not size: F is the smallest
+- I leaves easily → C=C well formed at the top → more stable alkene has the lower hill
+- F leaves badly → C–H far more broken → minus on C, prefers few alkyl groups → {CH3} loses H
+!copy Worse leaving group → more minus on C → more of the less substituted alkene
+- **Hofmann elimination**: {R–N(CH3)3^+} → almost only less substituted alkene (bulk helps)
+
+## When does it go all the way to E1cB?
+- Needs both: acidic H (next to C=O, {NO2}, CN) and poor leaving group ({HO^−}, {RO^−}, {F^−})
+1. Base takes the acidic H (p*K*_a about 20) → anion, minus shared with O
+2. Its pair makes C=C and pushes {HO^−} out
+- Last step of the aldol condensation. Dilute NaOH, room temperature
+- Ordinary alcohol: no acidic H → hot conc. {H2SO4}, leaves as {H2O}
+!draw [OH-]{lp 0:3} + CC(=O)C([H])C(C)O -> CC(=O)[CH-]C(C)O{lp 3:1} + O | 0:0>1:4 1:3-4>1:3
+!draw CC(=O)[CH-]C(C)O{lp 3:1} -> CC(=O)/C=C/C + [OH-] | 0:3>0:3-4 0:4-6>0:6~0.5
+
+## How do I recognize E1cB?
+- Stop early in {D2O}: D in leftover starting material → anion formed and came back
+- F, Cl, Br, I equally fast → first step is slow, C–X not yet breaking
+- No *anti* needed: the anion has time to turn
+### Example: {CF3CHCl2} + {NaOCD3} in {CH3OD}
+- C–D forms before HF is lost → E1cB. Five halogens stabilize the minus
+
+## Don't mix up
+- Small base → Zaitsev: true for Cl, Br, I, not for F
+- {HO−} never leaves in E2 or S_N2, but a carbanion on the next C pushes it out
+- E1cB ≠ E1 with a base: opposite order of steps
+- Second order (base and substrate) fits E2 and E1cB → does not decide
+
+!sum Good leaving group: toward E1, Zaitsev. Poor one, acidic H: toward E1cB, less substituted alkene.
+
+# Which alkene, and which shape? | Builds on Solomons 7.7, problem 7.63 · Eliminations that remember the starting material
+
+## When does the start decide the alkene?
+- E2 needs H *anti* to Br. Open chains can turn
+- Two H on the carbon (2-bromobutane): each gives another alkene → *cis* + *trans*
+- Only one H: one shape works → one diastereomer, one alkene = **stereospecific**
+- Best proof that both bonds break in one step. E1 (cation): both diastereomers give the same mixture
+!draw C[C@@H](Br)[C@H](C)c1ccccc1 ->{NaOEt} C/C=C(\C)c1ccccc1 // (2*R*,3*R*) gives *E*
+!draw C[C@@H](Br)[C@@H](C)c1ccccc1 ->{NaOEt} C/C=C(/C)c1ccccc1 // (2*R*,3*S*) gives *Z*
+
+## How do I find *E* or *Z*?
+1. Turn H and Br *anti*: one up, one down, in the paper plane
+2. Other groups: both toward you, or both away → same side of C=C
+<svg xmlns="http://www.w3.org/2000/svg" width="330" height="138" viewBox="0 0 330 138" role="img" aria-label="(2R,3R)-2-Bromo-3-phenylbutane with H and Br anti in the plane; both methyl groups point toward you and end up on the same side of the C=C" font-size="14" fill="var(--ink)">
+<path d="M70 66L122 66" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M70 66L70 32" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M122 66L122 100" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M70 66L41.7 85.3L46.3 90.7Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M65.8 63L64.9 65" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M61.3 60.5L60 63.5" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M56.9 58L55.1 62" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M52.4 55.5L50.3 60.5" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M48 53L45.4 59" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M43.5 50.5L40.5 57.5" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M122 66L148.6 81.3L151.4 74.7Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M127 63.6L125.6 61.8" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M131.7 60.7L129.7 58" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M136.3 57.7L133.7 54.3" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M141 54.8L137.7 50.5" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M145.7 51.9L141.7 46.7" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M150.3 49L145.7 43" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="70" y="26" fill="var(--move)" text-anchor="middle">H</text>
+<text x="122" y="116" fill="var(--move)" text-anchor="middle">Br</text>
+<text x="30" y="101" fill="var(--arrow)" text-anchor="middle">CH<tspan dy="0.28em" font-size="75%">3</tspan></text>
+<text x="28" y="54" text-anchor="middle">Ph</text>
+<text x="168" y="86" fill="var(--arrow)" text-anchor="middle">CH<tspan dy="0.28em" font-size="75%">3</tspan></text>
+<text x="157" y="45" text-anchor="middle">H</text>
+<path d="M192 66L217 66" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M224 66L216 69.4L216 62.6Z" fill="var(--move)"/>
+<text x="208" y="58" fill="var(--muted)" text-anchor="middle">E2</text>
+<path d="M262 64L296 64" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M262 69L296 69" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M262 66L246 44" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M262 66L246 88" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M296 66L312 44" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M296 66L312 88" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="242" y="38" text-anchor="middle">Ph</text>
+<text x="242" y="104" fill="var(--arrow)" text-anchor="middle">CH<tspan dy="0.28em" font-size="75%">3</tspan></text>
+<text x="316" y="38" text-anchor="middle">H</text>
+<text x="314" y="104" fill="var(--arrow)" text-anchor="middle">CH<tspan dy="0.28em" font-size="75%">3</tspan></text>
+<text x="279" y="128" fill="var(--move)" text-anchor="middle"><tspan font-style="italic">E</tspan></text>
+<text x="96" y="134" fill="var(--muted)" text-anchor="middle">(2<tspan font-style="italic">R</tspan>,3<tspan font-style="italic">R</tspan>)</text>
+</svg>
+
+## What does deuterium show?
+- (2*R*,3*R*)-2-Bromo-3-deuteriobutane: *trans* keeps D (H was *anti*), *cis* loses it (D was *anti*)
+- *Syn* elimination: exactly the reverse
+!draw C[C@@H](Br)[C@H]([2H])C ->{KOEt} C\C=C(/[2H])C{Trans} + C/C=C\C{Cis}
+
+## How do two Br leave?
+- 1,2-Dibromide + NaI in acetone, or Zn → alkene. *Meso* → *trans*, racemic → *cis*
+- I^− attacks Br, not C. This C–Br pair makes C=C, the other {Br−} leaves *anti*
+- {Br2} adds *anti*, NaI removes *anti* → same alkene back → protects C=C
+!draw [I-]{lp 0:4} + C[C@H](Br)[C@H](Br)C{Meso; flip y} -> C/C=C/C{Trans} | 0:0>1:2 1:1-2>1:1-3 1:3-4>1:4
+
+## When is elimination *syn*?
+- E2 at 0°, slower: rigid rings without *anti* H (norbornyl, some rings of five)
+- Without a base always *syn*: molecule is its own base, through a ring. Esters (450 °C), xanthates, amine oxides, sulfoxides, selenoxides
+
+## Which method for which alkene?
+!copy
+| You want | Method | H and leaving group |
+|---|---|---|
+| More substituted | Small base, Br or I | *Anti* |
+| Less substituted | *tert*-Butoxide; {R3N^+} (Hofmann) | *Anti* |
+| No base, mild | Selenoxide, 25 °C | *Syn* |
+| From alcohol, no rearrangement | {POCl3}, pyridine | *Anti* |
+| Exactly one place | Wittig reaction | – |
+
+## Don't mix up
+- Zaitsev → *trans*: only if the molecule can choose between two H
+- Stereospecific: the start decides. **Stereoselective**: one product preferred, whatever the start
+- *Syn*, *anti*: how groups leave. *Cis*, *trans*: the product
+
+!sum E2 takes H and X *anti*: with a single H, the start decides between *E* and *Z*.
+</script></main></div>
+</body>
+</html>

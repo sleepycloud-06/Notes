@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en" data-seal="化">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chem 220, Honors 2: Energy, Rates and Evidence (notebook)</title>
+<script src="../../assets/theme.js"></script>
+<link rel="stylesheet" href="../../assets/note.css">
+<script src="../../assets/note.js" defer></script>
+</head>
+<body>
+<div class="shell"><main><script type="text/note">
+---
+title: Honors 2: Energy, Rates and Evidence
+kicker: Chem 220 · Honors supplement 2 of 5 · Notebook
+lead: A rate shows what stands at the top of the slowest hill. The height of the hill gives the time, the difference between two hills gives the product ratio.
+---
+
+# Rate laws: what the slow step tells you | Builds on Solomons 6.5, 6.9 · From a mechanism to an equation, and back
+
+## What does a rate law count?
+- One single step: *k* × concentrations of what must meet, *k*[A] or *k*[A][B]
+- Several steps: measure it, or derive it from a mechanism
+!copy Rate law = what is in the transition state of the slow step, counted from the starting materials
+- S_N2: *k*[RX][Nu], both at the top. S_N1: *k*[RX], only RX
+### Example: 2-Bromo-2-methylbutane + NaOEt in ethanol
+- [RBr] × 2 → rate × 2. [{NaOEt}] × 3 → rate × 2.95. So first order in each → E2
+- Not quite × 3: a little S_N1 and E1, without base
+
+## What if a fast balance comes first?
+1. O takes {H^+}: fast, equilibrium constant *K*
+2. C–O breaks, {H2O} leaves: slow, *k*_2
+3. {Br^−} attacks the cation: fast
+- No intermediate in the final law: replace [{ROH2^+}] with step 1
+!eq Rate = *k*_2[{ROH2^+}] = *k*_2*K* [ROH][{H^+}]
+!draw CC(C)(C)O{lp 4:2} + [H+] <=>{fast} CC(C)(C)[OH2+] | 0:4>1:0
+!draw CC(C)(C)[OH2+] ->{slow | –H_2O} C[C+](C)C + [Br-]{lp 0:4} ->{fast} CC(C)(C)Br | 0:1-4>0:4 2:0>1:1
+- Enters before or in the slow step → counts ({H^+}). Enters after it → does not ({Br^−})
+
+## What if no step is clearly slow?
+1. {R^+} goes back or on. **Steady state**: its tiny amount stays constant, made = used
+2. *k*_1[RX] = *k*_{−1}[{R^+}][{X^−}] + *k*_2[{R^+}][Nu]
+3. Solve for [{R^+}], put it into rate = *k*_2[{R^+}][Nu]
+!draw CC(C)(C)Br <=>{k_1 | k_−1} C[C+](C)C + [Br-] ->{k_2 | + Nu} CC(C)(C)[Nu] | 0:1-4>0:4
+!copy Rate = *k*_1*k*_2[RX][Nu] ÷ ( *k*_{−1}[{X^−}] + *k*_2[Nu] )
+
+## Does added halide slow S_N1?
+- Unstable cation: *k*_2[Nu] much larger → [Nu] cancels → *k*_1[RX], {X^−} has no effect
+- Stable cation: goes back faster → {X^−} stays in the denominator → slower: **common-ion effect**
+- Proves a free cation, long-lived enough for its leaving group to catch it
+### Example: NaBr in the hydrolysis of two bromides
+- *tert*-Butyl bromide: first water catches the cation → no effect
+- {(C6H5)2CHBr}: two rings stabilize, {Br^−} is a better nucleophile than water → slower
+
+## Don't mix up
+- Exponents ≠ coefficients of the balanced equation, except for a single step
+- First order ≠ one molecule reacts: a solvent takes part unseen, its concentration is constant
+- Zero order ≠ takes no part: it enters after the slow step, and can still change the product
+- Kind of Nu: counts in S_N2. In S_N1 it comes too late for the rate, and the cation takes any
+
+!sum What enters before or in the slow step is in the rate law, what enters later is not.
+
+# How long does it take? From barriers to times | Builds on Solomons 3.9 · The Eyring equation without fear
+
+## How long does a barrier take?
+- Eyring equation: tries per second × share with enough energy
+!copy *k* = 6 × 10^{12} s^{−1} × 10^{−ΔG^‡/1.36}     (25 °C, ΔG^‡ in kcal/mol)
+- Every 1.36 more → 10 times slower. One molecule: half-life = 0.69 ÷ *k* (S_N2: depends on concentrations too)
+!copy
+| ΔG^‡ | Half-life, 25 °C | ΔG^‡ | Half-life, 25 °C |
+|---|---|---|---|
+| 5 | < 10^{−9} s (butane turns) | 22 | 25 min |
+| 11 | 10^{−5} s (cyclohexane flips) | 24 | 12 h |
+| 15 | 0.01 s | 26 | 2 weeks |
+| 20 | 1 min | 30 | 35 years |
+- C=C rotation: 63 → never. Room-temperature reactions: 20–25 → minutes to days
+
+## One compound or two?
+- Over about 23 between two forms → two bottles. Less → one compound
+### Example: Mirror-image biphenyls, four *ortho* groups
+- 21: about 5 minutes → not separable. 28: about a year → separable
+- NMR needs only a fraction of a second: DMF (*N,N*-dimethylformamide), 21 → two {CH3} signals
+
+## What does heat do?
+- + 10 °C → 2 to 4 times faster: more tries succeed. Higher hill → heat helps more
+- Barrier 25: 3 days at 25 °C, 2 h at 50 °C, 5 min at 80 °C, 40 s at 100 °C
+- Cold → more selective. Hills 12 and 16: 900 : 1 at 25 °C, over 30,000 : 1 at −78 °C (dry ice)
+
+## What do ΔH^‡ and ΔS^‡ tell?
+!eq ΔG^‡ = ΔH^‡ − TΔS^‡
+- ΔH^‡: half-broken bonds. ΔS^‡: freedom lost or gained. Measured by rates at several temperatures
+| Reaction | ΔS^‡, cal/(mol·K) | Why |
+|---|---|---|
+| S_N1, E1 | Near 0 or positive | One molecule stretches a bond |
+| S_N2, E2 | −5 to −20 | Two must meet |
+| Ring of 6 closes | About −10 | Chain curls up |
+| Diels–Alder | −30 to −40 | Two meet, both ends at once |
+- Heat favors E2 over S_N2: 2 particles → 3, looser top, ΔS^‡ less negative → −TΔS^‡ costs less
+
+## Which ratio from two hills?
+!copy Ratio of the products = 10^{ΔΔG^‡/1.36}
+| ΔΔG^‡ | Ratio | If enantiomers |
+|---|---|---|
+| 0.65 | 3 : 1 | 50% ee |
+| 1.3 | 9 : 1 | 80% ee |
+| 1.7 | 19 : 1 | 90% ee |
+| 2.7 | 99 : 1 | 98% ee |
+- Smaller than a hydrogen bond in water → hard to predict
+<svg xmlns="http://www.w3.org/2000/svg" width="270" height="150" viewBox="0 0 270 150" role="img" aria-label="Two hills of different height from one starting material" font-size="14" fill="var(--ink)">
+<path d="M14 112 C23.0 112 23.0 112 32 112 C76.0 112 76.0 30 120 30 C162.5 30 162.5 130 205 130 C213.5 130 213.5 130 222 130" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M14 112 C23.0 112 23.0 112 32 112 C76.0 112 76.0 58 120 58 C162.5 58 162.5 122 205 122 C213.5 122 213.5 122 222 122" fill="none" stroke="var(--move)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M120 30L190 30" fill="none" stroke="var(--plum)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M120 58L190 58" fill="none" stroke="var(--plum)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M180 37L180 51" fill="none" stroke="var(--plum)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M180 56L177.4 50L182.6 50Z" fill="var(--plum)"/><path d="M180 32L182.6 38L177.4 38Z" fill="var(--plum)"/>
+<text x="188" y="49" fill="var(--plum)">ΔΔG<tspan dy="-0.50em" font-size="75%">‡</tspan></text>
+<text x="24" y="130" text-anchor="middle">Start</text>
+<text x="118" y="98" fill="var(--move)" text-anchor="middle">Main product</text>
+<text x="120" y="19" text-anchor="middle">Minor product</text>
+</svg>
+
+## Don't mix up
+- ΔG^‡ is a height, not the share of molecules that react
+- 1.36 holds only at 25 °C. In general 0.00458 × T: 0.89 at −78 °C
+- ΔS^‡: up to the top. ΔS°: the whole trip
+
+!sum The barrier gives the time, the difference of two barriers gives the ratio.
+
+# What does the top of the hill look like? | Builds on Solomons 6.10, 8.2 · The Hammond postulate at work
+
+## Early or late transition state?
+- **Hammond postulate**: neighbors on the path with nearly the same energy look nearly the same
+- Downhill: old bond hardly begins to break. Very early: cation + {Br^−}
+- Uphill: new species almost finished. Late: R–Br → {R^+}
+
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="196" viewBox="0 0 440 196" role="img" aria-label="Hammond postulate: in a downhill step the transition state comes early and looks like the starting materials; in an uphill step it comes late and looks like the product" font-size="12.5" fill="var(--ink)"><path d="M12 160L12 31" fill="none" stroke="var(--ink)" stroke-width="1.3"/><path d="M12 24L15.8 33L8.2 33Z" fill="var(--ink)"/><text x="18" y="24" font-size="11.5" fill="var(--muted)">Energy</text><path d="M26 92L26.6 92L27.2 92L27.8 92L28.3 92L28.9 92L29.5 92L30.1 92L30.7 92L31.2 92L31.8 92L32.4 92L33 92L33.6 92L34.2 92L34.8 92L35.3 92L35.9 92L36.5 92L37.1 92L37.7 92L38.2 92L38.8 92L39.4 92L40 92L40 92L41.8 91.9L43.7 91.5L45.5 90.9L47.3 90L49.2 88.9L51 87.6L52.8 86.1L54.7 84.5L56.5 82.7L58.3 80.9L60.2 79L62 77L63.8 75L65.7 73.1L67.5 71.3L69.3 69.5L71.2 67.9L73 66.4L74.8 65.1L76.7 64L78.5 63.1L80.3 62.5L82.2 62.1L84 62L84 62L87.8 62.4L91.7 63.4L95.5 65.2L99.3 67.6L103.2 70.7L107 74.3L110.8 78.4L114.7 83L118.5 87.9L122.3 93.1L126.2 98.5L130 104L133.8 109.5L137.7 114.9L141.5 120.1L145.3 125L149.2 129.6L153 133.7L156.8 137.3L160.7 140.4L164.5 142.8L168.3 144.6L172.2 145.6L176 146L176 146L176.8 146L177.7 146L178.5 146L179.3 146L180.2 146L181 146L181.8 146L182.7 146L183.5 146L184.3 146L185.2 146L186 146L186.8 146L187.7 146L188.5 146L189.3 146L190.2 146L191 146L191.8 146L192.7 146L193.5 146L194.3 146L195.2 146L196 146" fill="none" stroke="var(--move)" stroke-width="2.4" stroke-linejoin="round"/><path d="M84 62L84 156" fill="none" stroke="var(--plum)" stroke-width="1.2" stroke-dasharray="3 3"/><circle cx="84" cy="62" r="3.4" fill="var(--plum)" stroke="var(--plum)" stroke-width="1"/><text x="84" y="50" text-anchor="middle" fill="var(--plum)" font-weight="700">Early</text><text x="40" y="108" text-anchor="middle" font-size="12">Start</text><text x="178" y="162" text-anchor="middle" font-size="12">Product</text><path d="M246 146L246.7 146L247.3 146L248 146L248.7 146L249.3 146L250 146L250.7 146L251.3 146L252 146L252.7 146L253.3 146L254 146L254.7 146L255.3 146L256 146L256.7 146L257.3 146L258 146L258.7 146L259.3 146L260 146L260.7 146L261.3 146L262 146L262 146L266.3 145.6L270.7 144.4L275 142.4L279.3 139.7L283.7 136.3L288 132.2L292.3 127.6L296.7 122.5L301 117L305.3 111.2L309.7 105.1L314 99L318.3 92.9L322.7 86.8L327 81L331.3 75.5L335.7 70.4L340 65.8L344.3 61.7L348.7 58.3L353 55.6L357.3 53.6L361.7 52.4L366 52L366 52L367.8 52.1L369.5 52.5L371.2 53.1L373 54L374.8 55.1L376.5 56.4L378.2 57.9L380 59.5L381.8 61.3L383.5 63.1L385.2 65L387 67L388.8 69L390.5 70.9L392.2 72.7L394 74.5L395.8 76.1L397.5 77.6L399.2 78.9L401 80L402.8 80.9L404.5 81.5L406.2 81.9L408 82L408 82L408.8 82L409.7 82L410.5 82L411.3 82L412.2 82L413 82L413.8 82L414.7 82L415.5 82L416.3 82L417.2 82L418 82L418.8 82L419.7 82L420.5 82L421.3 82L422.2 82L423 82L423.8 82L424.7 82L425.5 82L426.3 82L427.2 82L428 82" fill="none" stroke="var(--move)" stroke-width="2.4" stroke-linejoin="round"/><path d="M366 52L366 156" fill="none" stroke="var(--plum)" stroke-width="1.2" stroke-dasharray="3 3"/><circle cx="366" cy="52" r="3.4" fill="var(--plum)" stroke="var(--plum)" stroke-width="1"/><text x="366" y="40" text-anchor="middle" fill="var(--plum)" font-weight="700">Late</text><text x="262" y="162" text-anchor="middle" font-size="12">Start</text><text x="414" y="100" text-anchor="middle" font-size="12">Product</text><text x="108" y="186" text-anchor="middle" font-size="12.3">Downhill: top looks like the start</text><text x="334" y="186" text-anchor="middle" font-size="12.3">Uphill: top looks like the product</text></svg>
+
+## Why does the stable cation form faster?
+!copy Uphill to an ion or radical → late → the top feels a large part of its stability
+- Top already has most of the plus, so most of the help → lower hill: 3° cations form faster
+- Allyl bromide loses {Br^−} faster than 1-bromopropane: resonance already helps
+
+## Which steps are choosy?
+- Uphill ones. Products differ by 10 kcal/mol → very late top feels 8–9, very early top 1–2
+!copy
+| Step | Heat | Top | 3° : 1° |
+|---|---|---|---|
+| {Br•} takes an H | Uphill | Late | About 1600 : 1 |
+| {Cl•} takes an H | Downhill | Early | About 5 : 1 |
+| R–X → {R^+} | Steeply uphill | Very late | 3° or nothing |
+### Example: {H^+} adds to 2-methylpropene 10^5 times faster than to propene, in water
+- 5 × 1.36 = 6.8 kcal/mol. The cations differ by 12 (gas phase) → a little over half arrives at the top
+- Not all: water helps both cations, and at the top the proton is only partly transferred
+!draw CC(C)=C + [H+] ->{slow} C[C+](C)C | 0:1-3>1:0
+
+## How does E2 slide?
+- More stable product of a step → lower hill, top moves toward the start → mechanisms change smoothly
+<svg xmlns="http://www.w3.org/2000/svg" width="350" height="126" viewBox="0 0 350 126" role="img" aria-label="Three E2 transition states: C–X bond ahead, both together, C–H bond ahead" font-size="14" fill="var(--ink)">
+<path d="M40 58L70 58" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M40 53L70 53" fill="none" stroke="var(--ink)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M40 58L34 40" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M70 58L82 86" fill="none" stroke="var(--move)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="32" y="34" text-anchor="middle">H</text>
+<text x="86" y="100" text-anchor="middle">X</text>
+<path d="M160 58L190 58" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M160 53L190 53" fill="none" stroke="var(--ink)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M160 58L151 35" fill="none" stroke="var(--move)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M190 58L199 81" fill="none" stroke="var(--move)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="149" y="29" text-anchor="middle">H</text>
+<text x="203" y="95" text-anchor="middle">X</text>
+<path d="M280 58L310 58" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M280 53L310 53" fill="none" stroke="var(--ink)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M280 58L268 30" fill="none" stroke="var(--move)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M310 58L316 76" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="266" y="24" text-anchor="middle">H</text>
+<text x="320" y="90" text-anchor="middle">X</text>
+<text x="78" y="50" fill="var(--plum)">δ+</text>
+<text x="272" y="66" fill="var(--plum)" text-anchor="end">δ−</text>
+<text x="55" y="121" fill="var(--move)" text-anchor="middle">Like E1</text>
+<text x="175" y="121" text-anchor="middle">E2</text>
+<text x="295" y="121" fill="var(--move)" text-anchor="middle">Like E1cB</text>
+</svg>
+
+| | Like E1 | Like E1cB |
+|---|---|---|
+| When | Very good leaving group, 3° carbon | Poor one: {F^−}, {N(CH3)3} |
+| Bond ahead | C–X | C–H |
+| Main alkene | More substituted alkene (Zaitsev): C=C well developed | Less substituted (Hofmann): minus prefers carbon with fewer alkyl groups |
+
+## Don't mix up
+- Hammond: one step at a time, never the whole reaction
+- More stable product → faster only if the top is late
+- Transition state = top. Intermediate = valley between two hills
+
+!sum Uphill: late top, like the product, choosy. Downhill: early top, like the start, not choosy.
+
+# Who decides, the valley or the hill? | Builds on Solomons 7.7, 13.10 · Kinetic control, thermodynamic control, Curtin–Hammett
+
+## Lower hill or deeper valley?
+- **Kinetic control**: cold, short, no way back → *lower hill* wins (K)
+- **Thermodynamic control**: warm, long, all steps reversible → *deeper valley* wins (T)
+- Test: put pure K back under the conditions. It turns into T → reversible
+- HBr + 1,3-butadiene: −80 °C mostly 1,2-product (K), 40 °C mostly 1,4 (T)
+<svg xmlns="http://www.w3.org/2000/svg" width="330" height="158" viewBox="0 0 330 158" role="img" aria-label="Product K over the low hill, product T in the deep valley" font-size="14" fill="var(--ink)">
+<path d="M14 100 C23.0 100 23.0 100 32 100 C62.0 100 62.0 54 92 54 C125.0 54 125.0 88 158 88 C195.0 88 195.0 26 232 26 C265.0 26 265.0 130 298 130 C307.0 130 307.0 130 316 130" fill="none" stroke="var(--move)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="23" y="118" fill="var(--arrow)" text-anchor="middle"><tspan font-weight="700">K</tspan></text>
+<text x="158" y="106" text-anchor="middle">Start</text>
+<text x="306" y="148" fill="var(--arrow)" text-anchor="middle"><tspan font-weight="700">T</tspan></text>
+<text x="92" y="43" fill="var(--plum)" text-anchor="middle">Low hill</text>
+<text x="232" y="15" fill="var(--plum)" text-anchor="middle">High hill</text>
+</svg>
+
+## Does the main conformer decide?
+- **Curtin–Hammett principle**: A (say 99%) gives only P_A, B only P_B. Yet mostly P_B forms if TS_B (TS = transition state) is lower
+- B used up → the fast balance makes a new one
+!copy Shapes exchange fast → P_A : P_B depends only on ΔΔG^‡ of the two tops
+<svg xmlns="http://www.w3.org/2000/svg" width="340" height="172" viewBox="0 0 340 172" role="img" aria-label="Conformers A and B exchange over a low hill, each has its own high hill to its product" font-size="14" fill="var(--ink)">
+<path d="M12 146 C21.0 146 21.0 146 30 146 C59.0 146 59.0 32 88 32 C115.0 32 115.0 112 142 112 C155.0 112 155.0 92 168 92 C181.0 92 181.0 101 194 101 C221.0 101 221.0 56 248 56 C276.0 56 276.0 152 304 152 C313.0 152 313.0 152 322 152" fill="none" stroke="var(--move)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M88 32L285 32" fill="none" stroke="var(--plum)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M248 56L285 56" fill="none" stroke="var(--plum)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M277 39L277 49" fill="none" stroke="var(--plum)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M277 54L274.4 48L279.6 48Z" fill="var(--plum)"/><path d="M277 34L279.6 40L274.4 40Z" fill="var(--plum)"/>
+<text x="285" y="48" fill="var(--plum)">ΔΔG<tspan dy="-0.50em" font-size="75%">‡</tspan></text>
+<text x="88" y="21" text-anchor="middle">TS<tspan dy="0.28em" font-size="75%">A</tspan></text>
+<text x="243" y="74" text-anchor="middle">TS<tspan dy="0.28em" font-size="75%">B</tspan></text>
+<text x="142" y="130" text-anchor="middle"><tspan font-weight="700">A</tspan></text>
+<text x="196" y="119" text-anchor="middle"><tspan font-weight="700">B</tspan></text>
+<text x="168" y="82" fill="var(--muted)" text-anchor="middle">Fast</text>
+<text x="21" y="164" fill="var(--arrow)" text-anchor="middle"><tspan font-weight="700">P</tspan><tspan dy="0.28em" font-size="75%">A</tspan></text>
+<text x="313" y="169" fill="var(--arrow)" text-anchor="middle"><tspan font-weight="700">P</tspan><tspan dy="0.28em" font-size="75%">B</tspan></text>
+</svg>
+
+### Example: TS_A 21.0 above A, TS_B 17.3 above B, B 1.7 above A
+- Measure both from the same level: TS_B is 17.3 + 1.7 = 19.0 above A
+- P_B : P_A = 10^{2.0/1.36} = 30 : 1, although only 5% is B
+### Example: E2 of 2-bromobutane, H and Br *anti*
+- *Trans* : *cis* about 3 : 1 is not the conformer ratio
+- TS for *trans* is lower by 1.36 × log 3 = 0.65 kcal/mol: its {CH3} are already moving to opposite sides
+!draw newman front=CH3,H,Br* back=CH3,H,H* turn=180 // To *trans*
+!draw newman front=CH3,H,Br* back=CH3,H*,H turn=300 // To *cis*
+
+## What does a rare shape cost?
+!copy Hill to climb = cost of the reactive shape + hill from there
+- Menthyl chloride: only the bad chair (1 in 1,000, all groups axial) has an H *anti* to Cl
+
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="206" viewBox="0 0 440 206" role="img" aria-label="Menthyl chloride: in the stable chair all groups are equatorial and no hydrogen is anti to chlorine; in the rare chair all three groups are axial and one hydrogen is anti to chlorine" font-size="12.5" fill="var(--ink)"><path d="M64.1 63.9L95.5 72.6" fill="none" stroke="var(--ink)" stroke-width="1.9"/><path d="M95.5 72.6L135.4 58.6" fill="none" stroke="var(--ink)" stroke-width="1.9"/><path d="M135.4 58.6L143.9 92.1" fill="none" stroke="var(--ink)" stroke-width="1.9"/><path d="M143.9 92.1L112.5 83.4" fill="none" stroke="var(--ink)" stroke-width="1.9"/><path d="M112.5 83.4L72.6 97.4" fill="none" stroke="var(--ink)" stroke-width="1.9"/><path d="M72.6 97.4L64.1 63.9" fill="none" stroke="var(--ink)" stroke-width="1.9"/><path d="M112.5 83.4L118.6 102.7" fill="none" stroke="var(--arrow)" stroke-width="2.3"/><text x="122.6" y="107.7" font-size="13" fill="var(--arrow)" font-weight="700">Cl</text><path d="M143.9 92.1L172.6 87" fill="none" stroke="var(--ink)" stroke-width="1.8"/><text x="176.6" y="92" font-size="13">iPr</text><path d="M64.1 63.9L35.4 69" fill="none" stroke="var(--ink)" stroke-width="1.8"/><text x="31.4" y="74" text-anchor="end" font-size="13">CH<tspan dy="3.4" font-size="9.6">3</tspan></text><path d="M210 74L237 74" fill="none" stroke="var(--ink)" stroke-width="1.4"/><path d="M244 74L235 77.8L235 70.2Z" fill="var(--ink)"/><path d="M244 82L217 82" fill="none" stroke="var(--ink)" stroke-width="1.4"/><path d="M210 82L219 78.2L219 85.8Z" fill="var(--ink)"/><path d="M290.1 92.1L298.6 58.6" fill="none" stroke="var(--ink)" stroke-width="1.9"/><path d="M298.6 58.6L338.5 72.6" fill="none" stroke="var(--ink)" stroke-width="1.9"/><path d="M338.5 72.6L369.9 63.9" fill="none" stroke="var(--ink)" stroke-width="1.9"/><path d="M369.9 63.9L361.4 97.4" fill="none" stroke="var(--ink)" stroke-width="1.9"/><path d="M361.4 97.4L321.5 83.4" fill="none" stroke="var(--ink)" stroke-width="1.9"/><path d="M321.5 83.4L290.1 92.1" fill="none" stroke="var(--ink)" stroke-width="1.9"/><path d="M361.4 97.4L361.4 134.5" fill="none" stroke="var(--arrow)" stroke-width="2.3"/><text x="361.4" y="148.5" text-anchor="middle" font-size="13" fill="var(--arrow)" font-weight="700">Cl</text><path d="M369.9 63.9L369.9 26.8" fill="none" stroke="var(--ink)" stroke-width="1.8"/><text x="369.9" y="21.8" text-anchor="middle" font-size="13">iPr</text><path d="M290.1 92.1L290.1 129.2" fill="none" stroke="var(--ink)" stroke-width="1.8"/><text x="290.1" y="143.2" text-anchor="middle" font-size="13">CH<tspan dy="3.4" font-size="9.6">3</tspan></text><path d="M321.5 83.4L321.5 46.3" fill="none" stroke="var(--move)" stroke-width="2.3"/><text x="321.5" y="41.3" text-anchor="middle" font-size="13" fill="var(--move)" font-weight="700">H</text><path d="M369.9 63.9L398.6 69" fill="none" stroke="var(--muted)" stroke-width="1.3"/><text x="402.6" y="74" font-size="13" fill="var(--muted)">H</text><text x="104" y="176" text-anchor="middle" font-weight="700">Almost all molecules</text><text x="104" y="193" text-anchor="middle" font-size="12">No H <tspan font-style="italic">anti</tspan> to Cl: does not react</text><text x="330" y="176" text-anchor="middle" fill="var(--move)" font-weight="700">About 1 in 1,000</text><text x="330" y="193" text-anchor="middle" font-size="12">One H <tspan font-style="italic">anti</tspan> to Cl: reacts</text></svg>
+
+- One alkene, not Zaitsev’s: the H on the carbon with isopropyl is never *anti*
+- Neomenthyl chloride: Cl axial in the *good* chair → about 200 times faster. An H on each side is *anti* → 3-menthene wins, about 3 : 1
+!draw CC(C)[C@@H]1CC[C@@H](C)C[C@H]1Cl{Menthyl chloride} ->{NaOEt | heat} CC(C)[C@@H]1CC[C@@H](C)C=C1{2-Menthene}
+
+## When does Curtin–Hammett fail?
+- Exchange slower than reaction (amide bond, crowded biphenyl, very cold) → product ratio = ratio of shapes
+- Amide forms 70 : 30, barriers: exchange 20, reaction 8 kcal/mol → products 70 : 30
+
+## Don't mix up
+- Conformers count for the speed, only the tops for the ratio
+- Curtin–Hammett: *starting shapes* in balance, products do not return. Thermodynamic control: *products* in balance
+- Heat favors the thermodynamic product: molecules can climb back
+
+!sum No way back: the lower top wins. All reversible: the deeper valley. Fast-exchanging conformers never set the ratio.
+
+# Catching a mechanism | Builds on Solomons 6.8, 7.7 · Isotopes, labels and other detective work
+
+## Does this C–H break in the slow step?
+- **Kinetic isotope effect**: replace H by D and compare the rates, *k*_H/*k*_D
+- D is heavier → vibrates more slowly → sits lower, but the top is nearly the same → about 7 times slower
+!copy
+| *k*_H/*k*_D | Meaning |
+|---|---|
+| 3 to 8 | This C–H breaks in the slow step |
+| 1.1 to 1.2 | **Secondary effect**: carbon turns *sp*^3 → *sp*^2 |
+| Near 1 | Neither |
+<svg xmlns="http://www.w3.org/2000/svg" width="290" height="172" viewBox="0 0 290 172" role="img" aria-label="C–H starts higher in the well than C–D, and both climb to nearly the same transition state" font-size="14" fill="var(--ink)">
+<path d="M46 14 C52 100 60 148 74 148 C98 148 108 62 176 50" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M54 110L95 110" fill="none" stroke="var(--arrow)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M57 124L89 124" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="46" y="113" fill="var(--arrow)" text-anchor="end">C–H</text>
+<text x="46" y="129" fill="var(--move)" text-anchor="end">C–D</text>
+<path d="M100 26L150 26" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M150 26L210 26" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="218" y="30" fill="var(--ink)">TS</text>
+<path d="M112 110L112 36" fill="none" stroke="var(--arrow)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M112 29L115.4 37L108.6 37Z" fill="var(--arrow)"/>
+<path d="M132 124L132 36" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M132 29L135.4 37L128.6 37Z" fill="var(--move)"/>
+<path d="M95 110L160 110" fill="none" stroke="var(--arrow)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M89 124L160 124" fill="none" stroke="var(--move)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="166" y="121" fill="var(--plum)">1.1 kcal/mol</text>
+<text x="110" y="167" fill="var(--muted)" text-anchor="middle">Length of the bond</text>
+</svg>
+
+- About 7: E2, oxidation of alcohols by chromic acid. About 1: E1, nitration of benzene (H leaves later)
+!draw CC[O-]{lp 2:3} + [H]CCBr{flip x} ->{E2} C=C | 0:2>1:0 1:0-1>1:1-2 1:2-3>1:3
+
+## Does D tell S_N1 from S_N2?
+- D on the carbon that loses X. S_N1: it turns flat → C–H gets room to bend → 1.1 to 1.2
+- S_N2: five neighbors, still crowded → 0.95 to 1.0
+
+## Where does this atom end up?
+- Label with a heavy isotope. Ester of a primary alcohol + {HO^−} in {H2^{18}O} → {^{18}O} in the *acid*
+- So C(=O)–O breaks, not O–alkyl → a chiral alkyl group keeps its configuration
+!draw CC(=O)OCC{new 1-3} + [18OH-]{tag 0:18} -> CC(=O)[18O-]{tag 3:18} + OCC
+
+## What does the product's shape say?
+| Result | Speaks for |
+|---|---|
+| Inversion | S_N2, attack from behind |
+| Racemization | Flat, free cation or radical |
+| Retention | Two inversions, or a move inside the molecule |
+| Only *anti* or only *syn* | Both bonds in one step, or over a bridge |
+### Example: Chiral benzylic chloride in water, 80% racemized
+- S_N1. Other 20% inverted: {Cl^−} still on one side
+
+## An intermediate? Inside or between molecules?
+- **Trapping**: offer a partner it cannot refuse. {Br^−} catches cations, TEMPO (a stable radical) radicals, an alkene carbenes
+- **Crossover**: mix molecules marked at both ends ({CD3}) with unmarked ones. A product with one mark → between molecules
+- Only {d0} and {d6}, no {d3} → inside one molecule (Claisen rearrangement)
+
+## Which experiment for which question?
+| Question | Experiment |
+|---|---|
+| What is at the slow top? | Rate law |
+| One step or an ion? | Stereochemistry, common-ion effect, trapping |
+| Which bond breaks? | {^{18}O} or {^{13}C} label |
+| Charge at the top? | Solvent polarity, substituents (Hammett) |
+| Ordered or loose? | ΔS^‡ |
+
+## Don't mix up
+- *k*_H/*k*_D = 1: C–H may still break, but not in the slow step
+- Test for E2: D on the *neighbor* carbon. On the carbon with Br only about 1.1
+- Racemization ≠ proof of S_N1: repeated S_N2 by the leaving group also racemizes
+
+!sum Experiments rule mechanisms out, never prove one: keep the simplest that fits all facts.
+</script></main></div>
+</body>
+</html>
