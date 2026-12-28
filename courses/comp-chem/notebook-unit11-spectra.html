@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en" data-seal="计">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comp Chem, Unit 11: Spectra and Properties (notebook)</title>
+<script src="../../assets/theme.js"></script>
+<link rel="stylesheet" href="../../assets/note.css">
+<script src="../../assets/note.js" defer></script>
+</head>
+<body>
+<div class="shell"><main><script type="text/note">
+---
+title: Unit 11: Spectra and Properties
+kicker: Comp Chem · Notebook · Unit 11
+lead: Charges depend on the recipe, spectra do not. NMR shifts are the answer of the electrons to a magnet, colors their answer to light. TDDFT gets local excitations right and fails when the electron goes far away.
+---
+
+# Charges and maps | where the electrons are
+
+## Why is there no charge of an atom?
+- Density = one cloud without borders between the atoms → each recipe divides it differently
+Mulliken :: By basis functions. Simple, always printed, jumps with the basis set
+Hirshfeld :: Each point of space in the ratio of the free atoms. Stable, small numbers
+NPA (natural population) :: Best atomic orbitals first, then count. Close to chemical ideas
+Bader (QTAIM) :: Cuts the density along its valleys. Large numbers
+ESP, CHELPG, RESP :: Point charges that give the right potential around the molecule → for force fields
+| O in water, PBE0 | Mulliken | Hirshfeld | NPA | ESP | Dipole (D) |
+|---|---|---|---|---|---|
+| STO-3G | −0.37 | −0.33 | −0.41 | −0.61 | 1.70 |
+| def2-SVP | −0.31 | −0.34 | −0.90 | −0.73 | 2.01 |
+| def2-TZVP | −0.64 | −0.34 | −0.93 | −0.76 | 2.08 |
+| def2-QZVP | −0.39 | −0.33 | −0.93 | −0.70 | 1.91 |
+| aug-cc-pVQZ | −0.59 | −0.32 | −0.93 | −0.68 | 1.86 |
+- Mulliken never settles. The others do, each at its own number. Dipole → 1.86 D, measured 1.85
+!copy Compare charges only from the same recipe, functional and basis set, and only as differences between similar molecules
+
+## What is real?
+- Measurable: the **dipole moment** and the **electrostatic potential** = energy of a small positive charge at each point
+- Map on the surface: red mostly negative (rich in electrons), blue positive → shows hydrogen bonds at a glance
+- **σ-hole**: the outer tip of Br or I in C–Br and C–I is positive, although the whole atom is negative
+- Its p electrons are drawn into the bond, its lone pairs sit around the belt → binds to O and N along the axis: halogen bond
+- Colors depend on the scale and the surface (density 0.001) → read the numbers at the color bar
+
+<svg xmlns="http://www.w3.org/2000/svg" width="446" height="232" viewBox="0 0 446 232" role="img" aria-label="Electrostatic potential on the surface of water and of bromotrifluoromethane: negative at the oxygen atom, positive at the hydrogen atoms, and positive at the outer tip of bromine" font-size="13.5" fill="var(--ink)"><path d="M171.2 128.4L170.4 123.3" fill="none" stroke="var(--arrow)" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M170.4 123.3L169.2 118.3" fill="none" stroke="var(--arrow)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M169.2 118.3L167.3 113.6" fill="none" stroke="var(--arrow)" stroke-width="5.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M167.3 113.6L165.4 108.9" fill="none" stroke="var(--arrow)" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M165.4 108.9L163.2 104.5" fill="none" stroke="var(--arrow)" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M163.2 104.5L160.9 100.1" fill="none" stroke="var(--arrow)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M160.9 100.1L158.7 95.7" fill="none" stroke="var(--move)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M158.7 95.7L156.3 91.2" fill="none" stroke="var(--move)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M156.3 91.2L153.7 86.7" fill="none" stroke="var(--move)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M153.7 86.7L150.7 82.3" fill="none" stroke="var(--move)" stroke-width="5.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M150.7 82.3L147.2 78.1" fill="none" stroke="var(--move)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M147.2 78.1L143.3 74.3" fill="none" stroke="var(--move)" stroke-width="6.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M143.3 74.3L138.8 70.9" fill="none" stroke="var(--move)" stroke-width="7.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M138.8 70.9L134.1 67.8" fill="none" stroke="var(--move)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M134.1 67.8L128.8 65.6" fill="none" stroke="var(--move)" stroke-width="7.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M128.8 65.6L123.4 63.8" fill="none" stroke="var(--move)" stroke-width="8.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M123.4 63.8L117.8 62.6" fill="none" stroke="var(--move)" stroke-width="8.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M117.8 62.6L112 62.4" fill="none" stroke="var(--move)" stroke-width="8.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M112 62.4L106.2 62.6" fill="none" stroke="var(--move)" stroke-width="8.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M106.2 62.6L100.6 63.8" fill="none" stroke="var(--move)" stroke-width="8.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M100.6 63.8L95.2 65.6" fill="none" stroke="var(--move)" stroke-width="8.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M95.2 65.6L90 67.8" fill="none" stroke="var(--move)" stroke-width="7.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M90 67.8L85.2 70.9" fill="none" stroke="var(--move)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M85.2 70.9L80.7 74.3" fill="none" stroke="var(--move)" stroke-width="7.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M80.7 74.3L76.8 78.1" fill="none" stroke="var(--move)" stroke-width="6.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M76.8 78.1L73.3 82.3" fill="none" stroke="var(--move)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M73.3 82.3L70.3 86.7" fill="none" stroke="var(--move)" stroke-width="5.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M70.3 86.7L67.7 91.2" fill="none" stroke="var(--move)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M67.7 91.2L65.3 95.7" fill="none" stroke="var(--move)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M65.3 95.7L63.1 100.1" fill="none" stroke="var(--move)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M63.1 100.1L60.8 104.5" fill="none" stroke="var(--arrow)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M60.8 104.5L58.6 108.9" fill="none" stroke="var(--arrow)" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M58.6 108.9L56.7 113.6" fill="none" stroke="var(--arrow)" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M56.7 113.6L54.9 118.3" fill="none" stroke="var(--arrow)" stroke-width="5.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M54.9 118.3L53.6 123.3" fill="none" stroke="var(--arrow)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M53.6 123.3L52.8 128.4" fill="none" stroke="var(--arrow)" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M52.8 128.4L52.7 133.6" fill="none" stroke="var(--arrow)" stroke-width="7.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M52.7 133.6L53.1 138.8" fill="none" stroke="var(--arrow)" stroke-width="8.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M53.1 138.8L54.2 143.8" fill="none" stroke="var(--arrow)" stroke-width="8.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M54.2 143.8L56 148.8" fill="none" stroke="var(--arrow)" stroke-width="9.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M56 148.8L58.4 153.4" fill="none" stroke="var(--arrow)" stroke-width="9.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M58.4 153.4L61.4 157.6" fill="none" stroke="var(--arrow)" stroke-width="9.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M61.4 157.6L64.9 161.3" fill="none" stroke="var(--arrow)" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M64.9 161.3L68.7 164.7" fill="none" stroke="var(--arrow)" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M68.7 164.7L72.9 167.5" fill="none" stroke="var(--arrow)" stroke-width="9.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M72.9 167.5L77.3 169.7" fill="none" stroke="var(--arrow)" stroke-width="9.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M77.3 169.7L81.9 171.3" fill="none" stroke="var(--arrow)" stroke-width="8.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M81.9 171.3L86.6 172.4" fill="none" stroke="var(--arrow)" stroke-width="8.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M86.6 172.4L91.1 173.2" fill="none" stroke="var(--arrow)" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M91.1 173.2L95.5 173.6" fill="none" stroke="var(--arrow)" stroke-width="8.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M95.5 173.6L99.9 173.5" fill="none" stroke="var(--arrow)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M99.9 173.5L104 173.5" fill="none" stroke="var(--arrow)" stroke-width="7.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M104 173.5L108.1 173.4" fill="none" stroke="var(--arrow)" stroke-width="7.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M108.1 173.4L112 173.4" fill="none" stroke="var(--arrow)" stroke-width="7.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M112 173.4L115.9 173.4" fill="none" stroke="var(--arrow)" stroke-width="7.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M115.9 173.4L120 173.5" fill="none" stroke="var(--arrow)" stroke-width="7.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M120 173.5L124.1 173.5" fill="none" stroke="var(--arrow)" stroke-width="7.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M124.1 173.5L128.5 173.6" fill="none" stroke="var(--arrow)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M128.5 173.6L132.9 173.2" fill="none" stroke="var(--arrow)" stroke-width="8.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M132.9 173.2L137.4 172.4" fill="none" stroke="var(--arrow)" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M137.4 172.4L142.1 171.3" fill="none" stroke="var(--arrow)" stroke-width="8.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M142.1 171.3L146.7 169.7" fill="none" stroke="var(--arrow)" stroke-width="8.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M146.7 169.7L151.1 167.5" fill="none" stroke="var(--arrow)" stroke-width="9.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M151.1 167.5L155.3 164.7" fill="none" stroke="var(--arrow)" stroke-width="9.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M155.3 164.7L159.1 161.3" fill="none" stroke="var(--arrow)" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M159.1 161.3L162.6 157.6" fill="none" stroke="var(--arrow)" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M162.6 157.6L165.6 153.4" fill="none" stroke="var(--arrow)" stroke-width="9.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M165.6 153.4L168 148.8" fill="none" stroke="var(--arrow)" stroke-width="9.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M168 148.8L169.8 143.8" fill="none" stroke="var(--arrow)" stroke-width="9.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M169.8 143.8L170.9 138.8" fill="none" stroke="var(--arrow)" stroke-width="8.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M170.9 138.8L171.3 133.6" fill="none" stroke="var(--arrow)" stroke-width="8.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M171.3 133.6L171.2 128.4" fill="none" stroke="var(--arrow)" stroke-width="7.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M112 116.7L134.7 134.2" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linejoin="round"/><path d="M112 116.7L89.3 134.2" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linejoin="round"/><circle cx="112" cy="116.7" r="9.5" fill="var(--surface)"/><text x="112" y="121.7" text-anchor="middle" font-size="14" font-weight="700">O</text><circle cx="134.7" cy="134.2" r="9.5" fill="var(--surface)"/><text x="134.7" y="139.2" text-anchor="middle" font-size="14" font-weight="700">H</text><circle cx="89.3" cy="134.2" r="9.5" fill="var(--surface)"/><text x="89.3" y="139.2" text-anchor="middle" font-size="14" font-weight="700">H</text><text x="112" y="226" text-anchor="middle" font-size="13" font-weight="700">water</text><text x="47.3" y="175.8" text-anchor="middle" fill="var(--arrow)" font-weight="700" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">+44</text><text x="112" y="53.4" text-anchor="middle" fill="var(--move)" font-weight="700" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">−37</text><path d="M369.1 117.1L367.6 113.3" fill="none" stroke="var(--arrow)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M367.6 113.3L367.6 109.4" fill="none" stroke="var(--arrow)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M367.6 109.4L368.2 105.3" fill="none" stroke="var(--move)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M368.2 105.3L368.7 100.9" fill="none" stroke="var(--move)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M368.7 100.9L368.9 96.2" fill="none" stroke="var(--move)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M368.9 96.2L368.4 91.6" fill="none" stroke="var(--move)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M368.4 91.6L367.3 86.8" fill="none" stroke="var(--move)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M367.3 86.8L365.7 82.2" fill="none" stroke="var(--move)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M365.7 82.2L363.4 77.8" fill="none" stroke="var(--arrow)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M363.4 77.8L360.6 73.6" fill="none" stroke="var(--arrow)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M360.6 73.6L357.2 69.9" fill="none" stroke="var(--arrow)" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M357.2 69.9L353.4 66.5" fill="none" stroke="var(--arrow)" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M353.4 66.5L349.1 63.7" fill="none" stroke="var(--arrow)" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M349.1 63.7L344.5 61.4" fill="none" stroke="var(--arrow)" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M344.5 61.4L339.6 59.6" fill="none" stroke="var(--arrow)" stroke-width="4.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M339.6 59.6L334.6 58.3" fill="none" stroke="var(--arrow)" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M334.6 58.3L329.4 57.6" fill="none" stroke="var(--arrow)" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M329.4 57.6L324.2 57.4" fill="none" stroke="var(--arrow)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M324.2 57.4L319 57.6" fill="none" stroke="var(--arrow)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M319 57.6L313.8 58.3" fill="none" stroke="var(--arrow)" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M313.8 58.3L308.8 59.6" fill="none" stroke="var(--arrow)" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M308.8 59.6L303.9 61.4" fill="none" stroke="var(--arrow)" stroke-width="4.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M303.9 61.4L299.2 63.6" fill="none" stroke="var(--arrow)" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M299.2 63.6L295 66.5" fill="none" stroke="var(--arrow)" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M295 66.5L291.1 69.8" fill="none" stroke="var(--arrow)" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M291.1 69.8L287.8 73.6" fill="none" stroke="var(--arrow)" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M287.8 73.6L284.9 77.8" fill="none" stroke="var(--arrow)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M284.9 77.8L282.6 82.2" fill="none" stroke="var(--arrow)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M282.6 82.2L280.9 86.8" fill="none" stroke="var(--move)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M280.9 86.8L279.9 91.5" fill="none" stroke="var(--move)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M279.9 91.5L279.4 96.2" fill="none" stroke="var(--move)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M279.4 96.2L279.6 100.8" fill="none" stroke="var(--move)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M279.6 100.8L280.2 105.3" fill="none" stroke="var(--arrow)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M280.2 105.3L281.2 109.5" fill="none" stroke="var(--arrow)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M281.2 109.5L282.6 113.4" fill="none" stroke="var(--arrow)" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M282.6 113.4L283.9 117.1" fill="none" stroke="var(--arrow)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M283.9 117.1L285 120.5" fill="none" stroke="var(--arrow)" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M285 120.5L285.6 123.9" fill="none" stroke="var(--arrow)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M285.6 123.9L285.4 127.4" fill="none" stroke="var(--arrow)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M285.4 127.4L284.7 131.4" fill="none" stroke="var(--arrow)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M284.7 131.4L283.5 136" fill="none" stroke="var(--arrow)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M283.5 136L282.8 140.9" fill="none" stroke="var(--arrow)" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M282.8 140.9L282.6 146.2" fill="none" stroke="var(--arrow)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M282.6 146.2L283.4 151.2" fill="none" stroke="var(--arrow)" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M283.4 151.2L285 156.2" fill="none" stroke="var(--arrow)" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M285 156.2L287.4 160.9" fill="none" stroke="var(--arrow)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M287.4 160.9L290.6 165" fill="none" stroke="var(--arrow)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M290.6 165L294.4 168.6" fill="none" stroke="var(--arrow)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M294.4 168.6L298.9 171.4" fill="none" stroke="var(--arrow)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M298.9 171.4L303.7 173.4" fill="none" stroke="var(--arrow)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M303.7 173.4L308.8 174.7" fill="none" stroke="var(--arrow)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M308.8 174.7L314 175.1" fill="none" stroke="var(--arrow)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M314 175.1L319.1 174.9" fill="none" stroke="var(--arrow)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M319.1 174.9L324.2 174.7" fill="none" stroke="var(--arrow)" stroke-width="4.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M324.2 174.7L329.3 175.2" fill="none" stroke="var(--arrow)" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M329.3 175.2L334.7 176.5" fill="none" stroke="var(--arrow)" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M334.7 176.5L340.5 177.9" fill="none" stroke="var(--arrow)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M340.5 177.9L346.6 178.6" fill="none" stroke="var(--arrow)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M346.6 178.6L352.8 178.3" fill="none" stroke="var(--arrow)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M352.8 178.3L358.6 176.7" fill="none" stroke="var(--move)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M358.6 176.7L364.1 174" fill="none" stroke="var(--move)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M364.1 174L368.9 170.4" fill="none" stroke="var(--move)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M368.9 170.4L373.1 165.9" fill="none" stroke="var(--move)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M373.1 165.9L376.4 160.8" fill="none" stroke="var(--arrow)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M376.4 160.8L378.7 155.2" fill="none" stroke="var(--arrow)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M378.7 155.2L380.2 149.4" fill="none" stroke="var(--arrow)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M380.2 149.4L380.6 143.4" fill="none" stroke="var(--move)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M380.6 143.4L380.1 137.4" fill="none" stroke="var(--move)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M380.1 137.4L378.4 131.6" fill="none" stroke="var(--move)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M378.4 131.6L375.7 126.1" fill="none" stroke="var(--move)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M375.7 126.1L372.3 121.3" fill="none" stroke="var(--move)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M372.3 121.3L369.1 117.1" fill="none" stroke="var(--move)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M324.2 136.4L324.2 97.8" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linejoin="round"/><path d="M324.2 136.4L348.9 145.4" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linejoin="round"/><path d="M324.2 136.4L311.8 145.4" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linejoin="round"/><path d="M324.2 136.4L311.8 145.4" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linejoin="round"/><circle cx="324.2" cy="136.4" r="9.5" fill="var(--surface)"/><text x="324.2" y="141.4" text-anchor="middle" font-size="14" font-weight="700">C</text><circle cx="324.2" cy="97.8" r="9.5" fill="var(--surface)"/><text x="324.2" y="102.8" text-anchor="middle" font-size="14" font-weight="700">Br</text><circle cx="348.9" cy="145.4" r="9.5" fill="var(--surface)"/><text x="348.9" y="150.4" text-anchor="middle" font-size="14" font-weight="700">F</text><circle cx="311.8" cy="145.4" r="9.5" fill="var(--surface)"/><text x="311.8" y="150.4" text-anchor="middle" font-size="14" font-weight="700">F</text><circle cx="311.8" cy="145.4" r="9.5" fill="var(--surface)"/><text x="311.8" y="150.4" text-anchor="middle" font-size="14" font-weight="700">F</text><text x="330" y="226" text-anchor="middle" font-size="13" font-weight="700">CF<tspan dy="3.1" font-size="9.6">3</tspan><tspan dy="-3.1">Br</tspan></text><text x="321.9" y="48.5" text-anchor="middle" fill="var(--arrow)" font-weight="700" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">+23</text><text x="401.6" y="140.4" text-anchor="middle" fill="var(--move)" font-weight="700" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">−2</text><text x="222" y="20" text-anchor="middle" fill="var(--arrow)" font-size="13">positive</text><text x="222" y="38" text-anchor="middle" fill="var(--move)" font-size="13">negative</text><text x="222" y="56" text-anchor="middle" fill="var(--muted)" font-size="12.5">(kcal/mol)</text></svg>
+
+## Where will it react?
+- **Fukui functions**: add an electron, and the density grows where a nucleophile attacks. Remove one, and it falls where an electrophile attacks
+!eq \(f^+=\rho_{N+1}-\rho_N\qquad f^-=\rho_N-\rho_{N-1}\)
+- Almost the squares of LUMO and HOMO, plus the rearrangement of the other electrons. A quick guide: barriers decide
+
+## Which tool shows bonds?
+!copy
+| Tool | Gives | For |
+|---|---|---|
+| Bond order (Wiberg, Mayer) | About 1, 2, 3 | Bonds in a series, transition states |
+| NBO | Orbitals of bonds and lone pairs, how much they give each other | Hyperconjugation, hydrogen bonds |
+| NCI plot | Colored map of weak contacts | Where dispersion acts |
+| QTAIM | Paths of high density | Unusual bonds, metal–metal |
+| EDA, SAPT | Electrostatics, repulsion, orbital part, dispersion | Why two pieces hold together (Unit 10) |
+- One density, and still they can disagree about whether there is a bond. Even a bond with nice pictures can be weak: ask the energy
+### Example: Is O negative in CO?
+- All recipes make C positive: +0.1 (Mulliken, Hirshfeld), +0.5 (NPA), over +1 (Bader)
+- Measured dipole only 0.11 D (calculated 0.10), negative end at C, because its lone pair points outward
+- A charge does not say where in the atom the electrons sit
+- Chemistry follows the lone pair: CO binds to metals with C
+
+## Don't mix up
+- Oxidation state ≠ charge: Mn in {MnO4-} is +7, calculated +1 to +2
+- New Mulliken charge in a larger basis ≠ density not converged: the recipe failed
+- One metal with +0.4 here and +1.3 there: both can be right, from two recipes
+- Red ≠ proton attacks there: it is only attracted from far away. Strongest base: calculate the protonated forms
+
+!sum Charges are recipes. The dipole moment and the potential are real.
+
+# NMR shifts | the magnet's view of the density
+
+## What is calculated?
+- In a magnet the electrons circulate. Their own small field weakens or strengthens the outer one at each nucleus: **shielding** \(\sigma\), some millionths → ppm
+!copy \(\delta=\sigma_{\mathrm{TMS}}-\sigma\)
+- TMS with the same method and basis: most of the error is common to all C and cancels
+- GIAO: orbitals that carry the field with them, so the origin does not matter. All programs use it
+- \(186.5-131.2=55.3\) ppm: C next to O, such as methoxy
+
+## How good are the shifts?
+| {^13C} (ppm), PBE0 | Calculated | Measured | Difference |
+|---|---|---|---|
+| Methane | −5.6 | −4.6 | −1.0 |
+| Ethane | 9.1 | 6.9 | +2.2 |
+| Methanol | 52.3 | 50.4 | +1.9 |
+| Acetonitrile, CN | 119.9 | 116.4 | +3.5 |
+| Ethylene | 130.4 | 123.1 | +7.3 |
+| Benzene | 133.6 | 128.4 | +5.2 |
+| Propene, =CH | 143.5 | 133.9 | +9.6 |
+| Acetone, C=O | 208.0 | 207.1 | +0.9 |
+| {CH2Cl2} | 65.9 | 53.5 | +12.4 |
+- Mean error 3.4 ppm on a scale of 210, without {CH2Cl2}. C=C and rings 5–10 too high, all others right to 4
+- Such a pattern goes away with a straight line through known molecules: \(0.972\,x-0.8\) → 2.0 ppm
+- No cheating: the line is fixed before the unknown comes, and is the same for every candidate
+- With similar molecules: 1–3 ppm for C, 0.1–0.2 for H
+
+## Which structure is it?
+- Errors are 100 × those of the instrument, but enough to choose: mean error 1.8 against 5.1 ppm is clear
+- 1.9 against 2.2 is noise → add H shifts, couplings, better conformers or an NOE
+- Corrected many natural products with wrong published structures. DP4: the same with statistics
+### Example: {C3H6O} with 6.0, 37.3, 202.8 ppm
+- Acetone and oxetane are symmetric, only two signals → out. For the rest: all shapes, Boltzmann weights, straight line
+| ppm | C | C | C | Mean error |
+|---|---|---|---|---|
+| Propanal | 6.1 | 40.5 | 198.2 | 2.6 |
+| Methyloxirane | 18.3 | 44.4 | 44.9 | 59 |
+| Allyl alcohol | 64.8 | 114.5 | 143.9 | 65 |
+- Propanal. Near 200 only C=O, so here one look is enough. With 25 C and four stereocenters it is not
+
+## What must I watch?
+Conformers :: Average over all shapes (Unit 7). One C of allyl alcohol moves by up to 7 ppm
+Heavy neighbors :: C next to Br or I: 10–100 ppm wrong without relativity (spin–orbit coupling, Unit 12). Cl: several
+O–H, N–H :: Depend on hydrogen bonds and concentration → leave them out
+Solvent :: Continuum for polar molecules
+
+## Don't mix up
+- More electrons ≠ always a lower shift: acetylene 72, ethylene 123. Currents along the axis shield acetylene. A shift is a response, not a charge
+- Crystal structure ≠ best structure: C–H bonds from X-rays are too short. Optimize
+- Compare the sorted lists first, not the assignment in the paper: it may be wrong
+
+!sum Subtract from TMS, correct with a line, then let the errors choose the structure.
+
+# Light | excited states with TDDFT
+
+## Why a new method for light?
+- The theorems of DFT (Unit 5) hold for the ground state. An excited state is another solution of the Schrödinger equation
+- **Time-dependent DFT** (TDDFT): shake the ground state with weak light. Frequencies at which the density swings strongly = excitation energies, like the tones of a bell
+- For each state: energy, **oscillator strength** \(f\) (how strongly it absorbs), composition (70% HOMO → LUMO, 25% HOMO−1 → LUMO+1)
+- \(f<0.001\) = dark: not in the spectrum, but the molecule can end up there (fluorescence, photochemistry)
+
+## Why is the gap not the answer?
+!copy \(\omega\approx(\varepsilon_a-\varepsilon_i)+(\text{electron–hole interaction})\), and several jumps mix
+- The electron meets the hole it left, and the rest of the density reacts: up to several eV in small molecules
+| Butadiene (eV) | PBE | PBE0 | ωB97X |
+|---|---|---|---|
+| HOMO–LUMO gap | 3.98 | 5.91 | 10.25 |
+| Strong band, TDDFT | 5.64 | 5.86 | 6.02 |
+- Measured 5.92. The gap changes by 6 eV, the excitation only by 0.4
+- PBE + 1.7: no attraction to a distant hole, what remains is the repulsion of the swinging charge with itself
+- ωB97X − 4.2: its LUMO is for an extra electron, which sees a neutral molecule. In the excitation it sees the hole
+
+## What does a longer chain do?
+| Strong band (eV) | Box | PBE | PBE0 | ωB97X | Measured |
+|---|---|---|---|---|---|
+| Ethylene, 1 C=C | 15.1 | 7.83 | 7.86 | 7.81 | 7.66 |
+| Butadiene, 2 | 6.1 | 5.64 | 5.86 | 6.02 | 5.92 |
+| Hexatriene, 3 | 3.8 | 4.54 | 4.78 | 5.02 | 4.95 |
+| Octatetraene, 4 | 2.7 | 3.84 | 4.09 | 4.38 | 4.41 |
+- Each double bond moves the band toward the visible. Box (Unit 2): right direction, starts much too high, ends much too low
+- Error from 1 to 4: PBE +0.2 → −0.6, PBE0 +0.2 → −0.3, ωB97X always within 0.15
+- Reason: in a long chain the electron can go farther from its hole, and too little exact exchange makes this too cheap
+
+## How do lines become a spectrum?
+- Molecules vibrate, each one has a slightly different structure → bands 0.3–0.5 eV wide
+- Replace each line by a bell curve, 0.3 eV wide, height as \(f\), and add them up
+- **Vertical** excitation: nuclei have no time to move. Band maximum mostly 0.1–0.2 eV lower
+- Beginning of the band and fluorescence are lower still: the excited molecule relaxes
+
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="262" viewBox="0 0 440 262" role="img" aria-label="Calculated absorption of hexatriene: thin lines are the excited states, the curve is what an instrument would show" font-size="13.5" fill="var(--ink)"><path d="M64.8 216L64.8 220" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linejoin="round"/><text x="64.8" y="233" text-anchor="middle" fill="var(--muted)" font-size="12.5">4</text><path d="M152.4 216L152.4 220" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linejoin="round"/><text x="152.4" y="233" text-anchor="middle" fill="var(--muted)" font-size="12.5">5</text><path d="M240 216L240 220" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linejoin="round"/><text x="240" y="233" text-anchor="middle" fill="var(--muted)" font-size="12.5">6</text><path d="M327.6 216L327.6 220" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linejoin="round"/><text x="327.6" y="233" text-anchor="middle" fill="var(--muted)" font-size="12.5">7</text><path d="M415.2 216L415.2 220" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linejoin="round"/><text x="415.2" y="233" text-anchor="middle" fill="var(--muted)" font-size="12.5">8</text><path d="M56 16V216H424" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><text x="240" y="255" text-anchor="middle" fill="var(--muted)" font-size="13">energy of the light (eV)</text><text x="54" y="11" fill="var(--muted)" font-size="13">absorption</text><path d="M56 216L58.3 216L60.6 216L62.9 216L65.3 216L67.6 216L69.9 216L72.2 216L74.5 216L76.8 216L79.1 216L81.5 216L83.8 216L86.1 216L88.4 215.9L90.7 215.9L93 215.7L95.3 215.5L97.7 214.9L100 214L102.3 212.3L104.6 209.6L106.9 205.3L109.2 199L111.5 190L113.9 178.1L116.2 162.9L118.5 144.9L120.8 124.7L123.1 103.7L125.4 83.7L127.7 66.6L130.1 54.5L132.4 48.8L134.7 50.1L137 58.3L139.3 72.5L141.6 90.8L143.9 111.5L146.3 132.3L148.6 151.9L150.9 168.9L153.2 182.9L155.5 193.7L157.8 201.6L160.2 207.1L162.5 210.7L164.8 213L167.1 214.4L169.4 215.2L171.7 215.6L174 215.8L176.4 215.9L178.7 216L181 216L183.3 216L185.6 216L187.9 216L190.2 216L192.6 216L194.9 216L197.2 216L199.5 216L201.8 216L204.1 216L206.4 216L208.8 216L211.1 216L213.4 216L215.7 216L218 216L220.3 216L222.6 216L225 216L227.3 216L229.6 216L231.9 216L234.2 216L236.5 216L238.8 216L241.2 216L243.5 216L245.8 215.9L248.1 215.9L250.4 215.8L252.7 215.7L255 215.6L257.4 215.4L259.7 215.2L262 215L264.3 214.8L266.6 214.6L268.9 214.4L271.2 214.3L273.6 214.3L275.9 214.4L278.2 214.5L280.5 214.6L282.8 214.8L285.1 215L287.4 215.2L289.8 215.4L292.1 215.5L294.4 215.7L296.7 215.7L299 215.8L301.3 215.8L303.6 215.8L306 215.8L308.3 215.8L310.6 215.8L312.9 215.8L315.2 215.8L317.5 215.7L319.8 215.7L322.2 215.6L324.5 215.4L326.8 215.2L329.1 215L331.4 214.7L333.7 214.4L336.1 214.1L338.4 213.8L340.7 213.6L343 213.4L345.3 213.3L347.6 213.3L349.9 213.4L352.3 213.4L354.6 213.5L356.9 213.6L359.2 213.7L361.5 213.7L363.8 213.6L366.1 213.6L368.5 213.6L370.8 213.6L373.1 213.7L375.4 213.9L377.7 214.1L380 214.4L382.3 214.7L384.7 214.9L387 215.2L389.3 215.4L391.6 215.6L393.9 215.7L396.2 215.8L398.5 215.9L400.9 215.9L403.2 216L405.5 216L407.8 216L410.1 216L412.4 216L414.7 216L417.1 216L419.4 216L421.7 216L424 216L424 216L56 216Z" fill="var(--move)" fill-opacity="0.14" stroke-linejoin="round"/><path d="M56 216C56.4 216 57.5 216 58.3 216 59.1 216 59.9 216 60.6 216 61.4 216 62.2 216 62.9 216 63.7 216 64.5 216 65.3 216 66 216 66.8 216 67.6 216 68.3 216 69.1 216 69.9 216 70.7 216 71.4 216 72.2 216 73 216 73.7 216 74.5 216 75.3 216 76.1 216 76.8 216 77.6 216 78.4 216 79.1 216 79.9 216 80.7 216 81.5 216 82.2 216 83 216 83.8 216 84.5 216 85.3 216 86.1 216 86.9 216 87.6 216 88.4 215.9 89.2 215.9 89.9 215.9 90.7 215.9 91.5 215.8 92.3 215.8 93 215.7 93.8 215.7 94.6 215.6 95.3 215.5 96.1 215.3 96.9 215.2 97.7 214.9 98.4 214.7 99.2 214.4 100 214 100.7 213.5 101.5 213 102.3 212.3 103.1 211.6 103.8 210.7 104.6 209.6 105.4 208.4 106.1 207.1 106.9 205.3 107.7 203.5 108.5 201.5 109.2 199 110 196.4 110.8 193.5 111.5 190 112.3 186.6 113.1 182.6 113.9 178.1 114.6 173.6 115.4 168.5 116.2 162.9 116.9 157.4 117.7 151.2 118.5 144.9 119.3 138.5 120 131.5 120.8 124.7 121.6 117.8 122.3 110.5 123.1 103.7 123.9 96.8 124.7 89.8 125.4 83.7 126.2 77.5 127 71.5 127.7 66.6 128.5 61.8 129.3 57.5 130.1 54.5 130.8 51.5 131.6 49.5 132.4 48.8 133.1 48 133.9 48.5 134.7 50.1 135.5 51.7 136.2 54.6 137 58.3 137.8 62.1 138.5 67.1 139.3 72.5 140.1 77.9 140.9 84.3 141.6 90.8 142.4 97.3 143.2 104.5 143.9 111.5 144.7 118.4 145.5 125.6 146.3 132.3 147 139.1 147.8 145.8 148.6 151.9 149.4 158 150.1 163.8 150.9 168.9 151.7 174.1 152.4 178.8 153.2 182.9 154 187 154.8 190.6 155.5 193.7 156.3 196.8 157.1 199.4 157.8 201.6 158.6 203.8 159.4 205.6 160.2 207.1 160.9 208.6 161.7 209.7 162.5 210.7 163.2 211.7 164 212.4 164.8 213 165.6 213.6 166.3 214 167.1 214.4 167.9 214.7 168.6 215 169.4 215.2 170.2 215.4 171 215.5 171.7 215.6 172.5 215.7 173.3 215.7 174 215.8 174.8 215.9 175.6 215.9 176.4 215.9 177.1 215.9 177.9 215.9 178.7 216 179.4 216 180.2 216 181 216 181.8 216 182.5 216 183.3 216 184.1 216 184.8 216 185.6 216 186.4 216 187.2 216 187.9 216 188.7 216 189.5 216 190.2 216 191 216 191.8 216 192.6 216 193.3 216 194.1 216 194.9 216 195.6 216 196.4 216 197.2 216 198 216 198.7 216 199.5 216 200.3 216 201 216 201.8 216 202.6 216 203.4 216 204.1 216 204.9 216 205.7 216 206.4 216 207.2 216 208 216 208.8 216 209.5 216 210.3 216 211.1 216 211.8 216 212.6 216 213.4 216 214.2 216 214.9 216 215.7 216 216.5 216 217.2 216 218 216 218.8 216 219.6 216 220.3 216 221.1 216 221.9 216 222.6 216 223.4 216 224.2 216 225 216 225.7 216 226.5 216 227.3 216 228 216 228.8 216 229.6 216 230.4 216 231.1 216 231.9 216 232.7 216 233.4 216 234.2 216 235 216 235.8 216 236.5 216 237.3 216 238.1 216 238.8 216 239.6 216 240.4 216 241.2 216 241.9 216 242.7 216 243.5 216 244.2 215.9 245 215.9 245.8 215.9 246.6 215.9 247.3 215.9 248.1 215.9 248.9 215.8 249.6 215.8 250.4 215.8 251.2 215.8 252 215.7 252.7 215.7 253.5 215.7 254.3 215.6 255 215.6 255.8 215.5 256.6 215.4 257.4 215.4 258.1 215.3 258.9 215.3 259.7 215.2 260.4 215.1 261.2 215.1 262 215 262.8 214.9 263.5 214.8 264.3 214.8 265.1 214.7 265.8 214.6 266.6 214.6 267.4 214.5 268.2 214.5 268.9 214.4 269.7 214.4 270.5 214.4 271.2 214.3 272 214.3 272.8 214.3 273.6 214.3 274.3 214.3 275.1 214.3 275.9 214.4 276.6 214.4 277.4 214.4 278.2 214.5 279 214.5 279.7 214.6 280.5 214.6 281.3 214.7 282 214.7 282.8 214.8 283.6 214.9 284.4 215 285.1 215 285.9 215.1 286.7 215.2 287.4 215.2 288.2 215.3 289 215.3 289.8 215.4 290.5 215.5 291.3 215.5 292.1 215.5 292.8 215.6 293.6 215.6 294.4 215.7 295.2 215.7 295.9 215.7 296.7 215.7 297.5 215.8 298.2 215.8 299 215.8 299.8 215.8 300.6 215.8 301.3 215.8 302.1 215.8 302.9 215.8 303.6 215.8 304.4 215.8 305.2 215.8 306 215.8 306.7 215.8 307.5 215.8 308.3 215.8 309 215.8 309.8 215.8 310.6 215.8 311.4 215.8 312.1 215.8 312.9 215.8 313.7 215.8 314.4 215.8 315.2 215.8 316 215.8 316.8 215.7 317.5 215.7 318.3 215.7 319.1 215.7 319.8 215.7 320.6 215.6 321.4 215.6 322.2 215.6 322.9 215.5 323.7 215.5 324.5 215.4 325.2 215.3 326 215.3 326.8 215.2 327.6 215.1 328.3 215.1 329.1 215 329.9 214.9 330.6 214.8 331.4 214.7 332.2 214.6 333 214.5 333.7 214.4 334.5 214.3 335.3 214.2 336.1 214.1 336.8 214 337.6 213.9 338.4 213.8 339.1 213.7 339.9 213.6 340.7 213.6 341.5 213.5 342.2 213.4 343 213.4 343.8 213.4 344.5 213.3 345.3 213.3 346.1 213.3 346.9 213.3 347.6 213.3 348.4 213.3 349.2 213.3 349.9 213.4 350.7 213.4 351.5 213.4 352.3 213.4 353 213.5 353.8 213.5 354.6 213.5 355.3 213.6 356.1 213.6 356.9 213.6 357.7 213.6 358.4 213.7 359.2 213.7 360 213.7 360.7 213.7 361.5 213.7 362.3 213.7 363.1 213.7 363.8 213.6 364.6 213.6 365.4 213.6 366.1 213.6 366.9 213.6 367.7 213.6 368.5 213.6 369.2 213.6 370 213.6 370.8 213.6 371.5 213.7 372.3 213.7 373.1 213.7 373.9 213.8 374.6 213.8 375.4 213.9 376.2 214 376.9 214 377.7 214.1 378.5 214.2 379.3 214.3 380 214.4 380.8 214.5 381.6 214.6 382.3 214.7 383.1 214.7 383.9 214.8 384.7 214.9 385.4 215 386.2 215.1 387 215.2 387.7 215.3 388.5 215.3 389.3 215.4 390.1 215.5 390.8 215.5 391.6 215.6 392.4 215.6 393.1 215.7 393.9 215.7 394.7 215.8 395.5 215.8 396.2 215.8 397 215.8 397.8 215.9 398.5 215.9 399.3 215.9 400.1 215.9 400.9 215.9 401.6 215.9 402.4 216 403.2 216 403.9 216 404.7 216 405.5 216 406.3 216 407 216 407.8 216 408.6 216 409.3 216 410.1 216 410.9 216 411.7 216 412.4 216 413.2 216 414 216 414.7 216 415.5 216 416.3 216 417.1 216 417.8 216 418.6 216 419.4 216 420.1 216 420.9 216 421.7 216 422.5 216 423.6 216 424 216" fill="none" stroke="var(--move)" stroke-width="2.3" stroke-linejoin="round"/><path d="M133.1 216L133.1 48.8" fill="none" stroke="var(--arrow)" stroke-width="2" stroke-linejoin="round"/><path d="M234.7 216L234.7 211.8" fill="none" stroke="var(--arrow)" stroke-width="2" stroke-linejoin="round"/><path d="M260.2 216L260.2 211.8" fill="none" stroke="var(--arrow)" stroke-width="2" stroke-linejoin="round"/><path d="M273.3 216L273.3 211.8" fill="none" stroke="var(--arrow)" stroke-width="2" stroke-linejoin="round"/><path d="M291.7 216L291.7 211.8" fill="none" stroke="var(--arrow)" stroke-width="2" stroke-linejoin="round"/><path d="M309.2 216L309.2 211.8" fill="none" stroke="var(--arrow)" stroke-width="2" stroke-linejoin="round"/><path d="M310.1 216L310.1 211.8" fill="none" stroke="var(--arrow)" stroke-width="2" stroke-linejoin="round"/><path d="M328.5 216L328.5 211.8" fill="none" stroke="var(--arrow)" stroke-width="2" stroke-linejoin="round"/><path d="M343.4 216L343.4 211.8" fill="none" stroke="var(--arrow)" stroke-width="2" stroke-linejoin="round"/><path d="M349.5 216L349.5 211.8" fill="none" stroke="var(--arrow)" stroke-width="2" stroke-linejoin="round"/><path d="M371.4 216L371.4 211.8" fill="none" stroke="var(--arrow)" stroke-width="2" stroke-linejoin="round"/><path d="M385.4 216L385.4 211.8" fill="none" stroke="var(--arrow)" stroke-width="2" stroke-linejoin="round"/><path d="M396 216L396 211.8" fill="none" stroke="var(--arrow)" stroke-width="2" stroke-linejoin="round"/><path d="M417.9 216L417.9 211.8" fill="none" stroke="var(--arrow)" stroke-width="2" stroke-linejoin="round"/><text x="152.4" y="48.8" fill="var(--move)" font-size="13">bright state</text><text x="152.4" y="68.8" fill="var(--move)" font-size="13">4.78 eV</text><text x="318.9" y="145.8" fill="var(--arrow)" font-size="13">short lines:</text><text x="318.9" y="164.2" fill="var(--arrow)" font-size="13">dark or weak states</text></svg>
+
+- Rydberg state, the electron far outside: needs diffuse functions (def2-TZVPD, aug-cc-pVTZ), or it comes out much too high (Unit 4)
+### Example: Dye, strong excitation at 2.45 eV
+- \(1240/2.45=506\) nm. Usual shift → 2.3 eV, 540 nm: absorbs green, looks purple to red
+- ± 0.3 eV = 480 to 620 nm: the color is uncertain, the order of similar dyes is not
+
+## Don't mix up
+- First excited state ≠ always HOMO → LUMO: it can be dark, and the color comes from the second or third
+- \(f=1.1\) ≠ 110% absorbed: compares with a classical oscillating electron, may be above 1
+- TDDFT ≠ motion after the absorption: only energies at one structure
+- Two states, 3.1 (\(f=0.0002\)) and 3.6 eV (\(f=0.4\)): one band near 3.5 eV, 350 nm
+
+!sum Shake the density. It answers with energies and strengths. Never read a color from the gap.
+
+# Where TDDFT fails | four cases to recognize
+
+## What does a far jump cost?
+- **Charge transfer**: light moves an electron from donor to acceptor. Take it out, put it in, win back the attraction over the distance \(R\)
+- PBE gives only the difference of two orbital energies: 5 eV too low for ethylene → {C2F4}, and the same at every distance
+- Self-interaction: the electron still feels itself on the donor. PBE looks only where the orbitals overlap, so \(-1/R\) is missing
+- Exact exchange contains \(-1/R\) → 100% of it at long distance: ωB97X-D, ωB97M-V, CAM-B3LYP
+
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="284" viewBox="0 0 440 284" role="img" aria-label="Charge transfer from ethylene to tetrafluoroethylene at different distances: PBE is far too low and flat, the range-separated functional follows the exact law" font-size="13.5" fill="var(--ink)"><path d="M56 226.3H424" fill="none" stroke="var(--muted)" stroke-width="0.7" stroke-linejoin="round" opacity="0.35"/><text x="49" y="230.7" text-anchor="end" fill="var(--muted)" font-size="12.5">6</text><path d="M56 167.9H424" fill="none" stroke="var(--muted)" stroke-width="0.7" stroke-linejoin="round" opacity="0.35"/><text x="49" y="172.3" text-anchor="end" fill="var(--muted)" font-size="12.5">8</text><path d="M56 109.6H424" fill="none" stroke="var(--muted)" stroke-width="0.7" stroke-linejoin="round" opacity="0.35"/><text x="49" y="114" text-anchor="end" fill="var(--muted)" font-size="12.5">10</text><path d="M56 51.2H424" fill="none" stroke="var(--muted)" stroke-width="0.7" stroke-linejoin="round" opacity="0.35"/><text x="49" y="55.6" text-anchor="end" fill="var(--muted)" font-size="12.5">12</text><path d="M72.7 238L72.7 242" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linejoin="round"/><text x="72.7" y="255" text-anchor="middle" fill="var(--muted)" font-size="12.5">4</text><path d="M156.4 238L156.4 242" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linejoin="round"/><text x="156.4" y="255" text-anchor="middle" fill="var(--muted)" font-size="12.5">6</text><path d="M240 238L240 242" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linejoin="round"/><text x="240" y="255" text-anchor="middle" fill="var(--muted)" font-size="12.5">8</text><path d="M323.6 238L323.6 242" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linejoin="round"/><text x="323.6" y="255" text-anchor="middle" fill="var(--muted)" font-size="12.5">10</text><path d="M56 16V238H424" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><text x="240" y="277" text-anchor="middle" fill="var(--muted)" font-size="13">distance of the two molecules (Å)</text><text x="54" y="11" fill="var(--muted)" font-size="13">energy (eV)</text><path d="M89.5 104.4C90.2 104 92.3 102.9 93.7 102.2 95.1 101.5 96.5 100.8 98 100.2 99.4 99.5 100.8 98.8 102.2 98.2 103.6 97.6 105 96.9 106.5 96.3 107.9 95.7 109.3 95.1 110.7 94.5 112.1 93.9 113.6 93.3 115 92.8 116.4 92.2 117.8 91.6 119.2 91.1 120.6 90.5 122.1 90 123.5 89.5 124.9 89 126.3 88.4 127.7 87.9 129.1 87.4 130.6 86.9 132 86.5 133.4 86 134.8 85.5 136.2 85 137.7 84.6 139.1 84.1 140.5 83.6 141.9 83.2 143.3 82.8 144.7 82.3 146.2 81.9 147.6 81.5 149 81 150.4 80.6 151.8 80.2 153.2 79.8 154.7 79.4 156.1 79 157.5 78.6 158.9 78.2 160.3 77.8 161.8 77.4 163.2 77.1 164.6 76.7 166 76.3 167.4 76 168.8 75.6 170.3 75.2 171.7 74.9 173.1 74.5 174.5 74.2 175.9 73.8 177.3 73.5 178.8 73.2 180.2 72.8 181.6 72.5 183 72.2 184.4 71.9 185.8 71.5 187.3 71.2 188.7 70.9 190.1 70.6 191.5 70.3 192.9 70 194.4 69.7 195.8 69.4 197.2 69.1 198.6 68.8 200 68.5 201.4 68.2 202.9 68 204.3 67.7 205.7 67.4 207.1 67.1 208.5 66.9 209.9 66.6 211.4 66.3 212.8 66.1 214.2 65.8 215.6 65.5 217 65.3 218.5 65 219.9 64.8 221.3 64.5 222.7 64.3 224.1 64 225.5 63.8 227 63.5 228.4 63.3 229.8 63.1 231.2 62.8 232.6 62.6 234 62.4 235.5 62.1 236.9 61.9 238.3 61.7 239.7 61.4 241.1 61.2 242.6 61 244 60.8 245.4 60.6 246.8 60.4 248.2 60.1 249.6 59.9 251.1 59.7 252.5 59.5 253.9 59.3 255.3 59.1 256.7 58.9 258.1 58.7 259.6 58.5 261 58.3 262.4 58.1 263.8 57.9 265.2 57.7 266.7 57.5 268.1 57.3 269.5 57.1 270.9 57 272.3 56.8 273.7 56.6 275.2 56.4 276.6 56.2 278 56 279.4 55.9 280.8 55.7 282.2 55.5 283.7 55.3 285.1 55.2 286.5 55 287.9 54.8 289.3 54.7 290.7 54.5 292.2 54.3 293.6 54.2 295 54 296.4 53.8 297.8 53.7 299.3 53.5 300.7 53.3 302.1 53.2 303.5 53 304.9 52.9 306.3 52.7 307.8 52.6 309.2 52.4 310.6 52.2 312 52.1 313.4 51.9 314.8 51.8 316.3 51.6 317.7 51.5 319.1 51.4 320.5 51.2 321.9 51.1 323.4 50.9 324.8 50.8 326.2 50.6 327.6 50.5 329 50.4 330.4 50.2 331.9 50.1 333.3 49.9 334.7 49.8 336.1 49.7 337.5 49.5 339.7 49.3 340.4 49.3" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-dasharray="6 4" stroke-linejoin="round"/><text x="344.5" y="43.3" font-size="13"><tspan font-style="italic">I</tspan> − <tspan font-style="italic">A</tspan> − 1/<tspan font-style="italic">R</tspan></text><path d="M72.7 99.4L114.5 88.8L156.4 76.6L240 60.2L323.6 50.3" fill="none" stroke="var(--arrow)" stroke-width="2.2" stroke-linejoin="round"/><circle cx="72.7" cy="99.4" r="4.2" fill="var(--arrow)" stroke="var(--surface)" stroke-width="1.6"/><circle cx="114.5" cy="88.8" r="4.2" fill="var(--arrow)" stroke="var(--surface)" stroke-width="1.6"/><circle cx="156.4" cy="76.6" r="4.2" fill="var(--arrow)" stroke="var(--surface)" stroke-width="1.6"/><circle cx="240" cy="60.2" r="4.2" fill="var(--arrow)" stroke="var(--surface)" stroke-width="1.6"/><circle cx="323.6" cy="50.3" r="4.2" fill="var(--arrow)" stroke="var(--surface)" stroke-width="1.6"/><text x="334.1" y="63.3" fill="var(--arrow)" font-size="13">ωB97X</text><path d="M72.7 157.1L114.5 165L156.4 164.4L240 161.2L323.6 159.2" fill="none" stroke="var(--plum)" stroke-width="2.2" stroke-linejoin="round"/><circle cx="72.7" cy="157.1" r="4.2" fill="var(--plum)" stroke="var(--surface)" stroke-width="1.6"/><circle cx="114.5" cy="165" r="4.2" fill="var(--plum)" stroke="var(--surface)" stroke-width="1.6"/><circle cx="156.4" cy="164.4" r="4.2" fill="var(--plum)" stroke="var(--surface)" stroke-width="1.6"/><circle cx="240" cy="161.2" r="4.2" fill="var(--plum)" stroke="var(--surface)" stroke-width="1.6"/><circle cx="323.6" cy="159.2" r="4.2" fill="var(--plum)" stroke="var(--surface)" stroke-width="1.6"/><text x="334.1" y="163.7" fill="var(--plum)" font-size="13">PBE0</text><path d="M72.7 196.6L114.5 205.9L156.4 207.9L240 209.1L323.6 209.4" fill="none" stroke="var(--move)" stroke-width="2.2" stroke-linejoin="round"/><circle cx="72.7" cy="196.6" r="4.2" fill="var(--move)" stroke="var(--surface)" stroke-width="1.6"/><circle cx="114.5" cy="205.9" r="4.2" fill="var(--move)" stroke="var(--surface)" stroke-width="1.6"/><circle cx="156.4" cy="207.9" r="4.2" fill="var(--move)" stroke="var(--surface)" stroke-width="1.6"/><circle cx="240" cy="209.1" r="4.2" fill="var(--move)" stroke="var(--surface)" stroke-width="1.6"/><circle cx="323.6" cy="209.4" r="4.2" fill="var(--move)" stroke="var(--surface)" stroke-width="1.6"/><text x="334.1" y="213.9" fill="var(--move)" font-size="13">PBE</text></svg>
+
+!copy \(\displaystyle\omega_{\mathrm{CT}}=I_{\mathrm{donor}}-A_{\mathrm{acceptor}}-\frac1R\)
+- 10 Å apart, \(I=7.5\), \(A=1.0\): \(7.5-1.0-14.4/10=5.06\) eV (\(1/R\) is 14.4 eV Å). PBE would say 2–3
+
+## How do I notice it?
+1. Plot both orbitals: do they sit on different parts?
+2. Overlap \(\Lambda\) below 0.3: no trust in a normal functional
+3. Simplest: PBE0 and a range-separated functional. State moves by more than 0.5 eV → charge transfer
+- Dye in a protein, B3LYP: ten states below 2.5 eV from a carboxylate = ghost states, 20% exact exchange is too little
+
+## What else goes wrong?
+- **Double excitation**: two electrons move at once. A weak field moves only one (first order) → the state is missing, without a warning
+- Long chains have such a dark state. In octatetraene it lies below the bright one
+- Ground state with static correlation: excitations wrong, triplets above all, far too low or imaginary
+- **Tamm–Dancoff approximation** (TDA): simpler, more robust here, default in ORCA (`TDA true`). For normal molecules 0.1–0.3 eV different
+
+## Can I trust the number?
+!copy
+| Excitation | TDDFT with PBE0 | Better |
+|---|---|---|
+| Local, bright π → π* | Good, 0.2–0.3 eV | |
+| Charge transfer | 1–4 eV too low | ωB97X-D, CAM-B3LYP |
+| Rydberg | 0.5–1 eV too low | ω functional, diffuse functions |
+| Double | Missing | Multireference, CC3 |
+| Cyanine dyes | 0.3–0.5 eV too high | ADC(2), CC2 |
+| 3d metals, d → d | Uncertain | Several functionals, multireference |
+### Example: Amine and nitro group in one dye
+- PBE 2.05, PBE0 2.72, measured 2.95, ωB97X-D 3.28 eV. Spread 1.2 → charge transfer, only partial: HOMO (amine) and LUMO (nitro) overlap in the ring
+- For a series: five similar dyes with known spectra, then the functional with the most constant error, often a range-separated one
+
+## Don't mix up
+- PBE0 right for one dye ≠ right for all: a longer bridge means more charge transfer and more error
+- Not in the output ≠ does not exist: double excitations are invisible
+- Wavefunction ≠ always better: CIS is worse than TDDFT. ADC(2) and CC2 are good and cost more
+
+!sum Electron far away: range-separated. Two electrons at once: TDDFT is blind.
+
+# Other instruments | a short tour
+
+## What do I calculate for it?
+!copy
+| Instrument | Calculate | Accuracy |
+|---|---|---|
+| Infrared | Hessian, dipole derivatives (Unit 7) | 10–30 cm^-1, scaled |
+| Raman | Hessian, change of the polarizability | The same |
+| UV/Vis | TDDFT | 0.2–0.4 eV |
+| CD | TDDFT with rotatory strengths | Sign of the main bands |
+| Fluorescence | TDDFT at the relaxed excited state | 0.2–0.4 eV |
+| NMR | Shieldings, couplings | {^13C} 1–3 ppm, \(J\) 10% |
+| EPR | g tensor, hyperfine coupling | 10–20% |
+| Mössbauer (Fe) | Density at the nucleus, field gradient | 0.05–0.1 mm/s |
+| UPS | Ionization energies by ΔSCF | 0.2 eV |
+| XPS | Core hole by ΔSCF | Shifts 0.3 eV |
+| XANES | TDDFT from core orbitals | Shape, constant shift |
+| Ion mobility | Shapes, cross sections | 2–3% |
+- EPR also tells where a radical sits: on O the g value is larger, and the couplings to nearby H differ
+
+## Left or right hand?
+- **Circular dichroism** (CD): mirror images absorb left- and right-circular light differently, with opposite signs
+- Calculate one form. Same signs → you have it. All opposite → the other: calculated (*R*) + − +, measured − + − → (*S*)
+- Check first: all conformers, because each can have its own sign, and a second functional
+
+## What do core electrons tell?
+- 1s energy depends on the surroundings: the four C of {CF3COOCH2CH3} give four lines over 8 eV
+- ΔSCF: molecule with a hole in 1s minus neutral molecule
+- Shifts are easy: relativity and self-interaction of the core are the same for all atoms of an element and cancel
+### Example: N in doped carbon, 398.4 and 401.2 eV
+- Flakes of 40 C, against pyridine-like N at an edge: pyrrole-like + 1.6, graphitic (three C neighbors) + 2.7
+- Measured + 2.8 → pyridine-like and graphitic
+
+## Don't mix up
+- Printed spectrum ≠ measured one: which shift, scale and width were used?
+- Better functional ≠ better spectrum: conformers, solvent and crystal neighbors matter more
+- A calculation gives candidates: bands alike in position and strength cannot be told apart
+
+!sum Ask what the instrument measures, then calculate that response.
+
+# Lab 11: Colors and shifts | `lab11_polyenes.py` and `lab11_nmr.py` · about an hour, and 15 minutes
+
+## How do I calculate a color?
+- `lab11_polyenes.py`, about an hour: three lines after a normal calculation
+<pre>td = tddft.TDDFT(mf)
+td.nstates = 3
+td.kernel()
+best = int(np.argmax(td.oscillator_strength()))</pre>
+
+- The strongest state is the band you see. Ethylene needs `nstates = 5`: some states lie below it
+- PBE0: \(f\) = 0.36, 0.68, 1.09, 1.51 for 1–4 double bonds. A longer chain is a longer antenna
+- Ethylene: all functionals agree, because electron and hole share two atoms
+- Endless chain: the box says 0, really about 2 eV. Long and short bonds alternate and keep a gap (Unit 13)
+
+## How do I get shifts?
+- `lab11_nmr.py`, 15 min: SMILES → force field → PBE0-D4/def2-SVP structure → PBE0/def2-TZVP shieldings
+1. TMS: 186.6 ppm. Shift = 186.6 − shielding
+2. Then × 0.972, − 0.8. The line was made without {CH2Cl2}
+3. Pattern first: + 7 at C=C is no reason to doubt a structure
+- {CH2Cl2} + 12: several ppm are spin–orbit coupling at Cl, which the program leaves out, the rest is the functional
+
+## What does ORCA need?
+<pre>! PBE0 def2-TZVPD
+%tddft NRoots 6
+       TDA false end</pre>
+
+- That was the absorption. Shieldings take one line:
+<pre>! TPSS pcSseg-2 NMR</pre>
+
+- Look for `ABSORPTION SPECTRUM VIA TRANSITION ELECTRIC DIPOLE MOMENTS` and `CHEMICAL SHIELDING SUMMARY`
+
+## Don't mix up
+- Lowest state ≠ the band: sort by strength
+- Shielding of TMS from a table ≠ yours: only the same functional, basis and kind of structure cancel the error
+
+!sum Three lines for a color, one reference for all shifts.
+</script></main></div>
+</body>
+</html>
