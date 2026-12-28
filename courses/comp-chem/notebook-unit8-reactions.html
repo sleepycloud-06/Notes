@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en" data-seal="计">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comp Chem, Unit 8: Reactions and Transition States (notebook)</title>
+<script src="../../assets/theme.js"></script>
+<link rel="stylesheet" href="../../assets/note.css">
+<script src="../../assets/note.js" defer></script>
+</head>
+<body>
+<div class="shell"><main><script type="text/note">
+---
+title: Unit 8: Reactions and Transition States
+kicker: Comp Chem · Notebook · Unit 8
+lead: One barrier gives a rate, the difference of two gives a product ratio, and the energetic span gives the speed of a catalyst. A transition state counts only after three tests.
+---
+
+# From a barrier to a rate | transition state theory
+
+## What sets the rate?
+- Height of the pass, not depth of the valley behind it: now and then a molecule collects enough energy to cross
+- **Transition state theory**: molecules at the top as if in equilibrium with the reactants, each crosses with the same universal frequency
+- **Eyring equation**, \(\Delta G^\ddagger\) = \(G\) of the transition state − \(G\) of the reactants:
+!copy \(\displaystyle k=\frac{k_BT}{h}\,e^{-\Delta G^\ddagger/RT}\), \(\frac{k_BT}{h}=6.2\times10^{12}\) s^-1 at 25 °C
+
+<svg xmlns="http://www.w3.org/2000/svg" width="446" height="214" viewBox="0 0 446 214" role="img" aria-label="Free energy along a reaction: reactants, transition state, products. The rate depends on the height of the pass above the reactants, the equilibrium on the difference between reactants and products" font-size="13.5" fill="var(--ink)"><path d="M54 132C115.2 132 128.8 36 190 36C259.3 36 274.7 172 344 172C365.6 172 370.4 172 392 172" fill="none" stroke="var(--move)" stroke-width="2.3" stroke-linejoin="round"/><path d="M30 132L78 132" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linejoin="round"/><path d="M168 36L212 36" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linejoin="round"/><path d="M336 172L392 172" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linejoin="round"/><text x="54" y="152" text-anchor="middle" font-size="13">reactants</text><text x="190" y="24" text-anchor="middle" fill="var(--arrow)" font-size="13">transition state</text><text x="364" y="192" text-anchor="middle" font-size="13">products</text><path d="M82 132L330 132" fill="none" stroke="var(--muted)" stroke-width="1" stroke-dasharray="4 4" stroke-linejoin="round"/><path d="M128 124.4L128 45.6" fill="none" stroke="var(--arrow)" stroke-width="1.5" stroke-linejoin="round"/><path d="M128 40L130.9 47L125.1 47Z" fill="var(--arrow)"/><path d="M128 130L125.1 123L130.9 123Z" fill="var(--arrow)"/><path d="M118 36L164 36" fill="none" stroke="var(--muted)" stroke-width="1" stroke-dasharray="4 4" stroke-linejoin="round"/><text x="112" y="74" text-anchor="end" fill="var(--arrow)">Δ<tspan font-style="italic">G</tspan><tspan dy="-4.9" font-size="10">‡</tspan><tspan dy="4.9">: speed</tspan></text><path d="M330 132L400 132" fill="none" stroke="var(--muted)" stroke-width="1" stroke-dasharray="4 4" stroke-linejoin="round"/><path d="M364 139.6L364 164.4" fill="none" stroke="var(--kaki)" stroke-width="1.5" stroke-linejoin="round"/><path d="M364 170L361.1 163L366.9 163Z" fill="var(--kaki)"/><path d="M364 134L366.9 141L361.1 141Z" fill="var(--kaki)"/><text x="364" y="122" text-anchor="middle" fill="var(--kaki)">Δ<tspan font-style="italic">G</tspan>: equilibrium</text><path d="M16 200L16 25.6" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><path d="M16 20L18.9 27L13.1 27Z" fill="var(--ink)"/><text x="24" y="18" font-size="13"><tspan font-style="italic">G</tspan></text></svg>
+
+## How fast is a barrier?
+!copy
+| \(\Delta G^\ddagger\) (kcal/mol) | \(k\) at 25 °C (s^-1) | Half-life |
+|---|---|---|
+| 10 | 2.9 × 10^5 | Microseconds |
+| 15 | 63 | 11 ms |
+| 20 | 0.014 | 51 s |
+| 25 | 2.9 × 10^-6 | 2.7 days |
+| 30 | 6.3 × 10^-10 | 35 years |
+- Overnight at room temperature: about 24. At 100 °C: about 30
+### Example: 95% conversion in 6 h at 60 °C
+1. First order: \(kt=\ln20=3.0\) → \(k=1.4\times10^{-4}\) s^-1
+2. \(\Delta G^\ddagger=RT\ln\frac{k_BT/h}{k}=0.662\times\ln(5.0\times10^{16})=25.5\) kcal/mol
+- Compare barriers, not rates: 2 kcal/mol off is good, although the rate is off by 20
+
+## How accurate is a rate?
+!copy 1.36 kcal/mol = a factor of 10 at 25 °C
+- Good functional: 2–3 off → absolute rate uncertain by a factor of 30–100
+- Comparisons (two paths, catalysts, substituents): errors cancel, trends right to 0.5–1
+- 50 times too slow = only 2.3 kcal/mol: no reason to throw it away
+
+## What if two molecules must meet?
+- 8–10 kcal/mol of entropy lost (Unit 7) → slow even with \(\Delta E^\ddagger\approx0\)
+- \(k\) in L/(mol s) needs \(G\) at 1 mol/L: 1.9 lower than at 1 atm
+- \(\Delta E^\ddagger=3\): 3 + 10 − 1.9 → 11–12, \(k\) about 10^4–10^5 L/(mol s), fast but far below diffusion
+
+## When do atoms tunnel?
+- **Tunneling**: light atoms leak through a thin barrier. H atoms, protons, hydrides, hardly anything heavier
+!eq \(\displaystyle\kappa\approx1+\frac1{24}\left(\frac{h\nu^\ddagger}{k_BT}\right)^2\)
+- Wigner: multiply \(k\) by \(\kappa\). \(\nu^\ddagger\), the imaginary one, tells how thin the top is
+- \(1500i\) cm^-1: \(1+\frac{(1500/207)^2}{24}=3.2\). Beyond about 3 use a better theory
+
+## Don't mix up
+- Stable product ≠ fast reaction: stability sets the equilibrium, the pass the speed (diamond)
+- Barrier counts from the lowest point before it, perhaps an earlier intermediate (sheet 6)
+- Arrhenius: \(E_a=\Delta H^\ddagger+RT\) (one molecule in solution), not \(\Delta E^\ddagger\)
+
+!sum Only the pass sets the rate, and exponentially: compare barriers, trust differences.
+
+# Finding a pass | three ways into the mountains
+
+## Why is a pass hard to find?
+- Up in one direction, down in all others. The program must know from the start which one
+- So: good start + **calculated** Hessian → ten steps. An estimated one has only positive curvature, enough for a minimum
+
+## Way 1: how do I guess it?
+- For a reaction you know. Typical lengths at the pass:
+!copy
+| Bond | Å |
+|---|---|
+| C···C forming (Diels–Alder, addition) | 2.0–2.3 |
+| C···O, C···N forming | 1.8–2.2 |
+| C···Cl, C···Br in S_N2 | 2.3, 2.5 |
+| C···H···X, H transfer | 1.2–1.4 on both sides |
+| H–H, oxidative addition | 0.9–1.1 |
+1. Build it, freeze these distances, relax the rest
+2. Free them and search:
+<pre>! r2SCAN-3c OptTS Freq
+%geom Calc_Hess true end</pre>
+
+## Way 2: how do I scan?
+- One bond changes, top unknown. Fix it step by step, relax the rest. Highest point = guess
+- Two bonds change, one is pushed: the other stays behind, then jumps → sudden drop. Real pass lower, to the side → scan the one that jumped, or NEB
+
+<svg xmlns="http://www.w3.org/2000/svg" width="430" height="226" viewBox="0 0 430 226" role="img" aria-label="Relaxed scan of a bond: the energy at each step, highest point near the transition state" font-size="13.5" fill="var(--ink)"><path d="M56 163.4H414" fill="none" stroke="var(--muted)" stroke-width="0.7" stroke-linejoin="round" opacity="0.35"/><text x="49" y="167.8" text-anchor="end" fill="var(--muted)" font-size="12.5">−10</text><path d="M56 121.8H414" fill="none" stroke="var(--muted)" stroke-width="0.7" stroke-linejoin="round" opacity="0.35"/><text x="49" y="126.2" text-anchor="end" fill="var(--muted)" font-size="12.5">0</text><path d="M56 80.2H414" fill="none" stroke="var(--muted)" stroke-width="0.7" stroke-linejoin="round" opacity="0.35"/><text x="49" y="84.6" text-anchor="end" fill="var(--muted)" font-size="12.5">10</text><path d="M56 38.6H414" fill="none" stroke="var(--muted)" stroke-width="0.7" stroke-linejoin="round" opacity="0.35"/><text x="49" y="43" text-anchor="end" fill="var(--muted)" font-size="12.5">20</text><path d="M56 180L56 184" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linejoin="round"/><text x="56" y="197" text-anchor="middle" fill="var(--muted)" font-size="12.5">1.5</text><path d="M167.9 180L167.9 184" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linejoin="round"/><text x="167.9" y="197" text-anchor="middle" fill="var(--muted)" font-size="12.5">2</text><path d="M279.8 180L279.8 184" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linejoin="round"/><text x="279.8" y="197" text-anchor="middle" fill="var(--muted)" font-size="12.5">2.5</text><path d="M391.6 180L391.6 184" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linejoin="round"/><text x="391.6" y="197" text-anchor="middle" fill="var(--muted)" font-size="12.5">3</text><path d="M56 16V180H414" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><path d="M56 121.8L414 121.8" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-linejoin="round"/><text x="235" y="219" text-anchor="middle" fill="var(--muted)" font-size="13">bond that you push together (Å)</text><text x="54" y="11" fill="var(--muted)" font-size="13">energy (kcal/mol)</text><path d="M56 172.9C59.7 172.6 70.9 172.5 78.4 171.3 85.8 170.1 93.3 169.1 100.8 165.6 108.2 162.1 115.7 157.9 123.1 150.1 130.6 142.4 138 131.2 145.5 119.2 153 107.2 160.4 90 167.9 78.1 175.3 66.2 182.8 53.4 190.3 48.1 197.7 42.8 205.2 43.1 212.6 46.2 220.1 49.4 227.5 59.5 235 67.2 242.5 75 249.9 85.7 257.4 92.9 264.8 100 272.3 106.1 279.8 110.3 287.2 114.5 294.7 116.4 302.1 118.2 309.6 119.9 317 120.2 324.5 120.7 332 121.2 339.4 121.2 346.9 121.3 354.3 121.4 361.8 121.3 369.3 121.4 376.7 121.4 387.9 121.4 391.6 121.4" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linejoin="round"/><circle cx="56" cy="172.9" r="3.6" fill="var(--move)" stroke="var(--surface)" stroke-width="1.6"/><circle cx="78.4" cy="171.3" r="3.6" fill="var(--move)" stroke="var(--surface)" stroke-width="1.6"/><circle cx="100.8" cy="165.6" r="3.6" fill="var(--move)" stroke="var(--surface)" stroke-width="1.6"/><circle cx="123.1" cy="150.1" r="3.6" fill="var(--move)" stroke="var(--surface)" stroke-width="1.6"/><circle cx="145.5" cy="119.2" r="3.6" fill="var(--move)" stroke="var(--surface)" stroke-width="1.6"/><circle cx="167.9" cy="78.1" r="3.6" fill="var(--move)" stroke="var(--surface)" stroke-width="1.6"/><circle cx="190.3" cy="48.1" r="3.6" fill="var(--move)" stroke="var(--surface)" stroke-width="1.6"/><circle cx="212.6" cy="46.2" r="3.6" fill="var(--move)" stroke="var(--surface)" stroke-width="1.6"/><circle cx="235" cy="67.2" r="3.6" fill="var(--move)" stroke="var(--surface)" stroke-width="1.6"/><circle cx="257.4" cy="92.9" r="3.6" fill="var(--move)" stroke="var(--surface)" stroke-width="1.6"/><circle cx="279.8" cy="110.3" r="3.6" fill="var(--move)" stroke="var(--surface)" stroke-width="1.6"/><circle cx="302.1" cy="118.2" r="3.6" fill="var(--move)" stroke="var(--surface)" stroke-width="1.6"/><circle cx="324.5" cy="120.7" r="3.6" fill="var(--move)" stroke="var(--surface)" stroke-width="1.6"/><circle cx="346.9" cy="121.3" r="3.6" fill="var(--move)" stroke="var(--surface)" stroke-width="1.6"/><circle cx="369.3" cy="121.4" r="3.6" fill="var(--move)" stroke="var(--surface)" stroke-width="1.6"/><circle cx="391.6" cy="121.4" r="3.6" fill="var(--move)" stroke="var(--surface)" stroke-width="1.6"/><circle cx="212.6" cy="46.2" r="7.5" fill="none" stroke="var(--arrow)" stroke-width="2"/><text x="235" y="34.5" fill="var(--arrow)" font-size="13">start the search here</text><path d="M380.4 84.4L307.7 84.4" fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-linejoin="round"/><path d="M302.1 84.4L309.1 81.4L309.1 87.3Z" fill="var(--muted)"/><text x="306.6" y="76.1" fill="var(--muted)" font-size="13">direction of the scan</text></svg>
+
+<pre>%geom Scan B 0 5 = 3.0, 1.5, 16 end end</pre>
+
+## Way 3: what is NEB?
+- **Nudged elastic band**: chain of images from reactant to product, joined by springs, sinks into the pass. The highest climbs to the top
+- No idea of the mechanism needed, good for complicated motions
+- Costs more: 8 or more structures at once. `XTB` for the rope, the functional for the final search
+- Same order of atoms in both files, or they fly across the molecule
+
+<svg xmlns="http://www.w3.org/2000/svg" width="446" height="216" viewBox="0 0 446 216" role="img" aria-label="Nudged elastic band: a chain of structures between reactant and product slides from the straight line into the pass" font-size="13.5" fill="var(--ink)"><circle cx="86" cy="152" r="14" fill="none" stroke="var(--muted)" stroke-width="1"/><circle cx="86" cy="152" r="27" fill="none" stroke="var(--muted)" stroke-width="1"/><circle cx="86" cy="152" r="41" fill="none" stroke="var(--muted)" stroke-width="1"/><circle cx="360" cy="152" r="14" fill="none" stroke="var(--muted)" stroke-width="1"/><circle cx="360" cy="152" r="27" fill="none" stroke="var(--muted)" stroke-width="1"/><circle cx="360" cy="152" r="41" fill="none" stroke="var(--muted)" stroke-width="1"/><path d="M180 22C200 56 246 56 266 22M160 22C190 74 256 74 286 22" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linejoin="round"/><path d="M190 206C204 138 242 138 256 206M206 206C214 160 232 160 240 206" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linejoin="round"/><path d="M86 152L360 152" fill="none" stroke="var(--kaki)" stroke-width="1.6" stroke-dasharray="5 4" stroke-linejoin="round"/><path d="M86 152C91.7 148.6 108.8 138.4 120.2 131.5 131.7 124.5 143.1 116.4 154.5 110.4 165.9 104.4 177.3 98.8 188.8 95.4 200.2 92 211.6 90 223 90 234.4 90 245.8 92 257.2 95.4 268.7 98.8 280.1 104.4 291.5 110.4 302.9 116.4 314.3 124.5 325.8 131.5 337.2 138.4 354.3 148.6 360 152" fill="none" stroke="var(--move)" stroke-width="2.2" stroke-linejoin="round"/><circle cx="120.2" cy="131.5" r="5" fill="var(--move)" stroke="var(--surface)" stroke-width="1.4"/><circle cx="154.5" cy="110.4" r="5" fill="var(--move)" stroke="var(--surface)" stroke-width="1.4"/><circle cx="188.8" cy="95.4" r="5" fill="var(--move)" stroke="var(--surface)" stroke-width="1.4"/><circle cx="223" cy="90" r="5" fill="var(--move)" stroke="var(--surface)" stroke-width="1.4"/><circle cx="257.2" cy="95.4" r="5" fill="var(--move)" stroke="var(--surface)" stroke-width="1.4"/><circle cx="291.5" cy="110.4" r="5" fill="var(--move)" stroke="var(--surface)" stroke-width="1.4"/><circle cx="325.8" cy="131.5" r="5" fill="var(--move)" stroke="var(--surface)" stroke-width="1.4"/><circle cx="120.2" cy="152" r="3" fill="var(--kaki)"/><circle cx="154.5" cy="152" r="3" fill="var(--kaki)"/><circle cx="188.8" cy="152" r="3" fill="var(--kaki)"/><circle cx="223" cy="152" r="3" fill="var(--kaki)"/><circle cx="257.2" cy="152" r="3" fill="var(--kaki)"/><circle cx="291.5" cy="152" r="3" fill="var(--kaki)"/><circle cx="325.8" cy="152" r="3" fill="var(--kaki)"/><path d="M154.5 147L154.5 123.4" fill="none" stroke="var(--kaki)" stroke-width="1" stroke-linejoin="round"/><path d="M154.5 119.4L156.6 124.4L152.4 124.4Z" fill="var(--kaki)"/><path d="M188.8 147L188.8 108.4" fill="none" stroke="var(--kaki)" stroke-width="1" stroke-linejoin="round"/><path d="M188.8 104.4L190.8 109.4L186.7 109.4Z" fill="var(--kaki)"/><path d="M257.2 147L257.2 108.4" fill="none" stroke="var(--kaki)" stroke-width="1" stroke-linejoin="round"/><path d="M257.2 104.4L259.4 109.4L255.2 109.4Z" fill="var(--kaki)"/><path d="M291.5 147L291.5 123.4" fill="none" stroke="var(--kaki)" stroke-width="1" stroke-linejoin="round"/><path d="M291.5 119.4L293.6 124.4L289.4 124.4Z" fill="var(--kaki)"/><circle cx="86" cy="152" r="6" fill="var(--ink)"/><circle cx="360" cy="152" r="6" fill="var(--ink)"/><circle cx="223" cy="90" r="8" fill="none" stroke="var(--arrow)" stroke-width="2"/><text x="236" y="84" fill="var(--arrow)" font-size="13">highest image climbs</text><text x="86" y="208" text-anchor="middle" font-size="13">reactant</text><text x="360" y="208" text-anchor="middle" font-size="13">product</text><text x="134" y="172" text-anchor="middle" fill="var(--kaki)" font-size="13">first guess</text><text x="223" y="32" text-anchor="middle" fill="var(--muted)" font-size="12.5">hill</text><text x="223" y="200" text-anchor="middle" fill="var(--muted)" font-size="12.5">hill</text></svg>
+
+<pre>! r2SCAN-3c NEB-TS Freq
+%neb Product "product.xyz" end</pre>
+
+## Which way for which reaction?
+Butadiene + ethylene :: Guess: both C···C 2.2 Å
+Three bonds change :: NEB: no single coordinate describes it
+Amide bond turns :: Scan the torsion, top near 90°
+### Example: Hydroxypyridine to pyridone, H from O to N
+- Alone: strained ring of four → high barrier. Guess H 1.3 Å from both, about \(1800i\)
+- With one water: two protons move at once → NEB. Lower by 20 or more → the real mechanism
+
+## Don't mix up
+- Top of a scan = a guess, meaningless without search and frequencies
+- Search failed ≠ no pass: mostly a poor guess. Really none: two radicals combine
+
+!sum Guess, scan or NEB gives a start. The search with a calculated Hessian gives the pass.
+
+# Prove it | three tests for a transition state
+
+## Test 1: how many imaginary vibrations?
+!copy Exactly one
+- None: minimum. Two or more: a higher point, a lower pass is near
+| {Cl-} + {CH3Cl} | Vibrations (cm^-1) |
+|---|---|
+| Complex | 74, 75, 120, 644, … all real |
+| Transition state | **414i**, 209, 209, 231, … |
+- 412i and also 35i: push along the second, finer grid, tighter limits. Still below 30i → perhaps noise, say so
+
+## Test 2: is it the right motion?
+- Watch the film (Avogadro): the atoms must move along my reaction
+- S_N2: C moves −0.267, both Cl +0.045, so C goes from one Cl to the other
+- The three H atoms fold over like an umbrella
+- A methyl group that turns also gives one imaginary vibration, usually below 200i
+
+<svg xmlns="http://www.w3.org/2000/svg" width="446" height="168" viewBox="0 0 446 168" role="img" aria-label="Imaginary vibration of the SN2 transition state: carbon moves toward one chlorine atom and away from the other, the hydrogen atoms follow" font-size="13.5" fill="var(--ink)"><path d="M83 72L199 72" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-dasharray="5 4" stroke-linejoin="round"/><path d="M247 72L363 72" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-dasharray="5 4" stroke-linejoin="round"/><circle cx="66" cy="72" r="19" fill="var(--move)" stroke="var(--surface)" stroke-width="1.5"/><circle cx="380" cy="72" r="19" fill="var(--move)" stroke="var(--surface)" stroke-width="1.5"/><text x="66" y="77" text-anchor="middle" fill="var(--surface)" font-size="14" font-weight="700">Cl</text><text x="380" y="77" text-anchor="middle" fill="var(--surface)" font-size="14" font-weight="700">Cl</text><path d="M223 72L223 22" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/><circle cx="223" cy="22" r="8" fill="var(--muted)" stroke="var(--surface)" stroke-width="1.2"/><path d="M234 22L248.2 22" fill="none" stroke="var(--arrow)" stroke-width="1.7" stroke-linejoin="round"/><path d="M253 22L247 24.5L247 19.5Z" fill="var(--arrow)"/><path d="M223 72L209 112" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/><circle cx="209" cy="112" r="8" fill="var(--muted)" stroke="var(--surface)" stroke-width="1.2"/><path d="M220 112L234.2 112" fill="none" stroke="var(--arrow)" stroke-width="1.7" stroke-linejoin="round"/><path d="M239 112L233 114.5L233 109.5Z" fill="var(--arrow)"/><path d="M223 72L237 118" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/><circle cx="237" cy="118" r="8" fill="var(--muted)" stroke="var(--surface)" stroke-width="1.2"/><path d="M248 118L262.2 118" fill="none" stroke="var(--arrow)" stroke-width="1.7" stroke-linejoin="round"/><path d="M267 118L261 120.5L261 115.5Z" fill="var(--arrow)"/><circle cx="223" cy="72" r="14" fill="var(--kaki)" stroke="var(--surface)" stroke-width="1.5"/><text x="223" y="77" text-anchor="middle" fill="var(--surface)" font-weight="700">C</text><path d="M240 58L276.8 58" fill="none" stroke="var(--arrow)" stroke-width="2.4" stroke-linejoin="round"/><path d="M284 58L275 61.8L275 54.2Z" fill="var(--arrow)"/><path d="M46 46L38.8 46" fill="none" stroke="var(--arrow)" stroke-width="1.6" stroke-linejoin="round"/><path d="M34 46L40 43.5L40 48.5Z" fill="var(--arrow)"/><path d="M360 46L352.8 46" fill="none" stroke="var(--arrow)" stroke-width="1.6" stroke-linejoin="round"/><path d="M348 46L354 43.5L354 48.5Z" fill="var(--arrow)"/><text x="141" y="63" text-anchor="middle" fill="var(--muted)" font-size="13">2.303 Å</text><text x="318" y="94" text-anchor="middle" fill="var(--muted)" font-size="13">2.303 Å</text><text x="223" y="156" text-anchor="middle" font-size="13.2">the only imaginary vibration: 414i cm<tspan dy="-4.8" font-size="9.8">−1</tspan></text></svg>
+
+| Imaginary | Motion |
+|---|---|
+| 20i–200i | A group turns, molecules slide past each other |
+| 200i–700i | Heavy atoms: C–C, C–O, C–X |
+| 1000i–2000i | An H atom moves |
+### Example: Ester + {OH-}, one imaginary vibration at 145i
+- Low for a new C–O bond (200i–500i). Film: methoxy turns, O of {OH-} stands still → pass between two conformers
+- Start again with C···O near 2.0 Å, frozen at first
+
+## Test 3: where does it lead?
+- **Intrinsic reaction coordinate** (IRC): steepest way down on both sides. Do the ends match my reactant and product?
+<pre>! r2SCAN-3c IRC
+* xyzfile 0 1 ts.xyz</pre>
+
+- It stops just above the bottom → optimize both ends
+- Cheap version: push the atoms a little along the motion, each way, and optimize
+- Often a surprise: other conformer, unexpected intermediate, other reaction
+- Same molecule on both sides: conformational change, or two equal atoms exchanged
+
+## Don't mix up
+- Higher than reactant and product ≠ transition state: any point on a slope is higher
+- First reaction of its kind: never without an IRC
+- Unsymmetric is normal: exothermic → pass close to the reactants (Hammond)
+- Search and vibrations with one method: for another the point is not flat
+
+!sum One imaginary vibration, the right motion, the right two valleys.
+
+# S_N2 without a solvent | two valleys and a low pass
+
+## Why two valleys?
+- In a vacuum {Cl-} and the dipole of {CH3Cl} attract → loose complex → pass with five neighbors on C → complex on the other side
+Complexation energy :: Complex below the separated molecules
+Overall barrier :: Pass above the separated molecules
+Central barrier :: Pass above the complex = sum of the two
+
+<svg xmlns="http://www.w3.org/2000/svg" width="446" height="222" viewBox="0 0 446 222" role="img" aria-label="Double well of the gas phase SN2 reaction: separated molecules, complex 10.5 kcal/mol below, transition state 2.9 above, complex on the other side" font-size="13.5" fill="var(--ink)"><path d="M40 86C79.6 86 88.4 166 128 166C170.8 166 180.2 64 223 64C265.8 64 275.2 166 318 166C357.6 166 366.4 86 406 86" fill="none" stroke="var(--move)" stroke-width="2.3" stroke-linejoin="round"/><path d="M24 86L422 86" fill="none" stroke="var(--muted)" stroke-width="1" stroke-dasharray="4 4" stroke-linejoin="round"/><text x="52" y="76" text-anchor="middle" font-size="13">Cl<tspan dy="-4.7" font-size="9.6">−</tspan><tspan dy="4.7"> + CH</tspan><tspan dy="3.1" font-size="9.6">3</tspan><tspan dy="-3.1">Cl</tspan></text><text x="396" y="76" text-anchor="middle" font-size="13">the same</text><text x="128" y="185" text-anchor="middle" font-size="13">complex</text><text x="318" y="185" text-anchor="middle" font-size="13">complex</text><text x="223" y="54" text-anchor="middle" fill="var(--arrow)" font-size="13">transition state</text><path d="M86 90.8L86 161.2" fill="none" stroke="var(--kaki)" stroke-width="1.5" stroke-linejoin="round"/><path d="M86 166L83.5 160L88.5 160Z" fill="var(--kaki)"/><path d="M86 86L88.5 92L83.5 92Z" fill="var(--kaki)"/><path d="M80 166L116 166" fill="none" stroke="var(--muted)" stroke-width="1" stroke-dasharray="3 3" stroke-linejoin="round"/><text x="80" y="132" text-anchor="end" fill="var(--kaki)" font-size="13.4">10.5</text><path d="M248 82L248 68" fill="none" stroke="var(--move)" stroke-width="1.5" stroke-linejoin="round"/><path d="M248 64L250.1 69L245.9 69Z" fill="var(--move)"/><path d="M248 86L245.9 81L250.1 81Z" fill="var(--move)"/><text x="256" y="80.9" fill="var(--move)" font-size="13.4">2.9</text><path d="M140 166L232 166" fill="none" stroke="var(--muted)" stroke-width="1" stroke-dasharray="3 3" stroke-linejoin="round"/><path d="M223 161.2L223 73.8" fill="none" stroke="var(--plum)" stroke-width="1.5" stroke-linejoin="round"/><path d="M223 69L225.5 75L220.5 75Z" fill="var(--plum)"/><path d="M223 166L220.5 160L225.5 160Z" fill="var(--plum)"/><text x="216" y="136.6" text-anchor="end" fill="var(--plum)" font-size="13.4">13.7</text><text x="223" y="212" text-anchor="middle" fill="var(--muted)" font-size="13">measured, kcal/mol</text></svg>
+
+- C–Cl: molecule 1.774 Å, complex 1.813 ({Cl-} waits at 3.150), pass 2.303 on both sides, three H in a plane
+- Symmetric, because reactants = products. With {Br-} it is not
+
+## Which functional gets it right?
+| kcal/mol | Exact exchange | Complexation | Overall | Central |
+|---|---|---|---|---|
+| PBE-D4 | 0% | 11.1 | −4.1 | 7.0 |
+| r2SCAN-D4 | 0% | 11.1 | −3.2 | 8.0 |
+| B3LYP-D4 | 20% | 10.7 | −1.8 | 8.9 |
+| PBE0-D4 | 25% | 10.7 | 0.4 | 11.1 |
+| BHandHLYP | 50% | 9.4 | 3.7 | 13.1 |
+| M06-2X | 54% | 11.0 | 2.8 | 13.8 |
+| ωB97X-V | 17–100% | 10.3 | 4.5 | 14.7 |
+| ωB97M-V | 15–100% | 10.3 | 3.1 | 13.5 |
+| Best theory | | 10.9 | 2.7 | 13.6 |
+| Experiment | | 10.5 | 2.9 | 13.7 |
+- Complexation: a charge and a dipole, every functional can do it
+- Overall barrier follows exact exchange: at the pass one charge is spread over two Cl, which self-interaction likes too much → pass too low, with PBE below the start
+- Without diffuse functions free {Cl-} is too high (Unit 4) → PBE0-D4: 13.0, −3.2, 9.8
+
+## Why is such a low pass slow?
+- One collision in 50,000 reacts: {Cl-} must stand exactly behind C, few states at the pass = entropy
+- \(\Delta E^\ddagger\) 2.7–2.9, but \(\Delta G^\ddagger\) about 9.3 (25 °C, 1 atm) → 9 × 10^5 s^-1
+- Divided by 2.5 × 10^19 molecules/cm^3: 3–5 × 10^-14 cm^3/s, measured 3.5 × 10^-14. Collisions: 2 × 10^-9
+
+## What does water change?
+- Valley of the complex gone, barrier 26.6 kcal/mol
+!copy A gas phase calculation of an ionic reaction never explains a flask (Unit 10)
+
+## Don't mix up
+- Negative overall barrier ≠ no pass: it still lies above the complex, and entropy can make it slow
+- Five bonds on C: top of the pass. On Si and P it can be a real minimum
+- Good bond energies ≠ good barriers: B3LYP is excellent for {N2}, among the worst here
+
+!sum A charge shared by two atoms needs exact exchange. Flasks need the solvent.
+
+# Which product? | the difference of two barriers
+
+## What decides the ratio?
+- Two passes from one valley: only their difference counts
+!copy \(\displaystyle\frac{[P_1]}{[P_2]}=\frac{k_1}{k_2}=e^{\,(\Delta G_2^\ddagger-\Delta G_1^\ddagger)/RT}\)
+- Same atoms, almost the same bonds → errors cancel → 1 kcal/mol can often be trusted, one barrier alone is uncertain by 3
+
+<svg xmlns="http://www.w3.org/2000/svg" width="446" height="216" viewBox="0 0 446 216" role="img" aria-label="One reactant, two transition states: the lower pass leads to the main product" font-size="13.5" fill="var(--ink)"><path d="M223 158C172.2 158 160.8 52 110 52C81.2 52 74.8 176 46 176" fill="none" stroke="var(--move)" stroke-width="2.3" stroke-linejoin="round"/><path d="M223 158C273.9 158 285.1 28 336 28C364.8 28 371.2 190 400 190" fill="none" stroke="var(--kaki)" stroke-width="2.3" stroke-linejoin="round"/><circle cx="223" cy="158" r="5" fill="var(--ink)" stroke="var(--surface)" stroke-width="1.5"/><text x="223" y="180" text-anchor="middle" font-size="13">reactant</text><text x="110" y="40" text-anchor="middle" fill="var(--move)" font-size="13">lower pass</text><text x="336" y="17" text-anchor="middle" fill="var(--kaki)" font-size="13">higher pass</text><text x="54" y="197" text-anchor="middle" font-size="13">P<tspan dy="3.1" font-size="9.6">1</tspan><tspan dy="-3.1">: main product</tspan></text><text x="392" y="210" text-anchor="middle" font-size="13">P<tspan dy="3.1" font-size="9.6">2</tspan></text><path d="M134 52L262 52" fill="none" stroke="var(--muted)" stroke-width="1" stroke-dasharray="4 4" stroke-linejoin="round"/><path d="M250 28L312 28" fill="none" stroke="var(--muted)" stroke-width="1" stroke-dasharray="4 4" stroke-linejoin="round"/><path d="M256 49.2L256 30.8" fill="none" stroke="var(--arrow)" stroke-width="1.5" stroke-linejoin="round"/><path d="M256 26L258.5 32L253.5 32Z" fill="var(--arrow)"/><path d="M256 54L253.5 48L258.5 48Z" fill="var(--arrow)"/><text x="248" y="45" text-anchor="end" fill="var(--arrow)" font-size="13">ΔΔ<tspan font-style="italic">G</tspan><tspan dy="-4.7" font-size="9.6">‡</tspan></text></svg>
+
+| \(\Delta\Delta G^\ddagger\) (kcal/mol), 25 °C | Ratio | Enantiomeric excess |
+|---|---|---|
+| 0.5 | 70 : 30 | 40% |
+| 1.0 | 84 : 16 | 69% |
+| 1.36 | 91 : 9 | 82% |
+| 2.0 | 97 : 3 | 93% |
+| 3.0 | 99.4 : 0.6 | 99% |
+- Danger: missing conformers, grid, soft vibrations, solvent are now as large as the answer
+- Cold helps: 95 : 5 at −20 °C (1.48 kcal/mol) is 92 : 8 at 25 °C
+
+## Does the stable conformer win?
+- **Curtin–Hammett principle**: conformers interchange faster than they react → one common pool → only the heights of the two passes count, from the same zero
+- So the minor conformer can give the major product
+- Diene, 97% *s-trans*, unreactive: barrier counts from it, 2 kcal/mol lower → about 30 times slower. *Endo*/*exo* stays
+
+## Speed or stability?
+**Kinetic control** :: No way back → the lower pass wins → compare barriers
+**Thermodynamic control** :: Products can return → the more stable one wins → compare their \(G\)
+- Test: way back below about 25 kcal/mol at this temperature → they return
+
+## How do I predict an ee?
+### Example: *R* at 0.0 and 0.6, *S* at 1.4 and 1.5 kcal/mol
+1. Add all conformers of a path: *R* 1 + 0.363 = 1.363, *S* 0.094 + 0.080 = 0.174
+2. 7.8 : 1 = 89 : 11 → 77%
+3. An error of 0.5 kcal/mol: 54–90% → "about 80%, *R* preferred". Direction safer than size
+
+## Don't mix up
+- Best transition state for each product is not enough: similar conformers add their rates. CREST with the reacting bonds frozen
+- 95% calculated, 80% measured: 2.2 against 1.3 kcal/mol, a small error, not a wrong mechanism
+
+!sum Compare two passes, all conformers included. The valley before them drops out.
+
+# Catalytic cycles | which step really limits the rate
+
+## Which step limits the rate?
+- Often not the highest single barrier, but the **energetic span** \(\delta E\): climb from the resting state to the highest pass after it, over several steps (Shaik, Kozuch)
+!copy \(\displaystyle\mathrm{TOF}\approx\frac{k_BT}{h}\,e^{-\delta E/RT}\)
+- TOF: turns per second of one catalyst molecule
+
+<svg xmlns="http://www.w3.org/2000/svg" width="446" height="236" viewBox="0 0 446 236" role="img" aria-label="Free energy profile of a catalytic cycle over one turn. The energetic span goes from the lowest intermediate to the highest following transition state" font-size="13.5" fill="var(--ink)"><path d="M52 100C77.7 100 83.3 37.6 109 37.6C134.7 37.6 140.3 131.2 166 131.2C191.7 131.2 197.3 58.4 223 58.4C248.7 58.4 254.3 110.4 280 110.4C305.6 110.4 311.4 32.4 337 32.4C362.6 32.4 368.4 178 394 178" fill="none" stroke="var(--move)" stroke-width="2.3" stroke-linejoin="round"/><circle cx="52" cy="100" r="4.4" fill="var(--ink)" stroke="var(--surface)" stroke-width="1.4"/><text x="52" y="120" text-anchor="middle" font-size="13">I<tspan dy="3.1" font-size="9.6">1</tspan></text><circle cx="109" cy="37.6" r="4.4" fill="var(--arrow)" stroke="var(--surface)" stroke-width="1.4"/><text x="109" y="26.6" text-anchor="middle" fill="var(--arrow)" font-size="13">T<tspan dy="3.1" font-size="9.6">1</tspan></text><circle cx="166" cy="131.2" r="4.4" fill="var(--ink)" stroke="var(--surface)" stroke-width="1.4"/><text x="166" y="151.2" text-anchor="middle" font-size="13">I<tspan dy="3.1" font-size="9.6">2</tspan></text><circle cx="223" cy="58.4" r="4.4" fill="var(--arrow)" stroke="var(--surface)" stroke-width="1.4"/><text x="223" y="47.4" text-anchor="middle" fill="var(--arrow)" font-size="13">T<tspan dy="3.1" font-size="9.6">2</tspan></text><circle cx="280" cy="110.4" r="4.4" fill="var(--ink)" stroke="var(--surface)" stroke-width="1.4"/><text x="296" y="124.4" text-anchor="middle" font-size="13">I<tspan dy="3.1" font-size="9.6">3</tspan></text><circle cx="337" cy="32.4" r="4.4" fill="var(--arrow)" stroke="var(--surface)" stroke-width="1.4"/><text x="337" y="21.4" text-anchor="middle" fill="var(--arrow)" font-size="13">T<tspan dy="3.1" font-size="9.6">3</tspan></text><circle cx="394" cy="178" r="4.4" fill="var(--ink)" stroke="var(--surface)" stroke-width="1.4"/><text x="380" y="198" text-anchor="middle" font-size="13">I<tspan dy="3.1" font-size="9.6">1</tspan><tspan dy="-3.1"> (next turn)</tspan></text><path d="M172 131.2L298 131.2" fill="none" stroke="var(--muted)" stroke-width="1" stroke-dasharray="4 4" stroke-linejoin="round"/><path d="M266 32.4L329 32.4" fill="none" stroke="var(--muted)" stroke-width="1" stroke-dasharray="4 4" stroke-linejoin="round"/><path d="M280 125.6L280 38" fill="none" stroke="var(--kaki)" stroke-width="1.8" stroke-linejoin="round"/><path d="M280 32.4L282.9 39.4L277.1 39.4Z" fill="var(--kaki)"/><path d="M280 131.2L277.1 124.2L282.9 124.2Z" fill="var(--kaki)"/><text x="276" y="150.2" text-anchor="middle" fill="var(--kaki)"><tspan font-style="italic">δE</tspan> = 19</text><path d="M16 214L16 21.6" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><path d="M16 16L18.9 23L13.1 23Z" fill="var(--ink)"/><text x="24" y="16" fill="var(--muted)" font-size="13"><tspan font-style="italic">G</tspan> (kcal/mol)</text><text x="380" y="216" text-anchor="middle" fill="var(--muted)" font-size="13">−15</text></svg>
+
+T after I :: \(\delta E=G_T-G_I\)
+T before I :: \(\delta E=G_T-G_I+\Delta G_r\): the way leads through the end of the cycle, \(\Delta G_r<0\) for one turn
+- Try all pairs. The largest value is the span
+
+## How do I find the span?
+### Example: Six states, one turn releases 15 kcal/mol
+| | I_1 | T_1 | I_2 | T_2 | I_3 | T_3 | Next I_1 |
+|---|---|---|---|---|---|---|---|
+| \(G\) | 0 | 12 | −6 | 8 | −2 | 13 | −15 |
+1. Single steps: 12, 14, 15
+2. T after I: from I_1 12, 8, 13. From I_2 14, **19**. From I_3 15
+3. Across the end to T_1: from I_2 12 + 6 − 15 = 3, from I_3 −1
+4. Span 19, from I_2 to T_3 → TOF 0.07 s^-1
+- T_1 from 12 down to 8: no effect, it is not in the span
+- I_3 at −12 instead: span 25, 3 × 10^-6 s^-1. Catalyst rests as the product complex = **product inhibition**
+
+## What should I change on the catalyst?
+!copy Only the two states that define the span
+- Very stable intermediate = trap. Best: flat profile, binding neither too weak nor too strong (Sabatier, Unit 14)
+
+## What do I check before I believe it?
+1. States outside the cycle (dimer, complex with base or solvent, metal): more stable → real span larger
+2. One turn = \(\Delta G\) without the catalyst. If not: missing molecule, wrong conformer, mixed standard states
+3. Concentration × 10 = 1.36 kcal/mol for a step that takes up a molecule
+4. Other mechanisms: a much too high span excludes one, but none is proved the only one
+
+## Don't mix up
+- Highest pass alone does not decide: it needs the deepest valley before it
+- Span 24, works at room temperature: fits, 24 − 3 = 21. Span 35 does not
+
+!sum Deepest valley to the highest pass after it: this climb is the only one that counts.
+
+# Lab 8: One reaction from beginning to end | `lab08_sn2.py` and `lab08_ccsdt.py` · about an hour together
+
+## What does program 1 do?
+1. `lab08_sn2.py` optimizes {CH3Cl} and the complex
+2. Guess: both C–Cl 2.3 Å. `ts=True` calculates a Hessian and climbs along its lowest direction
+3. Vibrations: complex none imaginary, pass one, 414i
+4. Three energies with eight functionals (sheet 4)
+- Density fitting: without it barriers 0.3 lower, complexation 0.3 larger (free {Cl-}). Same order
+
+## How good is coupled cluster here?
+- `lab08_ccsdt.py`, aug-cc-pVDZ and aug-cc-pVTZ. Best theory: 2.7
+| Overall barrier (kcal/mol) | Double-ζ | Triple-ζ |
+|---|---|---|
+| HF | 6.1 | 7.8 |
+| CCSD | 2.6 | 4.0 |
+| CCSD(T) | 0.5 | 1.6 |
+- Hartree–Fock far too high: no correlation, and the crowded pass has more of it
+- (T) = 2.4 → CCSD alone is not enough
+- Not converged: CCSD(T) still 1.1 off, because of the basis set. With double-ζ worse than ωB97M-V with triple-ζ. Way around it: Unit 9
+
+## How do I do it in ORCA?
+<pre>! PBE0 D4 def2-TZVPD OptTS Freq
+%geom Calc_Hess true end
+* xyz -1 1
+C    0.000   0.000   0.000
+Cl   0.000   0.000   2.300
+Cl   0.000   0.000  -2.300
+H    1.070   0.000   0.000
+H   -0.535   0.927   0.000
+H   -0.535  -0.927   0.000
+*</pre>
+
+- `VIBRATIONAL FREQUENCIES`: the first value that is not zero must be the only negative one. Then animate it
+
+## Don't mix up
+- Central barrier = sum of the other two by definition: no check of the calculation
+- Complexation too large without diffuse functions: the fault lies in the free ion, in the complex it borrows functions
+- Larger molecules: take ωB97M-V, all three within 0.6. PBE0-D4 is 2.5 too low at the pass
+
+!sum Structures, proof, then many methods on the same three points.
+</script></main></div>
+</body>
+</html>
