@@ -736,7 +736,8 @@ window.CATALOG = {
           "covers": "Turning a question into a calculation, cutting a model to size, planning computer time and using a cluster, reading computational papers critically, presenting results, and six projects for a laptop.",
           "zh": "把问题变成计算、把模型裁到合适的大小、规划机时和使用集群、带着批判读计算论文、展示结果，以及六个用笔记本电脑就能做的课题。",
           "topics": ["research question", "model system", "cluster model", "computational cost", "SLURM", "reading papers", "energy profile", "projects", "研究选题", "读文献"],
-          "updated": "2026-12-24"
+          "updated": "2026-12-24",
+          "notebook": true
         },
         {
           "file": "reference.html",

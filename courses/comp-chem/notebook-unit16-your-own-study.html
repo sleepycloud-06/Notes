@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en" data-seal="计">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comp Chem, Unit 16: Your Own Study (notebook)</title>
+<script src="../../assets/theme.js"></script>
+<link rel="stylesheet" href="../../assets/note.css">
+<script src="../../assets/note.js" defer></script>
+</head>
+<body>
+<div class="shell"><main><script type="text/note">
+---
+title: Unit 16: Your Own Study
+kicker: Comp Chem · Notebook · Unit 16
+lead: A good study is a sharp question, the smallest model that contains the answer, and a test that could have proved you wrong. The rest is planning the computer time, reading others critically and showing one clear figure.
+---
+
+# From a question to a calculation | sharpen it until it is an energy difference
+
+## What can a calculation answer?
+!copy
+| Kind | Example | Calculate |
+|---|---|---|
+| Decide | Does the acid attack O or N? | Two competing paths |
+| Explain a trend | Why is the catalyst with F 50 × faster? | The same path for both |
+| Predict and rank | Which of 30 molecules absorbs near 600 nm? | The same number for all |
+- To decide is the strongest use: an experiment shows what happened, a calculation what the alternatives would have cost
+
+## Is my question good?
+1. Can it be false? If every result fits the story, it is useless
+2. How large is the effect? Rate × 2 = 0.4 kcal/mol, below every error. × 10 = 1.4, × 1000 = 4: this can work
+3. Do the errors cancel? Two similar paths of one molecule: yes. Different charges: no
+4. What is known? One measured number as a test, chosen before. Afterwards I would take the one that fits
+- Rate × 5 = \(1.36\log5=0.95\), at the limit → take a pair with a larger difference, or a whole series
+### Example: "My coupling gives a side product. Why?"
+- Ask back: 20% from β-elimination at 80 °C, more when hotter
+- 80 : 20 from one intermediate → \(\Delta\Delta G^\ddagger=RT\ln4=0.7\times1.39=0.97\) kcal/mol, too small to predict from nothing
+- But a new ligand may change it by 2–3 → "For which of these five ligands is the difference largest?" 80 : 20 is the test
+- In the same way: "Does the pore bind {CO2} by 3 kcal/mol more than {N2}, but by less than 12, so that mild heat frees it?"
+
+## When should I not calculate?
+- The experiment is quicker: four solvents are an afternoon
+- No known structure: a mixture, an undefined solid, an unknown active species
+- It needs an accuracy that nobody has, such as a solubility within 10%
+
+## Don't mix up
+- Calculating everything ≠ a study: a hundred numbers, but no question
+- Calculation ≠ proof of a mechanism: it excludes. What remains is only the best you have thought of
+- Negative result ≠ failure: "45 kcal/mol, impossible" is strong and useful
+
+!sum A question that can be false, with a number in it, and a test chosen before.
+
+# Cut the model to size | as small as possible, not smaller
+
+## How small may the model be?
+- It needs only the part that decides the answer
+- **Chain of models**, small to large: each step adds one thing
+- Answer unchanged → not important, go back to the smaller one. Changed → you learned some chemistry
+
+<svg xmlns="http://www.w3.org/2000/svg" width="446" height="176" viewBox="0 0 446 176" role="img" aria-label="A chain of models from small to large: small ligand, real ligand, one solvent molecule, continuum and counterion. Each step adds one thing" font-size="13.5" fill="var(--ink)"><circle cx="50" cy="68" r="13" fill="var(--kaki)" stroke="var(--surface)" stroke-width="1.5"/><path d="M42 60L30 48" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linejoin="round"/><circle cx="30" cy="48" r="5" fill="var(--move)" stroke="var(--surface)" stroke-width="1.2"/><path d="M58 60L70 48" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linejoin="round"/><circle cx="70" cy="48" r="5" fill="var(--move)" stroke="var(--surface)" stroke-width="1.2"/><path d="M58 76L70 88" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linejoin="round"/><circle cx="70" cy="88" r="5" fill="var(--move)" stroke="var(--surface)" stroke-width="1.2"/><path d="M42 76L30 88" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linejoin="round"/><circle cx="30" cy="88" r="5" fill="var(--move)" stroke="var(--surface)" stroke-width="1.2"/><text x="50" y="134" text-anchor="middle" font-size="13">small ligand</text><circle cx="156" cy="68" r="13" fill="var(--kaki)" stroke="var(--surface)" stroke-width="1.5"/><path d="M148 60L134 46" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linejoin="round"/><circle cx="134" cy="46" r="9" fill="var(--move)" stroke="var(--surface)" stroke-width="1.2"/><path d="M164 60L178 46" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linejoin="round"/><circle cx="178" cy="46" r="9" fill="var(--move)" stroke="var(--surface)" stroke-width="1.2"/><path d="M164 76L178 90" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linejoin="round"/><circle cx="178" cy="90" r="9" fill="var(--move)" stroke="var(--surface)" stroke-width="1.2"/><path d="M148 76L134 90" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linejoin="round"/><circle cx="134" cy="90" r="9" fill="var(--move)" stroke="var(--surface)" stroke-width="1.2"/><text x="156" y="134" text-anchor="middle" font-size="13">real ligand</text><path d="M90 68L108.4 68" fill="none" stroke="var(--muted)" stroke-width="1.4" stroke-linejoin="round"/><path d="M114 68L107 70.9L107 65.1Z" fill="var(--muted)"/><circle cx="262" cy="68" r="13" fill="var(--kaki)" stroke="var(--surface)" stroke-width="1.5"/><path d="M254 60L240 46" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linejoin="round"/><circle cx="240" cy="46" r="9" fill="var(--move)" stroke="var(--surface)" stroke-width="1.2"/><path d="M270 60L284 46" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linejoin="round"/><circle cx="284" cy="46" r="9" fill="var(--move)" stroke="var(--surface)" stroke-width="1.2"/><path d="M270 76L284 90" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linejoin="round"/><circle cx="284" cy="90" r="9" fill="var(--move)" stroke="var(--surface)" stroke-width="1.2"/><path d="M254 76L240 90" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linejoin="round"/><circle cx="240" cy="90" r="9" fill="var(--move)" stroke="var(--surface)" stroke-width="1.2"/><circle cx="298" cy="68" r="7" fill="var(--arrow)" stroke="var(--surface)" stroke-width="1.2"/><text x="262" y="134" text-anchor="middle" font-size="13">+ 1 solvent</text><path d="M196 68L214.4 68" fill="none" stroke="var(--muted)" stroke-width="1.4" stroke-linejoin="round"/><path d="M220 68L213 70.9L213 65.1Z" fill="var(--muted)"/><circle cx="390" cy="68" r="46" fill="var(--arrow)" fill-opacity="0.12"/><circle cx="390" cy="68" r="13" fill="var(--kaki)" stroke="var(--surface)" stroke-width="1.5"/><path d="M382 60L368 46" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linejoin="round"/><circle cx="368" cy="46" r="9" fill="var(--move)" stroke="var(--surface)" stroke-width="1.2"/><path d="M398 60L412 46" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linejoin="round"/><circle cx="412" cy="46" r="9" fill="var(--move)" stroke="var(--surface)" stroke-width="1.2"/><path d="M398 76L412 90" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linejoin="round"/><circle cx="412" cy="90" r="9" fill="var(--move)" stroke="var(--surface)" stroke-width="1.2"/><path d="M382 76L368 90" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linejoin="round"/><circle cx="368" cy="90" r="9" fill="var(--move)" stroke="var(--surface)" stroke-width="1.2"/><circle cx="426" cy="68" r="7" fill="var(--arrow)" stroke="var(--surface)" stroke-width="1.2"/><circle cx="354" cy="68" r="7" fill="var(--plum)" stroke="var(--surface)" stroke-width="1.2"/><text x="390" y="134" text-anchor="middle" font-size="13">+ ion, continuum</text><path d="M314 68L330.4 68" fill="none" stroke="var(--muted)" stroke-width="1.4" stroke-linejoin="round"/><path d="M336 68L329 70.9L329 65.1Z" fill="var(--muted)"/><text x="223" y="162" text-anchor="middle" fill="var(--muted)" font-size="13">answer unchanged? then the new part is not important</text></svg>
+
+- Barrier 24 (small ligand), 23 (real one), 18 (+ 1 methanol), 18 (+ 2) → one methanol takes part. Go on with small ligand + 1, check once with the real one
+
+## What may I cut?
+!copy
+| Real | Model | Watch out |
+|---|---|---|
+| Long alkyl chain | Methyl or ethyl | Dispersion, shape near the center |
+| {PPh3} | {PMe3} for tests only | Bulk and dispersion |
+| Site in a crystal | Cluster, edge atoms frozen | Charge, freedom of the edge |
+| Surface | Periodic slab | Thickness, distance of the images |
+| Solvent | Continuum + molecules that take part | Hydrogen bonds to ions |
+| Counterion | Left out in water, never in nonpolar solvents | Ion pairs |
+| Polymer | Three units or a periodic chain | The ends |
+- Ask each time: does it touch the center, change the charge there, or hold something in place?
+### Example: Water on Zn in a framework
+- Zn with 4 formates: charge −2, not screened as in the solid, pushes water away → two Zn bridged by four, neutral
+- Freeze the C atoms: the edge has lost its neighbors and would go where the crystal forbids it
+- Benzoate changes it by less than 0.5 kcal/mol → formate is enough. At the end the full crystal with PBE-D3
+
+## What is easy to forget?
+Protonation :: At pH 7 amines carry H^+, carboxylic acids have lost it
+Tautomers :: Heterocycles: calculate all forms
+Spin :: Metals: always more than one (Unit 12)
+Stereochemistry :: One wrong wedge = another molecule
+Aggregation :: Li compounds are clusters
+
+## Don't mix up
+- Complete system ≠ best model: more conformers, and it hides what matters. Good only if you can sample it
+- Small ≠ for beginners: the best papers often show their idea with 15 atoms
+- Selectivity gone with methyl for *tert*-butyl ≠ wrong: now you know that bulk causes it
+
+!sum As small as possible, neutral, with frozen edges, and one step larger as a test.
+
+# Plan the computer time | from the laptop to a cluster
+
+## How does the cost grow?
+!copy
+| Method | Grows as | 20 → 40 atoms |
+|---|---|---|
+| GFN2-xTB | \(N^2\) to \(N^3\) | 4–8 × |
+| DFT without exact exchange | \(N^2\) to \(N^3\) | 4–8 × |
+| Hybrid DFT | \(N^3\) to \(N^4\) | 8–16 × |
+| Vibrations | One power more than the energy | 10–30 × |
+| DLPNO-CCSD(T) | About \(N\), large prefactor | 2–4 × |
+| CCSD(T) | \(N^7\) | 128 × |
+- Never guess. Measure a small job, or the first SCF of the real one
+- Hybrid, 30 atoms in 20 min → 75 atoms: \((75/30)^3=16\) to \((75/30)^4=39\) times, 5–13 h
+### Example: 12 minima, 8 transition states, 45 atoms
+- Pilot on 8 cores: optimization 1.5 h, vibrations 2, search 4, energy 1
+- \(12\times4.5=54\) h, \(8\times7=56\) h, with two attempts 90. Times 3 conformers = 432 h = 18 days, or 2 days with 10 jobs at a time
+- Looking and deciding takes longer than the computing
+
+## What do I ask for?
+Cores :: `%pal nprocs 8 end`. Twice as many are never twice as fast: good up to 8, poor beyond 16
+Memory :: `%maxcore` is MB **per core**. Together below 75%: \(0.75\times64/16=3\) GB → `%maxcore 3000`
+Disk :: The fast local one for temporary files, then copy the results back
+- 40 jobs (1 h on 4 cores each), 16 cores: four at a time 10 h, one after the other on all cores 15 h
+
+## How do I use a cluster?
+<pre>&#35;!/bin/bash
+&#35;SBATCH --ntasks=8
+&#35;SBATCH --mem=32G
+&#35;SBATCH --time=12:00:00
+module load orca
+$(which orca) ts1.inp &gt; ts1.out</pre>
+
+- It is shared and has a queue (SLURM): `sbatch job.sh` starts, `squeue -u $USER` shows, `scancel` stops
+- Never compute on the login machine, ask for the time you need, test with a small job
+
+## What can my laptop do?
+- r2SCAN-3c up to 50 atoms, hybrid energies up to 60, xTB for hundreds, small crystals. All labs ran on two cores
+- Good for the pilot, small models and the analysis, not for days with a closed lid
+
+## Don't mix up
+- Cluster ≠ needed to begin: a question and a small model are
+- `%maxcore` ≠ total memory: 8 × 8000 MB = 64 GB, and the job dies without a clear message
+- More cores ≠ faster result: you wait longer in the queue
+
+!sum Run a pilot, multiply, double it for failures, then ask for that much.
+
+# Read a computational paper | believe the right half
+
+## In which order do I read?
+1. Abstract: write the claim down as an energy difference
+2. Methods: functional, dispersion, basis set, solvent, kind of energy
+3. Key figure: how large is the difference that carries the claim?
+4. Compare it with the error you expect
+5. Test: anything compared with an experiment or a better method?
+6. Supporting information: coordinates, imaginary vibrations?
+
+## What are the warning signs?
+!copy
+| Warning sign | Why it matters |
+|---|---|
+| No dispersion, more than 20 atoms | Binding and crowded transition states wrong by many kcal/mol |
+| 6-31G* for the final energies | Too small, borrowed functions |
+| Only one functional for a transition metal | Spin states and barriers may turn around |
+| \(\Delta E\) read as \(\Delta G\) | Wrong by 10 when molecules join |
+| Ions without a solvent model | Meaningless |
+| No word about conformers | An unknown error of 0–5 kcal/mol |
+| 1 kcal/mol called "clearly favored" | Within the error |
+| No coordinates | Cannot be checked |
+- One sign ≠ worthless: ask what it does to the claim. A difference of 15 survives a poor basis set
+### Example: Cations 4.1 better than radicals, in methanol
+- B3LYP/6-31G(d), gas phase. Errors do not cancel: other electrons, other charges
+- Methanol would hold the ions by tens of kcal/mol, and self-interaction makes radicals too stable. Both favor the ions → direction probably right, 4.1 without meaning
+
+## What does not fit?
+- Barrier 12.3, but 24 h at 100 °C means 29–30. No functional is 17 wrong → resting state missed, wrong start or another mechanism
+- Spin of iron, BP86 against B3LYP: neither alone. BP86 leans to low, B3LYP to high spin → ask an experiment (magnetic moment, bond lengths)
+- \(\Delta E\) of A + B -> C -> D: add about 10 (1 atm) or 8 (1 mol/L) to all after A + B, and the solvent where charges change
+- Benchmark: molecules like mine? Reference from experiment or coupled cluster? First ten within 0.3 → choice does not matter
+
+## Don't mix up
+- Good journal ≠ good method: reviewers often know the chemistry, not the calculation
+- Old ≠ useless: ideas and geometries from 1998 are often good, weak interactions not
+
+!sum Find the difference that carries the claim, and hold it against the error.
+
+# Show what you found | one figure, one message
+
+## What makes a profile clear?
+- A chemist who does not calculate should get it in ten seconds
+- Kind of energy on the axis: \(\Delta G\) (298 K, 1 mol/L), kcal/mol. Otherwise nobody knows if it is \(E\), \(H\) or \(G\)
+- One zero, explained: separated reactants or resting catalyst
+- Flat lines for states, thin ones between. A smooth curve claims knowledge you do not have
+
+<svg xmlns="http://www.w3.org/2000/svg" width="446" height="232" viewBox="0 0 446 232" role="img" aria-label="A clear energy profile: labelled axis, one zero, flat lines with numbers, two colors, one arrow for the difference that matters" font-size="13.5" fill="var(--ink)"><path d="M30 212L30 27.6" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linejoin="round"/><path d="M30 22L32.9 29L27.1 29Z" fill="var(--ink)"/><text x="38" y="18" fill="var(--muted)" font-size="13">Δ<tspan font-style="italic">G</tspan> (298 K, 1 mol/L), kcal/mol</text><path d="M52 156L100 156" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/><path d="M156 55.9L204 55.9" fill="none" stroke="var(--move)" stroke-width="3" stroke-linejoin="round"/><path d="M262 174.8L310 174.8" fill="none" stroke="var(--move)" stroke-width="3" stroke-linejoin="round"/><path d="M268 39.4L316 39.4" fill="none" stroke="var(--kaki)" stroke-width="3" stroke-linejoin="round"/><path d="M100 156L156 55.9" fill="none" stroke="var(--move)" stroke-width="1.2" stroke-dasharray="4 3" stroke-linejoin="round"/><path d="M204 55.9L262 174.8" fill="none" stroke="var(--move)" stroke-width="1.2" stroke-dasharray="4 3" stroke-linejoin="round"/><path d="M100 156L268 39.4" fill="none" stroke="var(--kaki)" stroke-width="1.2" stroke-dasharray="4 3" stroke-linejoin="round"/><path d="M316 39.4L352 137.2" fill="none" stroke="var(--kaki)" stroke-width="1.2" stroke-dasharray="4 3" stroke-linejoin="round"/><text x="76" y="174" text-anchor="middle" font-size="13">0.0</text><text x="76" y="191" text-anchor="middle" fill="var(--muted)" font-size="13">reactants</text><text x="180" y="46.9" text-anchor="middle" fill="var(--move)" font-size="13">21.3</text><text x="292" y="30.4" text-anchor="middle" fill="var(--kaki)" font-size="13">24.8</text><text x="286" y="192.8" text-anchor="middle" fill="var(--move)" font-size="13">−4.0</text><text x="286" y="209.8" text-anchor="middle" fill="var(--muted)" font-size="13">product</text><path d="M206 55.9L344 55.9" fill="none" stroke="var(--muted)" stroke-width="1" stroke-dasharray="2 3" stroke-linejoin="round"/><path d="M336 51.1L336 44.2" fill="none" stroke="var(--arrow)" stroke-width="1.5" stroke-linejoin="round"/><path d="M336 39.4L338.5 45.4L333.5 45.4Z" fill="var(--arrow)"/><path d="M336 55.9L333.5 49.9L338.5 49.9Z" fill="var(--arrow)"/><text x="346" y="50.7" fill="var(--arrow)" font-size="13">3.5: path A wins</text></svg>
+
+- One decimal place, at most two colors, an arrow at the difference that matters
+- Small structures of the key transition states with the lengths of the reacting bonds
+
+## What about pictures of molecules?
+Isovalue :: An orbital has no edge. State it, one for all: 0.03–0.05 for orbitals, 0.001 for the size
+Color scale :: The same for all maps. ± 20 makes a molecule look more polar than ± 50
+View :: The same for similar molecules
+H atoms :: Hide those that do not matter, never those that react
+
+## How do I tell an experimentalist?
+!copy
+| You found | Say |
+|---|---|
+| \(\Delta\Delta G^\ddagger=1.5\) | "About 12 to 1 for this product" |
+| \(\Delta G^\ddagger=28\) | "Hours at 100 °C, nothing at room temperature" |
+| \(\Delta G=+3.0\) for an intermediate | "Below 1%: not in the NMR, but perhaps on the way" |
+| A vibration moves by −25 cm^-1 | "Look for a band that shifts down when the ligand binds" |
+| Two mechanisms within 1 kcal/mol | "I cannot decide, but this experiment could" |
+- The last line is the most valuable: suggest the deciding experiment
+### Example: Path A or B?
+- PBE0-D4: 21.3 and 24.8. ωB97M-V: 22.0 and 24.1 → A by 2–3.5, both agree, more than the usual error
+- Prediction, a kinetic isotope effect: with C–D, A is 5 × slower, B unchanged → "Measure it, and we know"
+
+## Don't mix up
+- More data ≠ more convincing: the full table belongs into the supporting information
+- Beautiful orbital ≠ useful: show it only if it explains something
+- Weak points ≠ to be hidden: name them first, then the talk is about chemistry
+
+!sum One figure, one message, one experiment that could decide.
+
+# Six projects to start with | from a weekend to a month
+
+## How do I use them?
+- Each needs only a laptop, has a clear end, and contains a comparison that can go wrong
+- Take one that interests you and finish it, with a page of text and one figure. That teaches more than three begun ones
+
+## Keto or enol?
+- A weekend (Units 6, 7, 10). Acetylacetone: 95% enol in hexane, 20% in water
+- \(\Delta G\) in the gas phase with r2SCAN-3c and a hybrid, then both solvents as a continuum. How much comes from the hydrogen bond inside the enol?
+- Can go wrong: conformers of the diketone, real hydrogen bonds with water. First things to check if water gives 90%
+### Example: The plan on one page
+1. Measured: \(-RT\ln\frac{95}{5}=-1.7\) and \(-RT\ln\frac{20}{80}=+0.8\) kcal/mol → effect 2.5, errors of the functional cancel
+2. Conformers from CREST, r2SCAN-3c, then ωB97M-V/def2-TZVPP with SMD, PBE0-D4 as a check
+3. Test that can fail: the change between the solvents, not the absolute values
+4. Two forms, about 4 conformers, 15 atoms: one evening on a laptop
+
+## Is cubane six cyclobutanes?
+- A weekend (Units 7, 9). Strain of three-membered rings with O, N, S, of norbornane and cubane
+- One homodesmotic reaction for each, three functionals. Where do they disagree most?
+
+## Which functional colors azo dyes?
+- A week (Units 5, 11). Azobenzene and four derivatives, one of them push–pull
+- Two functionals, one range-separated. Plot against measured energies: who gets the trend, and what does the push–pull dye do?
+
+## *Endo* or *exo*?
+- One to two weeks (Units 7, 8). Cyclopentadiene + methyl acrylate, measured about 3 : 1 for *endo*, so below 1 kcal/mol
+- Both transition states with all conformers of the ester, proved, then the ratio at 25 °C. Does dispersion change it?
+- One missed conformer spoils it: this project lives on error cancellation
+
+## Which phosphine takes most?
+- Two weeks (Units 6, 12). \(\mathrm{Ni(CO)_3L}\) with five phosphines: CO stretch (Tolman's parameter, 1977) against the measured one
+- The one that takes most electron density from Ni leaves least for CO: highest wavenumber
+- Sentence that can be false: it falls in the order {PF3} > {PCl3} > {PH3} > {P(OCH3)3} > {P(CH3)3}, right to 5 cm^-1
+
+## What holds {CO2} on a wall?
+- A month (Units 6, 10, 14, 15). One linker, positions with xTB, best five with r2SCAN-3c, then ωB97M-V with counterpoise, one checked by coupled cluster
+- How wrong is a force field for the same structures? Dispersion or electrostatics? Then the uptake with Langmuir
+- Absolute energies: here basis set, dispersion and heat all count
+
+## What comes after?
+- Research group: name one paper, one question about it, one thing you did yourself. Read the methods of its last three papers
+- Courses: quantum mechanics, statistical mechanics, linear algebra, programming. Books: on the reference page
+
+## Don't mix up
+- All theory first ≠ faster: you learn it with a problem in your hands
+- Small ≠ uninteresting: a clear answer to a small question beats an unclear one to a large
+- Disagrees with experiment ≠ failed: find out why. There you learn something
+
+!sum One small question, finished, with one figure and one honest test.
+</script></main></div>
+</body>
+</html>
