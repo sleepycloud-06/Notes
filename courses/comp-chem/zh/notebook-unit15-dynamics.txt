@@ -1,0 +1,792 @@
+// The Chinese of comp-chem/notebook-unit15-dynamics.html: a text of the note, and below it its Chinese. See AGENTS.md, “English and Chinese”.
+
+Comp Chem · Notebook · Unit 15
+= Comp Chem · 手写笔记 · 第 15 单元
+
+Unit 15: Molecules in Motion
+= 第 15 单元：运动中的分子
+
+Force fields replace the electrons by springs and pairs, so millions of steps become possible. Newton's law moves the atoms, and averages over a long enough time can be measured. Learned potentials bring DFT quality to such films, inside their training data.
+= 力场用弹簧和原子对代替电子，几百万步就成为可能。牛顿定律推动原子，时间足够长的平均值可以和测量比较。机器学习势把 DFT 的质量带进这样的电影，但只在训练数据的范围内。
+
+// ---------- Force fields ----------
+
+Force fields
+= 力场
+
+atoms as balls, bonds as springs
+= 原子当球，键当弹簧
+
+What is a force field?
+= 什么是力场？
+
+A simulation needs millions of energies → no electrons, only a formula of springs and pairs
+= 模拟需要几百万个能量 → 不要电子，只用弹簧和原子对的公式
+
+Bonds, angles and torsions hold a molecule together. Pairs act between atoms that are not bonded
+= 键、角和扭转把分子连成一体。原子对作用在不成键的原子之间
+
+**Lennard-Jones** part: repulsion at short distance and dispersion, \(-C_6/r^6\) (Unit 6)
+= **Lennard-Jones** 部分：近距离的排斥和色散 \(-C_6/r^6\)（第 6 单元）
+
+Coulomb part: partial charges on the atoms
+= 库仑部分：原子上的部分电荷
+
+Thousands of constants, fitted to experiments and quantum chemistry
+= 几千个常数，拟合实验和量子化学得到
+
+bond
+= 键
+
+angle
+= 键角
+
+torsion
+= 二面角
+
+pairs
+= 原子对
+
+spring
+= 弹簧
+
+wave
+= 波
+
+LJ + charges
+= LJ + 电荷
+
+AMBER, CHARMM: proteins. OPLS: organic liquids. GAFF: small molecules. UFF: almost everything, poorly
+= AMBER、CHARMM：蛋白质。OPLS：有机液体。GAFF：小分子。UFF：几乎所有东西，但不准
+
+What can it not do?
+= 它不能做什么？
+
+Break a bond: the spring goes up forever → no reactions
+= 断键：弹簧能量一直上升 → 没有反应
+
+React to its surroundings: charges are fixed averages. Fitted to the liquid, they are too large for two molecules in a vacuum
+= 对周围作出反应：电荷是固定的平均值。对液体拟合的电荷，用于真空里的两个分子就太大
+
+Know unusual groups or metals: parameters missing or poor, perhaps without a warning
+= 认识少见的基团或金属：参数缺失或不好，可能还不提醒
+
+How good is it?
+= 它有多准？
+
+Butane (kcal/mol)
+= 丁烷（kcal/mol）
+
+Accurate
+= 精确值
+
+*gauche*, 60°
+= 邻交叉，60°
+
+Barrier, 120°
+= 能垒，120°
+
+*cis*, 0°
+= 顺式，0°
+
+Time for one energy
+= 算一个能量的时间
+
+2 ms
+= 2 ms
+
+Same shape for all. PBE0-D4 right to 0.2, MMFF94 0.7 too high at the barrier, xTB 0.6 too low
+= 形状都一样。PBE0-D4 准到 0.2，MMFF94 在能垒处高 0.7，xTB 低 0.6
+
+xTB 400 × faster than DFT, the force field 20 × faster still
+= xTB 比 DFT 快 400 倍，力场再快 20 倍
+
+Two {CH4} in OPLS, one ball each
+= OPLS 里的两个 {CH4}，各是一个球
+
+\(\sigma=3.73\) Å, \(\varepsilon=0.294\) kcal/mol → lowest at \(2^{1/6}\sigma=4.19\) Å with \(-\varepsilon=-0.29\)
+= \(\sigma=3.73\) Å，\(\varepsilon=0.294\) kcal/mol → 最低点在 \(2^{1/6}\sigma=4.19\) Å，能量 \(-\varepsilon=-0.29\)
+
+Why: with \(x=(\sigma/r)^6\) it is \(4\varepsilon(x^2-x)\), lowest at \(x=\frac12\)
+= 原因：令 \(x=(\sigma/r)^6\)，就是 \(4\varepsilon(x^2-x)\)，在 \(x=\frac12\) 最低
+
+Coupled cluster: −0.53 for the best orientation. No error: the ball averages over all orientations, fitted to the liquid
+= 耦合簇：最好的取向 −0.53。这不是错误：球是对所有取向的平均，对液体拟合
+
+Don't mix up
+= 别弄混
+
+Force field ≠ approximate DFT: a fit to selected data. Better than DFT for the density of its liquid, useless for strangers
+= 力场 ≠ 近似的 DFT：它拟合选定的数据。对自己那种液体的密度比 DFT 好，对陌生分子没用
+
+Partial charge ≠ property: a parameter. Two force fields can differ and both work
+= 部分电荷 ≠ 性质：是参数。两个力场可以不同，而且都管用
+
+\(1/r^{12}\) ≠ physics: just fast, since it is \((r^{-6})^2\). Real repulsion is closer to an exponential
+= \(1/r^{12}\) ≠ 物理：只是算得快，因为它是 \((r^{-6})^2\)。真实的排斥更像指数
+
+Springs and pairs: fast and fitted, but no bond can break.
+= 弹簧和原子对：快，靠拟合，但键不能断。
+
+// ---------- Molecular dynamics ----------
+
+Molecular dynamics
+= 分子动力学
+
+Newton's law in very small steps
+= 一小步一小步地用牛顿定律
+
+How does it work?
+= 它怎样工作？
+
+**Molecular dynamics** (MD): from position and velocity to force, by Newton to a very short time later, a million times = a film
+= **分子动力学**（molecular dynamics，MD）：由位置和速度得到力，按牛顿定律走到一小会儿之后，重复一百万次 = 一部电影
+
+**Velocity Verlet**, half a kick, a drift, half a kick:
+= **Velocity Verlet**，踢半步，漂移一步，再踢半步：
+
+\(\mathbf r\leftarrow\mathbf r+\Delta t\,\mathbf v\), then new forces
+= \(\mathbf r\leftarrow\mathbf r+\Delta t\,\mathbf v\)，再算新的力
+
+\(\mathbf v\leftarrow\mathbf v+\frac{\Delta t}{2m}\,\mathbf F\) again
+= 再一次 \(\mathbf v\leftarrow\mathbf v+\frac{\Delta t}{2m}\,\mathbf F\)
+
+Best property: the total energy does not drift away, even after millions of steps
+= 最大的优点：走几百万步，总能量也不漂移
+
+How long is a step?
+= 一步有多长？
+
+10–20 steps for each period of the fastest vibration, \(T=33{,}356/\tilde\nu\) fs
+= 最快的振动，每个周期 10–20 步，\(T=33{,}356/\tilde\nu\) fs
+
+Stretch (cm^-1)
+= 伸缩（cm^-1）
+
+Period (fs)
+= 周期（fs）
+
+0.5–1 fs, with rigid bonds to H 2 fs, argon 10 fs
+= 0.5–1 fs，连 H 的键固定时 2 fs，氩 10 fs
+
+Test: no thermostat, total energy constant. It rises by 1% per ps → step too long, sudden cut-off or loose SCF
+= 检验：不用恒温器，总能量不变。每 ps 升 1% → 步长太长、截断太突然或 SCF 太松
+
+How far do I get?
+= 能走多远？
+
+A microsecond needs a billion steps: the great problem of MD
+= 一微秒要十亿步：这是 MD 的大难题
+
+100 ns with 1 fs = 10^8 steps: one day with a force field (1 ms), a hundred years with DFT (30 s)
+= 100 ns，每步 1 fs = 10^8 步：力场（1 ms）一天，DFT（30 s）一百年
+
+Learned potentials lie in between (sheet 5)
+= 机器学习势介于两者之间（第 5 页）
+
+fs
+= fs
+
+ps
+= ps
+
+ns
+= ns
+
+ms
+= ms
+
+bond vibration
+= 键的振动
+
+water turns
+= 水分子转动
+
+side chain moves
+= 侧链移动
+
+protein folds
+= 蛋白质折叠
+
+learned potential
+= 机器学习势
+
+force field
+= 力场
+
+one step is 1 fs: a microsecond needs a billion steps
+= 一步是 1 fs：一微秒要走十亿步
+
+Why has the box no walls?
+= 盒子为什么没有墙？
+
+10,000 molecules are a tiny drop, mostly surface → **periodic boundaries**: box repeated in all directions, out on the right = in on the left
+= 10,000 个分子是极小的一滴，大半是表面 → **周期边界**：盒子向各方向重复，右边出去 = 左边进来
+
+Each atom sees the nearest copy of the others. Cut-off less than half the box, or a molecule feels its own copy
+= 每个原子只看其他原子最近的镜像。截断距离小于盒子的一半，否则分子会感觉到自己的镜像
+
+What is held constant?
+= 什么保持不变？
+
+Energy. Newton alone
+= 能量。只有牛顿方程
+
+Temperature. A **thermostat** corrects the velocities a little
+= 温度。**恒温器**（thermostat）微调速度
+
+Pressure, too. A **barostat** changes the size of the box
+= 还有压力。**恒压器**（barostat）改变盒子的大小
+
+One water at 300 K: \(\sqrt{3k_BT/m}=645\) m/s = 6.5 Å per ps
+= 300 K 的一个水分子：\(\sqrt{3k_BT/m}=645\) m/s = 每 ps 6.5 Å
+
+Film ≠ reaction: bonds must be able to break, and 20 kcal/mol is crossed once per minute, a trillion times longer than a DFT run
+= 电影 ≠ 反应：键要能断，而 20 kcal/mol 一分钟才越过一次，比 DFT 模拟长一万亿倍
+
+300 K ≠ at every moment: a small system fluctuates by several percent. Only the average is fixed
+= 300 K ≠ 每一刻都是：小体系涨落百分之几。固定的只是平均值
+
+Longer step ≠ a little less accurate: beyond a limit atoms collide and fly away
+= 步长更长 ≠ 只是稍差一点：超过限度，原子相撞，飞散
+
+Kick, drift, kick, in steps of a femtosecond, because the fastest vibration decides.
+= 踢、漂、踢，每步一飞秒，因为最快的振动说了算。
+
+// ---------- What to measure ----------
+
+What to measure
+= 测量什么
+
+averages, functions, and enough time
+= 平均值、函数和足够长的时间
+
+Why can a film replace a flask?
+= 电影为什么能代替烧瓶？
+
+Flask: 10^20 molecules at one moment. Film: a few hundred for a long time
+= 烧瓶：一瞬间的 10^20 个分子。电影：几百个分子，时间很长
+
+**Ergodicity**: both averages are equal if each molecule visits all situations, so only if it runs long enough
+= **各态历经**（ergodicity）：每个分子都经历所有情形，两种平均才相等，所以要跑得够长
+
+How is a liquid built?
+= 液体的结构是什么样？
+
+**Pair distribution function** \(g(r)\): atoms at distance \(r\), divided by the number without any structure
+= **径向分布函数**（pair distribution function）\(g(r)\)：距离 \(r\) 处的原子数，除以没有结构时的数目
+
+Argon at 94 K: nothing below 3.2 Å, atoms cannot overlap. First shell 3.7 Å, height 2.8. Second 7.2 Å, broader. Far away 1
+= 94 K 的氩：3.2 Å 以内什么都没有，原子不能重叠。第一层 3.7 Å，高 2.8。第二层 7.2 Å，更宽。远处为 1
+
+Crystal: sharp peaks everywhere. Gas: one weak peak. Ideal gas: 1 everywhere
+= 晶体：处处有尖峰。气体：一个弱峰。理想气体：处处为 1
+
+X-rays and neutrons measure it → one of the best tests
+= X 射线和中子能测它 → 最好的检验之一
+
+distance <tspan font-style="italic">r</tspan> (Å)
+= 距离 <tspan font-style="italic">r</tspan>（Å）
+
+first shell: 12 neighbors
+= 第一层：12 个邻居
+
+second shell
+= 第二层
+
+no structure: <tspan font-style="italic">g</tspan> = 1
+= 没有结构：<tspan font-style="italic">g</tspan> = 1
+
+\(\displaystyle N=4\pi\rho\int_0^{r_{\min}}g(r)\,r^2\,dr\) = neighbors in the first shell
+= \(\displaystyle N=4\pi\rho\int_0^{r_{\min}}g(r)\,r^2\,dr\) = 第一层的邻居数
+
+Argon: 12 to 13, nearly as in the crystal
+= 氩：12 到 13，几乎和晶体一样
+
+How fast do they move?
+= 它们移动得多快？
+
+\(\langle|\mathbf r(t)-\mathbf r(0)|^2\rangle=6Dt\), \(D\) = **diffusion constant**
+= \(\langle|\mathbf r(t)-\mathbf r(0)|^2\rangle=6Dt\)，\(D\) = **扩散系数**（diffusion constant）
+
+Argon: \(2.4\times10^{-5}\) cm²/s = 0.24 Å²/ps → \(\sqrt{6\times0.24\times10}=3.8\) Å in 10 ps, the size of one atom
+= 氩：\(2.4\times10^{-5}\) cm²/s = 0.24 Å²/ps → 10 ps 内 \(\sqrt{6\times0.24\times10}=3.8\) Å，一个原子的大小
+
+Did it run long enough?
+= 它跑得够长吗？
+
+Frames close to each other are nearly the same and count as one → the error is larger than it looks
+= 相邻的帧几乎一样，只能算一帧 → 误差比看上去大
+
+**Block average**: cut the run into 5–10 blocks, their scatter gives the error
+= **分块平均**（block average）：切成 5–10 块，块之间的离散给出误差
+
+Check
+= 检查什么
+
+What you want to see
+= 你希望看到什么
+
+Start
+= 开头
+
+First part thrown away, energy and density no longer drift
+= 丢掉最前面一段，能量和密度不再漂移
+
+Blocks
+= 分块
+
+Their averages agree
+= 各块的平均一致
+
+Second run
+= 再跑一次
+
+Another start gives the same
+= 换个起点，结果相同
+
+Slow motion
+= 慢的运动
+
+It happened many times, not once
+= 发生过许多次，不是一次
+
+0.781, 0.779, 0.790, 0.784, 0.776 → mean 0.782, scatter 0.0054, \(/\sqrt5\) → ± 0.002. The error of the force field is not in it
+= 0.781、0.779、0.790、0.784、0.776 → 平均 0.782，离散 0.0054，\(/\sqrt5\) → ± 0.002。力场的误差不在里面
+
+A drug leaves its pocket once in 200 ns
+= 药物在 200 ns 里离开口袋一次
+
+Error \(1/\sqrt n\): 100% for one event. A lifetime of 50 or 1000 ns would also fit
+= 误差 \(1/\sqrt n\)：一次事件是 100%。寿命 50 或 1000 ns 也说得通
+
+For 20%: 25 events, 5–10 µs, or a method of sheet 4
+= 要 20%：25 次事件，5–10 µs，或用第 4 页的方法
+
+100 ns ≠ long: endless for the rotation of water (ps), nothing for a folding protein (µs)
+= 100 ns ≠ 长：对水的转动（ps）是无限长，对蛋白质折叠（µs）等于零
+
+Constant energy ≠ equilibrium: slow changes hardly show in it. Watch the quantity you want
+= 能量不变 ≠ 平衡：慢的变化在里面几乎看不出。要看你想知道的量
+
+Realistic film ≠ right: every film looks realistic. Compare numbers
+= 电影逼真 ≠ 正确：每部电影看上去都逼真。要比数字
+
+Throw the start away, average the rest in blocks, and count how often it happened.
+= 丢掉开头，其余分块平均，数一数发生了几次。
+
+// ---------- Free energy from simulations ----------
+
+Free energy from simulations
+= 从模拟得到自由能
+
+how to see rare events
+= 怎样看到罕见的事件
+
+Why does it need help?
+= 为什么需要帮忙？
+
+It stays in the valleys. A pass of 10 kcal/mol may not be crossed in hundreds of ns
+= 它待在山谷里。10 kcal/mol 的山口，几百 ns 也可能越不过
+
+Boltzmann read backward: \(P\) = how often the coordinate \(\xi\) is seen. Rare places are never seen
+= 倒过来读玻尔兹曼：\(P\) = 坐标 \(\xi\) 出现得多频繁。稀少的地方从来看不到
+
+Which three ways are there?
+= 有哪三种办法？
+
+**Umbrella sampling**: hold it. Many runs, in each a spring near another \(\xi\). They overlap → take the springs out by calculation, join the pieces
+= **伞形采样**（umbrella sampling）：拴住。跑许多次，每次用弹簧拴在不同的 \(\xi\) 附近。互相重叠 → 用计算去掉弹簧，拼起来
+
+**Metadynamics**: fill the valley. A small pile of energy every few hundred steps, until it flows over. Sum of piles = the surface upside down
+= **元动力学**（metadynamics）：填平山谷。每几百步倒一小堆能量，直到漫过去。所有小堆之和 = 倒过来的能量面
+
+**Alchemical change**: turn A into B in small steps, in water and in the protein. Difference = that of the binding energies, right to 1 kcal/mol for similar drugs
+= **炼金术变换**（alchemical change）：一小步一小步把 A 变成 B，在水里和蛋白质里各做一次。两者之差 = 结合能之差，相似的药物准到 1 kcal/mol
+
+umbrella sampling
+= 伞形采样
+
+metadynamics
+= 元动力学
+
+alchemical change
+= 炼金术变换
+
+hold it with springs,
+= 用弹簧拴住，
+
+then join the pieces
+= 再拼起来
+
+fill the valley
+= 往山谷里填，
+
+until it overflows
+= 直到漫出来
+
+change A into B
+= 把 A 变成 B，
+
+in small steps
+= 一小步一小步地
+
+No overlap of two windows → the height between them is unknown → one more window or softer springs
+= 两个窗口不重叠 → 它们之间的高度不知道 → 再加一个窗口，或用更软的弹簧
+
+{CO2} through a narrow window of a pore: umbrella sampling, the coordinate is obvious, all windows run at once
+= {CO2} 穿过孔的窄口：伞形采样，坐标很明显，所有窗口可以同时跑
+
+Which coordinate?
+= 用哪个坐标？
+
+One that knows what is slow: a side chain turns first, a water leaves. If not, it is stuck in a hidden valley
+= 要知道什么最慢：先有侧链转开，或水分子离开。否则会困在隐藏的山谷里
+
+Go forward and backward. If the curves differ, something slow is missing
+= 往前走一遍，再往回走一遍。两条曲线不同，就漏了某个慢的过程
+
+Butane at 298 K, 6,200 frames *anti*, 3,800 *gauche*
+= 298 K 的丁烷，6,200 帧对位交叉，3,800 帧邻交叉
+
+\(-0.5925\ln\frac{3800}{6200}=+0.29\) kcal/mol for both *gauche* forms, + \(0.5925\ln2\) = 0.70 for one
+= 两种邻交叉合起来 \(-0.5925\ln\frac{3800}{6200}=+0.29\) kcal/mol，一种 + \(0.5925\ln2\) = 0.70
+
+Pass: 8 of 10,000 frames → \(0.5925\ln\frac{6200}{8}=3.9\). Count \(1/\sqrt8=35\%\) uncertain = 0.2 kcal/mol
+= 山口：10,000 帧里 8 帧 → \(0.5925\ln\frac{6200}{8}=3.9\)。计数误差 \(1/\sqrt8=35\%\) = 0.2 kcal/mol
+
+Populated to 0.1%: \(0.5925\ln\frac{99.9}{0.1}=4.1\) kcal/mol higher
+= 只占 0.1%：高 \(0.5925\ln\frac{99.9}{0.1}=4.1\) kcal/mol
+
+Longer ≠ solved: ten times longer reaches passes only 1.4 kcal/mol higher
+= 更长 ≠ 解决：长十倍，能越过的山口只高 1.4 kcal/mol
+
+Fast pulling ≠ free energy: that work contains friction. Infinitely slow, or many pulls with a special average (Jarzynski)
+= 拉得快 ≠ 自由能：那个功含有摩擦。要无限慢，或拉许多次再取特殊的平均（Jarzynski）
+
+Alchemical path ≠ wrong because unreal: \(G\) is a state function, only its steps must be small
+= 炼金术的路径不真实 ≠ 错：\(G\) 是状态函数，只要每步够小
+
+Hold it, fill it or change it, then test forward and backward.
+= 拴住它，填平它，或改变它，再往返检验。
+
+// ---------- Machine-learned potentials ----------
+
+Machine-learned potentials
+= 机器学习势
+
+quantum chemistry at the speed of a force field?
+= 以力场的速度做量子化学？
+
+What does it learn?
+= 它学什么？
+
+**Machine-learned potential**: DFT energies and forces of many structures teach a flexible function. No springs, no fixed charges, up to millions of parameters
+= **机器学习势**（machine-learned potential）：用许多结构的 DFT 能量和力，教会一个灵活的函数。没有弹簧，没有固定电荷，参数多达几百万
+
+Local: one contribution for each atom with its neighbors → train on small systems, use on large ones
+= 局部：每个原子连同邻居给一份贡献 → 用小体系训练，用在大体系上
+
+Symmetry is built in: turning, or exchanging equal atoms, changes nothing → fewer examples (MACE, NequIP)
+= 内置对称性：转动、交换相同的原子，什么都不变 → 例子更少（MACE、NequIP）
+
+Forces: each DFT calculation gives one energy, but \(3N\) forces
+= 力：每次 DFT 计算给一个能量，却有 \(3N\) 个力
+
+some 1000
+= 大约 1000
+
+structures
+= 个结构
+
+DFT:
+= DFT：
+
+energies, forces
+= 能量、力
+
+model learns
+= 模型学会
+
+the surface
+= 势能面
+
+simulate, collect new structures
+= 模拟，收集新的结构
+
+never better than its teacher, but thousands of times faster
+= 绝不会比老师更好，但快几千倍
+
+train once, then run millions of steps
+= 训练一次，然后跑几百万步
+
+Can I use a ready one?
+= 能用现成的吗？
+
+Since 2023: models for nearly the whole periodic table. OMol25 (May 2025): over 100 million calculations with ωB97M-V/def2-TZVPD
+= 2023 年起：几乎覆盖整个周期表的模型。OMol25（2025 年 5 月）：超过一亿次 ωB97M-V/def2-TZVPD 计算
+
+Where does it break?
+= 它在哪里失效？
+
+Teacher
+= 老师
+
+Learns the errors, too: PBE data bring self-interaction. Barrier 6 too low → first compare with PBE itself
+= 连错误也学：PBE 的数据带来自相互作用。能垒低 6 → 先和 PBE 本身比较
+
+New ground
+= 陌生领域
+
+Invents a number, without a warning: transition states, unusual oxidation states, charged species
+= 编造一个数，不作提醒：过渡态、少见的氧化态、带电的物种
+
+Heat
+= 高温
+
+Trained at 300 K, fails at 600: atoms closer, bonds longer → add hot structures
+= 300 K 训练，600 K 失败：原子更近，键更长 → 加入高温的结构
+
+Long range
+= 长程
+
+Sees 5–6 Å, no charges beyond, unless added
+= 只看 5–6 Å，看不到更远的电荷，除非专门加进去
+
+Charge, spin
+= 电荷、自旋
+
+Often does not know the number of electrons → ask before ions and radicals
+= 常常不知道有多少个电子 → 用于离子和自由基前先弄清
+
+Treat it as a cheap method: check it against DFT for your own structures, above all where the answer is decided
+= 把它当作便宜的方法：用你自己的结构和 DFT 对照，尤其在决定答案的地方
+
+Good enough for my reaction?
+= 对我的反应够好吗？
+
+20 own structures (conformers, distorted ones, near the transition state), DFT against the model
+= 20 个自己的结构（构象、变形的、接近过渡态的），DFT 对模型
+
+Conformers within 0.5, transition state 6 off → model for conformers, DFT for the transition state
+= 构象差 0.5 以内，过渡态差 6 → 构象用模型，过渡态用 DFT
+
+Thousands needed there → a few hundred with DFT, train further (**fine-tuning**), test with unseen ones
+= 那里需要几千个 → 用 DFT 算几百个，继续训练（**微调**（fine-tuning）），用没见过的检验
+
+AI ≠ replaced DFT: it repeats DFT quickly. New chemistry, spectra and training data need the original
+= AI ≠ 取代 DFT：它只是快速重复 DFT。新的化学、光谱和训练数据都需要原版
+
+Average error 1 ≠ my barrier right to 1: the average is over structures like the training set
+= 平均误差 1 ≠ 我的能垒准到 1：平均是对和训练集相似的结构取的
+
+Stable for a nanosecond ≠ right. Compare what can be measured
+= 稳定一纳秒 ≠ 正确。要比能测量的量
+
+As good as its teacher, as far as its data.
+= 最多和老师一样好，最远到数据的边界。
+
+// ---------- Two levels in one calculation ----------
+
+Two levels in one calculation
+= 一个计算，两个层次
+
+QM/MM, and which method when
+= QM/MM，以及什么时候用哪种方法
+
+How do I treat an enzyme?
+= 酶怎么处理？
+
+QM region
+= QM 区域
+
+What reacts: substrate, catalytic groups, metal, about 50 atoms. DFT
+= 反应的部分：底物、催化基团、金属，约 50 个原子。DFT
+
+MM region
+= MM 区域
+
+The other 10,000 atoms hold, polarize, move. Force field
+= 其余 10,000 个原子：固定、极化、运动。力场
+
+Border
+= 边界
+
+MM charges act on the QM electrons. A cut bond gets an H
+= MM 的电荷作用在 QM 的电子上。切断的键补一个 H
+
+50 atoms, DFT
+= 50 个原子，DFT
+
+10,000 atoms,
+= 10,000 个原子，
+
+its charges pull on the
+= 它的电荷拉着
+
+electrons in the center
+= 中心的电子
+
+Cut a nonpolar C–C single bond (Cα–Cβ), never the amide of the backbone: polar and conjugated
+= 切非极性的 C–C 单键（Cα–Cβ），不切主链的酰胺键：有极性，而且共轭
+
+14 kcal/mol with 60 QM atoms, 18 with 150: not converged → larger again, find the residue that matters
+= 60 个 QM 原子得 14 kcal/mol，150 个得 18：没有收敛 → 再扩大，找出起作用的残基
+
+Warshel, Levitt, Karplus: idea from the 1970s, Nobel Prize 2013. Works for pores, surfaces and solvents, too
+= Warshel、Levitt、Karplus：20 世纪 70 年代的想法，2013 年诺贝尔奖。也用于孔、表面和溶剂
+
+Which method can I afford?
+= 我用得起哪种方法？
+
+Method
+= 方法
+
+Atoms
+= 原子数
+
+Time
+= 时间
+
+Bonds break?
+= 键可以断吗？
+
+For
+= 用于
+
+Force field
+= 力场
+
+ns to µs
+= ns 到 µs
+
+No
+= 不可以
+
+Liquids, proteins, adsorption
+= 液体、蛋白质、吸附
+
+Learned potential
+= 机器学习势
+
+ps to ns
+= ps 到 ns
+
+If trained
+= 训练过才行
+
+Materials, liquids, reactions
+= 材料、液体、反应
+
+Roughly
+= 粗略
+
+Conformers, first ideas
+= 构象、初步想法
+
+About 100
+= 约 100
+
+10 to 100 ps
+= 10 到 100 ps
+
+Yes
+= 可以
+
+Liquids with ions, hot surfaces
+= 含离子的液体、高温的表面
+
+100 + many
+= 100 + 很多
+
+In the center
+= 中心可以
+
+Enzymes, solutions
+= 酶、溶液
+
+Four questions
+= 四个问题
+
+{CO2} in a pore: force field with Monte Carlo (Unit 14). Conformers in water: xTB with CREST, then DFT and a continuum
+= 孔里的 {CO2}：力场加蒙特卡洛（第 14 单元）。水里的构象：xTB 加 CREST，再 DFT 和连续介质
+
+Proton through water: bonds break all the time → DFT dynamics or a potential learned from it
+= 质子穿过水：键一直在断 → DFT 动力学，或从它学来的势
+
+Mutant enzyme 100 × slower: only \(1.36\times\log100=2.7\) kcal/mol → QM/MM free energies, many runs, error reported
+= 突变酶慢 100 倍：只有 \(1.36\times\log100=2.7\) kcal/mol → QM/MM 自由能，跑许多次，报告误差
+
+Larger QM region ≠ always better: costs so much that the run gets too short
+= QM 区域更大 ≠ 总是更好：贵得让模拟变得太短
+
+One snapshot ≠ enough: the barrier depends on it. Take 10 or more, look at the spread
+= 一个快照 ≠ 足够：能垒取决于快照。取 10 个以上，看离散
+
+DFT dynamics ≠ most accurate: 20 ps can be too short for the average
+= DFT 动力学 ≠ 最准：20 ps 对平均值可能太短
+
+A perfect surface with poor sampling is as wrong as a poor surface with perfect sampling.
+= 完美的势能面配上糟糕的采样，和糟糕的势能面配上完美的采样，一样错。
+
+// ---------- Lab 15: A liquid on your laptop ----------
+
+Lab 15: A liquid on your laptop
+= 实验 15：笔记本电脑里的液体
+
+`lab15_argon.py` and `lab15_methods.py` · 1 and 4 minutes
+= `lab15_argon.py` 和 `lab15_methods.py` · 1 分钟和 4 分钟
+
+How does the argon program work?
+= 氩的程序怎样工作？
+
+`lab15_argon.py`, 1 min, only `numpy`: 256 atoms, step 8.6 fs, velocity Verlet
+= `lab15_argon.py`，1 分钟，只用 `numpy`：256 个原子，步长 8.6 fs，velocity Verlet
+
+`d -= box * np.round(d / box)` finds the nearest copy in the periodic box
+= `d -= box * np.round(d / box)` 找出周期盒子里最近的镜像
+
+Starts as a perfect crystal. A thermostat melts it (4000 steps, thrown away), then off, and 69 ps are measured
+= 从完美的晶体开始。恒温器让它熔化（4000 步，丢掉），然后关掉，测量 69 ps
+
+What comes out?
+= 结果是什么？
+
+Lab
+= 实验课
+
+Rahman, 1964
+= Rahman，1964
+
+First peak (Å)
+= 第一个峰（Å）
+
+\(D\) (10^-5 cm²/s)
+= \(D\)（10^-5 cm²/s）
+
+Rahman: 864 atoms, first real liquid, one of the largest computers of the time
+= Rahman：864 个原子，第一种真实的液体，当时最大的计算机之一
+
+Energy drifts by only \(3\times10^{-5}\,\varepsilon\) per atom → step short enough
+= 能量每个原子只漂移 \(3\times10^{-5}\,\varepsilon\) → 步长够短
+
+Peak closer than \(2^{1/6}\sigma=3.82\) Å: the many neighbors press the shell together
+= 峰比 \(2^{1/6}\sigma=3.82\) Å 更近：许多邻居把这一层压紧了
+
+What does the butane program add?
+= 丁烷的程序补充了什么？
+
+`lab15_methods.py`, 4 min: every 15° with three methods (table on sheet 1)
+= `lab15_methods.py`，4 分钟：每 15° 用三种方法（表在第 1 页）
+
+*gauche* 0.44 here, 0.61 in Lab 7. Same functional, but structures from the force field: 0.2 is their usual price
+= 邻交叉这里 0.44，实验 7 是 0.61。泛函相同，但结构来自力场：0.2 是通常的代价
+
+93.1 K instead of 94.4 ≠ error: without a thermostat the total energy is fixed, and some kinetic energy became potential energy
+= 93.1 K 而不是 94.4 ≠ 错误：没有恒温器时总能量固定，一部分动能变成了势能
+
+*gauche* ≠ always higher: in 1,2-difluoroethane it is 0.8 kcal/mol lower (*gauche* effect)
+= 邻交叉 ≠ 总是更高：在 1,2-二氟乙烷里它低 0.8 kcal/mol（邻交叉效应）
+
+Eighty lines of Python repeat the first simulation of a real liquid.
+= 八十行 Python，重现第一次对真实液体的模拟。

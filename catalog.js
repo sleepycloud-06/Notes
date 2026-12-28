@@ -727,7 +727,8 @@ window.CATALOG = {
           "covers": "Force fields, molecular dynamics with velocity Verlet, periodic boxes and thermostats, pair distribution function and diffusion, free energy methods, machine-learned potentials, and QM/MM.",
           "zh": "力场、用 velocity Verlet 做分子动力学、周期性盒子和恒温器、径向分布函数和扩散、自由能方法、机器学习势，以及 QM/MM。",
           "topics": ["force field", "Lennard-Jones", "molecular dynamics", "velocity Verlet", "periodic boundary conditions", "thermostat", "radial distribution function", "diffusion", "umbrella sampling", "metadynamics", "machine-learned potential", "OMol25", "QM/MM", "分子动力学", "力场", "机器学习势"],
-          "updated": "2026-12-23"
+          "updated": "2026-12-23",
+          "notebook": true
         },
         {
           "file": "unit16-your-own-study.html",
