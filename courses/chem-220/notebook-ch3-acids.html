@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="en" data-seal="化">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chem 220, Chapter 3: Acids and Bases (notebook)</title>
+<script src="../../assets/theme.js"></script>
+<link rel="stylesheet" href="../../assets/note.css">
+<script src="../../assets/note.js" defer></script>
+</head>
+<body>
+<div class="shell"><main><script type="text/note">
+---
+title: Acids and Bases
+kicker: Chem 220 · Notebook · Chapter 3
+lead: Every arrow moves an electron pair. A proton goes to the stronger base, and the more stable {A−} is, the stronger the acid HA.
+---
+
+# Following the electrons | Solomons 3.1–3.4 · Curved arrows, acids and bases
+
+## What does a curved arrow show?
+- Bond = electron pair → a reaction = pairs changing places. **Mechanism**: which pair moves, step by step
+- Arrow starts at a pair: a lone pair or a bond. Never at + or a bare atom
+- Ends at the atom that will own it, or between two atoms that will share it
+- Unlike in resonance, single bonds may break
+
+## How does a bond break?
+- **Heterolysis**: both electrons leave with one atom → ions. The usual case in this course
+- **Homolysis**: each atom keeps one → radicals
+!draw CC(C)(C)Cl{lp 4:3} -> C[C+](C)C + [Cl-]{lp 0:4} | 0:1-4>0:4
+!draw ClCl{lp 0:3,1:3} -> [Cl]{lp 0:3} + [Cl]{lp 0:3} | half 0:0-1>0:0 0:0-1>0:1
+
+## Who is the acid, who the base?
+- **Brønsted acid** gives {H+}, **Brønsted base** takes it. {H+} is never free, always handed over directly
+- Two arrows at the same moment: lone pair → H, H–Cl bond → Cl
+- Acid minus {H+} = its **conjugate base** ({Cl−}). Base plus {H+} = its **conjugate acid** ({H3O+})
+- {CH3OH} can do both, like water: → {CH3O−} or {CH3OH2+}
+
+!draw O{lp 0:2} + [H]Cl{lp 1:3} -> [OH3+]{lp 0:1} + [Cl-]{lp 0:4} | 0:0>1:0 1:0-1>1:1
+
+## And if no proton moves?
+- **Lewis base** gives a pair: a lone pair or a π bond
+- **Lewis acid** takes it, needs an empty orbital: {BF3}, {AlCl3}, carbocation, {H+}
+- One arrow is enough here: nothing has to leave
+- Attack on carbon: the giver is the **nucleophile**, the electron-poor partner the **electrophile**. Nearly all organic reactions are such a pair
+- {HO−} + {CH3Br}: {HO−} is the nucleophile, the δ^+ carbon the electrophile
+
+!draw N{lp 0:1} + FB(F)F -> [NH3+][B-](F)(F)F{new 0-1} | 0:0>1:1
+!draw C[C+](C)C + [Cl-]{lp 0:4} -> CC(C)(C)Cl{new 1-4} | 1:0>0:1
+
+## How can an alkene be a base?
+- Its π electrons are loosely held → a strong acid protonates it
+- One C gets H, the other loses its share → carbocation. First step of most alkene reactions (Chapter 8)
+
+!draw C=C + [H]Cl{lp 1:3} -> C[CH2+] + [Cl-]{lp 0:4} | 0:0-1>1:0 1:0-1>1:1
+
+## Don't mix up
+- Arrows show electrons, not atoms: from the base to H, never from {H+} to the base
+- H gets a new bond → its old one must break. Do not forget the second arrow
+- A base needs a pair, not a negative charge: water, ammonia, ethene
+- Acetic acid gives the H of O–H. Its C–H are not acidic enough to matter
+
+!sum Electron pairs move from the partner that has them to the partner that lacks them.
+
+# pK_a: a number for acid strength | Solomons 3.5 · The most useful table in the course
+
+## What does pK_a measure?
+- HA in water: part of it hands {H+} to water. **Acidity constant** K_a = how much
+!eq HA + {H2O} <=> {H3O+} + {A−}
+!eq K_a = [{H3O+}][{A−}] / [HA]
+- K_a runs from 10^10 to 10^{−50} → take the logarithm
+!copy **pK_a = −log K_a** → smaller pK_a = stronger acid
+- One unit = factor 10. Acetic acid (4.76) is about 10^11 times stronger than ethanol (16)
+
+## Which values do I need by heart?
+!copy
+| Acid | pK_a | Conjugate base |
+|---|---|---|
+| HI, HBr, HCl | −10, −9, −7 | {I−}, {Br−}, {Cl−}: hardly basic |
+| {H3O+} | −1.7 | Water |
+| Carboxylic acids | **4 to 5** | Carboxylate |
+| {H2CO3} | 6.4 | {HCO3−} |
+| {NH4+}, {RNH3+} | 9.2, 10.6 | Ammonia, amines |
+| Phenol | 10 | Phenoxide |
+| Water, alcohols | **15.7, 16 to 18** | {HO−}, {RO−} |
+| C–H next to C=O | About 19 | Enolate |
+| Terminal alkyne | **25** | Acetylide |
+| {H2} | 35 | Hydride (NaH) |
+| {NH3} | 38 | {NH2−} ({NaNH2}) |
+| Alkene, alkane C–H | 44, 50 | Vinyl, alkyl anions (RLi) |
+<svg xmlns="http://www.w3.org/2000/svg" width="296" height="264" viewBox="0 0 296 264" role="img" aria-label="A scale of pKa from minus 10 to 50 with the landmarks 5, 16 and 25" font-size="14" fill="var(--ink)">
+<path d="M70 32L70 254" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="48" y="16" fill="var(--muted)" text-anchor="middle">pK<tspan dy="0.28em" font-size="75%">a</tspan></text>
+<circle cx="70" cy="43.1" r="2.5" fill="var(--ink)"/>
+<text x="58" y="47.1" fill="var(--ink)" text-anchor="end">−7</text>
+<text x="84" y="47.1" fill="var(--ink)">HCl</text>
+<circle cx="70" cy="87.5" r="4" fill="var(--move)"/>
+<text x="58" y="91.5" fill="var(--move)" text-anchor="end"><tspan font-weight="700">5</tspan></text>
+<text x="84" y="91.5" fill="var(--move)">RCO<tspan dy="0.28em" font-size="75%">2</tspan><tspan dy="-0.21em">H</tspan></text>
+<circle cx="70" cy="106" r="2.5" fill="var(--ink)"/>
+<text x="58" y="110" fill="var(--ink)" text-anchor="end">10</text>
+<text x="84" y="110" fill="var(--ink)">Phenol, RNH<tspan dy="0.28em" font-size="75%">3</tspan><tspan dy="-0.78em" font-size="75%">+</tspan></text>
+<circle cx="70" cy="128.2" r="4" fill="var(--move)"/>
+<text x="58" y="132.2" fill="var(--move)" text-anchor="end"><tspan font-weight="700">16</tspan></text>
+<text x="84" y="132.2" fill="var(--move)">H<tspan dy="0.28em" font-size="75%">2</tspan><tspan dy="-0.21em">O, ROH</tspan></text>
+<circle cx="70" cy="161.5" r="4" fill="var(--move)"/>
+<text x="58" y="165.5" fill="var(--move)" text-anchor="end"><tspan font-weight="700">25</tspan></text>
+<text x="84" y="165.5" fill="var(--move)">RC≡CH</text>
+<circle cx="70" cy="209.6" r="2.5" fill="var(--ink)"/>
+<text x="58" y="213.6" fill="var(--ink)" text-anchor="end">38</text>
+<text x="84" y="213.6" fill="var(--ink)">NH<tspan dy="0.28em" font-size="75%">3</tspan></text>
+<circle cx="70" cy="254" r="2.5" fill="var(--ink)"/>
+<text x="58" y="258" fill="var(--ink)" text-anchor="end">50</text>
+<text x="84" y="258" fill="var(--ink)">Alkane</text>
+<path d="M212 32L212 62.7" fill="none" stroke="var(--plum)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="222" y="51.4" fill="var(--plum)">Strong</text>
+<path d="M212 83.8L212 135.6" fill="none" stroke="var(--plum)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="222" y="113.7" fill="var(--plum)">Weak</text>
+<path d="M212 139.3L212 254" fill="none" stroke="var(--plum)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="222" y="200.7" fill="var(--plum)">Very weak</text>
+</svg>
+
+- Bold = learn these three first. C–H is an acid too, hopelessly weak unless something helps it
+
+## How do I find a base's strength?
+- No separate table: look up its *conjugate acid*. The stronger the acid, the weaker its conjugate base
+- {CH3NH2} or {CH3O−}? {CH3NH3+} 10.6, {CH3OH} 15.5 → methoxide is stronger, about 10^5 times
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="140" viewBox="0 0 320 140" role="img" aria-label="Four acids with their pKa and conjugate bases: upwards the acid gets stronger, downwards the base" font-size="14" fill="var(--ink)">
+<text x="88" y="16" fill="var(--muted)" text-anchor="middle">Acid</text>
+<text x="160" y="16" fill="var(--muted)" text-anchor="middle">pK<tspan dy="0.28em" font-size="75%">a</tspan></text>
+<text x="232" y="16" fill="var(--muted)" text-anchor="middle">Conjugate base</text>
+<text x="88" y="40" text-anchor="middle">HBr</text>
+<text x="160" y="40" fill="var(--move)" text-anchor="middle" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">−9</text>
+<text x="232" y="40" text-anchor="middle">Br<tspan dy="-0.50em" font-size="75%">−</tspan></text>
+<text x="88" y="63" text-anchor="middle">CH<tspan dy="0.28em" font-size="75%">3</tspan><tspan dy="-0.21em">CO</tspan><tspan dy="0.28em" font-size="75%">2</tspan><tspan dy="-0.21em">H</tspan></text>
+<text x="160" y="63" fill="var(--move)" text-anchor="middle" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">4.8</text>
+<text x="232" y="63" text-anchor="middle">CH<tspan dy="0.28em" font-size="75%">3</tspan><tspan dy="-0.21em">CO</tspan><tspan dy="0.28em" font-size="75%">2</tspan><tspan dy="-0.78em" font-size="75%">−</tspan></text>
+<text x="88" y="86" text-anchor="middle">CH<tspan dy="0.28em" font-size="75%">3</tspan><tspan dy="-0.21em">CH</tspan><tspan dy="0.28em" font-size="75%">2</tspan><tspan dy="-0.21em">OH</tspan></text>
+<text x="160" y="86" fill="var(--move)" text-anchor="middle" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">16</text>
+<text x="232" y="86" text-anchor="middle">CH<tspan dy="0.28em" font-size="75%">3</tspan><tspan dy="-0.21em">CH</tspan><tspan dy="0.28em" font-size="75%">2</tspan><tspan dy="-0.21em">O</tspan><tspan dy="-0.50em" font-size="75%">−</tspan></text>
+<text x="88" y="109" text-anchor="middle">NH<tspan dy="0.28em" font-size="75%">3</tspan></text>
+<text x="160" y="109" fill="var(--move)" text-anchor="middle" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">38</text>
+<text x="232" y="109" text-anchor="middle">NH<tspan dy="0.28em" font-size="75%">2</tspan><tspan dy="-0.78em" font-size="75%">−</tspan></text>
+<path d="M24 112L24 37" fill="none" stroke="var(--arrow)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 30L27.4 38L20.6 38Z" fill="var(--arrow)"/>
+<text x="24" y="132" fill="var(--arrow)">Stronger acid</text>
+<path d="M296 30L296 105" fill="none" stroke="var(--plum)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M296 112L292.6 104L299.4 104Z" fill="var(--plum)"/>
+<text x="296" y="132" fill="var(--plum)" text-anchor="end">Stronger base</text>
+</svg>
+
+## Which pK_a belongs to ammonia?
+- Ask which proton leaves. As a base: {NH4+}, 9.2. As an acid: {NH3} itself, 38
+!draw [NH4+] ->{–H^+ | 9.2} N{lp 0:1} ->{–H^+ | 38} [NH2-]{lp 0:2}
+
+## Don't mix up
+- High pK_a: the acid is weak, its *conjugate base* is strong
+- 8 units are 10^8, not 8 times: phenol (10) against cyclohexanol (18)
+
+!sum Low pK_a means strong acid and weak conjugate base. Judge every base by its conjugate acid.
+
+# Which way will it go? | Solomons 3.6 · Predicting equilibria
+
+## Which side wins?
+- Two bases pull at one proton. The stronger base keeps it
+!copy **Equilibrium lies on the side of the weaker acid** (higher pK_a)
+1. Write both sides, mark the acid on each
+2. Look up both pK_a
+!copy **K = 10^{ΔpKa}** with ΔpK_a = pK_a (acid right) − pK_a (acid left)
+- ΔpK_a positive → products. A difference of 3 = 1000 : 1, in practice complete
+
+## Which base takes this proton?
+- One whose conjugate acid has a *higher* pK_a than the proton
+- Terminal alkyne + {NaNH2}: 38 − 25 = 13 → K = 10^13, complete
+- Terminal alkyne + NaOH: 15.7 − 25 = −9.3 → K ≈ 10^{−9}, practically nothing
+- Ethanol (16): {NaNH2} or NaH. {H2} (35) also escapes as gas → no way back
+
+!draw C#C[H]{pK_a 25} + [NH2-]{lp 0:2} -> C#[C-]{lp 1:1} + N{pK_a 38; lp 0:1} | 1:0>0:2 0:1-2>0:1~-0.4
+
+## How do I separate a mixture?
+- Neutral molecules stay in ether, ions go into water → make ions one at a time
+- {NaHCO3} ({H2CO3} 6.4): takes H from {RCO2H} (4 to 5), not from phenol (10)
+- NaOH (water 15.7): phenol too
+- Naphthalene has no such proton → stays
+- Amine: dilute HCl → {RNH3+} in the water. NaOH later gives the free amine back
+<svg xmlns="http://www.w3.org/2000/svg" width="330" height="206" viewBox="0 0 330 206" role="img" aria-label="Separation: bicarbonate takes benzoic acid into the water, then hydroxide takes phenol, naphthalene stays in the ether" font-size="14" fill="var(--ink)">
+<rect x="8" y="8" width="232" height="28" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="124" y="27" text-anchor="middle">PhCO<tspan dy="0.28em" font-size="75%">2</tspan><tspan dy="-0.21em">H, PhOH, naphthalene</tspan></text>
+<path d="M44 36L44 71" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M44 78L40.6 70L47.4 70Z" fill="var(--move)"/>
+<text x="54" y="53" fill="var(--arrow)">NaHCO<tspan dy="0.28em" font-size="75%">3</tspan></text>
+<path d="M44 59L243 59" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M250 59L242 62.4L242 55.6Z" fill="var(--move)"/>
+<text x="256" y="63" fill="var(--move)">PhCO<tspan dy="0.28em" font-size="75%">2</tspan><tspan dy="-0.78em" font-size="75%">−</tspan></text>
+<rect x="8" y="80" width="150" height="28" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="83" y="99" text-anchor="middle">PhOH, naphthalene</text>
+<path d="M44 108L44 143" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M44 150L40.6 142L47.4 142Z" fill="var(--move)"/>
+<text x="54" y="125" fill="var(--arrow)">NaOH</text>
+<path d="M44 131L243 131" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M250 131L242 134.4L242 127.6Z" fill="var(--move)"/>
+<text x="256" y="135" fill="var(--move)">PhO<tspan dy="-0.50em" font-size="75%">−</tspan></text>
+<rect x="8" y="152" width="104" height="28" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="60" y="171" text-anchor="middle">Naphthalene</text>
+<text x="60" y="198" fill="var(--muted)" text-anchor="middle">Ether layer</text>
+<text x="284" y="198" fill="var(--muted)" text-anchor="middle">Water layer</text>
+</svg>
+
+## Don't mix up
+- Stronger acid does not "win": it *loses* its proton
+- Compare the two species that carry the proton, one on each side
+- NaOH + ethanol: only a balanced mixture, nearly equal pK_a
+
+!sum The proton ends up on the stronger base, by a factor of ten for every pK_a unit.
+
+# What makes an acid strong | Solomons 3.7, 3.10–3.11 · Look at the conjugate base
+
+## What makes HA a strong acid?
+!copy **The more stable {A−}, the stronger HA**
+- {A−} keeps the pair of the H–A bond. If it holds that pair well, {H+} leaves easily
+- Draw both conjugate bases, check in this order: **A**tom, **R**esonance, **I**nduction, **O**rbital (ARIO)
+
+## A: Which atom carries the charge?
+- Down a column, *size* decides: charge spread over more volume = stable → HI ≫ HF
+- Across a row, *electronegativity* decides: the size is about equal
+- {CH3CH2SH} (10.5) beats {CH3CH2OH} (16): S is larger than O
+<svg xmlns="http://www.w3.org/2000/svg" width="260" height="176" viewBox="0 0 260 176" role="img" aria-label="pKa values in a corner of the periodic table: acids get stronger to the right and downwards" font-size="14" fill="var(--ink)">
+<rect x="10" y="26" width="56" height="36" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="38" y="42" text-anchor="middle">CH<tspan dy="0.28em" font-size="75%">4</tspan></text>
+<text x="38" y="57" fill="var(--move)" text-anchor="middle" font-size="11">50</text>
+<rect x="66" y="26" width="56" height="36" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="94" y="42" text-anchor="middle">NH<tspan dy="0.28em" font-size="75%">3</tspan></text>
+<text x="94" y="57" fill="var(--move)" text-anchor="middle" font-size="11">38</text>
+<rect x="122" y="26" width="56" height="36" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="150" y="42" text-anchor="middle">H<tspan dy="0.28em" font-size="75%">2</tspan><tspan dy="-0.21em">O</tspan></text>
+<text x="150" y="57" fill="var(--move)" text-anchor="middle" font-size="11">15.7</text>
+<rect x="178" y="26" width="56" height="36" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="206" y="42" text-anchor="middle">HF</text>
+<text x="206" y="57" fill="var(--move)" text-anchor="middle" font-size="11">3.2</text>
+<rect x="122" y="62" width="56" height="36" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="150" y="78" text-anchor="middle">H<tspan dy="0.28em" font-size="75%">2</tspan><tspan dy="-0.21em">S</tspan></text>
+<text x="150" y="93" fill="var(--move)" text-anchor="middle" font-size="11">7</text>
+<rect x="178" y="62" width="56" height="36" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="206" y="78" text-anchor="middle">HCl</text>
+<text x="206" y="93" fill="var(--move)" text-anchor="middle" font-size="11">−7</text>
+<rect x="178" y="98" width="56" height="36" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="206" y="114" text-anchor="middle">HBr</text>
+<text x="206" y="129" fill="var(--move)" text-anchor="middle" font-size="11">−9</text>
+<rect x="178" y="134" width="56" height="36" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="206" y="150" text-anchor="middle">HI</text>
+<text x="206" y="165" fill="var(--move)" text-anchor="middle" font-size="11">−10</text>
+<path d="M12 14L225 14" fill="none" stroke="var(--arrow)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M232 14L224 17.4L224 10.6Z" fill="var(--arrow)"/>
+<text x="12" y="84" fill="var(--arrow)">Row: more</text>
+<text x="12" y="99" fill="var(--arrow)">electronegative</text>
+<path d="M248 28L248 161" fill="none" stroke="var(--plum)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M248 168L244.6 160L251.4 160Z" fill="var(--plum)"/>
+<text x="168" y="132" fill="var(--plum)" text-anchor="end">Column:</text>
+<text x="168" y="147" fill="var(--plum)" text-anchor="end">larger</text>
+</svg>
+
+## R: Can the charge spread?
+- Ethoxide: stuck on one O (ethanol 16). Acetate: shared by two O (acetic acid 4.8)
+- Phenol 10, cyclohexanol 18: charge spreads into the ring. Smaller effect, since C carries charge less well than O
+- 4-Nitrophenol ≈ 7: *para* nitro takes the charge onto its own O
+- Amide N–H 17, amine 38: N shares with the C=O oxygen
+!draw CC(=O)[O-]{lp 2:2,3:3} <-> CC([O-])=O{lp 2:3,3:2} | 0:3>0:1-3 0:1-2>0:2
+- C–H too, if a C=O beside it takes the charge onto O: alkane 50, one C=O (acetone) 19, two (2,4-pentanedione) 9
+
+!draw CC(=O)[CH-]C(C)=O{lp 2:2,3:1,6:2} <-> CC([O-])=CC(C)=O{lp 2:3,6:2} <-> CC(=O)C=C(C)[O-]{lp 2:2,6:3} | 0:3>0:1-3 0:1-2>0:2
+
+## I: Is something pulling?
+- **Inductive effect**: electronegative atom pulls electrons through σ bonds → eases the charge
+- Adds up: each Cl makes the acid stronger. {CF3CH2OH} 12.4, ethanol 16
+- Fades beyond three bonds. Butanoic acid 4.82; Cl on C2 2.86, C3 4.06, C4 4.52
+
+!draw OC(=O)C{4.76} + OC(=O)CCl{2.86} + OC(=O)C(Cl)Cl{1.48} + OC(=O)C(Cl)(Cl)Cl{0.66}
+
+## O: Which orbital holds the pair?
+- s electrons are close to the nucleus → more s character holds the pair better: sp (50% s) > sp^2 > sp^3
+
+!draw C#C{25} + C=C{44} + CC{50}
+
+## What if the factors disagree?
+- Order of importance, not a law: alkyne C–H (25) beats {NH3} (38), orbital over atom → look for known pK_a
+- Water calms small anions by hydrogen bonds. Bulky *tert*-butoxide keeps water away → methanol 15.5, *tert*-butyl alcohol 18
+### Example: {HOCH2CH2CH2CO2H}, which H first?
+- C–H 50 (next to C=O 25), alcohol 16, acid 5 → acid. One equivalent of base takes only this one
+
+## Don't mix up
+- Compare conjugate bases, not acids: "O–H is polar" is true for ethanol *and* acetic acid, so explains nothing
+- F is most electronegative, yet HF is not the strongest HX: down a column size decides
+- Phenoxide charge reaches *ortho* and *para*, never *meta*
+
+!sum Look at the conjugate base: atom, resonance, induction, orbital. What calms its charge makes the acid stronger.
+
+# Energy: how far and how fast | Solomons 3.8–3.9 · ΔG°, K and the hill in between
+
+## How far does a reaction go?
+- **Free energy** G: products lower → ΔG° negative → products favored
+!copy **ΔG° = −2.303 RT log K**; at 25 °C: ΔG° = −1.36 kcal/mol × log K
+- R = gas constant, T in kelvin
+| ΔG° (kcal/mol) | Ratio at 25 °C |
+|---|---|
+| 0 | 1 : 1 |
+| −0.5 | 2.3 : 1 |
+| −1.0 | 5.4 : 1 |
+| **−1.36** | **10 : 1** |
+| −2.0 | 29 : 1 |
+| **−2.7** | **100 : 1** |
+| **−4.1** | **1000 : 1** |
+- Two shapes 1.7 kcal/mol apart: log K = 1.7/1.36 = 1.25 → 18 : 1 → 95%
+<svg xmlns="http://www.w3.org/2000/svg" width="290" height="150" viewBox="0 0 290 150" role="img" aria-label="Two shapes 1.7 kcal/mol apart: 1 molecule in the upper one for 18 in the lower one" font-size="14" fill="var(--ink)">
+<path d="M8 44L170 44" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M8 118L170 118" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M184 49L184 113" fill="none" stroke="var(--move)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M184 118L181.4 112L186.6 112Z" fill="var(--move)"/><path d="M184 44L186.6 50L181.4 50Z" fill="var(--move)"/>
+<text x="194" y="85" fill="var(--move)">1.7 kcal/mol</text>
+<circle cx="89" cy="36" r="4" fill="var(--plum)"/>
+<circle cx="17" cy="98" r="4" fill="var(--plum)"/>
+<circle cx="35" cy="98" r="4" fill="var(--plum)"/>
+<circle cx="53" cy="98" r="4" fill="var(--plum)"/>
+<circle cx="71" cy="98" r="4" fill="var(--plum)"/>
+<circle cx="89" cy="98" r="4" fill="var(--plum)"/>
+<circle cx="107" cy="98" r="4" fill="var(--plum)"/>
+<circle cx="125" cy="98" r="4" fill="var(--plum)"/>
+<circle cx="143" cy="98" r="4" fill="var(--plum)"/>
+<circle cx="161" cy="98" r="4" fill="var(--plum)"/>
+<circle cx="17" cy="110" r="4" fill="var(--plum)"/>
+<circle cx="35" cy="110" r="4" fill="var(--plum)"/>
+<circle cx="53" cy="110" r="4" fill="var(--plum)"/>
+<circle cx="71" cy="110" r="4" fill="var(--plum)"/>
+<circle cx="89" cy="110" r="4" fill="var(--plum)"/>
+<circle cx="107" cy="110" r="4" fill="var(--plum)"/>
+<circle cx="125" cy="110" r="4" fill="var(--plum)"/>
+<circle cx="143" cy="110" r="4" fill="var(--plum)"/>
+<circle cx="161" cy="110" r="4" fill="var(--plum)"/>
+<text x="89" y="18" text-anchor="middle">Worse shape: 5%</text>
+<text x="89" y="138" text-anchor="middle">Better shape: 95%</text>
+</svg>
+
+## How do I get ΔG° from pK_a?
+!eq ΔG° = −1.36 × ΔpK_a (25 °C, kcal/mol)
+- Right acid minus left. Acetic acid + ammonia ({NH4+}): 9.24 − 4.76 = 4.48 → K ≈ 30,000, ΔG° = −6.1 kcal/mol
+
+## What is ΔG° made of?
+!eq ΔG° = ΔH° − TΔS°
+- **Enthalpy** ΔH°: stronger bonds in products → heat released → negative
+- **Entropy** ΔS°: more freedom, such as one molecule becoming two → positive. Counts more when hot
+
+## How fast does it go?
+- **Transition state** ‡: top of the hill, old bonds half broken, new half formed. Lives < 10^{−12} s
+- **Free energy of activation** ΔG^‡: hill height → speed
+- **Catalyst**: a path with a lower hill (dashed). ΔG° stays
+- ΔG° = −20 kcal/mol, yet no reaction: high hill → heat or catalyst
+!draw energy 0:Reactants 18:TS -6:Products 0>1:ΔG^‡ 0>2:ΔG° / 0 5 -6
+
+## Don't mix up
+- Negative ΔG° = favored, not fast
+- 1.36 only at 25 °C. Otherwise 2.303 RT = 0.00458 × T
+- No catalyst makes an unfavorable reaction favorable
+
+!sum ΔG° says how far, ΔG^‡ how fast.
+
+# A first full mechanism, and the role of the solvent | Solomons 3.12–3.15 · Putting it together
+
+## What does protonation change?
+- A strong enough acid protonates any lone pair: alcohols, ethers, C=O
+- Bad leaving group → good one: {HO−} (strong base) never leaves by itself, but {–OH2+} leaves as water
+- C=O becomes more electrophilic: second form has a full + on C
+
+!draw CC(C)=O{lp 3:2} + [H+] -> CC(C)=[OH+]{lp 3:1} <-> C[C+](C)O{lp 3:2} | 0:3>1:0
+
+- Neutral bases: amines ({RNH3+} 10.6). Amide: not, N lone pair is tied up in resonance
+- Strong acid protonates an amide on *O*: + shared by O, C, N. On N the resonance would be lost
+
+## How does ROH become RCl?
+- *tert*-Butyl alcohol + concentrated HCl → *tert*-butyl chloride, within minutes
+1. Proton transfer: OH becomes a good leaving group. Fast
+2. Water leaves with both electrons: heterolysis → carbocation, only six electrons. Slow
+3. {Cl−} attacks: Lewis base + Lewis acid. Fast
+- Same pattern in {SN1}, alkenes from alcohols, water + alkene (Chapters 6–8)
+
+!draw CC(C)(C)O{lp 4:2} + [H]Cl{lp 1:3} ->{fast} CC(C)(C)[OH2+]{lp 4:1} + [Cl-]{lp 0:4} | 0:4>1:0 1:0-1>1:1
+!draw CC(C)(C)[OH2+]{lp 4:1} ->{slow} C[C+](C)C + O{lp 0:2} | 0:1-4>0:4
+!draw C[C+](C)C + [Cl-]{lp 0:4} ->{fast} CC(C)(C)Cl{lp 4:3} | 1:0>0:1
+
+## Which step sets the speed?
+- **Intermediate** = valley: real molecule with full bonds, short-lived. Peak = transition state
+- **Rate-determining step** = step with the highest peak: step 2 (TS2)
+- Step 1 ten times faster → overall speed hardly changes
+
+!draw energy 0:(CH3)3COH 6:TS1 -1:(CH3)3COH2^+ 21:TS2 12:(CH3)3C^+ 15:TS3 -6:(CH3)3CCl {Step 1, step 2 (slow), step 3}
+
+## Which solvent for a strong base?
+- **Leveling effect**: no base stronger than the solvent's conjugate base survives. {NH2−} in water → {NH3} + {HO−}
+- So take a solvent that is a *weaker acid* than the base's conjugate acid
+!copy
+| Base | Solvent | Why |
+|---|---|---|
+| {CH3CH2O−} | Ethanol | Its own conjugate acid |
+| NaH | THF (tetrahydrofuran, an ether) | No acidic H |
+| {NH2−} | Liquid ammonia | Its own conjugate acid (38) |
+| RLi | Hexane, ether, THF | Only C–H (50) |
+### Example: D on the end of propyne
+- D = H with one more neutron: reacts like H, but can be traced
+- Base takes only the alkyne H (25), {D2O} gives D. {CH3} stays
+
+!draw CC#C ->{1. NaNH2 / 2. D2O} CC#C[2H]
+
+## What does the solvent do to anions?
+- **Protic**: has O–H or N–H (water, alcohols, acetic acid) → hydrogen bonds wrap and calm the anion
+- **Polar aprotic**: polar, no such bond → holds the metal cation, leaves the anion "naked", reactive
+- DMSO = dimethyl sulfoxide, DMF = dimethylformamide
+
+!draw CC(C)=O{Acetone} + CS(C)=O{DMSO} + CN(C)C=O{DMF} + CC#N{Acetonitrile}
+
+## Don't mix up
+- *tert*-Butyl alcohol + NaCl: nothing. No acid → {HO−} would have to leave
+- Carbocation = intermediate, not transition state
+- Mechanism in acid: {H3O+} or ROH, never {RO−}
+- 1-Butyne + NaH in ethanol fails: NaH takes the H of ethanol (16), ethoxide is too weak. Use THF, or {NaNH2} in liquid ammonia
+
+!sum Protonate, leave, attack: the highest peak sets the speed, and the solvent limits the base.
+</script></main></div>
+</body>
+</html>

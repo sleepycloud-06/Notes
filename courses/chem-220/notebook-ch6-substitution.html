@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en" data-seal="化">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chem 220, Chapter 6: Nucleophilic Substitution (notebook)</title>
+<script src="../../assets/theme.js"></script>
+<link rel="stylesheet" href="../../assets/note.css">
+<script src="../../assets/note.js" defer></script>
+</head>
+<body>
+<div class="shell"><main><script type="text/note">
+---
+title: Nucleophilic Substitution
+kicker: Chem 220 · Notebook · Chapter 6
+lead: One group leaves a carbon, another takes its place. S_N2 does it in one step from behind, S_N1 through a flat cation. The carbon mostly decides which.
+---
+
+# The three players | Solomons 6.1–6.4 · Nucleophile, substrate, leaving group
+
+## Who does what in a substitution?
+- **Nucleophile** (Nu): brings the pair for the new bond
+- **Substrate** (R–LG): holds the carbon under attack
+- **Leaving group** (LG): departs with the pair of the old bond
+- Together: **nucleophilic substitution**
+!draw CC[O-]{Nucleophile; lp 2:3} + CI{Substrate; lp 1:3} -> CCOC + [I-]{Leaving group; lp 0:4} | 0:2>1:0 1:0-1>1:1
+
+## Why do fluorides hardly react?
+- **Alkyl halide**: halogen pulls electrons → C is δ^+ → attracts nucleophiles
+- Down the group the bond gets longer and weaker
+- C–F is most polar but too strong, C–I barely polar but breaks easily → bond *strength* wins
+| Bond | Å | kcal/mol |
+|---|---|---|
+| C–F | 1.39 | 113 |
+| C–Cl | 1.78 | 84 |
+| C–Br | 1.93 | 70 |
+| C–I | 2.14 | 57 |
+
+## Which halides never take part?
+- Alkyl halides are sorted by the carbon that holds the halogen: 1°, 2°, 3°
+- Halogen directly on C=C (vinylic) or on a benzene ring (aryl): neither S_N2 nor S_N1
+- Why: bond to sp^2 C shorter and stronger; π electrons repel Nu; {C^+} there very unstable
+- *Allylic* (halogen one carbon further) is among the fastest
+
+!draw CCBr{1°} + CC(C)Br{2°} + CC(C)(C)Br{3°} + C=CBr{Vinylic} + Brc1ccccc1{Aryl}
+
+## Nucleophile or base?
+- Same lone pair (Lewis base), two jobs: attacks *carbon* = nucleophile, takes a *proton* = base
+- Anion ({HO−}, {I−}, {CN−}) or neutral ({H2O}, {NH3}). Neutral → product is first positive, then quickly loses {H+}
+
+## What makes a good leaving group?
+- It must live with an extra pair → **weak base**, conjugate base of a strong acid
+!copy
+| Quality | Leaving group | pK_a of conjugate acid |
+|---|---|---|
+| Excellent | {I−}, {Br−}, sulfonates (tosylate) | −10, −9, below 0 |
+| Good | {Cl−}, {H2O} | −7, −1.7 |
+| Very poor | {F−} | 3.2 |
+| Practically never | {HO−}, {RO−}, {NH2−} | 15.7, 16, 38 |
+- So an alcohol needs help: add acid → leaves as {H2O}; or make a sulfonate
+- {CF3SO3−}: one of the best, three F and two S=O spread its charge
+!draw CCO ->{acid} CC[OH2+] // Leaves as H_2O
+!draw CCO -> CC[OTs] // Tosylate: leaves well
+
+## Don't mix up
+- Faster is the *weaker* bond, not the more polar one: RI > RBr > RCl >> RF
+- Vinyl bromide is no ordinary alkyl bromide: Br on sp^2 C, nearly inert here
+- {HO−} leaving in your mechanism? Stop, protonate first
+
+!sum A lone pair attacks a δ^+ carbon that is sp^3; the weaker the base that leaves, the better.
+
+# S_N2: one step, from behind | Solomons 6.5–6.8 · Attack and departure at the same moment
+
+## What does the rate tell?
+!copy Rate = k [{CH3Br}] [{HO−}]
+- Double either one → twice as fast. Double both → four times
+- So both are in the slowest step → simplest: only *one* step
+- **S_N2** = substitution, nucleophilic, 2 molecules in the slow step
+!draw energy 0:HO^−~+~RBr 20:TS -9:ROH~+~Br^− 0>1:ΔG^‡
+
+## How do the electrons move?
+- Two arrows at once: lone pair → back of C, C–LG bond → LG
+- Why from behind:
+  - In front, LG is in the way and its electrons repel Nu
+  - Electrons must enter the antibonding orbital of C–LG; its big lobe points out of the back
+
+!draw [OH-]{lp 0:3} + CC[C@H](C)Br{(S)-2-Bromobutane; lp 4:3; flip x} -> CC[C@@H](C)O{(R)-2-Butanol} + [Br-]{lp 0:4} | 0:0>1:2 1:2-4>1:4
+
+## What happens to the shape?
+- Transition state (TS): five groups on C, three flat, Nu and LG partly bonded. A hilltop, cannot be isolated
+- Three groups flip like an umbrella → **inversion of configuration**, in every S_N2
+<svg xmlns="http://www.w3.org/2000/svg" width="370" height="122" viewBox="0 0 370 122" role="img" aria-label="Three stages of an SN2 reaction: the three groups on carbon first lean toward the nucleophile, then stand flat, then lean to the other side" font-size="14" fill="var(--ink)">
+<text x="14" y="56" fill="var(--move)" text-anchor="middle">Nu:<tspan dy="-0.50em" font-size="75%">−</tspan></text>
+<path d="M30 52L43 52" fill="none" stroke="var(--arrow)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 52L42 55.4L42 48.6Z" fill="var(--arrow)"/>
+<path d="M71 44.6L63 25" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="60" y="21.6" text-anchor="middle"><tspan font-style="italic">a</tspan></text>
+<path d="M68.3 57.7L51.5 69.5L56.5 74.5Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="48.3" y="81.7" text-anchor="middle"><tspan font-style="italic">b</tspan></text>
+<path d="M72 59.8L73.6 60" fill="none" stroke="var(--ink)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M70.9 63.5L73.6 63.9" fill="none" stroke="var(--ink)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M69.8 67.3L73.6 67.8" fill="none" stroke="var(--ink)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M68.7 71L73.5 71.7" fill="none" stroke="var(--ink)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M67.6 74.7L73.5 75.6" fill="none" stroke="var(--ink)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M66.5 78.5L73.5 79.5" fill="none" stroke="var(--ink)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="68.8" y="90.9" text-anchor="middle"><tspan font-style="italic">c</tspan></text>
+<text x="74" y="56" text-anchor="middle">C</text>
+<path d="M82 52L100 52" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="111" y="56" text-anchor="middle">LG</text>
+<path d="M126 52L137 52" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M144 52L136 55.4L136 48.6Z" fill="var(--move)"/>
+<text x="158" y="56" fill="var(--move)" text-anchor="middle">Nu</text>
+<path d="M168 52L184 52" fill="none" stroke="var(--move)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M193 44L193 23" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="193" y="19" text-anchor="middle"><tspan font-style="italic">a</tspan></text>
+<path d="M190 59.4L179.8 75.7L186.2 78.3Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="180" y="88.4" text-anchor="middle"><tspan font-style="italic">b</tspan></text>
+<path d="M195.2 59.7L196.7 59.1" fill="none" stroke="var(--ink)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M196.1 63.4L198.6 62.4" fill="none" stroke="var(--ink)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M197 67.2L200.5 65.8" fill="none" stroke="var(--ink)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M197.9 70.9L202.4 69.1" fill="none" stroke="var(--ink)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M198.8 74.6L204.3 72.4" fill="none" stroke="var(--ink)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M199.8 78.3L206.2 75.7" fill="none" stroke="var(--ink)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="206" y="88.4" text-anchor="middle"><tspan font-style="italic">c</tspan></text>
+<text x="193" y="56" text-anchor="middle">C</text>
+<path d="M202 52L218 52" fill="none" stroke="var(--move)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="228" y="56" text-anchor="middle">LG</text>
+<text x="158" y="42" fill="var(--move)" text-anchor="middle" font-size="10">δ<tspan dy="-0.50em" font-size="75%">−</tspan></text>
+<text x="229" y="42" fill="var(--move)" text-anchor="middle" font-size="10">δ<tspan dy="-0.50em" font-size="75%">−</tspan></text>
+<path d="M244 52L255 52" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M262 52L254 55.4L254 48.6Z" fill="var(--move)"/>
+<text x="280" y="56" fill="var(--move)" text-anchor="middle">Nu</text>
+<path d="M290 52L306 52" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M318 44.6L326 25" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="329" y="21.6" text-anchor="middle"><tspan font-style="italic">a</tspan></text>
+<path d="M320.7 57.7L332.5 74.5L337.5 69.5Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="340.7" y="81.7" text-anchor="middle"><tspan font-style="italic">b</tspan></text>
+<path d="M315.4 60L317 59.8" fill="none" stroke="var(--ink)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M315.4 63.9L318.1 63.5" fill="none" stroke="var(--ink)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M315.4 67.8L319.2 67.3" fill="none" stroke="var(--ink)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M315.5 71.7L320.3 71" fill="none" stroke="var(--ink)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M315.5 75.6L321.4 74.7" fill="none" stroke="var(--ink)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M315.5 79.5L322.5 78.5" fill="none" stroke="var(--ink)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="320.2" y="90.9" text-anchor="middle"><tspan font-style="italic">c</tspan></text>
+<text x="315" y="56" text-anchor="middle">C</text>
+<text x="358" y="56" text-anchor="middle">:LG<tspan dy="-0.50em" font-size="75%">−</tspan></text>
+<text x="74" y="116" fill="var(--muted)" text-anchor="middle" font-size="11">Lean left</text>
+<text x="193" y="116" fill="var(--muted)" text-anchor="middle" font-size="11">Flat: transition state</text>
+<text x="315" y="116" fill="var(--muted)" text-anchor="middle" font-size="11">Lean right</text>
+</svg>
+
+- On a ring: new group on the opposite face → *trans* gives *cis*
+- (*S*)-2-Bromooctane + NaI in acetone: shape inverts, I takes the top rank of Br, other ranks unchanged → *R*
+
+!draw C[C@H]1CC[C@H](Br)CC1{Trans} ->{NaCN | DMF} C[C@H]1CC[C@@H](C#N)CC1{Cis}
+
+## How much does crowding cost?
+- **Steric hindrance**: groups block the way to the back. Relative speeds:
+
+!draw CBr{Methyl: 30} + CCBr{1°: 1} + CC(C)Br{2°: 0.03} + CC(C)(C)CBr{Neopentyl: 0.00001} + CC(C)(C)Br{3°: about 0}
+
+- Neopentyl is 1°, but the bulky neighbor blocks almost as well as 3°. One branch next door already slows
+
+## Don't mix up
+- 3° + S_N2: arrows look fine, but the back is closed
+- The *shape* inverts. *R* or *S* must be worked out again from the ranks
+- Configuration kept in pure S_N2? Two S_N2 in a row, often first an atom of the molecule itself
+- No cation, no second step
+
+!sum One step from behind: rate counts both molecules, shape inverts, crowded carbon is slow or closed.
+
+# S_N1: leave first, ask later | Solomons 6.9–6.12 · The way of the tertiary halides
+
+## Why does more nucleophile not help?
+!copy Rate = k [{(CH3)3CCl}]
+- 3° cannot do S_N2, yet reacts readily with water. Adding {HO−} changes nothing → Nu is not in the slow step
+- **S_N1**: only 1 molecule in the slow step
+- Everything has to wait for step 1
+
+!draw energy 0:(CH3)3CCl 22:TS1 13:(CH3)3C^+ 17:TS2 3:ROH2^+ 6:TS3 -5:ROH {The first hill is by far the highest}
+
+## What are the three steps?
+1. C–Cl breaks by itself, {Cl−} takes both electrons → carbocation. Costs much energy: slow
+2. Cation grabs the first lone pair it meets: the solvent. Fast
+3. O now carries the + charge: another water removes the extra {H+}. Fast
+!draw CC(C)(C)Cl{lp 4:3} ->{slow} C[C+](C)C + [Cl-]{lp 0:4} | 0:1-4>0:4 // Step 1
+!draw C[C+](C)C + O{lp 0:2} ->{fast} CC(C)(C)[OH2+]{lp 4:1} | 1:0>0:1 // Step 2
+!draw CC(C)(C)[OH+][H]{lp 4:1; flip x} + O{lp 0:2} ->{fast} CC(C)(C)O{lp 4:2} + [OH3+]{lp 0:1} | 1:0>0:5 0:4-5>0:4 // Step 3
+- **Solvolysis**: solvent is the nucleophile. Water → alcohol, methanol → methyl ether, a mixture → both
+
+## Which cations are stable?
+!copy 3° > 2° > 1° > methyl
+- **Hyperconjugation**: electrons of C–H and C–C next door lean into the empty p orbital
+- Resonance helps more: allylic or benzylic is one class better: 1° ≈ 2°, 2° ≈ 3°
+- Lone pair next door helps most, completes the octet: {CH3O^+=CH2}
+<svg xmlns="http://www.w3.org/2000/svg" width="230" height="132" viewBox="0 0 230 132" role="img" aria-label="A flat carbocation with an empty p orbital; the electrons of a C-H bond next door lean into it" font-size="14" fill="var(--ink)">
+<path d="M128 53 C104 30 112 10 128 10 C144 10 152 30 128 53Z" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M128 71 C104 94 112 112 128 112 C144 112 152 94 128 71Z" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M66 62L121 62" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M142 58L170 46" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M142 66L170 80" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="128" y="66" text-anchor="middle" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">C<tspan dy="-0.50em" font-size="75%">+</tspan></text>
+<text x="58" y="66" text-anchor="middle">C</text>
+<path d="M59 53L72 26" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="76" y="20" text-anchor="middle">H</text>
+<path d="M70 40 Q88 28 107 38" fill="none" stroke="var(--arrow)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M107 38L100 39" fill="none" stroke="var(--arrow)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M107 38L102 32" fill="none" stroke="var(--arrow)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="154" y="20" fill="var(--move)" font-size="11">Empty p orbital</text>
+<text x="8" y="128" fill="var(--muted)" font-size="11">C–H electrons lean over</text>
+</svg>
+
+!draw C=C[CH2+] <-> [CH2+]C=C | 0:0-1>0:1-2 // Allylic
+!draw [CH2+]c1ccccc1 <-> C=C1C=CC=C[CH+]1 <-> C=C1C=C[CH+]C=C1 <-> C=C1[CH+]C=CC=C1 // Benzylic
+
+## Why does a stable cation form *faster*?
+- **Hammond postulate**: transition state resembles the neighbor closest in energy
+- Step 1 is steeply uphill → hilltop resembles the cation → lower cation, lower hill
+- Cyclopropyl: 2°, but hardly S_N1. Cation wants 120°, ring holds 60° → strain
+
+## What happens to the shape?
+- Flat cation, attack from both faces → both enantiomers: **racemization**, rotation falls to almost 0
+- Inverted often slightly ahead: departing {Br−} shields the front for a moment
+
+!draw CCC[C@](C)(CC)Br{(S)} ->{CH3OH} CCC[C@@](C)(CC)OC{Inverted} + CCC[C@](C)(CC)OC{Retained}
+
+- **1,2-Shift**: H or carbon group next door moves over if that makes a *more stable* cation → Nu ends on another C
+
+## Don't mix up
+- A better Nu decides *which product*, not how fast
+- One enantiomer drawn = half the answer
+- Methyl or plain 1° cation in your mechanism → look for another path
+
+!sum The halide ionizes slowly and alone; the flat cation then takes the first nucleophile it meets, from both faces.
+
+# What decides the speed | Solomons 6.13 · Four dials you can turn
+
+## Which carbon for which mechanism?
+- S_N2 needs *space* behind C, S_N1 needs *support* for {C^+} → more carbon groups flip the preference
+- 2°: Nu, solvent, LG decide
+!copy
+| Substrate | S_N2 | S_N1 |
+|---|---|---|
+| Methyl | Fastest | Never |
+| 1° | Fast | Never, unless allylic or benzylic |
+| 2° | Slow but possible | Slow but possible |
+| 3° | Never | Fast |
+| Allylic, benzylic | Very fast | Very fast |
+| Vinylic, aryl | Never | Never |
+
+## Which nucleophile is stronger?
+- Matters only for S_N2: in S_N1 it comes after the slow step
+1. Anion beats its conjugate acid: {HO−} > {H2O}
+2. Same atom → stronger base: {RO−} > {HO−} > {RCO2−} > ROH > {H2O}
+3. Down a column, in water or alcohols → larger: {I−} > {Br−} > {Cl−} > {F−}, {HS−} > {HO−}. Looser electrons, smaller solvent shell
+!copy In water or alcohol: {HS−}, {CN−}, {I−} > {HO−} > {Br−} > {Cl−} > ROH
+- Bulky *tert*-butoxide: strong base, cannot reach the back of C → takes protons
+
+## What does the solvent do?
+- **Protic** (water, alcohols, acetic acid): H-bonds wrap the anion
+  - Bad for S_N2: Nu must shed its shell first
+  - S_N1 needs it: H-bonds help LG leave, lone pairs support {C^+}
+- **Polar aprotic**: acetone, DMSO (dimethyl sulfoxide), DMF (dimethylformamide), acetonitrile. O or N holds the metal cation, no H for the anion
+  - Nu stays "naked" → S_N2 up to 10^6 times faster
+<svg xmlns="http://www.w3.org/2000/svg" width="350" height="144" viewBox="0 0 350 144" role="img" aria-label="In a protic solvent hydrogen bonds surround the nucleophile; in an aprotic solvent the metal cation is held and the nucleophile is free" font-size="14" fill="var(--ink)">
+<path d="M94 62L107 62" fill="none" stroke="var(--arrow)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="114" y="66" text-anchor="middle">H</text>
+<path d="M121 62L129 62" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="140" y="66" text-anchor="middle">OR</text>
+<path d="M70 62L57 62" fill="none" stroke="var(--arrow)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="50" y="66" text-anchor="middle">H</text>
+<path d="M43 62L35 62" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="24" y="66" text-anchor="middle">RO</text>
+<path d="M82 50.6L82 38.2" fill="none" stroke="var(--arrow)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="82" y="35.6" text-anchor="middle">H</text>
+<path d="M82 26.9L82 19.2" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="82" y="16.6" text-anchor="middle">OR</text>
+<path d="M82 73.4L82 85.8" fill="none" stroke="var(--arrow)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="82" y="96.4" text-anchor="middle">H</text>
+<path d="M82 97.2L82 104.8" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="82" y="115.4" text-anchor="middle">OR</text>
+<text x="82" y="66" fill="var(--move)" text-anchor="middle">Nu<tspan dy="-0.50em" font-size="75%">−</tspan></text>
+<path d="M172 8L172 116" fill="none" stroke="var(--muted)" stroke-width="1" stroke-dasharray="3 3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="235" y="66" text-anchor="middle">Na<tspan dy="-0.50em" font-size="75%">+</tspan></text>
+<path d="M251 62L260 62" fill="none" stroke="var(--arrow)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="268" y="66" text-anchor="middle">O</text>
+<path d="M219 62L210 62" fill="none" stroke="var(--arrow)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="202" y="66" text-anchor="middle">O</text>
+<path d="M235 50L235 40" fill="none" stroke="var(--arrow)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="235" y="35" text-anchor="middle">O</text>
+<path d="M235 74L235 84" fill="none" stroke="var(--arrow)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="235" y="97" text-anchor="middle">O</text>
+<text x="318" y="66" fill="var(--move)" text-anchor="middle">Nu<tspan dy="-0.50em" font-size="75%">−</tspan></text>
+<text x="82" y="138" fill="var(--muted)" text-anchor="middle" font-size="11">Protic: Nu<tspan dy="-0.50em" font-size="75%">−</tspan><tspan dy="0.38em"> in a shell</tspan></text>
+<text x="262" y="138" fill="var(--muted)" text-anchor="middle" font-size="11">Aprotic: Nu<tspan dy="-0.50em" font-size="75%">−</tspan><tspan dy="0.38em"> is free</tspan></text>
+</svg>
+
+### Example: (*R*)-2-Bromooctane (2°) in two solvents
+- In DMSO: almost all inverted → S_N2. In methanol: partly racemized → some S_N1
+
+## Reaction too slow?
+- Try a better LG first: {I−} > {Br−} > {Cl−} >> {F−}. Helps both, C–LG breaks in both slow steps
+- Push 2° toward S_N2: strong Nu but weak base, aprotic, {I−} or tosylate as LG, keep cool (heat → elimination)
+
+## S_N2 and S_N1 side by side?
+| | S_N2 | S_N1 |
+|---|---|---|
+| Steps | One | Two or three |
+| Rate | k [RX][Nu] | k [RX] |
+| Nucleophile | Must be strong | Weak is fine |
+| Solvent | Polar aprotic | Polar protic |
+| Shape | Inversion | Racemization |
+| Rearrangement | Never | Possible |
+
+## Don't mix up
+- Basicity: how a proton equilibrium ends. Nucleophilicity: how *fast* C is attacked
+- Halides in water or alcohol: {I−} weakest base, best Nu
+- "Polar" is not enough: ask for O–H or N–H
+- DMSO has H, but on C → aprotic
+
+!sum S_N2: open carbon, strong slim nucleophile, aprotic. S_N1: stable cation, protic.
+
+# S_N1 or S_N2, and what it is good for | Solomons 6.13–6.14 · From prediction to synthesis
+
+## How do I decide?
+1. Carbon: methyl, 1° → S_N2. 3° → S_N1. Vinylic, aryl → nothing. 2°, allylic, benzylic → go on
+2. Nucleophile: strong (anion, or S or I) → S_N2. Weak, neutral → S_N1
+3. Solvent: polar aprotic → S_N2. Protic → S_N1
+4. Shape: S_N2 inverts. S_N1 gives both, check for a 1,2-shift
+- Strong *base* ({HO−}, {RO−}): elimination competes, with 3° it wins
+### Example: Three decisions
+- 1-Chlorohexane + NaI, acetone: 1° → S_N2. NaCl falls out (insoluble) → pulls forward
+- 3-Iodo-3-methylpentane, warm ethanol: 3°, weak Nu → S_N1, ethyl ether + some alkene
+- (*S*)-2-Chloro-1-phenylpropane + KCN, cold acetone: 2°, strong Nu, modest base → mostly S_N2, inverted
+
+## What can I make by S_N2?
+!copy
+| Nucleophile | Product | From R–X |
+|---|---|---|
+| {HO−}, {R′O−} | Alcohol, ether | Methyl, 1° |
+| {R′C≡C−} | Longer alkyne | Methyl, 1° |
+| {HS−}, {R′S−} | Thiol, thioether | Methyl, 1°, 2° |
+| {CN−}, {N3−} | Nitrile, azide | Methyl, 1°, 2° |
+| {R′CO2−} | Ester | Methyl, 1°, 2° |
+| {I−} in acetone | Iodide | Methyl, 1°, 2° |
+- {HO−}, {RO−}, alkynide: strong bases → with 2° mostly take a proton
+- New C–C bond: {CN−} adds one carbon, alkynide a chain
+
+!draw [C-]#N{lp 0:1,1:1; flip x} + CCCBr{lp 3:3; flip x} -> CCCC#N{new 2-3} + [Br-]{lp 0:4} | 0:0>1:2 1:2-3>1:3
+
+## How does a chain close to a ring?
+- Nu and LG in one molecule → internal S_N2
+- 5-ring (THF, tetrahydrofuran) and 6-ring easiest: little strain, ends meet often
+- 3-ring too: strained, but ends always near
+- 5-Bromo-1-pentanol + NaH → alkoxide (+ {H2}) → 6-ring, tetrahydropyran
+
+!draw [O-]CCCCBr{lp 0:3,5:3} -> C1CCOC1{THF; lp 3:2} + [Br-]{lp 0:4} | 0:0>0:4 0:4-5>0:5
+!draw [O-]CCBr{lp 0:3,3:3} -> C1CO1{Ethylene oxide; lp 2:2} + [Br-]{lp 0:4} | 0:0>0:2 0:2-3>0:3
+
+## Which half of an ether is the halide?
+- Leaving group on the less hindered side
+- {CH3O−} + *tert*-butyl bromide → elimination. Isopropyl methyl ether: isopropoxide + {CH3I}
+- {CH3CH2CH2OCH3}: both ways work, neither halide hindered
+!draw CC(C)(C)[O-]{lp 4:3} + CI{lp 1:3} -> CC(C)(C)OC + [I-]{lp 0:4} | 0:4>1:0 1:0-1>1:1
+
+## Don't mix up
+- 3° halide + NaCN: no nitrile, mostly alkene
+- Alkynide (conjugate acid: pK_a 25) + 2° halide: elimination
+- Cyanide attacks with C, not with N
+
+!sum Carbon first, then nucleophile, then solvent. S_N2 makes a dozen families.
+</script></main></div>
+</body>
+</html>

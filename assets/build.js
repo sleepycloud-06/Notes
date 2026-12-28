@@ -10,9 +10,10 @@ window.noteBuild = (root) => {
      for the index, for screen readers and to be renamed. Words of its own beside it, such as "the five numbers to know by heart", become
      the title. The ones below say nothing more, and are left out. A number stays, because other cards refer to it. */
   const PLAIN = /^(in your notebook|review notes)$/i, SAID = /(^| · )(drawings first, then the why|what to write down by hand|the lecture in short|the steps|the record of this lab|the rules behind these questions)$/i;
-  /** `said`: the Chinese of the note, by its English (see bilingual.js). What decides how the page is built is always the English. */
+  /** `said`: the Chinese of the note, by its English (see bilingual.js). What decides how the page is built is always the English.
+      The Chinese of a word that all notes share, such as Example, may stand only in zh.js, with a # in front. */
   function compose(source, here, said) {
-    const times = {}, tr = (s) => said?.get(s) ?? s, put = (s) => inline(tr(s));
+    const times = {}, tr = (s) => said?.get(s) ?? (said && window.CHINESE?.[`# ${s}`]) ?? s, put = (s) => inline(tr(s));
     const note = here.replace('/notebook-', '/'), book = note !== here; // a page of the notebook: each section is a sheet, with a question in the margin beside every card
     /** A heading the reader can rename. The rest of the page finds it by its original text. `shown` is what stands there instead. */
     const heading = (tag, className, src, key, shown = src) => {

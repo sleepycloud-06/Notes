@@ -65,7 +65,7 @@ Substrate :: δ^+ carbon; note 1°, 2°, 3°, allylic, benzylic
 Leaving group :: Takes the pair; the weaker the base, the better
 ### Leaving groups
 Good :: {I−} > {Br−} > {Cl−}; tosylate; {H2O} from protonated OH
-Never :: {F−}, {HO−}, {RO−}, {NH2−}
+Never :: {HO−}, {RO−}, {NH2−}; {F−} hardly ever
 No reaction :: Halogen on C=C or on a benzene ring
 
 ## [practice] Check yourself | Try first, then open the answer

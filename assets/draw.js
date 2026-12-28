@@ -524,8 +524,9 @@ if (!window.bring && performance.now() > 1e4) location.reload(); // a tab from b
       if (m.like?.mirror && !given) lay(mol, m.like);
     }
     let x = 0;
+    const reacts = curved.length || parts.some((p) => p.sign && p.sign !== '+'); // without any arrow the line is a list of structures, and a plus would say that they react
     for (const m of parts) {
-      if (m.sign === '+') { row.push({ kind: '+', x: x + 5 }); x += 10 + GAP; continue; }
+      if (m.sign === '+') { if (reacts) row.push({ kind: '+', x: x + 5 }); x += 10 + GAP; continue; }
       if (m.sign) {
         const [above, below] = [0, 1].map((k) => (m.inner.split(/\s*\|\s*/)[k] ?? '').split(/\s+\/\s+/).map((s) => s.trim()).filter(Boolean));
         const length = max(48, ...[...above, ...below].map((s) => wide(s) + 16));

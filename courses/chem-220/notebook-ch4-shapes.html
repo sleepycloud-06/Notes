@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en" data-seal="化">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chem 220, Chapter 4: Names and Shapes of Alkanes (notebook)</title>
+<script src="../../assets/theme.js"></script>
+<link rel="stylesheet" href="../../assets/note.css">
+<script src="../../assets/note.js" defer></script>
+</head>
+<body>
+<div class="shell"><main><script type="text/note">
+---
+title: Names and Shapes of Alkanes
+kicker: Chem 220 · Notebook · Chapter 4
+lead: A name tells a stranger how to draw the molecule. A shape has a price: add up the eclipsed, gauche and diaxial contacts, and every 1.36 kcal/mol is a factor of 10 at 25 °C.
+---
+
+# Naming molecules | Solomons 4.3–4.6 · A name is a set of drawing instructions
+
+## What must a name tell?
+- How long is the main chain (**parent**), what hangs on it, and where?
+!copy 1 Methane, 2 Ethane, 3 Propane, 4 Butane, 5 Pentane, 6 Hexane, 7 Heptane, 8 Octane, 9 Nonane, 10 Decane
+- Branch: same stem + **-yl**. {CH3–} methyl, {CH3CH2–} ethyl
+
+## How do I name an alkane?
+1. Longest chain, even around corners. Two equally long: the one with more branches
+2. Number from the end that reaches a branch first. A tie: the first difference decides (2,2,4 beats 2,4,4)
+3. Each branch gets a number. Same branch twice or more: di-, tri-, tetra-, as in 2,2-dimethyl
+4. Alphabetical order. Ignore di, tri, *sec*, *tert*, but not "iso"
+### Example: Seven carbons, two branches
+- Branch at C2 from the right, C4 from the left → right. Ethyl before methyl: **4-ethyl-2-methylheptane**
+
+!draw CCCC(CC)CC(C)C{tag 0:7,1:6,2:5,3:4,6:3,7:2,8:1}
+
+## Which branches have their own names?
+
+!draw CC(C)Br{Isopropyl} + CC(C)CBr{Isobutyl} + CCC(C)Br{sec-Butyl} + CC(C)(C)Br{tert-Butyl} + CC(C)(C)CBr{Neopentyl}
+
+- Drawn on Br. Look at the carbon that is attached: *sec*-butyl 2°, *tert*-butyl 3°, isobutyl {CH2} (it branches one carbon later)
+
+## What does a functional group change?
+- It gives the ending and gets the lowest number. The parent must contain it, even if another chain is longer
+- Several groups: the highest is the ending, the others are prefixes
+!copy Acid (-oic acid) > ester (-oate) > amide (-amide) > nitrile > aldehyde (-al) > ketone (-one) > alcohol (-ol) > amine > alkene (-ene), alkyne (-yne)
+- Halogens: always prefixes (fluoro-, chloro-, bromo-, iodo-)
+- C=C: number of its first carbon. 3-Buten-1-ol = but-3-en-1-ol. Fixed shape: *cis*-2-butene (chain parts on the same side)
+- Ring: cyclo-. The OH sits on C1, a C=C runs from C1 to C2; then number toward the branch
+
+!draw C=CC(C)CO{2-Methyl-3-buten-1-ol; tag 0:4,1:3,2:2,4:1} + CC1CCC(O)CC1{4-Methylcyclohexanol} + CC1=CCCCC1{1-Methylcyclohexene}
+
+## Don't mix up
+- Drawn straight is not always longest
+- Dimethyl stands under M, not D
+- With an OH: first the OH low, then the branches
+- "3-Isopropylhexane" is wrong: another chain of six has two branches → **3-ethyl-2-methylhexane**
+
+!sum Find the group, the longest chain with it, the lowest numbers, then list the branches by the alphabet.
+
+# Rotation around single bonds | Solomons 4.8–4.9 · One molecule, many shapes
+
+## What is a conformation?
+- σ overlap is the same at every angle → the bond turns, billions of times per second
+- **Conformations**: the shapes on the way. Not isomers, cannot be separated
+
+## What does a Newman projection show?
+- View straight along one bond. Front carbon = the point, back carbon = the circle
+- **Staggered**: bonds in the gaps, low. **Eclipsed**: bonds behind each other (drawn slightly turned), high
+- **Torsional strain**: electrons of eclipsed bonds repel. Ethane: about 3 kcal/mol, 1 for each H/H pair. Small hill → crossed constantly at room temperature
+!draw newman front=H,H,H back=H,H,H turn=60 // Staggered
+!draw newman front=H,H,H back=H,H,H turn=0 // Eclipsed
+
+## What is different in butane?
+- Look along C2–C3: one {CH3} on each carbon
+- **Anti**: {CH3} groups at 180°, farthest apart, best
+- **Gauche**: {CH3} groups at 60°, crowded
+- **Steric strain**: two groups want the same space
+!draw newman front=CH3*,H,H back=CH3*,H,H turn=180 // Anti: 0
+!draw newman front=CH3*,H,H back=CH3*,H,H turn=60 // Gauche: 0.9
+- Valleys = staggered, peaks = eclipsed
+- Not equally deep or high: worst is {CH3} behind {CH3}, 4.5 kcal/mol above anti
+<svg xmlns="http://www.w3.org/2000/svg" width="312" height="134" viewBox="0 0 312 134" role="img" aria-label="Energy of butane in kcal/mol against the angle between the two methyl groups" font-size="14" fill="var(--ink)">
+<path d="M24.0 24.2 C41.6 24.2 50.4 65.7 68.0 65.7 C85.6 65.7 94.4 32.3 112.0 32.3 C129.6 32.3 138.4 76.0 156.0 76.0 C173.6 76.0 182.4 32.3 200.0 32.3 C217.6 32.3 226.4 65.7 244.0 65.7 C261.6 65.7 270.4 24.2 288.0 24.2" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="24" y="17.2" fill="var(--move)" text-anchor="middle">4.5</text>
+<text x="24" y="112" fill="var(--muted)" text-anchor="middle" font-size="11">0°</text>
+<text x="68" y="58.7" fill="var(--move)" text-anchor="middle">0.9</text>
+<text x="68" y="112" fill="var(--muted)" text-anchor="middle" font-size="11">60°</text>
+<text x="112" y="25.3" fill="var(--move)" text-anchor="middle">3.8</text>
+<text x="112" y="112" fill="var(--muted)" text-anchor="middle" font-size="11">120°</text>
+<text x="156" y="69" fill="var(--move)" text-anchor="middle">0</text>
+<text x="156" y="112" fill="var(--muted)" text-anchor="middle" font-size="11">180°</text>
+<text x="200" y="25.3" fill="var(--move)" text-anchor="middle">3.8</text>
+<text x="200" y="112" fill="var(--muted)" text-anchor="middle" font-size="11">240°</text>
+<text x="244" y="58.7" fill="var(--move)" text-anchor="middle">0.9</text>
+<text x="244" y="112" fill="var(--muted)" text-anchor="middle" font-size="11">300°</text>
+<text x="288" y="17.2" fill="var(--move)" text-anchor="middle">4.5</text>
+<text x="288" y="112" fill="var(--muted)" text-anchor="middle" font-size="11">360°</text>
+<text x="68" y="82.7" text-anchor="middle" font-size="11">Gauche</text>
+<text x="244" y="82.7" text-anchor="middle" font-size="11">Gauche</text>
+<text x="156" y="92" text-anchor="middle" font-size="11">Anti</text>
+<text x="156" y="128" fill="var(--muted)" text-anchor="middle" font-size="11">Angle between the CH<tspan dy="0.28em" font-size="75%">3</tspan></text>
+</svg>
+
+## How do I add up the strain?
+!copy
+| Front/back pair | Eclipsed | Gauche |
+|---|---|---|
+| H / H | 1.0 | 0 |
+| H / {CH3} | 1.4 | 0 |
+| {CH3} / {CH3} | 2.5 | 0.9 |
+- Butane 0°: 2.5 + 1.0 + 1.0 = 4.5. 120°: 1.4 + 1.4 + 1.0 = 3.8 kcal/mol
+- Cl, Br have their own values: use the table of the problem
+!draw newman front=CH3*,H,H back=CH3*,H,H turn=0 // 0°: 4.5
+!draw newman front=CH3*,H,H back=CH3*,H,H turn=120 // 120°: 3.8
+!copy Ratio = 10^{difference/1.36} at 25 °C, difference in kcal/mol
+- Butane: 10^{0.9/1.36} = 4.6 for anti over *each* of two gauche forms → 4.6/6.6 = 70% anti
+### Example: 2-Methylbutane along C2–C3
+- Best: back {CH3} anti to one, gauche to the other. Worst: 2.5 + 1.0 + 1.4. The two staggered forms: 4.6 to 1
+!draw newman front=CH3,CH3,H back=H,CH3*,H turn=60 // Best: 0.9
+!draw newman front=CH3,CH3,H back=CH3*,H,H turn=60 // Two gauche: 1.8
+!draw newman front=CH3,H,CH3 back=CH3*,H,H turn=0 // Worst: 4.9
+
+## Don't mix up
+- Staggered is not always anti: gauche is staggered too
+- Count pairs across the bond, never two groups on one carbon
+- Pairs at 120° or 180° cost nothing
+
+!sum Look along the bond, list the eclipsed and gauche pairs, add their costs: the lowest sum is most common.
+
+# Rings: strain and the chair | Solomons 4.10–4.11 · Why six is the magic number
+
+## What strains a small ring?
+- **Ring strain** = extra heat on burning, compared with an unstrained molecule
+- Three causes: **angle strain** (forced angles), torsional strain, atoms bumping across the ring
+!draw C1CC1{27.5} + C1CCC1{26.3} + C1CCCC1{6.2} + C1CCCCC1{0} + C1CCCCCC1{6.2}
+!cap Total ring strain in kcal/mol.
+Cyclopropane :: 60° instead of 109.5° → bent, weak bonds. Always flat → all six C–H pairs eclipsed
+Cyclobutane :: Folds along a diagonal: C–H bonds 20° to 25° out of line, but angles 90° → 88°. Gain ≈ loss
+Cyclopentane :: Flat: 108°, but ten C–H pairs eclipsed (≈ 10 kcal/mol) → one corner bends up, an envelope: 6.2
+Cyclohexane :: Folds into a chair: no strain
+- Per {CH2}: 27.5/3 = 9.2, but 26.3/4 = 6.6 → four is clearly better than three
+- C≡C wants four carbons in a line → smallest cyclic alkyne that can be isolated: cyclooctyne
+
+## Why is the chair free of strain?
+- Every angle ≈ 109.5°, every bond perfectly staggered
+- **Axial**: six H straight up or down, alternating around the ring
+- **Equatorial**: six H outward around the rim. Each carbon has one of each
+!draw chair H
+
+## How do I draw a chair?
+1. Two parallel lines, slightly tilted and shifted
+2. A V at each end, one up, one down → opposite sides parallel
+3. Axial: up at the up corners, down at the down corners
+4. Equatorial: parallel to the ring bonds one step away. Axial up → it leans slightly down, and the reverse
+<svg xmlns="http://www.w3.org/2000/svg" width="404" height="118" viewBox="0 0 404 118" role="img" aria-label="Four steps to draw a chair: two parallel lines, two V, the axial bonds, the equatorial bonds" font-size="14" fill="var(--ink)">
+<path d="M14.1 34L49.2 44.8" fill="none" stroke="var(--move)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M69.5 67.8L34.4 55.6" fill="none" stroke="var(--move)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="42" y="112" fill="var(--muted)" text-anchor="middle">1</text>
+<path d="M100 62.4L108.1 34" fill="none" stroke="var(--move)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M108.1 34L143.2 44.8" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M143.2 44.8L171.6 38" fill="none" stroke="var(--move)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M171.6 38L163.4 67.8" fill="none" stroke="var(--move)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M163.4 67.8L128.3 55.6" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M128.3 55.6L100 62.4" fill="none" stroke="var(--move)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="136" y="112" fill="var(--muted)" text-anchor="middle">2</text>
+<path d="M194 62.4L202.1 34" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M202.1 34L237.2 44.8" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M237.2 44.8L265.6 38" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M265.6 38L257.4 67.8" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M257.4 67.8L222.3 55.6" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M222.3 55.6L194 62.4" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M194 62.4L194 84.3" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M202.1 34L202.1 12" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M237.2 44.8L237.2 66.8" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M265.6 38L265.6 16" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M257.4 67.8L257.4 89.8" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M222.3 55.6L222.3 33.6" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="230" y="112" fill="var(--muted)" text-anchor="middle">3</text>
+<path d="M306 62.4L314.1 34" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M314.1 34L349.2 44.8" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M349.2 44.8L377.6 38" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M377.6 38L369.4 67.8" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M369.4 67.8L334.4 55.6" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M334.4 55.6L306 62.4" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M306 62.4L306 84.3" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M314.1 34L314.1 12" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M349.2 44.8L349.2 66.8" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M377.6 38L377.6 16" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M369.4 67.8L369.4 89.8" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M334.4 55.6L334.4 33.6" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M306 62.4L285 55.9" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M314.1 34L292.7 39.1" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M349.2 44.8L355 23.6" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M377.6 38L398.3 45.2" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M369.4 67.8L390.9 62.7" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M334.4 55.6L328.3 76.8" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="342" y="112" fill="var(--muted)" text-anchor="middle">4</text>
+</svg>
+
+## What does a ring flip change?
+!copy Axial ⇄ equatorial, but up stays up and down stays down
+- **Ring flip**: one chair snaps into the other, about 10^5 times per second at room temperature
+!draw chair 1u=A* 4d=B* // Before
+!draw chair flip 1u=A* 4d=B* // After
+- Top of the hill: **half-chair**, 10.8 kcal/mol. **Twist-boat** 5.5
+- **Boat** ≈ 7: side bonds eclipsed, H at bow and stern bump
+<svg xmlns="http://www.w3.org/2000/svg" width="330" height="140" viewBox="0 0 330 140" role="img" aria-label="Energy along a ring flip in kcal/mol: chair, half-chair, twist-boat, boat and back" font-size="14" fill="var(--ink)">
+<path d="M26.0 118.0 C44.4 118.0 53.6 29.4 72.0 29.4 C90.4 29.4 99.6 72.9 118.0 72.9 C136.4 72.9 145.6 60.6 164.0 60.6 C182.4 60.6 191.6 72.9 210.0 72.9 C228.4 72.9 237.6 29.4 256.0 29.4 C274.4 29.4 283.6 118.0 302.0 118.0" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="26" y="109" fill="var(--move)" text-anchor="end">0</text>
+<text x="26" y="134" text-anchor="middle" font-size="11">Chair</text>
+<text x="72" y="22.4" fill="var(--move)" text-anchor="middle">10.8</text>
+<text x="72" y="9.4" text-anchor="middle" font-size="11">Half-chair</text>
+<text x="118" y="89.9" fill="var(--move)" text-anchor="middle">5.5</text>
+<text x="110" y="103.9" text-anchor="middle" font-size="11">Twist-boat</text>
+<text x="164" y="53.6" fill="var(--move)" text-anchor="middle">≈ 7</text>
+<text x="164" y="40.6" text-anchor="middle" font-size="11">Boat</text>
+<text x="210" y="89.9" fill="var(--move)" text-anchor="middle">5.5</text>
+<text x="218" y="103.9" text-anchor="middle" font-size="11">Twist-boat</text>
+<text x="256" y="22.4" fill="var(--move)" text-anchor="middle">10.8</text>
+<text x="256" y="9.4" text-anchor="middle" font-size="11">Half-chair</text>
+<text x="302" y="109" fill="var(--move)">0</text>
+<text x="302" y="134" text-anchor="middle" font-size="11">Chair</text>
+</svg>
+
+## Where was von Baeyer wrong?
+- He used angles alone and took all rings as flat → five best (108°), six strained (120°), larger ones worse
+- Right for cyclopropane. Larger rings fold → angles and eclipsing both get better
+
+## How far apart are neighbors on a ring?
+- Newman along a ring bond: the ring sets the angle for all groups on these two carbons
+| Ring | Angle | Meaning |
+|---|---|---|
+| Cyclopropane | 0° | Fully eclipsed |
+| Cyclobutane | 20° to 25° | Slightly relieved |
+| Cyclopentane | 30° to 45° | Half-way |
+| Cyclohexane | 60° | Perfectly staggered |
+### Example: *cis*-1,2-Dimethylcyclopentane
+- {CH3} groups ≈ 45° apart → between 2.5 (eclipsed) and 0.9 (gauche), roughly 1.4 kcal/mol
+
+## Don't mix up
+- Axial does not mean up: three point up, three down
+- A group that went from up to down = a different compound, not a flip
+- 120° belongs to a flat hexagon, not to cyclohexane
+
+!sum Rings fold to escape bad angles and eclipsing; six carbons escape both completely, in the chair.
+
+# Substituted cyclohexanes | Solomons 4.12–4.13 · Which chair wins, and by how much
+
+## Why does a group prefer the rim?
+- **1,3-Diaxial interaction** (in this class also A^{1,3}, elsewhere the symbol for allylic strain): an axial group meets the two axial bonds on its side
+- {CH3}/H: 0.9 each, same geometry as gauche butane → axial {CH3} costs 1.8 kcal/mol
+- 10^{1.8/1.36} ≈ 21 to 1 → share 21/22 = 95% equatorial
+- ***tert*-Butyl** axial: about 5, several thousand to 1 → practically locks the ring
+!draw chair 1u=CH3* 3u=H 5u=H // Axial: 1.8
+!draw chair flip 1u=CH3* // Equatorial: 0
+
+## *Cis* or *trans*: where do two groups sit?
+- **Cis** = same face, **trans** = opposite faces. Two compounds: no flip turns one into the other
+- Axial bonds alternate up and down → the distance decides (a = axial, e = equatorial):
+!copy
+| Positions | Cis | Trans |
+|---|---|---|
+| 1,2 | a,e in both chairs | e,e or a,a |
+| 1,3 | e,e or a,a | a,e in both chairs |
+| 1,4 | a,e in both chairs | e,e or a,a |
+
+!draw C[C@@H]1CC[C@@H](C)CC1{trans-1,4-Dimethylcyclohexane} + C[C@H]1CC[C@@H](C)CC1{cis-1,4-Dimethylcyclohexane}
+
+## Which chair is better?
+1. Flat drawing: wedge = up, hash = down
+2. Put the groups on a chair, then flip it: a ⇄ e, up stays up
+3. Count diaxial contacts: two for each axial group
+4. Count gauche neighbors: e,e and a,e are gauche (0.9 for two {CH3}), a,a is anti (0)
+5. Add, subtract, ratio = 10^{difference/1.36}
+- β-Glucose: all five large groups equatorial. Flipped, all axial → practically none
+### Example: *trans*-1,2-Dimethylcyclohexane
+- a,a: 4 × 0.9 = 3.6. e,e: one gauche, 0.9. Difference 2.7 → 100 to 1
+- *Cis*: always a,e → both chairs 1.8 + 0.9 = 2.7, 1 to 1
+!draw chair 1u=CH3 2d=CH3 // 3.6
+!draw chair flip 1u=CH3 2d=CH3 // 0.9
+### Example: *cis*-1-*tert*-Butyl-4-methylcyclohexane
+- One group must be axial: the larger takes the rim. 5 − 1.8 = 3.2 → more than 200 to 1
+!draw chair 1u=C(CH3)3 4u=CH3 // About 5
+!draw chair flip 1u=C(CH3)3 4u=CH3 // 1.8
+
+## What if two axial groups collide?
+- *cis*-1,3-Dimethyl, a,a: {CH3}/{CH3} = 3.7, plus one H for each {CH3}: 3.7 + 0.9 + 0.9 = 5.5
+- e,e: 0 → about 10,000 to 1
+!draw chair 1u=CH3* 3u=CH3* // 5.5
+!draw chair flip 1u=CH3* 3u=CH3* // 0
+
+## Don't mix up
+- *Trans* is not always more stable. For 1,3 *trans* always has one axial group → *cis* wins, by 1.8 for two {CH3}
+- *Cis* is not always e,e or a,a: only for 1,3
+- Two axial neighbors point up and down → anti, not gauche
+
+!sum Draw both chairs, count diaxial and gauche contacts; the biggest group usually ends up equatorial.
+
+# Fused rings, and alkanes in practice | Solomons 4.7, 4.14–4.17 · From decalin to steroids
+
+## How are two joined rings named?
+- **Bicyclic**: two rings share a bond (**decalin**) or more (**norbornane**)
+- **Bridgeheads** = the two shared corners. Three paths join them: count the carbons *between*
+!copy Bicyclo[bridges, largest first] + alkane name for all carbons
+- Shared bond = bridge of 0 carbons
+
+!draw C1CC2CCC1C2{Bicyclo[2.2.1]heptane, norbornane; at -.84,-.69,.6 -1.11,-.22,-.5 -.2,.58,-.7 .84,-.05,-.92 1.11,-.52,.19 .2,-.1,.9 0,1.01,.43} + C1CCC2CCCCC2C1{Bicyclo[4.4.0]decane, decalin}
+
+## Can decalin flip?
+- *Trans* (H on opposite faces): second ring on two equatorial bonds. Flipped: one up, one down, too far for four carbons → **rigid**
+- *Cis* (H on same face): can flip, more crowded, a little less stable
+
+!draw C1CC[C@@]2([H])CCCC[C@]2([H])C1{trans-Decalin} + C1CC[C@]2([H])CCCC[C@]2([H])C1{cis-Decalin}
+
+- Steroids (cholesterol): four rings, usually all *trans* → stiff, flat, each group fixed axial or equatorial
+- Two five-membered rings: *cis* much better, *trans* twists too hard
+
+<svg xmlns="http://www.w3.org/2000/svg" width="167" height="136" viewBox="0 0 139 113" role="img" aria-label="trans-Decalin: two chairs side by side that share a bond, with one axial hydrogen up and one down at the shared carbons" font-size="12">
+<path d="M14.0,63.9 L20.3,39.2 L49.7,49.5 L72.9,43.1 L66.6,67.8 L37.2,57.5 Z M66.6,67.8 L72.9,43.1 L102.3,53.4 L125.4,47.0 L119.2,71.7 L89.7,61.4 Z M72.9,43.1 V20 M66.6,67.8 V90.9" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linejoin="round"/>
+<g fill="var(--move)" text-anchor="middle"><text x="72.9" y="15">H</text><text x="66.6" y="103">H</text></g></svg>
+!cap *trans*-Decalin
+
+## What are alkanes like?
+- Only dispersion forces. Boiling point: +20 to 30 °C per {CH2}
+- Branched → less surface → lower (heptane 98 °C, 2,2,3-trimethylbutane 81 °C). Rings stack better → slightly higher
+- Room temperature: gas up to {C4}, liquid up to about {C17}, then waxy solid
+- Lighter than water, immiscible. Acids, bases, nucleophiles cannot attack
+- Two reactions: burning, halogen substitution (light or heat)
+
+## How do I make an alkane?
+- **Hydrogenation**: {H2} adds to C=C or C≡C. Fine metal powder holds both
+- Skeleton stays → *any* alkene or alkyne with it works
+!draw C=CC(C)C + C=C(C)CC + CC=C(C)C ->{H2 | Pd, Pt or Ni} CCC(C)C{Each gives this}
+
+## Ring or double bond?
+- Degree of unsaturation (DoU) = rings + π bonds. {H2} adds only to π bonds (C≡C takes 2)
+!copy 1 mol {H2} = 1 π bond; the rest of the DoU = rings
+### Example: {C8H14} takes up 1 mol {H2}
+- DoU = (2 × 8 + 2 − 14)/2 = 2 → one C=C, one ring. Product {C8H16}, such as ethylcyclohexane
+
+## Don't mix up
+- Not every six-membered ring flips: fused *trans*, it is locked
+- An ordinary ring takes up no {H2}
+- Brackets leave out the 2 bridgeheads: 2 + 2 + 1 + 2 = 7 → heptane
+
+!sum *Trans*-decalin is rigid; alkanes hardly react; hydrogenation makes them and counts π bonds.
+</script></main></div>
+</body>
+</html>

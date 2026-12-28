@@ -39,7 +39,8 @@ window.CATALOG = {
           "covers": "Solomons chapter 1: the octet rule, Lewis structures and formal charge, bond-line formulas, isomers, resonance, orbitals and hybridization, and the shapes of molecules.",
           "zh": "Solomons 第 1 章：八隅体规则、Lewis 结构和形式电荷、键线式、异构体、共振、轨道和杂化，以及分子的形状。",
           "topics": ["octet rule", "polar bonds", "Lewis structures", "formal charge", "bond-line formulas", "isomers", "degrees of unsaturation", "resonance", "hybridization", "VSEPR", "共振", "杂化轨道"],
-          "updated": "2026-12-22"
+          "updated": "2026-12-22",
+          "notebook": true
         },
         {
           "file": "ch2-functional-groups.html",
@@ -47,7 +48,8 @@ window.CATALOG = {
           "covers": "Solomons chapter 2: polar molecules, the functional groups, the forces between molecules, boiling points and solubility, and reading an infrared spectrum.",
           "zh": "Solomons 第 2 章：极性分子、官能团、分子间作用力、沸点和溶解度，以及怎样读红外光谱。",
           "topics": ["dipole moment", "functional groups", "hydrogen bonds", "boiling points", "solubility", "IR spectroscopy", "carbonyl", "官能团", "红外光谱"],
-          "updated": "2026-12-22"
+          "updated": "2026-12-22",
+          "notebook": true
         },
         {
           "file": "ch3-acids.html",
@@ -55,7 +57,8 @@ window.CATALOG = {
           "covers": "Solomons chapter 3: curved arrows, Brønsted and Lewis acids, pKa, predicting equilibria, what makes an acid strong, energy and rate, and the role of the solvent.",
           "zh": "Solomons 第 3 章：弯箭头、布朗斯特酸和 Lewis 酸、pKa、判断平衡、酸为什么强、能量和速率，以及溶剂的作用。",
           "topics": ["curved arrows", "Brønsted acids", "Lewis acids", "pKa", "acid strength", "ARIO", "induction", "equilibrium", "leveling effect", "酸碱", "弯箭头"],
-          "updated": "2026-12-22"
+          "updated": "2026-12-22",
+          "notebook": true
         },
         {
           "file": "ch4-shapes.html",
@@ -63,7 +66,8 @@ window.CATALOG = {
           "covers": "Solomons chapter 4: naming molecules, Newman projections, ring strain, the chair and its substituents, fused rings, and making alkanes.",
           "zh": "Solomons 第 4 章：分子的命名、Newman 投影式、环张力、椅式及其取代基、稠环，以及烷烃的制备。",
           "topics": ["IUPAC names", "conformations", "Newman projections", "ring strain", "cyclohexane chair", "ring flip", "axial and equatorial", "decalin", "hydrogenation", "命名", "构象", "椅式"],
-          "updated": "2026-12-24"
+          "updated": "2026-12-24",
+          "notebook": true
         },
         {
           "file": "ch5-stereochemistry.html",
@@ -71,7 +75,8 @@ window.CATALOG = {
           "covers": "Solomons chapter 5: chirality, R and S names, optical activity, racemates, diastereomers and meso compounds, and stereochemistry in rings.",
           "zh": "Solomons 第 5 章：手性、R 和 S 命名、旋光性、外消旋体、非对映体和内消旋化合物，以及环的立体化学。",
           "topics": ["chirality", "chiral centers", "enantiomers", "R and S", "optical activity", "enantiomeric excess", "racemates", "diastereomers", "meso compounds", "手性", "立体化学"],
-          "updated": "2026-12-24"
+          "updated": "2026-12-24",
+          "notebook": true
         },
         {
           "file": "ch6-substitution.html",
@@ -79,7 +84,8 @@ window.CATALOG = {
           "covers": "Solomons chapter 6: alkyl halides, nucleophiles and leaving groups, the S_N2 and S_N1 mechanisms, what decides the speed, and choosing between the two.",
           "zh": "Solomons 第 6 章：卤代烷、亲核试剂和离去基团、S_N2 和 S_N1 机理、什么决定速度，以及怎样在两者之间选择。",
           "topics": ["SN1", "SN2", "alkyl halides", "nucleophiles", "leaving groups", "inversion", "carbocations", "hyperconjugation", "solvent effects", "亲核取代"],
-          "updated": "2026-12-24"
+          "updated": "2026-12-28",
+          "notebook": true
         },
         {
           "file": "ch7-elimination.html",
