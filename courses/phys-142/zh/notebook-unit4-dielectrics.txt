@@ -1,0 +1,846 @@
+// The Chinese of phys-142/notebook-unit4-dielectrics.html: a text of the note, and below it its Chinese. See AGENTS.md, “English and Chinese”.
+
+Phys 142 · Notebook · Purcell chapter 10
+= Phys 142 · 手写笔记 · Purcell 第 10 章
+
+Unit 4: Dielectrics and Polarization
+= 第 4 单元：电介质和极化
+
+An insulator cannot let its charges go, but it can shift them a little. Every molecule becomes a small dipole, and together they act like a layer of charge on the surface that weakens the field.
+= 绝缘体里的电荷跑不出来，但可以稍微移动。每个分子都成为一个小偶极子，合起来就像表面上的一层电荷，把电场削弱。
+
+Part 1 · Purcell 10.1–10.7
+= 第 1 部分 · Purcell 10.1–10.7
+
+Dipoles and polarization
+= 偶极子和极化
+
+// ---------- The dielectric constant ----------
+
+The dielectric constant
+= 介电常数
+
+Purcell 10.1 and 10.8 · what an insulator does to a capacitor
+= Purcell 10.1 和 10.8 · 绝缘体对电容器做了什么
+
+What does an insulator do to a capacitor?
+= 绝缘体对电容器做了什么？
+
+**Dielectric**: insulator between the plates. Stays neutral, its charges only shift a little
+= **电介质**（dielectric）：放在极板之间的绝缘体。始终是中性的，电荷只移动一点点
+
+That weakens the field → less voltage for the same charge → \(C=Q/V\) grows
+= 这会削弱电场 → 同样的电荷，电压更低 → \(C=Q/V\) 变大
+
+**Dielectric constant** \(\kappa\): a pure number, 1 for vacuum, more for every material
+= **介电常数**（dielectric constant）\(\kappa\)：纯数，真空是 1，所有材料都大于 1
+
+\(C=\kappa\,C_0\), with \(C_0\) the capacitance in vacuum (F)
+= \(C=\kappa\,C_0\)，\(C_0\) 是真空中的电容（F）
+
+voltage <tspan font-style="italic">V</tspan><tspan dy="0.28em" font-size="75%">0</tspan>
+= 电压 <tspan font-style="italic">V</tspan><tspan dy="0.28em" font-size="75%">0</tspan>
+
+voltage <tspan font-style="italic">V</tspan><tspan dy="0.28em" font-size="75%">0</tspan><tspan dy="-0.21em">/</tspan><tspan font-style="italic">κ</tspan>
+= 电压 <tspan font-style="italic">V</tspan><tspan dy="0.28em" font-size="75%">0</tspan><tspan dy="-0.21em">/</tspan><tspan font-style="italic">κ</tspan>
+
+What changes, field or charge?
+= 变的是电场还是电荷？
+
+Fixed
+= 不变的量
+
+\(E\) and \(V\)
+= \(E\) 和 \(V\)
+
+Energy
+= 能量
+
+\(Q\), disconnected
+= \(Q\)，断开电源
+
+Drop to \(1/\kappa\)
+= 降为 \(1/\kappa\)
+
+Stays
+= 不变
+
+Drops to \(1/\kappa\)
+= 降为 \(1/\kappa\)
+
+\(V\), battery
+= \(V\)，接着电池
+
+Stay (\(E=V/s\))
+= 不变（\(E=V/s\)）
+
+\(\kappa\) times
+= \(\kappa\) 倍
+
+\(s\): gap. The energy missing at fixed \(Q\) = work of the field, which pulls the material in (section 7)
+= \(s\)：极板间距。\(Q\) 不变时少掉的能量 = 电场把材料拉进去所做的功（第 7 节）
+
+How large is \(\kappa\)?
+= \(\kappa\) 有多大？
+
+Gases
+= 气体
+
+Air 1.00059, methane 1.00088 (0 °C, 1 atm; others 20 °C): mostly empty space
+= 空气 1.00059，甲烷 1.00088（0 °C，1 atm；其余都是 20 °C）：大部分是空的
+
+Nonpolar
+= 非极性
+
+Benzene 2.28, polyethylene 2.25–2.3
+= 苯 2.28，聚乙烯 2.25–2.3
+
+Other solids
+= 其他固体
+
+Pyrex glass 4.00, {NaCl} 6.12, silicon 11.7
+= Pyrex 玻璃 4.00，{NaCl} 6.12，硅 11.7
+
+Polar liquids
+= 极性液体
+
+Methanol 33.6, water 80.4: molecules are dipoles already
+= 甲醇 33.6，水 80.4：分子本身就是偶极子
+
+Cell membrane, \(C/A=0.01\,\mathrm{F/m^2}\), \(\kappa=3\), 70 mV
+= 细胞膜，\(C/A=0.01\,\mathrm{F/m^2}\)，\(\kappa=3\)，70 mV
+
+\(s=\kappa\epsilon_0/(C/A)=2.7\,\mathrm{nm}\) → \(E=V/s={2.6\times10^{7}}\,\mathrm{V/m}\), 9 times what air stands
+= \(s=\kappa\epsilon_0/(C/A)=2.7\,\mathrm{nm}\) → \(E=V/s={2.6\times10^{7}}\,\mathrm{V/m}\)，是空气击穿场强的 9 倍
+
+What if only part is filled?
+= 只填了一部分怎么办？
+
+Cut it into simple capacitors. Allowed: flat boundary = one potential, thin foil there changes nothing
+= 切成几个简单的电容器。可以这样做：平的分界面电势处处相同，放一片薄金属箔也不改变什么
+
+Layers
+= 分层
+
+Series: same charge, voltages add. Thickness \(t\) counts as \(t/\kappa\) of vacuum, metal (\(\kappa\to\infty\)) as 0
+= 串联：电荷相同，电压相加。厚度 \(t\) 相当于 \(t/\kappa\) 的真空，金属（\(\kappa\to\infty\)）相当于 0
+
+Side by side
+= 并排
+
+Parallel: same voltage, capacitances add
+= 并联：电压相同，电容相加
+
+Layers: \(C=\frac{\epsilon_0A}{(s-t)+t/\kappa}\)
+= 分层：\(C=\frac{\epsilon_0A}{(s-t)+t/\kappa}\)
+
+Air
+= 空气
+
+Half filled, \(\kappa=4\): layers \(1.6\,C_0\), side by side \(2.5\,C_0\). In layers the air takes most of the voltage
+= 填一半，\(\kappa=4\)：分层 \(1.6\,C_0\)，并排 \(2.5\,C_0\)。分层时大部分电压落在空气上
+
+0.90 mm with \(\kappa=80\), and 0.10 mm of air
+= 0.90 mm 的 \(\kappa=80\) 材料，加 0.10 mm 空气
+
+0.90/80 + 0.10 = 0.111 mm → \(C=9\,C_0\), not 80. The air holds 90% of the voltage
+= 0.90/80 + 0.10 = 0.111 mm → \(C=9\,C_0\)，不是 80 倍。90% 的电压在空气上
+
+Field divided by \(\kappa\): only at fixed charge. With a battery \(E\) stays
+= 场除以 \(\kappa\)：只在电荷不变时。接着电池，\(E\) 不变
+
+Half filled is not half the effect: it depends on layers or side by side
+= 填一半不等于一半的效果：要看是分层还是并排
+
+More charge on the plates comes from the battery, not from the insulator
+= 极板上多出的电荷来自电池，不是来自绝缘体
+
+A dielectric multiplies the capacitance by \(\kappa\), because its shifted charges weaken the field.
+= 电介质使电容变为 \(\kappa\) 倍，因为它移动了的电荷削弱了电场。
+
+// ---------- A dipole in a field ----------
+
+A dipole in a field
+= 场中的偶极子
+
+Purcell 10.2–10.4 · torque, energy and force
+= Purcell 10.2–10.4 · 力矩、能量和力
+
+What is a dipole moment?
+= 什么是偶极矩？
+
+**Dipole moment** \(\mathbf{p}\): how far + and − are separated, and in which direction. Unit C·m
+= **偶极矩**（dipole moment）\(\mathbf{p}\)：正负电荷分开了多少、朝哪个方向。单位 C·m
+
+\(\mathbf{p}=\sum_iq_i\mathbf{r}_i\), from − to +. For \(\pm q\) at the distance \(l\): \(p=ql\)
+= \(\mathbf{p}=\sum_iq_i\mathbf{r}_i\)，从 − 指向 +。相距 \(l\) 的 \(\pm q\)：\(p=ql\)
+
+Two equal, opposite moments cancel → symmetric molecule: \(\mathbf{p}=0\)
+= 两个相等而相反的偶极矩抵消 → 对称的分子：\(\mathbf{p}=0\)
+
+Neutral → origin does not matter. \(+q\) at \(s\), \(-q\) at 0, origin moved by \(a\): \(q(s-a)-q(-a)=qs\) again
+= 中性 → 与原点无关。\(+q\) 在 \(s\)，\(-q\) 在 0，原点移动 \(a\)：\(q(s-a)-q(-a)=qs\)，不变
+
+a pair
+= 一对
+
+bent, like water
+= 弯的，像水
+
+symmetric
+= 对称的
+
+\(+2q\) at the origin, \(-q\) at \((a,0)\) and at \((0,a)\)
+= \(+2q\) 在原点，\(-q\) 在 \((a,0)\) 和 \((0,a)\)
+
+\(\mathbf{p}=(-qa,-qa)\), size \(\sqrt2\,qa\), from between the two − toward the +
+= \(\mathbf{p}=(-qa,-qa)\)，大小 \(\sqrt2\,qa\)，从两个 − 的中间指向 +
+
+Why is one vector enough?
+= 为什么一个矢量就够了？
+
+From far away: point charge + dipole + smaller terms. Neutral → \(Q=0\), the dipole term is the largest left
+= 从很远处看：点电荷 + 偶极子 + 更小的项。中性 → \(Q=0\)，剩下的项里偶极项最大
+
+\(Q\): total charge. \(r\), \(\hat{\mathbf{r}}\): distance and direction from the object
+= \(Q\)：总电荷。\(r\)、\(\hat{\mathbf{r}}\)：离物体的距离和方向
+
+What does a uniform field do?
+= 匀强电场对它做什么？
+
+Forces \(\pm q\mathbf{E}\) cancel → no push. But they act along different lines → **torque**, turns \(\mathbf{p}\) toward \(\mathbf{E}\)
+= 力 \(\pm q\mathbf{E}\) 抵消 → 合力为零。但不在一条线上 → **力矩**（torque），把 \(\mathbf{p}\) 转向 \(\mathbf{E}\)
+
+\(\mathbf{N}=\mathbf{p}\times\mathbf{E}\), size \(pE\sin\theta\) (N·m). Energy \(U=-\mathbf{p}\cdot\mathbf{E}=-pE\cos\theta\) (J)
+= \(\mathbf{N}=\mathbf{p}\times\mathbf{E}\)，大小 \(pE\sin\theta\)（N·m）。能量 \(U=-\mathbf{p}\cdot\mathbf{E}=-pE\cos\theta\)（J）
+
+\(\theta\): angle between \(\mathbf{p}\) and \(\mathbf{E}\). Torque largest at 90°. \(U\) lowest along the field, highest against it: turning around costs \(2pE\)
+= \(\theta\)：\(\mathbf{p}\) 和 \(\mathbf{E}\) 的夹角。90° 时力矩最大。\(U\) 顺着场最低，逆着场最高：掉头要做功 \(2pE\)
+
+Is \(pE\) much, compared with heat?
+= 和热运动相比，\(pE\) 大吗？
+
+Compare with the thermal energy at 300 K: \(kT={4.1\times10^{-21}}\,\mathrm{J}\)
+= 和 300 K 的热运动能量比较：\(kT={4.1\times10^{-21}}\,\mathrm{J}\)
+
+Water, \(p={6.1\times10^{-30}}\,\mathrm{C{\cdot}m}\)
+= 水，\(p={6.1\times10^{-30}}\,\mathrm{C{\cdot}m}\)
+
+In 10^6 V/m: torque at most \(pE={6.1\times10^{-24}}\,\mathrm{N{\cdot}m}\), turning around \(2pE={1.2\times10^{-23}}\,\mathrm{J}\approx kT/340\) → heat turns it as it likes
+= 在 10^6 V/m 中：力矩最大 \(pE={6.1\times10^{-24}}\,\mathrm{N{\cdot}m}\)，掉头 \(2pE={1.2\times10^{-23}}\,\mathrm{J}\approx kT/340\) → 热运动随意转动它
+
+0.27 nm from {Na+}: \(E=ke/r^2={2.0\times10^{10}}\,\mathrm{V/m}\) → \(pE=0.75\,\mathrm{eV}\approx29\,kT\) → it stays, O toward the ion. This hydration helps to dissolve salts
+= 离 {Na+} 0.27 nm：\(E=ke/r^2={2.0\times10^{10}}\,\mathrm{V/m}\) → \(pE=0.75\,\mathrm{eV}\approx29\,kT\) → 它留在那里，O 朝着离子。这种水合作用帮助盐溶解
+
+When does a field pull a dipole?
+= 电场什么时候会拉动偶极子？
+
+Field changes from place to place → the two ends feel different fields → forces no longer cancel
+= 场随位置变化 → 两端感受到的场不同 → 力不再抵消
+
+\(F_x=\mathbf{p}\cdot\nabla E_x\), same for \(y\) and \(z\)
+= \(F_x=\mathbf{p}\cdot\nabla E_x\)，\(y\) 和 \(z\) 相同
+
+\(\mathbf{p}\) along \(\mathbf{E}\): \(F=p\,dE/dx\), toward the stronger field. Against \(\mathbf{E}\): toward the weaker
+= \(\mathbf{p}\) 顺着 \(\mathbf{E}\)：\(F=p\,dE/dx\)，指向强场。逆着 \(\mathbf{E}\)：指向弱场
+
+Neutral paper and a balloon: the field makes dipoles along itself, then pulls them in
+= 中性的纸屑和气球：场先造出顺着自己的偶极子，再把它们拉过去
+
+larger
+= 较大
+
+smaller
+= 较小
+
+strong field
+= 强场
+
+weak field
+= 弱场
+
+Physics: \(\mathbf{p}\) from − to +. Many chemistry books draw it from + to −
+= 物理：\(\mathbf{p}\) 从 − 指向 +。很多化学书画成从 + 到 −
+
+Uniform field: only turns. Changing field: also pulls
+= 匀强电场：只转动。变化的电场：还会拉
+
+Pull: how fast the field *changes* counts, not how strong it is
+= 拉力：要看场变化得多快，不是场有多强
+
+Energy has a minus sign: lowest along the field
+= 能量带负号：顺着场时最低
+
+A uniform field turns a dipole along itself; a changing field also pulls it toward the stronger side.
+= 匀强电场把偶极子转到自己的方向；变化的电场还把它拉向强的一边。
+
+// ---------- How molecules respond ----------
+
+How molecules respond
+= 分子怎样响应
+
+Purcell 10.5–10.6 · stretched atoms and turned molecules
+= Purcell 10.5–10.6 · 被拉伸的原子和被转动的分子
+
+What does a field do to an atom?
+= 电场对原子做什么？
+
+No field: cloud even around the nucleus → no moment
+= 没有场：电子云均匀围着原子核 → 没有偶极矩
+
+Field pushes the nucleus along, the cloud against it, until their attraction balances it → **induced** moment
+= 场把原子核顺着场推，把电子云逆着场推，直到两者的吸引与之平衡 → **感应**（induced）偶极矩
+
+\(\mathbf{p}=\alpha\mathbf{E}\), with \(\frac{\alpha}{4\pi\epsilon_0}\approx a^3\)
+= \(\mathbf{p}=\alpha\mathbf{E}\)，其中 \(\frac{\alpha}{4\pi\epsilon_0}\approx a^3\)
+
+\(\alpha\): **polarizability** (C·m^2/V). \(a\): radius of the atom → \(\alpha/4\pi\epsilon_0\) ≈ its volume (m^3)
+= \(\alpha\)：**极化率**（polarizability，C·m^2/V）。\(a\)：原子半径 → \(\alpha/4\pi\epsilon_0\) ≈ 它的体积（m^3）
+
+no field
+= 没有场
+
+in a field
+= 在场中
+
+Why about the atom's volume?
+= 为什么大约是原子的体积？
+
+Model: nucleus \(+e\) in a uniform ball of charge \(-e\), radius \(a\)
+= 模型：原子核 \(+e\) 在一个均匀的球里，球带 \(-e\)，半径 \(a\)
+
+Nucleus shifted by \(d\) → ball pulls back with the field \(ked/a^3\) (Unit 1, section 7)
+= 原子核移动 \(d\) → 球用场 \(ked/a^3\) 把它拉回（第 1 单元第 7 节）
+
+Balance: \(ked/a^3=E\) → \(p=ed=4\pi\epsilon_0a^3E\)
+= 平衡：\(ked/a^3=E\) → \(p=ed=4\pi\epsilon_0a^3E\)
+
+Measured, in 10^-30 m^3: H 0.66, He 0.21, C 1.5, Ne 0.4, but Na 27, K 34: one loosely held outer electron
+= 测量值，单位 10^-30 m^3：H 0.66，He 0.21，C 1.5，Ne 0.4，而 Na 27，K 34：最外层有一个松散的电子
+
+H in 10^6 V/m
+= 10^6 V/m 中的 H
+
+\(p={7.3\times10^{-35}}\,\mathrm{C{\cdot}m}\), \(d=p/e={4.6\times10^{-16}}\,\mathrm{m}\): 10^-5 of the Bohr radius
+= \(p={7.3\times10^{-35}}\,\mathrm{C{\cdot}m}\)，\(d=p/e={4.6\times10^{-16}}\,\mathrm{m}\)：玻尔半径的 10^-5
+
+How does a polar molecule respond?
+= 极性分子怎样响应电场？
+
+**Polar molecule**: dipole even without a field: Cl or O pulls the electrons over
+= **极性分子**（polar molecule）：没有场也是偶极子，因为 Cl 或 O 把电子拉过去
+
+{HCl} 3.4 × 10^-30, water 6.1 × 10^-30 C·m
+= {HCl} 3.4 × 10^-30，水 6.1 × 10^-30 C·m
+
+Field only turns it. \(pE\ll kT\): heat wins → small excess along \(\mathbf{E}\)
+= 场只需转动它。但 \(pE\ll kT\)：热运动不断打乱 → 顺着 \(\mathbf{E}\) 的只多一点
+
+Average moment along \(\mathbf{E}\): \(\frac{p^2E}{3kT}\), if \(pE\ll kT\)
+= 沿 \(\mathbf{E}\) 的平均偶极矩：\(\frac{p^2E}{3kT}\)，条件 \(pE\ll kT\)
+
+Also \(\propto E\), but stronger than the induced one, and weaker when hot
+= 也 \(\propto E\)，但比感应的强，温度高时变弱
+
+<tspan font-weight="700">E</tspan> = 0: average 0
+= <tspan font-weight="700">E</tspan> = 0：平均为 0
+
+in a field: a small excess
+= 在场中：稍微多一点
+
+Where does the 1/3 come from?
+= 1/3 从哪里来？
+
+Probability of the angle \(\theta\) \(\propto e^{x\cos\theta}\approx1+x\cos\theta\), with \(x=pE/kT\ll1\)
+= 角度 \(\theta\) 的概率 \(\propto e^{x\cos\theta}\approx1+x\cos\theta\)，其中 \(x=pE/kT\ll1\)
+
+Over all directions \(\cos\theta\) averages to 0, \(\cos^2\theta\) to 1/3 → \(\langle\cos\theta\rangle=x/3\)
+= 对所有方向，\(\cos\theta\) 的平均是 0，\(\cos^2\theta\) 是 1/3 → \(\langle\cos\theta\rangle=x/3\)
+
+When do polar molecules really line up?
+= 极性分子什么时候真的排齐？
+
+Needs \(E\approx kT/p={7\times10^{8}}\,\mathrm{V/m}\) for water. Air breaks down at 3 × 10^6 V/m. Only next to an ion
+= 水需要 \(E\approx kT/p={7\times10^{8}}\,\mathrm{V/m}\)。空气在 3 × 10^6 V/m 就击穿。只有紧挨着离子才够
+
+{HCl} in 10^6 V/m, 293 K
+= 10^6 V/m、293 K 的 {HCl}
+
+\(pE/3kT={2.8\times10^{-4}}\) of \(p\): 3 in 10,000, but 13 times the induced moment of H
+= \(p\) 的 \(pE/3kT={2.8\times10^{-4}}\)：一万分之三，但仍是 H 的感应偶极矩的 13 倍
+
+Polar molecules do not all line up: the excess is far below 1%
+= 极性分子不会全部排齐：多出来的远不到 1%
+
+Electrons shift by far less than an atom. If they come off, the insulator breaks down
+= 电子移动的距离远小于原子的大小。如果脱离分子，绝缘体就击穿了
+
+Volume = \(\alpha/4\pi\epsilon_0\), not \(\alpha\). Tables list either → look at the unit
+= 体积 = \(\alpha/4\pi\epsilon_0\)，不是 \(\alpha\)。表里两种都有 → 看单位
+
+A field stretches atoms and turns polar molecules slightly; both moments grow in proportion to \(E\).
+= 场拉伸原子，也稍微转动极性分子；两种偶极矩都与 \(E\) 成正比。
+
+// ---------- Polarization and bound charge ----------
+
+Polarization and bound charge
+= 极化和束缚电荷
+
+Purcell 10.7 · many dipoles together act like charge on the surface
+= Purcell 10.7 · 许多偶极子合起来，就像表面上的电荷
+
+What do many dipoles do together?
+= 很多偶极子合起来怎样？
+
+Inside: each + end sits next to a − end → they cancel
+= 内部：每个 + 端挨着一个 − 端 → 抵消
+
+Faces: a layer of ends without a partner = **bound charge**, stays with its molecules
+= 端面：一层没有配对的端 = **束缚电荷**（bound charge），离不开分子
+
+**Free charge**: what you bring in yourself, like on the plates
+= **自由电荷**（free charge）：你自己放上去的，比如极板上的
+
+**Polarization** = dipole moment per volume: \(\mathbf{P}=N\langle\mathbf{p}\rangle\), in C/m^2
+= **极化强度**（polarization）= 单位体积的偶极矩：\(\mathbf{P}=N\langle\mathbf{p}\rangle\)，单位 C/m^2
+
+\(N\): molecules per volume. \(\langle\mathbf{p}\rangle\): their average moment
+= \(N\)：单位体积的分子数。\(\langle\mathbf{p}\rangle\)：平均偶极矩
+
+How much charge on a face?
+= 一个面上有多少电荷？
+
+Material = two clouds, + and −, in the same space. Field slides + by \(\mathbf{s}\)
+= 材料 = 占同一空间的 + 和 − 两团电荷云。场把 + 移动 \(\mathbf{s}\)
+
+\(\mathbf{P}=\rho\mathbf{s}\) (\(\rho\): charge density of the + cloud, C/m^3)
+= \(\mathbf{P}=\rho\mathbf{s}\)（\(\rho\)：+ 云的电荷密度，C/m^3）
+
+Layer \(\mathbf{s}\cdot\hat{\mathbf{n}}\) sticks out (\(\hat{\mathbf{n}}\): outward normal) → times \(\rho\):
+= 露出一层 \(\mathbf{s}\cdot\hat{\mathbf{n}}\)（\(\hat{\mathbf{n}}\)：向外的法线）→ 乘以 \(\rho\)：
+
+\(\sigma_b=\mathbf{P}\cdot\hat{\mathbf{n}}\) on a face, \(\rho_b=-\nabla\cdot\mathbf{P}\) inside
+= 面上 \(\sigma_b=\mathbf{P}\cdot\hat{\mathbf{n}}\)，内部 \(\rho_b=-\nabla\cdot\mathbf{P}\)
+
++ where \(\mathbf{P}\) points out, − where it points in
+= \(\mathbf{P}\) 指向外的面带 +，指向内的面带 −
+
+neutral
+= 中性
+
+When is charge left inside?
+= 内部什么时候会留下电荷？
+
+Pushed out through a closed surface: \(\oint\mathbf{P}\cdot d\mathbf{A}\) → minus that stays: \(-\int\nabla\cdot\mathbf{P}\,dV\)
+= 穿过闭合曲面推出去 \(\oint\mathbf{P}\cdot d\mathbf{A}\) → 留下的是它的负值：\(-\int\nabla\cdot\mathbf{P}\,dV\)
+
+Uniform \(\mathbf{P}\) → none inside, only on faces. Total bound charge is always 0: nothing was added
+= \(\mathbf{P}\) 均匀 → 内部没有，只在面上。束缚电荷总量总是 0：没有加进任何东西
+
+Slab from 0 to \(L\), face area \(A\), \(P=P_0x/L\) along \(x\)
+= 从 0 到 \(L\) 的板，面积 \(A\)，沿 \(x\) 方向 \(P=P_0x/L\)
+
+Faces 0 and \(P_0\), inside \(\rho_b=-P_0/L\). Total: \(P_0A-(P_0/L)AL=0\)
+= 两面为 0 和 \(P_0\)，内部 \(\rho_b=-P_0/L\)。总量：\(P_0A-(P_0/L)AL=0\)
+
+Rod polarized along its axis (electret)
+= 沿轴线极化的棒（驻极体，electret）
+
+Ends \(\pm PA\), sides 0. Moment = \(P\) × volume. Far away: field of a dipole, \(2kp/r^3\) on the axis
+= 两端 \(\pm PA\)，侧面 0。偶极矩 = \(P\) × 体积。远处：偶极子的场，轴线上 \(2kp/r^3\)
+
+How large is \(\mathbf{P}\)?
+= \(\mathbf{P}\) 有多大？
+
+**Linear dielectric**: \(\mathbf{P}\propto\mathbf{E}\), true for most materials
+= **线性电介质**（linear dielectric）：\(\mathbf{P}\propto\mathbf{E}\)，大多数材料如此
+
+\(\chi_e\): **electric susceptibility**, pure number. \(\mathbf{E}\): *total* field in the material, bound charge included
+= \(\chi_e\)：**电极化率**（electric susceptibility），纯数。\(\mathbf{E}\)：材料里的总电场，包括束缚电荷的场
+
+Polyethylene, \(\kappa=2.3\), in 10^6 V/m
+= 聚乙烯，\(\kappa=2.3\)，在 10^6 V/m 中
+
+\(P=1.3\,\epsilon_0E={1.2\times10^{-5}}\,\mathrm{C/m^2}\), electrons \(\rho={5\times10^{10}}\,\mathrm{C/m^3}\) → \(s=P/\rho\approx{2\times10^{-16}}\,\mathrm{m}\), less than a proton. So many shift that the field drops below half
+= \(P=1.3\,\epsilon_0E={1.2\times10^{-5}}\,\mathrm{C/m^2}\)，电子 \(\rho={5\times10^{10}}\,\mathrm{C/m^3}\) → \(s=P/\rho\approx{2\times10^{-16}}\,\mathrm{m}\)，比质子还小。但移动的电子很多，场降到一半以下
+
+Can one molecule predict \(\kappa\)?
+= 能从一个分子算出 \(\kappa\) 吗？
+
+Gas
+= 气体
+
+\(P=N\alpha E\) → \(\kappa-1=\chi_e=N\alpha/\epsilon_0\). Methane: 8.8 × 10^-4, as measured, since molecules are far apart
+= \(P=N\alpha E\) → \(\kappa-1=\chi_e=N\alpha/\epsilon_0\)。甲烷：8.8 × 10^-4，与测量一致，因为分子相距很远
+
+Polar
+= 极性
+
+\(P=N\cdot p^2E/3kT\) → \(\chi_e=Np^2/3\epsilon_0kT\). Liquid water: 11, measured 79, since neighbors' fields are left out
+= \(P=N\cdot p^2E/3kT\) → \(\chi_e=Np^2/3\epsilon_0kT\)。液态水：11，测量值 79，因为没算邻近分子的场
+
+Bound charge is real and makes a field. It just cannot leave its molecule
+= 束缚电荷是真实的，也产生场。只是离不开分子
+
+Face parallel to \(\mathbf{P}\): no bound charge, \(\mathbf{P}\cdot\hat{\mathbf{n}}=0\)
+= 与 \(\mathbf{P}\) 平行的面：没有束缚电荷，\(\mathbf{P}\cdot\hat{\mathbf{n}}=0\)
+
+\(\rho_b\) has a minus: where \(\mathbf{P}\) spreads out, + has left and − remains
+= \(\rho_b\) 有负号：\(\mathbf{P}\) 散开的地方，+ 走了，− 留下
+
+Polarized matter acts like charge \(\mathbf{P}\cdot\hat{\mathbf{n}}\) on its faces, and \(-\nabla\cdot\mathbf{P}\) inside.
+= 极化的物质就像面上有电荷 \(\mathbf{P}\cdot\hat{\mathbf{n}}\)，内部有 \(-\nabla\cdot\mathbf{P}\)。
+
+Part 2 · Purcell 10.8–10.11
+= 第 2 部分 · Purcell 10.8–10.11
+
+Fields in matter
+= 物质中的场
+
+// ---------- The field inside, and D ----------
+
+The field inside, and D
+= 里面的场，以及 D
+
+Purcell 10.8 and 10.11 · why the field is weaker, and Gauss's law with free charge only
+= Purcell 10.8 和 10.11 · 场为什么变弱，以及只算自由电荷的高斯定律
+
+Why is the field inside weaker?
+= 为什么里面的场更弱？
+
+Each face has bound charge opposite to its plate → some field lines end there (\(\kappa=3\): two of three)
+= 每个面的束缚电荷与旁边的极板相反 → 一部分电场线终止在那里（\(\kappa=3\)：三条里有两条）
+
+Faces lie across \(\mathbf{P}\) → \(\sigma_b=P=\chi_e\epsilon_0E\)
+= 端面与 \(\mathbf{P}\) 垂直 → \(\sigma_b=P=\chi_e\epsilon_0E\)
+
+Both layers: \(E=(\sigma_f-\sigma_b)/\epsilon_0=\sigma_f/\epsilon_0-\chi_eE\)
+= 两层一起：\(E=(\sigma_f-\sigma_b)/\epsilon_0=\sigma_f/\epsilon_0-\chi_eE\)
+
+Solve: \(E=\sigma_f/(1+\chi_e)\epsilon_0\). Compare with \(C=\kappa C_0\) → \(\kappa=1+\chi_e\)
+= 解出：\(E=\sigma_f/(1+\chi_e)\epsilon_0\)。和 \(C=\kappa C_0\) 比较 → \(\kappa=1+\chi_e\)
+
+\(E=\frac{\sigma_f}{\kappa\epsilon_0}\) and \(\sigma_b=\sigma_f\left(1-\frac1\kappa\right)\)
+= \(E=\frac{\sigma_f}{\kappa\epsilon_0}\)，\(\sigma_b=\sigma_f\left(1-\frac1\kappa\right)\)
+
+\(\sigma_f\): free charge per area on the plates. Metal: \(\kappa\to\infty\), no line passes
+= \(\sigma_f\)：极板上单位面积的自由电荷。金属：\(\kappa\to\infty\)，没有线穿过
+
+<tspan font-weight="700">E</tspan>: one
+= <tspan font-weight="700">E</tspan>：只有
+
+third of it
+= 三分之一
+
+How to count only free charge?
+= 怎样只数自由电荷？
+
+All charge counts: \(\epsilon_0\nabla\cdot\mathbf{E}=\rho_f+\rho_b=\rho_f-\nabla\cdot\mathbf{P}\)
+= 所有电荷都算：\(\epsilon_0\nabla\cdot\mathbf{E}=\rho_f+\rho_b=\rho_f-\nabla\cdot\mathbf{P}\)
+
+\(\mathbf{P}\) to the left: \(\nabla\cdot(\epsilon_0\mathbf{E}+\mathbf{P})=\rho_f\). The bracket = **displacement** \(\mathbf{D}\), in C/m^2
+= 把 \(\mathbf{P}\) 移到左边：\(\nabla\cdot(\epsilon_0\mathbf{E}+\mathbf{P})=\rho_f\)。括号 = **电位移**（displacement）\(\mathbf{D}\)，单位 C/m^2
+
+\(\oint\mathbf{D}\cdot d\mathbf{A}=Q_f\), with \(\mathbf{D}=\epsilon_0\mathbf{E}+\mathbf{P}\) (linear: \(=\kappa\epsilon_0\mathbf{E}\))
+= \(\oint\mathbf{D}\cdot d\mathbf{A}=Q_f\)，其中 \(\mathbf{D}=\epsilon_0\mathbf{E}+\mathbf{P}\)（线性：\(=\kappa\epsilon_0\mathbf{E}\)）
+
+\(\rho_f\): free charge per volume. \(Q_f\): free charge inside the surface
+= \(\rho_f\)：单位体积的自由电荷。\(Q_f\)：曲面包住的自由电荷
+
+With symmetry (sphere, cylinder, plane): free charge → \(\mathbf{D}\) → \(\mathbf{E}\) → \(\mathbf{P}\) → bound charge
+= 有对称性时（球、圆柱、平面）：自由电荷 → \(\mathbf{D}\) → \(\mathbf{E}\) → \(\mathbf{P}\) → 束缚电荷
+
+What about a charge in a dielectric?
+= 电介质里放一个电荷会怎样？
+
+Sphere of radius \(r\) around \(Q\): free charge inside is \(Q\)
+= 围着 \(Q\) 作半径 \(r\) 的球面：里面的自由电荷是 \(Q\)
+
+Why weaker: molecules turn their − ends toward \(Q\)
+= 为什么更弱：分子的 − 端转向 \(Q\)
+
+So bound charge \(-Q(1-1/\kappa)\) gathers around it and hides part of it
+= 于是束缚电荷 \(-Q(1-1/\kappa)\) 聚在它周围，遮住一部分
+
+free charge <tspan font-style="italic">Q</tspan>
+= 自由电荷 <tspan font-style="italic">Q</tspan>
+
+bound charge
+= 束缚电荷
+
+close around it
+= 紧紧围着它
+
+from outside: <tspan font-style="italic">Q</tspan>/<tspan font-style="italic">κ</tspan>
+= 从外面看：<tspan font-style="italic">Q</tspan>/<tspan font-style="italic">κ</tspan>
+
+{Na+} and {Cl-}, 0.50 nm apart, 293 K
+= {Na+} 和 {Cl-}，相距 0.50 nm，293 K
+
+\(ke^2/r\) = 2.9 eV > \(100\,kT\). In water ÷ 80.4: 0.036 eV ≈ \(1.4\,kT\) → heat separates them, salt dissolves. Rough: only a few molecules fit between
+= \(ke^2/r\) = 2.9 eV > \(100\,kT\)。在水里 ÷ 80.4：0.036 eV ≈ \(1.4\,kT\) → 热运动就能分开它们，盐溶解。只是粗略估计：中间只隔几个分子
+
+Thick shell of dielectric around \(Q\), vacuum elsewhere
+= 围着 \(Q\) 的电介质厚球壳，其余是真空
+
+\(D=Q/4\pi r^2\) everywhere → \(E=kQ/r^2\) in vacuum, \(kQ/\kappa r^2\) in the shell
+= 处处 \(D=Q/4\pi r^2\) → 真空中 \(E=kQ/r^2\)，球壳里 \(kQ/\kappa r^2\)
+
+In the shell \(\mathbf{P}=\frac{\kappa-1}{\kappa}\,\mathbf{D}\propto1/r^2\) → \(\rho_b=0\)
+= 球壳里 \(\mathbf{P}=\frac{\kappa-1}{\kappa}\,\mathbf{D}\propto1/r^2\) → \(\rho_b=0\)
+
+Inner surface \(-Q(\kappa-1)/\kappa\), outer the same with + → they cancel, field beyond is unchanged
+= 内表面 \(-Q(\kappa-1)/\kappa\)，外表面等量的 + → 互相抵消，外面的场不变
+
+What happens at a boundary?
+= 在分界面上场怎么变？
+
+Thin loop
+= 细长回路
+
+\(\oint\mathbf{E}\cdot d\mathbf{l}=0\) → \(E_\parallel\) (along the boundary) stays
+= \(\oint\mathbf{E}\cdot d\mathbf{l}=0\) → \(E_\parallel\)（沿分界面）不变
+
+Pillbox
+= 扁盒子
+
+No free charge there → \(D_\perp\) stays, \(E_\perp\) jumps by \(\sigma_b/\epsilon_0\)
+= 面上没有自由电荷 → \(D_\perp\) 不变，\(E_\perp\) 跳变 \(\sigma_b/\epsilon_0\)
+
+\(\theta\): from the normal. Into larger \(\kappa\): field weaker, turns away from the normal
+= \(\theta\)：从法线量起。进入 \(\kappa\) 更大的材料：场变弱，偏离法线
+
+vacuum
+= 真空
+
+dielectric, <tspan font-style="italic">κ</tspan> = 4
+= 电介质，<tspan font-style="italic">κ</tspan> = 4
+
+normal
+= 法线
+
+From vacuum into Pyrex (\(\kappa=4\)) at 30°
+= 从真空以 30° 进入 Pyrex 玻璃（\(\kappa=4\)）
+
+\(E_\parallel=0.500\,E_1\), \(E_\perp=0.866\,E_1/4=0.217\,E_1\) → \(E_2=0.545\,E_1\) at 66.6°. \(\sigma_b=-0.65\,\epsilon_0E_1\), − where the field enters
+= \(E_\parallel=0.500\,E_1\)，\(E_\perp=0.866\,E_1/4=0.217\,E_1\) → \(E_2=0.545\,E_1\)，角度 66.6°。\(\sigma_b=-0.65\,\epsilon_0E_1\)，场进入的面带 −
+
+\(\mathbf{D}\) is not “the field of the free charges”: \(\nabla\times\mathbf{D}=\nabla\times\mathbf{P}\), not always 0
+= \(\mathbf{D}\) 不是“自由电荷的场”：\(\nabla\times\mathbf{D}=\nabla\times\mathbf{P}\)，不一定是 0
+
+Gauss's law for \(\mathbf{E}\): all charge. For \(\mathbf{D}\): free charge only
+= \(\mathbf{E}\) 的高斯定律：所有电荷。\(\mathbf{D}\) 的：只有自由电荷
+
+Light entering glass turns toward the normal, the field away from it
+= 光进入玻璃时偏向法线，电场则偏离法线
+
+Bound charge cuts the field to \(1/\kappa\); \(\mathbf{D}\) gets it from the free charge alone.
+= 束缚电荷把场削弱为 \(1/\kappa\)；用 \(\mathbf{D}\) 只要自由电荷就能算出来。
+
+// ---------- Polarized spheres ----------
+
+Polarized spheres
+= 极化的球
+
+Purcell 10.9–10.10 · one shape that can be solved completely
+= Purcell 10.9–10.10 · 一个能完全解出来的形状
+
+What is the field of a polarized sphere?
+= 极化球的场是什么样？
+
+Uniform \(\mathbf{P}\) = ball \(+\rho\) shifted by \(\mathbf{s}\) from a ball \(-\rho\), with \(\mathbf{P}=\rho\mathbf{s}\)
+= 均匀的 \(\mathbf{P}\) = 球 \(+\rho\) 相对球 \(-\rho\) 移动 \(\mathbf{s}\)，\(\mathbf{P}=\rho\mathbf{s}\)
+
+In each ball \(\rho\mathbf{r}/3\epsilon_0\), \(\mathbf{r}\) from its own center (Unit 1). Sum: \[\mathbf{E}=\frac{\rho(\mathbf{r}-\mathbf{s})}{3\epsilon_0}-\frac{\rho\mathbf{r}}{3\epsilon_0}=-\frac{\mathbf{P}}{3\epsilon_0}\]
+= 每个球内 \(\rho\mathbf{r}/3\epsilon_0\)，\(\mathbf{r}\) 从自己的球心量起（第 1 单元）。相加：\[\mathbf{E}=\frac{\rho(\mathbf{r}-\mathbf{s})}{3\epsilon_0}-\frac{\rho\mathbf{r}}{3\epsilon_0}=-\frac{\mathbf{P}}{3\epsilon_0}\]
+
+Outside each acts like a point charge at its center → a dipole
+= 在外面，每个球像球心处的点电荷 → 一个偶极子
+
+Inside: \(\mathbf{E}=-\frac{\mathbf{P}}{3\epsilon_0}\), uniform. Outside: dipole \(\mathbf{p}=\frac43\pi R^3\mathbf{P}\)
+= 里面：\(\mathbf{E}=-\frac{\mathbf{P}}{3\epsilon_0}\)，均匀。外面：偶极子 \(\mathbf{p}=\frac43\pi R^3\mathbf{P}\)
+
+Surface: \(\sigma_b=\mathbf{P}\cdot\hat{\mathbf{n}}=P\cos\theta\), largest at the poles (\(\theta\) from \(\mathbf{P}\), \(R\): radius)
+= 表面：\(\sigma_b=\mathbf{P}\cdot\hat{\mathbf{n}}=P\cos\theta\)，两极最大（\(\theta\) 从 \(\mathbf{P}\) 量起，\(R\)：半径）
+
+surface charge
+= 面电荷
+
+A dielectric ball in a uniform field?
+= 电介质球放进匀强电场会怎样？
+
+Guess: polarized uniformly → \(\mathbf{E}_{\mathrm{in}}=\mathbf{E}_0-\mathbf{P}/3\epsilon_0\)
+= 猜：均匀极化 → \(\mathbf{E}_{\mathrm{in}}=\mathbf{E}_0-\mathbf{P}/3\epsilon_0\)
+
+Material: \(\mathbf{P}=(\kappa-1)\,\epsilon_0\mathbf{E}_{\mathrm{in}}\). Solve the two:
+= 材料：\(\mathbf{P}=(\kappa-1)\,\epsilon_0\mathbf{E}_{\mathrm{in}}\)。联立解出：
+
+Check: Laplace, both boundary conditions, \(\mathbf{E}_0\) far away → by uniqueness it is right
+= 检查：拉普拉斯方程、两个边界条件、远处是 \(\mathbf{E}_0\) → 由唯一性，猜对了
+
+Lines = \(\mathbf{D}\), here \(\kappa=4\): denser in the ball, although \(\mathbf{E}\) is weaker there
+= 线 = \(\mathbf{D}\)，这里 \(\kappa=4\)：球里更密，虽然 \(\mathbf{E}\) 在那里更弱
+
+How much does \(\kappa\) matter?
+= \(\kappa\) 的影响有多大？
+
+Material
+= 材料
+
+Vacuum
+= 真空
+
+Polyethylene
+= 聚乙烯
+
+Pyrex glass
+= Pyrex 玻璃
+
+Silicon
+= 硅
+
+Water
+= 水
+
+Metal
+= 金属
+
+Glass ball, \(R\) = 1.0 cm, \(E_0={1.0\times10^{5}}\,\mathrm{V/m}\)
+= 玻璃球，\(R\) = 1.0 cm，\(E_0={1.0\times10^{5}}\,\mathrm{V/m}\)
+
+\(E_{\mathrm{in}}={5.0\times10^{4}}\,\mathrm{V/m}\), \(P={1.3\times10^{-6}}\,\mathrm{C/m^2}\) = \(\sigma_b\) at the poles, \(p={5.6\times10^{-12}}\,\mathrm{C{\cdot}m}\)
+= \(E_{\mathrm{in}}={5.0\times10^{4}}\,\mathrm{V/m}\)，\(P={1.3\times10^{-6}}\,\mathrm{C/m^2}\) = 两极的 \(\sigma_b\)，\(p={5.6\times10^{-12}}\,\mathrm{C{\cdot}m}\)
+
+Why does a charge attract neutral things?
+= 电荷为什么吸引中性的东西？
+
+\(q\) at \(d\gg R\) polarizes the ball along \(E=kq/d^2\) → \(p=4\pi\epsilon_0R^3\,\frac{\kappa-1}{\kappa+2}\,E\)
+= \(d\gg R\) 处的 \(q\) 使球沿 \(E=kq/d^2\) 极化 → \(p=4\pi\epsilon_0R^3\,\frac{\kappa-1}{\kappa+2}\,E\)
+
+Dipole is pulled toward the stronger field: \(F=p\,|dE/dr|=p\cdot2kq/d^3\)
+= 偶极子被拉向强场：\(F=p\,|dE/dr|=p\cdot2kq/d^3\)
+
+\(q^2\) → attraction for either sign. \(\kappa\to\infty\): neutral metal ball
+= \(q^2\) → 正负电荷都吸引。\(\kappa\to\infty\)：中性金属球
+
+\(E_0/\kappa\): flat slab across the field. Ball: \(3E_0/(\kappa+2)\), larger (water: 0.012 and 0.036)
+= \(E_0/\kappa\)：垂直于场的平板。球：\(3E_0/(\kappa+2)\)，更大（水：0.012 和 0.036）
+
+Ball's own field: against \(\mathbf{P}\) inside, from + to −. On the axis outside: along \(\mathbf{P}\)
+= 球自己的场：里面逆着 \(\mathbf{P}\)，从 + 到 −。外面轴线上：顺着 \(\mathbf{P}\)
+
+Dense lines in the ball show \(\mathbf{D}\), not a strong \(\mathbf{E}\)
+= 球里的线密，表示的是 \(\mathbf{D}\)，不是 \(\mathbf{E}\) 强
+
+A ball in a uniform field is polarized uniformly, and its field inside is \(3E_0/(\kappa+2)\).
+= 匀强电场里的球均匀极化，球内的场是 \(3E_0/(\kappa+2)\)。
+
+// ---------- Energy and forces with dielectrics ----------
+
+Energy and forces with dielectrics
+= 有电介质时的能量和力
+
+Purcell Problem 10.2 and Exercise 10.42 · what the material adds to Unit 3, section 7
+= Purcell 题 10.2 和习题 10.42 · 材料给第 3 单元第 7 节添了什么
+
+Where is the extra energy?
+= 多出来的能量在哪里？
+
+Same voltage → same \(E=V/s\), but \(U=\frac12CV^2\) is \(\kappa\) times larger
+= 电压相同 → \(E=V/s\) 相同，但 \(U=\frac12CV^2\) 是 \(\kappa\) 倍
+
+\(C=\kappa\epsilon_0A/s\), divided by the volume \(As\):
+= \(C=\kappa\epsilon_0A/s\)，除以体积 \(As\)：
+
+Energy per volume: \(\frac12\,\mathbf{E}\cdot\mathbf{D}=\frac{\kappa\epsilon_0}{2}E^2\) (J/m^3)
+= 单位体积的能量：\(\frac12\,\mathbf{E}\cdot\mathbf{D}=\frac{\kappa\epsilon_0}{2}E^2\)（J/m^3）
+
+Extra: in the stretched and turned molecules
+= 多出来的部分在分子里：场把它们拉伸、转动了
+
+What limits the stored energy?
+= 储能的上限是什么？
+
+**Dielectric strength**: field at which the insulator breaks down. Good capacitor: large \(\kappa\) *and* large strength
+= **介电强度**（dielectric strength）：绝缘体击穿时的场强。好的电容器：\(\kappa\) 大，介电强度也大
+
+Polyethylene (\(\kappa=2.3\), 2.0 × 10^7 V/m) and air (3.0 × 10^6 V/m)
+= 聚乙烯（\(\kappa=2.3\)，2.0 × 10^7 V/m）和空气（3.0 × 10^6 V/m）
+
+4.1 × 10^3 and 40 J/m^3 → 100 times more, mostly since \(E\) is squared
+= 4.1 × 10^3 和 40 J/m^3 → 100 倍，主要因为 \(E\) 是平方
+
+How strongly is a slab pulled in?
+= 介质板被拉进去的力有多大？
+
+In by \(x\) → two parts in parallel: \[C(x)=\frac{\epsilon_0w}{s}\,[\kappa x+(L-x)]\]
+= 插入 \(x\) → 两部分并联：\[C(x)=\frac{\epsilon_0w}{s}\,[\kappa x+(L-x)]\]
+
+Isolated, \(Q\) fixed: \(U=Q^2/2C\) drops as \(x\) grows → pulled in
+= 孤立，\(Q\) 不变：\(x\) 变大，\(U=Q^2/2C\) 变小 → 被拉进去
+
+Slope of \(U\), then \(Q/C=V\): \[F=-\frac{dU}{dx}=\frac{Q^2}{2C^2}\,\frac{dC}{dx}\]
+= 对 \(U\) 求导，再用 \(Q/C=V\)：\[F=-\frac{dU}{dx}=\frac{Q^2}{2C^2}\,\frac{dC}{dx}\]
+
+\(F=\frac12V^2\,\frac{dC}{dx}=\frac{\epsilon_0w(\kappa-1)V^2}{2s}\), inward
+= \(F=\frac12V^2\,\frac{dC}{dx}=\frac{\epsilon_0w(\kappa-1)V^2}{2s}\)，向里
+
+\(L\), \(w\): length and width of the plates, \(s\): gap
+= \(L\)、\(w\)：极板的长和宽，\(s\)：间距
+
+What pulls the slab in?
+= 是什么把板拉进去？
+
+Middle: field straight across → no sideways pull
+= 中间的场从一块板直直指向另一块 → 没有横向的拉力
+
+Edge: field bulges out → polarizes the slab, draws dipoles toward the stronger field between the plates
+= 边缘的场向外弯 → 使介质板极化，把偶极子拉向极板之间更强的场
+
+With or without a battery?
+= 接不接电池？
+
+Same position and \(V\) → same force: only that field counts
+= 位置相同、\(V\) 相同 → 力相同：只取决于那里的场
+
+Battery
+= 接电池
+
+\(V\) fixed → \(F\) constant
+= \(V\) 不变 → \(F\) 恒定
+
+Isolated
+= 孤立
+
+\(V=Q/C\) falls → \(F\) gets weaker on the way in
+= \(V=Q/C\) 下降 → 越往里 \(F\) 越弱
+
+Isolated, slab with \(\kappa=4\) goes in
+= 孤立，\(\kappa=4\) 的板完全进去
+
+\(U\) falls to 1/4. Missing \(\frac34U_0\) = work on the slab: \[\int F\,dx=\frac{Q^2}{2}\left(\frac{1}{C_0}-\frac{1}{4C_0}\right)\]
+= \(U\) 降为 1/4。少掉的 \(\frac34U_0\) = 对板做的功：\[\int F\,dx=\frac{Q^2}{2}\left(\frac{1}{C_0}-\frac{1}{4C_0}\right)\]
+
+How high does oil rise?
+= 油能升多高？
+
+Same force \(F\) at any height holds the weight \(\rho_mg\,whs\) (\(\rho_m\): density, kg/m^3)
+= 液体受同样的力 \(F\)，与高度无关。它托住重量 \(\rho_mg\,whs\)（\(\rho_m\)：密度，kg/m^3）
+
+\(\kappa=2.3\), 900 kg/m^3, 1.0 mm, 2.0 kV → 2.6 mm
+= \(\kappa=2.3\)，900 kg/m^3，1.0 mm，2.0 kV → 2.6 mm
+
+oil, <tspan font-style="italic">κ</tspan>
+= 油，<tspan font-style="italic">κ</tspan>
+
+\(F=-dU/dx\): only at fixed \(Q\). Battery: wrong sign, it does work too
+= \(F=-dU/dx\) 只在 \(Q\) 不变时成立。接着电池时符号是错的：电池也在做功
+
+Pull: from the edge, not the middle
+= 拉力来自边缘，不是中间的场
+
+\(\frac12\epsilon_0E^2\): vacuum. Dielectric: times \(\kappa\)
+= \(\frac12\epsilon_0E^2\) 是真空的。在电介质里：乘以 \(\kappa\)
+
+A dielectric stores \(\kappa\) times the energy at the same field, and the edge field pulls it in.
+= 场相同时，电介质储存 \(\kappa\) 倍的能量；边缘的场把它拉进去。

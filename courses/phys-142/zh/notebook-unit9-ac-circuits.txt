@@ -1,0 +1,966 @@
+// The Chinese of phys-142/notebook-unit9-ac-circuits.html: a text of the note, and below it its Chinese. See AGENTS.md, “English and Chinese”.
+
+Phys 142 · Notebook · Purcell chapter 8
+= Phys 142 · 手写笔记 · Purcell 第 8 章
+
+Unit 9: Alternating-Current Circuits
+= 第 9 单元：交流电路
+
+A coil and a capacitor swing like a mass on a spring. Draw every alternating voltage as a turning arrow, a complex number, and even coils and capacitors obey Ohm's law.
+= 线圈和电容像弹簧振子一样来回振荡。把每个交流电压画成一个转动的箭头，也就是一个复数，线圈和电容就也服从欧姆定律。
+
+Part 1 · Purcell 8.1–8.3
+= 第 1 部分 · Purcell 8.1–8.3
+
+Circuits that swing
+= 会摆动的电路
+
+// ---------- A circuit that swings by itself ----------
+
+A circuit that swings by itself
+= 自己摆动的电路
+
+Purcell 8.1 · a capacitor and a coil
+= Purcell 8.1 · 一个电容器和一个线圈
+
+What happens in one cycle?
+= 一个周期里发生什么？
+
+Always 1/4 cycle apart. Blue arrow: field in the coil
+= 每步相隔 1/4 周期。蓝色箭头：线圈里的磁场
+
+Capacitor full, \(I=0\). It drives a current, but the coil lets it grow only slowly
+= 电容充满，\(I=0\)。它推动电流，但线圈只让电流慢慢增大
+
+Empty: nothing drives any more, \(I\) is largest. The coil keeps it going
+= 放空：没有东西再推动电流，\(I\) 最大。线圈让电流继续流
+
+Full again, signs exchanged, \(I=0\)
+= 又充满，正负对调，\(I=0\)
+
+Current runs back, then everything repeats
+= 电流往回流，然后一切重复
+
+largest <tspan font-style="italic">I</tspan>
+= <tspan font-style="italic">I</tspan> 最大
+
+Why is it a cosine?
+= 为什么是余弦？
+
+Voltage of capacitor = voltage of coil: \(q/C=L\,dI/dt\)
+= 电容的电压 = 线圈的电压：\(q/C=L\,dI/dt\)
+
+Current = charge that leaves the capacitor: \(I=-dq/dt\)
+= 电流 = 离开电容的电荷：\(I=-dq/dt\)
+
+Together: \[L\,\frac{d^2q}{dt^2}=-\frac qC\] Second derivative = \(q\) times a negative constant → cosine
+= 合起来：\[L\,\frac{d^2q}{dt^2}=-\frac qC\] 二阶导数 = \(q\) 乘以负常数 → 余弦
+
+\(q=q_0\cos\omega_0t\) with \(\omega_0=\frac{1}{\sqrt{LC}}\)
+= \(q=q_0\cos\omega_0t\)，其中 \(\omega_0=\frac{1}{\sqrt{LC}}\)
+
+\(q\): charge (C), at most \(q_0\). \(L\): inductance (H). \(C\): capacitance (F). \(\omega_0\): radians per second
+= \(q\)：电荷（C），最大为 \(q_0\)。\(L\)：电感（H）。\(C\)：电容（F）。\(\omega_0\)：每秒的弧度数
+
+Cycles per second (Hz): \(f=\omega_0/2\pi\)
+= 每秒的周期数（Hz）：\(f=\omega_0/2\pi\)
+
+2.0 mH with 0.50 μF
+= 2.0 mH 配 0.50 μF
+
+\(\omega_0={3.2\times10^{4}}\,\mathrm{s^{-1}}\) → \(f=5.0\,\mathrm{kHz}\), a high tone
+= \(\omega_0={3.2\times10^{4}}\,\mathrm{s^{-1}}\) → \(f=5.0\,\mathrm{kHz}\)，很高的音
+
+What is what on a spring?
+= 和弹簧怎样对应？
+
+Spring
+= 弹簧
+
+Circuit
+= 电路
+
+Swings
+= 振荡的量
+
+Speed
+= 快慢
+
+Inertia
+= 惯性
+
+Mass \(m\)
+= 质量 \(m\)
+
+Pull back
+= 回拉
+
+Stiffness \(k\)
+= 劲度系数 \(k\)
+
+Frequency
+= 频率
+
+Double frequency: \(C\) or \(L\) 4 times smaller, or half the turns \(N\) at the same length (\(L\propto N^2\))
+= 频率加倍：\(C\) 或 \(L\) 变为 1/4，或长度不变、匝数 \(N\) 减半（\(L\propto N^2\)）
+
+Where is the energy?
+= 能量在哪里？
+
+Capacitor full, largest voltage \(V_0\): all in the electric field, \(\frac12CV_0^2\)
+= 电容充满，电压最大为 \(V_0\)：全在电场里，\(\frac12CV_0^2\)
+
+1/4 cycle later, largest current \(I_0\): all in the magnetic field, \(\frac12LI_0^2\). Sum constant
+= 1/4 周期后，电流最大为 \(I_0\)：全在磁场里，\(\frac12LI_0^2\)。总和不变
+
+Half and half at \(V=V_0/\sqrt2\), after 1/8 cycle
+= \(V=V_0/\sqrt2\) 时各占一半，在 1/8 周期后
+
+sum
+= 总和
+
+capacitor ½<tspan font-style="italic">CV</tspan><tspan dy="-0.44em" font-size="75%"> 2</tspan>
+= 电容器 ½<tspan font-style="italic">CV</tspan><tspan dy="-0.44em" font-size="75%"> 2</tspan>
+
+coil ½<tspan font-style="italic">LI</tspan><tspan dy="-0.44em" font-size="75%"> 2</tspan>
+= 线圈 ½<tspan font-style="italic">LI</tspan><tspan dy="-0.44em" font-size="75%"> 2</tspan>
+
+Same circuit, charged to 10 V
+= 同一电路，充到 10 V
+
+What if a battery charges it?
+= 如果用电池来充电？
+
+Battery \(V_0\), no resistance: empty capacitor gets \(V=V_0(1-\cos\omega_0t)\), a swing around \(V_0\)
+= 电池 \(V_0\)，没有电阻：空电容的电压 \(V=V_0(1-\cos\omega_0t)\)，围绕 \(V_0\) 振荡
+
+Up to \(2V_0\) after half a cycle: at \(V_0\) the current is largest, and the coil keeps it going
+= 半个周期后达到 \(2V_0\)：到 \(V_0\) 时电流最大，线圈让它继续流
+
+Resistor instead of coil → creeps up to \(V_0\), never higher
+= 把线圈换成电阻 → 慢慢升到 \(V_0\)，不会更高
+
+Full capacitor = no current. Empty = largest current, not the end
+= 电容充满时没有电流。放空时电流最大，不是结束
+
+Larger \(C\) → slower: more charge to move
+= \(C\) 更大 → 更慢：要搬运更多电荷
+
+\(\omega_0\) counts radians, \(f\) counts cycles
+= \(\omega_0\) 数的是弧度，\(f\) 数的是周期
+
+Charge swings like a mass on a spring, energy moves between electric and magnetic field.
+= 电荷像弹簧振子一样振荡，能量在电场和磁场之间来回。
+
+// ---------- Complex numbers: arrows that turn ----------
+
+Complex numbers: arrows that turn
+= 复数：转动的箭头
+
+Purcell 8.3 and Appendix K · the tool for this unit
+= Purcell 8.3 和附录 K · 这个单元的工具
+
+What does \(i\) do?
+= \(i\) 有什么作用？
+
+Times \(-1\) = turn by 180°. Times \(i\) = turn by 90° → twice: \(i^2=-1\)
+= 乘以 \(-1\) = 转 180°。乘以 \(i\) = 转 90° → 两次：\(i^2=-1\)
+
+**Complex number** \(z=a+bi\): arrow, \(a\) to the right, \(b\) up
+= **复数**（complex number）\(z=a+bi\)：一个箭头，向右 \(a\)，向上 \(b\)
+
+Length \(|z|=\sqrt{a^2+b^2}\), angle \(\tan\varphi=\frac ba\)
+= 长度 \(|z|=\sqrt{a^2+b^2}\)，角度 \(\tan\varphi=\frac ba\)
+
+Add
+= 相加
+
+Part by part, like vectors
+= 分量分别相加，像矢量一样
+
+Multiply
+= 相乘
+
+Multiply the lengths, add the angles
+= 长度相乘，角度相加
+
+Divide
+= 相除
+
+Divide the lengths, subtract the angles
+= 长度相除，角度相减
+
+Draw it first: \(-3\) has length 3 (never negative), angle 180°. \(-2i\): 2 and −90°
+= 先画箭头：\(-3\) 的长度是 3（从不为负），角度 180°。\(-2i\)：2 和 −90°
+
+real
+= 实部
+
+imaginary
+= 虚部
+
+<tspan font-style="italic">iz</tspan> = −4 + 3<tspan font-style="italic">i</tspan>
+= <tspan font-style="italic">iz</tspan> = −4 + 3<tspan font-style="italic">i</tspan>
+
+Multiply and divide \(3+4i\) (length 5, angle 53°)
+= \(3+4i\)（长度 5，角度 53°）的乘除
+
+\((3+4i)\cdot2i=-8+6i\): length 10, angle 143°
+= \((3+4i)\cdot2i=-8+6i\)：长度 10，角度 143°
+
+\(i\) below → top and bottom times \(3-4i\): \[\frac1{3+4i}=\frac{3-4i}{25}=0.12-0.16i\] Length 1/5, angle −53°
+= 分母有 \(i\) → 上下同乘 \(3-4i\)：\[\frac1{3+4i}=\frac{3-4i}{25}=0.12-0.16i\] 长度 1/5，角度 −53°
+
+Why is a turning arrow an exponential?
+= 转动的箭头为什么是指数函数？
+
+Length 1, angle \(\theta\): \(\cos\theta\) right, \(\sin\theta\) up
+= 长度 1，角度 \(\theta\)：向右 \(\cos\theta\)，向上 \(\sin\theta\)
+
+Its derivative is \(i\) times itself, as for \(e^{i\theta}\)
+= 它的导数是自己乘以 \(i\)，和 \(e^{i\theta}\) 一样
+
+Any arrow: \(z=|z|\,e^{i\varphi}\), like \(2e^{i\pi/3}=2\cos60^\circ+2i\sin60^\circ=1+1.73i\)
+= 任何箭头：\(z=|z|\,e^{i\varphi}\)，例如 \(2e^{i\pi/3}=2\cos60^\circ+2i\sin60^\circ=1+1.73i\)
+
+\(e^{i\alpha}e^{i\beta}=e^{i(\alpha+\beta)}\): angles add. Real part → \(\cos(\alpha+\beta)=\cos\alpha\cos\beta-\sin\alpha\sin\beta\)
+= \(e^{i\alpha}e^{i\beta}=e^{i(\alpha+\beta)}\)：角度相加。取实部 → \(\cos(\alpha+\beta)=\cos\alpha\cos\beta-\sin\alpha\sin\beta\)
+
+Imaginary part → \(\sin(\alpha+\beta)=\sin\alpha\cos\beta+\cos\alpha\sin\beta\)
+= 取虚部 → \(\sin(\alpha+\beta)=\sin\alpha\cos\beta+\cos\alpha\sin\beta\)
+
+How does a voltage become an arrow?
+= 电压怎样变成箭头？
+
+\(e^{i\omega t}\) turns counterclockwise, \(\omega\) radians per second. Shadow = real part = \(\cos\omega t\)
+= \(e^{i\omega t}\) 逆时针转，每秒 \(\omega\) 弧度。影子 = 实部 = \(\cos\omega t\)
+
+In one circuit all arrows turn together → draw only those at \(t=0\)
+= 同一电路里所有箭头一起转 → 只画 \(t=0\) 时的箭头
+
+\(V_0\cos(\omega t+\varphi)\) has the arrow \(\tilde V=V_0\,e^{i\varphi}\)
+= \(V_0\cos(\omega t+\varphi)\) 的箭头是 \(\tilde V=V_0\,e^{i\varphi}\)
+
+Length = amplitude \(V_0\), angle = phase \(\varphi\)
+= 长度 = 振幅 \(V_0\)，角度 = 相位 \(\varphi\)
+
+the arrow turns
+= 箭头在转动
+
+its shadow swings
+= 它的影子在摆动
+
+What gets easy with arrows?
+= 用箭头什么变简单？
+
+Adding
+= 相加
+
+Tip to tail: sum of the shadows = shadow of the sum
+= 首尾相接：影子的和 = 和的影子
+
+Derivative
+= 求导
+
+Times \(i\omega\): \(\omega\) times as long, 90° forward
+= 乘以 \(i\omega\)：长度变为 \(\omega\) 倍，向前转 90°
+
+Integral
+= 积分
+
+Divide by \(i\omega\): 90° back
+= 除以 \(i\omega\)：往回转 90°
+
+Result
+= 结果
+
+Differential equation → ordinary algebra
+= 微分方程 → 普通代数
+
+Not allowed
+= 不允许
+
+Product of two turning arrows, as for the power \(VI\): its shadow is not the product of the shadows
+= 两个转动的箭头相乘，比如算功率 \(VI\)：积的影子不是影子的积
+
+sum: 5
+= 和：5
+
+Sine = cosine 90° later → arrow \(-4i\). Sum \(3-4i\) → \(5\cos(\omega t-53^\circ)\)
+= 正弦 = 晚 90° 的余弦 → 箭头 \(-4i\)。和 \(3-4i\) → \(5\cos(\omega t-53^\circ)\)
+
+What are three phases?
+= 什么是三相电？
+
+Three voltages 120° apart: arrows close to a triangle → sum always 0
+= 三个电压相差 120°：箭头连成三角形 → 和总是 0
+
+Between two wires: \(|1-e^{-i120^\circ}|=\sqrt3\) → 120 V gives 208 V
+= 两根线之间：\(|1-e^{-i120^\circ}|=\sqrt3\) → 120 V 变成 208 V
+
+\(i\) is a tool: the shadow at the end is a real voltage
+= \(i\) 是工具：最后的影子是真实的电压
+
+Length of \(3+4i\): 5, not 7. The parts are perpendicular
+= \(3+4i\) 的长度：5，不是 7。两部分互相垂直
+
+\(1/i=-i\): dividing by \(i\) turns back by 90°
+= \(1/i=-i\)：除以 \(i\) 是往回转 90°
+
+3 V and 4 V in series make 7 V only if they swing together
+= 3 V 和 4 V 串联，只有同步时才是 7 V
+
+An alternating voltage is the shadow of a turning arrow. A derivative is a factor \(i\omega\).
+= 交流电压是转动箭头的影子。求导就是乘以 \(i\omega\)。
+
+// ---------- Damping ----------
+
+Damping
+= 阻尼
+
+Purcell 8.1 · how a swing dies away
+= Purcell 8.1 · 摆动怎样消失
+
+What does a resistance change?
+= 电阻改变了什么？
+
+Heat takes a little energy in every cycle → the swing dies away
+= 每个周期有一点能量变成热 → 振荡慢慢消失
+
+Loop rule, now \(I=dq/dt\), current onto the capacitor: \[L\,\frac{dI}{dt}+RI+\frac qC=0\]
+= 回路定律，这里 \(I=dq/dt\)，电流流向电容：\[L\,\frac{dI}{dt}+RI+\frac qC=0\]
+
+Try \(q=e^{st}\): each derivative gives a factor \(s\) → \(Ls^2+Rs+1/C=0\)
+= 试 \(q=e^{st}\)：每次求导给出因子 \(s\) → \(Ls^2+Rs+1/C=0\)
+
+Solve: \[s=-\frac R{2L}\pm\sqrt{\frac{R^2}{4L^2}-\frac1{LC}}\]
+= 解出：\[s=-\frac R{2L}\pm\sqrt{\frac{R^2}{4L^2}-\frac1{LC}}\]
+
+Small \(R\) → root imaginary: \(s=-\alpha\pm i\omega\) → \(e^{-\alpha t}e^{i\omega t}\), an arrow that turns and gets shorter
+= \(R\) 小 → 根号是虚数：\(s=-\alpha\pm i\omega\) → \(e^{-\alpha t}e^{i\omega t}\)，一边转一边变短的箭头
+
+\(q=q_0\,e^{-\alpha t}\cos(\omega t+\varphi)\) with \(\alpha=\frac R{2L}\), \(\omega=\sqrt{\omega_0^2-\alpha^2}\)
+= \(q=q_0\,e^{-\alpha t}\cos(\omega t+\varphi)\)，其中 \(\alpha=\frac R{2L}\)，\(\omega=\sqrt{\omega_0^2-\alpha^2}\)
+
+\(\alpha\): damping (s^-1). \(R\): resistance (Ω). \(\varphi\): phase at the start
+= \(\alpha\)：阻尼（s^-1）。\(R\)：电阻（Ω）。\(\varphi\)：开始时的相位
+
+How long does it swing?
+= 它能摆动多久？
+
+**Quality factor**, no unit: \(Q=\frac{\omega_0L}R\)
+= **品质因数**（quality factor），没有单位：\(Q=\frac{\omega_0L}R\)
+
+Energy ∝ amplitude² → \(e^{-2\alpha t}\): 37% left after the time \(1/2\alpha=L/R\), which is \(Q\) radians or \(Q/2\pi\) cycles
+= 能量 ∝ 振幅² → \(e^{-2\alpha t}\)：经过时间 \(1/2\alpha=L/R\) 剩 37%，也就是 \(Q\) 弧度，\(Q/2\pi\) 个周期
+
+After \(Q\) cycles: \(\alpha t=\pi\) → amplitude \(e^{-\pi}\) ≈ 4%
+= \(Q\) 个周期后：\(\alpha t=\pi\) → 振幅 \(e^{-\pi}\) ≈ 4%
+
+For anything that swings: \(Q=\omega\) × stored energy / lost power
+= 适用于一切振动：\(Q=\omega\) × 储存的能量 / 损失的功率
+
+\(LC\) circuit ≈ 100, tuning fork ≈ 1000, quartz in a watch ≈ 50,000
+= \(LC\) 电路 ≈ 100，音叉 ≈ 1000，手表里的石英 ≈ 50,000
+
+2.0 mH, 0.50 μF, 10 Ω
+= 2.0 mH、0.50 μF、10 Ω
+
+\(\omega_0L=63\,\Omega\) → \(Q=6.3\) → energy at 37% after one cycle: a click, no tone
+= \(\omega_0L=63\,\Omega\) → \(Q=6.3\) → 一个周期后能量剩 37%：只是咔嗒一声，不成音
+
+Check: \(\alpha=2500\,\mathrm{s^{-1}}\), 0.20 ms → amplitude \(e^{-0.50}=61\%\), squared 37%
+= 检验：\(\alpha=2500\,\mathrm{s^{-1}}\)，0.20 ms → 振幅 \(e^{-0.50}=61\%\)，平方 37%
+
+How much lower is the frequency?
+= 频率低多少？
+
+\(\omega=\omega_0\sqrt{1-\frac1{4Q^2}}\), because \(\alpha=\frac{\omega_0}{2Q}\)
+= \(\omega=\omega_0\sqrt{1-\frac1{4Q^2}}\)，因为 \(\alpha=\frac{\omega_0}{2Q}\)
+
+\(Q=5\): 0.5% lower. \(Q=1000\): 0.00001% → small damping: \(\omega\approx\omega_0\)
+= \(Q=5\)：低 0.5%。\(Q=1000\)：0.00001% → 阻尼小时 \(\omega\approx\omega_0\)
+
+Can energy alone give \(\alpha\)?
+= 只用能量能求出 \(\alpha\) 吗？
+
+Average of \(\cos^2\) is ½ → lost power \(\frac12RI_0^2\)
+= \(\cos^2\) 的平均值是 ½ → 损失的功率 \(\frac12RI_0^2\)
+
+Amplitude ∝ \(\sqrt U\) → \(e^{-Rt/2L}\), the same \(\alpha\)
+= 振幅 ∝ \(\sqrt U\) → \(e^{-Rt/2L}\)，同一个 \(\alpha\)
+
+What if \(R\) is large?
+= \(R\) 很大时会怎样？
+
+Small \(R\)
+= \(R\) 小
+
+Swings and dies away
+= 振荡并逐渐消失
+
+Critical damping
+= 临界阻尼
+
+Root = 0 → at rest in the shortest time
+= 根号 = 0 → 最快停下
+
+Overdamped
+= 过阻尼（overdamped）
+
+Root real → no turning, charge creeps back to 0
+= 根号是实数 → 不转，电荷慢慢爬回 0
+
+**Critical damping**: \(R=2\sqrt{\frac LC}\)
+= **临界阻尼**（critical damping）：\(R=2\sqrt{\frac LC}\)
+
+There \(Q=\frac12\), as \(\omega_0L=\sqrt{L/C}\). Door closers and car shock absorbers are built close to it
+= 此时 \(Q=\frac12\)，因为 \(\omega_0L=\sqrt{L/C}\)。自动关门器和汽车减震器都设计在它附近
+
+small <tspan font-style="italic">R</tspan>
+= <tspan font-style="italic">R</tspan> 小
+
+large <tspan font-style="italic">R</tspan>
+= <tspan font-style="italic">R</tspan> 大
+
+critical
+= 临界
+
+2.0 mH, 0.50 μF
+= 2.0 mH、0.50 μF
+
+\(\sqrt{L/C}=63\,\Omega\) → border 126 Ω: 10 Ω swings, 1000 Ω creeps
+= \(\sqrt{L/C}=63\,\Omega\) → 分界 126 Ω：10 Ω 振荡，1000 Ω 慢慢爬
+
+Damping shrinks the amplitude. The swing gets slightly slower, not faster
+= 阻尼让振幅变小。振荡会稍微变慢，不会变快
+
+More \(R\) → sooner at rest only up to critical. Beyond it, charge can hardly flow
+= \(R\) 越大停得越早，只到临界为止。再大，电荷几乎流不动
+
+\(Q\) = quality, a pure number. Charge is \(q\)
+= \(Q\) = 品质，纯数。电荷是 \(q\)
+
+Amplitude \(e^{-\alpha t}\), energy \(e^{-2\alpha t}\)
+= 振幅 \(e^{-\alpha t}\)，能量 \(e^{-2\alpha t}\)
+
+Resistance shortens the turning arrow. \(Q\) tells how long it lasts, critical damping ends the swing.
+= 电阻让转动的箭头变短。\(Q\) 说明能持续多久，到临界阻尼就不再振荡。
+
+Part 2 · Purcell 8.2–8.7
+= 第 2 部分 · Purcell 8.2–8.7
+
+Circuits with a generator
+= 有发电机的电路
+
+// ---------- An alternating voltage drives a circuit ----------
+
+An alternating voltage drives a circuit
+= 交流电压驱动电路
+
+Purcell 8.2, 8.3 and 8.5 · amplitude and phase
+= Purcell 8.2、8.3 和 8.5 · 振幅和相位
+
+Which current does a voltage drive?
+= 电压推动怎样的电流？
+
+Generator \(V_0\cos\omega t\) → current with amplitude \(I_0\) (A). Derivative = factor \(i\omega\)
+= 电源 \(V_0\cos\omega t\) → 振幅为 \(I_0\)（A）的电流。求导 = 因子 \(i\omega\)
+
+Resistor
+= 电阻
+
+Coil
+= 线圈
+
+Capacitor
+= 电容
+
+**Impedance** \(Z\) (Ω): \(\tilde V=Z\,\tilde I\), a resistance that also knows the timing
+= **阻抗**（impedance）\(Z\)（Ω）：\(\tilde V=Z\,\tilde I\)，带有先后信息的“电阻”
+
+Element
+= 元件
+
+Current
+= 电流
+
+Lets pass
+= 放行什么
+
+**In phase**
+= **同相**（in phase）
+
+All
+= 全部
+
+90° behind
+= 落后 90°
+
+Slow changes
+= 慢的变化
+
+90° ahead
+= 超前 90°
+
+Fast changes
+= 快的变化
+
+What happens at very low and high frequency?
+= 频率很低和很高时怎样？
+
+\(\omega\to0\): coil = wire, capacitor = gap. \(\omega\to\infty\): the other way around
+= \(\omega\to0\)：线圈 = 导线，电容 = 断路。\(\omega\to\infty\)：反过来
+
+2.0 mH and 0.50 μF
+= 2.0 mH 和 0.50 μF
+
+60 Hz (\(\omega=377\,\mathrm{s^{-1}}\)): coil 0.75 Ω, capacitor 5300 Ω
+= 60 Hz（\(\omega=377\,\mathrm{s^{-1}}\)）：线圈 0.75 Ω，电容 5300 Ω
+
+60 kHz: coil 750 Ω, capacitor 5.3 Ω
+= 60 kHz：线圈 750 Ω，电容 5.3 Ω
+
+How do two in series add?
+= 两个串联怎样相加？
+
+Same current, voltages add as arrows → impedances add: \(Z=R+i\omega L\)
+= 电流相同，电压按箭头相加 → 阻抗相加：\(Z=R+i\omega L\)
+
+Length: \(|Z|=\sqrt{R^2+\omega^2L^2}\). Angle: \(\tan\varphi=\omega L/R\)
+= 长度：\(|Z|=\sqrt{R^2+\omega^2L^2}\)。角度：\(\tan\varphi=\omega L/R\)
+
+\(I_0=\frac{V_0}{|Z|}\), and the current is behind by the angle of \(Z\)
+= \(I_0=\frac{V_0}{|Z|}\)，电流落后的角度就是 \(Z\) 的角度
+
+Capacitor: \(Z=R-i/(\omega C)\), arrow down, angle negative → current ahead
+= 电容：\(Z=R-i/(\omega C)\)，箭头朝下，角度为负 → 电流超前
+
+Motor winding, 40 Ω and 0.080 H at 170 V, 60 Hz
+= 电动机绕组，40 Ω 和 0.080 H，170 V，60 Hz
+
+\(\omega L=30\,\Omega\) → \(Z=40+30i\), 50 Ω at 37° → 3.4 A, 37° behind
+= \(\omega L=30\,\Omega\) → \(Z=40+30i\)，50 Ω，37° → 3.4 A，落后 37°
+
+Voltages: \(3.4\cdot40=136\,\mathrm{V}\) on \(R\), \(3.4\cdot30=102\,\mathrm{V}\) on \(L\) → \(\sqrt{136^2+102^2}=170\,\mathrm{V}\), not 238 V
+= 电压：\(R\) 上 \(3.4\cdot40=136\,\mathrm{V}\)，\(L\) 上 \(3.4\cdot30=102\,\mathrm{V}\) → \(\sqrt{136^2+102^2}=170\,\mathrm{V}\)，不是 238 V
+
+Closed box: 100 Ω, current 30° behind, \(\omega=1000\,\mathrm{s^{-1}}\)
+= 密封盒子：100 Ω，电流落后 30°，\(\omega=1000\,\mathrm{s^{-1}}\)
+
+Behind → imaginary part positive → coil. \(Z=100\cos30^\circ+100\,i\sin30^\circ=87+50i\) → resistor 87 Ω and coil \(50/1000\) = 50 mH
+= 落后 → 虚部为正 → 线圈。\(Z=100\cos30^\circ+100\,i\sin30^\circ=87+50i\) → 电阻 87 Ω 和线圈 \(50/1000\) = 50 mH
+
+What happens just after switching on?
+= 刚接通时发生什么？
+
+Current = steady swing + part that dies away like \(e^{-t/\tau}\), \(\tau=L/R\) or \(RC\)
+= 电流 = 稳定的振荡 + 按 \(e^{-t/\tau}\) 消失的部分，\(\tau=L/R\) 或 \(RC\)
+
+A few \(\tau\) later only the steady part is left: frequency of the generator, start forgotten
+= 几个 \(\tau\) 以后只剩稳定部分：频率是电源的，和怎样开始无关
+
+With a coil, \(I\) cannot jump, so it starts at 0: \(I=I_0\left[\cos(\omega t-\varphi)-\cos\varphi\;e^{-t/\tau}\right]\)
+= 有线圈时 \(I\) 不能突变，所以从 0 开始：\(I=I_0\left[\cos(\omega t-\varphi)-\cos\varphi\;e^{-t/\tau}\right]\)
+
+the part that dies away
+= 会消失的部分
+
+\(\omega L\) is no heater: an ideal coil gives all energy back
+= \(\omega L\) 不发热：理想线圈把能量全部还回来
+
+Voltages add at every moment, amplitudes do not: the peaks come at different times
+= 电压在每一时刻都相加，振幅不相加：峰值出现的时间不同
+
+Ahead = its peak comes a quarter of a cycle earlier, not a look into the future
+= 超前 = 峰值早四分之一周期，不是预知未来
+
+\(|Z|\) is not \(R+\omega L\): the two are perpendicular
+= \(|Z|\) 不是 \(R+\omega L\)：两者互相垂直
+
+\(\tilde V=Z\,\tilde I\): the length of \(Z\) gives the amplitude of the current, its angle the timing.
+= \(\tilde V=Z\,\tilde I\)：\(Z\) 的长度给出电流的振幅，角度给出先后。
+
+// ---------- Resonance ----------
+
+Resonance
+= 共振
+
+Purcell 8.2 and 8.3 · pushing at the right moment
+= Purcell 8.2 和 8.3 · 在正确的时刻推
+
+When is the current largest?
+= 电流什么时候最大？
+
+In series: \[Z=R+i\left(\omega L-\frac1{\omega C}\right)\] Coil up, capacitor down → they work against each other
+= 串联：\[Z=R+i\left(\omega L-\frac1{\omega C}\right)\] 线圈朝上，电容朝下 → 互相抵消
+
+**Resonance**: \(\omega L=1/(\omega C)\) → \(\omega_0=1/\sqrt{LC}\), as when it swings by itself
+= **共振**（resonance）：\(\omega L=1/(\omega C)\) → \(\omega_0=1/\sqrt{LC}\)，和自己振荡时一样
+
+Only \(R\) left → largest \(I_0=V_0/R\), in phase
+= 只剩 \(R\) → 最大 \(I_0=V_0/R\)，同相
+
+Below and above \(\omega_0\)?
+= 低于和高于 \(\omega_0\) 时？
+
+Below
+= 低于
+
+Capacitor stronger → current ahead
+= 电容更强 → 电流超前
+
+Above
+= 高于
+
+Coil stronger → current behind
+= 线圈更强 → 电流落后
+
+Smaller \(R\)
+= \(R\) 更小
+
+Peak higher and narrower, same place
+= 峰更高更窄，位置不变
+
+At \(\omega_0\) every push comes at the right moment → energy builds up until \(R\) uses as much as comes in
+= 在 \(\omega_0\) 处每次都推在正确的时刻 → 能量越积越多，直到 \(R\) 的损耗等于输入
+
+2.0 mH, 0.50 μF, 10 Ω, 1.0 V
+= 2.0 mH、0.50 μF、10 Ω、1.0 V
+
+5.0 kHz (\(\omega_0\)): 100 mA
+= 5.0 kHz（\(\omega_0\)）：100 mA
+
+4.0 kHz: \(Z=10-29i\) → 32 mA, 71° ahead
+= 4.0 kHz：\(Z=10-29i\) → 32 mA，超前 71°
+
+How wide is the peak?
+= 峰有多宽？
+
+Power ∝ \(I_0^2\): half when \(\omega L-1/(\omega C)=\pm R\)
+= 功率 ∝ \(I_0^2\)：\(\omega L-1/(\omega C)=\pm R\) 时减半
+
+Close to \(\omega_0\) the left side ≈ \(2L(\omega-\omega_0)\) → \(R/2L\) away on both sides
+= \(\omega_0\) 附近左边 ≈ \(2L(\omega-\omega_0)\) → 两侧各偏离 \(R/2L\)
+
+Full width \(\Delta\omega=R/L\). Exact too: \(\omega^2\mp(R/L)\,\omega-\omega_0^2=0\), difference of the two positive roots \(R/L\)
+= 全宽 \(\Delta\omega=R/L\)。精确解也一样：\(\omega^2\mp(R/L)\,\omega-\omega_0^2=0\)，两个正根之差 \(R/L\)
+
+In hertz: divide by \(2\pi\). 2.0 mH, 10 Ω: 5000 s^-1 → 0.80 kHz
+= 换成赫兹：除以 \(2\pi\)。2.0 mH、10 Ω：5000 s^-1 → 0.80 kHz
+
+Same \(Q\): swings long by itself = choosy about the frequency
+= 同一个 \(Q\)：自己振荡得久 = 对频率很挑剔
+
+power
+= 功率
+
+half
+= 一半
+
+Which voltages at resonance?
+= 共振时电压是多少？
+
+Coil and capacitor cancel, but each alone is large: \(\omega_0L\,I_0=(\omega_0L/R)\,V_0\)
+= 线圈和电容互相抵消，但各自都很大：\(\omega_0L\,I_0=(\omega_0L/R)\,V_0\)
+
+At resonance: \(QV_0\) on the capacitor and on the coil
+= 共振时：电容和线圈上各有 \(QV_0\)
+
+Radio, 100 μH and 6.3 Ω, station at 1.0 MHz
+= 收音机，100 μH 和 6.3 Ω，电台 1.0 MHz
+
+\(C=1/(\omega_0^2L)\) = 250 pF, turn the knob = change \(C\)
+= \(C=1/(\omega_0^2L)\) = 250 pF，转旋钮 = 改变 \(C\)
+
+\(Q=628/6.3=100\) → 10 kHz wide, next station 50 kHz away hardly heard. 1 mV → 100 mV
+= \(Q=628/6.3=100\) → 宽 10 kHz，相隔 50 kHz 的下一个台几乎听不到。1 mV → 100 mV
+
+Measured: 3.0 V on \(R\), 10 V on \(L\), 6.0 V on \(C\)
+= 测得：\(R\) 上 3.0 V，\(L\) 上 10 V，\(C\) 上 6.0 V
+
+Generator \(\sqrt{3.0^2+4.0^2}=5.0\,\mathrm{V}\). Same current → \(10/6.0=\omega L\cdot\omega C=\omega^2/\omega_0^2\) → \(\omega=1.29\,\omega_0\), above
+= 电源 \(\sqrt{3.0^2+4.0^2}=5.0\,\mathrm{V}\)。电流相同 → \(10/6.0=\omega L\cdot\omega C=\omega^2/\omega_0^2\) → \(\omega=1.29\,\omega_0\)，高于共振
+
+Why do molecules absorb infrared?
+= 分子为什么吸收红外光？
+
+Bond = spring, atoms carry small charges, light = generator → takes energy at its own frequency
+= 键 = 弹簧，原子带少量电荷，光 = 电源 → 在自己的频率吸收能量
+
+Stiff bond (\(k\)↑) or light atoms (\(m\)↓) → high frequency. NMR: the same with nuclear spins
+= 键硬（\(k\)↑）或原子轻（\(m\)↓）→ 频率高。NMR：同样道理，换成核自旋
+
+C=O at 1715 cm^-1, 20 cm^-1 wide
+= C=O 在 1715 cm^-1，宽 20 cm^-1
+
+Times speed of light: 5.1 × 10^13 Hz. If only damping makes the width: \(Q=1715/20=86\) → swings ≈ 14 cycles, 0.3 ps
+= 乘以光速：5.1 × 10^13 Hz。如果线宽只来自阻尼：\(Q=1715/20=86\) → 振动 ≈ 14 个周期，0.3 ps
+
+At resonance coil and capacitor have no voltage *together*. Each alone has \(QV_0\), which can destroy the capacitor
+= 共振时线圈和电容合起来没有电压。单独一个却有 \(QV_0\)，可能击穿电容
+
+In series \(Z\) is smallest at resonance. Infinite: in parallel
+= 串联共振时 \(Z\) 最小。无穷大的是并联
+
+\(R\) sets height and width, only \(L\) and \(C\) set \(\omega_0\)
+= \(R\) 决定高度和宽度，只有 \(L\) 和 \(C\) 决定 \(\omega_0\)
+
+Driven circuit: frequency of the generator, not its own
+= 被驱动的电路：频率是电源的，不是自己的
+
+At \(\omega_0\) coil and capacitor cancel, only \(R\) is left. \(Q\) sets width and voltage.
+= 在 \(\omega_0\) 处线圈和电容抵消，只剩 \(R\)。\(Q\) 决定峰宽和电压。
+
+// ---------- Networks and filters ----------
+
+Networks and filters
+= 网络和滤波器
+
+Purcell 8.4 and 8.5 · Ohm's law with complex numbers
+= Purcell 8.4 和 8.5 · 用复数的欧姆定律
+
+How do I solve a network?
+= 怎样解一个网络？
+
+Kirchhoff's rules only add, and \(\tilde V=Z\,\tilde I\) → like resistors, with complex numbers
+= 基尔霍夫定律只用加法，又有 \(\tilde V=Z\,\tilde I\) → 和电阻一样，只是用复数
+
+Series: \(Z=Z_1+Z_2\). Parallel: \(\frac1Z=\frac1{Z_1}+\frac1{Z_2}\)
+= 串联：\(Z=Z_1+Z_2\)。并联：\(\frac1Z=\frac1{Z_1}+\frac1{Z_2}\)
+
+**Admittance** \(Y=1/Z\): adds in parallel
+= **导纳**（admittance）\(Y=1/Z\)：并联时相加
+
+\(Z\) of every element at this frequency
+= 写出每个元件在这个频率的 \(Z\)
+
+Combine step by step
+= 一步步合并
+
+Current from the generator: \(\tilde I=\tilde V/Z\)
+= 电源的电流：\(\tilde I=\tilde V/Z\)
+
+Go back to the voltage or current you want
+= 退回去求想要的电压或电流
+
+Length = amplitude, angle = phase
+= 长度 = 振幅，角度 = 相位
+
+Can a part have more than the generator?
+= 某一部分的电压能比电源高吗？
+
+Pair (\(1/Z_C=i\omega C\)): \(1/Z=1/100+i/100\) → \(Z=100/(1+i)=50-50i\)
+= 并联部分（\(1/Z_C=i\omega C\)）：\(1/Z=1/100+i/100\) → \(Z=100/(1+i)=50-50i\)
+
+Coil adds \(+50i\) → \(Z=50\,\Omega\), real → 0.20 A, in phase
+= 线圈加上 \(+50i\) → \(Z=50\,\Omega\)，实数 → 0.20 A，同相
+
+Pair: \(0.20\,(50-50i)=10-10i\) → 14 V, 45° behind. Yes, more than 10 V
+= 并联部分：\(0.20\,(50-50i)=10-10i\) → 14 V，落后 45°。是的，比 10 V 高
+
+\(Z\) of such a circuit is real where the imaginary parts cancel: \(\omega^2=\frac1{LC}-\frac1{R^2C^2}\), never if \(R^2<L/C\)
+= 这种电路的 \(Z\) 在虚部抵消时是实数：\(\omega^2=\frac1{LC}-\frac1{R^2C^2}\)，\(R^2<L/C\) 时永远不是
+
+How do \(R\) and \(C\) filter?
+= \(R\) 和 \(C\) 怎样滤波？
+
+Voltage divider, output across \(C\): \[\frac{\tilde V_{\mathrm{out}}}{\tilde V_{\mathrm{in}}}=\frac{Z_C}{R+Z_C}=\frac1{1+i\omega RC}\]
+= 分压器，从 \(C\) 两端取输出：\[\frac{\tilde V_{\mathrm{out}}}{\tilde V_{\mathrm{in}}}=\frac{Z_C}{R+Z_C}=\frac1{1+i\omega RC}\]
+
+**Low-pass**: \(\frac{\text{out}}{\text{in}}=\frac1{\sqrt{1+(\omega RC)^2}}\)
+= **低通**（low-pass）：\(\frac{\text{输出}}{\text{输入}}=\frac1{\sqrt{1+(\omega RC)^2}}\)
+
+Slow: \(C\) = gap, gets all the voltage → passes. Fast: \(C\) = wire → weakened. Border: \(\omega=1/RC\)
+= 慢：\(C\) = 断路，得到全部电压 → 通过。快：\(C\) = 导线 → 被削弱。分界：\(\omega=1/RC\)
+
+in
+= 入
+
+out
+= 出
+
+out / in
+= 输出 / 输入
+
+**High-pass**: output across \(R\) → \(\omega RC/\sqrt{1+(\omega RC)^2}\), fast passes. Loudspeaker box: low tones to the large speaker, high to the small
+= **高通**（high-pass）：从 \(R\) 两端取输出 → \(\omega RC/\sqrt{1+(\omega RC)^2}\)，快的通过。音箱：低音给大喇叭，高音给小喇叭
+
+1 Hz signal, 60 Hz noise. 10 kΩ and 10 μF
+= 1 Hz 信号，60 Hz 噪声。10 kΩ 和 10 μF
+
+\(RC=0.10\,\mathrm{s}\). 1 Hz: \(\omega RC=0.63\), 85% passes. 60 Hz: 38, only 2.7%
+= \(RC=0.10\,\mathrm{s}\)。1 Hz：\(\omega RC=0.63\)，85% 通过。60 Hz：38，只有 2.7%
+
+What changes only the phase?
+= 什么电路只改变相位？
+
+A: low-pass, \(\tilde V_A=V_0/(1+i\omega RC)\). B: high-pass, \(\tilde V_B=i\omega RC\,V_0/(1+i\omega RC)\)
+= A：低通，\(\tilde V_A=V_0/(1+i\omega RC)\)。B：高通，\(\tilde V_B=i\omega RC\,V_0/(1+i\omega RC)\)
+
+Subtract: \[\tilde V_B-\tilde V_A=V_0\,\frac{-1+i\omega RC}{1+i\omega RC}\] Top and bottom equally long → always \(V_0\)
+= 相减：\[\tilde V_B-\tilde V_A=V_0\,\frac{-1+i\omega RC}{1+i\omega RC}\] 分子分母一样长 → 总是 \(V_0\)
+
+Angle: slow 180°, at \(1/RC\) 90°, fast 0°
+= 角度：慢 180°，\(1/RC\) 处 90°，快 0°
+
+What does a parallel \(LC\) do?
+= 并联 \(LC\) 有什么作用？
+
+Same voltage, coil current 90° behind, capacitor 90° ahead → opposite currents
+= 电压相同，线圈的电流落后 90°，电容的超前 90° → 电流相反
+
+Inverses add: \[\frac1Z=i\left(\omega C-\frac1{\omega L}\right)\] 0 at \(\omega_0=1/\sqrt{LC}\) → \(Z\) infinite
+= 倒数相加：\[\frac1Z=i\left(\omega C-\frac1{\omega L}\right)\] 在 \(\omega_0=1/\sqrt{LC}\) 处为 0 → \(Z\) 无穷大
+
+Real coil: some resistance → \(Z\) only very large
+= 真实的线圈：有一点电阻 → \(Z\) 只是非常大
+
+In series, \(LC\) lets \(\omega_0\) pass; in parallel, it blocks \(\omega_0\)
+= 串联时，\(LC\) 让 \(\omega_0\) 通过；并联时，它挡住 \(\omega_0\)
+
+Use: pick a station in a radio, keep signals out of power lines
+= 用途：收音机选台，不让信号进入电力线
+
+In parallel the *inverse* impedances add
+= 并联时相加的是阻抗的倒数
+
+First add, then take the length: \(|50-50i+50i|=50\), not 121
+= 先相加，再取长度：\(|50-50i+50i|=50\)，不是 121
+
+A filter has no sharp edge: at \(1/RC\) 71% still passes
+= 滤波器没有陡峭的边界：在 \(1/RC\) 处还有 71% 通过
+
+Parallel \(LC\) at \(\omega_0\): none from outside, but a large current runs around inside
+= 并联 \(LC\) 在 \(\omega_0\) 处：外面没有电流，回路里却有很大的电流
+
+Networks: the rules for resistors with complex \(Z\). Filters: voltage dividers that depend on frequency.
+= 网络：电阻的规则配上复数 \(Z\)。滤波器：和频率有关的分压器。
+
+// ---------- Power ----------
+
+Power
+= 功率
+
+Purcell 8.6 and 8.7 · what you pay for
+= Purcell 8.6 和 8.7 · 你付钱买的是什么
+
+What does a resistor use on average?
+= 电阻平均消耗多少？
+
+\(RI^2\) goes up and down, never negative. Average of \(\cos^2\): ½
+= \(RI^2\) 有起伏，但从不为负。\(\cos^2\) 的平均值：½
+
+**rms value** (root mean square) = amplitude / \(\sqrt2\) = steady current with the same heat
+= **有效值**（rms value，均方根）= 振幅 / \(\sqrt2\) = 发热相同的直流
+
+\(P=\frac12RI_0^2=R\,I_{\text{rms}}^2\) with \(I_{\text{rms}}=\frac{I_0}{\sqrt2}\)
+= \(P=\frac12RI_0^2=R\,I_{\text{rms}}^2\)，其中 \(I_{\text{rms}}=\frac{I_0}{\sqrt2}\)
+
+\(P\): average power (W). Meters show rms. Socket: 120 V rms = 170 V amplitude
+= \(P\)：平均功率（W）。电表显示有效值。插座：有效值 120 V = 振幅 170 V
+
+average
+= 平均
+
+Toaster, 120 V, 1200 W
+= 烤面包机，120 V，1200 W
+
+10 A rms, amplitude 14 A, \(R=12\,\Omega\). Power swings 0 to 2400 W, 120 times per second
+= 有效值 10 A，振幅 14 A，\(R=12\,\Omega\)。功率在 0 到 2400 W 之间变化，每秒 120 次
+
+And with a phase shift?
+= 有相位差时呢？
+
+Coil or capacitor alone: a quarter cycle energy in (\(VI>0\)), a quarter back out → average 0
+= 只有线圈或电容：四分之一周期吸收能量（\(VI>0\)），四分之一还回来 → 平均为 0
+
+Current behind by \(\varphi\). Multiply the real \(V\) and \(I\)
+= 电流落后 \(\varphi\)。把真实的 \(V\) 和 \(I\) 相乘
+
+Averages: \(\cos^2\omega t\) → ½, \(\cos\omega t\sin\omega t\) → 0
+= 平均值：\(\cos^2\omega t\) → ½，\(\cos\omega t\sin\omega t\) → 0
+
+power <tspan font-style="italic">VI</tspan>
+= 功率 <tspan font-style="italic">VI</tspan>
+
+What is the power factor?
+= 什么是功率因数？
+
+**Power factor** \(\cos\varphi=R/|Z|\) → \(P=R\,I_{\text{rms}}^2\): all power goes into the resistance
+= **功率因数**（power factor）\(\cos\varphi=R/|Z|\) → \(P=R\,I_{\text{rms}}^2\)：功率全部进入电阻
+
+Measured \(V\), \(I\) (rms) and \(P\) → \(\cos\varphi=P/VI\), \(|Z|=V/I\) → \(R=|Z|\cos\varphi\), \(\omega L=|Z|\sin\varphi\)
+= 测得 \(V\)、\(I\)（有效值）和 \(P\) → \(\cos\varphi=P/VI\)，\(|Z|=V/I\) → \(R=|Z|\cos\varphi\)，\(\omega L=|Z|\sin\varphi\)
+
+Coil or capacitor before a bulb, same socket → power falls to \((R/|Z|)^2=\cos^2\varphi\) of normal
+= 灯泡前串联线圈或电容，插座不变 → 功率降到正常的 \((R/|Z|)^2=\cos^2\varphi\)
+
+Motor winding, \(Z=40+30i\), 120 V
+= 电动机绕组，\(Z=40+30i\)，120 V
+
+2.4 A, \(\cos\varphi=0.80\) → \(120\cdot2.4\cdot0.80=230\,\mathrm{W}\). Check: \(40\cdot2.4^2=230\,\mathrm{W}\)
+= 2.4 A，\(\cos\varphi=0.80\) → \(120\cdot2.4\cdot0.80=230\,\mathrm{W}\)。检验：\(40\cdot2.4^2=230\,\mathrm{W}\)
+
+Bulb 120 V, 60 W (240 Ω) on 240 V, 60 Hz
+= 灯泡 120 V、60 W（240 Ω）接 240 V、60 Hz
+
+Needs 0.50 A → \(|Z|=480\,\Omega\) → coil \(\omega L=\sqrt{480^2-240^2}=416\,\Omega\), 1.1 H. No heat, a resistor would waste 60 W
+= 需要 0.50 A → \(|Z|=480\,\Omega\) → 线圈 \(\omega L=\sqrt{480^2-240^2}=416\,\Omega\)，1.1 H。不发热，用电阻会浪费 60 W
+
+Why put a capacitor beside a motor?
+= 为什么在电动机旁并联电容？
+
+Motors: \(\cos\varphi\approx0.8\). The part shifted by 90° only swings energy back and forth
+= 电动机：\(\cos\varphi\approx0.8\)。错开 90° 的部分只是来回搬运能量
+
+But the power line loses \(I^2R\) with the *whole* current
+= 但输电线按全部电流损失 \(I^2R\)
+
+Capacitor in parallel: its current is ahead by 90° → cancels this part
+= 并联电容：它的电流超前 90° → 抵消这一部分
+
+Not in series: that changes voltage and power of the motor
+= 不要串联：那会改变电动机的电压和功率
+
+motor: 10 A
+= 电动机：10 A
+
+capacitor: 6 A
+= 电容器：6 A
+
+together: 8 A
+= 合起来：8 A
+
+10 A at 120 V, \(\cos\varphi=0.80\) (960 W)
+= 10 A，120 V，\(\cos\varphi=0.80\)（960 W）
+
+8.0 A in phase, 6.0 A behind → \(\omega CV=6.0\,\mathrm{A}\), \(C=6.0/(377\cdot120)\) = 130 μF
+= 同相 8.0 A，落后 6.0 A → \(\omega CV=6.0\,\mathrm{A}\)，\(C=6.0/(377\cdot120)\) = 130 μF
+
+Line: 8.0 A for the same work → loss \(0.80^2=64\%\)
+= 线路：做同样的功只要 8.0 A → 损失 \(0.80^2=64\%\)
+
+Why three phases for large motors?
+= 大电动机为什么用三相？
+
+Three equal \(R\): \(\cos^2x=\frac12+\frac12\cos2x\), the \(\cos2x\) are again 120° apart → sum 0
+= 三个相同的 \(R\)：\(\cos^2x=\frac12+\frac12\cos2x\)，各 \(\cos2x\) 仍相差 120° → 和为 0
+
+Each \((V_0^2/R)\cos^2\) → total \(3V_0^2/(2R)\) at every moment → steady push. One phase: 120 pulses per second, it shakes
+= 每个 \((V_0^2/R)\cos^2\) → 总功率每时每刻都是 \(3V_0^2/(2R)\) → 推动平稳。单相：每秒 120 次脉冲，会抖动
+
+120 V is not the peak: the voltage swings between +170 V and −170 V
+= 120 V 不是峰值：电压在 +170 V 和 −170 V 之间变化
+
+Volts times amperes is not yet power: a coil can carry 10 A at 120 V and use none
+= 电压乘电流还不是平均功率：线圈可以在 120 V 下通过 10 A 而不耗功率
+
+Never \(\frac12\tilde V\tilde I\): arrows are not multiplied
+= 绝不能写 \(\frac12\tilde V\tilde I\)：箭头不能相乘
+
+The capacitor does not save work. It only takes useless current off the line
+= 电容不省功，只是让无用的电流不经过输电线
+
+Only the current in phase does work: \(P=V_{\text{rms}}I_{\text{rms}}\cos\varphi\), all of it in the resistance.
+= 只有同相的电流做功：\(P=V_{\text{rms}}I_{\text{rms}}\cos\varphi\)，全部消耗在电阻里。

@@ -168,7 +168,7 @@ Each file starts with its `# Title` (or with `===` if a part begins there). `cou
 **The script decides how a structure lies and which bond is the wedge,** the way a textbook does it:
 
 - Rings stand upright and open chains lie flat. The wedge or the hash is on the group that hangs on them. Where rings meet, it is on the H, and an epoxide shows it on its O.
-- A structure lies as the one before the arrow did, so one sees what has changed. If a wedge becomes a hash, the center has turned over. For this, write a stereocenter that does not react with the same hand in both, and the forms of a resonance with their atoms in the same order.
+- A structure lies as the one before the arrow did, so one sees what has changed. If a wedge becomes a hash, the center has turned over. For this, write a stereocenter that does not react with the same hand in both, and the forms of a resonance with their atoms in the same order. A ring in capital letters keeps its double bonds where they are written: `C1=CC=CC=C1` and `C1C=CC=CC=1` are the two forms of benzene.
 - A structure with curved arrows does not follow. If its arrows are long or cross something, turn it with `flip` or `rot`, so that what reacts faces its partner.
 - When a text says where something stands ("the wedge on the left"), look whether it is true.
 - A ring with a bridge over it is drawn in perspective, without wedges: `python3 tools/cage.py "<SMILES>"` prints the `at` for it. For a flat drawing, `at` has two numbers for each atom: to the right and up, in bond lengths.

@@ -154,7 +154,8 @@ window.CATALOG = {
           "covers": "Purcell chapter 1: Coulomb's law, the energy of charges, the electric field, dipoles, rods, rings and disks, flux, Gauss's law, and the energy in the field.",
           "zh": "Purcell 第 1 章：库仑定律、电荷的能量、电场、偶极子、带电棒、圆环和圆盘、通量、高斯定律，以及场中的能量。",
           "topics": ["Coulomb's law", "superposition", "electric field", "field lines", "dipole", "flux", "Gauss's law", "field energy", "库仑定律", "电场", "高斯定律"],
-          "updated": "2026-12-23"
+          "updated": "2026-12-23",
+          "notebook": true
         },
         {
           "file": "unit2-potential-and-curl.html",
@@ -162,7 +163,8 @@ window.CATALOG = {
           "covers": "Purcell chapter 2: line integrals, the potential, the gradient, the potential and energy of charged bodies, the dipole, divergence, Gauss's theorem, Poisson's and Laplace's equations, curl and Stokes' theorem.",
           "zh": "Purcell 第 2 章：线积分、电势、梯度、带电体的电势和能量、偶极子、散度、高斯定理、泊松方程和拉普拉斯方程、旋度和斯托克斯定理。",
           "topics": ["potential", "equipotentials", "gradient", "divergence", "curl", "Gauss's theorem", "Stokes' theorem", "Poisson's equation", "Laplace's equation", "Earnshaw's theorem", "电势", "梯度", "散度", "旋度"],
-          "updated": "2026-12-23"
+          "updated": "2026-12-27",
+          "notebook": true
         },
         {
           "file": "unit3-conductors-and-capacitors.html",
@@ -170,7 +172,8 @@ window.CATALOG = {
           "covers": "Purcell chapter 3: conductors at rest, cavities, shielding, grounding, the uniqueness theorem, image charges, capacitance, series and parallel, and the energy and forces in capacitors.",
           "zh": "Purcell 第 3 章：静电平衡的导体、空腔、屏蔽、接地、唯一性定理、镜像电荷、电容、串联和并联，以及电容器中的能量和力。",
           "topics": ["conductors", "surface charge", "shielding", "grounding", "uniqueness theorem", "image charges", "capacitance", "capacitors in series", "capacitors in parallel", "stored energy", "导体", "镜像电荷", "电容"],
-          "updated": "2026-12-23"
+          "updated": "2026-12-23",
+          "notebook": true
         },
         {
           "file": "unit4-dielectrics.html",
@@ -178,7 +181,8 @@ window.CATALOG = {
           "covers": "Purcell 10.1–10.11: the dielectric constant, dipoles in a field, induced and permanent dipoles, polarization, bound charge, the displacement D, boundaries, polarized spheres, and energy and forces with dielectrics.",
           "zh": "Purcell 10.1–10.11：介电常数、场中的偶极子、感应偶极子和固有偶极子、极化、束缚电荷、电位移 D、分界面、极化的球，以及有电介质时的能量和力。",
           "topics": ["dielectric constant", "dipole in a field", "polarizability", "polar molecules", "polarization", "bound charge", "displacement D", "dielectric sphere", "electric susceptibility", "电介质", "极化", "束缚电荷"],
-          "updated": "2026-12-23"
+          "updated": "2026-12-23",
+          "notebook": true
         },
         {
           "file": "unit5-currents-and-circuits.html",
@@ -186,7 +190,8 @@ window.CATALOG = {
           "covers": "Purcell chapter 4: current density, charge conservation, Ohm's law and why it works, resistors in series and parallel, batteries and power, Kirchhoff's rules, Thévenin's theorem, and RC circuits.",
           "zh": "Purcell 第 4 章：电流密度、电荷守恒、欧姆定律及其原因、电阻的串联和并联、电池和功率、基尔霍夫规则、戴维南定理和 RC 电路。",
           "topics": ["current density", "continuity equation", "Ohm's law", "resistivity", "drift velocity", "series and parallel", "electromotive force", "internal resistance", "Kirchhoff's rules", "Thévenin's theorem", "RC circuit", "电流", "欧姆定律", "基尔霍夫"],
-          "updated": "2026-12-23"
+          "updated": "2026-12-23",
+          "notebook": true
         },
         {
           "file": "unit6-magnetic-field.html",
@@ -194,7 +199,8 @@ window.CATALOG = {
           "covers": "Purcell chapters 5 and 6: the Lorentz force, circles in a magnetic field, forces on wires, the Hall effect, magnetism as a relativistic effect, Ampère's law, the Biot–Savart law, coils and current sheets, and the vector potential.",
           "zh": "Purcell 第 5 和 6 章：洛伦兹力、磁场中的圆周运动、导线受的力、霍尔效应、作为相对论效应的磁、安培定律、毕奥–萨伐尔定律、线圈和面电流，以及矢势。",
           "topics": ["Lorentz force", "cross product", "cyclotron frequency", "mass spectrometer", "Hall effect", "relativity", "Ampère's law", "Biot–Savart law", "solenoid", "toroid", "current sheet", "vector potential", "磁场", "安培定律", "洛伦兹力", "螺线管"],
-          "updated": "2026-12-23"
+          "updated": "2026-12-23",
+          "notebook": true
         },
         {
           "file": "unit7-magnetism-in-matter.html",
@@ -202,7 +208,8 @@ window.CATALOG = {
           "covers": "Purcell chapter 11: torque and force on a current loop, the dipole field, diamagnetism, paramagnetism and electron spin, magnetization and bound currents, permanent magnets, the field H, and ferromagnetism.",
           "zh": "Purcell 第 11 章：电流回路受的力矩和力、偶极子的场、抗磁性、顺磁性和电子自旋、磁化和束缚电流、永磁体、场 H 和铁磁性。",
           "topics": ["magnetic moment", "torque on a loop", "diamagnetism", "paramagnetism", "ferromagnetism", "electron spin", "magnetization", "bound currents", "field H", "permeability", "hysteresis", "magnetic domains", "磁矩", "磁化", "铁磁", "磁滞"],
-          "updated": "2026-12-23"
+          "updated": "2026-12-23",
+          "notebook": true
         },
         {
           "file": "unit8-induction.html",
@@ -210,7 +217,8 @@ window.CATALOG = {
           "covers": "Purcell chapter 7: motional emf, Faraday's law and Lenz's law, generators and eddy currents, the induced electric field, mutual inductance and transformers, self-inductance, RL circuits, and the energy of the magnetic field.",
           "zh": "Purcell 第 7 章：动生电动势、法拉第定律和楞次定律、发电机和涡流、感应电场、互感和变压器、自感、RL 电路，以及磁场的能量。",
           "topics": ["electromagnetic induction", "motional emf", "Faraday's law", "Lenz's law", "generator", "back emf", "eddy currents", "induced electric field", "mutual inductance", "transformer", "self-inductance", "RL circuit", "magnetic energy", "电磁感应", "楞次定律", "自感", "互感", "变压器"],
-          "updated": "2026-12-23"
+          "updated": "2026-12-23",
+          "notebook": true
         },
         {
           "file": "unit9-ac-circuits.html",
@@ -218,7 +226,8 @@ window.CATALOG = {
           "covers": "Purcell chapter 8: LC oscillations, complex numbers, damping and the quality factor, impedance, resonance, networks and filters, and power in alternating-current circuits.",
           "zh": "Purcell 第 8 章：LC 振荡、复数、阻尼和品质因数、阻抗、共振、网络和滤波器，以及交流电路的功率。",
           "topics": ["LC circuit", "oscillation", "complex numbers", "phasor", "damping", "quality factor", "impedance", "reactance", "resonance", "RLC circuit", "low-pass filter", "rms value", "power factor", "three-phase power", "交流电路", "阻抗", "共振", "滤波器", "复数"],
-          "updated": "2026-12-23"
+          "updated": "2026-12-23",
+          "notebook": true
         },
         {
           "file": "unit10-maxwell-and-waves.html",
@@ -226,7 +235,8 @@ window.CATALOG = {
           "covers": "Purcell chapter 9 and sections 10.13–10.15: the displacement current, Maxwell's equations, electromagnetic waves and the speed of light, standing waves and polarization, energy and pressure of light, the Poynting vector, and light in matter.",
           "zh": "Purcell 第 9 章和 10.13–10.15 节：位移电流、麦克斯韦方程组、电磁波和光速、驻波和偏振、光的能量和压强、坡印廷矢量，以及物质中的光。",
           "topics": ["Maxwell's equations", "displacement current", "electromagnetic wave", "speed of light", "electromagnetic spectrum", "standing wave", "polarization", "intensity of light", "radiation pressure", "Poynting vector", "index of refraction", "skin depth", "麦克斯韦方程组", "电磁波", "位移电流", "坡印廷矢量", "偏振", "折射率"],
-          "updated": "2026-12-23"
+          "updated": "2026-12-23",
+          "notebook": true
         }
       ]
     },

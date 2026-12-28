@@ -1,0 +1,651 @@
+<!doctype html>
+<html lang="en" data-seal="物">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phys 142, Unit 2: Potential, Divergence and Curl (notebook)</title>
+<script src="../../assets/theme.js"></script>
+<link rel="stylesheet" href="../../assets/note.css">
+<script src="../../assets/note.js" defer></script>
+</head>
+<body>
+<div class="shell"><main><script type="text/note">
+---
+title: Unit 2: Potential, Divergence and Curl
+kicker: Phys 142 · Notebook · Purcell chapter 2
+lead: Static charges give every point one number, the potential, and its slope is the field. Divergence and curl say what a field does at a single point.
+---
+
+=== Part 1 · Purcell 2.1–2.7 | The potential
+
+# Line integrals and the potential | Purcell 2.1–2.2 · Schey chapter III · why every point has a potential, and how to find it from the field
+
+## What does a line integral add up?
+- **Line integral** \(\int\mathbf{E}\cdot d\mathbf{l}\): part of \(\mathbf{E}\) along each small step \(d\mathbf{l}\), times its length, added up
+- Times \(q\) = work the field does on a charge \(q\) carried along the path
+
+## Why does the path not matter?
+1. One point charge: replace any path by steps along radii and along circles around \(q\)
+2. Circle: \(\mathbf{E}\perp d\mathbf{l}\) → adds 0. Only radial steps count: \[\int_{P_1}^{P_2}\mathbf{E}\cdot d\mathbf{l}=\int_{r_1}^{r_2}\frac{kq}{r^2}\,dr=kq\left(\frac1{r_1}-\frac1{r_2}\right)\]
+3. Many charges: fields add → integrals add → still only the end points count
+!copy \(\oint\mathbf{E}\cdot d\mathbf{l}=0\) around every closed loop, for static charges
+
+<svg xmlns="http://www.w3.org/2000/svg" width="299" height="167" viewBox="0 0 340 190" role="img" aria-label="A point charge q and two paths from P1 to P2. One is smooth; the other is a staircase of radial steps and steps along circles centered on q" font-size="14" fill="var(--ink)"><path d="M96 78.7C156 4 248 32 302.2 104.6" fill="none" stroke="var(--ink)" stroke-width="2"/><path d="M96.0 78.7L114.3 46.9A116.7 116.7 0 0 1 123.5 52.8L140.8 28.3A146.7 146.7 0 0 1 153.6 38.5L170.4 19.7A171.9 171.9 0 0 1 185.3 34.7L201.7 20.3A193.8 193.8 0 0 1 217.2 40.4L233.6 29.4A213.6 213.6 0 0 1 248.1 54.6L264.8 46.5A232.2 232.2 0 0 1 276.9 76.4L293.8 70.9A250.0 250.0 0 0 1 302.2 104.6" fill="none" stroke="var(--move)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="56" cy="148" r="13" fill="var(--kaki)"/><text x="56" y="153.4" fill="var(--surface)" text-anchor="middle" font-size="16.2" font-weight="700">+</text><text x="56" y="180" text-anchor="middle"><tspan font-style="italic">q</tspan></text><circle cx="96" cy="78.7" r="4" fill="var(--ink)"/><circle cx="302.2" cy="104.6" r="4" fill="var(--ink)"/><text x="82" y="84" text-anchor="end">P<tspan dy="0.28em" font-size="75%">1</tspan></text><text x="300" y="126" text-anchor="middle">P<tspan dy="0.28em" font-size="75%">2</tspan></text><path d="M56 148L96 78.7" stroke="var(--muted)" stroke-width="1.1" stroke-dasharray="4 3"/><path d="M56 148L302.2 104.6" stroke="var(--muted)" stroke-width="1.1" stroke-dasharray="4 3"/><text x="66" y="112" fill="var(--muted)" text-anchor="end" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan font-style="italic">r</tspan><tspan dy="0.28em" font-size="75%">1</tspan></text><text x="190" y="140" fill="var(--muted)" text-anchor="middle" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan font-style="italic">r</tspan><tspan dy="0.28em" font-size="75%">2</tspan></text></svg>
+
+### Example: \(\mathbf{E}=E_0\,\hat{\mathbf{x}}\), from \((0,0)\) to \((a,a)\)
+- Along \(x\), then up: \(E_0a+0\). Diagonal: \(\mathbf{E}\cdot d\mathbf{l}=E_0\,dx\) → again \(E_0a\)
+
+## What is the potential?
+- **Electric potential** \(\phi\): one number for every point, like a height. Possible because the path does not matter
+!copy \(\phi_2-\phi_1=-\int_{P_1}^{P_2}\mathbf{E}\cdot d\mathbf{l}\)
+- Minus sign → \(\mathbf{E}\) points downhill, from high to low \(\phi\)
+- \(+\) is pushed down the slope, \(-\) up it
+
+<svg xmlns="http://www.w3.org/2000/svg" width="290" height="141" viewBox="0 0 330 160" role="img" aria-label="Potential drawn as height along a field pointing right. A positive charge moves downhill, along E; a negative charge moves uphill, against E" font-size="14" fill="var(--ink)"><path d="M34 140H316M34 140V16" fill="none" stroke="var(--ink)" stroke-width="1.4"/><path d="M34 34L306 118" stroke="var(--move)" stroke-width="2.4"/><text x="26" y="24" text-anchor="end" font-size="15"><tspan font-style="italic">φ</tspan></text><text x="312" y="156" fill="var(--muted)" text-anchor="end"><tspan font-style="italic">x</tspan></text><circle cx="121.8" cy="47.5" r="11" fill="var(--kaki)"/><text x="121.8" y="52.1" fill="var(--surface)" text-anchor="middle" font-size="13.8" font-weight="700">+</text><path d="M137.1 52.2L158.9 59" stroke="var(--plum)" stroke-width="2.4"/><path d="M165.8 61.1L156.1 62L158.3 54.8Z" fill="var(--plum)"/><circle cx="239.8" cy="84" r="11" fill="var(--arrow)"/><text x="239.8" y="88.5" fill="var(--surface)" text-anchor="middle" font-size="13.8" font-weight="700">−</text><path d="M224.5 79.2L202.8 72.5" stroke="var(--plum)" stroke-width="2.4"/><path d="M195.9 70.4L205.6 69.4L203.4 76.7Z" fill="var(--plum)"/><path d="M74 128L152.8 128" stroke="var(--move)" stroke-width="2.2"/><path d="M160 128L151 131.8L151 124.2Z" fill="var(--move)"/><text x="168" y="133" fill="var(--move)" font-size="15"><tspan font-weight="700">E</tspan></text><text x="46" y="26" fill="var(--muted)" font-size="13">high</text><text x="312" y="108" fill="var(--muted)" text-anchor="end" font-size="13">low</text></svg>
+
+- Only differences have a meaning → choose the zero. All charge in a finite region: \(\phi(\infty)=0\)
+!copy With \(\phi(\infty)=0\): \(\phi=\sum_i\frac{kq_i}{r_i}\), numbers with signs, no components
+- \(r_i\): distance from \(q_i\). \(k=1/4\pi\epsilon_0={8.99\times10^{9}}\,\mathrm{N{\cdot}m^2/C^2}\)
+
+## How do I get energy from it?
+Energy of \(Q\) :: \(Q\phi\). Moving it slowly takes the work \(Q(\phi_2-\phi_1)\)
+**Volt** :: 1 V = 1 J/C → field in V/m
+**Electron volt** :: 1.602 × 10^-19 J, what an electron gains by crossing 1 V
+### Example: Electron from rest through 100 V
+- Ends at the *higher* \(\phi\), because \((-e)\phi\) must fall. \(K\) = 100 eV = 1.60 × 10^-17 J → \(v=\sqrt{2K/m_e}={5.9\times10^{6}}\,\mathrm{m/s}\)
+
+## Does \(\phi=0\) mean \(E=0\)?
+- No: \(\phi\) = height, \(E\) = slope. One at a single point says nothing about the other
+- Halfway between equal charges the fields cancel, potentials add. Opposite charges: the other way round
+- Bringing \(Q\) from far away to a point with \(\phi=0\) takes no net work, although \(E\ne0\)
+<svg xmlns="http://www.w3.org/2000/svg" width="260" height="150" viewBox="0 0 260 150" role="img" aria-label="Midpoint between two charges: with equal charges the field is zero, with opposite charges the potential is zero" font-size="14" fill="var(--ink)">
+<path d="M40 36L220 36" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="40" cy="36" r="10" fill="var(--kaki)"/><text x="40" y="40.5" fill="var(--surface)" text-anchor="middle" font-size="13.5" font-weight="700">+</text>
+<circle cx="220" cy="36" r="10" fill="var(--kaki)"/><text x="220" y="40.5" fill="var(--surface)" text-anchor="middle" font-size="13.5" font-weight="700">+</text>
+<circle cx="130" cy="36" r="3.5" fill="var(--ink)"/>
+<path d="M124 36L99 36" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M92 36L100 32.6L100 39.4Z" fill="var(--move)"/>
+<path d="M136 36L161 36" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M168 36L160 39.4L160 32.6Z" fill="var(--move)"/>
+<text x="85" y="58" fill="var(--muted)" text-anchor="middle"><tspan font-style="italic">d</tspan></text>
+<text x="175" y="58" fill="var(--muted)" text-anchor="middle"><tspan font-style="italic">d</tspan></text>
+<text x="130" y="20" fill="var(--ink)" text-anchor="middle"><tspan font-style="italic">φ</tspan> = 2<tspan font-style="italic">kq</tspan>/<tspan font-style="italic">d</tspan>, <tspan font-style="italic">E</tspan> = 0</text>
+<path d="M40 112L220 112" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="40" cy="112" r="10" fill="var(--kaki)"/><text x="40" y="116.5" fill="var(--surface)" text-anchor="middle" font-size="13.5" font-weight="700">+</text>
+<circle cx="220" cy="112" r="10" fill="var(--arrow)"/><text x="220" y="116.5" fill="var(--surface)" text-anchor="middle" font-size="13.5" font-weight="700">−</text>
+<circle cx="130" cy="112" r="3.5" fill="var(--ink)"/>
+<path d="M136 107L165 107" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M172 107L164 110.4L164 103.6Z" fill="var(--move)"/>
+<path d="M136 117L165 117" fill="none" stroke="var(--move)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M172 117L164 120.4L164 113.6Z" fill="var(--move)"/>
+<text x="85" y="134" fill="var(--muted)" text-anchor="middle"><tspan font-style="italic">d</tspan></text>
+<text x="175" y="134" fill="var(--muted)" text-anchor="middle"><tspan font-style="italic">d</tspan></text>
+<text x="130" y="96" fill="var(--ink)" text-anchor="middle"><tspan font-style="italic">φ</tspan> = 0, <tspan font-style="italic">E</tspan> = 2<tspan font-style="italic">kq</tspan>/<tspan font-style="italic">d</tspan><tspan dy="-0.50em" font-size="75%">2</tspan></text>
+</svg>
+
+## How do I find \(\phi\) from a field?
+1. \(E\) in every region, with Gauss's law
+2. Start where \(\phi\) is known, usually \(\phi(\infty)=0\)
+3. One region at a time. \(\phi\) does not jump → its value at the boundary starts the next integral
+4. Check: \(-d\phi/dr=E\)
+### Example: Uniform ball, charge \(Q\), radius \(R\)
+- Outside, \(E=kQ/r^2\): \(\phi=kQ/r\), so \(kQ/R\) at the surface
+- Inside, \(E=kQr/R^3\): \[\phi=\frac{kQ}{R}-\int_R^r\frac{kQr'}{R^3}\,dr'=\frac{kQ(3R^2-r^2)}{2R^3}\]
+- Center: \(3kQ/2R\), 1.5 times the surface
+
+<svg xmlns="http://www.w3.org/2000/svg" width="303" height="209" viewBox="0 0 344 238" role="img" aria-label="Potential and field of a uniformly charged ball against r over R. The potential is 1.5 at the center, 1 at the surface, then falls as one over r. The field rises to 1 at the surface and falls as one over r squared" font-size="13" fill="var(--ink)"><path d="M40 143.7L330 143.7" stroke="var(--muted)" stroke-width="0.8" stroke-dasharray="2 4" opacity="0.55"/><text x="33" y="148" fill="var(--muted)" text-anchor="end" font-size="12.5">0.5</text><path d="M40 93.4L330 93.4" stroke="var(--muted)" stroke-width="0.8" stroke-dasharray="2 4" opacity="0.55"/><text x="33" y="97.7" fill="var(--muted)" text-anchor="end" font-size="12.5">1</text><path d="M40 43.1L330 43.1" stroke="var(--muted)" stroke-width="0.8" stroke-dasharray="2 4" opacity="0.55"/><text x="33" y="47.4" fill="var(--muted)" text-anchor="end" font-size="12.5">1.5</text><path d="M136.7 194L136.7 198" stroke="var(--ink)" stroke-width="1.2"/><text x="136.7" y="212" fill="var(--muted)" text-anchor="middle" font-size="12.5">1</text><path d="M233.3 194L233.3 198" stroke="var(--ink)" stroke-width="1.2"/><text x="233.3" y="212" fill="var(--muted)" text-anchor="middle" font-size="12.5">2</text><path d="M330 194L330 198" stroke="var(--ink)" stroke-width="1.2"/><text x="330" y="212" fill="var(--muted)" text-anchor="middle" font-size="12.5">3</text><path d="M40 28V194H330" fill="none" stroke="var(--ink)" stroke-width="1.5"/><text x="330" y="228" fill="var(--muted)" text-anchor="end" font-size="12.5"><tspan font-style="italic">r</tspan> / <tspan font-style="italic">R</tspan></text><text x="10" y="16" fill="var(--muted)" font-size="12.5"><tspan font-style="italic">φ</tspan> in <tspan font-style="italic">kQ</tspan>/<tspan font-style="italic">R</tspan>, <tspan font-style="italic">E</tspan> in <tspan font-style="italic">kQ</tspan>/<tspan font-style="italic">R</tspan>²</text><rect x="40" y="28" width="96.7" height="166" fill="var(--kaki)" fill-opacity="0.12"/><path d="M136.7 194L136.7 28" stroke="var(--muted)" stroke-width="1" stroke-dasharray="3 3"/><path d="M40 43.1L46.4 43.3L52.9 44L59.3 45.1L65.8 46.7L72.2 48.7L78.7 51.1L85.1 54L91.6 57.4L104.4 65.4L117.3 75.3L127 83.8L143.1 99.7L149.6 105.2L156 110.2L165.7 116.6L175.3 122.1L185 126.9L194.7 131.1L207.6 136L220.4 140.1L236.6 144.5L252.7 148.3L268.8 151.5L288.1 154.8L307.4 157.6L330 160.5" fill="none" stroke="var(--ink)" stroke-width="2.6"/><path d="M40 194L136.7 93.4L143.1 105.6L149.6 115.7L156 124.1L162.4 131.3L168.9 137.4L178.6 145L188.2 151.2L201.1 157.8L210.8 161.8L223.7 166.1L236.6 169.7L252.7 173.2L268.8 176L288.1 178.7L307.4 180.9L330 182.8" fill="none" stroke="var(--move)" stroke-width="2.2"/><text x="185" y="107.5" font-size="14" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan font-style="italic">φ</tspan>: <tspan font-style="italic">kQ</tspan>/<tspan font-style="italic">r</tspan></text><text x="142.5" y="184.9" fill="var(--move)" font-size="14" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan font-style="italic">E</tspan>: <tspan font-style="italic">kQ</tspan>/<tspan font-style="italic">r</tspan>²</text><text x="88.3" y="183.9" fill="var(--kaki)" text-anchor="middle" font-size="13">inside</text></svg>
+
+## And for shells and lines?
+Thin shell :: Outside \(kQ/r\). Inside \(E=0\) → \(\phi\) stays \(kQ/R\), not 0
+Two shells :: Add them in each region. Inside both: \(kQ_a/a+kQ_b/b\). Between \(a\) and \(b\): \(kQ_a/r+kQ_b/b\)
+Infinite line :: \(E=2k\lambda/r\) → \(\phi(r)-\phi(r_0)=-2k\lambda\ln(r/r_0)\) (\(\lambda\): charge per length, C/m)
+Its zero :: At a finite \(r_0\): \(|\phi|\) grows without limit as \(r\to\infty\)
+Wire in a tube :: Radii \(a<b\), voltage \(V\) → \(E=V/(r\ln(b/a))\), strongest at the thin wire
+
+## Don't mix up
+- \(\phi\) falls along \(\mathbf{E}\), it does not rise
+- Inside the ball not \(kQ/r\): that came from the outside field
+- \(\phi(\infty)=0\) is a choice. It fails for an infinite line or sheet
+- Electron volt = energy, not voltage
+
+!sum The path does not matter → every point has a potential, and \(\mathbf{E}\) points downhill.
+
+# The gradient | Purcell 2.3–2.4 · Schey chapter IV · getting the field back from the potential
+
+## What does the gradient tell me?
+!eq \(df=\nabla f\cdot d\mathbf{l}\) for a small step \(d\mathbf{l}\)
+- **Gradient** \(\nabla f\): points where \(f\) grows fastest. Length = slope in that direction
+- **Level surface**: \(f\) constant → \(df=0\) along it → \(\nabla f\) perpendicular to it
+!eq \(\nabla f=\frac{\partial f}{\partial x}\hat{\mathbf{x}}+\frac{\partial f}{\partial y}\hat{\mathbf{y}}+\frac{\partial f}{\partial z}\hat{\mathbf{z}}\)
+
+<svg xmlns="http://www.w3.org/2000/svg" width="282" height="164" viewBox="0 0 320 186" role="img" aria-label="Closed level curves of a function f. At a point the gradient is perpendicular to the curve and points toward higher f; a step along the curve leaves f unchanged" font-size="14" fill="var(--ink)"><ellipse cx="160" cy="96" rx="140" ry="80" fill="none" stroke="var(--muted)" stroke-width="1.3"/><ellipse cx="160" cy="96" rx="96" ry="51" fill="none" stroke="var(--muted)" stroke-width="1.3"/><ellipse cx="160" cy="96" rx="52" ry="26" fill="none" stroke="var(--muted)" stroke-width="1.3"/><circle cx="160" cy="96" r="2.5" fill="var(--ink)"/><text x="168" y="100" fill="var(--muted)" font-size="13">top</text><path d="M78.6 123L105.3 91.6" stroke="var(--move)" stroke-width="2.8"/><path d="M111 84.9L107.4 96.3L100.3 90.3Z" fill="var(--move)"/><text x="119" y="87.9" fill="var(--move)" font-size="15" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">∇<tspan font-style="italic">f</tspan></text><path d="M78.6 123L105.1 145.6" stroke="var(--move2)" stroke-width="2.4"/><path d="M110.6 150.2L101.3 147.3L106.2 141.5Z" fill="var(--move2)"/><text x="117.6" y="164.2" fill="var(--move2)" font-size="13"><tspan font-style="italic">d</tspan><tspan font-weight="700">l</tspan> along the curve</text><circle cx="78.6" cy="123" r="3.6" fill="var(--ink)"/><text x="300" y="28" fill="var(--muted)" text-anchor="end" font-size="13">low</text></svg>
+
+## How do I get \(\mathbf{E}\) back from \(\phi\)?
+- \(d\phi=-\mathbf{E}\cdot d\mathbf{l}\) and \(d\phi=\nabla\phi\cdot d\mathbf{l}\), for steps in every direction → \(-\mathbf{E}\) and \(\nabla\phi\) are the same vector
+!copy \(\mathbf{E}=-\nabla\phi\), toward lower potential
+### Example: Two potentials
+- \(\phi=kq/r\) → \(E_r=-d\phi/dr=kq/r^2\)
+- \(\phi=V_0(x^2-y^2)/a^2\) → \(\mathbf{E}=\frac{2V_0}{a^2}(-x,\,y,\,0)\)
+
+## Why the factors in curved coordinates?
+- Gradient = change per *length*. A step \(d\theta\) is \(r\,d\theta\) long, a step \(d\phi\) is \(r\sin\theta\,d\phi\)
+- In the table \(\phi\) is the angle around \(z\), not the potential
+!copy
+| Coordinates | Parts of \(\nabla f\) |  |  |
+|---|---|---|---|
+| Cylindrical \(r,\phi,z\) | \(\displaystyle \frac{\partial f}{\partial r}\) | \(\displaystyle \frac1r\,\frac{\partial f}{\partial\phi}\) | \(\displaystyle \frac{\partial f}{\partial z}\) |
+| Spherical \(r,\theta,\phi\) | \(\displaystyle \frac{\partial f}{\partial r}\) | \(\displaystyle \frac1r\,\frac{\partial f}{\partial\theta}\) | \(\displaystyle \frac{1}{r\sin\theta}\,\frac{\partial f}{\partial\phi}\) |
+
+## How do I read a map of \(\phi\)?
+- **Equipotential**: surface with one \(\phi\). \(\mathbf{E}\) crosses it at a right angle, toward lower \(\phi\)
+- Lines crowded → strong field: \(E\approx\Delta\phi/\Delta s\) (\(\Delta s\): distance between neighbors)
+- 2 V apart: 4.0 mm → 500 V/m, 1.0 mm → 2000 V/m
+- \(+q\) and \(-q\): \(\phi=0\) on the plane halfway
+- \(+q\) and \(-2q\): \(\phi=0\) on a sphere around the smaller charge
+- Parallel lines \(\pm\lambda\): \(\phi=2k\lambda\ln(r_-/r_+)\) (\(r_\pm\): distances to them) → circles, not concentric
+
+<svg xmlns="http://www.w3.org/2000/svg" width="282" height="176" viewBox="0 0 320 200" role="img" aria-label="Equipotentials and field directions of a positive and a negative charge" font-size="13" fill="var(--ink)"><path d="M209 120L202 118L198.7 116L195.6 113L193.5 110L191.8 106L190.9 99L191.5 95L193 91L194.8 88L197.5 85L201 82.5L204 81.1L208 80.1L212 79.9L216 80.6L220 82.2L223 84.1L226 87L228.1 90L229.8 94L230.6 98L230.6 102L229.8 106L228.1 110L226 113L223 115.9L220 117.8L216 119.4L209 120" fill="none" style="stroke:var(--arrow)" stroke-width="1.2"/><path d="M208 122.2L204 121.2L200 119.4L196.7 117L193.8 114L191.3 110L189.8 106L189.1 102L189.2 97L190.1 93L192 88.7L194.7 85L197.9 82L201 80.1L205 78.5L210 77.6L214 77.8L218 78.8L222 80.6L225.4 83L228.3 86L230.9 90L232.4 94L233.2 99L233 103L232.1 107L230.3 111L227.5 115L224.2 118L221 120L217 121.5L212 122.4L208 122.2" fill="none" style="stroke:var(--arrow)" stroke-width="1.2"/><path d="M209 125.1L205 124.4L200 122.4L196 119.7L192.3 116L189.7 112L187.7 107L186.8 102L186.9 97L187.7 93L189.7 88L192.3 84L196 80.3L200 77.6L205 75.6L210 74.8L214 74.9L218 75.7L223 77.6L227 80.3L230.7 84L233.4 88L235.4 93L236.3 98L236.3 102L235.4 107L233.4 112L230.7 116L227 119.7L223 122.4L218 124.3L213 125.2L209 125.1" fill="none" style="stroke:var(--arrow)" stroke-width="1.2"/><path d="M205 128.1L200 126.2L195 123.1L191 119.2L188 115L185.7 110L184.3 104L184.1 98L184.8 93L186.5 88L189.3 83L193 78.7L198 74.9L203 72.6L208 71.3L214 71.1L219 71.9L224 73.7L229 76.7L233 80.3L236.5 85L238.9 90L240.4 96L240.6 102L239.8 107L238.1 112L235.2 117L231.7 121L227 124.7L222 127.2L216 128.7L210 128.9L205 128.1" fill="none" style="stroke:var(--arrow)" stroke-width="1.2"/><path d="M211 134L205 133L199 130.8L194 127.6L189 122.9L185 117.1L182.4 111L181 105L180.8 98L181.8 91L183.9 85L187 79.6L191 74.9L196 71L202 67.9L208 66.3L215 66L222 67.1L228 69.4L233.6 73L238 77.2L242.1 83L244.8 89L246.2 95L246.6 102L245.4 109L243.2 115L239.5 121L235 125.8L230 129.5L224 132.3L218 133.7L211 134" fill="none" style="stroke:var(--arrow)" stroke-width="1.2"/><path d="M209 141.1L202 139.2L195 135.7L189 130.9L184 124.8L180.3 118L177.7 110L176.7 102L177.2 93L179.1 85L182.3 78L186.4 72L192 66.5L199 62.1L206 59.5L213 58.4L221 58.8L229 60.9L236 64.3L242.2 69L247.6 75L251.7 82L254.6 90L255.7 98L255.3 106L253.4 114L249.6 122L245 128.2L239 133.7L232 137.9L225 140.4L217 141.6L209 141.1" fill="none" style="stroke:var(--arrow)" stroke-width="1.2"/><path d="M217 154.1L208 152.6L199 149.2L191 144L183.9 137L178.7 129L174.5 119L172.3 108L171.9 97L173.3 86L176.3 76L181 67L187 59.6L194 53.7L203 49L212 46.5L222 45.9L232 47.3L242 51.1L251 56.8L258.6 64L264.3 72L268.8 82L271.2 92L271.7 103L270.3 113L266.8 123L261.7 132L254.8 140L246 146.7L237 151.1L227 153.7L217 154.1" fill="none" style="stroke:var(--arrow)" stroke-width="1.2"/><path d="M224 181.1L217 179.7L210 177.5L204 174.8L198 171.3L192 166.8L187 162L183 157.4L178.6 151L172.4 138L169.8 130L168 122L166.2 105L166.8 87L169.6 71L174.4 57L181 45.3L185 40.2L190 35L195 30.8L201 26.8L213 21.4L226 18.6L233 18.2L240 18.5L248 19.8L255 21.6L262 24.3L269 27.8L275.6 32L281.9 37L287.1 42L292.3 48L296.5 54L300.6 61L303.8 68L306.6 76L308.5 84L309.6 92L310 100L309.6 108L308.5 116L306.6 124L303.8 132L300.6 139L296.5 146L292 152.3L287 158.1L281 163.8L275 168.4L268 172.7L261 176.1L254 178.7L247 180.4L239 181.6L231 181.8L224 181.1" fill="none" style="stroke:var(--arrow)" stroke-width="1.2"/><path d="M160 200L160 0" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-dasharray="5 4"/><path d="M76.2 181L83 181.7L90 181.7L97 181L104 179.5L111 177.1L117 174.3L123 170.6L128 166.8L133 162L137.3 157L141.4 151L145 144.3L150.2 130L153.1 114L153.8 96L152 78L150.2 70L147.6 62L144.7 55L141 48.4L137 42.6L132 36.9L127 32.4L121 28L115 24.7L108 21.8L101 19.8L94 18.6L87 18.2L79 18.6L72 19.8L65 21.6L58 24.3L51 27.8L44.4 32L38.1 37L32.9 42L27.7 48L23.5 54L19.4 61L16.2 68L13.4 76L10.5 91L10 99L10.3 107L12.9 122L15.4 130L18.4 137L26.2 150L36 161.1L41.8 166L48 170.4L55 174.3L62 177.3L69 179.5L76.2 181" fill="none" stroke="var(--kaki)" stroke-width="1.2"/><path d="M96.1 154L106 153.8L116 151.4L124 147.6L132 141.4L138.3 134L143.3 125L146.5 115L148.1 104L147.8 93L145.7 82L142 72.3L136.9 64L130 56.8L122 51.3L113 47.6L103 45.9L93 46.3L83 48.9L74 53.3L66 59.3L59 67L53.6 76L50 86L48.3 96L48.6 107L50.8 117L54.6 126L60.6 135L68 142.4L77 148.4L86 152.1L96.1 154" fill="none" stroke="var(--kaki)" stroke-width="1.2"/><path d="M97.7 141L105 141.6L113 140.7L120 138.4L127 134.3L133 128.7L137.7 122L140.9 115L142.8 107L143.3 98L142.3 90L139.7 82L136 75.2L131 69.1L125 64.3L118 60.8L110 58.7L102 58.5L94 59.9L87 62.6L80.1 67L74.8 72L69.8 79L66.6 86L64.7 94L64.3 102L65.4 110L67.8 117L71.7 124L76.7 130L83 135.1L90 138.8L97.7 141" fill="none" stroke="var(--kaki)" stroke-width="1.2"/><path d="M104.3 134L111 133.8L117 132.4L123 129.7L128 126L132.5 121L136.1 115L138.2 109L139.2 102L139 95L137.6 89L135 82.9L131 77.1L126 72.4L121 69.2L115 67L109 66L102 66.3L96 67.7L90 70.5L85 74.2L80.5 79L76.8 85L74.6 91L73.4 98L73.8 105L75.2 111L77.9 117L81.3 122L86 126.7L92 130.6L98 132.9L104.3 134" fill="none" stroke="var(--kaki)" stroke-width="1.2"/><path d="M100.6 128L106 128.9L112 128.7L117 127.4L122 125.1L127 121.3L130.7 117L133.5 112L135.2 107L135.9 102L135.7 96L134.3 90L132 85L128.3 80L124 76.2L119 73.3L114 71.7L109 71L103 71.5L98 72.8L93 75.3L88.3 79L84.8 83L81.9 88L80.2 93L79.4 98L79.6 104L81.1 110L83.5 115L87 119.7L91 123.3L96 126.3L100.6 128" fill="none" stroke="var(--kaki)" stroke-width="1.2"/><path d="M105.2 125L110 125.2L115 124.4L119 122.9L123 120.5L126.8 117L129.7 113L131.6 109L132.9 104L133.2 99L132.5 94L130.8 89L128.5 85L125 81.1L121 78.2L117 76.3L112 75L107 74.8L102 75.7L97 77.6L93.4 80L89.3 84L86.6 88L84.6 93L83.8 97L83.6 101L84.3 106L86.1 111L88.5 115L92 118.9L96 121.8L100 123.7L105.2 125" fill="none" stroke="var(--kaki)" stroke-width="1.2"/><path d="M105 122L109 122.4L113 122L117 120.8L121 118.8L124.4 116L127.6 112L129.5 108L130.6 104L131 99L130.4 95L129.1 91L127 87.1L124.4 84L121 81.2L117 79.2L113 78L109 77.6L104 78.2L100 79.5L96 81.9L93 84.5L90.3 88L88.3 92L87.2 96L86.8 100L87.4 105L88.7 109L90.9 113L93.5 116L97 118.8L101 120.9L105 122" fill="none" stroke="var(--kaki)" stroke-width="1.2"/><path d="M107.4 120L111 120L115 119.2L119 117.5L122 115.4L126.5 110L128.2 106L129 102L129 98L128.2 94L126.5 90L124.4 87L121.3 84L118 82L111 80L104 80.6L100 82.2L97 84.1L94 87L91.9 90L90.2 94L89.4 98L89.4 102L90.2 106L91.9 110L94 113L97 115.9L100 117.8L104 119.4L107.4 120" fill="none" stroke="var(--kaki)" stroke-width="1.2"/><path d="M15.6 22.3L9.6 15.3" stroke="var(--move)" stroke-width="1.5"/><path d="M6.4 11.7L12.3 14.6L8.4 17.9Z" fill="var(--move)"/><path d="M47.2 23.2L43 15" stroke="var(--move)" stroke-width="1.5"/><path d="M40.8 10.8L45.8 15L41.3 17.3Z" fill="var(--move)"/><path d="M77.9 23.9L76.7 14.8" stroke="var(--move)" stroke-width="1.5"/><path d="M76.1 10.1L79.4 15.7L74.4 16.3Z" fill="var(--move)"/><path d="M107.3 23.4L110.9 15" stroke="var(--move)" stroke-width="1.5"/><path d="M112.7 10.6L112.7 17.1L108.1 15.1Z" fill="var(--move)"/><path d="M136.7 20L145 16.1" stroke="var(--move)" stroke-width="1.5"/><path d="M149.3 14L145 18.8L142.8 14.3Z" fill="var(--move)"/><path d="M169.6 14.2L178 17.9" stroke="var(--move)" stroke-width="1.5"/><path d="M182.4 19.8L175.9 19.7L177.9 15.1Z" fill="var(--move)"/><path d="M206.1 10.6L209.9 19" stroke="var(--move)" stroke-width="1.5"/><path d="M211.9 23.4L207.1 18.9L211.7 16.9Z" fill="var(--move)"/><path d="M242.8 10L241.8 19.2" stroke="var(--move)" stroke-width="1.5"/><path d="M241.2 24L239.4 17.7L244.4 18.3Z" fill="var(--move)"/><path d="M278.2 10.8L274 19" stroke="var(--move)" stroke-width="1.5"/><path d="M271.8 23.2L272.3 16.8L276.8 19Z" fill="var(--move)"/><path d="M312.5 11.7L306.6 18.7" stroke="var(--move)" stroke-width="1.5"/><path d="M303.5 22.3L305.4 16.1L309.3 19.4Z" fill="var(--move)"/><path d="M16.9 53.7L9.1 48.8" stroke="var(--move)" stroke-width="1.5"/><path d="M5.1 46.3L11.5 47.3L8.8 51.6Z" fill="var(--move)"/><path d="M49.1 54.8L42.4 48.5" stroke="var(--move)" stroke-width="1.5"/><path d="M38.9 45.2L45 47.5L41.6 51.2Z" fill="var(--move)"/><path d="M80.1 56.3L76 48" stroke="var(--move)" stroke-width="1.5"/><path d="M73.9 43.7L78.8 48L74.3 50.2Z" fill="var(--move)"/><path d="M108.7 56.9L110.4 47.8" stroke="var(--move)" stroke-width="1.5"/><path d="M111.3 43.1L112.7 49.5L107.7 48.5Z" fill="var(--move)"/><path d="M136.9 53.4L144.9 48.9" stroke="var(--move)" stroke-width="1.5"/><path d="M149.1 46.6L145.1 51.7L142.7 47.3Z" fill="var(--move)"/><path d="M169.8 46.8L178 51" stroke="var(--move)" stroke-width="1.5"/><path d="M182.2 53.2L175.7 52.7L178 48.2Z" fill="var(--move)"/><path d="M207.5 43.2L209.5 52.1" stroke="var(--move)" stroke-width="1.5"/><path d="M210.5 56.8L206.8 51.5L211.7 50.4Z" fill="var(--move)"/><path d="M245 43.7L241 52" stroke="var(--move)" stroke-width="1.5"/><path d="M239 56.3L239.3 49.8L243.8 52Z" fill="var(--move)"/><path d="M280.1 45.2L273.4 51.5" stroke="var(--move)" stroke-width="1.5"/><path d="M269.9 54.8L272.5 48.9L276 52.5Z" fill="var(--move)"/><path d="M313.9 46.3L306.1 51.2" stroke="var(--move)" stroke-width="1.5"/><path d="M302.1 53.7L305.8 48.4L308.5 52.7Z" fill="var(--move)"/><path d="M17.9 84.4L8.8 82.6" stroke="var(--move)" stroke-width="1.5"/><path d="M4.1 81.6L10.5 80.3L9.5 85.3Z" fill="var(--move)"/><path d="M50.7 84.9L41.9 82.4" stroke="var(--move)" stroke-width="1.5"/><path d="M37.3 81.1L43.7 80.3L42.3 85.1Z" fill="var(--move)"/><path d="M83.1 86.4L75.1 81.9" stroke="var(--move)" stroke-width="1.5"/><path d="M70.9 79.6L77.3 80.3L74.9 84.7Z" fill="var(--move)"/><path d="M136.4 85.2L145.1 82.3" stroke="var(--move)" stroke-width="1.5"/><path d="M149.6 80.8L144.7 85.1L143.2 80.3Z" fill="var(--move)"/><path d="M169.3 80.9L178.1 83.6" stroke="var(--move)" stroke-width="1.5"/><path d="M182.7 85.1L176.2 85.7L177.7 80.9Z" fill="var(--move)"/><path d="M248.1 79.5L240.1 84.1" stroke="var(--move)" stroke-width="1.5"/><path d="M235.9 86.5L239.9 81.3L242.4 85.7Z" fill="var(--move)"/><path d="M281.7 81L272.9 83.6" stroke="var(--move)" stroke-width="1.5"/><path d="M268.3 85L273.3 80.9L274.8 85.7Z" fill="var(--move)"/><path d="M314.9 81.6L305.8 83.4" stroke="var(--move)" stroke-width="1.5"/><path d="M301.1 84.4L306.5 80.7L307.5 85.7Z" fill="var(--move)"/><path d="M17.9 114.7L8.8 116.4" stroke="var(--move)" stroke-width="1.5"/><path d="M4.1 117.3L9.5 113.7L10.5 118.7Z" fill="var(--move)"/><path d="M50.8 114.2L41.9 116.6" stroke="var(--move)" stroke-width="1.5"/><path d="M37.2 117.8L42.4 113.8L43.7 118.7Z" fill="var(--move)"/><path d="M83.2 112.8L75 117" stroke="var(--move)" stroke-width="1.5"/><path d="M70.8 119.2L75 114.2L77.3 118.7Z" fill="var(--move)"/><path d="M136.3 113.9L145.1 116.7" stroke="var(--move)" stroke-width="1.5"/><path d="M149.7 118.1L143.2 118.7L144.7 113.9Z" fill="var(--move)"/><path d="M169.3 118L178.1 115.4" stroke="var(--move)" stroke-width="1.5"/><path d="M182.7 114L177.7 118.1L176.2 113.3Z" fill="var(--move)"/><path d="M248.2 119.3L240.1 115" stroke="var(--move)" stroke-width="1.5"/><path d="M235.8 112.7L242.3 113.3L239.9 117.8Z" fill="var(--move)"/><path d="M281.7 117.9L272.9 115.4" stroke="var(--move)" stroke-width="1.5"/><path d="M268.3 114.1L274.7 113.3L273.4 118.2Z" fill="var(--move)"/><path d="M314.9 117.3L305.8 115.6" stroke="var(--move)" stroke-width="1.5"/><path d="M301.1 114.7L307.5 113.3L306.5 118.3Z" fill="var(--move)"/><path d="M17 145.4L9.1 150.1" stroke="var(--move)" stroke-width="1.5"/><path d="M5 152.6L8.8 147.4L11.5 151.7Z" fill="var(--move)"/><path d="M49.2 144.3L42.4 150.5" stroke="var(--move)" stroke-width="1.5"/><path d="M38.8 153.7L41.6 147.8L45 151.5Z" fill="var(--move)"/><path d="M80.2 142.8L76 151" stroke="var(--move)" stroke-width="1.5"/><path d="M73.8 155.2L74.3 148.7L78.8 151Z" fill="var(--move)"/><path d="M108.7 142.1L110.4 151.2" stroke="var(--move)" stroke-width="1.5"/><path d="M111.3 155.9L107.7 150.5L112.7 149.5Z" fill="var(--move)"/><path d="M136.9 145.6L144.9 150.1" stroke="var(--move)" stroke-width="1.5"/><path d="M149.1 152.4L142.7 151.7L145.1 147.3Z" fill="var(--move)"/><path d="M169.8 152.2L178 148" stroke="var(--move)" stroke-width="1.5"/><path d="M182.2 145.8L178 150.8L175.7 146.3Z" fill="var(--move)"/><path d="M207.5 155.8L209.5 146.8" stroke="var(--move)" stroke-width="1.5"/><path d="M210.5 142.2L211.7 148.6L206.7 147.5Z" fill="var(--move)"/><path d="M245.1 155.3L241 147" stroke="var(--move)" stroke-width="1.5"/><path d="M238.9 142.7L243.8 147L239.3 149.2Z" fill="var(--move)"/><path d="M280.1 153.7L273.4 147.5" stroke="var(--move)" stroke-width="1.5"/><path d="M269.9 144.3L276 146.5L272.6 150.2Z" fill="var(--move)"/><path d="M314 152.7L306.1 147.8" stroke="var(--move)" stroke-width="1.5"/><path d="M302 145.3L308.5 146.3L305.8 150.6Z" fill="var(--move)"/><path d="M15.6 176.7L9.5 183.7" stroke="var(--move)" stroke-width="1.5"/><path d="M6.4 187.3L8.4 181.1L12.2 184.4Z" fill="var(--move)"/><path d="M47.3 175.8L43 183.9" stroke="var(--move)" stroke-width="1.5"/><path d="M40.7 188.2L41.3 181.7L45.8 184.1Z" fill="var(--move)"/><path d="M77.9 175.1L76.7 184.2" stroke="var(--move)" stroke-width="1.5"/><path d="M76.1 188.9L74.4 182.7L79.4 183.3Z" fill="var(--move)"/><path d="M107.3 175.5L110.8 184" stroke="var(--move)" stroke-width="1.5"/><path d="M112.7 188.5L108.1 183.9L112.7 182Z" fill="var(--move)"/><path d="M136.7 179L145 182.9" stroke="var(--move)" stroke-width="1.5"/><path d="M149.3 185L142.8 184.7L145 180.2Z" fill="var(--move)"/><path d="M169.6 184.9L178 181.1" stroke="var(--move)" stroke-width="1.5"/><path d="M182.4 179.1L177.9 183.9L175.9 179.3Z" fill="var(--move)"/><path d="M206.2 188.4L209.9 180" stroke="var(--move)" stroke-width="1.5"/><path d="M211.8 175.6L211.7 182.1L207.1 180.1Z" fill="var(--move)"/><path d="M242.8 189L241.7 179.8" stroke="var(--move)" stroke-width="1.5"/><path d="M241.2 175L244.4 180.7L239.4 181.3Z" fill="var(--move)"/><path d="M278.2 188.2L274 180" stroke="var(--move)" stroke-width="1.5"/><path d="M271.8 175.8L276.8 180L272.3 182.3Z" fill="var(--move)"/><path d="M312.6 187.3L306.6 180.3" stroke="var(--move)" stroke-width="1.5"/><path d="M303.4 176.7L309.2 179.6L305.4 182.9Z" fill="var(--move)"/><circle cx="110" cy="100" r="11" fill="var(--kaki)"/><text x="110" y="104.5" fill="var(--surface)" text-anchor="middle" font-size="13.8" font-weight="700">+</text><circle cx="210" cy="100" r="11" fill="var(--arrow)"/><text x="210" y="104.5" fill="var(--surface)" text-anchor="middle" font-size="13.8" font-weight="700">−</text></svg>
+
+## What does \(\phi\) do where \(E=0\)?
+- **Saddle**: \(\phi\) rises in one direction, falls in another, like a mountain pass
+- Without charge there, no peak and no hollow is possible (section 7)
+- Halfway between \(+q\) and \(+q\); center of \(\phi\propto x^2-y^2\)
+- For the second, equipotentials and field lines (\(xy\) = const) are both hyperbolas
+<svg xmlns="http://www.w3.org/2000/svg" width="230" height="170" viewBox="0 0 230 170" role="img" aria-label="Equipotentials and field of a saddle: high potential left and right, low above and below, field zero in the middle" font-size="14" fill="var(--ink)">
+<path d="M51 10L179 138" fill="none" stroke="var(--ink)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M51 138L179 10" fill="none" stroke="var(--ink)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M179 134L173.4 128L167.9 122L162.5 116L157.3 110L152.3 104L147.7 98L143.6 92L140.2 86L138 80L137.2 74L138 68L140.2 62L143.6 56L147.7 50L152.3 44L157.3 38L162.5 32L167.9 26L173.4 20L179 14" fill="none" stroke="var(--move2)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M55 10L61 15.6L67 21.1L73 26.5L79 31.7L85 36.7L91 41.3L97 45.4L103 48.8L109 51L115 51.8L121 51L127 48.8L133 45.4L139 41.3L145 36.7L151 31.7L157 26.5L163 21.1L169 15.6L175 10" fill="none" stroke="var(--arrow)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M51 134L56.6 128L62.1 122L67.5 116L72.7 110L77.7 104L82.3 98L86.4 92L89.8 86L92 80L92.8 74L92 68L89.8 62L86.4 56L82.3 50L77.7 44L72.7 38L67.5 32L62.1 26L56.6 20L51 14" fill="none" stroke="var(--move2)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M55 138L61 132.4L67 126.9L73 121.5L79 116.3L85 111.3L91 106.7L97 102.6L103 99.2L109 97L115 96.2L121 97L127 99.2L133 102.6L139 106.7L145 111.3L151 116.3L157 121.5L163 126.9L169 132.4L175 138" fill="none" stroke="var(--arrow)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M179 123.6L175.2 118.6L171.7 113.7L168.3 108.7L165.2 103.7L162.5 98.8L160.1 93.8L158.1 88.9L156.7 83.9L155.8 79L155.5 74L155.8 69L156.7 64.1L158.1 59.1L160.1 54.2L162.5 49.2L165.2 44.3L168.3 39.3L171.7 34.3L175.2 29.4L179 24.4" fill="none" stroke="var(--move2)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M65.4 10L70.4 13.8L75.3 17.3L80.3 20.7L85.3 23.8L90.2 26.5L95.2 28.9L100.1 30.9L105.1 32.3L110 33.2L115 33.5L120 33.2L124.9 32.3L129.9 30.9L134.8 28.9L139.8 26.5L144.7 23.8L149.7 20.7L154.7 17.3L159.6 13.8L164.6 10" fill="none" stroke="var(--arrow)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M51 123.6L54.8 118.6L58.3 113.7L61.7 108.7L64.8 103.7L67.5 98.8L69.9 93.8L71.9 88.9L73.3 83.9L74.2 79L74.5 74L74.2 69L73.3 64.1L71.9 59.1L69.9 54.2L67.5 49.2L64.8 44.3L61.7 39.3L58.3 34.3L54.8 29.4L51 24.4" fill="none" stroke="var(--move2)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M65.4 138L70.4 134.2L75.3 130.7L80.3 127.3L85.3 124.2L90.2 121.5L95.2 119.1L100.1 117.1L105.1 115.7L110 114.8L115 114.5L120 114.8L124.9 115.7L129.9 117.1L134.8 119.1L139.8 121.5L144.7 124.2L149.7 127.3L154.7 130.7L159.6 134.2L164.6 138" fill="none" stroke="var(--arrow)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M179 106L177.5 102.8L176.1 99.6L174.8 96.4L173.7 93.2L172.7 90L171.9 86.8L171.3 83.6L170.8 80.4L170.5 77.2L170.4 74L170.5 70.8L170.8 67.6L171.3 64.4L171.9 61.2L172.7 58L173.7 54.8L174.8 51.6L176.1 48.4L177.5 45.2L179 42" fill="none" stroke="var(--move2)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M83 10L86.2 11.5L89.4 12.9L92.6 14.2L95.8 15.3L99 16.3L102.2 17.1L105.4 17.7L108.6 18.2L111.8 18.5L115 18.6L118.2 18.5L121.4 18.2L124.6 17.7L127.8 17.1L131 16.3L134.2 15.3L137.4 14.2L140.6 12.9L143.8 11.5L147 10" fill="none" stroke="var(--arrow)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M51 106L52.5 102.8L53.9 99.6L55.2 96.4L56.3 93.2L57.3 90L58.1 86.8L58.7 83.6L59.2 80.4L59.5 77.2L59.6 74L59.5 70.8L59.2 67.6L58.7 64.4L58.1 61.2L57.3 58L56.3 54.8L55.2 51.6L53.9 48.4L52.5 45.2L51 42" fill="none" stroke="var(--move2)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M83 138L86.2 136.5L89.4 135.1L92.6 133.8L95.8 132.7L99 131.7L102.2 130.9L105.4 130.3L108.6 129.8L111.8 129.5L115 129.4L118.2 129.5L121.4 129.8L124.6 130.3L127.8 130.9L131 131.7L134.2 132.7L137.4 133.8L140.6 135.1L143.8 136.5L147 138" fill="none" stroke="var(--arrow)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M163.7 74L149.7 74" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M145.7 74L150.7 71.8L150.7 76.2Z" fill="var(--move)"/>
+<path d="M66.3 74L80.3 74" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M84.3 74L79.3 76.2L79.3 71.8Z" fill="var(--move)"/>
+<path d="M115 43.3L115 29.3" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M115 25.3L117.2 30.3L112.8 30.3Z" fill="var(--move)"/>
+<path d="M115 104.7L115 118.7" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M115 122.7L112.8 117.7L117.2 117.7Z" fill="var(--move)"/>
+<path d="M174.4 54.7L161.6 48.9" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M158 47.3L163.4 47.4L161.7 51.3Z" fill="var(--move)"/>
+<path d="M55.6 54.7L68.4 48.9" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M72 47.3L68.3 51.3L66.6 47.4Z" fill="var(--move)"/>
+<path d="M174.4 93.3L161.6 99.1" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M158 100.7L161.7 96.7L163.4 100.6Z" fill="var(--move)"/>
+<path d="M55.6 93.3L68.4 99.1" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M72 100.7L66.6 100.6L68.3 96.7Z" fill="var(--move)"/>
+<path d="M141.7 31L136 18.2" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M134.3 14.6L138.4 18.3L134.4 20Z" fill="var(--move)"/>
+<path d="M88.3 31L94 18.2" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M95.7 14.6L95.6 20L91.6 18.3Z" fill="var(--move)"/>
+<path d="M141.7 117L136 129.8" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M134.3 133.4L134.4 128L138.4 129.7Z" fill="var(--move)"/>
+<path d="M88.3 117L94 129.8" fill="none" stroke="var(--move)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M95.7 133.4L91.6 129.7L95.6 128Z" fill="var(--move)"/>
+<circle cx="115" cy="74" r="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="187" y="78" fill="var(--move2)">High</text>
+<text x="43" y="78" fill="var(--move2)" text-anchor="end">High</text>
+<text x="187" y="14" fill="var(--arrow)">Low</text>
+<text x="187" y="142" fill="var(--arrow)">Low</text>
+<text x="115" y="162" fill="var(--ink)" text-anchor="middle">Dashed: <tspan font-style="italic">φ</tspan> = 0</text>
+</svg>
+
+## Don't mix up
+- Highest \(\phi\) is not strongest \(E\): at the center of a charged ball \(E=0\)
+- \(E=\phi/r\) only for a point charge. Else take the derivative
+- \(\theta\) part: \(\frac1r\,\partial f/\partial\theta\), not \(\partial f/\partial\theta\)
+- \(\nabla f\) runs across the level line, not along it
+
+!sum The field is minus the slope of the potential: across the equipotentials, downhill, strong where they crowd.
+
+# The potential of a charged body, and its energy | Purcell 2.5–2.6 · one scalar integral instead of a vector integral
+
+## Why find \(\phi\) before \(\mathbf{E}\)?
+!copy \(\phi=\int\frac{k\,dq}{r}\) with \(\phi(\infty)=0\)
+- \(r\): from the piece \(dq\) to the field point. Plain numbers → no components
+1. Ring: every piece equally far from P → \(\phi=kQ/\sqrt{z^2+R^2}\)
+2. Then the slope: \[E_z=-\frac{\partial\phi}{\partial z}=\frac{kQz}{(z^2+R^2)^{3/2}}\]
+3. Check: far away \(\phi\to kQ/z\), a point charge
+
+<svg xmlns="http://www.w3.org/2000/svg" width="290" height="155" viewBox="0 0 330 176" role="img" aria-label="A charged ring and a point P on its axis. Every piece of the ring is the same distance from P, so the potentials simply add" font-size="14" fill="var(--ink)"><ellipse cx="74" cy="86" rx="17" ry="62" fill="none" stroke="var(--kaki)" stroke-width="3.2"/><path d="M74 86L316 86" stroke="var(--muted)" stroke-width="1.1" stroke-dasharray="5 4"/><path d="M74 24L262 86" stroke="var(--move)" stroke-width="1.5"/><circle cx="74" cy="24" r="4.5" fill="var(--kaki)"/><path d="M87 46.1L262 86" stroke="var(--move)" stroke-width="1.5"/><circle cx="87" cy="46.1" r="4.5" fill="var(--kaki)"/><path d="M87 125.9L262 86" stroke="var(--move)" stroke-width="1.5"/><circle cx="87" cy="125.9" r="4.5" fill="var(--kaki)"/><path d="M74 148L262 86" stroke="var(--move)" stroke-width="1.5"/><circle cx="74" cy="148" r="4.5" fill="var(--kaki)"/><circle cx="262" cy="86" r="4" fill="var(--ink)"/><text x="270" y="78">P</text><text x="184" y="36" fill="var(--move)" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">all √(<tspan font-style="italic">z</tspan>² + <tspan font-style="italic">R</tspan>²)</text><text x="168" y="102" fill="var(--muted)" text-anchor="middle" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan font-style="italic">z</tspan></text><text x="74" y="170" fill="var(--kaki)" text-anchor="middle" font-size="13">charge <tspan font-style="italic">Q</tspan>, radius <tspan font-style="italic">R</tspan></text></svg>
+
+### Example: Ring, radius 3.0 cm, charge 2.0 nC
+- Center: 599 V, although \(E=0\). At \(z\) = 4.0 cm: 360 V. A proton nudged off the center gains 599 eV
+
+## What is \(\phi\) on the axis of a disk?
+- Rings of radius \(s\), charge \(\sigma\,2\pi s\,ds\) (\(\sigma\): charge per area, C/m^2): \[\phi=\int_0^R\frac{k\sigma\,2\pi s\,ds}{\sqrt{z^2+s^2}}=\frac{\sigma}{2\epsilon_0}\left(\sqrt{z^2+R^2}-|z|\right)\]
+- Above: \(E_z=\frac{\sigma}{2\epsilon_0}\left(1-z/\sqrt{z^2+R^2}\right)\)
+- At a charged surface \(\phi\) has a corner, no jump. The slope jumps → \(E_z\) jumps by \(\sigma/\epsilon_0\)
+- Formula holds on the axis only → gives \(E_z\) there, nothing sideways
+- Rim: \(\sigma R/\pi\epsilon_0\) < center \(\sigma R/2\epsilon_0\), because most charge is farther away
+
+<svg xmlns="http://www.w3.org/2000/svg" width="340" height="222" viewBox="0 0 340 222" role="img" aria-label="Potential on the axis of a uniformly charged disk against z over R. It has a sharp peak at the disk, and far away it approaches the potential of a point charge" font-size="13" fill="var(--ink)"><path d="M24 180L322 180" stroke="var(--ink)" stroke-width="1.4"/><path d="M173 184L173 16" stroke="var(--ink)" stroke-width="1.4"/><path d="M53.8 180L53.8 185" stroke="var(--ink)" stroke-width="1.2"/><text x="53.8" y="199" fill="var(--muted)" text-anchor="middle">−2</text><path d="M113.4 180L113.4 185" stroke="var(--ink)" stroke-width="1.2"/><text x="113.4" y="199" fill="var(--muted)" text-anchor="middle">−1</text><path d="M232.6 180L232.6 185" stroke="var(--ink)" stroke-width="1.2"/><text x="232.6" y="199" fill="var(--muted)" text-anchor="middle">1</text><path d="M292.2 180L292.2 185" stroke="var(--ink)" stroke-width="1.2"/><text x="292.2" y="199" fill="var(--muted)" text-anchor="middle">2</text><text x="173" y="199" fill="var(--muted)" text-anchor="middle">0</text><path d="M169 40L177 40" stroke="var(--ink)" stroke-width="1.2"/><text x="181" y="38" fill="var(--muted)">1</text><text x="181" y="20" font-size="13"><tspan font-style="italic">φ</tspan> in <tspan font-style="italic">σR</tspan>/2<tspan font-style="italic">ε</tspan><tspan dy="0.28em" font-size="75%">0</tspan></text><text x="322" y="216" fill="var(--muted)" text-anchor="end"><tspan font-style="italic">z</tspan> / <tspan font-style="italic">R</tspan></text><path d="M27 151.4L41.9 148.2L53.8 145L65.7 141.1L74.7 137.6L83.6 133.3L92.5 128.1L101.5 121.7L107.4 116.4L113.4 110L119.4 102.2L125.3 92.5L128.3 86.7L134.3 72.3L137.2 63.3L140.2 52.7L143.2 40" fill="none" stroke="var(--muted)" stroke-width="1.4" stroke-dasharray="4 4"/><path d="M319 151.4L304.1 148.2L292.2 145L280.3 141.1L271.3 137.6L262.4 133.3L253.5 128.1L244.5 121.7L238.6 116.4L232.6 110L226.6 102.2L220.7 92.5L217.7 86.7L211.7 72.3L208.8 63.3L205.8 52.7L202.8 40" fill="none" stroke="var(--muted)" stroke-width="1.4" stroke-dasharray="4 4"/><path d="M27 152.5L41.9 149.7L56.8 146.2L68.7 142.8L80.6 138.8L92.5 133.8L101.5 129.3L110.4 124L119.4 117.6L128.3 110L134.3 104L143.2 93.5L149.2 85.2L155.1 75.8L161.1 65.2L167 53.3L173 40L179 53.3L184.9 65.2L190.9 75.8L196.8 85.2L202.8 93.5L211.7 104L217.7 110L226.6 117.6L235.6 124L244.5 129.3L253.5 133.8L265.4 138.8L277.3 142.8L289.2 146.2L304.1 149.7L319 152.5" fill="none" stroke="var(--ink)" stroke-width="2.6"/><path d="M205.8 163.2L234.3 163.2" stroke="var(--move)" stroke-width="2.2"/><path d="M241.5 163.2L232.5 167L232.5 159.4Z" fill="var(--move)"/><path d="M140.2 163.2L111.7 163.2" stroke="var(--move)" stroke-width="2.2"/><path d="M104.5 163.2L113.5 159.4L113.5 167Z" fill="var(--move)"/><text x="244.5" y="168.2" fill="var(--move)" font-size="14" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan font-weight="700">E</tspan></text><text x="101.5" y="168.2" fill="var(--move)" text-anchor="end" font-size="14" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan font-weight="700">E</tspan></text><text x="235.6" y="79.2" fill="var(--muted)" font-size="13">point charge</text></svg>
+
+Rod, end-on :: Length \(L\), distance \(d\) from its end: \(\phi=k\lambda\ln\frac{L+d}{d}\), \(E=\frac{kQ}{d(L+d)}\) (\(\lambda=Q/L\))
+
+## Why ½ in the energy?
+- \(\phi_i\): potential at \(q_i\) from all the *other* charges. Adding \(q_i\phi_i\) counts every pair twice → half
+!copy \(U=\frac12\sum_iq_i\phi_i\) or \(U=\frac12\int\rho\,\phi\,dV\)
+- \(\rho\): charge per volume, C/m^3. Here \(\phi\) is the whole potential, the body's own charge included
+
+<svg xmlns="http://www.w3.org/2000/svg" width="290" height="150" viewBox="0 0 330 170" role="img" aria-label="Three charges and their three pairs. Multiplying each charge by the potential of the others lists every pair twice" font-size="14" fill="var(--ink)"><path d="M36 134L138 134" stroke="var(--muted)" stroke-width="1.6"/><text x="87" y="154" fill="var(--plum)" text-anchor="middle" font-size="15" font-style="italic">a</text><path d="M36 134L87 42" stroke="var(--muted)" stroke-width="1.6"/><text x="48.5" y="88" fill="var(--plum)" text-anchor="middle" font-size="15" font-style="italic">b</text><path d="M138 134L87 42" stroke="var(--muted)" stroke-width="1.6"/><text x="125.5" y="88" fill="var(--plum)" text-anchor="middle" font-size="15" font-style="italic">c</text><circle cx="36" cy="134" r="13" fill="var(--kaki)"/><text x="36" y="139" fill="var(--surface)" text-anchor="middle" font-size="14" font-weight="700">1</text><circle cx="138" cy="134" r="13" fill="var(--kaki)"/><text x="138" y="139" fill="var(--surface)" text-anchor="middle" font-size="14" font-weight="700">2</text><circle cx="87" cy="42" r="13" fill="var(--kaki)"/><text x="87" y="47" fill="var(--surface)" text-anchor="middle" font-size="14" font-weight="700">3</text><text x="190" y="52"><tspan font-style="italic">q</tspan><tspan dy="0.28em" font-size="75%">1</tspan><tspan font-style="italic" dy="-0.21em">φ</tspan><tspan dy="0.28em" font-size="75%">1</tspan><tspan dy="-0.21em">: pairs </tspan><tspan font-style="italic">a</tspan>, <tspan font-style="italic">b</tspan></text><text x="190" y="78"><tspan font-style="italic">q</tspan><tspan dy="0.28em" font-size="75%">2</tspan><tspan font-style="italic" dy="-0.21em">φ</tspan><tspan dy="0.28em" font-size="75%">2</tspan><tspan dy="-0.21em">: pairs </tspan><tspan font-style="italic">a</tspan>, <tspan font-style="italic">c</tspan></text><text x="190" y="104"><tspan font-style="italic">q</tspan><tspan dy="0.28em" font-size="75%">3</tspan><tspan font-style="italic" dy="-0.21em">φ</tspan><tspan dy="0.28em" font-size="75%">3</tspan><tspan dy="-0.21em">: pairs </tspan><tspan font-style="italic">b</tspan>, <tspan font-style="italic">c</tspan></text><path d="M188 114L322 114" stroke="var(--muted)" stroke-width="1"/><text x="190" y="134" fill="var(--plum)">every pair twice</text></svg>
+
+## What does this give for a sphere?
+Shell :: All charge at \(kQ/R\) → \(U=\frac12Q\cdot kQ/R=kQ^2/2R\)
+Uniform ball :: \(\rho=3Q/4\pi R^3\) with the inside \(\phi\) → \(3kQ^2/5R\), as in Unit 1
+Shells \(+Q\), \(-Q\) :: Outer one at \(\phi=0\) → \(U=\frac{kQ^2}{2}\left(\frac1a-\frac1b\right)\), radii \(a<b\)
+
+## Don't mix up
+- \(\phi\) on a line gives only the field along that line
+- \(\sqrt{z^2}=|z|\), not \(z\): this makes the corner at the disk
+- ½ for a body and its *own* charge. A charge in the field of others: \(q\phi\)
+- Potential: \(1/r\) in the integral. Field: \(1/r^2\)
+
+!sum Add up \(k\,dq/r\), then take the slope. The energy is half of charge times potential.
+
+# The potential of a dipole | Purcell 2.7 · the field of a dipole in every direction
+
+## How do I get the field of a dipole?
+- \(\pm q\) at \(z=\pm l/2\), moment \(p=ql\) (C·m), from − to +. \(\theta\) from \(\mathbf{p}\)
+1. Far away, \(r\gg l\): distances \(r_\pm\approx r\mp\frac12l\cos\theta\)
+2. Add two numbers: \[\phi=kq\left(\frac1{r_+}-\frac1{r_-}\right)\approx\frac{kq\,l\cos\theta}{r^2}\]
+3. Slope: \(E_r=-\frac{\partial\phi}{\partial r}\), \(E_\theta=-\frac1r\,\frac{\partial\phi}{\partial\theta}\)
+
+<svg xmlns="http://www.w3.org/2000/svg" width="264" height="180" viewBox="0 0 300 204" role="img" aria-label="A dipole at the origin pointing up the z axis. A point P is at distance r and angle theta from the axis. At P the unit vector r-hat points outward and theta-hat points toward larger theta" font-size="14" fill="var(--ink)"><path d="M92 196L92 12" stroke="var(--muted)" stroke-width="1.1" stroke-dasharray="5 4"/><text x="100" y="20" fill="var(--muted)"><tspan font-style="italic">z</tspan></text><path d="M92 142L199 52" stroke="var(--muted)" stroke-width="1.2"/><circle cx="92" cy="160" r="10" fill="var(--arrow)"/><text x="92" y="164.1" fill="var(--surface)" text-anchor="middle" font-size="12.5" font-weight="700">−</text><circle cx="92" cy="124" r="10" fill="var(--kaki)"/><text x="92" y="128.1" fill="var(--surface)" text-anchor="middle" font-size="12.5" font-weight="700">+</text><path d="M66 164L66 125.2" stroke="var(--move2)" stroke-width="2.4"/><path d="M66 118L69.8 127L62.2 127Z" fill="var(--move2)"/><text x="58" y="146" fill="var(--move2)" text-anchor="end" font-size="15"><tspan font-weight="700">p</tspan></text><path d="M92 98A44 44 0 0 1 125.7 113.7" fill="none" stroke="var(--ink)" stroke-width="1.4"/><text x="112" y="92" text-anchor="middle" font-size="15" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan font-style="italic">θ</tspan></text><text x="158" y="104" text-anchor="middle" font-size="15" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan font-style="italic">r</tspan></text><path d="M199 52L226.6 28.8" stroke="var(--move)" stroke-width="2.4"/><path d="M232.7 23.7L227.7 33.3L222.3 26.9Z" fill="var(--move)"/><path d="M199 52L222.2 79.6" stroke="var(--plum)" stroke-width="2.4"/><path d="M227.3 85.7L217.7 80.7L224.1 75.3Z" fill="var(--plum)"/><circle cx="199" cy="52" r="4" fill="var(--ink)"/><text x="192" y="42" text-anchor="end">P</text><text x="240.7" y="29.7" fill="var(--move)" font-size="14"><tspan font-weight="700">E</tspan><tspan dy="0.28em" font-size="75%">r</tspan></text><text x="235.3" y="95.7" fill="var(--plum)" font-size="14"><tspan font-weight="700">E</tspan><tspan dy="0.28em" font-size="75%">θ</tspan></text></svg>
+
+!copy \(\phi=\frac{kp\cos\theta}{r^2}=\frac{k\,\mathbf{p}\cdot\hat{\mathbf{r}}}{r^2}\)
+!copy \(E_r=\frac{2kp\cos\theta}{r^3}\) and \(E_\theta=\frac{kp\sin\theta}{r^3}\)
+### Example: Water, \(p={6.1\times10^{-30}}\,\mathrm{C{\cdot}m}\), 1.0 nm away on the axis
+- \(E=2kp/r^3={1.1\times10^{8}}\,\mathrm{V/m}\), over 30 times what breaks down air → molecules feel each other strongly
+
+## How does it change with direction?
+!eq \(E=\frac{kp}{r^3}\sqrt{3\cos^2\theta+1}\)
+Axis :: \(2kp/r^3\), along \(\mathbf{p}\)
+Equator :: \(kp/r^3\), against \(\mathbf{p}\): there \(\hat{\boldsymbol{\theta}}=-\hat{\mathbf{z}}\)
+In between :: Angle between \(\mathbf{E}\) and \(\hat{\mathbf{r}}\) has the tangent \(E_\theta/E_r=\frac12\tan\theta\)
+\(\mathbf{E}\perp\mathbf{p}\) :: \(E_z=\frac{kp}{r^3}(3\cos^2\theta-1)=0\) → 54.7° and 125.3°
+
+<svg xmlns="http://www.w3.org/2000/svg" width="282" height="208" viewBox="0 0 320 236" role="img" aria-label="Field of a dipole at equal distances in twelve directions. It is twice as strong on the axis as on the equator, and at 54.7 degrees from the axis it is perpendicular to p" font-size="14" fill="var(--ink)"><path d="M142 8L142 228" stroke="var(--muted)" stroke-width="1" stroke-dasharray="5 4"/><circle cx="142" cy="118" r="74" fill="none" stroke="var(--muted)" stroke-width="1" stroke-dasharray="3 4"/><circle cx="142" cy="130" r="10.5" fill="var(--arrow)"/><text x="142" y="134.3" fill="var(--surface)" text-anchor="middle" font-size="13.1" font-weight="700">−</text><circle cx="142" cy="106" r="10.5" fill="var(--kaki)"/><text x="142" y="110.3" fill="var(--surface)" text-anchor="middle" font-size="13.1" font-weight="700">+</text><path d="M120 136L120 107.2" stroke="var(--move2)" stroke-width="2.4"/><path d="M120 100L123.8 109L116.2 109Z" fill="var(--move2)"/><text x="112" y="123" fill="var(--move2)" text-anchor="end" font-size="15"><tspan font-weight="700">p</tspan></text><path d="M142 61L142 34.2" stroke="var(--move)" stroke-width="2.3"/><path d="M142 27L145.8 36L138.2 36Z" fill="var(--move)"/><path d="M165.3 63.8L181.2 45.7" stroke="var(--move)" stroke-width="2.3"/><path d="M185.9 40.3L182.8 49.6L177.1 44.6Z" fill="var(--move)"/><path d="M190.4 75.3L207.2 75.3" stroke="var(--plum)" stroke-width="2.3"/><path d="M214.4 75.3L205.4 79.1L205.4 71.5Z" fill="var(--plum)"/><path d="M216 109.5L216 119.3" stroke="var(--move)" stroke-width="2.3"/><path d="M216 126.5L212.2 117.5L219.8 117.5Z" fill="var(--move)"/><path d="M214.4 160.7L197.6 160.7" stroke="var(--plum)" stroke-width="2.3"/><path d="M190.4 160.7L199.4 156.9L199.4 164.5Z" fill="var(--plum)"/><path d="M185.9 195.7L170 177.6" stroke="var(--move)" stroke-width="2.3"/><path d="M165.3 172.2L174.1 176.5L168.4 181.4Z" fill="var(--move)"/><path d="M142 209L142 182.2" stroke="var(--move)" stroke-width="2.3"/><path d="M142 175L145.8 184L138.2 184Z" fill="var(--move)"/><path d="M98.1 195.7L114 177.6" stroke="var(--move)" stroke-width="2.3"/><path d="M118.7 172.2L115.6 181.4L109.9 176.5Z" fill="var(--move)"/><path d="M69.6 160.7L86.4 160.7" stroke="var(--plum)" stroke-width="2.3"/><path d="M93.6 160.7L84.6 164.5L84.6 156.9Z" fill="var(--plum)"/><path d="M68 109.5L68 119.3" stroke="var(--move)" stroke-width="2.3"/><path d="M68 126.5L64.2 117.5L71.8 117.5Z" fill="var(--move)"/><path d="M93.6 75.3L76.8 75.3" stroke="var(--plum)" stroke-width="2.3"/><path d="M69.6 75.3L78.6 71.5L78.6 79.1Z" fill="var(--plum)"/><path d="M118.7 63.8L102.8 45.7" stroke="var(--move)" stroke-width="2.3"/><path d="M98.1 40.3L106.9 44.6L101.2 49.6Z" fill="var(--move)"/><text x="158" y="26" fill="var(--move)">axis: 2<tspan font-style="italic">kp</tspan>/<tspan font-style="italic">r</tspan>³</text><text x="230" y="123" fill="var(--move)">equator:</text><text x="230" y="141" fill="var(--move)"><tspan font-style="italic">kp</tspan>/<tspan font-style="italic">r</tspan>³</text><text x="230" y="74" fill="var(--plum)">54.7°</text></svg>
+
+## Which field falls off fastest?
+!copy
+| Source | \(\phi\) falls as | \(E\) falls as |
+|---|---|---|
+| Point charge | \(1/r\) | \(1/r^2\) |
+| Dipole | \(1/r^2\) | \(1/r^3\) |
+| Quadrupole | \(1/r^3\) | \(1/r^4\) |
+- Each time something cancels (net charge, then dipole moment), one more power of \(1/r\)
+- **Quadrupole**: two opposite dipoles side by side. \(+q,-2q,+q\) with spacing \(a\): \(\phi\approx2kqa^2/z^3\) on the axis
+
+## Don't mix up
+- \(\theta\) starts at \(\mathbf{p}\): axis 0°, equator 90°. Not like latitude
+- Equator: \(\phi=0\), but \(E=kp/r^3\), because \(\phi\) changes across the plane
+- Near the charges \(r\gg l\) fails → add two point charges
+
+!sum Opposite charges nearly cancel → \(\phi\propto1/r^2\), \(E\propto1/r^3\), twice as strong on the axis as on the equator.
+
+=== Part 2 · Purcell 2.8–2.17 | Divergence and curl
+
+# The divergence | Purcell 2.8 and 2.10 · Schey chapter II · how much flows out of each point
+
+## What does the divergence measure?
+- **Divergence** \(\nabla\cdot\mathbf{F}\): flux out of a tiny volume, divided by the volume. A number for each point
+- **Source**: positive, field starts. **Sink**: negative, field ends
+
+## Where does the formula come from?
+1. Two faces perpendicular to \(x\), area \(\Delta y\,\Delta z\). Out minus in: \[[F_x(x+\Delta x)-F_x(x)]\,\Delta y\,\Delta z\approx\frac{\partial F_x}{\partial x}\,\Delta V\]
+2. Same for \(y\) and \(z\). Add, divide by \(\Delta V\)
+!copy \(\nabla\cdot\mathbf{F}=\frac{\partial F_x}{\partial x}+\frac{\partial F_y}{\partial y}+\frac{\partial F_z}{\partial z}\)
+
+<svg xmlns="http://www.w3.org/2000/svg" width="290" height="150" viewBox="0 0 330 170" role="img" aria-label="A small box of width delta x. A short arrow enters the left face and a longer one leaves the right face" font-size="14" fill="var(--ink)"><rect x="108" y="24" width="114" height="100" fill="var(--move2)" fill-opacity="0.14" stroke="var(--move2)" stroke-width="1.6"/><path d="M42 74L96.2 74" stroke="var(--move)" stroke-width="2.6"/><path d="M105 74L94 78.6L94 69.4Z" fill="var(--move)"/><path d="M225 74L313.2 74" stroke="var(--move)" stroke-width="2.6"/><path d="M322 74L311 78.6L311 69.4Z" fill="var(--move)"/><text x="62" y="60" fill="var(--move)" text-anchor="middle"><tspan font-style="italic">F</tspan><tspan dy="0.28em" font-size="75%">x</tspan><tspan dy="-0.21em">(</tspan><tspan font-style="italic">x</tspan>)</text><text x="276" y="60" fill="var(--move)" text-anchor="middle"><tspan font-style="italic">F</tspan><tspan dy="0.28em" font-size="75%">x</tspan><tspan dy="-0.21em">(</tspan><tspan font-style="italic">x</tspan>+Δ<tspan font-style="italic">x</tspan>)</text><text x="165" y="80" text-anchor="middle" font-size="15">Δ<tspan font-style="italic">V</tspan></text><path d="M108 142L222 142M108 147L108 137M222 147L222 137" fill="none" stroke="var(--muted)" stroke-width="1.1"/><text x="165" y="162" fill="var(--muted)" text-anchor="middle">Δ<tspan font-style="italic">x</tspan></text></svg>
+
+### Example: Three fields
+- \((x,y,z)\): \(1+1+1=3\) everywhere
+- \((x^2,\,3xz^2,\,-2xz)\): \(2x+0-2x=0\)
+- \((y,0,0)\): 0. Rows differ, but nothing changes *along* an arrow
+
+## What about a radial field?
+1. Thin shell from \(r\) to \(r+dr\), volume \(4\pi r^2\,dr\)
+2. Flow through a sphere = field × area = \(4\pi r^2F_r\)
+3. Net outflow = change of this product. Divide by the volume:
+!copy Sphere: \(\frac{1}{r^2}\,\frac{d}{dr}(r^2F_r)\). Cylinder (area \(\propto r\)): \(\frac1r\,\frac{d}{dr}(rF_r)\)
+
+<svg xmlns="http://www.w3.org/2000/svg" width="296" height="155" viewBox="0 0 336 176" role="img" aria-label="Two nearby spheres around a point. The outer one has a larger area, so what matters is the field times the area, not the field alone" font-size="14" fill="var(--ink)"><circle cx="104" cy="88" r="78" fill="var(--move)" fill-opacity="0.14" stroke="var(--ink)" stroke-width="1.4"/><circle cx="104" cy="88" r="56" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.4"/><path d="M128 78.1L146.2 70.7" stroke="var(--move)" stroke-width="2.2"/><path d="M152.1 68.2L146 74.4L143.4 68.2Z" fill="var(--move)"/><path d="M178.9 57.2L188.5 53.3" stroke="var(--move)" stroke-width="1.7"/><path d="M193.7 51.1L188.4 56.5L186.1 51.1Z" fill="var(--move)"/><path d="M114 64L121.6 45.9" stroke="var(--move)" stroke-width="2.2"/><path d="M124 40L124 48.7L117.8 46.1Z" fill="var(--move)"/><path d="M135.2 13.2L139.2 3.7" stroke="var(--move)" stroke-width="1.7"/><path d="M141.4 -1.5L141.4 6.1L136 3.8Z" fill="var(--move)"/><path d="M94.1 64L86.7 45.8" stroke="var(--move)" stroke-width="2.2"/><path d="M84.2 39.9L90.4 46L84.2 48.6Z" fill="var(--move)"/><path d="M73.2 13.1L69.3 3.5" stroke="var(--move)" stroke-width="1.7"/><path d="M67.1 -1.7L72.5 3.6L67.1 5.9Z" fill="var(--move)"/><path d="M80 78L61.9 70.4" stroke="var(--move)" stroke-width="2.2"/><path d="M56 68L64.7 68L62.1 74.2Z" fill="var(--move)"/><path d="M29.2 56.8L19.7 52.8" stroke="var(--move)" stroke-width="1.7"/><path d="M14.5 50.6L22.1 50.6L19.8 56Z" fill="var(--move)"/><path d="M80 97.9L61.8 105.3" stroke="var(--move)" stroke-width="2.2"/><path d="M55.9 107.8L62 101.6L64.6 107.8Z" fill="var(--move)"/><path d="M29.1 118.8L19.5 122.7" stroke="var(--move)" stroke-width="1.7"/><path d="M14.3 124.9L19.6 119.5L21.9 124.9Z" fill="var(--move)"/><path d="M94 112L86.4 130.1" stroke="var(--move)" stroke-width="2.2"/><path d="M84 136L84 127.3L90.2 129.9Z" fill="var(--move)"/><path d="M72.8 162.8L68.8 172.3" stroke="var(--move)" stroke-width="1.7"/><path d="M66.6 177.5L66.6 169.9L72 172.2Z" fill="var(--move)"/><path d="M113.9 112L121.3 130.2" stroke="var(--move)" stroke-width="2.2"/><path d="M123.8 136.1L117.6 130L123.8 127.4Z" fill="var(--move)"/><path d="M134.8 162.9L138.7 172.5" stroke="var(--move)" stroke-width="1.7"/><path d="M140.9 177.7L135.5 172.4L140.9 170.1Z" fill="var(--move)"/><path d="M128 98L146.1 105.6" stroke="var(--move)" stroke-width="2.2"/><path d="M152 108L143.3 108L145.9 101.8Z" fill="var(--move)"/><path d="M178.8 119.2L188.3 123.2" stroke="var(--move)" stroke-width="1.7"/><path d="M193.5 125.4L185.9 125.4L188.2 120Z" fill="var(--move)"/><circle cx="104" cy="88" r="3" fill="var(--ink)"/><text x="214" y="66">in: 4π<tspan font-style="italic">r</tspan>² <tspan font-style="italic">F</tspan><tspan dy="0.28em" font-size="75%">r</tspan><tspan dy="-0.21em">(</tspan><tspan font-style="italic">r</tspan>)</text><text x="214" y="92">out: the same at</text><text x="214" y="110"><tspan font-style="italic">r</tspan> + <tspan font-style="italic">dr</tspan></text><text x="214" y="40" fill="var(--move)" font-size="13">thin shell</text></svg>
+
+## Where does a charge's field start?
+Point charge :: \(r^2E_r=kq\) constant → 0 for every \(r>0\). All flux starts at \(r=0\)
+Line charge :: \(E_r\propto1/r\) → 0 as well: field falls as fast as area grows
+In a uniform ball :: \(E_r=kQr/R^3\) → \(3kQ/R^3\) everywhere: charge everywhere
+
+## What is the full formula?
+- Only to look up. \(\phi\) is the angle around \(z\)
+!eq Cylindrical: \(\frac1r\,\frac{\partial(rF_r)}{\partial r}+\frac1r\,\frac{\partial F_\phi}{\partial\phi}+\frac{\partial F_z}{\partial z}\)
+!eq Spherical: \(\frac{1}{r^2}\,\frac{\partial(r^2F_r)}{\partial r}+\frac{1}{r\sin\theta}\,\frac{\partial(\sin\theta\,F_\theta)}{\partial\theta}+\frac{1}{r\sin\theta}\,\frac{\partial F_\phi}{\partial\phi}\)
+
+## Don't mix up
+- Arrows get shorter outward ≠ negative: compare field × area
+- Arrows of different length ≠ divergence: only change along them counts
+- Spherical is not \(\partial F_r/\partial r\) plus two more: the faces grow with \(r\)
+
+!sum Divergence = net outflow per volume. For radial fields compare field times area, not the field.
+
+# Gauss's theorem and Gauss's law at a point | Purcell 2.9 · Schey chapter II · from a closed surface to a single point
+
+## What does Gauss's theorem say?
+1. Cut the volume into small boxes. Each sends out \((\nabla\cdot\mathbf{F})\,\Delta V\), by definition
+2. Shared wall: out of one = into the next → inner walls cancel
+3. Only the outer surface is left
+
+<svg xmlns="http://www.w3.org/2000/svg" width="290" height="141" viewBox="0 0 330 160" role="img" aria-label="Two boxes that share a wall. Through the shared wall the flux out of one is the flux into the other, so only the outer surface is left" font-size="14" fill="var(--ink)"><rect x="60" y="34" width="104" height="92" fill="var(--move2)" fill-opacity="0.12" stroke="var(--move2)" stroke-width="1.6"/><rect x="164" y="34" width="104" height="92" fill="var(--move2)" fill-opacity="0.12" stroke="var(--move2)" stroke-width="1.6"/><path d="M140 68L182.8 68" stroke="var(--plum)" stroke-width="2.4"/><path d="M190 68L181 71.8L181 64.2Z" fill="var(--plum)"/><text x="158" y="57" fill="var(--plum)" text-anchor="end" font-size="13">out of 1</text><text x="170" y="57" fill="var(--plum)" text-anchor="start" font-size="13">into 2</text><path d="M56 80L29.2 80" stroke="var(--move)" stroke-width="2.2"/><path d="M22 80L31 76.2L31 83.8Z" fill="var(--move)"/><path d="M272 80L298.8 80" stroke="var(--move)" stroke-width="2.2"/><path d="M306 80L297 83.8L297 76.2Z" fill="var(--move)"/><path d="M112 30L112 13.2" stroke="var(--move)" stroke-width="2.2"/><path d="M112 6L115.8 15L108.2 15Z" fill="var(--move)"/><path d="M216 30L216 13.2" stroke="var(--move)" stroke-width="2.2"/><path d="M216 6L219.8 15L212.2 15Z" fill="var(--move)"/><path d="M112 130L112 146.8" stroke="var(--move)" stroke-width="2.2"/><path d="M112 154L108.2 145L115.8 145Z" fill="var(--move)"/><path d="M216 130L216 146.8" stroke="var(--move)" stroke-width="2.2"/><path d="M216 154L212.2 145L219.8 145Z" fill="var(--move)"/><text x="112" y="104" fill="var(--muted)" text-anchor="middle" font-size="16">1</text><text x="216" y="104" fill="var(--muted)" text-anchor="middle" font-size="16">2</text></svg>
+
+!copy **Gauss's theorem**: \(\oint_S\mathbf{F}\cdot d\mathbf{A}=\int_V\nabla\cdot\mathbf{F}\,dV\)
+- \(S\): closed surface of \(V\), normals outward. Any smooth field
+### Example: \(\mathbf{F}=(x,y,z)\), cube \(0\le x,y,z\le a\)
+- Volume: \(3\cdot a^3\). Surface: faces at \(a\) give \(a\cdot a^2\) each, faces through the origin 0 → \(3a^3\)
+
+## How does Gauss's law get to a point?
+1. Law and theorem together: \[\int_V\nabla\cdot\mathbf{E}\,dV=\oint_S\mathbf{E}\cdot d\mathbf{A}=\frac1{\epsilon_0}\int_V\rho\,dV\]
+2. True for *every* volume, however small
+3. So the integrands are equal: if not, a small volume there would give two different integrals
+!copy \(\nabla\cdot\mathbf{E}=\frac{\rho}{\epsilon_0}\) at every point
+- \(\rho\): charge per volume, C/m^3
+
+## Which charge makes a given field?
+- Differentiate: \(\rho=\epsilon_0\nabla\cdot\mathbf{E}\)
+Along \(x\) :: \(\rho=\epsilon_0\,dE_x/dx\)
+Radial :: \(\displaystyle\rho=\frac{\epsilon_0}{r^2}\,\frac{d}{dr}(r^2E_r)\), not \(\epsilon_0\,dE_r/dr\)
+Surface :: \(E_\perp\) jumps → \(\sigma=\epsilon_0\,\Delta E_\perp\) (C/m^2)
+
+<svg xmlns="http://www.w3.org/2000/svg" width="290" height="187" viewBox="0 0 330 212" role="img" aria-label="A field that grows as x cubed and the charge density that makes it, which grows as x squared" font-size="13" fill="var(--ink)"><path d="M24 146L300 146" stroke="var(--ink)" stroke-width="1.4"/><path d="M160 200L160 14" stroke="var(--ink)" stroke-width="1.4"/><text x="306" y="151" fill="var(--muted)"><tspan font-style="italic">x</tspan></text><path d="M38 142L38 150" stroke="var(--ink)" stroke-width="1.2"/><text x="38" y="164" fill="var(--muted)" text-anchor="middle">−<tspan font-style="italic">a</tspan></text><path d="M282 142L282 150" stroke="var(--ink)" stroke-width="1.2"/><text x="282" y="164" fill="var(--muted)" text-anchor="middle"><tspan font-style="italic">a</tspan></text><path d="M38 26L46.1 41.5L54.3 55.9L66.5 75.5L74.6 87.2L82.7 97.9L90.9 107.5L99 116L107.1 123.5L115.3 129.9L123.4 135.2L127.5 137.5L135.6 141.2L143.7 143.9L151.9 145.5L160 146L164.1 145.9L172.2 144.8L180.3 142.7L188.5 139.5L196.6 135.2L204.7 129.9L212.9 123.5L221 116L229.1 107.5L237.3 97.9L245.4 87.2L253.5 75.5L265.7 55.9L273.9 41.5L282 26" fill="none" stroke="var(--kaki)" stroke-width="2.4"/><path d="M38 186L50.2 175.2L62.4 166.5L74.6 159.7L82.7 156.2L90.9 153.3L99 151L107.1 149.3L123.4 147.1L139.7 146.2L176.3 145.9L192.5 145.2L208.8 143.4L221 141L229.1 138.7L237.3 135.8L245.4 132.3L253.5 128L261.7 122.9L269.8 116.8L282 106" fill="none" stroke="var(--move)" stroke-width="2.4"/><text x="168" y="40" fill="var(--kaki)" font-size="14"><tspan font-style="italic">ρ</tspan> = <tspan font-style="italic">ε</tspan><tspan dy="0.28em" font-size="75%">0</tspan><tspan dy="-0.21em"> </tspan><tspan font-style="italic">dE</tspan>/<tspan font-style="italic">dx</tspan></text><text x="288" y="110" fill="var(--move)" font-size="14"><tspan font-style="italic">E</tspan></text></svg>
+
+### Example: \(E_x=E_0(x/a)^3\) for \(|x|<a\)
+- \(\rho=3\epsilon_0E_0x^2/a^3\): positive on both sides, because \(E_x\) rises all the way
+### Example: Charged wall in salt water, \(E_x=E_0e^{-x/a}\) for \(x>0\), else 0
+- Wall: \(\sigma=\epsilon_0E_0\). Water: \(\rho=-\frac{\epsilon_0E_0}{a}e^{-x/a}\), per area \(-\epsilon_0E_0\) → total 0 (\(\epsilon_0\) here: permittivity of the medium)
+
+## Don't mix up
+- Theorem = mathematics, any smooth field. Law = charge is the source of \(\mathbf{E}\)
+- \(\nabla\cdot\mathbf{E}=0\): no charge *here*. A field from elsewhere can pass through
+- \(\rho=0\) on both sides does not exclude \(\sigma\) between them
+- Hemisphere: close it with the flat disk first. An open surface has no inside
+
+!sum All sources inside = flux through the surface. For a point: \(\nabla\cdot\mathbf{E}=\rho/\epsilon_0\).
+
+# Poisson's and Laplace's equations | Purcell 2.11–2.12 · Schey chapter IV · one equation for the potential
+
+## Which one equation rules the potential?
+- Put \(\mathbf{E}=-\nabla\phi\) into \(\nabla\cdot\mathbf{E}=\rho/\epsilon_0\):
+!copy **Poisson's equation**: \(\nabla^2\phi=-\frac{\rho}{\epsilon_0}\). No charge → **Laplace's equation**: \(\nabla^2\phi=0\)
+- **Laplacian** \(\nabla^2\) = divergence of the gradient
+- In one dimension = curvature: \(\rho>0\) bends \(\phi\) downward, no charge → straight, each value = average of its neighbors
+
+<svg xmlns="http://www.w3.org/2000/svg" width="290" height="155" viewBox="0 0 330 176" role="img" aria-label="The potential along a line. Where there is no charge the graph is straight; where the charge density is positive it bends downward" font-size="14" fill="var(--ink)"><path d="M20 150H314" fill="none" stroke="var(--ink)" stroke-width="1.4"/><rect x="120" y="20" width="86" height="130" fill="var(--kaki)" fill-opacity="0.16"/><path d="M24 118L120 60L125.7 56.8L134.3 53L142.9 50.3L151.5 48.8L157.3 48.4L163 48.6L171.6 49.8L180.2 52.2L188.8 55.7L194.5 58.7L200.3 62.2L310 144.3" fill="none" stroke="var(--move)" stroke-width="2.6"/><text x="163" y="168" fill="var(--kaki)" text-anchor="middle"><tspan font-style="italic">ρ</tspan> &gt; 0</text><text x="76" y="122" fill="var(--muted)" text-anchor="middle" font-size="13"><tspan font-style="italic">ρ</tspan> = 0:</text><text x="76" y="138" fill="var(--muted)" text-anchor="middle" font-size="13">straight</text><text x="268" y="56" fill="var(--muted)" text-anchor="middle" font-size="13"><tspan font-style="italic">ρ</tspan> = 0:</text><text x="268" y="72" fill="var(--muted)" text-anchor="middle" font-size="13">straight</text><text x="163" y="104" fill="var(--kaki)" text-anchor="middle" font-size="14">∇²<tspan font-style="italic">φ</tspan> &lt; 0</text><text x="16" y="24" font-size="15"><tspan font-style="italic">φ</tspan></text></svg>
+
+## How do I compute \(\nabla^2\phi\)?
+!eq \(\nabla^2\phi=\frac{\partial^2\phi}{\partial x^2}+\frac{\partial^2\phi}{\partial y^2}+\frac{\partial^2\phi}{\partial z^2}\)
+!copy \(\phi(r)\), sphere: \(\frac{1}{r^2}\,\frac{d}{dr}\left(r^2\,\frac{d\phi}{dr}\right)\). Cylinder: \(\frac1r\,\frac{d}{dr}\left(r\,\frac{d\phi}{dr}\right)\)
+### Example: Which charge belongs to it?
+- In the ball, \(\phi=kQ(3R^2-r^2)/2R^3\): \(r^2\phi'=-kQr^3/R^3\) → \(\nabla^2\phi=-3kQ/R^3=-\rho/\epsilon_0\)
+- \(V_0\sin(\pi x/a)\,e^{-\pi y/a}\): \(-(\pi/a)^2\phi+(\pi/a)^2\phi=0\) → no charge
+- \(\frac{kq}{r}e^{-r/a}\): \(\rho=-\frac{q}{4\pi a^2r}e^{-r/a}\), a cloud of total \(-q\) that screens \(q\)
+
+## How do I solve it for a ball?
+1. Integrate twice. Inside: \(\phi=-\frac{\rho r^2}{6\epsilon_0}+\frac{C_1}{r}+C_2\). Outside, \(\rho=0\): \(\phi=\frac Ar+B\)
+2. \(\phi\) finite at \(r=0\) → \(C_1=0\). \(\phi\to0\) far away → \(B=0\)
+3. \(\phi'\) and \(\phi\) continuous at \(R\) → \(A=\frac{\rho R^3}{3\epsilon_0}=kQ\), \(C_2=\frac{\rho R^2}{2\epsilon_0}\) → \(\phi\) of section 1
+- \(\phi'\) continuous, because \(-\phi'=E_r\) jumps only at a surface charge
+
+## Why no hills or valleys in empty space?
+- **Averaging property**: sphere without charge inside → average of \(\phi\) over it = \(\phi\) at its center
+1. \(q\) at \(d>R\). Band at \(\theta\) = share \(\frac12\sin\theta\,d\theta\), distance \(s\), with \(s\,ds=Rd\sin\theta\,d\theta\)
+2. Average: \[\frac{kq}{2Rd}\int_{d-R}^{d+R}ds=\frac{kq}{d}\]
+3. A maximum would beat this average → impossible. Same for a minimum → only saddles
+
+<svg xmlns="http://www.w3.org/2000/svg" width="282" height="148" viewBox="0 0 320 168" role="img" aria-label="A sphere around a point P with a charge q outside it. The average of the potential over the sphere equals the potential at P" font-size="14" fill="var(--ink)"><circle cx="100" cy="88" r="58" fill="var(--move)" fill-opacity="0.12" stroke="var(--move)" stroke-width="1.8"/><circle cx="100" cy="88" r="3.6" fill="var(--ink)"/><text x="92" y="106" text-anchor="end">P</text><circle cx="272" cy="88" r="12" fill="var(--kaki)"/><text x="272" y="93" fill="var(--surface)" text-anchor="middle" font-size="15" font-weight="700">+</text><text x="272" y="118" text-anchor="middle"><tspan font-style="italic">q</tspan></text><path d="M100 88L259 88" stroke="var(--muted)" stroke-width="1.1" stroke-dasharray="5 4"/><text x="200" y="82" fill="var(--muted)" text-anchor="middle" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan font-style="italic">d</tspan></text><path d="M100 88L59.4 46.6" stroke="var(--ink)" stroke-width="1.2"/><text x="72" y="72" text-anchor="middle" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan font-style="italic">R</tspan></text><text x="162" y="32" fill="var(--move)" font-size="13">near side: <tspan font-style="italic">φ</tspan> higher</text><path d="M160 36L149.9 59" stroke="var(--move)" stroke-width="1"/><text x="8" y="162" fill="var(--move)" font-size="13">far side: <tspan font-style="italic">φ</tspan> lower</text></svg>
+
+## Can static charges trap a charge?
+- No (**Earnshaw's theorem**): stable \(+Q\) needs a minimum of \(\phi\) in empty space, \(-Q\) a maximum. Neither exists
+
+## Don't mix up
+- Positive charge → \(\nabla^2\phi\) *negative*: a peak bends downward
+- For \(\phi(r)\) not \(d^2\phi/dr^2\): the area grows → factors \(r^2\)
+- Laplace does not mean \(\phi\) constant: the curvatures cancel, as in a saddle
+
+!sum Charge bends the potential. Without charge every value is the average around it: no peak, no trap.
+
+# The curl and Stokes' theorem | Purcell 2.13–2.17 · Schey chapter III · how much a field turns around each point
+
+## What does the curl measure?
+- **Circulation**: \(\oint\mathbf{F}\cdot d\mathbf{l}\) once around a loop
+- **Curl** \(\nabla\times\mathbf{F}\), part along the normal of a tiny loop = circulation / area
+- Right hand: fingers along the loop, thumb = normal
+- Test: would a small paddle wheel turn there?
+
+## Where does the formula come from?
+1. Right and left side, walked in opposite directions → difference: \((\partial F_y/\partial x)\,\Delta x\,\Delta y\)
+2. Bottom and top: \(-(\partial F_x/\partial y)\,\Delta x\,\Delta y\)
+3. Add, divide by the area → \(z\) part. Others: move the letters \(x\to y\to z\to x\)
+!copy \((\nabla\times\mathbf{F})_z=\partial_xF_y-\partial_yF_x\)
+!eq \((\nabla\times\mathbf{F})_x=\partial_yF_z-\partial_zF_y\)
+!eq \((\nabla\times\mathbf{F})_y=\partial_zF_x-\partial_xF_z\)
+
+<svg xmlns="http://www.w3.org/2000/svg" width="290" height="172" viewBox="0 0 330 196" role="img" aria-label="A small square in the x y plane, walked counterclockwise. The top edge is walked against the bottom edge, and the left edge against the right edge" font-size="14" fill="var(--ink)"><rect x="108" y="40" width="114" height="110" fill="var(--move2)" fill-opacity="0.12" stroke="var(--move2)" stroke-width="1.6"/><path d="M145 150L179.2 150" stroke="var(--move)" stroke-width="2.8"/><path d="M188 150L177 154.6L177 145.4Z" fill="var(--move)"/><path d="M222 116L222 82.8" stroke="var(--move)" stroke-width="2.8"/><path d="M222 74L226.6 85L217.4 85Z" fill="var(--move)"/><path d="M186 40L151.8 40" stroke="var(--move)" stroke-width="2.8"/><path d="M143 40L154 35.4L154 44.6Z" fill="var(--move)"/><path d="M108 74L108 107.2" stroke="var(--move)" stroke-width="2.8"/><path d="M108 116L103.4 105L112.6 105Z" fill="var(--move)"/><text x="165" y="172" text-anchor="middle"><tspan font-style="italic">F</tspan><tspan dy="0.28em" font-size="75%">x</tspan><tspan dy="-0.21em"> at </tspan><tspan font-style="italic">y</tspan></text><text x="165" y="28" text-anchor="middle"><tspan font-style="italic">F</tspan><tspan dy="0.28em" font-size="75%">x</tspan><tspan dy="-0.21em"> at </tspan><tspan font-style="italic">y</tspan> + Δ<tspan font-style="italic">y</tspan></text><text x="232" y="100"><tspan font-style="italic">F</tspan><tspan dy="0.28em" font-size="75%">y</tspan><tspan dy="-0.21em"> at</tspan></text><text x="232" y="117"><tspan font-style="italic">x</tspan> + Δ<tspan font-style="italic">x</tspan></text><text x="98" y="100" text-anchor="end"><tspan font-style="italic">F</tspan><tspan dy="0.28em" font-size="75%">y</tspan><tspan dy="-0.21em"> at </tspan><tspan font-style="italic">x</tspan></text><circle cx="165" cy="92" r="9" fill="none" stroke="var(--ink)" stroke-width="1.4"/><circle cx="165" cy="92" r="2.4" fill="var(--ink)"/><text x="165" y="122" fill="var(--ink)" text-anchor="middle" font-size="15" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan font-weight="700">n</tspan></text><path d="M161.6 112.7L165 109.3L168.4 112.7" fill="none" stroke="var(--ink)" stroke-width="1.6"/></svg>
+
+### Example: \(\mathbf{F}=(x^2,\,3xz^2,\,-2xz)\)
+- \(\nabla\times\mathbf{F}=(0-6xz,\;0+2z,\;3z^2-0)=(-6xz,\,2z,\,3z^2)\)
+
+## Which plane fields have a curl?
+Rotation :: Turns like a record: curl 2 everywhere
+Shear :: Straight arrows, but faster above the wheel than below → it turns
+Vortex :: Away from the center a wheel does not turn. Loop around the origin: circulation \(2\pi\), any other loop 0
+Saddle :: No divergence, no curl: field of a potential in empty space
+Line charge :: All its flux starts at the origin
+Circular field :: \(\displaystyle(\nabla\times\mathbf{F})_z=\frac1r\,\frac{d}{dr}(rF_\phi)\). \(F_\phi=r\) → 2, \(F_\phi=1/r\) → 0
+<svg xmlns="http://www.w3.org/2000/svg" width="432" height="310" viewBox="0 0 432 310" role="img" aria-label="Six plane fields drawn as arrows: source, rotation, shear, saddle, vortex and line charge" font-size="14" fill="var(--ink)">
+<path d="M39.7 84.3L30.8 93.2" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M28.3 95.7L30.2 91.1L32.9 93.8Z" fill="var(--move)"/>
+<path d="M41.2 67.4L30 73" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M26.8 74.6L30 70.8L31.7 74.3Z" fill="var(--move)"/>
+<path d="M41.5 52L30 52" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M26.5 52L31 50.1L31 53.9Z" fill="var(--move)"/>
+<path d="M41.2 36.6L30 31" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M26.8 29.4L31.7 29.7L30 33.2Z" fill="var(--move)"/>
+<path d="M39.7 19.7L30.8 10.8" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M28.3 8.3L32.9 10.2L30.2 12.9Z" fill="var(--move)"/>
+<path d="M56.6 82.8L51 94" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M49.4 97.2L49.7 92.3L53.2 94Z" fill="var(--move)"/>
+<path d="M57.3 66.7L51.2 72.8" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M48.7 75.3L50.5 70.7L53.3 73.5Z" fill="var(--move)"/>
+<path d="M58 52L51.5 52" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M48 52L52.5 50.1L52.5 53.9Z" fill="var(--move)"/>
+<path d="M57.3 37.3L51.2 31.2" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M48.7 28.7L53.3 30.5L50.5 33.3Z" fill="var(--move)"/>
+<path d="M56.6 21.2L51 10" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M49.4 6.8L53.2 10L49.7 11.7Z" fill="var(--move)"/>
+<path d="M72 82.5L72 94" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M72 97.5L70.1 93L73.9 93Z" fill="var(--move)"/>
+<path d="M72 66L72 72.5" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M72 76L70.1 71.5L73.9 71.5Z" fill="var(--move)"/>
+<path d="M72 38L72 31.5" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M72 28L73.9 32.5L70.1 32.5Z" fill="var(--move)"/>
+<path d="M72 21.5L72 10" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M72 6.5L73.9 11L70.1 11Z" fill="var(--move)"/>
+<path d="M87.4 82.8L93 94" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M94.6 97.2L90.8 94L94.3 92.3Z" fill="var(--move)"/>
+<path d="M86.7 66.7L92.8 72.8" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M95.3 75.3L90.7 73.5L93.5 70.7Z" fill="var(--move)"/>
+<path d="M86 52L92.5 52" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M96 52L91.5 53.9L91.5 50.1Z" fill="var(--move)"/>
+<path d="M86.7 37.3L92.8 31.2" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M95.3 28.7L93.5 33.3L90.7 30.5Z" fill="var(--move)"/>
+<path d="M87.4 21.2L93 10" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M94.6 6.8L94.3 11.7L90.8 10Z" fill="var(--move)"/>
+<path d="M104.3 84.3L113.2 93.2" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M115.7 95.7L111.1 93.8L113.8 91.1Z" fill="var(--move)"/>
+<path d="M102.8 67.4L114 73" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M117.2 74.6L112.3 74.3L114 70.8Z" fill="var(--move)"/>
+<path d="M102.5 52L114 52" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M117.5 52L113 53.9L113 50.1Z" fill="var(--move)"/>
+<path d="M102.8 36.6L114 31" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M117.2 29.4L114 33.2L112.3 29.7Z" fill="var(--move)"/>
+<path d="M104.3 19.7L113.2 10.8" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M115.7 8.3L113.8 12.9L111.1 10.2Z" fill="var(--move)"/>
+<circle cx="72" cy="52" r="2" fill="var(--ink)"/>
+<text x="72" y="115" fill="var(--ink)" text-anchor="middle">Source</text>
+<text x="72" y="131" fill="var(--ink)" text-anchor="middle">(<tspan font-style="italic">x</tspan>, <tspan font-style="italic">y</tspan>)</text>
+<text x="72" y="147" fill="var(--move2)" text-anchor="middle">div 2, curl 0</text>
+<path d="M172.3 84.3L181.2 93.2" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M183.7 95.7L179.1 93.8L181.8 91.1Z" fill="var(--move)"/>
+<path d="M174.4 63.8L180 75" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M181.6 78.2L177.8 75L181.3 73.3Z" fill="var(--move)"/>
+<path d="M178 44.5L178 56" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M178 59.5L176.1 55L179.9 55Z" fill="var(--move)"/>
+<path d="M181.6 25.8L176 37" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M174.4 40.2L174.7 35.3L178.2 37Z" fill="var(--move)"/>
+<path d="M183.7 8.3L174.8 17.2" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M172.3 19.7L174.2 15.1L176.9 17.8Z" fill="var(--move)"/>
+<path d="M189.8 86.4L201 92" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M204.2 93.6L199.3 93.3L201 89.8Z" fill="var(--move)"/>
+<path d="M192.7 66.7L198.8 72.8" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M201.3 75.3L196.7 73.5L199.5 70.7Z" fill="var(--move)"/>
+<path d="M197 47L197 53.5" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M197 57L195.1 52.5L198.9 52.5Z" fill="var(--move)"/>
+<path d="M201.3 28.7L195.2 34.8" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M192.7 37.3L194.5 32.7L197.3 35.5Z" fill="var(--move)"/>
+<path d="M204.2 10.4L193 16" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M189.8 17.6L193 13.8L194.7 17.3Z" fill="var(--move)"/>
+<path d="M208.5 90L220 90" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M223.5 90L219 91.9L219 88.1Z" fill="var(--move)"/>
+<path d="M211 71L217.5 71" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M221 71L216.5 72.9L216.5 69.1Z" fill="var(--move)"/>
+<path d="M221 33L214.5 33" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M211 33L215.5 31.1L215.5 34.9Z" fill="var(--move)"/>
+<path d="M223.5 14L212 14" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M208.5 14L213 12.1L213 15.9Z" fill="var(--move)"/>
+<path d="M227.8 93.6L239 88" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M242.2 86.4L239 90.2L237.3 86.7Z" fill="var(--move)"/>
+<path d="M230.7 75.3L236.8 69.2" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M239.3 66.7L237.5 71.3L234.7 68.5Z" fill="var(--move)"/>
+<path d="M235 57L235 50.5" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M235 47L236.9 51.5L233.1 51.5Z" fill="var(--move)"/>
+<path d="M239.3 37.3L233.2 31.2" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M230.7 28.7L235.3 30.5L232.5 33.3Z" fill="var(--move)"/>
+<path d="M242.2 17.6L231 12" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M227.8 10.4L232.7 10.7L231 14.2Z" fill="var(--move)"/>
+<path d="M248.3 95.7L257.2 86.8" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M259.7 84.3L257.8 88.9L255.1 86.2Z" fill="var(--move)"/>
+<path d="M250.4 78.2L256 67" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M257.6 63.8L257.3 68.7L253.8 67Z" fill="var(--move)"/>
+<path d="M254 59.5L254 48" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M254 44.5L255.9 49L252.1 49Z" fill="var(--move)"/>
+<path d="M257.6 40.2L252 29" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M250.4 25.8L254.2 29L250.7 30.7Z" fill="var(--move)"/>
+<path d="M259.7 19.7L250.8 10.8" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M248.3 8.3L252.9 10.2L250.2 12.9Z" fill="var(--move)"/>
+<circle cx="216" cy="52" r="2" fill="var(--ink)"/>
+<text x="216" y="115" fill="var(--ink)" text-anchor="middle">Rotation</text>
+<text x="216" y="131" fill="var(--ink)" text-anchor="middle">(−<tspan font-style="italic">y</tspan>, <tspan font-style="italic">x</tspan>)</text>
+<text x="216" y="147" fill="var(--plum)" text-anchor="middle">div 0, curl 2</text>
+<path d="M329.5 90L318 90" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M314.5 90L319 88.1L319 91.9Z" fill="var(--move)"/>
+<path d="M327 71L320.5 71" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M317 71L321.5 69.1L321.5 72.9Z" fill="var(--move)"/>
+<circle cx="322" cy="52" r="1.2" fill="var(--muted)"/>
+<path d="M317 33L323.5 33" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M327 33L322.5 34.9L322.5 31.1Z" fill="var(--move)"/>
+<path d="M314.5 14L326 14" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M329.5 14L325 15.9L325 12.1Z" fill="var(--move)"/>
+<path d="M348.5 90L337 90" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M333.5 90L338 88.1L338 91.9Z" fill="var(--move)"/>
+<path d="M346 71L339.5 71" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M336 71L340.5 69.1L340.5 72.9Z" fill="var(--move)"/>
+<circle cx="341" cy="52" r="1.2" fill="var(--muted)"/>
+<path d="M336 33L342.5 33" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M346 33L341.5 34.9L341.5 31.1Z" fill="var(--move)"/>
+<path d="M333.5 14L345 14" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M348.5 14L344 15.9L344 12.1Z" fill="var(--move)"/>
+<path d="M367.5 90L356 90" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M352.5 90L357 88.1L357 91.9Z" fill="var(--move)"/>
+<path d="M365 71L358.5 71" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M355 71L359.5 69.1L359.5 72.9Z" fill="var(--move)"/>
+<path d="M355 33L361.5 33" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M365 33L360.5 34.9L360.5 31.1Z" fill="var(--move)"/>
+<path d="M352.5 14L364 14" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M367.5 14L363 15.9L363 12.1Z" fill="var(--move)"/>
+<path d="M386.5 90L375 90" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M371.5 90L376 88.1L376 91.9Z" fill="var(--move)"/>
+<path d="M384 71L377.5 71" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M374 71L378.5 69.1L378.5 72.9Z" fill="var(--move)"/>
+<circle cx="379" cy="52" r="1.2" fill="var(--muted)"/>
+<path d="M374 33L380.5 33" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M384 33L379.5 34.9L379.5 31.1Z" fill="var(--move)"/>
+<path d="M371.5 14L383 14" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M386.5 14L382 15.9L382 12.1Z" fill="var(--move)"/>
+<path d="M405.5 90L394 90" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M390.5 90L395 88.1L395 91.9Z" fill="var(--move)"/>
+<path d="M403 71L396.5 71" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M393 71L397.5 69.1L397.5 72.9Z" fill="var(--move)"/>
+<circle cx="398" cy="52" r="1.2" fill="var(--muted)"/>
+<path d="M393 33L399.5 33" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M403 33L398.5 34.9L398.5 31.1Z" fill="var(--move)"/>
+<path d="M390.5 14L402 14" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M405.5 14L401 15.9L401 12.1Z" fill="var(--move)"/>
+<circle cx="360" cy="52" r="2" fill="var(--ink)"/>
+<text x="360" y="115" fill="var(--ink)" text-anchor="middle">Shear</text>
+<text x="360" y="131" fill="var(--ink)" text-anchor="middle">(<tspan font-style="italic">y</tspan>, 0)</text>
+<text x="360" y="147" fill="var(--plum)" text-anchor="middle">div 0, curl −1</text>
+<path d="M39.7 251.7L30.8 242.8" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M28.3 240.3L32.9 242.2L30.2 244.9Z" fill="var(--move)"/>
+<path d="M41.2 230.6L30 225" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M26.8 223.4L31.7 223.7L30 227.2Z" fill="var(--move)"/>
+<path d="M41.5 208L30 208" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M26.5 208L31 206.1L31 209.9Z" fill="var(--move)"/>
+<path d="M41.2 185.4L30 191" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M26.8 192.6L30 188.8L31.7 192.3Z" fill="var(--move)"/>
+<path d="M39.7 164.3L30.8 173.2" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M28.3 175.7L30.2 171.1L32.9 173.8Z" fill="var(--move)"/>
+<path d="M56.6 253.2L51 242" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M49.4 238.8L53.2 242L49.7 243.7Z" fill="var(--move)"/>
+<path d="M57.3 231.3L51.2 225.2" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M48.7 222.7L53.3 224.5L50.5 227.3Z" fill="var(--move)"/>
+<path d="M58 208L51.5 208" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M48 208L52.5 206.1L52.5 209.9Z" fill="var(--move)"/>
+<path d="M57.3 184.7L51.2 190.8" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M48.7 193.3L50.5 188.7L53.3 191.5Z" fill="var(--move)"/>
+<path d="M56.6 162.8L51 174" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M49.4 177.2L49.7 172.3L53.2 174Z" fill="var(--move)"/>
+<path d="M72 253.5L72 242" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M72 238.5L73.9 243L70.1 243Z" fill="var(--move)"/>
+<path d="M72 232L72 225.5" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M72 222L73.9 226.5L70.1 226.5Z" fill="var(--move)"/>
+<path d="M72 184L72 190.5" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M72 194L70.1 189.5L73.9 189.5Z" fill="var(--move)"/>
+<path d="M72 162.5L72 174" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M72 177.5L70.1 173L73.9 173Z" fill="var(--move)"/>
+<path d="M87.4 253.2L93 242" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M94.6 238.8L94.3 243.7L90.8 242Z" fill="var(--move)"/>
+<path d="M86.7 231.3L92.8 225.2" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M95.3 222.7L93.5 227.3L90.7 224.5Z" fill="var(--move)"/>
+<path d="M86 208L92.5 208" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M96 208L91.5 209.9L91.5 206.1Z" fill="var(--move)"/>
+<path d="M86.7 184.7L92.8 190.8" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M95.3 193.3L90.7 191.5L93.5 188.7Z" fill="var(--move)"/>
+<path d="M87.4 162.8L93 174" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M94.6 177.2L90.8 174L94.3 172.3Z" fill="var(--move)"/>
+<path d="M104.3 251.7L113.2 242.8" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M115.7 240.3L113.8 244.9L111.1 242.2Z" fill="var(--move)"/>
+<path d="M102.8 230.6L114 225" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M117.2 223.4L114 227.2L112.3 223.7Z" fill="var(--move)"/>
+<path d="M102.5 208L114 208" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M117.5 208L113 209.9L113 206.1Z" fill="var(--move)"/>
+<path d="M102.8 185.4L114 191" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M117.2 192.6L112.3 192.3L114 188.8Z" fill="var(--move)"/>
+<path d="M104.3 164.3L113.2 173.2" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M115.7 175.7L111.1 173.8L113.8 171.1Z" fill="var(--move)"/>
+<circle cx="72" cy="208" r="2" fill="var(--ink)"/>
+<text x="72" y="271" fill="var(--ink)" text-anchor="middle">Saddle</text>
+<text x="72" y="287" fill="var(--ink)" text-anchor="middle">(<tspan font-style="italic">x</tspan>, −<tspan font-style="italic">y</tspan>)</text>
+<text x="72" y="303" fill="var(--muted)" text-anchor="middle">div 0, curl 0</text>
+<path d="M175.3 243.3L178.2 246.2" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M180.7 248.7L176.1 246.9L178.9 244.1Z" fill="var(--move)"/>
+<path d="M176 223.1L178.4 227.8" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M180 230.9L176.2 227.8L179.7 226.1Z" fill="var(--move)"/>
+<path d="M178 203.2L178 209.2" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M178 212.8L176.1 208.2L179.9 208.2Z" fill="var(--move)"/>
+<path d="M180 185.1L177.6 189.8" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M176 192.9L176.3 188.1L179.8 189.8Z" fill="var(--move)"/>
+<path d="M180.7 167.3L177.8 170.2" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M175.3 172.7L177.1 168.1L179.9 170.9Z" fill="var(--move)"/>
+<path d="M193.1 244L197.8 246.4" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M200.9 248L196.1 247.7L197.8 244.2Z" fill="var(--move)"/>
+<path d="M192.7 222.7L198.8 228.8" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M201.3 231.3L196.8 229.5L199.5 226.8Z" fill="var(--move)"/>
+<path d="M197 200L197 212.5" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M197 216L195.1 211.5L198.9 211.5Z" fill="var(--move)"/>
+<path d="M201.3 184.7L195.2 190.8" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M192.7 193.3L194.5 188.8L197.2 191.5Z" fill="var(--move)"/>
+<path d="M200.9 168L196.2 170.4" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M193.1 172L196.2 168.2L197.9 171.7Z" fill="var(--move)"/>
+<path d="M211.2 246L217.2 246" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M220.8 246L216.2 247.9L216.2 244.1Z" fill="var(--move)"/>
+<path d="M208 227L220.5 227" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M224 227L219.5 228.9L219.5 225.1Z" fill="var(--move)"/>
+<path d="M224 189L211.5 189" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M208 189L212.5 187.1L212.5 190.9Z" fill="var(--move)"/>
+<path d="M220.8 170L214.8 170" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M211.2 170L215.8 168.1L215.8 171.9Z" fill="var(--move)"/>
+<path d="M231.1 248L235.8 245.6" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M238.9 244L235.8 247.8L234.1 244.3Z" fill="var(--move)"/>
+<path d="M230.7 231.3L236.8 225.2" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M239.3 222.7L237.5 227.2L234.8 224.5Z" fill="var(--move)"/>
+<path d="M235 216L235 203.5" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M235 200L236.9 204.5L233.1 204.5Z" fill="var(--move)"/>
+<path d="M239.3 193.3L233.2 187.2" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M230.7 184.7L235.2 186.5L232.5 189.2Z" fill="var(--move)"/>
+<path d="M238.9 172L234.2 169.6" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M231.1 168L235.9 168.3L234.2 171.8Z" fill="var(--move)"/>
+<path d="M251.3 248.7L254.2 245.8" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M256.7 243.3L254.9 247.9L252.1 245.1Z" fill="var(--move)"/>
+<path d="M252 230.9L254.4 226.2" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M256 223.1L255.7 227.9L252.2 226.2Z" fill="var(--move)"/>
+<path d="M254 212.8L254 206.8" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M254 203.2L255.9 207.8L252.1 207.8Z" fill="var(--move)"/>
+<path d="M256 192.9L253.6 188.2" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M252 185.1L255.8 188.2L252.3 189.9Z" fill="var(--move)"/>
+<path d="M256.7 172.7L253.8 169.8" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M251.3 167.3L255.9 169.1L253.1 171.9Z" fill="var(--move)"/>
+<circle cx="216" cy="208" r="2" fill="var(--ink)"/>
+<text x="216" y="271" fill="var(--ink)" text-anchor="middle">Vortex</text>
+<text x="216" y="287" fill="var(--ink)" text-anchor="middle">(−<tspan font-style="italic">y</tspan>, <tspan font-style="italic">x</tspan>)/<tspan font-style="italic">r</tspan><tspan dy="-0.50em" font-size="75%">2</tspan></text>
+<text x="216" y="303" fill="var(--muted)" text-anchor="middle"><tspan font-style="italic">r</tspan> > 0: both 0</text>
+<path d="M324.7 243.3L321.8 246.2" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M319.3 248.7L321.1 244.1L323.9 246.9Z" fill="var(--move)"/>
+<path d="M325.9 225L321.2 227.4" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M318.1 229L321.2 225.2L322.9 228.7Z" fill="var(--move)"/>
+<path d="M326.8 208L320.8 208" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M317.2 208L321.8 206.1L321.8 209.9Z" fill="var(--move)"/>
+<path d="M325.9 191L321.2 188.6" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M318.1 187L322.9 187.3L321.2 190.8Z" fill="var(--move)"/>
+<path d="M324.7 172.7L321.8 169.8" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M319.3 167.3L323.9 169.1L321.1 171.9Z" fill="var(--move)"/>
+<path d="M343 242.1L340.6 246.8" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M339 249.9L339.3 245.1L342.8 246.8Z" fill="var(--move)"/>
+<path d="M345.3 222.7L339.2 228.8" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M336.7 231.3L338.5 226.8L341.2 229.5Z" fill="var(--move)"/>
+<path d="M349 208L336.5 208" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M333 208L337.5 206.1L337.5 209.9Z" fill="var(--move)"/>
+<path d="M345.3 193.3L339.2 187.2" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M336.7 184.7L341.2 186.5L338.5 189.2Z" fill="var(--move)"/>
+<path d="M343 173.9L340.6 169.2" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M339 166.1L342.8 169.2L339.3 170.9Z" fill="var(--move)"/>
+<path d="M360 241.2L360 247.2" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M360 250.8L358.1 246.2L361.9 246.2Z" fill="var(--move)"/>
+<path d="M360 219L360 231.5" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M360 235L358.1 230.5L361.9 230.5Z" fill="var(--move)"/>
+<path d="M360 197L360 184.5" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M360 181L361.9 185.5L358.1 185.5Z" fill="var(--move)"/>
+<path d="M360 174.8L360 168.8" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M360 165.2L361.9 169.8L358.1 169.8Z" fill="var(--move)"/>
+<path d="M377 242.1L379.4 246.8" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M381 249.9L377.2 246.8L380.7 245.1Z" fill="var(--move)"/>
+<path d="M374.7 222.7L380.8 228.8" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M383.3 231.3L378.8 229.5L381.5 226.8Z" fill="var(--move)"/>
+<path d="M371 208L383.5 208" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M387 208L382.5 209.9L382.5 206.1Z" fill="var(--move)"/>
+<path d="M374.7 193.3L380.8 187.2" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M383.3 184.7L381.5 189.2L378.8 186.5Z" fill="var(--move)"/>
+<path d="M377 173.9L379.4 169.2" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M381 166.1L380.7 170.9L377.2 169.2Z" fill="var(--move)"/>
+<path d="M395.3 243.3L398.2 246.2" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M400.7 248.7L396.1 246.9L398.9 244.1Z" fill="var(--move)"/>
+<path d="M394.1 225L398.8 227.4" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M401.9 229L397.1 228.7L398.8 225.2Z" fill="var(--move)"/>
+<path d="M393.2 208L399.2 208" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M402.8 208L398.2 209.9L398.2 206.1Z" fill="var(--move)"/>
+<path d="M394.1 191L398.8 188.6" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M401.9 187L398.8 190.8L397.1 187.3Z" fill="var(--move)"/>
+<path d="M395.3 172.7L398.2 169.8" fill="none" stroke="var(--move)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M400.7 167.3L398.9 171.9L396.1 169.1Z" fill="var(--move)"/>
+<circle cx="360" cy="208" r="2" fill="var(--ink)"/>
+<text x="360" y="271" fill="var(--ink)" text-anchor="middle">Line charge</text>
+<text x="360" y="287" fill="var(--ink)" text-anchor="middle">(<tspan font-style="italic">x</tspan>, <tspan font-style="italic">y</tspan>)/<tspan font-style="italic">r</tspan><tspan dy="-0.50em" font-size="75%">2</tspan></text>
+<text x="360" y="303" fill="var(--muted)" text-anchor="middle"><tspan font-style="italic">r</tspan> > 0: both 0</text>
+</svg>
+
+## What does Stokes' theorem say?
+1. Tile the surface with small loops, all turning the same way. Each gives \((\nabla\times\mathbf{F})\cdot\hat{\mathbf{n}}\,\Delta a\) (\(\Delta a\): its area)
+2. Inner edges are walked twice, in opposite directions → cancel
+3. Only the outer edge \(C\) is left
+!copy **Stokes' theorem**: \(\oint_C\mathbf{F}\cdot d\mathbf{l}=\int_S(\nabla\times\mathbf{F})\cdot d\mathbf{A}\)
+- \(S\): any surface with the edge \(C\), flat or bulging. Right hand: \(C\) and normal
+
+<svg xmlns="http://www.w3.org/2000/svg" width="282" height="167" viewBox="0 0 320 190" role="img" aria-label="A surface tiled with small loops, all turning the same way. Along every inner edge the two neighbors run in opposite directions and cancel; only the outer edge is left" font-size="14" fill="var(--ink)"><rect x="58" y="24" width="68" height="46" fill="var(--move2)" fill-opacity="0.1" stroke="var(--muted)" stroke-width="1"/><path d="M98.5 58.3A13 13 0 1 0 83.6 57" fill="none" stroke="var(--plum)" stroke-width="1.8"/><path d="M85.6 61L79.8 56.2L85 53.4Z" fill="var(--plum)"/><rect x="58" y="70" width="68" height="46" fill="var(--move2)" fill-opacity="0.1" stroke="var(--muted)" stroke-width="1"/><path d="M98.5 104.3A13 13 0 1 0 83.6 103" fill="none" stroke="var(--plum)" stroke-width="1.8"/><path d="M85.6 107L79.8 102.2L85 99.4Z" fill="var(--plum)"/><rect x="58" y="116" width="68" height="46" fill="var(--move2)" fill-opacity="0.1" stroke="var(--muted)" stroke-width="1"/><path d="M98.5 150.3A13 13 0 1 0 83.6 149" fill="none" stroke="var(--plum)" stroke-width="1.8"/><path d="M85.6 153L79.8 148.2L85 145.4Z" fill="var(--plum)"/><rect x="126" y="24" width="68" height="46" fill="var(--move2)" fill-opacity="0.1" stroke="var(--muted)" stroke-width="1"/><path d="M166.5 58.3A13 13 0 1 0 151.6 57" fill="none" stroke="var(--plum)" stroke-width="1.8"/><path d="M153.6 61L147.8 56.2L153 53.4Z" fill="var(--plum)"/><rect x="126" y="70" width="68" height="46" fill="var(--move2)" fill-opacity="0.1" stroke="var(--muted)" stroke-width="1"/><path d="M166.5 104.3A13 13 0 1 0 151.6 103" fill="none" stroke="var(--plum)" stroke-width="1.8"/><path d="M153.6 107L147.8 102.2L153 99.4Z" fill="var(--plum)"/><rect x="126" y="116" width="68" height="46" fill="var(--move2)" fill-opacity="0.1" stroke="var(--muted)" stroke-width="1"/><path d="M166.5 150.3A13 13 0 1 0 151.6 149" fill="none" stroke="var(--plum)" stroke-width="1.8"/><path d="M153.6 153L147.8 148.2L153 145.4Z" fill="var(--plum)"/><rect x="194" y="24" width="68" height="46" fill="var(--move2)" fill-opacity="0.1" stroke="var(--muted)" stroke-width="1"/><path d="M234.5 58.3A13 13 0 1 0 219.6 57" fill="none" stroke="var(--plum)" stroke-width="1.8"/><path d="M221.6 61L215.8 56.2L221 53.4Z" fill="var(--plum)"/><rect x="194" y="70" width="68" height="46" fill="var(--move2)" fill-opacity="0.1" stroke="var(--muted)" stroke-width="1"/><path d="M234.5 104.3A13 13 0 1 0 219.6 103" fill="none" stroke="var(--plum)" stroke-width="1.8"/><path d="M221.6 107L215.8 102.2L221 99.4Z" fill="var(--plum)"/><rect x="194" y="116" width="68" height="46" fill="var(--move2)" fill-opacity="0.1" stroke="var(--muted)" stroke-width="1"/><path d="M234.5 150.3A13 13 0 1 0 219.6 149" fill="none" stroke="var(--plum)" stroke-width="1.8"/><path d="M221.6 153L215.8 148.2L221 145.4Z" fill="var(--plum)"/><path d="M58 24H262V162H58Z" fill="none" stroke="var(--move)" stroke-width="3"/><path d="M154 24L165 19.4L165 28.6Z" fill="var(--move)"/><path d="M166 162L155 166.6L155 157.4Z" fill="var(--move)"/><path d="M58 99L53.4 88L62.6 88Z" fill="var(--move)"/><path d="M262 87L266.6 98L257.4 98Z" fill="var(--move)"/><text x="160" y="182" fill="var(--move)" text-anchor="middle" font-size="13">inner edges cancel; the outer edge <tspan font-style="italic">C</tspan> is left</text></svg>
+
+### Example: \((-y,x,0)\) around a circle of radius \(R\)
+- Directly \(R\cdot2\pi R\). Stokes: curl 2 × area \(\pi R^2\). Both \(2\pi R^2\)
+
+## Could this field be electrostatic?
+!copy \(\nabla\times\mathbf{E}=0\) for static charges
+- Because \(\oint\mathbf{E}\cdot d\mathbf{l}=0\) around every small loop
+1. Curl not 0 → no. Curl 0, region without holes → yes, \(\mathbf{E}=-\nabla\phi\)
+2. \(\phi\): from a point with \(\phi=0\), integrate \(-\mathbf{E}\cdot d\mathbf{l}\) along the easiest path, one coordinate at a time
+3. Check \(-\nabla\phi\). Charge: \(\rho=\epsilon_0\nabla\cdot\mathbf{E}\)
+- Hole: the vortex has curl 0 outside the origin, but circulation \(2\pi\) → no potential
+- Always \(\nabla\times(\nabla f)=0\) and \(\nabla\cdot(\nabla\times\mathbf{F})=0\): mixed second derivatives are equal
+### Example: \(c\,(y,x,0)\) or \(c\,(y,-x,0)\)?
+- First: curl \(c-c=0\) → yes, \(\phi=-cxy\), \(\rho=0\). Second: \(-2c\) → no
+### Example: \(\phi\) of \(\mathbf{E}=\frac{E_0}{a^2}(2xy,\,x^2-y^2,\,0)\), with \(\phi(0,0)=0\)
+- Along the \(x\) axis \(E_x=0\) → adds 0. Then up at fixed \(x\): \[\phi=-\frac{E_0}{a^2}\int_0^y(x^2-y'^2)\,dy'=-\frac{E_0}{a^2}\left(x^2y-\frac{y^3}{3}\right)\]
+
+## Integral form or at a point?
+- Symmetry → integral form. A formula for \(\mathbf{E}\), \(\phi\) or \(\rho\) → at a point
+| Integral form | At a point |
+|---|---|
+| \(\oint\mathbf{E}\cdot d\mathbf{A}=Q_{\mathrm{enc}}/\epsilon_0\) | \(\nabla\cdot\mathbf{E}=\rho/\epsilon_0\) |
+| \(\oint\mathbf{E}\cdot d\mathbf{l}=0\) | \(\nabla\times\mathbf{E}=0\) |
+| \(\phi_2-\phi_1=-\int_1^2\mathbf{E}\cdot d\mathbf{l}\) | \(\mathbf{E}=-\nabla\phi\) |
+| \(\phi=\int k\,dq/r\) | \(\nabla^2\phi=-\rho/\epsilon_0\) |
+- Gauss, Stokes and \(\int_a^b\nabla f\cdot d\mathbf{l}=f(b)-f(a)\): derivative added up inside = values on the boundary
+
+## Don't mix up
+- Circles ≠ curl. Vortex: outer side of a loop longer, field there weaker → cancels
+- Straight arrows ≠ no curl: see the shear
+- \(\partial_xF_y-\partial_yF_x\): swapped order = other sign, like walking the other way
+- \(\nabla\times\mathbf{E}=0\) only for charges at rest. A changing magnetic field gives \(\mathbf{E}\) a curl (Unit 8)
+
+!sum Curl = circulation per area. Static fields have none, and so they have a potential.
+</script></main></div>
+</body>
+</html>
